@@ -1,0 +1,792 @@
+{
+ "studyId": "ER-G1-spf-rgdp-same-target-revision-v1",
+ "evidenceClass": "EXPLORATORY_DESCRIPTIVE_ON_PUBLIC_HISTORY",
+ "protocolSha256": "c1e60bb3e5591a0ec8507c2b2523abf159a17fdb5eb9616b018bbde06ec57ebc",
+ "sources": {
+  "Individual_RGDP.xlsx": {
+   "bytes": 689273,
+   "sha256": "a2b9e43a3d8aaa2d25ad0c5c5ac53f24d8d67c22c57ea634ff2f65cf836613db"
+  },
+  "SPFmicrodata.xlsx": {
+   "bytes": 24711266,
+   "sha256": "c944045b567ab58e53af3dc7e065356d9befb9da8a57eecce0e767ce464be17a"
+  },
+  "SPFReleaseDates.txt": {
+   "bytes": 8346,
+   "sha256": "b5dd7c4c4b9114e455c3cce4aa55f6d90283e10b6fd34d781e46f2533812f390"
+  },
+  "SPFdocumentation.pdf": {
+   "bytes": 943913,
+   "sha256": "212abc3e5652cd291f672bd094808e82a475edce269f1e9af4835d6c3fbf8273"
+  }
+ },
+ "code": {
+  "er_core.py": "d017dc370786d7b01589117b1986ccc1285c3c1ee78e010239daa4d20b59d5a8",
+  "run_er_g1.py": "c3f62f440d3b0f940389be3cebc35d5286fe24c1f54fd0d67ac0e4bdb398e6a7"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "readCounters": {
+  "realizationValues": 0,
+  "marketValues": 0,
+  "officialMedianValues": 0
+ },
+ "integrity": {
+  "targets": 134,
+  "eligibleTargets": 134,
+  "exactIdentityFailures": [],
+  "maxAbsFloatResidual": 0.0,
+  "dedicatedVsCombinedRowsEqual": 5287,
+  "matchedRows": 4283
+ },
+ "A": {
+  "targetMean": {
+   "shareUnchanged": 0.15105289870598346,
+   "shareUp": 0.3841904292598854,
+   "shareDown": 0.4647566720341311,
+   "shareExactZero": 0.0030397428312973923,
+   "shareLarge": 0.1643028767392242,
+   "meanAbs": 0.6111570155170784,
+   "medianAbs": 0.4238037180041913,
+   "p90Abs": 1.277135470042097
+  },
+  "pooled": {
+   "rows": 4283,
+   "shareUp": 0.380574363763717,
+   "shareDown": 0.4662619659117441,
+   "shareUnchanged": 0.15316367032453887,
+   "shareExactZero": 0.0030352556619192153,
+   "shareLarge": 0.1634368433341116,
+   "quantiles": {
+    "1": -2.9025853539893336,
+    "5": -1.4540321730822736,
+    "10": -0.9718905247506004,
+    "25": -0.39999486129337347,
+    "50": -0.005479737257330086,
+    "75": 0.26443675099407926,
+    "90": 0.791374567850074,
+    "95": 1.1999997591621825,
+    "99": 3.4091186477563458
+   },
+   "meanAbs": 0.6094778475743418
+  },
+  "ids": {
+   "distinctIds": 167,
+   "targetsPerIdMedian": 13.0,
+   "idsWith8Plus": 108,
+   "perIdShareUnchanged": {
+    "p10": 0.0,
+    "median": 0.11429608127721336,
+    "p90": 0.3096335697399527
+   }
+  },
+  "unchangedHeterogeneityAcrossIds": {
+   "etaSquared": 0.10885007450229331,
+   "nullMean": 0.027731778664726175,
+   "nullP95": 0.03392449112933834,
+   "pPermutation": 0.0004997501249375312,
+   "ids": 108,
+   "rows": 4072
+  }
+ },
+ "B": {
+  "varianceShares": {
+   "revision": {
+    "estimate": 1.0281303568273883,
+    "ci95Block4": [
+     0.9460228782231456,
+     1.0539140271674579
+    ]
+   },
+   "itemNew": {
+    "estimate": -0.0005412946110140337,
+    "ci95Block4": [
+     -0.004071030332090802,
+     0.003572713611167619
+    ]
+   },
+   "itemDrop": {
+    "estimate": 0.0022095134553219526,
+    "ci95Block4": [
+     -0.0013897377367650982,
+     0.01317491371450827
+    ]
+   },
+   "entry": {
+    "estimate": -0.033100247907476794,
+    "ci95Block4": [
+     -0.06215097356568429,
+     0.03255699671000249
+    ]
+   },
+   "exit": {
+    "estimate": 0.0033016722357805295,
+    "ci95Block4": [
+     -0.01700241146441201,
+     0.03194802758019969
+    ]
+   }
+  },
+  "compositionVarianceShare": -0.028130356827388292,
+  "meanAbsTerm": {
+   "revision": 0.2973868917155741,
+   "itemNew": 0.0048917813685045155,
+   "itemDrop": 0.005308913961299408,
+   "entry": 0.053043315264343645,
+   "exit": 0.05992340240203245,
+   "composition": 0.07681099440471856,
+   "total": 0.2908715246491176
+  },
+  "meanTerm": {
+   "revision": -0.04522229002840394,
+   "itemNew": 0.0008100105821876136,
+   "itemDrop": -0.0004938638060879508,
+   "entry": -0.0029571327353318474,
+   "exit": -0.008046508610745115,
+   "composition": -0.0106874945699773,
+   "total": -0.05590978459838123
+  },
+  "sdTerm": {
+   "revision": 0.5759190937245849,
+   "itemNew": 0.01406167741883751,
+   "itemDrop": 0.018050976626951452,
+   "entry": 0.07613016939591712,
+   "exit": 0.09301610541439301,
+   "composition": 0.10871250845830091,
+   "total": 0.5502973041629341
+  },
+  "corrTotalRevision": 0.9823903563106252,
+  "corrRevisionComposition": -0.3248230540529621,
+  "shareTargetsAbsCompositionGe025": 0.03731343283582089,
+  "shareTargetsSignDisagree": 0.1044776119402985
+ },
+ "C": {
+  "diffusion": {
+   "mean": -0.08056624277424586,
+   "meanAbs": 0.2834120648468068,
+   "shareAbsGeThird": 0.34328358208955223,
+   "quantiles": {
+    "10": -0.5239766081871344,
+    "25": -0.2891705069124424,
+    "50": -0.0775,
+    "75": 0.11607142857142856,
+    "90": 0.3951851851851853
+   }
+  },
+  "betweenTargetShare": {
+   "estimate": 0.22474645878814614,
+   "nullExpected": 0.031060252218589445,
+   "nullPooledPermutationP95": 0.037552714925668224,
+   "pPermutation": 0.0004997501249375312
+  },
+  "top20Concentration": {
+   "observedMedian": 0.5544991144208367,
+   "gaussianReferenceMedian": 0.4515371407058921,
+   "meanExcess": 0.10609917892369557,
+   "excessCi95Block4": [
+    0.08649963214886079,
+    0.12339925347382644
+   ]
+  },
+  "absRankPersistenceAcrossIds": {
+   "etaSquared": 0.088377342050423,
+   "nullMean": 0.02650602034707249,
+   "nullP95": 0.0324868861395611,
+   "pPermutation": 0.0004997501249375312,
+   "ids": 108,
+   "rows": 4072
+  }
+ },
+ "D": {
+  "direction": {
+   "meanTargetMatchedRevision": {
+    "estimate": -0.04522229002840394,
+    "ci95": [
+     -0.15088711974663446,
+     0.07936225389084696
+    ]
+   },
+   "shareTargetsNegative": 0.5970149253731343,
+   "pooledMeanAbsUp": 0.7364599047877765,
+   "pooledMeanAbsDown": 0.7022230571591118,
+   "pooledSkewness": 2.343758322175054,
+   "pooledExcessKurtosis": 64.63795960101179
+  },
+  "dispersion": {
+   "medianIqrEarlyMatched": 0.7729122619122508,
+   "medianIqrLateMatched": 0.7244356007246489,
+   "medianLogIqrRatio": {
+    "estimate": 0.04222403811702948,
+    "ci95": [
+     -0.011283526615940318,
+     0.11365072425156425
+    ]
+   },
+   "shareTargetsLateNarrower": 0.43283582089552236,
+   "targetsWithPositiveIqr": 134,
+   "medianIqrRevision": 0.5803276254200684,
+   "corrIqrEarlyAllWithMeanAbsRevision": 0.5856107931520343
+  },
+  "aggregatePersistence": {
+   "lag1": 0.16810634062399926,
+   "lag2": -0.013088766747575913,
+   "lag4": 0.10388928616010978,
+   "whiteNoiseBand95": 0.16931821141394657,
+   "lag1Caveat": "lag 1 shares the T-2 vintage of target T with the T-3 vintage of target T+1",
+   "lag2BlockCi95": [
+    -0.15968525285657328,
+    0.22934672179274346
+   ]
+  },
+  "absMagnitudePersistence": {
+   "lag1": 0.3881072123450927,
+   "lag2": 0.2092428416676112
+  },
+  "individualPersistenceDemeaned": {
+   "lag2_primary": {
+    "lag": 2,
+    "pairs": 3204,
+    "corr": 0.008581785751969941,
+    "nullMean": 0.0002890819958581455,
+    "nullCi95": [
+     -0.037166504718310116,
+     0.0438793317448138
+    ],
+    "pTwoSided": 0.6366816591704147
+   },
+   "lag1_sharedVintage": {
+    "lag": 1,
+    "pairs": 3672,
+    "corr": -0.10253370473779379,
+    "nullMean": -0.0005951072755540506,
+    "nullCi95": [
+     -0.06654474856761942,
+     0.06386748304870951
+    ],
+    "pTwoSided": 0.008995502248875561
+   }
+  },
+  "convergenceSlope": {
+   "slope": -0.5905042703238476,
+   "blockCi95": [
+    -0.7069798442085877,
+    -0.4266764158853184
+   ],
+   "twoWayClusterSe": 0.07240412676278143,
+   "twoWayCi95": [
+    -0.7324163587788992,
+    -0.44859218186879596
+   ],
+   "rows": 4283
+  }
+ },
+ "E": {
+  "magnitudeQuartiles": {
+   "q25": 0.34099561328387673,
+   "q75": 0.6742921263353863
+  },
+  "characteristics": {
+   "iqrEarlyAll": {
+    "spearman": 0.5856107931520343,
+    "ci95Block4": [
+     0.439700085968781,
+     0.7049448381936512
+    ],
+    "topQuartileMean": 1.1126538709666947,
+    "bottomQuartileMean": 0.5964846351346881
+   },
+   "meanEarlyAll": {
+    "spearman": 0.0961383558398484,
+    "ci95Block4": [
+     -0.19240194929357055,
+     0.3460542568832748
+    ],
+    "topQuartileMean": 2.7787451150863554,
+    "bottomQuartileMean": 2.616335330687784
+   },
+   "recess4Mean": {
+    "spearman": 0.1940904279010621,
+    "ci95Block4": [
+     -0.04079052056764775,
+     0.4424902944376789
+    ],
+    "topQuartileMean": 19.993348489154922,
+    "bottomQuartileMean": 16.28529208312408
+   },
+   "turnover": {
+    "spearman": 0.1432490539103759,
+    "ci95Block4": [
+     -0.053213696582380246,
+     0.3231899226186873
+    ],
+    "topQuartileMean": 0.2874187817506386,
+    "bottomQuartileMean": 0.2661916409242541
+   },
+   "absDiffusion": {
+    "spearman": 0.40033568360691507,
+    "ci95Block4": [
+     0.24267761360970724,
+     0.5496188487883343
+    ],
+    "topQuartileMean": 0.4354655232728771,
+    "bottomQuartileMean": 0.1545007444991409
+   },
+   "earlyValidN": {
+    "spearman": -0.1183881353382995,
+    "ci95Block4": [
+     -0.33636076214806576,
+     0.11450993454830873
+    ],
+    "topQuartileMean": 37.6764705882353,
+    "bottomQuartileMean": 38.88235294117647
+   },
+   "signedMeanRevision": {
+    "spearman": -0.20642402024962908,
+    "ci95Block4": [
+     -0.43690621486324466,
+     0.08966625252362118
+    ],
+    "topQuartileMean": -0.17450751160031425,
+    "bottomQuartileMean": -0.025665122724222878
+   }
+  },
+  "shutdownShareTopQuartile": 0.0,
+  "top10": [
+   {
+    "target": "2020Q4",
+    "lateRelease": "2020-05-15",
+    "meanAbs": 5.723230345324505,
+    "meanRevision": 4.452649842782666,
+    "diffusion": 0.6470588235294118,
+    "iqrEarlyAll": 0.5633106673789023
+   },
+   {
+    "target": "2021Q3",
+    "lateRelease": "2021-02-12",
+    "meanAbs": 2.722149298111957,
+    "meanRevision": 2.6324809653040107,
+    "diffusion": 0.90625,
+    "iqrEarlyAll": 1.368466509018035
+   },
+   {
+    "target": "2021Q1",
+    "lateRelease": "2020-08-14",
+    "meanAbs": 2.4887916869168896,
+    "meanRevision": -0.579598840148341,
+    "diffusion": 0.06666666666666667,
+    "iqrEarlyAll": 3.9300379319927634
+   },
+   {
+    "target": "2009Q2",
+    "lateRelease": "2008-11-17",
+    "meanAbs": 1.7134967556837455,
+    "meanRevision": -1.6593603310812277,
+    "diffusion": -0.9487179487179487,
+    "iqrEarlyAll": 1.053058187285083
+   },
+   {
+    "target": "2009Q3",
+    "lateRelease": "2009-02-13",
+    "meanAbs": 1.2866160360047818,
+    "meanRevision": -0.9190046537801043,
+    "diffusion": -0.5641025641025641,
+    "iqrEarlyAll": 1.3049398603738216
+   },
+   {
+    "target": "2008Q4",
+    "lateRelease": "2008-05-13",
+    "meanAbs": 1.2022697903214723,
+    "meanRevision": -1.17076940689505,
+    "diffusion": -0.8048780487804879,
+    "iqrEarlyAll": 0.9290179783020047
+   },
+   {
+    "target": "2023Q2",
+    "lateRelease": "2022-11-14",
+    "meanAbs": 1.1683528586381589,
+    "meanRevision": -0.9044208129641641,
+    "diffusion": -0.6,
+    "iqrEarlyAll": 0.8605649644459312
+   },
+   {
+    "target": "2023Q1",
+    "lateRelease": "2022-08-12",
+    "meanAbs": 1.1069591112221486,
+    "meanRevision": -1.07874468696144,
+    "diffusion": -0.9310344827586207,
+    "iqrEarlyAll": 1.1716294125011628
+   },
+   {
+    "target": "2013Q2",
+    "lateRelease": "2012-11-09",
+    "meanAbs": 1.056488554048153,
+    "meanRevision": 0.5333361611782474,
+    "diffusion": -0.20588235294117646,
+    "iqrEarlyAll": 0.695708580146559
+   },
+   {
+    "target": "2021Q2",
+    "lateRelease": "2020-11-16",
+    "meanAbs": 1.0341555533845663,
+    "meanRevision": -0.6507898118350379,
+    "diffusion": -0.5384615384615384,
+    "iqrEarlyAll": 1.4866007493504974
+   }
+  ]
+ },
+ "F": "NOT computed. With two vintages per target the leave-one-out peer lag is either collinear with own lag under target fixed effects (reflection problem) or confounded with persistent common news without them. Reported as a separate design requirement.",
+ "G": {
+  "countsPerTarget": {
+   "A0": {
+    "mean": 38.32089552238806,
+    "median": 37.0,
+    "min": 28,
+    "max": 53,
+    "sum": 5135
+   },
+   "A1": {
+    "mean": 38.41044776119403,
+    "median": 37.0,
+    "min": 28,
+    "max": 53,
+    "sum": 5147
+   },
+   "P0": {
+    "mean": 39.208955223880594,
+    "median": 37.5,
+    "min": 29,
+    "max": 53,
+    "sum": 5254
+   },
+   "P1": {
+    "mean": 39.17910447761194,
+    "median": 37.5,
+    "min": 29,
+    "max": 53,
+    "sum": 5250
+   },
+   "C": {
+    "mean": 31.96268656716418,
+    "median": 31.5,
+    "min": 20,
+    "max": 49,
+    "sum": 4283
+   },
+   "itemNew": {
+    "mean": 0.3283582089552239,
+    "median": 0.0,
+    "min": 0,
+    "max": 4,
+    "sum": 44
+   },
+   "itemDrop": {
+    "mean": 0.23880597014925373,
+    "median": 0.0,
+    "min": 0,
+    "max": 3,
+    "sum": 32
+   },
+   "entrantsValid": {
+    "mean": 6.119402985074627,
+    "median": 6.0,
+    "min": 1,
+    "max": 25,
+    "sum": 820
+   },
+   "exitsValid": {
+    "mean": 6.119402985074627,
+    "median": 6.0,
+    "min": 1,
+    "max": 19,
+    "sum": 820
+   }
+  },
+  "exactIdentityAllTargets": true
+ },
+ "sensitivities": {
+  "baseline_block4": {
+   "targets": 134,
+   "Q1_medianAbsComposition": {
+    "estimate": 0.05127598824902124,
+    "ci95": [
+     0.03922568130427617,
+     0.07031051122270804
+    ]
+   },
+   "meanAbsComposition": {
+    "estimate": 0.07681099440471856,
+    "ci95": [
+     0.062108275760606034,
+     0.09398565095342251
+    ]
+   },
+   "medianAbsTotal": 0.1563025808941687,
+   "medianAbsRevision": 0.16249939859657947,
+   "betaRevision": {
+    "estimate": 1.0281303568273883,
+    "ci95": [
+     0.9460228782231456,
+     1.0539140271674579
+    ]
+   },
+   "corrTotalRevision": 0.9823903563106252,
+   "meanOfMeanAbsRevision": {
+    "estimate": 0.6111570155170784,
+    "ci95": [
+     0.4945134382494406,
+     0.7622497805881181
+    ]
+   },
+   "meanShareUnchanged": {
+    "estimate": 0.15105289870598346,
+    "ci95": [
+     0.13190286411654156,
+     0.17231879709871437
+    ]
+   },
+   "meanTargetRevision": {
+    "estimate": -0.04522229002840391,
+    "ci95": [
+     -0.15088711974663443,
+     0.079362253890847
+    ]
+   },
+   "autocorrLag1TargetRevision": 0.16810634062399926
+  },
+  "S4_block8": {
+   "targets": 134,
+   "Q1_medianAbsComposition": {
+    "estimate": 0.05127598824902124,
+    "ci95": [
+     0.03705856123608697,
+     0.07109230058296179
+    ]
+   },
+   "meanAbsComposition": {
+    "estimate": 0.07681099440471856,
+    "ci95": [
+     0.06078651849091052,
+     0.09552838866533839
+    ]
+   },
+   "medianAbsTotal": 0.1563025808941687,
+   "medianAbsRevision": 0.16249939859657947,
+   "betaRevision": {
+    "estimate": 1.0281303568273883,
+    "ci95": [
+     0.9375464920777568,
+     1.0491369266550967
+    ]
+   },
+   "corrTotalRevision": 0.9823903563106252,
+   "meanOfMeanAbsRevision": {
+    "estimate": 0.6111570155170784,
+    "ci95": [
+     0.4814101236840514,
+     0.7865744524617699
+    ]
+   },
+   "meanShareUnchanged": {
+    "estimate": 0.15105289870598346,
+    "ci95": [
+     0.1275420532855311,
+     0.17550584793539672
+    ]
+   },
+   "meanTargetRevision": {
+    "estimate": -0.04522229002840391,
+    "ci95": [
+     -0.15947053026293598,
+     0.10045832571138935
+    ]
+   },
+   "autocorrLag1TargetRevision": 0.16810634062399926
+  },
+  "S1_shutdownExcluded_block4": {
+   "targets": 127,
+   "Q1_medianAbsComposition": {
+    "estimate": 0.052464393052446656,
+    "ci95": [
+     0.03922568130427617,
+     0.07109230058296179
+    ]
+   },
+   "meanAbsComposition": {
+    "estimate": 0.07734160209409006,
+    "ci95": [
+     0.061559333208573506,
+     0.0951410563916653
+    ]
+   },
+   "medianAbsTotal": 0.16635607819967868,
+   "medianAbsRevision": 0.1649461918212376,
+   "betaRevision": {
+    "estimate": 1.0291458870082701,
+    "ci95": [
+     0.949477034177984,
+     1.0546207577347215
+    ]
+   },
+   "corrTotalRevision": 0.9830811474896207,
+   "meanOfMeanAbsRevision": {
+    "estimate": 0.6235834024254547,
+    "ci95": [
+     0.5017522073738507,
+     0.7817438509110488
+    ]
+   },
+   "meanShareUnchanged": {
+    "estimate": 0.15124042076359992,
+    "ci95": [
+     0.130471275553587,
+     0.17189394278164039
+    ]
+   },
+   "meanTargetRevision": {
+    "estimate": -0.04208882169726223,
+    "ci95": [
+     -0.15285451454274998,
+     0.09408913358528312
+    ]
+   },
+   "autocorrLag1TargetRevision": 0.16639916924403148
+  },
+  "S2_covidExcluded_block4": {
+   "targets": 130,
+   "Q1_medianAbsComposition": {
+    "estimate": 0.05093979121573988,
+    "ci95": [
+     0.03814212127018157,
+     0.06509337340950277
+    ]
+   },
+   "meanAbsComposition": {
+    "estimate": 0.07328497810095327,
+    "ci95": [
+     0.060379095932211566,
+     0.08798683896917085
+    ]
+   },
+   "medianAbsTotal": 0.1463548443567052,
+   "medianAbsRevision": 0.15248345313636913,
+   "betaRevision": {
+    "estimate": 1.0206616716366,
+    "ci95": [
+     0.9294941929296316,
+     1.0616737814340675
+    ]
+   },
+   "corrTotalRevision": 0.9706940883522321,
+   "meanOfMeanAbsRevision": {
+    "estimate": 0.555632294327554,
+    "ci95": [
+     0.4796953643724996,
+     0.6376700878391655
+    ]
+   },
+   "meanShareUnchanged": {
+    "estimate": 0.1526058263405445,
+    "ci95": [
+     0.13287783909560244,
+     0.17390707600673255
+    ]
+   },
+   "meanTargetRevision": {
+    "estimate": -0.07421955913503937,
+    "ci95": [
+     -0.16840258217250303,
+     0.026809446783225294
+    ]
+   },
+   "autocorrLag1TargetRevision": 0.39400961608045026
+  },
+  "S3_winsorized_block4": {
+   "targets": 134,
+   "Q1_medianAbsComposition": {
+    "estimate": 0.05127598824902124,
+    "ci95": [
+     0.03922568130427617,
+     0.07031051122270804
+    ]
+   },
+   "meanAbsComposition": {
+    "estimate": 0.07681099440471856,
+    "ci95": [
+     0.062108275760606034,
+     0.09398565095342251
+    ]
+   },
+   "medianAbsTotal": 0.1563025808941687,
+   "medianAbsRevision": 0.16249939859657947,
+   "betaRevision": {
+    "estimate": 1.0281303568273883,
+    "ci95": [
+     0.9460228782231456,
+     1.0539140271674579
+    ]
+   },
+   "corrTotalRevision": 0.9823903563106252,
+   "meanOfMeanAbsRevision": {
+    "estimate": 0.5538067994910113,
+    "ci95": [
+     0.46844275278976444,
+     0.6529013040884741
+    ]
+   },
+   "meanShareUnchanged": {
+    "estimate": 0.15105289870598346,
+    "ci95": [
+     0.13190286411654156,
+     0.17231879709871437
+    ]
+   },
+   "meanTargetRevision": {
+    "estimate": -0.05691331934493641,
+    "ci95": [
+     -0.15168401911532914,
+     0.03924594508016444
+    ]
+   },
+   "autocorrLag1TargetRevision": 0.16810634062399926,
+   "winsorBounds": [
+    -2.9025853539893336,
+    3.4091186477563458
+   ]
+  }
+ },
+ "power": {
+  "nTargets": 134,
+  "effectiveN": {
+   "targetRevision": 95.43116622142048,
+   "total": 99.4286016425163,
+   "absComposition": 94.80552738499581,
+   "meanAbsRevision": 59.068660415095806
+  },
+  "mdeMeanTargetRevision": 0.16507237237680777,
+  "mdeMeanAbsComposition": 0.02225490111375581,
+  "note": "MDE = 2.8 sd / sqrt(n_eff), AR(1) approximation"
+ },
+ "decision": {
+  "Q1": {
+   "estimate": 0.05127598824902124,
+   "ci95": [
+    0.03922568130427617,
+    0.07031051122270804
+   ]
+  },
+  "lower95Block8": 0.03705856123608697,
+  "lower95ShutdownExcluded": 0.03922568130427617,
+  "verdict": "STOP",
+  "rule": {
+   "integrityStop": "STOP if any eligible target fails the exact identity or fewer than 108 of 134 targets (80%) meet targetEligibility",
+   "Q1": "median over eligible targets of |composition_T|, primary block 4",
+   "KEEP": "Q1 >= 0.25 and lower95(block 4) > 0.10 and lower95(block 8) > 0.10 and lower95(block 4, S1 shutdown excluded) > 0.10",
+   "STOP": "upper95(block 4) of Q1 < 0.25: composition is too small for matched-cohort revision to differ from the aggregate change; the M2 panel path is stopped",
+   "INCONCLUSIVE": "otherwise",
+   "thresholdProvenance": "0.25pp practical importance and 0.10pp published one-decimal precision are carried from the NI-P2 candidate (comment 7229934467), fixed before values",
+   "scope": "the verdict concerns only whether the M2 panel-revision comparator is worth a separately approved forecast evaluation; it is not evidence of forecast skill or investment value"
+  }
+ }
+}
