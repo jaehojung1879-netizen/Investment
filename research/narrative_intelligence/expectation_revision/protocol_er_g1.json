@@ -1,0 +1,98 @@
+{
+  "studyId": "ER-G1-spf-rgdp-same-target-revision-v1",
+  "status": "FROZEN_BEFORE_REVISION_VALUES_COMPUTED",
+  "evidenceClass": "EXPLORATORY_DESCRIPTIVE_ON_PUBLIC_HISTORY",
+  "frozenAt": "2026-11-28 (KST), before any forecast-revision value of this cohort was computed in this lane",
+  "priorExposure": "Eligibility counts (134/135/5,135/5,147/4,283) were computed by the ER-G0 census and are public in #292 comment 7230841072. No revision, decomposition term, dispersion or realization value was computed or viewed before this file was committed. The SPF microdata and the revision literature are public, so the history is outcome-exposed in the sense that published papers describe SPF revision behaviour; the study is descriptive and cannot be untouched confirmation.",
+  "lineage": {
+    "controlTower": "https://github.com/jaehojung1879-netizen/Investment/issues/292",
+    "researchPr": "https://github.com/jaehojung1879-netizen/Investment/pull/390",
+    "baseHead": "5567e9e7acb3f3ecb85d1de257ddcf46086bab55",
+    "designComments": ["7223471929", "7223535005", "7229934467", "7230841072", "7232066268"],
+    "notNiP2": "NI-P2 uses H=3/H=2 with RGDP4/RGDP3 and RGDP3/RGDP2 over 1992Q3-2024Q4. This study keeps the ER-G0 cohort (T-3 RGDP5/RGDP4, T-2 RGDP4/RGDP3, 1993Q1-2026Q2). The two are never mixed."
+  },
+  "sources": {
+    "Individual_RGDP.xlsx": {"bytes": 689273, "sha256": "a2b9e43a3d8aaa2d25ad0c5c5ac53f24d8d67c22c57ea634ff2f65cf836613db", "role": "PRIMARY", "sheet": "RGDP"},
+    "SPFmicrodata.xlsx": {"bytes": 24711266, "sha256": "c944045b567ab58e53af3dc7e065356d9befb9da8a57eecce0e767ce464be17a", "role": "CROSS_CHECK_AND_RECESS_SHEET_ONLY"},
+    "SPFReleaseDates.txt": {"bytes": 8346, "sha256": "b5dd7c4c4b9114e455c3cce4aa55f6d90283e10b6fd34d781e46f2533812f390", "role": "RELEASE_DATES"},
+    "SPFdocumentation.pdf": {"bytes": 943913, "sha256": "212abc3e5652cd291f672bd094808e82a475edce269f1e9af4835d6c3fbf8273", "role": "DEFINITIONS"},
+    "codexHandoffArchive": {"sha256": "eae2f846870c7d66a4a77e635bf1f6567ee1bb6bc71b382806cba8a200ac4741", "comment": "7232066268"}
+  },
+  "forbidden": [
+    "realization (BEA or RTDSM) values",
+    "market prices or returns",
+    "official median as a substitute for the individual mean",
+    "rerun of sealed studies",
+    "forecast registration",
+    "production change",
+    "changing any definition, item, threshold or decision rule after revision values are computed"
+  ],
+  "sample": {
+    "targets": ["1993Q1", "2026Q2"],
+    "targetCount": 134,
+    "earlyVintage": "T-3",
+    "earlyColumns": {"target": "RGDP5", "preceding": "RGDP4"},
+    "lateVintage": "T-2",
+    "lateColumns": {"target": "RGDP4", "preceding": "RGDP3"},
+    "growth": "g = 100 * ((target_level / preceding_level) ** 4 - 1), computed inside one vintage; both levels finite and > 0, otherwise item-invalid",
+    "roster": "an ID is a participant of a vintage if it has a row (YEAR, QUARTER, ID) in the RGDP sheet of Individual_RGDP.xlsx, regardless of item validity",
+    "idCaveat": "ID is a matched forecast-submission identifier; it may denote a firm or a person and may change with employment. Never called a person.",
+    "targetEligibility": "matched >= 20 and matched/early_valid >= 0.5 and matched/late_valid >= 0.5"
+  },
+  "definitions": {
+    "revision": "r_iT = g_late_iT - g_early_iT for ID in C = early_valid AND late_valid",
+    "unchangedBandPp": 0.05,
+    "unchangedBandReason": "half of the published one-decimal precision of SPF growth rates; levels are reported, so exact zero is reported separately",
+    "exactZeroTolerancePp": 1e-09,
+    "largeRevisionPp": 1.0,
+    "decomposition": {
+      "sets": "A0 early_valid, A1 late_valid, P0 early roster, P1 late roster, R = P0 AND P1, S0 = A0 AND R, S1 = A1 AND R, C = A0 AND A1",
+      "total": "T1(A1) - T0(A0), T0 = mean of early growth, T1 = mean of late growth (equal weight per ID)",
+      "terms": {
+        "revision": "T1(C) - T0(C)",
+        "itemNew": "T1(S1) - T1(C)",
+        "itemDrop": "-(T0(S0) - T0(C))",
+        "entry": "T1(A1) - T1(S1)",
+        "exit": "-(T0(A0) - T0(S0))"
+      },
+      "composition": "itemNew + itemDrop + entry + exit = total - revision",
+      "exactCheck": "identity verified in exact rational arithmetic on the float inputs (fractions.Fraction) for every target and float residual <= 1e-12",
+      "emptySet": "a mean over an empty set makes the dependent term undefined; with C non-empty, S1 = C implies itemNew = 0 exactly, likewise for itemDrop, entry, exit"
+    },
+    "officialMedianNotUsed": "official SPF medians are medians of levels; none is used or compared here"
+  },
+  "weighting": {"primary": "each target window weighted equally (statistic per target, then averaged or median over targets)", "secondary": "pooled over ID x target rows, labelled as such"},
+  "inference": {
+    "unit": "target window; consecutive targets use consecutive non-overlapping survey-to-survey intervals [T-3, T-2]",
+    "blockBootstrap": {"type": "moving block, non-circular, series truncated to 134", "blockPrimary": 4, "blockSensitivity": 8, "replications": 10000, "rng": "numpy PCG64", "seed": 20261128, "interval": "percentile 2.5/97.5, numpy linear"},
+    "twoWayCluster": "for pooled regression slopes: Cameron-Gelbach-Miller two-way cluster by ID and non-overlapping 4-quarter calendar block of the target, reported beside the block bootstrap",
+    "permutation": {"withinTarget": "shuffle revision values across IDs inside each target, 2000 replications, seed 20261129, p = (1 + #null >= obs) / (1 + reps)", "pooledAcrossTargets": "shuffle revisions across all ID x target rows, 2000 replications, seed 20261130"},
+    "effectiveN": "n_eff = n (1 - rho1) / (1 + rho1) from the lag-1 autocorrelation of the target series, floored at 1 and capped at n",
+    "mde": "minimum detectable mean at 80% power, two-sided 5%: 2.8 * sd / sqrt(n_eff)",
+    "independenceWarning": "4,283 matched rows are not 4,283 independent outcomes; claims rest on target-window resampling"
+  },
+  "sensitivities": {
+    "S1_shutdown": {"excludeTargets": ["1996Q3", "1996Q4", "2014Q2", "2014Q3", "2019Q3", "2019Q4", "2026Q2"]},
+    "S2_covidWindows": {"excludeTargets": ["2020Q3", "2020Q4", "2021Q1", "2021Q2"], "reason": "targets whose early or late vintage is 2020Q1-2020Q3; specified by calendar, not by values"},
+    "S3_winsorize": "individual revisions winsorized at the pooled 1st/99th percentile (revision statistics only; decomposition untouched)",
+    "S4_block8": "block length 8"
+  },
+  "analysis": {
+    "A_frequencyMagnitude": ["share unchanged / up / down (band 0.05pp) per target then mean over targets; pooled shares", "share exact zero", "share |r| >= 1pp", "mean |r|, median |r|, p90 |r| per target then mean over targets", "pooled quantiles of r (1,5,10,25,50,75,90,95,99)", "per-ID share unchanged for IDs with >= 8 matched targets; heterogeneity eta-squared vs within-target permutation"],
+    "B_consensusDecomposition": ["per-target total, revision, composition (Q1 input)", "variance shares beta_k = Cov(total, term_k) / Var(total) over targets (sum to 1)", "mean |term_k| over targets", "Q1 = median over targets of |composition|"],
+    "C_synchronicity": ["diffusion D_T = (up - down) / |C|", "share of targets with |D_T| >= 1/3", "between-target share of pooled revision variance vs null (K-1)/(N-1) and pooled permutation", "top-20% concentration of sum |r| per target vs Gaussian reference with the same N (2000 draws per N, seed 20261131)", "ID-level persistence of within-target |r| rank (eta-squared, IDs >= 8 targets) vs within-target permutation"],
+    "D_structure": ["direction: target-mean revision mean with CI; pooled up/down shares; mean |r| up vs down; pooled skewness", "dispersion: per target IQR of early and late growth over C, median of log(IQR_late / IQR_early) with CI, IQR of r", "aggregate persistence: autocorrelation lag 1 and lag 2 of the target-mean revision series (lag 1 shares one survey vintage)", "individual persistence: Pearson correlation of within-target-demeaned revisions of the same ID at T and T+2 (no shared vintage) vs within-target permutation; lag 1 reported with the shared-vintage caveat", "convergence: pooled within-target slope of r on (g_early - mean_C g_early), block bootstrap and two-way cluster; mechanical regression-to-mean caveat"],
+    "E_largeVsSmall": ["m_T = mean |r| over C", "characteristics (signal-time, survey-internal only): IQR of early growth (all early valid), mean early growth, mean RECESS4 at the early vintage (probability of a decline in the target quarter, values in [0,100]), turnover 1 - |C| / |A0 OR A1|, |D_T|, early valid count, shutdown flag", "Spearman rho(m_T, x) with block CI", "top-quartile vs bottom-quartile means", "ten largest m_T targets listed"],
+    "F_crossUnitLeadLag": "NOT computed. With two vintages per target the leave-one-out peer lag is either collinear with own lag under target fixed effects (reflection problem) or confounded with persistent common news without them. Reported as a separate design requirement.",
+    "G_fiveTermDecomposition": ["counts per category: C, itemNew, itemDrop, entrants valid, exits valid", "mean contribution and mean |contribution| per term", "exact identity check"]
+  },
+  "decisionRule": {
+    "integrityStop": "STOP if any eligible target fails the exact identity or fewer than 108 of 134 targets (80%) meet targetEligibility",
+    "Q1": "median over eligible targets of |composition_T|, primary block 4",
+    "KEEP": "Q1 >= 0.25 and lower95(block 4) > 0.10 and lower95(block 8) > 0.10 and lower95(block 4, S1 shutdown excluded) > 0.10",
+    "STOP": "upper95(block 4) of Q1 < 0.25: composition is too small for matched-cohort revision to differ from the aggregate change; the M2 panel path is stopped",
+    "INCONCLUSIVE": "otherwise",
+    "thresholdProvenance": "0.25pp practical importance and 0.10pp published one-decimal precision are carried from the NI-P2 candidate (comment 7229934467), fixed before values",
+    "scope": "the verdict concerns only whether the M2 panel-revision comparator is worth a separately approved forecast evaluation; it is not evidence of forecast skill or investment value"
+  }
+}
