@@ -1,0 +1,260 @@
+{
+ "packet_version": "NI-P1-v2.0",
+ "status": "HOLD",
+ "runnable": false,
+ "model_calls": 0,
+ "actual_predictions_registered": 0,
+ "prepared_utc_date": "2026-11-28",
+ "base_pr": "https://github.com/jaehojung1879-netizen/Investment/pull/390",
+ "base_head": "5567e9e7acb3f3ecb85d1de257ddcf46086bab55",
+ "supersedes_only": "model and provider-parameter fields of NI-P1 v1 (gpt-4.1-2025-04-14); every scientific rule, input byte and v1 hash is preserved",
+ "references": {
+  "audit": "https://github.com/jaehojung1879-netizen/Investment/pull/390#issuecomment-7223236444",
+  "approved_design_v1": "https://github.com/jaehojung1879-netizen/Investment/pull/390#issuecomment-7223277144",
+  "execution_prep_v1": "https://github.com/jaehojung1879-netizen/Investment/pull/390#issuecomment-7229934467",
+  "owner_rejects_gpt_4_1": "https://github.com/jaehojung1879-netizen/Investment/pull/390#issuecomment-7231746793",
+  "independent_audit": "https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7230841072",
+  "codex_handoff": "https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7232066268",
+  "codex_handoff_archive_sha256": "eae2f846870c7d66a4a77e635bf1f6567ee1bb6bc71b382806cba8a200ac4741"
+ },
+ "provider": {
+  "vendor": "OpenAI",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "model_id": "gpt-6.2-astra",
+  "documented_facts_checked_2026_11_28": {
+   "model_page": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+   "described_as": "flagship model for complex reasoning and coding; most capable",
+   "model_ids_section": [
+    "gpt-6.2-astra"
+   ],
+   "snapshots_section": "ABSENT",
+   "reasoning_effort": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+   ],
+   "effort_none": "rejected",
+   "context_tokens": 1050000,
+   "max_output_tokens": 128000,
+   "knowledge_cutoff": "2026-05-18",
+   "usd_per_1m": {
+    "input": 8,
+    "cached_input": 0.4,
+    "output": 40
+   },
+   "responses_unsupported_params": [
+    "temperature",
+    "top_p",
+    "top_logprobs"
+   ],
+   "zdr": "supported for approved organizations; store treated as false",
+   "deprecation": "no date listed; GA minimum notice six months"
+  },
+  "immutability": "NOT_DOCUMENTED_NO_DATED_SNAPSHOT",
+  "reproducibility_contract": "NARROW_SAME_RUN_IDENTITY",
+  "reproducibility_contract_terms": [
+   "Requests send the bare documented ID gpt-6.2-astra; no other alias or fallback.",
+   "Pre-flight GET /v1/models/gpt-6.2-astra receipt is hashed before T0; if the project exposes any dated gpt-6.2-astra-* snapshot, HOLD and issue v2.1 with that ID.",
+   "The synthetic smoke response model string M0, the A response model string and the B response model string must be byte-identical; otherwise the pair is VOID_MODEL_MISMATCH, preserved, never retried.",
+   "Claim scope: both arms ran on the same served model within one 60-minute window. No claim of later re-runnability."
+  ]
+ },
+ "parameters_both_arms": {
+  "model": "gpt-6.2-astra",
+  "reasoning": {
+   "effort": "max"
+  },
+  "text": {
+   "format": {
+    "type": "json_schema",
+    "name": "ni_p1_forecast",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "gdp_saar_pct": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "p_negative_headline": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "abstention_reason": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "gdp_saar_pct",
+      "p_negative_headline",
+      "abstention_reason"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "max_output_tokens": 128000,
+  "store": false,
+  "stream": true
+ },
+ "parameter_rationale": {
+  "effort": "max: highest documented level, owner prioritizes capability over cost",
+  "max_output_tokens": "128000: documented model ceiling, so no study-imposed truncation; status incomplete is recorded as failure",
+  "stream": "true: transport only, avoids idle-connection loss on long reasoning; full SSE bytes archived",
+  "store": "false: no server-side response object; abuse-monitoring retention follows project data controls",
+  "tools": "omitted: no tool, retrieval or web access is declared",
+  "removed_from_v1": [
+   "temperature",
+   "top_p",
+   "n",
+   "max_completion_tokens",
+   "response_format json_object",
+   "service_tier"
+  ]
+ },
+ "output_schema": {
+  "type": "object",
+  "properties": {
+   "gdp_saar_pct": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "p_negative_headline": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "abstention_reason": {
+    "type": [
+     "string",
+     "null"
+    ]
+   }
+  },
+  "required": [
+   "gdp_saar_pct",
+   "p_negative_headline",
+   "abstention_reason"
+  ],
+  "additionalProperties": false
+ },
+ "offline_validation": "finite number or null; p in [0,1]; reason null iff both values present, else INSUFFICIENT_EVIDENCE; refusals, incomplete, invalid and failures retained without retry or imputation",
+ "wire_sha256": {
+  "v1_preserved": {
+   "system_prompt": "462b2f696a33eda427fe531b106d95bdca11ea41df6b811b837cde4737d51e0e",
+   "user_template": "7b4992f0d74f2f25f0d3c46577e51469da937fcd95b74b54434bc28bf6448683",
+   "common_payload": "0cea32f5caf9f8a350d1d4946912604cedc020e977114c714d3097c4e708b0f3",
+   "request_A": "9a6a689df38dfec3f2a91f444f92fff2c81221b010f56258890119b1de5632bc",
+   "request_B": "cd1dab67f885772de94db5d9a2cb668cb1619d1fe7bd42c7d4923f23d7edd472"
+  },
+  "v2": {
+   "output_schema": "d4248299d811fca012efd412dc7976e9905f76346448d208ba556b20fe35b446",
+   "user_content_A": "e28129c8c7a4e44ceaecabbeef5efd16b646bc9ca185adfafdb20e06e5ed8636",
+   "user_content_B": "1d4e88ec312db2bf40fd694b62efdb58ffc034d219d33608b9c479b675da8919",
+   "request_A": "dead8af01fcc9d5be68371e2c0c4bac7ab18e5022f281d1b8acb5b288657e727",
+   "request_B": "dc50664439ad47301941ea59d6b39df5e120f32ed7173186422ae52ab3c2b98a",
+   "smoke_request": "e1514281ecd86399c76adaea7a2858481c19571fb111df466295f54c85111f08"
+  },
+  "frozen_inputs": "83dfdb5ee609fa3d833131cd1fc50346ac286786c378d82ebd0882d50f23e762",
+  "source_audit_manifest": "11288f0596e194900289d58c72e368d91eab3a947f512439984c2ada9d7d9ee5"
+ },
+ "arm_difference": [
+  "qualitative_evidence"
+ ],
+ "cost_upper_bound_usd": {
+  "A": {
+   "input_bytes_upper_bound_tokens": 2508,
+   "max_usd": 5.1401
+  },
+  "B": {
+   "input_bytes_upper_bound_tokens": 3531,
+   "max_usd": 5.1482
+  },
+  "smoke": {
+   "input_bytes_upper_bound_tokens": 491,
+   "max_usd": 5.1239
+  },
+  "total_max_usd": 15.4122
+ },
+ "unchanged_scientific_contract": {
+  "target": "2027Q2 US real GDP q/q SAAR",
+  "resolution": "first BEA advance HTML displayed headline",
+  "spf_baseline": {
+   "point_pct": 2.2,
+   "p_negative": 0.209,
+   "survey": "2026Q4 SPF, released 2026-11-16"
+  },
+  "event": "displayed headline strictly below decimal zero; 0.0 and -0.0 are not negative",
+  "primary_loss": "absolute error, B minus A (negative favours B)",
+  "secondary_loss": "Brier",
+  "missing": "UNRESOLVED_NO_IMPUTATION",
+  "n_independent": 1,
+  "seal_before": "earlier of actual 2027Q1 SPF release or 2027-02-12T15:00:00Z",
+  "resolution_scheduled": "2027-07-29T12:30:00Z",
+  "max_window_minutes": 60,
+  "no_retry": true
+ },
+ "order_rule": "first hex digit of SHA-256(T0 .tsr bytes): even -> A first, odd -> B first",
+ "custody": {
+  "independent_administrator": null,
+  "independent_blinded_grader": null,
+  "openai_project_id": null,
+  "model_metadata_receipt_sha256": null,
+  "smoke_model_string_M0": null,
+  "project_data_controls_attestation": null,
+  "restricted_vault_and_recovery_operator": null,
+  "recipient_certificate_sha256": null,
+  "trusted_cutoff_utc": null,
+  "mapping_commitment_sha256": null,
+  "T0_tsr_sha256": null,
+  "owner_run_approval_permalink": null,
+  "actual_run_approved": false
+ },
+ "follow_up_not_in_this_packet": {
+  "id": "NI-P1-X cross-provider replication (separate preregistration)",
+  "candidates": {
+   "anthropic": {
+    "model_id": "claude-fable-5-2",
+    "immutability": "documented pinned snapshot; retirement not sooner than 2027-11-09",
+    "effort": [
+     "low",
+     "medium",
+     "high",
+     "xhigh",
+     "max"
+    ],
+    "usd_per_1m": {
+     "input": 8,
+     "output": 40
+    },
+    "zdr": "not available unless expressly authorized; 30-day retention required"
+   },
+   "google": {
+    "model_id": "gemini-4-carbon",
+    "immutability": "stable model code; stable models usually do not change",
+    "thinking_levels": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "usd_per_1m_from_2026_12_01": {
+     "input": 4,
+     "output": 20
+    }
+   }
+  },
+  "rule": "never added as arms of NI-P1 after registration"
+ }
+}
