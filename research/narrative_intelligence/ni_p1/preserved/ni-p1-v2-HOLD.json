@@ -1,0 +1,118 @@
+{
+  "packet_version": "NI-P1-v2-preparation-1",
+  "status": "HOLD",
+  "runnable": false,
+  "production_model_calls": 0,
+  "actual_predictions_registered": 0,
+  "owner_model_instruction": "https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7231746793",
+  "owner_rejected_model": {
+    "id": "gpt-4.1-2025-04-14",
+    "documented_shutdown": "2027-01-14",
+    "documentation": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "provider_candidate": {
+    "documented_alias": "gpt-6.2-astra",
+    "documentation": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+    "exact_immutable_id": null,
+    "equivalent_immutable_contract": null,
+    "model_retrieval_receipt_sha256": null
+  },
+  "both_arms_proposed": {
+    "endpoint": "https://api.openai.com/v1/responses",
+    "reasoning_effort": "high",
+    "tools": [],
+    "isolation": "stateless distinct requests; no prior response or conversation",
+    "store": false,
+    "stream": false,
+    "background": false,
+    "service_tier": null,
+    "max_output_tokens": null,
+    "strict_output_schema_candidate": {
+      "type": "object",
+      "properties": {
+        "gdp_saar_pct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "p_negative_headline": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "abstention_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "INSUFFICIENT_EVIDENCE",
+            null
+          ]
+        }
+      },
+      "required": [
+        "gdp_saar_pct",
+        "p_negative_headline",
+        "abstention_reason"
+      ],
+      "additionalProperties": false
+    },
+    "wire_hashes": null,
+    "validation": "finite number or null; p in [0,1]; reason null iff both values present; refusals, incomplete, abstentions and failures retained without retry or imputation",
+    "obsolete_sampling_parameters_retained": false
+  },
+  "unchanged_scientific_contract": {
+    "no_alias_or_retry": true,
+    "separate_requests": true,
+    "max_window_minutes": 60,
+    "target": "2027Q2 US real GDP q/q SAAR",
+    "resolution": "BEA first advance HTML displayed number",
+    "published_spf_baselines": {
+      "point_pct": 2.2,
+      "p_negative": 0.209
+    },
+    "event": "displayed headline strictly below decimal zero",
+    "primary_loss": "absolute error",
+    "secondary_loss": "Brier",
+    "missing": "UNRESOLVED_NO_IMPUTATION",
+    "seal_before": "earlier of next actual 2027Q1 SPF release or 2027-02-12T15:00:00Z",
+    "sealed_output_authority": "FreeTSA RFC3161 SHA-256, CMS AES-256-GCM and RSA-OAEP SHA-256 from prior preflight"
+  },
+  "custody": {
+    "independent_administrator_account": null,
+    "independent_blinded_evaluator": null,
+    "workstation_or_runner_identity": null,
+    "openai_project_id": null,
+    "snapshot_entitlement_receipt_sha256": null,
+    "project_data_controls_attestation": null,
+    "authorized_existing_restricted_vault_and_recovery_operator": null,
+    "vault_acl_restore_receipt_sha256": null,
+    "approved_recipient_public_certificate_sha256": null,
+    "operator_reverified_timestamp_chain": null
+  },
+  "precommit": {
+    "trusted_cutoff_utc": null,
+    "blinded_order_and_mapping_commitment_sha256": null,
+    "precommit_timestamp": null,
+    "owner_explicit_run_approval_permalink": null,
+    "actual_run_approved": false
+  },
+  "gates": [
+    "Appoint independent administrator and blinded evaluator.",
+    "Verify authorized project, exact immutable version and dated entitlement receipt. A narrower contract needs separate owner approval.",
+    "Verify permitted settings, strict schema, equal fixed reasoning/output budget, cost and offline validation for the selected exact version.",
+    "Verify restricted vault permissions and recovery, recipient public certificate and trusted clock. Recover exact drifted original bytes via permitted custody.",
+    "Fix exact request hashes, blind-order/mapping commitment, verified cutoff, RFC3161 T0 before requests, and T1 before cutoff.",
+    "Obtain independent preparation review and separate explicit owner execution approval. Proceed only if every gate is satisfied."
+  ],
+  "packet_hashes": {
+    "ni-p1-frozen-inputs.json": "83dfdb5ee609fa3d833131cd1fc50346ac286786c378d82ebd0882d50f23e762",
+    "ni-p1-v1-REJECTED.json": "79cc4cdb4283af5dae710691a4c7b18bdfa84f5ae3e1c3bbce84c8f8fd8e1e0a",
+    "official-sources.json": "873fadbfe5d249a04693938cdf635da48ab558ad211f4495ce6e10dc460dd116"
+  }
+}
