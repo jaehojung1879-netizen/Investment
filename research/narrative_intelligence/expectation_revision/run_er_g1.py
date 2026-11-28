@@ -471,7 +471,7 @@ def figures(recs, out):
     d = {k: np.array([r["decomp"][k] for r in recs]) for k in ("total",) + E.TERMS + ("composition",)}
     p = {k: np.array([r["profile"][k] for r in recs]) for k in ("meanAbs", "meanRevision", "diffusion", "iqrEarlyMatched", "iqrLateMatched", "shareUnchanged")}
     shade = [r["T"] / 4 + 1 / 8 for r in recs if r["shutdown"]]
-    meta = {"Software": None}
+    meta = {"Date": None, "Creator": None}
 
     fig, ax = plt.subplots(2, 1, figsize=(11, 7), sharex=True)
     ax[0].plot(x, d["total"], color="#222", lw=1.2, label="total change of mean growth (all valid)")
@@ -497,7 +497,7 @@ def figures(recs, out):
     ax[1].legend(fontsize=8, ncol=4, loc="lower left")
     ax[1].set_title("composition terms (dotted: shutdown-flagged targets)")
     fig.tight_layout()
-    fig.savefig(out / "fig1_decomposition.png", dpi=110, metadata=meta)
+    fig.savefig(out / "fig1_decomposition.svg", metadata=meta)
     plt.close(fig)
 
     fig, ax = plt.subplots(3, 1, figsize=(11, 8), sharex=True)
@@ -512,7 +512,7 @@ def figures(recs, out):
     ax[2].set_ylabel("diffusion (up-down)/N")
     ax[2].legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig(out / "fig2_revision_magnitude_direction.png", dpi=110, metadata=meta)
+    fig.savefig(out / "fig2_revision_magnitude_direction.svg", metadata=meta)
     plt.close(fig)
 
     fig, ax = plt.subplots(2, 1, figsize=(11, 6), sharex=True)
@@ -530,7 +530,7 @@ def figures(recs, out):
     ax[1].set_ylabel("IDs")
     ax[1].legend(fontsize=8, ncol=4)
     fig.tight_layout()
-    fig.savefig(out / "fig3_dispersion_panel_flows.png", dpi=110, metadata=meta)
+    fig.savefig(out / "fig3_dispersion_panel_flows.svg", metadata=meta)
     plt.close(fig)
 
 

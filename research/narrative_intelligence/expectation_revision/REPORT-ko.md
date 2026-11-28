@@ -4,7 +4,7 @@
 
 - 기준: #390 HEAD `5567e9e7`, 이 브랜치는 #390 위에 쌓은 별도 브랜치. CLAIM [#292 7246876369](https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7246876369)
 - 사전 고정: [`protocol_er_g1.json`](protocol_er_g1.json) SHA-256 `c1e60bb3e5591a0ec8507c2b2523abf159a17fdb5eb9616b018bbde06ec57ebc`. 커밋 `46550f6`을 수정값 계산 전에 원격에 push했다. 이후 정의·항목·기준 변경 0건
-- 결과: [`results/er_g1_results.json`](results/er_g1_results.json) `783c8f2a…1302`, 목표별 집계 [`results/er_g1_targets.csv`](results/er_g1_targets.csv) `9d5d059a…edd7`. 두 번 실행 시 바이트 동일
+- 결과: [`results/er_g1_results.json`](results/er_g1_results.json) `e524f367…e374`, 목표별 집계 [`results/er_g1_targets.csv`](results/er_g1_targets.csv) `9d5d059a…edd7`. 그래프 SVG 3개 포함 반복 실행 바이트 동일. numpy 2.5.3과 저장소 고정 2.3.1의 결과는 환경·코드 해시 필드를 제외하고 동일
 
 ## 1. 결론
 
@@ -145,9 +145,9 @@ m_T = 목표별 평균 |r|. 상위 사분위 ≥ 0.674, 하위 ≤ 0.341%p. 특�
 
 ## 5. 그래프
 
-- [fig1_decomposition.png](results/fig1_decomposition.png): 전체 변화·동일 ID 수정·구성 효과와 구성 4항
-- [fig2_revision_magnitude_direction.png](results/fig2_revision_magnitude_direction.png): 평균 |r|, 평균 r, 확산지수와 무수정 비율
-- [fig3_dispersion_panel_flows.png](results/fig3_dispersion_panel_flows.png): 매칭 IQR, 매칭·진입·이탈·문항 전환 수
+- [fig1_decomposition.svg](results/fig1_decomposition.svg): 전체 변화·동일 ID 수정·구성 효과와 구성 4항
+- [fig2_revision_magnitude_direction.svg](results/fig2_revision_magnitude_direction.svg): 평균 |r|, 평균 r, 확산지수와 무수정 비율
+- [fig3_dispersion_panel_flows.svg](results/fig3_dispersion_panel_flows.svg): 매칭 IQR, 매칭·진입·이탈·문항 전환 수
 
 ## 6. 기존 연구 대비
 
@@ -187,7 +187,7 @@ python3 fetch_official.py --group er --out RAW   # Codex 인계 패키지 스크
 ```
 
 ```bash
-python -m pip install openpyxl==3.1.5 numpy matplotlib
+python -m pip install -r requirements.txt openpyxl==3.1.5 matplotlib==3.11.2
 ```
 
 ```bash
@@ -198,4 +198,4 @@ python -m research.narrative_intelligence.expectation_revision.run_er_g1 --raw-d
 python -m pytest -q tests/test_narrative_expectation_revision.py
 ```
 
-실행 환경: Python 3.13.18, numpy 2.5.3, openpyxl 3.1.5, matplotlib 3.11.2. 원본 바이트·개별 ID 행은 저장소에 커밋하지 않았다. 코드 해시는 결과 JSON `code`에 기록했다.
+커밋 결과의 실행 환경: Python 3.13.18, 저장소 고정 `requirements.txt`(numpy 2.3.1) + openpyxl 3.1.5, matplotlib 3.11.2. 원본 바이트·개별 ID 행은 저장소에 커밋하지 않았다. 코드 해시는 결과 JSON `code`에 기록했다.
