@@ -326,3 +326,21 @@ def test_mutating_a_copy_does_not_touch_the_loaded_ledger(ledger):
     doc = copy.deepcopy(ledger.doc)
     doc["cards"][0]["use"] = "IDENTITY_CALC"
     assert ledger.cards["RP-001"]["use"] == "CONTEXT_ONLY"
+
+
+# ------------------------------------------------- review additions (#395 comments)
+
+
+def test_peer_disclosure_card_is_hypothesis_only_in_scope_and_refused_out_of_scope(ledger):
+    q = {"target": "firm.revenue_growth_same_q", "market": "KR",
+         "givens": ["industry.peer_early_revenue_growth", "market.early_revenue_growth", "firm.revenue_growth_prior_q"]}
+    assert R.plan(ledger, {**q, "industry": "financials"})["status"] == "HYPOTHESIS_ONLY"
+    out = R.plan(ledger, {**q, "industry": "semiconductor"})
+    assert out["status"] == "UNKNOWN" and {"card": "RP-026", "reason": "SCOPE_MISMATCH"} in out["trace"]["rejected"]
+    assert any("삼성SDI" in x for x in ledger.cards["RP-026"]["counterEvidence"])
+
+
+def test_priced_in_constraint_is_not_stated_as_proven(ledger):
+    c = ledger.cards["RP-018"]
+    assert "대부분 반영돼 있었다" not in c["economicMeaning"]
+    assert c["audit"]["verdict"] == "CORRECTED" and c["audit"]["priorVersion"] == 2
