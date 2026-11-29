@@ -1,0 +1,3078 @@
+{
+ "schemaVersion": 2,
+ "studyId": "reasoning-primitives-v1",
+ "ledgerVersion": "v2",
+ "created": "2026-11-29",
+ "baseCommit": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+ "mainCommit": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+ "status": "AUTHOR_SYNTHESIS_ONLY",
+ "productionAuthorized": false,
+ "forecastAuthorized": false,
+ "alphaValidated": false,
+ "supersedes": {
+  "path": "research/reasoning_primitives_v1/registry.json",
+  "ref": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+  "sha256": "4df41bb0c886d69693029ac315f2b79ede984a54fb3a087f948ec6e166eef7fc",
+  "preservedByteIdentical": true
+ },
+ "typeLegend": {
+  "A": "회계·수학 항등식",
+  "B": "물리·경제 제약",
+  "C": "조건부 인과 후보",
+  "D": "통계적 연관",
+  "E": "실적·경제 예측력",
+  "F": "시장 기대·가격 반영",
+  "G": "비용·위험·투자성과",
+  "H": "반증·사용 금지",
+  "I": "데이터 부족·미검증"
+ },
+ "useLegend": {
+  "IDENTITY_CALC": "정확 산술 또는 명시 가정 하 계산. 예측 아님",
+  "CANDIDATE_ONLY": "가설 연결만. 수치 전이 금지",
+  "CONTEXT_ONLY": "서술 맥락. 체인 연결 불가",
+  "CONSTRAINT_ONLY": "blocks에 해당하는 연결 거부"
+ },
+ "variables": {
+  "spf.iqr_prior": {
+   "unit": "pp",
+   "entityLevel": "survey_panel",
+   "frequency": "quarterly",
+   "description": "SPF T-3 전망 IQR(전체 유효 응답)"
+  },
+  "spf.mean_abs_revision": {
+   "unit": "pp",
+   "entityLevel": "survey_panel",
+   "frequency": "quarterly",
+   "description": "동일 ID T-3->T-2 평균 |수정|"
+  },
+  "spf.panel_composition": {
+   "unit": "count",
+   "entityLevel": "survey_panel",
+   "frequency": "quarterly",
+   "description": "제출자 진입·이탈·문항 전환"
+  },
+  "spf.composition_effect": {
+   "unit": "pp",
+   "entityLevel": "survey_panel",
+   "frequency": "quarterly",
+   "description": "평균 컨센서스 변화의 구성 항"
+  },
+  "spf.relative_revision_dir": {
+   "unit": "sign",
+   "entityLevel": "forecaster",
+   "frequency": "quarterly",
+   "description": "목표 내 차감 상대 수정"
+  },
+  "spf.relative_revision_dir_lag2": {
+   "unit": "sign",
+   "entityLevel": "forecaster",
+   "frequency": "quarterly",
+   "description": "2분기 후 상대 수정"
+  },
+  "forecast.revision": {
+   "unit": "pp",
+   "entityLevel": "forecaster_or_consensus",
+   "frequency": "event",
+   "description": "동일 목표 전망 수정"
+  },
+  "forecast.error": {
+   "unit": "pp",
+   "entityLevel": "forecaster_or_consensus",
+   "frequency": "event",
+   "description": "실현치-전망"
+  },
+  "firm.sue": {
+   "unit": "std",
+   "entityLevel": "firm",
+   "frequency": "quarterly",
+   "description": "시계열 SUE(정기공시 가용일)"
+  },
+  "firm.sue_next": {
+   "unit": "std",
+   "entityLevel": "firm",
+   "frequency": "quarterly",
+   "description": "다음 분기 SUE"
+  },
+  "firm.volume": {
+   "unit": "units",
+   "entityLevel": "firm",
+   "frequency": "quarterly",
+   "description": "판매 물량"
+  },
+  "industry.peer_early_revenue_growth": {
+   "unit": "log_yoy",
+   "entityLevel": "industry_peer_group",
+   "frequency": "quarterly",
+   "description": "같은 산업 조기 잠정공시자 평균 로그 YoY 매출(>=2개, 접수 다음 세션 종가부터)"
+  },
+  "market.early_revenue_growth": {
+   "unit": "log_yoy",
+   "entityLevel": "market",
+   "frequency": "quarterly",
+   "description": "시장 전체 조기 잠정공시자 평균(>=5개)"
+  },
+  "firm.revenue_growth_prior_q": {
+   "unit": "log_yoy",
+   "entityLevel": "firm",
+   "frequency": "quarterly",
+   "description": "자기 직전 분기 로그 YoY 매출"
+  },
+  "firm.revenue_growth_same_q": {
+   "unit": "log_yoy",
+   "entityLevel": "firm",
+   "frequency": "quarterly",
+   "description": "아직 공시 전인 같은 분기 로그 YoY 매출(±1 절단)"
+  },
+  "firm.asp": {
+   "unit": "currency_per_unit",
+   "entityLevel": "firm",
+   "frequency": "quarterly",
+   "description": "평균 판매 단가"
+  },
+  "firm.revenue": {
+   "unit": "currency",
+   "entityLevel": "firm",
+   "frequency": "quarterly",
+   "description": "매출"
+  },
+  "firm.cost_structure": {
+   "unit": "ratio_and_currency",
+   "entityLevel": "firm",
+   "frequency": "quarterly",
+   "description": "변동비율·고정비"
+  },
+  "firm.operating_income": {
+   "unit": "currency",
+   "entityLevel": "firm",
+   "frequency": "quarterly",
+   "description": "영업이익"
+  },
+  "firm.reinvestment_rate": {
+   "unit": "ratio",
+   "entityLevel": "firm",
+   "frequency": "annual",
+   "description": "(CAPEX-감가상각+Δ비현금운전자본)/세후EBIT"
+  },
+  "firm.return_on_capital": {
+   "unit": "ratio",
+   "entityLevel": "firm",
+   "frequency": "annual",
+   "description": "세후EBIT/투하자본"
+  },
+  "firm.ebit_growth_expected": {
+   "unit": "ratio",
+   "entityLevel": "firm",
+   "frequency": "annual",
+   "description": "기대 EBIT 성장률"
+  },
+  "firm.delta_earnings": {
+   "unit": "currency",
+   "entityLevel": "firm",
+   "frequency": "multi_year",
+   "description": "이익 증분"
+  },
+  "firm.incremental_capital": {
+   "unit": "currency",
+   "entityLevel": "firm",
+   "frequency": "multi_year",
+   "description": "추가 투하자본"
+  },
+  "firm.incremental_return": {
+   "unit": "ratio",
+   "entityLevel": "firm",
+   "frequency": "multi_year",
+   "description": "증분 투하자본 수익률"
+  },
+  "firm.moat_durability": {
+   "unit": "qualitative",
+   "entityLevel": "firm",
+   "frequency": "multi_year",
+   "description": "경쟁우위 지속성"
+  },
+  "firm.fcf_path": {
+   "unit": "currency",
+   "entityLevel": "firm",
+   "frequency": "annual",
+   "description": "미래 FCF 경로"
+  },
+  "firm.enterprise_value": {
+   "unit": "currency",
+   "entityLevel": "firm",
+   "frequency": "point",
+   "description": "기업가치(EV)"
+  },
+  "market.implied_growth": {
+   "unit": "ratio",
+   "entityLevel": "firm",
+   "frequency": "point",
+   "description": "가격 내재 성장 가정"
+  },
+  "consensus.firm_expectation": {
+   "unit": "currency",
+   "entityLevel": "firm",
+   "frequency": "point",
+   "description": "당시 시장 컨센서스"
+  },
+  "industry.capex_growth": {
+   "unit": "pct",
+   "entityLevel": "industry",
+   "frequency": "annual",
+   "description": "산업 설비투자 증가율(미국 S&P500, 현재 SIC)"
+  },
+  "industry.sales_growth_change": {
+   "unit": "pp",
+   "entityLevel": "industry",
+   "frequency": "52w",
+   "description": "이후 52주 매출 증가율 변화"
+  },
+  "industry.margin_change": {
+   "unit": "pp",
+   "entityLevel": "industry",
+   "frequency": "52w",
+   "description": "이후 52주 이익률 변화"
+  },
+  "semis.export_value_kr": {
+   "unit": "usd_or_index",
+   "entityLevel": "country_industry",
+   "frequency": "monthly",
+   "description": "한국 반도체 수출 금액"
+  },
+  "semis.export_price_kr": {
+   "unit": "index",
+   "entityLevel": "country_industry",
+   "frequency": "monthly",
+   "description": "반도체 수출물가(USD, 기본분류, DRAM 품목 아님)"
+  },
+  "semis.export_volume_kr": {
+   "unit": "index",
+   "entityLevel": "country_industry",
+   "frequency": "monthly",
+   "description": "반도체 수출물량지수(디플레이트 산출)"
+  },
+  "semis.export_accel_kr": {
+   "unit": "pp",
+   "entityLevel": "country_industry",
+   "frequency": "monthly",
+   "description": "수출 증가율 가속도"
+  },
+  "semis.export_first_release_kr": {
+   "unit": "usd",
+   "entityLevel": "country_industry",
+   "frequency": "monthly",
+   "description": "산업부 최초 공표 수출액"
+  },
+  "semis.memory_contract_price": {
+   "unit": "usd_per_unit",
+   "entityLevel": "product",
+   "frequency": "monthly",
+   "description": "DRAM/NAND 계약가"
+  },
+  "firm.memory_bit_shipments": {
+   "unit": "bits",
+   "entityLevel": "firm_segment",
+   "frequency": "quarterly",
+   "description": "메모리 비트 출하"
+  },
+  "firm.segment_revenue_memory": {
+   "unit": "currency",
+   "entityLevel": "firm_segment",
+   "frequency": "quarterly",
+   "description": "메모리 부문 매출"
+  },
+  "equity.industry_excess_return": {
+   "unit": "pp",
+   "entityLevel": "industry_basket",
+   "frequency": "h126_h252",
+   "description": "업종 바스켓-ETF 초과수익"
+  },
+  "equity.stock_excess_return": {
+   "unit": "pp",
+   "entityLevel": "firm",
+   "frequency": "h126",
+   "description": "종목 업종·시총 조정 초과수익"
+  },
+  "portfolio.net_excess_vs_etf": {
+   "unit": "pp_per_year",
+   "entityLevel": "portfolio",
+   "frequency": "h126_h252",
+   "description": "비용 후 ETF 대비 순초과"
+  },
+  "portfolio.cagr_difference": {
+   "unit": "pp_per_year",
+   "entityLevel": "portfolio",
+   "frequency": "full_sample",
+   "description": "전략 간 CAGR 차이"
+  },
+  "portfolio.average_exposure": {
+   "unit": "pct",
+   "entityLevel": "portfolio",
+   "frequency": "full_sample",
+   "description": "평균 위험자산 노출"
+  },
+  "risk.drawdown_entry_prob": {
+   "unit": "probability",
+   "entityLevel": "market",
+   "frequency": "event",
+   "description": "첫 -15% 진입 확률"
+  },
+  "risk.credit_vix_signal": {
+   "unit": "z_score",
+   "entityLevel": "market",
+   "frequency": "monthly",
+   "description": "신용 확대·VIX 추가 변수"
+  },
+  "household.stock_belief_change": {
+   "unit": "pp",
+   "entityLevel": "household_aggregate",
+   "frequency": "monthly",
+   "description": "SCE 주가상승 확률 변화"
+  },
+  "equity.spx_month_price_return": {
+   "unit": "pct",
+   "entityLevel": "market",
+   "frequency": "monthly",
+   "description": "SPX 월 가격수익(총수익 아님)"
+  },
+  "factor.cheap_safe_quality_leverage": {
+   "unit": "exposure",
+   "entityLevel": "portfolio",
+   "frequency": "long_history",
+   "description": "저렴·안전·품질 노출 및 레버리지"
+  },
+  "berkshire.return": {
+   "unit": "return",
+   "entityLevel": "portfolio",
+   "frequency": "long_history",
+   "description": "버크셔 장기 수익"
+  },
+  "portfolio.rank_k_slot": {
+   "unit": "rank",
+   "entityLevel": "portfolio",
+   "frequency": "h126_h252",
+   "description": "S2 순위 k번째 슬롯"
+  },
+  "execution.switch_hurdle": {
+   "unit": "pp",
+   "entityLevel": "portfolio",
+   "frequency": "block21",
+   "description": "교체 문턱(왕복비용)"
+  }
+ },
+ "sources": {
+  "E": {
+   "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+   "path": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+   "blob": "5a0828fd27b6fce4a5a163da45d33927bab64a71",
+   "access": "READ_FULL"
+  },
+  "ER": {
+   "ref": "ee08a21fbcfc81c971c0cf9e283f0a04f35da2b6",
+   "path": "research/narrative_intelligence/expectation_revision/REPORT-ko.md",
+   "blob": "65aa7f24bc08b7f04a84e2388bcec9614b06a918",
+   "access": "READ_FULL; results/er_g1_results.json fields checked",
+   "mergeState": "UNMERGED_PR_391"
+  },
+  "SUE": {
+   "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+   "path": "research/kr_us_earnings_expectations_v1/REPORT-ko.md",
+   "blob": "3178caefa96637980a69b5a17c92f9499a5c6443",
+   "access": "READ_SECTIONS_1_3_4_QA"
+  },
+  "CAP": {
+   "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+   "path": "research/investment_decision_alpha_v1/REPORT-ko.md",
+   "blob": "e93073294d8cbb677ceac97b20dbb331f937f63c",
+   "access": "READ_SUMMARY_AND_S1"
+  },
+  "CAPAUD": {
+   "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+   "path": "research/investment_decision_alpha_v1/AUDIT-ko.md",
+   "blob": "add2addc5f17a8e8daa873ee1bee8021f597918f",
+   "access": "READ_S2_S3_TABLE"
+  },
+  "SEMICASE": {
+   "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+   "path": "research/investment_decision_alpha_v1/results/kr-semis-case-quarters.csv",
+   "blob": "6b3fee81fc04c16c2241cde03242cc31623c2819",
+   "access": "READ_FULL; label DESCRIPTIVE_CASE_NOT_A_TEST"
+  },
+  "EXPORT": {
+   "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+   "path": "research/industry_alpha_discovery_v1/REPORT-ko.md",
+   "blob": "4aa6384a0888278f1e258702045cf9c5239a2968",
+   "access": "READ_FULL"
+  },
+  "RISK": {
+   "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+   "path": "research/market_risk_discovery_v1/REPORT-EXP1-ko.md",
+   "blob": "4cfb0f41735438ba75d06f064d169ff92c65a3f0",
+   "access": "READ_RESULT_SECTIONS"
+  },
+  "S2": {
+   "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+   "path": "research/kr_s2_rank_ladder_v1/REPORT-ko.md",
+   "blob": "14396c93053c0600fc00eada68f94c0ec791ca4f",
+   "access": "READ_RESULT_SECTIONS"
+  },
+  "SW": {
+   "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+   "path": "docs/results/switch-hurdle-report.md",
+   "blob": "2074fde554abd35af4c9ee329eb37705b2c63a18",
+   "access": "READ_FULL; AGENTS.md v2.12 switch-hurdle invariants"
+  },
+  "MVMA": {
+   "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+   "path": "research/market_valuation_macro_overlay_v1/REPORT-PHASE2-ko.md",
+   "blob": "93893a3aeccc933c2de56b6ce04a8f6b117b0f8e",
+   "access": "READ_SUMMARY"
+  },
+  "KR": {
+   "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+   "path": "docs/kr-model-overlay-portfolio-v1-data-audit.md",
+   "blob": "079dbaf4402a86ddc700c1fcfdcd07ae2cc9319c",
+   "access": "READ_DEFERRED_FIELDS_LINES"
+  },
+  "SCE": {
+   "ref": "5567e9e7acb3f3ecb85d1de257ddcf46086bab55",
+   "path": "research/narrative_intelligence/SCE-MARKET-LINK-ko.md",
+   "blob": "74cd7fb2834b51ff91b13f788b3f15e531cd7896",
+   "access": "READ_FULL",
+   "mergeState": "UNMERGED_PR_390"
+  },
+  "ECOS383": {
+   "ref": "ab8d420bdf4d3b35a8f4840eb07f5dc28b6ae458",
+   "path": "research/next_alpha_source_admission_v1/results/ecos-semiconductor-export-indices.json",
+   "blob": "c744a9ccbafd269bcf43f08aa0c361b03fbb62d1",
+   "access": "READ_FULL; statistics re-computed in this branch (results/semiconductor-source-only.json)",
+   "mergeState": "UNMERGED_PR_383"
+  },
+  "SKH6K": {
+   "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm",
+   "access": "PRIMARY_PARTIAL 2026-11-29: 첫 79,820자 원문 확인(§II.2.B, 부문·생산능력 표). 제출일은 본문에서 미확인, PR #395 리뷰 7256345969가 제시한 날짜 2026-11-16"
+  },
+  "ITT310": {
+   "ref": "50055560dee54d746949d53e05cc18b5f00813f6",
+   "path": "research/industry_information_transfer_v1/REPORT.md",
+   "blob": "8c392492358955cf09c76a7bb4fba8c1b809c919",
+   "access": "READ_FULL §1-9 (2026-11-29, after #395 review comment 7254282146)",
+   "mergeState": "UNMERGED_PR_310"
+  },
+  "BUFF": {
+   "url": "https://www.aqr.com/Insights/Research/Journal-Article/Buffetts-Alpha",
+   "access": "PUBLISHER_SUMMARY_ONLY 2026-11-29; FAJ full text not read",
+   "replication": "NONE"
+  },
+  "BRK2007": {
+   "url": "https://www.berkshirehathaway.com/letters/2007ltr.pdf",
+   "sha256": "8288aa8a17b677ca1215c31ef0afb887d3f95dbb0e2241f77b54b51f0c3f7cfa",
+   "access": "PRIMARY_FULL_TEXT 2026-11-29 (pdftotext), section 'The Great, the Good and the Gruesome'",
+   "replication": "ARITHMETIC_ONLY"
+  },
+  "DAM11": {
+   "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/valn2ed/ch11.pdf",
+   "sha256": "df01bdb8fc7706c1",
+   "sha256Note": "first 16 hex of retrieved bytes",
+   "access": "PRIMARY_FULL_TEXT 2026-11-29, 'A. Stable Return on Capital Scenario'"
+  },
+  "MARKS2014": {
+   "url": "https://www.oaktreecapital.com/docs/default-source/memos/2014-09-03-risk-revisited.pdf",
+   "sha256": "6369bd805419d00e",
+   "sha256Note": "first 16 hex",
+   "access": "PRIMARY_FULL_TEXT 2026-11-29"
+  },
+  "MARKS2003": {
+   "url": "https://www.oaktreecapital.com/docs/default-source/memos/2003-07-01-the-most-important-thing.pdf",
+   "sha256": "ba890503b17ce87b",
+   "sha256Note": "first 16 hex",
+   "access": "PRIMARY_FULL_TEXT 2026-11-29"
+  },
+  "CG": {
+   "url": "https://www.aeaweb.org/articles?id=10.1257/aer.20110306",
+   "access": "ABSTRACT_ONLY 2026-11-29: 'pervasive evidence consistent with the presence of information rigidities'; revision-error regression not in abstract, not re-read in body"
+  },
+  "BGMS": {
+   "url": "https://www.aeaweb.org/articles?id=10.1257/aer.20181219",
+   "access": "ABSTRACT_ONLY 2026-11-29: individual forecasters typically overreact, consensus underreacts"
+  },
+  "GH": {
+   "url": "https://www.nber.org/papers/w19246",
+   "access": "ABSTRACT_ONLY 2026-11-29 (NBER WP 19246); QJE version 403"
+  },
+  "HXZ": {
+   "url": "https://www.nber.org/papers/w23394",
+   "access": "ABSTRACT_ONLY 2026-11-29: 286/447 (64%) insignificant at 5% with NYSE breakpoints, VW returns"
+  },
+  "BG": {
+   "url": "https://www.nber.org/papers/w9275",
+   "access": "ABSTRACT_ONLY 2026-11-29: decreasing returns to scale, flows compete away outperformance"
+  },
+  "QMJ": {
+   "url": "https://www.aqr.com/Insights/Research/Working-Paper/Quality-Minus-Junk",
+   "access": "WORKING_PAPER_SUMMARY 2026-11-29"
+  },
+  "MR": {
+   "url": "https://www.expectationsinvesting.com/",
+   "access": "PUBLISHER_HOMEPAGE_ONLY 2026-11-29; book text not read"
+  }
+ },
+ "cards": [
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [
+    "RECESS4 평균과의 관계는 0.194 [-0.041, 0.442]로 0 포함"
+   ],
+   "dataLimits": [
+    "ID는 자연인 동일성 보장 아님",
+    "공표 시각 미확인"
+   ],
+   "dataLineage": [
+    "SPF-Individual_RGDP"
+   ],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "DESCRIPTIVE",
+    "priorUse": "CONTEXT_ONLY",
+    "verdict": "CONFIRMED_WITH_ADDITIONS",
+    "changes": [
+     {
+      "field": "observedEffect.effectiveN",
+      "before": null,
+      "after": 59.1,
+      "reason": "원 보고서 §4 유효 표본 추가",
+      "evidence": "ER §4"
+     },
+     {
+      "field": "uncertainty",
+      "before": "명시 없음",
+      "after": "7개 특성 중 하나, 다중비교 미보정, 위기 창 집중",
+      "reason": "과도 일반화 방지",
+      "evidence": "ER §3.E"
+     }
+    ]
+   },
+   "id": "RP-001",
+   "title": "SPF 초기 의견 차이와 다음 설문 수정 크기",
+   "type": "D",
+   "relationKind": "ASSOCIATION",
+   "direction": "+",
+   "state": "DESCRIPTIVE",
+   "use": "CONTEXT_ONLY",
+   "inputs": [
+    {
+     "variable": "spf.iqr_prior",
+     "unit": "pp",
+     "entityLevel": "survey_panel",
+     "frequency": "quarterly"
+    }
+   ],
+   "output": {
+    "variable": "spf.mean_abs_revision",
+    "unit": "pp",
+    "entityLevel": "survey_panel",
+    "frequency": "quarterly"
+   },
+   "mathematicalForm": "Spearman rank correlation across 134 targets (target-equal weight)",
+   "economicMeaning": "의견이 이미 갈려 있던 목표일수록 다음 설문에서 개별 수정이 크다. 불확실성의 대용 지표 간 동행이며 확률이 아니다.",
+   "scope": {
+    "markets": [
+     "US"
+    ],
+    "industries": [
+     "macro"
+    ],
+    "entityLevel": "survey_panel",
+    "sample": "SPF RGDP 동일 목표 1993Q1-2026Q2, T-3->T-2"
+   },
+   "horizonDays": [
+    80,
+    100
+   ],
+   "conditionsHold": [
+    "동일 목표·동일 정의",
+    "빈티지 내부 성장률",
+    "공표 시점 고정"
+   ],
+   "conditionsFail": [
+    "다른 목표 정의(Livingston, SCE)",
+    "개인 선후관계(F 미식별)",
+    "실현 GDP 오차"
+   ],
+   "observedEffect": {
+    "statistic": "spearman",
+    "estimate": 0.586,
+    "interval": [
+     0.44,
+     0.705
+    ],
+    "intervalMethod": "4분기 이동 블록 부트스트랩 10,000회",
+    "n": 134,
+    "effectiveN": 59.1,
+    "effectiveNNote": "평균 |r|의 AR(1) 근사 유효 N"
+   },
+   "uncertainty": "7개 특성을 함께 본 기술 표 중 하나이며 다중비교 보정 없음. 상위 사분위는 2008-09, 2020-21 창에 집중.",
+   "sources": [
+    "ER"
+   ],
+   "lineage": "SPF-ER-G1",
+   "allowedUse": "기대 형성 연구의 서술 맥락",
+   "prohibitedInference": [
+    "경기침체 확률로 변환",
+    "주가 하락 신호로 변환",
+    "개인 선후관계 판단"
+   ],
+   "nextTest": "실현 GDP 최초 발표치를 결합한 M0 vs M1 비교(별도 승인)"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [
+    {
+     "inputs": [
+      "spf.panel_composition"
+     ],
+     "output": "forecast.error",
+     "reason": "M2 패널 구성 경로 STOP"
+    }
+   ],
+   "counterEvidence": [],
+   "dataLimits": [],
+   "dataLineage": [
+    "SPF-Individual_RGDP"
+   ],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "STOP_PATH",
+    "priorUse": "CONSTRAINT_ONLY",
+    "verdict": "CONFIRMED",
+    "changes": []
+   },
+   "id": "RP-002",
+   "title": "SPF 패널 구성 변화의 평균 수정 왜곡은 작다(M2 경로 STOP)",
+   "type": "H",
+   "relationKind": "IDENTITY_DECOMPOSITION",
+   "direction": "none",
+   "state": "STOP_PATH",
+   "use": "CONSTRAINT_ONLY",
+   "inputs": [
+    {
+     "variable": "spf.panel_composition",
+     "unit": "count",
+     "entityLevel": "survey_panel",
+     "frequency": "quarterly"
+    }
+   ],
+   "output": {
+    "variable": "spf.composition_effect",
+    "unit": "pp",
+    "entityLevel": "survey_panel",
+    "frequency": "quarterly"
+   },
+   "mathematicalForm": "전체 변화 = 동일ID 수정 + 문항 신규 + 문항 전환 + 진입 + 이탈 (유리수 정확 항등식)",
+   "economicMeaning": "평균 컨센서스 변화는 사실상 동일 제출자의 기대 수정이다. 패널 구성 정보를 새 예측 변수로 쓰는 경로는 사전 기준으로 중단됐다.",
+   "scope": {
+    "markets": [
+     "US"
+    ],
+    "industries": [
+     "macro"
+    ],
+    "entityLevel": "survey_panel",
+    "sample": "ER-G1 동일"
+   },
+   "horizonDays": [
+    80,
+    100
+   ],
+   "conditionsHold": [
+    "산술평균 집계"
+   ],
+   "conditionsFail": [
+    "공식 SPF 중앙값(수준 중앙값)에는 미검증"
+   ],
+   "observedEffect": {
+    "statistic": "median_abs_composition_pp",
+    "estimate": 0.051,
+    "interval": [
+     0.039,
+     0.07
+    ],
+    "threshold": 0.25,
+    "share_above_threshold": "5/134",
+    "corr_total_vs_sameid": 0.982
+   },
+   "uncertainty": "80% 검정력 최소 탐지 0.022%p로 검정력 부족이 아닌 효과 크기 판단",
+   "sources": [
+    "ER"
+   ],
+   "lineage": "SPF-ER-G1",
+   "allowedUse": "M2 재포장 차단",
+   "prohibitedInference": [
+    "패널 구성 변수를 M2로 재사용",
+    "공식 중앙값 정확성으로 일반화"
+   ],
+   "nextTest": "새 표본 또는 사전 승인한 다른 집계만"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [
+    {
+     "inputs": [
+      "spf.relative_revision_dir"
+     ],
+     "output": "forecast.error",
+     "reason": "능력 순위·선행 전문가 선정 금지"
+    }
+   ],
+   "counterEvidence": [],
+   "dataLimits": [],
+   "dataLineage": [
+    "SPF-Individual_RGDP"
+   ],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "NOT_SUPPORTED",
+    "priorUse": "CONSTRAINT_ONLY",
+    "verdict": "CONFIRMED_WITH_ADDITIONS",
+    "changes": [
+     {
+      "field": "conditionsFail",
+      "before": "동일 ID와 동일 자연인 구별",
+      "after": "lag1 공유 빈티지 기계적 상관 명시 추가",
+      "reason": "lag1 -0.103(p 0.009)을 반대 증거로 오독 방지",
+      "evidence": "er_g1_results.json D.individualPersistenceDemeaned"
+     }
+    ]
+   },
+   "id": "RP-003",
+   "title": "개별 전문가 상대 수정 방향은 지속되지 않는다",
+   "type": "H",
+   "relationKind": "ASSOCIATION",
+   "direction": "none",
+   "state": "NOT_SUPPORTED",
+   "use": "CONSTRAINT_ONLY",
+   "inputs": [
+    {
+     "variable": "spf.relative_revision_dir",
+     "unit": "sign",
+     "entityLevel": "forecaster",
+     "frequency": "quarterly"
+    }
+   ],
+   "output": {
+    "variable": "spf.relative_revision_dir_lag2",
+    "unit": "sign",
+    "entityLevel": "forecaster",
+    "frequency": "quarterly"
+   },
+   "mathematicalForm": "목표 내 차감 상관(lag2), 목표 내 순열 귀무",
+   "economicMeaning": "지속적으로 앞서 수정하는 전문가를 이 자료로 골라낼 수 없다.",
+   "scope": {
+    "markets": [
+     "US"
+    ],
+    "industries": [
+     "macro"
+    ],
+    "entityLevel": "forecaster",
+    "sample": "ER-G1"
+   },
+   "horizonDays": [
+    170,
+    190
+   ],
+   "conditionsHold": [
+    "빈티지 비공유(lag2)"
+   ],
+   "conditionsFail": [
+    "lag1은 T-2 빈티지 공유로 기계적 음의 상관(-0.103)"
+   ],
+   "observedEffect": {
+    "statistic": "pearson_demeaned",
+    "estimate": 0.0086,
+    "pPermutation": 0.637,
+    "pairs": 3204,
+    "pairsNote": "쌍은 독립 목표가 아님"
+   },
+   "uncertainty": "두 빈티지 설계로 선후행 식별 불가",
+   "sources": [
+    "ER"
+   ],
+   "lineage": "SPF-ER-G1",
+   "allowedUse": "전문가 순위 경로 차단",
+   "prohibitedInference": [
+    "지속적 선행 전문가 선정",
+    "능력 순위"
+   ],
+   "nextTest": "다중 빈티지·제출 시각의 신규 적격성"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [
+    "같은 연구 E-B: 공개 후 6개월 업종·시총 조정 상위-하위 -0.78 [-3.85, +2.38] NOT_SUPPORTED",
+    "SUE 잔여 계수(126세션) -2.00, 0과 구분 안 됨"
+   ],
+   "dataLimits": [
+    "애널리스트 기대 이력 SOURCE_BLOCKED",
+    "US 원판 보존 전용"
+   ],
+   "dataLineage": [
+    "DART-periodic-filings-KR"
+   ],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "CONDITIONAL_ASSOCIATION",
+    "priorUse": "CANDIDATE_ONLY",
+    "verdict": "CONFIRMED_WITH_ADDITIONS",
+    "changes": [
+     {
+      "field": "scope",
+      "before": "한국 연구 #354 E-A; 공개된 원 보고서의 정기공시 경로",
+      "after": "KR Top120 대형주, STRICT_FILING 명시",
+      "reason": "적용 범위 과대 일반화 방지(중소형 미포함)",
+      "evidence": "SUE §2-3"
+     },
+     {
+      "field": "counterEvidence",
+      "before": "없음",
+      "after": "E-B 가격 연결 NOT_SUPPORTED 추가",
+      "reason": "실적 예측력과 가격 예측력 분리",
+      "evidence": "SUE §3 E-B"
+     }
+    ]
+   },
+   "id": "RP-004",
+   "title": "KR 대형주 시계열 SUE의 다음 분기 지속성",
+   "type": "E",
+   "relationKind": "ASSOCIATION",
+   "direction": "+",
+   "state": "CONDITIONAL_ASSOCIATION",
+   "use": "CANDIDATE_ONLY",
+   "inputs": [
+    {
+     "variable": "firm.sue",
+     "unit": "std",
+     "entityLevel": "firm",
+     "frequency": "quarterly"
+    }
+   ],
+   "output": {
+    "variable": "firm.sue_next",
+    "unit": "std",
+    "entityLevel": "firm",
+    "frequency": "quarterly"
+   },
+   "mathematicalForm": "분기별 횡단면 순위상관의 평균",
+   "economicMeaning": "실적 서프라이즈는 다음 분기에도 같은 방향으로 이어지는 경향이 있다(실적 정보의 지속성). 가격 예측력과는 다른 관문이다.",
+   "scope": {
+    "markets": [
+     "KR"
+    ],
+    "industries": [
+     "all_top120"
+    ],
+    "entityLevel": "firm",
+    "sample": "#354 KR Top120 대형주, STRICT_FILING 정기공시 가용일 경로"
+   },
+   "horizonDays": [
+    80,
+    100
+   ],
+   "conditionsHold": [
+    "SUE 정의 고정",
+    "당시 공시일 기준",
+    "가격과 분리"
+   ],
+   "conditionsFail": [
+    "발표 시점 경로(KR 29% 연결 불가)",
+    "애널리스트 기반 서프라이즈(원천 차단)",
+    "중소형주(표본 밖)"
+   ],
+   "observedEffect": {
+    "statistic": "mean_quarterly_rank_corr",
+    "estimate": 0.44,
+    "interval": [
+     0.4,
+     0.47
+    ],
+    "holm": 0.003,
+    "holmFamilyNote": "12개 Holm 가족에 격리된 US E-H3 포함"
+   },
+   "uncertainty": "실행 비교 칸 286개 중 1차 12개의 하나. 조정 p값 재사용 금지",
+   "sources": [
+    "SUE",
+    "E"
+   ],
+   "lineage": "EARNINGS-354",
+   "allowedUse": "실적 예측 연구 후보(단순 계절 기준 대비)",
+   "prohibitedInference": [
+    "미래 실적 수준 확정 예측",
+    "주식 선택 신호",
+    "SUE->6-12개월 초과수익 연결"
+   ],
+   "nextTest": "전향 실적 예측: 단순 계절 기준 대비 오차 비교"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [
+    {
+     "inputs": [
+      "industry.capex_growth"
+     ],
+     "output": "equity.industry_excess_return",
+     "reason": "가격 반영(IC-1/IC-4), BOOM 회피 규칙 손해"
+    }
+   ],
+   "counterEvidence": [
+    "IC-1 설비 축소-확대 H126 +0.83 [-0.79, 2.73] NOT_SUPPORTED: 가격은 이미 반영",
+    "IC-1 2020 제외 +0.20, 특정 연도 의존"
+   ],
+   "dataLimits": [
+    "당시 업종 분류 없음",
+    "해외·비상장 경쟁 공급 없음",
+    "제품 가격·재고 없음"
+   ],
+   "dataLineage": [
+    "SEC-capex-sp500",
+    "SIC-current"
+   ],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "QUARANTINED_DIRECTION",
+    "priorUse": "CONSTRAINT_ONLY",
+    "verdict": "CORRECTED",
+    "changes": [
+     {
+      "field": "state",
+      "before": "QUARANTINED_DIRECTION",
+      "after": "SECONDARY_DIRECTIONAL_ONLY",
+      "reason": "Evidence Registry는 이 결과를 격리하지 않았다(격리는 US ANNOUNCE). B범주 '메커니즘 생존·측정 부정확'이다. 대신 -6.2%p가 사전등록 주장이 아닌 보조 지표임을 명시",
+      "evidence": "CAP §3 표 '(보조) ... 판정 없음'; E B범주"
+     },
+     {
+      "field": "measurement",
+      "before": "원 보고서 상·하위 3분위 차이 -6.2%p; 등록 주장 Holm 통과 0",
+      "after": "보조 -6.18 [-11.59,-2.02]; 등록 IC-A 이익률 -0.52 [-1.67,0.29] 방향성만",
+      "reason": "보조 지표를 주 판정처럼 읽는 과대 해석 방지",
+      "evidence": "CAP §3"
+     },
+     {
+      "field": "counterEvidence",
+      "before": "없음",
+      "after": "IC-1 가격 반영, 평균회귀 경쟁 설명",
+      "reason": "상관을 인과로 오인 방지",
+      "evidence": "CAP §3, CAPAUD §2"
+     }
+    ]
+   },
+   "id": "RP-005",
+   "title": "미국 산업 설비투자 급증과 이후 매출 증가율 둔화(보조 지표)",
+   "type": "D",
+   "relationKind": "ASSOCIATION",
+   "direction": "-",
+   "state": "SECONDARY_DIRECTIONAL_ONLY",
+   "use": "CONSTRAINT_ONLY",
+   "inputs": [
+    {
+     "variable": "industry.capex_growth",
+     "unit": "pct",
+     "entityLevel": "industry",
+     "frequency": "annual"
+    }
+   ],
+   "output": {
+    "variable": "industry.sales_growth_change",
+    "unit": "pp",
+    "entityLevel": "industry",
+    "frequency": "52w"
+   },
+   "mathematicalForm": "설비투자 증가율 상위-하위 3분위 산업의 이후 52주 매출 증가율 변화 차이",
+   "economicMeaning": "공급 증설이 이후 경쟁 공급·가격 하락으로 이어진다는 Greenwood-Hanson/Hoberg-Phillips 메커니즘과 방향은 같다. 그러나 사전등록 주장(이익률)은 방향성만이었고 가격은 이미 반영했다.",
+   "scope": {
+    "markets": [
+     "US"
+    ],
+    "industries": [
+     "all_sp500"
+    ],
+    "entityLevel": "industry",
+    "sample": "#355 S1 판단일 655개, S&P500 현재 SIC2(묶음 31%)"
+   },
+   "horizonDays": [
+    364,
+    366
+   ],
+   "conditionsHold": [
+    "당시 산업·경쟁 공급·제품가격·재고 필요"
+   ],
+   "conditionsFail": [
+    "현재 SIC 오분류",
+    "S&P500만의 설비투자",
+    "산업 모멘텀 혼입"
+   ],
+   "observedEffect": {
+    "statistic": "tercile_diff_pp",
+    "estimate": -6.18,
+    "interval": [
+     -11.59,
+     -2.02
+    ],
+    "registered": false,
+    "registeredClaim": {
+     "id": "IC-A",
+     "variable": "industry.margin_change",
+     "estimate": -0.52,
+     "interval": [
+      -1.67,
+      0.29
+     ],
+     "verdict": "DIRECTIONAL_ONLY"
+    }
+   },
+   "uncertainty": "보조 지표(판정 없음). 고성장 산업의 매출 증가율 평균회귀라는 경쟁 설명을 배제하지 않음",
+   "sources": [
+    "CAP",
+    "CAPAUD",
+    "E"
+   ],
+   "lineage": "INDUSTRY-355",
+   "allowedUse": "실물 메커니즘의 방향 맥락, 가격 연결 차단",
+   "prohibitedInference": [
+    "새 산업 예측의 보정계수",
+    "타이밍·회피 규칙",
+    "-6.2%p를 사전등록 결과로 인용"
+   ],
+   "nextTest": "당시 업종·경쟁 공급·제품가격 원천 확보 시에만 신규 적격성"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [
+    "RP-016"
+   ],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [],
+   "dataLimits": [
+    "금액은 물량·단가·환율·믹스 혼재(RP-016 참조)"
+   ],
+   "dataLineage": [
+    "MOTIE-first-release"
+   ],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "MEASUREMENT_ONLY",
+    "priorUse": "CONTEXT_ONLY",
+    "verdict": "CONFIRMED_WITH_ADDITIONS",
+    "changes": [
+     {
+      "field": "dataLimits",
+      "before": "금액 혼재 서술",
+      "after": "RP-016(가격 87.7%) 의존 명시",
+      "reason": "금액->물량 오독 방지",
+      "evidence": "ECOS383"
+     }
+    ]
+   },
+   "id": "RP-006",
+   "title": "한국 반도체 월간 수출 최초값은 사실상 최종값",
+   "type": "I",
+   "relationKind": "SOURCE_PROPERTY",
+   "direction": "none",
+   "state": "MEASUREMENT_ONLY",
+   "use": "CONTEXT_ONLY",
+   "inputs": [
+    {
+     "variable": "semis.export_first_release_kr",
+     "unit": "usd",
+     "entityLevel": "country_industry",
+     "frequency": "monthly"
+    }
+   ],
+   "output": {
+    "variable": "semis.export_value_kr",
+    "unit": "usd_or_index",
+    "entityLevel": "country_industry",
+    "frequency": "monthly"
+   },
+   "mathematicalForm": "|최초-후속| / 후속",
+   "economicMeaning": "수출 금액 원천을 과거 시점에 써도 개정 누출 위험이 작다. 경제 관계가 아니라 원천 품질이다.",
+   "scope": {
+    "markets": [
+     "KR"
+    ],
+    "industries": [
+     "semiconductor"
+    ],
+    "entityLevel": "country_industry",
+    "sample": "#360 산업부 최초공표 2013-2026"
+   },
+   "horizonDays": [
+    0,
+    31
+   ],
+   "conditionsHold": [
+    "동일 품목 정의",
+    "최초 공표일"
+   ],
+   "conditionsFail": [
+    "석유제품·선박(개정 최대 20%·12%)",
+    "ECOS 지수(빈티지 없음)"
+   ],
+   "observedEffect": {
+    "statistic": "abs_revision_pct",
+    "median": 0.023,
+    "max": 1.51,
+    "pairs": 130,
+    "signFlips": "0/135"
+   },
+   "uncertainty": "원천 안정성이며 예측력 아님",
+   "sources": [
+    "EXPORT",
+    "E"
+   ],
+   "lineage": "EXPORT-360",
+   "allowedUse": "원천 적격성 맥락",
+   "prohibitedInference": [
+    "기업 매출·이익·주가 신호로 직접 변환"
+   ],
+   "nextTest": "제품별 물량·단가·기업 노출 검증"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [
+    {
+     "inputs": [
+      "semis.export_accel_kr"
+     ],
+     "output": "firm.operating_income",
+     "reason": "양의 계수 자동 연결 금지"
+    },
+    {
+     "inputs": [
+      "semis.export_value_kr"
+     ],
+     "output": "firm.operating_income",
+     "reason": "국가 수출->기업 이익 직접 연결 미확인; 기업 세그먼트 물량·ASP 경유 필요"
+    }
+   ],
+   "counterEvidence": [],
+   "dataLimits": [],
+   "dataLineage": [
+    "MOTIE-first-release",
+    "DART-periodic-filings-KR"
+   ],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "NOT_SUPPORTED",
+    "priorUse": "CONSTRAINT_ONLY",
+    "verdict": "CORRECTED",
+    "changes": [
+     {
+      "field": "state",
+      "before": "NOT_SUPPORTED",
+      "after": "NOT_ESTABLISHED",
+      "reason": "원 보고서에서 사전등록 검정이 아닌 서술 관찰이다. NOT_SUPPORTED는 검정 판정으로 읽힌다",
+      "evidence": "EXPORT ③ '이익 연결(서술)'"
+     }
+    ]
+   },
+   "id": "RP-007",
+   "title": "반도체 수출 가속도 -> 삼성+SK하이닉스 다음 분기 이익 증가율 연결 미확인",
+   "type": "H",
+   "relationKind": "ASSOCIATION",
+   "direction": "unknown",
+   "state": "NOT_ESTABLISHED",
+   "use": "CONSTRAINT_ONLY",
+   "inputs": [
+    {
+     "variable": "semis.export_accel_kr",
+     "unit": "pp",
+     "entityLevel": "country_industry",
+     "frequency": "monthly"
+    }
+   ],
+   "output": {
+    "variable": "firm.operating_income",
+    "unit": "currency",
+    "entityLevel": "firm",
+    "frequency": "quarterly"
+   },
+   "mathematicalForm": "서술 상관(사전등록 검정 아님)",
+   "economicMeaning": "국가 산업 수출 통계에서 두 기업의 이익으로 가는 경로는 이 자료로 확인되지 않았다. 집계 수준·사업 믹스가 다르다.",
+   "scope": {
+    "markets": [
+     "KR"
+    ],
+    "industries": [
+     "semiconductor"
+    ],
+    "entityLevel": "country_industry_to_firm",
+    "sample": "#360 서술, n=22 분기"
+   },
+   "horizonDays": [
+    80,
+    100
+   ],
+   "conditionsHold": [
+    "세그먼트·제품믹스 분리 필요"
+   ],
+   "conditionsFail": [
+    "삼성 비메모리·세트 사업 혼재"
+   ],
+   "observedEffect": {
+    "statistic": "pearson_descriptive",
+    "estimate": -0.17,
+    "n": 22,
+    "contemporaneous_G3": 0.09
+   },
+   "uncertainty": "소표본·서술. 실패가 보편적 무효과를 증명하지 않음",
+   "sources": [
+    "EXPORT",
+    "E"
+   ],
+   "lineage": "EXPORT-360",
+   "allowedUse": "잘못된 직접 연결 차단",
+   "prohibitedInference": [
+    "수출->이익 양의 계수",
+    "n=22 결과를 무효과 증명으로 사용"
+   ],
+   "nextTest": "세그먼트·제품 단위 자료 확보 후 재설계"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [
+    "RP-017"
+   ],
+   "conflictsWith": [],
+   "blocks": [
+    {
+     "inputs": [
+      "semis.export_accel_kr"
+     ],
+     "output": "equity.industry_excess_return",
+     "reason": "Holm 0/4"
+    },
+    {
+     "inputs": [
+      "semis.export_value_kr"
+     ],
+     "output": "equity.industry_excess_return",
+     "reason": "속보 서프라이즈 전략은 모멘텀보다 연 -3.6%p(구간 음수 분리)"
+    }
+   ],
+   "counterEvidence": [],
+   "dataLimits": [],
+   "dataLineage": [
+    "MOTIE-first-release",
+    "KR-replay-v16-top120"
+   ],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "NOT_SUPPORTED",
+    "priorUse": "CONSTRAINT_ONLY",
+    "verdict": "CONFIRMED_WITH_ADDITIONS",
+    "changes": [
+     {
+      "field": "observedEffect",
+      "before": "가속도-모멘텀만",
+      "after": "속보-모멘텀 -3.6 [-7.4,-0.4] 추가",
+      "reason": "가장 강한 반대 증거 누락 보완",
+      "evidence": "EXPORT ② 표"
+     }
+    ]
+   },
+   "id": "RP-008",
+   "title": "수출 가속도·속보 신호의 6-12개월 업종 초과수익 미지지",
+   "type": "H",
+   "relationKind": "ASSOCIATION",
+   "direction": "unknown",
+   "state": "NOT_SUPPORTED",
+   "use": "CONSTRAINT_ONLY",
+   "inputs": [
+    {
+     "variable": "semis.export_accel_kr",
+     "unit": "pp",
+     "entityLevel": "country_industry",
+     "frequency": "monthly"
+    }
+   ],
+   "output": {
+    "variable": "equity.industry_excess_return",
+    "unit": "pp",
+    "entityLevel": "industry_basket",
+    "frequency": "h126_h252"
+   },
+   "mathematicalForm": "ON-OFF 초과수익(통제 후), Holm 4개 주 가설",
+   "economicMeaning": "수출 정보가 가격 모멘텀 대비 증분을 주지 못했다. 전략 CAGR 우위는 반도체 평균 노출에서 왔다(RP-017).",
+   "scope": {
+    "markets": [
+     "KR"
+    ],
+    "industries": [
+     "semiconductor"
+    ],
+    "entityLevel": "industry_basket",
+    "sample": "#360 2013-2026, 삼성+하이닉스 동일가중"
+   },
+   "horizonDays": [
+    30,
+    366
+   ],
+   "conditionsHold": [
+    "동일 노출·가격 기준·공표 시각"
+   ],
+   "conditionsFail": [
+    "단기 21일 사후 관찰"
+   ],
+   "observedEffect": {
+    "statistic": "holm_pass",
+    "estimate": "0/4",
+    "accel_minus_momentum_pp_yr": 0.6,
+    "interval": [
+     -1.1,
+     2.6
+    ],
+    "flash_minus_momentum_pp_yr": -3.6,
+    "flashInterval": [
+     -7.4,
+     -0.4
+    ]
+   },
+   "uncertainty": "독립 관측 7-48. 노출된 역사",
+   "sources": [
+    "EXPORT",
+    "E"
+   ],
+   "lineage": "EXPORT-360",
+   "allowedUse": "수출->가격 경로 차단",
+   "prohibitedInference": [
+    "사후 21일 관측을 6-12개월 알파로 승격"
+   ],
+   "nextTest": "기존 전향 관찰 후보 상태 확인; 새 역사 튜닝 금지"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [
+    {
+     "inputs": [
+      "risk.credit_vix_signal"
+     ],
+     "output": "risk.drawdown_entry_prob",
+     "reason": "기저율 Brier 0.1619를 이긴 모형 0"
+    }
+   ],
+   "counterEvidence": [],
+   "dataLimits": [],
+   "dataLineage": [
+    "SPY-TR-1993",
+    "ALFRED-credit"
+   ],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "NOT_SUPPORTED",
+    "priorUse": "CONSTRAINT_ONLY",
+    "verdict": "CONFIRMED",
+    "changes": []
+   },
+   "id": "RP-009",
+   "title": "정상 FAST 월말의 신용·VIX 추가는 첫 -15% 진입 확률을 개선하지 못함",
+   "type": "H",
+   "relationKind": "FORECAST_TEST",
+   "direction": "none",
+   "state": "NOT_SUPPORTED",
+   "use": "CONSTRAINT_ONLY",
+   "inputs": [
+    {
+     "variable": "risk.credit_vix_signal",
+     "unit": "z_score",
+     "entityLevel": "market",
+     "frequency": "monthly"
+    }
+   ],
+   "output": {
+    "variable": "risk.drawdown_entry_prob",
+    "unit": "probability",
+    "entityLevel": "market",
+    "frequency": "event"
+   },
+   "mathematicalForm": "실시간 로지스틱 Brier vs 기저율",
+   "economicMeaning": "소수 사건 환경에서 추가 변수가 확률 정확도를 높이지 않았다. 경고 순서를 맞히는 것과 확률이 정확한 것은 다르다.",
+   "scope": {
+    "markets": [
+     "US"
+    ],
+    "industries": [
+     "market"
+    ],
+    "entityLevel": "market",
+    "sample": "#367 2001-2026, 128 평가행, 5 사건"
+   },
+   "horizonDays": [
+    0,
+    365
+   ],
+   "conditionsHold": [
+    "같은 사건 정의·위험 시작 상태"
+   ],
+   "conditionsFail": [
+    "사건 수가 많은 다른 시장"
+   ],
+   "observedEffect": {
+    "statistic": "brier",
+    "M0": 0.1619,
+    "M1": 0.2132,
+    "M3": 0.2119,
+    "M5": "DATA_INSUFFICIENT"
+   },
+   "uncertainty": "p값 없음, 초기 학습 과신",
+   "sources": [
+    "RISK",
+    "E"
+   ],
+   "lineage": "RISK-367",
+   "allowedUse": "위험 확률 경로 차단",
+   "prohibitedInference": [
+    "신용/VIX 경보를 검증된 확률로 표현"
+   ],
+   "nextTest": "독립 전향 사건"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [
+    {
+     "inputs": [
+      "portfolio.rank_k_slot"
+     ],
+     "output": "portfolio.net_excess_vs_etf",
+     "reason": "N5-ETF -1.58%p, 매칭 대조 0 포함"
+    }
+   ],
+   "counterEvidence": [],
+   "dataLimits": [],
+   "dataLineage": [
+    "KR-replay-v16-top120"
+   ],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "NOT_SUPPORTED",
+    "priorUse": "CONSTRAINT_ONLY",
+    "verdict": "CONFIRMED_WITH_ADDITIONS",
+    "changes": [
+     {
+      "field": "observedEffect",
+      "before": "79% 두 반도체(사후 표시 없음)",
+      "after": "semis_share_postHoc, N5-random +2.05 추가",
+      "reason": "사후 진단 표시 및 '선택 정보 있음 vs ETF 우위' 구분",
+      "evidence": "S2 §본문 54행, 102행"
+     }
+    ]
+   },
+   "id": "RP-010",
+   "title": "KR S2 순위 상위 k의 ETF 대체 순기여 미지지",
+   "type": "G",
+   "relationKind": "PERFORMANCE",
+   "direction": "none",
+   "state": "NOT_SUPPORTED",
+   "use": "CONSTRAINT_ONLY",
+   "inputs": [
+    {
+     "variable": "portfolio.rank_k_slot",
+     "unit": "rank",
+     "entityLevel": "portfolio",
+     "frequency": "h126_h252"
+    }
+   ],
+   "output": {
+    "variable": "portfolio.net_excess_vs_etf",
+    "unit": "pp_per_year",
+    "entityLevel": "portfolio",
+    "frequency": "h126_h252"
+   },
+   "mathematicalForm": "슬롯별 고정보유 추가 기여 vs ETF 대체, 업종·시총 매칭 대조",
+   "economicMeaning": "순위가 무작위보다는 정보가 있어도(+2.05%p) 비용 후 ETF를 이기는 구성은 아니다. 5번째 슬롯 효과는 두 반도체에 집중.",
+   "scope": {
+    "markets": [
+     "KR"
+    ],
+    "industries": [
+     "all_top120"
+    ],
+    "entityLevel": "portfolio",
+    "sample": "2018-2026, 427/400 코호트(독립 17.08/8.00 블록)"
+   },
+   "horizonDays": [
+    180,
+    366
+   ],
+   "conditionsHold": [
+    "동일 노출·비용·유니버스"
+   ],
+   "conditionsFail": [
+    "매칭 대조(업종·시총)에서 +0.42 [-1.97,+2.82]"
+   ],
+   "observedEffect": {
+    "statistic": "pp_6m",
+    "N5_minus_ETF": -1.58,
+    "N5_minus_random": 2.05,
+    "randomInterval": [
+     -1.63,
+     5.55
+    ],
+    "slot5_vs_etf": 1.18,
+    "slot5Interval": [
+     -0.41,
+     3.5
+    ],
+    "slot5_vs_matched": 0.42,
+    "matchedInterval": [
+     -1.97,
+     2.82
+    ],
+    "semis_share_postHoc": 0.793
+   },
+   "uncertainty": "79%는 결과 후 추가한 읽기 전용 진단",
+   "sources": [
+    "S2",
+    "E"
+   ],
+   "lineage": "KR-S2",
+   "allowedUse": "집중·순위 경로 차단",
+   "prohibitedInference": [
+    "집중 자체를 알파로",
+    "사후 5위 선택"
+   ],
+   "nextTest": "기존 전향 경로 보존; 새 독립 선택정보부터"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [],
+   "dataLimits": [],
+   "dataLineage": [
+    "KR-replay-v16-top120",
+    "US-replay-v16"
+   ],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "CONDITIONAL_ASSOCIATION",
+    "priorUse": "CANDIDATE_ONLY",
+    "verdict": "CONFIRMED",
+    "changes": []
+   },
+   "id": "RP-011",
+   "title": "왕복비용 교체 문턱의 동일 루프 대비 역사 순성과",
+   "type": "G",
+   "relationKind": "PERFORMANCE",
+   "direction": "+",
+   "state": "CONDITIONAL_ASSOCIATION",
+   "use": "CANDIDATE_ONLY",
+   "inputs": [
+    {
+     "variable": "execution.switch_hurdle",
+     "unit": "pp",
+     "entityLevel": "portfolio",
+     "frequency": "block21"
+    }
+   ],
+   "output": {
+    "variable": "portfolio.net_excess_vs_etf",
+    "unit": "pp_per_year",
+    "entityLevel": "portfolio",
+    "frequency": "h126_h252"
+   },
+   "mathematicalForm": "교체 시 기존 보유 매도비용 가산·신규 매수비용 차감 후 기대알파 비교",
+   "economicMeaning": "비용을 넘지 못하는 교체를 막자 대조 대비 개선됐으나 개선의 8배가 비용 절감이 아닌 산술 선택(보유 기간 증가)에서 왔다. 메커니즘은 신호 잡음 가설로 넘어갔다.",
+   "scope": {
+    "markets": [
+     "KR",
+     "US"
+    ],
+    "industries": [
+     "all"
+    ],
+    "entityLevel": "portfolio",
+    "sample": "replay-v16 봉인 역사"
+   },
+   "horizonDays": [
+    365,
+    366
+   ],
+   "conditionsHold": [
+    "동일 루프 대조",
+    "지역별 거래세 일정"
+   ],
+   "conditionsFail": [
+    "1SE 문턱 +1.185 [-6.814, 10.263]",
+    "게시 경로(-1.046pp)와 하니스 차이"
+   ],
+   "observedEffect": {
+    "statistic": "delta_net_excess_pp_yr",
+    "estimate": 2.757,
+    "interval": [
+     0.122,
+     5.732
+    ],
+    "costSaved": 0.27,
+    "arithmeticSelection": 2.157
+   },
+   "uncertainty": "여러 rung, 다중보정 없음, 노출 역사 한 표본. 하한 0.122로 얇음",
+   "sources": [
+    "SW",
+    "E"
+   ],
+   "lineage": "SWITCH-HURDLE",
+   "allowedUse": "실행 연구 후보",
+   "prohibitedInference": [
+    "검증된 운용 정책",
+    "버핏 장기 복리 증명"
+   ],
+   "nextTest": "기존 사양의 전향 그림자 증거"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [],
+   "dataLimits": [
+    "SPX 가격은 2차 출처 반올림값, 재배포 권리 미확인",
+    "원 워크북 미수신"
+   ],
+   "dataLineage": [
+    "SCE-published-levels",
+    "SPX-secondary-rounded"
+   ],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "DESCRIPTIVE",
+    "priorUse": "CONTEXT_ONLY",
+    "verdict": "CORRECTED",
+    "changes": [
+     {
+      "field": "input/output",
+      "before": "input=가계 기대 변화, output=SPX 가격수익",
+      "after": "동행 쌍(relationKind=CONTEMPORANEOUS_ASSOCIATION), 방향 미식별",
+      "reason": "입력->출력 표기가 기대가 가격을 움직인다는 방향을 암시",
+      "evidence": "SCE 'cannot identify causal direction'"
+     },
+     {
+      "field": "dataLimits",
+      "before": "가격수익(총수익 아님)",
+      "after": "2차 반올림 출처·권리 미확인·사전등록 아님 추가",
+      "reason": "원천 한계 누락",
+      "evidence": "SCE Price comparison"
+     }
+    ]
+   },
+   "id": "RP-012",
+   "title": "가계 주가 기대 변화와 SPX 가격수익의 동월 동행",
+   "type": "D",
+   "relationKind": "CONTEMPORANEOUS_ASSOCIATION",
+   "direction": "+",
+   "state": "DESCRIPTIVE",
+   "use": "CONTEXT_ONLY",
+   "inputs": [
+    {
+     "variable": "equity.spx_month_price_return",
+     "unit": "pct",
+     "entityLevel": "market",
+     "frequency": "monthly"
+    }
+   ],
+   "output": {
+    "variable": "household.stock_belief_change",
+    "unit": "pp",
+    "entityLevel": "household_aggregate",
+    "frequency": "monthly"
+   },
+   "mathematicalForm": "Pearson r(21 변화)",
+   "economicMeaning": "같은 달 뉴스에 대한 동시 반응과 일치. 방향(기대->가격, 가격->기대)은 식별되지 않는다. 입출력은 대칭 동행 쌍이다.",
+   "scope": {
+    "markets": [
+     "US"
+    ],
+    "industries": [
+     "market"
+    ],
+    "entityLevel": "household_aggregate",
+    "sample": "SCE 2025-02~2026-10, 21 변화"
+   },
+   "horizonDays": [
+    0,
+    31
+   ],
+   "conditionsHold": [
+    "설문월·공표일·가격기간 분리"
+   ],
+   "conditionsFail": [
+    "미래 가격 예측",
+    "총수익 기준"
+   ],
+   "observedEffect": {
+    "statistic": "pearson",
+    "sameMonth": 0.485,
+    "priorMonth": -0.09,
+    "n": 21,
+    "leaveOneOutSameMonth": [
+     0.36,
+     0.601
+    ]
+   },
+   "uncertainty": "CI·유의성 없음. 회전 패널·중첩 12개월 주관확률. 사전등록 아님",
+   "sources": [
+    "SCE"
+   ],
+   "lineage": "SCE-22",
+   "allowedUse": "기대 형성 맥락",
+   "prohibitedInference": [
+    "미래 주가 예측력",
+    "12개월 독립 표본 21개 주장",
+    "가계 기대->가격 인과"
+   ],
+   "nextTest": "응답 시점·뉴스 서프라이즈를 독립 적격화한 미래기간 설계"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [
+    "성공한 투자자 사례 연구는 생존편향(LITERATURE-ko.md §3)"
+   ],
+   "dataLimits": [
+    "KR ROIC/FCF 의미 미검증(DEFERRED_SOURCE_OR_SEMANTICS)"
+   ],
+   "dataLineage": [
+    "EXTERNAL-AQR"
+   ],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "EXTERNAL_EVIDENCE",
+    "priorUse": "CONTEXT_ONLY",
+    "verdict": "CORRECTED",
+    "changes": [
+     {
+      "field": "measurement",
+      "before": "약 1.7배 평균 레버리지",
+      "after": "about 1.6-to-1 (AQR 출판사 요약, 2026-11-29 확인), Sharpe 0.76",
+      "reason": "확인한 원천과 수치 불일치. 1.7이 다른 판본·기간 수치일 가능성은 확인하지 못함",
+      "evidence": "BUFF page summary"
+     }
+    ]
+   },
+   "id": "RP-013",
+   "title": "버크셔 장기 성과의 요인 설명(외부 연구)",
+   "type": "D",
+   "relationKind": "EXTERNAL_ATTRIBUTION",
+   "direction": "+",
+   "state": "EXTERNAL_EVIDENCE",
+   "use": "CONTEXT_ONLY",
+   "inputs": [
+    {
+     "variable": "factor.cheap_safe_quality_leverage",
+     "unit": "exposure",
+     "entityLevel": "portfolio",
+     "frequency": "long_history"
+    }
+   ],
+   "output": {
+    "variable": "berkshire.return",
+    "unit": "return",
+    "entityLevel": "portfolio",
+    "frequency": "long_history"
+   },
+   "mathematicalForm": "요인 회귀 귀속(외부)",
+   "economicMeaning": "저렴·안전·고품질 주식 성향과 낮은 비용의 레버리지가 성과를 상당 부분 설명한다는 외부 귀속. 우리 유니버스 재현 아님.",
+   "scope": {
+    "markets": [
+     "US"
+    ],
+    "industries": [
+     "all"
+    ],
+    "entityLevel": "portfolio",
+    "sample": "Frazzini/Kabiller/Pedersen, FAJ 2018"
+   },
+   "horizonDays": [
+    3650,
+    20000
+   ],
+   "conditionsHold": [
+    "장기",
+    "보험 float 등 저비용 자금"
+   ],
+   "conditionsFail": [
+    "개인 투자자 자금조달",
+    "6-12개월 지평"
+   ],
+   "observedEffect": {
+    "statistic": "publisher_summary",
+    "leverage": "about 1.6-to-1",
+    "sharpe": 0.76
+   },
+   "uncertainty": "출판사 요약만 확인, FAJ 본문 미독해",
+   "sources": [
+    "BUFF",
+    "KR",
+    "E"
+   ],
+   "lineage": "BUFFETT-ALPHA",
+   "allowedUse": "가설 동기",
+   "prohibitedInference": [
+    "개인 레버리지 권고",
+    "상위 K 6개월 초과수익 보장"
+   ],
+   "nextTest": "경쟁우위·재투자 수익률의 실적 예측력 별도 평가(RP-019/020)"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [
+    "BGMS: 개인 수준에서는 반대 부호(과잉반응)"
+   ],
+   "dataLimits": [],
+   "dataLineage": [
+    "EXTERNAL-SPF-literature"
+   ],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "EXTERNAL_HYPOTHESIS",
+    "priorUse": "CANDIDATE_ONLY",
+    "verdict": "CORRECTED",
+    "changes": [
+     {
+      "field": "sources",
+      "before": "CG(출판 목록), ER",
+      "after": "CG 초록, BGMS 초록 추가",
+      "reason": "반대 부호 문헌(개인 과잉반응) 누락. CG 초록은 수정->오차 회귀를 직접 쓰지 않음을 명시",
+      "evidence": "CG/BGMS abstracts 2026-11-29"
+     },
+     {
+      "field": "direction",
+      "before": "미표기",
+      "after": "depends_on_aggregation",
+      "reason": "집계 수준 조건 추가",
+      "evidence": "BGMS abstract"
+     }
+    ]
+   },
+   "id": "RP-014",
+   "title": "전망 수정과 이후 전망 오차: 집계 수준에 따라 부호가 다르다(외부 가설)",
+   "type": "C",
+   "relationKind": "CAUSAL_HYPOTHESIS",
+   "direction": "depends_on_aggregation",
+   "state": "EXTERNAL_HYPOTHESIS",
+   "use": "CANDIDATE_ONLY",
+   "inputs": [
+    {
+     "variable": "forecast.revision",
+     "unit": "pp",
+     "entityLevel": "forecaster_or_consensus",
+     "frequency": "event"
+    }
+   ],
+   "output": {
+    "variable": "forecast.error",
+    "unit": "pp",
+    "entityLevel": "forecaster_or_consensus",
+    "frequency": "event"
+   },
+   "mathematicalForm": "error_{t} = a + b * revision_{t}; b>0 과소반응(컨센서스), b<0 과잉반응(개인)",
+   "economicMeaning": "정보 경직성(CG 2015)은 컨센서스의 과소반응을, BGMS 2020은 개인 과잉반응·컨센서스 과소반응을 보고한다. 같은 변수라도 집계 수준을 맞추지 않으면 부호를 잘못 붙인다.",
+   "scope": {
+    "markets": [
+     "US",
+     "international"
+    ],
+    "industries": [
+     "macro"
+    ],
+    "entityLevel": "forecaster_or_consensus",
+    "sample": "외부 문헌"
+   },
+   "horizonDays": [
+    80,
+    400
+   ],
+   "conditionsHold": [
+    "최초 공표 실현치",
+    "동일 목표",
+    "가용 날짜"
+   ],
+   "conditionsFail": [
+    "집계 수준 혼용",
+    "ER-G1 수렴 기울기(-0.591)는 보고 잡음 평균회귀와 구분 불가"
+   ],
+   "observedEffect": null,
+   "uncertainty": "초록 수준 확인. 로컬 계수 미측정",
+   "sources": [
+    "CG",
+    "BGMS",
+    "ER"
+   ],
+   "lineage": "EXPECTATION-ERROR",
+   "allowedUse": "M0 vs M1 사전등록 후보",
+   "prohibitedInference": [
+    "ER-G1 STOP 번복",
+    "새 M2 변수 선택",
+    "개인과 컨센서스 계수 혼용"
+   ],
+   "nextTest": "M0 vs 보정만 vs M1, 별도 승인·사전등록"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [],
+   "dataLimits": [
+    "KR FCF·capex 의미 미검증",
+    "시점별 컨센서스 SOURCE_BLOCKED"
+   ],
+   "dataLineage": [],
+   "audit": {
+    "priorVersion": 1,
+    "priorRef": "edb7c278dbd3149f7d89616f20f22f7d4f47cd7f",
+    "priorState": "DESIGN_ONLY",
+    "priorUse": "CANDIDATE_ONLY",
+    "verdict": "CORRECTED",
+    "changes": [
+     {
+      "field": "use",
+      "before": "CANDIDATE_ONLY",
+      "after": "IDENTITY_CALC",
+      "reason": "역산 자체는 가정 하의 수학이므로 계산 도구에 연결. 결과는 항상 SCENARIO 격자이며 예측 아님",
+      "evidence": "reasoning.implied_growth_grid"
+     }
+    ]
+   },
+   "id": "RP-015",
+   "title": "가격 내재 성장 기대(역DCF)는 가정 집합의 함수",
+   "type": "F",
+   "relationKind": "IDENTITY_WITH_ASSUMPTIONS",
+   "direction": "none",
+   "state": "DESIGN_ONLY",
+   "use": "IDENTITY_CALC",
+   "inputs": [
+    {
+     "variable": "firm.enterprise_value",
+     "unit": "currency",
+     "entityLevel": "firm",
+     "frequency": "point"
+    },
+    {
+     "variable": "firm.fcf_path",
+     "unit": "currency",
+     "entityLevel": "firm",
+     "frequency": "annual"
+    }
+   ],
+   "output": {
+    "variable": "market.implied_growth",
+    "unit": "ratio",
+    "entityLevel": "firm",
+    "frequency": "point"
+   },
+   "mathematicalForm": "EV = sum_{t=1..N} FCF0(1+g)^t/(1+r)^t + FCF_N(1+gT)/((r-gT)(1+r)^N), g를 해로 구함",
+   "economicMeaning": "현재 가격이 요구하는 성장 가정을 역산한다. 할인율·말기성장·기간 가정마다 다른 g가 나오므로 단일 시장 기대로 식별되지 않는다.",
+   "scope": {
+    "markets": [
+     "KR",
+     "US"
+    ],
+    "industries": [
+     "all"
+    ],
+    "entityLevel": "firm",
+    "sample": "설계"
+   },
+   "horizonDays": [
+    0,
+    0
+   ],
+   "conditionsHold": [
+    "FCF 정의·주식수·순부채 일관",
+    "r > gT"
+   ],
+   "conditionsFail": [
+    "FCF0<=0",
+    "당시 컨센서스 없음"
+   ],
+   "observedEffect": null,
+   "uncertainty": "격자 결과의 폭 자체가 비식별성의 측정",
+   "sources": [
+    "KR",
+    "E",
+    "MR"
+   ],
+   "lineage": "VALUATION-GAP",
+   "allowedUse": "가정 민감도 계산(reasoning.implied_growth_grid)",
+   "prohibitedInference": [
+    "근거 없는 기대수익",
+    "종목 추천",
+    "격자 한 점을 '시장 기대'로 인용"
+   ],
+   "nextTest": "가정 민감도와 원천 적격성; 전향 사례는 별도 승인"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [
+    {
+     "inputs": [
+      "semis.export_volume_kr"
+     ],
+     "output": "firm.memory_bit_shipments",
+     "reason": "디플레이트 물량지수를 기업 비트 출하의 독립 관측으로 쓰지 않음"
+    }
+   ],
+   "counterEvidence": [],
+   "dataLimits": [
+    "빈티지 없음(REVISED_HISTORY)",
+    "USD 가격지수: 환율·믹스 포함"
+   ],
+   "dataLineage": [
+    "ECOS-trade-indices-current"
+   ],
+   "audit": {
+    "priorVersion": 2,
+    "priorRef": "20c8f173e0839a4a747b4590291eb319c98d5dc2",
+    "priorState": "IDENTITY_REPRODUCED",
+    "priorUse": "IDENTITY_CALC",
+    "verdict": "CORRECTED",
+    "changes": [
+     {
+      "field": "relationKind/state",
+      "before": "IDENTITY / IDENTITY_REPRODUCED",
+      "after": "IDENTITY_WITH_RESIDUAL / APPROXIMATE_INDEX_RELATION_MEASURED_RESIDUAL",
+      "reason": "로그 잔차 최대 2.72%가 있는 관계를 정확한 관측 등식으로 표기",
+      "evidence": "PR #395 review 7256345969"
+     }
+    ]
+   },
+   "id": "RP-016",
+   "title": "반도체 수출 금액지수 ≈ 가격지수 x 물량지수 (잔차 존재, 물량은 디플레이트 산출)",
+   "type": "A",
+   "relationKind": "IDENTITY_WITH_RESIDUAL",
+   "direction": "+",
+   "state": "APPROXIMATE_INDEX_RELATION_MEASURED_RESIDUAL",
+   "use": "IDENTITY_CALC",
+   "inputs": [
+    {
+     "variable": "semis.export_price_kr",
+     "unit": "index",
+     "entityLevel": "country_industry",
+     "frequency": "monthly"
+    },
+    {
+     "variable": "semis.export_volume_kr",
+     "unit": "index",
+     "entityLevel": "country_industry",
+     "frequency": "monthly"
+    }
+   ],
+   "output": {
+    "variable": "semis.export_value_kr",
+    "unit": "usd_or_index",
+    "entityLevel": "country_industry",
+    "frequency": "monthly"
+   },
+   "mathematicalForm": "ln(V) = ln(P) + ln(Q) - ln(100) + e; YoY 분산 분해 Cov(dlnV,dlnP)/Var(dlnV)",
+   "economicMeaning": "2013-2026 수출 금액 변동은 주로 가격(87.7%)이 만들었고 물량은 12.4%였다. 물량지수는 금액을 가격으로 나눈 구성값이라 독립된 물리 관측이 아니다.",
+   "scope": {
+    "markets": [
+     "KR"
+    ],
+    "industries": [
+     "semiconductor"
+    ],
+    "entityLevel": "country_industry",
+    "sample": "ECOS 402Y014/403Y001/403Y002 30911AA, 2013-01~2026-10, 현재 개정값"
+   },
+   "horizonDays": [
+    0,
+    31
+   ],
+   "conditionsHold": [
+    "같은 품목 분류·기준년"
+   ],
+   "conditionsFail": [
+    "DRAM/NAND 품목가(기본분류에 없음)",
+    "과거 시점 값(빈티지 없음)"
+   ],
+   "observedEffect": {
+    "statistic": "variance_share",
+    "price": 0.877,
+    "volume": 0.124,
+    "corrPriceVolume": 0.101,
+    "logResidualMean": 0.0094,
+    "logResidualSd": 0.0076,
+    "logResidualMaxAbs": 0.0272,
+    "months": 166,
+    "yoyMonths": 154,
+    "reproducedHere": true
+   },
+   "uncertainty": "항등식 잔차 평균 0.94%(통화·연쇄 기준 차이 추정, 미대사). #383의 'identity_residual_sd 0.0097'과 정의가 달라 일치하지 않음",
+   "sources": [
+    "ECOS383"
+   ],
+   "lineage": "ECOS-SEMI-383",
+   "allowedUse": "금액 변화의 가격/물량 분해(정확 산술)",
+   "prohibitedInference": [
+    "물량지수를 독립 물리 관측으로 사용",
+    "가격지수를 DRAM 계약가로 사용",
+    "현재 개정값으로 과거 시점 판단"
+   ],
+   "nextTest": "ECOS 최초 공표값 스냅샷 전향 수집"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [
+    {
+     "inputs": [
+      "portfolio.average_exposure"
+     ],
+     "output": "portfolio.net_excess_vs_etf",
+     "reason": "노출 차이를 신호 알파로 귀속 금지"
+    }
+   ],
+   "counterEvidence": [],
+   "dataLimits": [],
+   "dataLineage": [
+    "KR-replay-v16-top120",
+    "SPY-TR-1993"
+   ],
+   "audit": null,
+   "id": "RP-017",
+   "title": "전략 간 CAGR 차이는 대부분 평균 노출 차이다",
+   "type": "G",
+   "relationKind": "DECOMPOSITION_CONSTRAINT",
+   "direction": "+",
+   "state": "REPLICATED_TWO_LINEAGES",
+   "use": "CONSTRAINT_ONLY",
+   "inputs": [
+    {
+     "variable": "portfolio.average_exposure",
+     "unit": "pct",
+     "entityLevel": "portfolio",
+     "frequency": "full_sample"
+    }
+   ],
+   "output": {
+    "variable": "portfolio.cagr_difference",
+    "unit": "pp_per_year",
+    "entityLevel": "portfolio",
+    "frequency": "full_sample"
+   },
+   "mathematicalForm": "성과차 = LEVEL(평균 노출) + TIMING(동일 평균 노출 대비)",
+   "economicMeaning": "신호의 가치는 같은 평균 노출의 고정 배분 대비로만 읽는다. 원시 CAGR 비교는 노출 선택을 신호 성과로 오인한다.",
+   "scope": {
+    "markets": [
+     "KR",
+     "US"
+    ],
+    "industries": [
+     "semiconductor",
+     "market"
+    ],
+    "entityLevel": "portfolio",
+    "sample": "#360 KR 반도체 틸트, #358 US SPY/BIL"
+   },
+   "horizonDays": [
+    365,
+    5000
+   ],
+   "conditionsHold": [
+    "동일 평균 노출 대조"
+   ],
+   "conditionsFail": [
+    "노출이 의도된 위험 선호인 경우(별도 판단)"
+   ],
+   "observedEffect": {
+    "kr360": "B1 반도체 상시 19.7% vs KODEX 10.1%, A-P +0.6 [-1.1,+2.6]",
+    "us358": "VM1T SPY 대비 -1.82%p/년, 순수 TIMING +0.034 [-0.92,+0.82]"
+   },
+   "uncertainty": "두 계보의 노출된 역사",
+   "sources": [
+    "EXPORT",
+    "MVMA",
+    "E"
+   ],
+   "lineage": "EXPOSURE-LEVEL",
+   "independentSupport": [
+    {
+     "lineage": "EXPORT-360",
+     "source": "EXPORT",
+     "dataLineage": [
+      "KR-replay-v16-top120",
+      "MOTIE-first-release"
+     ]
+    },
+    {
+     "lineage": "MVMA-358",
+     "source": "MVMA",
+     "dataLineage": [
+      "SPY-TR-1993",
+      "SHILLER-single-revision"
+     ]
+    }
+   ],
+   "allowedUse": "모든 성과 비교의 대조 요구",
+   "prohibitedInference": [
+    "원시 CAGR 우위를 신호 증거로"
+   ],
+   "nextTest": "모든 후속 비교에 동일 평균 노출 대조를 의무화"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [
+    "RP-004",
+    "RP-005"
+   ],
+   "conflictsWith": [],
+   "blocks": [
+    {
+     "inputs": [
+      "firm.sue_next"
+     ],
+     "output": "equity.stock_excess_return",
+     "reason": "실적 예측->가격 직접 연결 금지(시장 기대 비교 필요)"
+    },
+    {
+     "inputs": [
+      "industry.sales_growth_change"
+     ],
+     "output": "equity.industry_excess_return",
+     "reason": "가격 반영"
+    },
+    {
+     "inputs": [
+      "firm.operating_income"
+     ],
+     "output": "equity.stock_excess_return",
+     "reason": "시장 기대 미측정 상태의 이익->초과수익 직접 연결 금지"
+    }
+   ],
+   "counterEvidence": [],
+   "dataLimits": [],
+   "dataLineage": [
+    "DART-periodic-filings-KR",
+    "SEC-capex-sp500"
+   ],
+   "audit": {
+    "priorVersion": 2,
+    "priorRef": "d0fd22ab836b9f86f6ed9bc746a922f770bcf6f2",
+    "priorState": "REPLICATED_TWO_LINEAGES",
+    "priorUse": "CONSTRAINT_ONLY",
+    "verdict": "CORRECTED",
+    "changes": [
+     {
+      "field": "economicMeaning",
+      "before": "예측 가능한 실적 변화는 대형주 가격에 대부분 반영돼 있었다",
+      "after": "증분 수익 미지지 관측 + 가격 반영은 해석으로 한정",
+      "reason": "증분 수익이 지지되지 않았다는 관측보다 강한 주장",
+      "evidence": "PR #395 review comment 7254282146"
+     }
+    ]
+   },
+   "id": "RP-018",
+   "title": "실물·실적 예측력이 있어도 가격 예측력은 별도 관문",
+   "type": "F",
+   "relationKind": "CONSTRAINT",
+   "direction": "none",
+   "state": "REPLICATED_TWO_LINEAGES",
+   "use": "CONSTRAINT_ONLY",
+   "inputs": [
+    {
+     "variable": "firm.sue_next",
+     "unit": "std",
+     "entityLevel": "firm",
+     "frequency": "quarterly"
+    },
+    {
+     "variable": "industry.sales_growth_change",
+     "unit": "pp",
+     "entityLevel": "industry",
+     "frequency": "52w"
+    }
+   ],
+   "output": {
+    "variable": "equity.stock_excess_return",
+    "unit": "pp",
+    "entityLevel": "firm",
+    "frequency": "h126"
+   },
+   "mathematicalForm": "P(실적 예측) 통과 & P(가격 예측) 실패가 두 연구에서 관측",
+   "economicMeaning": "두 연구에서 실적·실물 변화의 예측력은 관측됐으나 공개 이후 증분 수익은 지지되지 않았다(KR 발표 전 +3.42%p는 서술 관찰). '가격에 이미 반영'은 하나의 해석이며 식별된 메커니즘이나 보편적 시장 기대가 아니다. 이 카드는 실적 정확도에서 알파를 추론하는 논리를 막는 제약으로만 쓴다.",
+   "scope": {
+    "markets": [
+     "KR",
+     "US"
+    ],
+    "industries": [
+     "all"
+    ],
+    "entityLevel": "firm_or_industry",
+    "sample": "#354 E-A/E-B, #355 S1 보조/IC-1"
+   },
+   "horizonDays": [
+    90,
+    366
+   ],
+   "conditionsHold": [
+    "대형주",
+    "공개 실현 실적"
+   ],
+   "conditionsFail": [
+    "시장 기대(컨센서스)와의 괴리가 측정된 경우 — 미검증",
+    "가격 반영의 원인(정보 선반영·위험 보상·표본 문제)은 구분되지 않음"
+   ],
+   "observedEffect": {
+    "354": "E-A 0.44 SUPPORTED, E-B -0.78 [-3.85,+2.38]",
+    "355": "매출 -6.18 보조, IC-1 +0.83 [-0.79,2.73]"
+   },
+   "uncertainty": "두 계보 모두 노출 역사, 대형주",
+   "sources": [
+    "SUE",
+    "CAP",
+    "E"
+   ],
+   "lineage": "PRICED-IN",
+   "independentSupport": [
+    {
+     "lineage": "EARNINGS-354",
+     "source": "SUE",
+     "dataLineage": [
+      "DART-periodic-filings-KR",
+      "KR-replay-v16-top120"
+     ]
+    },
+    {
+     "lineage": "INDUSTRY-355",
+     "source": "CAP",
+     "dataLineage": [
+      "SEC-capex-sp500",
+      "SIC-current"
+     ]
+    }
+   ],
+   "allowedUse": "체인의 마지막 연결 차단(기대 비교 요구)",
+   "prohibitedInference": [
+    "실적 예측 정확도를 투자 알파로",
+    "'가격 반영'을 증명된 사실로 인용"
+   ],
+   "nextTest": "당시 시장 기대(컨센서스 또는 가격 내재) 대비 예측 오차의 증분"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [],
+   "dataLimits": [],
+   "dataLineage": [
+    "BRK-letter-2007"
+   ],
+   "audit": null,
+   "id": "RP-019",
+   "title": "증분 투하자본 수익률 = 이익 증분 / 추가 투하자본",
+   "type": "A",
+   "relationKind": "IDENTITY",
+   "direction": "+",
+   "state": "IDENTITY",
+   "use": "IDENTITY_CALC",
+   "inputs": [
+    {
+     "variable": "firm.delta_earnings",
+     "unit": "currency",
+     "entityLevel": "firm",
+     "frequency": "multi_year"
+    },
+    {
+     "variable": "firm.incremental_capital",
+     "unit": "currency",
+     "entityLevel": "firm",
+     "frequency": "multi_year"
+    }
+   ],
+   "output": {
+    "variable": "firm.incremental_return",
+    "unit": "ratio",
+    "entityLevel": "firm",
+    "frequency": "multi_year"
+   },
+   "mathematicalForm": "incremental_return = delta_earnings / incremental_capital (같은 세전·세후 기준)",
+   "economicMeaning": "버핏 2007: 같은 이익 성장도 필요한 자본이 다르면 소유자 가치가 다르다. See's(이익 5->82백만, 추가 자본 32백만) vs FlightSafety(세전 111->270, 증분 투자 509백만).",
+   "scope": {
+    "markets": [
+     "all"
+    ],
+    "industries": [
+     "all"
+    ],
+    "entityLevel": "firm",
+    "sample": "회계 산술"
+   },
+   "horizonDays": [
+    365,
+    20000
+   ],
+   "conditionsHold": [
+    "이익·자본의 기간·세전후 기준 일치"
+   ],
+   "conditionsFail": [
+    "자본 정의 혼용(순유형자산 vs 총자산)",
+    "M&A로 인한 자본 증분"
+   ],
+   "observedEffect": {
+    "BRK2007_FlightSafety": {
+     "deltaPretax": 159,
+     "incrementalInvestment": 509,
+     "unit": "USD million",
+     "incrementalPretaxReturn": "0.312 (본 원장 산술)"
+    }
+   },
+   "uncertainty": "정확 산술. 미래 지속성은 RP-020 가설",
+   "sources": [
+    "BRK2007"
+   ],
+   "lineage": "BUFFETT-LETTER-2007",
+   "allowedUse": "정확 계산(reasoning.incremental_return)",
+   "prohibitedInference": [
+    "과거 증분 수익률을 미래 지속으로 가정"
+   ],
+   "nextTest": "KR/US 기업별 증분 ROIC의 다음 연도 지속성(실적 관문, 가격 미사용)"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [
+    "성공 투자자 생존편향",
+    "QMJ: 품질 가격은 시기에 따라 변함(품질이 싸게 거래될 때만 이후 수익 높음)"
+   ],
+   "dataLimits": [
+    "KR ROIC 의미 미검증"
+   ],
+   "dataLineage": [
+    "BRK-letter-2007"
+   ],
+   "audit": null,
+   "id": "RP-020",
+   "title": "지속 가능한 경쟁우위(해자)가 높은 자본수익률을 유지시킨다(투자자 가설)",
+   "type": "C",
+   "relationKind": "CAUSAL_HYPOTHESIS",
+   "direction": "+",
+   "state": "EXTERNAL_HYPOTHESIS",
+   "use": "CANDIDATE_ONLY",
+   "inputs": [
+    {
+     "variable": "firm.moat_durability",
+     "unit": "qualitative",
+     "entityLevel": "firm",
+     "frequency": "multi_year"
+    }
+   ],
+   "output": {
+    "variable": "firm.return_on_capital",
+    "unit": "ratio",
+    "entityLevel": "firm",
+    "frequency": "annual"
+   },
+   "mathematicalForm": null,
+   "economicMeaning": "경쟁 압력은 높은 수익을 공격하므로 저원가·브랜드 같은 장벽이 있어야 유지된다. 버핏은 빠르고 지속적으로 변하는 산업을 기준에서 제외했다.",
+   "scope": {
+    "markets": [
+     "all"
+    ],
+    "industries": [
+     "stable_industries"
+    ],
+    "entityLevel": "firm",
+    "sample": "버크셔 2007 서한(주장)"
+   },
+   "horizonDays": [
+    1825,
+    20000
+   ],
+   "conditionsHold": [
+    "안정 산업",
+    "슈퍼스타 경영자 의존 아님"
+   ],
+   "conditionsFail": [
+    "빠르고 지속적인 변화 산업(서한 원문 제외 기준) — 메모리 반도체 적용 부적합 가능성",
+    "6-12개월 지평"
+   ],
+   "observedEffect": null,
+   "uncertainty": "투자자 원문 주장, 로컬 검증 없음. 해자 측정 정의 없음",
+   "sources": [
+    "BRK2007",
+    "QMJ"
+   ],
+   "lineage": "BUFFETT-LETTER-2007",
+   "allowedUse": "실적 예측 연구 후보(ROIC 지속성)",
+   "prohibitedInference": [
+    "반도체 메모리에 해자 가정 자동 적용",
+    "품질=초과수익 직접 연결"
+   ],
+   "nextTest": "ROIC 수준·변동성의 다음 연도 ROIC 예측력 vs 산업 평균회귀 기준(가격 미사용)"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [
+    "RP-019"
+   ],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [],
+   "dataLimits": [],
+   "dataLineage": [],
+   "audit": null,
+   "id": "RP-021",
+   "title": "안정 ROC 하 기대 EBIT 성장 = 재투자율 x 자본수익률",
+   "type": "A",
+   "relationKind": "IDENTITY_WITH_ASSUMPTIONS",
+   "direction": "+",
+   "state": "IDENTITY_CONDITIONAL",
+   "use": "IDENTITY_CALC",
+   "inputs": [
+    {
+     "variable": "firm.reinvestment_rate",
+     "unit": "ratio",
+     "entityLevel": "firm",
+     "frequency": "annual"
+    },
+    {
+     "variable": "firm.return_on_capital",
+     "unit": "ratio",
+     "entityLevel": "firm",
+     "frequency": "annual"
+    }
+   ],
+   "output": {
+    "variable": "firm.ebit_growth_expected",
+    "unit": "ratio",
+    "entityLevel": "firm",
+    "frequency": "annual"
+   },
+   "mathematicalForm": "g_EBIT = RR x ROC; RR=(CAPEX-Dep+dNWC)/EBIT(1-t)",
+   "economicMeaning": "성장은 공짜가 아니다. 재투자 없이 성장하거나 재투자 없이 높은 ROC를 가정하면 내부 모순이다. Damodaran 11장 'Stable Return on Capital Scenario'의 식이며 ROC가 변하면 추가 항이 필요하다.",
+   "scope": {
+    "markets": [
+     "all"
+    ],
+    "industries": [
+     "all"
+    ],
+    "entityLevel": "firm",
+    "sample": "가치평가 항등식"
+   },
+   "horizonDays": [
+    365,
+    3650
+   ],
+   "conditionsHold": [
+    "신규 투자 ROC = 기존 ROC(안정)"
+   ],
+   "conditionsFail": [
+    "ROC 변화 국면(사이클 산업 전환점)",
+    "음의 EBIT"
+   ],
+   "observedEffect": null,
+   "uncertainty": "조건부 항등식",
+   "sources": [
+    "DAM11"
+   ],
+   "lineage": "DAMODARAN-GROWTH",
+   "allowedUse": "시나리오 일관성 검사(reasoning.expected_ebit_growth)",
+   "prohibitedInference": [
+    "사이클 전환점에서 안정 ROC 가정",
+    "성장률만 가정하고 재투자 생략"
+   ],
+   "nextTest": "해당 없음(항등식). 입력 원천 적격성만"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [],
+   "dataLimits": [],
+   "dataLineage": [],
+   "audit": null,
+   "id": "RP-022",
+   "title": "매출 = 물량 x 단가 (성장률은 곱셈 결합)",
+   "type": "A",
+   "relationKind": "IDENTITY",
+   "direction": "+",
+   "state": "IDENTITY",
+   "use": "IDENTITY_CALC",
+   "inputs": [
+    {
+     "variable": "firm.volume",
+     "unit": "units",
+     "entityLevel": "firm",
+     "frequency": "quarterly"
+    },
+    {
+     "variable": "firm.asp",
+     "unit": "currency_per_unit",
+     "entityLevel": "firm",
+     "frequency": "quarterly"
+    }
+   ],
+   "output": {
+    "variable": "firm.revenue",
+    "unit": "currency",
+    "entityLevel": "firm",
+    "frequency": "quarterly"
+   },
+   "mathematicalForm": "R = Q x P; g_R = (1+g_Q)(1+g_P) - 1",
+   "economicMeaning": "물량 +10%, 가격 -5%는 매출 +4.5%이지 +5%가 아니다. 제품 믹스가 다르면 평균 단가 자체가 믹스의 함수다.",
+   "scope": {
+    "markets": [
+     "all"
+    ],
+    "industries": [
+     "all"
+    ],
+    "entityLevel": "firm",
+    "sample": "산술"
+   },
+   "horizonDays": [
+    0,
+    3650
+   ],
+   "conditionsHold": [
+    "같은 기간·같은 제품 집합"
+   ],
+   "conditionsFail": [
+    "믹스 변화가 있는 집계 ASP(분해 필요)"
+   ],
+   "observedEffect": null,
+   "uncertainty": "정확 산술",
+   "sources": [],
+   "lineage": "ACCOUNTING-IDENTITY",
+   "allowedUse": "정확 계산(reasoning.revenue_from_volume_price)",
+   "prohibitedInference": [
+    "성장률 덧셈 근사"
+   ],
+   "nextTest": "해당 없음"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [],
+   "dataLimits": [],
+   "dataLineage": [],
+   "audit": null,
+   "id": "RP-023",
+   "title": "영업이익 = 매출 - 변동비 - 고정비 (영업 레버리지는 비용 구조를 알아야 계산)",
+   "type": "A",
+   "relationKind": "IDENTITY",
+   "direction": "+",
+   "state": "IDENTITY",
+   "use": "IDENTITY_CALC",
+   "inputs": [
+    {
+     "variable": "firm.revenue",
+     "unit": "currency",
+     "entityLevel": "firm",
+     "frequency": "quarterly"
+    },
+    {
+     "variable": "firm.cost_structure",
+     "unit": "ratio_and_currency",
+     "entityLevel": "firm",
+     "frequency": "quarterly"
+    }
+   ],
+   "output": {
+    "variable": "firm.operating_income",
+    "unit": "currency",
+    "entityLevel": "firm",
+    "frequency": "quarterly"
+   },
+   "mathematicalForm": "OI = R(1-v) - F",
+   "economicMeaning": "매출 변화가 이익을 얼마나 바꾸는지는 변동비율 v와 고정비 F에 달렸다. 둘을 모르면 이익은 UNKNOWN이다.",
+   "scope": {
+    "markets": [
+     "all"
+    ],
+    "industries": [
+     "all"
+    ],
+    "entityLevel": "firm",
+    "sample": "산술"
+   },
+   "horizonDays": [
+    0,
+    3650
+   ],
+   "conditionsHold": [
+    "v, F가 해당 기간에 안정"
+   ],
+   "conditionsFail": [
+    "재고평가손실·일회성 비용",
+    "가동률 급변(고정비 흡수)"
+   ],
+   "observedEffect": null,
+   "uncertainty": "정확 산술, 모수 미상 시 UNKNOWN",
+   "sources": [],
+   "lineage": "ACCOUNTING-IDENTITY",
+   "allowedUse": "정확 계산(reasoning.operating_income)",
+   "prohibitedInference": [
+    "과거 이익탄력성을 고정 계수로 사용"
+   ],
+   "nextTest": "기업 공시 원가 구조 원천 적격성"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [],
+   "dataLimits": [],
+   "dataLineage": [
+    "OAKTREE-memos"
+   ],
+   "audit": null,
+   "id": "RP-024",
+   "title": "위험은 변동성이 아니라 영구 손실 가능성; 가격과 가치의 관계가 핵심(투자자 원칙)",
+   "type": "C",
+   "relationKind": "CAUSAL_HYPOTHESIS",
+   "direction": "none",
+   "state": "EXTERNAL_HYPOTHESIS",
+   "use": "CONTEXT_ONLY",
+   "inputs": [
+    {
+     "variable": "firm.enterprise_value",
+     "unit": "currency",
+     "entityLevel": "firm",
+     "frequency": "point"
+    }
+   ],
+   "output": {
+    "variable": "portfolio.net_excess_vs_etf",
+    "unit": "pp_per_year",
+    "entityLevel": "portfolio",
+    "frequency": "h126_h252"
+   },
+   "mathematicalForm": null,
+   "economicMeaning": "막스: 투자자가 두려워하는 것은 변동성이 아니라 영구 손실이며, 좋은 자산도 비싸게 사면 나쁜 투자가 된다. 가치 추정 없이 가격만 보는 체인은 이 원칙을 충족하지 않는다.",
+   "scope": {
+    "markets": [
+     "all"
+    ],
+    "industries": [
+     "all"
+    ],
+    "entityLevel": "portfolio",
+    "sample": "Oaktree 메모 2003, 2014"
+   },
+   "horizonDays": [
+    365,
+    20000
+   ],
+   "conditionsHold": [
+    "독립적 가치 추정 존재"
+   ],
+   "conditionsFail": [
+    "가치 추정이 가격에서 역산된 경우(순환)"
+   ],
+   "observedEffect": null,
+   "uncertainty": "원칙·주장, 검증 아님",
+   "sources": [
+    "MARKS2003",
+    "MARKS2014"
+   ],
+   "lineage": "MARKS-MEMOS",
+   "allowedUse": "평가 기준(영구 손실·낙폭 별도 보고) 맥락",
+   "prohibitedInference": [
+    "저평가 점수=초과수익(#358 H1 NOT_SUPPORTED)"
+   ],
+   "nextTest": "해당 없음(원칙). 평가 프로토콜에 영구손실 지표 포함"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [],
+   "dataLimits": [
+    "DRAMeXchange 계약가 이력 유료(Silver+)",
+    "DART XBRL에 세그먼트 비트 출하·ASP 구조화 항목 없음(사업보고서 본문 서술)",
+    "FnGuide/I/B/E/S 컨센서스 이력 약관·유료",
+    "공개 정보 부재가 아니라 적격화된(admitted) 입력 부재다: SK하이닉스 SEC 6-K(2026-01~09 분기보고서, accession 0001193125-26-461909) §II.2.B에 Q3 DRAM 출하 「around 10%」 증가·ASP 「high-twenties percentage range」 상승, NAND 출하 「decreased slightly」·ASP 「mid-twenties」 상승(전 분기 대비)이 서술 구간으로 있다. 절대 비트 수량·DRAM/NAND 매출 금액은 없고(반도체 단일 부문), 가동률 100%, 생산능력은 원화 금액(물리 비트 아님). 2026-11-29 원문 확인, 과거 빈티지·최초 공개 시점 적격화는 미수행"
+   ],
+   "dataLineage": [],
+   "audit": null,
+   "id": "RP-025",
+   "title": "메모리 반도체 제품가격·기업 세그먼트 물량/ASP·당시 컨센서스 원천 부재",
+   "type": "I",
+   "relationKind": "DATA_GAP",
+   "direction": "none",
+   "state": "SOURCE_BLOCKED",
+   "use": "CONSTRAINT_ONLY",
+   "inputs": [
+    {
+     "variable": "semis.memory_contract_price",
+     "unit": "usd_per_unit",
+     "entityLevel": "product",
+     "frequency": "monthly"
+    }
+   ],
+   "output": {
+    "variable": "firm.segment_revenue_memory",
+    "unit": "currency",
+    "entityLevel": "firm_segment",
+    "frequency": "quarterly"
+   },
+   "mathematicalForm": null,
+   "economicMeaning": "제품가격->기업 매출 경로의 핵심 입력이 없다. 체인은 이 지점에서 HOLD가 된다.",
+   "scope": {
+    "markets": [
+     "KR"
+    ],
+    "industries": [
+     "semiconductor"
+    ],
+    "entityLevel": "firm_segment",
+    "sample": "원천 조사"
+   },
+   "horizonDays": [
+    0,
+    0
+   ],
+   "conditionsHold": [],
+   "conditionsFail": [],
+   "observedEffect": null,
+   "uncertainty": "",
+   "sources": [
+    "E",
+    "ECOS383",
+    "SKH6K"
+   ],
+   "lineage": "DATA-GAP-SEMI",
+   "missingVariables": [
+    "semis.memory_contract_price",
+    "firm.memory_bit_shipments",
+    "firm.segment_revenue_memory",
+    "firm.volume",
+    "firm.asp",
+    "firm.cost_structure",
+    "consensus.firm_expectation"
+   ],
+   "missingNote": "firm.volume/asp/cost_structure는 이 카드 범위(KR 반도체)에서 적격화된 정량 입력이 없다는 뜻. 공개 서술 구간(6-K 등)은 존재하나 미적격. 다른 산업은 별도 적격성",
+   "allowedUse": "HOLD 사유 제공",
+   "prohibitedInference": [
+    "부재를 0이나 무신호로 처리"
+   ],
+   "nextTest": "무료 현물가 전향 스냅샷, DART 원문 세그먼트 서술 파싱 적격성"
+  },
+  {
+   "version": 2,
+   "causalVerified": false,
+   "liveAuthorized": false,
+   "dependsOn": [],
+   "conflictsWith": [],
+   "blocks": [],
+   "counterEvidence": [
+    "#310 §7 사전 선택 사례: 삼성SDI 2024Q1, B1 +0.015, B2 +0.043, 실제 -0.043(로그). 절대오차 0.058 -> 0.086(+0.028). SK하이닉스 +0.893 등 전자 동료는 배터리 수요를 식별하지 않음"
+   ],
+   "dataLimits": [
+    "산업 분류 v4 재구성 구간(DATA_FOUNDATION_INSUFFICIENT_V4)",
+    "Top120 대형주만",
+    "H2 수익 대조 DATA_BLOCKED(거버넌스)"
+   ],
+   "dataLineage": [
+    "DART-preliminary-308",
+    "KR-industry-v4"
+   ],
+   "audit": null,
+   "id": "RP-026",
+   "title": "동업종 조기 잠정공시 -> 같은 분기 미공시 기업 매출 증가율(금융·유틸리티 집중)",
+   "type": "E",
+   "relationKind": "ASSOCIATION",
+   "direction": "+",
+   "state": "CONDITIONAL_ASSOCIATION",
+   "use": "CANDIDATE_ONLY",
+   "inputs": [
+    {
+     "variable": "industry.peer_early_revenue_growth",
+     "unit": "log_yoy",
+     "entityLevel": "industry_peer_group",
+     "frequency": "quarterly"
+    },
+    {
+     "variable": "market.early_revenue_growth",
+     "unit": "log_yoy",
+     "entityLevel": "market",
+     "frequency": "quarterly"
+    },
+    {
+     "variable": "firm.revenue_growth_prior_q",
+     "unit": "log_yoy",
+     "entityLevel": "firm",
+     "frequency": "quarterly"
+    }
+   ],
+   "output": {
+    "variable": "firm.revenue_growth_same_q",
+    "unit": "log_yoy",
+    "entityLevel": "firm",
+    "frequency": "quarterly"
+   },
+   "mathematicalForm": "B2 = B1 + 같은 산업 조기 공시자 평균; 확장 OLS(분기 <= q-2 학습), 분기별 MSE_B1 - MSE_B2 평균(NW lag 2)",
+   "economicMeaning": "업종 공통 매출 충격이 먼저 공시한 동료 숫자에 드러난다. 개선의 89.4%가 금융, 14.9%가 에너지·유틸리티이며 두 업종을 빼면 개선이 없다. 같은 산업이라는 사실이 경제적 전달을 뜻하지 않는다.",
+   "scope": {
+    "markets": [
+     "KR"
+    ],
+    "industries": [
+     "financials",
+     "energy_utilities"
+    ],
+    "entityLevel": "firm",
+    "sample": "#310 PIT Top120, 표본 외 1,987행/45분기 2015Q2-2026Q2, 산업 v4(엄격 PIT 아님)"
+   },
+   "horizonDays": [
+    0,
+    20
+   ],
+   "conditionsHold": [
+    "동업종 조기 공시자 >= 2",
+    "시장 조기 공시자 >= 5",
+    "자기 직전 분기 값 존재",
+    "업종 공통 매출 충격(금리·요금·연료)"
+   ],
+   "conditionsFail": [
+    "금융·에너지유틸리티 외 12개 업종(제외 시 -0.000075)",
+    "영업이익 목표(Δ +0.000028, p 0.76)",
+    "6-12개월 지평(목표 자신의 공시까지 중앙값 9세션)"
+   ],
+   "observedEffect": {
+    "statistic": "mean_quarterly_mse_reduction",
+    "estimate": 0.001328,
+    "interval": [
+     0.00034,
+     0.00232
+    ],
+    "pNW": 0.0085,
+    "oosR2": [
+     0.348,
+     0.369
+    ],
+    "industryPermutationP": 0.005,
+    "rows": 1987,
+    "quarters": 45,
+    "verdictUnderOriginalRule": "H1 KEEP"
+   },
+   "uncertainty": "노출된 KR 역사, 금융 매출 정의 이질, 파싱 오류 일부(절단 1.3%), 같은 자료 계보의 진단들. 거시 지표로 설명되는지는 미검정",
+   "sources": [
+    "ITT310",
+    "E"
+   ],
+   "lineage": "ITT-310",
+   "allowedUse": "같은 분기 실적 추정의 후보·맥락(9세션 선행)",
+   "prohibitedInference": [
+    "전이 계수 사용",
+    "가격·수익 예측",
+    "6-12개월 종목 선택",
+    "같은 산업 => 직접 경제 전달(삼성SDI 반례)",
+    "공급사-고객 인과 경로로 해석"
+   ],
+   "nextTest": "공개 거시·제품 노출이 금융·유틸리티 신호를 설명하는지(별도 사양·승인). 봉인 KR 수익 재개 금지"
+  }
+ ]
+}

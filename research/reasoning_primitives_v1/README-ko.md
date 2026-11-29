@@ -1,3 +1,44 @@
+# Investment · 최소 경제 추론 원장 (v2 갱신)
+
+2026-11-29 · `AUTHOR_VALIDATION_ONLY` · 아래 v1 본문은 그대로 보존한다.
+
+## v2에서 바뀐 것
+
+| 산출물 | 내용 |
+|---|---|
+| [`ledger-v2.json`](ledger-v2.json) | 26카드(v1 감사 15 + 근거 확인 신규 11). 유형 A–I, 입력·출력 변수의 단위·실체 수준·주기, 지평(일), 성립/불성립 조건, 관측 효과(미확인은 null), 원천·계보·자료 계보, 반대 증거, 의존·차단 관계, 허용/금지 추론, 감사 이력 |
+| [`reasoning.py`](reasoning.py) | 결정론적 탐색·연결 검사·제약 차단·계보 중복 제거·항등식/시나리오 계산·UNKNOWN/HOLD·판단 추적. 종합 점수·가중치·확률 곱셈 없음 |
+| [`AUDIT-ko.md`](AUDIT-ko.md) | 카드별 원 보고서 대조, 정정 6건, 조사·미조사 자료 목록, 기존 연구 A–I 재분류 |
+| [`SEMICONDUCTOR-ELIGIBILITY-ko.md`](SEMICONDUCTOR-ELIGIBILITY-ko.md) | 반도체 7개 연결의 원천 적격성, ECOS 분해 재현, 합성 시연 |
+| [`LITERATURE-ko.md`](LITERATURE-ko.md) | 투자자 원문·논문 접근 수준, 미검증 메커니즘, 생존편향·반대 증거, 우선순위 |
+| [`PROTOCOL-ABC-ko.md`](PROTOCOL-ABC-ko.md) | A/B/C 비교 설계(미등록), 실제 예측 개시 최소 승인 조건 |
+
+## 사용법
+
+```bash
+python -m pytest -q tests/test_reasoning_primitives_v1.py
+```
+
+```bash
+git fetch origin claude/cool-einstein-dx3ref
+```
+
+```bash
+python -m research.reasoning_primitives_v1.semiconductor_source_only
+```
+
+```python
+from research.reasoning_primitives_v1 import reasoning as R
+L = R.Ledger.load()
+R.plan(L, {"target": "firm.operating_income", "givens": ["semis.export_value_kr"], "market": "KR", "industry": "semiconductor"})["status"]  # 'HOLD'
+```
+
+판정 의미: `COMPUTABLE_EXACT`(항등식, 입력 전부 주어짐) · `COMPUTABLE_SCENARIO`(명시 가정 필요) · `HYPOTHESIS_ONLY`(후보 관계 포함, 수치 전이 금지) · `HOLD`(제약 차단 또는 원천 차단) · `UNKNOWN`(도달 카드 없음). 계산 가능성은 논리적 판정일 뿐이다. `sourceAdmission`은 항상 `UNVERIFIED`이며(원장은 원천을 적격화하지 않음), `knownGivenSourceGaps`는 알려진 원천 공백이 있는 입력을 나열한다. 시장·산업·universe가 지정되지 않으면 카드 적용을 인정하지 않는다(`scope_check`).
+
+현재 운영에 쓸 수 있는 새 알파는 0개다. 실제 전망 생성·등록, 시장수익률 결합, 봉인 연구 재실행은 하지 않았다.
+
+---
+
 # Investment · 최소 경제 추론 원장 v1
 
 2026-11-29 · AUTHOR_SYNTHESIS_ONLY · 신규 원장, 기존 연구 결과 재계산 없음.
