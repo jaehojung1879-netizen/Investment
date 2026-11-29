@@ -115,7 +115,7 @@ def test_check_link_refuses_context_card_as_edge(ledger):
 
 
 def test_rejects_country_exports_straight_to_firm_profit(ledger):
-    r = R.evaluate_proposed_link(ledger, ["semis.export_value_kr"], "firm.operating_income", "KR")
+    r = R.evaluate_proposed_link(ledger, ["semis.export_value_kr"], "firm.operating_income", "KR", "semiconductor")
     assert r["verdict"] == "REJECTED" and r["blockedBy"][0]["by"] == "RP-007"
 
 
@@ -132,22 +132,22 @@ def test_rejects_export_acceleration_to_industry_return(ledger):
 
 
 def test_rejects_capex_boom_to_industry_return(ledger):
-    r = R.evaluate_proposed_link(ledger, ["industry.capex_growth"], "equity.industry_excess_return", "US")
+    r = R.evaluate_proposed_link(ledger, ["industry.capex_growth"], "equity.industry_excess_return", "US", universe="sp500")
     assert r["verdict"] == "REJECTED" and r["blockedBy"][0]["by"] == "RP-005"
 
 
 def test_rejects_deflated_volume_as_physical_shipments(ledger):
-    r = R.evaluate_proposed_link(ledger, ["semis.export_volume_kr"], "firm.memory_bit_shipments", "KR")
+    r = R.evaluate_proposed_link(ledger, ["semis.export_volume_kr"], "firm.memory_bit_shipments", "KR", "semiconductor")
     assert r["verdict"] == "REJECTED" and r["blockedBy"][0]["by"] == "RP-016"
 
 
 def test_rejects_exposure_level_as_signal(ledger):
-    r = R.evaluate_proposed_link(ledger, ["portfolio.average_exposure"], "portfolio.net_excess_vs_etf")
+    r = R.evaluate_proposed_link(ledger, ["portfolio.average_exposure"], "portfolio.net_excess_vs_etf", "KR", "semiconductor")
     assert r["verdict"] == "REJECTED" and r["blockedBy"][0]["by"] == "RP-017"
 
 
 def test_unsupported_relation_is_not_silently_accepted(ledger):
-    r = R.evaluate_proposed_link(ledger, ["semis.memory_contract_price"], "firm.revenue", "KR")
+    r = R.evaluate_proposed_link(ledger, ["semis.memory_contract_price"], "firm.revenue", "KR", "semiconductor")
     assert r["verdict"] == "UNSUPPORTED"
     assert any("AGGREGATION_LEVEL_MISMATCH" in x for x in r["reasons"])
     assert any("SOURCE_BLOCKED" in x for x in r["reasons"])
@@ -159,7 +159,7 @@ def test_unsupported_relation_is_not_silently_accepted(ledger):
 def test_identity_chain_is_exact_only_when_inputs_given(ledger):
     q = {"target": "firm.operating_income", "givens": ["firm.volume", "firm.asp", "firm.cost_structure"], "market": "US", "industry": "machinery"}
     r = R.plan(ledger, q)
-    assert r["status"] == "COMPUTABLE_EXACT" and r["sourceEligible"] is True
+    assert r["status"] == "COMPUTABLE_EXACT" and r["knownGivenSourceGaps"] == [] and r["sourceAdmission"] == "UNVERIFIED"
     assert set(r["trace"]["used"]) == {"RP-022", "RP-023"}
     q["givens"] = ["firm.volume", "firm.asp"]
     r = R.plan(ledger, q)
@@ -170,8 +170,8 @@ def test_identity_chain_is_exact_only_when_inputs_given(ledger):
 def test_semiconductor_givens_are_flagged_source_blocked(ledger):
     r = R.plan(ledger, {"target": "firm.operating_income", "givens": ["firm.volume", "firm.asp", "firm.cost_structure"],
                         "market": "KR", "industry": "semiconductor"})
-    assert r["status"] == "COMPUTABLE_EXACT" and r["sourceEligible"] is False
-    assert set(r["givensSourceBlocked"]) == {"firm.volume", "firm.asp", "firm.cost_structure"}
+    assert r["status"] == "COMPUTABLE_EXACT" and r["sourceAdmission"] == "UNVERIFIED"
+    assert set(r["knownGivenSourceGaps"]) == {"firm.volume", "firm.asp", "firm.cost_structure"}
 
 
 def test_missing_source_returns_hold_not_unknown(ledger):
@@ -181,8 +181,10 @@ def test_missing_source_returns_hold_not_unknown(ledger):
 
 
 def test_assumption_identity_is_scenario(ledger):
-    r = R.plan(ledger, {"target": "market.implied_growth", "givens": ["firm.enterprise_value", "firm.fcf_path"]})
+    r = R.plan(ledger, {"target": "market.implied_growth", "givens": ["firm.enterprise_value", "firm.fcf_path"], "market": "KR"})
     assert r["status"] == "COMPUTABLE_SCENARIO"
+    r = R.plan(ledger, {"target": "semis.export_value_kr", "givens": ["semis.export_price_kr", "semis.export_volume_kr"], "market": "KR", "industry": "semiconductor"})
+    assert r["status"] == "COMPUTABLE_SCENARIO"  # RP-016 carries a measured residual, not an exact equality
 
 
 def test_candidate_edge_gives_hypothesis_only_never_exact():
@@ -232,22 +234,22 @@ def test_plan_trace_lists_used_and_unused_with_reasons(ledger):
 
 
 def test_same_lineage_counted_once(ledger):
-    r = R.independent_support(ledger, ["RP-006", "RP-007", "RP-008"])
-    assert r["units"] == 3 and r["independentGroups"] == 1
+    r = R.lineage_groups(ledger, ["RP-006", "RP-007", "RP-008"])
+    assert r["units"] == 3 and r["lineageGroups"] == 1
 
 
 def test_shared_data_merges_different_lineages():
     led = _ledger([_card("A", ["a"], "b", lineage="L1", data=["D"]), _card("B", ["a"], "b", lineage="L2", data=["D"]),
                    _card("C", ["a"], "b", lineage="L3", data=["E"])], {"a": "firm", "b": "firm"})
-    r = R.independent_support(led, ["A", "B", "C"])
-    assert r["independentGroups"] == 2 and r["merges"][0]["because"] == "SHARED_DATA:D"
+    r = R.lineage_groups(led, ["A", "B", "C"])
+    assert r["lineageGroups"] == 2 and r["merges"][0]["because"] == "SHARED_DATA:D"
 
 
 def test_two_lineage_card_does_not_double_count_its_own_parent(ledger):
-    alone = R.independent_support(ledger, ["RP-018"])
-    assert alone["independentGroups"] == 2
-    with_parent = R.independent_support(ledger, ["RP-018", "RP-004", "RP-005"])
-    assert with_parent["units"] == 4 and with_parent["independentGroups"] == 2
+    alone = R.lineage_groups(ledger, ["RP-018"])
+    assert alone["lineageGroups"] == 2
+    with_parent = R.lineage_groups(ledger, ["RP-018", "RP-004", "RP-005"])
+    assert with_parent["units"] == 4 and with_parent["lineageGroups"] == 2
 
 
 # ------------------------------------------------------------------- arithmetic
@@ -303,16 +305,17 @@ def test_variance_shares_reproduce_exact_decomposition():
 
 
 def test_outputs_carry_no_investment_instruction_keys(ledger):
-    R.assert_no_forbidden_keys(R.plan(ledger, {"target": "market.implied_growth", "givens": ["firm.enterprise_value", "firm.fcf_path"]}))
+    R.assert_no_forbidden_keys(R.plan(ledger, {"target": "market.implied_growth", "givens": ["firm.enterprise_value", "firm.fcf_path"], "market": "US"}))
     with pytest.raises(ValueError):
         R.assert_no_forbidden_keys({"nested": [{"weight": 0.2}]})
 
 
-def test_context_packet_contains_constraints_and_no_numbers_from_candidates(ledger):
+def test_context_packet_carries_evidence_as_labelled_context(ledger):
     q = {"target": "equity.stock_excess_return", "givens": ["firm.operating_income"], "market": "KR", "industry": "semiconductor"}
     p = R.context_packet(ledger, q)
     assert p["planStatus"] == "HOLD" and "RP-018" in {c["id"] for c in p["cards"]}
-    assert all("observedEffect" not in c for c in p["cards"])
+    assert all(c["evidenceRole"] == "CONTEXT_NOT_TRANSFER_COEFFICIENT" for c in p["cards"])
+    assert all("counterEvidence" in c and "uncertainty" in c and "sourceAccess" in c for c in p["cards"])
 
 
 def test_committed_results_match_a_fresh_synthetic_run(tmp_path):
@@ -344,3 +347,58 @@ def test_priced_in_constraint_is_not_stated_as_proven(ledger):
     c = ledger.cards["RP-018"]
     assert "대부분 반영돼 있었다" not in c["economicMeaning"]
     assert c["audit"]["verdict"] == "CORRECTED" and c["audit"]["priorVersion"] == 2
+
+
+# ------------------------------------- non-author review 7256345969: adversarial regressions
+
+
+def test_partial_inputs_are_not_card_exists(ledger):
+    r = R.evaluate_proposed_link(ledger, ["firm.volume"], "firm.revenue", "US", "machinery")
+    assert r["verdict"] == "CARD_INCOMPLETE_INPUTS"
+    assert r["cards"][0]["card"] == "RP-022" and r["cards"][0]["missingInputs"] == ["firm.asp"]
+    full = R.evaluate_proposed_link(ledger, ["firm.volume", "firm.asp"], "firm.revenue", "US", "machinery")
+    assert full["verdict"] == "CARD_EXISTS" and full["cards"][0]["conditionsUnchecked"]
+
+
+def test_unspecified_scope_cannot_establish_applicability(ledger):
+    c = ledger.cards["RP-026"]
+    assert R.scope_check(c, "KR", None) == "SCOPE_INDUSTRY_UNSPECIFIED"
+    assert R.scope_check(c, None, "financials") == "SCOPE_MARKET_UNSPECIFIED"
+    assert R.scope_check(c, "KR", "financials") is None
+    top = ledger.cards["RP-004"]
+    assert R.scope_check(top, "KR", "financials") == "SCOPE_UNIVERSE_UNSPECIFIED"
+    assert R.scope_check(top, "KR", None, "top120") is None
+    assert R.scope_check(top, "KR", None, "kosdaq150") == "SCOPE_UNIVERSE_MISMATCH"
+
+
+def test_out_of_scope_constraint_is_precaution_not_refutation(ledger):
+    kr = R.evaluate_proposed_link(ledger, ["risk.credit_vix_signal"], "risk.drawdown_entry_prob", "KR", "market")
+    assert kr["verdict"] != "REJECTED"
+    assert [p["by"] for p in kr["precautionaryConstraints"]] == ["RP-009"]
+    us = R.evaluate_proposed_link(ledger, ["risk.credit_vix_signal"], "risk.drawdown_entry_prob", "US", "market")
+    assert us["verdict"] == "REJECTED" and us["blockedBy"][0]["by"] == "RP-009"
+
+
+def test_plan_checks_edge_metadata_and_validator_flags_it():
+    led = _ledger([_card("I1", ["a"], "b"), _card("I2", ["b"], "c")], {"a": "firm", "b": "firm", "c": "firm"})
+    led.cards["I2"]["inputs"][0]["unit"] = "pct"
+    r = R.plan(led, {"target": "c", "givens": ["a"]})
+    assert r["status"] == "UNKNOWN"
+    assert any(x["reason"].startswith("LINK_INCOMPATIBLE:b:UNIT_MISMATCH") for x in r["trace"]["rejected"])
+    assert "I2:NON_CANONICAL_VARIABLE_METADATA:b" in R.validate_ledger(led)
+
+
+def test_horizon_filter_runs_before_path_choice():
+    # Preferred path (one identity) is too long; the feasible alternative must still be found.
+    led = _ledger([_card("A1", ["a"], "c", horizon=(500, 600)),
+                   _card("B1", ["a"], "b", horizon=(10, 20)), _card("B2", ["b"], "c", horizon=(10, 20))],
+                  {"a": "firm", "b": "firm", "c": "firm"})
+    assert R.plan(led, {"target": "c", "givens": ["a"]})["trace"]["used"] == ["A1"]
+    r = R.plan(led, {"target": "c", "givens": ["a"], "horizonDays": [0, 60]})
+    assert r["status"] == "COMPUTABLE_EXACT" and r["trace"]["used"] == ["B1", "B2"]
+
+
+def test_public_partial_semis_inputs_recorded_as_not_admitted(ledger):
+    c = ledger.cards["RP-025"]
+    assert "SKH6K" in c["sources"]
+    assert any("적격화된(admitted) 입력 부재" in x for x in c["dataLimits"])

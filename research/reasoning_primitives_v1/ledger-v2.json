@@ -446,6 +446,10 @@
    "access": "READ_FULL; statistics re-computed in this branch (results/semiconductor-source-only.json)",
    "mergeState": "UNMERGED_PR_383"
   },
+  "SKH6K": {
+   "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm",
+   "access": "PRIMARY_PARTIAL 2026-11-29: 첫 79,820자 원문 확인(§II.2.B, 부문·생산능력 표). 제출일은 본문에서 미확인, PR #395 리뷰 7256345969가 제시한 날짜 2026-11-16"
+  },
   "ITT310": {
    "ref": "50055560dee54d746949d53e05cc18b5f00813f6",
    "path": "research/industry_information_transfer_v1/REPORT.md",
@@ -1014,10 +1018,10 @@
      "US"
     ],
     "industries": [
-     "sp500_sic2_current"
+     "all_sp500"
     ],
     "entityLevel": "industry",
-    "sample": "#355 S1 판단일 655개, SIC2 묶음 31%"
+    "sample": "#355 S1 판단일 655개, S&P500 현재 SIC2(묶음 31%)"
    },
    "horizonDays": [
     364,
@@ -2097,13 +2101,28 @@
    "dataLineage": [
     "ECOS-trade-indices-current"
    ],
-   "audit": null,
+   "audit": {
+    "priorVersion": 2,
+    "priorRef": "20c8f173e0839a4a747b4590291eb319c98d5dc2",
+    "priorState": "IDENTITY_REPRODUCED",
+    "priorUse": "IDENTITY_CALC",
+    "verdict": "CORRECTED",
+    "changes": [
+     {
+      "field": "relationKind/state",
+      "before": "IDENTITY / IDENTITY_REPRODUCED",
+      "after": "IDENTITY_WITH_RESIDUAL / APPROXIMATE_INDEX_RELATION_MEASURED_RESIDUAL",
+      "reason": "로그 잔차 최대 2.72%가 있는 관계를 정확한 관측 등식으로 표기",
+      "evidence": "PR #395 review 7256345969"
+     }
+    ]
+   },
    "id": "RP-016",
-   "title": "반도체 수출 금액지수 = 가격지수 x 물량지수 (물량은 디플레이트 산출)",
+   "title": "반도체 수출 금액지수 ≈ 가격지수 x 물량지수 (잔차 존재, 물량은 디플레이트 산출)",
    "type": "A",
-   "relationKind": "IDENTITY",
+   "relationKind": "IDENTITY_WITH_RESIDUAL",
    "direction": "+",
-   "state": "IDENTITY_REPRODUCED",
+   "state": "APPROXIMATE_INDEX_RELATION_MEASURED_RESIDUAL",
    "use": "IDENTITY_CALC",
    "inputs": [
     {
@@ -2873,7 +2892,8 @@
    "dataLimits": [
     "DRAMeXchange 계약가 이력 유료(Silver+)",
     "DART XBRL에 세그먼트 비트 출하·ASP 구조화 항목 없음(사업보고서 본문 서술)",
-    "FnGuide/I/B/E/S 컨센서스 이력 약관·유료"
+    "FnGuide/I/B/E/S 컨센서스 이력 약관·유료",
+    "공개 정보 부재가 아니라 적격화된(admitted) 입력 부재다: SK하이닉스 SEC 6-K(2026-01~09 분기보고서, accession 0001193125-26-461909) §II.2.B에 Q3 DRAM 출하 「around 10%」 증가·ASP 「high-twenties percentage range」 상승, NAND 출하 「decreased slightly」·ASP 「mid-twenties」 상승(전 분기 대비)이 서술 구간으로 있다. 절대 비트 수량·DRAM/NAND 매출 금액은 없고(반도체 단일 부문), 가동률 100%, 생산능력은 원화 금액(물리 비트 아님). 2026-11-29 원문 확인, 과거 빈티지·최초 공개 시점 적격화는 미수행"
    ],
    "dataLineage": [],
    "audit": null,
@@ -2920,7 +2940,8 @@
    "uncertainty": "",
    "sources": [
     "E",
-    "ECOS383"
+    "ECOS383",
+    "SKH6K"
    ],
    "lineage": "DATA-GAP-SEMI",
    "missingVariables": [
@@ -2932,7 +2953,7 @@
     "firm.cost_structure",
     "consensus.firm_expectation"
    ],
-   "missingNote": "firm.volume/asp/cost_structure는 이 카드 범위(KR 반도체)에서만 차단. 다른 산업은 별도 적격성",
+   "missingNote": "firm.volume/asp/cost_structure는 이 카드 범위(KR 반도체)에서 적격화된 정량 입력이 없다는 뜻. 공개 서술 구간(6-K 등)은 존재하나 미적격. 다른 산업은 별도 적격성",
    "allowedUse": "HOLD 사유 제공",
    "prohibitedInference": [
     "부재를 0이나 무신호로 처리"

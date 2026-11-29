@@ -21,7 +21,7 @@
 - 증거 등급 표기 오류 2건: RP-005 `QUARANTINED_DIRECTION`(Registry는 격리하지 않음, B범주) → `SECONDARY_DIRECTIONAL_ONLY`. RP-007 `NOT_SUPPORTED`(검정 판정으로 읽힘) → `NOT_ESTABLISHED`(서술 n=22).
 - 방향 암시 오류 1건: RP-012는 입력=가계 기대, 출력=SPX 수익으로 적혀 기대가 가격을 움직이는 것처럼 읽혔다. 원 문서는 방향을 식별하지 않았다고 명시한다. 동행 쌍으로 바꿨다.
 - 반대 문헌 누락 1건: RP-014에 개인 과잉반응·컨센서스 과소반응(Bordalo 외 2020)을 추가했다. 같은 변수도 집계 수준에 따라 부호가 다르다.
-- 동일 연구 중복: RP-006/007/008은 #360, RP-001/002/003은 ER-G1 단일 계보다. v2는 `lineage`·`dataLineage`를 기계적으로 병합해 독립 근거 수를 센다(`reasoning.independent_support`).
+- 동일 연구 중복: RP-006/007/008은 #360, RP-001/002/003은 ER-G1 단일 계보다. v2는 `lineage`·`dataLineage`를 기계적으로 병합해 계보 그룹 수를 센다(`reasoning.lineage_groups`). 계보 그룹은 출처 중복 제거이지 통계적으로 독립인 표본이 아니다.
 - 투자 신호 오용: 15개 모두 `causalVerified=false`, `liveAuthorized=false`이며 예측력 미검증 카드를 체인의 수치 전이 연결로 쓰는 경로는 없다(CONTEXT/CONSTRAINT는 체인 간선이 될 수 없음).
 
 ## 2. 카드별 대조
@@ -122,7 +122,24 @@
 | #356–#359, #361–#366, #368–#369 | 최초 공표, MVMA, 시장 전달·위험 | G, H, I | REGISTRY_ONLY | — |
 | AGENTS v2.13–v2.55 | 버킷 해상도·지역 쿼터·KR 팩터 지명 0 | H | 요약 | — |
 
-## 6. 남은 감사 한계
+## 6. 비저자 리뷰 반영 (PR #395 코멘트 7256345969)
+
+| 지적 | 조치 | 회귀 테스트 |
+|---|---|---|
+| `evaluate_proposed_link`가 입력 일부만 겹쳐도 `CARD_EXISTS` | 카드의 모든 입력이 제안에 있어야 `CARD_EXISTS`. 일부면 `CARD_INCOMPLETE_INPUTS`와 `missingInputs`. 산문 조건은 `conditionsUnchecked`로 표시하고 적격 판정으로 쓰지 않음 | `test_partial_inputs_are_not_card_exists` |
+| 시장·산업 미지정 시 적용 인정, `all_top120`이 무조건 와일드카드 | `scope_check`(엄격): 미지정은 `SCOPE_*_UNSPECIFIED`, `all_<u>`는 질문 universe가 `<u>`일 때만 | `test_unspecified_scope_cannot_establish_applicability` |
+| 범위 밖 제약(RP-009 미국)이 한국 제안을 거부 | 제약을 `inScope`/`outOfScope`로 분리. 범위 밖은 `precautionaryConstraints`로만 보고 | `test_out_of_scope_constraint_is_precaution_not_refutation` |
+| `plan`이 연결 검사를 쓰지 않음, 카드 변수 메타데이터 일관성 미검증 | 모든 간선에서 단위·주기·실체 수준 검사(`LINK_INCOMPATIBLE`), `validate_ledger`가 `NON_CANONICAL_VARIABLE_METADATA` 검출 | `test_plan_checks_edge_metadata_and_validator_flags_it` |
+| 지평 필터 전에 경로를 골라 가능한 대안을 버림 | 모든 경로를 열거(상한 256)한 뒤 지평 필터, 그 다음 선택 | `test_horizon_filter_runs_before_path_choice` |
+| `sourceEligible`가 원천 적격처럼 읽힘 | `sourceAdmission: UNVERIFIED`(원장은 원천을 적격화하지 않음)와 `knownGivenSourceGaps`로 교체 | 기존 테스트 수정 |
+| RP-016을 정확한 항등식으로 표기(로그 잔차 최대 2.72%) | `IDENTITY_WITH_RESIDUAL`, 계획 판정은 `COMPUTABLE_SCENARIO` | `test_assumption_identity_is_scenario` |
+| 문맥 패킷이 관측 효과·반대 증거·출처를 누락 | 관측 효과·범위·불확실성·반대 증거·자료 한계·계보·출처 접근을 `evidenceRole: CONTEXT_NOT_TRANSFER_COEFFICIENT`로 전달 | `test_context_packet_carries_evidence_as_labelled_context` |
+| 금지 키 검사가 의미 검증처럼 보임 | docstring에 키 목록 검사일 뿐임을 명시 | — |
+| RP-025가 공개 정보 부재와 적격 입력 부재를 혼동 | SK하이닉스 6-K(accession 0001193125-26-461909) §II.2.B 서술 구간을 원문 확인해 기록. 미적격 공개 부분 입력으로 표시 | `test_public_partial_semis_inputs_recorded_as_not_admitted` |
+
+산문 조건(`conditionsHold`)의 자동 검사는 구현하지 않았다. 조건을 기계 판정 가능한 형태로 바꾸는 일은 카드별 정의가 필요해 이번 범위 밖이다.
+
+## 7. 남은 감사 한계
 
 - 동일 모델 계열의 재독해다. 비저자 독립 검토(#292 계약 5항)는 아직 없다.
 - REGISTRY_ONLY 행은 원 보고서와 대조하지 않았다. 해당 연구를 카드로 만들 때 먼저 원문을 읽어야 한다.

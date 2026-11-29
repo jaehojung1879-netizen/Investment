@@ -11,7 +11,7 @@ answers four narrower questions about the ledger in ``ledger-v2.json``:
    whose use permits a positive inference (``plan``), returning ``HOLD`` or
    ``UNKNOWN`` with reasons when it cannot;
 4. how many evidence units are actually independent once shared lineage and shared
-   data are merged (``independent_support``).
+   data are merged (``lineage_groups``; provenance groups, not independent samples).
 
 Arithmetic lives in separate functions that return ``EXACT`` only for identities
 with every input supplied, ``SCENARIO`` when an explicit assumption is needed and
@@ -23,14 +23,19 @@ from __future__ import annotations
 import json
 import math
 from dataclasses import dataclass, field
+from itertools import product
 from pathlib import Path
 
 LEDGER_PATH = Path(__file__).with_name("ledger-v2.json")
 
 POSITIVE_USES = {"IDENTITY_CALC", "CANDIDATE_ONLY"}
-ASSUMPTION_KINDS = {"IDENTITY_WITH_ASSUMPTIONS"}
+ASSUMPTION_KINDS = {"IDENTITY_WITH_ASSUMPTIONS", "IDENTITY_WITH_RESIDUAL"}
 
 # Words that must never appear as keys of anything this module returns.
+PACKET_FIELDS = ("id", "title", "type", "use", "state", "relationKind", "direction", "inputs", "output", "economicMeaning", "scope",
+                 "horizonDays", "conditionsHold", "conditionsFail", "observedEffect", "uncertainty", "counterEvidence",
+                 "dataLimits", "lineage", "sources", "prohibitedInference")
+
 FORBIDDEN_OUTPUT_KEYS = {"weight", "position", "buy", "sell", "target_price", "alpha", "score", "probability"}
 
 
@@ -72,6 +77,10 @@ class Ledger:
 
 
 def scope_matches(card: dict, market=None, industry=None) -> bool:
+    """Lenient retrieval filter: excludes a card only when a stated market/industry contradicts it.
+
+    Used for search and context. It never establishes that a card APPLIES; ``scope_check`` does.
+    """
     sc = card["scope"]
     if market and "all" not in sc["markets"] and market not in sc["markets"]:
         return False
@@ -80,24 +89,53 @@ def scope_matches(card: dict, market=None, industry=None) -> bool:
     return True
 
 
+def scope_check(card: dict, market=None, industry=None, universe=None):
+    """Strict applicability. ``None`` if the card applies; otherwise a reason code.
+
+    Unknown market, industry or universe cannot establish applicability. An industry tag
+    ``all_<u>`` (e.g. ``all_top120``) is a wildcard only inside universe ``<u>``.
+    """
+    sc = card["scope"]
+    if "all" not in sc["markets"]:
+        if market is None:
+            return "SCOPE_MARKET_UNSPECIFIED"
+        if market not in sc["markets"]:
+            return "SCOPE_MISMATCH"
+    inds = sc["industries"]
+    if "all" in inds:
+        return None
+    universes = [i[4:] for i in inds if i.startswith("all_")]
+    if universes:
+        if universe is None:
+            return "SCOPE_UNIVERSE_UNSPECIFIED"
+        return None if universe in universes else "SCOPE_UNIVERSE_MISMATCH"
+    if industry is None:
+        return "SCOPE_INDUSTRY_UNSPECIFIED"
+    return None if industry in inds else "SCOPE_MISMATCH"
+
+
 # --------------------------------------------------------------------- link checks
 
 
-def check_link(ledger: Ledger, upstream_id: str, downstream_id: str) -> list[str]:
-    """Reasons the output of ``upstream`` cannot feed ``downstream``. Empty list means compatible."""
-    up, down = ledger.cards[upstream_id], ledger.cards[downstream_id]
+def _edge_reasons(out: dict, inp: dict) -> list[str]:
     reasons = []
-    out = up["output"]
-    match = [i for i in down["inputs"] if i["variable"] == out["variable"]]
-    if not match:
-        return [f"VARIABLE_MISMATCH:{out['variable']}->{[i['variable'] for i in down['inputs']]}"]
-    inp = match[0]
     if inp["unit"] != out["unit"]:
         reasons.append(f"UNIT_MISMATCH:{out['unit']}!={inp['unit']}")
     if inp["frequency"] != out["frequency"]:
         reasons.append(f"FREQUENCY_MISMATCH:{out['frequency']}!={inp['frequency']}")
     if inp["entityLevel"] != out["entityLevel"]:
         reasons.append(f"AGGREGATION_LEVEL_MISMATCH:{out['entityLevel']}!={inp['entityLevel']}")
+    return reasons
+
+
+def check_link(ledger: Ledger, upstream_id: str, downstream_id: str) -> list[str]:
+    """Reasons the output of ``upstream`` cannot feed ``downstream``. Empty list means compatible."""
+    up, down = ledger.cards[upstream_id], ledger.cards[downstream_id]
+    out = up["output"]
+    match = [i for i in down["inputs"] if i["variable"] == out["variable"]]
+    if not match:
+        return [f"VARIABLE_MISMATCH:{out['variable']}->{[i['variable'] for i in down['inputs']]}"]
+    reasons = _edge_reasons(out, match[0])
     if not (set(up["scope"]["markets"]) & set(down["scope"]["markets"]) or "all" in up["scope"]["markets"] + down["scope"]["markets"]):
         reasons.append("MARKET_SCOPE_MISMATCH")
     for c, role in ((up, "upstream"), (down, "downstream")):
@@ -106,49 +144,79 @@ def check_link(ledger: Ledger, upstream_id: str, downstream_id: str) -> list[str
     return reasons
 
 
-def blocking_constraints(ledger: Ledger, inputs, output: str) -> list[dict]:
-    """Constraint cards whose ``blocks`` entry covers the relation inputs -> output."""
+def blocking_constraints(ledger: Ledger, inputs, output: str, market=None, industry=None, universe=None) -> dict:
+    """Constraint cards whose ``blocks`` entry covers inputs -> output, split by applicability.
+
+    ``inScope`` blocks a relation. ``outOfScope`` (including unspecified scope) is reported as a
+    precaution only: a US refutation is not a KR refutation.
+    """
     inputs = set(inputs)
-    found = []
+    found = {"inScope": [], "outOfScope": []}
     for cid in sorted(ledger.cards):
         c = ledger.cards[cid]
         for b in c.get("blocks", []):
             if b["output"] == output and set(b["inputs"]) & inputs:
-                found.append({"by": cid, "reason": b["reason"], "state": c["state"]})
+                why = scope_check(c, market, industry, universe)
+                entry = {"by": cid, "reason": b["reason"], "state": c["state"]}
+                if why is None:
+                    found["inScope"].append(entry)
+                else:
+                    found["outOfScope"].append({**entry, "scope": why})
     return found
 
 
 def source_gaps(ledger: Ledger, variable: str, market=None, industry=None) -> list[str]:
-    """Data-gap cards (in scope) that declare ``variable`` unavailable from any admitted source."""
+    """Data-gap cards (leniently in scope) that declare ``variable`` missing from admitted sources.
+
+    Absence of a gap card is NOT positive source admission.
+    """
     return sorted(cid for cid, c in ledger.cards.items()
                   if variable in c.get("missingVariables", []) and scope_matches(c, market, industry))
 
 
-def evaluate_proposed_link(ledger: Ledger, inputs, output: str, market=None) -> dict:
-    """Judge a relation an analyst (human or LLM) proposes, which may not be in the ledger."""
+def evaluate_proposed_link(ledger: Ledger, inputs, output: str, market=None, industry=None, universe=None) -> dict:
+    """Judge a relation an analyst (human or LLM) proposes, which may not be in the ledger.
+
+    Verdicts: REJECTED (in-scope constraint), CARD_EXISTS (a card applies and every one of its
+    inputs is proposed), CARD_INCOMPLETE_INPUTS (a card applies but inputs are missing),
+    UNSUPPORTED. Prose conditions are listed as unchecked; CARD_EXISTS is not admissibility.
+    """
     inputs = list(inputs)
-    blocks = blocking_constraints(ledger, inputs, output)
-    if blocks:
-        return {"verdict": "REJECTED", "blockedBy": blocks}
+    blocks = blocking_constraints(ledger, inputs, output, market, industry, universe)
+    base = {"precautionaryConstraints": blocks["outOfScope"]}
+    if blocks["inScope"]:
+        return {"verdict": "REJECTED", "blockedBy": blocks["inScope"], **base}
     levels_in = {ledger.variables[v]["entityLevel"] for v in inputs}
     level_out = ledger.variables[output]["entityLevel"]
-    supporting = [
-        cid for cid, c in sorted(ledger.cards.items())
-        if c["output"]["variable"] == output and {i["variable"] for i in c["inputs"]} & set(inputs)
-        and c["use"] in POSITIVE_USES and scope_matches(c, market)
-    ]
     reasons = []
     if level_out not in levels_in:
         reasons.append(f"AGGREGATION_LEVEL_MISMATCH:{sorted(levels_in)}->{level_out}:needs exposure bridge")
-    gaps = sorted({g for v in inputs for g in source_gaps(ledger, v, market)})
+    gaps = sorted({g for v in inputs for g in source_gaps(ledger, v, market, industry)})
     if gaps:
         reasons.append(f"SOURCE_BLOCKED:{gaps}")
-    if not supporting:
-        return {"verdict": "UNSUPPORTED", "reasons": reasons or ["NO_CARD_FOR_RELATION"]}
-    return {"verdict": "CARD_EXISTS", "cards": supporting, "reasons": reasons}
+    complete, incomplete, out_of_scope = [], [], []
+    for cid, c in sorted(ledger.cards.items()):
+        card_in = {i["variable"] for i in c["inputs"]}
+        if c["output"]["variable"] != output or not card_in & set(inputs) or c["use"] not in POSITIVE_USES:
+            continue
+        why = scope_check(c, market, industry, universe)
+        if why is not None:
+            out_of_scope.append({"card": cid, "scope": why})
+            continue
+        missing = sorted(card_in - set(inputs))
+        entry = {"card": cid, "use": c["use"], "missingInputs": missing, "conditionsUnchecked": c["conditionsHold"]}
+        (incomplete if missing else complete).append(entry)
+    base["cardsOutOfScope"] = out_of_scope
+    if complete:
+        return {"verdict": "CARD_EXISTS", "cards": complete, "reasons": reasons, **base}
+    if incomplete:
+        return {"verdict": "CARD_INCOMPLETE_INPUTS", "cards": incomplete, "reasons": reasons, **base}
+    return {"verdict": "UNSUPPORTED", "reasons": reasons or ["NO_APPLICABLE_CARD_FOR_RELATION"], **base}
 
 
 # ------------------------------------------------------------------------- planning
+
+MAX_DERIVATIONS = 256
 
 
 @dataclass
@@ -157,24 +225,26 @@ class Trace:
     rejected: list = field(default_factory=list)
     context: list = field(default_factory=list)
     constraints: list = field(default_factory=list)
+    precautions: list = field(default_factory=list)
     missing: list = field(default_factory=list)
 
     def as_dict(self) -> dict:
         dedup = lambda xs: [dict(t) for t in sorted({tuple(sorted(x.items())) for x in xs})]  # noqa: E731
         return {"used": sorted(set(self.used)), "rejected": dedup(self.rejected), "context": sorted(set(self.context)),
-                "constraintsApplied": dedup(self.constraints), "missing": dedup(self.missing)}
+                "constraintsApplied": dedup(self.constraints), "precautionsOutOfScope": dedup(self.precautions),
+                "missing": dedup(self.missing)}
 
 
 def plan(ledger: Ledger, question: dict) -> dict:
     """Find a derivation of ``question['target']`` from ``question['givens']``.
 
-    The search is an AND-OR backward chain over cards with a positive use whose
-    scope matches. A card is skipped (and recorded as rejected) when a constraint
-    blocks its relation, when its scope or horizon does not fit, or when one of its
-    inputs cannot itself be derived.
+    AND-OR backward chain over cards with a positive use that strictly apply to the question's
+    market, industry and universe (``scope_check``). Every edge is checked for unit, frequency
+    and entity level. All derivations are enumerated (bounded by ``MAX_DERIVATIONS``), the horizon
+    filter is applied, and only then is one chosen, so ranking cannot discard a feasible path.
     """
     target, givens = question["target"], set(question.get("givens", ()))
-    market, industry = question.get("market"), question.get("industry")
+    market, industry, universe = question.get("market"), question.get("industry"), question.get("universe")
     hz = question.get("horizonDays")
     trace = Trace()
 
@@ -185,73 +255,96 @@ def plan(ledger: Ledger, question: dict) -> dict:
             if target in vs or vs & givens:
                 trace.context.append(cid)
 
-    def derive(var: str, visiting: frozenset):
+    def leaf_meta(var):
+        u = ledger.variables[var]
+        return {"variable": var, "unit": u["unit"], "frequency": u["frequency"], "entityLevel": u["entityLevel"]}
+
+    def derive(var: str, visiting: frozenset) -> list:
         if var in givens:
-            return {"variable": var, "given": True, "horizon": [0, 0]}
+            return [{"variable": var, "given": True, "horizon": [0, 0], "out": leaf_meta(var)}]
         if var in visiting:
-            return None
+            return []
         options = []
         for cid in sorted(ledger.cards):
             c = ledger.cards[cid]
             if c["output"]["variable"] != var:
                 continue
-            if not scope_matches(c, market, industry):
-                trace.rejected.append({"card": cid, "reason": "SCOPE_MISMATCH"})
+            why = scope_check(c, market, industry, universe)
+            if why is not None:
+                trace.rejected.append({"card": cid, "reason": why})
                 continue
             if c["use"] not in POSITIVE_USES:
                 if c["use"] == "CONSTRAINT_ONLY":
                     trace.rejected.append({"card": cid, "reason": f"CONSTRAINT_CARD_NOT_AN_EDGE:{c['state']}"})
                 continue
-            ins = [i["variable"] for i in c["inputs"]]
-            blocks = blocking_constraints(ledger, ins, var)
-            if blocks:
-                for b in blocks:
+            ins = c["inputs"]
+            blocks = blocking_constraints(ledger, [i["variable"] for i in ins], var, market, industry, universe)
+            for b in blocks["outOfScope"]:
+                trace.precautions.append({"card": cid, "by": b["by"], "scope": b["scope"]})
+            if blocks["inScope"]:
+                for b in blocks["inScope"]:
                     trace.constraints.append({"card": cid, "by": b["by"], "reason": b["reason"]})
-                trace.rejected.append({"card": cid, "reason": "BLOCKED_BY:" + ",".join(b["by"] for b in blocks)})
+                trace.rejected.append({"card": cid, "reason": "BLOCKED_BY:" + ",".join(b["by"] for b in blocks["inScope"])})
                 continue
-            children, ok = [], True
-            for v in ins:
-                sub = derive(v, visiting | {var})
-                if sub is None:
+            per_input, ok = [], True
+            for inp in ins:
+                subs = []
+                for sub in derive(inp["variable"], visiting | {var}):
+                    bad = _edge_reasons(sub["out"], inp)
+                    if bad:
+                        trace.rejected.append({"card": cid, "reason": f"LINK_INCOMPATIBLE:{inp['variable']}:{';'.join(bad)}"})
+                    else:
+                        subs.append(sub)
+                if not subs:
                     ok = False
-                    gaps = source_gaps(ledger, v, market, industry)
-                    trace.missing.append({"variable": v, "neededBy": cid, "status": "SOURCE_BLOCKED:" + ",".join(gaps) if gaps else "NOT_GIVEN"})
+                    gaps = source_gaps(ledger, inp["variable"], market, industry)
+                    trace.missing.append({"variable": inp["variable"], "neededBy": cid, "status": "SOURCE_BLOCKED:" + ",".join(gaps) if gaps else "NOT_GIVEN"})
                     break
-                children.append(sub)
+                per_input.append(subs)
             if not ok:
                 trace.rejected.append({"card": cid, "reason": "INPUT_NOT_DERIVABLE"})
                 continue
-            lo = c["horizonDays"][0] + max(ch["horizon"][0] for ch in children)
-            hi = c["horizonDays"][1] + max(ch["horizon"][1] for ch in children)
-            options.append({"variable": var, "card": cid, "inputs": children, "horizon": [lo, hi]})
-        if not options:
-            return None
-        # deterministic preference: identities before candidates, then fewest cards, then id
-        def rank(o):
-            cards = _cards_in(o)
-            return (sum(ledger.cards[x]["use"] != "IDENTITY_CALC" for x in cards), len(cards), o["card"])
-        return sorted(options, key=rank)[0]
+            for combo in product(*per_input):
+                lo = c["horizonDays"][0] + max(ch["horizon"][0] for ch in combo)
+                hi = c["horizonDays"][1] + max(ch["horizon"][1] for ch in combo)
+                if hz is not None and lo > hz[1]:
+                    trace.rejected.append({"card": cid, "reason": f"HORIZON_MISMATCH:[{lo}, {hi}]vs{hz}"})
+                    continue
+                options.append({"variable": var, "card": cid, "inputs": list(combo), "horizon": [lo, hi], "out": c["output"]})
+                if len(options) >= MAX_DERIVATIONS:
+                    break
+        return options
 
     for g in sorted(givens):
         gaps = source_gaps(ledger, g, market, industry)
         if gaps:
             trace.missing.append({"variable": g, "neededBy": "GIVEN", "status": "GIVEN_BUT_SOURCE_BLOCKED:" + ",".join(gaps)})
-    for b in blocking_constraints(ledger, givens, target):
+    direct = blocking_constraints(ledger, givens, target, market, industry, universe)
+    for b in direct["inScope"]:
         trace.constraints.append({"card": "DIRECT_RELATION", "by": b["by"], "reason": b["reason"]})
         trace.rejected.append({"card": "DIRECT_RELATION", "reason": "BLOCKED_BY:" + b["by"]})
+    for b in direct["outOfScope"]:
+        trace.precautions.append({"card": "DIRECT_RELATION", "by": b["by"], "scope": b["scope"]})
 
-    tree = derive(target, frozenset())
-    if tree is not None and hz is not None and (tree["horizon"][1] < hz[0] or tree["horizon"][0] > hz[1]):
-        trace.rejected.append({"card": tree.get("card", "GIVEN"), "reason": f"HORIZON_MISMATCH:{tree['horizon']}vs{hz}"})
-        tree = None
+    options = derive(target, frozenset())
+    if hz is not None:
+        feasible = [o for o in options if not (o["horizon"][1] < hz[0] or o["horizon"][0] > hz[1])]
+        for o in options:
+            if o not in feasible:
+                trace.rejected.append({"card": o.get("card", "GIVEN"), "reason": f"HORIZON_MISMATCH:{o['horizon']}vs{hz}"})
+        options = feasible
 
-    if tree is None:
+    if not options:
         blocked = any(r["reason"].startswith("BLOCKED_BY") for r in trace.rejected)
         source = any(m["status"].startswith(("SOURCE_BLOCKED", "GIVEN_BUT_SOURCE_BLOCKED")) for m in trace.missing)
         status = "HOLD" if (blocked or source) else "UNKNOWN"
         return {"status": status, "target": target, "derivation": None, "trace": trace.as_dict(),
                 "why": _why(status, trace)}
 
+    def rank(o):  # identities before candidates, then fewest cards, then card ids
+        cs = _cards_in(o)
+        return (sum(ledger.cards[x]["use"] != "IDENTITY_CALC" for x in cs), len(cs), cs)
+    tree = sorted(options, key=rank)[0]
     cards = _cards_in(tree)
     trace.used.extend(cards)
     uses = {ledger.cards[x]["use"] for x in cards}
@@ -262,11 +355,20 @@ def plan(ledger: Ledger, question: dict) -> dict:
         status = "COMPUTABLE_SCENARIO"
     else:
         status = "COMPUTABLE_EXACT"
-    blocked_givens = [m["variable"] for m in trace.missing if m["status"].startswith("GIVEN_BUT_SOURCE_BLOCKED")]
-    return {"status": status, "target": target, "derivation": tree, "trace": trace.as_dict(),
-            "sourceEligible": not blocked_givens, "givensSourceBlocked": blocked_givens,
-            "independence": independent_support(ledger, [x for x in cards if ledger.cards[x]["use"] == "CANDIDATE_ONLY"]),
+    gap_givens = [m["variable"] for m in trace.missing if m["status"].startswith("GIVEN_BUT_SOURCE_BLOCKED")]
+    return {"status": status, "target": target, "derivation": _strip(tree), "alternatives": len(options) - 1,
+            "trace": trace.as_dict(),
+            # Logical calculability only. The ledger records known gaps; it never admits a source.
+            "sourceAdmission": "UNVERIFIED", "knownGivenSourceGaps": gap_givens,
+            "lineage": lineage_groups(ledger, [x for x in cards if ledger.cards[x]["use"] == "CANDIDATE_ONLY"]),
             "why": _why(status, trace)}
+
+
+def _strip(node):
+    out = {k: v for k, v in node.items() if k != "out"}
+    if "inputs" in out:
+        out["inputs"] = [_strip(ch) for ch in out["inputs"]]
+    return out
 
 
 def _cards_in(node) -> list[str]:
@@ -291,8 +393,13 @@ def _why(status: str, trace: Trace) -> str:
 # --------------------------------------------------------------------- independence
 
 
-def independent_support(ledger: Ledger, card_ids) -> dict:
-    """Merge evidence units that share a research lineage or a dataset; count the groups."""
+def lineage_groups(ledger: Ledger, card_ids) -> dict:
+    """Merge evidence units that share a research lineage or a dataset; count the groups.
+
+    A group is a provenance group, not a statistically independent sample: two groups can
+    still share market regimes, periods or unrecorded data. It only prevents counting one
+    lineage twice.
+    """
     units = []  # (label, lineage, frozenset(data))
     for cid in sorted(set(card_ids)):
         c = ledger.cards[cid]
@@ -321,8 +428,9 @@ def independent_support(ledger: Ledger, card_ids) -> dict:
     groups = {}
     for i, u in enumerate(units):
         groups.setdefault(find(i), []).append(u[0])
-    return {"units": len(units), "independentGroups": len(groups),
-            "groups": sorted(sorted(g) for g in groups.values()), "merges": merges}
+    return {"units": len(units), "lineageGroups": len(groups),
+            "groups": sorted(sorted(g) for g in groups.values()), "merges": merges,
+            "note": "provenance groups, not statistically independent samples"}
 
 
 # ----------------------------------------------------------------------- arithmetic
@@ -451,7 +559,11 @@ def implied_growth_grid(enterprise_value, fcf0, years_set, discount_rates, termi
 
 
 def context_packet(ledger: Ledger, question: dict) -> dict:
-    """Structured evidence an analyst arm (protocol arm C) receives. Contains no outcome and no price."""
+    """Structured evidence an analyst arm (protocol arm C) receives. Contains no outcome and no price.
+
+    Observed estimates are passed as EVIDENCE CONTEXT with their scope, uncertainty, sources and
+    counter-evidence, never as transfer coefficients (``evidenceRole``).
+    """
     result = plan(ledger, question)
     relevant = ledger.search(terms=question.get("terms", ()), variables=[question["target"], *question.get("givens", ())],
                              market=question.get("market"), industry=question.get("industry"))
@@ -459,14 +571,19 @@ def context_packet(ledger: Ledger, question: dict) -> dict:
     return {
         "question": question,
         "planStatus": result["status"],
-        "cards": [{k: ledger.cards[i][k] for k in ("id", "title", "type", "use", "state", "economicMeaning", "conditionsHold", "conditionsFail", "prohibitedInference")} for i in ids],
+        "cards": [{**{k: ledger.cards[i].get(k) for k in PACKET_FIELDS},
+                   "sourceAccess": {s: ledger.doc["sources"][s].get("access") for s in ledger.cards[i]["sources"]},
+                   "evidenceRole": "CONTEXT_NOT_TRANSFER_COEFFICIENT"} for i in ids],
         "trace": result["trace"],
         "rules": ["CANDIDATE 관계의 수치를 전이하지 않는다", "CONSTRAINT가 거부한 연결을 다시 제안하지 않는다", "같은 계보를 독립 근거로 세지 않는다", "근거가 없으면 UNKNOWN/HOLD"],
     }
 
 
 def assert_no_forbidden_keys(obj) -> None:
-    """Raise if an output carries a key that would read as an investment instruction."""
+    """Raise if an output carries a key from a fixed list that would read as an instruction.
+
+    Key-list check only. It is not semantic validation and does not prevent advice written in prose.
+    """
     if isinstance(obj, dict):
         for k, v in obj.items():
             if k.lower() in FORBIDDEN_OUTPUT_KEYS:
@@ -498,6 +615,10 @@ def validate_ledger(ledger: Ledger) -> list[str]:
                 problems.append(f"{cid}:UNKNOWN_DEPENDENCY:{d}")
         if c.get("causalVerified") or c.get("liveAuthorized"):
             problems.append(f"{cid}:FORBIDDEN_FLAG")
+        for slot in c.get("inputs", []) + [c.get("output", {})]:
+            canon = ledger.variables.get(slot.get("variable"))
+            if canon and any(slot.get(k) != canon[k] for k in ("unit", "frequency", "entityLevel")):
+                problems.append(f"{cid}:NON_CANONICAL_VARIABLE_METADATA:{slot['variable']}")
         if (c["relationKind"] == "IDENTITY" and c["type"] != "A") or (c["relationKind"] == "CAUSAL_HYPOTHESIS" and c["type"] != "C"):
             problems.append(f"{cid}:TYPE_KIND_CONFLICT")
         if c["relationKind"] in {"ASSOCIATION", "CONTEMPORANEOUS_ASSOCIATION", "CAUSAL_HYPOTHESIS"} and c["use"] == "IDENTITY_CALC":

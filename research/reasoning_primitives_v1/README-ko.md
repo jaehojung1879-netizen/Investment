@@ -33,7 +33,7 @@ L = R.Ledger.load()
 R.plan(L, {"target": "firm.operating_income", "givens": ["semis.export_value_kr"], "market": "KR", "industry": "semiconductor"})["status"]  # 'HOLD'
 ```
 
-판정 의미: `COMPUTABLE_EXACT`(항등식, 입력 전부 주어짐) · `COMPUTABLE_SCENARIO`(명시 가정 필요) · `HYPOTHESIS_ONLY`(후보 관계 포함, 수치 전이 금지) · `HOLD`(제약 차단 또는 원천 차단) · `UNKNOWN`(도달 카드 없음). `sourceEligible=false`는 계산식은 성립하나 입력이 원천에서 차단됐음을 뜻한다.
+판정 의미: `COMPUTABLE_EXACT`(항등식, 입력 전부 주어짐) · `COMPUTABLE_SCENARIO`(명시 가정 필요) · `HYPOTHESIS_ONLY`(후보 관계 포함, 수치 전이 금지) · `HOLD`(제약 차단 또는 원천 차단) · `UNKNOWN`(도달 카드 없음). 계산 가능성은 논리적 판정일 뿐이다. `sourceAdmission`은 항상 `UNVERIFIED`이며(원장은 원천을 적격화하지 않음), `knownGivenSourceGaps`는 알려진 원천 공백이 있는 입력을 나열한다. 시장·산업·universe가 지정되지 않으면 카드 적용을 인정하지 않는다(`scope_check`).
 
 현재 운영에 쓸 수 있는 새 알파는 0개다. 실제 전망 생성·등록, 시장수익률 결합, 봉인 연구 재실행은 하지 않았다.
 
