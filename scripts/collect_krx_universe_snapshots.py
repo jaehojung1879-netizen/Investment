@@ -96,16 +96,44 @@ def kst_today() -> str:
 
 
 def row_dates(payload: dict) -> set:
-    """Every `BAS_DD` the rows carry, as ISO dates. A missing stamp is None."""
+    """Every `BAS_DD` the rows carry, as ISO dates.
+
+    A missing stamp is None, and so is a row that is not an object at all: the
+    shared parsers skip such a row silently, so without this a response with a
+    malformed row would still read as one cleanly dated session.
+    """
     key = next((k for k in KU.ROWS_KEYS if k in (payload or {})), None)
     rows = (payload or {}).get(key) if key else None
     out: set = set()
     for row in rows if isinstance(rows, list) else []:
-        if isinstance(row, dict):
-            stamp = KU._first(row, KU.DATE_KEYS)
-            ok = bool(stamp) and len(stamp) == 8 and stamp.isdigit()
-            out.add(f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:]}" if ok else None)
+        if not isinstance(row, dict):
+            out.add(None)
+            continue
+        stamp = KU._first(row, KU.DATE_KEYS)
+        ok = bool(stamp) and len(stamp) == 8 and stamp.isdigit()
+        out.add(f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:]}" if ok else None)
     return out
+
+
+def malformed_rows(payload: dict) -> int:
+    """Rows the shared parsers would drop without saying so.
+
+    A row that is not an object, a row with no issue code, and a second row for
+    a code already seen. `parse_issues`/`parse_bars` skip all three, so a
+    response that lost rows this way would otherwise be certified exactly like a
+    clean one. A row whose figures read as "-" is NOT counted: that is KRX
+    stating it has no figure (a suspended issue), not a broken row.
+    """
+    key = next((k for k in KU.ROWS_KEYS if k in (payload or {})), None)
+    rows = (payload or {}).get(key) if key else None
+    bad, seen = 0, set()
+    for row in rows if isinstance(rows, list) else []:
+        code = KU._first(row, KU.CODE_KEYS) if isinstance(row, dict) else None
+        if not code or code in seen:
+            bad += 1
+        else:
+            seen.add(code)
+    return bad
 
 
 def atomic_bytes(path: Path, payload: bytes) -> bool:
@@ -213,25 +241,45 @@ def window(requested: str) -> list[str]:
     return [(first + dt.timedelta(days=k)).isoformat() for k in range(HOLIDAY_STEPS + 1)]
 
 
-def unsupported_done(done: dict[str, int], targets: list[str], shards: dict,
-                     is_session, today: str) -> list[str]:
-    """Done markers that no stored snapshot supports.
+def first_session(requested: str, is_session) -> str | None:
+    """The one session a request may be answered with, or None if the window is shut.
 
-    The window holds a final calendar session, yet no row is dated inside it.
-    Such a marker was written when an empty or unpublished answer was read as a
-    shut exchange, so it certifies nothing and the date is asked again.
+    The holiday walk exists to date a snapshot by the session that actually
+    followed the day asked about. That is the FIRST open day in the window,
+    never a later one: accepting any later session would let a source failure
+    on the first one be papered over by the next, and the month would be
+    certified with a snapshot from the wrong day.
+    """
+    return next((d for d in window(requested) if is_session(d)), None)
+
+
+def unsupported_done(done: dict[str, int], targets: list[str], shards: dict,
+                     is_session, today: str) -> tuple[list[str], list[tuple[str, list[str]]]]:
+    """(reopened, conflicts): done markers no stored snapshot supports.
+
+    A marker is supported only by rows dated the window's FIRST calendar
+    session. A shut window stays done. A first session that has not ended yet
+    cannot have been collected, so its marker is premature and is reopened. A
+    final first session with no row of its own is reopened even when rows of
+    some other day in the window are stored. Those other rows are reported as
+    a conflict and left byte for byte as they are: this function never edits
+    the store.
     """
     dated = {row.get("date") for rows in shards.values() for row in rows}
     wanted = set(targets)
-    out = []
+    reopened, conflicts = [], []
     for requested in sorted(done):
         if requested not in wanted:
             continue
-        days = window(requested)
-        if (any(d < today and is_session(d) for d in days)
-                and not any(d in dated for d in days)):
-            out.append(requested)
-    return out
+        first = first_session(requested, is_session)
+        if first is None:
+            continue
+        if first >= today or first not in dated:
+            reopened.append(requested)
+            others = [d for d in window(requested) if d != first and d in dated]
+            if others:
+                conflicts.append((requested, others))
+    return reopened, conflicts
 
 
 def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
@@ -250,7 +298,7 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
             continue
         shards[year] = HS.read_jsonl(path)
 
-    reopened = unsupported_done(done, targets, shards, is_session, today)
+    reopened, conflicts = unsupported_done(done, targets, shards, is_session, today)
     for requested in reopened:
         done.pop(requested)
     pending = pending_dates(targets, done, top)
@@ -259,6 +307,8 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
     deferred: list[tuple[str, str]] = []
     if reopened:
         log(f"근거 없는 완료 표시 {len(reopened)}건을 다시 요청: {', '.join(reopened)}")
+    for requested, others in conflicts:
+        log(f"  {requested}: 첫 거래일이 아닌 날짜의 행 {', '.join(others)} — 보존, 수정하지 않음")
 
     log(f"수집 대상 {len(targets)}일 · 이미 완료 {len(targets) - len(pending)}일 "
         f"· 남은 {len(pending)}일")
@@ -318,16 +368,17 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
                 # the holiday walk working, and it is accepted only when the
                 # calendar agrees: the asked day closed, the served day a final
                 # session inside the same window, every row on that one day.
-                consistent = row_dates(payload) == {served}
-                if served == probe:
-                    consistent = consistent and is_session(probe)
-                else:
-                    consistent = (consistent and not is_session(probe)
-                                  and probe < served < today
-                                  and served in window(requested)
-                                  and is_session(served))
+                # The served day must be the window's FIRST session, whether
+                # KRX was asked for it directly or for a shut day before it.
+                first = first_session(requested, is_session)
+                consistent = (row_dates(payload) == {served}
+                              and served == first and served < today
+                              and (served == probe or not is_session(probe)))
                 if not consistent:
                     reason = f"RESPONSE_DATE_MISMATCH:{probe}->{served}"
+                    break
+                if malformed_rows(payload):
+                    reason = f"MALFORMED_ROWS:{served}:{malformed_rows(payload)}"
                     break
                 rows = KU.snapshot_rows(served, KU.rank_issues(issues, top))
                 if not rows:
@@ -380,7 +431,7 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
         log(f"중단: {stopped}")
     return {"collected": collected, "calls": calls, "holidays": holidays,
             "written": written, "remaining": remaining, "stopped": stopped,
-            "deferred": deferred, "reopened": reopened}
+            "deferred": deferred, "reopened": reopened, "conflicts": conflicts}
 
 
 def exit_code(result: dict, kept) -> int:

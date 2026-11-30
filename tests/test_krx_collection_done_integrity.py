@@ -256,3 +256,106 @@ def test_membership_budget_running_out_inside_the_walk_is_not_done(tmp_path, mon
                max_minutes=10, pace=0.0, log=lambda *a: None,
                **_supported(CC.collect, today=TODAY))
     assert CC.load_done(tmp_path) == {}
+
+
+# ------------------------------------------- round 2 (#292 7275808719, GPT REVISE)
+#
+# The holiday walk may date a snapshot only by the window's FIRST session, a
+# legacy marker is supported only by rows of that session, and rows the shared
+# parsers would drop silently, or a retained bar with an unusable close, keep a
+# date retryable.
+
+def test_membership_shut_day_answered_with_a_later_session_than_the_first_is_not_done(
+        tmp_path, monkeypatch):
+    # Sun 11-01 asked; 11-02 is the first session, KRX answered with 11-03.
+    result = _members(tmp_path, ["2026-11-01"],
+                      {"20261101": _market(["000001"], "2026-11-03")}, monkeypatch)
+    assert result["collected"] == []
+    assert CC.load_done(tmp_path) == {}
+    assert not list(tmp_path.glob("krx-universe-*.jsonl.gz"))
+
+
+def test_membership_legacy_marker_supported_only_by_a_later_session_is_reopened(
+        tmp_path, monkeypatch):
+    # A legacy run stored 11-03 rows under the 11-01 request. They are kept
+    # byte for byte; the request is asked again for 11-02.
+    CC.atomic_shard(tmp_path / "krx-universe-2026.jsonl.gz",
+                    CC.KU.snapshot_rows("2026-11-03", CC.KU.rank_issues(
+                        CC.KU.parse_issues(_market(["000009"], "2026-11-03"))[0], 10)))
+    (tmp_path / CC.DONE_NAME).write_text(json.dumps({"2026-11-01": 10}))
+    before = {json.dumps(r, sort_keys=True)
+              for r in HS.read_jsonl(tmp_path / "krx-universe-2026.jsonl.gz")}
+    result = _members(tmp_path, ["2026-11-01"],
+                      {"20261101": _market(["000001"], "2026-11-02")}, monkeypatch)
+    assert result["reopened"] == ["2026-11-01"]
+    assert result["conflicts"] == [("2026-11-01", ["2026-11-03"])]
+    assert result["collected"] == ["2026-11-02"]
+    after = {json.dumps(r, sort_keys=True)
+             for r in HS.read_jsonl(tmp_path / "krx-universe-2026.jsonl.gz")}
+    assert before <= after
+    assert {json.loads(r)["date"] for r in after} == {"2026-11-02", "2026-11-03"}
+
+
+def test_membership_legacy_marker_whose_first_session_has_not_ended_is_reopened(
+        tmp_path, monkeypatch):
+    (tmp_path / CC.DONE_NAME).write_text(json.dumps({"2026-11-28": 10}))
+    result = _members(tmp_path, ["2026-11-28"], {}, monkeypatch, today="2026-11-30")
+    assert result["reopened"] == ["2026-11-28"]
+    assert CC.load_done(tmp_path) == {}
+
+
+def test_membership_legacy_marker_with_first_session_rows_stays_done(tmp_path, monkeypatch):
+    CC.atomic_shard(tmp_path / "krx-universe-2026.jsonl.gz",
+                    CC.KU.snapshot_rows("2026-11-02", CC.KU.rank_issues(
+                        CC.KU.parse_issues(_market(["000001"], "2026-11-02"))[0], 10)))
+    (tmp_path / CC.DONE_NAME).write_text(json.dumps({"2026-11-01": 10}))
+    result = _members(tmp_path, ["2026-11-01"], {}, monkeypatch)
+    assert result["reopened"] == [] and result["asked"] == []
+
+
+@pytest.mark.parametrize("extra", [
+    ["not-an-object"],
+    [{"ISU_NM": "코드없음", "BAS_DD": "20261001", "MKTCAP": "5", "LIST_SHRS": "1"}],
+    [{"ISU_CD": "000001", "ISU_NM": "중복", "BAS_DD": "20261001", "MKTCAP": "9",
+      "LIST_SHRS": "1"}],
+], ids=["non-object", "no-code", "duplicate-code"])
+def test_membership_response_with_rows_the_parser_would_drop_is_not_done(
+        tmp_path, monkeypatch, extra):
+    payload = _market(["000001", "000002"], "2026-10-01")
+    payload["OutBlock_1"] += extra
+    _members(tmp_path, ["2026-10-01"], {"20261001": payload}, monkeypatch)
+    assert CC.load_done(tmp_path) == {}
+
+
+def test_membership_issue_with_no_market_cap_is_not_a_malformed_row(tmp_path, monkeypatch):
+    payload = _market(["000001"], "2026-10-01")
+    payload["OutBlock_1"] += _market(["000002"], "2026-10-01", cap="-")["OutBlock_1"]
+    result = _members(tmp_path, ["2026-10-01"], {"20261001": payload}, monkeypatch)
+    assert result["collected"] == ["2026-10-01"]
+
+
+@pytest.mark.parametrize("close", ["nan", "inf", "-5", "0"])
+def test_price_retained_bar_with_an_unusable_close_is_not_done(tmp_path, monkeypatch, close):
+    payload = _bars(["000001"], "2026-11-27")
+    payload["OutBlock_1"] += _bars(["000002"], "2026-11-27", close=close)["OutBlock_1"]
+    _prices(tmp_path, ["2026-11-27"], {"20261127": payload}, monkeypatch)
+    assert CP.load_done(tmp_path) == set()
+    assert _price_dates(tmp_path) == set()
+
+
+def test_price_response_with_rows_the_parser_would_drop_is_not_done(tmp_path, monkeypatch):
+    payload = _bars(["000001"], "2026-11-27")
+    payload["OutBlock_1"] += ["not-an-object"]
+    _prices(tmp_path, ["2026-11-27"], {"20261127": payload}, monkeypatch)
+    assert CP.load_done(tmp_path) == set()
+
+
+def test_price_legacy_marker_supported_only_by_an_unusable_close_is_reopened(
+        tmp_path, monkeypatch):
+    rows = CP.KP.bar_rows("2026-11-27", CP.KP.parse_bars(
+        _bars(["000001"], "2026-11-27", close="-5"))[0])
+    CP.atomic_shard(tmp_path / "krx-prices-2026.jsonl.gz", rows)
+    (tmp_path / CP.DONE_NAME).write_text(json.dumps(["2026-11-27"]))
+    result = _prices(tmp_path, ["2026-11-27"], {}, monkeypatch)
+    assert result["reopened"] == ["2026-11-27"]
+    assert CP.load_done(tmp_path) == set()

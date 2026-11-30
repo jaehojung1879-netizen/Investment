@@ -47,6 +47,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import sys
 import time
@@ -62,7 +63,8 @@ from pipeline import krx_universe as KU  # noqa: E402
 from collect_krx_universe_snapshots import (AUTH_HEADER, DEFAULT_BASE,  # noqa: E402,F401
                                             ENDPOINT, Refused, atomic_bytes,
                                             atomic_shard, calendar_session, call,
-                                            exit_code, kst_today, row_dates)
+                                            exit_code, kst_today, malformed_rows,
+                                            row_dates)
 
 DONE_NAME = "krx-prices-done.json"
 
@@ -81,6 +83,16 @@ def universe_tickers(store: Path) -> set[str]:
             if ticker:
                 tickers.add(ticker)
     return tickers
+
+
+def valid_close(value) -> bool:
+    """A close a bar can be stored with: a finite, positive number.
+
+    `parse_number` reads "nan", "inf" and "-5" as floats, so a parsed close is
+    not yet a price.
+    """
+    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+            and math.isfinite(value) and value > 0)
 
 
 def load_done(store: Path) -> set[str]:
@@ -118,7 +130,9 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
 
     # A done open session with no stored bar was marked on an empty answer. It
     # certifies nothing, so it is asked again.
-    dated = {row.get("date") for rows in shards.values() for row in rows}
+    # Only a row with a usable close supports a marker.
+    dated = {row.get("date") for rows in shards.values() for row in rows
+             if valid_close(row.get("close"))}
     reopened = [d for d in targets if d in done and d not in dated
                 and d < today and is_session(d)]
     done.difference_update(reopened)
@@ -197,10 +211,19 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
             deferred.append((requested, "SESSION_NOT_IN_CALENDAR"))
             log(f"  {requested}: 달력상 휴장일인데 시세가 있음 — 완료 표시하지 않음")
             continue
+        if malformed_rows(payload):
+            deferred.append((requested, f"MALFORMED_ROWS:{malformed_rows(payload)}"))
+            log(f"  {requested}: 읽을 수 없는 행이 있음 — 완료 표시하지 않음")
+            continue
         rows = KP.bar_rows(served, bars, keep)
         if not rows:
             deferred.append((requested, "ZERO_RETAINED_ROWS"))
             log(f"  {requested}: 유지할 종목이 0개 — 완료 표시하지 않음")
+            continue
+        bad = [r["ticker"] for r in rows if not valid_close(r.get("close"))]
+        if bad:
+            deferred.append((requested, f"INVALID_RETAINED_CLOSE:{len(bad)}"))
+            log(f"  {requested}: 종가가 유효하지 않은 종목 {len(bad)}개 — 완료 표시하지 않음")
             continue
         fresh.setdefault(KP.shard_year(served), []).extend(rows)
         bars_written += len(rows)
