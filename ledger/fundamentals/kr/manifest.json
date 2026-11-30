@@ -1,6 +1,6 @@
 {
   "contract": "DART_RAW_FILINGS_V1",
-  "updatedAt": "2026-11-29T12:39:08Z",
+  "updatedAt": "2026-11-30T14:31:10Z",
   "universeSize": 119,
   "years": [
     2015,
@@ -8,46 +8,105 @@
   ],
   "firstServedYear": 2015,
   "progress": {
-    "collected": 4060,
-    "absent": 1391,
+    "collected": 4080,
+    "absent": 1371,
     "pending": 261,
     "total": 5712,
     "completePct": 95.43
   },
   "progressScope": "CURRENT_UNIVERSE_AND_REQUESTED_YEARS",
-  "storedFilingsAll": 4793,
+  "storedFilingsAll": 4837,
   "retryScheduling": {
     "policy": "DUE_UNTRIED_THEN_OLDEST_ATTEMPT",
-    "trackedPendingAll": 117
+    "trackedPendingAll": 119
   },
   "absences": {
-    "recorded": 1639,
-    "settled": 1397,
-    "awaitingDeadline": 242,
+    "recorded": 1643,
+    "settled": 1403,
+    "awaitingDeadline": 240,
     "unconfirmedIncludesLegacyAndPreGrace": true
   },
   "thisRun": {
-    "calls": 117,
-    "recordsWritten": 0,
-    "shardsChanged": 0,
+    "calls": 167,
+    "recordsWritten": 44,
+    "shardsChanged": 12,
     "stopReason": "WORK_LIST_EXHAUSTED",
     "statuses": {
-      "013": 117
+      "000": 44,
+      "013": 123
     },
     "attemptStatuses": {
-      "CFS=013": 117,
-      "OFS=013": 117
+      "CFS=000": 44,
+      "CFS=013": 123,
+      "OFS=013": 123
     },
     "refused": {
       "NO_CORP_CODE": 144,
-      "EMPTY_RESPONSE": 117
+      "EMPTY_RESPONSE": 123
     },
     "noCorpCodeTickers": [
       "005385.KS",
       "005387.KS",
       "005935.KS"
     ],
-    "fsDiv": {},
-    "amountFieldsSeen": {}
+    "fsDiv": {
+      "CFS": 44
+    },
+    "amountFieldsSeen": {
+      "3분기|BS|thstrm_amount": 416,
+      "3분기|BS|frmtrm_amount": 413,
+      "3분기|CIS|thstrm_amount": 240,
+      "3분기|CIS|thstrm_add_amount": 239,
+      "3분기|CIS|frmtrm_add_amount": 237,
+      "3분기|CF|thstrm_amount": 267,
+      "3분기|CF|frmtrm_amount": 270,
+      "3분기|SCE|thstrm_amount": 368,
+      "3분기|SCE|frmtrm_amount": 60,
+      "반기|BS|thstrm_amount": 417,
+      "반기|BS|frmtrm_amount": 414,
+      "반기|BS|bfefrmtrm_amount": 36,
+      "반기|CIS|thstrm_amount": 241,
+      "반기|CIS|thstrm_add_amount": 240,
+      "반기|CIS|frmtrm_add_amount": 238,
+      "반기|CF|thstrm_amount": 255,
+      "반기|CF|frmtrm_amount": 257,
+      "반기|SCE|thstrm_amount": 454,
+      "반기|SCE|frmtrm_amount": 59,
+      "1분기|BS|thstrm_amount": 420,
+      "1분기|BS|frmtrm_amount": 414,
+      "1분기|CIS|thstrm_amount": 239,
+      "1분기|CIS|thstrm_add_amount": 239,
+      "1분기|CIS|frmtrm_add_amount": 236,
+      "1분기|CF|thstrm_amount": 227,
+      "1분기|CF|frmtrm_amount": 228,
+      "1분기|SCE|thstrm_amount": 369,
+      "1분기|SCE|frmtrm_amount": 110,
+      "사업|BS|thstrm_amount": 417,
+      "사업|BS|frmtrm_amount": 413,
+      "사업|BS|bfefrmtrm_amount": 405,
+      "사업|CIS|thstrm_amount": 241,
+      "사업|CIS|frmtrm_amount": 239,
+      "사업|CIS|bfefrmtrm_amount": 235,
+      "사업|CF|thstrm_amount": 293,
+      "사업|CF|frmtrm_amount": 293,
+      "사업|CF|bfefrmtrm_amount": 298,
+      "사업|SCE|thstrm_amount": 502,
+      "사업|SCE|frmtrm_amount": 501,
+      "사업|SCE|bfefrmtrm_amount": 501,
+      "1분기|BS|bfefrmtrm_amount": 65,
+      "1분기|CIS|bfefrmtrm_amount": 39,
+      "1분기|CF|bfefrmtrm_amount": 68,
+      "1분기|SCE|bfefrmtrm_amount": 106,
+      "3분기|BS|bfefrmtrm_amount": 35,
+      "3분기|CIS|frmtrm_amount": 21,
+      "3분기|CIS|bfefrmtrm_amount": 21,
+      "3분기|CF|bfefrmtrm_amount": 33,
+      "3분기|SCE|bfefrmtrm_amount": 48,
+      "반기|CIS|frmtrm_amount": 21,
+      "반기|CIS|bfefrmtrm_amount": 21,
+      "반기|CF|bfefrmtrm_amount": 33,
+      "반기|SCE|bfefrmtrm_amount": 48,
+      "1분기|CIS|frmtrm_amount": 21
+    }
   }
 }
