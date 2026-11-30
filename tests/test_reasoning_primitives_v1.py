@@ -402,3 +402,61 @@ def test_public_partial_semis_inputs_recorded_as_not_admitted(ledger):
     c = ledger.cards["RP-025"]
     assert "SKH6K" in c["sources"]
     assert any("적격화된(admitted) 입력 부재" in x for x in c["dataLimits"])
+
+
+# ------------------------------------------------- RP-025 correction (GPT relay #292 7278146892)
+
+
+def _skh_evidence():
+    return json.loads((DIR / "results/skhynix-product-revenue-sec.json").read_text(encoding="utf-8"))
+
+
+def test_skhynix_product_revenue_reconciles_within_and_across_filings():
+    e = _skh_evidence()
+    s, prods = e["stated"], ("DRAM", "NAND", "Others", "Total")
+    for col, v in s.items():
+        assert v["DRAM"] + v["NAND"] + v["Others"] == v["Total"], col
+    # 2026Q1 stated in the 424B4 equals H1 (Q2 6-K) minus Q2: two different filings.
+    assert s["2026Q1"]["src"] != s["2026H1"]["src"]
+    for p in prods:
+        assert s["2026H1"][p] - s["2026Q2"][p] == s["2026Q1"][p]
+        assert s["2026M9"][p] - s["2026H1"][p] == s["2026Q3"][p]
+        assert s["2025H1"][p] - s["2025Q2"][p] == s["2025Q1"][p]
+        assert s["FY2025"][p] - s["2025M9"][p] == e["derivedNotStated"]["2025Q4"][p]
+    # The issuer's own one-million rounding in 2025 nine months is recorded, not smoothed.
+    got = [s["2025M9"][p] - s["2025Q3"][p] - s["2025H1"][p] for p in prods]
+    assert got == e["reconciliation"]["crossPeriod"]["2025M9-2025Q3-2025H1"] == [0, -1, 1, 0]
+    inc = e["statedIncome2026Q3"]
+    assert inc["revenue"] - inc["costOfSales"] - inc["sellingAndAdmin"] == inc["operatingProfit"]
+    assert inc["costOfSales"] + inc["sellingAndAdmin"] == inc["byNature"]["total"]
+    assert e["forecastProduced"] is False
+    R.assert_no_forbidden_keys(e)
+
+
+def test_rp025_v3_preserves_v2_byte_identity_in_history(ledger):
+    c = copy.deepcopy(ledger.cards["RP-025"])
+    assert c["version"] == 3
+    h = c["revisionHistory"][0]
+    prior = {k: v for k, v in c.items() if k not in ("fieldAdmission", "revisionHistory")}
+    prior["version"] = 2
+    prior["dataLimits"] = list(prior["dataLimits"])
+    i = next(i for i, x in enumerate(prior["dataLimits"]) if x.startswith("공개 정보 부재가 아니라"))
+    prior["dataLimits"][i] = h["supersededDataLimit"]
+    prior["missingNote"] = h["supersededMissingNote"]
+    prior["sources"] = h["supersededSources"]
+    canon = json.dumps(prior, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    assert hashlib.sha256(canon).hexdigest() == h["cardSha256Canonical"]
+    assert "DRAM/NAND 매출 금액은 없고" in h["supersededDataLimit"]
+    # Industry-scope gap stays: one firm located, Samsung DS is not memory-only.
+    assert "firm.segment_revenue_memory" in c["missingVariables"]
+    assert c["fieldAdmission"]["firm.segment_revenue_memory"]["pitEligibleHistorical"].startswith("NONE")
+    assert ledger.doc["sources"]["SKH6K"]["supersededAccess"].startswith("PRIMARY_PARTIAL 2026-11-29")
+
+
+def test_semiconductor_chain_row_keeps_superseded_state():
+    from research.reasoning_primitives_v1 import semiconductor_source_only as S
+    row = next(r for r in S.CHAIN if r["link"] == "산업 수출 -> 기업 메모리 매출")
+    assert row["status"] == "PARTIAL_LOCATED_ONE_FIRM"
+    assert row["superseded"]["status"] == "SOURCE_BLOCKED"
+    committed = json.loads((DIR / "results/semiconductor-source-only.json").read_text(encoding="utf-8"))
+    assert next(r for r in committed["chain"] if r["link"] == row["link"]) == json.loads(json.dumps(row, ensure_ascii=False))

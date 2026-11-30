@@ -1,0 +1,241 @@
+{
+ "studyId": "reasoning-primitives-v1",
+ "record": "skhynix-product-revenue-sec",
+ "created": "2026-12-01",
+ "evidenceClass": "SOURCE_ONLY_NO_PRICE_RETURN_NAV_OR_LABEL",
+ "forecastProduced": false,
+ "issuer": {
+  "name": "SK hynix Inc.",
+  "secCik": "0002120882",
+  "secFileNo": "001-43391",
+  "krTicker": "000660.KS"
+ },
+ "retrieval": {
+  "at": "2026-11-30T22:08Z",
+  "route": "www.sec.gov / data.sec.gov over HTTPS from the Claude Code sandbox, generic User-Agent",
+  "hashBasis": "sha256 of the bytes served for the primary document URL (includes EDGAR <DOCUMENT> wrapper; served size differs from the index's listed size by 112/1,270 bytes)",
+  "note": "Hashes are what this session observed; CI cannot re-fetch SEC (Actions egress is refused per v2.9 vendor-refusal invariants)."
+ },
+ "filings": [
+  {
+   "key": "SKH424B4",
+   "form": "424B4",
+   "accession": "0001193125-26-299963",
+   "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm",
+   "acceptedUtc": "2026-07-09T23:48:05Z",
+   "servedBytes": 8855713,
+   "sha256": "c965b787b0a84fae675dc83a39c3a9b3feaa401973692d5105f4becdc60c206e",
+   "tables": [
+    "annual note 24(2) FY2023-2025",
+    "interim note 21(2) 3M 2026Q1 and 2025Q1"
+   ]
+  },
+  {
+   "key": "SKH6K_Q2",
+   "form": "6-K",
+   "accession": "0001193125-26-354777",
+   "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526354777/d147827d6k.htm",
+   "filingDate": "2026-08-18",
+   "acceptedIndexDisplayET": "2026-08-18 08:32:25",
+   "acceptedUtc": "2026-08-18T12:32:25Z",
+   "acceptedKst": "2026-08-18T21:32:25+09:00",
+   "indexListedBytes": 4238752,
+   "servedBytes": 4238864,
+   "sha256": "00e9a290191fe5d5289f4ebaef0bde34aab0d846791765e3727839355b1b7dd5",
+   "indexSha256": "3592006b9fb1e904264d05bdeab63d352d13d354a1440d4e00e4a55f2b4219bc",
+   "tables": [
+    "interim note 21(2) 3M and 6M 2026/2025"
+   ]
+  },
+  {
+   "key": "SKH6K",
+   "form": "6-K",
+   "accession": "0001193125-26-461909",
+   "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm",
+   "filingDate": "2026-11-16",
+   "acceptedIndexDisplayET": "2026-11-16 06:27:05",
+   "acceptedUtc": "2026-11-16T11:27:05Z",
+   "acceptedKst": "2026-11-16T20:27:05+09:00",
+   "indexListedBytes": 4444622,
+   "servedBytes": 4444734,
+   "sha256": "04ddc30fdfacd0ef1dc42e7fb4d95922a75e4057c3e72100501ca28ede4403b1",
+   "indexSha256": "ca4ef06830e911f4cd5f853f9166495725846f8db06fd9e258c7d92c275e69a4",
+   "tables": [
+    "interim note 21(2) 3M and 9M 2026/2025",
+    "income statement",
+    "note 23 expenses by nature"
+   ]
+  }
+ ],
+ "unit": "KRW million",
+ "products": [
+  "DRAM",
+  "NAND",
+  "Others"
+ ],
+ "stated": {
+  "FY2023": {
+   "src": "SKH424B4",
+   "DRAM": 20768662,
+   "NAND": 9653061,
+   "Others": 2343996,
+   "Total": 32765719
+  },
+  "FY2024": {
+   "src": "SKH424B4",
+   "DRAM": 44731664,
+   "NAND": 19274112,
+   "Others": 2187184,
+   "Total": 66192960
+  },
+  "FY2025": {
+   "src": "SKH424B4",
+   "DRAM": 74904134,
+   "NAND": 20690084,
+   "Others": 1552457,
+   "Total": 97146675
+  },
+  "2025Q1": {
+   "src": "SKH424B4",
+   "DRAM": 14036870,
+   "NAND": 3228835,
+   "Others": 373436,
+   "Total": 17639141
+  },
+  "2026Q1": {
+   "src": "SKH424B4",
+   "DRAM": 40658636,
+   "NAND": 11574235,
+   "Others": 343416,
+   "Total": 52576287
+  },
+  "2025Q2": {
+   "src": "SKH6K_Q2",
+   "DRAM": 17123990,
+   "NAND": 4727806,
+   "Others": 380156,
+   "Total": 22231952
+  },
+  "2026Q2": {
+   "src": "SKH6K_Q2",
+   "DRAM": 56982743,
+   "NAND": 21959898,
+   "Others": 376105,
+   "Total": 79318746
+  },
+  "2025H1": {
+   "src": "SKH6K_Q2",
+   "DRAM": 31160860,
+   "NAND": 7956641,
+   "Others": 753592,
+   "Total": 39871093
+  },
+  "2026H1": {
+   "src": "SKH6K_Q2",
+   "DRAM": 97641379,
+   "NAND": 33534133,
+   "Others": 719521,
+   "Total": 131895033
+  },
+  "2025Q3": {
+   "src": "SKH6K",
+   "DRAM": 19083916,
+   "NAND": 4989186,
+   "Others": 375827,
+   "Total": 24448929
+  },
+  "2026Q3": {
+   "src": "SKH6K",
+   "DRAM": 78228825,
+   "NAND": 25997382,
+   "Others": 389276,
+   "Total": 104615483
+  },
+  "2025M9": {
+   "src": "SKH6K",
+   "DRAM": 50244776,
+   "NAND": 12945826,
+   "Others": 1129420,
+   "Total": 64320022
+  },
+  "2026M9": {
+   "src": "SKH6K",
+   "DRAM": 175870204,
+   "NAND": 59531515,
+   "Others": 1108797,
+   "Total": 236510516
+  }
+ },
+ "statedIncome2026Q3": {
+  "src": "SKH6K",
+  "revenue": 104615483,
+  "costOfSales": 14962547,
+  "sellingAndAdmin": 6319118,
+  "operatingProfit": 83333818,
+  "byNature": {
+   "rawMaterials": 4104266,
+   "employeeBenefit": 10557675,
+   "depreciationAmortization": 4332782,
+   "total": 21281665
+  }
+ },
+ "statedOperatingProfit2026Q2": {
+  "src": "SKH6K_Q2",
+  "operatingProfit": 60542608
+ },
+ "derivedNotStated": {
+  "2025Q4": {
+   "rule": "FY2025 - 2025M9 (different filings: 424B4 and Q3 6-K)",
+   "DRAM": 24659358,
+   "NAND": 7744258,
+   "Others": 423037,
+   "Total": 32826653
+  }
+ },
+ "limitations": [
+  "SEC first visibility for every period up to 2026Q1 is 2026 (DRS 2026-03-24 confidential draft, F-1 2026-06-24, 424B4 2026-07-09); only 2026Q2 and 2026Q3 have an SEC first-public time near period end. For a historical point-in-time panel the original Korean DART receipt dates are required and were NOT checked (opendart blocked from this sandbox).",
+  "SEC text is an English filing by the issuer; whether it is a translation/summary of the DART report and whether a DART correction chain exists is UNKNOWN.",
+  "Product revenue is KRW revenue; it is not bit shipments or ASP. Volume/ASP remain narrative ranges (§II.2.B), absolute bits absent.",
+  "Revenue is by product type for a single reportable segment; cost of sales is not split by product, so product-level margin is not available.",
+  "Samsung Electronics DS division is not memory-only; this record does not cover Samsung.",
+  "Employee benefit 3M 2026Q3 10,557,675 vs 2,957,124 a year earlier: cost structure is not stable across the cycle; no fixed/variable split is stated."
+ ],
+ "reconciliation": {
+  "productSumEqualsTotal": "exact for all 13 stated columns",
+  "crossPeriod": {
+   "2026H1-2026Q2-2026Q1": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "2025H1-2025Q2-2025Q1": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "2026M9-2026Q3-2026H1": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "2025M9-2025Q3-2025H1": [
+    0,
+    -1,
+    1,
+    0
+   ]
+  },
+  "crossPeriodOrder": [
+   "DRAM",
+   "NAND",
+   "Others",
+   "Total"
+  ],
+  "note": "2026Q1 stated in the 424B4 equals 2026H1 (Q2 6-K) minus 2026Q2 exactly: two filings, independent arithmetic. 2025 nine-month NAND/Others differ from H1+Q3 by one KRW million in opposite directions: issuer rounding, left as stated.",
+  "incomeIdentity2026Q3": "revenue - costOfSales - sellingAndAdmin = operatingProfit exactly; costOfSales + sellingAndAdmin = byNature.total exactly",
+  "relay7278146892": "Every Q2/Q3 2026 product, total and operating-profit figure in GPT relay 7278146892 matches the served bytes."
+ }
+}

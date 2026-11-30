@@ -448,7 +448,8 @@
   },
   "SKH6K": {
    "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm",
-   "access": "PRIMARY_PARTIAL 2026-11-29: 첫 79,820자 원문 확인(§II.2.B, 부문·생산능력 표). 제출일은 본문에서 미확인, PR #395 리뷰 7256345969가 제시한 날짜 2026-11-16"
+   "access": "PRIMARY_FULL 2026-11-30T22:08Z: served bytes sha256 04ddc30f…, accepted 2026-11-16T11:27:05Z(SEC 색인 표시 06:27:05 ET). results/skhynix-product-revenue-sec.json",
+   "supersededAccess": "PRIMARY_PARTIAL 2026-11-29: 첫 79,820자 원문 확인(§II.2.B, 부문·생산능력 표). 제출일은 본문에서 미확인, PR #395 리뷰 7256345969가 제시한 날짜 2026-11-16"
   },
   "ITT310": {
    "ref": "50055560dee54d746949d53e05cc18b5f00813f6",
@@ -513,6 +514,14 @@
   "MR": {
    "url": "https://www.expectationsinvesting.com/",
    "access": "PUBLISHER_HOMEPAGE_ONLY 2026-11-29; book text not read"
+  },
+  "SKH6K_Q2": {
+   "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526354777/d147827d6k.htm",
+   "access": "PRIMARY_FULL 2026-11-30T22:08Z: sha256 00e9a290…, accepted 2026-08-18T12:32:25Z"
+  },
+  "SKH424B4": {
+   "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm",
+   "access": "PRIMARY_PARTIAL 2026-11-30T22:08Z: sha256 c965b787…, accepted 2026-07-09T23:48:05Z; 제품별 매출 표 2개만 확인"
   }
  },
  "cards": [
@@ -2882,7 +2891,7 @@
    "nextTest": "해당 없음(원칙). 평가 프로토콜에 영구손실 지표 포함"
   },
   {
-   "version": 2,
+   "version": 3,
    "causalVerified": false,
    "liveAuthorized": false,
    "dependsOn": [],
@@ -2893,7 +2902,7 @@
     "DRAMeXchange 계약가 이력 유료(Silver+)",
     "DART XBRL에 세그먼트 비트 출하·ASP 구조화 항목 없음(사업보고서 본문 서술)",
     "FnGuide/I/B/E/S 컨센서스 이력 약관·유료",
-    "공개 정보 부재가 아니라 적격화된(admitted) 입력 부재다: SK하이닉스 SEC 6-K(2026-01~09 분기보고서, accession 0001193125-26-461909) §II.2.B에 Q3 DRAM 출하 「around 10%」 증가·ASP 「high-twenties percentage range」 상승, NAND 출하 「decreased slightly」·ASP 「mid-twenties」 상승(전 분기 대비)이 서술 구간으로 있다. 절대 비트 수량·DRAM/NAND 매출 금액은 없고(반도체 단일 부문), 가동률 100%, 생산능력은 원화 금액(물리 비트 아님). 2026-11-29 원문 확인, 과거 빈티지·최초 공개 시점 적격화는 미수행"
+    "공개 정보 부재가 아니라 적격화된(admitted) 입력 부재다(2026-12-01 정정, v2 문구는 revisionHistory에 보존). SK하이닉스 SEC 원문에 제품별(DRAM/NAND/기타) 원화 매출이 있다: Q3 6-K(0001193125-26-461909) 주석 21(2), Q2 6-K(0001193125-26-354777) 주석 21(2), 424B4(0001193125-26-299963)의 FY2023-2025 및 2025Q1·2026Q1. 바이트 해시·접수 시각·대사는 results/skhynix-product-revenue-sec.json. 비트 출하·ASP는 여전히 서술 구간뿐(§II.2.B)이며 절대 비트 수량은 없다. 반도체 단일 부문이라 제품별 원가·이익은 없다. SEC 최초 가시 시점은 2026년(2026Q2·Q3만 분기말 근처)이고 DART 원본 접수일·정정 체인은 미확인이라 과거 PIT 패널로는 미적격. 삼성 DS는 메모리 전용이 아니어서 미해당"
    ],
    "dataLineage": [],
    "audit": null,
@@ -2941,7 +2950,9 @@
    "sources": [
     "E",
     "ECOS383",
-    "SKH6K"
+    "SKH6K",
+    "SKH6K_Q2",
+    "SKH424B4"
    ],
    "lineage": "DATA-GAP-SEMI",
    "missingVariables": [
@@ -2953,12 +2964,73 @@
     "firm.cost_structure",
     "consensus.firm_expectation"
    ],
-   "missingNote": "firm.volume/asp/cost_structure는 이 카드 범위(KR 반도체)에서 적격화된 정량 입력이 없다는 뜻. 공개 서술 구간(6-K 등)은 존재하나 미적격. 다른 산업은 별도 적격성",
+   "missingNote": "KR 반도체(업종 범위)에서 firm.segment_revenue_memory는 SK하이닉스 한 회사에 대해 LOCATED_PARTIAL(SEC 원문, 2026 가시)이고 삼성은 부재라 업종 범위의 결측 표시는 유지한다. firm.volume/asp/cost_structure는 적격화된 정량 입력이 없다(서술 구간만). 다른 산업은 별도 적격성",
    "allowedUse": "HOLD 사유 제공",
    "prohibitedInference": [
     "부재를 0이나 무신호로 처리"
    ],
-   "nextTest": "무료 현물가 전향 스냅샷, DART 원문 세그먼트 서술 파싱 적격성"
+   "nextTest": "무료 현물가 전향 스냅샷, DART 원문 세그먼트 서술 파싱 적격성",
+   "fieldAdmission": {
+    "asOf": "2026-12-01",
+    "scope": "SK hynix only (000660.KS)",
+    "firm.segment_revenue_memory": {
+     "before": "ABSENT (v2: 'DRAM/NAND 매출 금액은 없고')",
+     "after": "LOCATED_PARTIAL",
+     "statedQuarters": [
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+     ],
+     "statedAnnual": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+     ],
+     "derivedQuarters": [
+      "2025Q4"
+     ],
+     "pitEligibleHistorical": "NONE (first SEC visibility 2026; DART originals unchecked)",
+     "prospective": "each future SK hynix quarterly 6-K, first public time = SEC acceptance"
+    },
+    "firm.volume": {
+     "before": "NARRATIVE_RANGE",
+     "after": "NARRATIVE_RANGE (unchanged)"
+    },
+    "firm.asp": {
+     "before": "NARRATIVE_RANGE",
+     "after": "NARRATIVE_RANGE (unchanged)"
+    },
+    "firm.cost_structure": {
+     "before": "ABSENT",
+     "after": "PARTIAL_DESCRIPTIVE: expenses by nature stated, no fixed/variable or product split"
+    },
+    "semis.memory_contract_price": {
+     "before": "SOURCE_BLOCKED",
+     "after": "SOURCE_BLOCKED (unchanged)"
+    },
+    "consensus.firm_expectation": {
+     "before": "SOURCE_BLOCKED",
+     "after": "SOURCE_BLOCKED (unchanged)"
+    }
+   },
+   "revisionHistory": [
+    {
+     "version": 2,
+     "cardSha256Canonical": "f0cab99182973b49bb90910d25fcacd46ff9ab8eeafe36e46682cb164daef14a",
+     "canonicalization": "json sort_keys, separators (',',':'), ensure_ascii=False",
+     "supersededDataLimit": "공개 정보 부재가 아니라 적격화된(admitted) 입력 부재다: SK하이닉스 SEC 6-K(2026-01~09 분기보고서, accession 0001193125-26-461909) §II.2.B에 Q3 DRAM 출하 「around 10%」 증가·ASP 「high-twenties percentage range」 상승, NAND 출하 「decreased slightly」·ASP 「mid-twenties」 상승(전 분기 대비)이 서술 구간으로 있다. 절대 비트 수량·DRAM/NAND 매출 금액은 없고(반도체 단일 부문), 가동률 100%, 생산능력은 원화 금액(물리 비트 아님). 2026-11-29 원문 확인, 과거 빈티지·최초 공개 시점 적격화는 미수행",
+     "supersededMissingNote": "firm.volume/asp/cost_structure는 이 카드 범위(KR 반도체)에서 적격화된 정량 입력이 없다는 뜻. 공개 서술 구간(6-K 등)은 존재하나 미적격. 다른 산업은 별도 적격성",
+     "supersededSources": [
+      "E",
+      "ECOS383",
+      "SKH6K"
+     ],
+     "reason": "Material error found by GPT relay 7278146892: v2 read only the first 79,820 characters of the 6-K and stated DRAM/NAND revenue absent. Note 21(2) states it. Verified against served SEC bytes 2026-11-30T22:08Z."
+    }
+   ]
   },
   {
    "version": 2,
