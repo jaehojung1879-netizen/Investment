@@ -17,7 +17,10 @@ in 2014 is in the 2013 responses like any other. Its rows carry
 WHAT IT COSTS. One call per weekday. 2013-01-01 to today is about 3,570
 weekdays, roughly 24 minutes at the default pacing, and the days the exchange
 was shut answer with no rows and are marked done — a fact about the calendar,
-which will not change on a retry. Weekends are never asked at all.
+which will not change on a retry, and so checked against the pinned XKRX
+calendar first. An empty or wrongly dated answer for an open session, and any
+day whose KST date has not ended, stays pending instead. Weekends are never
+asked at all.
 
 WHAT IT WRITES, AND THE ONE POLICY IT APPLIES. Raw as-traded bars under
 `<store>/krx-prices-YYYY.jsonl.gz`, one row per issue per session, carrying
@@ -57,7 +60,9 @@ from pipeline import krx_prices as KP  # noqa: E402
 from pipeline import krx_universe as KU  # noqa: E402
 
 from collect_krx_universe_snapshots import (AUTH_HEADER, DEFAULT_BASE,  # noqa: E402,F401
-                                            ENDPOINT, Refused, call)
+                                            ENDPOINT, Refused, atomic_bytes,
+                                            atomic_shard, calendar_session, call,
+                                            exit_code, kst_today, row_dates)
 
 DONE_NAME = "krx-prices-done.json"
 
@@ -90,16 +95,18 @@ def load_done(store: Path) -> set[str]:
 
 
 def save_done(store: Path, done: set[str]) -> None:
-    (store / DONE_NAME).write_text(
-        json.dumps(sorted(done), indent=0) + "\n", encoding="utf-8")
+    atomic_bytes(store / DONE_NAME,
+                 (json.dumps(sorted(done), indent=0) + "\n").encode("utf-8"))
 
 
 def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
             keep: set[str] | None, max_calls: int, max_minutes: float,
-            pace: float, log=print) -> dict:
+            pace: float, log=print, is_session=None,
+            today: str | None = None) -> dict:
     store.mkdir(parents=True, exist_ok=True)
+    is_session = is_session or calendar_session
+    today = today or kst_today()
     done = load_done(store)
-    pending = [d for d in targets if d not in done]
 
     shards: dict[int, list[dict]] = {}
     for path in sorted(store.glob("krx-prices-*.jsonl.gz")):
@@ -108,6 +115,18 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
         except ValueError:
             continue
         shards[year] = HS.read_jsonl(path)
+
+    # A done open session with no stored bar was marked on an empty answer. It
+    # certifies nothing, so it is asked again.
+    dated = {row.get("date") for rows in shards.values() for row in rows}
+    reopened = [d for d in targets if d in done and d not in dated
+                and d < today and is_session(d)]
+    done.difference_update(reopened)
+    pending = [d for d in targets if d not in done]
+    # Retryable, never done: (requested, reason).
+    deferred: list[tuple[str, str]] = []
+    if reopened:
+        log(f"근거 없는 완료 표시 {len(reopened)}건을 다시 요청: {', '.join(reopened)}")
 
     log(f"수집 대상 {len(targets)}거래일(후보) · 이미 완료 "
         f"{len(targets) - len(pending)}일 · 남은 {len(pending)}일")
@@ -129,6 +148,11 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
         if (time.monotonic() - started) / 60.0 >= max_minutes:
             stopped = f"시간 예산 {max_minutes}분 소진"
             break
+        if requested >= today:
+            # Not final yet, so not asked: an empty or partial answer for a
+            # session still trading or unpublished says nothing about it.
+            deferred.append((requested, "NOT_YET_FINAL"))
+            continue
         if pace and calls:
             time.sleep(pace)
         try:
@@ -147,13 +171,37 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
             log(f"  {requested}: 응답을 읽을 수 없음 — {error}")
             stopped = f"{requested}: {error}"
             break
+        expected = is_session(requested)
         if not bars:
+            if expected:
+                deferred.append((requested, "EMPTY_RESPONSE_ON_EXPECTED_SESSION"))
+                log(f"  {requested}: 개장일인데 빈 응답 — 완료 표시하지 않음")
+                continue
             closed.append(requested)
             done.add(requested)
             continue
 
         served = KU.served_date(payload, requested)
+        if row_dates(payload) != {requested}:
+            if not expected:
+                # A shut day answered with another session's bars. That
+                # session is collected under its own request; nothing is
+                # stored here, and the shut day is done.
+                closed.append(requested)
+                done.add(requested)
+                continue
+            deferred.append((requested, f"RESPONSE_DATE_MISMATCH:{served}"))
+            log(f"  {requested}: 다른 날짜({served})의 응답 — 완료 표시하지 않음")
+            continue
+        if not expected:
+            deferred.append((requested, "SESSION_NOT_IN_CALENDAR"))
+            log(f"  {requested}: 달력상 휴장일인데 시세가 있음 — 완료 표시하지 않음")
+            continue
         rows = KP.bar_rows(served, bars, keep)
+        if not rows:
+            deferred.append((requested, "ZERO_RETAINED_ROWS"))
+            log(f"  {requested}: 유지할 종목이 0개 — 완료 표시하지 않음")
+            continue
         fresh.setdefault(KP.shard_year(served), []).extend(rows)
         bars_written += len(rows)
         done.add(requested)
@@ -166,18 +214,20 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
     for year, rows in sorted(fresh.items()):
         merged = shards.get(year, []) + rows
         path = store / f"krx-prices-{year}.jsonl.gz"
-        if HS.write_shard(path, merged):
+        if atomic_shard(path, merged):
             written.append(path.name)
+    # Done last: an interrupted run never certifies bars it did not keep.
     save_done(store, done)
 
     remaining = len([d for d in targets if d not in done])
     log(f"\n{len(sessions)}세션 · {bars_written}행 · {calls}콜 · 휴장 "
-        f"{len(closed)}일 · 샤드 {len(written)}개 기록 · 남은 {remaining}일")
+        f"{len(closed)}일 · 샤드 {len(written)}개 기록 · 보류 {len(deferred)}일 "
+        f"· 남은 {remaining}일")
     if stopped:
         log(f"중단: {stopped}")
     return {"sessions": sessions, "bars": bars_written, "calls": calls,
             "closed": closed, "written": written, "remaining": remaining,
-            "stopped": stopped}
+            "stopped": stopped, "deferred": deferred, "reopened": reopened}
 
 
 def main(argv=None) -> int:
@@ -218,7 +268,7 @@ def main(argv=None) -> int:
     result = collect(Path(args.store), targets, auth_key=auth_key,
                      base=args.base, keep=keep, max_calls=args.max_calls,
                      max_minutes=args.max_minutes, pace=args.pace)
-    return 1 if result["stopped"] and not result["sessions"] else 0
+    return exit_code(result, result["sessions"])
 
 
 if __name__ == "__main__":
