@@ -133,12 +133,21 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
     # Only a row with a usable close supports a marker.
     dated = {row.get("date") for rows in shards.values() for row in rows
              if valid_close(row.get("close"))}
+    # The store keeps the FIRST row of an id, so a fresh bar is shadowed by any
+    # stored row with its id. A stored row with an unusable close would then
+    # be what persists under a fresh done marker. Such a date is deferred and
+    # the stored row is kept as it is: never replaced, never backfilled here.
+    stored_invalid = {row.get("id") for rows in shards.values() for row in rows
+                      if row.get("id") is not None
+                      and not valid_close(row.get("close"))}
     reopened = [d for d in targets if d in done and d not in dated
                 and d < today and is_session(d)]
     done.difference_update(reopened)
     pending = [d for d in targets if d not in done]
     # Retryable, never done: (requested, reason).
     deferred: list[tuple[str, str]] = []
+    # (requested, tickers) whose stored invalid row would shadow a fresh bar.
+    conflicts: list[tuple[str, list[str]]] = []
     if reopened:
         log(f"근거 없는 완료 표시 {len(reopened)}건을 다시 요청: {', '.join(reopened)}")
 
@@ -225,6 +234,14 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
             deferred.append((requested, f"INVALID_RETAINED_CLOSE:{len(bad)}"))
             log(f"  {requested}: 종가가 유효하지 않은 종목 {len(bad)}개 — 완료 표시하지 않음")
             continue
+        shadowed = sorted(r["ticker"] for r in rows if r["id"] in stored_invalid)
+        if shadowed:
+            deferred.append((requested,
+                             f"STORED_INVALID_CLOSE_CONFLICT:{len(shadowed)}"))
+            conflicts.append((requested, shadowed))
+            log(f"  {requested}: 저장된 행의 종가가 유효하지 않아 새 시세가 가려짐 "
+                f"{len(shadowed)}종목 — 기존 행 보존, 완료 표시하지 않음")
+            continue
         fresh.setdefault(KP.shard_year(served), []).extend(rows)
         bars_written += len(rows)
         done.add(requested)
@@ -250,7 +267,8 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
         log(f"중단: {stopped}")
     return {"sessions": sessions, "bars": bars_written, "calls": calls,
             "closed": closed, "written": written, "remaining": remaining,
-            "stopped": stopped, "deferred": deferred, "reopened": reopened}
+            "stopped": stopped, "deferred": deferred, "reopened": reopened,
+            "conflicts": conflicts}
 
 
 def main(argv=None) -> int:

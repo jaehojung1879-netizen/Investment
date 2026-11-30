@@ -359,3 +359,61 @@ def test_price_legacy_marker_supported_only_by_an_unusable_close_is_reopened(
     result = _prices(tmp_path, ["2026-11-27"], {}, monkeypatch)
     assert result["reopened"] == ["2026-11-27"]
     assert CP.load_done(tmp_path) == set()
+
+
+def _stored_bar_bytes(store):
+    return (store / "krx-prices-2026.jsonl.gz").read_bytes()
+
+
+def test_price_successful_retry_shadowed_by_a_stored_invalid_close_is_not_done(
+        tmp_path, monkeypatch):
+    # GPT LAB_REVIEW 7279752606 P0: the store keeps the first row of an id, so
+    # a valid fresh bar under the id of a stored -5 row would persist as -5
+    # under a fresh done marker, and reopen on every later run.
+    rows = CP.KP.bar_rows("2026-11-27", CP.KP.parse_bars(
+        _bars(["000001"], "2026-11-27", close="-5"))[0])
+    CP.atomic_shard(tmp_path / "krx-prices-2026.jsonl.gz", rows)
+    (tmp_path / CP.DONE_NAME).write_text(json.dumps(["2026-11-27"]))
+    before = _stored_bar_bytes(tmp_path)
+    result = _prices(tmp_path, ["2026-11-27"],
+                     {"20261127": _bars(["000001"], "2026-11-27")}, monkeypatch)
+    assert result["reopened"] == ["2026-11-27"]
+    assert CP.load_done(tmp_path) == set()
+    assert result["sessions"] == []
+    assert [r for _, r in result["deferred"]] == [
+        "STORED_INVALID_CLOSE_CONFLICT:1"]
+    assert result["conflicts"] == [("2026-11-27", ["000001.KS"])]
+    # The stored observation is preserved byte for byte, never replaced.
+    assert _stored_bar_bytes(tmp_path) == before
+
+
+def test_price_stored_valid_row_with_the_same_id_is_preserved_and_done(
+        tmp_path, monkeypatch):
+    # Control: a stored USABLE row under the same id is kept (first write
+    # wins) and does supply the date, so the date may be done.
+    rows = CP.KP.bar_rows("2026-11-27", CP.KP.parse_bars(
+        _bars(["000001"], "2026-11-27", close="900"))[0])
+    CP.atomic_shard(tmp_path / "krx-prices-2026.jsonl.gz", rows)
+    before = _stored_bar_bytes(tmp_path)
+    result = _prices(tmp_path, ["2026-11-27"],
+                     {"20261127": _bars(["000001"], "2026-11-27")}, monkeypatch)
+    assert CP.load_done(tmp_path) == {"2026-11-27"}
+    assert result["conflicts"] == []
+    assert _stored_bar_bytes(tmp_path) == before
+    stored = HS.read_jsonl(tmp_path / "krx-prices-2026.jsonl.gz")
+    assert [r["close"] for r in stored] == [900.0]
+
+
+def test_price_done_dates_always_have_a_usable_persisted_close(tmp_path, monkeypatch):
+    # Post-dedupe invariant across a mixed store: every date this run marks
+    # done has at least one usable close in what was actually persisted.
+    bad = CP.KP.bar_rows("2026-11-26", CP.KP.parse_bars(
+        _bars(["000001"], "2026-11-26", close="nan"))[0])
+    CP.atomic_shard(tmp_path / "krx-prices-2026.jsonl.gz", bad)
+    _prices(tmp_path, ["2026-11-26", "2026-11-27"],
+            {"20261126": _bars(["000001"], "2026-11-26"),
+             "20261127": _bars(["000001"], "2026-11-27")}, monkeypatch)
+    usable = {r["date"] for r in HS.read_jsonl(tmp_path / "krx-prices-2026.jsonl.gz")
+              if CP.valid_close(r.get("close"))}
+    assert CP.load_done(tmp_path) == {"2026-11-27"}
+    assert CP.load_done(tmp_path) <= usable
