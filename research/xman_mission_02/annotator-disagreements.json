@@ -1,0 +1,234 @@
+{
+  "provenance": "Two separate-context model proposals using same model family and same prompt, author adjudicated before A/B. No human adjudicator or independent verification.",
+  "documents": {
+    "D01": {
+      "rater1_rows": 0,
+      "rater2_rows": 0,
+      "identical_strict_fields": 0,
+      "only_rater1": [],
+      "only_rater2": [],
+      "rater1_abstentions": [],
+      "rater2_abstentions": []
+    },
+    "D02": {
+      "rater1_rows": 0,
+      "rater2_rows": 0,
+      "identical_strict_fields": 0,
+      "only_rater1": [],
+      "only_rater2": [],
+      "rater1_abstentions": [],
+      "rater2_abstentions": []
+    },
+    "D03": {
+      "rater1_rows": 3,
+      "rater2_rows": 2,
+      "identical_strict_fields": 2,
+      "only_rater1": [
+        {
+          "target": "FY2025-FY2026",
+          "metric": "portfolio_capex",
+          "scope": "issuer",
+          "basis": "unstated",
+          "currency": "USD",
+          "unit": "USD_million",
+          "low": 43000,
+          "high": 43000,
+          "revision": "unknown",
+          "conditional": false,
+          "conditions": null,
+          "block": 28,
+          "context_blocks": [
+            3
+          ]
+        }
+      ],
+      "only_rater2": [],
+      "rater1_abstentions": [
+        {
+          "block": 9,
+          "reason": "Full-year fundraising objective is mentioned without a numeric objective for new capital formation. The nearby fundraising amounts are already raised."
+        }
+      ],
+      "rater2_abstentions": [
+        {
+          "block": 28,
+          "reason": "The two-year capex figure refers to the data center portfolio, and the slide supplies neither a fiscal-year allocation nor a supported issuer or reportable segment scope."
+        }
+      ],
+      "adjudication": "Exclude portfolio-level capex from issuer-target scoring. Block 28 identifies the data-center portfolio, not issuer or a defensible named reporting segment. No fiscal-year allocation. Keep as qualitative evidence."
+    },
+    "D04": {
+      "rater1_rows": 2,
+      "rater2_rows": 2,
+      "identical_strict_fields": 2,
+      "only_rater1": [],
+      "only_rater2": [],
+      "rater1_abstentions": [
+        {
+          "block": 17,
+          "reason": "The base projection near the low end has no numeric endpoint in the release. The stated midpoint quantifies the additional-opportunity scenario."
+        },
+        {
+          "block": 18,
+          "reason": "Positive adjusted EBITDA describes direction for 2026 without an explicit numerical amount or boundary."
+        }
+      ],
+      "rater2_abstentions": [
+        {
+          "block": 17,
+          "reason": "The base projection is near the low end of the prior outlook, but the numeric low end is absent from the exhibit."
+        }
+      ]
+    },
+    "D05": {
+      "rater1_rows": 3,
+      "rater2_rows": 3,
+      "identical_strict_fields": 3,
+      "only_rater1": [],
+      "only_rater2": [],
+      "rater1_abstentions": [],
+      "rater2_abstentions": []
+    },
+    "D06": {
+      "rater1_rows": 2,
+      "rater2_rows": 2,
+      "identical_strict_fields": 2,
+      "only_rater1": [],
+      "only_rater2": [],
+      "rater1_abstentions": [
+        {
+          "block": 27,
+          "reason": "The revised fiscal 2025 net sales growth, adjusted EBITDA, and adjusted free cash flow values are referred to a separate presentation without quantified levels in this exhibit."
+        },
+        {
+          "block": 11,
+          "reason": "The post-2025 long-term growth algorithm has no definite target period."
+        }
+      ],
+      "rater2_abstentions": [
+        {
+          "block": 27,
+          "reason": "Revised guidance is referenced for net sales growth, adjusted EBITDA and adjusted free cash flow, but the exhibit directs readers to a separate presentation for the values."
+        }
+      ],
+      "adjudication": "Block 8 reaffirms the same two numbers as 14. Accept either number anchor. Block 27 points to a separate exhibit for the revised financial guidance; do not count unprinted values."
+    },
+    "D07": {
+      "rater1_rows": 0,
+      "rater2_rows": 0,
+      "identical_strict_fields": 0,
+      "only_rater1": [],
+      "only_rater2": [],
+      "rater1_abstentions": [],
+      "rater2_abstentions": []
+    },
+    "D08": {
+      "rater1_rows": 0,
+      "rater2_rows": 0,
+      "identical_strict_fields": 0,
+      "only_rater1": [],
+      "only_rater2": [],
+      "rater1_abstentions": [],
+      "rater2_abstentions": []
+    },
+    "D09": {
+      "rater1_rows": 0,
+      "rater2_rows": 0,
+      "identical_strict_fields": 0,
+      "only_rater1": [],
+      "only_rater2": [],
+      "rater1_abstentions": [],
+      "rater2_abstentions": []
+    },
+    "D10": {
+      "rater1_rows": 19,
+      "rater2_rows": 19,
+      "identical_strict_fields": 18,
+      "only_rater1": [
+        {
+          "target": "FY2025",
+          "metric": "net_interest_expense",
+          "scope": "issuer",
+          "basis": "unstated",
+          "currency": "USD",
+          "unit": "USD_million",
+          "low": -74,
+          "high": -72,
+          "revision": "unknown",
+          "conditional": false,
+          "conditions": null,
+          "block": 53,
+          "context_blocks": [
+            46,
+            47
+          ]
+        }
+      ],
+      "only_rater2": [
+        {
+          "target": "FY2025",
+          "metric": "interest_expense_net",
+          "scope": "issuer",
+          "basis": "unstated",
+          "currency": "USD",
+          "unit": "USD_million",
+          "low": -74,
+          "high": -72,
+          "revision": "unknown",
+          "conditional": false,
+          "conditions": null,
+          "block": 53,
+          "context_blocks": [
+            46,
+            47
+          ]
+        }
+      ],
+      "rater1_abstentions": [],
+      "rater2_abstentions": [],
+      "adjudication": "Retain net_interest_expense using the conventional ordering of the explicit label Interest expense, net. The other proposed token is semantically equivalent. Exact lexical scoring remains frozen."
+    },
+    "D11": {
+      "rater1_rows": 0,
+      "rater2_rows": 0,
+      "identical_strict_fields": 0,
+      "only_rater1": [],
+      "only_rater2": [],
+      "rater1_abstentions": [
+        {
+          "block": 16,
+          "reason": "The approximate 50% incremental revenue flow-through is for the foreseeable future without a specific fiscal period."
+        },
+        {
+          "block": 17,
+          "reason": "Year-end hardware delivery completion is projected, but the 5,000–10,000 generators and estimated contract value describe the deal. No fiscal-period shipment count or revenue forecast is specified."
+        }
+      ],
+      "rater2_abstentions": [
+        {
+          "block": 17,
+          "reason": "Management forecasts completion by year-end, but the 5,000–10,000 figure describes the overall contract's generator coverage and does not quantify future hardware deliveries."
+        }
+      ]
+    },
+    "D12": {
+      "rater1_rows": 0,
+      "rater2_rows": 0,
+      "identical_strict_fields": 0,
+      "only_rater1": [],
+      "only_rater2": [],
+      "rater1_abstentions": [
+        {
+          "block": 15,
+          "reason": "The fourfold capacity expansion is a multi-year plan without a specified completion period in the exhibit."
+        }
+      ],
+      "rater2_abstentions": [
+        {
+          "block": 15,
+          "reason": "Quadrupling manufacturing capacity is quantified, but the multi-year plan has no stated duration or completion period."
+        }
+      ]
+    }
+  }
+}

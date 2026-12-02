@@ -1,0 +1,686 @@
+[
+  {
+    "id": "D01",
+    "rows": [],
+    "abstentions": [],
+    "started_at": "2026-12-02T23:25:40.625870+00:00",
+    "ended_at": "2026-12-02T23:25:44.136049+00:00",
+    "elapsed_seconds": 3.51,
+    "timing_basis": "Sequential document-reading window from first bounded read to the next document start or the final reading checkpoint. Includes I/O, reasoning, and working overhead. Shared final JSON assembly is outside these windows. This is wall time, not pure inference latency."
+  },
+  {
+    "id": "D02",
+    "rows": [],
+    "abstentions": [],
+    "started_at": "2026-12-02T23:25:44.136049+00:00",
+    "ended_at": "2026-12-02T23:25:48.237667+00:00",
+    "elapsed_seconds": 4.102,
+    "timing_basis": "Sequential document-reading window from first bounded read to the next document start or the final reading checkpoint. Includes I/O, reasoning, and working overhead. Shared final JSON assembly is outside these windows. This is wall time, not pure inference latency."
+  },
+  {
+    "id": "D03",
+    "rows": [
+      {
+        "target": "FY2025-FY2026",
+        "metric": "portfolio_capex",
+        "scope": "issuer",
+        "basis": "unstated",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 43000,
+        "high": 43000,
+        "revision": "unknown",
+        "conditional": false,
+        "conditions": null,
+        "block": 28
+      },
+      {
+        "target": "FY2025",
+        "metric": "fee_related_earnings_growth",
+        "scope": "issuer",
+        "basis": "non_GAAP",
+        "currency": "none",
+        "unit": "pct",
+        "low": 10,
+        "high": 20,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 30,
+        "context_blocks": [
+          15,
+          45
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "fee_earning_equity_under_management",
+        "scope": "issuer",
+        "basis": "unstated",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 40000,
+        "high": null,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 30,
+        "context_blocks": [
+          9,
+          47
+        ]
+      }
+    ],
+    "abstentions": [],
+    "started_at": "2026-12-02T23:25:48.237667+00:00",
+    "ended_at": "2026-12-02T23:26:05.512915+00:00",
+    "elapsed_seconds": 17.275,
+    "timing_basis": "Sequential document-reading window from first bounded read to the next document start or the final reading checkpoint. Includes I/O, reasoning, and working overhead. Shared final JSON assembly is outside these windows. This is wall time, not pure inference latency."
+  },
+  {
+    "id": "D04",
+    "rows": [
+      {
+        "target": "H2FY2026",
+        "metric": "satellites_deployed",
+        "scope": "issuer",
+        "basis": "unstated",
+        "currency": "none",
+        "unit": "units",
+        "low": 1,
+        "high": 1,
+        "revision": "unknown",
+        "conditional": false,
+        "conditions": null,
+        "block": 9
+      },
+      {
+        "target": "FY2025",
+        "metric": "revenue",
+        "scope": "issuer",
+        "basis": "unstated",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 275,
+        "high": 275,
+        "revision": "updated",
+        "conditional": true,
+        "conditions": "Additional opportunities materialize later in 2025.",
+        "block": 17,
+        "context_blocks": [
+          16
+        ]
+      }
+    ],
+    "abstentions": [
+      {
+        "block": 17,
+        "reason": "The base-case revenue outlook references the prior low end without giving its numerical value."
+      }
+    ],
+    "started_at": "2026-12-02T23:26:05.512915+00:00",
+    "ended_at": "2026-12-02T23:26:14.324968+00:00",
+    "elapsed_seconds": 8.812,
+    "timing_basis": "Sequential document-reading window from first bounded read to the next document start or the final reading checkpoint. Includes I/O, reasoning, and working overhead. Shared final JSON assembly is outside these windows. This is wall time, not pure inference latency."
+  },
+  {
+    "id": "D05",
+    "rows": [
+      {
+        "target": "FY2025",
+        "metric": "revenue",
+        "scope": "issuer",
+        "basis": "non_GAAP",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 340,
+        "high": 350,
+        "revision": "raised",
+        "conditional": true,
+        "conditions": "Excludes uncompleted and future acquisitions.",
+        "block": 28,
+        "context_blocks": [
+          26,
+          27,
+          32,
+          36,
+          50
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "ebitda",
+        "scope": "issuer",
+        "basis": "non_GAAP",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 70,
+        "high": 73,
+        "revision": "raised",
+        "conditional": true,
+        "conditions": "Excludes uncompleted and future acquisitions.",
+        "block": 29,
+        "context_blocks": [
+          26,
+          27,
+          32,
+          36,
+          52
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "eps",
+        "scope": "issuer",
+        "basis": "non_GAAP",
+        "currency": "USD",
+        "unit": "USD_per_share",
+        "low": 3.5,
+        "high": 3.65,
+        "revision": "raised",
+        "conditional": true,
+        "conditions": "Assumes 15.1 million diluted shares and a 15% effective tax rate benefit. Excludes uncompleted and future acquisitions.",
+        "block": 30,
+        "context_blocks": [
+          26,
+          27,
+          32,
+          36,
+          60
+        ]
+      }
+    ],
+    "abstentions": [],
+    "started_at": "2026-12-02T23:26:14.324968+00:00",
+    "ended_at": "2026-12-02T23:26:26.832792+00:00",
+    "elapsed_seconds": 12.508,
+    "timing_basis": "Sequential document-reading window from first bounded read to the next document start or the final reading checkpoint. Includes I/O, reasoning, and working overhead. Shared final JSON assembly is outside these windows. This is wall time, not pure inference latency."
+  },
+  {
+    "id": "D06",
+    "rows": [
+      {
+        "target": "FY2025",
+        "metric": "cost_synergies",
+        "scope": "issuer",
+        "basis": "unstated",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 200,
+        "high": 200,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 8,
+        "context_blocks": [
+          17
+        ],
+        "alternate_blocks": [
+          14
+        ]
+      },
+      {
+        "target": "FY2026",
+        "metric": "cost_synergies",
+        "scope": "issuer",
+        "basis": "unstated",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 300,
+        "high": 300,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 8,
+        "context_blocks": [
+          17
+        ],
+        "alternate_blocks": [
+          14
+        ]
+      }
+    ],
+    "abstentions": [
+      {
+        "block": 27,
+        "reason": "The revised full-year net sales growth, adjusted EBITDA, and adjusted free cash flow values are referenced in a separate slide presentation and are absent from this exhibit."
+      }
+    ],
+    "started_at": "2026-12-02T23:26:26.832792+00:00",
+    "ended_at": "2026-12-02T23:26:38.487984+00:00",
+    "elapsed_seconds": 11.655,
+    "timing_basis": "Sequential document-reading window from first bounded read to the next document start or the final reading checkpoint. Includes I/O, reasoning, and working overhead. Shared final JSON assembly is outside these windows. This is wall time, not pure inference latency."
+  },
+  {
+    "id": "D07",
+    "rows": [],
+    "abstentions": [],
+    "started_at": "2026-12-02T23:26:38.487984+00:00",
+    "ended_at": "2026-12-02T23:26:45.199203+00:00",
+    "elapsed_seconds": 6.711,
+    "timing_basis": "Sequential document-reading window from first bounded read to the next document start or the final reading checkpoint. Includes I/O, reasoning, and working overhead. Shared final JSON assembly is outside these windows. This is wall time, not pure inference latency."
+  },
+  {
+    "id": "D08",
+    "rows": [],
+    "abstentions": [],
+    "started_at": "2026-12-02T23:26:45.199203+00:00",
+    "ended_at": "2026-12-02T23:26:55.442269+00:00",
+    "elapsed_seconds": 10.243,
+    "timing_basis": "Sequential document-reading window from first bounded read to the next document start or the final reading checkpoint. Includes I/O, reasoning, and working overhead. Shared final JSON assembly is outside these windows. This is wall time, not pure inference latency."
+  },
+  {
+    "id": "D09",
+    "rows": [],
+    "abstentions": [],
+    "started_at": "2026-12-02T23:26:55.442269+00:00",
+    "ended_at": "2026-12-02T23:26:59.064175+00:00",
+    "elapsed_seconds": 3.622,
+    "timing_basis": "Sequential document-reading window from first bounded read to the next document start or the final reading checkpoint. Includes I/O, reasoning, and working overhead. Shared final JSON assembly is outside these windows. This is wall time, not pure inference latency."
+  },
+  {
+    "id": "D10",
+    "rows": [
+      {
+        "target": "FY2025",
+        "metric": "revenue",
+        "scope": "issuer",
+        "basis": "unstated",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 2064,
+        "high": 2114,
+        "revision": "raised",
+        "conditional": false,
+        "conditions": null,
+        "block": 48,
+        "context_blocks": [
+          12,
+          46,
+          47
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "ebitda",
+        "scope": "issuer",
+        "basis": "non_GAAP",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 215,
+        "high": 235,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 49,
+        "context_blocks": [
+          45,
+          46,
+          47
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "ebitda_margin",
+        "scope": "issuer",
+        "basis": "non_GAAP",
+        "currency": "none",
+        "unit": "pct",
+        "low": 10.4,
+        "high": 11.1,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 50,
+        "context_blocks": [
+          45,
+          46,
+          47
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "operating_income",
+        "scope": "issuer",
+        "basis": "non_GAAP",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 154,
+        "high": 174,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 51,
+        "context_blocks": [
+          45,
+          46,
+          47
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "operating_margin",
+        "scope": "issuer",
+        "basis": "non_GAAP",
+        "currency": "none",
+        "unit": "pct",
+        "low": 7.4,
+        "high": 8.2,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 52,
+        "context_blocks": [
+          45,
+          46,
+          47
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "net_interest_expense",
+        "scope": "issuer",
+        "basis": "unstated",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": -74,
+        "high": -72,
+        "revision": "unknown",
+        "conditional": false,
+        "conditions": null,
+        "block": 53,
+        "context_blocks": [
+          46,
+          47
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "tax_rate",
+        "scope": "issuer",
+        "basis": "non_GAAP",
+        "currency": "none",
+        "unit": "pct",
+        "low": 39,
+        "high": 43,
+        "revision": "unknown",
+        "conditional": false,
+        "conditions": null,
+        "block": 54,
+        "context_blocks": [
+          46,
+          47
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "diluted_share_count",
+        "scope": "issuer",
+        "basis": "unstated",
+        "currency": "none",
+        "unit": "shares_million",
+        "low": 48.0,
+        "high": 48.4,
+        "revision": "unknown",
+        "conditional": false,
+        "conditions": null,
+        "block": 55,
+        "context_blocks": [
+          46,
+          47
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "eps",
+        "scope": "issuer",
+        "basis": "non_GAAP",
+        "currency": "USD",
+        "unit": "USD_per_share",
+        "low": 0.95,
+        "high": 1.2,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 56,
+        "context_blocks": [
+          45,
+          46,
+          47
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "revenue",
+        "scope": "segment:TTEC Engage",
+        "basis": "unstated",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 1606,
+        "high": 1636,
+        "revision": "raised",
+        "conditional": false,
+        "conditions": null,
+        "block": 59,
+        "context_blocks": [
+          45,
+          33,
+          57,
+          58
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "ebitda",
+        "scope": "segment:TTEC Engage",
+        "basis": "non_GAAP",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 151,
+        "high": 163,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 60,
+        "context_blocks": [
+          45,
+          33,
+          57,
+          58
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "ebitda_margin",
+        "scope": "segment:TTEC Engage",
+        "basis": "non_GAAP",
+        "currency": "none",
+        "unit": "pct",
+        "low": 9.4,
+        "high": 10.0,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 61,
+        "context_blocks": [
+          45,
+          33,
+          57,
+          58
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "operating_income",
+        "scope": "segment:TTEC Engage",
+        "basis": "non_GAAP",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 101,
+        "high": 113,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 62,
+        "context_blocks": [
+          45,
+          33,
+          57,
+          58
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "operating_margin",
+        "scope": "segment:TTEC Engage",
+        "basis": "non_GAAP",
+        "currency": "none",
+        "unit": "pct",
+        "low": 6.3,
+        "high": 6.9,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 63,
+        "context_blocks": [
+          45,
+          33,
+          57,
+          58
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "revenue",
+        "scope": "segment:TTEC Digital",
+        "basis": "unstated",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 458,
+        "high": 478,
+        "revision": "unknown",
+        "conditional": false,
+        "conditions": null,
+        "block": 66,
+        "context_blocks": [
+          33,
+          64,
+          65
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "ebitda",
+        "scope": "segment:TTEC Digital",
+        "basis": "non_GAAP",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 64,
+        "high": 72,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 67,
+        "context_blocks": [
+          45,
+          33,
+          64,
+          65
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "ebitda_margin",
+        "scope": "segment:TTEC Digital",
+        "basis": "non_GAAP",
+        "currency": "none",
+        "unit": "pct",
+        "low": 13.9,
+        "high": 15.0,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 68,
+        "context_blocks": [
+          45,
+          33,
+          64,
+          65
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "operating_income",
+        "scope": "segment:TTEC Digital",
+        "basis": "non_GAAP",
+        "currency": "USD",
+        "unit": "USD_million",
+        "low": 53,
+        "high": 61,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 69,
+        "context_blocks": [
+          45,
+          33,
+          64,
+          65
+        ]
+      },
+      {
+        "target": "FY2025",
+        "metric": "operating_margin",
+        "scope": "segment:TTEC Digital",
+        "basis": "non_GAAP",
+        "currency": "none",
+        "unit": "pct",
+        "low": 11.5,
+        "high": 12.7,
+        "revision": "maintained",
+        "conditional": false,
+        "conditions": null,
+        "block": 70,
+        "context_blocks": [
+          45,
+          33,
+          64,
+          65
+        ]
+      }
+    ],
+    "abstentions": [],
+    "started_at": "2026-12-02T23:26:59.064175+00:00",
+    "ended_at": "2026-12-02T23:27:11.353486+00:00",
+    "elapsed_seconds": 12.289,
+    "timing_basis": "Sequential document-reading window from first bounded read to the next document start or the final reading checkpoint. Includes I/O, reasoning, and working overhead. Shared final JSON assembly is outside these windows. This is wall time, not pure inference latency."
+  },
+  {
+    "id": "D11",
+    "rows": [],
+    "abstentions": [
+      {
+        "block": 17,
+        "reason": "The contract states a range of generators covered. The delivery forecast gives a completion deadline without a separate forecast quantity for hardware deliveries in the period."
+      }
+    ],
+    "started_at": "2026-12-02T23:27:11.353486+00:00",
+    "ended_at": "2026-12-02T23:27:16.543025+00:00",
+    "elapsed_seconds": 5.19,
+    "timing_basis": "Sequential document-reading window from first bounded read to the next document start or the final reading checkpoint. Includes I/O, reasoning, and working overhead. Shared final JSON assembly is outside these windows. This is wall time, not pure inference latency."
+  },
+  {
+    "id": "D12",
+    "rows": [],
+    "abstentions": [
+      {
+        "block": 15,
+        "reason": "The plan specifies a fourfold capacity increase but gives no year or end date for the multi-year project."
+      }
+    ],
+    "started_at": "2026-12-02T23:27:16.543025+00:00",
+    "ended_at": "2026-12-02T23:27:28.920549+00:00",
+    "elapsed_seconds": 12.378,
+    "timing_basis": "Sequential document-reading window from first bounded read to the next document start or the final reading checkpoint. Includes I/O, reasoning, and working overhead. Shared final JSON assembly is outside these windows. This is wall time, not pure inference latency."
+  }
+]
