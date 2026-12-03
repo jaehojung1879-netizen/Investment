@@ -1,53 +1,123 @@
 {
   "contract": "DART_RAW_FILINGS_V1",
-  "updatedAt": "2026-12-01T22:06:39Z",
-  "universeSize": 119,
+  "updatedAt": "2026-12-03T03:11:07Z",
+  "universeSize": 123,
   "years": [
     2015,
     2026
   ],
   "firstServedYear": 2015,
   "progress": {
-    "collected": 4080,
-    "absent": 1371,
-    "pending": 261,
-    "total": 5712,
-    "completePct": 95.43
+    "collected": 2763,
+    "absent": 454,
+    "pending": 2687,
+    "total": 5904,
+    "completePct": 54.49
   },
   "progressScope": "CURRENT_UNIVERSE_AND_REQUESTED_YEARS",
-  "storedFilingsAll": 4837,
+  "storedFilingsAll": 6260,
   "retryScheduling": {
     "policy": "DUE_UNTRIED_THEN_OLDEST_ATTEMPT",
-    "trackedPendingAll": 120
+    "trackedPendingAll": 123
   },
   "absences": {
-    "recorded": 1643,
-    "settled": 1403,
-    "awaitingDeadline": 240,
+    "recorded": 1718,
+    "settled": 1477,
+    "awaitingDeadline": 241,
     "unconfirmedIncludesLegacyAndPreGrace": true
   },
   "thisRun": {
-    "calls": 117,
-    "recordsWritten": 0,
-    "shardsChanged": 0,
-    "stopReason": "WORK_LIST_EXHAUSTED",
+    "calls": 1500,
+    "recordsWritten": 1423,
+    "shardsChanged": 6,
+    "stopReason": "CALL_BUDGET_SPENT",
     "statuses": {
-      "013": 117
+      "000": 1423,
+      "013": 77
     },
     "attemptStatuses": {
-      "CFS=013": 117,
-      "OFS=013": 117
+      "CFS=000": 1355,
+      "CFS=013": 145,
+      "OFS=000": 68,
+      "OFS=013": 77
     },
     "refused": {
-      "NO_CORP_CODE": 144,
-      "EMPTY_RESPONSE": 117
+      "NO_CORP_CODE": 220,
+      "EMPTY_RESPONSE": 77
     },
     "noCorpCodeTickers": [
-      "005385.KS",
-      "005387.KS",
-      "005935.KS"
+      "000215.KS",
+      "001045.KS",
+      "001065.KS",
+      "001067.KS",
+      "001465.KS",
+      "003555.KS",
+      "051905.KS",
+      "051915.KS",
+      "066575.KS",
+      "078935.KS",
+      "097955.KS"
     ],
-    "fsDiv": {},
-    "amountFieldsSeen": {}
+    "fsDiv": {
+      "CFS": 1355,
+      "OFS": 68
+    },
+    "amountFieldsSeen": {
+      "3분기|BS|thstrm_amount": 16844,
+      "3분기|BS|frmtrm_amount": 16743,
+      "3분기|IS|thstrm_amount": 1886,
+      "3분기|IS|thstrm_add_amount": 1886,
+      "3분기|IS|frmtrm_add_amount": 1861,
+      "3분기|CIS|thstrm_amount": 8081,
+      "3분기|CIS|thstrm_add_amount": 8078,
+      "3분기|CIS|frmtrm_add_amount": 8033,
+      "3분기|CF|thstrm_amount": 15009,
+      "3분기|CF|frmtrm_amount": 14836,
+      "3분기|SCE|thstrm_amount": 21063,
+      "3분기|SCE|frmtrm_amount": 288,
+      "3분기|BS|bfefrmtrm_amount": 233,
+      "반기|BS|thstrm_amount": 16935,
+      "반기|BS|frmtrm_amount": 16831,
+      "반기|IS|thstrm_amount": 1865,
+      "반기|IS|thstrm_add_amount": 1864,
+      "반기|IS|frmtrm_add_amount": 1830,
+      "반기|CIS|thstrm_amount": 8119,
+      "반기|CIS|thstrm_add_amount": 8111,
+      "반기|CIS|frmtrm_add_amount": 8047,
+      "반기|CF|thstrm_amount": 14443,
+      "반기|CF|frmtrm_amount": 14285,
+      "반기|SCE|thstrm_amount": 20029,
+      "반기|SCE|frmtrm_amount": 231,
+      "반기|BS|bfefrmtrm_amount": 263,
+      "반기|SCE|bfefrmtrm_amount": 5,
+      "1분기|BS|thstrm_amount": 16618,
+      "1분기|BS|frmtrm_amount": 16598,
+      "1분기|IS|thstrm_amount": 1847,
+      "1분기|IS|thstrm_add_amount": 1847,
+      "1분기|IS|frmtrm_add_amount": 1834,
+      "1분기|CIS|thstrm_amount": 7840,
+      "1분기|CIS|thstrm_add_amount": 7837,
+      "1분기|CIS|frmtrm_add_amount": 7821,
+      "1분기|CF|thstrm_amount": 12957,
+      "1분기|CF|frmtrm_amount": 12861,
+      "1분기|SCE|thstrm_amount": 18181,
+      "1분기|SCE|frmtrm_amount": 221,
+      "1분기|BS|bfefrmtrm_amount": 229,
+      "사업|BS|thstrm_amount": 17211,
+      "사업|BS|frmtrm_amount": 16968,
+      "사업|BS|bfefrmtrm_amount": 16689,
+      "사업|IS|thstrm_amount": 1947,
+      "사업|IS|frmtrm_amount": 1919,
+      "사업|IS|bfefrmtrm_amount": 1880,
+      "사업|CIS|thstrm_amount": 8600,
+      "사업|CIS|frmtrm_amount": 8544,
+      "사업|CIS|bfefrmtrm_amount": 8450,
+      "사업|CF|thstrm_amount": 16663,
+      "사업|CF|frmtrm_amount": 16477,
+      "사업|CF|bfefrmtrm_amount": 16127,
+      "사업|SCE|bfefrmtrm_amount": 23013,
+      "사업|SCE|thstrm_amount": 23755,
+      "사업|SCE|frmtrm_amount": 23428
+    }
   }
 }
