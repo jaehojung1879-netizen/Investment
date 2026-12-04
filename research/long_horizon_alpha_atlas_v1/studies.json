@@ -10220,5 +10220,590 @@
     ],
     "prior_evidence": null,
     "document_evidence": []
+  },
+  {
+    "study_key": "rp1-study-a",
+    "regions": [
+      "KR",
+      "US"
+    ],
+    "kind": "pending",
+    "mechanism": "현금흐름 확인·가격 확인·산업 선행으로 극단적 승자의 기저율을 설명한다.",
+    "prs": [
+      248,
+      260,
+      261,
+      262
+    ],
+    "primary": {
+      "path": "docs/research-program/03-studies-abc-ko.md",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "blob": "9b7eabc7b765f769d4d17188c29cae8fe7a40eb7"
+    },
+    "original_study_id": null,
+    "spec_sources": [],
+    "code": [
+      "pipeline/rp1_a0.py",
+      "pipeline/rp1_kr_a0.py",
+      "scripts/rp1_audit_kr_a0_missingness.py",
+      "scripts/rp1_inspect_a0.py",
+      "scripts/rp1_inspect_kr_a0.py"
+    ],
+    "saved_results": [],
+    "prior_evidence": null,
+    "document_evidence": [
+      {
+        "path": "docs/research-program/03-studies-abc-ko.md",
+        "title": "# 03 · Study A / B / C — 독립 가설, 모델 후보, 평가·기각·중단 기준",
+        "judgments": [
+          "세 Study는 **서로의 결과로 구제되지 않는다.** A가 실패해도 C의 지수층 결론은 유효하고, C가 지명을 못 해도 A를 다시 하지 않는다. 각 Study는 사전 고정한 주장 수 이내에서만 검정한다.",
+          "- 결과 보류(종결 대가 미해결, 무가격 퇴출)는 대칭 규칙: 순위·사건 판정은 신호일 횡단면에서 먼저 확정하고, 결과만 보류한다.",
+          "- **구별성 선행 조건(A0, 결과 없음):** A-H1 사건 플래그와 기존 연속 특징(미국 `delta_operatingMargin`, `earningsGrowth`, 가속 합성; 한국 C13 가속)의 날짜 내 순위 바이시리얼 상관 |ρ| ≤ 0.70. 넘으면 A-H1은 재명명으로 간주해 폐기하고 슬롯은 빈 채 p=1로 둔다."
+        ],
+        "implementation_terms": [
+          "| `EXCESS_H` | 진입(신호 다음 세션 종가)~진입+H세션 종가의 지역 벤치마크 대비 초과수익(단순수익 차이) | 경제적 1차 |",
+          "| 미국 지수 ETF | SPY 수정종가 총수익(내부 재구성, 외부 대조 미완료 명시) / 1차 복제는 ^GSPC 가격지수 | 매수 8bp·매도 8.3bp(`REALISTIC_COSTS` US), 1×/2×/3× 스트레스 |",
+          "- 레버리지(배수 > 1.0), 공매도, 손절 규칙 추가."
+        ],
+        "source_terms": [
+          "- **한국(전향만):** PIT KRX Top120, 비금융, H2 계약 적격(우선주·미거래·중앙 거래대금 10억원 미만·산업 미분류 제외). KR 역사 검정은 `GOVERNANCE_CLOSED`.",
+          "| 등급 | 변수 | 빈티지 | 지역 |",
+          "| `VINTAGED_MACRO`(2차, 미국만) | CPI 전년비, 산업생산 6개월 변화, 실업률 3개월 평균 − 직전 12개월 최저(Sahm 형태) | ALFRED 당시 공개본만, WP3에서 열별 첫 빈티지 측정 후 선택 | US |"
+        ]
+      }
+    ]
+  },
+  {
+    "study_key": "rp1-study-b",
+    "regions": [
+      "KR",
+      "US"
+    ],
+    "kind": "pending",
+    "mechanism": "공황 후 반등 및 Study A 신호의 시장상태 조건부 효과.",
+    "prs": [
+      248,
+      261,
+      264
+    ],
+    "primary": {
+      "path": "docs/research-program/03-studies-abc-ko.md",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "blob": "9b7eabc7b765f769d4d17188c29cae8fe7a40eb7"
+    },
+    "original_study_id": null,
+    "spec_sources": [],
+    "code": [
+      "pipeline/rp1_b_state_receipt.py"
+    ],
+    "saved_results": [],
+    "prior_evidence": null,
+    "document_evidence": [
+      {
+        "path": "docs/research-program/03-studies-abc-ko.md",
+        "title": "# 03 · Study A / B / C — 독립 가설, 모델 후보, 평가·기각·중단 기준",
+        "judgments": [
+          "세 Study는 **서로의 결과로 구제되지 않는다.** A가 실패해도 C의 지수층 결론은 유효하고, C가 지명을 못 해도 A를 다시 하지 않는다. 각 Study는 사전 고정한 주장 수 이내에서만 검정한다.",
+          "- 결과 보류(종결 대가 미해결, 무가격 퇴출)는 대칭 규칙: 순위·사건 판정은 신호일 횡단면에서 먼저 확정하고, 결과만 보류한다.",
+          "- **구별성 선행 조건(A0, 결과 없음):** A-H1 사건 플래그와 기존 연속 특징(미국 `delta_operatingMargin`, `earningsGrowth`, 가속 합성; 한국 C13 가속)의 날짜 내 순위 바이시리얼 상관 |ρ| ≤ 0.70. 넘으면 A-H1은 재명명으로 간주해 폐기하고 슬롯은 빈 채 p=1로 둔다."
+        ],
+        "implementation_terms": [
+          "| `EXCESS_H` | 진입(신호 다음 세션 종가)~진입+H세션 종가의 지역 벤치마크 대비 초과수익(단순수익 차이) | 경제적 1차 |",
+          "| 미국 지수 ETF | SPY 수정종가 총수익(내부 재구성, 외부 대조 미완료 명시) / 1차 복제는 ^GSPC 가격지수 | 매수 8bp·매도 8.3bp(`REALISTIC_COSTS` US), 1×/2×/3× 스트레스 |",
+          "- 레버리지(배수 > 1.0), 공매도, 손절 규칙 추가."
+        ],
+        "source_terms": [
+          "- **한국(전향만):** PIT KRX Top120, 비금융, H2 계약 적격(우선주·미거래·중앙 거래대금 10억원 미만·산업 미분류 제외). KR 역사 검정은 `GOVERNANCE_CLOSED`.",
+          "| 등급 | 변수 | 빈티지 | 지역 |",
+          "| `VINTAGED_MACRO`(2차, 미국만) | CPI 전년비, 산업생산 6개월 변화, 실업률 3개월 평균 − 직전 12개월 최저(Sahm 형태) | ALFRED 당시 공개본만, WP3에서 열별 첫 빈티지 측정 후 선택 | US |"
+        ]
+      }
+    ]
+  },
+  {
+    "study_key": "rp1-study-c",
+    "regions": [
+      "KR",
+      "US"
+    ],
+    "kind": "timing",
+    "mechanism": "지수 비중과 종목 책에 대한 동적 시장 위험 통제.",
+    "prs": [
+      248,
+      249,
+      261,
+      266
+    ],
+    "primary": {
+      "path": "docs/research-program/03-studies-abc-ko.md",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "blob": "9b7eabc7b765f769d4d17188c29cae8fe7a40eb7"
+    },
+    "original_study_id": null,
+    "spec_sources": [],
+    "code": [
+      "pipeline/rp1_c1_us_exposure.py",
+      "pipeline/rp1_c1_us_exposure_spec.py",
+      "pipeline/rp1_c1_us_sources.py",
+      "pipeline/rp1_c_risk_state_receipt.py",
+      "scripts/acquire_rp1_c1_us_sources.py",
+      "scripts/build_rp1_c1_us_exposure_spec.py",
+      "scripts/run_rp1_c1_us_exposure.py"
+    ],
+    "saved_results": [],
+    "prior_evidence": null,
+    "document_evidence": [
+      {
+        "path": "docs/research-program/03-studies-abc-ko.md",
+        "title": "# 03 · Study A / B / C — 독립 가설, 모델 후보, 평가·기각·중단 기준",
+        "judgments": [
+          "세 Study는 **서로의 결과로 구제되지 않는다.** A가 실패해도 C의 지수층 결론은 유효하고, C가 지명을 못 해도 A를 다시 하지 않는다. 각 Study는 사전 고정한 주장 수 이내에서만 검정한다.",
+          "- 결과 보류(종결 대가 미해결, 무가격 퇴출)는 대칭 규칙: 순위·사건 판정은 신호일 횡단면에서 먼저 확정하고, 결과만 보류한다.",
+          "- **구별성 선행 조건(A0, 결과 없음):** A-H1 사건 플래그와 기존 연속 특징(미국 `delta_operatingMargin`, `earningsGrowth`, 가속 합성; 한국 C13 가속)의 날짜 내 순위 바이시리얼 상관 |ρ| ≤ 0.70. 넘으면 A-H1은 재명명으로 간주해 폐기하고 슬롯은 빈 채 p=1로 둔다."
+        ],
+        "implementation_terms": [
+          "| `EXCESS_H` | 진입(신호 다음 세션 종가)~진입+H세션 종가의 지역 벤치마크 대비 초과수익(단순수익 차이) | 경제적 1차 |",
+          "| 미국 지수 ETF | SPY 수정종가 총수익(내부 재구성, 외부 대조 미완료 명시) / 1차 복제는 ^GSPC 가격지수 | 매수 8bp·매도 8.3bp(`REALISTIC_COSTS` US), 1×/2×/3× 스트레스 |",
+          "- 레버리지(배수 > 1.0), 공매도, 손절 규칙 추가."
+        ],
+        "source_terms": [
+          "- **한국(전향만):** PIT KRX Top120, 비금융, H2 계약 적격(우선주·미거래·중앙 거래대금 10억원 미만·산업 미분류 제외). KR 역사 검정은 `GOVERNANCE_CLOSED`.",
+          "| 등급 | 변수 | 빈티지 | 지역 |",
+          "| `VINTAGED_MACRO`(2차, 미국만) | CPI 전년비, 산업생산 6개월 변화, 실업률 3개월 평균 − 직전 12개월 최저(Sahm 형태) | ALFRED 당시 공개본만, WP3에서 열별 첫 빈티지 측정 후 선택 | US |"
+        ]
+      }
+    ]
+  },
+  {
+    "study_key": "alpha-inference-calibration",
+    "regions": [
+      "KR",
+      "US"
+    ],
+    "kind": "source",
+    "mechanism": "합성 검정의 보장 수준과 자기정규화·유한 표본 커버리지 보정 계보.",
+    "prs": [
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      257
+    ],
+    "primary": {
+      "path": "docs/alpha-inference-calibration-v4-methodology.md",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "blob": "5020683b39124e1d0dbe4260f529547c371b34b2"
+    },
+    "original_study_id": null,
+    "spec_sources": [
+      "research_specs/alpha-inference-calibration-v1.json",
+      "research_specs/alpha-inference-calibration-v2.json",
+      "research_specs/alpha-inference-calibration-v3.json",
+      "research_specs/alpha-inference-calibration-v4.json",
+      "research_specs/alpha-inference-calibration-v5.json"
+    ],
+    "code": [
+      "pipeline/alpha_inference_calibration_v1.py",
+      "pipeline/alpha_inference_calibration_v2.py",
+      "pipeline/alpha_inference_calibration_v3.py",
+      "pipeline/alpha_inference_calibration_v4.py",
+      "pipeline/alpha_inference_calibration_v5.py",
+      "pipeline/alpha_inference_exact_coverage.py",
+      "pipeline/alpha_inference_mc_decision.py",
+      "pipeline/rp1_inference_calibration.py",
+      "scripts/diagnose_alpha_inference_calibration_v3.py",
+      "scripts/diagnose_alpha_inference_calibration_v5.py",
+      "scripts/run_alpha_inference_calibration_v1.py",
+      "scripts/run_alpha_inference_calibration_v2.py",
+      "scripts/run_alpha_inference_calibration_v3.py",
+      "scripts/run_alpha_inference_calibration_v4.py",
+      "scripts/run_alpha_inference_calibration_v5.py",
+      "scripts/run_rp1_inference_calibration.py"
+    ],
+    "saved_results": [
+      "docs/results/alpha-inference-calibration-v1-report.md",
+      "docs/results/alpha-inference-calibration-v2-report.md",
+      "docs/results/alpha-inference-calibration-v3-report.md",
+      "docs/results/alpha-inference-calibration-v4-development-diagnostics.json",
+      "docs/results/alpha-inference-calibration-v4-report.md",
+      "docs/results/alpha-inference-calibration-v5-precision-diagnostics.json"
+    ],
+    "prior_evidence": null,
+    "document_evidence": [
+      {
+        "path": "docs/results/alpha-inference-calibration-v1-report.md",
+        "title": "# Alpha inference calibration v1 — frozen failure record",
+        "judgments": [],
+        "implementation_terms": [],
+        "source_terms": [
+          "V1 used a non-circular moving-block bootstrap and raw percentile interval. The frozen acceptance floor required at least 95% empirical null coverage, at most 5% positive-direction false positives, at most 5% undefined frequency, and Monte Carlo 95% half-width at most 4 percentage points.",
+          "All 16 evaluable primary DGP/depth cells failed at least one registered statistic. Material undercoverage was the dominant failure and was already present in `IID_SHARED`, so the failure cannot be attributed only to persistent serial dependence.",
+          "Primary-statistic coverage ranges by horizon/calendar depth were:"
+        ]
+      },
+      {
+        "path": "docs/results/alpha-inference-calibration-v2-report.md",
+        "title": "# Alpha inference calibration v2 — closed substantive failure",
+        "judgments": [],
+        "implementation_terms": [],
+        "source_terms": [
+          "All 16 primary DGP × horizon × calendar-depth cells failed at least one registered tolerance. `dateMean` materially undercovered in 16/16 primary cells. The failure was not confined to highly persistent DGPs: IID null cells also materially undercovered. At H126 / 312 weeks / 52-week primary blocks, `dateMean` coverage was 0.8733 under IID and 0.8767 under WEAK_SERIAL; `selectedMean` coverage was 0.8733 and 0.8567 respectively. Directional false-positive excess also appeared in several primary cells.",
+          "V2 repaired the non-circular endpoint-inclusion asymmetry from v1 and changed the interval to a centered/basic bootstrap interval, but material undercoverage persisted. With the frozen calendars, the primary H126 rule has only six effective 52-week blocks at 312 weeks and twelve at 624 weeks. The observed failure therefore points away from another small block-length adjustment and toward a different finite-sample inferential construction."
+        ]
+      },
+      {
+        "path": "docs/results/alpha-inference-calibration-v3-report.md",
+        "title": "# Alpha inference calibration v3 — closed substantive failure",
+        "judgments": [],
+        "implementation_terms": [],
+        "source_terms": [
+          "Coverage (nominal 0.975, floor 0.95) of the failing H126 / 312-week cells:",
+          "| DGP | dateMean | selectedMean | pairedMseImprovement | rankIC | selectedMinusUniverse |",
+          "dependence spans 26 of 312 dates; its exact Gaussian `dateMean` coverage there is"
+        ]
+      },
+      {
+        "path": "docs/results/alpha-inference-calibration-v4-report.md",
+        "title": "# Alpha inference calibration v4 — closed, INCONCLUSIVE",
+        "judgments": [
+          "# Alpha inference calibration v4 — closed, INCONCLUSIVE",
+          "Status: **`INCONCLUSIVE`. Closed. Not a FAIL, not a PASS.** Synthetic-methods result, not an Alpha outcome.",
+          "- `primaryStatus`: **INCONCLUSIVE**; 24 cells: **22 PASS, 2 INCONCLUSIVE, 0 FAIL, 0 DATA_INSUFFICIENT**."
+        ],
+        "implementation_terms": [],
+        "source_terms": [
+          "A cell is INCONCLUSIVE when the simulation cannot tell which side of a frozen threshold the true value lies on: its exact Monte Carlo interval overlaps the threshold. At 2,000 replicates PASS needs an observed coverage of at least 0.960 and FAIL at most 0.931, so a true coverage a little above the 0.95 floor is expected to be INCONCLUSIVE a large share of the time (this operating characteristic was published with the v4 protocol before the run). This is a limit on Monte Carlo precision, not evidence that the method under-covers."
+        ]
+      }
+    ]
+  },
+  {
+    "study_key": "kr-market-industry-membership",
+    "regions": [
+      "KR"
+    ],
+    "kind": "source",
+    "mechanism": "시점별 산업 멤버십과 산업 분류 복원·종료 검증.",
+    "prs": [
+      188,
+      189,
+      190,
+      191
+    ],
+    "primary": {
+      "path": "research_specs/market-industry-stock-data-foundation-v1.json",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "blob": "2e5a58a32838252478c5e126e539a91cc97efbd5"
+    },
+    "original_study_id": "market-industry-stock-data-foundation-v1",
+    "spec_sources": [
+      "research_specs/market-industry-stock-data-foundation-v1.json"
+    ],
+    "code": [
+      "pipeline/config.py",
+      "pipeline/ecos_macro.py",
+      "pipeline/industry_foundation.py",
+      "pipeline/kr_industry_membership_v4.py",
+      "pipeline/kr_market_context.py",
+      "pipeline/macro_context.py",
+      "scripts/audit_market_industry_stock_foundation.py",
+      "scripts/build_kr_industry_membership_v4.py",
+      "scripts/probe_ecos_market_context.py",
+      "scripts/probe_kr_industry_v4_delisted.py"
+    ],
+    "saved_results": [],
+    "prior_evidence": null,
+    "original_terms": {
+      "execution": {
+        "historicalReturnsAllowed": false,
+        "modelsAllowed": false,
+        "portfolioAllowed": false,
+        "returnPrimitiveScope": "SYNTHETIC_ONLY",
+        "taxonomyOutcomeSelectionAllowed": false,
+        "workflowMode": "METADATA_AUDIT_AND_MANUAL_SOURCE_SMOKE_ONLY"
+      }
+    },
+    "document_evidence": []
+  },
+  {
+    "study_key": "kr-terminal-action-source",
+    "regions": [
+      "KR"
+    ],
+    "kind": "source",
+    "mechanism": "종료 대가·승계주식·권리 증거.",
+    "prs": [
+      157,
+      158
+    ],
+    "primary": {
+      "path": "docs/kr-terminal-action-reconstruction-v2.md",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "blob": "6c38d2bba6dc3223e368a256850ddaae72979336"
+    },
+    "original_study_id": null,
+    "spec_sources": [],
+    "code": [
+      "pipeline/kr_continuing_dividend_sample.py",
+      "pipeline/kr_corporate_action_events.py",
+      "pipeline/kr_dividend_amount_lineage.py",
+      "pipeline/kr_dividend_reconciliation.py",
+      "pipeline/kr_terminal_action_document_parser.py",
+      "pipeline/kr_terminal_corporate_actions.py",
+      "pipeline/kr_termination_inventory.py",
+      "scripts/build_kr_dividend_amount_lineage.py",
+      "scripts/build_kr_terminal_action_reconstruction_v2.py",
+      "scripts/build_kr_termination_inventory.py",
+      "scripts/collect_kr_corporate_actions.py",
+      "scripts/collect_kr_dividend_sections.py",
+      "scripts/collect_kr_terminal_action_documents.py",
+      "scripts/probe_kr_corporate_actions.py",
+      "scripts/reconstruct_kr_terminal_documents.py"
+    ],
+    "saved_results": [],
+    "prior_evidence": null,
+    "document_evidence": [
+      {
+        "path": "docs/kr-terminal-action-reconstruction-v2.md",
+        "title": "# KR terminal-action reconstruction v2 — real document pass",
+        "judgments": [
+          "- 000830.KS's second delisting notice (`20150824000341`) was re-examined for the same kind of field-specific corroboration and rejected: it says the depositary is only \"예정\" (scheduled/expected) to receive new shares on 2015-09-14, a forward-looking plan filed BEFORE that date — not a past-tense completion statement the way 000030.KS's notice is. Applying the same evidence to 000830.KS would have been exactly the \"a scheduled date alone is NOT proof of completion\" error this brief's own section 13 warns against, so it was not used.",
+          "The successor graph uses the existing multi-component contract. True cycles are rejected on book load; a converging diamond is not a cycle. The actual 053000 → 000030 → 316140.KS linkage is now fully identity-resolved end to end (the second link was AMBIGUOUS_EXACT_IDENTITY before this pass's temporal disambiguation) but cannot become a completed chain while 000030.KS's own final terms remain unresolved."
+        ],
+        "implementation_terms": [],
+        "source_terms": [
+          "What this pass DID do, entirely from the already-collected 92 documents, the 451-row disclosure index and the DART identity universe already on `signal-history` at the unchanged snapshot `4c6813c4cc8e84a9e429b37435e78baba7f1ee78` (re-fetched and re-hashed here; every source hash below is unchanged from the prior pass):",
+          "2. **Fixed a real successor-identity defect**: `resolve_successor` treated two DART issuers that legitimately share an exact legal name at different points in time (e.g. 우리금융지주 corpCode `00375302`, delisted 2014-12-01 into 우리은행, versus corpCode `01350869`, first listed 2019-03-04 — the actual 2019 successor) as unresolvably ambiguous. A candidate the identity source itself already records as `delisted` strictly before the citing document's own receipt date is now excluded — an authoritative date fact already in the identity source, never a name-similarity guess — narrowing the match only when it leaves exactly one candidate. This resolved **000030.KS** (→ 316140.KS) and **000830.KS** (→ 028260.KS), raising SUCCESSOR_IDENTITY from 11/22 to 13/22. `KB금융지주`/`KB금융`, `신한금융지주회사`/`신한지주` and `에이치디현대건설기계`/`HD현대건설기계` remain `NO_EXACT_IDENTITY_BRIDGE`: these are DART-registered-name-vs-disclosure-p",
+          "2. **`WebFetch` to the same hosts, and to a control set of unrelated general-web hosts** (`en.wikipedia.org`, `www.google.com`, `www.samsung.com`) — all returned `EGRESS_BLOCKED`. This establishes the block is a comprehensive session-level network policy, not a DART/KRX-specific refusal: no authoritative primary source is reachable by ANY fetch mechanism in this session, confirmed by testing hosts that have nothing to do with Korean regulatory filings."
+        ]
+      }
+    ]
+  },
+  {
+    "study_key": "kr-accounting-repair",
+    "regions": [
+      "KR"
+    ],
+    "kind": "source",
+    "mechanism": "DART XBRL 원문·원래 빈티지 및 재무 항목 의미 정정.",
+    "prs": [
+      161,
+      169,
+      170,
+      171,
+      172,
+      173
+    ],
+    "primary": {
+      "path": "docs/kr-repaired-accounting-snapshot-v1.md",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "blob": "53e6d5fbea57833cc2ed4b2552347f53afe26f2c"
+    },
+    "original_study_id": null,
+    "spec_sources": [],
+    "code": [
+      "pipeline/alpha_opportunity_kr_accounting_coverage_audit.py",
+      "pipeline/dart_canonical_accounts.py",
+      "pipeline/dart_raw_statements.py",
+      "pipeline/dart_xbrl_originals.py",
+      "pipeline/dart_xbrl_statements.py",
+      "pipeline/kr_repaired_accounting_snapshot.py",
+      "pipeline/kr_xbrl_presentation_diagnostic.py",
+      "pipeline/kr_xbrl_validation_sample.py",
+      "pipeline/kr_xbrl_value_validation.py",
+      "pipeline/kr_xbrl_value_validation_v2.py",
+      "pipeline/kr_xbrl_value_validation_v3.py",
+      "scripts/audit_kr_accounting_coverage.py",
+      "scripts/build_kr_canonical_filings.py",
+      "scripts/build_kr_repaired_accounting_snapshot_manifest.py",
+      "scripts/collect_dart_raw_statements.py",
+      "scripts/collect_dart_xbrl_originals.py",
+      "scripts/diagnose_kr_xbrl_presentation_evidence.py",
+      "scripts/merge_kr_candidate_snapshot.py"
+    ],
+    "saved_results": [],
+    "prior_evidence": null,
+    "document_evidence": [
+      {
+        "path": "docs/kr-repaired-accounting-snapshot-v1.md",
+        "title": "# KR repaired accounting snapshot v1 and semantic contract",
+        "judgments": [],
+        "implementation_terms": [],
+        "source_terms": [
+          "| Tickers with a record | 250 of the 260 PIT-universe tickers |",
+          "Regenerating the merge from its two sources reproduces every shard byte for byte.",
+          "- **Duplicates.** Record ids are unique (9,351 of 9,351). An id in both sources makes"
+        ]
+      }
+    ]
+  },
+  {
+    "study_key": "us-departed-security-admission",
+    "regions": [
+      "US"
+    ],
+    "kind": "source",
+    "mechanism": "이탈 종목의 원천·라이선스·증권 식별과 가격 윈도.",
+    "prs": [
+      120,
+      121,
+      122,
+      241,
+      243,
+      244,
+      259
+    ],
+    "primary": {
+      "path": "docs/us-departed-dataset-admission-audit-v1-ko.md",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "blob": "854d789dded9807ba009103f249d4abe08627de3"
+    },
+    "original_study_id": null,
+    "spec_sources": [],
+    "code": [
+      "pipeline/us_departed_dataset_admission.py",
+      "pipeline/us_departed_price_recovery.py",
+      "pipeline/us_price_evidence_pilot.py",
+      "pipeline/us_tiingo_recovery_pilot.py",
+      "scripts/acquire_us_departed_public_prices.py",
+      "scripts/audit_us_departed_dataset_admission.py",
+      "scripts/audit_us_departed_public_prices.py",
+      "scripts/probe_us_delisted_prices.py",
+      "scripts/run_us_price_evidence_pilot.py",
+      "scripts/run_us_tiingo_recovery_pilot.py"
+    ],
+    "saved_results": [],
+    "prior_evidence": null,
+    "document_evidence": [
+      {
+        "path": "docs/us-departed-dataset-admission-audit-v1-ko.md",
+        "title": "# 미국 이탈 가격 데이터셋 admission 감사 v1",
+        "judgments": [
+          "**판정: BLOCKED / NOT_ADMITTED. 복구 후보 186,910세션 중 현재 multifactor 결과 검증에 승인된 세션은 0개다.** 데이터가 사라진 것은 아니다. 소유자가 요청한 기존 로컬 사본 검증·진단 감사를 수행했으며, 영구 비공개 보관 조건과 데이터 이용 권리는 아직 확정되지 않았다. US-MF-1 실행을 승인하지 않는다."
+        ],
+        "implementation_terms": [],
+        "source_terms": [
+          "**판정: BLOCKED / NOT_ADMITTED. 복구 후보 186,910세션 중 현재 multifactor 결과 검증에 승인된 세션은 0개다.** 데이터가 사라진 것은 아니다. 소유자가 요청한 기존 로컬 사본 검증·진단 감사를 수행했으며, 영구 비공개 보관 조건과 데이터 이용 권리는 아직 확정되지 않았다. US-MF-1 실행을 승인하지 않는다.",
+          "`/workspace/pr241-nonpublic-preservation/`에 원자료 archive와 출처별 후보 패널이 실제 남아 있었다. main의 manifest와 압축 바이트 수·SHA-256 및 패널의 해제 후 SHA를 모두 대조했다.",
+          "- 각 후보 행을 archive의 해당 source/ticker CSV와 필드별 대조했다. 원본 날짜·종가·volume을 합치거나 채우지 않았다."
+        ]
+      }
+    ]
+  },
+  {
+    "study_key": "us-dual-benchmark-foundation-v1",
+    "regions": [
+      "US"
+    ],
+    "kind": "source",
+    "mechanism": "SPY·QQQ 거래일·분배·지수 가입 대조.",
+    "prs": [
+      96,
+      221,
+      341
+    ],
+    "primary": {
+      "path": "docs/us-dual-benchmark-foundation-v1.md",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "blob": "e6a1565ae6e3a3a5f13980b569c9620468176e79"
+    },
+    "original_study_id": null,
+    "spec_sources": [],
+    "code": [
+      "pipeline/benchmark_source.py",
+      "pipeline/config.py",
+      "pipeline/nasdaq100_membership.py",
+      "pipeline/portfolio_validation.py",
+      "pipeline/provenance.py",
+      "pipeline/us_dual_benchmark_adapter.py",
+      "pipeline/us_dual_benchmark_data.py",
+      "pipeline/us_spy_qqq_comparison.py",
+      "pipeline/us_universe_coverage.py",
+      "scripts/build_us_dual_benchmark_foundation.py",
+      "scripts/build_us_qqq_distribution_correction.py",
+      "scripts/demo_replay.py",
+      "scripts/probe_nasdaq100_sources.py"
+    ],
+    "saved_results": [],
+    "prior_evidence": null,
+    "document_evidence": [
+      {
+        "path": "docs/us-dual-benchmark-foundation-v1.md",
+        "title": "# 미국 이중 벤치마크 기반 — us-dual-benchmark-foundation-v1 (SPY + QQQ)",
+        "judgments": [
+          "`FUTURE_US_ALPHA_STUDY_NOT_EXECUTED`",
+          "- **판정 PARTIAL인 이유:** 2013년 기준 구성의 출처와 다수 수시변경·증권 클래스의 독립 대조가 남아 있다."
+        ],
+        "implementation_terms": [
+          "| Nasdaq 공식 보도자료(연례 재구성·교체) | 2013~2025년 발표 13건과 2023년 정정 공지 본문 대조 | 정기변경과 두 사례 보정, 나머지 수시변경은 확인 중 |",
+          "- **신원:** CMCSK는 별도 클래스의 CUSIP으로 연결했다. 다른 종목의 1대1 교체 57건 중 CIK가 다른 회사로",
+          "`rank_ic_by_date`(1회 계산), `replacement_hurdle`(종목 매매비용 − 회피한 ETF 매매비용),"
+        ],
+        "source_terms": [
+          "> **2026-11-14 QQQ 분배금 정정.** 원천 스냅샷에서 2020-09-21 배당락의 주당 0.38824달러가 누락됐다. [정정 비교](us-readiness/us-qqq-distribution-correction-v1.json)는 기존 시장 종가에 이 분배금을 한 번 적용한다. 같은 기간의 USD QQQ CAGR은 19.838%에서 19.851%로 수정됐다. 아래 수치와 기존 비교 JSON은 당시 기록이다.",
+          "SEC 공시 101건에서 두 펀드의 보유내역 79개 펀드-기준일을 확인했다(SPY 43개, QQQ 36개). [보유내역 원천 감사](us-readiness/us-etf-sec-holdings-cross-check-v1.json)에 공시일·기준일·접수번호가 있다. 이는 시점별 나스닥100과 S&P 500 복원에 쓸 교차 근거다.",
+          "| 정정 멤버십과 커버리지 | [나스닥100 v2](us-readiness/nasdaq100-pit-membership-v2.json) · [커버리지 v2](us-readiness/us-universe-coverage-gap-v2.json) · [종목별 CSV](us-readiness/us-universe-coverage-manifest-v2.csv.gz) |"
+        ]
+      }
+    ]
+  },
+  {
+    "study_key": "us-daily-market-source",
+    "regions": [
+      "US"
+    ],
+    "kind": "source",
+    "mechanism": "미국 일별 거래·재무 자료의 실제 원천 준비도.",
+    "prs": [
+      229,
+      231,
+      233,
+      234,
+      235,
+      236,
+      237
+    ],
+    "primary": {
+      "path": "docs/us-persistent-daily-collection-v1.md",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "blob": "7d4a329505772edadb72cedc4527f46a94ad75ef"
+    },
+    "original_study_id": null,
+    "spec_sources": [],
+    "code": [
+      "pipeline/finnhub_response_health.py",
+      "pipeline/us_daily_market_data.py",
+      "pipeline/us_daily_market_sources.py",
+      "pipeline/us_full_universe_dry_run.py",
+      "pipeline/us_persistent_daily_collection.py",
+      "pipeline/us_real_source_preflight.py",
+      "scripts/audit_finnhub_balance_sheet_coverage.py",
+      "scripts/collect_finnhub_fundamentals.py",
+      "scripts/collect_us_daily_persistent.py",
+      "scripts/collect_us_daily_prices.py",
+      "scripts/dry_run_us_full_universe.py",
+      "scripts/preflight_us_real_sources.py",
+      "scripts/probe_finnhub_balance_sheet.py"
+    ],
+    "saved_results": [],
+    "prior_evidence": null,
+    "document_evidence": [
+      {
+        "path": "docs/us-persistent-daily-collection-v1.md",
+        "title": "# US 일일 시장가격 영속 수집 기반 v1",
+        "judgments": [
+          "같은 경제 값은 반복으로 처리하고 변경 값은 원본을 덮지 않고 quarantine한다.",
+          "차이, 정정 quarantine, 실패 원인·예산을 확인하고 외부 backup을 검증한다."
+        ],
+        "implementation_terms": [],
+        "source_terms": [
+          "[증거](us-readiness/us-full-universe-real-dry-run-actions-evidence-v1.json)와",
+          "`universe/us/<version>`을 유지하며 `collection-control/<foundation-version>`에",
+          "메타데이터에는 완료 세션, source snapshot/manifest 참조, 승인 hash와 code digest,"
+        ]
+      }
+    ]
   }
 ]
