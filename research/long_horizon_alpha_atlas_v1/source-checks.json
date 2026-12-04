@@ -450,7 +450,36 @@
     }
   },
   "short_checks": {
-    "rows": 234,
-    "reconciled": 218
+    "total": 234,
+    "own_mean_and_n_reconciled": 222,
+    "including_four_postfit": true,
+    "absent_slots_confirmed": 12
+  },
+  "kr_etf_bank": {
+    "sessions": 2619,
+    "first": "2016-01-11",
+    "last": "2026-09-14",
+    "source": "docs/audits/kr-alpha-atlas-phase-c-integrity/sources/issuer-standard.xls",
+    "sha256": "cbdd7a0ce340228ddcfc714de637c512f73c2d691d84ae59a28cfb406d8437b9",
+    "zero_volume": 0,
+    "original_config_sha256": "024983cd14f4e75655178f5fd25a6f36dce5f4f9beb4311931a1031510fc2a5d",
+    "original_decisions_sha256": "e85512eafc179be889e51b9da6aa3edd24017cd7aafee459a85d33bba39ee404",
+    "verified_cash_account": "PASS",
+    "distribution_file": "research/ml_strategy_tournament_v2/vendor/069500-official-distributions-328.json",
+    "distribution_sha256": "5b39892e69c7ff50b63945793d5b72debd829ea417dbea7f01e8f3c31188e65f",
+    "issuer_distribution_records": 68,
+    "scope": "GROSS_DISTRIBUTIONS_NO_PERSONAL_WITHHOLDING_AS_V1; FRACTIONAL_RESEARCH_ACCOUNT_NOT_EXCHANGE_LOT_EXECUTION"
+  },
+  "us_macro_spy_basis": {
+    "issuer_source": "research/market_risk_discovery_v1/data/ssga-SPY-distributions.csv",
+    "issuer_sha256": "1f850a7f368908610bdc339239baa72bb154b6cddc6d52d7f8d9657994c6d112",
+    "archive_source": "research/us_macro_cocktail_v1/data/raw/yahoo_SPY.json.gz",
+    "archive_sha256": "5a4920f340161f9be7fec0472df581b09964428cb95d433f18b2d29d131301b4",
+    "archive_distributions": 43,
+    "issuer_distributions": 43,
+    "archive_only": [],
+    "issuer_only": [],
+    "max_amount_gap_shared": 0.003430999999999962,
+    "same_ex_dates_and_issuer_precision_001": false
   }
 }

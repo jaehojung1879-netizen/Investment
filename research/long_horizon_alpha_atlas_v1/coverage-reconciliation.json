@@ -1,0 +1,158 @@
+{
+  "research_id": "LHA-20261203-v1",
+  "base_main": "27922322bd64e755d96c403c95135275259ff780",
+  "snapshot_refs": "refs.csv",
+  "distinct_commits": 2545,
+  "branch_heads_before_atlas": 296,
+  "pr_reconciliation": {
+    "api": 390,
+    "git_heads": 390,
+    "missing": [],
+    "different_sha": [],
+    "states": {
+      "merged": 300,
+      "closed": 59,
+      "open": 31
+    }
+  },
+  "issues_without_pr": 9,
+  "control_tower_comments": 279,
+  "git_tags": 21,
+  "actions_artifacts": 583,
+  "historical_paths": 15708,
+  "path_blob_versions": 28292,
+  "notebooks": [
+    "research/historical_alpha_discovery_v1/analysis.ipynb"
+  ],
+  "missing_paths": [],
+  "unlinked_spec_or_result": [],
+  "path_roles": {
+    "PROJECT_OR_OPERATIONAL": 32,
+    "TEST_OR_WORKFLOW": 568,
+    "DOCUMENTATION_AUDIT_OR_DESIGN_CONTEXT": 234,
+    "DATA_OR_LEDGER": 10970,
+    "DIRECT_STUDY_EVIDENCE": 3542,
+    "LINKED_SUPPORTING_EVIDENCE": 310,
+    "DATA_REPLAY_OR_OPERATIONAL_IMPLEMENTATION": 49,
+    "GOVERNANCE_OR_HANDOFF": 3
+  },
+  "signal_history_refresh": {
+    "old": "cec997e3e5241e9f2ca57ebdcee2b80ed71ed15c",
+    "new": "5e50c26b089e1c1b9d006465b0b9492d91765582",
+    "changed_paths": [
+      "ledger/historical-probability-audit.json",
+      "ledger/outcomes.jsonl",
+      "ledger/portfolio-outcomes.jsonl",
+      "ledger/portfolio-signals.jsonl",
+      "ledger/research-strategies/kr-selection-challenger-v1/publication-status.assess.json",
+      "ledger/research-strategies/kr-selection-challenger-v1/publication-status.json",
+      "ledger/research-strategies/kr-selection-challenger-v1/publication-status.outcomes.json",
+      "ledger/research-strategies/kr-selection-challenger-v1/publication-status.record.json",
+      "ledger/research-strategies/kr-selection-challenger-v2-accounting/publication-status.assess.json",
+      "ledger/research-strategies/kr-selection-challenger-v2-accounting/publication-status.json",
+      "ledger/research-strategies/kr-selection-challenger-v2-accounting/publication-status.outcomes.json",
+      "ledger/research-strategies/kr-selection-challenger-v2-accounting/publication-status.record.json",
+      "ledger/research-strategies/rp1-b-h1-state-v1/coverage.json",
+      "ledger/research-strategies/rp1-b-h1-state-v1/publication-status.coverage.json",
+      "ledger/research-strategies/rp1-b-h1-state-v1/publication-status.json",
+      "ledger/research-strategies/rp1-b-h1-state-v1/publication-status.outcomes.json",
+      "ledger/research-strategies/rp1-b-h1-state-v1/publication-status.record.json",
+      "ledger/signals.jsonl",
+      "ledger/summary.json",
+      "ledger/weekly-decisions/latest.json",
+      "ledger/weekly-decisions/publication-status.json"
+    ],
+    "receipt_files_changed": false
+  },
+  "registry": {
+    "studies": 169,
+    "entries": 1346,
+    "distinct": 1276,
+    "units": {
+      "factor": 248,
+      "reference": 24,
+      "interaction": 23,
+      "learning_configuration": 261,
+      "model": 181,
+      "portfolio_configuration": 185,
+      "claim": 130,
+      "timing_policy": 12,
+      "economic_relation": 42,
+      "warning_model": 6,
+      "source_record": 33,
+      "study_specification": 55,
+      "study_reference": 1,
+      "registered_hypothesis": 54,
+      "input_feature": 91
+    },
+    "dispositions": {
+      "DATA_REPAIR_REQUIRED": 723,
+      "SOURCE_BLOCKED": 75,
+      "EQUIVALENT_DUPLICATE": 70,
+      "INVALID_ORIGINAL": 150,
+      "ELIGIBLE": 5,
+      "NOT_APPLICABLE": 197,
+      "NOT_YET_EXECUTED": 126
+    },
+    "cells": 27795,
+    "eligible": [
+      "B0@US",
+      "B1@US",
+      "B2@US",
+      "D1@US",
+      "RULE_ETF_ONLY/gated"
+    ],
+    "date_records": 474,
+    "metadata_pointers": 864,
+    "mapped_date_units": 502
+  },
+  "restricted_model_definition": [
+    "model",
+    "learning_configuration",
+    "portfolio_configuration",
+    "timing_policy",
+    "warning_model"
+  ],
+  "model_rows_before_dedup": 645,
+  "distinct_named_model_configurations": 632,
+  "root_commits": [
+    "5c2b6ef6afbc6e333753f0d814e4b275b8880be0",
+    "823ef7eb7e479c77ab3c443ac0d96812e5d9bdaa"
+  ],
+  "known_boundary": "Full observable Git and API populations; source path coverage does not establish one-to-one semantic extraction of every prose-only hypothesis. Calendar admissions cover named ledgers, other fields preserve source-level evidence or null.",
+  "last_ref_check": {
+    "signal_history": "b7161fb629cdf3f30e8f943c3ebf5d5776beb352",
+    "previous": "5e50c26b089e1c1b9d006465b0b9492d91765582",
+    "changed_existing_paths": [
+      "ledger/fundamentals/kr/absent.json",
+      "ledger/fundamentals/kr/dart-2016.jsonl.gz",
+      "ledger/fundamentals/kr/dart-2017.jsonl.gz",
+      "ledger/fundamentals/kr/dart-2018.jsonl.gz",
+      "ledger/fundamentals/kr/dart-2019.jsonl.gz",
+      "ledger/fundamentals/kr/dart-2020.jsonl.gz",
+      "ledger/fundamentals/kr/dart-2021.jsonl.gz",
+      "ledger/fundamentals/kr/manifest.json",
+      "ledger/fundamentals/us/finnhub-2026.jsonl.gz",
+      "ledger/fundamentals/us/finnhub-2027.jsonl.gz",
+      "ledger/fundamentals/us/inventory.json",
+      "ledger/fundamentals/us/period-semantics.json",
+      "ledger/fundamentals/us/response-health.json",
+      "ledger/fundamentals/us/windows.json",
+      "state/latest.json"
+    ],
+    "new_research_paths": [],
+    "remote_heads_including_this_branch": 297,
+    "latest_pr": 399,
+    "last_tower_comment": "https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7402114542",
+    "tower_review_scope": "Claude ACCEPT_WITH_NOTE; XMAN M05 only"
+  },
+  "notebook_static_review": {
+    "path": "research/historical_alpha_discovery_v1/analysis.ipynb",
+    "blob": "a5a7390a51956aabb88f256d9e00af92251888ef",
+    "cell_types": {
+      "markdown": 6,
+      "code": 4
+    },
+    "executed": false
+  }
+}

@@ -90,7 +90,8 @@
       "research/active_fund_disclosure_v1/results/us-disclosure.json",
       "research/active_fund_disclosure_v1/results/us-posthoc.json",
       "research/active_fund_disclosure_v1/results/us-sample.json",
-      "research/active_fund_disclosure_v1/results/us-tracking.json"
+      "research/active_fund_disclosure_v1/results/us-tracking.json",
+      "research/active_fund_disclosure_v1/PREREGISTRATION.md"
     ],
     "prior_evidence": null,
     "evidence_registry_rows": [
@@ -333,7 +334,9 @@
       "research/alpha_mechanism_decomposition_v1/results/reference-329-extract.json",
       "research/alpha_mechanism_decomposition_v1/results/summary.json",
       "research/alpha_mechanism_decomposition_v1/results/variant-legs.csv.gz",
-      "research/alpha_mechanism_decomposition_v1/results/verification.json"
+      "research/alpha_mechanism_decomposition_v1/results/verification.json",
+      "research/alpha_mechanism_decomposition_v1/kr_followup/latest-disclosure-check.json",
+      "research/alpha_mechanism_decomposition_v1/results/local-test-run.json"
     ],
     "prior_evidence": null,
     "evidence_registry_rows": [
@@ -615,7 +618,9 @@
     },
     "original_study_id": "c2-aggregate-falsification-v2",
     "spec_sources": [],
-    "code": [],
+    "code": [
+      "scripts/analyze_c2_aggregate_evidence.py"
+    ],
     "saved_results": [
       "research/c2_aggregate_evidence_v1/result-v2.json",
       "research/c2_aggregate_evidence_v1/result.json"
@@ -661,7 +666,9 @@
     "original_study_id": null,
     "spec_sources": [],
     "code": [],
-    "saved_results": [],
+    "saved_results": [
+      "research/c2_closure/C2-CLOSURE-ko.md"
+    ],
     "prior_evidence": null,
     "evidence_registry_rows": [],
     "document_evidence": [
@@ -895,7 +902,8 @@
       "research/corporate_event_readiness_v1/etf/source.py",
       "research/corporate_event_readiness_v1/filings.py",
       "research/corporate_event_readiness_v1/inventory.py",
-      "research/corporate_event_readiness_v1/universe.py"
+      "research/corporate_event_readiness_v1/universe.py",
+      "pipeline/dart_ownership_universe.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -985,7 +993,9 @@
     },
     "original_study_id": null,
     "spec_sources": [],
-    "code": [],
+    "code": [
+      "scripts/audit_corporate_receipt_continuity.py"
+    ],
     "saved_results": [],
     "prior_evidence": null,
     "evidence_registry_rows": [],
@@ -1040,7 +1050,13 @@
       "research/cross_market_foundation_v1/us_sources.py"
     ],
     "saved_results": [
-      "research/cross_market_foundation_v1/REPORT-ko.md"
+      "research/cross_market_foundation_v1/REPORT-ko.md",
+      "research/cross_market_foundation_v1/reports/CLAUDE-HANDOFF-ko.md",
+      "research/cross_market_foundation_v1/reports/COMPARISON-ko.md",
+      "research/cross_market_foundation_v1/reports/ECONOMIC-SOURCES-ko.md",
+      "research/cross_market_foundation_v1/reports/INDEPENDENT-AUDIT-ko.md",
+      "research/cross_market_foundation_v1/reports/INDUSTRY-ko.md",
+      "research/cross_market_foundation_v1/reports/US-SOURCES-ko.md"
     ],
     "prior_evidence": null,
     "evidence_registry_rows": [],
@@ -1401,7 +1417,8 @@
     },
     "original_study_id": null,
     "spec_sources": [
-      "research/entry_state_role_etf_residual_v1/spec.json"
+      "research/entry_state_role_etf_residual_v1/spec.json",
+      "research_specs/entry-state-role-etf-residual-v1.json"
     ],
     "code": [],
     "saved_results": [
@@ -1462,7 +1479,9 @@
       "research/entry_state_shadow_v1/readout_connection_v2/inputs/config.json"
     ],
     "code": [],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/entry-state-shadow-first-observation-20261030.json"
+    ],
     "prior_evidence": null,
     "evidence_registry_rows": [],
     "document_evidence": [
@@ -1627,7 +1646,9 @@
       "research/exp_c_recovery_validation_v1/readiness.py",
       "research/exp_c_recovery_validation_v1/run.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "research/exp_c_recovery_validation_v1/RESULTS.md"
+    ],
     "prior_evidence": null,
     "evidence_registry_rows": [],
     "document_evidence": [
@@ -1869,7 +1890,8 @@
       "research/historical_alpha_discovery_v1/results/portfolio-summary.csv",
       "research/historical_alpha_discovery_v1/results/signal-features.csv",
       "research/historical_alpha_discovery_v1/results/summary.json",
-      "research/historical_alpha_discovery_v1/results/trade-decomposition.csv"
+      "research/historical_alpha_discovery_v1/results/trade-decomposition.csv",
+      "research/historical_alpha_discovery_v1/review_v2/audit-result.json"
     ],
     "prior_evidence": null,
     "evidence_registry_rows": [],
@@ -2207,7 +2229,9 @@
       "research/industry_alpha_next_v1/source_audit.py",
       "research/industry_alpha_next_v1/study.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "research/industry_alpha_next_v1/inference-calibration-result.json"
+    ],
     "prior_evidence": null,
     "evidence_registry_rows": [],
     "document_evidence": [
@@ -2432,7 +2456,9 @@
       "research/industry_ocfyield_conditional_v1/__init__.py",
       "research/industry_ocfyield_conditional_v1/power_gate.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "research/industry_ocfyield_conditional_v1/power-gate-result.json"
+    ],
     "prior_evidence": null,
     "evidence_registry_rows": [],
     "original_terms": {
@@ -3272,7 +3298,8 @@
       "research/kr_us_exposure_preserving_v1/results/hypotheses.csv",
       "research/kr_us_exposure_preserving_v1/results/manifest.json",
       "research/kr_us_exposure_preserving_v1/results/prospective-status.json",
-      "research/kr_us_exposure_preserving_v1/results/verification.json"
+      "research/kr_us_exposure_preserving_v1/results/verification.json",
+      "research/kr_us_exposure_preserving_v1/inputs/US/spy-reports.json"
     ],
     "prior_evidence": null,
     "evidence_registry_rows": [
@@ -4902,7 +4929,10 @@
       "research/master_research_program_v1/stock/kr_event_counts.py",
       "research/master_research_program_v1/stock/stock_axis_audit.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "research/master_research_program_v1/portfolio/report-interface-v1.json",
+      "research/master_research_program_v1/stock/kr-event-report-counts-v1.json"
+    ],
     "prior_evidence": null,
     "evidence_registry_rows": [],
     "document_evidence": [
@@ -5229,7 +5259,8 @@
       "research/ml_strategy_tournament_v2/results/f4d38bd9d11a51168d4299013f64b64af6eef8bdf6225f5b8640da567cf7204a/execution-identity.json",
       "research/ml_strategy_tournament_v2/results/f4d38bd9d11a51168d4299013f64b64af6eef8bdf6225f5b8640da567cf7204a/result-manifest.json",
       "research/ml_strategy_tournament_v2/results/f4d38bd9d11a51168d4299013f64b64af6eef8bdf6225f5b8640da567cf7204a/results.json",
-      "research/ml_strategy_tournament_v2/results/f4d38bd9d11a51168d4299013f64b64af6eef8bdf6225f5b8640da567cf7204a/source-admission.json"
+      "research/ml_strategy_tournament_v2/results/f4d38bd9d11a51168d4299013f64b64af6eef8bdf6225f5b8640da567cf7204a/source-admission.json",
+      "research/ml_strategy_tournament_v2/source-closure-verification.json"
     ],
     "prior_evidence": null,
     "evidence_registry_rows": [],
@@ -5930,7 +5961,10 @@
     "spec_sources": [
       "research/prospective_ops/registry.json"
     ],
-    "code": [],
+    "code": [
+      "pipeline/prospective_ops.py",
+      "scripts/prospective_ops.py"
+    ],
     "saved_results": [],
     "prior_evidence": null,
     "evidence_registry_rows": [],
@@ -6976,7 +7010,8 @@
       "research/us_topk_market_cap_v1/results/remaining-rank-gaps.csv",
       "research/us_topk_market_cap_v1/results/study-code-hashes.json",
       "research/us_topk_market_cap_v1/results/verification.json",
-      "research/us_topk_market_cap_v1/results/weighting-paired-comparison.json"
+      "research/us_topk_market_cap_v1/results/weighting-paired-comparison.json",
+      "research/us_topk_market_cap_v1/results/nav-segments.json"
     ],
     "prior_evidence": null,
     "evidence_registry_rows": [],
@@ -7359,7 +7394,8 @@
       "pipeline/trade.py",
       "scripts/demo_replay.py",
       "scripts/fetch_market_data.py",
-      "scripts/make_seed.py"
+      "scripts/make_seed.py",
+      "pipeline/validate.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -7412,7 +7448,8 @@
       "pipeline/trade.py",
       "pipeline/universe.py",
       "pipeline/universe_lists.py",
-      "scripts/make_seed.py"
+      "scripts/make_seed.py",
+      "pipeline/validate.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -7529,7 +7566,8 @@
       "pipeline/validation_lt.py",
       "scripts/fetch_market_data.py",
       "scripts/make_seed.py",
-      "scripts/update_ledger.py"
+      "scripts/update_ledger.py",
+      "pipeline/validate.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -7585,7 +7623,8 @@
       "pipeline/universe.py",
       "pipeline/validation_lt.py",
       "scripts/make_seed.py",
-      "scripts/update_ledger.py"
+      "scripts/update_ledger.py",
+      "pipeline/validate.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -7656,7 +7695,8 @@
       "scripts/make_seed.py",
       "scripts/run_replay.py",
       "scripts/train_opportunity.py",
-      "scripts/update_ledger.py"
+      "scripts/update_ledger.py",
+      "pipeline/validate.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -7724,7 +7764,8 @@
       "scripts/compare_alpha_variants.py",
       "scripts/make_seed.py",
       "scripts/run_replay.py",
-      "scripts/update_ledger.py"
+      "scripts/update_ledger.py",
+      "pipeline/validate.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -7779,7 +7820,8 @@
       "pipeline/validation_lt.py",
       "scripts/make_seed.py",
       "scripts/run_entry_selection_separation_replay.py",
-      "scripts/update_ledger.py"
+      "scripts/update_ledger.py",
+      "pipeline/validate.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -7824,7 +7866,8 @@
       "pipeline/regime.py",
       "scripts/make_seed.py",
       "scripts/publish_13f_cache.py",
-      "scripts/update_state.py"
+      "scripts/update_state.py",
+      "pipeline/validate.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -7888,7 +7931,8 @@
       "scripts/compare_alpha_variants.py",
       "scripts/demo_replay.py",
       "scripts/measure_kr_delisting_coverage.py",
-      "scripts/run_replay.py"
+      "scripts/run_replay.py",
+      "pipeline/validate.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -7994,7 +8038,10 @@
       "pipeline/regional_validation.py",
       "scripts/run_regional_rotation_replay.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/regional-rotation-report.json",
+      "docs/results/regional-rotation-report.md"
+    ],
     "prior_evidence": null,
     "document_evidence": [
       {
@@ -8054,7 +8101,10 @@
       "pipeline/portfolio_validation.py",
       "scripts/run_benchmark_alpha_replay.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/benchmark-alpha-report.json",
+      "docs/results/benchmark-alpha-report.md"
+    ],
     "prior_evidence": {
       "study": "benchmark-relative-alpha-v1",
       "verdict": "BENCHMARK_NOT_BEATEN, 3-axis confound, superseded",
@@ -8105,9 +8155,13 @@
     "code": [
       "pipeline/portfolio_validation.py",
       "pipeline/selection_value.py",
-      "scripts/run_selection_value_replay.py"
+      "scripts/run_selection_value_replay.py",
+      "pipeline/validate.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/selection-value-report.json",
+      "docs/results/selection-value-report.md"
+    ],
     "prior_evidence": {
       "study": "selection-value-decomposition-v1",
       "verdict": "own hypothesis refuted by its own pre-specified test",
@@ -8163,7 +8217,10 @@
       "pipeline/switch_hurdle.py",
       "scripts/run_switch_hurdle_replay.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/switch-hurdle-report.json",
+      "docs/results/switch-hurdle-report.md"
+    ],
     "prior_evidence": {
       "study": "switch-hurdle-v1",
       "verdict": "thin positive separation, not a promotion, stays a challenger",
@@ -8210,7 +8267,10 @@
       "pipeline/signal_persistence.py",
       "scripts/run_signal_persistence_replay.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/signal-persistence-report.json",
+      "docs/results/signal-persistence-report.md"
+    ],
     "prior_evidence": {
       "study": "signal-persistence-v1",
       "verdict": "contains zero on every rung",
@@ -8261,7 +8321,10 @@
       "pipeline/signal_persistence.py",
       "scripts/run_alpha_reliability_replay.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/alpha-reliability-report.json",
+      "docs/results/alpha-reliability-report.md"
+    ],
     "prior_evidence": {
       "study": "alpha-reliability-v1",
       "verdict": "confidence rung separated in the wrong direction; persistence rung contains zero",
@@ -8321,7 +8384,12 @@
       "scripts/run_alpha_risk_separation_replay.py",
       "scripts/run_lowvol_alpha_separation_replay.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/alpha-risk-separation-diagnostics-report.json",
+      "docs/results/alpha-risk-separation-diagnostics-report.md",
+      "docs/results/alpha-risk-separation-report.json",
+      "docs/results/alpha-risk-separation-report.md"
+    ],
     "prior_evidence": {
       "study": "alpha-risk-separation-v1",
       "verdict": "contains zero, benchmark not beaten",
@@ -8375,7 +8443,10 @@
       "scripts/run_dynamic_breadth_replay.py",
       "scripts/run_region_quota_removal_replay.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/dynamic-breadth-report.json",
+      "docs/results/dynamic-breadth-report.md"
+    ],
     "prior_evidence": {
       "study": "dynamic-breadth-v1",
       "verdict": "contains zero",
@@ -8425,7 +8496,10 @@
       "scripts/run_dynamic_breadth_replay.py",
       "scripts/run_region_quota_removal_replay.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/region-quota-removal-report.json",
+      "docs/results/region-quota-removal-report.md"
+    ],
     "prior_evidence": {
       "study": "region-quota-removal-v1",
       "verdict": "point estimate worse, contains zero",
@@ -8475,7 +8549,10 @@
       "pipeline/entry_selection_separation.py",
       "scripts/run_entry_selection_separation_replay.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/entry-selection-separation-report.json",
+      "docs/results/entry-selection-separation-report.md"
+    ],
     "prior_evidence": {
       "study": "entry-selection-separation-v1",
       "verdict": "large favourable point estimate, contains zero",
@@ -8521,7 +8598,10 @@
     "original_study_id": null,
     "spec_sources": [],
     "code": [],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/lowvol-alpha-separation-report.json",
+      "docs/results/lowvol-alpha-separation-report.md"
+    ],
     "prior_evidence": {
       "study": "lowvol-alpha-separation-v1",
       "verdict": "CASE_D_KEEP_THE_SLEEVE",
@@ -8571,7 +8651,10 @@
       "pipeline/alpha_calibration_resolution.py",
       "scripts/run_alpha_calibration_resolution_replay.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/alpha-calibration-resolution-report.json",
+      "docs/results/alpha-calibration-resolution-report.md"
+    ],
     "prior_evidence": {
       "study": "alpha-calibration-resolution-v1",
       "verdict": "CASE_B_does_not_help",
@@ -8621,7 +8704,10 @@
       "pipeline/four_factor_signal_attribution_audit.py",
       "scripts/run_four_factor_signal_attribution_audit.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/four-factor-signal-attribution-audit-report.json",
+      "docs/results/four-factor-signal-attribution-audit-report.md"
+    ],
     "prior_evidence": {
       "study": "four-factor-signal-attribution-audit-v1",
       "verdict": "none significant, all region-sign-unstable",
@@ -8676,7 +8762,10 @@
       "scripts/run_fundamental_acceleration_discovery.py",
       "scripts/seal_fundamental_acceleration_signal.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/fundamental-acceleration-discovery-report.json",
+      "docs/results/fundamental-acceleration-discovery-report.md"
+    ],
     "prior_evidence": {
       "study": "fundamental-acceleration-discovery-v1",
       "verdict": "CASE_D_NO_DISCOVERY_EVIDENCE",
@@ -8802,7 +8891,8 @@
       "scripts/probe_kr_short_selling.py"
     ],
     "saved_results": [
-      "docs/results/alpha-information-inventory-v1.json"
+      "docs/results/alpha-information-inventory-v1.json",
+      "docs/results/alpha-data-foundation-v2.json"
     ],
     "prior_evidence": null,
     "original_terms": {},
@@ -9049,7 +9139,8 @@
     "original_study_id": null,
     "spec_sources": [
       "docs/weekly-decision/weekly-passive-first-v1-benchmark-basis-protocol.json",
-      "docs/weekly-decision/weekly-passive-first-v1-weekly-replay-protocol.json"
+      "docs/weekly-decision/weekly-passive-first-v1-weekly-replay-protocol.json",
+      "research_specs/weekly-passive-first-v1.json"
     ],
     "code": [
       "pipeline/weekly_decision.py",
@@ -9057,7 +9148,9 @@
       "pipeline/weekly_publish.py",
       "scripts/run_weekly_passive_first_replay.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/weekly-passive-first-v1-replay.json"
+    ],
     "prior_evidence": null,
     "document_evidence": [
       {
@@ -9105,7 +9198,8 @@
       "scripts/run_us_decision_pilot.py"
     ],
     "saved_results": [
-      "docs/us-decision-pilot-v1/result.json"
+      "docs/us-decision-pilot-v1/result.json",
+      "docs/results/us-decision-pilot-v1/result.json"
     ],
     "prior_evidence": null,
     "original_terms": {
@@ -9337,7 +9431,9 @@
       "pipeline/rp1_b_state_receipt.py",
       "scripts/check_rp1_b_h1_outcome_draft.py",
       "scripts/record_rp1_b_h1_state.py",
-      "scripts/update_ledger.py"
+      "scripts/update_ledger.py",
+      "pipeline/rp1_b_state_recording.py",
+      "scripts/record_rp1_b_state.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -9485,7 +9581,8 @@
     },
     "original_study_id": "kr-selection-challenger-v1",
     "spec_sources": [
-      "docs/research-program/specs/kr-selection-challenger-v1.json"
+      "docs/research-program/specs/kr-selection-challenger-v1.json",
+      "research_specs/kr-selection-challenger-v1.json"
     ],
     "code": [
       "pipeline/kr_bar_integrity.py",
@@ -9645,7 +9742,9 @@
     "original_study_id": null,
     "spec_sources": [],
     "code": [],
-    "saved_results": [],
+    "saved_results": [
+      "research/c2_closure/C2-CLOSURE-ko.md"
+    ],
     "prior_evidence": null,
     "evidence_registry_rows": [],
     "document_evidence": [
@@ -9708,9 +9807,20 @@
       "pipeline/kr_alpha_signal_v2_receipts.py",
       "pipeline/prospective_receipt_core.py",
       "scripts/build_kr_alpha_atlas_phase_b.py",
-      "scripts/render_kr_alpha_atlas_map.py"
+      "scripts/render_kr_alpha_atlas_map.py",
+      "pipeline/kr_alpha_atlas_benchmark_audit.py",
+      "pipeline/kr_alpha_atlas_integrity_audit.py",
+      "pipeline/kr_alpha_atlas_price_integrity.py",
+      "scripts/audit_kr_alpha_atlas_benchmark.py",
+      "scripts/audit_kr_alpha_atlas_preflight.py",
+      "scripts/audit_kr_alpha_atlas_price_integrity.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/kr-alpha-atlas-phase-b-phase-c-manifest.json",
+      "docs/results/kr-alpha-atlas-phase-b-readiness.json",
+      "docs/results/kr-alpha-atlas-phase-b-source-feasibility.json",
+      "docs/results/kr-alpha-atlas-phase-b-weekly-dry-run-example.json"
+    ],
     "prior_evidence": null,
     "original_terms": {
       "developmentCutoff": "2026-09-14"
@@ -9751,7 +9861,12 @@
     },
     "original_study_id": "kr-alpha-atlas-phase-c-v1",
     "spec_sources": [
-      "research_specs/kr-alpha-atlas-phase-c-v1.json"
+      "research_specs/kr-alpha-atlas-phase-c-v1.json",
+      "research_specs/kr-alpha-atlas-phase-c-result-schema-v1.json",
+      "research_specs/kr-alpha-atlas-phase-c-v2-amendment.json",
+      "research_specs/kr-alpha-atlas-phase-c-v3-price-repair.json",
+      "research_specs/kr-alpha-atlas-phase-c-v4-execution-authorization.json",
+      "research_specs/kr-alpha-atlas-phase-c-v4-reproducibility.json"
     ],
     "code": [
       "pipeline/kr_alpha_atlas_matrix_diagnostics.py",
@@ -9775,9 +9890,13 @@
       "scripts/diagnose_kr_alpha_atlas_matrix.py",
       "scripts/run_kr_alpha_atlas_phase_c.py",
       "scripts/run_kr_alpha_atlas_phase_c_price_repair.py",
-      "scripts/run_kr_alpha_atlas_phase_c_reproducible.py"
+      "scripts/run_kr_alpha_atlas_phase_c_reproducible.py",
+      "pipeline/kr_alpha_atlas_phase_c_amendment.py",
+      "scripts/run_kr_alpha_atlas_phase_c_amended.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/kr-alpha-atlas-phase-c-preoutcome-audit.json"
+    ],
     "prior_evidence": null,
     "original_terms": {
       "version": 1,
@@ -10243,7 +10362,9 @@
       "docs/alpha-opportunity-model-v5-preregistration.md",
       "research_specs/alpha-opportunity-model-v5-diagnostics-v1.json",
       "research_specs/alpha-opportunity-model-v5-execution-authorization.json",
-      "research_specs/alpha-opportunity-model-v5.json"
+      "research_specs/alpha-opportunity-model-v5.json",
+      "research_specs/alpha-research-design-review-v1-sources.json",
+      "research_specs/alpha-research-design-review-v1.json"
     ],
     "code": [
       "pipeline/alpha_opportunity_v5_diagnostics.py",
@@ -11269,7 +11390,8 @@
       "pipeline/kr_market_risk_model_seal.py",
       "scripts/build_kr_market_risk_model_v1_spec.py",
       "scripts/run_kr_market_risk_model_v1.py",
-      "scripts/seal_kr_market_risk_model_v1.py"
+      "scripts/seal_kr_market_risk_model_v1.py",
+      "scripts/record_kr_market_risk_model.py"
     ],
     "saved_results": [
       "docs/results/kr-market-risk-model-v1-execution-started.json",
@@ -11608,7 +11730,8 @@
       "pipeline/universe.py",
       "pipeline/validation_lt.py",
       "scripts/make_seed.py",
-      "scripts/update_ledger.py"
+      "scripts/update_ledger.py",
+      "pipeline/validate.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -11876,7 +11999,8 @@
       "pipeline/macro.py",
       "pipeline/national_pension.py",
       "pipeline/regime.py",
-      "scripts/make_seed.py"
+      "scripts/make_seed.py",
+      "pipeline/validate.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -11918,7 +12042,8 @@
       "scripts/rp1_inspect_a0.py",
       "scripts/rp1_inspect_kr_a0.py",
       "scripts/rp1_inspect_us_universe.py",
-      "scripts/rp1_us_universe.py"
+      "scripts/rp1_us_universe.py",
+      "pipeline/rp1_us_universe.py"
     ],
     "saved_results": [
       "docs/research-program/results/rp1-a0-measurability-v1.json"
@@ -12262,7 +12387,31 @@
     },
     "original_study_id": "market-industry-stock-data-foundation-v1",
     "spec_sources": [
-      "research_specs/market-industry-stock-data-foundation-v1.json"
+      "research_specs/market-industry-stock-data-foundation-v1.json",
+      "research_specs/kr-industry-membership-foundation-v1.json",
+      "research_specs/kr-industry-membership-foundation-v1/acquisition-plan.json",
+      "research_specs/kr-industry-membership-foundation-v1/criteria.json",
+      "research_specs/kr-industry-membership-foundation-v1/freeze-provenance.json",
+      "research_specs/kr-industry-membership-foundation-v1/krx-openapi-feasibility-plan.json",
+      "research_specs/kr-industry-membership-foundation-v1/krx-otp-feasibility-plan.json",
+      "research_specs/kr-industry-membership-foundation-v2/acquisition-plan.json",
+      "research_specs/kr-industry-membership-foundation-v2/classification-chapters.json",
+      "research_specs/kr-industry-membership-foundation-v2/criteria.json",
+      "research_specs/kr-industry-membership-foundation-v2/issuer-year-inventory.json",
+      "research_specs/kr-industry-membership-foundation-v2/public-seed-checkpoint.json",
+      "research_specs/kr-industry-membership-foundation-v3/event-listing-rev2.json",
+      "research_specs/kr-industry-membership-foundation-v3/event-listing-rev3.json",
+      "research_specs/kr-industry-membership-foundation-v3/event-listing-rev4.json",
+      "research_specs/kr-industry-membership-foundation-v3/notice-document-protocol-rev5.json",
+      "research_specs/kr-industry-membership-foundation-v3/notice-document-protocol-rev6.json",
+      "research_specs/kr-industry-membership-foundation-v3/protocol.json",
+      "research_specs/kr-industry-membership-foundation-v3/top120-notice-candidates.json",
+      "research_specs/kr-industry-membership-foundation-v4/crosswalk.json",
+      "research_specs/kr-industry-membership-foundation-v4/protocol.json",
+      "research_specs/kr-market-context-ecos-evidence-37080934658.json",
+      "research_specs/kr-market-context-source-v1.schema.json",
+      "research_specs/market-industry-stock-membership-v1.schema.json",
+      "research_specs/market-industry-stock-data-foundation-v1.sha256"
     ],
     "code": [
       "pipeline/config.py",
@@ -12274,7 +12423,19 @@
       "scripts/audit_market_industry_stock_foundation.py",
       "scripts/build_kr_industry_membership_v4.py",
       "scripts/probe_ecos_market_context.py",
-      "scripts/probe_kr_industry_v4_delisted.py"
+      "scripts/probe_kr_industry_v4_delisted.py",
+      "pipeline/kr_industry_membership.py",
+      "pipeline/kr_industry_membership_v2.py",
+      "pipeline/kr_industry_membership_v3.py",
+      "pipeline/krx_industry_openapi.py",
+      "pipeline/krx_industry_otp.py",
+      "scripts/build_kr_industry_membership_foundation.py",
+      "scripts/build_kr_industry_membership_v2.py",
+      "scripts/build_kr_industry_membership_v3.py",
+      "scripts/collect_kr_industry_membership_sources.py",
+      "scripts/collect_kr_industry_membership_v2.py",
+      "scripts/probe_krx_industry_openapi.py",
+      "scripts/probe_krx_industry_otp.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -12336,7 +12497,13 @@
       "scripts/probe_kr_corporate_actions.py",
       "scripts/reconstruct_kr_terminal_documents.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/kr-terminal-action-reconstruction-v2.json",
+      "docs/results/kr-terminal-document-parsing.json",
+      "docs/results/kr-termination-inventory.json",
+      "docs/results/kr-dividend-amount-lineage-v2.json",
+      "docs/results/kr-dividend-amount-lineage-v2.json.sha256"
+    ],
     "prior_evidence": null,
     "document_evidence": [
       {
@@ -12386,7 +12553,17 @@
       "blob": "53e6d5fbea57833cc2ed4b2552347f53afe26f2c"
     },
     "original_study_id": null,
-    "spec_sources": [],
+    "spec_sources": [
+      "research_specs/kr-original-xbrl-presentation-evidence-diagnostic-v1-live-authorization.json",
+      "research_specs/kr-original-xbrl-presentation-evidence-diagnostic-v1.json",
+      "research_specs/kr-original-xbrl-value-validation-v1-sample.json",
+      "research_specs/kr-original-xbrl-value-validation-v1.json",
+      "research_specs/kr-original-xbrl-value-validation-v2-live-authorization.json",
+      "research_specs/kr-original-xbrl-value-validation-v2.json",
+      "research_specs/kr-original-xbrl-value-validation-v3-live-authorization.json",
+      "research_specs/kr-original-xbrl-value-validation-v3.json",
+      "research_specs/kr-repaired-accounting-snapshot-v1.json"
+    ],
     "code": [
       "pipeline/alpha_opportunity_kr_accounting_coverage_audit.py",
       "pipeline/dart_canonical_accounts.py",
@@ -12405,9 +12582,22 @@
       "scripts/collect_dart_raw_statements.py",
       "scripts/collect_dart_xbrl_originals.py",
       "scripts/diagnose_kr_xbrl_presentation_evidence.py",
-      "scripts/merge_kr_candidate_snapshot.py"
+      "scripts/merge_kr_candidate_snapshot.py",
+      "scripts/validate_kr_original_xbrl_values.py",
+      "scripts/validate_kr_original_xbrl_values_v2.py",
+      "scripts/validate_kr_original_xbrl_values_v3.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/kr-accounting-coverage-audit.json",
+      "docs/results/kr-original-xbrl-presentation-evidence-diagnostic-v1-report.json",
+      "docs/results/kr-original-xbrl-presentation-evidence-diagnostic-v1-report.md",
+      "docs/results/kr-original-xbrl-value-validation-v1-report.json",
+      "docs/results/kr-original-xbrl-value-validation-v1-report.md",
+      "docs/results/kr-original-xbrl-value-validation-v2-report.json",
+      "docs/results/kr-original-xbrl-value-validation-v2-report.md",
+      "docs/results/kr-original-xbrl-value-validation-v3-report.json",
+      "docs/results/kr-original-xbrl-value-validation-v3-report.md"
+    ],
     "prior_evidence": null,
     "document_evidence": [
       {
@@ -12665,7 +12855,9 @@
       "scripts/run_entry_state_role_etf_residual.py",
       "scripts/run_entry_state_shadow_readout_connection.py",
       "scripts/summarize_entry_state_role_etf_residual.py",
-      "scripts/update_ledger.py"
+      "scripts/update_ledger.py",
+      "scripts/audit_current_champion_parity.py",
+      "scripts/build_current_champion_decisions.py"
     ],
     "saved_results": [],
     "prior_evidence": null,
@@ -12706,7 +12898,9 @@
       "scripts/publish_13f_cache.py",
       "scripts/update_state.py"
     ],
-    "saved_results": [],
+    "saved_results": [
+      "docs/results/guru-decision-atlas-data-v1.json"
+    ],
     "prior_evidence": null,
     "document_evidence": [
       {
