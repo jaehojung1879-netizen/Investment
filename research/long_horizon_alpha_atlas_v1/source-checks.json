@@ -317,5 +317,140 @@
     "versions": {
       "longterm-v2.2+regime-v2.1+entry-v1+probability-gated-regional-active-kelly-v3+daily-session-v2": 399547
     }
+  },
+  "ml_fixed_predictions": {
+    "sha256": "d986bedad48fa7ccbfa6f845c05487c3cf3bcbd66b1865ee56d1bfcd111635f2",
+    "methods": 148,
+    "days": 140,
+    "member_dates": 16800,
+    "names": 236
+  },
+  "us_macro_sources": {
+    "SPY": {
+      "first": "1993-01-29",
+      "last": "2026-11-09",
+      "sessions": 8503,
+      "sha256": "5a4920f340161f9be7fec0472df581b09964428cb95d433f18b2d29d131301b4"
+    },
+    "QQQ": {
+      "first": "1999-03-10",
+      "last": "2026-11-09",
+      "sessions": 6961,
+      "sha256": "5d67416138d454dcc455ef3652d54e03a8775dbb68ad6594809b427a664d73ab"
+    },
+    "IEF": {
+      "first": "2002-07-30",
+      "last": "2026-11-09",
+      "sessions": 6110,
+      "sha256": "7f50d05dfc5fbcba3a577b6d778e62a1168830f7edc7debec9811a0e08a8ad88"
+    },
+    "TLT": {
+      "first": "2002-07-30",
+      "last": "2026-11-09",
+      "sessions": 6110,
+      "sha256": "038a197ef03d63cc33ee64f9b074c9a0294e42f4a785122d6ea071e378b38b57"
+    },
+    "SHY": {
+      "first": "2002-07-30",
+      "last": "2026-11-09",
+      "sessions": 6110,
+      "sha256": "7f6bc9f0f0b41ef32151f6624eddfb01f1c231438dee2311610c41ef3772a676"
+    },
+    "BIL": {
+      "first": "2007-05-30",
+      "last": "2026-11-09",
+      "sessions": 4894,
+      "sha256": "6cf14182abc6cf7213a25cb8b93ed467e52cb58266e10cddbe69a0995fd17363"
+    },
+    "GLD": {
+      "first": "2004-11-18",
+      "last": "2026-11-09",
+      "sessions": 5528,
+      "sha256": "a2e5699ce8d6912e9368c736e5633f4f618e19a99eb5c8e4b9d9592f85dd84b2"
+    },
+    "UUP": {
+      "first": "2007-03-01",
+      "last": "2026-11-09",
+      "sessions": 4956,
+      "sha256": "8191610e77266baa8ce29c87ca71876d73ad401d2c21e250b64342f35a28c7ef"
+    }
+  },
+  "s2_rank_equivalence": {
+    "N0": {
+      "match": 454,
+      "mismatch": 0
+    },
+    "N1": {
+      "match": 454,
+      "mismatch": 0
+    },
+    "N2": {
+      "match": 454,
+      "mismatch": 0
+    },
+    "N3": {
+      "match": 454,
+      "mismatch": 0
+    },
+    "N4": {
+      "match": 454,
+      "mismatch": 0
+    },
+    "N5": {
+      "match": 454,
+      "mismatch": 0
+    }
+  },
+  "release_coverage": {
+    "research/kr_us_earnings_expectations_v1/inputs/kr-prelim-disclosures.csv.gz": {
+      "rcept_dt": {
+        "first": "20150102",
+        "last": "20261116",
+        "distinct_values": 1653,
+        "rows": 11200
+      }
+    },
+    "research/kr_us_earnings_expectations_v1/inputs/us-8k-item202.csv.gz": {
+      "filingDate": {
+        "first": "2004-08-24",
+        "last": "2026-11-19",
+        "distinct_values": 4850,
+        "rows": 57892
+      },
+      "acceptanceDateTime": {
+        "first": "2004-08-24T00:51:41.000Z",
+        "last": "2026-11-19T21:17:14.000Z",
+        "distinct_values": 55944,
+        "rows": 57892
+      }
+    },
+    "research/industry_alpha_discovery_v1/data/iip-industry-yoy.csv": {
+      "published": {
+        "first": "2013-04-30",
+        "last": "2026-10-30",
+        "distinct_values": 50,
+        "rows": 200
+      }
+    },
+    "research/industry_alpha_discovery_v1/data/motie-items-by-release.csv": {
+      "published": {
+        "first": "2013-02-01",
+        "last": "2026-11-01",
+        "distinct_values": 135,
+        "rows": 16994
+      }
+    },
+    "research/industry_alpha_discovery_v1/data/customs-flash-items.csv": {
+      "published": {
+        "first": "2021-05-21",
+        "last": "2026-11-11",
+        "distinct_values": 92,
+        "rows": 417
+      }
+    }
+  },
+  "short_checks": {
+    "rows": 234,
+    "reconciled": 218
   }
 }

@@ -43,7 +43,16 @@
           "SEIBro 공개 기간별 일정 화면의 **명시적 권리락일** 응답을 확보했다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/a1b1_economic_inputs_v1/README.md",
+      "recorded_statement": "`signal-history@73b3907a`. C2는 SOURCE_BLOCKED로 보존한다.",
+      "pr_titles": [
+        "fix: recover KRX collection integrity and qualify A1/B1 economic inputs"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "active-fund-disclosure-v1",
@@ -123,7 +132,15 @@
           "- **원천**: GCAP Public Security-Level Data on U.S. Fund Holdings(Cavani·Maggiori·Schreger 2025). SEC N-PORT 공개 플랫 파일을 정리한 것으로, 보고일 2019Q3 ~ 2026Q3다. 학술·교육용 라이선스라 원자료는 git 밖에 두고 집계만 커밋한다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #347 KR/US [액티브 펀드 공시](../active_fund_disclosure_v1/REPORT-ko.md) | 과다보유 공시의 선택·기존 전략 대비 증분 | GCAP N-PORT·IVV, US 연결/시차 한계. KR DART 펀드 원문 보유자료 차단 | US B 최초 지지의 상당 부분 시총으로 설명, SPY 운용 열세. KR 미측정 | #348이 공개시각·CUSIP·복제 제거 3종 정정. #353·CTVA 미반영 | US 보존 전용, KR 원천 차단 | 미개시 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "adaptive-cocktail-v1",
@@ -177,7 +194,16 @@
           "- 실제 자료 누출 카나리아: 2022-01-03 이후 종료되는 63일 라벨을 모두 +1로 오염시켜도 그 이전 결정 53개는 모두 동일했습니다. 이후 결정은 B1 50/55, B2 55/55가 반응했습니다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/adaptive_cocktail_v1/REPORT-ko.md",
+      "recorded_statement": "**실투자 판정: 사용 불가.** 전략 모멘텀만 돈 없는 전향 기록(paper) 후보로 둘 가치가 있습니다.",
+      "pr_titles": [
+        "research: KR ML 전략 토너먼트 v1 + Adaptive Macro×Industry Cocktail v1 — 상태 기반 전략 선택은 예측력·경제성 없음, 전략 모멘텀만 위상 의존 후보"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "alpha-evidence-sprint-v2",
@@ -243,6 +269,19 @@
         "implementation_terms": [],
         "source_terms": []
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/alpha_evidence_sprint_v2/REPORT.md",
+      "recorded_statement": "# Alpha Evidence Sprint v2 — 한국·미국 6~12개월 ETF 대비 초과수익 근거 판정",
+      "pr_titles": [
+        "research: master research program v1 + alpha evidence sprint v2 — NO_EVIDENCE (KR 0 / US 0), outcome-blind",
+        "research(C2): fixed-exposure attribution — Codex F1–F6 applied, packet rev2, READY_FOR_INDEPENDENT_REAUDIT (NOT EXECUTED)"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/alpha_evidence_sprint_v2/c2-readiness.json",
+      "research/alpha_evidence_sprint_v2/evidence/c2-price-coverage.json"
     ]
   },
   {
@@ -321,6 +360,17 @@
           "| #332 v2 정정 | `0f39c2fe` (미병합) | 원시 가격·현금 계정 | 같은 기간 | ETF만 인증 17.92% | 주식 3전략 SOURCE_BLOCKED |"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #343 KR [알파 메커니즘 분해](../alpha_mechanism_decomposition_v1/REPORT-ko.md) | 업종 배분과 업종 내 선택의 증분 및 결합을 판별 | KR replay-v16·신호 원장·Top120, 가격/기업행동과 비교 TR 조건부 | 업종 내 선택 우호, 배분 손실. ETF 대비 구간은 0 포함 | OCI 010060 정정 및 4계좌, 주도기 사후 분할. B3는 두 효과 합산 지지 없음 | 탐색·조건부 | B0–B3 사양 고정, `PREPARED_NOT_AUTHORIZED`, 실제 영수증 0 | 금지 |",
+        "| #343 KR [공시·ZG1·SG1](../alpha_mechanism_decomposition_v1/REPORT-ko.md) | 판단일 공개자료, 0종목 ETF 대기 및 높은 점수 문턱의 경제성 | DART 가시 공시·동업종/시총 대조·기존 KR 가격, 역사 입력 조건부 | 일부 방향성, SG1 뒤 구간 vs S2 구간 0 포함. 조달/비용·기간 의존 | 7개 preview는 소급 역사 기록. OCI 정정 적용 | 탐색·조건부 | 승인 영수증 0 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/alpha_mechanism_decomposition_v1/source-readiness.json"
     ]
   },
   {
@@ -390,7 +440,17 @@
           "**증거 등급:** `OUTCOME_BLIND_SOURCE_ELIGIBILITY` — 미래 가격·수익률·라벨·모형 예측을 읽지 않는다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/alpha_mechanism_sprint_v1/REPORT.md",
+      "recorded_statement": "**결론 먼저.** 세 후보 중 실제로 새로운 관측 정보이면서 지금 계산 가능한 것은 **한국 DART 영업(잠정)실적(공정공시)** 하나뿐이었다.",
+      "pr_titles": [
+        "research(alpha-mechanism-sprint-v1): KR preliminary-earnings disclosures — source eligible, timing-only for 6–12M (outcome-blind)",
+        "research: master research program v1 + alpha evidence sprint v2 — NO_EVIDENCE (KR 0 / US 0), outcome-blind"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "alpha-search-round6-v1",
@@ -460,7 +520,15 @@
           "- disp(d) = 3종목 이상인 업종들의 업종 평균 `momentum252`의 업종 간 표준편차다. `momentum252`는 업종 바스켓이 이미 쓰는 같은 PIT 값이다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #346 KR/US [6차 후보 K1/K2·U1/U2/U3](../alpha_search_round6_v1/REPORT-ko.md) | 대형주 과소비중, 집중 게이트·업종 배분의 순증분 | 기존 두 시장 역사, 집계·분류 및 US 시총 계보 조건부 | Holm 통과 0, K2 방향성만, 미국 부모 대비 개선 여부와 ETF 경제성 구분 | US 시총·CTVA 정정 전 | KR 탐색, US 보존 전용 | K2 미개시 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "broad-alpha-screen-v1",
@@ -516,6 +584,18 @@
           "| **K3 공급계약 ≥ 10%** (1차) | 적격 | — / 264 | SOURCE_BLOCKED (정지 종목 1개) | −5.78%p (−19.60, −0.31) | H252 2배 −6.54 | H252 (−21.75, +1.75) | H252: 전 구간 음수, 적중률 36%, 중앙값 −15% | **SOURCE_BLOCKED**. 가설 방향과 반대 | 매수 신호로는 폐기 권고 |"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/broad_alpha_screen_v1/REPORT-ko.md",
+      "recorded_statement": "**정식 판정(H126, Holm 3개): 지지 0건.** P1 주주환원 통합 `INCONCLUSIVE`, P2 희석 통합 `SOURCE_BLOCKED`, K3 공급계약 `SOURCE_BLOCKED`.",
+      "pr_titles": [
+        "research(broad-alpha-screen-v1): KR 이벤트 11개 책 1회 실행 — 1차 지지 0건 (INCONCLUSIVE 1, SOURCE_BLOCKED 2)",
+        "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/broad_alpha_screen_v1/eligibility-v1.json"
     ]
   },
   {
@@ -551,7 +631,16 @@
         "years": 13.6841
       }
     },
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/c2_aggregate_evidence_v1/result-v2.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "research(KR): historical intraday alpha discovery and source-backed measurement audit"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "c2-closure",
@@ -587,7 +676,17 @@
         "implementation_terms": [],
         "source_terms": []
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/c2_closure/C2-CLOSURE-ko.md",
+      "recorded_statement": "**종결 판정: `NO_SELECTION_EVIDENCE_CI_CONTAINS_ZERO`.** 종목선택 우위의 증거가 없다. C2는 재실행, 재최적화, 파생 모델 개발을 하지 않고 여기서 닫는다. PR #326은 병합하지 않는다.",
+      "pr_titles": [
+        "research(KR A1/B1): historical outcome harness + exact-hash approval packet (outcome-free, SOURCE_BLOCKED)",
+        "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "c2-economic-source-v1",
@@ -630,7 +729,14 @@
           "| 원천 | 실제 확인 범위 | 새로 해소한 부분 | 남은 한계 |"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/c2_economic_source_v1/README.md",
+      "recorded_statement": "**판정: SOURCE_BLOCKED. 권고: C2의 추가 모델 개발·운영 승격을 정지하고, 보존된 대조 경로로만 남긴다.**",
+      "pr_titles": []
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "corporate-event-outcome-v1",
@@ -711,6 +817,24 @@
           "| 배당소득 | 15.4% 원천징수 (2천만 원 초과 시 종합과세) | 한도(일반형 200만 원, 서민형 400만 원)까지 비과세, 초과분 9% 분리과세 | 인출 시까지 과세이연 후 연금소득세 3.3~5.5% | 법인세 |"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/corporate_event_outcome_v1/README-ko.md",
+      "recorded_statement": "- 그래서 경제성 숫자는 모두 `NOT_EXECUTED` 또는 `SOURCE_BLOCKED`다.",
+      "pr_titles": [
+        "research(KR A1/B1): historical outcome harness + exact-hash approval packet (outcome-free, SOURCE_BLOCKED)",
+        "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/corporate_event_outcome_v1/economic-readiness-v2/b1-admission-status-v2.json",
+      "research/corporate_event_outcome_v1/economic-readiness-v2/b1-input-assembly.json",
+      "research/corporate_event_outcome_v1/economic-readiness-v2/b1-unbounded-events-sources-v1.json",
+      "research/corporate_event_outcome_v1/economic-readiness-v2/benchmark-extension-check.json",
+      "research/corporate_event_outcome_v1/economic-readiness-v2/phase1-admission-before-after.json",
+      "research/corporate_event_outcome_v1/economic-readiness-v2/power-second-moment.json",
+      "research/corporate_event_outcome_v1/execution-readiness-v1.json"
     ]
   },
   {
@@ -820,6 +944,27 @@
           "| A 자본배분 | 제한된 실제 DART 원문 표본 | 고정 표본 한정, 누락·서식 격리 별도 | 아니오: 역사 본문 빈티지·PIT 증권·주식수 분모 공백 | 아니오 |"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/corporate_event_readiness_v1/lane_c.md",
+      "recorded_statement": "**판정: 원천 일부 확인, 후보 구조 검증 완료, 데이터 적격성 미통과, 실제 경제성 실증 불가.**",
+      "pr_titles": [
+        "research: corporate event parsers and empirical source readiness (A–D)",
+        "research(KR A1/B1): historical outcome harness + exact-hash approval packet (outcome-free, SOURCE_BLOCKED)",
+        "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/corporate_event_readiness_v1/cohort/AUTHORIZATION-prospective-recording.json",
+      "research/corporate_event_readiness_v1/cohort/kr-corporate-information-events-v1-candidate.json",
+      "research/corporate_event_readiness_v1/cohort/outcome/execution-readiness-v1.json",
+      "research/corporate_event_readiness_v1/cohort/outcome/historical-execution-packet-v1.json",
+      "research/corporate_event_readiness_v1/empirical-metadata-inventory.json",
+      "research/corporate_event_readiness_v1/etf/distribution-history-readiness-v1.json",
+      "research/corporate_event_readiness_v1/etf/price-source-coverage.json",
+      "research/corporate_event_readiness_v1/etf/source-readiness.json",
+      "research/corporate_event_readiness_v1/etf/source-verification-v2.json"
     ]
   },
   {
@@ -855,7 +1000,17 @@
           "Actual fixed signal-history snapshot `fa50ea2183e07ca07bbe879d7265121a4a88ee66`: file SHA256 `7a584fed00ca3b152970f8a851c0d31f13e4eccfebfb42152ae7053d22664b82`. All 3 stored records (Nov 9, 11, 12; events 2, 5, 1) independently matched their row SHA256, the original authorization bytes SHA256 `c7191d7542a4e3b0d832e63625201585998632ef680d1976c0e2f0faab115d1e`, pinned spec and code, count and LIVE mode. Recomputed against canonical raw rows via connector, not via running this CLI on a local clone. Public git committer timestamps for the 3 append commits are also inside their respective stated windows; these timestamps do not establish first push time or source completeness."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/corporate_receipt_continuity_v1/README.md",
+      "recorded_statement": null,
+      "pr_titles": [
+        "audit: detect missed corporate prospective receipt windows without changing writer",
+        "ops: prospective-ops-v1 — unattended prospective recorder + operations ledger (default OFF)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "cross-market-foundation-v1",
@@ -905,6 +1060,18 @@
           "## A. Cross-market source report"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/cross_market_foundation_v1/REPORT-ko.md",
+      "recorded_statement": "**입력 기반 구현 완료 / 새 실제 경제성 실증은 SOURCE_BLOCKED.** 연구 outcome·C2 귀속·P0~P5 역사 성과는 실행하지 않았다. 기존 봉인, 등록, 보호 해시, 실패 판정, 실행 잠금과 운영 파일을 변경하지 않았다.",
+      "pr_titles": [
+        "research: KR/US source recovery and fair economic input foundation"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/cross_market_foundation_v1/evidence/economic-source-audit.json",
+      "research/cross_market_foundation_v1/evidence/industry-source-audit.json"
     ]
   },
   {
@@ -970,7 +1137,16 @@
           "- 기업행동이 미확인이거나 가격이 없으면 SOURCE_BLOCKED로 둔다. 0%로 대체하지 않는다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/decision_desk_v1/README-ko.md",
+      "recorded_statement": "| **검증된 사실** | ML v1 141개는 검증된 ETF 초과성과 없음. v2 정정에서 ETF 회계(17.92%)만 범위 인증되고 주식 후보 3개는 SOURCE_BLOCKED. 산업모멘텀 우위는 위상 의존(네 위상 −9.40~+2.58%p) | 동적 ETF 배분 6종 모두 비용 후 정적 S4 미달. 추세 규칙의 낙폭 방어는 동일위험 대조 후에도 **2008년 한 사건**에서만 남고, 2016년 이후는 열위(아래 F1) |",
+      "pr_titles": [
+        "feat: 연구 판단 데스크 + Evidence-First v2 — 데이터 정합성·전향 4개 비교군·#335 결함 관문"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "economic-feasible-set-s4b",
@@ -1049,7 +1225,16 @@
           "3. **초기 20개 패킷 체크.** 2개 이상 독립 원천군에서 ① 동일 물리 시설·제품·사업부, ② 시각이 확인된 독립 드라이버와 해소, ③ 계약과 최소 회계 경계, ④ EV 및 장기 가치 민감도를 모두 통과한 패킷의 수를 집계합니다. 예상 10/20 미만이면 기업 검증은 `SOURCE_BLOCKED`입니다. 정보 부족으로 유보한 이름·지표를 음성 사례로 계산하지 않습니다. 허용 목록이 제공되기 전 이번 연구 범위는 공공시설 검산까지입니다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/economic_feasible_set_s4b/README.md",
+      "recorded_statement": "**수력 발전이 이번 공공 원천 검사의 우선 후보입니다.** 6개 산업에 대해 정한 공식 원천 12개 경로의 본문·자료를 확보해 11개에서 수치를 확인했습니다. 같은 공공시설의 선행 물리 시나리오와 사후 생산 관측을 연결한 산업은 **1/6**, 보호 범위가 해소된 상장사에 사업부 원천·현금흐름·EV를 모두 연결한 산업은 **0/6**입니다. Hoover 발전소의 물량은 재현했고, 가격과 현금흐름은 합성 예제에서만 사용했습니다. **물리 자료 `KEEP`, 실제 가치 괴리 `SOURCE_BLOCKED`, 확증 사전등록 통과 0건**입니다. [진단과 계산값](results/diagnostics.json) · [예측 후보](EXPERIMENT-ko.md)",
+      "pr_titles": [
+        "research(s4-b): 실물 제약과 시장 내재 가능집합 비교"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "economic-network-event-first-v1",
@@ -1127,7 +1312,14 @@
           "- **SEC·DART·기업 보고서·특허·한국은행**. 공시·특허·보고서의 URL과 날짜, 식별자, SHA-256, 개별 사실과 작성자가 계산한 측정값을 보존합니다. 제3자 원문 HTML·PDF, 원문 DART 아카이브와 특허 파일은 ZIP에 없습니다. [SEC 접근 안내](https://www.sec.gov/about/developer-resources) · [OpenDART 이용약관](https://opendart.fss.or.kr/intro/terms.do) · [USPTO 문서](https://www.uspto.gov/patents/search/patent-document-authority-files)"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/economic_network_event_first_v1/REPORT-ko.md",
+      "recorded_statement": "**50~100개 규모의 원천 심사는 진행할 수 있습니다.** 기업·제품 조인이 있는 66개가 검토 모집단입니다. 180일 중복 기준에서는 63개, 동일 법인까지 요구하고 180일 기준을 쓰면 42개입니다. 66개 중 20개가 Medtronic에 귀속되어, 해당 발행사를 통째로 제외하면 46개입니다. 50~100개의 독립·적격 충격을 확보했다는 판정은 이 단계에서 내릴 수 없습니다.",
+      "pr_titles": []
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "economic-path-readout-v1",
@@ -1176,7 +1368,18 @@
           "출력은 이 독립 디렉터리 또는 `/tmp`로만 제한된다. 원 source/producer/ledger와 입력 파일 덮어쓰기는 거부한다. `results.json`은 요약, `results.windows.json.gz`는 모든 시작일·목표일·실제 종료일·상태·기간 수익이다. `source-pins.json`은 원 Git SHA와 39개 blob 해시, `readout-plan.json`은 회계/표본 규약이다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/economic_path_readout_v1/README.md",
+      "recorded_statement": "가격 수집·특징 탐색·학습·선정·전략 재실행 없이 저장 NAV만 읽는다. 원본과 봉인 결과는 수정하지 않는다. 종목 수의 목표나 상한을 설정하지 않으며, ETF 기본 정책을 새로운 최적화 결론으로 바꾸지 않는다. 모든 투자 적격/승격 판정은 `INSUFFICIENT_SOURCE_EVIDENCE_NO_PROMOTION`이다.",
+      "pr_titles": [
+        "research: source-pinned economic readout of saved weekly and daily NAVs",
+        "integration: entry-state shadow ledger (#304) → economic-path readout (#305), with two ledger fixes",
+        "feat(report): 일일 브리프에 검증된 보유 판단·ETF 대비 전향 경로 연결 + #306 초과수익 기준일 결함 수정"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "entry-state-role-etf-residual-v1",
@@ -1223,7 +1426,18 @@
         "implementation_terms": [],
         "source_terms": []
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/entry_state_role_etf_residual_v1/REPORT.md",
+      "recorded_statement": null,
+      "pr_titles": [
+        "research(entry-state): ETF-residual rank-vs-weight historical comparison + append-only shadow ledger (fixes #304 observer)",
+        "integration: entry-state shadow ledger (#304) → economic-path readout (#305), with two ledger fixes",
+        "feat(report): 일일 브리프에 검증된 보유 판단·ETF 대비 전향 경로 연결 + #306 초과수익 기준일 결함 수정"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "entry-state-shadow-v1",
@@ -1261,7 +1475,18 @@
           "- `sourceCommit` on a receipt is the **main** commit that ran the workflow (the inputs are not yet committed again when the hook reads"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/entry_state_shadow_v1/README.md",
+      "recorded_statement": null,
+      "pr_titles": [
+        "research(entry-state): ETF-residual rank-vs-weight historical comparison + append-only shadow ledger (fixes #304 observer)",
+        "integration: entry-state shadow ledger (#304) → economic-path readout (#305), with two ledger fixes",
+        "feat(report): 일일 브리프에 검증된 보유 판단·ETF 대비 전향 경로 연결 + #306 초과수익 기준일 결함 수정"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "evidence-first-v2",
@@ -1317,7 +1542,16 @@
           "| Novy-Marx GP (w15940) | NBER 초록 | 횡단면 정렬·회귀, 롱숏 | 총이익/자산은 PIT 저장소에 없어 ROE·영업이익률로 대신한다. |"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/evidence_first_v2/README-ko.md",
+      "recorded_statement": "등급은 순서대로만 올라간다. 유명한 논문이 있어도 E2를 건너뛰지 않는다. 등급과 별도로 차단 상태(SOURCE_BLOCKED, PIT_UNSAFE, PIT_CONTAMINATED, GOVERNANCE_CLOSED)를 둔다.",
+      "pr_titles": [
+        "feat: 연구 판단 데스크 + Evidence-First v2 — 데이터 정합성·전향 4개 비교군·#335 결함 관문"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "exp-c-recovery-oracle-v1",
@@ -1358,7 +1592,16 @@
           "[Sealed anatomy](../../docs/kr-market-risk-anatomy-v2-final-result.md) counts are valid feature dates, before forward-label maturity, over the retained 1990–2026 series. They are neither full-period coverage percentages nor independent events. AUROC refers to future worst loss ≤−15% from the signal close, in the feature's risk orientation; not incremental information or a recovery test."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/exp_c_recovery_oracle_v1/README.md",
+      "recorded_statement": "The source [readiness record](../../docs/kr-market-risk-anatomy-v2-source-readiness.md) identifies KS200 retrieval at **2026-10-04T16:38:34.032270+00:00**, with retained observations ending **2026-09-17**. That acquisition timestamp is not publication at each historical close. The sealed mapping uses **observation date + four calendar days** for FRED VIX/Treasury legs, rejects age >14 calendar days, and zero date lag for local price. SLOW samples calendar month-end and carries; VIX samples week-end on its own regional calendar. For example, a 2026-09-14 FRED observation is date-eligible no earlier than 2026-09-18, outside this retained valuation window. This is a rule illustration, not proof that a particular release occurred then.",
+      "pr_titles": [
+        "research(EXP-C-RECOVERY-01): sealed recovery evidence and gated Oracle design"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "exp-c-recovery-validation-v1",
@@ -1444,7 +1687,16 @@
           "- Every executable SHA-256 is listed in `FREEZE.json`; original sealed source and dependency hashes are in `SOURCES.json`."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/exp_c_recovery_validation_v1/RESULTS.md",
+      "recorded_statement": "# EXP-C-RECOVERY-02 — NOT_EXECUTED",
+      "pr_titles": [
+        "research(EXP-C-RECOVERY-02): source-bound recovery comparison; NOT_EXECUTED pending exact-hash approval"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "followup-round8-v1",
@@ -1519,7 +1771,15 @@
           "| L3 | 중복 펀드 제거(`sample.build`) | 같은 보고일 복제 판정에서 순자산이 가장 큰 펀드를 남겼다. 남긴 쪽이 늦게 공개되면 먼저 공개된 쪽이 판단일 이후 자료 때문에 빠진다. | 같은 보고일 안에서 공개일 순서로 본다. 이미 공개된(≤ 자기 공개일) 유지 펀드와 코사인 ≥ 0.95면 복제로 뺀다. 먼저 공개된 쪽이 남는다. |"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #348 KR/US [8차 검산](../followup_round8_v1/REPORT-ko.md) | N-PORT 업종·시총 내 증분과 KR K2 대 고정 혼합 | 공개시각 이전 연결로 수정. US 공용 시총은 정정 전. K2 조건부 과거 | US 공시 순위 +1.66%p 역사 신호, 단순 시총 대조 0 포함·모든 SPY 장부 열세. KR K2 방향성만·두 국면 집중 | #347 미래 접근 3종 수정. #353·CTVA 미반영 | KR 탐색, US 보존 전용 | K2 미개시 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "guidance-source-pilot-v1",
@@ -1556,7 +1816,16 @@
           "## Actual source evidence"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/guidance_source_pilot_v1/README.md",
+      "recorded_statement": null,
+      "pr_titles": [
+        "research: management guidance same-target source pilot (five SEC exhibits, no outcomes)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "historical-alpha-discovery-v1",
@@ -1649,6 +1918,17 @@
           "종가 체결과 배당 재투자도 가정이다. 업종은 과거 재구성이고 원천 revision 빈티지는 미인증이다."
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/historical_alpha_discovery_v1/README.md",
+      "recorded_statement": "선택·수익률·비용·경로 판정은 바꾸지 않았다. pinned 런타임 재실행의 금융 결과 차이는 **0**이었다.",
+      "pr_titles": [
+        "research(KR): historical intraday alpha discovery and source-backed measurement audit"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/historical_alpha_discovery_v1/spec.json"
     ]
   },
   {
@@ -1694,7 +1974,16 @@
           "쓰면 안 됩니다. 정적 노출 일치 경로는 사후 귀속 진단이며 거래 가능한 반사실이 아닙니다. PIT, 권리, ETF 지급일,"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/independent_audit_c2_marketc_v1/README.md",
+      "recorded_statement": "점추정은 +1.9~+2.2pp입니다. **노출 가정을 바꾸면 결론의 부호가 바뀝니다.** 이 수치는 예시일 뿐입니다. 실행",
+      "pr_titles": [
+        "research(industry): OCF conditional hypothesis power gate NO_GO + independent C2/Market C audit"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "industry-alpha-discovery-v1",
@@ -1855,6 +2144,17 @@
           "- **시점 기준 값**: 각 기준월 값은 결정일 이전에 공표된 보도자료 중 가장 늦은 것의 값. 전년 기저는 그 값을 함께 적힌 증감률로 나눈 값, 또는 같은 보도자료가 전년 동월 값을 직접 적은 경우 그 값."
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #360 [산업 실물정보 알파](../industry_alpha_discovery_v1/REPORT-ko.md) | 속보 서프라이즈·반도체 수출 가속도·재고의 증분 | 산업부 최초 공표 135개월·관세청 92건·산업활동 50개월. 발표·개정 관리, H3 60개월 미달 | H1/H2 주 가설 4개 모두 미지지, H3 미측정. 단기 가속도는 사후·종목 집중, 속보는 모멘텀 대비 열세 | `hwp_text.py` 승인/실행 바이트 복원. 어느 결과도 승격하지 않음 | 탐색·노출 역사 | 수출 가속도 관찰 후보, 재고 스냅샷만. 승인·실측 성과 미확인 | 원샷 소진 |"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/industry_alpha_discovery_v1/data/eligibility.json",
+      "research/industry_alpha_discovery_v1/protocol.json"
     ]
   },
   {
@@ -1970,7 +2270,16 @@
           "≥60% cohort coverage에서 median을 쓴다. 미달은 null+missing indicator다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/industry_alpha_next_v1/evidence-audit.md",
+      "recorded_statement": "권위 순서는 정확한 봉인 결과/출처 → 후속 최종 판정과 병합 상태 → 설계 문서다.",
+      "pr_titles": [
+        "research(Industry Alpha): independent evidence audit and KR/US next-study design (no execution)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "industry-first-release-v1",
@@ -2014,7 +2323,15 @@
           "- 따라서 한 보도자료가 **당월의 최초 공표값**과 **세 과거 시점의 그때 기준 개정값**을 함께 준다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #356 [다음 연구 설계](README-ko.md) · [산업 최초공표](../industry_first_release_v1/README-ko.md) | 산업 실물 신규 정보·전향 설계, 품목별 최초값과 개정 규모 파악 | 산업부 원 PDF 34개·KDI 아카이브, 5개월 결측 유지, vintages 보존 | 반도체 최대 개정 0.2%, 석유·선박 큰 개정. 경제성 미산출 | 첫 릴리스와 수정 빈티지 구분. #360이 장기 범위 확장 | 원천/설계 | 서식·후보 단계 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "industry-information-transfer-v1",
@@ -2081,7 +2398,16 @@
           "- 산업: 분기말 날짜 기준 `industry_of`(v4 재구성 구간·14그룹). UNKNOWN은 제외하고 수를 보고한다. v4는 엄격 PIT가 아니다(재구성, `DATA_FOUNDATION_INSUFFICIENT_V4`). 이 한계를 보고서에 쓴다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/industry_information_transfer_v1/REPORT.md",
+      "recorded_statement": "| 6 | 판정 | **H1 = KEEP**(사전 규칙: Holm 통과 + 순열 p ≤ 0.05 + 실제 > 플라시보). 펀더멘털 정보 전이에 대한 판정이며 수익 주장은 아니다. 산업 집중 때문에 일반적 메커니즘으로 보지 않는다. **H2 = DATA_BLOCKED**(거버넌스: Phase D 예외 승인 없음) |",
+      "pr_titles": [
+        "research(industry-information-transfer-v1): early-earnings transfer H1 KEEP (financials-concentrated), H2 DATA_BLOCKED"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "industry-ocfyield-conditional-v1",
@@ -2136,6 +2462,17 @@
           "| PIT 베타 | 패널에 없음. 채우지 않음(K2는 상한, K3는 합성 지속 통제로 자유도만 소모) |"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/industry_ocfyield_conditional_v1/README.md",
+      "recorded_statement": "# industry-ocfyield-conditional-v1 — 결과 없는 검정력 게이트: **NO_GO**",
+      "pr_titles": [
+        "research(industry): OCF conditional hypothesis power gate NO_GO + independent C2/Market C audit"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/industry_ocfyield_conditional_v1/protocol.json"
     ]
   },
   {
@@ -2277,7 +2614,20 @@
           "**정의(판단일 d에 공개된 자료만)**"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #353 시총 근거 | [정정 CSV](../kr_us_public_buys_v1/results/WAT/corrected-caps.csv)와 [CTVA 영수증](../kr_us_strategy_batch_v1/results/us-ctva-repair-receipt.json)은 [v3 계보](../investment_decision_alpha_v1/results/lineage-v3.json)와 해시가 일치한다. 남은 시총 플래그 29건은 미해결이다. 원 가격 probe, Claude 입력 및 v3 파생 입력 바이트는 비공개여서 이 원장에서 재검증할 수 없다. |",
+        "| #355 S2 및 S3 v1 | S2 v1의 63세션 내 발표 여부 선조회와 S3 v1 비례 대조군의 축소금액 불일치는 **무효**다. S2 v2는 발표 반응 또는 63세션 중 먼저 온 시점에 체결하고 S3 v2는 실제 축소금액을 맞춘다. S2 미국 v2는 위 공시 격리를 적용한다. [정정 기록](../investment_decision_alpha_v1/CORRECTIONS-2026-11-22-ko.md) |",
+        "| #355 US [#354 v3 대조](../investment_decision_alpha_v1/AUDIT-ko.md) | #353 시총·CTVA 입력 정정과 #354 민감도 확인 | v3 해시와 공개 정정 대조, 원·파생 pickle 비공개 | 12개 주장 중 US E_H1만 방향성으로 변경, U1/칵테일 약화 | ANNOUNCE 공시 유형 미해결, 해당 판독 격리 | 입력 계보 감사, 결과 탐색·일부 격리 | 해당 없음 | 금지 |",
+        "| #355 KR/US [투자 의사결정 S1](../investment_decision_alpha_v1/REPORT-ko.md) | 설비투자 과잉·BOOM이 산업 수익/이익 둔화를 예측하는지 | SEC 설비투자·현재 SIC·산업 가격, KR 반도체 DART 사례. 진정한 당시 산업/공급 범위 미완 | 등록 가설 Holm 지지 없음. 산업 모멘텀 중복, KR 고점 차이는 소수 사례 | 당시 업종·경쟁 공급·모멘텀 교란 | 탐색·조건부 | BOOM 관찰 후보 미개시 | 금지 |",
+        "| #355 KR/US [S2 발표 대기](../investment_decision_alpha_v1/CORRECTIONS-2026-11-22-ko.md) | 같은 종목을 ETF 대기 후 발표 때 매수할 경제성 | DART 잠정실적·SEC 8-K 및 가격, US 발표 유형 격리 | KR v2 +0.02%p로 지지 없음. US 원 보고 수치는 격리 | v1 미래 참조 무효, v2 체결 규칙 정정 후에도 US 유형 결함 | v1 보존 전용, KR v2 탐색, US v2 격리 | 미개시 | 금지 |",
+        "| #355 KR/US [S3 조건부 축소](../investment_decision_alpha_v1/CORRECTIONS-2026-11-22-ko.md) | 고점 축소가 보유 및 동일액 비례 축소보다 나은지 | #355 보존 포트폴리오·산업/가격 원천, 역사 조건부 | 등록 축소−보유 −0.09%p 미지지, 비례 대비 불리 판독은 탐색 | v1 비례 대조 무효, v2 금액 일치 | v1 보존 전용, v2 탐색 | 미개시 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr22-source-acquisition-v1",
@@ -2320,7 +2670,16 @@
           "## 5. 작업 D — 공식 산업분류·배당락일 원천"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/kr22_source_acquisition_v1/REPORT.md",
+      "recorded_statement": "| 종결 정정 공시 (공개 뷰어, 키 불필요) | 35 | **31 내용 수신** / 4 뷰어 비어 있음 | 호출 165회. 빈 4건은 `LISTED_BUT_VIEWER_EMPTY`로 남기고 \"원본 없음\"으로 판정하지 않음 |",
+      "pr_titles": [
+        "research(KR22): first live source acquisition — 172 originals, no eligibility change"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-capital-event-prospective-v1",
@@ -2387,7 +2746,17 @@
           "3. 평일19:45 KST 새 세션에서 `python -m research.kr_capital_event_prospective_v1.recorder --mode LIVE`를 실행한다. LIVE는 날짜 인자를 거부하고 시스템 시각을 사용한다. 이 문서는 설치 성공의 증거가 아니다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/kr_capital_event_prospective_v1/README-ko.md",
+      "recorded_statement": "사양 해시가 `23a4517a…`에서 `c13825d4…`로 바뀌었다(이전 문구는 폐기). `recorder.py` SHA-256 `eae74a7373c20820bc176318b9470d5350ed4e24bbe8cbcece2abba29e512237`.",
+      "pr_titles": [
+        "research(broad-alpha-screen-v1): KR 이벤트 11개 책 1회 실행 — 1차 지지 0건 (INCONCLUSIVE 1, SOURCE_BLOCKED 2)",
+        "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-event-correction-v2",
@@ -2433,7 +2802,16 @@
           "* 역사 K7 정정은 공식 회계연도 원천을 요구한다. 기준일 연도를 회계연도로 대체하지 않는다. 전향 기록의 안정적12-31 기준일 프록시와도 등급이 다르다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/kr_event_correction_v2/README-ko.md",
+      "recorded_statement": "현재 결과는 `SOURCE_BLOCKED`, `pricesOpened=0`, `historicalExecutions=0`, `liveWrites=0`이다. `source-admission-v2.json`의 빈 항목은 실제 결측이며 가공한 허용값이 아니다. 코드가 존재한다고 정정 성과가 존재하는 것은 아니다.",
+      "pr_titles": [
+        "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-market-risk-model-v1-prospective",
@@ -2458,7 +2836,17 @@
     "prior_evidence": null,
     "evidence_registry_rows": [],
     "original_terms": {},
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/kr_market_risk_model_v1_prospective/registration.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "research(KR A1/B1): historical outcome harness + exact-hash approval packet (outcome-free, SOURCE_BLOCKED)",
+        "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-s2-rank-ladder-v1",
@@ -2565,6 +2953,15 @@
           "- 대표 누락은 `23522002dcd2d9e0e16dfb9d325a235aef664f0c`의 `.github/workflows/pages.yml`·이전 유지보수 기록·검증기, `37f8cbf6b1c066f6b3c65235953648d17ebf2f69`의 원 등록 코드, `8b43d6ee55829b4db57a3b65cdb345b3523329d7`의 `pipeline/rp1_us_universe.py`·`scripts/rp1_inspect_us_universe.py`다."
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/kr_s2_rank_ladder_v1/REPORT-ko.md",
+      "recorded_statement": "- 원 S2 실제 종목 수는 **5개 441일, 3개 1일, 2개 12일**이다. 부족한 13일은 모두 2018-01-05 ~ 2018-03-30이다. 요청 수·실제 수·ETF 비중·순서가 [decisions.csv](results/decisions.csv)에 있다. 5위가 실제 존재하는 날만의 추가 기여는 +1.22%p/6개월, +4.96%p/12개월로, 결론은 같다.",
+      "pr_titles": []
+    },
+    "source_coverage_refs": [
+      "research/kr_s2_rank_ladder_v1/results/inputs.json"
     ]
   },
   {
@@ -2654,7 +3051,15 @@
           "원/실제 pickle SHA256을 보존하지만 직렬화 바이트가 같아야 한다고 강제하지 않는다. 의미상 source identity·행렬 digest·판단일·매칭과 모든 실제 비교 슬롯의 가격/비용 순수익을 검증한다. 이번 입력 캐시는 원 캐시의 바이트까지 동일했다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #349 [KR S2 단일 슬롯](../kr_s2_single_slot_matched_v1/REPORT-ko.md) | 동일 ETF·선행 슬롯에서 한 슬롯 순위 선택만 대조 | ladder 보존 자료·업종/시총 매칭, 동일 날짜·체결·비용 | ½~2배 공통 시총 표본 모든 순위 구간 0 포함. ETF 대체와 선택 구분 | 원 거리 상한 없음, 24~26배 쌍. #349 ladder 상대 경로 24/24 | 탐색·노출 역사 | 동일 미승인 기록 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-us-earnings-expectations-v1",
@@ -2757,7 +3162,17 @@
           "| 의견 분산 | 분산이 크면 이후 수익 낮음, 소형·부진주에서 강함 | 공매도 제약하 낙관 편향 | 원천 없음 |"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #354 미국 ANNOUNCE 및 #355 미국 S2 | [이벤트 코드](../kr_us_earnings_expectations_v1/events.py)는 결산일 이후 정기공시일까지의 가장 이른 8-K Item 2.02를 선택하고 해당 분기의 정상 실적 발표인지 확인하지 않는다. ADT의 2023-07-10 정정·잠재 손상 공시(0001703056-23-000140)가 2023-08-08 Q2 발표(0001703056-23-000155)보다 29일 앞서 선택되는 반례가 있다. **미국 발표 연결률·발표 전후/장기 수익 해부·반응 약/강 비교(E_H3) 및 #355 S2 미국 발표 대기 매수는 격리**한다. v3 시총·분할 정정으로 공시 유형이 고쳐지지 않았다. 비공개 이벤트·성과 결합 표본에서 채택·오염·효과 크기는 미측정이다. SEC 시간대 표기 문제는 별도 원천 위험이며 #354 표본 내 실제 시각 불일치는 미확인이다. 정기공시일 기준 STRICT_FILING과 한국 원 추정량은 이 미국 발표 연결을 사용하지 않는다. 두 시장을 묶은 원 12개 Holm 가족에는 US E_H3가 포함되므로 다른 조정 p값에도 간접 의존이 있다. 보존된 가족 판정을 새로 보정하거나 확증으로 쓰지 않는다. [#354 원천 감사](https://github.com/jaehojung1879-netizen/Investment/pull/354#issuecomment-7141284361) |",
+        "| #354 KR/US [실적 기대·SUE 정기공시](../kr_us_earnings_expectations_v1/REPORT-ko.md) | 원 전망 수정 가설과 대체 SUE의 다음 분기 예측·주식/업종 초과수익 | 전망 빈티지 차단. DART·SEC 정기공시 가용일 경로, US 시총/CTVA 원 입력 오류 | 다음 실적 예측 역사 지지, 사전 ETF 경제성 관문 통과 0. US E_H1의 #355 v3는 방향성만 | US 원판 독립 사용 금지. STRICT_FILING에는 ANNOUNCE 결함 직접 해당 없음 | 원 전망 원천 차단, KR 및 US v3 탐색, US 원판 보존 전용 | 미개시 | 금지 |",
+        "| #354 KR/US [SUE 발표 반응](../kr_us_earnings_expectations_v1/DATA-ko.md) | 발표 전후 반영·반응 약/강이 후속 수익을 예측하는지(E_H3 포함) | SEC 첫 8-K 2.02 유형 미검증. DART 잠정실적일 KR 연결 71%, 시각 미확인 | US 수치·유의성은 격리. KR 발표 전후 관찰만, ETF 판정은 별도 | ADT 반례, US 실제 표본 영향·시간대 불일치 미확인 | US 격리, KR 서술·조건부 | 미개시 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-us-exposure-preserving-v1",
@@ -2911,7 +3326,15 @@
         "implementation_terms": [],
         "source_terms": []
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #351 KR/US [노출 유지](../kr_us_exposure_preserving_v1/REPORT-ko.md) | 동일 후보의 ETF 혼합과 노출 유지 교체, 개별 신호 선택 검증 | #350·공식 KR PCF/SEC 보유 일부, 실제 SPY 완전 복제 0주, 시총 대용 | 선택력 Holm 통과 0. SPY 차이 대부분 복제 기준의 집중도, 신호 교체 증분 미지지 | US C2 미확보, #353 정정 전 | 탐색·조건부 | 신규 실제 기록 0 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-us-public-buys-v1",
@@ -3053,6 +3476,18 @@
         ],
         "source_terms": []
       }
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #353 시총 근거 | [정정 CSV](../kr_us_public_buys_v1/results/WAT/corrected-caps.csv)와 [CTVA 영수증](../kr_us_strategy_batch_v1/results/us-ctva-repair-receipt.json)은 [v3 계보](../investment_decision_alpha_v1/results/lineage-v3.json)와 해시가 일치한다. 남은 시총 플래그 29건은 미해결이다. 원 가격 probe, Claude 입력 및 v3 파생 입력 바이트는 비공개여서 이 원장에서 재검증할 수 없다. |",
+        "| #353 US [시총 정정](../kr_us_public_buys_v1/results/WAT/corrected-caps.csv) | SEC 실제 발행주식 수·단위 오류가 복제와 U1에 미치는 영향 | 원 공시 대조 943행·14종목, 미해결 29 flags | 복제 점추정 약화, U1 L26 순 CAGR 원 14.19%→13.67%로 SPY 13.85% 미달 | WAT 15주의 비중 단위 오류 정정, 정정 전 수치 보존 | 원천 정정, 영향 탐색 | 해당 없음 | 금지 |",
+        "| #353 KR/US [공개 장내매수](../kr_us_public_buys_v1/REPORT-ko.md) | 공개 매수가 선택·ETF 순성과에 증분을 주는지 | SEC Form 4 공식 분기, DART 목록 32,986건·적격 원문 6,574 중 96 판독; KR 완전 주간 원천 0 | US 순초과 거의 0·MDD 악화, KR 부분 한 주 KODEX 미달 | 한국 부분 관측을 무신호로 사용 금지 | US 탐색, KR 원천 제한·서술 | 신규 실제 기록 0 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/kr_us_public_buys_v1/results/US/events-coverage.json"
     ]
   },
   {
@@ -3193,7 +3628,15 @@
           "기존 전향 기록과 source identity·과거 결과를 보존한다. 별도 전향 기록 경로의 상태를 해시로 확인한다. 운영 변경이나 새 승격 가설을 도출하지 않는다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #352 KR/US [SPY 복제 귀속·사업 확인](../kr_us_replica_filter_v1/REPORT-ko.md) | 복제 추적 차이를 분해하고 KR 사업 확인 효과 검증 | #351·부분 공시/시총 대용·KR 매칭 | NVDA 제외 US 구간 0 포함. KR 선택 구간 0 포함, ETF 대체 손실로 KODEX 대비 열세 | WAT 오류 주는 원 고정보유 만기 표본 밖. #353 영향표와 함께 읽음 | 탐색·조건부 | 신규 실제 기록 0 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-us-strategy-batch-v1",
@@ -3364,7 +3807,16 @@
         ],
         "source_terms": []
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #353 시총 근거 | [정정 CSV](../kr_us_public_buys_v1/results/WAT/corrected-caps.csv)와 [CTVA 영수증](../kr_us_strategy_batch_v1/results/us-ctva-repair-receipt.json)은 [v3 계보](../investment_decision_alpha_v1/results/lineage-v3.json)와 해시가 일치한다. 남은 시총 플래그 29건은 미해결이다. 원 가격 probe, Claude 입력 및 v3 파생 입력 바이트는 비공개여서 이 원장에서 재검증할 수 없다. |",
+        "| #350 KR/US [전략 일괄 검증](../kr_us_strategy_batch_v1/REPORT-ko.md) | 선택·ETF 비중·분산 및 만기자료 규칙이 비용 후 개선하는지 | #349 KR, Codex US 재수집·부분 가격, N-PORT 6슬롯 미확보 | 핵심 41·광범위 115의 6개월 Holm 통과 0. 소폭 양의 장부는 표본·주도주 의존, 시계열 규칙 우위 없음 | CTVA 정정 완료. US #353 정정 전, 매칭 실패를 무효과로 간주 금지 | 탐색·조건부 | 신규 실제 기록 0 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-wc68-collection-receipt-v1",
@@ -3400,12 +3852,21 @@
           "- **#286 자체 경로 먼저 실행.** `portable_collection --collect-plan`을 수정 없이 실행했습니다. 계획 SHA-256은 `2c73067c…`, 요청은 136회였습니다. 다운로드 창은 정상이었지만 `ifrs.do` 첨부 요청이 모두 HTTP 200, 빈 본문을 돌려줘서 68건이 모두 `SOURCE_ATTACHMENT_UNRESOLVED / PUBLIC_ATTACHMENT_NOT_A_ZIP`이 됐습니다. 브라우저처럼 보이도록 User-Agent를 바꾸는 시도는 봇 확인 우회에 해당해 하지 않았습니다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/kr_wc68_collection_receipt_v1/README.md",
+      "recorded_statement": null,
+      "pr_titles": [
+        "research(KR22): first live source acquisition — 172 originals, no eligibility change"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "m3-backlog-v1",
     "regions": [
-      "KR"
+      "US"
     ],
     "kind": "context",
     "mechanism": "실물 수주잔고 예측과 지속성 기준을 비교한다. 매매 규칙은 별개의 가설이다.",
@@ -3450,7 +3911,16 @@
           "283 original hashes pinned, no raw PDFs committed. Numeric parsing passed all 273 post-Jul-2003 published releases: **0 failed cells/rows**. Nine pre-Jul-2003 references and the Aug-2013 shutdown nonrelease retain their original source exclusions. A real legacy parser defect (single space after row leaders) was fixed before outcomes; 24 original known-prefix SA cells were manually checked against the Nov-2008 report, released Jan 6 2009. Current/prior same-vintage values, million-dollar units, and SA columns are tested."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/m3_backlog_v1/REPORT.md",
+      "recorded_statement": "# M3 backlog → shipments v1: REJECTED (exploratory)",
+      "pr_titles": [
+        "research(M3): real backlog forecast fails to improve persistence"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "market-causal-transmission-v1",
@@ -3547,7 +4017,15 @@
           "## H1 — 충격 원천·전달"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #361 [시장 인과 전달](../market_causal_transmission_v1/REPORT-ko.md) | MP/CBI 충격, 밸류·신용 취약성과 예측→배분 전달 | MVMA·ALFRED·FOMC 충격·SPF 이익 대용. S&P EPS·일부 FCI 차단, KR 미실행 | 주 가설 3개 Holm 모두 1.0, 순수 타이밍 0 부근. 일부 위험 감소는 서술 | openpyxl 없는 CI용 SPF 파서 대조, 승인 입력 불변. #363이 장기 SPY 원천을 별도 해결 | 탐색·노출 역사 | 미개시 | 원샷 소진 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "market-implied-future-s5",
@@ -3625,7 +4103,16 @@
           "| B · 동일 구간의 (Q-P)에 기대분산과 위험보상이 함께 반영된다 | #198–200의 KR 위험 상태, #362–367 조기경보, #368a/#369의 개별 위기축과 다른 측정이다. VIX 수준을 다른 필터로 변환해 같은 위기/수익률 라벨을 예측하는 방식은 `REPACKAGED_DUPLICATE`. | 총분산 `KEEP`, 다운·업·왜도·상관·점프 `STOP` 현 원천에서 분해 불가 |"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/market_implied_future_s5/AUDIT-ko.md",
+      "recorded_statement": "[원천·기준 코드 감사](AUDIT-ko.md) · [가설·중복 판정과 사전등록 후보](RESEARCH-ko.md) · [PR #389](https://github.com/jaehojung1879-netizen/Investment/pull/389) · [조정 장부 #292](https://github.com/jaehojung1879-netizen/Investment/issues/292)",
+      "pr_titles": [
+        "research(s5): market-implied future — source admission, forward variance, and Q/P boundary"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "market-industry-alpha-decomposition-v1",
@@ -3672,7 +4159,16 @@
           "이는 원래155개 원장의 재조정 목표다. 새 목표/상한을 만들지 않았으며 실제 시가 비중 평균이나 체결 확정이 아니다. carry-in을 포함하고 연도별 겹치는 블록을 독립 관측으로 더하지 않았다. 내부 sectorByTicker는 Unclassified를 보존한 원 기록 라벨이지 PIT 인증 업종이 아니다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/market_industry_alpha_decomposition_v1/REPORT.md",
+      "recorded_statement": "2. **INCONCLUSIVE — 베타·복리.** 실제 주간 수익 714개에서 DESCRIPTIVE β=0.6300, HAC26 95%구간 [0.5097,0.7503], 상관 0.7591. raw 회귀 절편은 연 산술 +6.1246pp, 구간 [+1.4215,+10.8276]; 한 요인 회귀만으로 전체기간 우위가 사라지지는 않았지만 현금·누락 요인·비용·주주수익·사후 선택을 통제한 투자 알파는 아니다. #309의 Jensen 비중 37.44%는 기존 결과로 재사용하며 새 발견으로 주장하지 않는다.",
+      "pr_titles": [
+        "research: decompose saved market sensitivity and industry concentration"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "market-prebreak-onset-v1",
@@ -3716,7 +4212,15 @@
           "**데이터 원천 정합성 확인 과제 (부분 확인):** #361은 'SPY TR 2011년 이후'라고 기술하고 #331 연구는 1993년 이후 SPY 총수익 재구성을 보고한다. 직접 경로를 조회하니 #331의 `research/us_macro_cocktail_v1/README.md`는 #331 커밋에 존재하지만 #361 HEAD에는 없다. 따라서 지금 확인된 것은 **브랜치에 포함된 입력의 차이**이지, 어느 보고서의 오류가 아니다. #331 원가격·배당·분할·거래일·해시와 #333 정정을 대조해 **1993~ 미국 실거래 가능한 benchmark의 안전한 재사용 가능성**을 판단한다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #362 [하락 진입 조기경보 Stage 0](../market_prebreak_onset_v1/STAGE-0-ko.md) | FAST/TV 정상에서 신규 −15% 진입에 신용이 정보를 더하는지 | 기존 #198~200·#331/#361 원천 차이 식별, 준비 단계 | 결과 없음, 투자층 미개시 | 장기 TR의 계보 대조는 #363 | 설계 | 사전 설계만 | 기존 중복 연구 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "market-risk-discovery-v1",
@@ -3834,6 +4338,21 @@
           "| [`evidence/us-source-audit.json`](evidence/us-source-audit.json) | ALFRED·SPY 원천 감사 |"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #363 [시장위험 Stage 1](../market_risk_discovery_v1/STAGE-1-ko.md) | P1 사건·빈티지·표본·검정력 적격성 | SPY TR 1993~·공식 분배, ALFRED as-of 1996~. KR AA− 차단 | 7독립 사건, 저검정력 사전등록 후보. 성과 없음 | 최초 진입·완전 회복 규칙은 2002/2010/2011 흡수 | 원천/설계 | 역사 개발용, 전향 설계 대기 | 금지 |",
+        "| #365 [시장위험 Stage 2 v1](../market_risk_discovery_v1/STAGE-2-PREREGISTRATION-ko.md) | 사건 수준 귀무·경보 예산·기준 모형 등록 | #363 역사 사건 달력과 가상 신용. 실제 성과 미접근 | 역사 성과 없음, 경제성 미개시 | 회전 귀무 불일치, #366 대체 및 v1 실행기 영구 거부 | 보존 전용·대체됨 | P1 후속 설계 참조 | 실행 금지 |",
+        "| #366 [Stage 2 v2](../market_risk_discovery_v1/AUDIT-REMEDIATION-ko.md) | 조건부 귀무와 동시실행·승인 게이트 검증 | 합성 귀무/대립, 라벨 미접근. 실제 추론 적격성 실패 | CRT 과대기각, `NOT_READY_FOR_INFERENTIAL_STAGE_3`. 투자층 미개시 | v1 회전 폐기, v2도 실제 추론 실행 불가. #367 서술은 별도 등록 | 설계·실행 차단 | P1 전향 대상, 개시 미확인 | 실행 금지 |",
+        "| #367 [시장위험 실험 1](../market_risk_discovery_v1/REPORT-EXP1-ko.md) | 신용·VIX 추가 확률 예측이 M0·M1을 개선하는지 | #363 PIT 신용·SPY·VIX, 128 평가행/독립 5사건. M5 결측 | 기저율을 넘는 모형 0, M1 개선 관문 실패, 투자 단계 미개시 | 서술 1회, p값 없음. #366 Stage 3 추론 실행과 별개 | 탐색·서술 | P1 전향 우선, 개시 미확인 | 원샷 소진 |"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/market_risk_discovery_v1/evidence/exp1-readiness.json",
+      "research/market_risk_discovery_v1/evidence/stage2-readiness.json",
+      "research/market_risk_discovery_v1/evidence/us-source-audit.json"
     ]
   },
   {
@@ -3949,7 +4468,16 @@
           "- 나머지는 제약은 분명하지만 ① 실제 거래 관측 불가(연기금·펀드 환매), ② 종목 수준 원천 차단(투자자별 수급·대차·종목별 신용), ③ 효과가 H1~H5에 집중(레버리지 ETF·월말 흐름) 중 하나에 걸린다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/market_structure_discovery_s2/REPORT-ko.md",
+      "recorded_statement": "- **PASS_TO_PREREG 0건, 사전등록 초안 1건(A1).** 6~12개월 지평에서 검정력이 충분한 가설은 없다. 지수 변경의 H126 MDE는 3.7~9.7%p로, 선행연구가 보고하는 현재 효과(수 % 이하, 미국은 거의 0)보다 크다.",
+      "pr_titles": [
+        "research(s2): institutional constraints & capital flow — source admission and event ledgers (no outcomes)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "market-structure-discovery-s3",
@@ -4018,7 +4546,14 @@
           "| Hirshleifer, Lim & Teoh (2009), [Driven to Distraction 저자본](https://bpb-us-e2.wpmucdn.com/sites.uci.edu/dist/c/362/files/2020/07/Driven-to-Distraction-Extraneous-Events-and-Underreaction-to-Earnings-News.pdf) | 다른 기업의 실적 발표가 많은 날 실적 놀람에 대한 즉시 반응은 약하고 이후 반응이 큰 패턴을 보고했다. | 예정과 실제 발표, 공통 뉴스, 시총·유동성을 구분한 후 자료에 적용한다. 같은 날 건수는 외생 도구라 가정할 수 없다. |"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/market_structure_discovery_s3/REPORT-ko.md",
+      "recorded_statement": "가격에 관한 별도 승인 이후에는 동일 발행인 내 또는 업종·시총·유동성·위험·실적 놀람·발표 세션을 맞춘 비교로 대형 공시 집중일과 한산한 날에 동일 경제 정보의 반응 시점이 다른지 본다. 시장 전체의 충격과 발표 예약 변경은 내생적일 수 있으므로 예정 발표와 실제 발표의 차이, 일정 변경과 같은 위약 사건, 사전 추세를 함께 본다. 비교할 정보는 G1에서 검증된 동일 경제 변수의 크기와 최초 공개성으로 고정한다. 사후에 현금흐름 변화와 이어지는 초기 반응 약화 및 후속 반응이 나타나는지 보되, 유동성 회복과 위험 노출·현금흐름 위험·예상수익 차이로 설명되는지를 별도로 확인한다. 무차별 발표 건수나 모든 SEC Item 2.02 중 가장 빠른 기록은 사건 정의로 쓰지 않는다. G3 판독은 현재 `NOT_EXECUTED`다.",
+      "pr_titles": []
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "market-structure-discovery-s4",
@@ -4096,7 +4631,16 @@
           "매출 성장 상한을 적용하려면 물량·믹스·판매단가·가동률과 회사 노출을 가격과 별도인 원천에서 구해야 합니다. EBIT 상한에는 원재료·인건비·유지 CAPEX와 경쟁 관계가 필요합니다. 할인율도 성장과 같은 거시환경에 반응할 수 있어 직교 상자는 조건부 외곽일 뿐입니다. 두 범위가 겹친다면 가격에서 질적 전망을 판정할 수 없습니다. 모든 합리적 상태에 대해 불일치가 남더라도 정상화 수입·EV 조정과 모형 오설정부터 재검증합니다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/market_structure_discovery_s4/README.md",
+      "recorded_statement": "**관측한 것은 걸프 연안의 정유 투입 감소, 지역별 휘발유 재고 변화, 그리고 두 폭풍 뒤 실제 설비 중단입니다.** 2010–2025년 공식 계열에서 걸프 연안 허리케인 13개를 찾았습니다. 날짜가 가까운 폭풍을 묶으면 9개 후보 군집이고, DOE가 정유소 중단 규모를 확인한 군집은 2개입니다. 폭풍이 가격을 통해 생산에 미친 효과, 정유 중단이 동부에 미친 순효과, 6–12개월 투자 우위는 이 관측으로 식별되지 않습니다. **판정은 원천 심사 `KEEP`, 전달효과 `INCONCLUSIVE`입니다.** [수치와 재현 코드](results/diagnostics.json) · [다음 실험](EXPERIMENT-ko.md)",
+      "pr_titles": [
+        "research(s4): 정유 공급 제약과 시장구조 식별 가능성"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "market-valuation-macro-overlay-v1",
@@ -4248,6 +4792,21 @@
           "## 4. 기존 저장소 원천과의 관계"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #357 [MVMA 등록](../market_valuation_macro_overlay_v1/README-ko.md) | 밸류·이익·신용 조건의 SPY/BIL 증분 | ALFRED as-of, Shiller 후행 4개월 지연 단일 개정본, SPY TR·SSGA BIL. 컨센서스 EPS 차단 | 준비만, 저평가·악화 1개월이라 조합 비교 서술 제한 | BIL 분배금 병합/0달러 오류 정정. 후행 VM1T 별도 등록 | 원천/설계 | 미개시 | #358 실행으로 원샷 소진 |",
+        "| #358 [MVMA Phase 2](../market_valuation_macro_overlay_v1/REPORT-PHASE2-ko.md) | 저평가 H1 및 비용 후 순수 타이밍 H2 | #357 동결 입력·#316 분해, 미국 152개월. 동시대 Shiller 전체 재현 불가 | H1/H2 모두 `NOT_SUPPORTED`, VM1T의 SPY 열세는 주로 평균 노출. DCA 즉시투자 우위는 서술 | MDD 기준 혼용·BIL DCA 비용·COST 잔차 확인은 #359 참조 | 탐색·노출 역사 | 미개시 | 원샷 소진 |",
+        "| #359 [MVMA 보존 감사](../market_valuation_macro_overlay_v1/AUDIT-358-TARGETED-ko.md) | 성과·비용 및 보호 경계 교차 대조 | #358 저장 원장, H1 마지막 11구간의 이후 자료는 원장만으로 미검증 | MDD 통일 뒤에도 LEVEL 3 `NOT_MET`, DCA 순위·H1/H2 판정 유지 | BIL 2bp 누락, DCA 지표 5개 누락, 원샷 CSV 중단 허점·COST 잔차 | 감사 전용 | 해당 없음 | 금지 |",
+        "| #364 [MVMA 후속 엔진 보호](../market_valuation_macro_overlay_v1/future_guardrails.py) | 부분 출력 뒤 재실행 차단 및 매수 비용 대칭 | #359 결함의 합성·코드 검사, 실제 결과 재사용 범위 없음 | 배타 마커와 양쪽 매수 비용 보정, 투자 성과 없음 | 이후 버전용. #358 봉인 실행기로 연결하지 않음 | 구현·감사 | 해당 없음 | #358 원샷 소진 |"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/market_valuation_macro_overlay_v1/data/manifest.json",
+      "research/market_valuation_macro_overlay_v1/evidence/us-signal-readiness.json",
+      "research/market_valuation_macro_overlay_v1/protocol.json"
     ]
   },
   {
@@ -4295,7 +4854,16 @@
           "병렬 담당이 수집한 근거와 부분 adapter 코드를 회수한 뒤, 사용량 제한으로 중단된 나머지 구현은 주 담당이 완료했다. 이 자료는 **작성자 검증**이다. Codex가 #317을 작성했으며, 이후 비저자 독립 감사·Owner 승인이 별도로 필요하다. CI 성공을 연구 validation으로 부르지 않는다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/master_integration_preflight_v1/INTEGRATION-READINESS.md",
+      "recorded_statement": "- P0는 ETF 정책 baseline, P1–P5는 BLOCKED다. KR0~5 dynamic 정책과 US SPY/보조QQQ 식별만 기록한다. 종목 선택·weights·factor score·성과0은 만들지 않는다. 입력 불충분은 UNOBSERVED/SOURCE_BLOCKED다.",
+      "pr_titles": [
+        "research: master integration preflight and synthetic receipt readiness"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "master-research-program-v1",
@@ -4383,7 +4951,16 @@
           "| progressStatus | `ACTIVE` / `SOURCE_BACKLOG` / `CLOSED` / `PARKED` |"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/master_research_program_v1/AUDIT_PACKET.md",
+      "recorded_statement": "| `research/alpha_evidence_sprint_v2/kr_insider.py`, `test_kr_insider.py` | 격리 규칙 추가. `build_event`가 `Event` 또는 `Quarantine`을 반환하고, `state_at`은 `Quarantine`을 거부한다 |",
+      "pr_titles": [
+        "research: master research program v1 + alpha evidence sprint v2 — NO_EVIDENCE (KR 0 / US 0), outcome-blind"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "ml-strategy-tournament-independent-audit-v1",
@@ -4444,7 +5021,17 @@
           "같은 원천 총수익 지수와 비용 관행을 고정한 결과입니다. 실제 주식·현금 원장 재현은 전부 `NOT_INDEPENDENTLY_REPRODUCED`입니다. 회전율은 주식 매수+매도 절대비중 합/연수이며 편도 회전율이 아닙니다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/ml_strategy_tournament_independent_audit_v1/REPORT-ko.md",
+      "recorded_statement": "**판정: RULE_INDUSTRY_MOMENTUM은 수정 후 재검증, XGB_CI_RANK_h1은 현재 투자 후보로 기각. 높은 과거 수익률 기록은 보존한다.**",
+      "pr_titles": [
+        "audit: ML 토너먼트 독립 검산 — 수익 경로 재현, 원천·회계 FAIL",
+        "fix(research): ML Tournament v2 integrity repair and fixed-path cash results"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "ml-strategy-tournament-v1",
@@ -4547,6 +5134,18 @@
           "| `audit_checks.py` | PIT, filing visibility, purge, duplicates, permutation leak canary |"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/ml_strategy_tournament_v1/REPORT-ko.md",
+      "recorded_statement": "**판정: 투자 전략으로는 기각합니다.** 기록은 보존하고 HIGH_BACKTEST_OVERFIT_RISK로 표시합니다. 추적한다면 돈 없는 전향 기록만 고려할 가치가 있습니다.",
+      "pr_titles": [
+        "research: KR ML 전략 토너먼트 v1 + Adaptive Macro×Industry Cocktail v1 — 상태 기반 전략 선택은 예측력·경제성 없음, 전략 모멘텀만 위상 의존 후보",
+        "fix(research): ML Tournament v2 integrity repair and fixed-path cash results"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/ml_strategy_tournament_v1/results/data-eligibility.json"
     ]
   },
   {
@@ -4666,6 +5265,17 @@
           "- **A_OBSERVED_PREFIX_INCOMPLETE_EVENT_COVERAGE**: 확인된 원시 가격을 따라 계산하되 처음 미확정 사건에서 중단한 조건부 초기 구간. 빈 날짜에 기업행동이 없었다는 증명은 아니다."
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/ml_strategy_tournament_v2/REPORT-ko.md",
+      "recorded_statement": "v1과 #330 증거는 원래 바이트로 보존했다. #330의 판정을 다시 검사해, 006800의 전 종목 일괄 거절과 config 해시 설명을 보완했다. 원시 주가·경제적 권리·현금 입금·주식 입고를 구분했다.",
+      "pr_titles": [
+        "fix(research): ML Tournament v2 integrity repair and fixed-path cash results"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/ml_strategy_tournament_v2/refit-source-readiness.json"
     ]
   },
   {
@@ -4701,7 +5311,16 @@
           "공급자 원본·가격·분배금 파일과 일별 NAV/시계열 파일은 업로드하지 않았다. 아카이브에 기존 입력 버전의 해시 목록은 있지만 전체 입력이 포함되지 않으므로 완전한 원본 재현 패키지라고 주장하지 않는다. 원본 데이터 재배포 권리가 확인되지 않은 상태에서 원래15MB 수집 ZIP 전체를 올리지 않았다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/multiasset_preservation_v1/README-ko.md",
+      "recorded_statement": null,
+      "pr_titles": [
+        "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "narrative-intelligence",
@@ -4796,7 +5415,18 @@
           "Seven claim cards, two contrasts, two candidate test cards. Source excerpts"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/narrative_intelligence/SCE-ko.md",
+      "recorded_statement": "training set. SOURCE_BLOCKED original workbook/microdata and release-time PIT.",
+      "pr_titles": [
+        "research(narrative): belief revision pilot — historical IMF and current SPF/BOK",
+        "research(narrative): ER-G1 SPF same-target expectation revision structure (stacked on #390)",
+        "research(narrative): NI-P1 v2 approval packet — GPT-6.2 Astra replaces rejected GPT-4.1 (HOLD)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "new-information-g0-v1",
@@ -4881,7 +5511,16 @@
           "원문/PIT·사건 밀도·MDE·가격 원장·대조군·일회 실행 범위가 정해졌을 때만 별도 고정된 사전등록을 작성한다. 실제 과거 H126/H252/NAV 조회에는 Owner의 명시적인 정확 해시 승인이 필요하다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/new_information_g0_v1/README-ko.md",
+      "recorded_statement": "> **상태: SOURCE_AUDIT_IN_PROGRESS / OUTCOME_BLIND**. 기존 수익률·IC·NAV·향후 가격 라벨·포트폴리오 계산 0회. 이 문서는 투자전략 사전등록도, 통과 판정도 아니다. 연결: Issue #371.",
+      "pr_titles": [
+        "research(g0): 새 정보축 사전심사 — DART 원천·반도체 IIP·조건부 연구 설계"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "next-alpha-program-v1",
@@ -4982,7 +5621,18 @@
           "- 상태: VERIFIED, EXPLORATORY, NOT_SUPPORTED, SOURCE_BLOCKED, PROSPECTIVE, INVALIDATED"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/next_alpha_program_v1/README-ko.md",
+      "recorded_statement": "- 반영하면 #354 판정은 그대로이고, 시총 가중 책만 바뀐다(U1 L26 +0.33 → −0.17%p/년).",
+      "pr_titles": [
+        "research(s2): institutional constraints & capital flow — source admission and event ledgers (no outcomes)",
+        "research(narrative): ER-G1 SPF same-target expectation revision structure (stacked on #390)",
+        "research(reasoning-primitives): v1 카드 감사, 원장 v2, 결정론적 연결 검증 도구 (stacked on #394)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "next-alpha-research-direction-v1",
@@ -5029,7 +5679,16 @@
           "- 예외: DART 이벤트 원문. `list.json`은 2013년부터 접수일 기준 PIT로 이미 접근 가능하다(#316 밀도 측정, 호출 오류 0). **가장 싸게 얻을 수 있는 새 정보가 지금까지 가장 덜 연구됐다.**"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/next_alpha_research_direction_v1/README-ko.md",
+      "recorded_statement": "- 새 Portfolio 엔진·비교 계산기·데이터 파이프라인·전향 ledger 개발 — 하지 않았다. 추가한 코드는 결과를 읽지 않는 검정력 산식 하나(`power.py`)뿐이다.",
+      "pr_titles": [
+        "research: next alpha research direction v1 — priority decisions and outcome-free power gates"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "next-alpha-source-admission-v1",
@@ -5132,6 +5791,17 @@
           "측정값 전체: `results/source-admission-summary.json`. 원문 바이트는 git에 넣지 않았고 SHA-256만 기록했다."
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/next_alpha_source_admission_v1/GUIDANCE-SOURCE-AUDIT-ko.md",
+      "recorded_statement": "| 후보 | 실측 표본 | 독립 단위 / MDE(SD) | 판정 |",
+      "pr_titles": [
+        "research: source admission measured for guidance / semis / KR 5% purpose / Item 4.02 (no outcomes)"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/next_alpha_source_admission_v1/results/guidance-historical-corpus-coverage.json"
     ]
   },
   {
@@ -5179,7 +5849,16 @@
           "US는 KRW·환율 포함이며 USD 결과가 아니다. 이 표의 숫자는 source의 유효 주주수익/라이선스 승인을 뜻하지 않는다. 주식 부분 배당·교정ETF gross 분배 기준 차이와 미국 생존편향을 계승한다. NET_ALREADY_CHARGED는 원 거래비용이 이미 반영됐다는 뜻이며 배당세·누락된 기업행동까지 검증했다는 뜻이 아니다. 비용을 추가로 빼지 않았다. 종목 수는 새로 고정하지 않았고 역사3·5종목은 대조군일 뿐이다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/portfolio_edge_forensics_v1/REPORT.md",
+      "recorded_statement": "**결론: INCONCLUSIVE — 저장 경로의 우위가 집중된 기간과 복리 구조는 측정했지만 종목선정 알파는 식별하지 못했다.**",
+      "pr_titles": [
+        "research: quantify fixed portfolio edge concentration and compounding"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "portfolio-realignment",
@@ -5219,7 +5898,17 @@
           "PIT 산업분류와 경제성 문제가 풀릴 때까지 독립 개발을 보류한다. 이번에 손대지 않았다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/portfolio_realignment/NEXT-ko.md",
+      "recorded_statement": "**그러나 전향 기록만으로는 판정에 필요한 표본이 10년 안에 쌓이지 않는다.** 과거 표본이 이미 보여 준 정밀도를 전향 표본이 같은 속도로 늘린다고 두면, 정밀도는 표본 수의 제곱근에 비례해 좋아진다.",
+      "pr_titles": [
+        "research(KR A1/B1): historical outcome harness + exact-hash approval packet (outcome-free, SOURCE_BLOCKED)",
+        "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "prospective-ops",
@@ -5246,7 +5935,16 @@
     "prior_evidence": null,
     "evidence_registry_rows": [],
     "original_terms": {},
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/prospective_ops/registry.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "ops: prospective-ops-v1 — unattended prospective recorder + operations ledger (default OFF)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "reasoning-primitives-v1",
@@ -5344,7 +6042,18 @@
           "공통 원천 EXPORT-360을 참조하는 RP-006/007/008은 독립 근거 세 개가 아니다. RP-008은 수출 기반 매매 주 가설 미지지; RP-010은 집중 선택의 경제성 미지지. RP-011은 별도 실행 연구 후보이며 이 가상 기업을 사라는 판단으로 바뀌지 않는다. 마지막 상태: SOURCE_ONLY / NO_FORECAST / NO_ACTION. 다음 필요 자료: 당시 사업부 판매량·ASP·원가·가이던스·가격/컨센서스의 공개시점. 필요 자료 확보 자체는 예측 실행 승인이 아니다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/reasoning_primitives_v1/AUDIT-ko.md",
+      "recorded_statement": "| 판정 | 카드 수 | 카드 |",
+      "pr_titles": [
+        "Research: evidence-bounded economic reasoning primitives v1",
+        "research(reasoning-primitives): v1 카드 감사, 원장 v2, 결정론적 연결 검증 도구 (stacked on #394)",
+        "research(reasoning-primitives): correct RP-025 — SK hynix product revenue located in SEC filings (stacked on #395)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "research-integration-audit-20261111",
@@ -5414,7 +6123,16 @@
           "②는 NOT_SUBMITTED다. REPORT F의 네 타입과 실제 시점/차단 계약에 대한 별도 웹 구현·게시 범위를 먼저 승인한다. 오래된 배분은 현재 추천이 아니며, 과거 탐색·정정 현금·SOURCE_BLOCKED를 합산하지 않는다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/research_integration_audit_20261111/REPORT-ko.md",
+      "recorded_statement": "기준일: 2026-11-11 UTC. 판정은 **Needs revision / 범위 제한 검증**이다. 기존 PR·main·workflow·production·봉인·소비된 lock은 수정하거나 병합하지 않았다. 새 전략·토너먼트·백테스트·실제 학습·Actions dispatch도 없다. 저장 NAV의 산술, 기존 원장의 원천 대조, Git merge-tree 가상 충돌 검사와 합성 운영 테스트만 수행했다.",
+      "pr_titles": [
+        "audit: 연구 통합 계보·CI 복구 결정·경제성 우선 원천 복구"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "research-integration-audit-20261124",
@@ -5465,7 +6183,14 @@
         "implementation_terms": [],
         "source_terms": []
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/research_integration_audit_20261124/REPORT-ko.md",
+      "recorded_statement": "| #350~#356 | CI 성공 | #354 미국 결과는 #355에서 v3 입력으로 재실행됨(US E_H1 NOT_SUPPORTED → DIRECTIONAL_ONLY) |",
+      "pr_titles": []
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "s2-decomposition-us-cocktail-v1",
@@ -5514,7 +6239,15 @@
           "- 6개월 2개: 업종 바스켓이 담은 ATVI의 2017-08-07 종가가 출처 A에 없다. 상장폐지가 아니라 출처 자료의 하루 공백이다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #346 KR/US [S2 분해·칵테일](../s2_decomposition_us_cocktail_v1/REPORT-ko.md) | KR 반도체 노출과 선택 분해, US 고정 25% 혼합 검증 | KR Top120·KODEX, US #343 입력 및 공개 복원 가격 일부 | KR 주도기 제외 구간 0 포함, MDD 열세. US 칵테일 SPY 열세 | 주도기 사후 분할, US 시총·CTVA 정정 전 및 복원 장부 공백 | KR 탐색, US 보존 전용 | 검증 기록 없음 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "selection-effect-followup-v1",
@@ -5557,7 +6290,15 @@
         ],
         "source_terms": []
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #345 KR/US [선택 효과와 보유기간](../selection_effect_followup_v1/REPORT-ko.md) | SG1의 무작위 대조 및 US 가격+확인 효과가 보유 지평을 넘어 유지되는지 | KR 신호 고정, US source A 이탈 139개 대사. 2018–22 추가 이탈·가격/시총 계보 미완 | KR SG1 4주에서만 우호, 6/12개월 약함. US 복원 6개월 방향 신호와 장기 운용 열세가 공존 | US 시총·CTVA 교차대조 미확인 | KR 탐색, US 보존 전용 | 검증 기록 없음 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "stock-working-capital-v1",
@@ -5654,6 +6395,21 @@
           "python -m research.stock_working_capital_v1.portable_collection --verify-plan research/stock_working_capital_v1/xbrl_recovery_v2/portable-plan.json.gz"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/stock_working_capital_v1/README-ko.md",
+      "recorded_statement": "| 통합 종목선택 시스템 실패 | [Model Overlay 봉인 보고](../../docs/kr-model-overlay-portfolio-v1-final-postmortem.md): DEVELOPMENT_REJECT; H126 MSE와 순경제성 모두 음의 방향 | 시스템 전체의 실패. 모든 개별 정보축이 무효라는 증거로 확대하지 않음 |",
+      "pr_titles": [
+        "research(KR): historical intraday alpha discovery and source-backed measurement audit"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/stock_working_capital_v1/pit_measurement_v1/coverage.json",
+      "research/stock_working_capital_v1/pit_measurement_v2/coverage.json",
+      "research/stock_working_capital_v1/prelabel-support-readiness-v1.json",
+      "research/stock_working_capital_v1/retained-join-v3-readiness.json",
+      "research/stock_working_capital_v1/same-pair-controls-readiness-v1.json"
     ]
   },
   {
@@ -5736,7 +6492,18 @@
           "- **2000년 이전과 이후:** 2000년 이전 10–20% 사건 4건(1997 ×2, 1998, 1999)은 신용 낮음 쪽이 없고(자료 부족 또는 모두 높음) 모두 252일 뒤 상승이라 신용 대비를 읽을 수 없다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #368 [Track B 충격 3건](../track_b_pilot/TRACK-B-PILOT-ko.md) | 사건 시점의 정보가 사후 충격 유형을 구별하는지 | SPY·신용·SPF 공식 발표 일정, S&P 컨센서스 빈티지 부재 | 유형 식별 불가, 경제성 미산출 | [v2](../track_b_pilot/CORRECTIONS-v2-ko.md)에서 2008 예측 수치 철회, CPROF4·공식 발표일 복원 및 MDD 구분 | v1 보존 전용, v2 서술 | 미개시 | 금지 |",
+        "| #368 [전체 낙폭 Atlas](../track_b_pilot/DRAWDOWN-ATLAS-ko.md) | 낙폭에서 속도·안정화·신용·VIX 별 후속 경로 기술 | #363 SPY TR 8,503세션, 직전 빈티지 신용, 전체일 중첩 | 양호/불리 경로가 두 약세장에 집중. 비용·배분 성과 미측정 | #369 및 아래 후속 대조의 사건 수·체류 편향 조건 | 서술 | 미개시 | 금지 |",
+        "| #369 [Atlas 국면 의존성](../track_b_pilot/ATLAS-AUDIT-ko.md) | 두 약세장 제외·사건 가중·체류·다음 종가 검산 | 원 Atlas 바이트 고정, SPY·재구성 history, 소수 사건 | 신용·속도 차이 약화 또는 역전, 안정화 방향만 일부 유지. 운용 검증 없음 | 22일 이후 체류·두 사건 집중을 명시 | 서술·민감도 | 미개시 | 금지 |",
+        "| #369 [Atlas 후속 강건성](../track_b_pilot/ATLAS-FOLLOWUP-ko.md) | 사건 제외, 깊이 단독 대조, 관찰 분류의 증분 확인 | 같은 보존 Atlas·사건 표본, 독립 표본 부족 | 독립 증거 부족, 투자 규칙 지명/비용 검증 없음 | 원 Atlas와 사후 규칙을 구분 | 서술·민감도 | 미개시 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "us-historical-market-recovery-v1",
@@ -5809,7 +6576,18 @@
           "기존 #337의 private-root와 원본 ZIP으로 audit와 report를 새 결과 디렉터리에 실행한 뒤 verify 한다. 새 결과를 원본 집계와 동일한 합집합으로 검산한다. 원본의 일부 private-root 입력을 이 검산 작업공간에서 확보하지 못했다. 고정 replay로부터 재현된 관측·원래 신호를 독립 대조했으며, 보충 원천을 포함한 전체 211,072개 재실행 및 결과 갱신은 이 변경에 포함되지 않는다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/us_historical_market_recovery_v1/README-ko.md",
+      "recorded_statement": "확인된 은행 관리 공백 3개는 사건 효력년 2023년에 집중된다. 첨부 역사 종목-주에서 2022년 신호가 2023년 은행 사건을 가로지르는 후보는 H126 28건, H252 80건이다. 2018~2020년 혼합 합병 및 2021~2022년 주식 합병의 교차 구간도 별도 집계했다. 이 표는 회계·산업·증권 적격을 모두 통과한 H 분모가 아닌 누락 진단이다. 194개 미분류 때문에 전체 모집단의 연도 편향이 해소됐다고 결론 내릴 수 없다. [연도별 근거](results/missingness-by-year.json)",
+      "pr_titles": [
+        "Complete US departure evidence and filter stale S&P 500 symbols",
+        "Use verified public US price windows and apply the SEC asset overlay",
+        "Integrate US ETF benchmark and historical membership repairs"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "us-macro-cocktail-v1",
@@ -5876,6 +6654,17 @@
           "| FRED 거시 패널·ALFRED | AGENTS.md 거시 빈티지 불변식, `scripts/probe_alfred_macro_vintages.py` | `vintageMacro` 게이트 구조적으로 닫힘 | 이번 연구는 시장 관측 일별 시계열만 쓰고 1세션 공표 지연을 둔다(§2). |"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/us_macro_cocktail_v1/README.md",
+      "recorded_statement": "| 미국 C1 시장 노출 | `docs/research-program/rp1-c1-us-exposure-ladder-replication.md`, `results/rp1-c1-us-exposure-formal-20261024/` | 1회 정식 실행 완료. `NO_CANDIDATE_NOMINATED_CONTROL_RETAINED` (1993~2026, 패시브 8.82% / C1 7.98%, MDD −56.8% / −43.4%) | 같은 결론의 다자산판이다. 노출을 줄이는 규칙은 낙폭을 줄이지만 수익을 잃는다. C1 봉인 파일은 건드리지 않았다. |",
+      "pr_titles": [
+        "research: US dynamic macro & multi-asset v1 (Track A measured, Track B source re-audit)"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/us_macro_cocktail_v1/protocol.json"
     ]
   },
   {
@@ -5937,7 +6726,16 @@
           "python -m research.us_nonreliance_source_pilot_v1.bulk_402 /tmp/us-8k-item202.csv.gz /path/to/submissions.zip --through 2026-11-21 > /tmp/402-cohort-metadata.json"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/us_nonreliance_source_pilot_v1/CATALOG-AUDIT.md",
+      "recorded_statement": null,
+      "pr_titles": [
+        "research: SEC Item 4.02 accounting reliability source pilot (five filings, no outcomes)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "us-rank-independent-check-v1",
@@ -5985,7 +6783,15 @@
           "**방법론 근거:** SPY 2026 투자설명서(SEC 485BPOS, sha256 `695221f8…`)는 지수를 \"float-adjusted capitalization weighted index of 500 companies\"로 기술한다. 구성 증권별 유동 주식의 시가 합으로 계산한다는 문장도 있다. 따라서 완전 복제 신탁의 보유 금액은 해당 기준일의 **증권(라인)별 유동시가**로 읽을 수 있다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #343 US [Top-K 독립 대조 준비](../us_rank_independent_check_v1/README-ko.md) | 의사결정일·공시일·체결일 정합과 순위 대사 | 공용 스냅샷·복원 자료 일부. #344 비공개 입력 교차검증 불가 | 대조 도구와 차이 후보. 신규 운용 증거 없음 | 시총·CTVA 교차대조 미확인 | 원천/감사 | 해당 없음 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "us-sec-fundamentals-v1",
@@ -6020,7 +6826,16 @@
         "implementation_terms": [],
         "source_terms": []
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research/us_sec_fundamentals_v1/README-ko.md",
+      "recorded_statement": null,
+      "pr_titles": [
+        "research: connect 619 SEC total assets facts to US profitability inputs"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "us-selection-value-v1",
@@ -6093,6 +6908,16 @@
           "- CIK가 없는 스냅숏에서는 판단일 이전에 보이는 공시가 **모두 같은 CIK 하나**일 때만 받아들인다(`PIT_SINGLE_CIK`)."
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #343 US [판단일 선택 가치](../us_selection_value_v1/results/REPORT-ko.md) | Top-K 가격·사업 확인·AI CAPEX의 조건부 증분 | 당시 구성원·공시 및 Yahoo·복원 가격, 생존/가격 완전성 미확인 | 매칭 통합 전체 구간에서 지지 없음. NAV와 고정보유 판독 불일치 | B2 H126/H252 및 블록 길이 수정. 시총·CTVA 정정 전 | 보존 전용 | 검증 기록 없음 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": [
+      "research/us_selection_value_v1/spec.json"
     ]
   },
   {
@@ -6193,7 +7018,16 @@
           "Up-C 회사의 LLC 권리는 명목 Class B 주식 수와 혼합하지 않는다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/us_topk_market_cap_v1/README-ko.md",
+      "recorded_statement": null,
+      "pr_titles": [
+        "미국 Top K 자료 적격 감사와 정정 재무 풀 성과표"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "xman-mission-02",
@@ -6258,7 +7092,14 @@
           "For field accuracy use unique association by numeric evidence block, favoring exact metric first, then count field matches separately both over anchored pairs and over all gold (missing/unpaired are incorrect). Report number of pairs and field denominators. Unsupported output = no visible source support for the full claimed proposition after source audit; FP alone does not prove fabricated number. Source-page wrong period/entity/unit count is audited for each confirmed critical false positive, and synthetic source value counted separately from a true source number applied to the wrong target. Report explicitly what was audited. Explicit abstentions / (emitted current rows + explicit abstentions), plus docs with an explicit abstention. Baseline has no explicit abstain channel; zero recorded is not abstention accuracy. Report P/R/F1, per document, one experimental run per arm, no adaptive "
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/xman_mission_02/REPORT-ko.md",
+      "recorded_statement": "P/R/F1은 백분율이며 분모가 0인 칸은 —다. A 시간은 파서 실행, B는 문서 읽기·판정의 벽시계 창이며 최종 JSON 조립을 제외한다. 서로 다른 시간 경계를 동일 컴퓨팅 비용으로 해석하지 않는다.",
+      "pr_titles": []
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "xman-mission-03",
@@ -6298,7 +7139,14 @@
           "ROIC = 세후 마진 × 자본회전율은 동일 분모·기간의 항등식이다. 원천에서 관측한 사실은 지역별 구조조정 및 연결 수치다. 공급이 가격·점유율을 거쳐 마진을 지지한다는 RP-020은 가설이다. RP-019의 증분 비율은 양의 투하자본 증가에서만 계산한다. RP-021의 재투자율 × ROC는 신규 자본수익률이 안정적이라는 조건 아래에서만 성장 시나리오로 쓸 수 있다. WACC 당시 범위가 없어 화폐 경제이익은 미식별이다. 임의 WACC w에서만 EP = 평균자본 × (ROIC−w)이다. #388의 제약 교집합에 이 역사적 격차를 일반 계수로 넣을 근거가 없다. Mission 01 장기 FCFF 경계와 ETF 판단은 유지한다. [#395 원장](https://github.com/jaehojung1879-netizen/Investment/blob/5e834f1e8ad07a967c408d710f192d86c180c402/research/reasoning_primitives_v1/ledger-v2.json)"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/xman_mission_03/REPORT-ko.md",
+      "recorded_statement": "# Mission 03 · 폐기물 처리업의 상대 ROIC 지속성",
+      "pr_titles": []
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "xman-mission-04",
@@ -6363,6 +7211,15 @@
           "| DART 원자료 | 동일 접수번호의 연간 연결 원자료 2,158건. 인수 현금 155건과 영업권·R&D·감가상각·리스 등 태그별 커버리지를 별도 집계 | 여러 항목의 빈칸을 0으로 채우면 투하자본과 인수 구분이 왜곡됨. 마진 채택, ROIC 보류 |"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/xman_mission_04/REPORT-ko.md",
+      "recorded_statement": "- #388에서 독립적 물리 제약과 사업부 현금흐름의 연결이 남았고, #399에서 메모리 제품별 매출이 확인됐어도 수량·가격은 분해되지 않았다. #394/#395 원장의 RP-019/020/021은 기존·증분 자본수익률과 유지 조건을 구분했다. 기존 미국 자본배분 연구는 공시 품질과 투자성과 문제를 점검했다. 이번 추가 증거는 **한국 산업 횡단, 시장자료와 연결하지 않은 1·3년 미래 회계 상태**, 공통 표본 기준모형, 그리고 순위 탈락 범위다. 기존 원장의 카드·판정은 그대로다. [#388](https://github.com/jaehojung1879-netizen/Investment/blob/0a69ca06855e096b6f1220ec2891b7b13b07648f/research/economic_feasible_set_s4b/README.md) · [#394](https://github.com/jaehojung1879-netizen/Investment/blob/edb7c278dbd3149f7d89616f20f22f4f47cd7f/research/reasoning_primitives_v1/README-ko.md) · [#395](https://github.com/jaehojung1879-netizen/Investment/blob/5e834f1e8ad07a967c408d710f192d86c180c402/research/reasoning_primitives_v1/ledger-v2.json) · [#399](https://github.com/jaehojung1879-netizen/Investment/blob/280f1c481d4345f761fa22408fdd4ad61d91f58c/research/reasoning_primitives_v1/results/skhynix-product-rev",
+      "pr_titles": []
+    },
+    "source_coverage_refs": [
+      "research/xman_mission_04/source-audit.json"
     ]
   },
   {
@@ -6408,6 +7265,15 @@
           "- **기업 회계.** 보존된 FY2015~2026 DART 복구 후보 9,351건 중 접수·연결·통화·회계일 요건을 만족한 7,854건을 동일 접수번호 원자료에 연결했다. 이 중 누적 매출 6,617건, 영업이익 7,562건, OCF 7,653건, 유형자산 취득 7,288건, 재고 7,440건, 매출원가 7,027건이다. 연결 KRW 조건을 통과하지 못한 872건과 날짜창 밖 625건은 제외했다. 최초보고와 정정 전후 스냅샷이 완전히 남아 있지 않으므로 날짜창에서 사라진 회사는 검열된다. 2015년 별도 원천의 ORIGINAL XBRL은 동일 연결·원자료 요건으로 섞지 않았다. [원천 감사](source-audit.json) · [복구 사양](../../docs/kr-repaired-accounting-snapshot-v1.md)"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/xman_mission_05/REPORT-ko.md",
+      "recorded_statement": "| Mission 01~03 | Mission 01 전망 복원은 목표분기 하나, 두 기업이었다. 독립 검토가 확인한 기대 원장의 시점·구성 한계와 가치평가 HOLD를 승계했다. Mission 02는 공시 정보 추출을 비교했고 TTEC 제외 시 성능이 내려갔다. 이번에는 AI가 만든 변수를 사용하지 않았다. Mission 03의 폐기물 3사 ROIC에서 인수 및 영업권 정의에 따른 순위 민감도를 확인했다. 시설 연구와 가치평가 재시도는 하지 않았다. [M01](https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7328030888) · [M01 검토](https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7361287233) · [M02](https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7362138961) · [M03 검토](https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7375030143) |",
+      "pr_titles": []
+    },
+    "source_coverage_refs": [
+      "research/xman_mission_05/source-audit.json"
     ]
   },
   {
@@ -6434,7 +7300,18 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "scripts/fetch_market_data.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Add personal investment insight dashboard (static landing page)",
+        "Build GitHub Pages investment dashboard",
+        "Add Market Research Workbench static site, data pipeline, and Pages deployment"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "short-term-direction-model",
@@ -6486,7 +7363,18 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/model.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "fix(fred): bounded FRED fetch, availability record and short-term ML model identity (inactive, wiring needs owner decision)",
+        "ops(fred): inactive live preflight adapter with full model-slot census",
+        "ops(fred): live-only candidate path on top of #386 — receipt, census, label/boundary checks, scoped HOLD (inactive)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "short-term-trade-engine",
@@ -6528,7 +7416,18 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/trade.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Harden investment signal safety gates",
+        "Restore trade recommendations; keep OOS quality as per-idea badges",
+        "Institutional-grade signal stack: fix 100% probabilities, validated-only picks"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "sentiment-breadth",
@@ -6572,7 +7471,18 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/sentiment.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "실제 보유 종목 반영 + 종목 클릭 정량 지표 + 공포·탐욕 지수 + 유니버스 확대",
+        "Stop reporting an uncomputable moving average as \"below it\"",
+        "Fix three absence-read-as-a-value defects, and gate the class in CI"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "market-regime-consensus",
@@ -6623,7 +7533,18 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/regime.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "투자 나침반·섹터/팩터 로테이션·켈리 사이징 추가 + 백테스트 회계 버그 수정",
+        "v2: 검증 가능·출처 명확·시점 일치 투자 리서치 대시보드",
+        "Explain macro regime and consensus decisions"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "sector-factor-rotation",
@@ -6668,7 +7589,17 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/rotation.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "투자 나침반·섹터/팩터 로테이션·켈리 사이징 추가 + 백테스트 회계 버그 수정",
+        "v2: 검증 가능·출처 명확·시점 일치 투자 리서치 대시보드"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "fractional-kelly",
@@ -6729,7 +7660,18 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/kelly_portfolio.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Gate Kelly on calibrated probability evidence",
+        "Bind the conservative side of the attribution, and say what the gate proved",
+        "Require non-negative Brier skill before a probability sizes a position"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "four-factor-production",
@@ -6786,7 +7728,18 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/longterm.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "replay: 봉인을 연다 — replay-v15, 미국이 세 슬리브가 아니라 다섯 슬리브로",
+        "replay-v16: 한국 시점정합 저장소 배선 — 생존편향 구멍을 닫는다 (재취득 50분)",
+        "portfolio-validation: give value and quality their own rank IC, not just the blend"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "entry-state",
@@ -6830,7 +7783,18 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/entry.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "v2: 검증 가능·출처 명확·시점 일치 투자 리서치 대시보드",
+        "State a held name's warning next to its weight",
+        "entry-selection-separation-v1: alpha decides who, entry state decides how fast"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "institutional-13f",
@@ -6864,7 +7828,18 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/institutional_13f.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Strengthen 13F, NPS, and macro environment UX",
+        "Fix SEC 13F disclosure freshness and persist official snapshots across Pages runs",
+        "ops(13f): offline SEC bulk archive admission without runner egress"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "portfolio-validation",
@@ -6917,7 +7892,18 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/portfolio_validation.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Charge each sleeve the turnover it runs, and measure the Korean price gap",
+        "Decide the selector comparison by the test that has an interval",
+        "portfolio-validation: give value and quality their own rank IC, not just the blend"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "opportunity-model",
@@ -6972,7 +7958,13 @@
       "verdict": "both opportunity and warning radars rejected (accepted:false), decile monotonicity negative on the winner",
       "needsReResearch": "N/A_rejected_and_stranded_on_stale_generation"
     },
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "both opportunity and warning radars rejected (accepted:false), decile monotonicity negative on the winner",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "regional-rotation-validation-v1",
@@ -7023,7 +8015,18 @@
           "all daily NAVs and combines terminal holdings by terminal sleeve capital share."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/regional-rotation-validation-v1.md",
+      "recorded_statement": "inconclusive**. Seven metrics and three comparisons are exploratory, unadjusted",
+      "pr_titles": [
+        "regional-rotation: fix arg parsing and a silent-failure workflow bug",
+        "run_regional_rotation_replay: fix load_config() unpacking",
+        "research: validate regional rotation v1 against static regional controls"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "benchmark-relative-alpha-v1",
@@ -7073,7 +8076,13 @@
           "Sources: [SEC fee-rate advisories](https://www.sec.gov/rules-regulations/fee-rate-advisories),"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "BENCHMARK_NOT_BEATEN, 3-axis confound, superseded",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "selection-value-decomposition-v1",
@@ -7123,7 +8132,13 @@
           "`selection_null` now stamps `selector` and `scoreSource` on every return"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "own hypothesis refuted by its own pre-specified test",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "switch-hurdle-v1",
@@ -7165,7 +8180,13 @@
         ],
         "source_terms": []
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "thin positive separation, not a promotion, stays a challenger",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "signal-persistence-v1",
@@ -7209,7 +8230,13 @@
         ],
         "source_terms": []
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "contains zero on every rung",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "alpha-reliability-v1",
@@ -7259,7 +8286,13 @@
           "`evidenceCoverage` and `factorCoverage` have therefore already shrunk the"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "confidence rung separated in the wrong direction; persistence rung contains zero",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "alpha-risk-separation-v1",
@@ -7310,7 +8343,13 @@
           "in this line; capital sizing is a separate question from which names are"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "contains zero, benchmark not beaten",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "dynamic-breadth-v1",
@@ -7354,7 +8393,13 @@
           "bind in this universe. `breadth_distribution` reports the gap between what"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "contains zero",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "region-quota-removal-v1",
@@ -7400,7 +8445,13 @@
           "the region cap is a bigger source of turnover than the ranking's own opinion:"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "point estimate worse, contains zero",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "entry-selection-separation-v1",
@@ -7443,7 +8494,13 @@
           "re-derived — shrinks it once. Capital the throttle withholds is left in"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "large favourable point estimate, contains zero",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "lowvol-alpha-separation-v1",
@@ -7484,7 +8541,13 @@
           "### 2. Coverage is applied to a CENTRED blend, chosen on fidelity not on result"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "CASE_D_KEEP_THE_SLEEVE",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "alpha-calibration-resolution-v1",
@@ -7528,7 +8591,13 @@
         ],
         "source_terms": []
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "CASE_B_does_not_help",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "four-factor-signal-attribution-audit-v1",
@@ -7572,7 +8641,13 @@
           "| momentum.mom121 | `UNAVAILABLE_PIT_INPUT_NOT_STORED` |"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "none significant, all region-sign-unstable",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "fundamental-acceleration-discovery-v1",
@@ -7619,7 +8694,13 @@
           "actually computable on real data, and at what coverage?"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "CASE_D_NO_DISCOVERY_EVIDENCE",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "regional-alpha-model-v1",
@@ -7672,7 +8753,13 @@
           "price functions; features end at the as-of date. Source objects are hashed."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SAVED_ORIGINAL_DECISION",
+      "decision": "EXECUTED 2026-09-23 (run 35826122755): classification {US: NO_MODEL_EVIDENCE, KR: NO_MODEL_EVIDENCE}; frozen manifest 381899 rows hash 6261031bf59e725ca58342e4f320a8ed62e5d4e797dc6f580c2d372a830543b7; report artifact uploaded to CI but never committed to docs/results/ (that omission, not non-execution, caused the original PENDING_EXECUTION mislabel)",
+      "source": "docs/results/alpha-information-inventory-v1.json"
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "alpha-information-inventory-v1",
@@ -7719,7 +8806,17 @@
     ],
     "prior_evidence": null,
     "original_terms": {},
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/results/alpha-information-inventory-v1.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "alpha-information-inventory-v1: data/research inventory (no model, no backtest)",
+        "alpha-research-foundation-v2: research ledger correction + data foundation (no model, no backtest)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "us-factor-inventory-v1",
@@ -7763,7 +8860,21 @@
     "saved_results": [],
     "prior_evidence": null,
     "original_terms": {},
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/us-readiness/us-factor-inventory-v1.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "미국 데이터 준비도(결과 비노출) + 한·미 비교 화면",
+        "US Alpha Research Phase 2: PIT data repair diagnosis and outcome-blind opportunity diagnostics",
+        "US factor research reboot v1: evidence audit, factor inventory, unique-variation measurement, roadmap (outcome-blind)"
+      ]
+    },
+    "source_coverage_refs": [
+      "docs/us-readiness/us-factor-inventory-v1.json",
+      "docs/us-readiness/us-multifactor-pit-readiness-v1.json"
+    ]
   },
   {
     "study_key": "us-capital-allocation-alpha-v1",
@@ -7829,7 +8940,18 @@
           "| 등록 사양(코드와 1:1) | [`docs/us-capital-allocation/us-capital-allocation-alpha-v1-registration.json`](us-capital-allocation/us-capital-allocation-alpha-v1-registration.json) (설계 다이제스트 `73c347a3…`) |"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/us-capital-allocation-alpha-v1.md",
+      "recorded_statement": "가설의 \"과도한 희석 없음\" 부분은 **등록하되 게이트로 쓰지 않고 `UNVERIFIED_SOURCE_BLOCKED`로 명시**한다. 연구 결과를 \"희석 조정\" 주장으로 읽을 수 없다.",
+      "pr_titles": [
+        "research: US shareholder distribution feature foundation v1",
+        "US Capital Allocation Alpha v1: prospective research registration and execution-ready foundation",
+        "US Alpha Research Phase 2: PIT data repair diagnosis and outcome-blind opportunity diagnostics"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "us-cash-profitability",
@@ -7891,6 +9013,20 @@
         "implementation_terms": [],
         "source_terms": []
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/us-cash-profitability-p4-execution-design-ko.md",
+      "recorded_statement": "- 실행 산출물: 결과 JSON(식별자, 카운터, 판정, 승인 해시), 마커, 잠금 ref 두 개.",
+      "pr_titles": [
+        "US H63 supplemental calibration (150–244 names/date): SUPPLEMENT_PASS, readiness v2, P4 execution design",
+        "US P4: dormant owner-gated one-shot execution infrastructure",
+        "research: connect 619 SEC total assets facts to US profitability inputs"
+      ]
+    },
+    "source_coverage_refs": [
+      "docs/us-readiness/us-cash-profitability-exploratory-preflight-v1.json",
+      "docs/us-readiness/us-cash-profitability-exploratory-readiness-v2.json"
     ]
   },
   {
@@ -7933,7 +9069,17 @@
         "implementation_terms": [],
         "source_terms": []
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/weekly-passive-first-v1.md",
+      "recorded_statement": "5. 순위: (순우위 + 기존 보유 유지 크레딧) ÷ 하방위험 × 상태 배율. 유지 크레딧은 자격 판정 **뒤**에만 적용.",
+      "pr_titles": [
+        "주간 투자 판단: KR 0–5종목 / 지수 대체 정책 + 판단 우선 사이트 (weekly-passive-first-v1)",
+        "Weekly Decision Session Integrity"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "us-decision-pilot-v1",
@@ -7976,7 +9122,16 @@
       },
       "universe": "Dated S&P500 snapshot strictly before signal; verified issuer links only; exclude Financials/Real Estate and unclassified sectors. No current-survivor universe backfill."
     },
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/us-decision-pilot-v1-protocol.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "US decision pilot: frozen strategy comparison with forensic audit disclosures"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "winner-inflection-discovery",
@@ -8045,6 +9200,20 @@
           "- `source_preflight`: 누락 커밋을 `PINNED_COMMIT_METADATA_MISSING`으로 분리하고 로컬 뷰에서 검사."
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/winner-inflection-discovery/execution-recovery-v1/report-ko.md",
+      "recorded_statement": "US 58.127/58.092/1.030%다. WID A/B/C와 정의/분모가 다르다. US A1은 `NO_GO`,",
+      "pr_titles": [
+        "Winner & Inflection Discovery: independent PIT exploratory foundation",
+        "Prepare gated US winner inflection H126 historical executor",
+        "research(US): WID historical execution Git recovery and conditional source admission"
+      ]
+    },
+    "source_coverage_refs": [
+      "docs/winner-inflection-discovery/admission-review-v2/source-audit.json",
+      "docs/winner-inflection-discovery/readiness.json"
     ]
   },
   {
@@ -8076,7 +9245,16 @@
     "original_terms": {
       "version": 1
     },
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/decision-optionality/protocol-v1.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Decision Optionality v1: isolate entry, retention and trading policy value"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "rp1-c1-us-exposure-ladder-replication-v1",
@@ -8118,7 +9296,18 @@
     "saved_results": [],
     "prior_evidence": null,
     "original_terms": {},
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/research-program/specs/rp1-c1-us-exposure-ladder-replication-v1.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "rp1-c1 wp4d tests: isolate the synthetic mini repository from the real freeze manifest",
+        "rp1-c1: owner authorization PR for the US C1 one-shot (8 acknowledgments false until the owner sets them)",
+        "research(C1): archive exact one-shot US result bytes and hash-verification receipt (run 40082205870)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "rp1-b-h1-state-v1",
@@ -8153,7 +9342,18 @@
     "saved_results": [],
     "prior_evidence": null,
     "original_terms": {},
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/research-program/specs/rp1-b-h1-state-v1.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Track B: validator re-derives defined 24m base session (audit follow-up to #264)",
+        "research(KR): Track B prospective B-H1 market-state receipts (rp1-b-h1-state-v1)",
+        "research(B-H1): owner-review outcome contract draft; LIVE evaluation remains blocked"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "rp1-c-risk-state",
@@ -8179,7 +9379,18 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/rp1_c_risk_state_receipt.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Track C: KR C0-C3 risk-state receipt preview (no ledger, no collection, no US)",
+        "Track C receipt: refuse float layer state (follow-up to #266 audit)",
+        "Track C #266 follow-up: reject non-int stored layer state in receipt validator"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "rp1-d-composition",
@@ -8207,7 +9418,18 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/rp1_d_composition_contract.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Track D: input hardening for shadow contract (follow-up to #265 audit)",
+        "Track D: fix audit findings 1–3 on #265 (stacked on 59d992e)",
+        "Track D: evidence-qualified readiness and numeric passive-fallback fix"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "rp1-d-v2-endogenous-breadth-v1",
@@ -8235,7 +9457,16 @@
     "saved_results": [],
     "prior_evidence": null,
     "original_terms": {},
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/research-program/specs/rp1-d-v2-endogenous-breadth-v1.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "research(D v2): preregister endogenous 0–10+ stock count against the regional ETF (inactive)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-selection-challenger-v1",
@@ -8281,7 +9512,16 @@
         "survivorship": "The universe is the one the production build resolves at the signal date. Prospectively that is point-in-time by construction; a later delisting is graded through the outcome rules, never by dropping the name."
       }
     },
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/research-program/specs/kr-selection-challenger-v1.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "research(KR): pre-registered prospective stock-selection challenger (kr-selection-challenger-v1) + fail-closed bar integrity"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-selection-challenger-v2-accounting",
@@ -8315,7 +9555,16 @@
         252
       ]
     },
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/research-program/specs/kr-selection-challenger-v2-accounting.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "research(KR): prospective accounting challenger — PIT DART value with business confirmation (kr-selection-challenger-v2-accounting)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "c1c-asymmetric-exit-reentry",
@@ -8365,7 +9614,16 @@
           "Review provenance: only specification/source semantics inform this proposal."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/market-research-c1c-economic-review-proposal.md",
+      "recorded_statement": "`economicVerdict` is null. `1e-10` is floating equality only. No complete",
+      "pr_titles": [
+        "research(C1c): design asymmetric hard-exit × fast-reentry experiment (no execution)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "c2-fixed-exposure-attribution-v1",
@@ -8402,7 +9660,18 @@
         "implementation_terms": [],
         "source_terms": []
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research/c2_closure/C2-CLOSURE-ko.md",
+      "recorded_statement": "**종결 판정: `NO_SELECTION_EVIDENCE_CI_CONTAINS_ZERO`.** 종목선택 우위의 증거가 없다. C2는 재실행, 재최적화, 파생 모델 개발을 하지 않고 여기서 닫는다. PR #326은 병합하지 않는다.",
+      "pr_titles": [
+        "research(C2): fixed-exposure attribution — Codex F1–F6 applied, packet rev2, READY_FOR_INDEPENDENT_REAUDIT (NOT EXECUTED)",
+        "DO NOT MERGE — branch-only C2 one-shot via the Probes dispatcher (not run)",
+        "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-alpha-atlas-registry-v1",
@@ -8446,7 +9715,20 @@
     "original_terms": {
       "developmentCutoff": "2026-09-14"
     },
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research_specs/kr-alpha-atlas-registry-v1.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Research: close tournament v1 forensics; kr-alpha-atlas (KR Alpha Research Completion Program) registry, methodology, roadmap; receipt safety repairs",
+        "Data: KR Alpha Atlas Phase B — PIT feature matrix and readiness",
+        "Research: Phase D final KR Alpha Atlas development assessment (no rerun)"
+      ]
+    },
+    "source_coverage_refs": [
+      "research_specs/kr-alpha-atlas-registry-v1.json"
+    ]
   },
   {
     "study_key": "kr-alpha-atlas-phase-c-v1",
@@ -8571,7 +9853,20 @@
       },
       "developmentCutoff": "2026-09-14"
     },
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "research_specs/kr-alpha-atlas-phase-c-v1.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Fix: Phase C 006800 source integrity and final pre-outcome readiness",
+        "Fix: Phase C matrix reproducibility before outcome access",
+        "Research: Phase D final KR Alpha Atlas development assessment (no rerun)"
+      ]
+    },
+    "source_coverage_refs": [
+      "research_specs/kr-alpha-atlas-phase-c-v1.json"
+    ]
   },
   {
     "study_key": "alpha-opportunity-model-v1",
@@ -8640,6 +9935,17 @@
           "capital allocation are defined here."
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/alpha-opportunity-model-v1-preregistration.md",
+      "recorded_statement": "index/TTM derivation. Mixed KR receipt dates are rejected. Regional price histories",
+      "pr_titles": [
+        "alpha-opportunity-model-v1: preregister benchmark-relative opportunity research"
+      ]
+    },
+    "source_coverage_refs": [
+      "research_specs/alpha-opportunity-model-v1.json"
     ]
   },
   {
@@ -8708,6 +10014,17 @@
           "better use of capital than its benchmark. **Zero active positions is a"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/alpha-opportunity-model-v2-preregistration.md",
+      "recorded_statement": "0.0342 at 500 names (US), so v1's gate rejected a calibrated KR model with",
+      "pr_titles": [
+        "Preregister alpha-opportunity-model-v2: benchmark as outside option (no execution)"
+      ]
+    },
+    "source_coverage_refs": [
+      "research_specs/alpha-opportunity-model-v2.json"
     ]
   },
   {
@@ -8787,6 +10104,17 @@
           "column, traced to their source rows:"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/alpha-opportunity-model-v3-preregistration.md",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Preregister alpha-opportunity-model-v3: expected value vs confidence, survivorship audit, minimal seal (BLOCKED_BY_DATA_INTEGRITY)"
+      ]
+    },
+    "source_coverage_refs": [
+      "research_specs/alpha-opportunity-model-v3.json"
     ]
   },
   {
@@ -8878,6 +10206,18 @@
           "| `kr-terminated-security-total-return-foundation-v1` | data-foundation build (no live DART access in that environment) | `BLOCKED_BY_SOURCE_ACCESS` |"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/alpha-opportunity-model-v4-preregistration.md",
+      "recorded_statement": "**Verdict vocabulary** (v3's own, reused because it already covers",
+      "pr_titles": [
+        "alpha-opportunity-model-v4: KR-only preregistration (sealed, no outcomes)",
+        "alpha-opportunity-model-v4: KR execution harness (contract-correct pre-label gates; BLOCKED_BY_DATA_INTEGRITY)"
+      ]
+    },
+    "source_coverage_refs": [
+      "research_specs/alpha-opportunity-model-v4.json"
     ]
   },
   {
@@ -9007,6 +10347,75 @@
           "exact maturity purge, training-only transforms, the existing PIT universe, the"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "SAVED_RESULT_BYTES",
+      "source": "docs/results/alpha-opportunity-model-v5-result.json",
+      "codes": [
+        [
+          "/cells/126/descriptive/logisticHead/status",
+          "MEASURED"
+        ],
+        [
+          "/cells/126/economicTier/status",
+          "NOT_EVALUATED"
+        ],
+        [
+          "/cells/126/status",
+          "INCONCLUSIVE"
+        ],
+        [
+          "/cells/21/descriptive/logisticHead/status",
+          "MEASURED"
+        ],
+        [
+          "/cells/21/economicTier/status",
+          "NOT_EVALUATED"
+        ],
+        [
+          "/cells/21/status",
+          "INCONCLUSIVE"
+        ],
+        [
+          "/claims/126/status",
+          "INCONCLUSIVE"
+        ],
+        [
+          "/claims/21/status",
+          "INCONCLUSIVE"
+        ],
+        [
+          "/foundation/citedFoundationStatusAtSeal",
+          "PARTIALLY_REPAIRED"
+        ],
+        [
+          "/foundation/foundationStatusAtExecution",
+          "PARTIALLY_REPAIRED"
+        ],
+        [
+          "/identity/frozen/calibratedInference/engineFiles/pipeline/alpha_inference_mc_decision.py",
+          "6d131e20e2bcc212247a95fce2c5f733faa7f1624991b364d9fea96b4962f61e"
+        ],
+        [
+          "/overallStatus",
+          "INCONCLUSIVE"
+        ],
+        [
+          "/provenance/codeIdentity/importClosure/pipeline/alpha_inference_mc_decision.py",
+          "6d131e20e2bcc212247a95fce2c5f733faa7f1624991b364d9fea96b4962f61e"
+        ],
+        [
+          "/provenance/codeIdentity/importClosure/pipeline/alpha_opportunity_v2_decision.py",
+          "89c14660b05c96611ef80c3116191fb21dc82f9909b9bc8db2ff2ae3601546be"
+        ],
+        [
+          "/sampleStatus",
+          "HISTORICAL_DISCOVERY_ON_AN_EXPOSED_SAMPLE"
+        ]
+      ]
+    },
+    "source_coverage_refs": [
+      "research_specs/alpha-opportunity-model-v5.json"
     ]
   },
   {
@@ -9120,6 +10529,19 @@
           "Status: **MACHINE_FROZEN / RAW_DATA_READINESS_PENDING / EXECUTE_UNAUTHORIZED**. Raw source acquisition and measured joined coverage must precede a separate authorization. Their future input snapshot digest is intentionally not fabricated here; exact accounting, universe and inherited replay pins already exist and are fixed. Any added raw cache changes the authorization's input identity but must not change the frozen registry or thresholds. A failed registered gate stops; no feature is silently removed to pass it."
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "SAVED_RESULT_BYTES",
+      "source": "docs/results/kr-model-overlay-portfolio-v1-result.json",
+      "codes": [
+        [
+          "/scientificStatus",
+          "DEVELOPMENT_ON_OUTCOME_EXPOSED_HISTORY"
+        ]
+      ]
+    },
+    "source_coverage_refs": [
+      "research_specs/kr-model-overlay-portfolio-v1.json"
     ]
   },
   {
@@ -9254,6 +10676,107 @@
           "Both start from the v1 point-in-time membership: the strictly previous monthly KRX top-120 by market capitalisation"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "SAVED_RESULT_BYTES",
+      "source": "docs/results/kr-factor-anatomy-v1-result.json",
+      "codes": [
+        [
+          "/caseStudies/000660.KS/highestPrediction/v1Decomposition/status",
+          "RECONSTRUCTED"
+        ],
+        [
+          "/caseStudies/000660.KS/largestNegativeError/v1Decomposition/status",
+          "RECONSTRUCTED"
+        ],
+        [
+          "/caseStudies/000660.KS/largestPositiveError/v1Decomposition/status",
+          "RECONSTRUCTED"
+        ],
+        [
+          "/caseStudies/000660.KS/lowestPrediction/v1Decomposition/status",
+          "RECONSTRUCTED"
+        ],
+        [
+          "/caseStudies/000660.KS/status",
+          "SELECTED"
+        ],
+        [
+          "/caseStudies/005930.KS/highestPrediction/v1Decomposition/status",
+          "RECONSTRUCTED"
+        ],
+        [
+          "/caseStudies/005930.KS/largestNegativeError/v1Decomposition/status",
+          "RECONSTRUCTED"
+        ],
+        [
+          "/caseStudies/005930.KS/largestPositiveError/v1Decomposition/status",
+          "RECONSTRUCTED"
+        ],
+        [
+          "/caseStudies/005930.KS/lowestPrediction/v1Decomposition/status",
+          "RECONSTRUCTED"
+        ],
+        [
+          "/caseStudies/005930.KS/status",
+          "SELECTED"
+        ],
+        [
+          "/caseStudies/015760.KS/highestPrediction/v1Decomposition/status",
+          "RECONSTRUCTED"
+        ],
+        [
+          "/caseStudies/015760.KS/largestNegativeError/v1Decomposition/status",
+          "RECONSTRUCTED"
+        ],
+        [
+          "/caseStudies/015760.KS/largestPositiveError/v1Decomposition/status",
+          "RECONSTRUCTED"
+        ],
+        [
+          "/caseStudies/015760.KS/lowestPrediction/v1Decomposition/status",
+          "RECONSTRUCTED"
+        ],
+        [
+          "/caseStudies/015760.KS/status",
+          "SELECTED"
+        ],
+        [
+          "/financialCaseStudies/cases/000810.KS/status",
+          "SELECTED"
+        ],
+        [
+          "/financialCaseStudies/cases/024110.KS/status",
+          "SELECTED"
+        ],
+        [
+          "/financialCaseStudies/cases/032830.KS/status",
+          "SELECTED"
+        ],
+        [
+          "/financialCaseStudies/cases/055550.KS/status",
+          "SELECTED"
+        ],
+        [
+          "/financialCaseStudies/cases/071050.KS/status",
+          "SELECTED"
+        ],
+        [
+          "/financialCaseStudies/cases/086790.KS/status",
+          "SELECTED"
+        ],
+        [
+          "/financialCaseStudies/status",
+          "PREFROZEN_REPRESENTATIVE_FINANCIAL_CASES_NOT_A_CLASSIFICATION"
+        ],
+        [
+          "/financialCaseStudies/structuralClassification",
+          "DATA_FOUNDATION_REQUIRED"
+        ]
+      ]
+    },
+    "source_coverage_refs": [
+      "research_specs/kr-factor-anatomy-v1.json"
     ]
   },
   {
@@ -9361,6 +10884,17 @@
           "`TOP120_LEAVE_ONE_OUT_EQUAL_WEIGHT_RELATIVE_RETURN` (stock minus the mean of all OTHER valid PIT Top120 names on that"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/kr-top120-regime-review-v1-design.md",
+      "recorded_statement": "read-only. A verdict, including `DATA_INSUFFICIENT`, is a successful process. Authorization and lock tests build their own",
+      "pr_titles": [
+        "Research: preregister KR Top120 regime review v1"
+      ]
+    },
+    "source_coverage_refs": [
+      "research_specs/kr-top120-regime-review-v1.json"
     ]
   },
   {
@@ -9445,6 +10979,19 @@
           "* Prices, market caps, PIT accounting, benchmark state: the preserved raw artifact `kr-model-raw-inputs-36844599518` (artifact 11157875265,"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "SAVED_RESULT_BYTES",
+      "source": "docs/results/kr-industry-opportunity-anatomy-v1-result.json",
+      "codes": [
+        [
+          "/scientificStatus",
+          "EXPLORATORY_DEVELOPMENT_ON_PARTIALLY_RECONSTRUCTED_KR_HISTORY"
+        ]
+      ]
+    },
+    "source_coverage_refs": [
+      "research_specs/kr-industry-opportunity-anatomy-v1.json"
     ]
   },
   {
@@ -9533,6 +11080,20 @@
           "Outcome-exposed single sample; reconstructed (not PIT-exact) industry history; peer sets of 4 to a few dozen names make the"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "SAVED_RESULT_BYTES",
+      "source": "docs/results/kr-stock-within-industry-anatomy-v1-result.json",
+      "codes": [
+        [
+          "/scientificStatus",
+          "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_KR_HISTORY"
+        ]
+      ]
+    },
+    "source_coverage_refs": [
+      "docs/results/kr-stock-within-industry-anatomy-v1-readiness.json",
+      "research_specs/kr-stock-within-industry-anatomy-v1.json"
     ]
   },
   {
@@ -9586,6 +11147,18 @@
           "truncated to the start of the internals tier and must be able to include 2008. Every result states its real start, end and coverage."
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/kr-market-risk-anatomy-v1-design.md",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Research: kr-market-risk-anatomy-v1 — long-history preregistration and outcome-free harness"
+      ]
+    },
+    "source_coverage_refs": [
+      "docs/results/kr-market-risk-anatomy-v1-readiness.json",
+      "research_specs/kr-market-risk-anatomy-v1-design.json"
     ]
   },
   {
@@ -9646,6 +11219,24 @@
           "statistics, every v1 coverage / continuity / identity threshold, and the exclusion of revised-history series (ECOS, FRED NFCI/ANFCI, OECD) from"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "SAVED_RESULT_BYTES",
+      "source": "docs/results/kr-market-risk-anatomy-v2-result.json",
+      "codes": [
+        [
+          "/extendedStatus",
+          "RUN"
+        ],
+        [
+          "/scientificStatus",
+          "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_KR_HISTORY"
+        ]
+      ]
+    },
+    "source_coverage_refs": [
+      "docs/results/kr-market-risk-anatomy-v2-readiness.json",
+      "research_specs/kr-market-risk-anatomy-v2.json"
     ]
   },
   {
@@ -9702,6 +11293,24 @@
           "retained KODEX 200 route is not used: it starts 2007-01-29, is an as-traded close without dividends and never passed the anatomy's source-quality gates."
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "SAVED_RESULT_BYTES",
+      "source": "docs/results/kr-market-risk-model-v1-result.json",
+      "codes": [
+        [
+          "/scientificStatus",
+          "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_KR_HISTORY"
+        ],
+        [
+          "/window/firstDecisionDate",
+          "2007-01-05"
+        ]
+      ]
+    },
+    "source_coverage_refs": [
+      "research_specs/kr-market-risk-model-v1-prospective-registration.json",
+      "research_specs/kr-market-risk-model-v1.json"
     ]
   },
   {
@@ -9811,6 +11420,20 @@
           "**Study-level coverage gate (before the lock).** For **each** of S and I+S: at least one valid new decision, and at least **80%** of the scheduled anchors must"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/kr-integrated-alpha-portfolio-v1-design.md",
+      "recorded_statement": "`PARETO_TRADE_OFF`. Otherwise `INDUSTRY_LAYER_NOT_SUPPORTED`.",
+      "pr_titles": [
+        "Research: kr-integrated-alpha-portfolio-v1 — final integrated KR architecture (protocol + harness, no outcome)",
+        "Research: missing-signal / no-trade semantics + outcome-blind coverage gate for kr-integrated-alpha-portfolio-v1",
+        "Research: audit KR integrated result concentration, mega-caps and KODEX200 benchmark"
+      ]
+    },
+    "source_coverage_refs": [
+      "docs/results/kr-integrated-alpha-portfolio-v1-readiness.json",
+      "research_specs/kr-integrated-alpha-portfolio-v1.json"
     ]
   },
   {
@@ -9922,6 +11545,27 @@
           "`passive core (069500.KS) + long-only active overweights`, gross ≤ 1, no cash target. An active name enters only by **displacing** passive capital:"
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "SAVED_RESULT_BYTES",
+      "source": "docs/results/kr-alpha-discovery-tournament-v1-result.json",
+      "codes": [
+        [
+          "/scientificStatus",
+          "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_KR_HISTORY"
+        ],
+        [
+          "/verdict/code",
+          "E"
+        ],
+        [
+          "/verdict/verdict",
+          "BLOCKED_BY_DATA_INTEGRITY"
+        ]
+      ]
+    },
+    "source_coverage_refs": [
+      "research_specs/kr-alpha-discovery-tournament-v1.json"
     ]
   },
   {
@@ -9968,7 +11612,18 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/direction.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "투자 나침반·섹터/팩터 로테이션·켈리 사이징 추가 + 백테스트 회계 버그 수정",
+        "v2: 검증 가능·출처 명확·시점 일치 투자 리서치 대시보드",
+        "Explain macro regime and consensus decisions"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "liquidity-attention",
@@ -10012,7 +11667,17 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/liquidity_attention.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "alpha-information-inventory-v1: data/research inventory (no model, no backtest)",
+        "alpha-research-foundation-v2: research ledger correction + data foundation (no model, no backtest)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "accounting-quality",
@@ -10056,7 +11721,17 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/accounting_quality.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "alpha-information-inventory-v1: data/research inventory (no model, no backtest)",
+        "alpha-research-foundation-v2: research ledger correction + data foundation (no model, no backtest)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-alpha-signal-v2",
@@ -10115,7 +11790,17 @@
           "| Field | Source (existing code, reused) | Availability rule | Missing means |"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/kr-alpha-signal-v2-design.md",
+      "recorded_statement": "## 7. Falsification and verdicts (decided before any number exists)",
+      "pr_titles": [
+        "Research: close tournament v1 forensics; kr-alpha-atlas (KR Alpha Research Completion Program) registry, methodology, roadmap; receipt safety repairs",
+        "Data: KR Alpha Atlas Phase B — PIT feature matrix and readiness"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "risk-diagnosis",
@@ -10154,7 +11839,18 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/risk.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "개인 맞춤 멀티 종목 투자 인사이트 대시보드로 전면 재구축",
+        "동적 유니버스(S&P500+KOSPI) + 정량 시장심리 패널 + 클릭 팝업 설명 + 빌드 투명성",
+        "Stop reporting an uncomputable moving average as \"below it\""
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "nps-allocation",
@@ -10184,7 +11880,16 @@
     ],
     "saved_results": [],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/national_pension.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Strengthen 13F, NPS, and macro environment UX"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "rp1-a0",
@@ -10219,7 +11924,18 @@
       "docs/research-program/results/rp1-a0-measurability-v1.json"
     ],
     "prior_evidence": null,
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "pipeline/rp1_a0.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Track A / WP2: freeze US identity population by outcome-blind coverage",
+        "research: WP5 A0 US measurements and A1 admission decision",
+        "Track A: KR A0 measurability and WP6 prospective receipt preview"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "rp1-study-a",
@@ -10271,7 +11987,18 @@
           "| `VINTAGED_MACRO`(2차, 미국만) | CPI 전년비, 산업생산 6개월 변화, 실업률 3개월 평균 − 직전 12개월 최저(Sahm 형태) | ALFRED 당시 공개본만, WP3에서 열별 첫 빈티지 측정 후 선택 | US |"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/research-program/03-studies-abc-ko.md",
+      "recorded_statement": "세 Study는 **서로의 결과로 구제되지 않는다.** A가 실패해도 C의 지수층 결론은 유효하고, C가 지명을 못 해도 A를 다시 하지 않는다. 각 Study는 사전 고정한 주장 수 이내에서만 검정한다.",
+      "pr_titles": [
+        "research: WP5 A0 US measurements and A1 admission decision",
+        "docs: restore independent Track A/B/C/D execution roadmap",
+        "Track A: KR A0 measurability and WP6 prospective receipt preview"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "rp1-study-b",
@@ -10318,7 +12045,18 @@
           "| `VINTAGED_MACRO`(2차, 미국만) | CPI 전년비, 산업생산 6개월 변화, 실업률 3개월 평균 − 직전 12개월 최저(Sahm 형태) | ALFRED 당시 공개본만, WP3에서 열별 첫 빈티지 측정 후 선택 | US |"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/research-program/03-studies-abc-ko.md",
+      "recorded_statement": "세 Study는 **서로의 결과로 구제되지 않는다.** A가 실패해도 C의 지수층 결론은 유효하고, C가 지명을 못 해도 A를 다시 하지 않는다. 각 Study는 사전 고정한 주장 수 이내에서만 검정한다.",
+      "pr_titles": [
+        "Research program v1 design: tail-aware selection, conditional state, exposure (docs only)",
+        "docs: restore independent Track A/B/C/D execution roadmap",
+        "Track B: B-H1 market-state receipt preview (no ledger, no collection)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "rp1-study-c",
@@ -10372,7 +12110,18 @@
           "| `VINTAGED_MACRO`(2차, 미국만) | CPI 전년비, 산업생산 6개월 변화, 실업률 3개월 평균 − 직전 12개월 최저(Sahm 형태) | ALFRED 당시 공개본만, WP3에서 열별 첫 빈티지 측정 후 선택 | US |"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "docs/research-program/03-studies-abc-ko.md",
+      "recorded_statement": "세 Study는 **서로의 결과로 구제되지 않는다.** A가 실패해도 C의 지수층 결론은 유효하고, C가 지명을 못 해도 A를 다시 하지 않는다. 각 Study는 사전 고정한 주장 수 이내에서만 검정한다.",
+      "pr_titles": [
+        "rp1-c1 US exposure ladder replication: data foundation, KR equivalence, frozen spec (WP4a-WP4c)",
+        "docs: restore independent Track A/B/C/D execution roadmap",
+        "Track C: KR C0-C3 risk-state receipt preview (no ledger, no collection, no US)"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "alpha-inference-calibration",
@@ -10477,6 +12226,20 @@
           "A cell is INCONCLUSIVE when the simulation cannot tell which side of a frozen threshold the true value lies on: its exact Monte Carlo interval overlaps the threshold. At 2,000 replicates PASS needs an observed coverage of at least 0.960 and FAIL at most 0.931, so a true coverage a little above the 0.95 floor is expected to be INCONCLUSIVE a large share of the time (this operating characteristic was published with the v4 protocol before the run). This is a limit on Monte Carlo precision, not evidence that the method under-covers."
         ]
       }
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "docs/results/alpha-inference-calibration-v1-report.md",
+      "recorded_statement": "# Alpha inference calibration v4 — closed, INCONCLUSIVE",
+      "pr_titles": [
+        "research: alpha inference calibration v4 — v3 diagnosis + calendar-time self-normalized protocol (synthetic only)",
+        "Research: alpha inference calibration v5 — precision-only replication",
+        "rp1-inference-calibration-v1 (Track A / WP1): H126/H252 inference calibration"
+      ]
+    },
+    "source_coverage_refs": [
+      "research_specs/alpha-inference-calibration-v4.json",
+      "research_specs/alpha-inference-calibration-v5.json"
     ]
   },
   {
@@ -10525,7 +12288,18 @@
         "workflowMode": "METADATA_AUDIT_AND_MANUAL_SOURCE_SMOKE_ONLY"
       }
     },
-    "document_evidence": []
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "research_specs/market-industry-stock-data-foundation-v1.json",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Data: kr-industry-membership-foundation-v1",
+        "Data: kr-industry-membership-foundation-v3 — KRX current state + official change-event reconstruction",
+        "Data: kr-industry-membership-foundation-v4 — terminal completion + outcome-blind coarse taxonomy"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-terminal-action-source",
@@ -10579,7 +12353,17 @@
           "2. **`WebFetch` to the same hosts, and to a control set of unrelated general-web hosts** (`en.wikipedia.org`, `www.google.com`, `www.samsung.com`) — all returned `EGRESS_BLOCKED`. This establishes the block is a comprehensive session-level network policy, not a DART/KRX-specific refusal: no authoritative primary source is reachable by ANY fetch mechanism in this session, confirmed by testing hosts that have nothing to do with Korean regulatory filings."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "docs/kr-terminal-action-reconstruction-v2.md",
+      "recorded_statement": "- 000830.KS's second delisting notice (`20150824000341`) was re-examined for the same kind of field-specific corroboration and rejected: it says the depositary is only \"예정\" (scheduled/expected) to receive new shares on 2015-09-14, a forward-looking plan filed BEFORE that date — not a past-tense completion statement the way 000030.KS's notice is. Applying the same evidence to 000830.KS would have been exactly the \"a scheduled date alone is NOT proof of completion\" error this brief's own section 13 warns against, so it was not used.",
+      "pr_titles": [
+        "Data foundation: KR terminated-security total-return lineage (v1) — BLOCKED_BY_SOURCE_ACCESS",
+        "KR terminal-action reconstruction (v2): real evidence assembled, schema extended, dividend collector added"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "kr-accounting-repair",
@@ -10637,7 +12421,18 @@
           "- **Duplicates.** Record ids are unique (9,351 of 9,351). An id in both sources makes"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "docs/kr-repaired-accounting-snapshot-v1.md",
+      "recorded_statement": null,
+      "pr_titles": [
+        "Data: diagnose DART XBRL presentation evidence for fixed-sample validation",
+        "Data: validate DART original XBRL fixed sample on concept identity (v3)",
+        "Data: freeze repaired KR accounting snapshot and semantic contract"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "us-departed-security-admission",
@@ -10690,7 +12485,18 @@
           "- 각 후보 행을 archive의 해당 source/ticker CSV와 필드별 대조했다. 원본 날짜·종가·volume을 합치거나 채우지 않았다."
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "docs/us-departed-dataset-admission-audit-v1-ko.md",
+      "recorded_statement": "**판정: BLOCKED / NOT_ADMITTED. 복구 후보 186,910세션 중 현재 multifactor 결과 검증에 승인된 세션은 0개다.** 데이터가 사라진 것은 아니다. 소유자가 요청한 기존 로컬 사본 검증·진단 감사를 수행했으며, 영구 비공개 보관 조건과 데이터 이용 권리는 아직 확정되지 않았다. US-MF-1 실행을 승인하지 않는다.",
+      "pr_titles": [
+        "US departed prices: outcome-free historical dataset admission audit",
+        "US historical price evidence pilot: eight-name source validation and access blockers",
+        "us-tiingo-price-recovery-pilot-v1: Starter licence NO-GO record and memory-only 20-identity pilot"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "us-dual-benchmark-foundation-v1",
@@ -10747,7 +12553,18 @@
           "| 정정 멤버십과 커버리지 | [나스닥100 v2](us-readiness/nasdaq100-pit-membership-v2.json) · [커버리지 v2](us-readiness/us-universe-coverage-gap-v2.json) · [종목별 CSV](us-readiness/us-universe-coverage-manifest-v2.csv.gz) |"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "docs/us-dual-benchmark-foundation-v1.md",
+      "recorded_statement": "`FUTURE_US_ALPHA_STUDY_NOT_EXECUTED`",
+      "pr_titles": [
+        "Measure the KR leg against a total-return benchmark",
+        "US dual-benchmark foundation v1: SPY + QQQ data, comparison, Nasdaq-100 PIT audit, adapter (research only)",
+        "Correct the missing QQQ distribution and audit SEC fund holdings"
+      ]
+    },
+    "source_coverage_refs": []
   },
   {
     "study_key": "us-daily-market-source",
@@ -10804,6 +12621,204 @@
           "메타데이터에는 완료 세션, source snapshot/manifest 참조, 승인 hash와 code digest,"
         ]
       }
-    ]
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "docs/us-persistent-daily-collection-v1.md",
+      "recorded_statement": "같은 경제 값은 반복으로 처리하고 변경 값은 원본을 덮지 않고 quarantine한다.",
+      "pr_titles": [
+        "US full-universe real market data dry-run: bounded one-session source audit",
+        "US daily market data: owner-gated persistent collection foundation",
+        "fundamentals.yml: decide Finnhub key injection in a secret-free gate (blank / 0 / 12 distinguished)"
+      ]
+    },
+    "source_coverage_refs": []
+  },
+  {
+    "study_key": "current-champion-decisions-v1",
+    "regions": [
+      "KR",
+      "US"
+    ],
+    "kind": "pending",
+    "mechanism": "판단일별 기존 챔피언의 원본 선정·비중을 추적한다.",
+    "prs": [
+      304,
+      306,
+      314
+    ],
+    "primary": {
+      "path": "pipeline/current_champion_decisions.py",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "blob": "e75e4c9f38d688db2b1df20b0f9843bf982b02d0"
+    },
+    "original_study_id": null,
+    "spec_sources": [],
+    "code": [
+      "pipeline/current_champion_decisions.py",
+      "pipeline/daily_decision_delta.py",
+      "pipeline/daily_decision_report.py",
+      "pipeline/entry_state_role_etf_residual.py",
+      "pipeline/entry_state_shadow_ledger.py",
+      "scripts/materialize_daily_report_sources.py",
+      "scripts/record_entry_state_shadow.py",
+      "scripts/run_entry_state_role_etf_residual.py",
+      "scripts/run_entry_state_shadow_readout_connection.py",
+      "scripts/summarize_entry_state_role_etf_residual.py",
+      "scripts/update_ledger.py"
+    ],
+    "saved_results": [],
+    "prior_evidence": null,
+    "document_evidence": [],
+    "decision_evidence": {
+      "class": "ORIGINAL_RECORD_REFERENCE",
+      "source": "pipeline/current_champion_decisions.py",
+      "recorded_statement": null,
+      "pr_titles": [
+        "research(entry-state): ETF-residual rank-vs-weight historical comparison + append-only shadow ledger (fixes #304 observer)",
+        "integration: entry-state shadow ledger (#304) → economic-path readout (#305), with two ledger fixes",
+        "feat(report): 일일 브리프에 검증된 보유 판단·ETF 대비 전향 경로 연결 + #306 초과수익 기준일 결함 수정"
+      ]
+    },
+    "source_coverage_refs": []
+  },
+  {
+    "study_key": "guru-decision-atlas-data-v1",
+    "regions": [
+      "US"
+    ],
+    "kind": "source",
+    "mechanism": "기관 13F 공개 보유와 향후 모방 판단 비교를 위한 별도 데이터 기초.",
+    "prs": [
+      150,
+      370,
+      387
+    ],
+    "primary": {
+      "path": "docs/guru-decision-atlas-data-v1.md",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "blob": "efabb6ea4df971cfa51365d247839aa1ce4c25c1"
+    },
+    "original_study_id": null,
+    "spec_sources": [],
+    "code": [
+      "pipeline/institutional_13f.py",
+      "scripts/publish_13f_cache.py",
+      "scripts/update_state.py"
+    ],
+    "saved_results": [],
+    "prior_evidence": null,
+    "document_evidence": [
+      {
+        "path": "docs/guru-decision-atlas-data-v1.md",
+        "title": "# Guru Decision Atlas — 13F data foundation v1",
+        "judgments": [
+          "run 35964478931) measured `verdict: BLOCKED, route: NONE` — the SEC bulk",
+          "submissions API, verdict `BLOCKED`, route `NONE`. Re-checking this later"
+        ],
+        "implementation_terms": [],
+        "source_terms": [
+          "\"status\": \"CACHED_OFFICIAL\", \"sourceMode\": \"CACHED_SEC\",",
+          "and `data/institutional_13f_cache.json` records `sourceMode: LIVE_SEC`,",
+          "any other source probe uses, without a bespoke workflow file. If a future"
+        ]
+      }
+    ],
+    "decision_evidence": {
+      "class": "SOURCE_OR_METHOD_ONLY",
+      "source": "docs/guru-decision-atlas-data-v1.md",
+      "recorded_statement": "run 35964478931) measured `verdict: BLOCKED, route: NONE` — the SEC bulk",
+      "pr_titles": [
+        "alpha-information-inventory-v1: data/research inventory (no model, no backtest)",
+        "Fix SEC 13F disclosure freshness and persist official snapshots across Pages runs",
+        "ops(13f): offline SEC bulk archive admission without runner egress"
+      ]
+    },
+    "source_coverage_refs": []
+  },
+  {
+    "study_key": "drawdown-atlas",
+    "regions": [
+      "US"
+    ],
+    "kind": "context",
+    "mechanism": "전체 낙폭의 체류기간·사건가중·다음 종가 및 시대별 구성.",
+    "prs": [
+      368,
+      369
+    ],
+    "primary": {
+      "path": "research/track_b_pilot/DRAWDOWN-ATLAS-ko.md",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "blob": "71a0444d4d1adf806784f0c3da5da21403fdae6e"
+    },
+    "original_study_id": null,
+    "spec_sources": [],
+    "code": [],
+    "saved_results": [],
+    "prior_evidence": null,
+    "evidence_registry_rows": [
+      "| #368 [Track B 충격 3건](../track_b_pilot/TRACK-B-PILOT-ko.md) | 사건 시점의 정보가 사후 충격 유형을 구별하는지 | SPY·신용·SPF 공식 발표 일정, S&P 컨센서스 빈티지 부재 | 유형 식별 불가, 경제성 미산출 | [v2](../track_b_pilot/CORRECTIONS-v2-ko.md)에서 2008 예측 수치 철회, CPROF4·공식 발표일 복원 및 MDD 구분 | v1 보존 전용, v2 서술 | 미개시 | 금지 |",
+      "| #368 [전체 낙폭 Atlas](../track_b_pilot/DRAWDOWN-ATLAS-ko.md) | 낙폭에서 속도·안정화·신용·VIX 별 후속 경로 기술 | #363 SPY TR 8,503세션, 직전 빈티지 신용, 전체일 중첩 | 양호/불리 경로가 두 약세장에 집중. 비용·배분 성과 미측정 | #369 및 아래 후속 대조의 사건 수·체류 편향 조건 | 서술 | 미개시 | 금지 |",
+      "| #369 [Atlas 국면 의존성](../track_b_pilot/ATLAS-AUDIT-ko.md) | 두 약세장 제외·사건 가중·체류·다음 종가 검산 | 원 Atlas 바이트 고정, SPY·재구성 history, 소수 사건 | 신용·속도 차이 약화 또는 역전, 안정화 방향만 일부 유지. 운용 검증 없음 | 22일 이후 체류·두 사건 집중을 명시 | 서술·민감도 | 미개시 | 금지 |",
+      "| #369 [Atlas 후속 강건성](../track_b_pilot/ATLAS-FOLLOWUP-ko.md) | 사건 제외, 깊이 단독 대조, 관찰 분류의 증분 확인 | 같은 보존 Atlas·사건 표본, 독립 표본 부족 | 독립 증거 부족, 투자 규칙 지명/비용 검증 없음 | 원 Atlas와 사후 규칙을 구분 | 서술·민감도 | 미개시 | 금지 |"
+    ],
+    "document_evidence": [
+      {
+        "path": "research/track_b_pilot/ATLAS-AUDIT-ko.md",
+        "title": "# Full Drawdown Atlas 국면 의존성 감사",
+        "judgments": [
+          "## 6. 결합 칸은 판정할 수 없다 (§G, 수익률 미사용)"
+        ],
+        "implementation_terms": [],
+        "source_terms": []
+      },
+      {
+        "path": "research/track_b_pilot/ATLAS-AUDIT-TABLES-ko.md",
+        "title": "# Atlas 국면 의존성 감사 — 자동 생성 표 (`audit_atlas.py` → `atlas-regime-audit.json`)",
+        "judgments": [],
+        "implementation_terms": [],
+        "source_terms": []
+      },
+      {
+        "path": "research/track_b_pilot/TRACK-B-PILOT-ko.md",
+        "title": "# Track B 파일럿 — 충격 → 기대 수정 → 기업가치 → 재평가 (사례 3건)",
+        "judgments": [
+          "- **원칙:** 사건 시점 정보와 사후 정보를 분리한다. 사후 주가 반등만으로 \"과매도\"를 판정하지 않는다."
+        ],
+        "implementation_terms": [
+          "- **원칙:** 사건 시점 정보와 사후 정보를 분리한다. 사후 주가 반등만으로 \"과매도\"를 판정하지 않는다.",
+          "- 저점 시점에 쓸 수 있던 정보로는 일시적인지 판단할 근거가 없었다. \"과매도\"였다는 판단은 사후 정보로만 가능하다."
+        ],
+        "source_terms": [
+          "- 데이터는 `pilot.py`가 저장소에 이미 보존된 원천에서만 뽑았다(`track-b-pilot.json`).",
+          "## 2. 각 자료가 실제로 측정하는 것",
+          "| 구분 | 자료 | 무엇을 측정하나 | 한계 |"
+        ]
+      },
+      {
+        "path": "research/track_b_pilot/ATLAS-FOLLOWUP-ko.md",
+        "title": "# Atlas 후속 견고성 감사 — \"10~20% 낙폭에서 신용이 낮거나 하락이 안정되면 좋았다\"는 패턴이 2000·2008을 빼도 살아남는가",
+        "judgments": [
+          "★ 252일 평균과 손실 확률에 대한 판정이다. 아래 §3처럼 63·126일 평균에서는 반대이고 효과는 작다. \"속도\"는 전체일 가중으로는 불리하나 사건별 가중에서 사라진다(10–15%: −19.8%p → +0.7%p).",
+          "- **다음 거래일 종가 체결:** 252일 평균 차이는 신용 −19.2 → −19.3%p, 안정화 −9.0 → −8.9%p로 거의 같고, 252일 유지 판정 180개가 전부 같고 9개 분류도 같다(`nextCloseSameClassification: true`). 상태는 Atlas의 것 그대로 t 종가까지의 정보(확장 중앙값, 직전 월말 신용, 고점 이후 경과)이며 이 감사는 정의를 바꾸지 않았다. 미래 저점·회복은 결과 열에만 쓴다. 원장이 종가뿐이라 다음 시가·호가차·비용은 모형화하지 않았다."
+        ],
+        "implementation_terms": [],
+        "source_terms": [
+          "- **2000년 이전과 이후:** 2000년 이전 10–20% 사건 4건(1997 ×2, 1998, 1999)은 신용 낮음 쪽이 없고(자료 부족 또는 모두 높음) 모두 252일 뒤 상승이라 신용 대비를 읽을 수 없다."
+        ]
+      }
+    ],
+    "decision_evidence": {
+      "class": "PRESERVED_STUDY_RULING",
+      "source": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+      "rows": [
+        "| #368 [Track B 충격 3건](../track_b_pilot/TRACK-B-PILOT-ko.md) | 사건 시점의 정보가 사후 충격 유형을 구별하는지 | SPY·신용·SPF 공식 발표 일정, S&P 컨센서스 빈티지 부재 | 유형 식별 불가, 경제성 미산출 | [v2](../track_b_pilot/CORRECTIONS-v2-ko.md)에서 2008 예측 수치 철회, CPROF4·공식 발표일 복원 및 MDD 구분 | v1 보존 전용, v2 서술 | 미개시 | 금지 |",
+        "| #368 [전체 낙폭 Atlas](../track_b_pilot/DRAWDOWN-ATLAS-ko.md) | 낙폭에서 속도·안정화·신용·VIX 별 후속 경로 기술 | #363 SPY TR 8,503세션, 직전 빈티지 신용, 전체일 중첩 | 양호/불리 경로가 두 약세장에 집중. 비용·배분 성과 미측정 | #369 및 아래 후속 대조의 사건 수·체류 편향 조건 | 서술 | 미개시 | 금지 |",
+        "| #369 [Atlas 국면 의존성](../track_b_pilot/ATLAS-AUDIT-ko.md) | 두 약세장 제외·사건 가중·체류·다음 종가 검산 | 원 Atlas 바이트 고정, SPY·재구성 history, 소수 사건 | 신용·속도 차이 약화 또는 역전, 안정화 방향만 일부 유지. 운용 검증 없음 | 22일 이후 체류·두 사건 집중을 명시 | 서술·민감도 | 미개시 | 금지 |",
+        "| #369 [Atlas 후속 강건성](../track_b_pilot/ATLAS-FOLLOWUP-ko.md) | 사건 제외, 깊이 단독 대조, 관찰 분류의 증분 확인 | 같은 보존 Atlas·사건 표본, 독립 표본 부족 | 독립 증거 부족, 투자 규칙 지명/비용 검증 없음 | 원 Atlas와 사후 규칙을 구분 | 서술·민감도 | 미개시 | 금지 |"
+      ]
+    },
+    "source_coverage_refs": []
   }
 ]
