@@ -7,58 +7,55 @@
     "plumbingComponentsIgnored": [
       "daily-session"
     ],
-    "excludedPriorModelOutcomes": 9877,
+    "excludedPriorModelOutcomes": 9841,
     "excludedPriorModelPortfolioOutcomes": 14
   },
   "validationStatus": {
-    "paperDays": 99,
-    "trackingDays": 99,
-    "maturedObservationDays": 0,
+    "paperDays": 435,
+    "trackingDays": 435,
+    "maturedObservationDays": 1,
     "modelVersion": "longterm-v2.2+regime-v2.1+entry-v1+probability-gated-regional-active-kelly-v3+daily-session-v2",
     "generationIsolated": true,
     "excludedPriorModelSignals": 9957,
-    "excludedPriorModelOutcomes": 9877,
-    "signalsRecorded": 44038,
-    "uniqueDates": 78,
-    "maturedUniqueDates": 0,
-    "firstSignalDate": "2026-07-17",
-    "lastSignalDate": "2026-12-02",
-    "maturedSignals": 0,
+    "excludedPriorModelOutcomes": 9841,
+    "signalsRecorded": 44655,
+    "uniqueDates": 81,
+    "maturedUniqueDates": 1,
+    "firstSignalDate": "2025-04-07",
+    "lastSignalDate": "2026-12-04",
+    "maturedSignals": 2,
     "maturedByHorizon": {
-      "21": 31681,
-      "63": 8658,
-      "126": 0,
-      "252": 0
+      "21": 31805,
+      "63": 8865,
+      "126": 2,
+      "252": 2
     },
-    "eligibleDates": 1,
+    "eligibleDates": 2,
     "regionIC": {},
-    "costAdjustedExcessReturn": 0.0377,
-    "MDD": null,
-    "CVaR": null,
+    "costAdjustedExcessReturn": 0.5737,
+    "MDD": 0.0,
+    "CVaR": 1.2229,
     "evidenceClass": "PROSPECTIVE_PAPER",
     "liveValidationEligible": false,
     "liveValidated": false,
-    "reasons": [
-      "paper_history_below_252_business_days",
-      "no_126d_matured_signals"
-    ]
+    "reasons": []
   },
   "horizons": {
     "21": {
-      "n": 1729,
+      "n": 1725,
       "horizon": 21,
       "rankIC": 0.054,
-      "rankICMedian": 0.004,
+      "rankICMedian": 0.003,
       "rankICHitRatio": 0.6,
       "crossSections": 5,
-      "eligibleDates": 4,
+      "eligibleDates": 5,
       "regionIC": {
         "US": {
-          "mean": 0.044,
-          "median": 0.004,
+          "mean": 0.045,
+          "median": 0.003,
           "hitRatio": 0.667,
           "nDates": 3,
-          "nSignals": 1492
+          "nSignals": 1486
         },
         "KR": {
           "mean": 0.068,
@@ -68,41 +65,45 @@
           "nSignals": 236
         }
       },
-      "meanExcess": 0.0088,
-      "meanExcessAfterCost": 0.0078,
-      "positiveHitRate": 0.475,
-      "mdd": -0.03,
+      "meanExcess": 0.0101,
+      "meanExcessAfterCost": 0.0091,
+      "positiveHitRate": 0.473,
+      "mdd": -0.0637,
       "cvar95": -0.0345,
       "byView": {
         "POSITIVE": {
           "n": 602,
-          "meanFwd": -0.0148
+          "meanFwd": -0.0107
         },
         "NEUTRAL": {
-          "n": 553,
+          "n": 552,
           "meanFwd": -0.01
         },
         "NEGATIVE": {
-          "n": 574,
-          "meanFwd": -0.0241
+          "n": 571,
+          "meanFwd": -0.0242
         }
       }
     },
     "63": {
-      "n": 1,
+      "n": 3,
       "horizon": 63,
       "rankIC": null,
       "rankICMedian": null,
       "rankICHitRatio": null,
       "crossSections": 0,
-      "eligibleDates": 1,
+      "eligibleDates": 2,
       "regionIC": {},
-      "meanExcess": 0.0387,
-      "meanExcessAfterCost": 0.0377,
-      "positiveHitRate": null,
-      "mdd": null,
-      "cvar95": null,
+      "meanExcess": 0.5747,
+      "meanExcessAfterCost": 0.5737,
+      "positiveHitRate": 0.5,
+      "mdd": 0.0,
+      "cvar95": 1.2229,
       "byView": {
+        "POSITIVE": {
+          "n": 2,
+          "meanFwd": 1.2229
+        },
         "NEGATIVE": {
           "n": 1,
           "meanFwd": 0.0796
@@ -110,18 +111,46 @@
       }
     },
     "126": {
-      "n": 0,
+      "n": 2,
       "horizon": 126,
+      "rankIC": null,
+      "rankICMedian": null,
+      "rankICHitRatio": null,
       "crossSections": 0,
-      "eligibleDates": 0,
-      "regionIC": {}
+      "eligibleDates": 1,
+      "regionIC": {},
+      "meanExcess": 0.5283,
+      "meanExcessAfterCost": 0.5273,
+      "positiveHitRate": 0.5,
+      "mdd": 0.0,
+      "cvar95": 1.2229,
+      "byView": {
+        "POSITIVE": {
+          "n": 2,
+          "meanFwd": 1.2229
+        }
+      }
     },
     "252": {
-      "n": 0,
+      "n": 2,
       "horizon": 252,
+      "rankIC": null,
+      "rankICMedian": null,
+      "rankICHitRatio": null,
       "crossSections": 0,
-      "eligibleDates": 0,
-      "regionIC": {}
+      "eligibleDates": 1,
+      "regionIC": {},
+      "meanExcess": -0.9114,
+      "meanExcessAfterCost": -0.9124,
+      "positiveHitRate": 0.5,
+      "mdd": 0.0,
+      "cvar95": 1.2229,
+      "byView": {
+        "POSITIVE": {
+          "n": 2,
+          "meanFwd": 1.2229
+        }
+      }
     }
   },
   "portfolioHorizons": {
@@ -143,7 +172,7 @@
       "n": 1,
       "horizon": 63,
       "nonOverlappingDates": 1,
-      "meanPortfolioReturn": -0.015779,
+      "meanPortfolioReturn": -0.01578,
       "meanExcessReturn": null,
       "meanCostAdjustedExcessReturn": null,
       "meanVolatility": 0.132277,
