@@ -66,15 +66,15 @@
   },
   "registry": {
     "studies": 169,
-    "entries": 1346,
-    "distinct": 1276,
+    "entries": 1400,
+    "distinct": 1325,
     "units": {
       "factor": 248,
       "reference": 24,
       "interaction": 23,
       "learning_configuration": 261,
       "model": 181,
-      "portfolio_configuration": 185,
+      "portfolio_configuration": 239,
       "claim": 130,
       "timing_policy": 12,
       "economic_relation": 42,
@@ -86,15 +86,15 @@
       "input_feature": 91
     },
     "dispositions": {
-      "DATA_REPAIR_REQUIRED": 723,
+      "DATA_REPAIR_REQUIRED": 769,
       "SOURCE_BLOCKED": 75,
-      "EQUIVALENT_DUPLICATE": 70,
+      "EQUIVALENT_DUPLICATE": 75,
       "INVALID_ORIGINAL": 150,
       "ELIGIBLE": 5,
       "NOT_APPLICABLE": 197,
-      "NOT_YET_EXECUTED": 126
+      "NOT_YET_EXECUTED": 129
     },
-    "cells": 27795,
+    "cells": 29559,
     "eligible": [
       "B0@US",
       "B1@US",
@@ -104,7 +104,17 @@
     ],
     "date_records": 474,
     "metadata_pointers": 864,
-    "mapped_date_units": 502
+    "mapped_date_units": 502,
+    "cell_status_counts": {
+      "DATA_REPAIR_REQUIRED": 9147,
+      "NOT_APPLICABLE": 15359,
+      "SOURCE_BLOCKED": 757,
+      "EQUIVALENT_DUPLICATE": 756,
+      "INVALID_ORIGINAL": 1860,
+      "ELIGIBLE": 60,
+      "NOT_YET_EXECUTED": 1620
+    },
+    "units_without_linked_date_series": 898
   },
   "restricted_model_definition": [
     "model",
@@ -113,8 +123,8 @@
     "timing_policy",
     "warning_model"
   ],
-  "model_rows_before_dedup": 645,
-  "distinct_named_model_configurations": 632,
+  "model_rows_before_dedup": 699,
+  "distinct_named_model_configurations": 681,
   "root_commits": [
     "5c2b6ef6afbc6e333753f0d814e4b275b8880be0",
     "823ef7eb7e479c77ab3c443ac0d96812e5d9bdaa"
@@ -154,5 +164,12 @@
       "code": 4
     },
     "executed": false
+  },
+  "code_linked_studies": 156,
+  "distinct_original_code_paths": 1027,
+  "kr_phase_d_assessment": {
+    "path": "docs/kr-alpha-research-final-development-assessment.md",
+    "blob": "893fe2c0cdd567a892b6e8b838e09389301a22b8",
+    "study": "kr-alpha-atlas-phase-c-v1"
   }
 }

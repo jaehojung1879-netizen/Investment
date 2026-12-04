@@ -52,7 +52,8 @@
         "fix: recover KRX collection integrity and qualify A1/B1 economic inputs"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "active-fund-disclosure-v1",
@@ -141,7 +142,8 @@
         "| #347 KR/US [액티브 펀드 공시](../active_fund_disclosure_v1/REPORT-ko.md) | 과다보유 공시의 선택·기존 전략 대비 증분 | GCAP N-PORT·IVV, US 연결/시차 한계. KR DART 펀드 원문 보유자료 차단 | US B 최초 지지의 상당 부분 시총으로 설명, SPY 운용 열세. KR 미측정 | #348이 공개시각·CUSIP·복제 제거 3종 정정. #353·CTVA 미반영 | US 보존 전용, KR 원천 차단 | 미개시 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "adaptive-cocktail-v1",
@@ -204,7 +206,16 @@
         "research: KR ML 전략 토너먼트 v1 + Adaptive Macro×Industry Cocktail v1 — 상태 기반 전략 선택은 예측력·경제성 없음, 전략 모멘텀만 위상 의존 후보"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": [
+      {
+        "path": "research/adaptive_cocktail_v1/config.json",
+        "blob": "ebcc82d915fbb55905150b669e728256f6bbaacb",
+        "terms": {
+          "benchmark": "069500.KS reconciled total return (docs/audits/kr-alpha-atlas-phase-c-integrity/benchmark-reconciliation-corrected.json)"
+        }
+      }
+    ]
   },
   {
     "study_key": "alpha-evidence-sprint-v2",
@@ -283,7 +294,8 @@
     "source_coverage_refs": [
       "research/alpha_evidence_sprint_v2/c2-readiness.json",
       "research/alpha_evidence_sprint_v2/evidence/c2-price-coverage.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "alpha-mechanism-decomposition-v1",
@@ -374,6 +386,36 @@
     },
     "source_coverage_refs": [
       "research/alpha_mechanism_decomposition_v1/source-readiness.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research/alpha_mechanism_decomposition_v1/prospective/spec.json",
+        "blob": "c4a9d162550c5f62dc6b91c72b09798e0fe9263f",
+        "terms": {
+          "universe": "PIT KR Top120 rows of the Phase B matrix (kr_alpha_atlas_matrix.build_matrix), quality mask of adaptive-cocktail-v1 (tradable at signal, not preferred, E04 >= 20 positive-volume sessions, E07 <= 0, E03 median traded value >= 5e9 KRW); 006800.KS withheld (unresolved corporate-action basis)",
+          "costs": "adaptive-cocktail-v1 schedule: stocks 1.5 bp commission + 4 bp half-spread + dated sell tax; 069500.KS 2.5 bp; charged on traded value inside the frozen self-financing engine",
+          "horizons": {
+            "primary": 126,
+            "secondary": 252,
+            "unit": "KR sessions after execution"
+          }
+        }
+      },
+      {
+        "path": "research/alpha_mechanism_decomposition_v1/vendor/adaptive_cocktail_v1/config.json",
+        "blob": "ebcc82d915fbb55905150b669e728256f6bbaacb",
+        "terms": {
+          "benchmark": "069500.KS reconciled total return (docs/audits/kr-alpha-atlas-phase-c-integrity/benchmark-reconciliation-corrected.json)"
+        }
+      },
+      {
+        "path": "research/alpha_mechanism_decomposition_v1/vendor/ml_strategy_tournament_v1/config.json",
+        "blob": "857a941af0231780b2a963e4272e2d8183f20f2c",
+        "terms": {
+          "benchmark": "069500.KS",
+          "universe": "PIT Top120 by monthly KRX market cap, snapshot strictly older than the signal date (kr-alpha-atlas Phase B membership)"
+        }
+      }
     ]
   },
   {
@@ -453,7 +495,8 @@
         "research: master research program v1 + alpha evidence sprint v2 — NO_EVIDENCE (KR 0 / US 0), outcome-blind"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "alpha-search-round6-v1",
@@ -531,7 +574,8 @@
         "| #346 KR/US [6차 후보 K1/K2·U1/U2/U3](../alpha_search_round6_v1/REPORT-ko.md) | 대형주 과소비중, 집중 게이트·업종 배분의 순증분 | 기존 두 시장 역사, 집계·분류 및 US 시총 계보 조건부 | Holm 통과 0, K2 방향성만, 미국 부모 대비 개선 여부와 ETF 경제성 구분 | US 시총·CTVA 정정 전 | KR 탐색, US 보존 전용 | K2 미개시 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "broad-alpha-screen-v1",
@@ -599,7 +643,8 @@
     },
     "source_coverage_refs": [
       "research/broad_alpha_screen_v1/eligibility-v1.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "c2-aggregate-evidence-v1",
@@ -645,7 +690,8 @@
         "research(KR): historical intraday alpha discovery and source-backed measurement audit"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "c2-closure",
@@ -685,15 +731,17 @@
       }
     ],
     "decision_evidence": {
-      "class": "SOURCE_OR_METHOD_ONLY",
+      "class": "PRESERVED_CLOSURE",
       "source": "research/c2_closure/C2-CLOSURE-ko.md",
       "recorded_statement": "**종결 판정: `NO_SELECTION_EVIDENCE_CI_CONTAINS_ZERO`.** 종목선택 우위의 증거가 없다. C2는 재실행, 재최적화, 파생 모델 개발을 하지 않고 여기서 닫는다. PR #326은 병합하지 않는다.",
       "pr_titles": [
         "research(KR A1/B1): historical outcome harness + exact-hash approval packet (outcome-free, SOURCE_BLOCKED)",
         "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
-      ]
+      ],
+      "closure_code": "NO_SELECTION_EVIDENCE_CI_CONTAINS_ZERO"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "c2-economic-source-v1",
@@ -743,7 +791,8 @@
       "recorded_statement": "**판정: SOURCE_BLOCKED. 권고: C2의 추가 모델 개발·운영 승격을 정지하고, 보존된 대조 경로로만 남긴다.**",
       "pr_titles": []
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "corporate-event-outcome-v1",
@@ -842,7 +891,8 @@
       "research/corporate_event_outcome_v1/economic-readiness-v2/phase1-admission-before-after.json",
       "research/corporate_event_outcome_v1/economic-readiness-v2/power-second-moment.json",
       "research/corporate_event_outcome_v1/execution-readiness-v1.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "corporate-event-readiness-v1",
@@ -973,7 +1023,8 @@
       "research/corporate_event_readiness_v1/etf/price-source-coverage.json",
       "research/corporate_event_readiness_v1/etf/source-readiness.json",
       "research/corporate_event_readiness_v1/etf/source-verification-v2.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "corporate-receipt-continuity-v1",
@@ -1020,7 +1071,8 @@
         "ops: prospective-ops-v1 — unattended prospective recorder + operations ledger (default OFF)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "cross-market-foundation-v1",
@@ -1088,7 +1140,8 @@
     "source_coverage_refs": [
       "research/cross_market_foundation_v1/evidence/economic-source-audit.json",
       "research/cross_market_foundation_v1/evidence/industry-source-audit.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "decision-desk-v1",
@@ -1162,7 +1215,25 @@
         "feat: 연구 판단 데스크 + Evidence-First v2 — 데이터 정합성·전향 4개 비교군·#335 결함 관문"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": [
+      {
+        "path": "research/decision_desk_v1/protocol.json",
+        "blob": "36dbdb206965c421c976f8366a037f95a8d7125e",
+        "terms": {
+          "costs": {
+            "source": "the cohort receipt's own costs block (pipeline/benchmark_alpha REALISTIC_COSTS, dated sell tax)",
+            "charge": "each stock leg pays stockRoundTripPct once; the ETF residual pays benchmarkRoundTripPct once; B0 pays benchmarkRoundTripPct",
+            "stress": 2.0
+          },
+          "horizons": {
+            "h126": 126,
+            "h252": 252,
+            "unit": "regional exchange sessions after plannedExecution"
+          }
+        }
+      }
+    ]
   },
   {
     "study_key": "economic-feasible-set-s4b",
@@ -1250,7 +1321,8 @@
         "research(s4-b): 실물 제약과 시장 내재 가능집합 비교"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "economic-network-event-first-v1",
@@ -1335,7 +1407,8 @@
       "recorded_statement": "**50~100개 규모의 원천 심사는 진행할 수 있습니다.** 기업·제품 조인이 있는 66개가 검토 모집단입니다. 180일 중복 기준에서는 63개, 동일 법인까지 요구하고 180일 기준을 쓰면 42개입니다. 66개 중 20개가 Medtronic에 귀속되어, 해당 발행사를 통째로 제외하면 46개입니다. 50~100개의 독립·적격 충격을 확보했다는 판정은 이 단계에서 내릴 수 없습니다.",
       "pr_titles": []
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "economic-path-readout-v1",
@@ -1395,7 +1468,8 @@
         "feat(report): 일일 브리프에 검증된 보유 판단·ETF 대비 전향 경로 연결 + #306 초과수익 기준일 결함 수정"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "entry-state-role-etf-residual-v1",
@@ -1454,7 +1528,8 @@
         "feat(report): 일일 브리프에 검증된 보유 판단·ETF 대비 전향 경로 연결 + #306 초과수익 기준일 결함 수정"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "entry-state-shadow-v1",
@@ -1505,7 +1580,141 @@
         "feat(report): 일일 브리프에 검증된 보유 판단·ETF 대비 전향 경로 연결 + #306 초과수익 기준일 결함 수정"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": [
+      {
+        "path": "research/entry_state_shadow_v1/readout_connection_v2/inputs/config.json",
+        "blob": "dbedd96c1f6a0e2bd4be3fb262a4950c5345d4f8",
+        "terms": {
+          "horizons": [
+            21,
+            63,
+            126
+          ],
+          "universe": {
+            "US": [
+              "QQQ",
+              "SPY",
+              "AAPL",
+              "MSFT",
+              "NVDA",
+              "GOOGL",
+              "GOOG",
+              "AMZN",
+              "META",
+              "AVGO",
+              "TSLA",
+              "BRK-B",
+              "LLY",
+              "JPM",
+              "V",
+              "WMT",
+              "UNH",
+              "XOM",
+              "MA",
+              "JNJ",
+              "PG",
+              "HD",
+              "COST",
+              "ORCL",
+              "ABBV",
+              "BAC",
+              "KO",
+              "MRK",
+              "CVX",
+              "ADBE",
+              "PEP",
+              "CRM",
+              "AMD",
+              "NFLX",
+              "TMO",
+              "ACN",
+              "LIN",
+              "MCD",
+              "ABT",
+              "CSCO",
+              "WFC",
+              "DHR",
+              "TXN",
+              "QCOM",
+              "PM",
+              "VZ",
+              "INTU",
+              "IBM",
+              "CAT",
+              "GE",
+              "NOW",
+              "ISRG",
+              "AMGN",
+              "PFE",
+              "UNP",
+              "SPGI",
+              "GS",
+              "HON",
+              "BKNG",
+              "AXP",
+              "LOW",
+              "BLK",
+              "SYK",
+              "ELV",
+              "PLD",
+              "TJX",
+              "VRTX",
+              "C",
+              "DE",
+              "GILD"
+            ],
+            "KR": [
+              "005930.KS",
+              "000660.KS",
+              "373220.KS",
+              "207940.KS",
+              "005380.KS",
+              "000270.KS",
+              "068270.KS",
+              "105560.KS",
+              "035420.KS",
+              "012330.KS",
+              "028260.KS",
+              "055550.KS",
+              "035720.KS",
+              "051910.KS",
+              "006400.KS",
+              "000810.KS",
+              "015760.KS",
+              "032830.KS",
+              "003670.KS",
+              "086790.KS",
+              "138040.KS",
+              "010130.KS",
+              "009150.KS",
+              "011200.KS",
+              "034020.KS",
+              "033780.KS",
+              "066570.KS",
+              "316140.KS",
+              "024110.KS",
+              "010120.KS",
+              "047040.KS",
+              "018260.KS",
+              "030200.KS",
+              "009540.KS",
+              "051900.KS",
+              "097950.KS",
+              "271560.KS",
+              "004020.KS",
+              "267260.KS",
+              "042660.KS",
+              "010140.KS",
+              "329180.KS",
+              "012450.KS",
+              "064350.KS"
+            ]
+          },
+          "benchmark": "SPY"
+        }
+      }
+    ]
   },
   {
     "study_key": "evidence-first-v2",
@@ -1570,7 +1779,28 @@
         "feat: 연구 판단 데스크 + Evidence-First v2 — 데이터 정합성·전향 4개 비교군·#335 결함 관문"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": [
+      {
+        "path": "research/evidence_first_v2/academic-path-protocol.json",
+        "blob": "dcd620afa1a0c1fd0e820fe63bd3e14f5b6098ec",
+        "terms": {
+          "costs": {
+            "basis": "French portfolios are gross; no turnover is published. Two flat annual drags are reported beside gross: 0.5%/yr and 1.0%/yr for annually re-formed sorts (OP, BM) and 2.0%/yr for monthly re-formed momentum. These are conservative stress assumptions, not measurements."
+          }
+        }
+      },
+      {
+        "path": "research/evidence_first_v2/prospective-protocol-v1.json",
+        "blob": "64599bfa68ad240c97255924b850f683afc2bf09",
+        "terms": {
+          "costs": {
+            "basis": "the production receipt's stated round-trip cost per leg (stock and ETF) on the decision date",
+            "stress": "2x the same costs, reported beside the base case for every outcome"
+          }
+        }
+      }
+    ]
   },
   {
     "study_key": "exp-c-recovery-oracle-v1",
@@ -1620,7 +1850,8 @@
         "research(EXP-C-RECOVERY-01): sealed recovery evidence and gated Oracle design"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "exp-c-recovery-validation-v1",
@@ -1717,7 +1948,16 @@
         "research(EXP-C-RECOVERY-02): source-bound recovery comparison; NOT_EXECUTED pending exact-hash approval"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": [
+      {
+        "path": "research/exp_c_recovery_validation_v1/CONTRACT.json",
+        "blob": "0701bdf26e398eba5a7063bf097dcdb29052dbc9",
+        "terms": {
+          "universe": "KR FDR_KS200 price index; US original YAHOO_GSPC price index. Exact SOURCES.json hashes only."
+        }
+      }
+    ]
   },
   {
     "study_key": "followup-round8-v1",
@@ -1800,7 +2040,8 @@
         "| #348 KR/US [8차 검산](../followup_round8_v1/REPORT-ko.md) | N-PORT 업종·시총 내 증분과 KR K2 대 고정 혼합 | 공개시각 이전 연결로 수정. US 공용 시총은 정정 전. K2 조건부 과거 | US 공시 순위 +1.66%p 역사 신호, 단순 시총 대조 0 포함·모든 SPY 장부 열세. KR K2 방향성만·두 국면 집중 | #347 미래 접근 3종 수정. #353·CTVA 미반영 | KR 탐색, US 보존 전용 | K2 미개시 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "guidance-source-pilot-v1",
@@ -1846,7 +2087,8 @@
         "research: management guidance same-target source pilot (five SEC exhibits, no outcomes)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "historical-alpha-discovery-v1",
@@ -1951,6 +2193,36 @@
     },
     "source_coverage_refs": [
       "research/historical_alpha_discovery_v1/spec.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research/historical_alpha_discovery_v1/spec.json",
+        "blob": "4b5fd3144e2988b4dbc79bb9a919109ec0b392a3",
+        "terms": {
+          "horizons": [
+            126,
+            252
+          ],
+          "chronology": "Fixed rules; no model, learned transform, hyperparameter search or label training. Signal at previous KRX session close; entry at next session close. Nonoverlapping holding windows. Development/evaluation cohorts separated by a 21-session embargo after developmentEnd; crossing cohorts excluded from split comparisons, retained in full exploratory path. No claim of untouched OOS.",
+          "selection": "PIT Top120 snapshot strictly older than signal; name-based preferred exclusion; all 253 consecutive KRX observations required. Reject past close jumps >32% or listed-share jumps >10% (conservative corporate-action ambiguity gate). Positive raw 12-1 return; top third by momentum; intraday book chooses five largest trailing126 sum(log(close/open)); controls choose momentum or overnight=sum(log(close/previous_close))-intraday; ticker tie break. Max two per reconstructed industry; unknown industry not eligible. Unfilled 20% slots use ETF. Hybrid uses 50% candidate book and 50% ETF. No outcome-dependent replacement.",
+          "costs": {
+            "commissionOneWayBps": 1.5,
+            "halfSpreadOneWayBps": 10,
+            "stockSellTaxBps": {
+              "through2018": 30,
+              "2019ConservativeFullYear": 30,
+              "2020": 25,
+              "2021": 23,
+              "2022": 23,
+              "2023": 20,
+              "2024": 18,
+              "2025": 15,
+              "2026onwards": 20
+            },
+            "note": "KOSPI combined transaction/rural tax; exact 2019-06-03 reduction from 30 to 25bp. 2025 15bp, 2026 20bp per existing repository dated schedule, not independently legal-certified; doubled all-in cost sensitivity. ETF domestic equity tax=0; same commission/spread as stocks, intentionally conservative. Every candidate H-block liquidates and re-enters, even same names; passive ETF reference buys once and exits once per analysis window. Gross distributions before investor dividend tax; not payment-date executable wealth."
+          }
+        }
+      }
     ]
   },
   {
@@ -2005,7 +2277,8 @@
         "research(industry): OCF conditional hypothesis power gate NO_GO + independent C2/Market C audit"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "industry-alpha-discovery-v1",
@@ -2177,6 +2450,68 @@
     "source_coverage_refs": [
       "research/industry_alpha_discovery_v1/data/eligibility.json",
       "research/industry_alpha_discovery_v1/protocol.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research/industry_alpha_discovery_v1/protocol.json",
+        "blob": "f74373355f6028f35bd7155575f395c262de137c",
+        "terms": {
+          "benchmark": {
+            "ticker": "069500.KS",
+            "series": "Yahoo adjclose (split and distribution adjusted)",
+            "name": "KODEX 200"
+          },
+          "entry": {
+            "primary": "close of the first session strictly after the publication date",
+            "sensitivity": "close of the publication date (customs flashes state 09:00 release; MOTIE monthly 09:00-11:00)",
+            "announcementReaction": "close of the session before publication to close of the publication session (descriptive; not a strategy)"
+          },
+          "horizonsSessions": [
+            1,
+            5,
+            21,
+            63,
+            126,
+            252
+          ],
+          "costs": {
+            "source": "research_specs/alpha-opportunity-model-v5.json carriedFromV3.transactionCosts (KR)",
+            "commissionBps": 1.5,
+            "spreadBps": 8.0,
+            "sellTaxSchedule": [
+              [
+                "1900-01-01",
+                30.0
+              ],
+              [
+                "2019-06-03",
+                25.0
+              ],
+              [
+                "2021-01-01",
+                23.0
+              ],
+              [
+                "2023-01-01",
+                20.0
+              ],
+              [
+                "2024-01-01",
+                18.0
+              ],
+              [
+                "2025-01-01",
+                15.0
+              ],
+              [
+                "2026-01-01",
+                20.0
+              ]
+            ],
+            "etf": "KODEX 200: commission + half spread, no transaction tax"
+          }
+        }
+      }
     ]
   },
   {
@@ -2303,7 +2638,19 @@
         "research(Industry Alpha): independent evidence audit and KR/US next-study design (no execution)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": [
+      {
+        "path": "research/industry_alpha_next_v1/inference-calibration-protocol.json",
+        "blob": "ef661c405efe5ed0c28647aba0a8aaab6dfbfb14",
+        "terms": {
+          "horizons": [
+            126,
+            252
+          ]
+        }
+      }
+    ]
   },
   {
     "study_key": "industry-first-release-v1",
@@ -2355,7 +2702,8 @@
         "| #356 [다음 연구 설계](README-ko.md) · [산업 최초공표](../industry_first_release_v1/README-ko.md) | 산업 실물 신규 정보·전향 설계, 품목별 최초값과 개정 규모 파악 | 산업부 원 PDF 34개·KDI 아카이브, 5개월 결측 유지, vintages 보존 | 반도체 최대 개정 0.2%, 석유·선박 큰 개정. 경제성 미산출 | 첫 릴리스와 수정 빈티지 구분. #360이 장기 범위 확장 | 원천/설계 | 서식·후보 단계 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "industry-information-transfer-v1",
@@ -2431,7 +2779,8 @@
         "research(industry-information-transfer-v1): early-earnings transfer H1 KEEP (financials-concentrated), H2 DATA_BLOCKED"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "industry-ocfyield-conditional-v1",
@@ -2499,6 +2848,25 @@
     },
     "source_coverage_refs": [
       "research/industry_ocfyield_conditional_v1/protocol.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research/industry_ocfyield_conditional_v1/protocol.json",
+        "blob": "ee1f8810c062577908515d09801c4e0a1a4f01eb",
+        "terms": {
+          "horizons": {
+            "H126": {
+              "weeks": 25,
+              "role": "PRIMARY"
+            },
+            "H252": {
+              "weeks": 50,
+              "role": "SECONDARY"
+            }
+          },
+          "maturityRule": "A date is usable for horizon H only if its synthetic window ends on or before the last panel date (calendar position only)."
+        }
+      }
     ]
   },
   {
@@ -2653,7 +3021,8 @@
         "| #355 KR/US [S3 조건부 축소](../investment_decision_alpha_v1/CORRECTIONS-2026-11-22-ko.md) | 고점 축소가 보유 및 동일액 비례 축소보다 나은지 | #355 보존 포트폴리오·산업/가격 원천, 역사 조건부 | 등록 축소−보유 −0.09%p 미지지, 비례 대비 불리 판독은 탐색 | v1 비례 대조 무효, v2 금액 일치 | v1 보존 전용, v2 탐색 | 미개시 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr22-source-acquisition-v1",
@@ -2705,7 +3074,8 @@
         "research(KR22): first live source acquisition — 172 originals, no eligibility change"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-capital-event-prospective-v1",
@@ -2782,7 +3152,8 @@
         "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-event-correction-v2",
@@ -2837,7 +3208,8 @@
         "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-market-risk-model-v1-prospective",
@@ -2872,7 +3244,8 @@
         "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-s2-rank-ladder-v1",
@@ -2988,7 +3361,8 @@
     },
     "source_coverage_refs": [
       "research/kr_s2_rank_ladder_v1/results/inputs.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-s2-single-slot-matched-v1",
@@ -3085,7 +3459,8 @@
         "| #349 [KR S2 단일 슬롯](../kr_s2_single_slot_matched_v1/REPORT-ko.md) | 동일 ETF·선행 슬롯에서 한 슬롯 순위 선택만 대조 | ladder 보존 자료·업종/시총 매칭, 동일 날짜·체결·비용 | ½~2배 공통 시총 표본 모든 순위 구간 0 포함. ETF 대체와 선택 구분 | 원 거리 상한 없음, 24~26배 쌍. #349 ladder 상대 경로 24/24 | 탐색·노출 역사 | 동일 미승인 기록 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-us-earnings-expectations-v1",
@@ -3198,7 +3573,8 @@
         "| #354 KR/US [SUE 발표 반응](../kr_us_earnings_expectations_v1/DATA-ko.md) | 발표 전후 반영·반응 약/강이 후속 수익을 예측하는지(E_H3 포함) | SEC 첫 8-K 2.02 유형 미검증. DART 잠정실적일 KR 연결 71%, 시각 미확인 | US 수치·유의성은 격리. KR 발표 전후 관찰만, ETF 판정은 별도 | ADT 반례, US 실제 표본 영향·시간대 불일치 미확인 | US 격리, KR 서술·조건부 | 미개시 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-us-exposure-preserving-v1",
@@ -3361,7 +3737,8 @@
         "| #351 KR/US [노출 유지](../kr_us_exposure_preserving_v1/REPORT-ko.md) | 동일 후보의 ETF 혼합과 노출 유지 교체, 개별 신호 선택 검증 | #350·공식 KR PCF/SEC 보유 일부, 실제 SPY 완전 복제 0주, 시총 대용 | 선택력 Holm 통과 0. SPY 차이 대부분 복제 기준의 집중도, 신호 교체 증분 미지지 | US C2 미확보, #353 정정 전 | 탐색·조건부 | 신규 실제 기록 0 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-us-public-buys-v1",
@@ -3515,7 +3892,8 @@
     },
     "source_coverage_refs": [
       "research/kr_us_public_buys_v1/results/US/events-coverage.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-us-replica-filter-v1",
@@ -3663,7 +4041,8 @@
         "| #352 KR/US [SPY 복제 귀속·사업 확인](../kr_us_replica_filter_v1/REPORT-ko.md) | 복제 추적 차이를 분해하고 KR 사업 확인 효과 검증 | #351·부분 공시/시총 대용·KR 매칭 | NVDA 제외 US 구간 0 포함. KR 선택 구간 0 포함, ETF 대체 손실로 KODEX 대비 열세 | WAT 오류 주는 원 고정보유 만기 표본 밖. #353 영향표와 함께 읽음 | 탐색·조건부 | 신규 실제 기록 0 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-us-strategy-batch-v1",
@@ -3843,7 +4222,8 @@
         "| #350 KR/US [전략 일괄 검증](../kr_us_strategy_batch_v1/REPORT-ko.md) | 선택·ETF 비중·분산 및 만기자료 규칙이 비용 후 개선하는지 | #349 KR, Codex US 재수집·부분 가격, N-PORT 6슬롯 미확보 | 핵심 41·광범위 115의 6개월 Holm 통과 0. 소폭 양의 장부는 표본·주도주 의존, 시계열 규칙 우위 없음 | CTVA 정정 완료. US #353 정정 전, 매칭 실패를 무효과로 간주 금지 | 탐색·조건부 | 신규 실제 기록 0 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-wc68-collection-receipt-v1",
@@ -3888,7 +4268,8 @@
         "research(KR22): first live source acquisition — 172 originals, no eligibility change"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "m3-backlog-v1",
@@ -3947,7 +4328,8 @@
         "research(M3): real backlog forecast fails to improve persistence"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "market-causal-transmission-v1",
@@ -4052,7 +4434,8 @@
         "| #361 [시장 인과 전달](../market_causal_transmission_v1/REPORT-ko.md) | MP/CBI 충격, 밸류·신용 취약성과 예측→배분 전달 | MVMA·ALFRED·FOMC 충격·SPF 이익 대용. S&P EPS·일부 FCI 차단, KR 미실행 | 주 가설 3개 Holm 모두 1.0, 순수 타이밍 0 부근. 일부 위험 감소는 서술 | openpyxl 없는 CI용 SPF 파서 대조, 승인 입력 불변. #363이 장기 SPY 원천을 별도 해결 | 탐색·노출 역사 | 미개시 | 원샷 소진 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "market-implied-future-s5",
@@ -4139,7 +4522,8 @@
         "research(s5): market-implied future — source admission, forward variance, and Q/P boundary"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "market-industry-alpha-decomposition-v1",
@@ -4195,7 +4579,8 @@
         "research: decompose saved market sensitivity and industry concentration"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "market-prebreak-onset-v1",
@@ -4247,7 +4632,8 @@
         "| #362 [하락 진입 조기경보 Stage 0](../market_prebreak_onset_v1/STAGE-0-ko.md) | FAST/TV 정상에서 신규 −15% 진입에 신용이 정보를 더하는지 | 기존 #198~200·#331/#361 원천 차이 식별, 준비 단계 | 결과 없음, 투자층 미개시 | 장기 TR의 계보 대조는 #363 | 설계 | 사전 설계만 | 기존 중복 연구 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "market-risk-discovery-v1",
@@ -4380,7 +4766,8 @@
       "research/market_risk_discovery_v1/evidence/exp1-readiness.json",
       "research/market_risk_discovery_v1/evidence/stage2-readiness.json",
       "research/market_risk_discovery_v1/evidence/us-source-audit.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "market-structure-discovery-s2",
@@ -4504,7 +4891,8 @@
         "research(s2): institutional constraints & capital flow — source admission and event ledgers (no outcomes)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "market-structure-discovery-s3",
@@ -4580,7 +4968,8 @@
       "recorded_statement": "가격에 관한 별도 승인 이후에는 동일 발행인 내 또는 업종·시총·유동성·위험·실적 놀람·발표 세션을 맞춘 비교로 대형 공시 집중일과 한산한 날에 동일 경제 정보의 반응 시점이 다른지 본다. 시장 전체의 충격과 발표 예약 변경은 내생적일 수 있으므로 예정 발표와 실제 발표의 차이, 일정 변경과 같은 위약 사건, 사전 추세를 함께 본다. 비교할 정보는 G1에서 검증된 동일 경제 변수의 크기와 최초 공개성으로 고정한다. 사후에 현금흐름 변화와 이어지는 초기 반응 약화 및 후속 반응이 나타나는지 보되, 유동성 회복과 위험 노출·현금흐름 위험·예상수익 차이로 설명되는지를 별도로 확인한다. 무차별 발표 건수나 모든 SEC Item 2.02 중 가장 빠른 기록은 사건 정의로 쓰지 않는다. G3 판독은 현재 `NOT_EXECUTED`다.",
       "pr_titles": []
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "market-structure-discovery-s4",
@@ -4667,7 +5056,8 @@
         "research(s4): 정유 공급 제약과 시장구조 식별 가능성"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "market-valuation-macro-overlay-v1",
@@ -4834,6 +5224,30 @@
       "research/market_valuation_macro_overlay_v1/data/manifest.json",
       "research/market_valuation_macro_overlay_v1/evidence/us-signal-readiness.json",
       "research/market_valuation_macro_overlay_v1/protocol.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research/market_valuation_macro_overlay_v1/protocol.json",
+        "blob": "4113ec734ca50fffef9875842a7c29ba626d7714",
+        "terms": {
+          "costs": {
+            "US": {
+              "oneWayBps": 2.0,
+              "basis": "SPY / BIL half-spread plus fees, conservative; no tax"
+            },
+            "KR": {
+              "oneWayBps": 5.5,
+              "basis": "1.5bp commission + 4bp half-spread; domestic equity ETF sale is exempt from securities transaction tax"
+            },
+            "stress": [
+              1,
+              2,
+              3
+            ],
+            "executionDelaySensitivitySessions": 1
+          }
+        }
+      }
     ]
   },
   {
@@ -4890,7 +5304,8 @@
         "research: master integration preflight and synthetic receipt readiness"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "master-research-program-v1",
@@ -4990,7 +5405,8 @@
         "research: master research program v1 + alpha evidence sprint v2 — NO_EVIDENCE (KR 0 / US 0), outcome-blind"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "ml-strategy-tournament-independent-audit-v1",
@@ -5061,7 +5477,8 @@
         "fix(research): ML Tournament v2 integrity repair and fixed-path cash results"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "ml-strategy-tournament-v1",
@@ -5176,6 +5593,16 @@
     },
     "source_coverage_refs": [
       "research/ml_strategy_tournament_v1/results/data-eligibility.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research/ml_strategy_tournament_v1/config.json",
+        "blob": "857a941af0231780b2a963e4272e2d8183f20f2c",
+        "terms": {
+          "benchmark": "069500.KS",
+          "universe": "PIT Top120 by monthly KRX market cap, snapshot strictly older than the signal date (kr-alpha-atlas Phase B membership)"
+        }
+      }
     ]
   },
   {
@@ -5307,6 +5734,15 @@
     },
     "source_coverage_refs": [
       "research/ml_strategy_tournament_v2/refit-source-readiness.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research/ml_strategy_tournament_v2/config.json",
+        "blob": "b7a96949f3fa3582b7cccdaf1201169d6a211eee",
+        "terms": {
+          "rebalance": "V1_RECORDED_POST_TRADE_WEIGHTS_NORMALIZED_ONLY_FOR_1E_MINUS_6_ROUNDING"
+        }
+      }
     ]
   },
   {
@@ -5351,7 +5787,8 @@
         "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "narrative-intelligence",
@@ -5457,7 +5894,8 @@
         "research(narrative): NI-P1 v2 approval packet — GPT-6.2 Astra replaces rejected GPT-4.1 (HOLD)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "new-information-g0-v1",
@@ -5551,7 +5989,8 @@
         "research(g0): 새 정보축 사전심사 — DART 원천·반도체 IIP·조건부 연구 설계"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "next-alpha-program-v1",
@@ -5663,7 +6102,8 @@
         "research(reasoning-primitives): v1 카드 감사, 원장 v2, 결정론적 연결 검증 도구 (stacked on #394)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "next-alpha-research-direction-v1",
@@ -5719,7 +6159,8 @@
         "research: next alpha research direction v1 — priority decisions and outcome-free power gates"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "next-alpha-source-admission-v1",
@@ -5833,7 +6274,8 @@
     },
     "source_coverage_refs": [
       "research/next_alpha_source_admission_v1/results/guidance-historical-corpus-coverage.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "portfolio-edge-forensics-v1",
@@ -5889,7 +6331,8 @@
         "research: quantify fixed portfolio edge concentration and compounding"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "portfolio-realignment",
@@ -5939,7 +6382,8 @@
         "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "prospective-ops",
@@ -5978,7 +6422,8 @@
         "ops: prospective-ops-v1 — unattended prospective recorder + operations ledger (default OFF)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "reasoning-primitives-v1",
@@ -6087,7 +6532,8 @@
         "research(reasoning-primitives): correct RP-025 — SK hynix product revenue located in SEC filings (stacked on #395)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "research-integration-audit-20261111",
@@ -6166,7 +6612,8 @@
         "audit: 연구 통합 계보·CI 복구 결정·경제성 우선 원천 복구"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "research-integration-audit-20261124",
@@ -6224,7 +6671,8 @@
       "recorded_statement": "| #350~#356 | CI 성공 | #354 미국 결과는 #355에서 v3 입력으로 재실행됨(US E_H1 NOT_SUPPORTED → DIRECTIONAL_ONLY) |",
       "pr_titles": []
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "s2-decomposition-us-cocktail-v1",
@@ -6281,7 +6729,8 @@
         "| #346 KR/US [S2 분해·칵테일](../s2_decomposition_us_cocktail_v1/REPORT-ko.md) | KR 반도체 노출과 선택 분해, US 고정 25% 혼합 검증 | KR Top120·KODEX, US #343 입력 및 공개 복원 가격 일부 | KR 주도기 제외 구간 0 포함, MDD 열세. US 칵테일 SPY 열세 | 주도기 사후 분할, US 시총·CTVA 정정 전 및 복원 장부 공백 | KR 탐색, US 보존 전용 | 검증 기록 없음 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "selection-effect-followup-v1",
@@ -6332,7 +6781,8 @@
         "| #345 KR/US [선택 효과와 보유기간](../selection_effect_followup_v1/REPORT-ko.md) | SG1의 무작위 대조 및 US 가격+확인 효과가 보유 지평을 넘어 유지되는지 | KR 신호 고정, US source A 이탈 139개 대사. 2018–22 추가 이탈·가격/시총 계보 미완 | KR SG1 4주에서만 우호, 6/12개월 약함. US 복원 6개월 방향 신호와 장기 운용 열세가 공존 | US 시총·CTVA 교차대조 미확인 | KR 탐색, US 보존 전용 | 검증 기록 없음 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "stock-working-capital-v1",
@@ -6444,7 +6894,8 @@
       "research/stock_working_capital_v1/prelabel-support-readiness-v1.json",
       "research/stock_working_capital_v1/retained-join-v3-readiness.json",
       "research/stock_working_capital_v1/same-pair-controls-readiness-v1.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "track-b-pilot",
@@ -6537,7 +6988,8 @@
         "| #369 [Atlas 후속 강건성](../track_b_pilot/ATLAS-FOLLOWUP-ko.md) | 사건 제외, 깊이 단독 대조, 관찰 분류의 증분 확인 | 같은 보존 Atlas·사건 표본, 독립 표본 부족 | 독립 증거 부족, 투자 규칙 지명/비용 검증 없음 | 원 Atlas와 사후 규칙을 구분 | 서술·민감도 | 미개시 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "us-historical-market-recovery-v1",
@@ -6621,7 +7073,8 @@
         "Integrate US ETF benchmark and historical membership repairs"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "us-macro-cocktail-v1",
@@ -6699,7 +7152,8 @@
     },
     "source_coverage_refs": [
       "research/us_macro_cocktail_v1/protocol.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "us-nonreliance-source-pilot-v1",
@@ -6769,7 +7223,8 @@
         "research: SEC Item 4.02 accounting reliability source pilot (five filings, no outcomes)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "us-rank-independent-check-v1",
@@ -6825,7 +7280,8 @@
         "| #343 US [Top-K 독립 대조 준비](../us_rank_independent_check_v1/README-ko.md) | 의사결정일·공시일·체결일 정합과 순위 대사 | 공용 스냅샷·복원 자료 일부. #344 비공개 입력 교차검증 불가 | 대조 도구와 차이 후보. 신규 운용 증거 없음 | 시총·CTVA 교차대조 미확인 | 원천/감사 | 해당 없음 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "us-sec-fundamentals-v1",
@@ -6869,7 +7325,8 @@
         "research: connect 619 SEC total assets facts to US profitability inputs"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "us-selection-value-v1",
@@ -6952,6 +7409,21 @@
     },
     "source_coverage_refs": [
       "research/us_selection_value_v1/spec.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research/us_selection_value_v1/spec.json",
+        "blob": "d303c67b76776bc6da65586ee0a1ff7c7201b197",
+        "terms": {
+          "universe": {
+            "member": "S&P 500 member on the latest membership snapshot on or before the signal date; pilot identity holds (ticker reuse, malformed symbols, renames) inherited",
+            "common": "non-Financials, non-Real-Estate, priced with 253 exact sessions, identity admitted (MEMBERSHIP_CIK where the snapshot carries a CIK, else PIT_SINGLE_CIK), the pilot's four accounting fields fresh (report age <= 180 days), net income TTM, OCF TTM, prior-year OCF TTM and market cap proxy present",
+            "minimumNames": 30,
+            "survivorship": "names the replay never priced (departed issuers) are absent; SPY-relative results before 2023 are survivor-conditioned (biased upward); peer-relative selection compares names inside the same survivor-conditioned universe"
+          },
+          "costs": "pipeline.benchmark_alpha.REALISTIC_COSTS['US']: buy 8.0 bp, sell 8.3 bp; the same rates are charged to SPY and QQQ at entry and exit"
+        }
+      }
     ]
   },
   {
@@ -7062,7 +7534,48 @@
         "미국 Top K 자료 적격 감사와 정정 재무 풀 성과표"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": [
+      {
+        "path": "research/us_topk_market_cap_v1/protocol.json",
+        "blob": "20966909f12f5e72aacf95e33ebd0ed6bf42397f",
+        "terms": {
+          "costs": {
+            "buy_bps": 8.0,
+            "cash_rate": 0,
+            "sell_bps": 8.3,
+            "source": "existing US decision pilot realistic costs; self financing; SPY same costs"
+          },
+          "entry": "First US session after signal at close",
+          "exit": "entry session index + H at close; maturity as-of 2026-11-13",
+          "holding_rules": [
+            "Dividend reinvestment on the registered total-return basis; never apply dividends to TR twice",
+            "Known cash terminal proceeds stay zero-interest USD; verified stock successor stays invested under documented contract",
+            "Unresolved fractional settlement or rights remains unavailable; no invented share count, no replacement of selected security"
+          ],
+          "horizons": [
+            126,
+            252
+          ],
+          "rank_freeze": "Persist every selected company/security, weight, all-universe cap evidence and K-specific boundary status privately, hash ranking files before opening forward holding-return data or evaluating a path",
+          "universe": {
+            "company_group": "Dated issuer CIK and attested successor identity; multi-class company counted once",
+            "held_security": "Lexicographically first current S&P listed common class within the verified company; rank/weight by company cap; unlisted common classes included only under documented economic-equivalence total-cap convention",
+            "missing_boundary": "For each K separately, block if any missing member or company/class cap without a defensible upper bound can reach the K cutoff; publish uncertainty, never assign zero",
+            "primary": "All companies in the S&P500 dated membership strictly before signal; include Financials, Real Estate and unclassified sectors; no four-factor requirement",
+            "qualifications": [
+              "Official dated full-index float-cap rank only if membership, company/class mapping and index float capitalization are verified",
+              "Observed-snapshot reported-total-cap results must be separately labelled; do not call them index float capitalization",
+              "Corrected-financial-pool results labelled with that entire pool; incomplete cap coverage blocks K, no survivors-only re-ranking"
+            ]
+          },
+          "weights": [
+            "equal_company",
+            "company_market_cap"
+          ]
+        }
+      }
+    ]
   },
   {
     "study_key": "xman-mission-02",
@@ -7134,7 +7647,8 @@
       "recorded_statement": "P/R/F1은 백분율이며 분모가 0인 칸은 —다. A 시간은 파서 실행, B는 문서 읽기·판정의 벽시계 창이며 최종 JSON 조립을 제외한다. 서로 다른 시간 경계를 동일 컴퓨팅 비용으로 해석하지 않는다.",
       "pr_titles": []
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "xman-mission-03",
@@ -7181,7 +7695,8 @@
       "recorded_statement": "# Mission 03 · 폐기물 처리업의 상대 ROIC 지속성",
       "pr_titles": []
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "xman-mission-04",
@@ -7255,6 +7770,33 @@
     },
     "source_coverage_refs": [
       "research/xman_mission_04/source-audit.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research/xman_mission_04/protocol.json",
+        "blob": "aad9f091a71b13bdb9017e7114fc741b1122a0ad",
+        "terms": {
+          "universe": {
+            "accounting": "Frozen KR repaired candidate annual report code 11011, DART CFS KRW, one matching dated receipt, unique issuer fiscal year by DART corpCode and stable ticker. Annual report integer current-year amounts only. If year is t, receipt must be on or after Jan 1 of t+1 and strictly before June 1 of t+1. A single observed later vintage is not backfilled. Audit reports rejected paths separately.",
+            "classification": "Existing KR membership v4 coarse crosswalk even though the foundation failed its portfolio gates. Use intervals dated May 31 of t+1, start inclusive and end exclusive. Exclude UNKNOWN, preferred-share reconstructed links, FINANCIALS and group-years below eight eligible issuers. No forward fill of an unknown group. Industry changes remain in absolute-margin forecasts and are shown separately in the rank attrition denominator.",
+            "origins": {
+              "1": [
+                2016,
+                2024
+              ],
+              "3": [
+                2016,
+                2022
+              ]
+            },
+            "minimumEligibleGroup": 8,
+            "minimumRevenueKRW": 1000000000,
+            "robustRevenueKRW": 10000000000,
+            "maximumAbsMargin": 1,
+            "validationStart": 2021
+          }
+        }
+      }
     ]
   },
   {
@@ -7309,7 +7851,8 @@
     },
     "source_coverage_refs": [
       "research/xman_mission_05/source-audit.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "market-research-workbench",
@@ -7346,7 +7889,8 @@
         "Add Market Research Workbench static site, data pipeline, and Pages deployment"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "short-term-direction-model",
@@ -7410,7 +7954,8 @@
         "ops(fred): live-only candidate path on top of #386 — receipt, census, label/boundary checks, scoped HOLD (inactive)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "short-term-trade-engine",
@@ -7464,7 +8009,8 @@
         "Institutional-grade signal stack: fix 100% probabilities, validated-only picks"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "sentiment-breadth",
@@ -7519,7 +8065,8 @@
         "Fix three absence-read-as-a-value defects, and gate the class in CI"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "market-regime-consensus",
@@ -7582,7 +8129,8 @@
         "Explain macro regime and consensus decisions"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "sector-factor-rotation",
@@ -7638,7 +8186,8 @@
         "v2: 검증 가능·출처 명확·시점 일치 투자 리서치 대시보드"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "fractional-kelly",
@@ -7711,7 +8260,8 @@
         "Require non-negative Brier skill before a probability sizes a position"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "four-factor-production",
@@ -7780,7 +8330,8 @@
         "portfolio-validation: give value and quality their own rank IC, not just the blend"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "entry-state",
@@ -7836,7 +8387,8 @@
         "entry-selection-separation-v1: alpha decides who, entry state decides how fast"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "institutional-13f",
@@ -7882,7 +8434,8 @@
         "ops(13f): offline SEC bulk archive admission without runner egress"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "portfolio-validation",
@@ -7947,7 +8500,8 @@
         "portfolio-validation: give value and quality their own rank IC, not just the blend"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "opportunity-model",
@@ -8008,7 +8562,8 @@
       "decision": "both opportunity and warning radars rejected (accepted:false), decile monotonicity negative on the winner",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "regional-rotation-validation-v1",
@@ -8073,7 +8628,8 @@
         "research: validate regional rotation v1 against static regional controls"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "benchmark-relative-alpha-v1",
@@ -8132,7 +8688,8 @@
       "decision": "BENCHMARK_NOT_BEATEN, 3-axis confound, superseded",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "selection-value-decomposition-v1",
@@ -8192,7 +8749,8 @@
       "decision": "own hypothesis refuted by its own pre-specified test",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "switch-hurdle-v1",
@@ -8243,7 +8801,8 @@
       "decision": "thin positive separation, not a promotion, stays a challenger",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "signal-persistence-v1",
@@ -8296,7 +8855,8 @@
       "decision": "contains zero on every rung",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "alpha-reliability-v1",
@@ -8355,7 +8915,8 @@
       "decision": "confidence rung separated in the wrong direction; persistence rung contains zero",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "alpha-risk-separation-v1",
@@ -8417,7 +8978,8 @@
       "decision": "contains zero, benchmark not beaten",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "dynamic-breadth-v1",
@@ -8470,7 +9032,8 @@
       "decision": "contains zero",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "region-quota-removal-v1",
@@ -8525,7 +9088,8 @@
       "decision": "point estimate worse, contains zero",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "entry-selection-separation-v1",
@@ -8577,7 +9141,8 @@
       "decision": "large favourable point estimate, contains zero",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "lowvol-alpha-separation-v1",
@@ -8627,7 +9192,8 @@
       "decision": "CASE_D_KEEP_THE_SLEEVE",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "alpha-calibration-resolution-v1",
@@ -8680,7 +9246,8 @@
       "decision": "CASE_B_does_not_help",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "four-factor-signal-attribution-audit-v1",
@@ -8733,7 +9300,8 @@
       "decision": "none significant, all region-sign-unstable",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "fundamental-acceleration-discovery-v1",
@@ -8789,7 +9357,8 @@
       "decision": "CASE_D_NO_DISCOVERY_EVIDENCE",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "regional-alpha-model-v1",
@@ -8848,7 +9417,8 @@
       "decision": "EXECUTED 2026-09-23 (run 35826122755): classification {US: NO_MODEL_EVIDENCE, KR: NO_MODEL_EVIDENCE}; frozen manifest 381899 rows hash 6261031bf59e725ca58342e4f320a8ed62e5d4e797dc6f580c2d372a830543b7; report artifact uploaded to CI but never committed to docs/results/ (that omission, not non-execution, caused the original PENDING_EXECUTION mislabel)",
       "source": "docs/results/alpha-information-inventory-v1.json"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "alpha-information-inventory-v1",
@@ -8906,7 +9476,8 @@
         "alpha-research-foundation-v2: research ledger correction + data foundation (no model, no backtest)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "us-factor-inventory-v1",
@@ -8964,7 +9535,8 @@
     "source_coverage_refs": [
       "docs/us-readiness/us-factor-inventory-v1.json",
       "docs/us-readiness/us-multifactor-pit-readiness-v1.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "us-capital-allocation-alpha-v1",
@@ -9041,7 +9613,8 @@
         "US Alpha Research Phase 2: PIT data repair diagnosis and outcome-blind opportunity diagnostics"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "us-cash-profitability",
@@ -9117,6 +9690,26 @@
     "source_coverage_refs": [
       "docs/us-readiness/us-cash-profitability-exploratory-preflight-v1.json",
       "docs/us-readiness/us-cash-profitability-exploratory-readiness-v2.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "docs/us-readiness/us-cash-profitability-study-protocol-v1.json",
+        "blob": "75ce68ff31b64490d3f3c1fccdab349b379ef31d",
+        "terms": {
+          "horizons": {
+            "primarySessions": 63,
+            "whyPrimary": "one quarterly filing cycle: the information set is refreshed every ~63 sessions, so H63 uses each vintage for its natural life; it matures in ~3 months and each window spans fewer terminal events than H126/H252. Power does NOT decide it, and no power figure for the primary spread exists yet (see powerPlanning). The illustrative rank-IC proxy is roughly horizon-neutral if the IC grows like sqrt(horizon) (IC/MDE_IC at 5 years: H21 31.6c, H63 32.0c, H126 33.1c, H252 38.4c for IC_21 = c), which is a statement about rank IC only",
+            "secondarySessions": [
+              21,
+              126
+            ],
+            "descriptiveOnlySessions": [
+              252
+            ],
+            "secondaryCannotRescuePrimary": true
+          }
+        }
+      }
     ]
   },
   {
@@ -9172,7 +9765,16 @@
         "Weekly Decision Session Integrity"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": [
+      {
+        "path": "docs/weekly-decision/weekly-passive-first-v1-weekly-replay-protocol.json",
+        "blob": "ce53d3f353408a8c8387cfdac32ba6f2993737d0",
+        "terms": {
+          "costs": "Identical dated cost table (benchmark_alpha.REALISTIC_COSTS; KR ETF leg without securities transaction tax), charged on every traded weight at every weekly execution."
+        }
+      }
+    ]
   },
   {
     "study_key": "us-decision-pilot-v1",
@@ -9225,7 +9827,26 @@
         "US decision pilot: frozen strategy comparison with forensic audit disclosures"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": [
+      {
+        "path": "docs/us-decision-pilot-v1-protocol.json",
+        "blob": "e0f0c8bdcbd5685f6437e10f2fd36d9e17cfad6b",
+        "terms": {
+          "universe": "Dated S&P500 snapshot strictly before signal; verified issuer links only; exclude Financials/Real Estate and unclassified sectors. No current-survivor universe backfill.",
+          "costs": {
+            "source": "pipeline.benchmark_alpha.REALISTIC_COSTS[US]",
+            "commissionBps": 5.0,
+            "fullSpreadBps": 6.0,
+            "sellTaxBps": 0.3,
+            "buyBps": 8.0,
+            "sellBps": 8.3,
+            "cashRate": 0,
+            "costPayment": "self-financing; pay fees before setting post-trade weights; gross shadow path for drag"
+          }
+        }
+      }
+    ]
   },
   {
     "study_key": "winner-inflection-discovery",
@@ -9308,6 +9929,21 @@
     "source_coverage_refs": [
       "docs/winner-inflection-discovery/admission-review-v2/source-audit.json",
       "docs/winner-inflection-discovery/readiness.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "docs/winner-inflection-discovery/protocol-v1.json",
+        "blob": "d1929989195663793c3cc53eab85ebf407d8cdd0",
+        "terms": {
+          "universe": {
+            "KR": "strict-prior monthly historical Top120; retain departures, halts and unresolved identities in census",
+            "US": "strict-prior historical S&P500 community snapshots; retain departures and malformed symbols in census",
+            "wholeMarketInferenceAllowed": false,
+            "financialAndRealEstate": "separate strata; primary nonfinancial cohort requires explicit dated classification approval",
+            "identity": "no current survivors filter, ticker-reuse bridging or successor substitution without dated evidence"
+          }
+        }
+      }
     ]
   },
   {
@@ -9348,7 +9984,8 @@
         "Decision Optionality v1: isolate entry, retention and trading policy value"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "rp1-c1-us-exposure-ladder-replication-v1",
@@ -9401,7 +10038,8 @@
         "research(C1): archive exact one-shot US result bytes and hash-verification receipt (run 40082205870)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "rp1-b-h1-state-v1",
@@ -9449,7 +10087,8 @@
         "research(B-H1): owner-review outcome contract draft; LIVE evaluation remains blocked"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "rp1-c-risk-state",
@@ -9486,7 +10125,8 @@
         "Track C #266 follow-up: reject non-int stored layer state in receipt validator"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "rp1-d-composition",
@@ -9525,7 +10165,8 @@
         "Track D: evidence-qualified readiness and numeric passive-fallback fix"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "rp1-d-v2-endogenous-breadth-v1",
@@ -9562,7 +10203,8 @@
         "research(D v2): preregister endogenous 0–10+ stock count against the regional ETF (inactive)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-selection-challenger-v1",
@@ -9618,7 +10260,51 @@
         "research(KR): pre-registered prospective stock-selection challenger (kr-selection-challenger-v1) + fail-closed bar integrity"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": [
+      {
+        "path": "docs/research-program/specs/kr-selection-challenger-v1.json",
+        "blob": "bc0fbef2777e414faf9710397f23bc0342dcdd17",
+        "terms": {
+          "universe": {
+            "source": "longTerm.regions.KR.validationCrossSection of the validated production artifact data/site-data.json built by .github/workflows/ledger.yml (production-eligible names: dataInsufficient excluded by longterm.build). The same rows feed every book.",
+            "rowRules": [
+              "ticker matches NNNNNN.KS or NNNNNN.KQ",
+              "first occurrence of a ticker only",
+              "details[ticker].asOf equals the signal session",
+              "details[ticker].lastClose finite and positive"
+            ],
+            "missingRule": "A missing, non-finite or out-of-range feature excludes the name from that book only and is counted by reason. Nothing is imputed, carried forward or replaced with 0.",
+            "survivorship": "The universe is the one the production build resolves at the signal date. Prospectively that is point-in-time by construction; a later delisting is graded through the outcome rules, never by dropping the name."
+          },
+          "horizonsSessions": [
+            126,
+            252
+          ]
+        }
+      },
+      {
+        "path": "research_specs/kr-selection-challenger-v1.json",
+        "blob": "728e9a8195f735cb66942a8b3c55fb73535aa013",
+        "terms": {
+          "universe": {
+            "source": "longTerm.regions.KR.validationCrossSection of the validated production artifact data/site-data.json built by ledger.yml (production-eligible names: dataInsufficient excluded by longterm.build). The same rows feed every book.",
+            "rowRules": [
+              "ticker matches NNNNNN.KS or NNNNNN.KQ",
+              "first occurrence of a ticker only",
+              "details[ticker].asOf equals the signal session",
+              "details[ticker].lastClose finite and positive"
+            ],
+            "missingRule": "A missing, non-finite or out-of-range feature excludes the name from that book only and is counted by reason. Nothing is imputed, carried forward or replaced with 0.",
+            "survivorship": "The universe is the one the production build resolves at the signal date. Prospectively that is point-in-time by construction; a later delisting is graded through the outcome rules, never by dropping the name."
+          },
+          "horizonsSessions": [
+            126,
+            252
+          ]
+        }
+      }
+    ]
   },
   {
     "study_key": "kr-selection-challenger-v2-accounting",
@@ -9661,7 +10347,19 @@
         "research(KR): prospective accounting challenger — PIT DART value with business confirmation (kr-selection-challenger-v2-accounting)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": [
+      {
+        "path": "docs/research-program/specs/kr-selection-challenger-v2-accounting.json",
+        "blob": "ea84ab46f01cf463add53c70b23afcb1cc7a730c",
+        "terms": {
+          "horizonsSessions": [
+            126,
+            252
+          ]
+        }
+      }
+    ]
   },
   {
     "study_key": "c1c-asymmetric-exit-reentry",
@@ -9720,7 +10418,8 @@
         "research(C1c): design asymmetric hard-exit × fast-reentry experiment (no execution)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "c2-fixed-exposure-attribution-v1",
@@ -9761,16 +10460,18 @@
       }
     ],
     "decision_evidence": {
-      "class": "ORIGINAL_RECORD_REFERENCE",
+      "class": "PRESERVED_CLOSURE",
       "source": "research/c2_closure/C2-CLOSURE-ko.md",
       "recorded_statement": "**종결 판정: `NO_SELECTION_EVIDENCE_CI_CONTAINS_ZERO`.** 종목선택 우위의 증거가 없다. C2는 재실행, 재최적화, 파생 모델 개발을 하지 않고 여기서 닫는다. PR #326은 병합하지 않는다.",
       "pr_titles": [
         "research(C2): fixed-exposure attribution — Codex F1–F6 applied, packet rev2, READY_FOR_INDEPENDENT_REAUDIT (NOT EXECUTED)",
         "DO NOT MERGE — branch-only C2 one-shot via the Probes dispatcher (not run)",
         "fix(research): KR 주주수익 원천 v2·전향 기록기 인수 및 PR 정리"
-      ]
+      ],
+      "closure_code": "NO_SELECTION_EVIDENCE_CI_CONTAINS_ZERO"
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-alpha-atlas-registry-v1",
@@ -9838,6 +10539,15 @@
     },
     "source_coverage_refs": [
       "research_specs/kr-alpha-atlas-registry-v1.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/kr-alpha-atlas-registry-v1.json",
+        "blob": "48a4ccc2a39fb1b1305ecb56c84753a722a1e353",
+        "terms": {
+          "benchmark": "069500.KS"
+        }
+      }
     ]
   },
   {
@@ -9895,7 +10605,8 @@
       "scripts/run_kr_alpha_atlas_phase_c_amended.py"
     ],
     "saved_results": [
-      "docs/results/kr-alpha-atlas-phase-c-preoutcome-audit.json"
+      "docs/results/kr-alpha-atlas-phase-c-preoutcome-audit.json",
+      "docs/kr-alpha-research-final-development-assessment.md"
     ],
     "prior_evidence": null,
     "original_terms": {
@@ -9974,17 +10685,108 @@
     },
     "document_evidence": [],
     "decision_evidence": {
-      "class": "ORIGINAL_RECORD_REFERENCE",
-      "source": "research_specs/kr-alpha-atlas-phase-c-v1.json",
+      "class": "SEALED_ARCHIVE_AND_PHASE_D_ASSESSMENT",
+      "source": "docs/kr-alpha-research-final-development-assessment.md",
       "recorded_statement": null,
       "pr_titles": [
         "Fix: Phase C 006800 source integrity and final pre-outcome readiness",
         "Fix: Phase C matrix reproducibility before outcome access",
         "Research: Phase D final KR Alpha Atlas development assessment (no rerun)"
-      ]
+      ],
+      "source_blob": "893fe2c0cdd567a892b6e8b838e09389301a22b8",
+      "decision": "BY/Holm passes 0; prospectiveNominations=[]; Level 4 NOT_TRIGGERED. Original C result artifact 11665805144."
     },
     "source_coverage_refs": [
       "research_specs/kr-alpha-atlas-phase-c-v1.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/kr-alpha-atlas-phase-c-v1.json",
+        "blob": "e5fd8102d3ba71258bd626bd171c849114876d86",
+        "terms": {
+          "benchmark": "069500.KS",
+          "universe": {
+            "broaderUniverse": {
+              "reason": "on average 196 qualified names sit outside the Top120, but only 34.0% of those name-months have a visible DART filing in the sealed store, and there is no price panel, industry label or terminal economics for them",
+              "reason_ko": "유동성 기준을 통과하는 종목 중 상위 120 밖은 평균 196개이지만, 그 종목-월 중 봉인된 저장소에 보이는 DART 공시가 있는 비율은 34.0%뿐이고, 가격 패널·산업 라벨·상장폐지 대가 자료도 없습니다.",
+              "status": "BROADER_UNIVERSE_NOT_READY_KEEP_TOP120"
+            },
+            "firstDate": "2013-01-04",
+            "lastDate": "2026-09-11",
+            "memberDates": 85680,
+            "source": "KRX sto/stk_bydd_trd monthly snapshot strictly older than the signal date",
+            "universeId": "PIT_KRX_TOP120",
+            "weeklyDates": 714
+          },
+          "horizons": [
+            21,
+            63,
+            126,
+            252
+          ],
+          "chronology": {
+            "trainingStart": "2013-01-04",
+            "evaluationYears": [
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026
+            ],
+            "refit": "ANNUAL_EXPANDING",
+            "purge": "target exit strictly before training cutoff",
+            "embargoSessions": 21,
+            "cutoff": "21 KR sessions before first registered weekly signal of evaluation year",
+            "minTrainingDates": 104,
+            "minNamesPerTrainingDate": 30,
+            "outcomeSelection": false
+          },
+          "costs": {
+            "commissionBps": 5.0,
+            "quotedSpreadBps": 12.0,
+            "benchmarkEachWayBps": 15.0,
+            "commissionSpreadSource": "docs/kr-alpha-atlas-methodology.md",
+            "sellTaxSource": "pipeline/benchmark_alpha.py REALISTIC_COSTS[KR].sellTaxSchedule",
+            "sellTaxSchedule": [
+              {
+                "effectiveFrom": "1900-01-01",
+                "sellTaxBps": 30.0
+              },
+              {
+                "effectiveFrom": "2019-06-03",
+                "sellTaxBps": 25.0
+              },
+              {
+                "effectiveFrom": "2021-01-01",
+                "sellTaxBps": 23.0
+              },
+              {
+                "effectiveFrom": "2023-01-01",
+                "sellTaxBps": 20.0
+              },
+              {
+                "effectiveFrom": "2024-01-01",
+                "sellTaxBps": 18.0
+              },
+              {
+                "effectiveFrom": "2025-01-01",
+                "sellTaxBps": 15.0
+              },
+              {
+                "effectiveFrom": "2026-01-01",
+                "sellTaxBps": 20.0
+              }
+            ],
+            "benchmarkCostIsAssumption": true
+          }
+        }
+      }
     ]
   },
   {
@@ -10065,6 +10867,23 @@
     },
     "source_coverage_refs": [
       "research_specs/alpha-opportunity-model-v1.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/alpha-opportunity-model-v1.json",
+        "blob": "db1d850f1b3ecf2ccc2b8a8720e6088eb6a16395",
+        "terms": {
+          "horizons": [
+            21,
+            126
+          ],
+          "universe": {
+            "US": "strictly earlier pinned dated constituent observation; upstream observation time is conservative availability, not retroactive event date",
+            "KR": "strictly earlier KRX monthly ranked top120 snapshot; no current-member union",
+            "survivorship": "keep former/delisted names present in observations; absent endpoints remain missing, never substituted; source observations do not prove complete delisting coverage"
+          }
+        }
+      }
     ]
   },
   {
@@ -10144,6 +10963,23 @@
     },
     "source_coverage_refs": [
       "research_specs/alpha-opportunity-model-v2.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/alpha-opportunity-model-v2.json",
+        "blob": "48948cfd3547ec82221e5b5a818aea2086d3a4ef",
+        "terms": {
+          "horizons": [
+            21,
+            126
+          ],
+          "universe": {
+            "US": "strictly earlier pinned dated constituent observation; upstream observation time is conservative availability, not retroactive event date",
+            "KR": "strictly earlier KRX monthly ranked top120 snapshot; no current-member union",
+            "survivorship": "keep former/delisted names present in observations; absent endpoints remain missing, never substituted; source observations do not prove complete delisting coverage"
+          }
+        }
+      }
     ]
   },
   {
@@ -10234,6 +11070,18 @@
     },
     "source_coverage_refs": [
       "research_specs/alpha-opportunity-model-v3.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/alpha-opportunity-model-v3.json",
+        "blob": "2423a97c987698083a5b8e396971d439625ec93f",
+        "terms": {
+          "horizons": [
+            21,
+            126
+          ]
+        }
+      }
     ]
   },
   {
@@ -10337,6 +11185,18 @@
     },
     "source_coverage_refs": [
       "research_specs/alpha-opportunity-model-v4.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/alpha-opportunity-model-v4.json",
+        "blob": "fb6b5e104643a0ae05c3208c33dfdf11f828980b",
+        "terms": {
+          "horizons": [
+            21,
+            126
+          ]
+        }
+      }
     ]
   },
   {
@@ -10537,6 +11397,18 @@
     },
     "source_coverage_refs": [
       "research_specs/alpha-opportunity-model-v5.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/alpha-opportunity-model-v5.json",
+        "blob": "ca044c542fc81c0a19729e1048528a752033ef10",
+        "terms": {
+          "horizons": [
+            21,
+            126
+          ]
+        }
+      }
     ]
   },
   {
@@ -10663,6 +11535,28 @@
     },
     "source_coverage_refs": [
       "research_specs/kr-model-overlay-portfolio-v1.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/kr-model-overlay-portfolio-v1.json",
+        "blob": "5dc96b8ac88961b84f8402eaceba207f49067cf0",
+        "terms": {
+          "benchmark": "069500.KS",
+          "horizons": [
+            126,
+            252
+          ],
+          "rebalance": {
+            "anchorsIndependentOfEndDate": true,
+            "betweenAnchors": "drifted holdings, no daily retarget",
+            "execution": "anchor close strictly later than signal",
+            "origin": "2015-01-01",
+            "signal": "preceding completed weekly KR signal",
+            "strideKrSessions": 21
+          },
+          "universe": "strictly previous KRX monthly ranked top120; no current-member union"
+        }
+      }
     ]
   },
   {
@@ -10898,6 +11792,19 @@
     },
     "source_coverage_refs": [
       "research_specs/kr-factor-anatomy-v1.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/kr-factor-anatomy-v1.json",
+        "blob": "8fbc99ba5fdb5d89f3e9e4dfcb18a720fe7c0991",
+        "terms": {
+          "benchmark": "069500.KS",
+          "horizons": [
+            126,
+            252
+          ]
+        }
+      }
     ]
   },
   {
@@ -11016,6 +11923,25 @@
     },
     "source_coverage_refs": [
       "research_specs/kr-top120-regime-review-v1.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/kr-top120-regime-review-v1.json",
+        "blob": "36c7b55963ebb651e8e6f1319de853b676060358",
+        "terms": {
+          "benchmark": "069500.KS",
+          "horizons": [
+            126,
+            252
+          ],
+          "universe": {
+            "membership": "The anatomy's strictly-previous KRX monthly top-120 PIT membership, unchanged. No Top300, no survivor substitution, no zero fill.",
+            "primary": "PIT_TOP120_LARGE_CAP_ANALYSIS_UNIVERSE",
+            "scopeStatement": "SCOPE: point-in-time TOP-120 KRX market-capitalisation LARGE CAPS only (260 securities ever held that rank, 2013-2026). Nothing here describes the whole Korean market, mid caps or small caps.",
+            "terminalDiscipline": "Primary V1_TERMINAL_DISCIPLINE only (an observation contributes only if MATURED and ELIGIBLE under the sealed v1 terminal rule). The anatomy's ALL_OBSERVED_ENDPOINTS sensitivity is not repeated."
+          }
+        }
+      }
     ]
   },
   {
@@ -11113,6 +12039,20 @@
     },
     "source_coverage_refs": [
       "research_specs/kr-industry-opportunity-anatomy-v1.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/kr-industry-opportunity-anatomy-v1.json",
+        "blob": "92e74fa8c542709f50939ab2a4c2c861072bd953",
+        "terms": {
+          "benchmark": "069500.KS",
+          "horizons": [
+            63,
+            126,
+            252
+          ]
+        }
+      }
     ]
   },
   {
@@ -11215,6 +12155,20 @@
     "source_coverage_refs": [
       "docs/results/kr-stock-within-industry-anatomy-v1-readiness.json",
       "research_specs/kr-stock-within-industry-anatomy-v1.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/kr-stock-within-industry-anatomy-v1.json",
+        "blob": "423b7cbcee53e569bca3be8a97f4f66b2f2a1072",
+        "terms": {
+          "benchmark": "069500.KS",
+          "horizons": [
+            63,
+            126,
+            252
+          ]
+        }
+      }
     ]
   },
   {
@@ -11280,6 +12234,38 @@
     "source_coverage_refs": [
       "docs/results/kr-market-risk-anatomy-v1-readiness.json",
       "research_specs/kr-market-risk-anatomy-v1-design.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/kr-market-risk-anatomy-v1-design.json",
+        "blob": "d88619c5a0015d092a12714c6afb91b24937ba97",
+        "terms": {
+          "horizons": {
+            "byFamily": {
+              "FAST_MARKET_BREAK": [
+                21,
+                63
+              ],
+              "KR_MARKET_INTERNALS": [
+                21,
+                63
+              ],
+              "SLOW_VULNERABILITY": [
+                126,
+                252
+              ],
+              "TRANSITION_FINANCIAL_STRESS": [
+                63,
+                126
+              ]
+            },
+            "common": [
+              63,
+              126
+            ]
+          }
+        }
+      }
     ]
   },
   {
@@ -11358,7 +12344,8 @@
     "source_coverage_refs": [
       "docs/results/kr-market-risk-anatomy-v2-readiness.json",
       "research_specs/kr-market-risk-anatomy-v2.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-market-risk-model-v1",
@@ -11433,7 +12420,8 @@
     "source_coverage_refs": [
       "research_specs/kr-market-risk-model-v1-prospective-registration.json",
       "research_specs/kr-market-risk-model-v1.json"
-    ]
+    ],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-integrated-alpha-portfolio-v1",
@@ -11556,6 +12544,15 @@
     "source_coverage_refs": [
       "docs/results/kr-integrated-alpha-portfolio-v1-readiness.json",
       "research_specs/kr-integrated-alpha-portfolio-v1.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/kr-integrated-alpha-portfolio-v1.json",
+        "blob": "52e2982845112c14f90c160754c0a74f0f6bbd56",
+        "terms": {
+          "benchmark": "069500.KS"
+        }
+      }
     ]
   },
   {
@@ -11688,6 +12685,38 @@
     },
     "source_coverage_refs": [
       "research_specs/kr-alpha-discovery-tournament-v1.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/kr-alpha-discovery-tournament-v1.json",
+        "blob": "0ad43758515b087564ede9b9ca785695e36ebc07",
+        "terms": {
+          "benchmark": "069500.KS",
+          "horizons": {
+            "innerBlock": 21,
+            "primary": 126,
+            "secondary": 252,
+            "secondaryRole": "descriptive evaluation of the same H126 process predictions; never trained on; cannot rescue"
+          },
+          "selection": {
+            "K": 3,
+            "minCoverage": 0.9,
+            "minIcFoldShare": [
+              2,
+              3
+            ],
+            "minNamesPerIcDate": 20,
+            "step1Stability": {
+              "calibration": "pooled HAC calibration slope of the candidate's out-of-fold predictions > 0 (no catastrophic calibration failure)",
+              "coverage": "predictions for at least 90% of label-eligible validation name-dates",
+              "directionalIcFoldShare": "mean within-date Spearman IC (score vs realised H126 return rank) > 0 on at least ceil(2/3 x valid folds) inner folds",
+              "economics": "finite inner economic score on every economic fold"
+            },
+            "step2Rank": "survivors ranked by mean inner economic score: annualised net log growth of (common translator portfolio) minus (100% passive) on anchor-spaced 21-session blocks of V2 and V3; ties by candidate id",
+            "step3Ensemble": "walk the ranked survivors and keep the best candidate of each family until K = 3 (diversity); equal weights on calibrated expected incremental returns; 1 or 2 survivors -> an ensemble of those; 0 survivors -> PASSIVE_DEFAULT for that outer year (PASSIVE_DEFAULT_INSUFFICIENT_INNER_EVIDENCE when fewer than 3 valid inner folds or 2 finite economic folds existed, PASSIVE_DEFAULT_NO_STABLE_CANDIDATE otherwise)"
+          }
+        }
+      }
     ]
   },
   {
@@ -11746,7 +12775,8 @@
         "Explain macro regime and consensus decisions"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "liquidity-attention",
@@ -11800,7 +12830,8 @@
         "alpha-research-foundation-v2: research ledger correction + data foundation (no model, no backtest)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "accounting-quality",
@@ -11854,7 +12885,8 @@
         "alpha-research-foundation-v2: research ledger correction + data foundation (no model, no backtest)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-alpha-signal-v2",
@@ -11923,7 +12955,8 @@
         "Data: KR Alpha Atlas Phase B — PIT feature matrix and readiness"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "risk-diagnosis",
@@ -11973,7 +13006,8 @@
         "Stop reporting an uncomputable moving average as \"below it\""
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "nps-allocation",
@@ -12013,7 +13047,8 @@
         "Strengthen 13F, NPS, and macro environment UX"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "rp1-a0",
@@ -12060,7 +13095,8 @@
         "Track A: KR A0 measurability and WP6 prospective receipt preview"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "rp1-study-a",
@@ -12123,7 +13159,8 @@
         "Track A: KR A0 measurability and WP6 prospective receipt preview"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "rp1-study-b",
@@ -12181,7 +13218,8 @@
         "Track B: B-H1 market-state receipt preview (no ledger, no collection)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "rp1-study-c",
@@ -12246,7 +13284,8 @@
         "Track C: KR C0-C3 risk-state receipt preview (no ledger, no collection, no US)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "alpha-inference-calibration",
@@ -12365,6 +13404,140 @@
     "source_coverage_refs": [
       "research_specs/alpha-inference-calibration-v4.json",
       "research_specs/alpha-inference-calibration-v5.json"
+    ],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/alpha-inference-calibration-v1.json",
+        "blob": "9896735bde0c236ca9ead5bfb1fdfef461663195",
+        "terms": {
+          "horizons": {
+            "21": {
+              "forwardSessions": 21,
+              "calendarWeeks": [
+                78,
+                156
+              ],
+              "candidateBlocks": [
+                5,
+                10
+              ],
+              "primaryBlock": 10
+            },
+            "126": {
+              "forwardSessions": 126,
+              "calendarWeeks": [
+                312,
+                624
+              ],
+              "candidateBlocks": [
+                26,
+                52,
+                104
+              ],
+              "primaryBlock": 52
+            }
+          }
+        }
+      },
+      {
+        "path": "research_specs/alpha-inference-calibration-v2.json",
+        "blob": "52d94cd57d41f39fca5ea1c45a46cc0148ead9dd",
+        "terms": {
+          "horizons": {
+            "21": {
+              "forwardSessions": 21,
+              "calendarWeeks": [
+                78,
+                156
+              ],
+              "candidateBlocks": [
+                5,
+                10
+              ],
+              "primaryBlock": 10
+            },
+            "126": {
+              "forwardSessions": 126,
+              "calendarWeeks": [
+                312,
+                624
+              ],
+              "candidateBlocks": [
+                26,
+                52,
+                104
+              ],
+              "primaryBlock": 52
+            }
+          }
+        }
+      },
+      {
+        "path": "research_specs/alpha-inference-calibration-v3.json",
+        "blob": "5dcd4b18911c37899cf0592a99da374df797c5dd",
+        "terms": {
+          "horizons": {
+            "21": {
+              "forwardSessions": 21,
+              "calendarWeeks": [
+                78,
+                156
+              ]
+            },
+            "126": {
+              "forwardSessions": 126,
+              "calendarWeeks": [
+                312,
+                624
+              ]
+            }
+          }
+        }
+      },
+      {
+        "path": "research_specs/alpha-inference-calibration-v4.json",
+        "blob": "bb705d725b5ce282ce0622df774a88c0c9a2a66b",
+        "terms": {
+          "horizons": {
+            "21": {
+              "forwardSessions": 21,
+              "calendarWeeks": [
+                78,
+                156
+              ]
+            },
+            "126": {
+              "forwardSessions": 126,
+              "calendarWeeks": [
+                312,
+                624
+              ]
+            }
+          }
+        }
+      },
+      {
+        "path": "research_specs/alpha-inference-calibration-v5.json",
+        "blob": "302aeb99fe14c8e0a4727ac8c449a09df617ffcc",
+        "terms": {
+          "horizons": {
+            "21": {
+              "forwardSessions": 21,
+              "calendarWeeks": [
+                78,
+                156
+              ]
+            },
+            "126": {
+              "forwardSessions": 126,
+              "calendarWeeks": [
+                312,
+                624
+              ]
+            }
+          }
+        }
+      }
     ]
   },
   {
@@ -12460,7 +13633,16 @@
         "Data: kr-industry-membership-foundation-v4 — terminal completion + outcome-blind coarse taxonomy"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": [
+      {
+        "path": "research_specs/kr-industry-membership-foundation-v2/classification-chapters.json",
+        "blob": "cb4a46e4d685859fccd7d9bb289f9abd2f8d8284",
+        "terms": {
+          "selection": "Original annual filings of issuers with retained explicit historical classification evidence; missing parent business chapter only; reuse main and existing shorter sections"
+        }
+      }
+    ]
   },
   {
     "study_key": "kr-terminal-action-source",
@@ -12530,7 +13712,8 @@
         "KR terminal-action reconstruction (v2): real evidence assembled, schema extended, dividend collector added"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "kr-accounting-repair",
@@ -12622,7 +13805,8 @@
         "Data: freeze repaired KR accounting snapshot and semantic contract"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "us-departed-security-admission",
@@ -12686,7 +13870,8 @@
         "us-tiingo-price-recovery-pilot-v1: Starter licence NO-GO record and memory-only 20-identity pilot"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "us-dual-benchmark-foundation-v1",
@@ -12754,7 +13939,8 @@
         "Correct the missing QQQ distribution and audit SEC fund holdings"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "us-daily-market-source",
@@ -12822,7 +14008,8 @@
         "fundamentals.yml: decide Finnhub key injection in a secret-free gate (blank / 0 / 12 distinguished)"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "current-champion-decisions-v1",
@@ -12872,7 +14059,8 @@
         "feat(report): 일일 브리프에 검증된 보유 판단·ETF 대비 전향 경로 연결 + #306 초과수익 기준일 결함 수정"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "guru-decision-atlas-data-v1",
@@ -12928,7 +14116,8 @@
         "ops(13f): offline SEC bulk archive admission without runner egress"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   },
   {
     "study_key": "drawdown-atlas",
@@ -13013,6 +14202,7 @@
         "| #369 [Atlas 후속 강건성](../track_b_pilot/ATLAS-FOLLOWUP-ko.md) | 사건 제외, 깊이 단독 대조, 관찰 분류의 증분 확인 | 같은 보존 Atlas·사건 표본, 독립 표본 부족 | 독립 증거 부족, 투자 규칙 지명/비용 검증 없음 | 원 Atlas와 사후 규칙을 구분 | 서술·민감도 | 미개시 | 금지 |"
       ]
     },
-    "source_coverage_refs": []
+    "source_coverage_refs": [],
+    "preserved_contract_fields": []
   }
 ]

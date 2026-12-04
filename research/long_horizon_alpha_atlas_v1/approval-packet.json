@@ -1,0 +1,134 @@
+{
+  "research_id": "LHA-20261203-v1",
+  "status": "PROPOSED_FOR_INDEPENDENT_REVIEW",
+  "historical_execution_authorized": false,
+  "base_main": "27922322bd64e755d96c403c95135275259ff780",
+  "control_tower_issue": 292,
+  "source_ledger_checked": "b7161fb629cdf3f30e8f943c3ebf5d5776beb352",
+  "hash_algorithm": "SHA-256 of exact stored bytes (compressed bytes for .gz)",
+  "atlas_files": {
+    "PREREGISTRATION-ko.md": "db098ea54b776239d25d2a9d24e292e0aa77a3f9975a00804d3a8596e79aba8b",
+    "model-registry.jsonl": "95b6b38e7deaa3f17a9fd11822715d5ac144faafc218fe97167cbad5191ce29e",
+    "studies.json": "0d351e134d282f82f7b5f1ccf4a5cc51b35f1481377b9e6db6163388227f4e59",
+    "eligibility.csv.gz": "435cd49bc25dfd533c093de0146cb9d4876b7de6a76cc3ded353de2878a07542",
+    "d1-h504-cohorts.csv": "c4015fc106fddd2489d99eb159955ea31e9ae04e82473f7f5a08eee252615fdd",
+    "source-checks.json": "14b2205d6e388f53f35f325339180281ca642daef92c5e46b4813acf541ced95",
+    "calendar-coverage.json": "e178bbab4571cecbd77031141f6a946e820eee0da04dae5ad1f2eba3fbf106e5",
+    "original-source-coverage.csv.gz": "25e75645b68722cd0062c9f4dc99ffda4a7cdcfe7bdbc2c858c6ff18ef35bad5",
+    "short-horizon-checks.csv": "b20df8d26afdecf092acba712e2ff73ad5bd3ad99c2a209cb6bb22996df92b14",
+    "source-versions.csv.gz": "71628eb5967bf71ba5b38a49695538917b26e82d9357d616e98ba44ba9e840a0",
+    "coverage-reconciliation.json": "7873a807b4d8a738bf0da42e24de7206f541b675566ad90b3a5ebdac3ebc45c7",
+    "regional-admission.json": "791fb7cb87d02837654d05b9ebb98ed4737cf7d83692c54545d38c84c4e2e308",
+    "refs.csv": "97b9f751ad8c64b3834f9f4b70b7ee5d6fbb6ac649b800e0f98b73bcd149e4b2",
+    "study-progress.csv": "b55cc3d8d64fb16c4c3302432d27a1b07c37d11469b7b4c94503b2d684d85c87"
+  },
+  "original_sources_and_reference_implementations": [
+    {
+      "path": "data/research/us-dual-benchmark-v1/spy-qqq-total-return.csv.gz",
+      "git_blob": "97d4b84d18392533b9e3c948000d7709ccbf1966",
+      "witness_commit": "27922322bd64e755d96c403c95135275259ff780",
+      "sha256": "a82c64b96ef56e672373240d0b6df317dadbdee8c845bfaa9725b16bb9625b50"
+    },
+    {
+      "path": "research/market_valuation_macro_overlay_v1/data/raw/yahoo-BIL-chart-20261110.json.gz",
+      "git_blob": "760070137b5b163c3ac33b5a07a35bbc08aebc43",
+      "witness_commit": "27922322bd64e755d96c403c95135275259ff780",
+      "sha256": "6cf14182abc6cf7213a25cb8b93ed467e52cb58266e10cddbe69a0995fd17363"
+    },
+    {
+      "path": "research/market_valuation_macro_overlay_v1/data/ssga-BIL-distributions.csv",
+      "git_blob": "1ad83dd9f5776c2a1c68457969c4fde0934c5ee7",
+      "witness_commit": "27922322bd64e755d96c403c95135275259ff780",
+      "sha256": "bbb93b4aa75aa9e70c73d84728ede6a097102dc6d97e756e26b1825f7e765838"
+    },
+    {
+      "path": "research/market_valuation_macro_overlay_v1/evidence/us-signal-readiness.csv",
+      "git_blob": "eccfd5bb77ed754ae11ea2a2705e22c8526c0916",
+      "witness_commit": "27922322bd64e755d96c403c95135275259ff780",
+      "sha256": "41b9746d89e09f92ea4fee0d6aa0da0e3056caefd31c56f2b0c79e2adaea9546"
+    },
+    {
+      "path": "research/market_valuation_macro_overlay_v1/protocol.json",
+      "git_blob": "4113ec734ca50fffef9875842a7c29ba626d7714",
+      "witness_commit": "27922322bd64e755d96c403c95135275259ff780",
+      "sha256": "07e60dc03990bbbf319951a371fa61a3cd9e1e592e9fc6b4a9a7a9823d4a5df8"
+    },
+    {
+      "path": "research/market_valuation_macro_overlay_v1/features.py",
+      "git_blob": "3442ed5fb893b293f8298f70b30403f3eed5f52d",
+      "witness_commit": "27922322bd64e755d96c403c95135275259ff780",
+      "sha256": "c6cfb872efec3552d7bf40debc8323543c458044d4396e05103b867d785b6648"
+    },
+    {
+      "path": "research/market_valuation_macro_overlay_v1/signals.py",
+      "git_blob": "80d3e1c2e43f9b953aaba67f6e78d1608245cb8f",
+      "witness_commit": "27922322bd64e755d96c403c95135275259ff780",
+      "sha256": "a9059d4e39f7b85d84e51e6222bcfca0437647ade0aa68b1a0fb68ebe23b3ffa"
+    },
+    {
+      "path": "research/market_valuation_macro_overlay_v1/phase2.py",
+      "git_blob": "94a55a3d9ceb6a177e4483734531412871486d74",
+      "witness_commit": "27922322bd64e755d96c403c95135275259ff780",
+      "sha256": "31c1c2ba46bdfd257239ef457cf81d529e01f73e245ca3ea93e3aeb66c2bbc1b"
+    },
+    {
+      "path": "research/market_valuation_macro_overlay_v1/bil_total_return.py",
+      "git_blob": "0d0b8b82da0f4acd147f55d3cd32706f3448fefe",
+      "witness_commit": "27922322bd64e755d96c403c95135275259ff780",
+      "sha256": "ff51ed1a215b94652ec2bd4134c580007f25f8523bdf7c6e83fc923ac30670d4"
+    },
+    {
+      "path": "data/research/us-dual-benchmark-v1/manifest.json",
+      "git_blob": "7705a5a7573987ab5bd7c010edd24721da9e3784",
+      "witness_commit": "27922322bd64e755d96c403c95135275259ff780",
+      "sha256": "b2ca692779f4ed87df77c520b534d3b7c6f780ba6a56ba72e890db5a0d62d221"
+    },
+    {
+      "path": "research/market_valuation_macro_overlay_v1/evidence/us-signal-readiness.json",
+      "git_blob": "c22a385e7d484f35158ba831108159d6bcfca13b",
+      "witness_commit": "27922322bd64e755d96c403c95135275259ff780",
+      "sha256": "652921b732ff1553317c20b8d6e0562ac85edd6b4c6713aaa69d5b4f2ec79041"
+    }
+  ],
+  "proposed_request": {
+    "region": "US",
+    "study": "market-valuation-macro-overlay-v1",
+    "policy": "D1@US",
+    "horizon_sessions": 504,
+    "arms": [
+      "A",
+      "B"
+    ],
+    "primary": "Mean paired annualized net ETF-excess difference (D1 B minus D1 A)",
+    "comparators": [
+      "B0@US",
+      "B1@US"
+    ],
+    "cohorts": "d1-h504-cohorts.csv where arm_B=1",
+    "paired_decisions": 127,
+    "nonoverlapping_max": 6,
+    "first": {
+      "decision": "2012-01-31",
+      "entry": "2012-02-01",
+      "exit_H504": "2014-02-04",
+      "arm_A": "1",
+      "arm_B": "1"
+    },
+    "last": {
+      "decision": "2022-07-29",
+      "entry": "2022-08-01",
+      "exit_H504": "2024-08-02",
+      "arm_A": "1",
+      "arm_B": "1"
+    },
+    "all_A_secondary": 152
+  },
+  "missing_execution_approval_fields": {
+    "new_adapter_commit": null,
+    "new_adapter_sha256": null,
+    "exact_command_and_environment_digest": null,
+    "independent_review_record": null,
+    "owner_authorization": null
+  },
+  "scope": "Read-only research proposal. Original implementations are reference bytes; their sealed experimental entrypoints are excluded. Approve a separately bound execution unit before any new historical return, NAV or performance run."
+}
