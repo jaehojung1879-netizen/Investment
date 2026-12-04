@@ -1,0 +1,321 @@
+{
+  "research/kr_us_strategy_batch_v1/results/KR/books.json.gz": {
+    "sha256": "ac8383cfce1f1205b4599ae20f9c5e8ce8a50d93db2393372048ceb983a6a918",
+    "book_count": 76
+  },
+  "research/kr_us_strategy_batch_v1/results/KR/policy-books.json.gz": {
+    "sha256": "9a7e14371ffedebda90db40f162c3e6e749257615846ba9b72e2dd3d9b01cbf3",
+    "book_count": 2
+  },
+  "research/kr_us_strategy_batch_v1/results/US/books.csv.gz": {
+    "sha256": "4d9813eb8f458984c1f568778f61eae44d8ad4da086c037a8571dbb89081f7e3",
+    "book_count": 35
+  },
+  "mvma": {
+    "spy_sessions": 3947,
+    "bil_sessions": 4894,
+    "missing_bil_vs_spy": 0,
+    "issuer_distribution_rows": 233,
+    "sources": {
+      "data/research/us-dual-benchmark-v1/spy-qqq-total-return.csv.gz": "a82c64b96ef56e672373240d0b6df317dadbdee8c845bfaa9725b16bb9625b50",
+      "research/market_valuation_macro_overlay_v1/data/raw/yahoo-BIL-chart-20261110.json.gz": "6cf14182abc6cf7213a25cb8b93ed467e52cb58266e10cddbe69a0995fd17363",
+      "research/market_valuation_macro_overlay_v1/data/ssga-BIL-distributions.csv": "bbb93b4aa75aa9e70c73d84728ede6a097102dc6d97e756e26b1825f7e765838",
+      "research/market_valuation_macro_overlay_v1/evidence/us-signal-readiness.csv": "41b9746d89e09f92ea4fee0d6aa0da0e3056caefd31c56f2b0c79e2adaea9546",
+      "research/market_valuation_macro_overlay_v1/protocol.json": "07e60dc03990bbbf319951a371fa61a3cd9e1e592e9fc6b4a9a7a9823d4a5df8",
+      "research/market_valuation_macro_overlay_v1/features.py": "c6cfb872efec3552d7bf40debc8323543c458044d4396e05103b867d785b6648",
+      "research/market_valuation_macro_overlay_v1/signals.py": "a9059d4e39f7b85d84e51e6222bcfca0437647ade0aa68b1a0fb68ebe23b3ffa",
+      "research/market_valuation_macro_overlay_v1/phase2.py": "31c1c2ba46bdfd257239ef457cf81d529e01f73e245ca3ea93e3aeb66c2bbc1b",
+      "research/market_valuation_macro_overlay_v1/bil_total_return.py": "ff51ed1a215b94652ec2bd4134c580007f25f8523bdf7c6e83fc923ac30670d4"
+    }
+  },
+  "phase_b": {
+    "rows": 85680,
+    "dates": 714,
+    "columns": 76,
+    "matches_original_counts": 45,
+    "different_counts": {
+      "A02_return5d": [
+        79244,
+        79245,
+        661,
+        661
+      ],
+      "A03_return21d": [
+        79118,
+        79123,
+        661,
+        661
+      ],
+      "A04_return63d": [
+        78693,
+        78706,
+        661,
+        661
+      ],
+      "A05_relative126": [
+        81318,
+        81345,
+        688,
+        688
+      ],
+      "A06_return252d": [
+        77001,
+        77055,
+        661,
+        661
+      ],
+      "A07_momentum12_1": [
+        77031,
+        77085,
+        661,
+        661
+      ],
+      "A08_momentum6": [
+        78107,
+        78134,
+        661,
+        661
+      ],
+      "A09_industryRelativeMomentum126": [
+        57200,
+        57985,
+        682,
+        682
+      ],
+      "A10_residualMomentum126": [
+        77001,
+        77055,
+        661,
+        661
+      ],
+      "A11_distance52wHigh": [
+        77007,
+        77061,
+        661,
+        661
+      ],
+      "A12_momentumPersistence": [
+        77001,
+        77055,
+        661,
+        661
+      ],
+      "A13_momentumAcceleration21": [
+        78902,
+        78911,
+        661,
+        661
+      ],
+      "A14_ma200Distance": [
+        77440,
+        77483,
+        661,
+        661
+      ],
+      "D06_priceVolumeDivergence": [
+        81953,
+        81970,
+        698,
+        698
+      ],
+      "D07_volumePriceAlignment": [
+        82799,
+        82812,
+        702,
+        702
+      ],
+      "E01_amihudIlliquidity60": [
+        82777,
+        82790,
+        702,
+        702
+      ],
+      "E05_highLowSpreadProxy": [
+        84537,
+        84541,
+        710,
+        710
+      ],
+      "F01_totalVolatility63": [
+        78693,
+        78706,
+        661,
+        661
+      ],
+      "F02_downsideVol126": [
+        81318,
+        81345,
+        688,
+        688
+      ],
+      "F03_beta252": [
+        77001,
+        77055,
+        661,
+        661
+      ],
+      "F04_idiosyncraticVol": [
+        77001,
+        77055,
+        661,
+        661
+      ],
+      "F05_maxDrawdown252": [
+        77007,
+        77061,
+        661,
+        661
+      ],
+      "F06_crashExposure": [
+        77001,
+        77055,
+        661,
+        661
+      ],
+      "F07_benchmarkCorrelation252": [
+        76987,
+        77041,
+        661,
+        661
+      ],
+      "H01_industryRelMom126": [
+        57055,
+        57840,
+        682,
+        682
+      ],
+      "H02_industryRelMom63": [
+        63748,
+        64130,
+        701,
+        701
+      ],
+      "H03_industryBreadthAboveMA126": [
+        58553,
+        59338,
+        682,
+        682
+      ],
+      "H04_withinIndustryDispersion126": [
+        58489,
+        59274,
+        682,
+        682
+      ],
+      "H05_crossIndustryDispersion": [
+        50880,
+        52560,
+        424,
+        438
+      ],
+      "H07_leadershipPersistence": [
+        45480,
+        46680,
+        379,
+        389
+      ],
+      "H08_equalVsCapWeightIndustry": [
+        57055,
+        57840,
+        682,
+        682
+      ]
+    },
+    "actual_matrix_digest": "d139565af140890472510e0a894005b7ea725d7076e35f69d9a6ef079be57e1b",
+    "expected_matrix_digest": "d139565af140890472510e0a894005b7ea725d7076e35f69d9a6ef079be57e1b"
+  },
+  "regional": {
+    "source_digests": {
+      "date-metrics.json": "505ffe2e3e1b4a3bee4fb39b57a47a3e578f6aa0481b593fa22b7133a8a0c4d9",
+      "feature-manifest.json": "6261031bf59e725ca58342e4f320a8ed62e5d4e797dc6f580c2d372a830543b7",
+      "feature-matrix.csv.gz": "2b0545cb981d7bc9d26963af51abd8454f8fc047a1633d2c2ed170b9cdad559e",
+      "oos-predictions.csv.gz": "7c7057bfe361ccd2b7a3a3081785a305c42e7a50b846419fe9e98c8ca99cbf77",
+      "region-fold-metrics.json": "6a039ac9d8aa14b111956b29cb855163501bf528c3b5de261304308f04d6c26e",
+      "regional-alpha-model-v1-report.json": "2374e2d5705312a3180e6a27da9508e6a4ac6e997def395a798cca292a34ccbc",
+      "regional-alpha-model-v1-report.md": "af7c12d463aa01e093f179c1786abb19026e26520945fa3da1379084acf3a8c7",
+      "universe-coverage.json": "071ef46ded04f6f704f2d0fdf713fddfd966f5c1967bdb335c70c633eb6f8b1a"
+    },
+    "methods": [
+      "HGBR",
+      "HGBR_PRICE_ONLY",
+      "RIDGE"
+    ],
+    "selection_warning": "prediction export contains H126 label join; recover unfiltered ex ante cohort before new horizons",
+    "archive_sha256": "0d12076f7fd875dfdf25f6c8588e8f54a0d01a5884680b6589504608cf5e85d1"
+  },
+  "original_kr_raw": {
+    "artifact_id": 11157875265,
+    "sha256": "42eeb18b7a5c88816629036f472a93057b6a9be4768ad47292ba0d2750b4cce7",
+    "members": 10501,
+    "dated_krx_files": 3364,
+    "first_session": "2013-01-02",
+    "last_session": "2026-09-14",
+    "dart_issuer_symbols": 250,
+    "dart_rows": 9351,
+    "first_availableFrom": "2015-04-29",
+    "last_availableFrom": "2026-09-16",
+    "universe_shard_records": {
+      "ledger/universe/kr/krx-universe-2013.jsonl.gz": 3600,
+      "ledger/universe/kr/krx-universe-2014.jsonl.gz": 3600,
+      "ledger/universe/kr/krx-universe-2015.jsonl.gz": 3600,
+      "ledger/universe/kr/krx-universe-2016.jsonl.gz": 3600,
+      "ledger/universe/kr/krx-universe-2017.jsonl.gz": 3300,
+      "ledger/universe/kr/krx-universe-2018.jsonl.gz": 3600,
+      "ledger/universe/kr/krx-universe-2019.jsonl.gz": 3600,
+      "ledger/universe/kr/krx-universe-2020.jsonl.gz": 3600,
+      "ledger/universe/kr/krx-universe-2021.jsonl.gz": 3600,
+      "ledger/universe/kr/krx-universe-2022.jsonl.gz": 3600,
+      "ledger/universe/kr/krx-universe-2023.jsonl.gz": 3600,
+      "ledger/universe/kr/krx-universe-2024.jsonl.gz": 3600,
+      "ledger/universe/kr/krx-universe-2025.jsonl.gz": 3600,
+      "ledger/universe/kr/krx-universe-2026.jsonl.gz": 2700
+    },
+    "terminal": {
+      "byField": {
+        "amendmentChainResolved": 10,
+        "dartIssuerResolved": 22,
+        "dividendLineageResolved": 15,
+        "effectiveDateResolved": 12,
+        "exDateSemanticsResolved": 0,
+        "exchangeRatioResolved": 8,
+        "lastTradingDateResolved": 22,
+        "rawEvidenceRetained": 22,
+        "sourceProvenanceRetained": 22,
+        "successorResolvedWhereRequired": 13,
+        "terminalActionChainResolved": 0,
+        "terminalConsiderationResolved": 10,
+        "terminationTypeResolved": 20
+      },
+      "securities": 22,
+      "terminationTypeBreakdown": {
+        "CASH_SHARE_EXCHANGE": 3,
+        "MERGER_STOCK": 8,
+        "SHARE_EXCHANGE": 8,
+        "SHARE_TRANSFER": 1,
+        "TERMINATION_TYPE_UNRESOLVED": 2
+      }
+    },
+    "acquisition": {
+      "source": "KRX:sto/stk_bydd_trd",
+      "requestedStart": "2013-01-02",
+      "requestedEnd": "2026-09-14",
+      "complete": true,
+      "status": "SERVED"
+    }
+  },
+  "original_phase_c_result": {
+    "id": 11665805144,
+    "archive_sha256": "7185dd23dbfd8c9755a39f1cf4f12e26400bb2bc2ddc4a8cf1ae3671d3523ac5",
+    "declared": {
+      "provenance.json": "42e15e63afb14d47b5b77e95b9e2feeb73ccf73a10c93db882bc7454518e9f94",
+      "result.json": "13775cc0d919a5934662b7caa8874af730987a8b8200250f03f47b9c3e4a6964"
+    },
+    "result_sha256": "13775cc0d919a5934662b7caa8874af730987a8b8200250f03f47b9c3e4a6964"
+  },
+  "replay_signal_scan": {
+    "monthly_shards": 165,
+    "versions": {
+      "longterm-v2.2+regime-v2.1+entry-v1+probability-gated-regional-active-kelly-v3+daily-session-v2": 399547
+    }
+  }
+}
