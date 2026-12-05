@@ -27,13 +27,13 @@ GitHub-hosted Ubuntu 24.04에서 Python 3.13.18과 NumPy 2.3.1을 설치한다.
    업데이트와 강제 푸시·삭제를 제한한다. 저장소 소유자만 정상 업데이트할 수 있는지 확인한다. 저장소 관리자 역할을
    예외 주체로 쓸 경우 해당 역할을 소유자만 갖는지 확인한다.
 2. **Settings → Environments**에서 `global-alpha-buffett-execution`을 설정한다. 배포 브랜치를
-   `infra/global-alpha-buffett-v1-run`으로 한정하고, 필수 검토자를 소유자로 설정한다. 소유자가 직접 요청하고 직접 승인할
-   수 있도록 **Prevent self-review**를 끈다. 설정이 끝난 뒤 해당 환경의 변수
-   `GLOBAL_ALPHA_BUFFETT_EXECUTION_ENABLED`를 `true`로 설정한다.
+   `infra/global-alpha-buffett-v1-run`으로 한정하고, 해당 환경의 변수
+   `GLOBAL_ALPHA_BUFFETT_EXECUTION_ENABLED`를 `true`로 설정한다. 승인 요청에는 소유자의 GitHub 검증 서명이 필요하다.
+   환경에 필수 검토자 정책이 적용된다면 그 승인도 완료한다.
 3. 관리 브랜치에서 GitHub 웹 편집기로 `request.json`만 편집한다. 연구별로 한 번씩, 해당 연구의 비상업적 집계 결과
    공개가 허용될 때 `{"mode":"execute","study":"E1","allow_public_aggregate":true}` 형식으로 직접 커밋한다.
    `study` 값은 `E1`, `E1B`, `E2` 중 하나다. GitHub는 검증된 소유자 서명과 요청 파일 단독 변경을 확인한다.
-   Actions에서 대기 중인 환경을 승인하면 실행과 저장이 자동으로 진행된다. `mode: synthetic`은 읽기 전용 합성 검증이다.
+   적용되는 환경 검토 규칙이 충족되면 실행과 저장이 자동으로 진행된다. `mode: synthetic`은 읽기 전용 합성 검증이다.
 4. 실행 작업만 `GITHUB_TOKEN`에 `contents: write`를 요청한다. 저장소 또는 조직 정책이 태그 생성이나 결과 브랜치 생성을
    거부하면 설정 권한자가 해당 정책상 이 실행을 허용하는지 확인한다. 별도 PAT, 앱, 비밀, 전역 쓰기 기본값 또는 자동 PR 생성 권한은 필요하지 않다.
 
