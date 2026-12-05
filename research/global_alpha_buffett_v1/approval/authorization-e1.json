@@ -1,0 +1,51 @@
+{
+ "historicalExecutionAuthorized": true,
+ "studyId": "global-alpha-buffett-v1-e1-us-long-only-horizon",
+ "specSha256": "40092a6d639204a6729ddb30f9429134cd9007f762fd8e107d52b09811a4d682",
+ "argv": [
+  "--execute",
+  "--study",
+  "E1"
+ ],
+ "script": "research/global_alpha_buffett_v1/code/run_e1_horizon.py",
+ "resultPath": "research/global_alpha_buffett_v1/results/e1/e1-result.json",
+ "codeSha256": {
+  "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "2f2a3a80f005aa6763bc28fe8c048beea6ef6593b97d26d00da10a78433f2dfc",
+  "research/global_alpha_buffett_v1/code/horizon_stats.py": "2094a1d2111f361f8ef5aea0e3938d390ac74f7465d37e4e3dafe97ff71a6b5a",
+  "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
+  "research/global_alpha_buffett_v1/code/economics.py": "8306d49e74a1b5f3c6dbfc111b29edd802949039cfa53071a4de2c20117c0a89",
+  "research/global_alpha_buffett_v1/code/exec_gate.py": "ba84da4c25cb35f443ed53a3ea416c4ee4ab8636ca3700ace9409126e0bdf992"
+ },
+ "inputSha256": {
+  "10_Portfolios_Prior_12_2_CSV.zip": "688467caa28578a8dca70698537c4f03c406b246350b6f3e9c396e15e1e7964f",
+  "10_Portfolios_Prior_60_13_CSV.zip": "189fa43d7291d9dbafa0b9347546152bbf6b3f37aef397ca18a6dadb5369e826",
+  "F-F_Research_Data_Factors_CSV.zip": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+  "Portfolios_Formed_on_AC_CSV.zip": "98d4733e85d23a841503d151c67d559d2b2f79029bf4443e8d29af65f82ad723",
+  "Portfolios_Formed_on_BE-ME_CSV.zip": "211a32e84a6992160317715076cb1b79ff067a4d9738e704678ddc63f29195de",
+  "Portfolios_Formed_on_BETA_CSV.zip": "23e0f94cb5c65fdd25b0becff4875f28ec4bc18976c9d2027a1abe38a00194c7",
+  "Portfolios_Formed_on_CF-P_CSV.zip": "209bb9311a641d028e5026f6c2bd727e97a4ce2fd2e08c4392fea0311f0a32e6",
+  "Portfolios_Formed_on_D-P_CSV.zip": "427c4f967135bf2a411cde0a630b6360274691daed908d720c1d729dd7638cb9",
+  "Portfolios_Formed_on_E-P_CSV.zip": "cf609cb700cb8b4d63aa40d6b06a1579b956213adb59c83bb4d6523b9e359a28",
+  "Portfolios_Formed_on_INV_CSV.zip": "691a47c0043d8ab6839ebd5aec47181ffed59b5bc80775b985da4bd5de117b0e",
+  "Portfolios_Formed_on_ME_CSV.zip": "05a799e6fcea1c6f185d4ce4b5faf8f8c73e031b74f563774bec7abd74843cfc",
+  "Portfolios_Formed_on_NI_CSV.zip": "341cff586603b6bf9b89f5d03e5e8996618eaf83d7309ca95598744a9208f970",
+  "Portfolios_Formed_on_OP_CSV.zip": "2bdf5bdbe9e8231d37b8607de6361fc51213487e763e1bc855f7cd3c055183cf",
+  "Portfolios_Formed_on_RESVAR_CSV.zip": "b1702ba01a9de7ce7d4ee21c7ddbace93df5da791a6ebfa67998959fe232b9b2",
+  "Portfolios_Formed_on_VAR_CSV.zip": "8050738aaf7afa1ec0a37fdd8012720b49600159adda39061d098cc8d34a71c6"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.3.1"
+ },
+ "reviewedCommit": "b582e9a99d780ec4f2c48a47ea54a494d74a673e",
+ "ownerApproval": {
+  "approverGitHubLogin": "jaehojung1879-netizen",
+  "date": "2026-12-06"
+ },
+ "independentReview": {
+  "reviewer": "OpenAI Codex (posted from the owner's GitHub account jaehojung1879-netizen)",
+  "reviewUrl": "https://github.com/jaehojung1879-netizen/Investment/pull/400#pullrequestreview-6205438695",
+  "reviewedCommit": "b582e9a99d780ec4f2c48a47ea54a494d74a673e",
+  "specSha256": "40092a6d639204a6729ddb30f9429134cd9007f762fd8e107d52b09811a4d682"
+ }
+}
