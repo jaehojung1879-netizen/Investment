@@ -1,0 +1,140 @@
+name: Global Alpha & Buffett v1 approved research
+
+on:
+  push:
+    branches: [infra/global-alpha-buffett-v1-run]
+    paths: [request.json]
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    if: github.repository == 'jaehojung1879-netizen/Investment'
+    runs-on: ubuntu-24.04
+    outputs:
+      approval: ${{ steps.request.outputs.sha }}
+      mode: ${{ steps.request.outputs.mode }}
+      study: ${{ steps.request.outputs.study }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - id: request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(jq -er '.mode | select(. == "synthetic" or . == "execute")' request.json)
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          if [[ "$mode" == synthetic ]]; then
+            exit 0
+          fi
+
+          if [[ "$GITHUB_ACTOR" != "$GITHUB_REPOSITORY_OWNER" ||
+                "$GITHUB_TRIGGERING_ACTOR" != "$GITHUB_REPOSITORY_OWNER" ]]; then
+            echo "::error::Only the repository owner can request execution."
+            exit 1
+          fi
+          jq -e '.created == false and .forced == false and .before != .after' "$GITHUB_EVENT_PATH" >/dev/null
+          before=$(jq -er .before "$GITHUB_EVENT_PATH")
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" |
+            jq -e --arg owner "$GITHUB_REPOSITORY_OWNER" --arg before "$before" '
+              .author.login == $owner and .commit.verification.verified and
+              [.parents[].sha] == [$before] and [.files[].filename] == ["request.json"]
+            ' >/dev/null
+          jq -e '.allow_public_aggregate == true' request.json >/dev/null
+          study=$(jq -er '.study' request.json)
+          case "$study" in
+            E1) sha=a78e5c68925e522b687a80c1897822aa02843177 ;;
+            E1B) sha=872b4416ff0368598b3f388413254a7f88838ab7 ;;
+            E2) sha=4cbe64dc9a399661cd429dd424244421a149ba5d ;;
+            *) exit 1 ;;
+          esac
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "study=$study" >> "$GITHUB_OUTPUT"
+
+  synthetic:
+    needs: resolve
+    if: needs.resolve.outputs.mode == 'synthetic'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: 0b1dc9ca73a0583cfe29150494395e39a42319fd
+          path: reviewed
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/global_alpha_buffett_v1/
+            /tests/test_global_alpha_buffett_v1.py
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13.18'
+      - run: python -m pip install --disable-pip-version-check numpy==2.3.1 pytest==8.4.1
+      - run: python -m py_compile scripts/run_global_alpha_buffett_v1_actions.py
+      - working-directory: reviewed
+        run: python -m pytest -q tests/test_global_alpha_buffett_v1.py -k '(gate or lock or synthetic) and not e4'
+
+  execute:
+    needs: resolve
+    if: needs.resolve.outputs.mode == 'execute' && github.ref == 'refs/heads/infra/global-alpha-buffett-v1-run'
+    environment: global-alpha-buffett-execution
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    concurrency:
+      group: global-alpha-buffett-v1-${{ needs.resolve.outputs.study }}
+      cancel-in-progress: false
+    env:
+      STUDY: ${{ needs.resolve.outputs.study }}
+      APPROVAL: ${{ needs.resolve.outputs.approval }}
+    steps:
+      - name: Require the configured execution environment
+        env:
+          APPROVED_ENVIRONMENT: ${{ vars.GLOBAL_ALPHA_BUFFETT_EXECUTION_ENABLED }}
+        run: |
+          if [[ "$APPROVED_ENVIRONMENT" != true ]]; then
+            echo "::error::The owner must configure the research execution environment before the approved command can run."
+            exit 1
+          fi
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: management
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /scripts/run_global_alpha_buffett_v1_actions.py
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.resolve.outputs.approval }}
+          path: execution
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/global_alpha_buffett_v1/
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13.18'
+      - run: python -m pip install --disable-pip-version-check numpy==2.3.1
+      - name: Verify the existing owner signature
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/commits/$APPROVAL" |
+            jq -e --arg approval "$APPROVAL" --arg owner "$GITHUB_REPOSITORY_OWNER" \
+              '.sha == $approval and .author.login == $owner and .commit.verification.verified' >/dev/null
+      - name: Verify frozen inputs and run the approved command
+        working-directory: execution
+        run: python -I ../management/scripts/run_global_alpha_buffett_v1_actions.py execute
+      - name: Save the exact result and attribution
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: global-alpha-buffett-v1-${{ needs.resolve.outputs.study }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/global-alpha-result/
+          if-no-files-found: error
+      - name: Save the same bytes on a new results branch
+        working-directory: execution
+        run: python -I ../management/scripts/run_global_alpha_buffett_v1_actions.py save
