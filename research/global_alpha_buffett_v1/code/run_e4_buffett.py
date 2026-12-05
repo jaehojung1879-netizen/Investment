@@ -163,9 +163,43 @@ def execute(argv: list[str]) -> int:
     return 0
 
 
+def minimal_xlsx(sheet: str, rows: list[list]) -> bytes:
+    """A one-sheet workbook (inline strings, numeric cells) written with the standard library, for synthetic checks."""
+    from xml.sax.saxutils import escape
+
+    def cell(r: int, c: int, v) -> str:
+        ref = f"{chr(65 + c)}{r}"
+        if isinstance(v, str):
+            return f'<c r="{ref}" t="inlineStr"><is><t>{escape(v)}</t></is></c>'
+        return f'<c r="{ref}"><v>{v!r}</v></c>'
+
+    m = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    body = "".join(f'<row r="{i}">' + "".join(cell(i, j, v) for j, v in enumerate(r)) + "</row>"
+                   for i, r in enumerate(rows, 1))
+    parts = {
+        "[Content_Types].xml": '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+        '<Default Extension="xml" ContentType="application/xml"/>'
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+        '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+        "_rels/.rels": '<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        f'<Relationship Id="rId1" Type="{rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+        "xl/workbook.xml": f'<?xml version="1.0"?><workbook xmlns="{m}" xmlns:r="{rel}"><sheets>'
+        f'<sheet name="{escape(sheet)}" sheetId="1" r:id="rId1"/></sheets></workbook>',
+        "xl/_rels/workbook.xml.rels": '<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        f'<Relationship Id="rId1" Type="{rel}/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
+        "xl/worksheets/sheet1.xml": f'<?xml version="1.0"?><worksheet xmlns="{m}"><sheetData>{body}</sheetData></worksheet>',
+    }
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        for name, text in parts.items():
+            zf.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), text)
+    return buf.getvalue()
+
+
 def synthetic_inputs(spec: dict, d: pathlib.Path) -> dict:
     """Invented French-shaped annual tables, AQR-shaped workbooks and a Berkshire-shaped CSV (true alpha 0.05, beta 1)."""
-    import openpyxl
     rng = np.random.default_rng(20261207)
     years = list(range(1927, 2026))
     fac = {n: rng.normal(0.01, 0.10, len(years)) for n in ("Mkt-RF", "SMB", "HML", "RMW", "CMA", "Mom")}
@@ -189,16 +223,9 @@ def synthetic_inputs(spec: dict, d: pathlib.Path) -> dict:
         files[file] = buf.getvalue()
     for f in spec["factors"]:
         if f["kind"] == "AQR_MONTHLY":
-            wb = openpyxl.Workbook()
-            ws = wb.active
-            ws.title = f["sheet"]
-            ws.append(["DATE", f["column"]])
-            for y in years:
-                for mo in range(1, 13):
-                    ws.append([f"{mo:02d}/28/{y}", float(rng.normal(0.004, 0.03))])
-            buf = io.BytesIO()
-            wb.save(buf)
-            files[f["file"]] = buf.getvalue()
+            rows = [["DATE", f["column"]]] + [[f"{mo:02d}/28/{y}", float(rng.normal(0.004, 0.03))]
+                                              for y in years for mo in range(1, 13)]
+            files[f["file"]] = minimal_xlsx(f["sheet"], rows)
     for name, b in files.items():
         (d / name).write_bytes(b)
     brk = spec["committedInputs"][0]

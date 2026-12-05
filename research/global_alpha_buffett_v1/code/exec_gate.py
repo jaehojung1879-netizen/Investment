@@ -42,10 +42,10 @@ def git(repo: pathlib.Path, *args: str, check: bool = True) -> str:
 
 def runtime_environment() -> dict:
     """Interpreter and numerical-library versions. A key absent from the authorization is not compared; a key present
-    there must match exactly (E4 also binds scipy and openpyxl)."""
+    there must match exactly (E4 also binds scipy)."""
     from importlib import metadata
     env = {"python": platform.python_version()}
-    for pkg in ("numpy", "scipy", "openpyxl"):
+    for pkg in ("numpy", "scipy"):
         try:
             env[pkg] = metadata.version(pkg)
         except metadata.PackageNotFoundError:

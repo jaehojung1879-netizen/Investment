@@ -5,13 +5,13 @@
  "historical_execution_authorized": false,
  "whatApprovalWouldAllow": "exactly ONE execution: `cd <repository root> && python -I research/global_alpha_buffett_v1/code/run_e4_buffett.py --execute --study E4`, writing only research/global_alpha_buffett_v1/results/e4/e4-result.json",
  "specFile": "prereg/buffett-annual-v2.json",
- "specSha256": "81f7ee1990ee06d21b3c4bd638b03ed3cd28a0cd27c4826796cd7dc47607c1c0",
+ "specSha256": "a200cb752e2a5734dbfeae805e3afbed62691842a3563a381a2a5d00e9a5545e",
  "codeSha256": {
-  "research/global_alpha_buffett_v1/code/run_e4_buffett.py": "924e5ba3a5c38bada2b161184d9be8961d1750c1510e2f8d2408e55ea8616b9d",
-  "research/global_alpha_buffett_v1/code/aqr_monthly.py": "5b9f3e79cb77e8b3690c35c3f68f6cef7743a430a4419c155b192bcd34175529",
+  "research/global_alpha_buffett_v1/code/run_e4_buffett.py": "a89959eea89dc289f2930e7359a233fec699f8786db141793c231a50f2926063",
+  "research/global_alpha_buffett_v1/code/aqr_monthly.py": "ff23db4798ef51e91caea275c2ab080e218dd023f5baa5f2728fb7ed26914985",
   "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
   "research/global_alpha_buffett_v1/code/horizon_stats.py": "9043d6a3a664fec37f1c582e24cb069f909031d86ac1d32372b8525854b9b56c",
-  "research/global_alpha_buffett_v1/code/exec_gate.py": "cdcf21a92bf099499c3f9b360c4a94e618ec984963ca050422d1d8e3f73671c4"
+  "research/global_alpha_buffett_v1/code/exec_gate.py": "a70a5d8db4e875c7e6ff38cbd32eef240dccdcac447da358c5c619677a6d61f3"
  },
  "inputs": [
   {
@@ -96,13 +96,12 @@
   "python": "<exact version of the executing environment>",
   "numpy": "<exact version of the executing environment>",
   "scipy": "<exact version of the executing environment>",
-  "openpyxl": "<exact version of the executing environment>",
-  "developmentEnvironment": "synthetic checks ran on Python 3.13.18 / numpy 2.3.1 / scipy 1.16.0 / openpyxl 3.1.5; CI runs Python 3.11"
+  "developmentEnvironment": "synthetic checks ran on Python 3.13.18 / numpy 2.3.1 / scipy 1.16.0; CI runs Python 3.11 (all pinned in requirements.txt)"
  },
  "authorizationTemplate": {
   "historicalExecutionAuthorized": true,
   "studyId": "global-alpha-buffett-v1-e4-berkshire-annual-factor-regression",
-  "specSha256": "81f7ee1990ee06d21b3c4bd638b03ed3cd28a0cd27c4826796cd7dc47607c1c0",
+  "specSha256": "a200cb752e2a5734dbfeae805e3afbed62691842a3563a381a2a5d00e9a5545e",
   "argv": [
    "--execute",
    "--study",
@@ -111,11 +110,11 @@
   "script": "research/global_alpha_buffett_v1/code/run_e4_buffett.py",
   "resultPath": "research/global_alpha_buffett_v1/results/e4/e4-result.json",
   "codeSha256": {
-   "research/global_alpha_buffett_v1/code/run_e4_buffett.py": "924e5ba3a5c38bada2b161184d9be8961d1750c1510e2f8d2408e55ea8616b9d",
-   "research/global_alpha_buffett_v1/code/aqr_monthly.py": "5b9f3e79cb77e8b3690c35c3f68f6cef7743a430a4419c155b192bcd34175529",
+   "research/global_alpha_buffett_v1/code/run_e4_buffett.py": "a89959eea89dc289f2930e7359a233fec699f8786db141793c231a50f2926063",
+   "research/global_alpha_buffett_v1/code/aqr_monthly.py": "ff23db4798ef51e91caea275c2ab080e218dd023f5baa5f2728fb7ed26914985",
    "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
    "research/global_alpha_buffett_v1/code/horizon_stats.py": "9043d6a3a664fec37f1c582e24cb069f909031d86ac1d32372b8525854b9b56c",
-   "research/global_alpha_buffett_v1/code/exec_gate.py": "cdcf21a92bf099499c3f9b360c4a94e618ec984963ca050422d1d8e3f73671c4"
+   "research/global_alpha_buffett_v1/code/exec_gate.py": "a70a5d8db4e875c7e6ff38cbd32eef240dccdcac447da358c5c619677a6d61f3"
   },
   "inputSha256": {
    "Betting-Against-Beta-Equity-Factors-Monthly.xlsx": "fa7974dffc089a8cd947368d757d62e8c1ee4748729c527dee149dcea8490ebf",
@@ -127,8 +126,7 @@
   "environment": {
    "python": "<x.y.z>",
    "numpy": "<x.y.z>",
-   "scipy": "<x.y.z>",
-   "openpyxl": "<x.y.z>"
+   "scipy": "<x.y.z>"
   },
   "aqrDerivedStatisticsAccepted": "<true only if the owner accepts it; see the spec>",
   "reviewedCommit": "<full SHA of the reviewed commit; the authorization file must be the ONLY change after it>",

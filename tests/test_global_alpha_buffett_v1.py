@@ -201,6 +201,41 @@ def test_annual_readers():
         fm.annual_table(text.replace("2002", "2004"), "Annual Factors: January-December", ["RF"])
 
 
+def test_xlsx_reader_needs_no_openpyxl_and_reads_shared_strings(tmp_path):
+    """The AQR reader is standard-library only (openpyxl is not a repository dependency). Vendor workbooks use shared
+    strings for headers and Excel serial dates; a round trip through the synthetic writer covers inline strings."""
+    import hashlib
+    import io
+    import zipfile
+    import aqr_monthly as aq
+    import run_e4_buffett as e4
+    data = e4.minimal_xlsx("S", [["note"], ["DATE", "USA"], ["01/31/2001", 0.5], ["02/28/2001", -0.25]])
+    p = tmp_path / "a.xlsx"
+    p.write_bytes(data)
+    assert aq.monthly_column(p, hashlib.sha256(data).hexdigest(), "S", "USA") == {"200101": 0.5, "200102": -0.25}
+    buf = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(data)) as src, zipfile.ZipFile(buf, "w") as dst:
+        for n in src.namelist():
+            dst.writestr(n, src.read(n))
+        m = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+        dst.writestr("xl/sharedStrings.xml", f'<sst xmlns="{m}"><si><t>DATE</t></si><si><t>USA</t></si></sst>')
+    shared = buf.getvalue()
+    with zipfile.ZipFile(io.BytesIO(shared)) as zf:
+        sheet = zf.read("xl/worksheets/sheet1.xml").decode()
+    sheet = sheet.replace('<c r="A2" t="inlineStr"><is><t>DATE</t></is></c>', '<c r="A2" t="s"><v>0</v></c>')
+    sheet = sheet.replace('<c r="B2" t="inlineStr"><is><t>USA</t></is></c>', '<c r="B2" t="s"><v>1</v></c>')
+    sheet = sheet.replace('<c r="A3" t="inlineStr"><is><t>01/31/2001</t></is></c>', '<c r="A3"><v>36922</v></c>')
+    out = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(shared)) as src, zipfile.ZipFile(out, "w") as dst:
+        for n in src.namelist():
+            dst.writestr(n, sheet if n == "xl/worksheets/sheet1.xml" else src.read(n))
+    q = tmp_path / "b.xlsx"
+    q.write_bytes(out.getvalue())
+    assert aq.monthly_column(q, hashlib.sha256(out.getvalue()).hexdigest(), "S", "USA") == {"200101": 0.5, "200102": -0.25}
+    with pytest.raises(aq.InputRefused, match="SHEET_NOT_FOUND"):
+        aq.monthly_column(q, hashlib.sha256(out.getvalue()).hexdigest(), "T", "USA")
+
+
 def test_execute_refuses_outside_repository_root(tmp_path):
     r = subprocess.run([sys.executable, "-I", str(ROOT / RUNNER), "--execute", "--study", "E1"], cwd=tmp_path,
                        capture_output=True, text=True)

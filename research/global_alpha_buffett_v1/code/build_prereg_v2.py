@@ -415,7 +415,7 @@ def e4_spec(v1_buffett_sha: str) -> dict:
         "execution": {**execution_block("E4", f"{ROOT_REL}/prereg/buffett-annual-v2.json", "refs/tags/global-alpha-buffett-v1-e4-"),
                       "script": f"{ROOT_REL}/code/run_e4_buffett.py", "inputDir": f"{ROOT_REL}/inputs/e4", "codeFiles": E4_CODE_FILES,
                       "command": f"cd <repository root> && python -I {ROOT_REL}/code/run_e4_buffett.py --execute --study E4",
-                      "environmentKeys": ["python", "numpy", "scipy", "openpyxl"],
+                      "environmentKeys": ["python", "numpy", "scipy"],
                       "requiredAuthorizationFlags": ["aqrDerivedStatisticsAccepted"]},
     }
 
@@ -453,7 +453,7 @@ def packet(study_key: str, spec_rel_here: str, spec_bytes: bytes) -> dict:
         "authorizationPath": ex["authorizationPath"], "inputDir": ex["inputDir"], "lockRef": ex["lockRef"],
         "lockRefPrefix": ex["lockRefPrefix"], "registeredTests": registered_test_count(spec),
         "environmentTemplate": {**{k: "<exact version of the executing environment>" for k in env_keys},
-                                "developmentEnvironment": "synthetic checks ran on Python 3.13.18 / numpy 2.3.1 / scipy 1.16.0 / openpyxl 3.1.5; CI runs Python 3.11"},
+                                "developmentEnvironment": "synthetic checks ran on Python 3.13.18 / numpy 2.3.1 / scipy 1.16.0; CI runs Python 3.11 (all pinned in requirements.txt)"},
         "authorizationTemplate": {
             "historicalExecutionAuthorized": True, "studyId": spec["studyId"], "specSha256": spec_sha, "argv": ex["argv"],
             "script": ex["script"], "resultPath": ex["resultPath"], "codeSha256": code, "inputSha256": inputs,
