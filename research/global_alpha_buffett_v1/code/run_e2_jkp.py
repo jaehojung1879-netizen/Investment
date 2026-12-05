@@ -2,8 +2,11 @@
 JKP Korean capped value-weighted market. GATED; same gate, statistics and economics as E1.
 
 Return basis (fixed before any outcome, spec block `returnBasis`): JKP returns are USD, in excess of the US 30-day
-T-bill. Both legs and the market get the SAME French RF added back, so d = ln(1+R_leg) - ln(1+R_mkt) is a difference of
-two USD total returns, and the FX factor cancels exactly: d is the same in KRW. Levels (CAGR, Sharpe, drawdown) are USD.
+T-bill (CRSP T30RET, French RF as fallback). Both legs and the market get the SAME French RF added back (Ibbotson through
+2024-05, ICE BofA 1-month T-bill from 2024-06), an approximation of the vendor's USD total return. The bill gap cancels
+exactly in R_leg - R_mkt and in the excess-return metrics (Sharpe, CAPM, IR); d = ln(1+R_leg) - ln(1+R_mkt), the CAGR
+difference and the underperformance spells carry a first-order approximation error, and d equals its KRW counterpart only
+up to that approximation. Levels (CAGR, drawdown) are approximate USD. Spec block `returnBasis` (revision K4) is binding.
 
 Modes
   --synthetic OUT          invented JKP-shaped zips written to a scratch dir, read through the real reader; SYN_* labels
@@ -68,6 +71,11 @@ def build_series(spec: dict, in_dir: pathlib.Path) -> dict:
 def compute(spec: dict, in_dir: pathlib.Path) -> dict:
     s = build_series(spec, in_dir)
     res = e1.analyse(s, spec)
+    hz = set(spec["statistics"]["horizonsMonths"])  # horizon rows only for the spec's horizons (revision K5); the 10-year
+    for leg in res["legs"].values():                # worst-window economics are a separate registered descriptive block
+        for smp in leg.get("samples", {}).values():
+            if "horizons" in smp:
+                smp["horizons"] = [r for r in smp["horizons"] if r["h"] in hz]
     res["validRuns"] = s["__validRuns__"]
     res["currency"] = spec["returnBasis"]["levels"]
     return res

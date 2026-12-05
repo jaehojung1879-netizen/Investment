@@ -164,7 +164,10 @@ def test_e2_synthetic_cuts_thin_months_and_keeps_registered_denominator(tmp_path
             if sname not in ("MAXIMAL", "COMMON"):
                 assert smp["meanTest"]["p"] is None and smp["meanTest"]["inference"].startswith("DESCRIPTIVE")
     maximal = next(iter(res["legs"].values()))["samples"]["MAXIMAL"]
-    assert any(r["h"] == 84 and r["status"] == "OK" and r["nonOverlappingWindows"] >= 4 for r in maximal["horizons"])
+    # re-review 6205304230 (K5): E2 emits horizon rows only for the spec's horizons; no H84/H120 descriptive rows
+    spec_h = set(json.loads((ROOT / "research/global_alpha_buffett_v1/prereg/korea-jkp-horizon-v1.json").read_text())["statistics"]["horizonsMonths"])
+    assert {r["h"] for r in maximal["horizons"]} == spec_h and max(spec_h) == 60
+    assert all(r["h"] in spec_h for leg in res["legs"].values() for smp in leg["samples"].values() for r in smp.get("horizons", []))
     assert "overlapping h-month sums" in res["multiplicity"]["varianceRatioEstimator"]
 
 

@@ -539,6 +539,12 @@
    "source": "independent review https://github.com/jaehojung1879-netizen/Investment/pull/400#pullrequestreview-6205133085 at f536bd22 (no outcome existed)",
    "defect": "the spec called the French RF the Ibbotson bill (ICE BofA from 2024-06) and claimed the log differential was FX-exact and only second-order affected",
    "fix": "returnBasis states the bill sources, the first-derivative of d with respect to delta, and which outputs are exact versus approximate"
+  },
+  {
+   "id": "K5_HORIZON_ROWS_ONLY_SPEC_HORIZONS",
+   "source": "re-review https://github.com/jaehojung1879-netizen/Investment/pull/400#pullrequestreview-6205304230 at b582e9a9 (no outcome existed)",
+   "defect": "after R12 the shared horizon loop still emitted H84/H120 descriptive rows for E2, beyond statistics.horizonsMonths (supersedes K3's 'longer horizons are descriptive rows')",
+   "fix": "E2 keeps horizon rows only for statistics.horizonsMonths (run_e2_jkp.compute); registered inference, family sizes and the 10-year worst-window economics are unchanged; the runner's docstring matches returnBasis"
   }
  ]
 }
