@@ -11,7 +11,7 @@
 |---|---|---|
 | 한국 우선 구현 후보 | **KR-DP-ETF: 국내 상장 고배당·배당 가치 주식형 ETF vs 069500.KS** (조건부 후보, `SOURCE_UNVERIFIED`) | 4개 가치 대용 중 2010년대 단독 구간에서 유의한 것은 D/P뿐(t 3.0, ΔCAGR +4.74pp). 직접 거래 상품 범주가 존재. OCF/P 직접 상품 없음 |
 | 한국 OCF/P | **HOLD** (구현 후보 아님) | Investment 자체 Top120 결과와 부호 충돌(D10−D1 −4.13pp H126), 2024–26 연도별 음수, ETF 경로 없음, 직접 종목 경로는 Atlas 확대 유니버스 미준비 |
-| 미국 모멘텀 | **NONE / STOP (능동 구현)** — SPY 유지 | 대형주 대용(E1B)은 ΔCAGR +2.82pp, Holm 평균 0/13 통과, 2013+ +1.52pp(α t 1.0). 순기대 ≤ 약 1pp, 13.75년 검정력 15% |
+| 미국 모멘텀 | **직접 종목 복제 HOLD(PIT/TR 재구성 SOURCE_BLOCKED); 거래 가능한 모멘텀 ETF 경로는 별도 `KEEP_AS_RESEARCH_CANDIDATE`(IAR-ETF-v1, 아래 §9)** — 현행 보유는 SPY | 대형주 대용(E1B)은 ΔCAGR +2.82pp, Holm 평균 0/13 통과, 2013+ +1.52pp(α t 1.0). 순기대 ≤ 약 1pp, 13.75년 검정력 15% |
 | 역사 재계산으로 ETF 대비 순우위 확증 가능? | **불가** | 저장된 레그 추적오차 7–9%를 ETF에 준용하면 13년 표본의 80% 검정력 최소효과(MDE)는 4.8–6.0pp(ETF 자체 TE는 미측정). 사전 최소경제효과 1pp를 확증하려면 약 457년 |
 | 다음 한 단계 | KR-DP-ETF **Stage A(결과 무관 원천·적합도 감사)** 독립검토 요청. Stage B(성과 1회)는 소유자 정확 승인 전 금지 | §7 |
 
@@ -30,7 +30,7 @@
 
 ## 2. 저장 결과 판독 (원본 수치, 비용 전 학술 집계 재계산)
 
-단위: %/yr. ΔCAGR=레그 CAGR−시장 CAGR. KR은 USD 수준, d는 FX 불변. 모두 `PUBLISHED_HISTORY_RECOMPUTATION_NOT_OUT_OF_SAMPLE`, 비용·세금 전.
+단위: %/yr. ΔCAGR=레그 CAGR−시장 CAGR. KR은 USD 수준, d는 근사적으로만 FX 불변(정확한 불변성 주장 없음). 모두 `PUBLISHED_HISTORY_RECOMPUTATION_NOT_OUT_OF_SAMPLE`, 비용·세금 전.
 
 | 레그 | 표본 | 개월 | ΔCAGR | CAPM α (NW t) | β | TE | 손익분기 연비용 | 최악 3년/5년 초과 | 5년창 음수 비율 |
 |---|---|---:|---:|---|---:|---:|---:|---|---:|
@@ -164,11 +164,11 @@ KR D/P가 후보라는 의미는 "구현 충실도를 확인할 가치가 있다
 
 **STOP 규칙:** Stage A 실패, 또는 Stage B `FIDELITY_FAIL`, 또는 소유자가 MEC·위험 한도를 승인하지 않으면 한국 가치/배당 역사 연구를 종료한다. 이후 증거는 기존 전향 영수증 틀에서만 축적하고(신규 자동화 없음) 동일 역사의 재측정·상품 교체를 하지 않는다.
 
-**미국:** `STOP`. 능동 모멘텀 구현 후보 NONE, SPY 유지. 재개 조건: (i) 대형주 정의에서 Holm 통과, (ii) 2013+ 순효과 ≥1pp이고 하한 >0, 또는 (iii) 소유자가 비통계적 프리미엄 가정을 명시 승인. 현재 어느 것도 충족하지 않는다.
+**미국:** 직접 종목 복제는 `HOLD`(개별 종목 PIT/TR 재구성 0/0/0), 거래 가능한 모멘텀 ETF 경로(MTUM·SPMO·XMMO)는 `KEEP_AS_RESEARCH_CANDIDATE`로 IAR-ETF-v1에서 사전등록 평가한다. 위 "STOP" 표현은 범위가 과도했다는 GPT REVISE를 수용해 정정한다. 재개 조건: (i) 대형주 정의에서 Holm 통과, (ii) 2013+ 순효과 ≥1pp이고 하한 >0, 또는 (iii) 소유자가 비통계적 프리미엄 가정을 명시 승인. 현재 어느 것도 충족하지 않는다.
 
 ## 8. 한계와 미확정
 
-- 모든 수치는 공급사 재계산 역사이며 표본 밖이 아니다. JKP 값은 USD이고 `d`만 FX 불변이다. JKP 한국 수익은 윈저화(0.1/99.9%)되어 하방이 약하게 보일 수 있다.
+- 모든 수치는 공급사 재계산 역사이며 표본 밖이 아니다. JKP 값은 USD이며 `d`는 근사적으로만 FX 불변이다(정확한 불변성 주장 없음). French 6×3과 5×5 대형주 정의는 달라 고정 크기 분리 주장을 하지 않는다. JKP 한국 수익은 윈저화(0.1/99.9%)되어 하방이 약하게 보일 수 있다.
 - KR OCF/P 충돌의 원인(규모·분위·벤치마크·기간·배당)은 저장 집계로 분리하지 않았다. 원인 귀속 서술 없음.
 - ETF 상품·상장일·보수·세법은 이 환경에서 검증하지 못했다(`AUTHOR_KNOWLEDGE_TO_VERIFY`). Codex 원천 대사 결과가 오면 Stage A 입력으로 대체한다.
 - 선택 편향 위험: D/P를 고른 근거에 2010s 유의성을 썼다. 이는 이미 노출된 역사에서의 선택이며 Holm 통과 집합 선택이 아니다. 따라서 후보는 구현 충실도 확인용이고 효과의 증거로 쓰지 않는다.
@@ -181,3 +181,9 @@ KR D/P가 후보라는 의미는 "구현 충실도를 확인할 가치가 있다
 for s in e1 e1b e2; do git show origin/results/global-alpha-buffett-v1-$s:research/global_alpha_buffett_v1/results/$s/$s-result.json > $s.json; done
 python -I research/gab_investability_gap_v1/extract_stored.py e1.json e1b.json e2.json stored-readings.csv
 ```
+
+## 9. 정정 및 후속 (GPT REVISE 반영)
+
+- US 모멘텀 STOP은 범위 과다 → 직접 종목 복제 HOLD / 모멘텀 ETF 경로 별도 후보. 후속 연구: `research/iar_etf_v1/`(Stage B 패킷, 미실행).
+- 8년 상장, MEC 1pp, −8pp/−25% 한도, 20% 슬리브는 **제안일 뿐 소유자 결정 전 확정 아님**. IAR-ETF-v1 사양은 이 숫자를 고정하지 않는다.
+- 구현 충실도(GAB 대비)는 보조 진단이며 연구 최종 목적이 아니다.
