@@ -1,0 +1,190 @@
+{
+  "id": "LHA-20261203-M05-4F-PRE2020-H126",
+  "atlas_basis_commit": "74ed33d4aec60a191cb6d09be7143f482720d28f",
+  "state": "READY_FOR_OWNER_AUTHORIZATION",
+  "preparer": "Codex",
+  "owner": "jaehojung1879-netizen",
+  "historical_execution_authorized": false,
+  "unresolved_material_events": [],
+  "scope": {
+    "config": "KR:FOUR_FACTOR:SLOT20:K1",
+    "arm": "A",
+    "horizon_sessions": 126,
+    "cohorts": 77,
+    "securities": 8,
+    "max_disjoint": 3,
+    "first_decision": "2018-01-05",
+    "last_decision": "2019-06-21",
+    "first_entry": "2018-01-08",
+    "last_exit": "2019-12-24",
+    "weights": {
+      "selected_stock": 0.2,
+      "069500.KS": 0.8
+    },
+    "benchmark": {
+      "069500.KS": 1.0
+    },
+    "rebalance": false,
+    "evidence_status": "EXPLORATORY_PREVIOUSLY_EXPOSED_ERA"
+  },
+  "financial_contract": {
+    "source_basis": "Provider prior-close adjustment on unaffected names. A separately independently reviewed verified full-ticker replacement is required where corporate-action basis is missing. No corporate-action event is added to loaded TR inside the runner.",
+    "benchmark_basis": "Issuer KODEX 200 gross cash reinvested at ex-date close, dated ETF costs charged separately.",
+    "buy_investable": "Cash 1 divided by 1 plus target-weighted fees charged on the securities bought.",
+    "stock_cost_bps_each_side": 5.5,
+    "stock_sale_tax_bps_before_2019-06-03": 30,
+    "stock_sale_tax_bps_from_2019-06-03": 25,
+    "etf_cost_bps_each_side": 2.5,
+    "before_personal_withholding": true,
+    "primary": "100 * date-equal mean(W_strategy^2 - W_KODEX^2), each after costs"
+  },
+  "local_files": {
+    "preregistration": {
+      "path": "PREREGISTRATION-ko.md",
+      "sha256": "9d3b557221632f4644f800f28ea58eabb95d1b5f7a53bf9cc2a1765e5244466d"
+    },
+    "execution_code": {
+      "path": "run_pre2020_h126.py",
+      "sha256": "3852ad3b3ed206f7c2a4472f31942556705b5346c7fa2cfbfefa5b6d287f411a"
+    },
+    "reused_loader_and_costs": {
+      "path": "../mission03/run_first_stock.py",
+      "sha256": "b6d99607f312e6c52a4bff505cb4c4a6f9e783fa477675c600552ffd1bb2b052"
+    },
+    "calendar": {
+      "path": "../mission03/krx-calendar.txt",
+      "sha256": "087c354ce6c1a4a7126f2d99918b1cfcac8801336fbd1f9d4babc343e9aa9ff7"
+    },
+    "readiness": {
+      "path": "../mission04/pre2020-original-k1-era-cohorts.csv",
+      "sha256": "5562a1f0404d25e0f30aa14e1af6dbb90a3251a9de22ea7439ebf1873a52e25e"
+    },
+    "capital_changes": {
+      "path": "../mission04/pre2020-original-k1-capital-changes.csv",
+      "sha256": "0982f3bdb0bd7ee7bfb065b7c31b53d9e6676bd972b1d736a5b8478f6b1618cb"
+    },
+    "original_cohorts": {
+      "path": "../mission02/first-4factor-h504-cohorts.csv",
+      "sha256": "80b13ebb7de94f3d145df46a1aa519a04907c4aeab32c7bd60f0c4086a06767a"
+    },
+    "synthetic_validation": {
+      "path": "test_synthetic.py",
+      "sha256": "815df0e1e5ec8699d134da28b68d13928135efdff91575fa1e6c98ddd80f3b1f"
+    },
+    "sensitivity_math": {
+      "path": "rights_sensitivity.py",
+      "sha256": "27c37363a15f40596f5c18f203401d1737841d8ed88dfb58c4090d06c7dd02cb"
+    }
+  },
+  "sources": {
+    "archive": {
+      "filename": "artifact-11157875265.zip",
+      "actions_artifact_id": 11157875265,
+      "sha256": "42eeb18b7a5c88816629036f472a93057b6a9be4768ad47292ba0d2750b4cce7",
+      "replay_input_manifest_sha256": "d60ff99710baaf1417cb23d0b007e2d11766e7d76eb03c0d877e0d2495a929cd",
+      "input_manifest_member": "ledger/historical/replay-v16/inputs.json"
+    },
+    "corrected_inputs": {
+      "blob": "bc51f4bad13417d42b2783b31307980a59d982a0",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "sha256": "a7f473a6b81d45e5687910dcad7605a3bc6ef1dbf951c02d6129bde812841703",
+      "filename": "corrected-inputs.json",
+      "git_path": "docs/audits/kr-alpha-atlas-phase-c-integrity/corrected-inputs.json"
+    },
+    "archived_source_basis_code": {
+      "pipeline/price_adjustment.py": {
+        "blob": "6c2db620622b2ae2d2e654d3e5fe6597daf0df47",
+        "commit": "27922322bd64e755d96c403c95135275259ff780",
+        "sha256": "ebdde717be22277315186d5f302642cbc8a057fedee84192b7af14b15c405892"
+      },
+      "pipeline/korea_prices.py": {
+        "blob": "8030be9285f443e68625afc2e45b8b36bcc2b211",
+        "commit": "27922322bd64e755d96c403c95135275259ff780",
+        "sha256": "13e0ecd9970b478173b9b9dc1215b69af14f580f9eb0a396b1d309db4076c774"
+      },
+      "pipeline/replay_calendar.py": {
+        "blob": "810d9e6e203e3d3b043afe7e30b4cdea89b25c2c",
+        "commit": "27922322bd64e755d96c403c95135275259ff780",
+        "sha256": "56116f837e8ae3b9ca43c27c87b3be8bcf608172a761879a6b1284a39c9a3ab2"
+      }
+    }
+  },
+  "replay_price_objects": {
+    "price/2018-01": "ad847ac515c38faaf931a45a9063508a8f8393eca48e00ce12ca1a9e2ab6a6a3",
+    "price/2018-02": "c6c1444b35b9cb5518ab444041673785a980704744c7a276844275e5b54b21ed",
+    "price/2018-03": "84ce8e51bdb9225b975d40fc9dd922214d61499522ee63d0dcd52cb7b7f52fd8",
+    "price/2018-04": "dfab471bd2b45672ffb3af818ecf84502a6c74d030b88d28f6bf35cc6122c61d",
+    "price/2018-05": "07ab05bb2f1a9fe7f50cf3bf3132705ddc5bb075e95c4fc6abff28705e3b9f35",
+    "price/2018-06": "2ac9e7cc552d5a0f266c870485456e2041679b8b732a21a98084d26dbf9ca245",
+    "price/2018-07": "5e981c5b050e9f1672d5276ec9c0666e22d4495f6b1e597e6ca7d8acbd379fc5",
+    "price/2018-08": "19805c87e0cf705d0fb771208d1e86876db9f298ad4f5e7a66cb69aa9420d5cf",
+    "price/2018-09": "21ee93ed798a762c480c15124150de5267dfe137b96dcaf87cf6c7e8fdfbcd34",
+    "price/2018-10": "50e438454f4fa126cb5518433e2f01a7024d91d91414bceece6392b0eb9ed5e5",
+    "price/2018-11": "6f16583b1320f7399886e5448cd91eab8d84d86782d95f7b003b9cef9a5ee55a",
+    "price/2018-12": "bc8690420b50794a4a72d90fde93b305d19e1463d556c461ba99cc4c48041eb0",
+    "price/2019-01": "53ad6f3437460c5114835b28ae84bb3c1bd57e825106f22e837a16cd958afdf9",
+    "price/2019-02": "4d915bc4ef02d620d3b97c0fd3b2e605ef895585ab555fe816d5e04c70fcc086",
+    "price/2019-03": "c5040f984d0e000ff4840801b83816e3752041a4e2f45114f1c2c643b5104524",
+    "price/2019-04": "9c3e4a024943cff6fbf490cf523e1c23092b725570aa258d7b89dc13b5a271a3",
+    "price/2019-05": "70046fb57ccc79885755e360fcf0c1d53bcf2c4873c23145e3032cb07fa14c74",
+    "price/2019-06": "8383f05d4745441101b63fcb760a6377c1966788a41b984b17fe6a35b9422417",
+    "price/2019-07": "04337448df105c46997816e9a367cc87ea7a54cdc35208bcfb77bffe65fc5e69",
+    "price/2019-08": "d9c9be5ff7448932323f2a0ff7c3d2d3d0282b7126482ecb488c069e87f11eb4",
+    "price/2019-09": "75579cd8b76cd54d8fb25c4805ecb5e1a44728feb4d8c8c4032006da4ada25fc",
+    "price/2019-10": "ab7ca06d9c3bf92d4f0dc732cef2a8434dd6dc9f266b23047e9ece05ace6498c",
+    "price/2019-11": "800c37feb1b2afdde97fbdf244a89eb5b7e31f3530cfb2938bfd19c6573ca4fd",
+    "price/2019-12": "683a7fee46916eac5d820aae37bd0b382df179f21a5eb2244be22aa106eb1624"
+  },
+  "coverage_preflight": {
+    "distinct_security_session_keys": {
+      "000150.KS": 132,
+      "000270.KS": 131,
+      "000810.KS": 233,
+      "003550.KS": 132,
+      "024110.KS": 313,
+      "034730.KS": 245,
+      "069500.KS": 483,
+      "088980.KS": 230,
+      "105560.KS": 137
+    },
+    "metadata_only": true
+  },
+  "total_return_replacements": {},
+  "environment": {
+    "implementation": "CPython",
+    "version": "3.12.14",
+    "system": "Linux",
+    "machine": "x86_64",
+    "executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "working_directory": "/workspace/Investment/research/long_horizon_alpha_atlas_v1/mission05",
+  "input_staging": "/workspace/atlas-inputs",
+  "output_root": "/workspace/atlas-results",
+  "run_lock": "/workspace/atlas-results/LHA-20261203-M05-4F-PRE2020-H126",
+  "result": "/workspace/atlas-results/LHA-20261203-M05-4F-PRE2020-H126/result.json",
+  "verify_command": "PYTHONDONTWRITEBYTECODE=1 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 run_pre2020_h126.py verify --expected-packet-sha <THIS_PACKET_SHA256>",
+  "command_template": "PYTHONDONTWRITEBYTECODE=1 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 run_pre2020_h126.py execute --expected-packet-sha <THIS_PACKET_SHA256> --review /workspace/atlas-inputs/LHA-20261203-M05-4F-PRE2020-H126/independent-review.json --owner-approval /workspace/atlas-inputs/LHA-20261203-M05-4F-PRE2020-H126/owner-authorization.json",
+  "review_needed": {
+    "verdict": "ACCEPT",
+    "required_fields": [
+      "packet_sha256",
+      "reviewer",
+      "record_url",
+      "verdict"
+    ],
+    "owner_fields": [
+      "decision",
+      "owner",
+      "packet_sha256",
+      "review_sha256",
+      "record_url"
+    ]
+  },
+  "independent_review_focus": [
+    "77 whole-era original decisions, 8 distinct stocks, 3 max disjoint return windows",
+    "Prior-close stock adjustment and issuer corrected ETF total-return basis",
+    "Relevant capital changes and residual limitations of the archived screen",
+    "Date-based transaction costs, annualization, exploratory interpretation"
+  ],
+  "failure_policy": "Missing or mismatched source stops all output. STARTED.json or FAILED.json are durable; never clear the run lock or rerun based on the same approval."
+}

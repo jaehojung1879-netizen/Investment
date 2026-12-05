@@ -34,10 +34,14 @@ def annualized_h504_sensitivity(base_wealth, benchmark, loadings, prices):
     return terminal, estimate, gradient
 
 
-def rights_to_sell_for_self_funded_exercise(rights, net_sale_per_right, subscription_per_right):
-    """Whole certificates, common cash date, no fixed fees, no initial cash."""
+def rights_to_sell_for_self_funded_exercise(
+    rights, net_sale_per_right, subscription_per_right, *, settles_by_subscription=True,
+):
+    """Whole certificates, no fixed fees or starting cash. Selling all leaves no exercise."""
     if rights < 0 or net_sale_per_right < 0 or subscription_per_right <= 0:
         raise ValueError("Invalid rights, proceeds or subscription cost")
+    if not settles_by_subscription:
+        return rights
     net = Fraction(str(net_sale_per_right))
     strike = Fraction(str(subscription_per_right))
     return ceil(rights * strike / (net + strike))
