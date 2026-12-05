@@ -5,15 +5,15 @@
  "historical_execution_authorized": false,
  "whatApprovalWouldAllow": "exactly ONE execution: `cd <repository root> && python -I research/global_alpha_buffett_v1/code/run_e2_jkp.py --execute --study E2`, writing only research/global_alpha_buffett_v1/results/e2/e2-result.json",
  "specFile": "prereg/korea-jkp-horizon-v1.json",
- "specSha256": "2ffbaf547f6b408511a2785d46e46ee917b934631500c8f64af62a894ecc07f1",
+ "specSha256": "c3f120ca999d410e839ce2bc91823a60b8d4e512fd487345422ab4401e52b018",
  "codeSha256": {
   "research/global_alpha_buffett_v1/code/run_e2_jkp.py": "4d3e277556f177584f0a15fa84b6cde69a1a3d480bd6fb7364f6e7406a593672",
-  "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "5f95d086a601bcc197282d08b3bb660fdeed5607996afd771c367cce393db7b9",
-  "research/global_alpha_buffett_v1/code/horizon_stats.py": "9043d6a3a664fec37f1c582e24cb069f909031d86ac1d32372b8525854b9b56c",
+  "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "2f2a3a80f005aa6763bc28fe8c048beea6ef6593b97d26d00da10a78433f2dfc",
+  "research/global_alpha_buffett_v1/code/horizon_stats.py": "2094a1d2111f361f8ef5aea0e3938d390ac74f7465d37e4e3dafe97ff71a6b5a",
   "research/global_alpha_buffett_v1/code/jkp_monthly.py": "84c451f6c683eb37f03dfa240847c12f482b3f9cf0c5926e30e1bd2a39cf60a9",
   "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
   "research/global_alpha_buffett_v1/code/economics.py": "8306d49e74a1b5f3c6dbfc111b29edd802949039cfa53071a4de2c20117c0a89",
-  "research/global_alpha_buffett_v1/code/exec_gate.py": "ed17e22a45f404b452994385ea19ae8b6fdf31405f089fef9672ee302cc05f97"
+  "research/global_alpha_buffett_v1/code/exec_gate.py": "ba84da4c25cb35f443ed53a3ea416c4ee4ab8636ca3700ace9409126e0bdf992"
  },
  "inputs": [
   {
@@ -77,7 +77,7 @@
  "authorizationTemplate": {
   "historicalExecutionAuthorized": true,
   "studyId": "global-alpha-buffett-v1-e2-korea-jkp-long-only-horizon",
-  "specSha256": "2ffbaf547f6b408511a2785d46e46ee917b934631500c8f64af62a894ecc07f1",
+  "specSha256": "c3f120ca999d410e839ce2bc91823a60b8d4e512fd487345422ab4401e52b018",
   "argv": [
    "--execute",
    "--study",
@@ -87,12 +87,12 @@
   "resultPath": "research/global_alpha_buffett_v1/results/e2/e2-result.json",
   "codeSha256": {
    "research/global_alpha_buffett_v1/code/run_e2_jkp.py": "4d3e277556f177584f0a15fa84b6cde69a1a3d480bd6fb7364f6e7406a593672",
-   "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "5f95d086a601bcc197282d08b3bb660fdeed5607996afd771c367cce393db7b9",
-   "research/global_alpha_buffett_v1/code/horizon_stats.py": "9043d6a3a664fec37f1c582e24cb069f909031d86ac1d32372b8525854b9b56c",
+   "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "2f2a3a80f005aa6763bc28fe8c048beea6ef6593b97d26d00da10a78433f2dfc",
+   "research/global_alpha_buffett_v1/code/horizon_stats.py": "2094a1d2111f361f8ef5aea0e3938d390ac74f7465d37e4e3dafe97ff71a6b5a",
    "research/global_alpha_buffett_v1/code/jkp_monthly.py": "84c451f6c683eb37f03dfa240847c12f482b3f9cf0c5926e30e1bd2a39cf60a9",
    "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
    "research/global_alpha_buffett_v1/code/economics.py": "8306d49e74a1b5f3c6dbfc111b29edd802949039cfa53071a4de2c20117c0a89",
-   "research/global_alpha_buffett_v1/code/exec_gate.py": "ed17e22a45f404b452994385ea19ae8b6fdf31405f089fef9672ee302cc05f97"
+   "research/global_alpha_buffett_v1/code/exec_gate.py": "ba84da4c25cb35f443ed53a3ea416c4ee4ab8636ca3700ace9409126e0bdf992"
   },
   "inputSha256": {
    "portfolios_[kor]_[all_factors]_[monthly]_[vw_cap].zip": "f4250244d79f4daf93b34458646d6270ffefe7a6592da4e2ff22c3d1f5e1fb82",
@@ -112,7 +112,7 @@
    "reviewer": "<non-author reviewer identity (not the implementing agent)>",
    "reviewUrl": "<https://github.com/jaehojung1879-netizen/Investment/pull/400#... review record>",
    "reviewedCommit": "<the same full SHA as reviewedCommit>",
-   "specSha256": "2ffbaf547f6b408511a2785d46e46ee917b934631500c8f64af62a894ecc07f1"
+   "specSha256": "c3f120ca999d410e839ce2bc91823a60b8d4e512fd487345422ab4401e52b018"
   }
  },
  "identityVerificationBeforeRun": [

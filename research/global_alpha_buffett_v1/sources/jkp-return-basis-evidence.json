@@ -32,5 +32,13 @@
   "French RF (Ibbotson one-month bill) is added back; JKP subtracted CRSP T30RET. The two bills differ by a few bp a year and the difference enters leg and market identically, so its effect on d is second order; it is disclosed, not corrected",
   "levels (CAGR, Sharpe, drawdown) are USD, not KRW; no KRW conversion is registered",
   "Korean returns are winsorised by the vendor (0.1/99.9%); extreme months are muted, which can understate drawdowns"
- ]
+ ],
+ "correction20261205": {
+  "source": "independent review https://github.com/jaehojung1879-netizen/Investment/pull/400#pullrequestreview-6205133085",
+  "supersedes": [
+   "consequence[1]: the KRW equivalence of d is exact only for exact USD total returns; adding the French RF to the vendor excess is an approximation of that total return",
+   "consequence[2]: the French RF is the Ibbotson bill through 2024-05 and the ICE BofA US 1-Month Treasury Bill Index from 2024-06; the first derivative of d with respect to the bill gap delta is 1/(1+R_leg) - 1/(1+R_mkt), generally non-zero, so its effect on d is not 'second order' in general"
+  ],
+  "unchanged": "the original findings are kept as recorded; this entry corrects their reading (prereg/korea-jkp-horizon-v1.json returnBasis, revision K4)"
+ }
 }

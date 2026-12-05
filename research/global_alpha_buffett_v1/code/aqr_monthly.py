@@ -113,6 +113,12 @@ def monthly_column(path: pathlib.Path, sha256: str, sheet: str, column: str) -> 
     return out
 
 
+def complete_years(months) -> list[str]:
+    """Years with all twelve months present, from month KEYS only (structure checks; no return is touched)."""
+    ms = set(months)
+    return [y for y in sorted({m[:4] for m in ms}) if all(f"{y}{k:02d}" in ms for k in range(1, 13))]
+
+
 def calendar_years(monthly: dict[str, float]) -> dict[str, float]:
     """{YYYY: compounded decimal return} for years with all twelve months; incomplete years are absent."""
     years = {}

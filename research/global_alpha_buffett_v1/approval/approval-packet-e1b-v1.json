@@ -5,13 +5,13 @@
  "historical_execution_authorized": false,
  "whatApprovalWouldAllow": "exactly ONE execution: `cd <repository root> && python -I research/global_alpha_buffett_v1/code/run_e1_horizon.py --execute --study E1B`, writing only research/global_alpha_buffett_v1/results/e1b/e1b-result.json",
  "specFile": "prereg/horizon-structure-largecap-v1.json",
- "specSha256": "9d95c5fca236ab2395fb3eaf7fc9eb4888c82b177acac7573ca4326dcf22d4d1",
+ "specSha256": "d4e2a45c46aac4a20b5961d69323878ab73cec96fc3fdbc7d30237d3e521f6d4",
  "codeSha256": {
-  "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "5f95d086a601bcc197282d08b3bb660fdeed5607996afd771c367cce393db7b9",
-  "research/global_alpha_buffett_v1/code/horizon_stats.py": "9043d6a3a664fec37f1c582e24cb069f909031d86ac1d32372b8525854b9b56c",
+  "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "2f2a3a80f005aa6763bc28fe8c048beea6ef6593b97d26d00da10a78433f2dfc",
+  "research/global_alpha_buffett_v1/code/horizon_stats.py": "2094a1d2111f361f8ef5aea0e3938d390ac74f7465d37e4e3dafe97ff71a6b5a",
   "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
   "research/global_alpha_buffett_v1/code/economics.py": "8306d49e74a1b5f3c6dbfc111b29edd802949039cfa53071a4de2c20117c0a89",
-  "research/global_alpha_buffett_v1/code/exec_gate.py": "ed17e22a45f404b452994385ea19ae8b6fdf31405f089fef9672ee302cc05f97"
+  "research/global_alpha_buffett_v1/code/exec_gate.py": "ba84da4c25cb35f443ed53a3ea416c4ee4ab8636ca3700ace9409126e0bdf992"
  },
  "inputs": [
   {
@@ -222,7 +222,7 @@
  "authorizationTemplate": {
   "historicalExecutionAuthorized": true,
   "studyId": "global-alpha-buffett-v1-e1b-us-large-cap-long-only-horizon",
-  "specSha256": "9d95c5fca236ab2395fb3eaf7fc9eb4888c82b177acac7573ca4326dcf22d4d1",
+  "specSha256": "d4e2a45c46aac4a20b5961d69323878ab73cec96fc3fdbc7d30237d3e521f6d4",
   "argv": [
    "--execute",
    "--study",
@@ -231,11 +231,11 @@
   "script": "research/global_alpha_buffett_v1/code/run_e1_horizon.py",
   "resultPath": "research/global_alpha_buffett_v1/results/e1b/e1b-result.json",
   "codeSha256": {
-   "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "5f95d086a601bcc197282d08b3bb660fdeed5607996afd771c367cce393db7b9",
-   "research/global_alpha_buffett_v1/code/horizon_stats.py": "9043d6a3a664fec37f1c582e24cb069f909031d86ac1d32372b8525854b9b56c",
+   "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "2f2a3a80f005aa6763bc28fe8c048beea6ef6593b97d26d00da10a78433f2dfc",
+   "research/global_alpha_buffett_v1/code/horizon_stats.py": "2094a1d2111f361f8ef5aea0e3938d390ac74f7465d37e4e3dafe97ff71a6b5a",
    "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
    "research/global_alpha_buffett_v1/code/economics.py": "8306d49e74a1b5f3c6dbfc111b29edd802949039cfa53071a4de2c20117c0a89",
-   "research/global_alpha_buffett_v1/code/exec_gate.py": "ed17e22a45f404b452994385ea19ae8b6fdf31405f089fef9672ee302cc05f97"
+   "research/global_alpha_buffett_v1/code/exec_gate.py": "ba84da4c25cb35f443ed53a3ea416c4ee4ab8636ca3700ace9409126e0bdf992"
   },
   "inputSha256": {
    "25_Portfolios_5x5_CSV.zip": "ec3a80f94edf98b730790e4fff4f30ed5f0a00494a665c20e15665f580e41557",
@@ -266,7 +266,7 @@
    "reviewer": "<non-author reviewer identity (not the implementing agent)>",
    "reviewUrl": "<https://github.com/jaehojung1879-netizen/Investment/pull/400#... review record>",
    "reviewedCommit": "<the same full SHA as reviewedCommit>",
-   "specSha256": "9d95c5fca236ab2395fb3eaf7fc9eb4888c82b177acac7573ca4326dcf22d4d1"
+   "specSha256": "d4e2a45c46aac4a20b5961d69323878ab73cec96fc3fdbc7d30237d3e521f6d4"
   }
  },
  "identityVerificationBeforeRun": [

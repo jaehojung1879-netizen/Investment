@@ -190,17 +190,23 @@ def execute_study(repo: pathlib.Path, spec_path: pathlib.Path, argv: list[str], 
         raise Refused("LOCK_PREFIX_NOT_THE_STUDY_PREFIX", spec["execution"]["lockRefPrefix"])
     lock = take_lock(repo, spec)
     result = repo / spec["execution"]["resultPath"]
-    result.parent.mkdir(parents=True, exist_ok=True)
-    try:
+    try:  # from here on the study is consumed: computing, serialising and writing the result are one failure boundary
+        result.parent.mkdir(parents=True, exist_ok=True)
         res = compute(spec, repo / spec["execution"]["inputDir"])
+        res.update({"evidenceClass": spec["evidenceClass"], "studyId": spec["studyId"], "specSha256": ok["auth"]["specSha256"],
+                    "authorizationSha256": ok["authSha256"], "head": ok["head"], "lockRef": lock,
+                    "environment": runtime_environment()})
+        tmp = result.with_suffix(".tmp")
+        tmp.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+        os.replace(tmp, result)
     except BaseException:
-        (result.parent / "FAILED_AFTER_LOCK.json").write_text(json.dumps(
-            {"lockRef": lock, "head": ok["head"], "error": traceback.format_exc(limit=5)}, indent=1) + "\n")
+        # Recovery rule: the REMOTE lock is authoritative. If even this record cannot be written, the study is still
+        # consumed (verify refuses on the lock prefix); refs are never deleted and the study is never re-run.
+        try:
+            result.parent.mkdir(parents=True, exist_ok=True)
+            (result.parent / "FAILED_AFTER_LOCK.json").write_text(json.dumps(
+                {"lockRef": lock, "head": ok["head"], "error": traceback.format_exc(limit=5)}, indent=1) + "\n")
+        except BaseException:
+            pass
         raise
-    res.update({"evidenceClass": spec["evidenceClass"], "studyId": spec["studyId"], "specSha256": ok["auth"]["specSha256"],
-                "authorizationSha256": ok["authSha256"], "head": ok["head"], "lockRef": lock,
-                "environment": runtime_environment()})
-    tmp = result.with_suffix(".tmp")
-    tmp.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
-    os.replace(tmp, result)
     return result

@@ -89,7 +89,7 @@ def preflight_annual(spec: dict, in_dir: pathlib.Path) -> dict:
             if f["kind"] == "FRENCH_ANNUAL":
                 ys = fm.annual_table(fm.verified_text(in_dir / f["file"], dg[f["file"]]), f["table"], [f["column"]])["__years__"]
             else:
-                ys = list(aq.calendar_years(aq.monthly_column(in_dir / f["file"], dg[f["file"]], f["sheet"], f["column"])))
+                ys = aq.complete_years(aq.monthly_column(in_dir / f["file"], dg[f["file"]], f["sheet"], f["column"]).keys())
             years[f["name"]] = {int(y) for y in ys}
             rows.append({"factor": f["name"], "first": min(years[f["name"]]), "last": max(years[f["name"]]), "years": len(ys), "status": "OK"})
         except (fm.InputRefused, aq.InputRefused, OSError) as e:

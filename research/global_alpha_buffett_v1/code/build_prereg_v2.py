@@ -78,6 +78,20 @@ PRE_OUTCOME_REVISIONS = [
 ]
 
 
+REVIEW = "independent review https://github.com/jaehojung1879-netizen/Investment/pull/400#pullrequestreview-6205133085 at f536bd22 (no outcome existed)"
+REVIEW_REVISIONS = [
+    {"id": "R11_VR_ESTIMATOR_NAMED", "source": REVIEW,
+     "defect": "the spec said 'Lo-MacKinlay z2' but the ratio is the overlapping-window sample-variance ratio, not their bias-corrected VR; the two differ at long horizons",
+     "fix": "the calibrated estimator is kept and named in statistics.tests.VR.estimator and in every result (multiplicity.varianceRatioEstimator)"},
+    {"id": "R12_INFERENCE_ONLY_WHERE_REGISTERED", "source": REVIEW,
+     "defect": "analyse looped over every horizon (E2: H84 got bootstrap, permutation and z2 p-values outside its registered h <= 60) and published a mean-test p for ERA/RECENT samples that carry no registered test",
+     "fix": "bootstrap, permutation and z2 run only for spec horizons in inference samples; unregistered samples report the NW mean and SE without p; a non-finite p is p = 1 in Holm and BY"},
+    {"id": "R13_POST_LOCK_FAILURE_BOUNDARY", "source": REVIEW,
+     "defect": "after the lock, directory creation, serialisation, the temp write and os.replace sat outside the block that records FAILED_AFTER_LOCK",
+     "fix": "everything after the lock is one failure boundary; if the failure record itself cannot be written the remote lock alone marks the study consumed; refs are never deleted and the study is never re-run"},
+]
+
+
 def sha(p: pathlib.Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -126,7 +140,8 @@ def statistics_block(horizons=hs.HORIZONS, primary=hs.PRIMARY_HORIZONS, calibrat
             "MEAN": {"what": "annualised log excess 12*mean(d), d = ln(1+R_leg) - ln(1+R_MKT)",
                      "test": "Newey-West t on the monthly series, Bartlett lag floor(4(T/100)^(2/9)), normal two-sided p; ONE test per leg and sample",
                      "perHorizonReadings": "overlapping-window HAC SEs are reported, labelled descriptive (measured oversized)"},
-            "VR": {"what": "Var(sum_h d) / (h Var(d)), h > 1", "test": "Lo-MacKinlay (1988) heteroskedasticity-robust z2, two-sided",
+            "VR": {"what": "Var(sum_h d) / (h Var(d)), h > 1", "estimator": hs.VR_ESTIMATOR,
+                   "test": "z = (VR - 1) / sqrt(theta(h)/T), theta(h) = Lo-MacKinlay (1988) heteroskedasticity-robust asymptotic variance; two-sided normal p",
                    "descriptive": ["stationary-bootstrap 95% interval", "permutation-null p (destroys volatility clustering)"]},
             "WINRATE": {"test": "NONE (descriptive)", "references": ["iidGaussianImpliedWinRate = Phi(sqrt(h) mu/sigma)",
                                                                       "permutationExpectedWinRate (i.i.d., empirical marginal)"]},
@@ -178,7 +193,7 @@ def e1_spec(man: dict, v1_spec_sha: str) -> dict:
                     "note": "MAXIMAL is each leg's own first-to-last month; eras and RECENT_2013_PLUS get point estimates, economics and the NW mean reading, no registered test"},
         "economics": economics_block(),
         "execution": execution_block("E1", f"{ROOT_REL}/prereg/horizon-structure-v2.json", "refs/tags/global-alpha-buffett-v1-e1-"),
-        "preOutcomeRevisions": PRE_OUTCOME_REVISIONS,
+        "preOutcomeRevisions": PRE_OUTCOME_REVISIONS + REVIEW_REVISIONS,
     })
     base["estimands"].update({
         "annualisedLogExcessFullSampleIdentity": "12 mean(d): the population identity; horizon-invariant",
@@ -233,7 +248,8 @@ def e1b_spec(man: dict) -> dict:
         "execution": execution_block("E1B", f"{ROOT_REL}/prereg/horizon-structure-largecap-v1.json", "refs/tags/global-alpha-buffett-v1-e1b-"),
         "preOutcomeRevisions": [{"id": "INHERITS_E1_V2_REVISIONS", "note": "written after R1-R10 of the E1 v2 spec; no E1B outcome exists"},
                                 {"id": "B1_SENTINEL_START", "defect": "BIG LoPRIOR (Prior_60_13) carries vendor sentinels 1931-03..1934-01; the parser refuses a sentinel, which would have failed AFTER the lock",
-                                 "fix": "the leg's startMonth is 193402, fixed from cell markers only; preflight_inputs.py must pass on the pinned bytes before authorization"}],
+                                 "fix": "the leg's startMonth is 193402, fixed from cell markers only; preflight_inputs.py must pass on the pinned bytes before authorization"},
+                                *REVIEW_REVISIONS],
     }
 
 
@@ -305,10 +321,10 @@ def e2_spec(man: dict) -> dict:
         "sources": {"portfolios": E2_PF, "market": E2_MKT, "riskFree": v1.BENCH_FILE},
         "returnBasis": {"vendor": "USD monthly returns in EXCESS of the US 30-day T-bill (decimal)",
                         "evidence": "sources/jkp-return-basis-evidence.json",
-                        "construction": "R_leg = ret_leg + RF; R_mkt = ret_mkt + RF; RF = French one-month bill (percent/100), same month",
-                        "fxInvariance": "both legs are USD: ln(1+R_leg) - ln(1+R_mkt) equals the KRW log difference exactly",
-                        "levels": "USD",
-                        "knownApproximation": "JKP subtracted CRSP T30RET, French RF is the Ibbotson bill; the gap enters leg and market identically"},
+                        "construction": "R_leg = ret_leg + RF; R_mkt = ret_mkt + RF; RF = French one-month bill (Ibbotson through 2024-05, ICE BofA US 1-Month Treasury Bill Index from 2024-06; percent/100), same month",
+                        "fxInvariance": "for exact USD total returns converted at one exchange rate, ln(1+R_leg) - ln(1+R_mkt) equals the KRW log difference; R here is the vendor excess plus the French RF, an approximation of the vendor's USD total return, so the equivalence holds only up to that approximation",
+                        "levels": "USD, approximate (vendor excess return plus an external bill)",
+                        "knownApproximation": "JKP subtracted CRSP T30RET (French RF as fallback); the French RF added back differs by delta each month. delta enters leg and market identically, so it cancels exactly in R_leg - R_mkt and in the excess-return metrics (Sharpe, CAPM, IR use R - RF = the vendor excess). In d = ln(1+R_leg) - ln(1+R_mkt) its first derivative is 1/(1+R_leg) - 1/(1+R_mkt), generally non-zero, so d, the MEAN and VR tests, the CAGR difference and underperformance spells carry an approximation error that is not bounded here; levels shift with delta. delta cannot be measured from free inputs"},
         "benchmark": {"file": E2_MKT, "construct": "JKP Korea market, capped value weight (me winsorised at the NYSE 80th percentile), USD excess + RF",
                       "riskFree": "French RF"},
         "validity": {"minStocksPerMonth": 5, "minRunMonths": 240,
@@ -337,6 +353,10 @@ def e2_spec(man: dict) -> dict:
              "fix": "vendor code and documentation read before any outcome: USD excess over the US 30-day bill; RF added back to leg and market"},
             {"id": "K3_TESTED_HORIZONS", "defect": "with 323-450 months, H84/H120 have < 4 non-overlapping windows; registering them would pad the BY denominator with p = 1",
              "fix": "registered tests cover h <= 60 (primary 12/36/60); longer horizons are descriptive rows"},
+            *REVIEW_REVISIONS,
+            {"id": "K4_RF_DESCRIPTION_CORRECTED", "source": REVIEW,
+             "defect": "the spec called the French RF the Ibbotson bill (ICE BofA from 2024-06) and claimed the log differential was FX-exact and only second-order affected",
+             "fix": "returnBasis states the bill sources, the first-derivative of d with respect to delta, and which outputs are exact versus approximate"},
         ],
     }
 

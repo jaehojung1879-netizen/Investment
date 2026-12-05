@@ -56,7 +56,20 @@ def nw_se_mean(x: np.ndarray, lag: int) -> float:
     return math.sqrt(max(s, 0.0) / n)
 
 
+VR_ESTIMATOR = ("overlapping h-month sums of d, sample variance (ddof=1) centred on the WINDOW mean, divided by h times the "
+                "monthly sample variance (ddof=1); no Lo-MacKinlay small-sample bias correction (theirs centres on h times the full "
+                "monthly mean and scales by q(T-q+1)(1-q/T)). The z2 statistic pairs this ratio with Lo-MacKinlay's "
+                "heteroskedasticity-robust asymptotic variance theta(h); the size of THIS pairing is what prereg/null-calibration-* "
+                "measured (conservative at long horizons)")
+
+
+def _p_or_one(p) -> float:
+    """A missing or non-finite p keeps its slot in a family as p = 1; it is never dropped."""
+    return 1.0 if p is None or not math.isfinite(p) else float(p)
+
+
 def variance_ratio(d: np.ndarray, h: int) -> float:
+    """See VR_ESTIMATOR."""
     w = window_sums(d, h)
     v1 = float(np.var(d, ddof=1))
     if len(w) < 2 or v1 <= 0:
@@ -152,7 +165,8 @@ def iid_null_pvalues(r_leg, r_bench, h, reps, seed):
 
 
 def lo_mackinlay_z2(d: np.ndarray, h: int):
-    """Heteroskedasticity-robust variance-ratio z statistic (Lo-MacKinlay 1988, overlapping, z*(q)).
+    """Heteroskedasticity-robust variance-ratio z statistic: Lo-MacKinlay (1988) z*(q) asymptotic variance applied to the
+    ratio defined in VR_ESTIMATOR (not their bias-corrected ratio).
     Robust to volatility clustering; asymptotic, so its finite-sample size at large h/n is measured, not assumed."""
     n = len(d)
     if h < 2 or h >= n:
@@ -191,7 +205,7 @@ def p_from_t(t: float) -> float:
 
 def holm(pvals: dict) -> dict:
     """Holm step-down adjusted p-values. Missing p (None) is treated as 1, never dropped."""
-    items = sorted(((1.0 if p is None else p), k) for k, p in pvals.items())
+    items = sorted((_p_or_one(p), k) for k, p in pvals.items())
     m, out, run = len(items), {}, 0.0
     for i, (p, k) in enumerate(items):
         run = max(run, min(1.0, (m - i) * p))
@@ -201,7 +215,7 @@ def holm(pvals: dict) -> dict:
 
 def benjamini_yekutieli(pvals: dict) -> dict:
     """BY step-up adjusted p-values (valid under arbitrary dependence)."""
-    items = sorted(((1.0 if p is None else p), k) for k, p in pvals.items())
+    items = sorted((_p_or_one(p), k) for k, p in pvals.items())
     m = len(items)
     c = sum(1.0 / i for i in range(1, m + 1))
     out, run = {}, 1.0

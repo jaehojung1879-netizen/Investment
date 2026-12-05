@@ -93,13 +93,14 @@ def analyse(series: dict, spec: dict) -> dict:
             infer = sname in spec["samples"]["inferenceSamples"]
             hrows = []
             for h in hs.HORIZONS:
+                registered_h = h in cfg["horizonsMonths"]  # inference only on the spec's horizons; others are point rows
                 p = hs.horizon_point(a, m, h)
                 if p["status"] == "OK":
                     p["vsRiskFree"] = {k: v for k, v in hs.horizon_point(a, f, h).items()
                                        if k in ("annualisedLogExcess", "winRate", "varianceRatio")}
                 if p["status"] == "OK":
                     p["annualisedLogExcessNwSeNote"] = "overlapping-window HAC; measured oversized, descriptive only"
-                if p["status"] == "OK" and p["nonOverlappingWindows"] >= cfg["minNonOverlappingWindows"] and infer:
+                if p["status"] == "OK" and p["nonOverlappingWindows"] >= cfg["minNonOverlappingWindows"] and infer and registered_h:
                     seed = cfg["seedBase"] + hash_int(lid, sname, h)
                     p["bootstrapCi95"] = hs.bootstrap_ci(a, m, h, ["annualisedLogExcess", "winRate", "varianceRatio",
                                                                    "annualisedGeometricExcessMeanOverWindows"],
@@ -115,11 +116,15 @@ def analyse(series: dict, spec: dict) -> dict:
                         if sname == spec["samples"]["primary"] and h in cfg["primaryHorizons"]:
                             primary["VR"][f"{lid}|{sname}|H{h}"] = lm_p
                 elif p["status"] == "OK":
-                    p["inference"] = "NOT_REPORTED" if not infer else "NOT_REPORTED_BELOW_MIN_NONOVERLAPPING_WINDOWS"
+                    p["inference"] = ("NOT_REPORTED_SAMPLE_NOT_REGISTERED" if not infer else
+                                      "NOT_REPORTED_HORIZON_NOT_REGISTERED" if not registered_h else
+                                      "NOT_REPORTED_BELOW_MIN_NONOVERLAPPING_WINDOWS")
                 hrows.append(p)
             se = hs.nw_se_mean(d, hs.nw_lag(len(d)))
             mean_test = {"annualisedLogExcess": 12.0 * float(d.mean()), "nwSeAnnual": 12.0 * se, "nwLag": hs.nw_lag(len(d)),
-                         "p": hs.p_from_t(float(d.mean()) / se) if se > 0 else None}
+                         "p": hs.p_from_t(float(d.mean()) / se) if se > 0 and infer else None}
+            if not infer:
+                mean_test["inference"] = "DESCRIPTIVE_MEAN_AND_SE_ONLY_SAMPLE_NOT_REGISTERED"
             if infer:
                 every[f"{lid}|{sname}|MEAN"] = mean_test["p"]
                 if sname == spec["samples"]["primary"]:
@@ -134,7 +139,8 @@ def analyse(series: dict, spec: dict) -> dict:
         "primaryUnmeasured": {t: sorted(k for k, v in primary[t].items() if v is None) for t in TESTS},
         "byAcrossAllRegisteredTests": hs.benjamini_yekutieli(every), "allRegisteredTests": len(every),
         "unmeasuredRegisteredTests": sum(v is None for v in every.values()),
-        "vrPrimaryTest": "LO_MACKINLAY_Z2_HETEROSKEDASTICITY_ROBUST", "winRate": "DESCRIPTIVE_NO_TEST",
+        "vrPrimaryTest": "LO_MACKINLAY_Z2_HETEROSKEDASTICITY_ROBUST", "varianceRatioEstimator": hs.VR_ESTIMATOR,
+        "winRate": "DESCRIPTIVE_NO_TEST",
     }
     return out
 

@@ -151,7 +151,21 @@ def test_e2_synthetic_cuts_thin_months_and_keeps_registered_denominator(tmp_path
     runs = list(res["validRuns"].values())
     assert sorted(r["vendorMonthsExcluded"] for r in runs) == [0, 0, 40]
     assert res["multiplicity"]["primaryFamilySizes"] == {"MEAN": 3, "VR": 9}
-    assert res["multiplicity"]["allRegisteredTests"] == 3 * 2 * (1 + 7) and res["currency"] == "USD"
+    assert res["multiplicity"]["allRegisteredTests"] == 3 * 2 * (1 + 7) and res["currency"].startswith("USD")
+    # review 6205133085: inference only on registered horizons (h <= 60) and registered samples
+    for leg in res["legs"].values():
+        for sname, smp in leg["samples"].items():
+            if smp.get("status"):
+                continue
+            for row in smp["horizons"]:
+                if row["h"] > 60 and row["status"] == "OK":
+                    assert "varianceRatioLoMacKinlayZ2" not in row and "permutationNullDescriptive" not in row
+                    assert "bootstrapCi95" not in row and row["inference"].startswith("NOT_REPORTED")
+            if sname not in ("MAXIMAL", "COMMON"):
+                assert smp["meanTest"]["p"] is None and smp["meanTest"]["inference"].startswith("DESCRIPTIVE")
+    maximal = next(iter(res["legs"].values()))["samples"]["MAXIMAL"]
+    assert any(r["h"] == 84 and r["status"] == "OK" and r["nonOverlappingWindows"] >= 4 for r in maximal["horizons"])
+    assert "overlapping h-month sums" in res["multiplicity"]["varianceRatioEstimator"]
 
 
 def test_e4_synthetic_recovers_planted_alpha(tmp_path):
@@ -164,6 +178,32 @@ def test_e4_synthetic_recovers_planted_alpha(tmp_path):
     assert m1["status"] == "OK" and abs(m1["alphaAnnual"] - 0.05) < 0.05 and abs(m1["loadings"]["Mkt-RF"]["beta"] - 1) < 0.3
     assert res["multiplicity"]["registeredTests"] == 23 and res["multiplicity"]["primaryFamilySize"] == 3
     assert "M2|POST_SAMPLE" not in res["regressions"] and "M1|LAST_5" not in res["regressions"]
+
+
+def test_e4_preflight_reads_calendar_keys_only(tmp_path, monkeypatch):
+    """review 6205133085: the structure preflight compounded AQR monthly returns into calendar years; it must only count months."""
+    import aqr_monthly as aq
+    import preflight_inputs as pf
+    import run_e4_buffett as r4
+    spec = json.loads((PROG / "prereg" / "buffett-annual-v2.json").read_text())
+    dig = r4.synthetic_inputs(spec, tmp_path)
+    for i in spec["inputs"]:
+        i["sha256"] = dig[i["file"]]
+
+    def forbidden(*a, **k):
+        raise AssertionError("preflight touched return values")
+
+    monkeypatch.setattr(aq, "calendar_years", forbidden)
+    res = pf.preflight_annual(spec, tmp_path)
+    assert res["status"] == "OK" and all(r["status"] == "OK" for r in res["rows"])
+    assert aq.complete_years(["200101", "200112"] + [f"2002{m:02d}" for m in range(1, 13)]) == ["2002"]
+
+
+def test_holm_and_by_treat_non_finite_p_as_one():
+    import horizon_stats as hs
+    for fn in (hs.holm, hs.benjamini_yekutieli):
+        a = fn({"a": 0.01, "b": float("nan"), "c": None})
+        assert a["b"] == 1.0 and a["c"] == 1.0 and a == fn({"a": 0.01, "b": 1.0, "c": 1.0})
 
 
 def test_e4_registered_pairs_follow_degrees_of_freedom():
@@ -505,6 +545,33 @@ def test_gate_refuses_missing_required_environment_key(gated):
     auth_path.write_text(json.dumps(auth))
     _git(g["repo"], "commit", "-qam", "authorize without numpy")
     _refused(g, "ENVIRONMENT_KEYS_MISSING")
+
+
+def test_failure_after_lock_covers_the_result_write(gated, monkeypatch):
+    """review 6205133085: a failure in os.replace (after the lock) must leave FAILED_AFTER_LOCK and consume the study."""
+    import os
+    g = gated
+    gate = g["gate"]
+    monkeypatch.setattr(gate, "runtime_environment", lambda: {"python": "3.0.0", "numpy": "0.0.0"})
+    spec_path = g["repo"] / "spec.json"
+    spec = json.loads(spec_path.read_text())
+    spec["evidenceClass"] = "SYNTHETIC_FIXTURE_NOT_EVIDENCE"
+
+    def boom(*a, **k):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(os, "replace", boom)
+    monkeypatch.setattr(gate, "verify", lambda *a, **k: {"spec": spec, "auth": {"specSha256": "x"}, "authSha256": "y", "head": "h"})
+    with pytest.raises(OSError):
+        gate.execute_study(g["repo"], spec_path, spec["execution"]["argv"], g["repo"] / "code" / "run.py", g["repo"],
+                           spec["execution"]["lockRefPrefix"], lambda s, d: {"x": 1})
+    failed = g["repo"] / "results" / "t" / "FAILED_AFTER_LOCK.json"
+    assert failed.exists() and "disk full" in failed.read_text()
+    assert not (g["repo"] / "results" / "t" / "t-result.json").exists()
+    monkeypatch.undo()
+    _refused(g, "RESULT_ALREADY_EXISTS")  # and the remote lock alone would refuse it too
+    failed.unlink()
+    _refused(g, "STUDY_ALREADY_LOCKED")
 
 
 def test_gate_refuses_wrong_remote(gated):
