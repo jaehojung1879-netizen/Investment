@@ -137,5 +137,30 @@
  "preflight": "python -I research/global_alpha_buffett_v1/code/preflight_inputs.py --study E2 <dir with the zips> (structure only: tables, columns, months, sentinels; writes no return)",
  "syntheticCheck": "python -I research/global_alpha_buffett_v1/code/run_e2_jkp.py --synthetic <scratch dir> (invented inputs, SYN/SYNTHETIC labels)",
  "committedInputs": [],
+ "preservation": {
+  "rawInPublicGit": false,
+  "verifyBeforeRun": "sha256 of every file equals the packet digest (the gate also checks this)",
+  "ifTheVendorReissuesTheFile": "do not edit a digest; the old study cannot run on new bytes; write a new spec version",
+  "inputs": [
+   {
+    "file": "portfolios_[kor]_[all_factors]_[monthly]_[vw_cap].zip",
+    "sha256": "f4250244d79f4daf93b34458646d6270ffefe7a6592da4e2ff22c3d1f5e1fb82",
+    "rights": "CC-BY-NC-4.0",
+    "path": "owner's private custody by default; a public commit would need the owner's confirmation that the use is non-commercial and attributed (CC BY-NC 4.0)"
+   },
+   {
+    "file": "[kor]_[mkt]_[monthly]_[vw_cap].zip",
+    "sha256": "78f2c1f547b8d6cec5292160a65bce388c1851c60daa8361a85876d3e763b638",
+    "rights": "CC-BY-NC-4.0",
+    "path": "owner's private custody by default; a public commit would need the owner's confirmation that the use is non-commercial and attributed (CC BY-NC 4.0)"
+   },
+   {
+    "file": "F-F_Research_Data_Factors_CSV.zip",
+    "sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   }
+  ]
+ },
  "riskOfRunning": "none to production; public portfolio returns; result is PUBLISHED_HISTORY_RECOMPUTATION, not out-of-sample"
 }

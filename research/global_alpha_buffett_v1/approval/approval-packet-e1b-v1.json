@@ -291,5 +291,96 @@
  "preflight": "python -I research/global_alpha_buffett_v1/code/preflight_inputs.py --study E1B <dir with the zips> (structure only: tables, columns, months, sentinels; writes no return)",
  "syntheticCheck": "python -I research/global_alpha_buffett_v1/code/run_e1_horizon.py --synthetic <scratch dir> (invented inputs, SYN/SYNTHETIC labels)",
  "committedInputs": [],
+ "preservation": {
+  "rawInPublicGit": false,
+  "verifyBeforeRun": "sha256 of every file equals the packet digest (the gate also checks this)",
+  "ifTheVendorReissuesTheFile": "do not edit a digest; the old study cannot run on new bytes; write a new spec version",
+  "inputs": [
+   {
+    "file": "25_Portfolios_5x5_CSV.zip",
+    "sha256": "ec3a80f94edf98b730790e4fff4f30ed5f0a00494a665c20e15665f580e41557",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "25_Portfolios_ME_AC_5x5_CSV.zip",
+    "sha256": "af9ea3f17ce817064775246393f0aa1c93c91d3c5359a9be004c6fba0b0aff8b",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "25_Portfolios_ME_BETA_5x5_CSV.zip",
+    "sha256": "7b525374e7523889eec6db40d99a0e72e60ae2e64d24325384a8fbcf80110280",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "25_Portfolios_ME_INV_5x5_CSV.zip",
+    "sha256": "b9743e512cbd8daa4ce417bf5e14d8d9ed2dfda3584ce3c9df1ad283238b1889",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "25_Portfolios_ME_NI_5x5_CSV.zip",
+    "sha256": "8abfce65c5eeb8be938251694f7d04f4e755394031bd08a3aa34f0e6759e9b2b",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "25_Portfolios_ME_OP_5x5_CSV.zip",
+    "sha256": "8315899edcbd6497ca0e1cdcb173c3f97c2d9b3be5fb22fbb2adbf5c16e5ed88",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "25_Portfolios_ME_Prior_12_2_CSV.zip",
+    "sha256": "771c7ffd401b4b1b1278690832ea6f0634cfec25055d6ea746ad96f80ec66061",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "25_Portfolios_ME_Prior_60_13_CSV.zip",
+    "sha256": "3b222783fadc67eedf5a990d5dd6b9f8a8c7d89e03cc538a7e71b74b0ad23084",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "25_Portfolios_ME_RESVAR_5x5_CSV.zip",
+    "sha256": "6f3179fd21d708684759a0b2fe834f64b20c23df9aa7f17605e4cbc1ba7364ca",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "25_Portfolios_ME_VAR_5x5_CSV.zip",
+    "sha256": "5aa05cbb2e17da21b7770ea819ba38b79181eb11b4c735abfe23d64ee4d57ba0",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "6_Portfolios_ME_CFP_2x3_CSV.zip",
+    "sha256": "4f3d1b19ab55c947d7e1f3ce3123cd212f82d0819d4090fae5f3ba9f593d56cb",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "6_Portfolios_ME_DP_2x3_CSV.zip",
+    "sha256": "062db6d7caba22270d99cfb6056b9c751f7f169de160825e88286f8d92f527f9",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "6_Portfolios_ME_EP_2x3_CSV.zip",
+    "sha256": "b40414f0754fb71fc34dd715531600b4d869e7da66121ea7ea686d3238c3a941",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "F-F_Research_Data_Factors_CSV.zip",
+    "sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   }
+  ]
+ },
  "riskOfRunning": "none to production; public portfolio returns; result is PUBLISHED_HISTORY_RECOMPUTATION, not out-of-sample"
 }
