@@ -77,9 +77,16 @@ def horizon_point(r_leg: np.ndarray, r_bench: np.ndarray, h: int) -> dict:
     lag = max(h - 1, nw_lag(n))
     se_D = nw_se_mean(D, lag)
     implied = norm_cdf(math.sqrt(h) * mu / sd) if sd > 0 else float("nan")
+    full = 12.0 * mu
     return {
-        "h": h, "status": "OK", "months": n, "overlappingWindows": len(D), "nonOverlappingWindows": n // h,
+        "h": h, "status": "OK", "months": n, "overlappingWindows": len(D),
+        # a COUNT of disjoint windows, not an effective sample size: serial dependence lowers the information further
+        "nonOverlappingWindows": n // h,
         "annualisedLogExcess": 12.0 / h * float(D.mean()),
+        # population identity: E[(12/h) sum_h d] = 12 E[d] for every h. In a finite sample the overlapping-window mean
+        # down-weights the first and last h-1 months; the difference is reported, never read as a horizon effect.
+        "annualisedLogExcessFullSampleIdentity": full,
+        "boundaryEffect": 12.0 / h * float(D.mean()) - full,
         "annualisedLogExcessNwSe": 12.0 / h * se_D, "nwLag": lag,
         "annualisedGeometricExcessMeanOverWindows": float((gl - gb).mean()),
         "winRate": float((D > 0).mean()),
@@ -119,26 +126,63 @@ def bootstrap_ci(r_leg, r_bench, h, keys, reps, seed, mean_block=None, level=0.9
 
 
 def iid_null_pvalues(r_leg, r_bench, h, reps, seed):
-    """Two-sided Monte Carlo p-values for VR(h)-1 and winRate-implied under an i.i.d. null built by permuting the paired
-    monthly observations (marginals kept, serial dependence destroyed). +1 correction in both terms."""
+    """Monte Carlo permutation test of the i.i.d. (exchangeable months) null for VR(h) and the h-month win rate.
+
+    Both statistics are CENTRED ON THEIR OWN PERMUTATION MEAN, not on 1 and Phi(sqrt(h) mu/sigma): in a finite, skewed or
+    fat-tailed sample the i.i.d. expectation of the win rate is not the Gaussian value and E[VR] < 1. Two-sided, +1
+    correction. Rejection means "not exchangeable" (serial dependence in level OR in volatility), not by itself long-horizon
+    predictability; the heteroskedasticity-robust Lo-MacKinlay z2 below separates the two (calibration in prereg/)."""
     obs = horizon_point(r_leg, r_bench, h)
     if obs["status"] != "OK":
-        return {"varianceRatio": None, "winRateMinusImplied": None}
-    if h == 1:  # VR(1) = 1 identically; there is nothing to test
-        return {"varianceRatio": None, "winRateMinusImplied": _perm_p(r_leg, r_bench, h, reps, seed, obs, ("winRateMinusImplied",))["winRateMinusImplied"]}
-    return _perm_p(r_leg, r_bench, h, reps, seed, obs, ("varianceRatio", "winRateMinusImplied"))
-
-
-def _perm_p(r_leg, r_bench, h, reps, seed, obs, keys):
+        return {"varianceRatio": None, "winRate": None, "expected": None}
+    keys = ("winRate",) if h == 1 else ("varianceRatio", "winRate")  # VR(1) = 1 identically
     rng = np.random.default_rng(seed)
-    ext = {k: 0 for k in keys}
-    centre = {"varianceRatio": 1.0, "winRateMinusImplied": 0.0}
-    for _ in range(reps):
+    draws = {k: np.empty(reps) for k in keys}
+    for j in range(reps):
         i = rng.permutation(len(r_leg))
         p = horizon_point(r_leg[i], r_bench[i], h)
-        for k in ext:
-            ext[k] += abs(p[k] - centre[k]) >= abs(obs[k] - centre[k])
-    return {k: (v + 1) / (reps + 1) for k, v in ext.items()}
+        for k in keys:
+            draws[k][j] = p[k]
+    out = {"varianceRatio": None, "winRate": None, "expected": {}}
+    for k in keys:
+        m = float(draws[k].mean())
+        out[k] = (int((np.abs(draws[k] - m) >= abs(obs[k] - m) - 1e-12).sum()) + 1) / (reps + 1)
+        out["expected"][k] = m
+    return out
+
+
+def lo_mackinlay_z2(d: np.ndarray, h: int):
+    """Heteroskedasticity-robust variance-ratio z statistic (Lo-MacKinlay 1988, overlapping, z*(q)).
+    Robust to volatility clustering; asymptotic, so its finite-sample size at large h/n is measured, not assumed."""
+    n = len(d)
+    if h < 2 or h >= n:
+        return None, None
+    e = d - d.mean()
+    den = float((e @ e)) ** 2
+    theta = 0.0
+    for j in range(1, h):
+        delta = n * float(((e[j:] ** 2) * (e[:-j] ** 2)).sum()) / den
+        theta += (2.0 * (h - j) / h) ** 2 * delta
+    vr = variance_ratio(d, h)
+    z = (vr - 1.0) / math.sqrt(theta / n) if theta > 0 else float("nan")
+    return z, p_from_t(z)
+
+
+def series_diagnostics(d: np.ndarray) -> dict:
+    """What a long-horizon reading must be separated from: fat tails, skew, autocorrelation in level, volatility clustering,
+    and the HAC effective sample of the monthly mean (n / long-run variance ratio)."""
+    e = d - d.mean()
+    v = float(e @ e) / len(e)
+
+    def acf(x, k):
+        x = x - x.mean()
+        return float(x[k:] @ x[:-k]) / float(x @ x)
+
+    se = nw_se_mean(d, nw_lag(len(d)))
+    return {"months": len(d), "skewness": float((e ** 3).mean() / v ** 1.5), "excessKurtosis": float((e ** 4).mean() / v ** 2 - 3),
+            "acf1": acf(d, 1), "acfSum1to12": float(sum(acf(d, k) for k in range(1, 13))),
+            "squaredAcf1": acf(e ** 2, 1), "squaredAcfSum1to12": float(sum(acf(e ** 2, k) for k in range(1, 13))),
+            "hacEffectiveSampleOfMonthlyMean": float(np.var(d, ddof=1) / se ** 2) if se > 0 else None}
 
 
 def p_from_t(t: float) -> float:

@@ -1,0 +1,137 @@
+"""Execution gate shared by every gated study of this program (E1, E1B, E2, E4).
+
+What it binds, all BEFORE any input byte is parsed:
+  argv          the process argv after the script path equals the spec's argv exactly (no free output or input path)
+  script        argv[0] resolves to the spec's script inside the repository root, and cwd is the repository root
+  code          every listed code file's SHA-256 equals the authorization's
+  spec          the spec's SHA-256 equals the authorization's
+  inputs        every input file under the spec's fixed input directory has the pinned SHA-256 (a changed vendor vintage is
+                refused; the digest is never edited, a new spec is written instead)
+  environment   exact Python and numpy versions written in the authorization
+  history       the authorization is committed at HEAD, the tree is clean, and the ONLY change since the reviewed commit is
+                the authorization file itself
+  one-shot      no result at the fixed result path, none in any fetched history, and no ref under the study's lock prefix
+                on the remote; then the lock tag is created absent-only (see take_lock), which the server refuses if it exists.
+                A failure after the lock consumes the study; nothing here deletes or moves a ref.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import pathlib
+import platform
+import subprocess
+
+
+class Refused(SystemExit):
+    def __init__(self, code: str, detail: str = ""):
+        super().__init__(f"REFUSED: {code} {detail}".strip())
+        self.code_name = code
+
+
+def sha(path: pathlib.Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def git(repo: pathlib.Path, *args: str, check: bool = True) -> str:
+    r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+    if check and r.returncode != 0:
+        raise Refused("GIT_ERROR", f"{' '.join(args)}: {r.stderr.strip()}")
+    return r.stdout
+
+
+def runtime_environment() -> dict:
+    import numpy
+    return {"python": platform.python_version(), "numpy": numpy.__version__}
+
+
+def verify(repo: pathlib.Path, spec_path: pathlib.Path, argv: list[str], script: pathlib.Path, cwd: pathlib.Path,
+           env: dict | None = None, remote: str = "origin") -> dict:
+    """Every check that needs no lock. Returns the parsed spec and authorization. Raises Refused."""
+    repo = repo.resolve()
+    spec_bytes = spec_path.read_bytes()
+    spec = json.loads(spec_bytes)
+    ex = spec["execution"]
+    if cwd.resolve() != repo:
+        raise Refused("CWD_NOT_REPOSITORY_ROOT")
+    if script.resolve() != (repo / ex["script"]).resolve():
+        raise Refused("SCRIPT_PATH_MISMATCH", str(script))
+    if list(argv) != list(ex["argv"]):
+        raise Refused("ARGV_MISMATCH", f"{argv} != {ex['argv']}")
+    auth_path = repo / ex["authorizationPath"]
+    if not auth_path.exists():
+        raise Refused("NO_OWNER_AUTHORIZATION")
+    auth = json.loads(auth_path.read_text())
+    if auth.get("historicalExecutionAuthorized") is not True:
+        raise Refused("AUTHORIZATION_NOT_GRANTED")
+    for k in ("ownerApproval", "independentReview"):
+        v = auth.get(k)
+        if not isinstance(v, str) or not v.strip() or v.startswith("<"):
+            raise Refused("AUTHORIZATION_INCOMPLETE", k)
+    expect = {"studyId": spec["studyId"], "specSha256": hashlib.sha256(spec_bytes).hexdigest(), "argv": ex["argv"],
+              "script": ex["script"], "resultPath": ex["resultPath"]}
+    for k, v in expect.items():
+        if auth.get(k) != v:
+            raise Refused("AUTHORIZATION_FIELD_MISMATCH", k)
+    for f in ex["codeFiles"]:
+        if auth.get("codeSha256", {}).get(f) != sha(repo / f):
+            raise Refused("CODE_DIGEST_MISMATCH", f)
+    if set(auth.get("codeSha256", {})) != set(ex["codeFiles"]):
+        raise Refused("CODE_SET_MISMATCH")
+    want_env = auth.get("environment") or {}
+    have_env = env if env is not None else runtime_environment()
+    if not want_env or any(have_env.get(k) != v for k, v in want_env.items()):
+        raise Refused("ENVIRONMENT_MISMATCH", f"{have_env} != {want_env}")
+    # history: the authorization is the only change since the reviewed commit, committed, tree clean
+    rel_auth = ex["authorizationPath"]
+    if git(repo, "status", "--porcelain", "--untracked-files=no").strip():
+        raise Refused("WORKING_TREE_NOT_CLEAN")
+    if git(repo, "ls-files", "--error-unmatch", rel_auth, check=False) == "":
+        raise Refused("AUTHORIZATION_NOT_COMMITTED")
+    reviewed = auth.get("reviewedCommit", "")
+    if subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", reviewed, "HEAD"]).returncode != 0:
+        raise Refused("REVIEWED_COMMIT_NOT_ANCESTOR", reviewed)
+    changed = sorted(x for x in git(repo, "diff", "--name-only", reviewed, "HEAD").splitlines() if x)
+    if changed != [rel_auth]:
+        raise Refused("CHANGES_SINCE_REVIEW_BEYOND_AUTHORIZATION", str(changed))
+    url = git(repo, "remote", "get-url", remote).strip()
+    if not url.rstrip("/").removesuffix(".git").lower().endswith("/" + ex["repository"].lower()):
+        raise Refused("REMOTE_NOT_REGISTERED_REPOSITORY", url)
+    # one-shot: local result, fetched history, remote lock refs
+    result = repo / ex["resultPath"]
+    if result.exists() or (result.parent / "FAILED_AFTER_LOCK.json").exists():
+        raise Refused("RESULT_ALREADY_EXISTS")
+    if git(repo, "log", "--all", "--format=%H", "--", str(pathlib.Path(ex["resultPath"]).parent)).strip():
+        raise Refused("RESULT_IN_HISTORY")
+    refs = git(repo, "ls-remote", remote, ex["lockRefPrefix"] + "*")
+    if refs.strip():
+        raise Refused("STUDY_ALREADY_LOCKED", refs.strip())
+    # inputs: fixed directory, exact digests, nothing parsed
+    in_dir = repo / ex["inputDir"]
+    for i in spec["inputs"]:
+        p = in_dir / i["file"]
+        if not p.exists():
+            raise Refused("INPUT_MISSING", i["file"])
+        if sha(p) != i["sha256"]:
+            raise Refused("INPUT_DIGEST_MISMATCH", f"{i['file']} (a new vendor vintage needs a new spec; the pinned digest is never edited)")
+    if auth.get("inputSha256") != {i["file"]: i["sha256"] for i in spec["inputs"]}:
+        raise Refused("AUTHORIZATION_INPUT_SET_MISMATCH")
+    return {"spec": spec, "auth": auth, "authSha256": sha(auth_path), "head": git(repo, "rev-parse", "HEAD").strip()}
+
+
+def take_lock(repo: pathlib.Path, spec: dict, remote: str = "origin") -> str:
+    """Create the study's lock tag on the remote, ATOMICALLY ABSENT-ONLY.
+
+    A plain non-force push of a tag that already exists at the same commit reports "up to date" and exits 0, so it is not
+    a lock against a second run from the same HEAD. `--force-with-lease=<ref>:` (empty expected value) makes the server
+    accept the update only if the ref does not exist, and the porcelain flag must be '*' (new ref)."""
+    ref = spec["execution"]["lockRef"]
+    if not ref.startswith(spec["execution"]["lockRefPrefix"]):
+        raise Refused("LOCK_REF_OUTSIDE_PREFIX")
+    r = subprocess.run(["git", "-C", str(repo), "push", "--porcelain", f"--force-with-lease={ref}:", remote, f"HEAD:{ref}"],
+                       capture_output=True, text=True)
+    # porcelain ref lines are "<flag>\t<src>:<dst>\t<summary>"
+    flags = [ln.split("\t")[0] for ln in r.stdout.splitlines() if ln[:1] in "*=+-!" and f":{ref}\t" in ln]
+    if r.returncode != 0 or flags != ["*"]:
+        raise Refused("LOCK_NOT_ACQUIRED", (r.stdout + r.stderr).strip())
+    return ref

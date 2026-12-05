@@ -109,43 +109,333 @@ def test_french_reader_parses_and_refuses(tmp_path):
         fm.monthly_table(FIXTURE.replace("202002", "202004"), "Value Weight Returns -- Monthly", ["Hi 10"])
 
 
-def test_execute_refuses_without_authorization(tmp_path):
-    r = subprocess.run([sys.executable, "-I", str(PROG / "code" / "run_e1_horizon.py"), "--execute", str(tmp_path / "out"),
-                        "--raw", str(tmp_path), "--authorization", str(tmp_path / "none.json")], capture_output=True, text=True)
+RUNNER = "research/global_alpha_buffett_v1/code/run_e1_horizon.py"
+
+
+def _run(args, cwd=ROOT):
+    return subprocess.run([sys.executable, "-I", RUNNER, *args], cwd=cwd, capture_output=True, text=True)
+
+
+def test_execute_refuses_without_authorization():
+    r = _run(["--execute", "--study", "E1"])
     assert r.returncode != 0 and "NO_OWNER_AUTHORIZATION" in (r.stderr + r.stdout)
-    assert not (tmp_path / "out").exists()
+    assert not (PROG / "results").exists()
+
+
+@pytest.mark.parametrize("args,code", [
+    (["--execute", "--study", "E1", "--out", "/tmp/elsewhere"], "ARGV_MISMATCH"),
+    (["--execute", "--study", "E9"], "UNKNOWN_STUDY"),
+    (["--execute", "--study", "E1B", "extra"], "ARGV_MISMATCH"),
+])
+def test_execute_refuses_free_arguments(args, code):
+    r = _run(args)
+    assert r.returncode != 0 and code in (r.stderr + r.stdout)
+
+
+def test_execute_refuses_outside_repository_root(tmp_path):
+    r = subprocess.run([sys.executable, "-I", str(ROOT / RUNNER), "--execute", "--study", "E1"], cwd=tmp_path,
+                       capture_output=True, text=True)
+    assert r.returncode != 0 and "CWD_NOT_REPOSITORY_ROOT" in (r.stderr + r.stdout)
 
 
 def test_synthetic_run_is_labelled_and_complete(tmp_path):
-    r = subprocess.run([sys.executable, "-I", str(PROG / "code" / "run_e1_horizon.py"), "--synthetic", str(tmp_path)],
-                       capture_output=True, text=True, check=True)
+    r = _run(["--synthetic", str(tmp_path)])
+    assert r.returncode == 0, r.stderr
     res = json.loads((tmp_path / "e1-result.json").read_text())
     assert res["evidenceClass"] == "SYNTHETIC_FIXTURE_NOT_EVIDENCE" and all(k.startswith("SYN_") for k in res["legs"])
-    assert r.returncode == 0
+    mult = res["multiplicity"]
+    assert mult["primaryFamilySizes"] == {"MEAN": 3, "VR": 9}
+    assert mult["allRegisteredTests"] == 3 * 1 * (1 + 9)
+    leg = next(iter(res["legs"].values()))["samples"]["COMMON"]
+    assert leg["economics"]["portfolioType"] == "LONG_ONLY_UNLEVERED_SORT_LEG"
+    assert {"cagrDifference", "informationRatio", "capm", "worstHoldingWindows", "costSensitivity"} <= set(leg["economics"])
+    h12 = next(h for h in leg["horizons"] if h["h"] == 12)
+    assert {"permutationExpectedWinRate", "iidGaussianImpliedWinRate", "varianceRatioLoMacKinlayZ2", "boundaryEffect"} <= set(h12)
+
+
+def test_synthetic_output_never_inside_results():
+    r = _run(["--synthetic", str(PROG / "results" / "x")])
+    assert r.returncode != 0 and "SYNTHETIC_OUTPUT_INSIDE_RESULTS" in (r.stderr + r.stdout)
+    assert not (PROG / "results").exists()
+
+
+def test_registered_family_sizes_match_preregistration():
+    import run_e1_horizon as run
+    for name, nleg in (("horizon-structure-v2.json", 14), ("horizon-structure-largecap-v1.json", 13)):
+        spec = json.loads((PROG / "prereg" / name).read_text())
+        primary, every = run.test_keys(spec)
+        assert len(primary["MEAN"]) == nleg and len(primary["VR"]) == 3 * nleg
+        assert len(every) == nleg * 2 * 10
+        assert all(v is None for v in every.values())
+        pkt = json.loads((PROG / "approval" / ("approval-packet-e1-v2.json" if nleg == 14 else "approval-packet-e1b-v1.json")).read_text())
+        assert pkt["registeredTests"] == {"primaryMEAN": nleg, "primaryVR": 3 * nleg, "allRegistered": len(every)}
+
+
+def test_unmeasured_registered_test_keeps_its_slot():
+    fam = {"a": 0.001, "b": None, "c": 0.02}
+    adj = hs.holm(fam)
+    assert adj["b"] == 1.0 and adj["a"] == pytest.approx(0.003)
+    by = hs.benjamini_yekutieli(fam)
+    assert set(by) == {"a", "b", "c"} and by["b"] == 1.0
 
 
 def test_no_authorization_or_result_is_committed():
-    assert not (PROG / "approval" / "authorization-e1.json").exists()
+    for k in ("e1", "e1b"):
+        assert not (PROG / "approval" / f"authorization-{k}.json").exists()
     assert not (PROG / "results").exists()
-    pkt = json.loads((PROG / "approval" / "approval-packet-e1.json").read_text())
-    assert pkt["historical_execution_authorized"] is False
+    for name in ("approval-packet-e1.json", "approval-packet-e1-v2.json", "approval-packet-e1b-v1.json"):
+        assert json.loads((PROG / "approval" / name).read_text())["historical_execution_authorized"] is False
 
 
-def test_approval_packet_digests_match_committed_files():
+def test_v1_packet_is_unexecutable():
     pkt = json.loads((PROG / "approval" / "approval-packet-e1.json").read_text())
+    spec = json.loads((PROG / pkt["specFile"]).read_text())
+    assert "argv" not in spec["execution"]
+    assert any(hashlib.sha256((PROG / f).read_bytes()).hexdigest() != h for f, h in pkt["codeSha256"].items())
+    import run_e1_horizon as run
+    assert all(p.name != "horizon-structure-v1.json" for p in run.STUDIES.values())
+
+
+@pytest.mark.parametrize("name", ["approval-packet-e1-v2.json", "approval-packet-e1b-v1.json"])
+def test_v2_packet_digests_match_committed_files(name):
+    pkt = json.loads((PROG / "approval" / name).read_text())
     assert hashlib.sha256((PROG / pkt["specFile"]).read_bytes()).hexdigest() == pkt["specSha256"]
     for f, h in pkt["codeSha256"].items():
-        assert hashlib.sha256((PROG / f).read_bytes()).hexdigest() == h, f
+        assert hashlib.sha256((ROOT / f).read_bytes()).hexdigest() == h, f
     man = {json.loads(x)["localName"]: json.loads(x)["sha256"] for x in (PROG / "sources" / "source-manifest.jsonl").read_text().splitlines()}
     for i in pkt["inputs"]:
         assert man[i["file"]] == i["sha256"]
+    spec = json.loads((PROG / pkt["specFile"]).read_text())
+    assert pkt["argv"] == spec["execution"]["argv"] and pkt["lockRef"].startswith(pkt["lockRefPrefix"])
+    tpl = pkt["authorizationTemplate"]
+    assert tpl["specSha256"] == pkt["specSha256"] and tpl["inputSha256"] == {i["file"]: i["sha256"] for i in pkt["inputs"]}
+
+
+def test_lock_prefixes_belong_to_studies_and_do_not_overlap():
+    import run_e1_horizon as run
+    for key, path in run.STUDIES.items():
+        ex = json.loads(path.read_text())["execution"]
+        assert ex["lockRefPrefix"] == run.LOCK_PREFIX[key] and ex["argv"] == ["--execute", "--study", key]
+    a, b = run.LOCK_PREFIX["E1"], run.LOCK_PREFIX["E1B"]
+    assert not a.startswith(b) and not b.startswith(a) and not (b + "execution-lock").startswith(a)
+
+
+# ---------- execution gate on a throwaway repository with a bare origin ----------
+
+def _git(cwd, *args):
+    subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True, text=True)
+
+
+@pytest.fixture
+def gated(tmp_path):
+    import exec_gate as gate
+    origin = tmp_path / "owner" / "Repo.git"
+    origin.parent.mkdir()
+    _git(tmp_path, "init", "--bare", "-q", str(origin))
+    repo = tmp_path / "work"
+    repo.mkdir()
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.email", "t@example.invalid")
+    _git(repo, "config", "user.name", "t")
+    _git(repo, "remote", "add", "origin", str(origin))
+    (repo / "code").mkdir()
+    (repo / "code" / "run.py").write_text("print('x')\n")
+    (repo / "inputs").mkdir()
+    (repo / "inputs" / "a.zip").write_bytes(b"abc")
+    (repo / ".gitignore").write_text("inputs/\n")
+    ex = {"script": "code/run.py", "argv": ["--execute", "--study", "T"], "resultPath": "results/t/t-result.json",
+          "authorizationPath": "approval/authorization-t.json", "inputDir": "inputs", "codeFiles": ["code/run.py"],
+          "repository": "owner/repo", "lockRef": "refs/tags/prog-t-execution-lock", "lockRefPrefix": "refs/tags/prog-t-"}
+    spec = {"studyId": "t", "execution": ex, "inputs": [{"file": "a.zip", "sha256": hashlib.sha256(b"abc").hexdigest()}]}
+    (repo / "spec.json").write_text(json.dumps(spec))
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "reviewed")
+    reviewed = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    env = {"python": "3.0.0", "numpy": "0.0.0"}
+    auth = {"historicalExecutionAuthorized": True, "studyId": "t",
+            "specSha256": hashlib.sha256((repo / "spec.json").read_bytes()).hexdigest(), "argv": ex["argv"],
+            "script": ex["script"], "resultPath": ex["resultPath"],
+            "codeSha256": {"code/run.py": hashlib.sha256((repo / "code" / "run.py").read_bytes()).hexdigest()},
+            "inputSha256": {"a.zip": spec["inputs"][0]["sha256"]}, "environment": env, "reviewedCommit": reviewed,
+            "ownerApproval": "owner 2026-12-05", "independentReview": "reviewer link"}
+    (repo / "approval").mkdir()
+    (repo / "approval" / "authorization-t.json").write_text(json.dumps(auth))
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "authorize")
+
+    def verify(argv=None, cwd=None, script=None, e=None):
+        return gate.verify(repo, repo / "spec.json", ex["argv"] if argv is None else argv,
+                           repo / "code" / "run.py" if script is None else script, repo if cwd is None else cwd,
+                           env if e is None else e)
+    return {"gate": gate, "repo": repo, "verify": verify, "spec": spec, "origin": origin}
+
+
+def _refused(g, code, **kw):
+    with pytest.raises(g["gate"].Refused) as err:
+        g["verify"](**kw)
+    assert err.value.code_name == code
+
+
+def test_gate_accepts_then_locks_once(gated):
+    g = gated
+    ok = g["verify"]()
+    assert ok["spec"]["studyId"] == "t"
+    assert g["gate"].take_lock(g["repo"], g["spec"]) == "refs/tags/prog-t-execution-lock"
+    _refused(g, "STUDY_ALREADY_LOCKED")
+    with pytest.raises(g["gate"].Refused) as err:
+        g["gate"].take_lock(g["repo"], g["spec"])
+    assert err.value.code_name == "LOCK_NOT_ACQUIRED"
+
+
+def test_gate_refuses_free_argv_script_cwd_and_environment(gated, tmp_path):
+    g = gated
+    _refused(g, "ARGV_MISMATCH", argv=["--execute", "--study", "T", "--out", "x"])
+    _refused(g, "CWD_NOT_REPOSITORY_ROOT", cwd=tmp_path)
+    _refused(g, "SCRIPT_PATH_MISMATCH", script=g["repo"] / "spec.json")
+    _refused(g, "ENVIRONMENT_MISMATCH", e={"python": "3.0.1", "numpy": "0.0.0"})
+
+
+def test_gate_refuses_dirty_tree_and_extra_change(gated):
+    g = gated
+    (g["repo"] / "code" / "run.py").write_text("print('changed')\n")
+    _refused(g, "CODE_DIGEST_MISMATCH")
+    _git(g["repo"], "checkout", "--", "code/run.py")
+    (g["repo"] / "spec.json").write_text((g["repo"] / "spec.json").read_text() + " ")
+    _refused(g, "AUTHORIZATION_FIELD_MISMATCH")
+    _git(g["repo"], "checkout", "--", "spec.json")
+    (g["repo"] / "notes.txt").write_text("x")
+    _git(g["repo"], "add", "notes.txt")
+    _refused(g, "WORKING_TREE_NOT_CLEAN")
+    _git(g["repo"], "commit", "-qm", "unreviewed extra")
+    _refused(g, "CHANGES_SINCE_REVIEW_BEYOND_AUTHORIZATION")
+
+
+def test_gate_refuses_existing_result_and_changed_input(gated):
+    g = gated
+    (g["repo"] / "inputs" / "a.zip").write_bytes(b"abd")
+    _refused(g, "INPUT_DIGEST_MISMATCH")
+    (g["repo"] / "inputs" / "a.zip").write_bytes(b"abc")
+    res = g["repo"] / "results" / "t"
+    res.mkdir(parents=True)
+    (res / "FAILED_AFTER_LOCK.json").write_text("{}")
+    _refused(g, "RESULT_ALREADY_EXISTS")
+
+
+def test_gate_refuses_wrong_remote(gated):
+    g = gated
+    _git(g["repo"], "remote", "set-url", "origin", str(g["origin"].parent.parent / "other.git"))
+    _refused(g, "REMOTE_NOT_REGISTERED_REPOSITORY")
+
+
+def test_gate_refuses_a_lock_taken_by_another_spec_version(gated):
+    g = gated
+    _git(g["repo"], "push", "-q", "origin", "HEAD:refs/tags/prog-t-v2-lock")
+    _refused(g, "STUDY_ALREADY_LOCKED")
+
+
+# ---------- statistics and economics on invented series ----------
+
+def test_lo_mackinlay_z2_size_and_direction():
+    rng = np.random.default_rng(3)
+    zs = [hs.lo_mackinlay_z2(rng.normal(0, 0.03, 600), 12)[0] for _ in range(200)]
+    assert abs(np.mean(zs)) < 0.35
+    e = rng.normal(0, 0.03, 3000)
+    x = np.empty_like(e)
+    x[0] = e[0]
+    for t in range(1, len(e)):
+        x[t] = 0.3 * x[t - 1] + e[t]
+    z, p = hs.lo_mackinlay_z2(x, 12)
+    assert z > 3 and p < 0.01
+    assert hs.lo_mackinlay_z2(e, 1) == (None, None)
+
+
+def test_identity_and_boundary_effect_are_separate():
+    a, m = _iid(n=240)
+    p = hs.horizon_point(a, m, 60)
+    d = np.log1p(a) - np.log1p(m)
+    assert p["annualisedLogExcessFullSampleIdentity"] == pytest.approx(12 * d.mean())
+    assert p["boundaryEffect"] == pytest.approx(p["annualisedLogExcess"] - p["annualisedLogExcessFullSampleIdentity"])
+
+
+def test_series_diagnostics_detects_volatility_clustering():
+    rng = np.random.default_rng(5)
+    s2, e, out = 0.03 ** 2, 0.0, []
+    for _ in range(3000):
+        s2 = 0.03 ** 2 * 0.02 + 0.08 * e * e + 0.90 * s2
+        e = np.sqrt(s2) * rng.normal()
+        out.append(e)
+    dg = hs.series_diagnostics(np.array(out))
+    assert dg["squaredAcf1"] > 0.05 and abs(dg["acf1"]) < 0.06
+    assert dg["hacEffectiveSampleOfMonthlyMean"] > 0
+
+
+def test_economics_known_values():
+    import economics as ec
+    r = np.full(120, 0.01)
+    assert ec.cagr(r) == pytest.approx(1.01 ** 12 - 1)
+    dd = ec.drawdown(np.array([0.1, -0.5, 0.0, 1.0, 0.0]))
+    assert dd["maxDrawdown"] == pytest.approx(-0.5) and dd["longestMonthsBelowPeak"] == 2 and not dd["endsBelowPeak"]
+    rng = np.random.default_rng(1)
+    rm, rf = rng.normal(0.008, 0.045, 600), np.full(600, 0.002)
+    leg = rf + 1.5 * (rm - rf)
+    cp = ec.capm(leg, rm, rf)
+    assert cp["beta"] == pytest.approx(1.5) and cp["alphaAnnual"] == pytest.approx(0.0, abs=1e-12)
+    up = rm + 0.001
+    be = ec.break_even_cost(up, rm)
+    assert be == pytest.approx(12 * 0.001, rel=0.05)
+    assert ec.break_even_cost(rm - 0.001, rm) is None
+    assert ec.worst_windows(r[:24], r[:24], 36)["status"] == "NOT_ESTIMABLE_SAMPLE_SHORTER_THAN_WINDOW"
+    out = ec.leg_economics(up, rm, rf)
+    assert out["cagrDifference"] > 0 and out["costSensitivity"]["cagrDifferenceAfterAnnualCost"]["0.0000"] == pytest.approx(out["cagrDifference"])
+
+
+# ---------- freeze guards and preflight ----------
+
+def test_spec_freeze_guards(tmp_path):
+    import build_prereg_v2 as b2
+    spec = {"inputs": [{"file": "a.zip", "sha256": "1" * 64}], "x": 1}
+    path, auth = tmp_path / "s.json", tmp_path / "auth.json"
+    b2.write_spec(path, spec, auth)
+    with pytest.raises(b2.FreezeRefused, match="PINNED_INPUT_DIGEST_WOULD_CHANGE"):
+        b2.write_spec(path, {**spec, "inputs": [{"file": "a.zip", "sha256": "2" * 64}]}, auth)
+    auth.write_text("{}")
+    with pytest.raises(b2.FreezeRefused, match="SPEC_FROZEN_BY_AUTHORIZATION"):
+        b2.write_spec(path, {**spec, "x": 2}, auth)
+    import build_prereg as b1
+    p = tmp_path / "v1.json"
+    b1.dump(p, {"a": 1})
+    with pytest.raises(SystemExit, match="FROZEN_V1_OUTPUT_WOULD_CHANGE"):
+        b1.dump(p, {"a": 2})
+
+
+def test_preflight_reports_structure_only(tmp_path):
+    import preflight_inputs as pf
+    bench = ",Mkt-RF,SMB,HML,RF\n202001, 1.0, 0, 0, 0.1\n202002, 2.0, 0, 0, 0.1\n\n"
+    (tmp_path / "b.zip").write_bytes(_zip(bench))
+    (tmp_path / "f.zip").write_bytes(_zip(FIXTURE))
+    hb = hashlib.sha256((tmp_path / "b.zip").read_bytes()).hexdigest()
+    hf = hashlib.sha256((tmp_path / "f.zip").read_bytes()).hexdigest()
+    spec = {"studyId": "t", "benchmark": {"file": "b.zip"}, "inputs": [{"file": "b.zip", "sha256": hb}, {"file": "f.zip", "sha256": hf}],
+            "legs": [{"legId": "L", "file": "f.zip", "table": "Value Weight Returns -- Monthly", "column": "Hi 10"}]}
+    res = pf.preflight(spec, tmp_path)
+    assert res["status"] == "OK" and res["rows"][1]["months"] == 2
+
+    def no_float(o):
+        if isinstance(o, dict):
+            return all(no_float(v) for v in o.values())
+        if isinstance(o, list):
+            return all(no_float(v) for v in o)
+        return not isinstance(o, float)
+    assert no_float(res)
+    spec["legs"][0]["column"] = "Med 40"
+    assert pf.preflight(spec, tmp_path)["status"] == "FAIL"
 
 
 OUTCOME_FUNCS = {"horizon_point", "bootstrap_ci", "iid_null_pvalues", "window_sums", "window_products", "variance_ratio", "monthly_table"}
 
 
 @pytest.mark.parametrize("name", ["inspect_sources.py", "build_eligibility.py", "build_publication_timeline.py",
-                                  "build_investment_mapping.py", "build_prereg.py", "fetch_sources.py"])
+                                  "build_investment_mapping.py", "build_prereg.py", "build_prereg_v2.py", "fetch_sources.py"])
 def test_outcome_free_scripts_call_no_return_function(name):
     tree = ast.parse((PROG / "code" / name).read_text())
     called = {n.func.attr if isinstance(n.func, ast.Attribute) else getattr(n.func, "id", None)

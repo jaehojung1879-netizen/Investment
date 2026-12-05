@@ -53,7 +53,10 @@ def sha(p: pathlib.Path) -> str:
 
 
 def dump(path: pathlib.Path, obj) -> bytes:
+    """v1 outputs are FROZEN: an existing file is never replaced by different bytes (v2 lives in build_prereg_v2.py)."""
     data = (json.dumps(obj, indent=1, ensure_ascii=False) + "\n").encode()
+    if path.exists() and path.read_bytes() != data:
+        raise SystemExit(f"REFUSED: FROZEN_V1_OUTPUT_WOULD_CHANGE {path.name}")
     path.parent.mkdir(exist_ok=True)
     path.write_bytes(data)
     return data

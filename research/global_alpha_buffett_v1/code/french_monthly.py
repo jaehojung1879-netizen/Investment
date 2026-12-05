@@ -31,9 +31,10 @@ def verified_text(path: pathlib.Path, sha256: str) -> str:
         return zf.read(names[0]).decode("latin-1")
 
 
-def monthly_table(text: str, title: str | None, columns: list[str]) -> dict[str, list[float]]:
+def monthly_table(text: str, title: str | None, columns: list[str], first_month: str | None = None) -> dict[str, list[float]]:
     """Return {column: [percent values]} plus '__months__' for the table whose title line equals `title`.
-    title None selects the first (untitled) table."""
+    title None selects the first (untitled) table. `first_month` (YYYYMM, fixed in the spec before any outcome) skips earlier
+    rows; it exists only for a leg whose vendor column carries missing-value sentinels before that month."""
     lines = text.splitlines()
     start = None
     if title is None:
@@ -59,6 +60,8 @@ def monthly_table(text: str, title: str | None, columns: list[str]) -> dict[str,
         m = DATE6.match(ln)
         if not m:
             break
+        if first_month is not None and m.group(1) < first_month:
+            continue
         parts = [p.strip() for p in ln.split(",")[1:]]
         for c, j in pos.items():
             if parts[j] in SENTINELS:

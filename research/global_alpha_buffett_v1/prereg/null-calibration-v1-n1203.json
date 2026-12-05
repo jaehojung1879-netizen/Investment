@@ -1,0 +1,480 @@
+{
+ "evidenceClass": "SYNTHETIC_CALIBRATION_NOT_EVIDENCE",
+ "months": 1203,
+ "sims": 1000,
+ "perms": 199,
+ "alpha": 0.05,
+ "monthlySdOfDifferential": 0.03,
+ "seedBase": 7000000,
+ "rejectionRates": {
+  "H0_IID_NORMAL": {
+   "MONTHLY|MEAN_NW_MONTHLY": {
+    "rate": 0.036,
+    "mcSe": 0.0059,
+    "n": 1000
+   },
+   "H12|VR_PERM": {
+    "rate": 0.043,
+    "mcSe": 0.0064,
+    "n": 1000
+   },
+   "H12|VR_LM_Z2": {
+    "rate": 0.04,
+    "mcSe": 0.0062,
+    "n": 1000
+   },
+   "H12|WIN_PERM": {
+    "rate": 0.047,
+    "mcSe": 0.0067,
+    "n": 1000
+   },
+   "H12|MEAN_NW": {
+    "rate": 0.098,
+    "mcSe": 0.0094,
+    "n": 1000
+   },
+   "H60|VR_PERM": {
+    "rate": 0.04,
+    "mcSe": 0.0062,
+    "n": 1000
+   },
+   "H60|VR_LM_Z2": {
+    "rate": 0.036,
+    "mcSe": 0.0059,
+    "n": 1000
+   },
+   "H60|WIN_PERM": {
+    "rate": 0.056,
+    "mcSe": 0.0073,
+    "n": 1000
+   },
+   "H60|MEAN_NW": {
+    "rate": 0.13,
+    "mcSe": 0.0106,
+    "n": 1000
+   },
+   "H120|VR_PERM": {
+    "rate": 0.046,
+    "mcSe": 0.0066,
+    "n": 1000
+   },
+   "H120|VR_LM_Z2": {
+    "rate": 0.029,
+    "mcSe": 0.0053,
+    "n": 1000
+   },
+   "H120|WIN_PERM": {
+    "rate": 0.054,
+    "mcSe": 0.0071,
+    "n": 1000
+   },
+   "H120|MEAN_NW": {
+    "rate": 0.163,
+    "mcSe": 0.0117,
+    "n": 1000
+   }
+  },
+  "H0_IID_T3": {
+   "MONTHLY|MEAN_NW_MONTHLY": {
+    "rate": 0.052,
+    "mcSe": 0.007,
+    "n": 1000
+   },
+   "H12|VR_PERM": {
+    "rate": 0.053,
+    "mcSe": 0.0071,
+    "n": 1000
+   },
+   "H12|VR_LM_Z2": {
+    "rate": 0.057,
+    "mcSe": 0.0073,
+    "n": 1000
+   },
+   "H12|WIN_PERM": {
+    "rate": 0.059,
+    "mcSe": 0.0075,
+    "n": 1000
+   },
+   "H12|MEAN_NW": {
+    "rate": 0.099,
+    "mcSe": 0.0094,
+    "n": 1000
+   },
+   "H60|VR_PERM": {
+    "rate": 0.046,
+    "mcSe": 0.0066,
+    "n": 1000
+   },
+   "H60|VR_LM_Z2": {
+    "rate": 0.039,
+    "mcSe": 0.0061,
+    "n": 1000
+   },
+   "H60|WIN_PERM": {
+    "rate": 0.051,
+    "mcSe": 0.007,
+    "n": 1000
+   },
+   "H60|MEAN_NW": {
+    "rate": 0.118,
+    "mcSe": 0.0102,
+    "n": 1000
+   },
+   "H120|VR_PERM": {
+    "rate": 0.051,
+    "mcSe": 0.007,
+    "n": 1000
+   },
+   "H120|VR_LM_Z2": {
+    "rate": 0.028,
+    "mcSe": 0.0052,
+    "n": 1000
+   },
+   "H120|WIN_PERM": {
+    "rate": 0.058,
+    "mcSe": 0.0074,
+    "n": 1000
+   },
+   "H120|MEAN_NW": {
+    "rate": 0.165,
+    "mcSe": 0.0117,
+    "n": 1000
+   }
+  },
+  "H0_GARCH11_T5": {
+   "MONTHLY|MEAN_NW_MONTHLY": {
+    "rate": 0.044,
+    "mcSe": 0.0065,
+    "n": 1000
+   },
+   "H12|VR_PERM": {
+    "rate": 0.168,
+    "mcSe": 0.0118,
+    "n": 1000
+   },
+   "H12|VR_LM_Z2": {
+    "rate": 0.05,
+    "mcSe": 0.0069,
+    "n": 1000
+   },
+   "H12|WIN_PERM": {
+    "rate": 0.097,
+    "mcSe": 0.0094,
+    "n": 1000
+   },
+   "H12|MEAN_NW": {
+    "rate": 0.115,
+    "mcSe": 0.0101,
+    "n": 1000
+   },
+   "H60|VR_PERM": {
+    "rate": 0.121,
+    "mcSe": 0.0103,
+    "n": 1000
+   },
+   "H60|VR_LM_Z2": {
+    "rate": 0.05,
+    "mcSe": 0.0069,
+    "n": 1000
+   },
+   "H60|WIN_PERM": {
+    "rate": 0.098,
+    "mcSe": 0.0094,
+    "n": 1000
+   },
+   "H60|MEAN_NW": {
+    "rate": 0.141,
+    "mcSe": 0.011,
+    "n": 1000
+   },
+   "H120|VR_PERM": {
+    "rate": 0.085,
+    "mcSe": 0.0088,
+    "n": 1000
+   },
+   "H120|VR_LM_Z2": {
+    "rate": 0.033,
+    "mcSe": 0.0056,
+    "n": 1000
+   },
+   "H120|WIN_PERM": {
+    "rate": 0.09,
+    "mcSe": 0.009,
+    "n": 1000
+   },
+   "H120|MEAN_NW": {
+    "rate": 0.184,
+    "mcSe": 0.0123,
+    "n": 1000
+   }
+  },
+  "H1_PERSIST_AR1_0.10": {
+   "MONTHLY|MEAN_NW_MONTHLY": {
+    "rate": 0.069,
+    "mcSe": 0.008,
+    "n": 1000
+   },
+   "H12|VR_PERM": {
+    "rate": 0.422,
+    "mcSe": 0.0156,
+    "n": 1000
+   },
+   "H12|VR_LM_Z2": {
+    "rate": 0.393,
+    "mcSe": 0.0154,
+    "n": 1000
+   },
+   "H12|WIN_PERM": {
+    "rate": 0.043,
+    "mcSe": 0.0064,
+    "n": 1000
+   },
+   "H12|MEAN_NW": {
+    "rate": 0.129,
+    "mcSe": 0.0106,
+    "n": 1000
+   },
+   "H60|VR_PERM": {
+    "rate": 0.193,
+    "mcSe": 0.0125,
+    "n": 1000
+   },
+   "H60|VR_LM_Z2": {
+    "rate": 0.146,
+    "mcSe": 0.0112,
+    "n": 1000
+   },
+   "H60|WIN_PERM": {
+    "rate": 0.057,
+    "mcSe": 0.0073,
+    "n": 1000
+   },
+   "H60|MEAN_NW": {
+    "rate": 0.15,
+    "mcSe": 0.0113,
+    "n": 1000
+   },
+   "H120|VR_PERM": {
+    "rate": 0.148,
+    "mcSe": 0.0112,
+    "n": 1000
+   },
+   "H120|VR_LM_Z2": {
+    "rate": 0.096,
+    "mcSe": 0.0093,
+    "n": 1000
+   },
+   "H120|WIN_PERM": {
+    "rate": 0.047,
+    "mcSe": 0.0067,
+    "n": 1000
+   },
+   "H120|MEAN_NW": {
+    "rate": 0.176,
+    "mcSe": 0.012,
+    "n": 1000
+   }
+  },
+  "H1_REVERT_TEMPORARY_COMPONENT": {
+   "MONTHLY|MEAN_NW_MONTHLY": {
+    "rate": 0.016,
+    "mcSe": 0.004,
+    "n": 1000
+   },
+   "H12|VR_PERM": {
+    "rate": 0.053,
+    "mcSe": 0.0071,
+    "n": 1000
+   },
+   "H12|VR_LM_Z2": {
+    "rate": 0.057,
+    "mcSe": 0.0073,
+    "n": 1000
+   },
+   "H12|WIN_PERM": {
+    "rate": 0.046,
+    "mcSe": 0.0066,
+    "n": 1000
+   },
+   "H12|MEAN_NW": {
+    "rate": 0.045,
+    "mcSe": 0.0066,
+    "n": 1000
+   },
+   "H60|VR_PERM": {
+    "rate": 0.022,
+    "mcSe": 0.0046,
+    "n": 1000
+   },
+   "H60|VR_LM_Z2": {
+    "rate": 0.033,
+    "mcSe": 0.0056,
+    "n": 1000
+   },
+   "H60|WIN_PERM": {
+    "rate": 0.045,
+    "mcSe": 0.0066,
+    "n": 1000
+   },
+   "H60|MEAN_NW": {
+    "rate": 0.093,
+    "mcSe": 0.0092,
+    "n": 1000
+   },
+   "H120|VR_PERM": {
+    "rate": 0.006,
+    "mcSe": 0.0024,
+    "n": 1000
+   },
+   "H120|VR_LM_Z2": {
+    "rate": 0.014,
+    "mcSe": 0.0037,
+    "n": 1000
+   },
+   "H120|WIN_PERM": {
+    "rate": 0.031,
+    "mcSe": 0.0055,
+    "n": 1000
+   },
+   "H120|MEAN_NW": {
+    "rate": 0.142,
+    "mcSe": 0.011,
+    "n": 1000
+   }
+  },
+  "H1_MEAN_2PCT": {
+   "MONTHLY|MEAN_NW_MONTHLY": {
+    "rate": 0.48,
+    "mcSe": 0.0158,
+    "n": 1000
+   },
+   "H12|VR_PERM": {
+    "rate": 0.05,
+    "mcSe": 0.0069,
+    "n": 1000
+   },
+   "H12|VR_LM_Z2": {
+    "rate": 0.043,
+    "mcSe": 0.0064,
+    "n": 1000
+   },
+   "H12|WIN_PERM": {
+    "rate": 0.063,
+    "mcSe": 0.0077,
+    "n": 1000
+   },
+   "H12|MEAN_NW": {
+    "rate": 0.617,
+    "mcSe": 0.0154,
+    "n": 1000
+   },
+   "H60|VR_PERM": {
+    "rate": 0.052,
+    "mcSe": 0.007,
+    "n": 1000
+   },
+   "H60|VR_LM_Z2": {
+    "rate": 0.041,
+    "mcSe": 0.0063,
+    "n": 1000
+   },
+   "H60|WIN_PERM": {
+    "rate": 0.063,
+    "mcSe": 0.0077,
+    "n": 1000
+   },
+   "H60|MEAN_NW": {
+    "rate": 0.624,
+    "mcSe": 0.0153,
+    "n": 1000
+   },
+   "H120|VR_PERM": {
+    "rate": 0.057,
+    "mcSe": 0.0073,
+    "n": 1000
+   },
+   "H120|VR_LM_Z2": {
+    "rate": 0.036,
+    "mcSe": 0.0059,
+    "n": 1000
+   },
+   "H120|WIN_PERM": {
+    "rate": 0.06,
+    "mcSe": 0.0075,
+    "n": 1000
+   },
+   "H120|MEAN_NW": {
+    "rate": 0.642,
+    "mcSe": 0.0152,
+    "n": 1000
+   }
+  },
+  "H1_MEAN_4PCT": {
+   "MONTHLY|MEAN_NW_MONTHLY": {
+    "rate": 0.968,
+    "mcSe": 0.0056,
+    "n": 1000
+   },
+   "H12|VR_PERM": {
+    "rate": 0.048,
+    "mcSe": 0.0068,
+    "n": 1000
+   },
+   "H12|VR_LM_Z2": {
+    "rate": 0.041,
+    "mcSe": 0.0063,
+    "n": 1000
+   },
+   "H12|WIN_PERM": {
+    "rate": 0.045,
+    "mcSe": 0.0066,
+    "n": 1000
+   },
+   "H12|MEAN_NW": {
+    "rate": 0.987,
+    "mcSe": 0.0036,
+    "n": 1000
+   },
+   "H60|VR_PERM": {
+    "rate": 0.049,
+    "mcSe": 0.0068,
+    "n": 1000
+   },
+   "H60|VR_LM_Z2": {
+    "rate": 0.051,
+    "mcSe": 0.007,
+    "n": 1000
+   },
+   "H60|WIN_PERM": {
+    "rate": 0.056,
+    "mcSe": 0.0073,
+    "n": 1000
+   },
+   "H60|MEAN_NW": {
+    "rate": 0.986,
+    "mcSe": 0.0037,
+    "n": 1000
+   },
+   "H120|VR_PERM": {
+    "rate": 0.049,
+    "mcSe": 0.0068,
+    "n": 1000
+   },
+   "H120|VR_LM_Z2": {
+    "rate": 0.03,
+    "mcSe": 0.0054,
+    "n": 1000
+   },
+   "H120|WIN_PERM": {
+    "rate": 0.061,
+    "mcSe": 0.0076,
+    "n": 1000
+   },
+   "H120|MEAN_NW": {
+    "rate": 0.982,
+    "mcSe": 0.0042,
+    "n": 1000
+   }
+  }
+ }
+}
