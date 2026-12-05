@@ -5,8 +5,8 @@ sources/table-coverage.csv (one row per table/series inside a file).
 
 OUTCOME FIREWALL. This module reads dates, column names, row counts, header notes and
 missing-value sentinels. It never sums, averages, compounds or regresses a return, and
-it never writes a return value. tests/test_outcome_firewall.py scans this file for the
-arithmetic names that would be needed to do so.
+it never writes a return value. An AST test scans this file for the
+calls that would be needed to do so (tests/test_global_alpha_buffett_v1.py).
 
 Usage: python -I research/global_alpha_buffett_v1/code/inspect_sources.py RAW_DIR
 RAW_DIR holds french/ aqr/ jkp/ osap/ brk/ as written by the capture.
