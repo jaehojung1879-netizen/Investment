@@ -1,0 +1,239 @@
+{
+  "id": "LHA-20261203-M03-4F-H504",
+  "base_atlas": "2e883dcd10cc8444baf7c5b78117299cc428b496",
+  "state": "SOURCE_BLOCKED",
+  "preparer": "Codex",
+  "owner": "jaehojung1879-netizen",
+  "historical_execution_authorized": false,
+  "scope": {
+    "region": "KR",
+    "horizon_sessions": 504,
+    "cohorts": 241,
+    "original_config": "KR:FOUR_FACTOR:SLOT20:K1",
+    "arm": "A",
+    "first_decision": "2020-01-03",
+    "last_decision": "2024-08-09",
+    "stock_weight": 0.2,
+    "etf_weight": 0.8,
+    "benchmark": {
+      "069500.KS": 1.0
+    },
+    "max_disjoint": 3,
+    "honor_existing_rebalance": false
+  },
+  "unresolved_material_events": [
+    "088980.KS rights 2020-11-10, 2021-07-01, 2023-06-28, 2024-08-27 (90 unique cohorts; require complete economics including pre-listing valuation)",
+    "034020.KS rights 2021-12-30 (2 cohorts; require complete economics)",
+    "Remaining capital-change queue and replay stock basis declaration need independent review"
+  ],
+  "local_files": {
+    "PREREGISTRATION-ko.md": "4eecf113b24489b946a51ff21b4e97ecb81bc34358c5ca2d1a818ffc154b56fb",
+    "RIGHT-PATHS-ko.md": "32040e3d2e3a758c99dbd18569b8d7f340e96467de5a5b13d7004ccbd8489b27",
+    "capital-change-queue.csv": "76625999972cf47150e9c45cedd4ba3b103cb31057514bf44cb73ad011f3ff31",
+    "expansion-cohort-blockers.csv.gz": "405948a93cb6443f676e9ff221629ab0376aca74c020b0fe96c5a01d59e9501e",
+    "expansion-readiness.csv": "cedb544cba01ac737c4c716464c59f3514b0470b210ca3dfe7640ab79d98df60",
+    "frozen-sector-mapping.csv": "36a0338a18a901e1d2b3831936c64d7daee2fb7ea184520dfc82b4d05945d4bc",
+    "held-replay-event-metadata.csv": "bf5ded501c741b007082cd3e7f019d7a7c4b7b8a418218ecb4ce8ca0cbf028a1",
+    "krx-calendar.txt": "087c354ce6c1a4a7126f2d99918b1cfcac8801336fbd1f9d4babc343e9aa9ff7",
+    "metadata-audit.json": "212346cf821a5926e5ddc11a6eae35ebacbd73563873a0eefb759a19ab22ab86",
+    "mkif-affected-cohorts.csv": "4adeed33023091b7cfbbb96108ce3db91ef59035494da0bfb5d66f4804c0c166",
+    "mkif-distributions.csv": "633d2fe4c803c2d47ebceffa0a2d270ba142b67a428812bfd81d1fede98c9bcb",
+    "mkif-rights-cases.csv": "3c2edf6df632e47b27f9949d64e4b6ac35d8856cf2b8ba6338f7a250a2eed14d",
+    "other-confirmed-rights-cohorts.csv": "d9d37193d72860b48683e0d5fd2b068ec7c87174ded7aaf94263127692afe0f3",
+    "public-source-receipts.json": "f3d929558235ac43690263ab46ef61f762abfcce714c18fc7259daad83a2f6f8",
+    "run_first_stock.py": "b6d99607f312e6c52a4bff505cb4c4a6f9e783fa477675c600552ffd1bb2b052",
+    "source-audit.json": "e93d73109cc54f6dffd6a6ff7e511f7114b877c80ad0bde54e2d41cc707e8ad7",
+    "test_run_first_stock.py": "ad311b7f03bdb1bd375a53877ed8093b638b29d3ded22aa7e0b592b7f20afc85",
+    "../mission02/first-4factor-h504-cohorts.csv": "80b13ebb7de94f3d145df46a1aa519a04907c4aeab32c7bd60f0c4086a06767a",
+    "../mission02/execution-approval-packet.json": "013d0491e92a2652e7faece61b68e838501c015f71d12e6d3062376b1cec471f"
+  },
+  "sources": {
+    "archive": {
+      "filename": "artifact-11157875265.zip",
+      "actions_artifact_id": 11157875265,
+      "sha256": "42eeb18b7a5c88816629036f472a93057b6a9be4768ad47292ba0d2750b4cce7",
+      "replay_input_manifest_sha256": "d60ff99710baaf1417cb23d0b007e2d11766e7d76eb03c0d877e0d2495a929cd"
+    },
+    "corrected_inputs": {
+      "blob": "bc51f4bad13417d42b2783b31307980a59d982a0",
+      "commit": "27922322bd64e755d96c403c95135275259ff780",
+      "sha256": "a7f473a6b81d45e5687910dcad7605a3bc6ef1dbf951c02d6129bde812841703",
+      "filename": "corrected-inputs.json"
+    },
+    "original_git": {
+      "pipeline/price_adjustment.py": {
+        "blob": "6c2db620622b2ae2d2e654d3e5fe6597daf0df47",
+        "commit": "27922322bd64e755d96c403c95135275259ff780",
+        "sha256": "ebdde717be22277315186d5f302642cbc8a057fedee84192b7af14b15c405892"
+      },
+      "pipeline/korea_prices.py": {
+        "blob": "8030be9285f443e68625afc2e45b8b36bcc2b211",
+        "commit": "27922322bd64e755d96c403c95135275259ff780",
+        "sha256": "13e0ecd9970b478173b9b9dc1215b69af14f580f9eb0a396b1d309db4076c774"
+      },
+      "pipeline/replay_inputs.py": {
+        "blob": "2b25714760253e6147d3d932e116ac03b11e96d3",
+        "commit": "27922322bd64e755d96c403c95135275259ff780",
+        "sha256": "dd77b249476b252ba585b1b836fd060a029b0c4d9c3b9a0847caf8be545a5a1d"
+      },
+      "pipeline/replay_calendar.py": {
+        "blob": "810d9e6e203e3d3b043afe7e30b4cdea89b25c2c",
+        "commit": "27922322bd64e755d96c403c95135275259ff780",
+        "sha256": "56116f837e8ae3b9ca43c27c87b3be8bcf608172a761879a6b1284a39c9a3ab2"
+      },
+      "data/kr-industry-membership-foundation-v4/state/intervals.json.gz": {
+        "blob": "03a3122c3afdb9b6999a61f19b817bfa5a1fb6f6",
+        "commit": "27922322bd64e755d96c403c95135275259ff780",
+        "sha256": "01a7958608939b73b85f7b96457e6b6420bec1aaa78417526b98dbea3321aae0"
+      },
+      "docs/audits/kr-alpha-atlas-phase-c-integrity/corrected-inputs.json": {
+        "blob": "bc51f4bad13417d42b2783b31307980a59d982a0",
+        "commit": "27922322bd64e755d96c403c95135275259ff780",
+        "sha256": "a7f473a6b81d45e5687910dcad7605a3bc6ef1dbf951c02d6129bde812841703",
+        "filename": "corrected-inputs.json"
+      },
+      "docs/audits/kr-alpha-atlas-phase-c-integrity/benchmark-reconciliation-corrected.json": {
+        "blob": "df9507b37d3faa759a5ca2d2287e58f14b5482fd",
+        "commit": "27922322bd64e755d96c403c95135275259ff780",
+        "sha256": "58580c4370ec2c5afa124f849afbc4fa7b5c879012e75ebbd48ee7c7a0e659a9"
+      },
+      "research/alpha_mechanism_decomposition_v1/vendor/adaptive_cocktail_v1/cocktail.py": {
+        "blob": "0d5c73b366e29ca1ec591606b2bc4f3bcb66601e",
+        "commit": "27922322bd64e755d96c403c95135275259ff780",
+        "sha256": "a8bbeed1876cf4ab5ad120d9fe892d31a195590d98353622aa2528656c1f3027"
+      },
+      "research/kr_us_strategy_batch_v1/kr.py": {
+        "blob": "d1d67ec9226b52cfa16288a99114d59904f3b8cf",
+        "commit": "27922322bd64e755d96c403c95135275259ff780",
+        "sha256": "2a16eeb206f1c58719d4eb3f462ffa0b555b68d3d786d0b459abed6a2e1946ea"
+      },
+      "research/kr_us_strategy_batch_v1/results/KR/books.json.gz": {
+        "blob": "f39c3739371a3b574997232be4bf7ea7ed435476",
+        "commit": "27922322bd64e755d96c403c95135275259ff780",
+        "sha256": "ac8383cfce1f1205b4599ae20f9c5e8ce8a50d93db2393372048ceb983a6a918"
+      }
+    }
+  },
+  "financial_contract": {
+    "stock_TR": "Provider prior-close adjustment on unaffected names. A separately independently reviewed verified full-ticker replacement is required where corporate-action basis is missing. No corporate-action event is added to loaded TR inside the runner.",
+    "benchmark_TR": "Issuer KODEX 200 gross cash reinvested at ex-date close, dated ETF costs charged separately.",
+    "buy_investable": "Cash 1 divided by 1 plus target-weighted fees charged on the securities bought.",
+    "stock_buy_bps": 5.5,
+    "stock_sale_bps_before_tax": 5.5,
+    "etf_buy_and_sale_bps": 2.5
+  },
+  "replay_price_objects": {
+    "price/2020-01": "76a570ada006cd3fca7bb33a3e4c42c268e839f2a367a4633d65e1ac5d6ae429",
+    "price/2020-02": "f3cd4c65f7951c338f845d740e3f944b37bed9a4f4a66f8fd146be07c0fc4d49",
+    "price/2020-03": "780702bcbc054807bef14c70fd14b65f1c8478ea2ceb675738b7c79c193206f8",
+    "price/2020-04": "63f2307fb05380ff2372f0d772f16b1867bf13cf8efb33b4d1630dc9bfcf9df1",
+    "price/2020-05": "ba14ac241540f180ff10348ccad35544efca76647d069d6652a73a9d8a31e755",
+    "price/2020-06": "9f930ad8e521277f77e4d3182c4bbd2b402b2a30d6dd08edc6766951704ecc0c",
+    "price/2020-07": "724059d60b5e4d93917a8971d88943b13e4dc93006f0294339b94b13f218133e",
+    "price/2020-08": "ec5cb1d7b72a82c6d423d7ad505679b1d198de29e071e4498814b619910f0b49",
+    "price/2020-09": "806312922dc3346088c97a172d3ee0bfcf1cbf241d95f6ee17ec096b233e6014",
+    "price/2020-10": "e6feaac75b64100e82182991fda46f7b223a8c07e79355e362417d0bf74603aa",
+    "price/2020-11": "aa0758c1f64a1a86f3d79bdb950742c569e02a32424663b877ebfe5241363484",
+    "price/2020-12": "22b995c28f4bacfb5b851eb1658f3cd069f339b02daa80bbbfa57613200f15db",
+    "price/2021-01": "e902d56f6291192fa51e75f6fba6d8ac9c37307b9f6720e9ec0f415775b3e4c7",
+    "price/2021-02": "de0e7e03e2ef061ee009c31aba3f0ebf1cde19a4390a3df95bdc3ef1bbda7821",
+    "price/2021-03": "9bfd66876a8b94fda11d29b5610247d24764fcfb44ce1625c045bc1eb9a06918",
+    "price/2021-04": "54a21773f10e1779cfc4f94751bd10962f348614ffd7813b33a65e8445f857c2",
+    "price/2021-05": "8ead1cd707975f43f5b839c034cef572f7f37dde2da0f91deb14b619c16bb2ae",
+    "price/2021-06": "4d0d6136c77696e021792e3fb81b5a69c99df1d11f89054b0cfa932a373441c2",
+    "price/2021-07": "6462c92fc9d781472ae2736f32a4700262303baba2032f37e4e42b72a312ad3c",
+    "price/2021-08": "4617955154276001533470eb6776cb4d2dae63c479b4b83d540fd2645a8e0a8d",
+    "price/2021-09": "7482ebfa8674a548856c870d16ea9a646af02296dfe0378609fd3a8ecda7b22f",
+    "price/2021-10": "ec842e3e6c6d667353f15413e5b0b6ae8734d878e4e533731c4c579195f3b8a1",
+    "price/2021-11": "7329e823ce97c9465bc7ce102bc0b728be02de41dcc6615bd0c880113964c43e",
+    "price/2021-12": "b7bcd70f5654ebb4b6ed87866851aa0b9c2d8551c05ac7d121daf7643005d173",
+    "price/2022-01": "300457fb37569fcd3877f83a800dcfb85791636c7c989c069cd5706f9d69012a",
+    "price/2022-02": "b8a52042309e7075ebcb1ff7beb02e8eff862bb7fc9740ee2f59c54dd87c03fa",
+    "price/2022-03": "2b50913b494210bd585532497ed6c5de7331ba1ee162f0271f9b1f363202369a",
+    "price/2022-04": "46e3f85691e168e9bee0525c7d2046dc4058a53a40b447da65f7c987e7a0fc85",
+    "price/2022-05": "8dd97cea2975b272473b92ebc4d97885267779e1ebb8ae0e4b65d84e40198e5c",
+    "price/2022-06": "3d4c928e6086d68f73325573a9d5d47a7299ce6168b11a05d4ac99280007f9f1",
+    "price/2022-07": "54a935ab821e3b4a21e74bd9b37548135c7ed388c667e1e850e07100d11f5d28",
+    "price/2022-08": "9364a470ef5865976560ba41d312b734d9e6f59ca21dabfe2b66faf4164496cf",
+    "price/2022-09": "c16bfdf35a4792c95e87707e5411bb336cb0679385441f63ff8ecb00dfa4919a",
+    "price/2022-10": "0669ea4541dd67587f6a5d968c40fd2d6ee42ec24973b7e3a9caa17adc003ef2",
+    "price/2022-11": "b3d04b78cb067b4d0bb2133cb3997daee50e6b8b22dabf96feafbe26d42acb56",
+    "price/2022-12": "2a47234ea461447037de8bc163ad64e0c9691ca6b7ba4c15b21df1f662f3336f",
+    "price/2023-01": "eea5511974d9f73ee830d31b85bccabf59f5f4d04c9f6d7b6fde8761bbf10239",
+    "price/2023-02": "a811d2bce3952249253914f92ed6aff03d9a4cf9675c8879cdfe9905ab71a666",
+    "price/2023-03": "499bbf0ef2a6757f3b74d881e02d028fd9888c72829b62c32a9d23a22d3ec314",
+    "price/2023-04": "c35940499443a37811a7dd320d4213fb1f9d8662a4226b5e882ab11295951b10",
+    "price/2023-05": "5ca82a6820fb65c8ca33e2cc93e0c035880dbdffc49ed19bb493fecab65bf091",
+    "price/2023-06": "82563fa21c75ccdc4f5783ba64b6c869be5b5e6559644085d324018ed69a3a43",
+    "price/2023-07": "43c84b0275124233443e1004469816b7ec19456c8f82e4f465cff9075a3ff716",
+    "price/2023-08": "754aa88eef12def8c1a635eae788963b4c0d5b0adca457cfbc5ff674eeaa2a38",
+    "price/2023-09": "e0e23d573c1e2b1dab2ffbc6b7d033def76950b124e4560788ec9ac006d304a9",
+    "price/2023-10": "2a6423c835b4366dde87554f1e133792055d3c42a0e5ee8f5c8f984552c34686",
+    "price/2023-11": "ae4c3373ade40d0373a662825340e4437fabee4b0e8fe39ab55b2b8525f1d471",
+    "price/2023-12": "1a4bca6927d7ad6f5f1ab6d96682e12b70ceae164f4942c6a019ff33385374b6",
+    "price/2024-01": "5724ff2feb7529c89c6d324223ddbf09bf029e3d58bba1aa1d50c6507d785193",
+    "price/2024-02": "e05545c9aac79258f56ab5825adb3db3005732cba94ddd5ba2d5324da1616fde",
+    "price/2024-03": "afde5ea847164d8d14577528eb1c328e78bb46675f02308929ad309c8e0f25d5",
+    "price/2024-04": "e6a67b13b4da02d75453beda9c759f3597ff165acf38769a7abbe02ffa14ae8a",
+    "price/2024-05": "988fcbb3e4196118a709b938e910b71fbd841d16a74b17078c01b4259fe6f22a",
+    "price/2024-06": "22ba466da8a401068c1427c48df297d2a116ae24b2b2537bcd2828d9b0d2b99a",
+    "price/2024-07": "098550bc84c88c3e23bb1e5e1be732496f51591baaaaba9e7e9ab2cdd2394dd1",
+    "price/2024-08": "06c9627b8f5653e70af4dc48a1d765a78f73c2017e1bd33aea135e964aafc4ab",
+    "price/2024-09": "6a7ba996110f16c6452689395d0b9d3a8ed611a4bc15ebeb527cb2570d2464a5",
+    "price/2024-10": "b67651a8779e4161988e0d6a02b1918a754d558be689874422cfc1be1c2e5c74",
+    "price/2024-11": "612c3545ea4fac714c8ed460a9f76ed515352e4d2471d7ed9689bf2e4531c00b",
+    "price/2024-12": "f8f3bfe2914de1a9382458869bdb96acf48178c372a603781cd18cfbe48eb2ae",
+    "price/2025-01": "20d6bcb0bae6df8d8463e864982b18209586f86b1903b94ded35f1501c80b480",
+    "price/2025-02": "a7c05ea79bd185114836165fe5fd01555fba53c3789d25d01699ae3a777cbfa1",
+    "price/2025-03": "bd6818b801a67e9b4a656fc1766939e3dfa63d63a0b835bf03175830bdbf1c4a",
+    "price/2025-04": "116ca83bf47bdb4cb91e030dce6f388f222c2633d7b8a80f4c4fee9e9f49b0f7",
+    "price/2025-05": "e3c1a8d3ec6759aace072b4f52beb05f13a4af0a4b39735fa467e98a52497fd2",
+    "price/2025-06": "74c91a6afbcdd1bdb9aacfc3eb5fd520db40c31b3ade85c70b43c89091d93ac7",
+    "price/2025-07": "d8a4d588f930600ec4332aeb0aa84ba2e02f046c011c92b42c8e8e5fe9bff836",
+    "price/2025-08": "0ede2a5208deffda5cf1409683a92ddfd3b5e9eb34cf3b0e95d2e6abf404bdb7",
+    "price/2025-09": "a1e62e141e8eb6d33b7cedcb91d5bc657dedc8002a23972b2e9e899519076360",
+    "price/2025-10": "cf49b4516945c8aef4d6bc500c6974538a20a13aba2da595ad43742e979c2c25",
+    "price/2025-11": "d3ccec42ccc0ffb1f16dd5da312ee8ff392688ba8647e9eaff9dee73652db38c",
+    "price/2025-12": "801965186b2319161f96470b8a9459e982a1e8c58ce62ae031cb3693d6dbead6",
+    "price/2026-01": "2e7f312037de1899fbb93d287bdf46e9c91158009a71ba8a035f7db22c391e79",
+    "price/2026-02": "968f09dcc429cfb8b089d9a043588456ff189d076db7d85786fe74232cbe3142",
+    "price/2026-03": "045dc0ee4d2a754c87b8b2490143a85e91ee4cc67b3ee51c360eea0af42328b3",
+    "price/2026-04": "4f1a2fdd75e1444b406e6d8002caebdd24b8f32da75e5b3ef630ee1e37125afc",
+    "price/2026-05": "2863e30bfa260ad59a4e2e97084c042fa1244cf8323d4698d4092c9a84a3f4fb",
+    "price/2026-06": "410aef5c762ad8405f58f7f45b406b23e837494cc074bfbf077cd66b3425c46d",
+    "price/2026-07": "f95dd68631ff27b36aa64a9896665d2b2b3b2f6fc396265942cf97cff4fde239",
+    "price/2026-08": "01326ab6e47366beee7c9110f66734d0f9e871ff2c26cdbb2af05eac5679f86a",
+    "price/2026-09": "bfdfc407f52ed908618043bea7a7178639e9361f18c22feea99d7085dea40836"
+  },
+  "total_return_replacements": {},
+  "environment": {
+    "implementation": "CPython",
+    "version": "3.12.14",
+    "system": "Linux",
+    "machine": "x86_64",
+    "executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "working_directory": "/workspace/Investment/research/long_horizon_alpha_atlas_v1/mission03",
+  "approved_input_staging": "/workspace/atlas-inputs",
+  "output_root": "/workspace/atlas-results",
+  "run_lock": "/workspace/atlas-results/LHA-20261203-M03-4F-H504",
+  "command_template": "PYTHONDONTWRITEBYTECODE=1 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 run_first_stock.py execute --expected-packet-sha <APPROVED_PACKET_SHA256> --archive /workspace/atlas-inputs/artifact-11157875265.zip --source-dir /workspace/atlas-inputs --review /workspace/atlas-inputs/independent-review.json --owner-approval /workspace/atlas-inputs/owner-authorization.json",
+  "accepted_output": "Fixed persistent workspace host only. Atomic result.json or durable failure/started markers, no publication or rerun.",
+  "review_needed": {
+    "verdict": "ACCEPT",
+    "required_fields": [
+      "packet_sha256",
+      "reviewer",
+      "record_url",
+      "verdict"
+    ],
+    "owner_fields": [
+      "decision",
+      "owner",
+      "packet_sha256",
+      "review_sha256",
+      "record_url"
+    ]
+  },
+  "authority": "Tighten only after corporate-action evidence removes all blockers. Source/runner/change require fresh packet digest and independent review. No run or future financial approval is authorized by this document."
+}
