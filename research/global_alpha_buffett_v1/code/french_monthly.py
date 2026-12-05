@@ -1,0 +1,79 @@
+"""Read ONE monthly table of a Kenneth French CSV zip, after its bytes match a pinned SHA-256.
+
+Only the gated runner calls this on real files. It refuses a hash mismatch, an absent table or column, a duplicate or
+non-consecutive month, and any missing-value sentinel in a requested column (never zero-fills or drops a month).
+"""
+from __future__ import annotations
+
+import hashlib
+import io
+import pathlib
+import re
+import zipfile
+
+DATE6 = re.compile(r"^\s*(\d{6})\s*,")
+SENTINELS = {"-99.99", "-999", "-99.990", "-999.0"}
+
+
+class InputRefused(RuntimeError):
+    pass
+
+
+def verified_text(path: pathlib.Path, sha256: str) -> str:
+    data = path.read_bytes()
+    got = hashlib.sha256(data).hexdigest()
+    if got != sha256:
+        raise InputRefused(f"INPUT_HASH_MISMATCH {path.name}: {got} != {sha256}")
+    with zipfile.ZipFile(io.BytesIO(data)) as zf:
+        names = zf.namelist()
+        if len(names) != 1:
+            raise InputRefused(f"UNEXPECTED_MEMBERS {path.name}: {names}")
+        return zf.read(names[0]).decode("latin-1")
+
+
+def monthly_table(text: str, title: str | None, columns: list[str]) -> dict[str, list[float]]:
+    """Return {column: [percent values]} plus '__months__' for the table whose title line equals `title`.
+    title None selects the first (untitled) table."""
+    lines = text.splitlines()
+    start = None
+    if title is None:
+        for i, ln in enumerate(lines):
+            if ln.lstrip().startswith(","):
+                start = i
+                break
+    else:
+        for i, ln in enumerate(lines):
+            if ln.strip() == title and i + 1 < len(lines) and lines[i + 1].lstrip().startswith(","):
+                start = i + 1
+                break
+    if start is None:
+        raise InputRefused(f"TABLE_NOT_FOUND {title!r}")
+    header = [c.strip() for c in lines[start].split(",")[1:]]
+    missing = [c for c in columns if c not in header]
+    if missing:
+        raise InputRefused(f"COLUMN_NOT_FOUND {missing} in {title!r}; header {header}")
+    pos = {c: header.index(c) for c in columns}
+    out = {c: [] for c in columns}
+    months = []
+    for ln in lines[start + 1:]:
+        m = DATE6.match(ln)
+        if not m:
+            break
+        parts = [p.strip() for p in ln.split(",")[1:]]
+        for c, j in pos.items():
+            if parts[j] in SENTINELS:
+                raise InputRefused(f"MISSING_SENTINEL {title!r} {c} {m.group(1)}")
+            out[c].append(float(parts[j]))
+        months.append(m.group(1))
+    _check_consecutive(months, title)
+    out["__months__"] = months
+    return out
+
+
+def _check_consecutive(months: list[str], title) -> None:
+    if not months:
+        raise InputRefused(f"EMPTY_TABLE {title!r}")
+    for a, b in zip(months, months[1:]):
+        ya, ma, yb, mb = int(a[:4]), int(a[4:]), int(b[:4]), int(b[4:])
+        if (yb * 12 + mb) - (ya * 12 + ma) != 1:
+            raise InputRefused(f"NON_CONSECUTIVE {title!r} {a}->{b}")

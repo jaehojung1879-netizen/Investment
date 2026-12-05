@@ -1,0 +1,67 @@
+{
+ "schema": "global-alpha-buffett-v1/prereg/era-decay/1",
+ "status": "PREREGISTERED_NOT_EXECUTED",
+ "evidenceClass": "PUBLISHED_HISTORY_RECOMPUTATION_NOT_OUT_OF_SAMPLE",
+ "eras": {
+  "ERA_E1_1926_1962": [
+   "192607",
+   "196212"
+  ],
+  "ERA_E2_1963_1989": [
+   "196301",
+   "198912"
+  ],
+  "ERA_E3_1990_2009": [
+   "199001",
+   "200912"
+  ],
+  "ERA_E4_2010_2019": [
+   "201001",
+   "201912"
+  ],
+  "ERA_E5_2020_PLUS": [
+   "202001",
+   "202609"
+  ]
+ },
+ "eraBoundariesFixedBeforeOutcome": true,
+ "decayWindowsPerPredictor": {
+  "IN_SAMPLE": "original paper SampleStartYear..SampleEndYear",
+  "POST_SAMPLE_PRE_PUBLICATION": "SampleEndYear+1 .. Year (publication year)",
+  "POST_PUB_0_5": "Year+1 .. Year+5",
+  "POST_PUB_5_10": "Year+6 .. Year+10",
+  "POST_PUB_10_PLUS": "Year+11 .. last full year"
+ },
+ "dateGranularity": "YEAR_ONLY: SignalDoc records publication year; SSRN first-posting date not recorded, so the pre-publication window may contain working-paper exposure",
+ "predictors": 212,
+ "publicationYearRange": [
+  1973,
+  2016
+ ],
+ "eligibleWithTenPostPublicationYears": 208,
+ "inputs": "OSAP PredictorPortsFull.csv (LS and long-leg ports), PredictorLSretWide variants incl. LiqScreen, HoldPer 1/3/6/12, SignalDoc.csv (committed, CC BY 4.0)",
+ "primaryModel": "R_{i,t} / mean_IS(R_i) = a_i + b1 PostSample_{i,t} + b2 PostPub_{i,t} + e, predictor fixed effects, SE clustered by month (McLean-Pontiff 2016 design); long-short AND long-leg-only versions",
+ "secondary": [
+  "same model with PostPub split into 0-5 / 5-10 / 10+ years",
+  "LiqScreen variant vs full: decay where trading costs bind",
+  "long leg vs short leg decay (does decay live in the leg a long-only investor cannot hold?)",
+  "mechanism label (A/B/C/D, theory/publication-timeline.csv) interaction: behavioural labels predicted to decay more",
+  "original-paper t-statistic interaction: weaker original evidence predicted to decay more (Harvey-Liu-Zhu)",
+  "2013-2026 window percentile among rolling windows (descriptive, per E1 recentWindow)"
+ ],
+ "mediatorsNotTestable": [
+  "crowding (no institutional-ownership series captured)",
+  "costs over time beyond the LiqScreen proxy"
+ ],
+ "decisionLanguage": {
+  "forbidden": [
+   "premium is permanently dead",
+   "anomaly arbitraged away (causal)"
+  ],
+  "allowed": [
+   "post-publication mean as a fraction of in-sample mean with CI",
+   "difference between mechanism groups with CI"
+  ]
+ },
+ "multiplicity": "b1, b2 primary (2 tests, Holm); secondary interactions BY"
+}
