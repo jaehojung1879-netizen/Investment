@@ -706,3 +706,32 @@ def test_mapping_relations_and_atlas_refs():
 def test_no_restricted_raw_data_committed():
     for p in PROG.rglob("*"):
         assert p.suffix.lower() not in {".zip", ".xlsx", ".parquet", ".pdf"}, p
+
+
+_PACKETS = {"E1": "approval-packet-e1-v2.json", "E1B": "approval-packet-e1b-v1.json", "E2": "approval-packet-e2-v1.json",
+            "E4": "approval-packet-e4-v2.json"}
+
+
+def test_only_e4_carries_an_execution_hold_and_it_is_independent_of_the_others():
+    packets = {k: json.loads((PROG / "approval" / n).read_text())
+               for k, n in _PACKETS.items()}
+    assert {k for k, p in packets.items() if "executionHold" in p} == {"E4"}
+    hold = packets["E4"]["executionHold"]
+    assert hold["status"] == "RIGHTS_BLOCKED" and hold["specChanged"] is False
+    assert set(hold["independentOf"]) == {"E1", "E1B", "E2"}
+    assert "aqrDerivedStatisticsAccepted" in hold["reason"] and "cannot release" in hold["reason"]
+    assert packets["E4"]["specSha256"] == "a200cb752e2a5734dbfeae805e3afbed62691842a3563a381a2a5d00e9a5545e"
+    assert not (PROG / "approval" / "authorization-e4.json").exists()  # a hold means no approval commit exists
+
+
+def test_every_packet_input_has_a_preservation_path_and_no_raw_bytes_in_git():
+    for k, n in _PACKETS.items():
+        pkt = json.loads((PROG / "approval" / n).read_text())
+        pres = pkt["preservation"]
+        assert pres["rawInPublicGit"] is False
+        assert {r["file"]: r["sha256"] for r in pres["inputs"]} == {i["file"]: i["sha256"] for i in pkt["inputs"]}, k
+        assert all(r["path"] and r["rights"] in ("NONE_STATED", "CC-BY-NC-4.0", "AQR_TERMS_OF_USE") for r in pres["inputs"])
+        assert all(i["rawCommitted"] is False for i in pkt["inputs"])
+    # no vendor zip/xlsx is tracked anywhere under the programme
+    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "research/global_alpha_buffett_v1"], capture_output=True, text=True).stdout
+    assert not [x for x in tracked.splitlines() if x.lower().endswith((".zip", ".xlsx"))]

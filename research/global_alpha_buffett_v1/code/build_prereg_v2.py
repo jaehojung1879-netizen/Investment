@@ -452,6 +452,43 @@ def registered_test_count(spec: dict) -> dict:
             "allRegistered": nleg * len(spec["samples"]["inferenceSamples"]) * per}
 
 
+REVIEW_URL = "https://github.com/jaehojung1879-netizen/Investment/pull/400#pullrequestreview-6205133085"
+
+# A hold is recorded in the packet and enforced by procedure, not by the gate: the gate needs an independent review record that
+# names the spec, and none exists for a study the reviewer held. Holding E4 does not touch E1, E1B or E2.
+EXECUTION_HOLDS = {
+    "E4": {
+        "status": "RIGHTS_BLOCKED", "source": REVIEW_URL, "independentOf": ["E1", "E1B", "E2"],
+        "reason": "AQR terms of use require prior written consent to reproduce or publish information; no consent covering BAB/QMJ-derived "
+                  "regression statistics was found, and M3/M4 (M4 FULL is a primary test) publish exactly those. The authorization flag "
+                  "aqrDerivedStatisticsAccepted is the owner's acceptance, not AQR's permission, and cannot release this hold.",
+        "releaseCondition": "written AQR consent covering the published statistics, OR a new E4 spec version without M3/M4 with its own "
+                            "independent review. Until then no authorization-e4.json is committed and the study is not executed.",
+        "specChanged": False,
+    },
+}
+
+PRESERVATION_BY_RIGHTS = {
+    "NONE_STATED": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)",
+    "CC-BY-NC-4.0": "owner's private custody by default; a public commit would need the owner's confirmation that the use is "
+                    "non-commercial and attributed (CC BY-NC 4.0)",
+    "AQR_TERMS_OF_USE": "personal-use copy in the owner's private custody only; no redistribution (AQR terms); study held, see executionHold",
+}
+
+
+def preservation(spec: dict) -> dict:
+    """Where each pinned byte string may live. Raw vendor bytes are never in the public repository (rawCommitted is false)."""
+    rows = []
+    for i in spec["inputs"]:
+        rights = "NONE_STATED" if i.get("rights", "").startswith("no licence stated") else i.get("rights")  # E1/E1B wording
+        if i.get("rawCommitted") is not False or rights not in PRESERVATION_BY_RIGHTS:
+            raise FreezeRefused(f"REFUSED: UNCLASSIFIED_INPUT_RIGHTS {i['file']}")
+        rows.append({"file": i["file"], "sha256": i["sha256"], "rights": rights, "path": PRESERVATION_BY_RIGHTS[rights]})
+    return {"rawInPublicGit": False, "verifyBeforeRun": "sha256 of every file equals the packet digest (the gate also checks this)",
+            "ifTheVendorReissuesTheFile": "do not edit a digest; the old study cannot run on new bytes; write a new spec version",
+            "inputs": rows}
+
+
 def packet(study_key: str, spec_rel_here: str, spec_bytes: bytes) -> dict:
     spec = json.loads(spec_bytes)
     ex = spec["execution"]
@@ -505,6 +542,8 @@ def packet(study_key: str, spec_rel_here: str, spec_bytes: bytes) -> dict:
                      "months, sentinels; writes no return)",
         "syntheticCheck": f"python -I {ex['script']} --synthetic <scratch dir> (invented inputs, SYN/SYNTHETIC labels)",
         "committedInputs": spec.get("committedInputs", []),
+        "preservation": preservation(spec),
+        **({"executionHold": EXECUTION_HOLDS[study_key]} if study_key in EXECUTION_HOLDS else {}),
         "riskOfRunning": "none to production; public portfolio returns; result is PUBLISHED_HISTORY_RECOMPUTATION, not out-of-sample",
     }
 

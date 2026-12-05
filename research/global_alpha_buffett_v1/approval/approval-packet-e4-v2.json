@@ -171,5 +171,54 @@
    "provenance": "transcribed from Berkshire's 2025 annual report, digest in the file header"
   }
  ],
+ "preservation": {
+  "rawInPublicGit": false,
+  "verifyBeforeRun": "sha256 of every file equals the packet digest (the gate also checks this)",
+  "ifTheVendorReissuesTheFile": "do not edit a digest; the old study cannot run on new bytes; write a new spec version",
+  "inputs": [
+   {
+    "file": "Betting-Against-Beta-Equity-Factors-Monthly.xlsx",
+    "sha256": "fa7974dffc089a8cd947368d757d62e8c1ee4748729c527dee149dcea8490ebf",
+    "rights": "AQR_TERMS_OF_USE",
+    "path": "personal-use copy in the owner's private custody only; no redistribution (AQR terms); study held, see executionHold"
+   },
+   {
+    "file": "F-F_Momentum_Factor_CSV.zip",
+    "sha256": "27ed60e5b2caa9ea334a261cddfa864a9926f6bf45e9677c95dfd835c5abb315",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "F-F_Research_Data_5_Factors_2x3_CSV.zip",
+    "sha256": "17d7a575e71d6764a70ddec3f8d887756c0eebf3a60f64d6ba95d2adde3fed26",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "F-F_Research_Data_Factors_CSV.zip",
+    "sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+    "rights": "NONE_STATED",
+    "path": "owner's private custody; not committed to public Git (no explicit redistribution licence was found)"
+   },
+   {
+    "file": "Quality-Minus-Junk-Factors-Monthly.xlsx",
+    "sha256": "22b465bdd8d873c7d1f5eaf99c8ab1fdf3e9b626d802c0fc8862ae18796e5c64",
+    "rights": "AQR_TERMS_OF_USE",
+    "path": "personal-use copy in the owner's private custody only; no redistribution (AQR terms); study held, see executionHold"
+   }
+  ]
+ },
+ "executionHold": {
+  "status": "RIGHTS_BLOCKED",
+  "source": "https://github.com/jaehojung1879-netizen/Investment/pull/400#pullrequestreview-6205133085",
+  "independentOf": [
+   "E1",
+   "E1B",
+   "E2"
+  ],
+  "reason": "AQR terms of use require prior written consent to reproduce or publish information; no consent covering BAB/QMJ-derived regression statistics was found, and M3/M4 (M4 FULL is a primary test) publish exactly those. The authorization flag aqrDerivedStatisticsAccepted is the owner's acceptance, not AQR's permission, and cannot release this hold.",
+  "releaseCondition": "written AQR consent covering the published statistics, OR a new E4 spec version without M3/M4 with its own independent review. Until then no authorization-e4.json is committed and the study is not executed.",
+  "specChanged": false
+ },
  "riskOfRunning": "none to production; public portfolio returns; result is PUBLISHED_HISTORY_RECOMPUTATION, not out-of-sample"
 }
