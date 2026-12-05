@@ -1,0 +1,132 @@
+{
+  "archived_commit": "27922322bd64e755d96c403c95135275259ff780",
+  "audited_commit": "8c9ab1b39c4eff555313338693ac1ffbe299e3a7",
+  "candidate_security_dates": 117,
+  "measures": {
+    "KR_H126": {
+      "event_rows": 418,
+      "label_date_windows": 418,
+      "extra_event_rows": 0,
+      "distinct_date_weight_vectors": 394,
+      "distinct_date_holding_sets": 260,
+      "distinct_undated_holding_sets": 134,
+      "distinct_decision_security_event": 55,
+      "distinct_security_event": 7,
+      "rows_by_presence": {
+        "SAVED_VALUE_PRESENT": 390,
+        "SAVED_VALUE_ABSENT": 28
+      },
+      "windows_by_presence": {
+        "SAVED_VALUE_PRESENT": 390,
+        "SAVED_VALUE_ABSENT": 28
+      },
+      "missing_window_event_combinations": [
+        {
+          "events": [
+            "KR_TERMINAL_000030.KS"
+          ],
+          "count": 28
+        }
+      ],
+      "median_crossing_row_weight": "0.2",
+      "crossing_rows_weight_at_least_5pct": 357,
+      "nonterminal_rows": 390,
+      "latest_book_still_holds_rows": 248,
+      "latest_book_still_holds_model_event_pairs": 13,
+      "unclassified_candidate_windows": 1008,
+      "unclassified_candidate_windows_without_saved_value": 0,
+      "identified_or_candidate_windows": 1354
+    },
+    "US_H126": {
+      "event_rows": 229,
+      "label_date_windows": 229,
+      "extra_event_rows": 0,
+      "distinct_date_weight_vectors": 194,
+      "distinct_date_holding_sets": 126,
+      "distinct_undated_holding_sets": 90,
+      "distinct_decision_security_event": 23,
+      "distinct_security_event": 3,
+      "rows_by_presence": {
+        "SAVED_VALUE_PRESENT": 229
+      },
+      "windows_by_presence": {
+        "SAVED_VALUE_PRESENT": 229
+      },
+      "missing_window_event_combinations": [],
+      "median_crossing_row_weight": "0.004386591599672388",
+      "crossing_rows_weight_at_least_5pct": 6,
+      "nonterminal_rows": 229,
+      "latest_book_still_holds_rows": 0,
+      "latest_book_still_holds_model_event_pairs": 0
+    },
+    "KR_H252": {
+      "event_rows": 1438,
+      "label_date_windows": 1232,
+      "extra_event_rows": 206,
+      "distinct_date_weight_vectors": 1152,
+      "distinct_date_holding_sets": 763,
+      "distinct_undated_holding_sets": 352,
+      "distinct_decision_security_event": 173,
+      "distinct_security_event": 10,
+      "rows_by_presence": {
+        "SAVED_VALUE_PRESENT": 1382,
+        "SAVED_VALUE_ABSENT": 56
+      },
+      "windows_by_presence": {
+        "SAVED_VALUE_PRESENT": 1202,
+        "SAVED_VALUE_ABSENT": 30
+      },
+      "missing_window_event_combinations": [
+        {
+          "events": [
+            "DOOSAN_DEMERGER",
+            "KR_TERMINAL_000030.KS"
+          ],
+          "count": 26
+        },
+        {
+          "events": [
+            "KR_TERMINAL_000030.KS"
+          ],
+          "count": 2
+        },
+        {
+          "events": [
+            "KR_TERMINAL_008560.KS"
+          ],
+          "count": 2
+        }
+      ],
+      "median_crossing_row_weight": "0.2",
+      "crossing_rows_weight_at_least_5pct": 1254,
+      "nonterminal_rows": 1408,
+      "latest_book_still_holds_rows": 468,
+      "latest_book_still_holds_model_event_pairs": 13,
+      "unclassified_candidate_windows": 2045,
+      "unclassified_candidate_windows_without_saved_value": 0,
+      "identified_or_candidate_windows": 3107
+    },
+    "US_H252": {
+      "event_rows": 728,
+      "label_date_windows": 486,
+      "extra_event_rows": 242,
+      "distinct_date_weight_vectors": 409,
+      "distinct_date_holding_sets": 268,
+      "distinct_undated_holding_sets": 206,
+      "distinct_decision_security_event": 69,
+      "distinct_security_event": 6,
+      "rows_by_presence": {
+        "SAVED_VALUE_PRESENT": 728
+      },
+      "windows_by_presence": {
+        "SAVED_VALUE_PRESENT": 486
+      },
+      "missing_window_event_combinations": [],
+      "median_crossing_row_weight": "0.004179579838884422",
+      "crossing_rows_weight_at_least_5pct": 16,
+      "nonterminal_rows": 728,
+      "latest_book_still_holds_rows": 0,
+      "latest_book_still_holds_model_event_pairs": 0
+    }
+  }
+}
