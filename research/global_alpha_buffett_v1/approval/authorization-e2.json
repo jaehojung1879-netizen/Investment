@@ -1,0 +1,41 @@
+{
+ "historicalExecutionAuthorized": true,
+ "studyId": "global-alpha-buffett-v1-e2-korea-jkp-long-only-horizon",
+ "specSha256": "3a2170e48dd102d393de6e540ecce2252b1e5f059e8c186b7f8a73310cc16e2f",
+ "argv": [
+  "--execute",
+  "--study",
+  "E2"
+ ],
+ "script": "research/global_alpha_buffett_v1/code/run_e2_jkp.py",
+ "resultPath": "research/global_alpha_buffett_v1/results/e2/e2-result.json",
+ "codeSha256": {
+  "research/global_alpha_buffett_v1/code/run_e2_jkp.py": "aa390b09735be493af0753b871a67105a128aee4709eeac98939474e1cbd5cc9",
+  "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "2f2a3a80f005aa6763bc28fe8c048beea6ef6593b97d26d00da10a78433f2dfc",
+  "research/global_alpha_buffett_v1/code/horizon_stats.py": "2094a1d2111f361f8ef5aea0e3938d390ac74f7465d37e4e3dafe97ff71a6b5a",
+  "research/global_alpha_buffett_v1/code/jkp_monthly.py": "84c451f6c683eb37f03dfa240847c12f482b3f9cf0c5926e30e1bd2a39cf60a9",
+  "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
+  "research/global_alpha_buffett_v1/code/economics.py": "8306d49e74a1b5f3c6dbfc111b29edd802949039cfa53071a4de2c20117c0a89",
+  "research/global_alpha_buffett_v1/code/exec_gate.py": "ba84da4c25cb35f443ed53a3ea416c4ee4ab8636ca3700ace9409126e0bdf992"
+ },
+ "inputSha256": {
+  "portfolios_[kor]_[all_factors]_[monthly]_[vw_cap].zip": "f4250244d79f4daf93b34458646d6270ffefe7a6592da4e2ff22c3d1f5e1fb82",
+  "[kor]_[mkt]_[monthly]_[vw_cap].zip": "78f2c1f547b8d6cec5292160a65bce388c1851c60daa8361a85876d3e763b638",
+  "F-F_Research_Data_Factors_CSV.zip": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.3.1"
+ },
+ "reviewedCommit": "0b1dc9ca73a0583cfe29150494395e39a42319fd",
+ "ownerApproval": {
+  "approverGitHubLogin": "jaehojung1879-netizen",
+  "date": "2026-12-06"
+ },
+ "independentReview": {
+  "reviewer": "OpenAI Codex (posted from the owner's GitHub account jaehojung1879-netizen)",
+  "reviewUrl": "https://github.com/jaehojung1879-netizen/Investment/pull/400#pullrequestreview-6205438695",
+  "reviewedCommit": "0b1dc9ca73a0583cfe29150494395e39a42319fd",
+  "specSha256": "3a2170e48dd102d393de6e540ecce2252b1e5f059e8c186b7f8a73310cc16e2f"
+ }
+}
