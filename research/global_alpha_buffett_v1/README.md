@@ -27,8 +27,9 @@ Execution path (each study independently, from the repository root):
    A digest mismatch is a new vendor vintage: write a new spec version, never edit a pinned digest.
 2. `python -I research/global_alpha_buffett_v1/code/preflight_inputs.py --study <KEY> <dir>` must print `OK`
    (tables, columns, months, sentinels, validity runs; no return leaves the parser).
-3. Independent review of the spec and code at a commit; the owner commits `approval/authorization-<key>.json`
-   from the packet's `authorizationTemplate` as the ONLY change after that commit.
+3. Independent review of the spec and code at a commit (request: `approval/final-review-request-v1.md`); on a separate
+   execution branch per study, cut from that commit, the owner commits `approval/authorization-<key>.json` from the
+   packet's `authorizationTemplate` as the ONLY change. Studies never share an execution branch.
 4. Run the packet's exact command. `code/exec_gate.py` refuses any other argv, cwd, code, spec, input, environment,
    history, remote, existing result or existing lock; then it pushes the study lock tag absent-only BEFORE parsing
    any input. Any failure after that consumes the study.

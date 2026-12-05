@@ -13,7 +13,7 @@
   "research/global_alpha_buffett_v1/code/jkp_monthly.py": "84c451f6c683eb37f03dfa240847c12f482b3f9cf0c5926e30e1bd2a39cf60a9",
   "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
   "research/global_alpha_buffett_v1/code/economics.py": "8306d49e74a1b5f3c6dbfc111b29edd802949039cfa53071a4de2c20117c0a89",
-  "research/global_alpha_buffett_v1/code/exec_gate.py": "a70a5d8db4e875c7e6ff38cbd32eef240dccdcac447da358c5c619677a6d61f3"
+  "research/global_alpha_buffett_v1/code/exec_gate.py": "ed17e22a45f404b452994385ea19ae8b6fdf31405f089fef9672ee302cc05f97"
  },
  "inputs": [
   {
@@ -92,7 +92,7 @@
    "research/global_alpha_buffett_v1/code/jkp_monthly.py": "84c451f6c683eb37f03dfa240847c12f482b3f9cf0c5926e30e1bd2a39cf60a9",
    "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
    "research/global_alpha_buffett_v1/code/economics.py": "8306d49e74a1b5f3c6dbfc111b29edd802949039cfa53071a4de2c20117c0a89",
-   "research/global_alpha_buffett_v1/code/exec_gate.py": "a70a5d8db4e875c7e6ff38cbd32eef240dccdcac447da358c5c619677a6d61f3"
+   "research/global_alpha_buffett_v1/code/exec_gate.py": "ed17e22a45f404b452994385ea19ae8b6fdf31405f089fef9672ee302cc05f97"
   },
   "inputSha256": {
    "portfolios_[kor]_[all_factors]_[monthly]_[vw_cap].zip": "f4250244d79f4daf93b34458646d6270ffefe7a6592da4e2ff22c3d1f5e1fb82",
@@ -104,14 +104,28 @@
    "numpy": "<x.y.z>"
   },
   "reviewedCommit": "<full SHA of the reviewed commit; the authorization file must be the ONLY change after it>",
-  "ownerApproval": "<owner name and date>",
-  "independentReview": "<reviewer and review link>"
+  "ownerApproval": {
+   "approverGitHubLogin": "jaehojung1879-netizen",
+   "date": "<YYYY-MM-DD>"
+  },
+  "independentReview": {
+   "reviewer": "<non-author reviewer identity (not the implementing agent)>",
+   "reviewUrl": "<https://github.com/jaehojung1879-netizen/Investment/pull/400#... review record>",
+   "reviewedCommit": "<the same full SHA as reviewedCommit>",
+   "specSha256": "2ffbaf547f6b408511a2785d46e46ee917b934631500c8f64af62a894ecc07f1"
+  }
  },
+ "identityVerificationBeforeRun": [
+  "gh api repos/jaehojung1879-netizen/Investment/commits/<authorization commit> --jq '.author.login, .commit.verification.verified' -> jaehojung1879-netizen, true (the owner's own GitHub-verified commit; the agent's commits read 'claude')",
+  "the review record at reviewUrl exists, is not authored by the implementing agent, and quotes reviewedCommit and specSha256",
+  "git diff --name-only <reviewedCommit> HEAD -> exactly research/global_alpha_buffett_v1/approval/authorization-e2.json"
+ ],
  "gateRefusesWhen": [
   "argv, script path or cwd differs",
   "spec, any code file or any input digest differs",
   "authorization field differs or is a placeholder",
-  "Python/numpy version differs",
+  "approver is not the repository owner, reviewer is the implementing agent, or the review record names another commit or spec",
+  "a required environment key is missing, or a Python/numpy(/scipy) version differs",
   "tree dirty, authorization uncommitted, or any other file changed since reviewedCommit",
   "remote is not this repository",
   "result or FAILED_AFTER_LOCK exists, result directory in fetched history",

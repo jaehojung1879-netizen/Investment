@@ -378,7 +378,10 @@ def gated(tmp_path):
             "script": ex["script"], "resultPath": ex["resultPath"],
             "codeSha256": {"code/run.py": hashlib.sha256((repo / "code" / "run.py").read_bytes()).hexdigest()},
             "inputSha256": {"a.zip": spec["inputs"][0]["sha256"]}, "environment": env, "reviewedCommit": reviewed,
-            "ownerApproval": "owner 2026-12-05", "independentReview": "reviewer link"}
+            "ownerApproval": {"approverGitHubLogin": "owner", "date": "2026-12-05"},
+            "independentReview": {"reviewer": "independent reviewer", "reviewUrl": "https://github.com/owner/repo/pull/1#review-1",
+                                  "reviewedCommit": reviewed,
+                                  "specSha256": hashlib.sha256((repo / "spec.json").read_bytes()).hexdigest()}}
     (repo / "approval").mkdir()
     (repo / "approval" / "authorization-t.json").write_text(json.dumps(auth))
     _git(repo, "add", "-A")
@@ -450,6 +453,7 @@ def test_gate_refuses_missing_authorization_flag_and_changed_committed_input(gat
     (g["repo"] / "spec2.json").write_text(json.dumps(spec))
     auth = json.loads((g["repo"] / "approval" / "authorization-t.json").read_text())
     auth["specSha256"] = hashlib.sha256((g["repo"] / "spec2.json").read_bytes()).hexdigest()
+    auth["independentReview"]["specSha256"] = auth["specSha256"]
     (g["repo"] / "approval" / "authorization-t.json").write_text(json.dumps(auth))
     _git(g["repo"], "add", "-A")
     _git(g["repo"], "commit", "-qm", "variant")
@@ -459,12 +463,48 @@ def test_gate_refuses_missing_authorization_flag_and_changed_committed_input(gat
     assert err.value.code_name == "AUTHORIZATION_FLAG_NOT_ACCEPTED"
     auth["aqrDerivedStatisticsAccepted"] = True
     auth["reviewedCommit"] = subprocess.run(["git", "-C", str(g["repo"]), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    auth["independentReview"]["reviewedCommit"] = auth["reviewedCommit"]
     (g["repo"] / "approval" / "authorization-t.json").write_text(json.dumps(auth))
     _git(g["repo"], "commit", "-qam", "accept")
     with pytest.raises(g["gate"].Refused) as err:
         g["gate"].verify(g["repo"], g["repo"] / "spec2.json", spec["execution"]["argv"], g["repo"] / "code" / "run.py", g["repo"],
                          {"python": "3.0.0", "numpy": "0.0.0"})
     assert err.value.code_name == "COMMITTED_INPUT_DIGEST_MISMATCH"
+
+
+def test_gate_binds_approver_reviewer_commit_and_spec():
+    import exec_gate as gate
+    sha = "a" * 64
+    good = {"reviewedCommit": "c" * 40, "ownerApproval": {"approverGitHubLogin": "Owner", "date": "2026-12-05"},
+            "independentReview": {"reviewer": "separate review session", "reviewUrl": "https://github.com/owner/repo/pull/1#r",
+                                  "reviewedCommit": "c" * 40, "specSha256": sha}}
+    gate.check_identities(good, "owner/repo", sha)
+
+    def refused(code, mutate):
+        a = json.loads(json.dumps(good))
+        mutate(a)
+        with pytest.raises(gate.Refused) as err:
+            gate.check_identities(a, "owner/repo", sha)
+        assert err.value.code_name == code
+
+    refused("AUTHORIZATION_INCOMPLETE", lambda a: a.__setitem__("ownerApproval", "owner 2026-12-05"))
+    refused("AUTHORIZATION_INCOMPLETE", lambda a: a["ownerApproval"].__setitem__("date", "<YYYY-MM-DD>"))
+    refused("APPROVER_NOT_REPOSITORY_OWNER", lambda a: a["ownerApproval"].__setitem__("approverGitHubLogin", "someone"))
+    refused("AUTHORIZATION_INCOMPLETE", lambda a: a.__setitem__("independentReview", "reviewer link"))
+    refused("REVIEW_NOT_INDEPENDENT", lambda a: a["independentReview"].__setitem__("reviewer", "Claude Code session"))
+    refused("REVIEW_URL_NOT_THIS_REPOSITORY", lambda a: a["independentReview"].__setitem__("reviewUrl", "https://example.com/r"))
+    refused("REVIEW_COMMIT_MISMATCH", lambda a: a["independentReview"].__setitem__("reviewedCommit", "d" * 40))
+    refused("REVIEW_SPEC_MISMATCH", lambda a: a["independentReview"].__setitem__("specSha256", "b" * 64))
+
+
+def test_gate_refuses_missing_required_environment_key(gated):
+    g = gated
+    auth_path = g["repo"] / "approval" / "authorization-t.json"
+    auth = json.loads(auth_path.read_text())
+    auth["environment"] = {"python": "3.0.0"}  # numpy omitted: the gate must not silently stop comparing it
+    auth_path.write_text(json.dumps(auth))
+    _git(g["repo"], "commit", "-qam", "authorize without numpy")
+    _refused(g, "ENVIRONMENT_KEYS_MISSING")
 
 
 def test_gate_refuses_wrong_remote(gated):

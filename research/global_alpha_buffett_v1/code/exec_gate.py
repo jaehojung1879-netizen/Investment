@@ -53,6 +53,32 @@ def runtime_environment() -> dict:
     return env
 
 
+def _placeholder(v) -> bool:
+    return not isinstance(v, str) or not v.strip() or v.strip().startswith("<")
+
+
+def check_identities(auth: dict, repository: str, spec_sha: str) -> None:
+    """Bind the approval and the review to who and to what. Self-declared fields cannot prove identity: before running, the
+    owner's account must be the GitHub-verified author of the authorization commit and the review record must exist at
+    reviewUrl (both are checked by hand through the GitHub API; the gate checks that the record names the same commit and
+    spec). The implementing agent never counts as the independent reviewer."""
+    oa, ir = auth.get("ownerApproval"), auth.get("independentReview")
+    if not isinstance(oa, dict) or any(_placeholder(oa.get(k)) for k in ("approverGitHubLogin", "date")):
+        raise Refused("AUTHORIZATION_INCOMPLETE", "ownerApproval")
+    if oa["approverGitHubLogin"].strip().lower() != repository.split("/")[0].lower():
+        raise Refused("APPROVER_NOT_REPOSITORY_OWNER", oa["approverGitHubLogin"])
+    if not isinstance(ir, dict) or any(_placeholder(ir.get(k)) for k in ("reviewer", "reviewUrl", "reviewedCommit", "specSha256")):
+        raise Refused("AUTHORIZATION_INCOMPLETE", "independentReview")
+    if "claude" in ir["reviewer"].lower():
+        raise Refused("REVIEW_NOT_INDEPENDENT", ir["reviewer"])
+    if not ir["reviewUrl"].lower().startswith(f"https://github.com/{repository.lower()}/"):
+        raise Refused("REVIEW_URL_NOT_THIS_REPOSITORY", ir["reviewUrl"])
+    if ir["reviewedCommit"] != auth.get("reviewedCommit"):
+        raise Refused("REVIEW_COMMIT_MISMATCH", ir["reviewedCommit"])
+    if ir["specSha256"] != spec_sha:
+        raise Refused("REVIEW_SPEC_MISMATCH", ir["specSha256"])
+
+
 def verify(repo: pathlib.Path, spec_path: pathlib.Path, argv: list[str], script: pathlib.Path, cwd: pathlib.Path,
            env: dict | None = None, remote: str = "origin") -> dict:
     """Every check that needs no lock. Returns the parsed spec and authorization. Raises Refused."""
@@ -72,15 +98,12 @@ def verify(repo: pathlib.Path, spec_path: pathlib.Path, argv: list[str], script:
     auth = json.loads(auth_path.read_text())
     if auth.get("historicalExecutionAuthorized") is not True:
         raise Refused("AUTHORIZATION_NOT_GRANTED")
-    for k in ("ownerApproval", "independentReview"):
-        v = auth.get(k)
-        if not isinstance(v, str) or not v.strip() or v.startswith("<"):
-            raise Refused("AUTHORIZATION_INCOMPLETE", k)
     expect = {"studyId": spec["studyId"], "specSha256": hashlib.sha256(spec_bytes).hexdigest(), "argv": ex["argv"],
               "script": ex["script"], "resultPath": ex["resultPath"]}
     for k, v in expect.items():
         if auth.get(k) != v:
             raise Refused("AUTHORIZATION_FIELD_MISMATCH", k)
+    check_identities(auth, ex["repository"], expect["specSha256"])
     for flag in ex.get("requiredAuthorizationFlags", []):  # e.g. E4: the owner explicitly accepts publishing AQR-derived statistics
         if auth.get(flag) is not True:
             raise Refused("AUTHORIZATION_FLAG_NOT_ACCEPTED", flag)
@@ -90,6 +113,9 @@ def verify(repo: pathlib.Path, spec_path: pathlib.Path, argv: list[str], script:
     if set(auth.get("codeSha256", {})) != set(ex["codeFiles"]):
         raise Refused("CODE_SET_MISMATCH")
     want_env = auth.get("environment") or {}
+    missing = [k for k in ex.get("environmentKeys", ["python", "numpy"]) if _placeholder(want_env.get(k))]
+    if missing:
+        raise Refused("ENVIRONMENT_KEYS_MISSING", str(missing))
     have_env = env if env is not None else runtime_environment()
     if not want_env or any(have_env.get(k) != v for k, v in want_env.items()):
         raise Refused("ENVIRONMENT_MISMATCH", f"{have_env} != {want_env}")
