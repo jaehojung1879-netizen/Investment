@@ -1,0 +1,82 @@
+{
+  "sealed_source_commit": "27922322bd64e755d96c403c95135275259ff780",
+  "sha256_verified_from_saved_manifest": {
+    "results/KR/books.json.gz": "ac8383cfce1f1205b4599ae20f9c5e8ce8a50d93db2393372048ceb983a6a918",
+    "results/KR/policy-books.json.gz": "9a7e14371ffedebda90db40f162c3e6e749257615846ba9b72e2dd3d9b01cbf3",
+    "results/US/books.csv.gz": "4d9813eb8f458984c1f568778f61eae44d8ad4da086c037a8571dbb89081f7e3",
+    "results/KR/cohorts-126.csv.gz": "a600c085a6b54f03e20535a85e45051b9f5f03a4d28c5595276a24ceb4052485",
+    "results/US/cohort-dates-126.csv.gz": "e83363ace87812a875957ad856f47f7377a55c3a63c69a314b52ab98b422b6b8",
+    "results/US/cohorts-excess-126.csv.gz": "e756a2fdbda28ce3e608509d7ea029784a82cb915eee1821b460540f97f93936",
+    "results/KR/cohorts-252.csv.gz": "246c4ff975181b62e939292f57b6fcbd5e618d14cc5dce5f3adf2615d5c80444",
+    "results/US/cohort-dates-252.csv.gz": "9b344f42ec381c410126d4351d880dba07e7249784507c42d7d6375f9883d532",
+    "results/US/cohorts-excess-252.csv.gz": "56e45cc28cfcd477ac98e9dd376e5927b362d81e791f44db2c704428676f6100"
+  },
+  "scope": [
+    {
+      "region": "KR",
+      "horizon": 126,
+      "decisions": 454,
+      "matured": 427,
+      "book_labels": 76,
+      "equity_labels": 73,
+      "equity_book_windows": 30975,
+      "saved_equity_windows": 30947,
+      "positive_weight_overlaps": 418,
+      "overlap_unique_model_windows": 418,
+      "overlap_labels": 43,
+      "overlap_unique_dates": 51,
+      "overlap_unique_model_windows_with_saved_value": 390
+    },
+    {
+      "region": "US",
+      "horizon": 126,
+      "decisions": 654,
+      "matured": 630,
+      "book_labels": 35,
+      "equity_labels": 34,
+      "equity_book_windows": 20266,
+      "saved_equity_windows": 20266,
+      "positive_weight_overlaps": 229,
+      "overlap_unique_model_windows": 229,
+      "overlap_labels": 17,
+      "overlap_unique_dates": 23,
+      "overlap_unique_model_windows_with_saved_value": 229
+    },
+    {
+      "region": "KR",
+      "horizon": 252,
+      "decisions": 454,
+      "matured": 400,
+      "book_labels": 76,
+      "equity_labels": 73,
+      "equity_book_windows": 29027,
+      "saved_equity_windows": 28997,
+      "positive_weight_overlaps": 1438,
+      "overlap_unique_model_windows": 1232,
+      "overlap_labels": 49,
+      "overlap_unique_dates": 132,
+      "overlap_unique_model_windows_with_saved_value": 1202
+    },
+    {
+      "region": "US",
+      "horizon": 252,
+      "decisions": 654,
+      "matured": 604,
+      "book_labels": 35,
+      "equity_labels": 34,
+      "equity_book_windows": 19434,
+      "saved_equity_windows": 19434,
+      "positive_weight_overlaps": 728,
+      "overlap_unique_model_windows": 486,
+      "overlap_labels": 17,
+      "overlap_unique_dates": 46,
+      "overlap_unique_model_windows_with_saved_value": 486
+    }
+  ],
+  "events": {
+    "KR": 31,
+    "US": 9
+  },
+  "new_returns_or_nav_calculated": 0,
+  "duplicate_model_window_event_rows": 0
+}

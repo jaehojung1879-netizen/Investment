@@ -1,0 +1,44 @@
+{
+  "check_date_utc": "2026-12-05",
+  "scope": "Read-only docs, archived source bytes and public US demo metadata",
+  "retained_replay_archive": {
+    "actions_artifact_id": 11157875265,
+    "sha256": "42eeb18b7a5c88816629036f472a93057b6a9be4768ad47292ba0d2750b4cce7",
+    "manifest_sha256": "d60ff99710baaf1417cb23d0b007e2d11766e7d76eb03c0d877e0d2495a929cd",
+    "market_member_count": 3364,
+    "market_member_first": "2013-01-02",
+    "market_member_last": "2026-09-14",
+    "replay_object_members": 380,
+    "dart_accounting_members": 12
+  },
+  "successful_public_demo_checks": [
+    {
+      "vendor": "EODHD",
+      "documented_demo_endpoint": "https://eodhd.com/api/eod/AAPL.US?from=2020-08-28&to=2020-09-01&api_token=demo&fmt=json",
+      "status": 200,
+      "dates": ["2020-08-28", "2020-08-31", "2020-09-01"],
+      "fields": ["adjusted_close", "close", "date", "high", "low", "open", "volume"],
+      "response_sha256": "15460661c9c0c5ab43b863bfdd051ce6ec15942478f2cd00a9b938c94e28ee18"
+    },
+    {
+      "vendor": "EODHD",
+      "documented_demo_endpoint": "https://eodhd.com/api/splits/AAPL.US?from=2020-08-28&to=2020-09-01&api_token=demo&fmt=json",
+      "status": 200,
+      "dates": ["2020-08-31"],
+      "fields": ["date", "split"],
+      "response_sha256": "7965c8570969c004e5fa5067c02d45f8109a6390f7aab844a6775401066c4dc9"
+    },
+    {
+      "vendor": "EODHD",
+      "documented_demo_endpoint": "https://eodhd.com/api/div/AAPL.US?from=2020-08-01&to=2020-08-31&api_token=demo&fmt=json",
+      "status": 200,
+      "dates": ["2020-08-07"],
+      "fields": ["currency", "date", "declarationDate", "paymentDate", "period", "recordDate", "unadjustedValue", "value"],
+      "response_sha256": "31c3224010c948a387769218250c6f1bedd7cc2cc6f812158616048fe5998b70"
+    }
+  ],
+  "krx_rights_quote_rows_newly_acquired": 0,
+  "licensed_products_sampled": 0,
+  "historical_returns_or_nav_computed": 0,
+  "prior_403_web_prices_endpoint_retried": false
+}
