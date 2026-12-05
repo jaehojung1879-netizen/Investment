@@ -1,0 +1,36 @@
+{
+ "what": "JKP return basis, verified from the vendor's own public construction code before any outcome",
+ "codeUrl": "https://raw.githubusercontent.com/bkelly-lab/ReplicationCrisis/master/GlobalFactors/portfolios.R",
+ "codeSha256": "2ae90bd5040bac7a5479548fc96b5d484bc1bae7b02b4c88a89af61a5d71bdec",
+ "retrievedAtUtc": "2026-12-05T05:29:50Z",
+ "codeLicence": "repository LICENSE not found at the raw URL (404); only short line references are recorded, no code is copied",
+ "findings": [
+  {
+   "lines": "117, 131",
+   "reads": "portfolio construction selects ret_exc_lead1m (excess return of month t+1) and drops stocks without it"
+  },
+  {
+   "lines": "219-221",
+   "reads": "tercile returns are ret_ew / ret_vw / ret_vw_cap = weighted sums of ret_exc_lead1m; the vw_cap file uses me_cap weights"
+  },
+  {
+   "lines": "141-142",
+   "reads": "Compustat-sourced (non-CRSP, i.e. Korean) monthly returns are winsorised at the 0.1% / 99.9% cross-sectional cutoffs"
+  },
+  {
+   "lines": "341, 449-465",
+   "reads": "the market series is read from market_returns.csv and carried as mkt_vw_exc (excess)"
+  }
+ ],
+ "documentation": {
+  "file": "Documentation.pdf (JKP data page)",
+  "reads": "ret_exc = RET - T30RET (CRSP 30-day T-bill; RF when unavailable); prc and returns converted to USD with Compustat FX"
+ },
+ "consequence": [
+  "leg and market are USD excess over the SAME US T-bill; adding back one RF series gives USD total returns",
+  "d = ln(1+R_leg) - ln(1+R_mkt) is FX-invariant: the same in KRW",
+  "French RF (Ibbotson one-month bill) is added back; JKP subtracted CRSP T30RET. The two bills differ by a few bp a year and the difference enters leg and market identically, so its effect on d is second order; it is disclosed, not corrected",
+  "levels (CAGR, Sharpe, drawdown) are USD, not KRW; no KRW conversion is registered",
+  "Korean returns are winsorised by the vendor (0.1/99.9%); extreme months are muted, which can understate drawdowns"
+ ]
+}

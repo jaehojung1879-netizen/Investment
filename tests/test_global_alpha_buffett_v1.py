@@ -132,6 +132,75 @@ def test_execute_refuses_free_arguments(args, code):
     assert r.returncode != 0 and code in (r.stderr + r.stdout)
 
 
+@pytest.mark.parametrize("script,study", [("run_e2_jkp.py", "E2"), ("run_e4_buffett.py", "E4")])
+def test_e2_e4_refuse_without_authorization_and_free_argv(script, study):
+    path = f"research/global_alpha_buffett_v1/code/{script}"
+    r = subprocess.run([sys.executable, "-I", path, "--execute", "--study", study], cwd=ROOT, capture_output=True, text=True)
+    assert r.returncode != 0 and "NO_OWNER_AUTHORIZATION" in (r.stderr + r.stdout)
+    r = subprocess.run([sys.executable, "-I", path, "--execute", "--study", study, "--out", "x"], cwd=ROOT, capture_output=True, text=True)
+    assert r.returncode != 0 and "ARGV_MISMATCH" in (r.stderr + r.stdout)
+    assert not (PROG / "results").exists()
+
+
+def test_e2_synthetic_cuts_thin_months_and_keeps_registered_denominator(tmp_path):
+    r = subprocess.run([sys.executable, "-I", "research/global_alpha_buffett_v1/code/run_e2_jkp.py", "--synthetic", str(tmp_path)],
+                       cwd=ROOT, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "e2-result.json").read_text())
+    assert res["evidenceClass"] == "SYNTHETIC_FIXTURE_NOT_EVIDENCE" and all(k.startswith("SYN_") for k in res["legs"])
+    runs = list(res["validRuns"].values())
+    assert sorted(r["vendorMonthsExcluded"] for r in runs) == [0, 0, 40]
+    assert res["multiplicity"]["primaryFamilySizes"] == {"MEAN": 3, "VR": 9}
+    assert res["multiplicity"]["allRegisteredTests"] == 3 * 2 * (1 + 7) and res["currency"] == "USD"
+
+
+def test_e4_synthetic_recovers_planted_alpha(tmp_path):
+    r = subprocess.run([sys.executable, "-I", "research/global_alpha_buffett_v1/code/run_e4_buffett.py", "--synthetic", str(tmp_path)],
+                       cwd=ROOT, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "e4-result.json").read_text())
+    assert res["evidenceClass"] == "SYNTHETIC_FIXTURE_NOT_EVIDENCE"
+    m1 = res["regressions"]["M1|FULL"]
+    assert m1["status"] == "OK" and abs(m1["alphaAnnual"] - 0.05) < 0.05 and abs(m1["loadings"]["Mkt-RF"]["beta"] - 1) < 0.3
+    assert res["multiplicity"]["registeredTests"] == 23 and res["multiplicity"]["primaryFamilySize"] == 3
+    assert "M2|POST_SAMPLE" not in res["regressions"] and "M1|LAST_5" not in res["regressions"]
+
+
+def test_e4_registered_pairs_follow_degrees_of_freedom():
+    import run_e4_buffett as r4
+    spec = json.loads((PROG / "prereg" / "buffett-annual-v2.json").read_text())
+    pairs = r4.registered_pairs(spec)
+    assert len(pairs) == 23 and ("M1", "POST_SAMPLE") in pairs and ("M2", "POST_SAMPLE") not in pairs
+    assert all(p in [f"{m}|{s}" for m, s in pairs] for p in spec["primaryTests"])
+    assert spec["execution"]["requiredAuthorizationFlags"] == ["aqrDerivedStatisticsAccepted"]
+
+
+def test_jkp_reader_rules(tmp_path):
+    import jkp_monthly as jm
+    html = tmp_path / "x.zip"
+    html.write_bytes(b"<!doctype html>File not found")
+    with pytest.raises(jm.InputRefused, match="NOT_A_ZIP"):
+        jm.verified_csv(html, hashlib.sha256(html.read_bytes()).hexdigest())
+    leg = {"200001": (0.1, 9), "200002": (0.1, 4), "200003": (0.1, 9), "200004": (0.1, 9), "200006": (0.1, 9)}
+    mk = {m: (0.0, 1) for m in ("200001", "200002", "200003", "200004", "200006")}
+    rf = set(mk) - {"200006"}
+    assert jm.valid_run(leg, mk, rf, 5) == ["200003", "200004"]
+    rows = [{"name": "a", "pf": "1.0", "date": "2000-01-31", "ret": "0.1", "n": "5"}] * 2
+    with pytest.raises(jm.InputRefused, match="DUPLICATE_MONTH"):
+        jm.series(rows, "a", "1.0", "n")
+
+
+def test_annual_readers():
+    import aqr_monthly as aq
+    years = aq.calendar_years({**{f"2001{m:02d}": 0.01 for m in range(1, 13)}, **{f"2002{m:02d}": 0.01 for m in range(1, 12)}})
+    assert list(years) == ["2001"] and years["2001"] == pytest.approx(1.01 ** 12 - 1)
+    text = "x\n\nAnnual Factors: January-December\n,Mkt-RF,RF\n  2001,  1.0, 2.0\n  2002, 3.0, 4.0\n\n"
+    t = fm.annual_table(text, "Annual Factors: January-December", ["RF"])
+    assert t["__years__"] == ["2001", "2002"] and t["RF"] == [2.0, 4.0]
+    with pytest.raises(fm.InputRefused, match="NON_CONSECUTIVE"):
+        fm.annual_table(text.replace("2002", "2004"), "Annual Factors: January-December", ["RF"])
+
+
 def test_execute_refuses_outside_repository_root(tmp_path):
     r = subprocess.run([sys.executable, "-I", str(ROOT / RUNNER), "--execute", "--study", "E1"], cwd=tmp_path,
                        capture_output=True, text=True)
@@ -180,10 +249,11 @@ def test_unmeasured_registered_test_keeps_its_slot():
 
 
 def test_no_authorization_or_result_is_committed():
-    for k in ("e1", "e1b"):
+    for k in ("e1", "e1b", "e2", "e4"):
         assert not (PROG / "approval" / f"authorization-{k}.json").exists()
     assert not (PROG / "results").exists()
-    for name in ("approval-packet-e1.json", "approval-packet-e1-v2.json", "approval-packet-e1b-v1.json"):
+    for name in ("approval-packet-e1.json", "approval-packet-e1-v2.json", "approval-packet-e1b-v1.json",
+                 "approval-packet-e2-v1.json", "approval-packet-e4-v2.json"):
         assert json.loads((PROG / "approval" / name).read_text())["historical_execution_authorized"] is False
 
 
@@ -196,15 +266,19 @@ def test_v1_packet_is_unexecutable():
     assert all(p.name != "horizon-structure-v1.json" for p in run.STUDIES.values())
 
 
-@pytest.mark.parametrize("name", ["approval-packet-e1-v2.json", "approval-packet-e1b-v1.json"])
+@pytest.mark.parametrize("name", ["approval-packet-e1-v2.json", "approval-packet-e1b-v1.json", "approval-packet-e2-v1.json",
+                                  "approval-packet-e4-v2.json"])
 def test_v2_packet_digests_match_committed_files(name):
     pkt = json.loads((PROG / "approval" / name).read_text())
     assert hashlib.sha256((PROG / pkt["specFile"]).read_bytes()).hexdigest() == pkt["specSha256"]
     for f, h in pkt["codeSha256"].items():
         assert hashlib.sha256((ROOT / f).read_bytes()).hexdigest() == h, f
-    man = {json.loads(x)["localName"]: json.loads(x)["sha256"] for x in (PROG / "sources" / "source-manifest.jsonl").read_text().splitlines()}
+    man = {json.loads(x)["localName"]: json.loads(x)["sha256"] for f in sorted((PROG / "sources").glob("source-manifest*.jsonl"))
+           for x in f.read_text().splitlines()}
     for i in pkt["inputs"]:
         assert man[i["file"]] == i["sha256"]
+    for c in pkt["committedInputs"]:
+        assert hashlib.sha256((ROOT / c["path"]).read_bytes()).hexdigest() == c["sha256"]
     spec = json.loads((PROG / pkt["specFile"]).read_text())
     assert pkt["argv"] == spec["execution"]["argv"] and pkt["lockRef"].startswith(pkt["lockRefPrefix"])
     tpl = pkt["authorizationTemplate"]
@@ -212,12 +286,24 @@ def test_v2_packet_digests_match_committed_files(name):
 
 
 def test_lock_prefixes_belong_to_studies_and_do_not_overlap():
-    import run_e1_horizon as run
-    for key, path in run.STUDIES.items():
-        ex = json.loads(path.read_text())["execution"]
-        assert ex["lockRefPrefix"] == run.LOCK_PREFIX[key] and ex["argv"] == ["--execute", "--study", key]
-    a, b = run.LOCK_PREFIX["E1"], run.LOCK_PREFIX["E1B"]
-    assert not a.startswith(b) and not b.startswith(a) and not (b + "execution-lock").startswith(a)
+    import run_e1_horizon as r1
+    import run_e2_jkp as r2
+    import run_e4_buffett as r4
+    prefixes = []
+    for run in (r1, r2, r4):
+        for key, path in run.STUDIES.items():
+            ex = json.loads(path.read_text())["execution"]
+            assert ex["lockRefPrefix"] == run.LOCK_PREFIX[key] and ex["argv"] == ["--execute", "--study", key]
+            assert ex["script"].endswith(pathlib_name(run))
+            prefixes.append(ex["lockRefPrefix"])
+    for a in prefixes:
+        for b in prefixes:
+            if a != b:
+                assert not (b + "execution-lock").startswith(a), (a, b)
+
+
+def pathlib_name(module) -> str:
+    return Path(module.__file__).name
 
 
 # ---------- execution gate on a throwaway repository with a bare origin ----------
@@ -319,6 +405,31 @@ def test_gate_refuses_existing_result_and_changed_input(gated):
     res.mkdir(parents=True)
     (res / "FAILED_AFTER_LOCK.json").write_text("{}")
     _refused(g, "RESULT_ALREADY_EXISTS")
+
+
+def test_gate_refuses_missing_authorization_flag_and_changed_committed_input(gated):
+    g = gated
+    spec = json.loads((g["repo"] / "spec.json").read_text())
+    spec["execution"]["requiredAuthorizationFlags"] = ["aqrDerivedStatisticsAccepted"]
+    spec["committedInputs"] = [{"path": "code/run.py", "sha256": "0" * 64}]
+    (g["repo"] / "spec2.json").write_text(json.dumps(spec))
+    auth = json.loads((g["repo"] / "approval" / "authorization-t.json").read_text())
+    auth["specSha256"] = hashlib.sha256((g["repo"] / "spec2.json").read_bytes()).hexdigest()
+    (g["repo"] / "approval" / "authorization-t.json").write_text(json.dumps(auth))
+    _git(g["repo"], "add", "-A")
+    _git(g["repo"], "commit", "-qm", "variant")
+    with pytest.raises(g["gate"].Refused) as err:
+        g["gate"].verify(g["repo"], g["repo"] / "spec2.json", spec["execution"]["argv"], g["repo"] / "code" / "run.py", g["repo"],
+                         {"python": "3.0.0", "numpy": "0.0.0"})
+    assert err.value.code_name == "AUTHORIZATION_FLAG_NOT_ACCEPTED"
+    auth["aqrDerivedStatisticsAccepted"] = True
+    auth["reviewedCommit"] = subprocess.run(["git", "-C", str(g["repo"]), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    (g["repo"] / "approval" / "authorization-t.json").write_text(json.dumps(auth))
+    _git(g["repo"], "commit", "-qam", "accept")
+    with pytest.raises(g["gate"].Refused) as err:
+        g["gate"].verify(g["repo"], g["repo"] / "spec2.json", spec["execution"]["argv"], g["repo"] / "code" / "run.py", g["repo"],
+                         {"python": "3.0.0", "numpy": "0.0.0"})
+    assert err.value.code_name == "COMMITTED_INPUT_DIGEST_MISMATCH"
 
 
 def test_gate_refuses_wrong_remote(gated):

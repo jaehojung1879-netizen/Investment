@@ -1,7 +1,7 @@
 """Synthetic calibration of E1's tests: empirical size under i.i.d., fat-tailed and volatility-clustered nulls and power
 under persistence, mean reversion and a constant premium. INVENTED DATA ONLY; no market series is read.
 
-Writes prereg/null-calibration-v1-n<N>.json. Usage: python -I code/calibrate_nulls.py [--sims 1000] [--perms 199] [--n 759]
+Writes prereg/null-calibration-v1-n<N>.json. Usage: python -I code/calibrate_nulls.py [--sims 1000] [--perms 199] [--n 759] [--horizons 12,60,120]
 """
 from __future__ import annotations
 
@@ -57,7 +57,7 @@ def dgp(name: str, n: int, rng: np.random.Generator) -> np.ndarray:
 
 
 def one(args):
-    name, n, perms, seed = args
+    name, n, perms, seed, HS = args
     rng = np.random.default_rng(seed)
     d = dgp(name, n, rng)
     leg, bench = np.expm1(d), np.zeros(n)
@@ -76,17 +76,20 @@ def main(argv):
     sims = int(argv[argv.index("--sims") + 1]) if "--sims" in argv else 1000
     perms = int(argv[argv.index("--perms") + 1]) if "--perms" in argv else 199
     n = int(argv[argv.index("--n") + 1]) if "--n" in argv else 759
+    hs_ = tuple(int(x) for x in argv[argv.index("--horizons") + 1].split(",")) if "--horizons" in argv else HS
     names = ["H0_IID_NORMAL", "H0_IID_T3", "H0_GARCH11_T5", "H1_PERSIST_AR1_0.10", "H1_REVERT_TEMPORARY_COMPONENT",
              "H1_MEAN_2PCT", "H1_MEAN_4PCT"]
     out = {"evidenceClass": "SYNTHETIC_CALIBRATION_NOT_EVIDENCE", "months": n, "sims": sims, "perms": perms, "alpha": 0.05,
            "monthlySdOfDifferential": SD, "seedBase": 7_000_000, "rejectionRates": {}}
+    if hs_ != HS:  # the default output keeps the byte layout of the committed n759/n1203 files
+        out["horizons"] = list(hs_)
     with mp.Pool() as pool:
         for k, name in enumerate(names):
-            rows = pool.map(one, [(name, n, perms, 7_000_000 + 100_000 * k + i) for i in range(sims)])
+            rows = pool.map(one, [(name, n, perms, 7_000_000 + 100_000 * k + i, hs_) for i in range(sims)])
             ps = [r["MONTHLY"]["MEAN_NW_MONTHLY"] for r in rows]
             rej = float(np.mean([q <= 0.05 for q in ps]))
             rates = {"MONTHLY|MEAN_NW_MONTHLY": {"rate": round(rej, 4), "mcSe": round(float(np.sqrt(rej * (1 - rej) / len(ps))), 4), "n": len(ps)}}
-            for h in HS:
+            for h in hs_:
                 for test in ("VR_PERM", "VR_LM_Z2", "WIN_PERM", "MEAN_NW"):
                     ps = [r[h][test] for r in rows if r[h][test] is not None]
                     rej = float(np.mean([q <= 0.05 for q in ps]))

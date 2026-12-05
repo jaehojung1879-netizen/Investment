@@ -15,9 +15,12 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import french_monthly as fm  # noqa: E402
+import aqr_monthly as aq  # noqa: E402
+import jkp_monthly as jm  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parents[1]
-SPECS = {"E1": HERE / "prereg" / "horizon-structure-v2.json", "E1B": HERE / "prereg" / "horizon-structure-largecap-v1.json"}
+SPECS = {"E1": HERE / "prereg" / "horizon-structure-v2.json", "E1B": HERE / "prereg" / "horizon-structure-largecap-v1.json",
+         "E2": HERE / "prereg" / "korea-jkp-horizon-v1.json", "E4": HERE / "prereg" / "buffett-annual-v2.json"}
 
 
 def calendar(path: pathlib.Path, sha256: str, table, columns, start=None) -> list[str]:
@@ -46,12 +49,69 @@ def preflight(spec: dict, in_dir: pathlib.Path) -> dict:
     return {"status": "OK" if ok else "FAIL", "evidenceClass": "INPUT_STRUCTURE_ONLY_NO_RETURNS", "studyId": spec["studyId"], "rows": rows}
 
 
+def preflight_jkp(spec: dict, in_dir: pathlib.Path) -> dict:
+    """E2: digests, vendor direction of every characteristic, and each leg's valid run (months and stock counts only)."""
+    dg = {i["file"]: i["sha256"] for i in spec["inputs"]}
+    src, rule, rows, ok = spec["sources"], spec["validity"], [], True
+    try:
+        pf = jm.verified_csv(in_dir / src["portfolios"], dg[src["portfolios"]])
+        market = jm.series(jm.verified_csv(in_dir / src["market"], dg[src["market"]]), "mkt", None, "n_stocks")
+        rf = set(calendar(in_dir / src["riskFree"], dg[src["riskFree"]], None, ["RF"]))
+        prov = spec["directionProvenance"]
+        fac = jm.verified_csv(in_dir / prov["file"], prov["sha256"])
+    except (jm.InputRefused, fm.InputRefused, OSError) as e:
+        return {"status": "FAIL", "rows": [{"what": "inputs", "status": "FAIL", "reason": str(e)}]}
+    c0, c1 = spec["samples"]["fixed"]["COMMON"]
+    for leg in spec["legs"]:
+        row = {"legId": leg["legId"], "characteristic": leg["characteristic"], "pf": leg["pf"]}
+        try:
+            d = jm.direction(fac, leg["characteristic"])
+            run = jm.valid_run(jm.series(pf, leg["characteristic"], leg["pf"], "n"), market, rf, rule["minStocksPerMonth"])
+            row.update({"vendorDirection": d, "directionMatchesSpec": d == leg["vendorDirection"],
+                        "first": run[0] if run else None, "last": run[-1] if run else None, "months": len(run),
+                        "coversCommon": bool(run) and run[0] <= c0 and run[-1] >= c1})
+            good = row["directionMatchesSpec"] and len(run) >= rule["minRunMonths"] and row["coversCommon"]
+            row["status"] = "OK" if good else "FAIL"
+        except jm.InputRefused as e:
+            row.update({"status": "FAIL", "reason": str(e)})
+        ok &= row["status"] == "OK"
+        rows.append(row)
+    return {"status": "OK" if ok else "FAIL", "evidenceClass": "INPUT_STRUCTURE_ONLY_NO_RETURNS", "studyId": spec["studyId"],
+            "market": {"first": min(market), "last": max(market), "months": len(market)}, "rows": rows}
+
+
+def preflight_annual(spec: dict, in_dir: pathlib.Path) -> dict:
+    """E4: every factor's calendar-year coverage (years only) and whether each model covers each registered sample."""
+    dg = {i["file"]: i["sha256"] for i in spec["inputs"]}
+    years, rows = {}, []
+    for f in spec["factors"]:
+        try:
+            if f["kind"] == "FRENCH_ANNUAL":
+                ys = fm.annual_table(fm.verified_text(in_dir / f["file"], dg[f["file"]]), f["table"], [f["column"]])["__years__"]
+            else:
+                ys = list(aq.calendar_years(aq.monthly_column(in_dir / f["file"], dg[f["file"]], f["sheet"], f["column"])))
+            years[f["name"]] = {int(y) for y in ys}
+            rows.append({"factor": f["name"], "first": min(years[f["name"]]), "last": max(years[f["name"]]), "years": len(ys), "status": "OK"})
+        except (fm.InputRefused, aq.InputRefused, OSError) as e:
+            rows.append({"factor": f["name"], "status": "FAIL", "reason": str(e)})
+    ok = all(r["status"] == "OK" for r in rows)
+    cover = {}
+    if ok:
+        for s_name, (a, b) in spec["samples"].items():
+            need = set(range(a, b + 1))
+            cover[s_name] = {m: need <= set.intersection(years["RF"], *(years[r] for r in regs)) for m, regs in spec["models"].items()}
+        ok = all(all(v.values()) for v in cover.values())
+    return {"status": "OK" if ok else "FAIL", "evidenceClass": "INPUT_STRUCTURE_ONLY_NO_RETURNS", "studyId": spec["studyId"],
+            "rows": rows, "modelCoversSample": cover}
+
+
 def main(argv: list[str]) -> int:
     if len(argv) not in (3, 5) or argv[0] != "--study" or argv[1] not in SPECS:
         print(__doc__)
         return 2
     spec = json.loads(SPECS[argv[1]].read_text())
-    res = preflight(spec, pathlib.Path(argv[2]))
+    fn = preflight_jkp if "validity" in spec else preflight_annual if "models" in spec else preflight
+    res = fn(spec, pathlib.Path(argv[2]))
     text = json.dumps(res, indent=1) + "\n"
     if len(argv) == 5 and argv[3] == "--out":
         pathlib.Path(argv[4]).write_text(text)

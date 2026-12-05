@@ -104,23 +104,23 @@ def write_spec(path: pathlib.Path, obj: dict, authorization: pathlib.Path) -> by
     return data
 
 
-def calibration_summary() -> dict:
+def calibration_summary(files=None) -> dict:
     out = {}
-    for rel in CALIBRATION:
+    for rel in files or CALIBRATION:
         p = HERE / rel
         if not p.exists():
             raise FreezeRefused(f"REFUSED: CALIBRATION_MISSING {rel}; run code/calibrate_nulls.py first")
         c = json.loads(p.read_text())
-        keep = ("MONTHLY|MEAN_NW_MONTHLY", "H12|VR_LM_Z2", "H60|VR_LM_Z2", "H120|VR_LM_Z2", "H12|VR_PERM", "H60|VR_PERM",
-                "H120|VR_PERM", "H12|WIN_PERM", "H120|WIN_PERM", "H12|MEAN_NW", "H120|MEAN_NW")
+        hz = c.get("horizons", [12, 60, 120])
+        keep = ["MONTHLY|MEAN_NW_MONTHLY"] + [f"H{h}|{t}" for t in ("VR_LM_Z2", "VR_PERM", "WIN_PERM", "MEAN_NW") for h in hz]
         out[rel] = {"sha256": sha(p), "months": c["months"], "sims": c["sims"], "evidenceClass": c["evidenceClass"],
                     "rejectionRateAtNominal5pct": {d: {k: r[k]["rate"] for k in keep} for d, r in c["rejectionRates"].items()}}
     return out
 
 
-def statistics_block() -> dict:
+def statistics_block(horizons=hs.HORIZONS, primary=hs.PRIMARY_HORIZONS, calibration=None) -> dict:
     return {
-        "horizonsMonths": list(hs.HORIZONS), "primaryHorizons": list(hs.PRIMARY_HORIZONS),
+        "horizonsMonths": list(horizons), "primaryHorizons": list(primary),
         "minNonOverlappingWindows": 4, "bootstrapReps": 2000, "iidNullReps": 2000, "seedBase": 20261205,
         "tests": {
             "MEAN": {"what": "annualised log excess 12*mean(d), d = ln(1+R_leg) - ln(1+R_MKT)",
@@ -135,7 +135,7 @@ def statistics_block() -> dict:
         "multiplicity": {"primary": "Holm within MEAN (one per leg, primary sample) and within VR (leg x primary horizons, primary sample)",
                          "secondary": "Benjamini-Yekutieli over every registered test: per leg x inference sample, 1 MEAN + one VR per horizon > 1",
                          "missingP": "every key exists before any statistic; an unmeasured test is p = 1, never dropped"},
-        "calibration": calibration_summary(),
+        "calibration": calibration_summary(calibration),
     }
 
 
@@ -246,7 +246,186 @@ def e1_spec_estimands() -> dict:
     return est
 
 
+E2_CODE_FILES = [f"{ROOT_REL}/code/{x}" for x in ("run_e2_jkp.py", "run_e1_horizon.py", "horizon_stats.py", "jkp_monthly.py",
+                                                  "french_monthly.py", "economics.py", "exec_gate.py")]
+E2_PF = "portfolios_[kor]_[all_factors]_[monthly]_[vw_cap].zip"
+E2_FAC = "[kor]_[all_factors]_[monthly]_[vw_cap].zip"
+E2_MKT = "[kor]_[mkt]_[monthly]_[vw_cap].zip"
+# characteristic, vendor direction (from the factor file, read for its 'direction' column only), E1 analogue, literature
+E2_LEGS = [
+    ("KR_VALUE_BM_T3", "be_me", 1, "VALUE_BM_D10", "book-to-market"),
+    ("KR_VALUE_EP_T3", "ni_me", 1, "VALUE_EP_D10", "earnings-to-price"),
+    ("KR_VALUE_CFP_T3", "ocf_me", 1, "VALUE_CFP_D10", "operating cash flow-to-price"),
+    ("KR_YIELD_DP_T3", "div12m_me", 1, "YIELD_DP_D10", "trailing 12-month dividend yield"),
+    ("KR_PROFIT_OPE_T3", "ope_be", 1, "PROFIT_OP_D10", "operating profits to book equity"),
+    ("KR_INVEST_CONS_T1", "at_gr1", -1, "INVEST_CONS_D1", "low asset growth"),
+    ("KR_MOM_12_1_T3", "ret_12_1", 1, "MOM_12_2_D10", "past 12-1 month winners (E1 uses 12-2)"),
+    ("KR_LTREV_60_12_T1", "ret_60_12", -1, "LTREV_60_13_D1", "long-term losers"),
+    ("KR_LOWBETA_T1", "betabab_1260d", -1, "LOWBETA_D1", "low beta (Frazzini-Pedersen estimator), UNLEVERED"),
+    ("KR_LOWVOL21_T1", "rvol_21d", -1, "LOWVAR_D1", "low 21-day return volatility"),
+    ("KR_LOWIVOL_T1", "ivol_capm_252d", -1, "LOWRESVAR_D1", "low 252-day CAPM idiosyncratic volatility"),
+    ("KR_LOWACCRUAL_T1", "oaccruals_at", -1, "LOWACCRUAL_D1", "low operating accruals"),
+    ("KR_LOWISSUANCE_T1", "chcsho_12m", -1, "REPURCHASER_NI_NEG", "low 12-month share issuance (not the same as net repurchasers)"),
+    ("KR_SMALL_T1", "market_equity", -1, "SMALL_ME_D1", "small market equity"),
+]
+KR_ERAS = {"ERA_KR_1988_1999": ["198807", "199912"], "ERA_KR_2000_2009": ["200001", "200912"],
+           "ERA_KR_2010_2019": ["201001", "201912"], "ERA_KR_2020_2025": ["202001", "202512"]}
+
+
+def addendum() -> dict:
+    rows = [json.loads(x) for x in (HERE / "sources" / "source-manifest-addendum-e2.jsonl").read_text().splitlines()]
+    return {r["localName"]: r for r in rows}
+
+
+def e2_spec(man: dict) -> dict:
+    add = addendum()
+    allm = {**man, **{r["localName"]: r for r in (json.loads(x) for x in (HERE / "sources" / "source-manifest.jsonl").read_text().splitlines())}, **add}
+    files = [E2_PF, E2_MKT, v1.BENCH_FILE]
+    return {
+        "schema": "global-alpha-buffett-v1/prereg/horizon-structure/2", "specVersion": 1,
+        "studyId": "global-alpha-buffett-v1-e2-korea-jkp-long-only-horizon",
+        "status": "PREREGISTERED_NOT_EXECUTED", "evidenceClass": "PUBLISHED_HISTORY_RECOMPUTATION_NOT_OUT_OF_SAMPLE",
+        "question": "For Korean long-only tercile legs (JKP, capped value weight, non-micro breakpoints), how do win rate, dispersion "
+                    "and annualised excess over the JKP Korean capped value-weighted market behave from 1 to 60 months, and what "
+                    "were the investor economics?",
+        "relationToE1": "independent study: own authorization, lock and multiplicity; terciles are NOT E1's deciles and are never pooled or ranked against them",
+        "whatThisCannotAnswer": [
+            "Published, vendor-reconstructed history (JKP vintage 2026-04-14); not out-of-sample.",
+            "Terciles hold a third of non-micro stocks: far broader than a 3-5 name book.",
+            "Gross of costs and Korean transaction tax; costs are an assumed annual drag and a break-even level.",
+            "Levels are USD; relative performance d is FX-invariant, CAGR/Sharpe/drawdown are not KRW figures.",
+            "The vendor winsorises Korean (Compustat-sourced) returns at 0.1/99.9%: extreme months are muted.",
+            "H84 and H120 have fewer than 4 non-overlapping windows in every Korean sample: reported descriptively, never tested.",
+        ],
+        "inputs": [{"file": f, "sha256": allm[f]["sha256"], "bytes": allm[f]["bytes"], "url": allm[f]["url"],
+                    "vendorVintage": allm[f]["vendorVintage"], "rawCommitted": False,
+                    "rights": allm[f].get("license", "no licence stated; (c) Fama/French")} for f in files],
+        "directionProvenance": {"file": E2_FAC, "sha256": allm[E2_FAC]["sha256"],
+                                "rule": "long tercile = pf3 if the vendor direction is +1, pf1 if -1; the direction column is the vendor's sign from the original papers"},
+        "sources": {"portfolios": E2_PF, "market": E2_MKT, "riskFree": v1.BENCH_FILE},
+        "returnBasis": {"vendor": "USD monthly returns in EXCESS of the US 30-day T-bill (decimal)",
+                        "evidence": "sources/jkp-return-basis-evidence.json",
+                        "construction": "R_leg = ret_leg + RF; R_mkt = ret_mkt + RF; RF = French one-month bill (percent/100), same month",
+                        "fxInvariance": "both legs are USD: ln(1+R_leg) - ln(1+R_mkt) equals the KRW log difference exactly",
+                        "levels": "USD",
+                        "knownApproximation": "JKP subtracted CRSP T30RET, French RF is the Ibbotson bill; the gap enters leg and market identically"},
+        "benchmark": {"file": E2_MKT, "construct": "JKP Korea market, capped value weight (me winsorised at the NYSE 80th percentile), USD excess + RF",
+                      "riskFree": "French RF"},
+        "validity": {"minStocksPerMonth": 5, "minRunMonths": 240,
+                     "rule": "a month is valid if the leg has n >= 5 stocks and market and RF exist; the leg keeps the longest run of "
+                             "consecutive valid months ending at its last valid month; earlier months are excluded, never filled; a run "
+                             "shorter than 240 months makes the leg NOT_EVALUABLE with its registered tests at p = 1"},
+        "legs": [{"legId": a, "characteristic": b, "vendorDirection": c, "pf": "3.0" if c == 1 else "1.0", "e1Analogue": d,
+                  "economicDirection": e, "construction": "JKP tercile, capped value weight, non-micro breakpoints, 1-month holding"}
+                 for a, b, c, d, e in E2_LEGS],
+        "estimands": e1_spec_estimands(),
+        "statistics": statistics_block(horizons=(1, 3, 6, 12, 24, 36, 48, 60), primary=(12, 36, 60),
+                                       calibration=["prereg/null-calibration-v1-n323.json"]),
+        "samples": {"fixed": {"COMMON": ["199902", "202512"], **KR_ERAS, "RECENT_2013_PLUS": ["201301", "202512"]},
+                    "inferenceSamples": ["MAXIMAL", "COMMON"], "primary": "COMMON", "recentWindow": ["201301", "202512"],
+                    "eraBoundariesFixedBeforeOutcome": True,
+                    "commonRationale": "COMMON starts at the latest valid-run start across legs (div12m_me, 1999-02) from the structure preflight (counts and months only); it begins after the 1997-98 crisis, which is therefore only in MAXIMAL"},
+        "economics": economics_block(),
+        "decisionLanguage": v1.horizon_spec(man)["decisionLanguage"],
+        "execution": {**execution_block("E2", f"{ROOT_REL}/prereg/korea-jkp-horizon-v1.json", "refs/tags/global-alpha-buffett-v1-e2-"),
+                      "script": f"{ROOT_REL}/code/run_e2_jkp.py", "inputDir": f"{ROOT_REL}/inputs/e2", "codeFiles": E2_CODE_FILES,
+                      "command": f"cd <repository root> && python -I {ROOT_REL}/code/run_e2_jkp.py --execute --study E2"},
+        "preOutcomeRevisions": [
+            {"id": "K1_BENCHMARK_FOUND", "defect": "the phase-1 plan had no public Korean market series and proposed a characteristic-average proxy",
+             "fix": "JKP publishes its own Korean capped value-weighted market series ([kor]_[mkt]); added to the manifest addendum and used as the benchmark"},
+            {"id": "K2_RETURN_BASIS_VERIFIED", "defect": "whether JKP 'ret' was total or excess was unverified",
+             "fix": "vendor code and documentation read before any outcome: USD excess over the US 30-day bill; RF added back to leg and market"},
+            {"id": "K3_TESTED_HORIZONS", "defect": "with 323-450 months, H84/H120 have < 4 non-overlapping windows; registering them would pad the BY denominator with p = 1",
+             "fix": "registered tests cover h <= 60 (primary 12/36/60); longer horizons are descriptive rows"},
+        ],
+    }
+
+
+E4_CODE_FILES = [f"{ROOT_REL}/code/{x}" for x in ("run_e4_buffett.py", "aqr_monthly.py", "french_monthly.py", "horizon_stats.py",
+                                                  "exec_gate.py")]
+FF3, FF5, MOM = "F-F_Research_Data_Factors_CSV.zip", "F-F_Research_Data_5_Factors_2x3_CSV.zip", "F-F_Momentum_Factor_CSV.zip"
+BAB, QMJ = "Betting-Against-Beta-Equity-Factors-Monthly.xlsx", "Quality-Minus-Junk-Factors-Monthly.xlsx"
+ANNUAL = "Annual Factors: January-December"
+
+
+def e4_spec(v1_buffett_sha: str) -> dict:
+    allm = {json.loads(x)["localName"]: json.loads(x) for x in (HERE / "sources" / "source-manifest.jsonl").read_text().splitlines()}
+    brk = HERE / "buffett" / "berkshire-published-performance-1965-2025.csv"
+    factors = [
+        {"name": "Mkt-RF", "kind": "FRENCH_ANNUAL", "file": FF3, "table": ANNUAL, "column": "Mkt-RF"},
+        {"name": "SMB", "kind": "FRENCH_ANNUAL", "file": FF3, "table": ANNUAL, "column": "SMB"},
+        {"name": "HML", "kind": "FRENCH_ANNUAL", "file": FF3, "table": ANNUAL, "column": "HML"},
+        {"name": "RF", "kind": "FRENCH_ANNUAL", "file": FF3, "table": ANNUAL, "column": "RF"},
+        {"name": "FF5_Mkt-RF", "kind": "FRENCH_ANNUAL", "file": FF5, "table": ANNUAL, "column": "Mkt-RF"},
+        {"name": "FF5_SMB", "kind": "FRENCH_ANNUAL", "file": FF5, "table": ANNUAL, "column": "SMB"},
+        {"name": "FF5_HML", "kind": "FRENCH_ANNUAL", "file": FF5, "table": ANNUAL, "column": "HML"},
+        {"name": "RMW", "kind": "FRENCH_ANNUAL", "file": FF5, "table": ANNUAL, "column": "RMW"},
+        {"name": "CMA", "kind": "FRENCH_ANNUAL", "file": FF5, "table": ANNUAL, "column": "CMA"},
+        {"name": "UMD", "kind": "FRENCH_ANNUAL", "file": MOM, "table": "January-December", "column": "Mom"},
+        {"name": "BAB", "kind": "AQR_MONTHLY", "file": BAB, "sheet": "BAB Factors", "column": "USA"},
+        {"name": "QMJ", "kind": "AQR_MONTHLY", "file": QMJ, "sheet": "QMJ Factors", "column": "USA"},
+    ]
+    files = sorted({f["file"] for f in factors})
+    return {
+        "schema": "global-alpha-buffett-v1/prereg/buffett-annual/2", "specVersion": 2,
+        "studyId": "global-alpha-buffett-v1-e4-berkshire-annual-factor-regression",
+        "supersedes": {"file": "prereg/buffett-replication-v1.json", "sha256": v1_buffett_sha, "part": "stageE4_annual",
+                       "reason": "v1 was a design without exact inputs, tests, gate or lock; E5 (monthly) stays blocked by source admission"},
+        "status": "PREREGISTERED_NOT_EXECUTED",
+        "evidenceClass": "PUBLISHED_HISTORY_RECOMPUTATION_NOT_OUT_OF_SAMPLE (2017-2025 is post-sample for FKP 2018)",
+        "question": "How much of Berkshire's annual stock return in excess of the bill is explained by market, size, value, momentum, "
+                    "low-beta (BAB) and quality (QMJ) exposures, by period, and how did its investor economics compare with the S&P 500?",
+        "whatThisCannotAnswer": [
+            "Annual data: n is 9 to 58 years; the post-sample period has 9 observations and only the CAPM is estimable there.",
+            "Berkshire is levered through insurance float (FKP estimate ~1.7x); the regressors are unlevered long-short factors, so loadings mix leverage and style.",
+            "BAB and QMJ were built decades later: loadings describe what was held, not what was knowable at the time.",
+            "Whole-company stock return, not the public stock portfolio and not the private businesses separately.",
+            "A Berkshire-style construction is not an Investment model; nothing here is an investable rule.",
+        ],
+        "inputs": [{"file": f, "sha256": allm[f]["sha256"], "bytes": allm[f]["bytes"], "url": allm[f]["url"],
+                    "vendorVintage": allm[f]["vendorVintage"], "rawCommitted": False,
+                    "rights": allm[f].get("license", "no licence stated; (c) Fama/French")} for f in files],
+        "committedInputs": [{"path": f"{ROOT_REL}/buffett/berkshire-published-performance-1965-2025.csv",
+                             "sha256": sha(brk), "column": "berkshire_per_share_market_value_pct",
+                             "benchmarkColumn": "sp500_with_dividends_pct",
+                             "provenance": "transcribed from Berkshire's 2025 annual report, digest in the file header"}],
+        "factors": factors,
+        "models": {"M1": ["Mkt-RF"], "M2": ["Mkt-RF", "SMB", "HML", "UMD"], "M3": ["Mkt-RF", "SMB", "HML", "UMD", "BAB"],
+                   "M4": ["Mkt-RF", "SMB", "HML", "UMD", "BAB", "QMJ"],
+                   "M5": ["FF5_Mkt-RF", "FF5_SMB", "FF5_HML", "RMW", "CMA", "UMD"]},
+        "samples": {"FKP_ORIGINAL_ANNUAL_APPROX": [1977, 2016], "POST_SAMPLE": [2017, 2025], "LAST_5": [2021, 2025],
+                    "LAST_10": [2016, 2025], "LAST_20": [2006, 2025], "LAST_30": [1996, 2025], "FULL": [1968, 2025]},
+        "estimation": {"method": "OLS, HC1 (White) SE, Student-t p with n-k df",
+                       "estimableRule": "a (model, sample) pair is estimated and registered only if n - k >= 5, decided from year counts before any data are read",
+                       "annualisation": "BAB and QMJ monthly USA series compounded January-December; a year is used only with all 12 months",
+                       "dependent": "Berkshire per-share market value change minus French annual RF"},
+        "primaryTests": ["M1|FULL", "M4|FULL", "M1|POST_SAMPLE"],
+        "multiplicity": {"primary": "Holm over the 3 primary alphas", "secondary": "Benjamini-Yekutieli over every registered alpha",
+                         "missingP": "a registered pair that cannot be estimated is p = 1"},
+        "economics": {"what": "Berkshire vs S&P 500 (with dividends) from the published table: CAGR and difference, annual-path drawdown, "
+                              "relative drawdown and longest spell behind the S&P, worst 3/5/10-year windows",
+                      "portfolioType": "BERKSHIRE_WHOLE_COMPANY_STOCK_LEVERED_VIA_FLOAT_VS_UNLEVERED_LONG_SHORT_FACTORS",
+                      "neverMixed": "factor regressors are long-short and unlevered; they are never reported as investable comparators"},
+        "rights": {"aqr": "AQR terms of use forbid reproducing or publishing information from the site without consent. M3/M4 publish "
+                          "regression statistics derived from BAB/QMJ; the owner's authorization must accept that explicitly "
+                          "(field aqrDerivedStatisticsAccepted: true) or request a spec revision without M3/M4 BEFORE authorizing",
+                   "french": "no licence stated; raw not committed"},
+        "decisionLanguage": {"allowed": ["alpha estimate with CI and the MDE for its sample", "loading with SE", "consistent / not consistent with FKP"],
+                             "forbidden": ["Buffett's alpha is explained / disproved", "investable", "out-of-sample replication of Investment"]},
+        "execution": {**execution_block("E4", f"{ROOT_REL}/prereg/buffett-annual-v2.json", "refs/tags/global-alpha-buffett-v1-e4-"),
+                      "script": f"{ROOT_REL}/code/run_e4_buffett.py", "inputDir": f"{ROOT_REL}/inputs/e4", "codeFiles": E4_CODE_FILES,
+                      "command": f"cd <repository root> && python -I {ROOT_REL}/code/run_e4_buffett.py --execute --study E4",
+                      "environmentKeys": ["python", "numpy", "scipy", "openpyxl"],
+                      "requiredAuthorizationFlags": ["aqrDerivedStatisticsAccepted"]},
+    }
+
+
 def registered_test_count(spec: dict) -> dict:
+    if "models" in spec:
+        n = 0
+        for a, b in spec["samples"].values():
+            n += sum(1 for regs in spec["models"].values() if (b - a + 1) - (len(regs) + 1) >= 5)
+        return {"primary": len(spec["primaryTests"]), "allRegistered": n}
     nleg = len(spec["legs"])
     per = 1 + sum(1 for h in spec["statistics"]["horizonsMonths"] if h > 1)
     return {"primaryMEAN": nleg, "primaryVR": nleg * len(spec["statistics"]["primaryHorizons"]),
@@ -260,6 +439,11 @@ def packet(study_key: str, spec_rel_here: str, spec_bytes: bytes) -> dict:
     code = {f: sha(repo / f) for f in ex["codeFiles"]}
     spec_sha = hashlib.sha256(spec_bytes).hexdigest()
     inputs = {i["file"]: i["sha256"] for i in spec["inputs"]}
+    env_keys = ex.get("environmentKeys", ["python", "numpy"])
+    vintage = {"E2": "JKP files carry vendor vintage 2026-04-14 (Last-Modified 2026-08-04) and are replaced at the next JKP update; "
+                     "the [kor]_[mkt] file is pinned in sources/source-manifest-addendum-e2.jsonl",
+               "E4": "French files re-issue at each monthly update (Last-Modified 2026-10-27); AQR states it reconstructs the full history "
+                     "at each update (Last-Modified 2026-11-27); keep a private copy of the pinned bytes or execute before the update"}
     return {
         "schema": "global-alpha-buffett-v1/approval-packet/2", "study": spec["studyId"], "studyKey": study_key,
         "historical_execution_authorized": False,
@@ -268,12 +452,13 @@ def packet(study_key: str, spec_rel_here: str, spec_bytes: bytes) -> dict:
         "argv": ex["argv"], "script": ex["script"], "cwd": "repository root", "resultPath": ex["resultPath"],
         "authorizationPath": ex["authorizationPath"], "inputDir": ex["inputDir"], "lockRef": ex["lockRef"],
         "lockRefPrefix": ex["lockRefPrefix"], "registeredTests": registered_test_count(spec),
-        "environmentTemplate": {"python": "<exact x.y.z of the executing interpreter>", "numpy": "<exact numpy version>",
-                                "developmentEnvironment": "synthetic checks ran on Python 3.13.18 / numpy 2.3.1; CI runs Python 3.11"},
+        "environmentTemplate": {**{k: "<exact version of the executing environment>" for k in env_keys},
+                                "developmentEnvironment": "synthetic checks ran on Python 3.13.18 / numpy 2.3.1 / scipy 1.16.0 / openpyxl 3.1.5; CI runs Python 3.11"},
         "authorizationTemplate": {
             "historicalExecutionAuthorized": True, "studyId": spec["studyId"], "specSha256": spec_sha, "argv": ex["argv"],
             "script": ex["script"], "resultPath": ex["resultPath"], "codeSha256": code, "inputSha256": inputs,
-            "environment": {"python": "<x.y.z>", "numpy": "<x.y.z>"},
+            "environment": {k: "<x.y.z>" for k in env_keys},
+            **{flag: "<true only if the owner accepts it; see the spec>" for flag in ex.get("requiredAuthorizationFlags", [])},
             "reviewedCommit": "<full SHA of the reviewed commit; the authorization file must be the ONLY change after it>",
             "ownerApproval": "<owner name and date>", "independentReview": "<reviewer and review link>"},
         "gateRefusesWhen": ["argv, script path or cwd differs", "spec, any code file or any input digest differs",
@@ -283,12 +468,13 @@ def packet(study_key: str, spec_rel_here: str, spec_bytes: bytes) -> dict:
                             "any ref under the study lock prefix exists on the remote", "the non-force lock push is refused"],
         "inputsPreparation": f"place the exact zips in {ex['inputDir']} (gitignored). Re-capture with code/fetch_sources.py; a digest "
                              "mismatch means the vendor re-issued the file: do NOT edit the digest, write a new spec version",
-        "vintageRisk": "French re-computes and re-issues every file at each monthly update (current vintage Last-Modified 2026-10-27). "
-                       "After the next update the pinned bytes are no longer downloadable from the vendor; the owner should keep a private "
-                       "copy of the pinned zips (not committed: no redistribution licence) or execute before the update",
+        "vintageRisk": vintage.get(study_key, "French re-computes and re-issues every file at each monthly update (current vintage "
+                       "Last-Modified 2026-10-27). After the next update the pinned bytes are no longer downloadable from the vendor; the owner "
+                       "should keep a private copy of the pinned zips (not committed: no redistribution licence) or execute before the update"),
         "preflight": f"python -I {ROOT_REL}/code/preflight_inputs.py --study {study_key} <dir with the zips> (structure only: tables, columns, "
                      "months, sentinels; writes no return)",
-        "syntheticCheck": f"python -I {ROOT_REL}/code/run_e1_horizon.py --synthetic <scratch dir> (invented series, SYN_* labels)",
+        "syntheticCheck": f"python -I {ex['script']} --synthetic <scratch dir> (invented inputs, SYN/SYNTHETIC labels)",
+        "committedInputs": spec.get("committedInputs", []),
         "riskOfRunning": "none to production; public portfolio returns; result is PUBLISHED_HISTORY_RECOMPUTATION, not out-of-sample",
     }
 
@@ -298,12 +484,14 @@ def main() -> int:
     v1_sha = sha(HERE / "prereg" / "horizon-structure-v1.json")
     out = {}
     for key, rel, build in (("E1", "prereg/horizon-structure-v2.json", lambda: e1_spec(man, v1_sha)),
-                            ("E1B", "prereg/horizon-structure-largecap-v1.json", lambda: e1b_spec(man))):
+                            ("E1B", "prereg/horizon-structure-largecap-v1.json", lambda: e1b_spec(man)),
+                            ("E2", "prereg/korea-jkp-horizon-v1.json", lambda: e2_spec(man)),
+                            ("E4", "prereg/buffett-annual-v2.json", lambda: e4_spec(sha(HERE / "prereg" / "buffett-replication-v1.json")))):
         spec_obj = build()
         auth = HERE.parents[1] / spec_obj["execution"]["authorizationPath"]
         data = write_spec(HERE / rel, spec_obj, auth)
         pk = packet(key, rel, data)
-        pk_path = HERE / "approval" / f"approval-packet-{key.lower()}-{'v2' if key == 'E1' else 'v1'}.json"
+        pk_path = HERE / "approval" / f"approval-packet-{key.lower()}-{'v2' if key in ('E1', 'E4') else 'v1'}.json"
         if auth.exists() and pk_path.exists() and pk_path.read_bytes() != canonical(pk):
             raise FreezeRefused(f"REFUSED: PACKET_FROZEN_BY_AUTHORIZATION {pk_path.name}")
         pk_path.write_bytes(canonical(pk))

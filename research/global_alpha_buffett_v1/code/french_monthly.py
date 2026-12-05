@@ -80,3 +80,35 @@ def _check_consecutive(months: list[str], title) -> None:
         ya, ma, yb, mb = int(a[:4]), int(a[4:]), int(b[:4]), int(b[4:])
         if (yb * 12 + mb) - (ya * 12 + ma) != 1:
             raise InputRefused(f"NON_CONSECUTIVE {title!r} {a}->{b}")
+
+
+YEAR4 = re.compile(r"^\s*(\d{4})\s*,")
+
+
+def annual_table(text: str, title: str, columns: list[str]) -> dict[str, list[float]]:
+    """Return {column: [percent values]} plus '__years__' for the ANNUAL table whose title line equals `title`
+    (French annual tables compound the monthly returns January-December). Same refusals as monthly_table."""
+    lines = text.splitlines()
+    start = next((i + 1 for i, ln in enumerate(lines)
+                  if ln.strip() == title and i + 1 < len(lines) and lines[i + 1].lstrip().startswith(",")), None)
+    if start is None:
+        raise InputRefused(f"TABLE_NOT_FOUND {title!r}")
+    header = [c.strip() for c in lines[start].split(",")[1:]]
+    missing = [c for c in columns if c not in header]
+    if missing:
+        raise InputRefused(f"COLUMN_NOT_FOUND {missing} in {title!r}; header {header}")
+    out, years = {c: [] for c in columns}, []
+    for ln in lines[start + 1:]:
+        m = YEAR4.match(ln)
+        if not m:
+            break
+        parts = [p.strip() for p in ln.split(",")[1:]]
+        for c in columns:
+            if parts[header.index(c)] in SENTINELS:
+                raise InputRefused(f"MISSING_SENTINEL {title!r} {c} {m.group(1)}")
+            out[c].append(float(parts[header.index(c)]))
+        years.append(m.group(1))
+    if not years or any(int(b) - int(a) != 1 for a, b in zip(years, years[1:])):
+        raise InputRefused(f"EMPTY_OR_NON_CONSECUTIVE_YEARS {title!r}")
+    out["__years__"] = years
+    return out

@@ -363,6 +363,11 @@ def main() -> int:
                 coverage.append({"family": fam, "file": row["localName"], **{k: t.get(k) for k in (
                     "member", "table", "frequency", "first", "last", "rows", "missingSentinelCells", "cells",
                     "direction", "minStocksInPortfolio")}})
+    if out_manifest.exists():  # a pinned digest is never overwritten: a new vendor vintage is a new manifest and a new spec
+        old = {json.loads(x)["localName"]: json.loads(x)["sha256"] for x in out_manifest.read_text().splitlines() if x.strip()}
+        changed = sorted(r["localName"] for r in manifest if r["localName"] in old and old[r["localName"]] != r["sha256"])
+        if changed:
+            raise SystemExit(f"REFUSED: PINNED_DIGEST_WOULD_CHANGE {changed}; record the new vintage in a new manifest file")
     with out_manifest.open("w") as fh:
         for row in manifest:
             fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")

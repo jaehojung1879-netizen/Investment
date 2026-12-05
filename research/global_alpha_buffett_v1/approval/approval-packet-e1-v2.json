@@ -5,13 +5,13 @@
  "historical_execution_authorized": false,
  "whatApprovalWouldAllow": "exactly ONE execution: `cd <repository root> && python -I research/global_alpha_buffett_v1/code/run_e1_horizon.py --execute --study E1`, writing only research/global_alpha_buffett_v1/results/e1/e1-result.json",
  "specFile": "prereg/horizon-structure-v2.json",
- "specSha256": "62686678663fb8a90faf29d17ed2c29b031c466d52ec0ef6139280ead2fb3e6d",
+ "specSha256": "5b15eb63cc8c6f882d6b0ecb6ae25fb14b1b797571bf5c735e852df269f15d40",
  "codeSha256": {
-  "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "6d77d609262a8fa5ec27a12e8356bb0edd589f87d982bd3040139304d89e4add",
+  "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "5f95d086a601bcc197282d08b3bb660fdeed5607996afd771c367cce393db7b9",
   "research/global_alpha_buffett_v1/code/horizon_stats.py": "9043d6a3a664fec37f1c582e24cb069f909031d86ac1d32372b8525854b9b56c",
-  "research/global_alpha_buffett_v1/code/french_monthly.py": "afbfb53b97ab488c5fdaec58cb43c0bfb87edf4a49add11e23aab26689b2a6b2",
+  "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
   "research/global_alpha_buffett_v1/code/economics.py": "8306d49e74a1b5f3c6dbfc111b29edd802949039cfa53071a4de2c20117c0a89",
-  "research/global_alpha_buffett_v1/code/exec_gate.py": "e28da4b82d1c84deb6796042de7faf5cfb6bdb1462e06becbdf862c68d980c0b"
+  "research/global_alpha_buffett_v1/code/exec_gate.py": "cdcf21a92bf099499c3f9b360c4a94e618ec984963ca050422d1d8e3f73671c4"
  },
  "inputs": [
   {
@@ -228,14 +228,14 @@
   "allRegistered": 280
  },
  "environmentTemplate": {
-  "python": "<exact x.y.z of the executing interpreter>",
-  "numpy": "<exact numpy version>",
-  "developmentEnvironment": "synthetic checks ran on Python 3.13.18 / numpy 2.3.1; CI runs Python 3.11"
+  "python": "<exact version of the executing environment>",
+  "numpy": "<exact version of the executing environment>",
+  "developmentEnvironment": "synthetic checks ran on Python 3.13.18 / numpy 2.3.1 / scipy 1.16.0 / openpyxl 3.1.5; CI runs Python 3.11"
  },
  "authorizationTemplate": {
   "historicalExecutionAuthorized": true,
   "studyId": "global-alpha-buffett-v1-e1-us-long-only-horizon",
-  "specSha256": "62686678663fb8a90faf29d17ed2c29b031c466d52ec0ef6139280ead2fb3e6d",
+  "specSha256": "5b15eb63cc8c6f882d6b0ecb6ae25fb14b1b797571bf5c735e852df269f15d40",
   "argv": [
    "--execute",
    "--study",
@@ -244,11 +244,11 @@
   "script": "research/global_alpha_buffett_v1/code/run_e1_horizon.py",
   "resultPath": "research/global_alpha_buffett_v1/results/e1/e1-result.json",
   "codeSha256": {
-   "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "6d77d609262a8fa5ec27a12e8356bb0edd589f87d982bd3040139304d89e4add",
+   "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "5f95d086a601bcc197282d08b3bb660fdeed5607996afd771c367cce393db7b9",
    "research/global_alpha_buffett_v1/code/horizon_stats.py": "9043d6a3a664fec37f1c582e24cb069f909031d86ac1d32372b8525854b9b56c",
-   "research/global_alpha_buffett_v1/code/french_monthly.py": "afbfb53b97ab488c5fdaec58cb43c0bfb87edf4a49add11e23aab26689b2a6b2",
+   "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
    "research/global_alpha_buffett_v1/code/economics.py": "8306d49e74a1b5f3c6dbfc111b29edd802949039cfa53071a4de2c20117c0a89",
-   "research/global_alpha_buffett_v1/code/exec_gate.py": "e28da4b82d1c84deb6796042de7faf5cfb6bdb1462e06becbdf862c68d980c0b"
+   "research/global_alpha_buffett_v1/code/exec_gate.py": "cdcf21a92bf099499c3f9b360c4a94e618ec984963ca050422d1d8e3f73671c4"
   },
   "inputSha256": {
    "10_Portfolios_Prior_12_2_CSV.zip": "688467caa28578a8dca70698537c4f03c406b246350b6f3e9c396e15e1e7964f",
@@ -289,6 +289,7 @@
  "inputsPreparation": "place the exact zips in research/global_alpha_buffett_v1/inputs/french (gitignored). Re-capture with code/fetch_sources.py; a digest mismatch means the vendor re-issued the file: do NOT edit the digest, write a new spec version",
  "vintageRisk": "French re-computes and re-issues every file at each monthly update (current vintage Last-Modified 2026-10-27). After the next update the pinned bytes are no longer downloadable from the vendor; the owner should keep a private copy of the pinned zips (not committed: no redistribution licence) or execute before the update",
  "preflight": "python -I research/global_alpha_buffett_v1/code/preflight_inputs.py --study E1 <dir with the zips> (structure only: tables, columns, months, sentinels; writes no return)",
- "syntheticCheck": "python -I research/global_alpha_buffett_v1/code/run_e1_horizon.py --synthetic <scratch dir> (invented series, SYN_* labels)",
+ "syntheticCheck": "python -I research/global_alpha_buffett_v1/code/run_e1_horizon.py --synthetic <scratch dir> (invented inputs, SYN/SYNTHETIC labels)",
+ "committedInputs": [],
  "riskOfRunning": "none to production; public portfolio returns; result is PUBLISHED_HISTORY_RECOMPUTATION, not out-of-sample"
 }

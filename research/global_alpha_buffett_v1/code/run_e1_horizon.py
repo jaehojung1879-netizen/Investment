@@ -18,7 +18,6 @@ import json
 import os
 import pathlib
 import sys
-import traceback
 
 import numpy as np
 
@@ -74,6 +73,9 @@ def analyse(series: dict, spec: dict) -> dict:
     out = {"legs": {}, "portfolioType": ec.PORTFOLIO_TYPE}
     for leg in spec["legs"]:
         lid = leg["legId"]
+        if lid not in series["__legmonths__"]:
+            out["legs"][lid] = {"status": "NOT_EVALUABLE", "reason": series.get("__notEvaluable__", {}).get(lid, "absent")}
+            continue
         months = series["__legmonths__"][lid]
         r_leg, r_m, r_f = series[lid], series["MKT@" + lid], series["RF@" + lid]
         res = {"samples": {}}
@@ -108,7 +110,8 @@ def analyse(series: dict, spec: dict) -> dict:
                     if h > 1:
                         z, lm_p = hs.lo_mackinlay_z2(d, h)
                         p["varianceRatioLoMacKinlayZ2"] = {"z": z, "p": lm_p}
-                        every[f"{lid}|{sname}|H{h}|VR"] = lm_p
+                        if f"{lid}|{sname}|H{h}|VR" in every:  # only registered keys; never grow the denominator
+                            every[f"{lid}|{sname}|H{h}|VR"] = lm_p
                         if sname == spec["samples"]["primary"] and h in cfg["primaryHorizons"]:
                             primary["VR"][f"{lid}|{sname}|H{h}"] = lm_p
                 elif p["status"] == "OK":
@@ -191,27 +194,9 @@ def execute(argv: list[str]) -> int:
     study = argv[argv.index("--study") + 1] if "--study" in argv else None
     if study not in STUDIES:
         raise gate.Refused("UNKNOWN_STUDY", str(study))
-    spec_path = STUDIES[study]
-    ok = gate.verify(REPO, spec_path, argv, pathlib.Path(sys.argv[0]), pathlib.Path(os.getcwd()))
-    spec = ok["spec"]
-    if spec["execution"]["lockRefPrefix"] != LOCK_PREFIX[study]:
-        raise gate.Refused("LOCK_PREFIX_NOT_THE_STUDY_PREFIX", spec["execution"]["lockRefPrefix"])
-    lock = gate.take_lock(REPO, spec)  # from here on, any failure consumes the study
-    result = REPO / spec["execution"]["resultPath"]
-    result.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        res = analyse(real_series(spec, REPO / spec["execution"]["inputDir"]), spec)
-    except Exception:
-        (result.parent / "FAILED_AFTER_LOCK.json").write_text(json.dumps(
-            {"lockRef": lock, "head": ok["head"], "error": traceback.format_exc(limit=5)}, indent=1) + "\n")
-        raise
-    res.update({"evidenceClass": spec["evidenceClass"], "studyId": spec["studyId"], "specSha256": ok["auth"]["specSha256"],
-                "authorizationSha256": ok["authSha256"], "head": ok["head"], "lockRef": lock,
-                "environment": gate.runtime_environment()})
-    tmp = result.with_suffix(".tmp")
-    tmp.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
-    os.replace(tmp, result)
-    print(result)
+    out = gate.execute_study(REPO, STUDIES[study], argv, pathlib.Path(sys.argv[0]), pathlib.Path(os.getcwd()),
+                             LOCK_PREFIX[study], lambda spec, in_dir: analyse(real_series(spec, in_dir), spec))
+    print(out)
     return 0
 
 

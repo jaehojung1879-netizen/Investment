@@ -1,4 +1,4 @@
-"""Re-capture the external academic sources registered in sources/source-manifest.jsonl.
+"""Re-capture the external academic sources registered in sources/source-manifest.jsonl (and its addenda).
 
 Outcome-free: downloads bytes and records SHA-256 and HTTP headers. It never parses
 returns. Vendor files are revised in place (French: every CRSP update; AQR: "reconstructs
@@ -36,7 +36,8 @@ def main() -> int:
     ap.add_argument("--family")
     args = ap.parse_args()
     out = pathlib.Path(args.out)
-    rows = [json.loads(line) for line in MANIFEST.read_text().splitlines() if line.strip()]
+    rows = [json.loads(line) for m in [MANIFEST, *sorted(MANIFEST.parent.glob("source-manifest-addendum-*.jsonl"))]
+            for line in m.read_text().splitlines() if line.strip()]
     report = []
     for row in rows:
         if args.family and row["family"] != args.family:
@@ -48,6 +49,8 @@ def main() -> int:
         url = urllib.parse.urlunsplit(parts._replace(path=urllib.parse.quote(urllib.parse.unquote(parts.path))))
         subprocess.run(["curl", "-s", "-L", "--max-time", "600", "-o", str(dest), url], check=False)
         got = sha256(dest) if dest.exists() else None
+        if got and dest.read_bytes()[:2] != b"PK" and dest.suffix == ".zip":
+            got = "NOT_A_ZIP"  # JKP answers a wrong path with HTTP 200 and an HTML 'File not found' page
         report.append({"localName": row["localName"], "registered": row["sha256"], "recaptured": got,
                        "identical": got == row["sha256"]})
         time.sleep(0.2)

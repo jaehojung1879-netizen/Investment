@@ -41,8 +41,16 @@ def git(repo: pathlib.Path, *args: str, check: bool = True) -> str:
 
 
 def runtime_environment() -> dict:
-    import numpy
-    return {"python": platform.python_version(), "numpy": numpy.__version__}
+    """Interpreter and numerical-library versions. A key absent from the authorization is not compared; a key present
+    there must match exactly (E4 also binds scipy and openpyxl)."""
+    from importlib import metadata
+    env = {"python": platform.python_version()}
+    for pkg in ("numpy", "scipy", "openpyxl"):
+        try:
+            env[pkg] = metadata.version(pkg)
+        except metadata.PackageNotFoundError:
+            env[pkg] = None
+    return env
 
 
 def verify(repo: pathlib.Path, spec_path: pathlib.Path, argv: list[str], script: pathlib.Path, cwd: pathlib.Path,
@@ -73,6 +81,9 @@ def verify(repo: pathlib.Path, spec_path: pathlib.Path, argv: list[str], script:
     for k, v in expect.items():
         if auth.get(k) != v:
             raise Refused("AUTHORIZATION_FIELD_MISMATCH", k)
+    for flag in ex.get("requiredAuthorizationFlags", []):  # e.g. E4: the owner explicitly accepts publishing AQR-derived statistics
+        if auth.get(flag) is not True:
+            raise Refused("AUTHORIZATION_FLAG_NOT_ACCEPTED", flag)
     for f in ex["codeFiles"]:
         if auth.get("codeSha256", {}).get(f) != sha(repo / f):
             raise Refused("CODE_DIGEST_MISMATCH", f)
@@ -116,6 +127,9 @@ def verify(repo: pathlib.Path, spec_path: pathlib.Path, argv: list[str], script:
             raise Refused("INPUT_DIGEST_MISMATCH", f"{i['file']} (a new vendor vintage needs a new spec; the pinned digest is never edited)")
     if auth.get("inputSha256") != {i["file"]: i["sha256"] for i in spec["inputs"]}:
         raise Refused("AUTHORIZATION_INPUT_SET_MISMATCH")
+    for i in spec.get("committedInputs", []):  # inputs committed in the repository (e.g. the transcribed Berkshire table)
+        if not (repo / i["path"]).exists() or sha(repo / i["path"]) != i["sha256"]:
+            raise Refused("COMMITTED_INPUT_DIGEST_MISMATCH", i["path"])
     return {"spec": spec, "auth": auth, "authSha256": sha(auth_path), "head": git(repo, "rev-parse", "HEAD").strip()}
 
 
@@ -135,3 +149,32 @@ def take_lock(repo: pathlib.Path, spec: dict, remote: str = "origin") -> str:
     if r.returncode != 0 or flags != ["*"]:
         raise Refused("LOCK_NOT_ACQUIRED", (r.stdout + r.stderr).strip())
     return ref
+
+
+def execute_study(repo: pathlib.Path, spec_path: pathlib.Path, argv: list[str], script: pathlib.Path, cwd: pathlib.Path,
+                  lock_prefix: str, compute) -> pathlib.Path:
+    """verify -> study-prefix check -> absent-only lock -> compute(spec, input_dir) -> atomic result write.
+    Every refusal happens before the lock. After the lock any failure writes FAILED_AFTER_LOCK.json and re-raises: the study
+    is consumed and nothing here deletes or moves a ref."""
+    import os
+    import traceback
+    ok = verify(repo, spec_path, argv, script, cwd)
+    spec = ok["spec"]
+    if spec["execution"]["lockRefPrefix"] != lock_prefix:
+        raise Refused("LOCK_PREFIX_NOT_THE_STUDY_PREFIX", spec["execution"]["lockRefPrefix"])
+    lock = take_lock(repo, spec)
+    result = repo / spec["execution"]["resultPath"]
+    result.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        res = compute(spec, repo / spec["execution"]["inputDir"])
+    except BaseException:
+        (result.parent / "FAILED_AFTER_LOCK.json").write_text(json.dumps(
+            {"lockRef": lock, "head": ok["head"], "error": traceback.format_exc(limit=5)}, indent=1) + "\n")
+        raise
+    res.update({"evidenceClass": spec["evidenceClass"], "studyId": spec["studyId"], "specSha256": ok["auth"]["specSha256"],
+                "authorizationSha256": ok["authSha256"], "head": ok["head"], "lockRef": lock,
+                "environment": runtime_environment()})
+    tmp = result.with_suffix(".tmp")
+    tmp.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+    os.replace(tmp, result)
+    return result

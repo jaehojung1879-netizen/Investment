@@ -1,0 +1,163 @@
+{
+ "schema": "global-alpha-buffett-v1/approval-packet/2",
+ "study": "global-alpha-buffett-v1-e4-berkshire-annual-factor-regression",
+ "studyKey": "E4",
+ "historical_execution_authorized": false,
+ "whatApprovalWouldAllow": "exactly ONE execution: `cd <repository root> && python -I research/global_alpha_buffett_v1/code/run_e4_buffett.py --execute --study E4`, writing only research/global_alpha_buffett_v1/results/e4/e4-result.json",
+ "specFile": "prereg/buffett-annual-v2.json",
+ "specSha256": "81f7ee1990ee06d21b3c4bd638b03ed3cd28a0cd27c4826796cd7dc47607c1c0",
+ "codeSha256": {
+  "research/global_alpha_buffett_v1/code/run_e4_buffett.py": "924e5ba3a5c38bada2b161184d9be8961d1750c1510e2f8d2408e55ea8616b9d",
+  "research/global_alpha_buffett_v1/code/aqr_monthly.py": "5b9f3e79cb77e8b3690c35c3f68f6cef7743a430a4419c155b192bcd34175529",
+  "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
+  "research/global_alpha_buffett_v1/code/horizon_stats.py": "9043d6a3a664fec37f1c582e24cb069f909031d86ac1d32372b8525854b9b56c",
+  "research/global_alpha_buffett_v1/code/exec_gate.py": "cdcf21a92bf099499c3f9b360c4a94e618ec984963ca050422d1d8e3f73671c4"
+ },
+ "inputs": [
+  {
+   "file": "Betting-Against-Beta-Equity-Factors-Monthly.xlsx",
+   "sha256": "fa7974dffc089a8cd947368d757d62e8c1ee4748729c527dee149dcea8490ebf",
+   "bytes": 2507412,
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Betting-Against-Beta-Equity-Factors-Monthly.xlsx",
+   "vendorVintage": {
+    "note": "AQR reconstructs the full history each time the portfolios are updated (stated in file)."
+   },
+   "rawCommitted": false,
+   "rights": "AQR_TERMS_OF_USE"
+  },
+  {
+   "file": "F-F_Momentum_Factor_CSV.zip",
+   "sha256": "27ed60e5b2caa9ea334a261cddfa864a9926f6bf45e9677c95dfd835c5abb315",
+   "bytes": 5603,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "NONE_STATED"
+  },
+  {
+   "file": "F-F_Research_Data_5_Factors_2x3_CSV.zip",
+   "sha256": "17d7a575e71d6764a70ddec3f8d887756c0eebf3a60f64d6ba95d2adde3fed26",
+   "bytes": 11971,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "NONE_STATED"
+  },
+  {
+   "file": "F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+   "bytes": 13078,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "NONE_STATED"
+  },
+  {
+   "file": "Quality-Minus-Junk-Factors-Monthly.xlsx",
+   "sha256": "22b465bdd8d873c7d1f5eaf99c8ab1fdf3e9b626d802c0fc8862ae18796e5c64",
+   "bytes": 2268318,
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Quality-Minus-Junk-Factors-Monthly.xlsx",
+   "vendorVintage": {
+    "note": "AQR reconstructs the full history each time the portfolios are updated (stated in file)."
+   },
+   "rawCommitted": false,
+   "rights": "AQR_TERMS_OF_USE"
+  }
+ ],
+ "argv": [
+  "--execute",
+  "--study",
+  "E4"
+ ],
+ "script": "research/global_alpha_buffett_v1/code/run_e4_buffett.py",
+ "cwd": "repository root",
+ "resultPath": "research/global_alpha_buffett_v1/results/e4/e4-result.json",
+ "authorizationPath": "research/global_alpha_buffett_v1/approval/authorization-e4.json",
+ "inputDir": "research/global_alpha_buffett_v1/inputs/e4",
+ "lockRef": "refs/tags/global-alpha-buffett-v1-e4-execution-lock",
+ "lockRefPrefix": "refs/tags/global-alpha-buffett-v1-e4-",
+ "registeredTests": {
+  "primary": 3,
+  "allRegistered": 23
+ },
+ "environmentTemplate": {
+  "python": "<exact version of the executing environment>",
+  "numpy": "<exact version of the executing environment>",
+  "scipy": "<exact version of the executing environment>",
+  "openpyxl": "<exact version of the executing environment>",
+  "developmentEnvironment": "synthetic checks ran on Python 3.13.18 / numpy 2.3.1 / scipy 1.16.0 / openpyxl 3.1.5; CI runs Python 3.11"
+ },
+ "authorizationTemplate": {
+  "historicalExecutionAuthorized": true,
+  "studyId": "global-alpha-buffett-v1-e4-berkshire-annual-factor-regression",
+  "specSha256": "81f7ee1990ee06d21b3c4bd638b03ed3cd28a0cd27c4826796cd7dc47607c1c0",
+  "argv": [
+   "--execute",
+   "--study",
+   "E4"
+  ],
+  "script": "research/global_alpha_buffett_v1/code/run_e4_buffett.py",
+  "resultPath": "research/global_alpha_buffett_v1/results/e4/e4-result.json",
+  "codeSha256": {
+   "research/global_alpha_buffett_v1/code/run_e4_buffett.py": "924e5ba3a5c38bada2b161184d9be8961d1750c1510e2f8d2408e55ea8616b9d",
+   "research/global_alpha_buffett_v1/code/aqr_monthly.py": "5b9f3e79cb77e8b3690c35c3f68f6cef7743a430a4419c155b192bcd34175529",
+   "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
+   "research/global_alpha_buffett_v1/code/horizon_stats.py": "9043d6a3a664fec37f1c582e24cb069f909031d86ac1d32372b8525854b9b56c",
+   "research/global_alpha_buffett_v1/code/exec_gate.py": "cdcf21a92bf099499c3f9b360c4a94e618ec984963ca050422d1d8e3f73671c4"
+  },
+  "inputSha256": {
+   "Betting-Against-Beta-Equity-Factors-Monthly.xlsx": "fa7974dffc089a8cd947368d757d62e8c1ee4748729c527dee149dcea8490ebf",
+   "F-F_Momentum_Factor_CSV.zip": "27ed60e5b2caa9ea334a261cddfa864a9926f6bf45e9677c95dfd835c5abb315",
+   "F-F_Research_Data_5_Factors_2x3_CSV.zip": "17d7a575e71d6764a70ddec3f8d887756c0eebf3a60f64d6ba95d2adde3fed26",
+   "F-F_Research_Data_Factors_CSV.zip": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+   "Quality-Minus-Junk-Factors-Monthly.xlsx": "22b465bdd8d873c7d1f5eaf99c8ab1fdf3e9b626d802c0fc8862ae18796e5c64"
+  },
+  "environment": {
+   "python": "<x.y.z>",
+   "numpy": "<x.y.z>",
+   "scipy": "<x.y.z>",
+   "openpyxl": "<x.y.z>"
+  },
+  "aqrDerivedStatisticsAccepted": "<true only if the owner accepts it; see the spec>",
+  "reviewedCommit": "<full SHA of the reviewed commit; the authorization file must be the ONLY change after it>",
+  "ownerApproval": "<owner name and date>",
+  "independentReview": "<reviewer and review link>"
+ },
+ "gateRefusesWhen": [
+  "argv, script path or cwd differs",
+  "spec, any code file or any input digest differs",
+  "authorization field differs or is a placeholder",
+  "Python/numpy version differs",
+  "tree dirty, authorization uncommitted, or any other file changed since reviewedCommit",
+  "remote is not this repository",
+  "result or FAILED_AFTER_LOCK exists, result directory in fetched history",
+  "any ref under the study lock prefix exists on the remote",
+  "the non-force lock push is refused"
+ ],
+ "inputsPreparation": "place the exact zips in research/global_alpha_buffett_v1/inputs/e4 (gitignored). Re-capture with code/fetch_sources.py; a digest mismatch means the vendor re-issued the file: do NOT edit the digest, write a new spec version",
+ "vintageRisk": "French files re-issue at each monthly update (Last-Modified 2026-10-27); AQR states it reconstructs the full history at each update (Last-Modified 2026-11-27); keep a private copy of the pinned bytes or execute before the update",
+ "preflight": "python -I research/global_alpha_buffett_v1/code/preflight_inputs.py --study E4 <dir with the zips> (structure only: tables, columns, months, sentinels; writes no return)",
+ "syntheticCheck": "python -I research/global_alpha_buffett_v1/code/run_e4_buffett.py --synthetic <scratch dir> (invented inputs, SYN/SYNTHETIC labels)",
+ "committedInputs": [
+  {
+   "path": "research/global_alpha_buffett_v1/buffett/berkshire-published-performance-1965-2025.csv",
+   "sha256": "36ed3743e4fdf100f94dfd4701f79907c705f472c903c4d9bf01230a3c8f17fd",
+   "column": "berkshire_per_share_market_value_pct",
+   "benchmarkColumn": "sp500_with_dividends_pct",
+   "provenance": "transcribed from Berkshire's 2025 annual report, digest in the file header"
+  }
+ ],
+ "riskOfRunning": "none to production; public portfolio returns; result is PUBLISHED_HISTORY_RECOMPUTATION, not out-of-sample"
+}
