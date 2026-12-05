@@ -1,0 +1,130 @@
+{
+  "base": {
+    "studies": 169,
+    "entries": 1400,
+    "distinct": 1325,
+    "units": {
+      "factor": 248,
+      "reference": 24,
+      "interaction": 23,
+      "learning_configuration": 261,
+      "model": 181,
+      "portfolio_configuration": 239,
+      "claim": 130,
+      "timing_policy": 12,
+      "economic_relation": 42,
+      "warning_model": 6,
+      "source_record": 33,
+      "study_specification": 55,
+      "study_reference": 1,
+      "registered_hypothesis": 54,
+      "input_feature": 91
+    },
+    "dispositions": {
+      "DATA_REPAIR_REQUIRED": 769,
+      "SOURCE_BLOCKED": 75,
+      "EQUIVALENT_DUPLICATE": 75,
+      "INVALID_ORIGINAL": 150,
+      "ELIGIBLE": 5,
+      "NOT_APPLICABLE": 197,
+      "NOT_YET_EXECUTED": 129
+    },
+    "cells": 29559,
+    "eligible": [
+      "B0@US",
+      "B1@US",
+      "B2@US",
+      "D1@US",
+      "RULE_ETF_ONLY/gated"
+    ],
+    "date_records": 474,
+    "metadata_pointers": 864,
+    "mapped_date_units": 502,
+    "cell_status_counts": {
+      "DATA_REPAIR_REQUIRED": 9147,
+      "NOT_APPLICABLE": 15359,
+      "SOURCE_BLOCKED": 757,
+      "EQUIVALENT_DUPLICATE": 756,
+      "INVALID_ORIGINAL": 1860,
+      "ELIGIBLE": 60,
+      "NOT_YET_EXECUTED": 1620
+    },
+    "units_without_linked_date_series": 898
+  },
+  "protected_model_settings": 681,
+  "books": {
+    "KR": 76,
+    "US": 35,
+    "total_book_cohort_rows": 344364,
+    "block_incidents": 94297,
+    "physical_defects": 362,
+    "kr_event_and_review_rows": 2617,
+    "distinct_realized_book_paths": {
+      "KR": 67,
+      "US": 32
+    },
+    "four_factor_K1_equivalence": {
+      "region": "KR",
+      "book_sha256": "88d9b2f9f284fc237e4b3c07bbbd7406d036c76cb50947d02ef620bc74112485",
+      "source_book_labels": 2,
+      "books": "KR:FOUR_FACTOR:FIXED20:K1|KR:FOUR_FACTOR:SLOT20:K1"
+    },
+    "US_departed_report_intersections": 664,
+    "US_departed_report_unique_symbols": 338
+  },
+  "primary": {
+    "primary_cohorts": 241,
+    "all_mature": 345,
+    "all_screen_pass": 343,
+    "primary_disjoint": 3,
+    "primary_unique_stocks": 17,
+    "primary_first": {
+      "decision": "2020-01-03",
+      "entry": "2020-01-06",
+      "exit_H504": "2022-01-17",
+      "selected_stock": "088980.KS",
+      "stock_weight": 0.2,
+      "cash_etf": "069500.KS",
+      "etf_weight": 0.8,
+      "source_screen": "SOURCE_PATH_SCREEN_PASS",
+      "primary_era_2020_onward": 1,
+      "s2_same_calendar_source_screen": "BLOCKED"
+    },
+    "primary_last": {
+      "decision": "2024-08-09",
+      "entry": "2024-08-12",
+      "exit_H504": "2026-09-10",
+      "selected_stock": "024110.KS",
+      "stock_weight": 0.2,
+      "cash_etf": "069500.KS",
+      "etf_weight": 0.8,
+      "source_screen": "SOURCE_PATH_SCREEN_PASS",
+      "primary_era_2020_onward": 1,
+      "s2_same_calendar_source_screen": "SOURCE_PATH_SCREEN_PASS"
+    },
+    "unique_held_symbol_sessions": 12738,
+    "marks_flags": {},
+    "vendor_event_cohort_occurrences": 976,
+    "primary_start": "2020-01-01"
+  },
+  "scope_admission": {
+    "strict_original_eligible_models_before": 5,
+    "strict_original_eligible_models_after": 5,
+    "strict_original_eligible_cells_before": 60,
+    "strict_original_eligible_cells_after": 60,
+    "additional_scoped_stock_models": 1,
+    "additional_scoped_stock_cells": 1,
+    "exact_scope": "H504 arm A, 2020 onward inherited era union only; provider-basis fixed holding source candidate, separate from original full population and from execution approval."
+  },
+  "topk_gap_rows": 809,
+  "topk_receipt_keys": [
+    "annual",
+    "created_utc",
+    "files",
+    "phase",
+    "protocol_sha256",
+    "signal_raw_prices_sha256",
+    "study"
+  ],
+  "cocktail_policies": 13
+}

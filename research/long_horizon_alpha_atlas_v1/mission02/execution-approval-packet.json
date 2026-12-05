@@ -1,0 +1,59 @@
+{
+  "research_id": "LHA-20261203-M02-4F-H504",
+  "state": "SCOPED_SOURCE_READY_PENDING_INDEPENDENT_REVIEW_AND_APPROVAL",
+  "base_atlas_commit": "b5f1f783c4e589e46eff0b770b05832fe5df1b4d",
+  "base_main": "27922322bd64e755d96c403c95135275259ff780",
+  "historical_execution_authorized": false,
+  "evidence_class": "EXPLORATORY_PRIOR_OUTCOME_EXPOSURE_HISTORICAL_COHORT_COMPOSITION_SET_AFTER_SOURCE_AUDIT",
+  "scope": {
+    "region": "KR",
+    "original_book": "KR:FOUR_FACTOR:SLOT20:K1",
+    "equivalent_book": "KR:FOUR_FACTOR:FIXED20:K1",
+    "arm": "A",
+    "horizon_sessions": 504,
+    "first_decision_on_or_after": "2020-01-01",
+    "source_cutoff": "2026-09-14",
+    "primary_cohorts": 241,
+    "source_verified_stock_symbols": 17,
+    "nonoverlapping_max": 3,
+    "benchmark": "069500.KS 100% issuer-reconciled TR",
+    "original_archive_population": 454,
+    "all_mature": 345,
+    "two_full_scope_blocked_decisions": [
+      "2018-10-19",
+      "2018-10-26"
+    ]
+  },
+  "kr_archive": {
+    "actions_artifact_id": 11157875265,
+    "sha256": "42eeb18b7a5c88816629036f472a93057b6a9be4768ad47292ba0d2750b4cce7",
+    "replay_input_manifest_declared_sha256": "f0781292f508a123c234ded6d28aa8e84a0dc3cc29500e14989dc0b68f53b4d2"
+  },
+  "protected_mission01_files": {
+    "model-registry.jsonl": "95b6b38e7deaa3f17a9fd11822715d5ac144faafc218fe97167cbad5191ce29e",
+    "eligibility.csv.gz": "435cd49bc25dfd533c093de0146cb9d4876b7de6a76cc3ded353de2878a07542",
+    "coverage-reconciliation.json": "4da0c768665f3520afc62ea778595340f84613260d2b95dc6194a2edb41f3e35",
+    "studies.json": "0d351e134d282f82f7b5f1ccf4a5cc51b35f1481377b9e6db6163388227f4e59",
+    "PREREGISTRATION-ko.md": "db098ea54b776239d25d2a9d24e292e0aa77a3f9975a00804d3a8596e79aba8b"
+  },
+  "mission02_files": {
+    "FIRST-STOCK-PREREGISTRATION-ko.md": "9cdae1904069bec11ec17360edf5705a15c80d738d3b81b1b0fa38737c6886d8",
+    "first-4factor-h504-cohorts.csv": "80b13ebb7de94f3d145df46a1aa519a04907c4aeab32c7bd60f0c4086a06767a",
+    "source-provenance.json": "440b51f7a9f77bec1502ada65978378b813880dbe8f08ecd0c8f702ad2479f97",
+    "public-event-source-review.json": "99a4b17ede603ae9eb04252b0324513bff3e9f5b4912ce789be9b636ea59fedf",
+    "replay-source-objects.csv": "3a21166be8e613da99d2db011988f44138c3fe9dabf5a00718743e932afcdbfc",
+    "exact-book-equivalence.csv": "e95b2e5db70f8bd7f980a6518b4479d18708996e03fef4a09d01f57e8a5318c9",
+    "mission02-summary.json": "9695d8ab01487239a47c7f0ea8d6e08622bd60dc09360ff67536b30c03a3fb48",
+    "verify_first_stock_packet.py": "db9734ad6fc6273f2a9dcecbab6a9a29ed7efd4f854fcf7b8231653c131040fe",
+    "kr-corporate-action-bridge.csv.gz": "1c7f046c544d22fa4f7ef9e02d36e215562ee09f4d8ebcb8065415cca1e1c890",
+    "book-window-blockers.csv.gz": "1be836651151c8b9e860a24be3c80d625a22244015c117c387df1fae36e251ce"
+  },
+  "required_for_execution": {
+    "new_outcome_entrypoint_commit": null,
+    "new_outcome_entrypoint_content_sha256": null,
+    "exact_command_and_environment_digest": null,
+    "output_location": null,
+    "independent_review_attestation": null,
+    "owner_exact_hash_authorization": null
+  }
+}
