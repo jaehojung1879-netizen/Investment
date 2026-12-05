@@ -1,0 +1,2149 @@
+{
+ "construction": {
+  "french_us": {
+   "source": "Kenneth French Data Library",
+   "currency": "USD",
+   "dividends": "INCLUDED (Wout_Div files: price only)",
+   "universe": "CRSP NYSE/AMEX/NASDAQ common stock; NYSE breakpoints",
+   "rebalance": "annual (June) for accounting sorts; monthly for prior-return sorts",
+   "costs": "NONE",
+   "shortSelling": "paper long-short factors; long legs available as sorted portfolios",
+   "leverage": "NONE",
+   "vintage": "file header 'created using the 202609 CRSP database'; full history re-computed each update"
+  },
+  "french_intl": {
+   "source": "Kenneth French Data Library",
+   "currency": "USD",
+   "dividends": "INCLUDED",
+   "universe": "Bloomberg; 23 developed + emerging regions",
+   "rebalance": "annual (June) for accounting sorts; monthly for momentum",
+   "costs": "NONE",
+   "shortSelling": "paper long-short; long legs as portfolios",
+   "leverage": "NONE",
+   "vintage": "file header 'created using the 202610 Bloomberg database'; full history re-computed"
+  },
+  "aqr": {
+   "source": "AQR Data Sets",
+   "currency": "USD (global/country files)",
+   "dividends": "INCLUDED (excess returns over T-bill)",
+   "universe": "CRSP/XpressFeed; 24 developed countries + aggregates; KOREA NOT INCLUDED",
+   "rebalance": "monthly (QMJ, BAB, HML Devil); per paper",
+   "costs": "NONE",
+   "shortSelling": "self-financing long-short; BAB is beta-scaled and levered",
+   "leverage": "BAB legs scaled to beta 1",
+   "vintage": "'AQR reconstructs the full history each time the portfolios are updated'"
+  },
+  "jkp": {
+   "source": "Jensen-Kelly-Pedersen Global Factor Data",
+   "currency": "USD excess returns",
+   "dividends": "INCLUDED (excess over 1m T-bill)",
+   "universe": "CRSP/Compustat (WRDS); 93 countries; KOREA INCLUDED from 1988",
+   "rebalance": "monthly; tercile sorts with NYSE-type breakpoints",
+   "costs": "NONE",
+   "shortSelling": "long-short factor = pf3 - pf1 (signed by direction); long legs pf1/pf2/pf3 available",
+   "leverage": "NONE",
+   "vintage": "CSV member date 2026-04-14 inside the captured zips"
+  },
+  "osap": {
+   "source": "Open Source Asset Pricing (Chen-Zimmermann)",
+   "currency": "USD",
+   "dividends": "INCLUDED (CRSP returns)",
+   "universe": "CRSP/Compustat US; 200+ predictors replicated from published papers",
+   "rebalance": "per original paper; alt sets with holding periods 1/3/6/12m",
+   "costs": "NONE",
+   "shortSelling": "paper long-short; decile/quintile long legs available",
+   "leverage": "NONE",
+   "vintage": "Hugging Face revision ad1dfba5 (2026-10-28 release)"
+  }
+ },
+ "byFamilyRegion": {
+  "aqr|AUS": {
+   "series": 20,
+   "earliestFirst": "1985-11",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 444.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|AUT": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|Aggregate backwardation/contango": {
+   "series": 1,
+   "earliestFirst": "1900-01",
+   "medianFirst": "1900-01",
+   "latestLast": "2015-12",
+   "medianMonths": 1392,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 11
+  },
+  "aqr|All Macro Carry": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|All Macro Defensive": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|All Macro Market": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|All Macro Momentum": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|All Macro Multi-style": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|All Macro Value": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|All Stock Selection Defensive": {
+   "series": 1,
+   "earliestFirst": "1930-12",
+   "medianFirst": "1930-12",
+   "latestLast": "2026-02",
+   "medianMonths": 1143,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|All Stock Selection Momentum": {
+   "series": 1,
+   "earliestFirst": "1927-01",
+   "medianFirst": "1927-01",
+   "latestLast": "2026-02",
+   "medianMonths": 1190,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|All Stock Selection Multi-style": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|All Stock Selection Value": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|All asset classes Carry": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|All asset classes Defensive": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|All asset classes Momentum": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|All asset classes Multi-style": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|All asset classes Value": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|BEL": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|CAN": {
+   "series": 20,
+   "earliestFirst": "1982-03",
+   "medianFirst": "1984-07",
+   "latestLast": "2026-10",
+   "medianMonths": 507.0,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|CHE": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|CORP_XS": {
+   "series": 1,
+   "earliestFirst": "1926-01",
+   "medianFirst": "1926-01",
+   "latestLast": "2014-12",
+   "medianMonths": 1068,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 8
+  },
+  "aqr|Carry of equal-weight commodities portfolio": {
+   "series": 1,
+   "earliestFirst": "1900-01",
+   "medianFirst": "1900-01",
+   "latestLast": "2015-12",
+   "medianMonths": 1392,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 11
+  },
+  "aqr|Commodities Carry": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1123,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Commodities Market": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Commodities Momentum": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1123,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Commodities Multi-style": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1123,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Commodities Value": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1123,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Currencies Carry": {
+   "series": 1,
+   "earliestFirst": "1974-02",
+   "medianFirst": "1974-02",
+   "latestLast": "2026-02",
+   "medianMonths": 625,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|Currencies Momentum": {
+   "series": 1,
+   "earliestFirst": "1974-02",
+   "medianFirst": "1974-02",
+   "latestLast": "2026-02",
+   "medianMonths": 625,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|Currencies Multi-style": {
+   "series": 1,
+   "earliestFirst": "1974-02",
+   "medianFirst": "1974-02",
+   "latestLast": "2026-02",
+   "medianMonths": 625,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|Currencies Value": {
+   "series": 1,
+   "earliestFirst": "1974-04",
+   "medianFirst": "1974-04",
+   "latestLast": "2026-02",
+   "medianMonths": 623,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|DEU": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|DNK": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|ESP": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|Equity indices Carry": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Equity indices Defensive": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Equity indices Market": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Equity indices Momentum": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Equity indices Multi-style": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Equity indices Value": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Europe": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1988-07",
+   "latestLast": "2026-10",
+   "medianMonths": 459.0,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|Excess return of equal-weight commodities portfolio": {
+   "series": 1,
+   "earliestFirst": "1900-01",
+   "medianFirst": "1900-01",
+   "latestLast": "2015-12",
+   "medianMonths": 1392,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 11
+  },
+  "aqr|Excess return of long/short commodities portfolio": {
+   "series": 1,
+   "earliestFirst": "1900-01",
+   "medianFirst": "1900-01",
+   "latestLast": "2015-12",
+   "medianMonths": 1392,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 11
+  },
+  "aqr|Excess spot return of equal-weight commodities portfolio": {
+   "series": 1,
+   "earliestFirst": "1900-01",
+   "medianFirst": "1900-01",
+   "latestLast": "2015-12",
+   "medianMonths": 1392,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 11
+  },
+  "aqr|Excess spot return of long/short commodities portfolio": {
+   "series": 1,
+   "earliestFirst": "1900-01",
+   "medianFirst": "1900-01",
+   "latestLast": "2015-12",
+   "medianMonths": 1392,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 11
+  },
+  "aqr|FIN": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|FRA": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|Factor": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 1278,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 10
+  },
+  "aqr|Fixed income Carry": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Fixed income Defensive": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Fixed income Market": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Fixed income Momentum": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Fixed income Multi-style": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|Fixed income Value": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|GBR": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1988-07",
+   "latestLast": "2026-10",
+   "medianMonths": 459.0,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|GOVT_XS": {
+   "series": 1,
+   "earliestFirst": "1926-01",
+   "medianFirst": "1926-01",
+   "latestLast": "2014-12",
+   "medianMonths": 1068,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 8
+  },
+  "aqr|GRC": {
+   "series": 20,
+   "earliestFirst": "1988-09",
+   "medianFirst": "1996-07",
+   "latestLast": "2026-10",
+   "medianMonths": 391.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|Global": {
+   "series": 20,
+   "earliestFirst": "1982-03",
+   "medianFirst": "1984-07",
+   "latestLast": "2026-10",
+   "medianMonths": 507.0,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|Global Ex USA": {
+   "series": 20,
+   "earliestFirst": "1982-03",
+   "medianFirst": "1984-07",
+   "latestLast": "2026-10",
+   "medianMonths": 507.0,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|HKG": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|IRL": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 438.0,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|ISR": {
+   "series": 20,
+   "earliestFirst": "1994-12",
+   "medianFirst": "1996-07",
+   "latestLast": "2026-10",
+   "medianMonths": 363.0,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|ITA": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|Interest rate adjusted carry of equal-weight commodities portfolio": {
+   "series": 1,
+   "earliestFirst": "1900-01",
+   "medianFirst": "1900-01",
+   "latestLast": "2015-12",
+   "medianMonths": 1392,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 11
+  },
+  "aqr|Interest rate adjusted carry of long/short commodities portfolio": {
+   "series": 1,
+   "earliestFirst": "1900-01",
+   "medianFirst": "1900-01",
+   "latestLast": "2015-12",
+   "medianMonths": 1392,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 11
+  },
+  "aqr|Intl Stock Selection Defensive": {
+   "series": 1,
+   "earliestFirst": "1987-02",
+   "medianFirst": "1987-02",
+   "latestLast": "2026-02",
+   "medianMonths": 469,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|Intl Stock Selection Momentum": {
+   "series": 1,
+   "earliestFirst": "1985-01",
+   "medianFirst": "1985-01",
+   "latestLast": "2026-02",
+   "medianMonths": 494,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|Intl Stock Selection Multi-style": {
+   "series": 1,
+   "earliestFirst": "1984-07",
+   "medianFirst": "1984-07",
+   "latestLast": "2026-02",
+   "medianMonths": 500,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|Intl Stock Selection Value": {
+   "series": 1,
+   "earliestFirst": "1984-07",
+   "medianFirst": "1984-07",
+   "latestLast": "2026-02",
+   "medianMonths": 500,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|JPN": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1988-07",
+   "latestLast": "2026-10",
+   "medianMonths": 459.0,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|Large": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 2556,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 21
+  },
+  "aqr|Low": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 2556,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 21
+  },
+  "aqr|MOM": {
+   "series": 2,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2026-09",
+   "medianMonths": 559.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM1CM": {
+   "series": 1,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2010-06",
+   "medianMonths": 462,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM1EQ": {
+   "series": 1,
+   "earliestFirst": "1978-01",
+   "medianFirst": "1978-01",
+   "latestLast": "2010-06",
+   "medianMonths": 390,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM1EU": {
+   "series": 2,
+   "earliestFirst": "1974-02",
+   "medianFirst": "1974-02",
+   "latestLast": "2026-09",
+   "medianMonths": 541.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM1FI": {
+   "series": 1,
+   "earliestFirst": "1982-01",
+   "medianFirst": "1982-01",
+   "latestLast": "2010-06",
+   "medianMonths": 342,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 2
+  },
+  "aqr|MOM1FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2010-06",
+   "medianMonths": 378,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM1JP": {
+   "series": 2,
+   "earliestFirst": "1974-02",
+   "medianFirst": "1974-02",
+   "latestLast": "2026-09",
+   "medianMonths": 541.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM1UK": {
+   "series": 2,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2026-09",
+   "medianMonths": 566.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM1US": {
+   "series": 2,
+   "earliestFirst": "1972-02",
+   "medianFirst": "1972-02",
+   "latestLast": "2026-09",
+   "medianMonths": 565.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM1_VME_COM": {
+   "series": 1,
+   "earliestFirst": "1967-02",
+   "medianFirst": "1967-02",
+   "latestLast": "2025-01",
+   "medianMonths": 696,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|MOM1_VME_EQ": {
+   "series": 1,
+   "earliestFirst": "1978-01",
+   "medianFirst": "1978-01",
+   "latestLast": "2025-01",
+   "medianMonths": 565,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|MOM1_VME_FI": {
+   "series": 1,
+   "earliestFirst": "1983-01",
+   "medianFirst": "1983-01",
+   "latestLast": "2025-01",
+   "medianMonths": 505,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|MOM1_VME_FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2025-01",
+   "medianMonths": 553,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|MOM2CM": {
+   "series": 1,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2010-06",
+   "medianMonths": 462,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM2EQ": {
+   "series": 1,
+   "earliestFirst": "1978-01",
+   "medianFirst": "1978-01",
+   "latestLast": "2010-06",
+   "medianMonths": 390,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM2EU": {
+   "series": 2,
+   "earliestFirst": "1974-02",
+   "medianFirst": "1974-02",
+   "latestLast": "2026-09",
+   "medianMonths": 541.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM2FI": {
+   "series": 1,
+   "earliestFirst": "1982-01",
+   "medianFirst": "1982-01",
+   "latestLast": "2010-06",
+   "medianMonths": 342,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 2
+  },
+  "aqr|MOM2FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2010-06",
+   "medianMonths": 378,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM2JP": {
+   "series": 2,
+   "earliestFirst": "1974-02",
+   "medianFirst": "1974-02",
+   "latestLast": "2026-09",
+   "medianMonths": 541.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM2UK": {
+   "series": 2,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2026-09",
+   "medianMonths": 566.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM2US": {
+   "series": 2,
+   "earliestFirst": "1972-02",
+   "medianFirst": "1972-02",
+   "latestLast": "2026-09",
+   "medianMonths": 565.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM2_VME_COM": {
+   "series": 1,
+   "earliestFirst": "1967-02",
+   "medianFirst": "1967-02",
+   "latestLast": "2025-01",
+   "medianMonths": 696,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|MOM2_VME_EQ": {
+   "series": 1,
+   "earliestFirst": "1978-01",
+   "medianFirst": "1978-01",
+   "latestLast": "2025-01",
+   "medianMonths": 565,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|MOM2_VME_FI": {
+   "series": 1,
+   "earliestFirst": "1983-01",
+   "medianFirst": "1983-01",
+   "latestLast": "2025-01",
+   "medianMonths": 505,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|MOM2_VME_FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2025-01",
+   "medianMonths": 553,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|MOM3CM": {
+   "series": 1,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2010-06",
+   "medianMonths": 462,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM3EQ": {
+   "series": 1,
+   "earliestFirst": "1978-01",
+   "medianFirst": "1978-01",
+   "latestLast": "2010-06",
+   "medianMonths": 390,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM3EU": {
+   "series": 2,
+   "earliestFirst": "1974-02",
+   "medianFirst": "1974-02",
+   "latestLast": "2026-09",
+   "medianMonths": 541.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM3FI": {
+   "series": 1,
+   "earliestFirst": "1982-01",
+   "medianFirst": "1982-01",
+   "latestLast": "2010-06",
+   "medianMonths": 342,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 2
+  },
+  "aqr|MOM3FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2010-06",
+   "medianMonths": 378,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM3JP": {
+   "series": 2,
+   "earliestFirst": "1974-02",
+   "medianFirst": "1974-02",
+   "latestLast": "2026-09",
+   "medianMonths": 541.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM3UK": {
+   "series": 2,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2026-09",
+   "medianMonths": 566.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM3US": {
+   "series": 2,
+   "earliestFirst": "1972-02",
+   "medianFirst": "1972-02",
+   "latestLast": "2026-09",
+   "medianMonths": 565.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM3_VME_COM": {
+   "series": 1,
+   "earliestFirst": "1967-02",
+   "medianFirst": "1967-02",
+   "latestLast": "2025-01",
+   "medianMonths": 696,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|MOM3_VME_EQ": {
+   "series": 1,
+   "earliestFirst": "1978-01",
+   "medianFirst": "1978-01",
+   "latestLast": "2025-01",
+   "medianMonths": 565,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|MOM3_VME_FI": {
+   "series": 1,
+   "earliestFirst": "1983-01",
+   "medianFirst": "1983-01",
+   "latestLast": "2025-01",
+   "medianMonths": 505,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|MOM3_VME_FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2025-01",
+   "medianMonths": 553,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|MOMLS_VME_COM": {
+   "series": 1,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2025-01",
+   "medianMonths": 637,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|MOMLS_VME_EQ": {
+   "series": 1,
+   "earliestFirst": "1977-03",
+   "medianFirst": "1977-03",
+   "latestLast": "2025-01",
+   "medianMonths": 575,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|MOMLS_VME_FI": {
+   "series": 1,
+   "earliestFirst": "1983-01",
+   "medianFirst": "1983-01",
+   "latestLast": "2025-01",
+   "medianMonths": 505,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|MOMLS_VME_FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2025-01",
+   "medianMonths": 553,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|MOMLS_VME_JP90": {
+   "series": 1,
+   "earliestFirst": "1974-02",
+   "medianFirst": "1974-02",
+   "latestLast": "2026-09",
+   "medianMonths": 632,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|MOMLS_VME_ROE90": {
+   "series": 1,
+   "earliestFirst": "1974-02",
+   "medianFirst": "1974-02",
+   "latestLast": "2026-09",
+   "medianMonths": 632,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|MOMLS_VME_UK90": {
+   "series": 1,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2026-09",
+   "medianMonths": 657,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|MOMLS_VME_US90": {
+   "series": 1,
+   "earliestFirst": "1972-02",
+   "medianFirst": "1972-02",
+   "latestLast": "2026-09",
+   "medianMonths": 656,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|MOM^AA": {
+   "series": 2,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2025-01",
+   "medianMonths": 549.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM^CM": {
+   "series": 1,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2010-06",
+   "medianMonths": 462,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM^EQ": {
+   "series": 1,
+   "earliestFirst": "1978-01",
+   "medianFirst": "1978-01",
+   "latestLast": "2010-06",
+   "medianMonths": 390,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM^EU": {
+   "series": 1,
+   "earliestFirst": "1974-02",
+   "medianFirst": "1974-02",
+   "latestLast": "2011-07",
+   "medianMonths": 450,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM^FI": {
+   "series": 1,
+   "earliestFirst": "1982-01",
+   "medianFirst": "1982-01",
+   "latestLast": "2010-06",
+   "medianMonths": 342,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 2
+  },
+  "aqr|MOM^FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2010-06",
+   "medianMonths": 378,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM^JP": {
+   "series": 1,
+   "earliestFirst": "1974-02",
+   "medianFirst": "1974-02",
+   "latestLast": "2011-07",
+   "medianMonths": 450,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM^SS": {
+   "series": 2,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2026-09",
+   "medianMonths": 566.0,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|MOM^UK": {
+   "series": 1,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2011-07",
+   "medianMonths": 475,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|MOM^US": {
+   "series": 1,
+   "earliestFirst": "1972-02",
+   "medianFirst": "1972-02",
+   "latestLast": "2011-07",
+   "medianMonths": 474,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|Medium": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 2556,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 21
+  },
+  "aqr|NLD": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|NOR": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|NZL": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|North America": {
+   "series": 20,
+   "earliestFirst": "1982-03",
+   "medianFirst": "1984-07",
+   "latestLast": "2026-10",
+   "medianMonths": 507.0,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|P1 (low quality)": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 1278,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 10
+  },
+  "aqr|P10 (high quality)": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 1278,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 10
+  },
+  "aqr|P10-P1": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 1278,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 10
+  },
+  "aqr|P2": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 1278,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 10
+  },
+  "aqr|P3": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 1278,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 10
+  },
+  "aqr|P4": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 1278,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 10
+  },
+  "aqr|P5": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 1278,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 10
+  },
+  "aqr|P6": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 1278,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 10
+  },
+  "aqr|P7": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 1278,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 10
+  },
+  "aqr|P8": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 1278,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 10
+  },
+  "aqr|P9": {
+   "series": 1,
+   "earliestFirst": "1957-07",
+   "medianFirst": "1957-07",
+   "latestLast": "2026-09",
+   "medianMonths": 1278,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 10
+  },
+  "aqr|PRT": {
+   "series": 20,
+   "earliestFirst": "1986-08",
+   "medianFirst": "1992-08",
+   "latestLast": "2026-10",
+   "medianMonths": 417.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|Pacific": {
+   "series": 20,
+   "earliestFirst": "1985-11",
+   "medianFirst": "1988-07",
+   "latestLast": "2026-10",
+   "medianMonths": 459.0,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|Risk Free Rate": {
+   "series": 3,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-10",
+   "medianMonths": 1204,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 10
+  },
+  "aqr|SGP": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|SP500_XS": {
+   "series": 1,
+   "earliestFirst": "1926-01",
+   "medianFirst": "1926-01",
+   "latestLast": "2014-12",
+   "medianMonths": 1068,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 8
+  },
+  "aqr|SWE": {
+   "series": 20,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 443.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3.0
+  },
+  "aqr|Spot return of equal-weight commodities portfolio": {
+   "series": 1,
+   "earliestFirst": "1900-01",
+   "medianFirst": "1900-01",
+   "latestLast": "2015-12",
+   "medianMonths": 1392,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 11
+  },
+  "aqr|TSMOM": {
+   "series": 1,
+   "earliestFirst": "1985-01",
+   "medianFirst": "1985-01",
+   "latestLast": "2009-12",
+   "medianMonths": 300,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 2
+  },
+  "aqr|TSMOM^CM": {
+   "series": 1,
+   "earliestFirst": "1985-01",
+   "medianFirst": "1985-01",
+   "latestLast": "2009-12",
+   "medianMonths": 300,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 2
+  },
+  "aqr|TSMOM^EQ": {
+   "series": 1,
+   "earliestFirst": "1985-01",
+   "medianFirst": "1985-01",
+   "latestLast": "2009-12",
+   "medianMonths": 300,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 2
+  },
+  "aqr|TSMOM^FI": {
+   "series": 1,
+   "earliestFirst": "1985-01",
+   "medianFirst": "1985-01",
+   "latestLast": "2009-12",
+   "medianMonths": 300,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 2
+  },
+  "aqr|TSMOM^FX": {
+   "series": 1,
+   "earliestFirst": "1985-01",
+   "medianFirst": "1985-01",
+   "latestLast": "2009-12",
+   "medianMonths": 300,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 2
+  },
+  "aqr|US Stock Selection Defensive": {
+   "series": 1,
+   "earliestFirst": "1930-12",
+   "medianFirst": "1930-12",
+   "latestLast": "2026-02",
+   "medianMonths": 1143,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|US Stock Selection Momentum": {
+   "series": 1,
+   "earliestFirst": "1927-01",
+   "medianFirst": "1927-01",
+   "latestLast": "2026-02",
+   "medianMonths": 1190,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|US Stock Selection Multi-style": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|US Stock Selection Value": {
+   "series": 1,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-02",
+   "medianMonths": 1196,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 9
+  },
+  "aqr|USA": {
+   "series": 20,
+   "earliestFirst": "1926-07",
+   "medianFirst": "1926-07",
+   "latestLast": "2026-10",
+   "medianMonths": 1203.0,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 10.0
+  },
+  "aqr|VAL": {
+   "series": 2,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2026-09",
+   "medianMonths": 559.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|VAL1CM": {
+   "series": 1,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2010-06",
+   "medianMonths": 462,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL1EQ": {
+   "series": 1,
+   "earliestFirst": "1978-01",
+   "medianFirst": "1978-01",
+   "latestLast": "2010-06",
+   "medianMonths": 390,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL1EU": {
+   "series": 2,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2026-09",
+   "medianMonths": 452.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 3.5
+  },
+  "aqr|VAL1FI": {
+   "series": 1,
+   "earliestFirst": "1982-01",
+   "medianFirst": "1982-01",
+   "latestLast": "2010-06",
+   "medianMonths": 342,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 2
+  },
+  "aqr|VAL1FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2010-06",
+   "medianMonths": 378,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL1JP": {
+   "series": 2,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2026-09",
+   "medianMonths": 452.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 3.5
+  },
+  "aqr|VAL1UK": {
+   "series": 2,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2026-09",
+   "medianMonths": 452.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 3.5
+  },
+  "aqr|VAL1US": {
+   "series": 2,
+   "earliestFirst": "1972-02",
+   "medianFirst": "1972-02",
+   "latestLast": "2026-09",
+   "medianMonths": 565.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|VAL1_VME_COM": {
+   "series": 1,
+   "earliestFirst": "1970-07",
+   "medianFirst": "1970-07",
+   "latestLast": "2025-01",
+   "medianMonths": 655,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|VAL1_VME_EQ": {
+   "series": 1,
+   "earliestFirst": "1978-01",
+   "medianFirst": "1978-01",
+   "latestLast": "2025-01",
+   "medianMonths": 565,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VAL1_VME_FI": {
+   "series": 1,
+   "earliestFirst": "1983-01",
+   "medianFirst": "1983-01",
+   "latestLast": "2025-01",
+   "medianMonths": 505,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VAL1_VME_FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2025-01",
+   "medianMonths": 553,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VAL2CM": {
+   "series": 1,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2010-06",
+   "medianMonths": 462,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL2EQ": {
+   "series": 1,
+   "earliestFirst": "1978-01",
+   "medianFirst": "1978-01",
+   "latestLast": "2010-06",
+   "medianMonths": 390,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL2EU": {
+   "series": 2,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2026-09",
+   "medianMonths": 452.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 3.5
+  },
+  "aqr|VAL2FI": {
+   "series": 1,
+   "earliestFirst": "1982-01",
+   "medianFirst": "1982-01",
+   "latestLast": "2010-06",
+   "medianMonths": 342,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 2
+  },
+  "aqr|VAL2FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2010-06",
+   "medianMonths": 378,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL2JP": {
+   "series": 2,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2026-09",
+   "medianMonths": 452.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 3.5
+  },
+  "aqr|VAL2UK": {
+   "series": 2,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2026-09",
+   "medianMonths": 452.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 3.5
+  },
+  "aqr|VAL2US": {
+   "series": 2,
+   "earliestFirst": "1972-02",
+   "medianFirst": "1972-02",
+   "latestLast": "2026-09",
+   "medianMonths": 565.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|VAL2_VME_COM": {
+   "series": 1,
+   "earliestFirst": "1970-07",
+   "medianFirst": "1970-07",
+   "latestLast": "2025-01",
+   "medianMonths": 655,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|VAL2_VME_EQ": {
+   "series": 1,
+   "earliestFirst": "1978-01",
+   "medianFirst": "1978-01",
+   "latestLast": "2025-01",
+   "medianMonths": 565,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VAL2_VME_FI": {
+   "series": 1,
+   "earliestFirst": "1983-01",
+   "medianFirst": "1983-01",
+   "latestLast": "2025-01",
+   "medianMonths": 505,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VAL2_VME_FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2025-01",
+   "medianMonths": 553,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VAL3CM": {
+   "series": 1,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2010-06",
+   "medianMonths": 462,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL3EQ": {
+   "series": 1,
+   "earliestFirst": "1978-01",
+   "medianFirst": "1978-01",
+   "latestLast": "2010-06",
+   "medianMonths": 390,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL3EU": {
+   "series": 2,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2026-09",
+   "medianMonths": 452.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 3.5
+  },
+  "aqr|VAL3FI": {
+   "series": 1,
+   "earliestFirst": "1982-01",
+   "medianFirst": "1982-01",
+   "latestLast": "2010-06",
+   "medianMonths": 342,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 2
+  },
+  "aqr|VAL3FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2010-06",
+   "medianMonths": 378,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL3JP": {
+   "series": 2,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2026-09",
+   "medianMonths": 452.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 3.5
+  },
+  "aqr|VAL3UK": {
+   "series": 2,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2026-09",
+   "medianMonths": 452.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 3.5
+  },
+  "aqr|VAL3US": {
+   "series": 2,
+   "earliestFirst": "1972-02",
+   "medianFirst": "1972-02",
+   "latestLast": "2026-09",
+   "medianMonths": 565.0,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|VAL3_VME_COM": {
+   "series": 1,
+   "earliestFirst": "1970-07",
+   "medianFirst": "1970-07",
+   "latestLast": "2025-01",
+   "medianMonths": 655,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|VAL3_VME_EQ": {
+   "series": 1,
+   "earliestFirst": "1978-01",
+   "medianFirst": "1978-01",
+   "latestLast": "2025-01",
+   "medianMonths": 565,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VAL3_VME_FI": {
+   "series": 1,
+   "earliestFirst": "1983-01",
+   "medianFirst": "1983-01",
+   "latestLast": "2025-01",
+   "medianMonths": 505,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VAL3_VME_FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2025-01",
+   "medianMonths": 553,
+   "withLongOnlyLegs": 1,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VALLS_VME_COM": {
+   "series": 1,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2025-01",
+   "medianMonths": 637,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|VALLS_VME_EQ": {
+   "series": 1,
+   "earliestFirst": "1977-03",
+   "medianFirst": "1977-03",
+   "latestLast": "2025-01",
+   "medianMonths": 575,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VALLS_VME_FI": {
+   "series": 1,
+   "earliestFirst": "1983-01",
+   "medianFirst": "1983-01",
+   "latestLast": "2025-01",
+   "medianMonths": 505,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VALLS_VME_FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2025-01",
+   "medianMonths": 553,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VALLS_VME_JP90": {
+   "series": 1,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2026-09",
+   "medianMonths": 543,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VALLS_VME_ROE90": {
+   "series": 1,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2026-09",
+   "medianMonths": 543,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VALLS_VME_UK90": {
+   "series": 1,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2026-09",
+   "medianMonths": 543,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4
+  },
+  "aqr|VALLS_VME_US90": {
+   "series": 1,
+   "earliestFirst": "1972-02",
+   "medianFirst": "1972-02",
+   "latestLast": "2026-09",
+   "medianMonths": 656,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 5
+  },
+  "aqr|VAL^AA": {
+   "series": 2,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2025-01",
+   "medianMonths": 549.5,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|VAL^CM": {
+   "series": 1,
+   "earliestFirst": "1972-01",
+   "medianFirst": "1972-01",
+   "latestLast": "2010-06",
+   "medianMonths": 462,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL^EQ": {
+   "series": 1,
+   "earliestFirst": "1978-01",
+   "medianFirst": "1978-01",
+   "latestLast": "2010-06",
+   "medianMonths": 390,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL^EU": {
+   "series": 1,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2011-07",
+   "medianMonths": 361,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL^FI": {
+   "series": 1,
+   "earliestFirst": "1982-01",
+   "medianFirst": "1982-01",
+   "latestLast": "2010-06",
+   "medianMonths": 342,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 2
+  },
+  "aqr|VAL^FX": {
+   "series": 1,
+   "earliestFirst": "1979-01",
+   "medianFirst": "1979-01",
+   "latestLast": "2010-06",
+   "medianMonths": 378,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL^JP": {
+   "series": 1,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2011-07",
+   "medianMonths": 361,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL^SS": {
+   "series": 2,
+   "earliestFirst": "1972-02",
+   "medianFirst": "1972-02",
+   "latestLast": "2026-09",
+   "medianMonths": 565.0,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 4.0
+  },
+  "aqr|VAL^UK": {
+   "series": 1,
+   "earliestFirst": "1981-07",
+   "medianFirst": "1981-07",
+   "latestLast": "2011-07",
+   "medianMonths": 361,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "aqr|VAL^US": {
+   "series": 1,
+   "earliestFirst": "1972-02",
+   "medianFirst": "1972-02",
+   "latestLast": "2011-07",
+   "medianMonths": 474,
+   "withLongOnlyLegs": 0,
+   "medianNonOverlappingH120": 3
+  },
+  "french_intl|Asia_Pacific_ex_Japan": {
+   "series": 25,
+   "earliestFirst": "1990-07",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 436,
+   "withLongOnlyLegs": 22,
+   "medianNonOverlappingH120": 3
+  },
+  "french_intl|Developed": {
+   "series": 25,
+   "earliestFirst": "1990-07",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 436,
+   "withLongOnlyLegs": 22,
+   "medianNonOverlappingH120": 3
+  },
+  "french_intl|Developed_ex_US": {
+   "series": 25,
+   "earliestFirst": "1990-07",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 436,
+   "withLongOnlyLegs": 22,
+   "medianNonOverlappingH120": 3
+  },
+  "french_intl|Emerging": {
+   "series": 16,
+   "earliestFirst": "1989-07",
+   "medianFirst": "1991-07",
+   "latestLast": "2026-10",
+   "medianMonths": 424.0,
+   "withLongOnlyLegs": 14,
+   "medianNonOverlappingH120": 3.0
+  },
+  "french_intl|Europe": {
+   "series": 25,
+   "earliestFirst": "1990-07",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 436,
+   "withLongOnlyLegs": 22,
+   "medianNonOverlappingH120": 3
+  },
+  "french_intl|Japan": {
+   "series": 25,
+   "earliestFirst": "1990-07",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 436,
+   "withLongOnlyLegs": 22,
+   "medianNonOverlappingH120": 3
+  },
+  "french_intl|North_America": {
+   "series": 25,
+   "earliestFirst": "1990-07",
+   "medianFirst": "1990-07",
+   "latestLast": "2026-10",
+   "medianMonths": 436,
+   "withLongOnlyLegs": 22,
+   "medianNonOverlappingH120": 3
+  },
+  "french_us|US": {
+   "series": 372,
+   "earliestFirst": "1926-02",
+   "medianFirst": "1963-07",
+   "latestLast": "2026-09",
+   "medianMonths": 759.0,
+   "withLongOnlyLegs": 367,
+   "medianNonOverlappingH120": 6.0
+  },
+  "jkp|developed": {
+   "series": 153,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1986-02",
+   "latestLast": "2025-12",
+   "medianMonths": 473,
+   "withLongOnlyLegs": 153,
+   "medianNonOverlappingH120": 3
+  },
+  "jkp|emerging": {
+   "series": 153,
+   "earliestFirst": "1987-09",
+   "medianFirst": "1993-05",
+   "latestLast": "2025-12",
+   "medianMonths": 392,
+   "withLongOnlyLegs": 153,
+   "medianNonOverlappingH120": 3
+  },
+  "jkp|jpn": {
+   "series": 153,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1986-01",
+   "latestLast": "2025-12",
+   "medianMonths": 479,
+   "withLongOnlyLegs": 153,
+   "medianNonOverlappingH120": 3
+  },
+  "jkp|kor": {
+   "series": 153,
+   "earliestFirst": "1988-07",
+   "medianFirst": "1995-05",
+   "latestLast": "2025-12",
+   "medianMonths": 368,
+   "withLongOnlyLegs": 153,
+   "medianNonOverlappingH120": 3
+  },
+  "jkp|usa": {
+   "series": 153,
+   "earliestFirst": "1926-01",
+   "medianFirst": "1951-06",
+   "latestLast": "2025-12",
+   "medianMonths": 895,
+   "withLongOnlyLegs": 153,
+   "medianNonOverlappingH120": 7
+  },
+  "jkp|world": {
+   "series": 153,
+   "earliestFirst": "1926-01",
+   "medianFirst": "1951-06",
+   "latestLast": "2025-12",
+   "medianMonths": 895,
+   "withLongOnlyLegs": 153,
+   "medianNonOverlappingH120": 7
+  },
+  "jkp|world_ex_us": {
+   "series": 153,
+   "earliestFirst": "1986-01",
+   "medianFirst": "1986-02",
+   "latestLast": "2025-12",
+   "medianMonths": 473,
+   "withLongOnlyLegs": 153,
+   "medianNonOverlappingH120": 3
+  },
+  "osap|US": {
+   "series": 212,
+   "earliestFirst": "1926-01",
+   "medianFirst": "1954-07",
+   "latestLast": "2025-12",
+   "medianMonths": 864.0,
+   "withLongOnlyLegs": 212,
+   "medianNonOverlappingH120": 7.0
+  }
+ }
+}
