@@ -1,0 +1,292 @@
+{
+  "schema": "global-alpha-buffett-v1/hypothesis-map/1",
+  "purpose": "Distinct economic mechanisms behind long-horizon equity premia, with the original claim, the investable implementation, the estimand, opposing evidence and known limits. Organised by mechanism, not by paper count.",
+  "mechanismClasses": {
+    "A": "Compensation for bearing risk (premium survives arbitrage; should persist after publication; should co-move with bad states).",
+    "B": "Behavioural bias / slow information diffusion (mispricing; should decay after publication where arbitrage is cheap; stronger where limits to arbitrage bind).",
+    "C": "Institutional or structural constraint (leverage, benchmark, short-sale or capacity constraints; persists while the constraint persists).",
+    "D": "Statistical artefact, data defect or post-hoc selection (should vanish out of sample, pre-sample and after multiple-testing correction)."
+  },
+  "verificationLevels": {
+    "VERIFIED_PRIMARY_THIS_SESSION": "Numbers read from the primary document or dataset in this session.",
+    "VERIFIED_ABSTRACT_THIS_SESSION": "Headline result confirmed against the published abstract or publisher page in this session.",
+    "OSAP_SIGNALDOC": "Bibliographic facts (publication year, sample years, original t) from Chen-Zimmermann SignalDoc (captured, CC BY 4.0).",
+    "AUTHOR_KNOWLEDGE_TO_VERIFY": "Standard literature fact stated from domain knowledge; verify page/table before quoting a number."
+  },
+  "families": [
+    {
+      "id": "F01_MARKET",
+      "name": "Equity premium and long-horizon market predictability",
+      "originalClaim": "Stocks earn a premium over bills; dividend/earnings yields predict long-horizon market returns.",
+      "papers": [
+        {"cite": "Fama & French (1988), Dividend yields and expected stock returns, JFE 22", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Campbell & Shiller (1988), RFS 1", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"}
+      ],
+      "mechanism": ["A"],
+      "opposingEvidence": [
+        {"cite": "Goyal & Welch (2008), A comprehensive look at the empirical performance of equity premium prediction, RFS 21", "point": "Predictors fail out of sample against the historical mean.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Boudoukh, Richardson & Whitelaw (2008), The myth of long-horizon predictability, RFS 21", "point": "Long-horizon R^2 growth is largely mechanical from overlapping observations; long-horizon tests add little beyond the one-period test.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Stambaugh (1999), Predictive regressions, JFE 54", "point": "Persistent predictor bias in small samples.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Bessembinder (2018), Do stocks outperform Treasury bills?, JFE 129(3):440-457", "point": "Majority of CRSP common stocks since 1926 have lifetime buy-and-hold returns below one-month T-bills; ~4% of firms explain net wealth creation.", "verification": "VERIFIED_ABSTRACT_THIS_SESSION"}
+      ],
+      "estimand": "Market excess return over T-bill at horizon h; NOT a selection alpha.",
+      "investableImplementation": "Index ETF (SPY / 069500.KS). Market-timing claims are a different question from cross-sectional alpha.",
+      "knownLimits": "Overlapping long-horizon regressions inflate t-stats and R^2; effective sample at 10y is ~10 non-overlapping windows per century.",
+      "externalData": ["french:F-F_Research_Data_Factors (Mkt-RF, RF) 1926-07..2026-09", "aqr:Century-of-Factor-Premia (Equity indices Market)"]
+    },
+    {
+      "id": "F02_SIZE",
+      "name": "Size",
+      "originalClaim": "Small-cap stocks earn higher average returns than predicted by CAPM.",
+      "papers": [{"cite": "Banz (1981), JFE; sample 1926-1975, original t 3.07", "verification": "OSAP_SIGNALDOC"}],
+      "mechanism": ["A", "C", "D"],
+      "opposingEvidence": [
+        {"cite": "Post-1981 weakness; size premium concentrated in January and microcaps", "point": "Standard critique; Asness et al. (2018) 'Size matters, if you control your junk' (JFE) argue size revives after controlling for quality.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"}
+      ],
+      "estimand": "SMB long-short; small-cap long-only excess over market.",
+      "investableImplementation": "Small-cap long-only tilt; capacity and costs bind most here.",
+      "knownLimits": "Microcap-driven; trading-cost sensitive; NYSE-breakpoint choice matters (Hou-Xue-Zhang 2020).",
+      "externalData": ["french:Portfolios_Formed_on_ME", "jkp:market_equity", "osap:Size"]
+    },
+    {
+      "id": "F03_VALUE",
+      "name": "Value",
+      "originalClaim": "High book-to-market (or earnings/cash-flow yield) stocks outperform low.",
+      "papers": [
+        {"cite": "Basu (1977) EP, JF; sample 1957-1971", "verification": "OSAP_SIGNALDOC"},
+        {"cite": "Fama & French (1992), JF; BM sample 1963-1990, original t 5.71", "verification": "OSAP_SIGNALDOC"},
+        {"cite": "Fama & French (1993), JFE 33:3-56 (three-factor model)", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Lakonishok, Shleifer & Vishny (1994), JF; CF/P sample 1968-1990", "verification": "OSAP_SIGNALDOC"},
+        {"cite": "Asness & Frazzini (2013), The Devil in HML's Details, JPM (timely price in the denominator)", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"}
+      ],
+      "mechanism": ["A", "B"],
+      "competingExplanations": {
+        "A": "Distress / costly-reversibility risk (Fama-French; Zhang 2005).",
+        "B": "Extrapolation of past growth (Lakonishok-Shleifer-Vishny 1994)."
+      },
+      "opposingEvidence": [
+        {"cite": "Fama & French (2021), The value premium, RAPS 11(1)", "point": "Value premium lower in 1991-2019 than 1963-1991, but the difference is not statistically reliable given volatility.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Arnott, Harvey, Kalesnik & Linnainmaa (2021), Reports of value's death may be greatly exaggerated, FAJ 77(1)", "point": "2007-2020 drawdown largely explained by valuation-spread changes and intangibles.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"}
+      ],
+      "estimand": "HML long-short; high-BM long-only decile/tercile excess over market.",
+      "investableImplementation": "Value ETF / long-only top tercile; annual June rebalancing (French) or monthly (Devil/JKP).",
+      "knownLimits": "Book equity misses intangibles; definition choice (lagged vs timely price) changes the factor materially.",
+      "externalData": ["french:Portfolios_Formed_on_BE-ME (deciles VW/EW, 1926-07..)", "french:Developed/Emerging 5 factors", "aqr:The-Devil-in-HMLs-Details (24 developed, no KOR)", "jkp:be_me, at_me, ni_me, fcf_me, sale_me ... (value theme, KOR from 1988)"]
+    },
+    {
+      "id": "F04_MOMENTUM",
+      "name": "Cross-sectional momentum (and long-term reversal)",
+      "originalClaim": "Past 3-12 month winners outperform losers over the next 3-12 months; 3-5 year losers outperform winners.",
+      "papers": [
+        {"cite": "Jegadeesh & Titman (1993), JF; sample 1964-1989, original t 3.74", "verification": "OSAP_SIGNALDOC"},
+        {"cite": "Carhart (1997), On persistence in mutual fund performance, JF 52(1)", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "De Bondt & Thaler (1985), JF; LR reversal sample 1929-1982", "verification": "OSAP_SIGNALDOC"},
+        {"cite": "Asness, Moskowitz & Pedersen (2013), Value and momentum everywhere, JF 68(3)", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"}
+      ],
+      "mechanism": ["B"],
+      "opposingEvidence": [
+        {"cite": "Daniel & Moskowitz (2016), Momentum crashes, JFE 122", "point": "Severe crashes in rebounds after bear markets (1932, 2009); negatively skewed.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Momentum weak/absent in Japan (AMP 2013 report)", "point": "Cross-country non-replication in a major market.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Novy-Marx & Velikov (2016), A taxonomy of anomalies and their trading costs, RFS 29", "point": "High-turnover strategies lose much of their premium after costs.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"}
+      ],
+      "estimand": "UMD long-short at 1-12m; momentum is a SHORT-horizon claim with reversal at long horizons, which the 1-120m spec must be able to show.",
+      "investableImplementation": "Monthly-rebalanced long-only winners; turnover high.",
+      "knownLimits": "Monthly rebalancing means a 10-year compounded momentum return is NOT the return of holding the first winners for 10 years.",
+      "externalData": ["french:10_Portfolios_Prior_12_2, F-F_Momentum_Factor, F-F_LT_Reversal_Factor", "aqr:Value-and-Momentum-Everywhere", "jkp:ret_12_1, ret_6_1, ret_60_12", "osap:Mom12m, LRreversal, IntMom"]
+    },
+    {
+      "id": "F05_PROFITABILITY_QUALITY",
+      "name": "Profitability and quality",
+      "originalClaim": "More profitable / higher-quality firms earn higher returns despite higher valuations.",
+      "papers": [
+        {"cite": "Novy-Marx (2013), The other side of value, JFE; GP sample 1963-2010, original t 2.49 (VW)", "verification": "OSAP_SIGNALDOC"},
+        {"cite": "Fama & French (2015), A five-factor asset pricing model, JFE 116 (RMW)", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Asness, Frazzini & Pedersen (2019), Quality minus junk, RoAS 24(1)", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Ball et al. (2016), JFE; cash-based operating profitability sample 1963-2014", "verification": "OSAP_SIGNALDOC"}
+      ],
+      "mechanism": ["A", "B"],
+      "competingExplanations": {
+        "A": "q-theory / investment-based: given price, higher expected cash flow implies higher discount rate.",
+        "B": "Investors under-price persistent profitability (slow diffusion, lottery preference for junk)."
+      },
+      "opposingEvidence": [
+        {"cite": "Linnainmaa & Roberts (2018), RFS 31(7):2606-2649", "point": "Only 8 of 36 accounting anomalies significant pre-1963; most accounting anomalies consistent with data snooping; profitability is among the few that survive.", "verification": "VERIFIED_ABSTRACT_THIS_SESSION"}
+      ],
+      "estimand": "RMW / QMJ long-short; high-quality long-only tercile excess over market.",
+      "investableImplementation": "Quality ETF / long-only top tercile.",
+      "knownLimits": "Many quality definitions; QMJ is a composite (profitability, growth, safety, payout) so attribution is not unique.",
+      "externalData": ["french:Portfolios_Formed_on_OP, F-F_Research_Data_5_Factors_2x3", "aqr:Quality-Minus-Junk (USA from 1957-07; 24 developed; no KOR)", "jkp:gp_at, ope_be, qmj ... (quality theme)", "osap:GP, OperProf, OperProfRD, roaq"]
+    },
+    {
+      "id": "F06_LOW_RISK",
+      "name": "Low beta / low volatility (betting against beta)",
+      "originalClaim": "Low-beta stocks earn higher risk-adjusted returns; the security market line is too flat.",
+      "papers": [
+        {"cite": "Black, Jensen & Scholes (1972); Fama & MacBeth (1973) flat SML", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Ang, Hodrick, Xing & Zhang (2006), JF; idiosyncratic volatility sample 1963-2000", "verification": "OSAP_SIGNALDOC"},
+        {"cite": "Frazzini & Pedersen (2014), Betting against beta, JFE 111(1); sample 1929-2012, original t 7.12", "verification": "OSAP_SIGNALDOC"}
+      ],
+      "mechanism": ["C", "B"],
+      "competingExplanations": {
+        "C": "Leverage-constrained investors bid up high-beta stocks (Black 1972; Frazzini-Pedersen 2014).",
+        "B": "Lottery preference / benchmark-relative managers avoid low-beta (Baker, Bradley & Wurgler 2011)."
+      },
+      "opposingEvidence": [
+        {"cite": "Novy-Marx & Velikov (2022), Betting against betting against beta, JFE 143", "point": "BAB returns depend on non-standard construction (rank weighting, leverage to beta 1, beta estimation); conventional implementation much weaker.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"}
+      ],
+      "estimand": "BAB is a LEVERED long-short (long leg levered to beta 1). A long-only, unlevered investor cannot capture the BAB number; the relevant estimand is low-vol long-only vs market with beta < 1.",
+      "investableImplementation": "Min-vol ETF; unlevered low-beta long-only has lower absolute return in bull markets by construction.",
+      "knownLimits": "Leverage and financing cost are part of the strategy, not a detail.",
+      "externalData": ["french:Portfolios_Formed_on_BETA, Portfolios_Formed_on_VAR, Portfolios_Formed_on_RESVAR", "aqr:Betting-Against-Beta-Equity-Factors (no KOR)", "jkp:betabab_1260d, ivol_capm_252d, rvol_21d (low_risk theme)", "osap:BetaFP, IdioVol3F"]
+    },
+    {
+      "id": "F07_INVESTMENT_ASSET_GROWTH",
+      "name": "Investment / asset growth",
+      "originalClaim": "Firms that grow assets / invest aggressively earn lower subsequent returns.",
+      "papers": [
+        {"cite": "Titman, Wei & Xie (2004), JFQA; sample 1973-1996", "verification": "OSAP_SIGNALDOC"},
+        {"cite": "Cooper, Gulen & Schill (2008), Asset growth and the cross-section of stock returns, JF; sample 1968-2003, original t 8.45", "verification": "OSAP_SIGNALDOC"},
+        {"cite": "Fama & French (2015) CMA; Hou, Xue & Zhang (2015) q-factor model, RFS 28", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"}
+      ],
+      "mechanism": ["A", "B"],
+      "competingExplanations": {"A": "q-theory: low discount rate -> more investment.", "B": "Empire building / overinvestment rewarded by over-optimistic investors."},
+      "opposingEvidence": [
+        {"cite": "Linnainmaa & Roberts (2018)", "point": "Investment factor named among accounting anomalies most likely an artefact of data snooping (pre-1963 evidence).", "verification": "VERIFIED_ABSTRACT_THIS_SESSION"}
+      ],
+      "estimand": "CMA long-short; low-investment long-only tercile.",
+      "investableImplementation": "Long-only conservative-investment tilt.",
+      "knownLimits": "Overlaps heavily with value and net issuance.",
+      "externalData": ["french:Portfolios_Formed_on_INV, 5 factors CMA", "jkp:at_gr1, capx_gr1, noa_gr1a (investment theme)", "osap:AssetGrowth, Investment, InvGrowth"]
+    },
+    {
+      "id": "F08_ACCRUALS_EARNINGS_QUALITY",
+      "name": "Accruals and earnings quality",
+      "originalClaim": "High accruals (earnings not backed by cash) predict low returns because investors fixate on earnings.",
+      "papers": [
+        {"cite": "Sloan (1996), AR; sample 1962-1991, original t 4.71", "verification": "OSAP_SIGNALDOC"},
+        {"cite": "Richardson et al. (2005), JAE; DelCOA sample 1962-2001", "verification": "OSAP_SIGNALDOC"},
+        {"cite": "Piotroski (2000) F-score, JAR; sample 1976-1996", "verification": "OSAP_SIGNALDOC"}
+      ],
+      "mechanism": ["B", "D"],
+      "opposingEvidence": [
+        {"cite": "Green, Hand & Soliman (2011), Going, going, gone? The apparent demise of the accruals anomaly, Management Science 57", "point": "Accrual anomaly returns largely disappeared after ~2000, coinciding with hedge-fund attention.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"}
+      ],
+      "estimand": "Low-minus-high accrual long-short; low-accrual long-only.",
+      "investableImplementation": "Accounting screen; the Investment repository already has cash-conversion features (ocfToNetIncomePct).",
+      "knownLimits": "Strong candidate for post-publication decay test.",
+      "externalData": ["french:Portfolios_Formed_on_AC", "jkp:oaccruals_at, taccruals_at", "osap:Accruals, AbnormalAccruals, PS"]
+    },
+    {
+      "id": "F09_SHAREHOLDER_YIELD_ISSUANCE",
+      "name": "Shareholder yield, net issuance and payout",
+      "originalClaim": "Firms that return cash (buybacks + dividends, net of issuance) outperform; issuers underperform.",
+      "papers": [
+        {"cite": "Boudoukh, Michaely, Richardson & Roberts (2007), JF; payout yield sample 1984-2003", "verification": "OSAP_SIGNALDOC"},
+        {"cite": "Pontiff & Woodgate (2008), JF; share issuance sample 1970-2003, original t 7.08", "verification": "OSAP_SIGNALDOC"},
+        {"cite": "Daniel & Titman (2006), JF; composite equity issuance 1968-2003", "verification": "OSAP_SIGNALDOC"}
+      ],
+      "mechanism": ["B", "C"],
+      "competingExplanations": {"B": "Managers time the market (issue when overvalued, repurchase when undervalued).", "C": "Investment-based: issuance funds investment, linked to F07."},
+      "opposingEvidence": [{"cite": "Overlap with value and investment; spanned in multi-factor models", "point": "Incremental information after F03/F07 controls is the open question.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"}],
+      "estimand": "Low-minus-high net issuance; high net-payout long-only.",
+      "investableImplementation": "Shareholder-yield ETFs; Korean payout culture differs (value-up program from 2024).",
+      "knownLimits": "Korean buyback disclosure history and treasury-share cancellation differ materially from the US.",
+      "externalData": ["french:Portfolios_Formed_on_NI (net issues), D-P", "jkp:chcsho_12m, eqnpo_12m, netis_at, div12m_me", "osap:ShareIss1Y, ShareIss5Y, NetPayoutYield, CompEquIss"]
+    },
+    {
+      "id": "F10_PEAD",
+      "name": "Post-earnings-announcement drift",
+      "originalClaim": "Prices under-react to earnings surprises and drift in the surprise direction for ~60 trading days.",
+      "papers": [
+        {"cite": "Ball & Brown (1968), JAR", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Foster, Olsen & Shevlin (1984), AR; sample 1974-1981", "verification": "OSAP_SIGNALDOC"},
+        {"cite": "Bernard & Thomas (1989), JAR supplement", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Chan, Jegadeesh & Lakonishok (1996), JF; announcement return 1977-1992, original t 9.25", "verification": "OSAP_SIGNALDOC"}
+      ],
+      "mechanism": ["B"],
+      "opposingEvidence": [{"cite": "Chordia, Subrahmanyam & Tong (2014), JAE 58", "point": "Many anomalies, including earnings-based, attenuated in the high-liquidity post-2001 era.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"}],
+      "estimand": "Short horizon (1-3 months) by construction; not a 10-year claim.",
+      "investableImplementation": "Event-driven, high turnover; requires PIT announcement dates.",
+      "knownLimits": "Needs exact announcement timestamps; the Korean repository lacks a PIT earnings-surprise history (no consensus data).",
+      "externalData": ["jkp:niq_su, saleq_su", "osap:EarningsSurprise, AnnouncementReturn, RevenueSurprise"]
+    },
+    {
+      "id": "F11_LONG_HORIZON_STRUCTURE",
+      "name": "Horizon structure of factor premia",
+      "originalClaim": "Some premia are short-lived (momentum, PEAD), others persist for years (value, profitability) and some reverse (long-term reversal).",
+      "papers": [
+        {"cite": "Fama & French (2018), Volatility lessons, FAJ 74(3)", "point": "Even at 10-year horizons the probability of a negative realised value or size premium is material.", "verification": "VERIFIED_ABSTRACT_THIS_SESSION"},
+        {"cite": "Fama & French (2018), Long-horizon returns, RAPS 8(2)", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Ilmanen, Israel, Lee, Moskowitz & Thapar (2021), How do factor premia vary over time? A century of evidence, JOIM", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"}
+      ],
+      "mechanism": ["A", "B", "D"],
+      "opposingEvidence": [
+        {"cite": "Boudoukh, Richardson & Whitelaw (2008)", "point": "Overlap makes long-horizon statistics look stronger than the one-period information they contain.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"}
+      ],
+      "estimand": "Distinguish (i) annualised mean excess at horizon h, (ii) probability of beating the benchmark at h, (iii) residual alpha. Rising (ii) with flat (i) is volatility averaging, not stronger predictability.",
+      "investableImplementation": "Long-only legs held under the vendor's rebalancing rule.",
+      "knownLimits": "A rebalanced factor's 10-year compound is not a 10-year buy-and-hold of the first selection (NOT_ESTIMABLE from portfolio returns alone).",
+      "externalData": ["osap:PredictorAltPorts_HoldPer_1/3/6/12 (holding-period variants: the only captured source that varies the HOLDING period, not just the evaluation window)"]
+    },
+    {
+      "id": "F12_DECAY_AFTER_PUBLICATION",
+      "name": "Post-publication decay and arbitrage",
+      "originalClaim": "Published anomalies weaken out of sample and further after publication as arbitrageurs trade them.",
+      "papers": [
+        {"cite": "McLean & Pontiff (2016), Does academic research destroy stock return predictability?, JF 71(1)", "point": "97 predictors; returns 26% lower out of sample and 58% lower post-publication.", "verification": "VERIFIED_ABSTRACT_THIS_SESSION"},
+        {"cite": "Jacobs & Müller (2020), Anomalies across the globe: Once public, no longer existent?, JFE 135:213-230", "point": "241 anomalies, 39 markets; the US is the only market with a reliable post-publication decline.", "verification": "VERIFIED_ABSTRACT_THIS_SESSION"},
+        {"cite": "Chen & Zimmermann (2022), Open source cross-sectional asset pricing, CFR 11(2):207-264", "verification": "VERIFIED_ABSTRACT_THIS_SESSION"}
+      ],
+      "mechanism": ["B", "D"],
+      "opposingEvidence": [
+        {"cite": "Jensen, Kelly & Pedersen (2023), Is there a replication crisis in finance?, JF 78(5):2465-2518", "point": "Most of 153 factors replicate and work out of sample in 93 countries under a Bayesian model accounting for publication bias.", "verification": "VERIFIED_ABSTRACT_THIS_SESSION"}
+      ],
+      "estimand": "Ratio of post-publication to in-sample mean return per predictor, and its dependence on costs/arbitrage capital.",
+      "investableImplementation": "Not a strategy; a prior for how much of any published premium to expect.",
+      "knownLimits": "OSAP records publication YEAR only; SSRN first-posting dates are not captured, so 'first public date' is approximated by journal year.",
+      "externalData": ["theory/publication-timeline.csv (212 predictors)", "osap:PredictorPortsFull (in-sample/between/post windows derivable from SignalDoc)"]
+    },
+    {
+      "id": "F13_FACTOR_ZOO_MULTIPLE_TESTING",
+      "name": "Factor zoo, multiple testing and replication",
+      "originalClaim": "With hundreds of tested factors, conventional t > 2 hurdles produce many false discoveries.",
+      "papers": [
+        {"cite": "Harvey, Liu & Zhu (2016), ... and the cross-section of expected returns, RFS 29(1)", "point": "Recommends t > 3.0 for new factors.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"},
+        {"cite": "Hou, Xue & Zhang (2020), Replicating anomalies, RFS 33(5):2019-2133", "point": "With NYSE breakpoints and VW returns, 65% of 452 anomalies fail |t| >= 1.96; 82% fail t >= 2.78; replicated magnitudes much smaller than reported.", "verification": "VERIFIED_ABSTRACT_THIS_SESSION"},
+        {"cite": "Linnainmaa & Roberts (2018)", "point": "Out-of-sample backward and forward, anomaly means fall and correlations rise.", "verification": "VERIFIED_ABSTRACT_THIS_SESSION"}
+      ],
+      "mechanism": ["D"],
+      "opposingEvidence": [
+        {"cite": "Jensen, Kelly & Pedersen (2023)", "point": "Replication crisis claims overstated; evidence strengthened by many factors.", "verification": "VERIFIED_ABSTRACT_THIS_SESSION"},
+        {"cite": "Chen & Zimmermann (2022)", "point": "Clear predictors reproduce in open-source code; failures concentrated in liquidity/microcap constructions.", "verification": "AUTHOR_KNOWLEDGE_TO_VERIFY"}
+      ],
+      "estimand": "Share of a factor family that survives a pre-declared multiple-testing correction on a sample it was not discovered in.",
+      "knownLimits": "The disagreement is largely about construction (EW vs VW, microcaps, breakpoints) and the prior, not about the data.",
+      "externalData": ["theory/publication-timeline-summary.json (published t distribution: 133 of 186 reported at t >= 3)"]
+    },
+    {
+      "id": "F14_SKEWNESS_WINNER_CONCENTRATION",
+      "name": "Long-horizon skewness and extreme-winner concentration",
+      "originalClaim": "Single-stock long-horizon returns are extremely right-skewed: most stocks underperform bills, a few create most wealth.",
+      "papers": [
+        {"cite": "Bessembinder (2018), JFE 129(3):440-457", "verification": "VERIFIED_ABSTRACT_THIS_SESSION"},
+        {"cite": "Bessembinder, Chen, Choi & Wei (2023), Long-term shareholder returns: Evidence from 64,000 global stocks, FAJ 79(3)", "point": "1991-2020: 55.2% of US and 57.4% of non-US stocks underperform one-month T-bills over the full sample (secondary summary).", "verification": "VERIFIED_ABSTRACT_THIS_SESSION"}
+      ],
+      "mechanism": ["A", "D"],
+      "implicationForConcentratedBooks": "A 0-5 name book's median outcome can trail the index even when the expected value is positive; the repository's AGENTS notes already see this (Samsung/Hynix concentration in 2025-2026).",
+      "estimand": "Distribution (not mean) of single-stock buy-and-hold excess at 1-10 years; requires security-level data (CRSP / KRX), NOT_ESTIMABLE from portfolio files.",
+      "externalData": ["NOT_ESTIMABLE from captured portfolio-level sources; Korean single-stock analogue only from repository ledgers (separate lane)"]
+    },
+    {
+      "id": "F15_BUFFETT",
+      "name": "Buffett's alpha",
+      "originalClaim": "Berkshire's record is explained largely by leveraged exposure to cheap, safe, high-quality stocks, financed cheaply.",
+      "papers": [
+        {"cite": "Frazzini, Kabiller & Pedersen (2018), Buffett's Alpha, FAJ 74(4):35-55", "verification": "VERIFIED_PRIMARY_THIS_SESSION", "keyNumbers": "see buffett/buffett-alpha-evidence.json"}
+      ],
+      "mechanism": ["C", "A", "B"],
+      "estimand": "Berkshire excess return decomposed into market, size, value, momentum, BAB, QMJ, leverage and residual.",
+      "externalData": ["buffett/berkshire-published-performance-1965-2025.csv", "aqr:BAB, QMJ, Devil HML (USA)", "french:F-F factors, momentum"]
+    }
+  ]
+}
