@@ -7,7 +7,7 @@
 | --- | --- |
 | `prereg/iar-etf-v1.json` | 사전등록: 표본·결측 규칙·통제·추정량·기간·검정·비용/세금 시나리오·판정 규칙 |
 | `iar_etf_v1.py` | 러너. `--execute` + 승인 파일 없으면 거부. 월 NAV-TR만 입력 |
-| `tests/test_iar_etf_v1.py` | 합성 세계 11개(게이트, ETF별 독립 결측, SHA 불일치, 비운용 월, 계획된 우위/손실, 비용 단조) |
+| `tests/test_iar_etf_v1.py` | 합성 세계 13개(게이트, ETF별 독립 결측, SHA 불일치, 비운용 월, 계획된 우위/손실, 비용 단조) |
 
 ## 설계 요점
 - 추정량: ETF 대비 주 벤치마크의 월 로그 부(富)비 평균. NAV-TR의 펀드 보수 재차감 없음. 시장가 체결비용(ETF 초과 편도 bps), 배당세, 말기 양도세는 시나리오 격자.
@@ -18,17 +18,13 @@
 - GAB 사전분포는 평균 0만 기본. 구현 충실도는 선택 입력이 있을 때만(보조).
 - 공통기간 = 지역 내 적격 ETF 교집합. 한 ETF 결측이 나머지를 막지 않음(테스트됨).
 
-## 입력 슬롯(Codex Stage A가 채움)
-`research/iar_etf_v1/inputs/<ID>.csv`(비공개, 원본 비게시): `month_end,nav_tr[,px_tr,div_yield,fx,operated]` + `MANIFEST.json{ID:{sha256,receiptPath}}`. 필요 영수증: 공식 상품·상장/변경일(방법론 구간), 분배 ex/지급/금액/통화, 분할·합병, 일별 NAV/종가/공식 TR, 보수·스프레드. 사전 백필·지수 시뮬레이션 월은 `operated=0`이며 러너가 거부한다.
-
-## 승인·실행
-- 별도 ID `iar-etf-v1`, 잠금 `refs/tags/iar-etf-v1-execution-lock*`. GAB 승인 JSON·잠금·request.json 미사용(#402 원칙: 소유자 서명 커밋, 존재 조건부 태그, 아티팩트 우선 저장만 재사용 예정; 워크플로는 이 패킷에서 신규 작성하지 않음).
-- 승인 파일 `approval/approval.json`: `{"studyId":"iar-etf-v1","specSha256":..., "manifestSha256":...}` — 러너가 디스크 해시와 대조.
-- 명령:
-```bash
-python -I research/iar_etf_v1/iar_etf_v1.py --execute --spec research/iar_etf_v1/prereg/iar-etf-v1.json --inputs research/iar_etf_v1/inputs --approval research/iar_etf_v1/approval/approval.json --out OUT.json
-```
-- 검토: 비저자 exact-head 1회 + CI, 소유자 승인 1회(KR+US 한 패킷). 변경분만 재검토.
+## 입력(Stage A 연결, 2026-12-06 갱신)
+- Codex 고정 원천: 커밋 `2479f869`의 `research/iar_etf_v1_sources/source-manifest.json`(SHA-256 `89461214…946df`)과 `prepare_daily_sources.py`. 일별 정규 파일 `<ID>-levels.csv`(session, nav_ex_cash, market_close)·`<ID>-cash.csv`는 비공개 Cloud 경로이며 manifest의 펀드별 SHA-256과 대조한다.
+- **게이트 순서 수정:** 승인 전에는 spec·일별 manifest·변환 코드 해시만 검증하고 수익률은 계산하지 않는다. 월별 파생(분배금을 ex일 NAV로 재투자한 NAV-TR)은 승인 통과 후 같은 실행에서 만든다. 승인 파일 = `{studyId, specSha256, sourceManifestSha256, codeSha256{러너, prepare_daily_sources.py}}`.
+- **월말 정렬:** 양측이 모두 가진 실제 마지막 세션만 월말로 쓴다. 한쪽의 월 마지막 세션과 다르면 그 월은 제외하고 `sessionMismatchMonths`로 센다(재날짜 부여 없음).
+- **증거 범위:** KR(161510·279530)은 시장종가 경로를 NAV 경로 옆에 별도 표시하고 NAV−가격 차이를 진단으로 낸다. US(MTUM·SPMO·XMMO)는 시장종가·역사 체결비용 차단으로 **NAV-TR 증거만**이며 체결비용은 관측이 아닌 시나리오 격자다.
+- **방법 구간:** 구간 전환을 가로지르는 월은 어느 쪽에도 귀속하지 않고, 마지막 전환 이후만 `currentMethod`로 보고한다. KEEP은 `currentMethod` 순평균 > 0도 요구한다(미충족 시 최대 INCONCLUSIVE).
+- 승인 실행기가 다른 환경이면 허용된 비공개 전달 또는 공식 다운로드 후 SHA-256 일치가 필요하다(Codex 노트).
 
 ## 한계
 탐색적(과거 노출·지정 표본), 생존편향 미해결, NAV-TR 월 시리즈 가정, 세금·계좌 조건 미검증, 러너는 실제 데이터에서 미실행.

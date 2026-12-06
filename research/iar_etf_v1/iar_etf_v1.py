@@ -69,39 +69,79 @@ def holm(ps: dict[str, float | None]) -> dict[str, float | None]:
     return out
 
 
-def load_series(path: Path) -> dict:
-    rows = list(csv.DictReader(open(path, encoding="utf-8")))
-    months = [r["month_end"][:7] for r in rows]
-    if len(set(months)) != len(months) or months != sorted(months):
-        raise ValueError("DUPLICATE_OR_UNSORTED_MONTH")
-    for a, b in zip(months, months[1:]):
-        ya, ma = map(int, a.split("-"))
-        yb, mb = map(int, b.split("-"))
-        if (yb * 12 + mb) - (ya * 12 + ma) != 1:
-            raise ValueError("MONTH_GAP")
-    if any(r.get("operated", "1") != "1" for r in rows):
-        raise ValueError("NON_OPERATED_MONTH_PRESENT")
+def load_prepared(prep: Path, sym: str, manifest: dict, cutoff: str) -> dict:
+    """Daily levels+cash (Stage A canonical files, hash-verified) -> daily total-return indices.
 
-    def col(name):
-        return np.array([float(r[name]) if r.get(name) not in (None, "") else np.nan for r in rows])
-    return {"months": months, "nav": col("nav_tr"), "px": col("px_tr"), "div": col("div_yield"), "fx": col("fx")}
+    nav path: nav_ex_cash with cash reinvested at the ex-date NAV. px path: market_close the same way,
+    only when every session carries a close (otherwise None: no market-price evidence is invented).
+    """
+    fund = manifest["coverage"]["funds"].get(sym)
+    if fund is None:
+        raise ValueError("NO_RECEIPT")
+    lv, ch = prep / f"{sym}-levels.csv", prep / f"{sym}-cash.csv"
+    if not lv.exists() or not ch.exists():
+        raise ValueError("NO_INPUT_FILE")
+    if sha256(lv) != fund["levels_sha256"] or sha256(ch) != fund["cash_sha256"]:
+        raise ValueError("SHA256_MISMATCH")
+    rows = [r for r in csv.DictReader(open(lv, encoding="utf-8")) if r["session"] <= cutoff]
+    dates = [r["session"] for r in rows]
+    if not dates or dates != sorted(set(dates)):
+        raise ValueError("DUPLICATE_OR_UNSORTED_SESSION")
+    nav = np.array([float(r["nav_ex_cash"]) for r in rows])
+    mc = [r.get("market_close", "") for r in rows]
+    px = np.array([float(x) for x in mc]) if all(x not in ("", None) for x in mc) else None
+    if (nav <= 0).any() or (px is not None and (px <= 0).any()):
+        raise ValueError("NON_POSITIVE_LEVEL")
+    idx = {d: i for i, d in enumerate(dates)}
+    cash = np.zeros(len(dates))
+    for r in csv.DictReader(open(ch, encoding="utf-8")):
+        if r["ex_date"] > cutoff:
+            continue
+        if r["ex_date"] not in idx:
+            raise ValueError("CASH_EX_DATE_NOT_A_SESSION")
+        cash[idx[r["ex_date"]]] += float(r["gross_cash_per_share"])
+
+    def tri(level):
+        g = np.ones(len(level))
+        g[1:] = (level[1:] + cash[1:]) / level[:-1]
+        return np.cumprod(g)
+    return {"dates": dates, "nav": tri(nav), "px": tri(px) if px is not None else None,
+            "navLevel": nav, "cash": cash, "idx": idx, "segments": manifest["products"].get(sym, {}).get("methodSegments", [])}
 
 
-def monthly_log(nav: np.ndarray) -> np.ndarray:
-    return np.diff(np.log(nav))
+def month_ends(dates):
+    last = {}
+    for d in dates:
+        last[d[:7]] = d
+    return last
 
 
-def align(a: dict, b: dict, restrict: set | None = None):
-    common = [m for m in a["months"] if m in set(b["months"]) and (restrict is None or m in restrict)]
-    ia = {m: i for i, m in enumerate(a["months"])}
-    ib = {m: i for i, m in enumerate(b["months"])}
-    ret = []
-    for m in common[1:]:  # return for month m needs previous month in both and adjacency
-        pm = _prev(m)
-        if pm in ia and pm in ib and pm in common:
-            ret.append((m, np.log(a["nav"][ia[m]] / a["nav"][ia[pm]]), np.log(b["nav"][ib[m]] / b["nav"][ib[pm]]),
-                        a["div"][ia[m]], b["div"][ib[m]]))
-    return ret
+def pair_rows(a: dict, b: dict, path: str = "nav", restrict: set | None = None):
+    """Monthly rows on the ACTUAL last session both funds share; a month whose shared last session is not
+    each fund's own last session of that month is excluded and counted (never silently re-dated)."""
+    if path == "px" and (a["px"] is None or b["px"] is None):
+        return [], {"sessionMismatchMonths": 0}
+    common = sorted(set(a["dates"]) & set(b["dates"]))
+    la, lb, lc = month_ends(a["dates"]), month_ends(b["dates"]), month_ends(common)
+    ok, mism = {}, 0
+    for mo, d in lc.items():
+        if la[mo] == d and lb[mo] == d:
+            ok[mo] = d
+        else:
+            mism += 1
+    rows = []
+    for mo in sorted(ok):
+        pm = _prev(mo)
+        if pm not in ok or (restrict is not None and (mo not in restrict or pm not in restrict)):
+            continue
+        d0, d1 = ok[pm], ok[mo]
+        ra = np.log(a[path][a["idx"][d1]] / a[path][a["idx"][d0]])
+        rb = np.log(b[path][b["idx"][d1]] / b[path][b["idx"][d0]])
+        def dy(x):
+            lo, hi = x["idx"][d0], x["idx"][d1]
+            return float(x["cash"][lo + 1:hi + 1].sum() / x["navLevel"][lo])
+        rows.append((mo, d0, d1, ra, rb, dy(a), dy(b)))
+    return rows, {"sessionMismatchMonths": mism}
 
 
 def _prev(m: str) -> str:
@@ -110,6 +150,14 @@ def _prev(m: str) -> str:
     if mo == 0:
         y, mo = y - 1, 12
     return f"{y:04d}-{mo:02d}"
+
+
+def method_split(rows, segments, first_session):
+    """Rows crossing a method boundary are attributed to neither segment; current method = after the last boundary."""
+    bounds = sorted(s["from"] for s in segments if s["from"] > first_session)
+    cross = [r for r in rows if any(r[1] < b <= r[2] for b in bounds)]
+    cur = [r for r in rows if not bounds or r[1] >= bounds[-1]]
+    return cur, len(cross)
 
 
 def net_log(ret_etf, ret_bm, bps_etf, bps_bm, div_etf=None, div_bm=None, tax=0.0):
@@ -170,14 +218,13 @@ def terminal_tax(logw: float, rate: float) -> float:
     return math.log(w - rate * max(w - 1, 0)) if rate else logw
 
 
-def evaluate_etf(etf, bm, spec, months_restrict=None):
+def evaluate_rows(rows, spec):
     inf = spec["inference"]["bootstrap"]
-    rows = align(etf, bm, months_restrict)
     if len(rows) < spec["abstention"]["minOperatedMonthsForVerdict"]["value"]:
         return {"status": "SOURCE_BLOCKED", "reason": "BELOW_MIN_OPERATED_MONTHS", "months": len(rows)}
-    re_, rb_ = np.array([r[1] for r in rows]), np.array([r[2] for r in rows])
-    de_, db_ = np.array([r[3] for r in rows]), np.array([r[4] for r in rows])
-    res = {"status": "COMPUTED", "months": len(rows), "first": rows[0][0], "last": rows[-1][0], "scenarios": {}}
+    re_, rb_ = np.array([r[3] for r in rows]), np.array([r[4] for r in rows])
+    de_, db_ = np.array([r[5] for r in rows]), np.array([r[6] for r in rows])
+    res = {"status": "COMPUTED", "months": len(rows), "first": rows[0][2], "last": rows[-1][2], "scenarios": {}}
     for bps in spec["costScenarios"]["oneWayExecutionBps"]["grid"]:
         for tax in spec["costScenarios"]["dividendTaxRate"]["grid"]:
             key = f"bps{bps}_divtax{tax}"
@@ -241,41 +288,50 @@ def sleeve(re_, rb_, spec):
     return {"oneWayBps": bps, "turnoverSum": turn, **{k: v for k, v in nw_mean(adj).items() if k in ("n", "mean", "se", "t")}}
 
 
-def run(spec, inputs: Path, manifest: dict | None, require_receipts: bool):
+def run(spec, prepared: Path, manifest: dict):
+    cutoff = manifest["complete_month_cutoff"]
     series, errors = {}, {}
-    ids = [e["id"] for r in ("KR", "US") for e in spec["nominatedSample"][r]["etfs"]]
-    benches = {spec["nominatedSample"]["KR"]["primaryBenchmark"], spec["nominatedSample"]["US"]["primaryBenchmark"]}
-    for sid in set(ids) | benches:
-        p = inputs / f"{sid}.csv"
-        if not p.exists():
-            errors[sid] = "NO_INPUT_FILE"
-            continue
-        if require_receipts:
-            ent = (manifest or {}).get(sid)
-            if not ent or ent.get("sha256") != sha256(p):
-                errors[sid] = "SHA256_MISMATCH_OR_NO_RECEIPT"
-                continue
+    cfgs = spec["nominatedSample"]
+    ids = {e["id"] for r in ("KR", "US") for e in cfgs[r]["etfs"]} | {cfgs["KR"]["primaryBenchmark"], cfgs["US"]["primaryBenchmark"]}
+    for sid in ids:
         try:
-            series[sid] = load_series(p)
-        except ValueError as ex:
+            series[sid] = load_prepared(prepared, sid, manifest, cutoff)
+        except (ValueError, KeyError) as ex:
             errors[sid] = str(ex)
-    out = {"studyId": spec["studyId"], "evidenceClass": spec["evidenceClass"], "regions": {}}
+    out = {"studyId": spec["studyId"], "evidenceClass": spec["evidenceClass"], "cutoff": cutoff, "regions": {}}
     for region in ("KR", "US"):
-        cfg = spec["nominatedSample"][region]
+        cfg = cfgs[region]
         bm = cfg["primaryBenchmark"]
-        elig = [e["id"] for e in cfg["etfs"] if e["id"] in series and bm in series and e["id"] not in errors and bm not in errors]
+        elig = [e["id"] for e in cfg["etfs"] if e["id"] in series and bm in series]
+        paths = {i: {p: pair_rows(series[i], series[bm], p) for p in ("nav", "px")} for i in elig}
         common = None
         for i in elig:
-            s = set(series[i]["months"]) & set(series[bm]["months"])
-            common = s if common is None else common & s
-        reg = {"benchmark": bm, "eligibleEtfs": elig, "blocked": {e["id"]: errors.get(e["id"], errors.get(bm, "NO_INPUT")) for e in cfg["etfs"] if e["id"] not in elig}, "etfs": {}}
+            ms = {r[0] for r in paths[i]["nav"][0]}
+            common = ms if common is None else common & ms
+        reg = {"benchmark": bm, "eligibleEtfs": elig,
+               "blocked": {e["id"]: errors.get(e["id"], errors.get(bm, "NO_INPUT")) for e in cfg["etfs"] if e["id"] not in elig},
+               "etfs": {}}
         pfull, pcom = {}, {}
         for i in elig:
-            full = evaluate_etf(series[i], series[bm], spec)
-            com = evaluate_etf(series[i], series[bm], spec, common)
-            reg["etfs"][i] = {"full": full, "common": com}
-            for tag, d in (("full", full), ("common", com)):
-                sc = d.get("scenarios", {}).get("bps0_divtax0.0")
+            rows, info = paths[i]["nav"]
+            cur, crossing = method_split(rows, series[i]["segments"], series[i]["dates"][0])
+            full = evaluate_rows(rows, spec)
+            com = evaluate_rows([r for r in rows if r[0] in common and _prev(r[0]) in common], spec)
+            curr = evaluate_rows(cur, spec)
+            d = {"full": full, "common": com, "currentMethod": curr,
+                 "evidence": {"navPath": True, "marketPricePath": series[i]["px"] is not None and series[bm]["px"] is not None,
+                              "marketPriceNote": "market close available" if series[i]["px"] is not None and series[bm]["px"] is not None else "MARKET_CLOSE_BLOCKED: NAV-TR evidence only; execution cost is a scenario grid, not observed",
+                              **info, "methodCrossingMonthsExcludedFromCurrent": crossing},
+                 "month_ends": {"first": rows[0][2] if rows else None, "last": rows[-1][2] if rows else None}}
+            prow, pinfo = paths[i]["px"]
+            if prow:
+                px_stats = evaluate_rows(prow, spec)
+                d["marketPricePath"] = px_stats
+                if px_stats.get("status") == "COMPUTED" and full.get("status") == "COMPUTED":
+                    d["navMinusPriceMeanLogRel"] = full["scenarios"]["bps0_divtax0.0"]["mean"] - px_stats["scenarios"]["bps0_divtax0.0"]["mean"]
+            reg["etfs"][i] = d
+            for tag, x in (("full", full), ("common", com)):
+                sc = x.get("scenarios", {}).get("bps0_divtax0.0")
                 (pfull if tag == "full" else pcom)[i] = sc["pOneSidedPos"] if sc else None
         hf, hc = holm(pfull), holm(pcom)
         for i in elig:
@@ -303,7 +359,9 @@ def verdict(d, spec) -> str:
     key = "bps5_divtax0.0"  # base point; high-cost point checked below
     nf, nc = f["scenarios"][key], c["scenarios"][key]
     hi = c["scenarios"]["bps25_divtax0.0"]
-    if (d["holmCommon"] is not None and d["holmCommon"] < spec["inference"]["alphaOneSided"]
+    cm = d["currentMethod"]
+    cur_ok = cm.get("status") == "COMPUTED" and cm["scenarios"][key]["mean"] > 0
+    if (cur_ok and d["holmCommon"] is not None and d["holmCommon"] < spec["inference"]["alphaOneSided"]
             and nf["mean"] > 0 and nc["mean"] > 0 and hi["mean"] > 0):
         return "KEEP_FOR_PROSPECTIVE"
     if nf["mean"] < 0 and nc["mean"] < 0 and f["scenarios"][key]["t"] <= -Z95:
@@ -315,33 +373,42 @@ def canon(o) -> str:
     return json.dumps(o, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False, default=float)
 
 
-def execute_gate(spec_path: Path, inputs: Path, approval: Path, out: Path):
+CODE_FILES = ("research/iar_etf_v1/iar_etf_v1.py", "research/iar_etf_v1_sources/prepare_daily_sources.py")
+
+
+def execute_gate(spec_path: Path, source_manifest: Path, approval: Path, out: Path, root: Path):
+    """Verifies approval BEFORE any return is computed: spec, daily source manifest and the conversion code."""
     if out.exists():
         raise SystemExit("RESULT_ALREADY_EXISTS")
     if not approval.exists():
         raise SystemExit("NO_APPROVAL_FILE")
     ap = json.loads(approval.read_text())
-    man = inputs / "MANIFEST.json"
-    if not man.exists():
-        raise SystemExit("NO_MANIFEST")
-    if ap.get("studyId") != "iar-etf-v1" or ap.get("specSha256") != sha256(spec_path) or ap.get("manifestSha256") != sha256(man):
-        raise SystemExit("APPROVAL_DOES_NOT_MATCH_SPEC_OR_MANIFEST")
-    return json.loads(man.read_text())
+    if (ap.get("studyId") != "iar-etf-v1" or ap.get("specSha256") != sha256(spec_path)
+            or ap.get("sourceManifestSha256") != sha256(source_manifest)):
+        raise SystemExit("APPROVAL_DOES_NOT_MATCH_SPEC_OR_SOURCE_MANIFEST")
+    pinned = ap.get("codeSha256", {})
+    for f in CODE_FILES:
+        if pinned.get(f) != sha256(root / f):
+            raise SystemExit(f"APPROVAL_DOES_NOT_MATCH_CODE:{f}")
+    return json.loads(source_manifest.read_text())
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec", required=True)
-    ap.add_argument("--inputs", required=True)
+    ap.add_argument("--source-manifest", required=True)
+    ap.add_argument("--prepared-dir", required=True)
     ap.add_argument("--approval")
     ap.add_argument("--out")
+    ap.add_argument("--root", default=".")
     ap.add_argument("--execute", action="store_true")
     a = ap.parse_args(argv)
     if not a.execute:
         raise SystemExit("REFUSED: no performance is computed without --execute and an approval file")
     spec_path = Path(a.spec)
-    manifest = execute_gate(spec_path, Path(a.inputs), Path(a.approval or ""), Path(a.out))
-    res = run(json.loads(spec_path.read_text()), Path(a.inputs), manifest, True)
+    manifest = execute_gate(spec_path, Path(a.source_manifest), Path(a.approval or ""), Path(a.out), Path(a.root))
+    res = run(json.loads(spec_path.read_text()), Path(a.prepared_dir), manifest)
+    res["inputs"] = {"specSha256": sha256(spec_path), "sourceManifestSha256": sha256(Path(a.source_manifest))}
     Path(a.out).write_text(canon(res), encoding="utf-8")
     print(sha256(Path(a.out)))
 

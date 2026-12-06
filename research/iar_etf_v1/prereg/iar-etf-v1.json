@@ -1,57 +1,174 @@
 {
   "studyId": "iar-etf-v1",
-  "version": "1.0.0-stageB-draft",
+  "version": "1.1.0-stageB-draft",
   "evidenceClass": "EXPLORATORY_NOMINATED_SAMPLE_PAST_EXPOSED",
-  "status": "NOT_EXECUTED_AWAITING_STAGE_A_RECEIPTS_AND_OWNER_APPROVAL",
+  "status": "NOT_EXECUTED_STAGE_A_SOURCES_BOUND_AWAITING_OWNER_APPROVAL",
   "separateFrom": "global-alpha-buffett-v1 (its approval JSON, lock tag and request.json are never read or modified)",
   "lockRefPrefix": "refs/tags/iar-etf-v1-execution-lock",
   "nominatedSample": {
     "note": "Nominated, not a population, not survivorship-free. Codes/names/tickers are NOT source-approved until Stage A receipts exist. Additions only before any performance is seen; none after.",
-    "KR": {"currency": "KRW", "primaryBenchmark": "069500", "etfs": [
-      {"id": "161510", "name": "PLUS 고배당주 (to verify)", "parentControl": null},
-      {"id": "279530", "name": "KODEX 고배당주 (to verify)", "parentControl": null}]},
-    "US": {"currency": "USD", "primaryBenchmark": "SPY", "etfs": [
-      {"id": "MTUM", "primaryBenchmark": "SPY", "secondary": ["QQQ", "BROAD_PARENT_TBD"]},
-      {"id": "SPMO", "primaryBenchmark": "SPY", "secondary": ["QQQ"]},
-      {"id": "XMMO", "primaryBenchmark": "SPY", "secondary": ["QQQ", "MDY_UNVERIFIED_SAME_SIZE_PASSIVE"]}]}
+    "KR": {
+      "currency": "KRW",
+      "primaryBenchmark": "069500",
+      "etfs": [
+        {
+          "id": "161510",
+          "name": "PLUS 고배당주 (to verify)",
+          "parentControl": null
+        },
+        {
+          "id": "279530",
+          "name": "KODEX 고배당주 (to verify)",
+          "parentControl": null
+        }
+      ]
+    },
+    "US": {
+      "currency": "USD",
+      "primaryBenchmark": "SPY",
+      "etfs": [
+        {
+          "id": "MTUM",
+          "primaryBenchmark": "SPY",
+          "secondary": [
+            "QQQ",
+            "BROAD_PARENT_TBD"
+          ]
+        },
+        {
+          "id": "SPMO",
+          "primaryBenchmark": "SPY",
+          "secondary": [
+            "QQQ"
+          ]
+        },
+        {
+          "id": "XMMO",
+          "primaryBenchmark": "SPY",
+          "secondary": [
+            "QQQ",
+            "MDY_UNVERIFIED_SAME_SIZE_PASSIVE"
+          ]
+        }
+      ]
+    }
   },
   "abstention": {
     "perEtfIndependent": true,
-    "sourceBlockedIf": ["no Stage A receipt for etf or benchmark", "input sha256 mismatch", "month gap or duplicate month", "pre-launch/backfill/index-simulated months present in operated series", "nav_tr and benchmark nav_tr not on same dates"],
-    "minOperatedMonthsForVerdict": {"value": 36, "status": "AUTHOR_PROPOSAL_PENDING_OWNER"},
-    "methodChangeRule": "Months before a verified index/method change effective date are reported as separate segments; the current method's result is never back-applied. Segments come from Stage A receipts (field methodSegments)."
+    "sourceBlockedIf": [
+      "no Stage A receipt for etf or benchmark",
+      "input sha256 mismatch",
+      "month gap or duplicate month",
+      "pre-launch/backfill/index-simulated months present in operated series",
+      "nav_tr and benchmark nav_tr not on same dates"
+    ],
+    "minOperatedMonthsForVerdict": {
+      "value": 36,
+      "status": "AUTHOR_PROPOSAL_PENDING_OWNER"
+    },
+    "methodChangeRule": "Rows whose month interval crosses a methodSegments boundary are attributed to neither segment. currentMethod = rows starting at or after the last boundary inside the data span. KEEP requires currentMethod net mean > 0 with enough months; otherwise at most INCONCLUSIVE."
   },
   "returnBasis": {
-    "primary": "nav_tr (official/NAV total return, dividends reinvested; fund fees and internal costs already embedded, NEVER deducted again)",
+    "primary": "nav_ex_cash with gross cash reinvested at the ex-date NAV, on daily Stage A files; monthly series derived INSIDE the approved run (fund fees already embedded in NAV, never deducted again). US evidence is NAV-TR only (market close blocked); KR also has a market-close path reported beside it, and nav-minus-price gap is a diagnostic.",
     "currency": "KR in KRW, US in USD; no cross-currency CAGR comparison",
-    "krwInvestorFxAndTax": "separate scenarios only, require fx column; otherwise scenario = ABSTAIN"
+    "krwInvestorFxAndTax": "separate scenarios only, require fx column; otherwise scenario = ABSTAIN",
+    "monthEndRule": "actual last session present in BOTH funds; a month whose shared last session is not each fund's own last session is excluded and counted (sessionMismatchMonths), never re-dated"
   },
   "primaryEstimand": "mean monthly log wealth ratio (ETF over primary benchmark), net of market-price execution cost scenario",
-  "periods": ["FULL_SINCE_OPERATED_INCEPTION", "COMMON_WITHIN_REGION_FAMILY"],
-  "horizonsMonths": [6, 12, 24, 36, 48, 60],
+  "periods": [
+    "FULL_SINCE_OPERATED_INCEPTION",
+    "COMMON_WITHIN_REGION_FAMILY"
+  ],
+  "horizonsMonths": [
+    6,
+    12,
+    24,
+    36,
+    48,
+    60
+  ],
   "inference": {
     "se": "Newey-West Bartlett, lag floor(4*(T/100)^(2/9)); asymptotic normal p, labeled asymptotic",
-    "bootstrap": {"type": "moving_block", "blockMonths": 6, "replicates": 5000, "seed": 20261206},
+    "bootstrap": {
+      "type": "moving_block",
+      "blockMonths": 6,
+      "replicates": 5000,
+      "seed": 20261206
+    },
     "alphaOneSided": 0.05,
-    "primaryFamilies": {"KR": 2, "US": 3, "correction": "Holm within region"},
-    "auxiliaryFamily": {"size": 5, "correction": "Holm across all five, common-period tests"},
+    "primaryFamilies": {
+      "KR": 2,
+      "US": 3,
+      "correction": "Holm within region"
+    },
+    "auxiliaryFamily": {
+      "size": 5,
+      "correction": "Holm across all five, common-period tests"
+    },
     "power": "SE from NW; MDE80 one-sided = (1.645+0.8416)*SE; reported beside every estimate",
     "pGt05Rule": "never read as no economic edge; CI and economic loss risk are reported"
   },
   "costScenarios": {
-    "oneWayExecutionBps": {"grid": [0, 5, 10, 25, 50], "status": "SENSITIVITY_GRID_NOT_A_CLAIM", "basePointFromStageAReceipt": "observed spread/fee evidence per ETF"},
+    "oneWayExecutionBps": {
+      "grid": [
+        0,
+        5,
+        10,
+        25,
+        50
+      ],
+      "status": "SENSITIVITY_GRID_NOT_A_CLAIM",
+      "basePointFromStageAReceipt": "observed spread/fee evidence per ETF"
+    },
     "application": "grid = ETF one-way execution cost in excess of the benchmark; charged at entry and exit once per evaluation window; benchmark charged 0 (conservative against the ETF); verdict base point = 5 bps and high point = 25 bps are PLACEHOLDERS until Stage A spread receipts replace them",
-    "dividendTaxRate": {"grid": [0.0, 0.154], "status": "AUTHOR_KNOWLEDGE_TO_VERIFY_FOR_KOREAN_RESIDENT_ACCOUNT_TYPE", "needs": "div_yield column"},
-    "terminalGainTaxRate": {"grid": [0.0, 0.22], "status": "AUTHOR_KNOWLEDGE_TO_VERIFY_ACCOUNT_AND_HOLDING_PERIOD", "note": "applied to window-end gain per path"},
+    "dividendTaxRate": {
+      "grid": [
+        0.0,
+        0.154
+      ],
+      "status": "AUTHOR_KNOWLEDGE_TO_VERIFY_FOR_KOREAN_RESIDENT_ACCOUNT_TYPE",
+      "needs": "div_yield column"
+    },
+    "terminalGainTaxRate": {
+      "grid": [
+        0.0,
+        0.22
+      ],
+      "status": "AUTHOR_KNOWLEDGE_TO_VERIFY_ACCOUNT_AND_HOLDING_PERIOD",
+      "note": "applied to window-end gain per path"
+    },
     "ownerRiskNumbers": "NOT FIXED HERE (loss limits, listing-age minimum, MEC remain OWNER_DECISION)"
   },
-  "auxiliarySleeve": {"passiveWeight": 0.8, "sleeveWeight": 0.2, "rebalance": "month-end to target weights", "cost": "one-way bps x turnover", "purpose": "fixed-policy comparison only; not a risk budget or an investment change"},
+  "auxiliarySleeve": {
+    "passiveWeight": 0.8,
+    "sleeveWeight": 0.2,
+    "rebalance": "month-end to target weights",
+    "cost": "one-way bps x turnover",
+    "purpose": "fixed-policy comparison only; not a risk budget or an investment change"
+  },
   "priors": {
-    "gabShrinkage": {"model": "normal-normal on mean monthly log ratio", "priorMeans": [0.0], "priorSdMonthly": [0.0005, 0.001, 0.002], "status": "AUTHOR_PROPOSAL_PENDING_OWNER", "overlapPolicy": "prior mean from GAB is allowed only with an explicit non-overlap period declaration; default prior mean 0 only"},
+    "gabShrinkage": {
+      "model": "normal-normal on mean monthly log ratio",
+      "priorMeans": [
+        0.0
+      ],
+      "priorSdMonthly": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "status": "AUTHOR_PROPOSAL_PENDING_OWNER",
+      "overlapPolicy": "prior mean from GAB is allowed only with an explicit non-overlap period declaration; default prior mean 0 only"
+    },
     "fidelityDiagnostic": "optional gab_series file; correlation and mean difference on common months only; secondary; benchmark differences stated"
   },
   "verdictRules": {
-    "classes": ["KEEP_FOR_PROSPECTIVE", "INCONCLUSIVE", "REJECT", "SOURCE_BLOCKED"],
+    "classes": [
+      "KEEP_FOR_PROSPECTIVE",
+      "INCONCLUSIVE",
+      "REJECT",
+      "SOURCE_BLOCKED"
+    ],
     "SOURCE_BLOCKED": "any abstention condition",
     "KEEP_FOR_PROSPECTIVE": "Holm-adjusted one-sided p < 0.05 in COMMON period AND net mean log ratio > 0 in both periods at base cost scenario AND positive at the high-cost grid point reported with break-even bps",
     "REJECT": "net mean log ratio < 0 in both periods AND NW one-sided t <= -1.645 in FULL period",
@@ -59,13 +176,14 @@
     "note": "all candidates are reported by this rule including poor ones; no result promotes anything; prospective receipts are the only confirmation"
   },
   "inputContract": {
-    "dir": "research/iar_etf_v1/inputs (private; raw vendor files never committed)",
-    "file": "<ID>.csv with columns month_end,nav_tr[,px_tr,div_yield,fx,operated]; one row per month, month_end ascending; operated=1 required for every row used",
-    "manifest": "research/iar_etf_v1/inputs/MANIFEST.json {id: {sha256, receiptPath}} produced from Codex Stage A receipts (research/iar_etf_v1_sources/**)"
+    "stageAManifest": "research/iar_etf_v1_sources/source-manifest.json (pinned commit 2479f86984aa1556e4564cdaababfb86540777e5, sha256 89461214c34de8f7e4cb57f94b7ca22aa9ddfc911b946c07f76e7e8726f946df)",
+    "preparedFiles": "<prepared-dir>/<ID>-levels.csv (session,nav_ex_cash,market_close) and <ID>-cash.csv (ex_date,record_date,pay_date,gross_cash_per_share); sha256 verified against manifest coverage.funds[ID].levels_sha256/cash_sha256; private, raw vendor values never committed",
+    "cutoff": "manifest.complete_month_cutoff (2026-11-30)",
+    "controlsBeyondNominated": "MDY, IWB, QQQ, SPY available in Stage A manifest as controls only"
   },
   "execute": {
-    "command": "python -I research/iar_etf_v1/iar_etf_v1.py --execute --spec research/iar_etf_v1/prereg/iar-etf-v1.json --inputs research/iar_etf_v1/inputs --approval research/iar_etf_v1/approval/approval.json --out OUT.json",
-    "gate": "approval.json must carry specSha256 and manifestSha256 equal to the files on disk; result file must not already exist",
-    "approvalPath": "owner-signed commit adding approval.json only; separate from GAB approval; lock ref created absent-conditionally by the future execution workflow (not built here)"
+    "command": "python -I research/iar_etf_v1/iar_etf_v1.py --execute --spec research/iar_etf_v1/prereg/iar-etf-v1.json --source-manifest research/iar_etf_v1_sources/source-manifest.json --prepared-dir <PRIVATE_PREPARED_DIR> --approval research/iar_etf_v1/approval/approval.json --out OUT.json --root .",
+    "gate": "approval.json = {studyId, specSha256, sourceManifestSha256, codeSha256{runner, prepare_daily_sources.py}}; checked BEFORE any return is computed; prepared-file hashes checked per fund inside the run; result must not already exist",
+    "approvalPath": "owner-signed commit adding approval.json only; separate from GAB; lock ref created absent-conditionally by the future execution workflow (not built here)"
   }
 }
