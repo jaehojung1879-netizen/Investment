@@ -303,7 +303,6 @@ def lookthrough_cap(w, cap=0.10):
 
 def sk_test(st):
     c = st.ctx
-    names = c.names
     out = {}
     sig = []
     for d, f in c.months:
