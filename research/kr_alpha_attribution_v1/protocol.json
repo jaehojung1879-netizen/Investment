@@ -1,0 +1,64 @@
+{
+ "studyId": "kr-alpha-attribution-v1",
+ "evidenceClass": "POST_OUTCOME_EXPLORATORY_ATTRIBUTION_ON_EXPOSED_KR_HISTORY",
+ "frozenBefore": "any number of this study is computed; written after kr-investable-alpha-construction-v1 (#405) results were read",
+ "purpose": "Separate what the three #405 candidates earned from (a) holding Samsung Electronics and SK Hynix at a given weight, (b) industry and size allocation, (c) choosing companies inside those cells. No new strategy search.",
+ "inheritsUnchanged": {
+  "source": "research/kr_investable_alpha_construction_v1 at d8b2da51 (engine.py, strategies.py, run.py imported, never edited)",
+  "inputs": "signal-history 4ea107ed Phase B PIT matrix (digest 32e49b57...), replay-v16 Close/Volume, PIT Top120",
+  "population": "eligible = non-preferred, priced, E04_tradabilityGuard20 == 20, marketCap > 0, on the last weekly-grid date of each month",
+  "window": "run.primary_start (first month where B/M, E/P, momentum and ROA are measured on >= 60% of eligible names) to 2026-09-14",
+  "execution": "decision on the month's last weekly-grid date, executed at the next KR session close; zero-volume names frozen",
+  "costs": "buy 5.5bp; sell 5.5bp + dated KR sell tax (engine.SELL_TAX); cash earns zero"
+ },
+ "candidates": {
+  "C1_OCFP_TOP30_CW": "top 30% of eligible names by OCF/P percentile, cap-weighted, monthly (#405 A4_VALUE_OCFP_TOP30PCT_CW_M1)",
+  "C2_B5_QV_RAMOM_TILT": "ROA and value-composite both in the top half, cap x (1 - k + 2k x risk-adjusted-momentum pct), k = 1 (#405 B5_QUAL_VALUE_HALF_MOM_TILT)",
+  "C3_EP_TILT_K1": "whole eligible universe, cap x (1 - k + 2k x E/P pct), k = 1; a name without E/P keeps pct 0.5 (#405 A7_VALUE_EP_TILT_K1.0)"
+ },
+ "comparators": {
+  "U_CW": "eligible-universe cap weight (same population as the candidate)",
+  "KODEX_REPLAY": "069500.KS replay-v16 Close (frozen benchmark, unresolved accrual carried, not subtracted)",
+  "KODEX_OFFICIAL": "docs/audits/kr-alpha-atlas-phase-c-integrity/benchmark-reconciliation-corrected.json correctedBenchmarkQuotes: issuer (Samsung Asset Management) official ETF market close + official gross distributions reinvested at the ex-date close; used as an independent same-window reconciliation, never spliced with the replay series",
+  "SM_SEMIS_MATCHED": "Samsung Electronics and SK Hynix each at the candidate's own weight on that decision; the remaining weight on every other eligible name by cap weight",
+  "IM_INDUSTRY_MATCHED": "the candidate's weight per matrix industry, spread over every eligible name of that industry by cap weight (unknown industry is its own cell)",
+  "XM_EXPOSURE_MATCHED": "cells = {005930.KS}, {000660.KS}, and industry x size tercile for every other name (terciles of marketCap among the date's eligible names); the candidate's weight per cell spread over every eligible member of the cell by cap weight"
+ },
+ "decomposition": "annualised log excess is additive: L(C vs U) = L(SM vs U) [two-name weight] + L(XM vs SM) [industry and size allocation outside the two names] + L(C vs XM) [company choice inside cells]",
+ "b5Variants": {
+  "K1_QV_HALF_CW": "same screen, cap weight, no tilt",
+  "C2_B5_QV_RAMOM_TILT": "as above",
+  "B5_CAP10": "B5 weights water-filled to at most 10% per name, excess redistributed pro rata over names below the cap; if fewer than 10 names the cap becomes 1/n (equal weight). Primary cap.",
+  "B5_CAP20": "the same with 20%. Sensitivity only."
+ },
+ "ocfpPeers": {
+  "structure": "top 30% cap-weighted monthly, identical to C1, one signal swapped",
+  "signals": ["OCF/P (B03)", "B/M (B01)", "E/P (B02)", "D/P proxy", "ROA (C01)"],
+  "dpProxy": "DP_PROXY_REPLAY_MINUS_KRX_PRICE: sum over the trailing 252 sessions up to the decision date of the daily gap (1 + r_replay) / (1 + r_krx_as_traded) - 1, counting only gaps in (0.0005, 0.15); it reads only past sessions. It inherits the replay's partial distributions (vendor gaps) and is never called a dividend yield.",
+  "reconciliation": "OCF/P top 30% equal weight and top 10% equal weight are run to connect the cap-weighted result with kr-factor-anatomy-v1's equal-weight decile reading",
+  "exposureControl": "every peer is also compared with its own XM control"
+ },
+ "statistics": {
+  "headline": "annualised log excess L = ln(W_a / W_b) x 252 / sessions, also shown as relative CAGR exp(L) - 1 = (1 + CAGR_a) / (1 + CAGR_b) - 1",
+  "interval": "95% percentile interval of mean daily log excess x 252 from a moving-block bootstrap of daily log excess, block 252 sessions, 2000 draws, seed 7; the point estimate is the same statistic on the original series",
+  "reference": "CAGR_a - CAGR_b is shown beside it, never instead of it",
+  "splits": "pre2025 (sessions < 2025-01-01) and from2025; withSemis and exSemis, where exSemis removes the two names from the population before ranking and the comparator is the ex-semis universe CW",
+  "costs": "break-even cost multiple against each comparator from 1x and 2x cost paths"
+ },
+ "terminalTreatment": {
+  "headline": "TERMINAL_TOTAL_LOSS (a held name whose price series ends before the panel end is written to zero; conservative, no liquidation assumed)",
+  "sensitivity": "TERMINAL_AT_LAST_PRICE (post-hoc liquidation at the last priced close); reported only as a sensitivity",
+  "disclosure": "every terminal event a candidate held, with its weight"
+ },
+ "retentionRule": {
+  "retainedForProspectivePaperObservationIfAll": [
+   "L(C vs XM) > 0 under TERMINAL_TOTAL_LOSS",
+   "L(C vs XM) > 0 on pre2025 sessions",
+   "exSemis: L(C vs U_CW ex-semis) > 0",
+   "cost break-even multiple vs XM >= 2"
+  ],
+  "notRequired": "an interval excluding zero (none is expected at this sample size); intervals are reported",
+  "consequence": "a retained candidate gets a prospective paper rule and a research target book on the latest decision date; nothing is invested, no production file changes, no receipt is written"
+ },
+ "forbidden": ["changing any #405 rung, breadth, k or screen", "adding strategies after reading results without the POST_OUTCOME label", "subtracting the benchmark accrual", "assigning 0% to an unresolved terminal event", "calling the D/P proxy a dividend yield", "calling any result independent OOS"]
+}
