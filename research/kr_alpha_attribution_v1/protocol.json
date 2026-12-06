@@ -33,7 +33,13 @@
  },
  "ocfpPeers": {
   "structure": "top 30% cap-weighted monthly, identical to C1, one signal swapped",
-  "signals": ["OCF/P (B03)", "B/M (B01)", "E/P (B02)", "D/P proxy", "ROA (C01)"],
+  "signals": [
+   "OCF/P (B03)",
+   "B/M (B01)",
+   "E/P (B02)",
+   "D/P proxy",
+   "ROA (C01)"
+  ],
   "dpProxy": "DP_PROXY_REPLAY_MINUS_KRX_PRICE: sum over the trailing 252 sessions up to the decision date of the daily gap (1 + r_replay) / (1 + r_krx_as_traded) - 1, counting only gaps in (0.0005, 0.15); it reads only past sessions. It inherits the replay's partial distributions (vendor gaps) and is never called a dividend yield.",
   "reconciliation": "OCF/P top 30% equal weight and top 10% equal weight are run to connect the cap-weighted result with kr-factor-anatomy-v1's equal-weight decile reading",
   "exposureControl": "every peer is also compared with its own XM control"
@@ -60,5 +66,26 @@
   "notRequired": "an interval excluding zero (none is expected at this sample size); intervals are reported",
   "consequence": "a retained candidate gets a prospective paper rule and a research target book on the latest decision date; nothing is invested, no production file changes, no receipt is written"
  },
- "forbidden": ["changing any #405 rung, breadth, k or screen", "adding strategies after reading results without the POST_OUTCOME label", "subtracting the benchmark accrual", "assigning 0% to an unresolved terminal event", "calling the D/P proxy a dividend yield", "calling any result independent OOS"]
+ "forbidden": [
+  "changing any #405 rung, breadth, k or screen",
+  "adding strategies after reading results without the POST_OUTCOME label",
+  "subtracting the benchmark accrual",
+  "assigning 0% to an unresolved terminal event",
+  "calling the D/P proxy a dividend yield",
+  "calling any result independent OOS"
+ ],
+ "preOutcomeRevisions": [
+  {
+   "id": "R1",
+   "when": "before any number of this study was computed",
+   "change": "the from2025 slice (about 420 sessions) is shorter than two 252-session blocks, so its interval uses 63-session blocks; full and pre2025 keep 252",
+   "reason": "a 252-session block bootstrap needs at least two blocks"
+  },
+  {
+   "id": "R2",
+   "when": "before any number of this study was computed",
+   "change": "cost break-even against a traded comparator (U_CW, XM) scales the cost of BOTH books by the same multiple; against KODEX only the candidate's cost is scaled",
+   "reason": "both comparators are books that pay the same cost schedule; an ETF holding pays no modelled trading cost"
+  }
+ ]
 }
