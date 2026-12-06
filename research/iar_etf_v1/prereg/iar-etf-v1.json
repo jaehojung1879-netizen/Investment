@@ -1,6 +1,6 @@
 {
   "studyId": "iar-etf-v1",
-  "version": "1.1.0-stageB-draft",
+  "version": "1.2.0-stageB-draft",
   "evidenceClass": "EXPLORATORY_NOMINATED_SAMPLE_PAST_EXPOSED",
   "status": "NOT_EXECUTED_STAGE_A_SOURCES_BOUND_AWAITING_OWNER_APPROVAL",
   "separateFrom": "global-alpha-buffett-v1 (its approval JSON, lock tag and request.json are never read or modified)",
@@ -31,8 +31,8 @@
           "id": "MTUM",
           "primaryBenchmark": "SPY",
           "secondary": [
-            "QQQ",
-            "BROAD_PARENT_TBD"
+            "IWB",
+            "QQQ"
           ]
         },
         {
@@ -46,11 +46,16 @@
           "id": "XMMO",
           "primaryBenchmark": "SPY",
           "secondary": [
-            "QQQ",
-            "MDY_UNVERIFIED_SAME_SIZE_PASSIVE"
+            "MDY",
+            "QQQ"
           ]
         }
-      ]
+      ],
+      "controlNotes": {
+        "IWB": "large+mid Russell 1000 PROXY, not exact MSCI USA",
+        "MDY": "same S&P MidCap 400 parent market",
+        "QQQ": "supplemental Nasdaq-100; 2025-12-22 structure change flagged in Stage A"
+      }
     }
   },
   "abstention": {
@@ -64,7 +69,8 @@
     ],
     "minOperatedMonthsForVerdict": {
       "value": 36,
-      "status": "AUTHOR_PROPOSAL_PENDING_OWNER"
+      "status": "AUTHOR_PROPOSAL_PENDING_OWNER",
+      "note": "limits inference only (inferenceEligible); short segments are still reported descriptively"
     },
     "methodChangeRule": "Rows whose month interval crosses a methodSegments boundary are attributed to neither segment. currentMethod = rows starting at or after the last boundary inside the data span. KEEP requires currentMethod net mean > 0 with enough months; otherwise at most INCONCLUSIVE."
   },
@@ -99,7 +105,8 @@
     "primaryFamilies": {
       "KR": 2,
       "US": 3,
-      "correction": "Holm within region"
+      "correction": "Holm within region",
+      "holmDenominator": "registered 2/3/5; an unmeasured member counts with p=1 and status UNMEASURED_P1"
     },
     "auxiliaryFamily": {
       "size": 5,
@@ -117,7 +124,7 @@
         25,
         50
       ],
-      "status": "SENSITIVITY_GRID_NOT_A_CLAIM",
+      "status": "ILLUSTRATIVE_SENSITIVITY_GRID_NO_OBSERVED_HISTORICAL_COST; base 5 / high 25 are placeholders, not binding risk numbers",
       "basePointFromStageAReceipt": "observed spread/fee evidence per ETF"
     },
     "application": "grid = ETF one-way execution cost in excess of the benchmark; charged at entry and exit once per evaluation window; benchmark charged 0 (conservative against the ETF); verdict base point = 5 bps and high point = 25 bps are PLACEHOLDERS until Stage A spread receipts replace them",
@@ -127,7 +134,8 @@
         0.154
       ],
       "status": "AUTHOR_KNOWLEDGE_TO_VERIFY_FOR_KOREAN_RESIDENT_ACCOUNT_TYPE",
-      "needs": "div_yield column"
+      "needs": "div_yield column",
+      "label": "EX_DATE_YIELD_HAIRCUT_APPROXIMATION"
     },
     "terminalGainTaxRate": {
       "grid": [
@@ -135,9 +143,11 @@
         0.22
       ],
       "status": "AUTHOR_KNOWLEDGE_TO_VERIFY_ACCOUNT_AND_HOLDING_PERIOD",
-      "note": "applied to window-end gain per path"
+      "note": "HYPOTHETICAL flat rate on each path's own window gain; not a Korean-resident tax calculation"
     },
-    "ownerRiskNumbers": "NOT FIXED HERE (loss limits, listing-age minimum, MEC remain OWNER_DECISION)"
+    "ownerRiskNumbers": "NOT FIXED HERE (loss limits, listing-age minimum, MEC remain OWNER_DECISION)",
+    "baseOneWayBps": 5,
+    "highOneWayBps": 25
   },
   "auxiliarySleeve": {
     "passiveWeight": 0.8,
@@ -173,7 +183,8 @@
     "KEEP_FOR_PROSPECTIVE": "Holm-adjusted one-sided p < 0.05 in COMMON period AND net mean log ratio > 0 in both periods at base cost scenario AND positive at the high-cost grid point reported with break-even bps",
     "REJECT": "net mean log ratio < 0 in both periods AND NW one-sided t <= -1.645 in FULL period",
     "INCONCLUSIVE": "otherwise, including every p>0.05 positive or negative point estimate",
-    "note": "all candidates are reported by this rule including poor ones; no result promotes anything; prospective receipts are the only confirmation"
+    "note": "all candidates are reported by this rule including poor ones; no result promotes anything; prospective receipts are the only confirmation",
+    "tiers": "KEEP_FOR_PROSPECTIVE=STATISTICALLY_SUPPORTED; INCONCLUSIVE splits into ECONOMICALLY_POSITIVE_UNCERTAIN_LIMITED_PROSPECTIVE_OBSERVATION vs NOT_POSITIVE_UNCERTAIN; p>0.05 never stops or promotes"
   },
   "inputContract": {
     "stageAManifest": "research/iar_etf_v1_sources/source-manifest.json (pinned commit 2479f86984aa1556e4564cdaababfb86540777e5, sha256 89461214c34de8f7e4cb57f94b7ca22aa9ddfc911b946c07f76e7e8726f946df)",
@@ -183,7 +194,8 @@
   },
   "execute": {
     "command": "python -I research/iar_etf_v1/iar_etf_v1.py --execute --spec research/iar_etf_v1/prereg/iar-etf-v1.json --source-manifest research/iar_etf_v1_sources/source-manifest.json --prepared-dir <PRIVATE_PREPARED_DIR> --approval research/iar_etf_v1/approval/approval.json --out OUT.json --root .",
-    "gate": "approval.json = {studyId, specSha256, sourceManifestSha256, codeSha256{runner, prepare_daily_sources.py}}; checked BEFORE any return is computed; prepared-file hashes checked per fund inside the run; result must not already exist",
-    "approvalPath": "owner-signed commit adding approval.json only; separate from GAB; lock ref created absent-conditionally by the future execution workflow (not built here)"
+    "gate": "repo and approval path fixed in code; approval = {studyId, specSha256, sourceManifestSha256, codeSha256{2 files}, runtime{python,numpy} as printed by preflight, reviewedSha}; order: gate -> owner-signed approval commit + committed bytes == read bytes -> preflight of all files -> ONE absent-conditional lock ref -> compute; failure after lock is written beside the result and consumes the study",
+    "approvalPath": "owner-signed commit adding approval.json only; separate from GAB; lock ref created absent-conditionally by the future execution workflow (not built here)",
+    "preflight": "python -I research/iar_etf_v1/iar_etf_v1.py --preflight --spec ... --source-manifest ... --prepared-dir <PRIVATE_PREPARED_DIR> (reads/hashes all files, checks receipt schedule and counts, prints runtime; computes no return)"
   }
 }
