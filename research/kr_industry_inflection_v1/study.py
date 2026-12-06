@@ -16,6 +16,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "research" / "kr_alpha_attribution_v1"))
 import attrib as A  # noqa: E402
 
@@ -249,13 +250,13 @@ def summarize_events(rows):
 
 
 # --------------------------------------------------------------------------- calendar portfolios
-def basket_daily(ctx, months, tickers):
+def basket_daily(ctx, months, tickers, bound=A.HEAD):
     dec = []
     for d, f in months:
         m = members(f, tickers)
         w = (m.set_index("ticker").marketCap / m.marketCap.sum()).to_dict() if len(m) else {}
         dec.append((d, w))
-    sim = A.simulate_attr(ctx.panel, dec, ctx.start, ctx.end, A.HEAD)
+    sim = A.simulate_attr(ctx.panel, dec, ctx.start, ctx.end, bound)
     nav = sim["nav"]
     return nav.pct_change().fillna(0.0), dec
 
@@ -369,7 +370,7 @@ def main(src, inp_path, prelim_path, out):
         d = pd.Timestamp(e["date"])
         later = [x for k in ("FUND", "EXPORT") for x in events[k] if x["industry"] == e["industry"] and d < pd.Timestamp(x["date"]) <= d + pd.DateOffset(months=12)]
         follow.append({"industry": e["industry"], "date": e["date"], "fundamentalTurnFollowedWithin12m": bool(later)})
-    rep["informationOrder"] = {"eventClass": pd.DataFrame(cls).groupby(["source", "class"]).size().to_dict() if cls else {},
+    rep["informationOrder"] = {"eventClass": {f"{a}|{b}": int(n) for (a, b), n in pd.DataFrame(cls).groupby(["source", "class"]).size().items()} if cls else {},
                                "eventClassList": cls, "momFollowedByFundamentalTurn": follow,
                                "momFollowedShare": float(np.mean([f["fundamentalTurnFollowedWithin12m"] for f in follow])) if follow else None}
     # lead-lag
@@ -452,6 +453,11 @@ def main(src, inp_path, prelim_path, out):
     cal["incremental"] = {"UNPRICED_vs_MOM_EVENT": A.splits(navs["UNPRICED"], navs["MOM_EVENT"]), "FUND_vs_MOM_EVENT": A.splits(navs["FUND"], navs["MOM_EVENT"]),
                           "FUND_vs_MOM_STATE": A.splits(navs["FUND"], navs["MOM_STATE"]), "EXPORT_vs_MOM_EVENT": A.splits(navs["EXPORT"], navs["MOM_EVENT"]),
                           "MOM_EVENT_vs_ALL_BASKETS": A.splits(navs["MOM_EVENT"], navs["ALL_BASKETS"])}
+    bret_lp = {b: basket_daily(ctx, months, spec["tickers"], A.SENS)[0].reindex(sessions).fillna(0.0) for b, spec in BASKETS.items()}
+    navs_lp = {k: calendar(sessions, v, bret_lp, kret, months) for k, v in actives.items()}
+    cal["terminalAtLastPriceSensitivity"] = {k: A.splits(v, kodex) for k, v in navs_lp.items()}
+    cal["terminalAtLastPriceSensitivity"]["FUND_vs_MOM_EVENT"] = A.splits(navs_lp["FUND"], navs_lp["MOM_EVENT"])
+    cal["terminalAtLastPriceSensitivity"]["UNPRICED_vs_MOM_EVENT"] = A.splits(navs_lp["UNPRICED"], navs_lp["MOM_EVENT"])
     rep["calendarPortfolios"] = cal
     rep["basketBuyHoldVsKodex"] = {b: A.logex((1 + bret[b]).cumprod(), kodex) for b in BASKETS}
     # decision rule
