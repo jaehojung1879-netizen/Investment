@@ -28,20 +28,151 @@
  },
  "industries": {
   "rule": "fixed by primary business before any return is computed; a name counts only on decision dates when it is an eligible PIT Top120 member (non-preferred, priced, tradable); baskets are cap-weighted. Failed and delisted names are included where they were members.",
-  "SEMI": {"tickers": ["005930.KS", "000660.KS", "000990.KS", "042700.KS"], "export": "반도체"},
-  "SHIP": {"tickers": ["009540.KS", "010140.KS", "042660.KS", "329180.KS", "010620.KS", "067250.KS", "439260.KS", "082740.KS", "071970.KS"], "export": "선박류|선박"},
-  "AUTO": {"tickers": ["005380.KS", "000270.KS", "012330.KS", "204320.KS", "011210.KS", "003620.KS", "018880.KS"], "export": "자동차"},
-  "BATTERY": {"tickers": ["373220.KS", "006400.KS", "003670.KS", "450080.KS", "066970.KS", "020150.KS", "361610.KS", "005070.KS", "001570.KS", "336370.KS"], "export": "이차전지"},
-  "DEFENSE": {"tickers": ["047810.KS", "012450.KS", "064350.KS", "079550.KS", "272210.KS", "103140.KS"], "export": null},
-  "POWER_EQUIP": {"tickers": ["267260.KS", "298040.KS", "010120.KS", "062040.KS", "001440.KS", "103590.KS", "000500.KS"], "export": null},
-  "DISPLAY": {"tickers": ["034220.KS"], "export": "액정디바이스|평판디스플레이|디스플레이"},
-  "STEEL": {"tickers": ["005490.KS", "004020.KS", "016380.KS", "010520.KS"], "export": "철강제품"},
-  "PETROCHEM": {"tickers": ["011170.KS", "011780.KS", "006650.KS", "009830.KS"], "export": "석유화학"},
-  "REFINING": {"tickers": ["010950.KS", "096770.KS"], "export": "석유제품"},
-  "SHIPPING": {"tickers": ["011200.KS", "028670.KS", "117930.KS"], "export": null},
-  "BIO": {"tickers": ["068270.KS", "207940.KS", "128940.KS", "000100.KS", "302440.KS", "137310.KS", "019170.KS", "006280.KS"], "export": "바이오헬스"},
-  "INTERNET_GAMES": {"tickers": ["035420.KS", "035720.KS", "036570.KS", "251270.KS", "259960.KS"], "export": null},
-  "COSMETICS": {"tickers": ["090430.KS", "051900.KS", "002790.KS", "192820.KS", "161890.KS"], "export": null}
+  "SEMI": {
+   "tickers": [
+    "005930.KS",
+    "000660.KS",
+    "000990.KS",
+    "042700.KS"
+   ],
+   "export": "반도체"
+  },
+  "SHIP": {
+   "tickers": [
+    "009540.KS",
+    "010140.KS",
+    "042660.KS",
+    "329180.KS",
+    "010620.KS",
+    "067250.KS",
+    "439260.KS",
+    "082740.KS",
+    "071970.KS"
+   ],
+   "export": "선박류|선박"
+  },
+  "AUTO": {
+   "tickers": [
+    "005380.KS",
+    "000270.KS",
+    "012330.KS",
+    "204320.KS",
+    "011210.KS",
+    "003620.KS",
+    "018880.KS"
+   ],
+   "export": "자동차"
+  },
+  "BATTERY": {
+   "tickers": [
+    "373220.KS",
+    "006400.KS",
+    "003670.KS",
+    "450080.KS",
+    "066970.KS",
+    "020150.KS",
+    "361610.KS",
+    "005070.KS",
+    "001570.KS",
+    "336370.KS"
+   ],
+   "export": "이차전지"
+  },
+  "DEFENSE": {
+   "tickers": [
+    "047810.KS",
+    "012450.KS",
+    "064350.KS",
+    "079550.KS",
+    "272210.KS",
+    "103140.KS"
+   ],
+   "export": null
+  },
+  "POWER_EQUIP": {
+   "tickers": [
+    "267260.KS",
+    "298040.KS",
+    "010120.KS",
+    "062040.KS",
+    "001440.KS",
+    "103590.KS",
+    "000500.KS"
+   ],
+   "export": null
+  },
+  "DISPLAY": {
+   "tickers": [
+    "034220.KS"
+   ],
+   "export": "액정디바이스|평판디스플레이|디스플레이"
+  },
+  "STEEL": {
+   "tickers": [
+    "005490.KS",
+    "004020.KS",
+    "016380.KS",
+    "010520.KS"
+   ],
+   "export": "철강제품"
+  },
+  "PETROCHEM": {
+   "tickers": [
+    "011170.KS",
+    "011780.KS",
+    "006650.KS",
+    "009830.KS"
+   ],
+   "export": "석유화학"
+  },
+  "REFINING": {
+   "tickers": [
+    "010950.KS",
+    "096770.KS"
+   ],
+   "export": "석유제품"
+  },
+  "SHIPPING": {
+   "tickers": [
+    "011200.KS",
+    "028670.KS",
+    "117930.KS"
+   ],
+   "export": null
+  },
+  "BIO": {
+   "tickers": [
+    "068270.KS",
+    "207940.KS",
+    "128940.KS",
+    "000100.KS",
+    "302440.KS",
+    "137310.KS",
+    "019170.KS",
+    "006280.KS"
+   ],
+   "export": "바이오헬스"
+  },
+  "INTERNET_GAMES": {
+   "tickers": [
+    "035420.KS",
+    "035720.KS",
+    "036570.KS",
+    "251270.KS",
+    "259960.KS"
+   ],
+   "export": null
+  },
+  "COSMETICS": {
+   "tickers": [
+    "090430.KS",
+    "051900.KS",
+    "002790.KS",
+    "192820.KS",
+    "161890.KS"
+   ],
+   "export": null
+  }
  },
  "signalsAtMonthEnd": {
   "decisionDate": "last weekly-grid date of each month (same calendar as #405-#407), 2013-01 to 2026-09",
@@ -66,7 +197,14 @@
  },
  "calendarPortfolios": {
   "construction": "each month, equal weight across baskets with an event of the given type in the previous 12 decision dates (each basket cap-weighted over its current members); months with no active basket hold the official KODEX 200; a switching cost of buy 5.5bp / sell 5.5bp + tax on changed weight",
-  "portfolios": ["FUND", "EXPORT", "UNPRICED", "MOM_EVENT", "MOM_STATE (baskets with P6 > 0 on the date)", "ALL_BASKETS (all 14 baskets equal weight; the basket-universe effect)"],
+  "portfolios": [
+   "FUND",
+   "EXPORT",
+   "UNPRICED",
+   "MOM_EVENT",
+   "MOM_STATE (baskets with P6 > 0 on the date)",
+   "ALL_BASKETS (all 14 baskets equal weight; the basket-universe effect)"
+  ],
   "statistic": "annualised log excess vs official KODEX 200 with 252-session moving-block bootstrap 95% interval; pre2025 and from2025 reported (ex-post split)",
   "incremental": "UNPRICED vs MOM_EVENT, FUND vs MOM_EVENT, FUND vs MOM_STATE on common sessions"
  },
@@ -92,5 +230,24 @@
   "subtracting the benchmark accrual or splicing replay and official KODEX",
   "changing production, ledgers, seals or operating weights"
  ],
- "preOutcomeRevisions": []
+ "preOutcomeRevisions": [
+  {
+   "id": "R1",
+   "when": "while writing the code, before any return was read",
+   "change": "a preliminary operating-income value is admitted only if its scale is consistent with information visible at its own date: its stated prior-year OP within 0.5-2x of the visible formal q-4 value, or without a stated prior year its revenue within 0.2-5x of the formal q-4 revenue; otherwise the formal filing dates the quarter",
+   "reason": "parsed preliminary tables carry mixed units (백만원/억원/조원) and at least one mis-scaled early Samsung table; the guard uses only information visible on the preliminary date"
+  },
+  {
+   "id": "R2",
+   "when": "while writing the code, before any return was read",
+   "change": "X3 is missing when its latest reference month is more than 2 months before the decision month",
+   "reason": "31 monthly releases are missing from the archive; without this an old reading would be carried as current"
+  },
+  {
+   "id": "R3",
+   "when": "outcome-free pre-check of event dates (no forward return read)",
+   "change": "none; recorded fact: POWER_EQUIP has members on 91 of 164 dates and produced no FUND/EXPORT event; DEFENSE, POWER_EQUIP, SHIPPING, INTERNET_GAMES and COSMETICS have no export mapping",
+   "reason": "disclosure of which industries can contribute to which event type before outcomes are seen"
+  }
+ ]
 }
