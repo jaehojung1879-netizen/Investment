@@ -6,11 +6,36 @@
   "notAQuestion": "No new factor search, no parameter sweep, no broad database. The decision procedure below is fixed before any forward price is read; every threshold is a sign or an existing convention, not a fitted value.",
   "authorExposure": "The author has seen #408 (kr-industry-inflection-v1) and #409 (expectation-gap-alpha-v1, incl. short side) outcomes on these same baskets and periods. Nothing here is independent out-of-sample; only prospective receipts can be. Results are case evidence unless the sample rule below is met, and even then exploratory.",
   "industries": {
-    "SEMI": {"case": "AI semiconductors (memory/HBM)", "basket": "#408 SEMI (unchanged)", "exportItem": "반도체", "iip": "SEMI"},
-    "SHIP": {"case": "Shipbuilding", "basket": "#408 SHIP (unchanged)", "exportItem": "선박|선박류", "iip": "SHIP"},
-    "DEFENSE": {"case": "Defense", "basket": "#408 DEFENSE (unchanged)", "exportItem": null, "iip": null},
-    "BATTERY": {"case": "Secondary batteries", "basket": "#408 BATTERY (unchanged)", "exportItem": "이차전지", "iip": null},
-    "PETROCHEM": {"case": "Petrochemicals", "basket": "#408 PETROCHEM (unchanged)", "exportItem": "석유화학", "iip": "PETRO"}
+    "SEMI": {
+      "case": "AI semiconductors (memory/HBM)",
+      "basket": "#408 SEMI (unchanged)",
+      "exportItem": "반도체",
+      "iip": "SEMI"
+    },
+    "SHIP": {
+      "case": "Shipbuilding",
+      "basket": "#408 SHIP (unchanged)",
+      "exportItem": "선박|선박류",
+      "iip": "SHIP"
+    },
+    "DEFENSE": {
+      "case": "Defense",
+      "basket": "#408 DEFENSE (unchanged)",
+      "exportItem": null,
+      "iip": null
+    },
+    "BATTERY": {
+      "case": "Secondary batteries",
+      "basket": "#408 BATTERY (unchanged)",
+      "exportItem": "이차전지",
+      "iip": null
+    },
+    "PETROCHEM": {
+      "case": "Petrochemicals",
+      "basket": "#408 PETROCHEM (unchanged)",
+      "exportItem": "석유화학",
+      "iip": "PETRO"
+    }
   },
   "inputs": {
     "prices": "replay-v16 Close via the attribution harness (signal-history 4ea107ed); benchmark official KODEX 200 total return. Same scratch inputs as #409.",
@@ -67,5 +92,12 @@
     "batteryBefore2022": "이차전지 first-release exports begin late 2022; earlier battery demand is reported revenue.",
     "mission0607": "Codex Missions 06/07 underlying data are private; only their public conventions (Mission 07 FCFE requirement) are reused."
   },
-  "decisionRule": "No promotion, no production or seal change. A CONSISTENT direction only justifies prospective receipts of this procedure. Results on exposed history are never called independent OOS."
+  "decisionRule": "No promotion, no production or seal change. A CONSISTENT direction only justifies prospective receipts of this procedure. Results on exposed history are never called independent OOS.",
+  "preOutcomeRevisions": [
+    {
+      "id": "SD_R1_BATTERY_REVENUE_GAP_SUPPLEMENT",
+      "seenOutcomes": false,
+      "reason": "Outcome-free state check: LG Energy Solution (373220.KS, the largest BATTERY member after its 2022-01 listing) has no stored 매출액 line before FY2023 Q4 (only matched account labels were kept; the raw label is not in this store), so the BATTERY covered set fails the 50% cap rule from 2022-08 to 2026-02 and the battery downturn is UNDEFINED under the frozen rule. The frozen rule is NOT changed and no revenue is imputed. Added, descriptive only and never a decision input: supplyGrowthCapexOnly = capex TTM YoY on members with capex now and 12 months earlier (>= 50% cap), and gapSignCapexOnly = DEMAND_LEADS if D > 0 and D - S > 0, SUPPLY_LEADS if D - S < 0, else NEUTRAL (no buildup condition, since capex intensity needs revenue). Reported for every basket in the case tables."
+    }
+  ]
 }
