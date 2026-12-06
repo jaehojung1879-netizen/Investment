@@ -1,0 +1,68 @@
+{
+  "studyId": "regime-conditional-alpha-v1",
+  "tracks": ["A_REGIME_FACTOR_ATLAS", "B_CONSTRUCTION_EFFICIENCY_MINIMAL"],
+  "evidenceClass": "EXPLORATORY_DESCRIPTIVE_ON_EXPOSED_PUBLIC_HISTORY",
+  "frozenBeforeOutcomes": true,
+  "notIndependentOf": ["global-alpha-buffett-v1 E1/E1B/E2 (same vendor series, same exposed history; full-sample means are NOT new evidence)"],
+  "newInformation": "conditioning on ex-post and real-time market regimes; construction-axis comparisons on identical signals",
+  "sealedStudiesTouched": "none (GAB specs, results branches and lock tags are read-only references)",
+  "inputs": {
+    "rule": "re-fetch the exact GAB-pinned vendor files; a SHA-256 mismatch stops the affected track and is recorded as a new vintage, never substituted",
+    "rawCommitted": false,
+    "rights": {"french": "public research download, no redistribution of raw bytes", "jkp": "CC-BY-NC-4.0 with attribution", "osap": "CC-BY-4.0 with attribution", "aqr": "EXCLUDED (personal read-only terms)"}
+  },
+  "trackA": {
+    "markets": {
+      "US": {"market": "F-F_Research_Data_Factors Mkt-RF + RF (CRSP VW, USD)", "start": "1926-07"},
+      "KR": {"market": "JKP [kor]_[mkt] capped VW excess return (USD); leg-minus-market difference is RF-free", "currencyNote": "regimes are defined on the USD index: 1997 and 2008 KRW collapses are inside KR regimes"}
+    },
+    "legsLongOnly": {
+      "US_ALLCAP": "the 14 GAB E1 legs (same file/table/column)",
+      "US_LARGECAP": "BIG corner of FF 2x3 sorts: BIG HiPRIOR (6_Portfolios_ME_Prior_12_2), BIG HiBM (6_Portfolios_2x3), BIG HiCFP, BIG HiDP, BIG HiEP, BIG HiOP, BIG LoINV, and ME5 lowest-VAR / lowest-BETA cells of the 25 ME x VAR and ME x BETA sorts",
+      "KR": "the 14 GAB E2 tercile legs (JKP capped VW, n >= 5 stocks per month, longest valid run)"
+    },
+    "legsLongShortUS": ["UMD", "HML", "RMW", "CMA", "SMB"],
+    "excessDefinition": "monthly log(1+leg) - log(1+market); long-short factors are reported as their own return, never compared with the market",
+    "investabilityLabel": "ACADEMIC_PORTFOLIO_GROSS_OF_COSTS_NOT_INVESTABLE",
+    "expostRegimes": {
+      "index": "month-end market total-return level built from the market series",
+      "drawdownEpisode": "peak-to-recovery spell of the running-peak drawdown; depth = minimum level / peak - 1",
+      "priority": [
+        "CRASH: decline phase (peak..trough] of an episode with depth <= -20% whose decline lasts <= 6 months",
+        "GRINDING_BEAR: decline phase of a depth <= -20% episode lasting > 6 months",
+        "CORRECTION: decline phase of an episode with -20% < depth <= -10%",
+        "EARLY_REBOUND: the first 6 months after the trough of a depth <= -20% episode (or until the peak is regained)",
+        "RECOVERY: remaining months until the prior peak is regained, depth <= -20% episodes only",
+        "STRONG_UP: other months whose centred 12-month market return (t-5..t+6) >= +20%",
+        "MODERATE_UP: other months with centred 12-month return in [+5%, +20%)",
+        "SIDEWAYS: other months with centred 12-month return < +5%"
+      ],
+      "overlayNarrowLeadership": "US: centred 12-month return of the largest ME decile minus the equal average of the 10 ME deciles (VW) >= +10pp while the market is up; KR: largest market_equity tercile minus the equal average of the three terciles. Overlay only, reported separately",
+      "useRestriction": "EX-POST: describes mechanisms, never a trading input"
+    },
+    "realtimeStates": {
+      "knownAt": "end of month t, applied to month t+1 return",
+      "definitions": [
+        "RT_BEAR: drawdown from running peak >= 20% and level < 10-month SMA",
+        "RT_REBOUND: drawdown >= 20% and level >= 10-month SMA",
+        "RT_CORRECTION: 10% <= drawdown < 20%",
+        "RT_WEAK: drawdown < 10% and level < 10-month SMA",
+        "RT_UPTREND: drawdown < 10% and level >= 10-month SMA"
+      ]
+    },
+    "metricsPerLegState": ["months", "episodes (contiguous runs)", "mean monthly log excess and annualised", "monthly beat rate", "mean win", "mean loss", "payoff ratio", "episode-level beat rate (run sum > 0)", "share of full-sample log excess", "NW t (descriptive only)"],
+    "horizons": {"months": [6, 12, 24, 36, 48, 60], "statistics": ["overlapping beat rate", "non-overlapping window count", "worst window", "beat rate conditional on the real-time state at window start"]},
+    "subperiods": {"US": ["1926-07..1962-12", "1963-01..1999-12", "2000-01..end"], "KR": ["full valid run", "2013-01..end"]},
+    "concentrationCheck": "share of a leg's full-sample log excess delivered by its three largest contiguous regime runs, and the leg's excess with all depth <= -20% episodes (decline + early rebound + recovery) removed",
+    "descriptiveLabels": "sign pattern over UP (STRONG_UP+MODERATE_UP), SIDEWAYS, DOWN (CORRECTION+GRINDING_BEAR+CRASH), REBOUND (EARLY_REBOUND+RECOVERY); no winner, no promotion, no p-value verdict"
+  },
+  "trackB": {
+    "scope": "portfolio-level vendor data only; same signal, one construction axis moved at a time",
+    "B1_breadth": "VW top 10% vs top 20% vs top 30% of the same sort (Hi 10 / Qnt 5 / Hi 30) for BE-ME, CF-P, D-P, E-P, OP, INV(low), VAR(low), BETA(low); momentum D10 vs mean(D8..D10) labelled as an equal-mix approximation",
+    "B2_weighting": "EW vs VW of the same decile (EW carries a size tilt and is labelled so); all-cap decile vs BIG large-cap corner",
+    "B3_rebalance": "OSAP PredictorAltPorts HoldPer 1/3/6/12 for the same predictor, gross of costs; reported as the gross return given up or gained, with the break-even one-way cost per unit of turnover difference left OPEN because vendor turnover is not supplied",
+    "notTestableHere": ["cap x score weighting", "buffer rules", "few-name concentration on internal signals"],
+    "metrics": ["annualised excess vs market (or long-short mean for OSAP)", "tracking error", "information ratio", "relative MDD", "worst 36-month excess", "regime-split excess using Track A ex-post regimes"]
+  },
+  "decisionLanguage": "results inform research priority only; no model, weight, production or promotion change"
+}
