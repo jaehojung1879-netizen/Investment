@@ -343,7 +343,8 @@ def runtime_info():
 
 
 def preflight(spec, prepared: Path, manifest: dict) -> dict:
-    """Reads and hashes every input and checks the receipt schedule. Computes NO return."""
+    """Reads and hashes every input and checks schema, calendar and the receipt schedule. Computes NO return and no
+    level-derived statistic (no daily change, no diagnostic that selects a size or a date)."""
     problems, info = [], {"runtime": runtime_info(), "funds": {}}
     cutoff = manifest.get("cutoff")
     if cutoff is None or cutoff != manifest.get("coverage", {}).get("complete_month_cutoff"):
@@ -359,10 +360,7 @@ def preflight(spec, prepared: Path, manifest: dict) -> dict:
     for sym in sorted(need):
         try:
             series[sym] = load_levels(prepared, sym, manifest, cutoff)
-            lv = series[sym]["navLevel"]
-            ch = np.abs(np.diff(np.log(lv)))
-            info["funds"][sym] = {"sessions": len(lv), "first": series[sym]["dates"][0], "last": series[sym]["dates"][-1],
-                                  "maxAbsDailyLogNavChange": float(ch.max()), "onDate": series[sym]["dates"][int(ch.argmax()) + 1]}
+            info["funds"][sym] = {"sessions": len(series[sym]["dates"]), "first": series[sym]["dates"][0], "last": series[sym]["dates"][-1]}
         except (ValueError, KeyError) as ex:
             problems.append(f"{sym}:{ex}")
     pairs = manifest["coverage"]["pairs"]
@@ -411,11 +409,16 @@ def run(spec, prepared: Path, manifest: dict):
             errors[sid] = str(ex)
     out = {"studyId": spec["studyId"], "evidenceClass": spec["evidenceClass"], "cutoff": cutoff, "runtime": runtime_info(),
            "regions": {},
+           "inputDiagnosticsPostLockNoThreshold": {k: {"maxAbsDailyLogNavChange": float(np.abs(np.diff(np.log(v["navLevel"]))).max()),
+                                                       "onDate": v["dates"][int(np.abs(np.diff(np.log(v["navLevel"]))).argmax()) + 1]}
+                                                   for k, v in series.items()},
            "labels": {"dividendTax": "EX_DATE_YIELD_HAIRCUT_APPROXIMATION", "terminalGainTax": "HYPOTHETICAL_FLAT_RATE_NOT_KOREAN_RESIDENT_TAX",
                       "sleeve80_20": "FIXED_POLICY_MONTH_END_REBALANCE_COST=ONE_WAY_BPS_X_TURNOVER_NOT_OPTIMIZED",
                       "usEvidence": "NAV_TR_ONLY_MARKET_CLOSE_BLOCKED", "iwb": "LARGE_MID_PROXY_NOT_EXACT_MSCI_USA",
                       "cashReinvestment": "EX_DATE_LEVEL_NOT_PAY_DATE", "pathStats": "GROSS_OF_EXECUTION_COST"}}
     pvals, pstat = {}, {}
+    base_key = f"bps{spec['costScenarios']['baseOneWayBps']}_divtax0.0"  # primary inference is NET of the pre-specified base cost
+    out["primaryInferenceScenario"] = base_key
     for region in ("KR", "US"):
         cfg = cfgs[region]
         bm = cfg["primaryBenchmark"]
@@ -460,7 +463,7 @@ def run(spec, prepared: Path, manifest: dict):
                     d["secondaryControls"][ctrl] = {"status": "SOURCE_BLOCKED", "reason": errors.get(ctrl, "NO_INPUT")}
             reg["etfs"][i] = d
             for tag, x, tgt in (("full", full, pfull), ("common", com, pcom)):
-                sc = x.get("scenarios", {}).get("bps0_divtax0.0") if x.get("status") == "COMPUTED" else None
+                sc = x.get("scenarios", {}).get(base_key) if x.get("status") == "COMPUTED" else None
                 tgt[i] = sc["pOneSidedPos"] if sc else None
         hf, hc = holm(pfull), holm(pcom, pstat)
         for e in cfg["etfs"]:

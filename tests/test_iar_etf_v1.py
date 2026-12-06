@@ -103,6 +103,16 @@ def test_actual_manifest_shape_runs_and_keeps_first_return_month(tmp_path):
     assert m.preflight(SPEC, tmp_path, bad)["ok"] is False
 
 
+def test_holm_inputs_are_the_net_of_base_cost_p_values_not_precost(tmp_path):
+    world(tmp_path, drift=0.0001, n=120)
+    res = run_(tmp_path)
+    assert res["primaryInferenceScenario"] == "bps5_divtax0.0"
+    d = res["regions"]["US"]["etfs"]["MTUM"]
+    p5, p0 = (d["common"]["scenarios"][k]["pOneSidedPos"] for k in ("bps5_divtax0.0", "bps0_divtax0.0"))
+    assert p5 > p0  # cost lowers the mean, so the net p is the larger one
+    assert d["holmCommon"] >= min(1.0, p5) - 1e-12
+
+
 def test_preflight_ok_and_computes_no_return(tmp_path, monkeypatch):
     man = world(tmp_path)
     for name in ("attach_tr", "pair_rows", "evaluate_rows", "run"):
@@ -110,6 +120,8 @@ def test_preflight_ok_and_computes_no_return(tmp_path, monkeypatch):
     rep = m.preflight(SPEC, tmp_path, man)
     assert rep["ok"], rep["problems"]
     assert set(rep["funds"]) == set(KR + US) and "numpy" in rep["runtime"]
+    assert "maxAbsDailyLogNavChange" not in json.dumps(rep)
+    assert "inputDiagnosticsPostLockNoThreshold" not in json.dumps(rep)
 
 
 def test_preflight_catches_receipt_count_and_hash_problems(tmp_path):
@@ -129,8 +141,8 @@ def test_one_missing_etf_keeps_registered_family_and_other_etfs(tmp_path):
     assert us["etfs"]["XMMO"]["verdict"] == "SOURCE_BLOCKED"
     assert us["etfs"]["MTUM"]["verdict"] in ("KEEP_FOR_PROSPECTIVE", "INCONCLUSIVE", "REJECT")
     assert us["familySizeHolm"] == 3 and us["familySizeDesigned"] == 3
-    p = us["etfs"]["MTUM"]["full"]["scenarios"]["bps0_divtax0.0"]["pOneSidedPos"]
-    assert us["etfs"]["MTUM"]["holmFull"] >= min(1.0, p) - 1e-12
+    sc = us["etfs"]["MTUM"]["full"]["scenarios"]
+    assert us["etfs"]["MTUM"]["holmFull"] >= min(1.0, sc["bps5_divtax0.0"]["pOneSidedPos"]) - 1e-12
 
 
 def test_session_mismatch_gap_is_refused_not_compressed(tmp_path):
@@ -309,3 +321,15 @@ def test_approval_commit_must_be_owner_signed_single_file_child():
                 {**good, "parents": [{"sha": "q"}]}, {**good, "files": [{"filename": m.APPROVAL_PATH}, {"filename": "x"}]}):
         with pytest.raises(SystemExit, match="APPROVAL_COMMIT_NOT_TRUSTED"):
             m.verify_approval_commit("h", "r", b"x", api(bad))
+
+
+def test_stage_a_files_are_in_the_tree_byte_identical_to_the_pinned_commit():
+    root = ROOT.parents[1]
+    for f in m.CODE_FILES[1:]:
+        assert (root / f).exists()
+    out = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "-q", "2479f86984aa1556e4564cdaababfb86540777e5^{commit}"], capture_output=True, text=True)
+    if out.returncode == 0:  # commit reachable in this checkout
+        for f in ("research/iar_etf_v1_sources/source-manifest.json", m.CODE_FILES[1]):
+            pinned = subprocess.check_output(["git", "-C", str(root), "show", f"2479f86984aa1556e4564cdaababfb86540777e5:{f}"])
+            assert (root / f).read_bytes() == pinned
+    assert m.sha256(root / "research/iar_etf_v1_sources/source-manifest.json") == "89461214c34de8f7e4cb57f94b7ca22aa9ddfc911b946c07f76e7e8726f946df"

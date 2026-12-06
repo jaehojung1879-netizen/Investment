@@ -1,0 +1,774 @@
+{
+  "studyId": "iar-etf-v1",
+  "stage": "A",
+  "evidence": "SOURCE_INPUTS_ONLY_NOT_EXECUTED",
+  "capture_date_kst": "2026-12-06",
+  "decision": "NAV_CASH_SOURCE_AVAILABLE_5_OF_5_MARKET_CASH_SOURCE_AVAILABLE_2_OF_5",
+  "cutoff": "2026-11-30",
+  "stage_b_reference": "b4f1d66103fd55ccbed3cf70cb30a56887f76b31",
+  "input_schema": {
+    "levels": [
+      "session",
+      "nav_ex_cash",
+      "market_close"
+    ],
+    "cash": [
+      "ex_date",
+      "record_date",
+      "pay_date",
+      "gross_cash_per_share"
+    ]
+  },
+  "files": {
+    "069500_issuer_dist": {
+      "url": "https://www.samsungfund.com/excel-divid-list.do?id=2ETF01",
+      "bytes": 15360,
+      "sha256": "6d25e6eca4ed30cec356032889eedcc63d36057fb775ff2a3286354be6af1e17"
+    },
+    "069500_issuer_prices": {
+      "url": "https://www.samsungfund.com/excel_standar.do?fId=2ETF01&gijunYMD=20261204",
+      "bytes": 1210368,
+      "sha256": "6bdfce26f19b17a278ae9fec318b7313e29153070f887960a3284fac7414ae94"
+    },
+    "069500_ksd_cross": {
+      "url": "https://www.stock-tracker.co.kr/dividends/etf/069500",
+      "bytes": 217627,
+      "sha256": "0ab5a734558cbfa6e2d92e16a6f2842e9bd50dbb0350e3fdb2d48bd8a386e853"
+    },
+    "codex_202002_pdf": {
+      "url": "https://m.samsungfund.com/sheet/20200311/2ETF96_20200229.pdf",
+      "bytes": 1100015,
+      "sha256": "317f52947f98d51dad391013a8cf6963d63b0e2895092b9feaa6f82495de377b"
+    },
+    "codex_202103_pdf": {
+      "url": "https://m.samsungfund.com/sheet/20210421/2ETF96_20210331.pdf",
+      "bytes": 1032006,
+      "sha256": "2b92b596f8e4ffdfea0403e9a811eaadd7e3dc0781c4d6c0bf668d3b4a774f5f"
+    },
+    "codex_202303_pdf": {
+      "url": "https://m.samsungfund.com/sheet/20230408/2ETF96_20230331.pdf",
+      "bytes": 317647,
+      "sha256": "78db11162f3681b18059e83de5cbf9e5508c637b7cff45e0d166e88b4a557473"
+    },
+    "iwb_download": {
+      "url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239707&component=fundDownload&userType=individual",
+      "bytes": 3912034,
+      "sha256": "2289e68f1559d632c6b9ec685ec7bf8bc1805aeca44fd6056dab29b458e8c929"
+    },
+    "kodex_div_excel": {
+      "url": "https://www.samsungfund.com/excel-divid-list.do?id=2ETF96",
+      "bytes": 18432,
+      "sha256": "efda6d36a17f7f69e5ae280493fc3b88ea15f489f4e8e28ef04098de59e8037b"
+    },
+    "kodex_excel": {
+      "url": "https://www.samsungfund.com/excel_standar.do?fId=2ETF96&gijunYMD=20261204",
+      "bytes": 463872,
+      "sha256": "1fb25ec1e9f9f123060c4932b1136c9f744e3b45caeb54a4aed455cf82430c7b"
+    },
+    "kodex_ksd_cross": {
+      "url": "https://www.stock-tracker.co.kr/dividends/etf/279530",
+      "bytes": 179857,
+      "sha256": "80382f3bfc603e856644721d001e92e3fe30506946248c48f8438da55697dd6d"
+    },
+    "mdy_navhist": {
+      "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-mdy.xlsx",
+      "bytes": 201780,
+      "sha256": "495df73ebdc2ea446446fef2cce521bc686d288102e470cfa67690008e7a94dc"
+    },
+    "mtum_download": {
+      "url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=251614&component=fundDownload&userType=individual",
+      "bytes": 1999984,
+      "sha256": "1c8bb18d196f9b83bbe355c1e2f3f61567f0fc0d98d3faf57d5799c6fa42c7f8"
+    },
+    "pinned_069500": {
+      "url": "https://raw.githubusercontent.com/jaehojung1879-netizen/Investment/27922322bd64e755d96c403c95135275259ff780/docs/audits/kr-alpha-atlas-phase-c-integrity/benchmark-reconciliation-corrected.json",
+      "bytes": 201032,
+      "sha256": "58580c4370ec2c5afa124f849afbc4fa7b5c879012e75ebbd48ee7c7a0e659a9"
+    },
+    "pinned_spy_dual": {
+      "url": "https://raw.githubusercontent.com/jaehojung1879-netizen/Investment/27922322bd64e755d96c403c95135275259ff780/data/research/us-dual-benchmark-v1/spy-qqq-total-return.csv.gz",
+      "bytes": 132931,
+      "sha256": "a82c64b96ef56e672373240d0b6df317dadbdee8c845bfaa9725b16bb9625b50"
+    },
+    "plus_fun_cash": {
+      "url": "https://www.funetf.co.kr/api/public/product/view/etfdividend?itemId=KR7161510003&fundCd=KR5213AC3237&repFundCd=KR5213AC3237&gijunYmd=20261204&jangYmd=20261204&etfLtypeCd=11&etfStypeCd=1104&zeroinTypeLcd=20&page=0&size=30",
+      "bytes": 10907,
+      "sha256": "157cb66e0e5310b0de6b9fe5c0ab0c462de512ead40a90710a67fa660159e45c"
+    },
+    "plus_fun_daily": {
+      "url": "https://www.funetf.co.kr/api/public/product/view/etfnav?itemId=KR7161510003&fundCd=KR5213AC3237&repFundCd=KR5213AC3237&gijunYmd=20261204&jangYmd=20261204&etfLtypeCd=11&etfStypeCd=1104&zeroinTypeLcd=20&page=0&size=30&schNavTerm=A&schNavMode=T",
+      "bytes": 479513,
+      "sha256": "f41e2c4ba71c9984adababc5d921fb533f60526a33a7a754c2cf4dd685304478"
+    },
+    "plus_seibro_cross": {
+      "url": "https://www.stock-tracker.co.kr/dividends/etf/161510",
+      "bytes": 184418,
+      "sha256": "04881bffd330323a37895e45de760b393186047b115b69bf69ef3e9f749dc711"
+    },
+    "qqq_distribution": {
+      "url": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46090E103/distribution?idType=cusip&productType=ETF",
+      "bytes": 27437,
+      "sha256": "8cac48440d684d73a51016d1b98323b2ffd85a378bd82f987c43c807f0ae1aa2"
+    },
+    "qqq_navs": {
+      "url": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46090E103/navs?idType=cusip&productType=ETF&inceptionDate=1999-03-10",
+      "bytes": 173756,
+      "sha256": "5048a464fa2d59496aaf079a47217250d00d04cddb5853829e0d33d271b8831c"
+    },
+    "spmo_distribution": {
+      "url": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138E339/distribution?idType=cusip&productType=ETF",
+      "bytes": 13729,
+      "sha256": "bb8c0ddc45318fc0f6e4690f401159b51018568e9ef48039019cc0c5e26aa5cb"
+    },
+    "spmo_navs": {
+      "url": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138E339/navs?idType=cusip&productType=ETF&inceptionDate=2015-10-09",
+      "bytes": 170662,
+      "sha256": "1dffac3e8eb90578bb7fb75083790c749ad08edc1287c322767dd4b55b4023ac"
+    },
+    "spy_navhist": {
+      "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-spy.xlsx",
+      "bytes": 279679,
+      "sha256": "f8ad61e4defc0a8ad9490d78a9de1c8eb394818e47dd2849cffe35013b6bec38"
+    },
+    "ssga_dist_xls": {
+      "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx",
+      "bytes": 587969,
+      "sha256": "8a300282cc92565346d8e0a9d0bacda343524d6c6e168fe331e8f13deb139837"
+    },
+    "xmmo_distribution": {
+      "url": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46137V464/distribution?idType=cusip&productType=ETF",
+      "bytes": 18267,
+      "sha256": "61c48adb4d367ab65a4a7cf4861d0c9c08846e79aa29b08907983c5d6b7fe797"
+    },
+    "xmmo_navs": {
+      "url": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46137V464/navs?idType=cusip&productType=ETF&inceptionDate=2005-03-03",
+      "bytes": 171092,
+      "sha256": "cee60bbdcd23c2503fb85668563f8bc363e6eaaf792c7af9ac541d87eab4413d"
+    }
+  },
+  "coverage": {
+    "funds": {
+      "069500": {
+        "currency": "KRW",
+        "nav_observations": 3663,
+        "missing_nav_sessions_inside_span": [],
+        "first_session": "2012-01-02",
+        "last_session": "2026-11-30",
+        "market_close_observations": 3663,
+        "cash_rows": 47,
+        "cash_missing_pay_date": 0,
+        "cash_first_ex": "2012-04-27",
+        "cash_last_ex": "2026-10-29",
+        "source_comparisons": {
+          "pinned_gross_benchmark_dates": 3612,
+          "pinned_record_events": 46,
+          "live_and_pinned_calendar_overlap": 3612,
+          "pinned_ex_date_reconstructed_equal": 46
+        },
+        "levels_sha256": "0ea90e76b937437460d1e695ec00f7a76602f8b9965351709b4453b74bfc8a3d",
+        "cash_sha256": "6ceac38860551345511842316242b663cdae9e154b2e93954ab2e3c4a07fda97"
+      },
+      "279530": {
+        "currency": "KRW",
+        "nav_observations": 2238,
+        "missing_nav_sessions_inside_span": [],
+        "first_session": "2017-10-17",
+        "last_session": "2026-11-30",
+        "market_close_observations": 2238,
+        "cash_rows": 43,
+        "cash_missing_pay_date": 0,
+        "cash_first_ex": "2018-04-27",
+        "cash_last_ex": "2026-11-27",
+        "source_comparisons": {
+          "issuer_and_payment_agree": 39,
+          "archived_issuer_events_added": 4
+        },
+        "levels_sha256": "658651d3454e011ea649ac4933ca7f06dc11411f4b55a5d6bb2b17e7db59e7f4",
+        "cash_sha256": "b2dd2dfd62149b05baca7d76749a3e84ce49eb546121f3e4a6f5937b7a3cb806"
+      },
+      "161510": {
+        "currency": "KRW",
+        "nav_observations": 3499,
+        "missing_nav_sessions_inside_span": [],
+        "first_session": "2012-08-29",
+        "last_session": "2026-11-30",
+        "market_close_observations": 3499,
+        "cash_rows": 45,
+        "cash_missing_pay_date": 0,
+        "cash_first_ex": "2013-04-29",
+        "cash_last_ex": "2026-11-27",
+        "source_comparisons": {
+          "fund_portal_and_ksd_cash_match": 45,
+          "fund_portal_ex_events": 45,
+          "record_pay_events": 45,
+          "ex_date_or_amount_mismatch_dates": []
+        },
+        "levels_sha256": "e2b7f90187b4c0c9f331f928d63eebe2f49d6ba994b1eb46689773e3070db245",
+        "cash_sha256": "c7f2479bbe542afc420720dd9e593c441c084ac66589612cda44d98be51d2c40"
+      },
+      "MTUM": {
+        "currency": "USD",
+        "nav_observations": 3426,
+        "missing_nav_sessions_inside_span": [],
+        "first_session": "2013-04-18",
+        "last_session": "2026-11-30",
+        "market_close_observations": 0,
+        "cash_rows": 54,
+        "cash_missing_pay_date": 0,
+        "cash_first_ex": "2013-06-27",
+        "cash_last_ex": "2026-09-15",
+        "source_comparisons": {
+          "historical_ex_cash_rows": 54,
+          "cash_sheet_rows": 54,
+          "matched_ex_cash_rows": 54,
+          "unmatched_cash_event_dates": [],
+          "unmatched_historical_event_dates": []
+        },
+        "levels_sha256": "2e6b0f6b036105dd89ea841c17fd8e452a7d7cbb235bc3b048eb35872a6190de",
+        "cash_sha256": "f6dcf77c17a4b6070a37dc09ff63b2ba4a4f7eba6226e2897da8e9eb2ef3d061"
+      },
+      "IWB": {
+        "currency": "USD",
+        "nav_observations": 3426,
+        "missing_nav_sessions_inside_span": [],
+        "first_session": "2013-04-18",
+        "last_session": "2026-11-30",
+        "market_close_observations": 0,
+        "cash_rows": 55,
+        "cash_missing_pay_date": 0,
+        "cash_first_ex": "2013-07-02",
+        "cash_last_ex": "2026-09-15",
+        "source_comparisons": {
+          "historical_ex_cash_rows": 107,
+          "cash_sheet_rows": 107,
+          "matched_ex_cash_rows": 107,
+          "unmatched_cash_event_dates": [],
+          "unmatched_historical_event_dates": []
+        },
+        "levels_sha256": "fa6e107291efff0fe5f9f29a7d4837fb761bdc848c3a349c051285260d2cbd68",
+        "cash_sha256": "65ac69ea729ac7060d3929a29b700a56720feae5c2f446ba2aa189fb1b7c1e17"
+      },
+      "SPY": {
+        "currency": "USD",
+        "nav_observations": 3426,
+        "missing_nav_sessions_inside_span": [],
+        "first_session": "2013-04-18",
+        "last_session": "2026-11-30",
+        "market_close_observations": 3372,
+        "cash_rows": 54,
+        "cash_missing_pay_date": 0,
+        "cash_first_ex": "2013-06-21",
+        "cash_last_ex": "2026-09-18",
+        "source_comparisons": {
+          "pinned_as_traded_close_rows": 3947,
+          "nav_dates_not_in_overlapping_exchange_calendar": [
+            "2014-04-18"
+          ]
+        },
+        "levels_sha256": "0ea244be955ea19bdf9af425a8f7b4a6361eb6bb75924fe7e61729b3ac44b9de",
+        "cash_sha256": "d156dbb79f0f837a818c2e29362f14a6537471fac7060e1f17ea5383222b7b88"
+      },
+      "MDY": {
+        "currency": "USD",
+        "nav_observations": 1870,
+        "missing_nav_sessions_inside_span": [],
+        "first_session": "2019-06-24",
+        "last_session": "2026-11-30",
+        "market_close_observations": 0,
+        "cash_rows": 28,
+        "cash_missing_pay_date": 0,
+        "cash_first_ex": "2019-09-20",
+        "cash_last_ex": "2026-09-18",
+        "source_comparisons": {},
+        "levels_sha256": "6081edbe6a1ee08afe5ecf5099dc7323e204efc775426340afdcd269b67fd351",
+        "cash_sha256": "d24eae03926478ddeb7de18e653b3413ec11fdc850f327a34ce103646bf1dc53"
+      },
+      "SPMO": {
+        "currency": "USD",
+        "nav_observations": 2538,
+        "missing_nav_sessions_inside_span": [],
+        "first_session": "2016-10-25",
+        "last_session": "2026-11-30",
+        "market_close_observations": 0,
+        "cash_rows": 39,
+        "cash_missing_pay_date": 0,
+        "cash_first_ex": "2016-12-16",
+        "cash_last_ex": "2026-09-21",
+        "source_comparisons": {},
+        "levels_sha256": "c544b01b90b6cf36719212aff770534686aa3b39dfad2aa1d55b48610c2d983c",
+        "cash_sha256": "7c7db0e51acac991cef39471fcc10e1abcfa5ead9d8f1efa1a468e17e6d8e481"
+      },
+      "XMMO": {
+        "currency": "USD",
+        "nav_observations": 1870,
+        "missing_nav_sessions_inside_span": [],
+        "first_session": "2019-06-24",
+        "last_session": "2026-11-30",
+        "market_close_observations": 0,
+        "cash_rows": 30,
+        "cash_missing_pay_date": 0,
+        "cash_first_ex": "2019-06-24",
+        "cash_last_ex": "2026-09-21",
+        "source_comparisons": {},
+        "levels_sha256": "49491860b8609e78646ebb8e7c6021ab784de8247f7b5cd6ac4afb59b013e20a",
+        "cash_sha256": "7875f7be724ed529967fc5ef1dbd5ceadf26136738c21854d6c79c3a834ddfdf"
+      },
+      "QQQ": {
+        "currency": "USD",
+        "nav_observations": 2538,
+        "missing_nav_sessions_inside_span": [],
+        "first_session": "2016-10-25",
+        "last_session": "2026-11-30",
+        "market_close_observations": 2484,
+        "cash_rows": 41,
+        "cash_missing_pay_date": 0,
+        "cash_first_ex": "2016-12-16",
+        "cash_last_ex": "2026-09-21",
+        "source_comparisons": {
+          "pinned_as_traded_close_rows": 3947
+        },
+        "levels_sha256": "08d1f8df0580b7b150d51700d25320f8a48d952daef8ed7821050782a07b13a9",
+        "cash_sha256": "da832435402b64b537c8359acb0702b4f83a684d660f9e3d72bffbaef12d223e"
+      }
+    },
+    "pairs": {
+      "161510": {
+        "benchmark": "069500",
+        "nav_cash": {
+          "first_month_end": "2012-08-31",
+          "last_month_end": "2026-11-30",
+          "endpoints": 172,
+          "continuous": true,
+          "return_month_slots": 171,
+          "maximum_disjoint_periods": {
+            "6": 28,
+            "12": 14,
+            "24": 7,
+            "36": 4,
+            "48": 3,
+            "60": 2
+          }
+        },
+        "market_cash": {
+          "first_month_end": "2012-08-31",
+          "last_month_end": "2026-11-30",
+          "endpoints": 172,
+          "continuous": true,
+          "return_month_slots": 171,
+          "maximum_disjoint_periods": {
+            "6": 28,
+            "12": 14,
+            "24": 7,
+            "36": 4,
+            "48": 3,
+            "60": 2
+          }
+        }
+      },
+      "279530": {
+        "benchmark": "069500",
+        "nav_cash": {
+          "first_month_end": "2017-10-31",
+          "last_month_end": "2026-11-30",
+          "endpoints": 110,
+          "continuous": true,
+          "return_month_slots": 109,
+          "maximum_disjoint_periods": {
+            "6": 18,
+            "12": 9,
+            "24": 4,
+            "36": 3,
+            "48": 2,
+            "60": 1
+          }
+        },
+        "market_cash": {
+          "first_month_end": "2017-10-31",
+          "last_month_end": "2026-11-30",
+          "endpoints": 110,
+          "continuous": true,
+          "return_month_slots": 109,
+          "maximum_disjoint_periods": {
+            "6": 18,
+            "12": 9,
+            "24": 4,
+            "36": 3,
+            "48": 2,
+            "60": 1
+          }
+        }
+      },
+      "MTUM": {
+        "benchmark": "SPY",
+        "nav_cash": {
+          "first_month_end": "2013-04-30",
+          "last_month_end": "2026-11-30",
+          "endpoints": 164,
+          "continuous": true,
+          "return_month_slots": 163,
+          "maximum_disjoint_periods": {
+            "6": 27,
+            "12": 13,
+            "24": 6,
+            "36": 4,
+            "48": 3,
+            "60": 2
+          }
+        },
+        "market_cash": null
+      },
+      "SPMO": {
+        "benchmark": "SPY",
+        "nav_cash": {
+          "first_month_end": "2016-10-31",
+          "last_month_end": "2026-11-30",
+          "endpoints": 122,
+          "continuous": true,
+          "return_month_slots": 121,
+          "maximum_disjoint_periods": {
+            "6": 20,
+            "12": 10,
+            "24": 5,
+            "36": 3,
+            "48": 2,
+            "60": 2
+          }
+        },
+        "market_cash": null
+      },
+      "XMMO": {
+        "benchmark": "SPY",
+        "nav_cash": {
+          "first_month_end": "2019-06-28",
+          "last_month_end": "2026-11-30",
+          "endpoints": 90,
+          "continuous": true,
+          "return_month_slots": 89,
+          "maximum_disjoint_periods": {
+            "6": 14,
+            "12": 7,
+            "24": 3,
+            "36": 2,
+            "48": 1,
+            "60": 1
+          }
+        },
+        "market_cash": null
+      },
+      "XMMO/MDY": {
+        "benchmark": "MDY",
+        "nav_cash": {
+          "first_month_end": "2019-06-28",
+          "last_month_end": "2026-11-30",
+          "endpoints": 90,
+          "continuous": true,
+          "return_month_slots": 89,
+          "maximum_disjoint_periods": {
+            "6": 14,
+            "12": 7,
+            "24": 3,
+            "36": 2,
+            "48": 1,
+            "60": 1
+          }
+        }
+      },
+      "MTUM/IWB": {
+        "benchmark": "IWB",
+        "nav_cash": {
+          "first_month_end": "2013-04-30",
+          "last_month_end": "2026-11-30",
+          "endpoints": 164,
+          "continuous": true,
+          "return_month_slots": 163,
+          "maximum_disjoint_periods": {
+            "6": 27,
+            "12": 13,
+            "24": 6,
+            "36": 4,
+            "48": 3,
+            "60": 2
+          }
+        }
+      },
+      "MTUM/QQQ": {
+        "benchmark": "QQQ",
+        "nav_cash": {
+          "first_month_end": "2016-10-31",
+          "last_month_end": "2026-11-30",
+          "endpoints": 122,
+          "continuous": true,
+          "return_month_slots": 121,
+          "maximum_disjoint_periods": {
+            "6": 20,
+            "12": 10,
+            "24": 5,
+            "36": 3,
+            "48": 2,
+            "60": 2
+          }
+        }
+      },
+      "SPMO/QQQ": {
+        "benchmark": "QQQ",
+        "nav_cash": {
+          "first_month_end": "2016-10-31",
+          "last_month_end": "2026-11-30",
+          "endpoints": 122,
+          "continuous": true,
+          "return_month_slots": 121,
+          "maximum_disjoint_periods": {
+            "6": 20,
+            "12": 10,
+            "24": 5,
+            "36": 3,
+            "48": 2,
+            "60": 2
+          }
+        }
+      },
+      "XMMO/QQQ": {
+        "benchmark": "QQQ",
+        "nav_cash": {
+          "first_month_end": "2019-06-28",
+          "last_month_end": "2026-11-30",
+          "endpoints": 90,
+          "continuous": true,
+          "return_month_slots": 89,
+          "maximum_disjoint_periods": {
+            "6": 14,
+            "12": 7,
+            "24": 3,
+            "36": 2,
+            "48": 1,
+            "60": 1
+          }
+        }
+      }
+    },
+    "family_common_nav_cash": {
+      "KR": {
+        "first_month_end": "2017-10-31",
+        "last_month_end": "2026-11-30",
+        "endpoints": 110,
+        "continuous": true,
+        "return_month_slots": 109,
+        "maximum_disjoint_periods": {
+          "6": 18,
+          "12": 9,
+          "24": 4,
+          "36": 3,
+          "48": 2,
+          "60": 1
+        }
+      },
+      "US": {
+        "first_month_end": "2019-06-28",
+        "last_month_end": "2026-11-30",
+        "endpoints": 90,
+        "continuous": true,
+        "return_month_slots": 89,
+        "maximum_disjoint_periods": {
+          "6": 14,
+          "12": 7,
+          "24": 3,
+          "36": 2,
+          "48": 1,
+          "60": 1
+        }
+      }
+    },
+    "current_method_later_segments": {
+      "MTUM_current": {
+        "first_month_end": "2024-02-29",
+        "last_month_end": "2026-11-30",
+        "endpoints": 34,
+        "continuous": true,
+        "return_month_slots": 33,
+        "maximum_disjoint_periods": {
+          "6": 5,
+          "12": 2,
+          "24": 1,
+          "36": 0,
+          "48": 0,
+          "60": 0
+        }
+      },
+      "279530_current": {
+        "first_month_end": "2026-05-29",
+        "last_month_end": "2026-11-30",
+        "endpoints": 7,
+        "continuous": true,
+        "return_month_slots": 6,
+        "maximum_disjoint_periods": {
+          "6": 1,
+          "12": 0,
+          "24": 0,
+          "36": 0,
+          "48": 0,
+          "60": 0
+        }
+      }
+    },
+    "complete_month_cutoff": "2026-11-30",
+    "historical_performance_computed": 0
+  },
+  "products": {
+    "161510": {
+      "status": "MARKET_AND_NAV_CASH_INPUT_AVAILABLE",
+      "fileKeys": [
+        "plus_fun_daily",
+        "plus_fun_cash",
+        "plus_seibro_cross"
+      ],
+      "methodSegments": [
+        {
+          "from": "2012-08-29",
+          "change": "Listing; Hanwha ARIRANG/PLUS High Dividend, same 161510.",
+          "evidence": "https://www.plusetf.co.kr/insight/report/detail?n=1264"
+        },
+        {
+          "from": "2024-05-31",
+          "change": "First observed monthly cash-policy record date after the annual April distribution; no inference about return effect.",
+          "evidence": "https://www.plusetf.co.kr/customer/notice/detail?n=29760"
+        }
+      ]
+    },
+    "279530": {
+      "status": "MARKET_AND_NAV_CASH_INPUT_AVAILABLE",
+      "fileKeys": [
+        "kodex_excel",
+        "kodex_div_excel",
+        "kodex_ksd_cross",
+        "codex_202002_pdf",
+        "codex_202103_pdf",
+        "codex_202303_pdf"
+      ],
+      "methodSegments": [
+        {
+          "from": "2017-10-17",
+          "change": "Listing; FnGuide High Dividend Plus.",
+          "evidence": "https://www.samsungfund.com/etf/product/view.do?id=2ETF96"
+        },
+        {
+          "from": "2026-05-27",
+          "change": "Index selection/reconstitution rules amended; transition windows spanning effective date kept separate.",
+          "evidence": "https://www.samsungfund.com/etf/lounge/notice-view.do?no=75473"
+        }
+      ]
+    },
+    "069500": {
+      "status": "PRIMARY_KR_NAV_AND_MARKET_CASH",
+      "fileKeys": [
+        "069500_issuer_prices",
+        "069500_issuer_dist",
+        "069500_ksd_cross",
+        "pinned_069500"
+      ],
+      "methodSegments": []
+    },
+    "MTUM": {
+      "status": "NAV_CASH_INPUT_AVAILABLE_MARKET_CLOSE_BLOCKED",
+      "fileKeys": [
+        "mtum_download"
+      ],
+      "methodSegments": [
+        {
+          "from": "2013-04-18",
+          "change": "MSCI USA Momentum Index; fund inception 2013-04-16; first full observed trading month April.",
+          "evidence": "https://www.ishares.com/us/products/251614/MTUM"
+        },
+        {
+          "from": "2020-11-23",
+          "change": "MSCI USA Momentum SR Variant Index, staggering parent-index rebalance over three days. Original issuer notice had estimated December 1.",
+          "evidence": "https://www.sec.gov/Archives/edgar/data/1419828/000156459020054954/gs-424b2.htm"
+        },
+        {
+          "from": "2024-02-29",
+          "change": "SR Variant revised to quarterly rebalance with turnover caps; issuer date approximate, MSCI methodology identifies February index review.",
+          "evidence": "https://www.sec.gov/Archives/edgar/data/1100663/000119312524030136/d704824d497.htm"
+        }
+      ]
+    },
+    "IWB": {
+      "status": "US_LARGE_MID_CAP_PROXY_NOT_EXACT_MSCI_USA",
+      "fileKeys": [
+        "iwb_download"
+      ],
+      "methodSegments": []
+    },
+    "SPMO": {
+      "status": "NAV_CASH_INPUT_AVAILABLE_MARKET_CLOSE_BLOCKED",
+      "fileKeys": [
+        "spmo_navs",
+        "spmo_distribution"
+      ],
+      "methodSegments": [
+        {
+          "from": "2015-10-09",
+          "change": "S&P 500 Momentum Index. NAV capture starts 2016-10-25. S&P risk-adjusted prior price momentum, skip one month, semiannual rebalance.",
+          "evidence": "https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-momentum-etf.html"
+        }
+      ]
+    },
+    "XMMO": {
+      "status": "CURRENT_METHOD_NAV_CASH_INPUT_AVAILABLE_MARKET_CLOSE_BLOCKED",
+      "fileKeys": [
+        "xmmo_navs",
+        "xmmo_distribution"
+      ],
+      "methodSegments": [
+        {
+          "from": "2005-03-03",
+          "through": "2019-06-21",
+          "change": "Predecessor/history including PXMG Russell Midcap Pure Growth; excluded from current-momentum input.",
+          "evidence": "https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2019/NYSE%20Arca%20Equities%20RB-19-095.pdf"
+        },
+        {
+          "from": "2019-06-24",
+          "change": "NYSE Arca: PXMG became XMMO at open; S&P MidCap 400 Momentum Index with 80 names; MDY is same parent.",
+          "evidence": "https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2019/NYSE%20Arca%20Equities%20RB-19-095.pdf"
+        }
+      ]
+    },
+    "SPY": {
+      "status": "PRIMARY_US_NAV_CASH_AND_EXISTING_PARTIAL_MARKET_CASH",
+      "fileKeys": [
+        "spy_navhist",
+        "ssga_dist_xls",
+        "pinned_spy_dual"
+      ],
+      "methodSegments": []
+    },
+    "MDY": {
+      "status": "SAME_PARENT_S_AND_P_MIDCAP_400_NAV_CASH_SUPPLEMENT",
+      "fileKeys": [
+        "mdy_navhist",
+        "ssga_dist_xls"
+      ],
+      "methodSegments": []
+    },
+    "QQQ": {
+      "status": "NASDAQ_100_NAV_CASH_SUPPLEMENT",
+      "fileKeys": [
+        "qqq_navs",
+        "qqq_distribution",
+        "pinned_spy_dual"
+      ],
+      "methodSegments": [
+        {
+          "from": "2025-12-22",
+          "change": "Open-end structure replaced UIT; expense ratio 0.20% to 0.18%; supplemental benchmark only.",
+          "evidence": "https://www.invesco.com/qqq-etf/en/market-outlook/whats-new-about-qqq.html"
+        }
+      ]
+    }
+  },
+  "rights": {
+    "storage": "Access-controlled research copy only. Raw and standardized price/cash rows omitted from public git.",
+    "issuer": "Publicly offered investor downloads and issuer endpoints, one-time scoped snapshot, no repeated scraping, paid data, redistribution, or public archive.",
+    "limitations": "Provider terms govern any access from a different execution environment and any release of derived results. Nasdaq.com historical responses were excluded under its website terms. No US historical market quotes from that endpoint enter the admitted sources."
+  },
+  "private_cloud_source_dir": "/workspace/work/iar-etf-v1/private/admitted",
+  "private_cloud_prepared_dir": "/workspace/work/iar-etf-v1/private/prepared"
+}
