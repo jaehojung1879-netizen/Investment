@@ -14,7 +14,7 @@
   "rawRedistribution": "no raw input bytes are committed; only code, specs, derived aggregates"
  },
  "universe": {
-  "definition": "PIT KRX Top120 by market cap (membership snapshot strictly older than the decision date), common shares only (kr_continuing_dividend_sample.is_likely_common_share), priced on the decision date, E04_tradabilityGuard20 == 1",
+  "definition": "PIT KRX Top120 by market cap (membership snapshot strictly older than the decision date), common shares only (kr_continuing_dividend_sample.is_likely_common_share), priced on the decision date, E04_tradabilityGuard20 == 20 (traded on every one of the last 20 sessions)",
   "scopeLimit": "Top120 large caps only; no statement about the whole Korean market, mid or small caps"
  },
  "calendar": {
@@ -28,7 +28,11 @@
   "sellBps": "5.5 + dated KR sell tax from pipeline.benchmark_alpha.REALISTIC_COSTS[KR].sellTaxSchedule (30 -> 25 (2019-06-03) -> 23 (2021) -> 20 (2023) -> 18 (2024) -> 15 (2025) -> 20 (2026))",
   "source": "commission 1.5bp + half of 8bp spread (benchmark_alpha REALISTIC_COSTS KR)",
   "benchmarkA0": "buy-and-hold, no cost",
-  "stress": [1, 2, 3],
+  "stress": [
+   1,
+   2,
+   3
+  ],
   "breakEven": "cost multiple at which net annualized excess over KODEX 200 reaches zero",
   "taxes": "pre-tax only; KR domestic listed-share capital gains of a non-major holder are untaxed and dividend withholding is not modelled (distributions are partial anyway). No after-tax claim is made."
  },
@@ -77,11 +81,39 @@
   "longHorizons": "24-60 months not computed: universe and terminal economics are not fully resolvable over those spans"
  },
  "concentration": {
-  "split": ["pre-2025 (decisions before 2025-01-01)", "2025 onward"],
+  "split": [
+   "pre-2025 (decisions before 2025-01-01)",
+   "2025 onward"
+  ],
   "exSemis": "005930.KS and 000660.KS removed from the eligible universe before ranking; every strategy and universe reference recomputed (a reconstructed control, not an ETF)",
   "industryExposure": "average active weight by matrix industry versus universe cap weight"
  },
- "metrics": ["CAGR", "annual net excess vs KODEX200", "annual net excess vs universe CW", "terminal wealth multiple", "MDD", "Sharpe (zero cash)", "Sortino", "tracking error", "annual one-way turnover", "names replaced per year", "gross vs net", "rolling 6/12m excess and beat rate", "mean win / mean loss", "worst 12m excess", "longest relative-drawdown duration", "excess by ex-post benchmark phase (up/down/recovery)", "excess by real-time state (KODEX above/below 10m SMA)", "break-even cost multiple"],
+ "metrics": [
+  "CAGR",
+  "annual net excess vs KODEX200",
+  "annual net excess vs universe CW",
+  "terminal wealth multiple",
+  "MDD",
+  "Sharpe (zero cash)",
+  "Sortino",
+  "tracking error",
+  "annual one-way turnover",
+  "names replaced per year",
+  "gross vs net",
+  "rolling 6/12m excess and beat rate",
+  "mean win / mean loss",
+  "worst 12m excess",
+  "longest relative-drawdown duration",
+  "excess by ex-post benchmark phase (up/down/recovery)",
+  "excess by real-time state (KODEX above/below 10m SMA)",
+  "break-even cost multiple"
+ ],
  "uncertainty": "12-month moving-block bootstrap 95% interval on annualized net excess; number of strategies evaluated is published beside every headline; no multiplicity-adjusted claim of significance",
- "candidateRule": "a candidate (max 3) must have, under BOTH terminal bounds: net excess > 0 vs KODEX200 and vs universe CW over the primary window; > 0 vs universe CW pre-2025 and ex-semis; break-even cost multiple >= 2; MDD not more than 5pp deeper than KODEX200. Zero candidates is a valid result."
+ "candidateRule": "a candidate (max 3) must have, under BOTH terminal bounds: net excess > 0 vs KODEX200 and vs universe CW over the primary window; > 0 vs universe CW pre-2025 and ex-semis; break-even cost multiple >= 2; MDD not more than 5pp deeper than KODEX200. Zero candidates is a valid result.",
+ "preOutcomeRevisions": [
+  {
+   "id": "R1_E04_IS_A_COUNT",
+   "reason": "E04_tradabilityGuard20 is the number of traded sessions in the last 20, not a boolean; the guard's own meaning is 20 of 20. Found when building the cross-sections, before any portfolio was valued."
+  }
+ ]
 }
