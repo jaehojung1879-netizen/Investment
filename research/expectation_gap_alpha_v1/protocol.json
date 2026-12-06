@@ -50,7 +50,12 @@
   },
   "eventLevel": {
     "events": "#408 FUND and MOM events, each tagged with gapClass, supplyDiscipline and mechanismClass at its own date.",
-    "horizons": {"6m": 126, "12m": 252, "24m": 504, "36m": 756},
+    "horizons": {
+      "6m": 126,
+      "12m": 252,
+      "24m": 504,
+      "36m": 756
+    },
     "outcome": "Net log excess of the cap-weighted basket buy-and-hold over official KODEX 200 (terminal total loss headline, last-price sensitivity)."
   },
   "caseStudies": "DEFENSE 2021-08, SHIP 2022-01, AUTO 2021-04 (#408 successes) against BATTERY, PETROCHEM and DISPLAY FUND/MOM events (#408 failures): states at the time and subsequent margin path. Descriptive.",
@@ -60,5 +65,18 @@
     "INSUFFICIENT_COVERAGE": "If fewer than 36 monthly decisions lie in the evaluation window.",
     "statusOfAnyResult": "Exploratory on exposed history; never promotion, never independent OOS. A positive result would only justify prospective receipts."
   },
-  "preOutcomeRevisions": []
+  "preOutcomeRevisions": [
+    {
+      "id": "R1_NONPOSITIVE_NORMALIZED_EARNINGS_IS_RICH",
+      "reason": "Outcome-free state check (no forward price read): SHIP's expanding mean ROE is negative on every date, so E_norm <= 0 made gapClass UNDEFINED throughout. A positive market cap against non-positive through-cycle earnings requires earnings above normal under every scenario, which is the RICH definition. Rule: E_norm <= 0 with market cap > 0 -> RICH; UNDEFINED only when E_norm or market cap cannot be computed."
+    },
+    {
+      "id": "R2_UNDEFINED_JUDGEMENT_DEFERS_TO_BASELINE",
+      "reason": "Same check: PIT accounting is missing for long spans for reasons unrelated to economics (AUTO NI undefined until 2023-11: Hyundai Motor's net income line absent and Kia/Hyundai annual reports stored only under amendment receipts dated 2021-12-10 / 2022-02-17; DISPLAY has no revenue line). Excluding a momentum basket because a filter is undefined would credit or debit the policy for data availability rather than for the judgement. Rule: a filter that is UNDEFINED at a date passes (the basket stays as in B0); the event-level pass/fail tables put UNDEFINED in its own group; the share of momentum basket-months with an undefined judgement is reported."
+    },
+    {
+      "id": "R3_DISCLOSURE_AMENDMENT_VISIBILITY",
+      "reason": "Filings served only as their latest amendment carry the amendment receipt date (AGENTS v2.33). These are used at that later date, never back-dated; it lowers coverage and is disclosed, not repaired."
+    }
+  ]
 }
