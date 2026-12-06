@@ -317,8 +317,8 @@ def main(src, inp_path, prelim_path, out, states_only=False):
         sig = []
         for d, f in months:
             mem = S.members(f, spec["tickers"])
-            oy, _, _ = S.opyoy(qtab, mem, d)
-            sig.append({"date": d, "p6": mom[b].loc[pd.Timestamp(d)], "opyoy": oy, "x3": np.nan})
+            oy, qlab, _ = S.opyoy(qtab, mem, d)
+            sig.append({"date": d, "p6": mom[b].loc[pd.Timestamp(d)], "opyoy": oy, "quarter": qlab, "x3": np.nan})
         sig = pd.DataFrame(sig).set_index("date")
         for kind in evs:
             for d in S.turn_events(sig, kind):
@@ -357,7 +357,7 @@ def main(src, inp_path, prelim_path, out, states_only=False):
     def act(rule):
         return [sorted(b for b in BASKETS if k in has[b] and pd.notna(mom[b].iloc[k]) and mom[b].iloc[k] > 0 and rule(st[b].iloc[k])) for k in range(len(dates))]
 
-    p1 = lambda s: s.gapClass != "RICH"  # noqa: E731   R2: UNDEFINED passes
+    p1 = lambda s: s.gapClass != "RICH"  # noqa: E731 -- R2: UNDEFINED passes
     p2 = lambda s: pd.isna(s.supplyDiscipline) or bool(s.supplyDiscipline)  # noqa: E731
     actives = {"B0_MOM_STATE": act(lambda s: True), "P1_GAP": act(p1), "P2_SUPPLY": act(p2), "P3_BOTH": act(lambda s: p1(s) and p2(s))}
     navs = {k: S.calendar(sessions, v, bret, kret, months) for k, v in actives.items()}
