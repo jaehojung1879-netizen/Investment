@@ -1,0 +1,28 @@
+{
+  "schema": "INDUSTRY_ECONOMIC_JUDGEMENT_RECEIPT_V1",
+  "evidenceClass": "PROSPECTIVE_PAPER",
+  "purpose": "One receipt per independent future case, written before any outcome, so the Phase 6B procedure can be validated on cases neither author chose with hindsight. This file is a template; no receipt has been written and none is authorized by this change.",
+  "independenceRule": "A case qualifies only if its information date is after the receipt's writtenAt and it is not one of the six Phase 6 cases. Cases are taken from a rule fixed in advance (e.g. every DART single sales/supply contract >= 10% of revenue and every earnings release with quantified guidance for names in the #408 baskets), not picked.",
+  "fields": {
+    "caseId": "ticker|informationDate",
+    "writtenAt": "UTC timestamp, before the information-date close",
+    "industry": "SEMI | SHIP | DEFENSE | BATTERY | PETROCHEM | other",
+    "profitDrivers": {
+      "SEMI": "volume, price, product mix, supply constraint",
+      "SHIP_DEFENSE": "firm orders, capacity (docks, lines), delivery schedule, revenue recognition",
+      "BATTERY_PETROCHEM": "real demand, competitor supply, utilization, product margin (ex-subsidy)"
+    },
+    "facts": "[{name, value, unit, firmOrExpected: FIRM_CONTRACT|GUIDANCE|INDUSTRY_STATISTIC|ANNOUNCEMENT, publishedAt, sourceUrl}]",
+    "unverifiable": "[variables that would change the range but are not public]",
+    "target": "metric and period (operating income, quarter or fiscal year)",
+    "proxyRange": "{low, mid, high} by the #410 company-level rule",
+    "economicRange": "{low, mid, high} by the Phase 6B rule for the industry, with every assumption named",
+    "economicState": "DEMAND_LEADS | OVERSUPPLY_RISK | NEUTRAL",
+    "marketCap": "as-traded close x shares outstanding at the information date, with source",
+    "requiredEarnings": "marketCap / 10",
+    "priceVsEconomics": "RICH_VS_ECON | HIGH_HALF | LOW_HALF | CHEAP_VS_ECON | UNDEFINED",
+    "decision": "LONG | UNDERWEIGHT | RELATIVE_SHORT | HOLD",
+    "digest": "sha256 of the canonical receipt"
+  },
+  "scoringLater": "After the target period is reported: realized EBIT inside each range, range widths, and stock-minus-benchmark log returns at 6/12/24 months. Pre-registered reading: the procedure is useful only if, over >= 12 independent receipts from >= 3 industries, the economic range covers realized EBIT at least as often as the proxy range while being narrower, and LONG receipts beat HOLD receipts at 12 months."
+}
