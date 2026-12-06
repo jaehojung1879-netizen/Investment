@@ -64,5 +64,12 @@
       "id": "SR2_ETF_SALE_TAX",
       "reason": "Domestic equity ETF sales are exempt from the KR securities transaction tax; KODEX 200 legs in S3 pay commission/spread (BUY_BPS / SELL_BPS) only. Single-stock short opens pay SELL_BPS + dated transaction tax."
     }
+  ],
+  "postOutcomeCorrections": [
+    {
+      "id": "PC1_WITHDRAW_SR1",
+      "seenOutcomes": true,
+      "reason": "SR1 replaced the original test (1) 'overlay ... annualized log return over cash' by 'S3 capital path vs official KODEX 200'. That was a specification error: the capital path holds KODEX + the short, so its excess over KODEX is the naked short of the basket (-r_basket), not the relative-value pair (r_KODEX - r_basket). The error was found only after the first outcome run. The verdict is recomputed with the ORIGINAL text: the pure overlay (capital in cash at the BOK policy-rate proxy; while flagged, long KODEX and short the flagged groups in equal 1.0 notional, zero rebate, flat otherwise) vs cash. The withdrawn SR1 reading is still published beside each verdict. No signal, group, cost, fee, ban rule or threshold changed."
+    }
   ]
 }

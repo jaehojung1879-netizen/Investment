@@ -137,6 +137,35 @@ def relative_value(sessions, dates, flagged, gret, kret, fee):
     return pd.Series(navs, index=sessions), float(np.mean(active))
 
 
+def pure_overlay(sessions, dates, flagged, gret, kret, fee, cash_ret):
+    """The pair alone: capital earns cash; while shorts are on, long KODEX and short the flagged groups in equal notional (1.0 each)
+    are added on top (zero rebate). Flat (cash only) when nothing is flagged or a ban blocks opening."""
+    execs = {sessions.searchsorted(d, side="right"): k for k, d in enumerate(dates)}
+    nav, L, V = 1.0, 0.0, {}
+    navs = []
+    for i, d in enumerate(sessions):
+        if i > 0:
+            pnl = nav * cash_ret.iloc[i] + L * kret.iloc[i] - sum(v * gret[g].iloc[i] for g, v in V.items()) - sum(V.values()) * fee / 252
+            nav += pnl
+            L *= 1 + kret.iloc[i]
+            V = {g: v * (1 + gret[g].iloc[i]) for g, v in V.items()}
+        if i in execs:
+            want = flagged[execs[i]]
+            tgt = {g: V[g] / nav for g in V if g in want} if banned(d) else ({g: 1.0 / len(want) for g in want} if want else {})
+            cost = 0.0
+            for g in set(tgt) | set(V):
+                dv = tgt.get(g, 0.0) * nav - V.get(g, 0.0)
+                cost += (dv * (E.SELL_BPS + E.sell_tax_bps(d.date())) if dv > 0 else -dv * E.BUY_BPS) / 1e4
+            lt = sum(tgt.values()) * nav
+            dl = lt - L
+            cost += abs(dl) * (E.BUY_BPS if dl > 0 else E.SELL_BPS) / 1e4
+            nav -= cost
+            V = {g: w * nav for g, w in tgt.items() if w > 0}
+            L = sum(V.values())
+        navs.append(nav)
+    return pd.Series(navs, index=sessions)
+
+
 def underweight(ctx, months, defs, flagged_by_k, bound):
     dec_u, dec_x = [], []
     for k, (d, f) in enumerate(months):
@@ -221,7 +250,9 @@ def main(src, inp_path, prelim_path, out, states_only=False):
     fr = dict(months)
     rates = json.loads((ROOT / "data/bok-policy-rates.json").read_text())["events"]
     rs = pd.Series({pd.Timestamp(e["date"]): e["annualRatePct"] / 100 for e in rates}).sort_index()
-    cash = (1 + rs.reindex(sessions.union(rs.index)).ffill().reindex(sessions).shift(1).fillna(rs.iloc[0]) / 252).cumprod()
+    cash_ret = rs.reindex(sessions.union(rs.index)).ffill().reindex(sessions).shift(1).fillna(rs.iloc[0]) / 252
+    cash_ret.iloc[0] = 0.0
+    cash = (1 + cash_ret).cumprod()
 
     res = {}
     for s, defs in samples.items():
@@ -244,6 +275,11 @@ def main(src, inp_path, prelim_path, out, states_only=False):
                 w = window(nav, e0)
                 s3[f"fee{int(fee * 100)}pct"] = {"absolute": absolute(w, kw), "vsKodex": A.splits(w, kw), "vsCash": A.logex(w, window(cash, e0)),
                                                  "shortActiveSessionShare": act}
+            for fee in FEES:
+                po = window(pure_overlay(sessions, dates, flagged, gret[A.SENS], kret, fee, cash_ret), e0)
+                cw = window(cash, e0)
+                s3[f"fee{int(fee * 100)}pct"]["pureOverlayVsCash"] = A.splits(po, cw)
+                s3[f"fee{int(fee * 100)}pct"]["pureOverlayAbsolute"] = absolute(po, kw)
             nav_h, _ = relative_value(sessions, dates, flagged, gret[A.HEAD], kret, FEE0)
             s3["fee3pct_shortTotalLossSensitivity"] = {"vsKodex": A.logex(window(nav_h, e0), kw)}
             r["S3_relativeValue"] = s3
@@ -277,16 +313,19 @@ def main(src, inp_path, prelim_path, out, states_only=False):
         if "S3_relativeValue" not in h:
             dec[n] = {"verdict": "NOT_EVALUABLE"}
             continue
-        v = h["S3_relativeValue"]["fee3pct"]["vsKodex"]
+        key = "pureOverlayVsCash"
+        v = h["S3_relativeValue"]["fee3pct"][key]
         t1 = bool(v["full"]["ci95"][0] > 0)
         pre, post = v["pre2025"], v["from2025"]
         t2 = bool((pre is None or pre["annLogExcess"] > 0) and (post is None or post["annLogExcess"] > 0)
-                  and "S3_relativeValue" in gsamp and gsamp["S3_relativeValue"]["fee3pct"]["vsKodex"]["full"]["annLogExcess"] > 0)
+                  and "S3_relativeValue" in gsamp and gsamp["S3_relativeValue"]["fee3pct"][key]["full"]["annLogExcess"] > 0)
         e12 = h["events"]["lastPriceBound"]["12m"]
         t3 = bool(e12.get("n", 0) > 0 and e12["mean"] < 0 and e12["ci95"][1] < 0)
-        gen_ok = "S3_relativeValue" in gsamp and gsamp["S3_relativeValue"]["fee3pct"]["vsKodex"]["full"]["annLogExcess"] > 0
+        gen_ok = "S3_relativeValue" in gsamp and gsamp["S3_relativeValue"]["fee3pct"][key]["full"]["annLogExcess"] > 0
+        sr1 = h["S3_relativeValue"]["fee3pct"]["vsKodex"]["full"]
         verdict = "SUPPORTED_DEVELOPMENT" if (t1 and t2 and t3) else ("GENERATING_SAMPLE_ONLY" if gen_ok else "NOT_SUPPORTED")
-        dec[n] = {"T1_holdoutOverlayLowerBoundAboveZero": t1, "T2_signConsistency": t2, "T3_holdoutEvent12mNegative": t3, "verdict": verdict}
+        dec[n] = {"T1_holdoutOverlayLowerBoundAboveZero": t1, "T2_signConsistency": t2, "T3_holdoutEvent12mNegative": t3, "verdict": verdict,
+                  "withdrawnSR1Reading_capitalPathVsKodex": {"annLogExcess": sr1["annLogExcess"], "ci95": sr1["ci95"]}}
     rep["decision"] = dec
     Path(out).write_text(json.dumps(X._clean(rep), ensure_ascii=False, indent=1))
     return rep
