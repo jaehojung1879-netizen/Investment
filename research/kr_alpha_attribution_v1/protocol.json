@@ -40,7 +40,7 @@
    "D/P proxy",
    "ROA (C01)"
   ],
-  "dpProxy": "DP_PROXY_REPLAY_MINUS_KRX_PRICE: sum over the trailing 252 sessions up to the decision date of the daily gap (1 + r_replay) / (1 + r_krx_as_traded) - 1, counting only gaps in (0.0005, 0.15); it reads only past sessions. It inherits the replay's partial distributions (vendor gaps) and is never called a dividend yield.",
+  "dpProxy": "DP_PROXY_REPLAY_MINUS_KRX_PRICE: sum over the trailing 240 sessions up to the decision date of the daily gap (1 + r_replay) / (1 + r_krx_as_traded) - 1, counting only gaps in (0.0005, 0.15); it reads only past sessions. It inherits the replay's partial distributions (vendor gaps) and is never called a dividend yield.",
   "reconciliation": "OCF/P top 30% equal weight and top 10% equal weight are run to connect the cap-weighted result with kr-factor-anatomy-v1's equal-weight decile reading",
   "exposureControl": "every peer is also compared with its own XM control"
  },
@@ -86,6 +86,13 @@
    "when": "before any number of this study was computed",
    "change": "cost break-even against a traded comparator (U_CW, XM) scales the cost of BOTH books by the same multiple; against KODEX only the candidate's cost is scaled",
    "reason": "both comparators are books that pay the same cost schedule; an ETF holding pays no modelled trading cost"
+  },
+  {
+   "id": "R3",
+   "when": "after a first full run had finished but before any of its numbers was read; that output was deleted unread (sha256 kept outside the repository)",
+   "change": "D/P proxy window 252 -> 240 sessions; the source audit compares the universe proxy at each November decision instead of December",
+   "reason": "KRX has about 245-248 sessions a year, so a 252-session window holds two late-December ex-dates of an annual payer at a December decision (measured on the 2019 year-end cross-section: KB 8.9%, Shinhan 8.3%, SK Telecom 15.1%). 240 sessions is shorter than one KRX year.",
+   "found_by": "source audit of the proxy against KODEX official distribution yield (no return read)"
   }
  ]
 }

@@ -3,7 +3,7 @@
   python prepare.py <inputs.pkl> <monthly.pkl> <out.pkl>
 
 * dpProxy: DP_PROXY_REPLAY_MINUS_KRX_PRICE (protocol.ocfpPeers.dpProxy). Daily gap g = (1 + r_replay) / (1 + r_krx_as_traded) - 1 on sessions
-  where both closes exist on both days; gaps in (0.0005, 0.15) are summed over the trailing 252 sessions ending on the decision date. Reads no
+  where both closes exist on both days; gaps in (0.0005, 0.15) are summed over the trailing 240 sessions ending on the decision date. Reads no
   later session. Partial distributions in the replay make it a lower bound of what was paid, and a name the vendor never served reads 0.
 * dpEvents: number of such gaps in the window (0 = no distribution observed).
 * sizeTercile: 1 (small) .. 3 (large) by marketCap rank among the date's eligible names.
@@ -23,7 +23,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 OFFICIAL = ROOT / "docs/audits/kr-alpha-atlas-phase-c-integrity/benchmark-reconciliation-corrected.json"
-LO, HI, WINDOW = 0.0005, 0.15, 252
+LO, HI, WINDOW = 0.0005, 0.15, 240
 
 
 def gap_series(replay_close, krx_close):
