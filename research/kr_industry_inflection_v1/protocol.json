@@ -1,0 +1,96 @@
+{
+ "studyId": "kr-industry-inflection-v1",
+ "evidenceClass": "POST_OUTCOME_EXPLORATORY_EVENT_STUDY_ON_EXPOSED_KR_HISTORY",
+ "frozenBefore": "any event date, fundamental aggregate or return of this study is computed; written after #329, #355, #360, #354, #404-#407 and industry-information-transfer-v1 were read",
+ "question": "After a structural change in a Korean industry has begun, can it be detected from information available at the time before market expectations have absorbed it, and does acting on that detection add net return over the official KODEX 200 and over simple industry price momentum?",
+ "notAQuestion": "forecasting the next industry cycle; no factor search, no parameter sweep, no re-run of a sealed study",
+ "priorFindingsUsed": {
+  "PR329": "industry price momentum is rebalance-phase dependent; state/macro policies 0/228 after BY",
+  "PR355_S1": "US industry capex cycle predicts later margins but returns do not separate (all claims NOT_SUPPORTED / directional)",
+  "PR360": "first-release semiconductor exports are near-final (revisions median 0.023%); export trend explains only R2 0.14 of prior 63-session semis excess; four primary hypotheses unsupported; export acceleration timing +1.9 pp/yr vs fixed tilt, post hoc",
+  "PR354": "realized earnings surprise predicts next-quarter earnings (KR 0.44) but not 6-month returns (KR -0.78 pp); analyst estimate history SOURCE_BLOCKED in both markets",
+  "industryInformationTransfer": "preliminary earnings precede formal reports by a median of 12 sessions; same-industry early filers forecast late filers' revenue (financials-concentrated)",
+  "PR405_407": "OCF/P industry allocation was timing concentrated before 2025 and phase-fragile; no industry rule passed"
+ },
+ "sourcesAndAvailability": {
+  "prices": "replay-v16 Close for PIT Top120 names (signal-history 4ea107ed), 2013-01 to 2026-09-14",
+  "benchmark": "official KODEX 200 total return (issuer price + official distributions; committed reconciliation), primary",
+  "exports_demand_price": "MOTIE monthly export release, FIRST_RELEASE rows only (research/industry_alpha_discovery_v1/data/motie-items-by-release.csv): value and the release's own stated YoY; available from the session after the publication date",
+  "preliminaryEarnings": "DART 영업(잠정)실적 공정공시 parsed tables (prelim-docs-member-units.jsonl.gz, alpha-mechanism-sprint branch, 6,446 docs): quarterly revenue and operating income with prior-year values; available the session after rcept_dt",
+  "formalEarnings": "DART receipt-dated filings (Phase B accounting inputs): quarterly operating income, standalone quarter from thstrm_amount, Q4 = FY minus Q3 cumulative; available from availableFrom",
+  "investment": "DART 유형자산의취득 (capex) from the same filings, described only",
+  "notAvailable": {
+   "analystConsensusAndRevisions": "SOURCE_BLOCKED (#354: FnGuide terms, no free point-in-time history)",
+   "ordersBacklogSupplyContractsGuidanceKR": "not collected in this repository for KR issuers; DART single-sale/supply-contract disclosures would need a new collection with an API key this environment does not hold; recorded as a gap, not inferred",
+   "shipOrderBooks": "no Clarksons/KOSHIPA series in the repository; ship EXPORTS are deliveries and lag orders by about 2-3 years",
+   "codexRestoredForecasts": "no restored Korean contemporaneous earnings-forecast dataset was found on any of 318 remote branches; the only management-guidance work is the US SEC pilot (SOURCE_ONLY)"
+  }
+ },
+ "industries": {
+  "rule": "fixed by primary business before any return is computed; a name counts only on decision dates when it is an eligible PIT Top120 member (non-preferred, priced, tradable); baskets are cap-weighted. Failed and delisted names are included where they were members.",
+  "SEMI": {"tickers": ["005930.KS", "000660.KS", "000990.KS", "042700.KS"], "export": "반도체"},
+  "SHIP": {"tickers": ["009540.KS", "010140.KS", "042660.KS", "329180.KS", "010620.KS", "067250.KS", "439260.KS", "082740.KS", "071970.KS"], "export": "선박류|선박"},
+  "AUTO": {"tickers": ["005380.KS", "000270.KS", "012330.KS", "204320.KS", "011210.KS", "003620.KS", "018880.KS"], "export": "자동차"},
+  "BATTERY": {"tickers": ["373220.KS", "006400.KS", "003670.KS", "450080.KS", "066970.KS", "020150.KS", "361610.KS", "005070.KS", "001570.KS", "336370.KS"], "export": "이차전지"},
+  "DEFENSE": {"tickers": ["047810.KS", "012450.KS", "064350.KS", "079550.KS", "272210.KS", "103140.KS"], "export": null},
+  "POWER_EQUIP": {"tickers": ["267260.KS", "298040.KS", "010120.KS", "062040.KS", "001440.KS", "103590.KS", "000500.KS"], "export": null},
+  "DISPLAY": {"tickers": ["034220.KS"], "export": "액정디바이스|평판디스플레이|디스플레이"},
+  "STEEL": {"tickers": ["005490.KS", "004020.KS", "016380.KS", "010520.KS"], "export": "철강제품"},
+  "PETROCHEM": {"tickers": ["011170.KS", "011780.KS", "006650.KS", "009830.KS"], "export": "석유화학"},
+  "REFINING": {"tickers": ["010950.KS", "096770.KS"], "export": "석유제품"},
+  "SHIPPING": {"tickers": ["011200.KS", "028670.KS", "117930.KS"], "export": null},
+  "BIO": {"tickers": ["068270.KS", "207940.KS", "128940.KS", "000100.KS", "302440.KS", "137310.KS", "019170.KS", "006280.KS"], "export": "바이오헬스"},
+  "INTERNET_GAMES": {"tickers": ["035420.KS", "035720.KS", "036570.KS", "251270.KS", "259960.KS"], "export": null},
+  "COSMETICS": {"tickers": ["090430.KS", "051900.KS", "002790.KS", "192820.KS", "161890.KS"], "export": null}
+ },
+ "signalsAtMonthEnd": {
+  "decisionDate": "last weekly-grid date of each month (same calendar as #405-#407), 2013-01 to 2026-09",
+  "P6": "basket buy-and-hold cap-weighted return over the trailing 126 replay sessions ending on the decision date minus the eligible-universe cap-weighted return over the same sessions (members and caps of the decision date, start caps reconstructed as cap/(1+r))",
+  "X3": "exports: the most recent up to 3 reference months whose FIRST_RELEASE was published before the decision date, at least 2 of them within the last 4 reference months; YoY = sum(value) / sum(value / (1 + statedYoY)) - 1 (prior-year values implied by the same releases); missing otherwise",
+  "OPYOY": "operating-profit inflection: for the latest fiscal quarter q for which members holding >= 50% of the basket cap have quarter-q operating income AND quarter q-4 operating income visible before the decision date (preliminary disclosure or formal filing, whichever was first), (sum OP_q - sum OP_q-4) / sum |OP_q-4| over those members; missing otherwise"
+ },
+ "events": {
+  "E_FUND": "OPYOY > 0 for quarter q while the two previous distinct quarters' OPYOY readings were both <= 0 (a turn in realised profit); dated at the first decision date on which it is visible",
+  "E_EXPORT": "X3 > 0 while X3 was <= 0 at each of the previous 6 decision dates where it was measured (at least 4 measured)",
+  "E_UNPRICED": "an E_FUND or E_EXPORT event with P6 <= 0 on its date (the market had not yet rewarded the industry)",
+  "E_MOM": "P6 > 0 while P6 was <= 0 at each of the previous 3 decision dates (simple industry price turn, the comparator)",
+  "refractory": "an industry cannot repeat the same event type within 12 decision dates of its previous one",
+  "noOtherEvents": "no other thresholds, windows or combinations are evaluated"
+ },
+ "outcomes": {
+  "execution": "buy the event-date members at their event-date cap weights at the next KR session close; buy-and-hold; one round-trip cost: buy 5.5bp, sell 5.5bp + dated KR sell tax",
+  "horizons": "126 and 252 sessions (6 and 12 months), 504 sessions where available, and to 2026-09-14",
+  "excess": "log of (1 + basket net return) / (1 + official KODEX 200 total return over the same sessions); an event whose horizon passes the panel end is reported as immature, not truncated",
+  "terminal": "a held name whose prices end is written to zero (TERMINAL_TOTAL_LOSS); sensitivity: last price",
+  "eventTable": "every event is listed with industry, date, P6, OPYOY/X3 and its outcomes, including failures"
+ },
+ "calendarPortfolios": {
+  "construction": "each month, equal weight across baskets with an event of the given type in the previous 12 decision dates (each basket cap-weighted over its current members); months with no active basket hold the official KODEX 200; a switching cost of buy 5.5bp / sell 5.5bp + tax on changed weight",
+  "portfolios": ["FUND", "EXPORT", "UNPRICED", "MOM_EVENT", "MOM_STATE (baskets with P6 > 0 on the date)", "ALL_BASKETS (all 14 baskets equal weight; the basket-universe effect)"],
+  "statistic": "annualised log excess vs official KODEX 200 with 252-session moving-block bootstrap 95% interval; pre2025 and from2025 reported (ex-post split)",
+  "incremental": "UNPRICED vs MOM_EVENT, FUND vs MOM_EVENT, FUND vs MOM_STATE on common sessions"
+ },
+ "informationOrder": {
+  "leadLag": "per industry, Spearman correlation between the fundamental reading visible at decision date t (OPYOY, X3) and the basket's 12-month relative return ending at t+k, k = -12..+12 months; a peak at k < 0 means prices moved before the reading was available",
+  "classification": "PRICE_LED: an E_FUND/E_EXPORT event with P6 > 0; INFORMATION_LED: an E_FUND/E_EXPORT event with P6 <= 0; also, for each E_MOM, whether an E_FUND or E_EXPORT followed within 12 decision dates",
+  "preliminaryAdvantage": "for every E_FUND event, the days by which the preliminary disclosure made it visible before the formal filing, and the basket relative return over that gap"
+ },
+ "decisionRule": {
+  "investableEvidenceIfAll": [
+   "UNPRICED or FUND calendar portfolio: L vs official KODEX > 0 full and pre2025",
+   "the same portfolio vs MOM_EVENT > 0 full and pre2025",
+   "event-level mean 12-month excess > 0 with at least 8 events and at least 4 industries contributing",
+   "result survives removing SEMI (the industry that dominated 2013-2026)"
+  ],
+  "otherwise": "NO_EVIDENCE_OF_ADDED_VALUE_OVER_INDUSTRY_MOMENTUM; reported as such",
+  "notRequired": "an interval excluding zero; with tens of events on one exposed history no result is called significant or independent OOS"
+ },
+ "forbidden": [
+  "adding industries, names, thresholds or event types after outcomes without a POST_OUTCOME label",
+  "selecting industries by their realised success",
+  "using revised or current values for past dates",
+  "subtracting the benchmark accrual or splicing replay and official KODEX",
+  "changing production, ledgers, seals or operating weights"
+ ],
+ "preOutcomeRevisions": []
+}
