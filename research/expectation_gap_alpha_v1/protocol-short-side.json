@@ -31,7 +31,11 @@
     "S3_RELATIVE_VALUE": "Per unit of capital: long 1.0 official KODEX 200 + short 1.0 equal-weighted across flagged groups (cap-weighted inside a group); when nothing is flagged the capital holds only KODEX 200 (absolute return = KODEX) and, separately reported, the pure overlay is flat. Overlay = KODEX return - short-basket return - borrow fee - trading costs - short-sale tax. Gross exposure 2.0 while active.",
     "shortCosts": {
       "trading": "Short open = sale: SELL_BPS + dated KR securities transaction tax (applies to short sales). Cover = BUY_BPS. Same constants as the attribution harness.",
-      "borrowFeeGridAnnual": [0.01, 0.03, 0.06],
+      "borrowFeeGridAnnual": [
+        0.01,
+        0.03,
+        0.06
+      ],
       "borrowFeeHeadline": 0.03,
       "borrowFeeNote": "An assumption grid, not a measured rate: no KR stock-loan fee history is available in this repository. Retail access (대주) is narrower and costlier than institutional borrowing; single-stock futures could replace borrowing for listed names but are not modelled.",
       "rebate": "0 (short proceeds held as collateral, no interest credited) - conservative.",
@@ -51,5 +55,14 @@
     "otherwise": "NOT_SUPPORTED. A result that holds on the generating baskets but not on the holdout is reported as GENERATING_SAMPLE_ONLY.",
     "noPromotion": "Any outcome is exploratory; a supported hypothesis only justifies prospective short/underweight receipts. No production, seal, ledger or weight change."
   },
-  "preOutcomeRevisions": []
+  "preOutcomeRevisions": [
+    {
+      "id": "SR1_OVERLAY_TEST_MEASURED_AGAINST_KODEX",
+      "reason": "Clarification before any outcome: with zero rebate the margin capital IS the KODEX holding, so 'overlay return over cash' in decision test (1) is implemented as the annualized log excess of the S3 capital path over official KODEX 200 (i.e. the pair's net increment), with its 95% block-bootstrap bound. Cash (BOK policy-rate proxy) is reported beside it for absolute comparison."
+    },
+    {
+      "id": "SR2_ETF_SALE_TAX",
+      "reason": "Domestic equity ETF sales are exempt from the KR securities transaction tax; KODEX 200 legs in S3 pay commission/spread (BUY_BPS / SELL_BPS) only. Single-stock short opens pay SELL_BPS + dated transaction tax."
+    }
+  ]
 }
