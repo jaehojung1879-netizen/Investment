@@ -10,6 +10,7 @@ import csv
 import hashlib
 import json
 import math
+import subprocess
 import sys
 from pathlib import Path
 
@@ -393,6 +394,42 @@ def execute_gate(spec_path: Path, source_manifest: Path, approval: Path, out: Pa
     return json.loads(source_manifest.read_text())
 
 
+LOCK_PREFIX = "refs/tags/iar-etf-v1-execution-lock"
+APPROVAL_PATH = "research/iar_etf_v1/approval/approval.json"
+
+
+def gh_api(method: str, path: str, fields: dict | None = None):
+    cmd = ["gh", "api", "-X", method, path]
+    for k, v in (fields or {}).items():
+        cmd += ["-f", f"{k}={v}"]
+    return json.loads(subprocess.check_output(cmd, text=True) or "null")
+
+
+def head_sha(root: Path) -> str:
+    return subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+
+
+def verify_approval_commit(repo: str, head: str, reviewed: str, api=None) -> None:
+    """HEAD must be the owner-signed commit that adds ONLY approval.json on top of the reviewed SHA."""
+    api = api or gh_api
+    c = api("GET", f"repos/{repo}/commits/{head}")
+    owner = repo.split("/")[0]
+    ok = (c["author"] and c["author"]["login"] == owner and c["commit"]["verification"]["verified"]
+          and [p["sha"] for p in c["parents"]] == [reviewed] and [f["filename"] for f in c["files"]] == [APPROVAL_PATH])
+    if not ok:
+        raise SystemExit("APPROVAL_COMMIT_NOT_TRUSTED")
+
+
+def acquire_lock(repo: str, head: str, spec_sha: str, api=None) -> str:
+    """Absent-conditional, study-wide: any existing ref under the prefix (any spec) refuses; a later failure consumes the study."""
+    api = api or gh_api
+    if api("GET", f"repos/{repo}/git/matching-refs/tags/iar-etf-v1-execution-lock"):
+        raise SystemExit("LOCK_ALREADY_EXISTS")
+    for ref in (LOCK_PREFIX, f"{LOCK_PREFIX}-{spec_sha}"):
+        api("POST", f"repos/{repo}/git/refs", {"ref": ref, "sha": head})
+    return ref
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec", required=True)
@@ -401,14 +438,21 @@ def main(argv=None):
     ap.add_argument("--approval")
     ap.add_argument("--out")
     ap.add_argument("--root", default=".")
+    ap.add_argument("--repo", help="owner/name; required with --execute for approval-commit and lock checks")
     ap.add_argument("--execute", action="store_true")
     a = ap.parse_args(argv)
     if not a.execute:
         raise SystemExit("REFUSED: no performance is computed without --execute and an approval file")
     spec_path = Path(a.spec)
     manifest = execute_gate(spec_path, Path(a.source_manifest), Path(a.approval or ""), Path(a.out), Path(a.root))
+    if not a.repo:
+        raise SystemExit("REFUSED: --repo required")
+    approval = json.loads(Path(a.approval).read_text())
+    head = head_sha(Path(a.root))
+    verify_approval_commit(a.repo, head, approval.get("reviewedSha", ""))
+    acquire_lock(a.repo, head, sha256(spec_path))
     res = run(json.loads(spec_path.read_text()), Path(a.prepared_dir), manifest)
-    res["inputs"] = {"specSha256": sha256(spec_path), "sourceManifestSha256": sha256(Path(a.source_manifest))}
+    res["inputs"] = {"approvalCommit": head, "reviewedSha": approval["reviewedSha"], "specSha256": sha256(spec_path), "sourceManifestSha256": sha256(Path(a.source_manifest))}
     Path(a.out).write_text(canon(res), encoding="utf-8")
     print(sha256(Path(a.out)))
 

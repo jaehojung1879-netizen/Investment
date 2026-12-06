@@ -26,5 +26,10 @@
 - **방법 구간:** 구간 전환을 가로지르는 월은 어느 쪽에도 귀속하지 않고, 마지막 전환 이후만 `currentMethod`로 보고한다. KEEP은 `currentMethod` 순평균 > 0도 요구한다(미충족 시 최대 INCONCLUSIVE).
 - 승인 실행기가 다른 환경이면 허용된 비공개 전달 또는 공식 다운로드 후 SHA-256 일치가 필요하다(Codex 노트).
 
+## 실행 환경과 승인 진입점 (Codex preflight 7449133487 반영)
+- 입력이 접근 제한 Codex Cloud 경로에만 있으므로 **승인 실행기는 같은 Cloud**를 쓴다(GitHub-hosted 러너는 읽을 수 없음). 새 워크플로·아티팩트 없음.
+- 같은 명령 하나가 순서대로 검증한다: ① 결과 파일 부재 ② 승인 파일의 spec·일별 manifest·코드 해시 ③ **HEAD가 소유자 서명(GitHub verified) 커밋이고, 부모가 승인 파일의 `reviewedSha`이며, 변경 파일이 `approval.json` 하나뿐** ④ `refs/tags/iar-etf-v1-execution-lock*` 아래 기존 ref가 없음을 확인 후 잠금 태그 2개 생성(`iar-etf-v1-execution-lock`, `…-<specSha>`) ⑤ 5개 후보를 한 번에 계산. 잠금 이후 실패는 연구를 소진한다. 승인 파일에는 `reviewedSha`를 추가한다.
+- 합성 검증 명령: `python -m pytest -q tests/test_iar_etf_v1.py`(15개; 승인 커밋 신뢰 4조건, 잠금 거부/생성, 코드·승인 불일치 거부 포함). GAB 승인·잠금·request.json은 사용하지 않는다.
+
 ## 한계
 탐색적(과거 노출·지정 표본), 생존편향 미해결, NAV-TR 월 시리즈 가정, 세금·계좌 조건 미검증, 러너는 실제 데이터에서 미실행.

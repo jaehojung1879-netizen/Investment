@@ -100,9 +100,17 @@ def test_gate_passes_with_matching_hashes_once(tmp_path, monkeypatch):
     ap = tmp_path / "ap.json"
     ap.write_text(json.dumps({"studyId": "iar-etf-v1", "specSha256": m.sha256(SPEC_PATH), "sourceManifestSha256": m.sha256(tmp_path / "manifest.json"),
                               "codeSha256": {f: m.sha256(root / f) for f in m.CODE_FILES}}))
-    args = ["--spec", str(SPEC_PATH), "--source-manifest", str(tmp_path / "manifest.json"), "--prepared-dir", str(tmp_path), "--execute", "--approval", str(ap), "--out", str(tmp_path / "o.json"), "--root", str(root)]
+    d = json.loads(ap.read_text())
+    d["reviewedSha"] = "r" * 40
+    ap.write_text(json.dumps(d))
+    calls = []
+    monkeypatch.setattr(m, "head_sha", lambda r: "a" * 40)
+    monkeypatch.setattr(m, "gh_api", lambda method, path, fields=None: calls.append((method, path)) or ([] if method == "GET" and "matching-refs" in path else {
+        "author": {"login": "o"}, "commit": {"verification": {"verified": True}}, "parents": [{"sha": "r" * 40}], "files": [{"filename": m.APPROVAL_PATH}]}))
+    args = ["--spec", str(SPEC_PATH), "--source-manifest", str(tmp_path / "manifest.json"), "--prepared-dir", str(tmp_path), "--execute", "--approval", str(ap), "--out", str(tmp_path / "o.json"), "--root", str(root), "--repo", "o/x"]
     m.main(args)
     assert (tmp_path / "o.json").exists()
+    assert sum(1 for c in calls if c[0] == "POST") == 2 and calls.index(next(c for c in calls if c[0] == "POST")) > 0
     with pytest.raises(SystemExit, match="RESULT_ALREADY_EXISTS"):
         m.main(args)
     (root / m.CODE_FILES[1]).write_text("changed")
@@ -182,3 +190,20 @@ def test_short_history_is_source_blocked(tmp_path):
 def test_cli_without_execute_computes_nothing(tmp_path):
     r = subprocess.run([sys.executable, "-I", str(ROOT / "iar_etf_v1.py"), "--spec", str(SPEC_PATH), "--source-manifest", "x", "--prepared-dir", str(tmp_path)], capture_output=True, text=True)
     assert r.returncode != 0 and "REFUSED" in (r.stderr + r.stdout)
+
+
+def test_approval_commit_must_be_owner_signed_single_file_child():
+    good = {"author": {"login": "o"}, "commit": {"verification": {"verified": True}}, "parents": [{"sha": "r"}], "files": [{"filename": m.APPROVAL_PATH}]}
+    m.verify_approval_commit("o/x", "h", "r", lambda *a: good)
+    for bad in ({**good, "author": {"login": "z"}}, {**good, "commit": {"verification": {"verified": False}}},
+                {**good, "parents": [{"sha": "q"}]}, {**good, "files": [{"filename": m.APPROVAL_PATH}, {"filename": "x"}]}):
+        with pytest.raises(SystemExit, match="APPROVAL_COMMIT_NOT_TRUSTED"):
+            m.verify_approval_commit("o/x", "h", "r", lambda *a, b=bad: b)
+
+
+def test_lock_refuses_any_existing_ref_and_posts_two_tags_otherwise():
+    posts = []
+    with pytest.raises(SystemExit, match="LOCK_ALREADY_EXISTS"):
+        m.acquire_lock("o/x", "h", "s", lambda mth, p, f=None: [{"ref": "r"}])
+    m.acquire_lock("o/x", "h", "s", lambda mth, p, f=None: posts.append(f) or ([] if mth == "GET" else {}))
+    assert [x["ref"] for x in posts if x] == [m.LOCK_PREFIX, m.LOCK_PREFIX + "-s"]
