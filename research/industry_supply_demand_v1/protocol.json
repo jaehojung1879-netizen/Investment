@@ -1,0 +1,71 @@
+{
+  "studyId": "industry-supply-demand-v1",
+  "evidenceClass": "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_KR_HISTORY",
+  "frozenBeforeOutcomes": true,
+  "question": "Using only information public at the time, could one judge whether an industry's demand would grow faster than its supply (or that structural oversupply was forming), whether the price already required more than the economically plausible earnings range, and would the resulting long / underweight / relative-short / hold decision have been useful over the following 6, 12 and 24 months against official KODEX 200?",
+  "notAQuestion": "No new factor search, no parameter sweep, no broad database. The decision procedure below is fixed before any forward price is read; every threshold is a sign or an existing convention, not a fitted value.",
+  "authorExposure": "The author has seen #408 (kr-industry-inflection-v1) and #409 (expectation-gap-alpha-v1, incl. short side) outcomes on these same baskets and periods. Nothing here is independent out-of-sample; only prospective receipts can be. Results are case evidence unless the sample rule below is met, and even then exploratory.",
+  "industries": {
+    "SEMI": {"case": "AI semiconductors (memory/HBM)", "basket": "#408 SEMI (unchanged)", "exportItem": "반도체", "iip": "SEMI"},
+    "SHIP": {"case": "Shipbuilding", "basket": "#408 SHIP (unchanged)", "exportItem": "선박|선박류", "iip": "SHIP"},
+    "DEFENSE": {"case": "Defense", "basket": "#408 DEFENSE (unchanged)", "exportItem": null, "iip": null},
+    "BATTERY": {"case": "Secondary batteries", "basket": "#408 BATTERY (unchanged)", "exportItem": "이차전지", "iip": null},
+    "PETROCHEM": {"case": "Petrochemicals", "basket": "#408 PETROCHEM (unchanged)", "exportItem": "석유화학", "iip": "PETRO"}
+  },
+  "inputs": {
+    "prices": "replay-v16 Close via the attribution harness (signal-history 4ea107ed); benchmark official KODEX 200 total return. Same scratch inputs as #409.",
+    "accounting": "DART receipt-dated filings (MatrixInputs.accounting), #409 quarter_fields rules, plus operating cash flow (영업활동현금흐름, stated year-to-date like capex: Qk = cum k - cum k-1). Amendment-only filings used at their later receipt date (#409 R3).",
+    "exports": "research/industry_alpha_discovery_v1/data/motie-items-by-release.csv, FIRST_RELEASE rows only (the YoY as first published, statedGrowthPct), usable from their publication date. Values are export VALUES (price x quantity); no quantity or price split exists.",
+    "iip": "research/industry_alpha_discovery_v1/data/iip-industry-yoy.csv, usable from its publication date. Sparse before 2021-09; descriptive corroboration only, never a decision input."
+  },
+  "monthlyState": {
+    "dates": "The 165 PIT Top120 monthly decision dates (#408/#409). Basket members = PIT members of the fixed basket. Basket-level accounting fields use the covered set: members with ALL of rev_TTM, op_TTM, capex_TTM, rev_TTM 12 months earlier, capex_TTM 12 months earlier visible at d, carrying >= 50% of basket PIT market cap; every ratio and the market cap used in valuation are on that same set.",
+    "demandGrowth": "D = mean of statedGrowthPct/100 of the latest three FIRST_RELEASE export months published on or before d (exportSource = TRADE). If the industry has no export item or fewer than three published months: D = covered basket revenue TTM YoY (exportSource = ACCOUNTING_REVENUE). Both are value growth and embed price.",
+    "supplyGrowth": "S = covered basket capex TTM YoY (capacity-investment growth; physical capacity, utilization and competitor capacity are not observable here).",
+    "supplyBuildup": "Capex intensity (capex_TTM / rev_TTM) above its own expanding median over earlier-or-equal dates (>= 24 observations), as in #409.",
+    "marginTrend": "Covered OP margin TTM minus the same basket's margin 12 months earlier (both PIT).",
+    "economicState": "UNDEFINED if D or S undefined. DEMAND_LEADS if D > 0 and D - S > 0. OVERSUPPLY_RISK if D - S < 0 and supplyBuildup is true. NEUTRAL otherwise (including supplyBuildup undefined with D - S < 0)."
+  },
+  "earningsRange": {
+    "purpose": "What two-year-ahead earnings were plausible from public information at d, as a range, never a point; compared with what the price required.",
+    "growthClamp": "g = D clamped to [-0.50, +1.00].",
+    "scenarios": {
+      "low": "revenue_2y = rev_TTM x (1 + min(g, 0))^2; margin = expanding minimum of the basket's covered OP margin (>= 8 observations).",
+      "mid": "revenue_2y = rev_TTM x (1 + g/2)^2; margin = expanding median (>= 8 observations).",
+      "high": "revenue_2y = rev_TTM x (1 + max(g, 0))^2; margin = expanding maximum (>= 8 observations)."
+    },
+    "netConversion": "Earnings = operating profit x 0.75 (fixed, approx. 1 - statutory tax; no interest or non-operating items). Disclosed simplification.",
+    "required": "Price-required year-2 earnings = covered market cap / 10.0 (the #409 mid no-growth multiple K_MID = 10.000).",
+    "priceVsEconomics": "RICH_VS_ECON if required > high; HIGH_HALF if mid < required <= high; LOW_HALF if low <= required <= mid; CHEAP_VS_ECON if required < low; UNDEFINED if any input undefined or high <= 0.",
+    "fcfeCrossCheck": "Descriptive: covered (OCF_TTM - capex_TTM) / covered market cap x 100 against Codex Mission 07's required FCFE per 100 of market cap (3.42 at 20% five-year growth, 5.07 at 10%, cost of equity 10%, terminal 3%). Not a decision input."
+  },
+  "decision": {
+    "LONG": "DEMAND_LEADS and priceVsEconomics in {CHEAP_VS_ECON, LOW_HALF}.",
+    "RELATIVE_SHORT": "OVERSUPPLY_RISK and priceVsEconomics in {RICH_VS_ECON, HIGH_HALF}, outside the KR short-sale ban windows (pipeline/kr_short_selling._BAN_WINDOWS). Inside a ban window the same state is UNDERWEIGHT.",
+    "UNDERWEIGHT": "As above when shorting is banned. Long-only: hold the market without the basket.",
+    "HOLD": "Everything else (demand leads but price already at or above the upper half; oversupply but price below mid; NEUTRAL; UNDEFINED). Capital stays in KODEX 200.",
+    "noSizing": "No weights, no Kelly, no stop rules. A decision is a direction only."
+  },
+  "evaluation": {
+    "onsets": "Per basket, the first month a decision (LONG, or the bearish pair RELATIVE_SHORT/UNDERWEIGHT treated as one direction) is taken after >= 3 consecutive months without it; 12-month refractory per basket and direction. HOLD onsets are reported for reference.",
+    "outcome": "Basket cap-weighted buy-and-hold (weights at d) minus official KODEX 200 log return over 6m/12m/24m (126/252/504 sessions), #409 event_out unchanged: terminal total-loss headline, last-price sensitivity. Bearish decisions are scored by the sign of the same quantity (prediction < 0). Short costs are not deducted at event level: the #409 short-side appendix already priced them (3% borrow, zero rebate) and found overlays small relative to their uncertainty.",
+    "economicMechanismCheck": "For every state month and for onsets: the realized change in covered OP margin over the next 12 months (margin visible at d + 15 months minus margin at d), and the realized revenue TTM YoY 12 months later. Tests whether the state anticipated margins and earnings, separately from prices. Realized values are outcomes and never feed a decision.",
+    "statisticalReadingRule": "A direction is read statistically only if it has >= 12 onsets from >= 3 industries with a 12m outcome; otherwise CASE_EVIDENCE_ONLY. Statistical reading: mean 12m log excess with event-bootstrap 95% interval (5,000 resamples, seed 20261206).",
+    "classification": {
+      "CONSISTENT": "Mean 12m excess has the predicted sign, the 12m hit rate (predicted sign) >= 60%, and the 6m and 24m means also have the predicted sign.",
+      "CONTRARY": "Mean 12m excess has the opposite sign and hit rate <= 40%.",
+      "MIXED": "Otherwise.",
+      "NOT_EVALUABLE": "No onset with a 12m outcome."
+    },
+    "caseDates": "Descriptive case tables at dates fixed now, chosen with hindsight as the well-known episodes (labelled so): SEMI 2022-06, 2023-06, 2024-06; SHIP 2021-06, 2022-12; DEFENSE 2022-09; BATTERY 2021-06, 2023-06; PETROCHEM 2021-06, 2022-10. The nearest monthly decision date on or before each is used."
+  },
+  "deferred": {
+    "orderBacklog": "Shipbuilding and defense backlog/new orders (DART 단일판매·공급계약 events) are not collected; Codex Mission 06 event data is private. Ship exports are deliveries of orders 2-3 years old, not demand. DEFERRED.",
+    "physicalCapacityAndUtilization": "No capacity, utilization or competitor (China, Taiwan, US) capacity series. DEFERRED.",
+    "productPrices": "DRAM/HBM contract prices, newbuild prices, cathode/lithium prices, naphtha cracking spreads: not in the repository. Export value embeds price but cannot separate it. DEFERRED.",
+    "defenseDemand": "No export item; DEFENSE demand falls back to reported revenue, which lags contracts by years. Any defense result is about the accounting fallback, not the economics.",
+    "batteryBefore2022": "이차전지 first-release exports begin late 2022; earlier battery demand is reported revenue.",
+    "mission0607": "Codex Missions 06/07 underlying data are private; only their public conventions (Mission 07 FCFE requirement) are reused."
+  },
+  "decisionRule": "No promotion, no production or seal change. A CONSISTENT direction only justifies prospective receipts of this procedure. Results on exposed history are never called independent OOS."
+}
