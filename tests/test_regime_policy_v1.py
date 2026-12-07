@@ -13,7 +13,7 @@ from pipeline import regime_policy_v1 as R
 from pipeline import rp1_c1_us_exposure as U
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = ROOT / "research_specs" / "regime-policy-v1.json"
+SPEC = ROOT / "docs" / "research-program" / "proposals" / "regime-policy-v1.json"
 
 
 def _world(seed=7, start="2004-01-01", end="2012-12-31", crash=True):

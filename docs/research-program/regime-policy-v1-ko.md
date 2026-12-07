@@ -1,7 +1,7 @@
 # 국면 조건부 투자정책 v1 — 하락 이후 대응·빠른 재진입·방어 자산 (설계 + 소유자 승인 패킷)
 
 - **상태:** `PREREGISTERED_NOT_AUTHORIZED`. 새로운 역사 수익률은 하나도 계산하지 않았다.
-- **사양:** `research_specs/regime-policy-v1.json`
+- **사양:** `docs/research-program/proposals/regime-policy-v1.json`
   - protocolSha256 `db6da909e83c5a4124b214fa8436243c5b6657501c2bc4d48b925155f9f637d9`
   - 사양은 모듈의 `protocol()`과 같아야 한다. 테스트가 이를 검사한다.
 - **코드:**
@@ -150,7 +150,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 승인 대상 | `research_specs/regime-policy-v1.json`(protocolSha256 `db6da909…f637d9`)과 하네스 파일 3개의 SHA-256 |
+| 승인 대상 | `docs/research-program/proposals/regime-policy-v1.json`(protocolSha256 `db6da909…f637d9`)과 하네스 파일 3개의 SHA-256 |
 | 실행 범위 | US: 시장 보유 + 정책 8개(C0·C1 × BASE·HARD_EXIT·FAST_REENTRY·COMBINED) + 정적 일치 대조 2종 + 방어 3종(DVY·SPLV·COWZ, 정책 4개 × 현금·방어·보유) + 위성 2방식. KR: 시장 보유 + 정책 8개 + 정적 대조. 방어·위성은 `NOT_TESTED` |
 | 실행 횟수 | 시장별 1회. 첫 값을 읽기 전에 배타 표식을 남긴다. 결과를 보고 재실행하거나 문턱·상품·창을 바꾸지 않는다 |
 | 실행 장소 | KR: 커밋된 자료이므로 승인 커밋 직후 이 환경이나 Actions에서 실행한다. US: Yahoo가 작성 환경을 막으므로(429) 수동 실행 워크플로 1개가 필요하다. main 전용이고 승인 파일이 있어야 돈다. 이 워크플로는 승인과 같은 PR에 추가하며, 그 전에는 만들지 않는다 |

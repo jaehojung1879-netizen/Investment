@@ -32,10 +32,10 @@ from pipeline import kr_market_risk_sources as S  # noqa: E402
 from pipeline import regime_policy_v1 as R  # noqa: E402
 from pipeline import rp1_c1_us_exposure as U  # noqa: E402
 
-SPEC_PATH = ROOT / "research_specs" / "regime-policy-v1.json"
+SPEC_PATH = ROOT / "docs" / "research-program" / "proposals" / "regime-policy-v1.json"
 AUTH_PATH = ROOT / "docs" / "research-program" / "authorizations" / "regime-policy-v1.json"
 RESULT_DIR = ROOT / "docs" / "research-program" / "results" / "regime-policy-v1"
-HARNESS_FILES = ("pipeline/regime_policy_v1.py", "scripts/run_regime_policy_v1.py", "research_specs/regime-policy-v1.json")
+HARNESS_FILES = ("pipeline/regime_policy_v1.py", "scripts/run_regime_policy_v1.py", "docs/research-program/proposals/regime-policy-v1.json")
 KR_SNAPSHOT = ROOT / "data" / "kr-market-risk-anatomy-v1" / "sources"
 KODEX_TR = ROOT / "docs" / "audits" / "kr-alpha-atlas-phase-c-integrity" / "benchmark-reconciliation-corrected.json"
 BOK = ROOT / "data" / "bok-policy-rates.json"
