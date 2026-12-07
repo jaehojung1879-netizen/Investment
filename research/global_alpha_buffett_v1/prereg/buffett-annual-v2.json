@@ -1,0 +1,314 @@
+{
+ "schema": "global-alpha-buffett-v1/prereg/buffett-annual/2",
+ "specVersion": 2,
+ "studyId": "global-alpha-buffett-v1-e4-berkshire-annual-factor-regression",
+ "supersedes": {
+  "file": "prereg/buffett-replication-v1.json",
+  "sha256": "3a5e023679eec3801d297f40393fcb3cf6ce59160d54499a606894b19a34d20a",
+  "part": "stageE4_annual",
+  "reason": "v1 was a design without exact inputs, tests, gate or lock; E5 (monthly) stays blocked by source admission"
+ },
+ "status": "PREREGISTERED_NOT_EXECUTED",
+ "evidenceClass": "PUBLISHED_HISTORY_RECOMPUTATION_NOT_OUT_OF_SAMPLE (2017-2025 is post-sample for FKP 2018)",
+ "question": "How much of Berkshire's annual stock return in excess of the bill is explained by market, size, value, momentum, low-beta (BAB) and quality (QMJ) exposures, by period, and how did its investor economics compare with the S&P 500?",
+ "whatThisCannotAnswer": [
+  "Annual data: n is 9 to 58 years; the post-sample period has 9 observations and only the CAPM is estimable there.",
+  "Berkshire is levered through insurance float (FKP estimate ~1.7x); the regressors are unlevered long-short factors, so loadings mix leverage and style.",
+  "BAB and QMJ were built decades later: loadings describe what was held, not what was knowable at the time.",
+  "Whole-company stock return, not the public stock portfolio and not the private businesses separately.",
+  "A Berkshire-style construction is not an Investment model; nothing here is an investable rule."
+ ],
+ "inputs": [
+  {
+   "file": "Betting-Against-Beta-Equity-Factors-Monthly.xlsx",
+   "sha256": "fa7974dffc089a8cd947368d757d62e8c1ee4748729c527dee149dcea8490ebf",
+   "bytes": 2507412,
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Betting-Against-Beta-Equity-Factors-Monthly.xlsx",
+   "vendorVintage": {
+    "note": "AQR reconstructs the full history each time the portfolios are updated (stated in file)."
+   },
+   "rawCommitted": false,
+   "rights": "AQR_TERMS_OF_USE"
+  },
+  {
+   "file": "F-F_Momentum_Factor_CSV.zip",
+   "sha256": "27ed60e5b2caa9ea334a261cddfa864a9926f6bf45e9677c95dfd835c5abb315",
+   "bytes": 5603,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "NONE_STATED"
+  },
+  {
+   "file": "F-F_Research_Data_5_Factors_2x3_CSV.zip",
+   "sha256": "17d7a575e71d6764a70ddec3f8d887756c0eebf3a60f64d6ba95d2adde3fed26",
+   "bytes": 11971,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "NONE_STATED"
+  },
+  {
+   "file": "F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+   "bytes": 13078,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "NONE_STATED"
+  },
+  {
+   "file": "Quality-Minus-Junk-Factors-Monthly.xlsx",
+   "sha256": "22b465bdd8d873c7d1f5eaf99c8ab1fdf3e9b626d802c0fc8862ae18796e5c64",
+   "bytes": 2268318,
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Quality-Minus-Junk-Factors-Monthly.xlsx",
+   "vendorVintage": {
+    "note": "AQR reconstructs the full history each time the portfolios are updated (stated in file)."
+   },
+   "rawCommitted": false,
+   "rights": "AQR_TERMS_OF_USE"
+  }
+ ],
+ "committedInputs": [
+  {
+   "path": "research/global_alpha_buffett_v1/buffett/berkshire-published-performance-1965-2025.csv",
+   "sha256": "36ed3743e4fdf100f94dfd4701f79907c705f472c903c4d9bf01230a3c8f17fd",
+   "column": "berkshire_per_share_market_value_pct",
+   "benchmarkColumn": "sp500_with_dividends_pct",
+   "provenance": "transcribed from Berkshire's 2025 annual report, digest in the file header"
+  }
+ ],
+ "factors": [
+  {
+   "name": "Mkt-RF",
+   "kind": "FRENCH_ANNUAL",
+   "file": "F-F_Research_Data_Factors_CSV.zip",
+   "table": "Annual Factors: January-December",
+   "column": "Mkt-RF"
+  },
+  {
+   "name": "SMB",
+   "kind": "FRENCH_ANNUAL",
+   "file": "F-F_Research_Data_Factors_CSV.zip",
+   "table": "Annual Factors: January-December",
+   "column": "SMB"
+  },
+  {
+   "name": "HML",
+   "kind": "FRENCH_ANNUAL",
+   "file": "F-F_Research_Data_Factors_CSV.zip",
+   "table": "Annual Factors: January-December",
+   "column": "HML"
+  },
+  {
+   "name": "RF",
+   "kind": "FRENCH_ANNUAL",
+   "file": "F-F_Research_Data_Factors_CSV.zip",
+   "table": "Annual Factors: January-December",
+   "column": "RF"
+  },
+  {
+   "name": "FF5_Mkt-RF",
+   "kind": "FRENCH_ANNUAL",
+   "file": "F-F_Research_Data_5_Factors_2x3_CSV.zip",
+   "table": "Annual Factors: January-December",
+   "column": "Mkt-RF"
+  },
+  {
+   "name": "FF5_SMB",
+   "kind": "FRENCH_ANNUAL",
+   "file": "F-F_Research_Data_5_Factors_2x3_CSV.zip",
+   "table": "Annual Factors: January-December",
+   "column": "SMB"
+  },
+  {
+   "name": "FF5_HML",
+   "kind": "FRENCH_ANNUAL",
+   "file": "F-F_Research_Data_5_Factors_2x3_CSV.zip",
+   "table": "Annual Factors: January-December",
+   "column": "HML"
+  },
+  {
+   "name": "RMW",
+   "kind": "FRENCH_ANNUAL",
+   "file": "F-F_Research_Data_5_Factors_2x3_CSV.zip",
+   "table": "Annual Factors: January-December",
+   "column": "RMW"
+  },
+  {
+   "name": "CMA",
+   "kind": "FRENCH_ANNUAL",
+   "file": "F-F_Research_Data_5_Factors_2x3_CSV.zip",
+   "table": "Annual Factors: January-December",
+   "column": "CMA"
+  },
+  {
+   "name": "UMD",
+   "kind": "FRENCH_ANNUAL",
+   "file": "F-F_Momentum_Factor_CSV.zip",
+   "table": "January-December",
+   "column": "Mom"
+  },
+  {
+   "name": "BAB",
+   "kind": "AQR_MONTHLY",
+   "file": "Betting-Against-Beta-Equity-Factors-Monthly.xlsx",
+   "sheet": "BAB Factors",
+   "column": "USA"
+  },
+  {
+   "name": "QMJ",
+   "kind": "AQR_MONTHLY",
+   "file": "Quality-Minus-Junk-Factors-Monthly.xlsx",
+   "sheet": "QMJ Factors",
+   "column": "USA"
+  }
+ ],
+ "models": {
+  "M1": [
+   "Mkt-RF"
+  ],
+  "M2": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "UMD"
+  ],
+  "M3": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "UMD",
+   "BAB"
+  ],
+  "M4": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "UMD",
+   "BAB",
+   "QMJ"
+  ],
+  "M5": [
+   "FF5_Mkt-RF",
+   "FF5_SMB",
+   "FF5_HML",
+   "RMW",
+   "CMA",
+   "UMD"
+  ]
+ },
+ "samples": {
+  "FKP_ORIGINAL_ANNUAL_APPROX": [
+   1977,
+   2016
+  ],
+  "POST_SAMPLE": [
+   2017,
+   2025
+  ],
+  "LAST_5": [
+   2021,
+   2025
+  ],
+  "LAST_10": [
+   2016,
+   2025
+  ],
+  "LAST_20": [
+   2006,
+   2025
+  ],
+  "LAST_30": [
+   1996,
+   2025
+  ],
+  "FULL": [
+   1968,
+   2025
+  ]
+ },
+ "estimation": {
+  "method": "OLS, HC1 (White) SE, Student-t p with n-k df",
+  "estimableRule": "a (model, sample) pair is estimated and registered only if n - k >= 5, decided from year counts before any data are read",
+  "annualisation": "BAB and QMJ monthly USA series compounded January-December; a year is used only with all 12 months",
+  "dependent": "Berkshire per-share market value change minus French annual RF"
+ },
+ "primaryTests": [
+  "M1|FULL",
+  "M4|FULL",
+  "M1|POST_SAMPLE"
+ ],
+ "multiplicity": {
+  "primary": "Holm over the 3 primary alphas",
+  "secondary": "Benjamini-Yekutieli over every registered alpha",
+  "missingP": "a registered pair that cannot be estimated is p = 1"
+ },
+ "economics": {
+  "what": "Berkshire vs S&P 500 (with dividends) from the published table: CAGR and difference, annual-path drawdown, relative drawdown and longest spell behind the S&P, worst 3/5/10-year windows",
+  "portfolioType": "BERKSHIRE_WHOLE_COMPANY_STOCK_LEVERED_VIA_FLOAT_VS_UNLEVERED_LONG_SHORT_FACTORS",
+  "neverMixed": "factor regressors are long-short and unlevered; they are never reported as investable comparators"
+ },
+ "rights": {
+  "aqr": "AQR terms of use forbid reproducing or publishing information from the site without consent. M3/M4 publish regression statistics derived from BAB/QMJ; the owner's authorization must accept that explicitly (field aqrDerivedStatisticsAccepted: true) or request a spec revision without M3/M4 BEFORE authorizing",
+  "french": "no licence stated; raw not committed"
+ },
+ "decisionLanguage": {
+  "allowed": [
+   "alpha estimate with CI and the MDE for its sample",
+   "loading with SE",
+   "consistent / not consistent with FKP"
+  ],
+  "forbidden": [
+   "Buffett's alpha is explained / disproved",
+   "investable",
+   "out-of-sample replication of Investment"
+  ]
+ },
+ "execution": {
+  "script": "research/global_alpha_buffett_v1/code/run_e4_buffett.py",
+  "argv": [
+   "--execute",
+   "--study",
+   "E4"
+  ],
+  "command": "cd <repository root> && python -I research/global_alpha_buffett_v1/code/run_e4_buffett.py --execute --study E4",
+  "specPath": "research/global_alpha_buffett_v1/prereg/buffett-annual-v2.json",
+  "resultPath": "research/global_alpha_buffett_v1/results/e4/e4-result.json",
+  "authorizationPath": "research/global_alpha_buffett_v1/approval/authorization-e4.json",
+  "inputDir": "research/global_alpha_buffett_v1/inputs/e4",
+  "inputDirCommitted": false,
+  "codeFiles": [
+   "research/global_alpha_buffett_v1/code/run_e4_buffett.py",
+   "research/global_alpha_buffett_v1/code/aqr_monthly.py",
+   "research/global_alpha_buffett_v1/code/french_monthly.py",
+   "research/global_alpha_buffett_v1/code/horizon_stats.py",
+   "research/global_alpha_buffett_v1/code/exec_gate.py"
+  ],
+  "repository": "jaehojung1879-netizen/Investment",
+  "lockRef": "refs/tags/global-alpha-buffett-v1-e4-execution-lock",
+  "lockRefPrefix": "refs/tags/global-alpha-buffett-v1-e4-",
+  "oneShot": true,
+  "afterLock": "any failure writes FAILED_AFTER_LOCK.json next to the result path and consumes the study; nothing deletes or moves a ref",
+  "environmentKeys": [
+   "python",
+   "numpy",
+   "scipy"
+  ],
+  "requiredAuthorizationFlags": [
+   "aqrDerivedStatisticsAccepted"
+  ]
+ }
+}

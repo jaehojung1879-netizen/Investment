@@ -1,0 +1,141 @@
+{
+ "schema": "global-alpha-buffett-v1/approval-packet/2",
+ "study": "global-alpha-buffett-v1-e2-korea-jkp-long-only-horizon",
+ "studyKey": "E2",
+ "historical_execution_authorized": false,
+ "whatApprovalWouldAllow": "exactly ONE execution: `cd <repository root> && python -I research/global_alpha_buffett_v1/code/run_e2_jkp.py --execute --study E2`, writing only research/global_alpha_buffett_v1/results/e2/e2-result.json",
+ "specFile": "prereg/korea-jkp-horizon-v1.json",
+ "specSha256": "3a2170e48dd102d393de6e540ecce2252b1e5f059e8c186b7f8a73310cc16e2f",
+ "codeSha256": {
+  "research/global_alpha_buffett_v1/code/run_e2_jkp.py": "aa390b09735be493af0753b871a67105a128aee4709eeac98939474e1cbd5cc9",
+  "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "2f2a3a80f005aa6763bc28fe8c048beea6ef6593b97d26d00da10a78433f2dfc",
+  "research/global_alpha_buffett_v1/code/horizon_stats.py": "2094a1d2111f361f8ef5aea0e3938d390ac74f7465d37e4e3dafe97ff71a6b5a",
+  "research/global_alpha_buffett_v1/code/jkp_monthly.py": "84c451f6c683eb37f03dfa240847c12f482b3f9cf0c5926e30e1bd2a39cf60a9",
+  "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
+  "research/global_alpha_buffett_v1/code/economics.py": "8306d49e74a1b5f3c6dbfc111b29edd802949039cfa53071a4de2c20117c0a89",
+  "research/global_alpha_buffett_v1/code/exec_gate.py": "ba84da4c25cb35f443ed53a3ea416c4ee4ab8636ca3700ace9409126e0bdf992"
+ },
+ "inputs": [
+  {
+   "file": "portfolios_[kor]_[all_factors]_[monthly]_[vw_cap].zip",
+   "sha256": "f4250244d79f4daf93b34458646d6270ffefe7a6592da4e2ff22c3d1f5e1fb82",
+   "bytes": 2538705,
+   "url": "https://data.jkpfactors.com/public/portfolios/%5Bkor%5D_%5Ball_factors%5D_%5Bmonthly%5D_%5Bvw_cap%5D.zip",
+   "vendorVintage": {
+    "memberDate": "2026-08-01"
+   },
+   "rawCommitted": false,
+   "rights": "CC-BY-NC-4.0"
+  },
+  {
+   "file": "[kor]_[mkt]_[monthly]_[vw_cap].zip",
+   "sha256": "78f2c1f547b8d6cec5292160a65bce388c1851c60daa8361a85876d3e763b638",
+   "bytes": 7977,
+   "url": "https://data.jkpfactors.com/public/%5Bkor%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw_cap%5D.zip",
+   "vendorVintage": {
+    "memberDate": "2026-04-14"
+   },
+   "rawCommitted": false,
+   "rights": "CC-BY-NC-4.0"
+  },
+  {
+   "file": "F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+   "bytes": 13078,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "NONE_STATED"
+  }
+ ],
+ "argv": [
+  "--execute",
+  "--study",
+  "E2"
+ ],
+ "script": "research/global_alpha_buffett_v1/code/run_e2_jkp.py",
+ "cwd": "repository root",
+ "resultPath": "research/global_alpha_buffett_v1/results/e2/e2-result.json",
+ "authorizationPath": "research/global_alpha_buffett_v1/approval/authorization-e2.json",
+ "inputDir": "research/global_alpha_buffett_v1/inputs/e2",
+ "lockRef": "refs/tags/global-alpha-buffett-v1-e2-execution-lock",
+ "lockRefPrefix": "refs/tags/global-alpha-buffett-v1-e2-",
+ "registeredTests": {
+  "primaryMEAN": 14,
+  "primaryVR": 42,
+  "allRegistered": 224
+ },
+ "environmentTemplate": {
+  "python": "<exact version of the executing environment>",
+  "numpy": "<exact version of the executing environment>",
+  "developmentEnvironment": "synthetic checks ran on Python 3.13.18 / numpy 2.3.1 / scipy 1.16.0; CI runs Python 3.11 (all pinned in requirements.txt)"
+ },
+ "authorizationTemplate": {
+  "historicalExecutionAuthorized": true,
+  "studyId": "global-alpha-buffett-v1-e2-korea-jkp-long-only-horizon",
+  "specSha256": "3a2170e48dd102d393de6e540ecce2252b1e5f059e8c186b7f8a73310cc16e2f",
+  "argv": [
+   "--execute",
+   "--study",
+   "E2"
+  ],
+  "script": "research/global_alpha_buffett_v1/code/run_e2_jkp.py",
+  "resultPath": "research/global_alpha_buffett_v1/results/e2/e2-result.json",
+  "codeSha256": {
+   "research/global_alpha_buffett_v1/code/run_e2_jkp.py": "aa390b09735be493af0753b871a67105a128aee4709eeac98939474e1cbd5cc9",
+   "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "2f2a3a80f005aa6763bc28fe8c048beea6ef6593b97d26d00da10a78433f2dfc",
+   "research/global_alpha_buffett_v1/code/horizon_stats.py": "2094a1d2111f361f8ef5aea0e3938d390ac74f7465d37e4e3dafe97ff71a6b5a",
+   "research/global_alpha_buffett_v1/code/jkp_monthly.py": "84c451f6c683eb37f03dfa240847c12f482b3f9cf0c5926e30e1bd2a39cf60a9",
+   "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
+   "research/global_alpha_buffett_v1/code/economics.py": "8306d49e74a1b5f3c6dbfc111b29edd802949039cfa53071a4de2c20117c0a89",
+   "research/global_alpha_buffett_v1/code/exec_gate.py": "ba84da4c25cb35f443ed53a3ea416c4ee4ab8636ca3700ace9409126e0bdf992"
+  },
+  "inputSha256": {
+   "portfolios_[kor]_[all_factors]_[monthly]_[vw_cap].zip": "f4250244d79f4daf93b34458646d6270ffefe7a6592da4e2ff22c3d1f5e1fb82",
+   "[kor]_[mkt]_[monthly]_[vw_cap].zip": "78f2c1f547b8d6cec5292160a65bce388c1851c60daa8361a85876d3e763b638",
+   "F-F_Research_Data_Factors_CSV.zip": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618"
+  },
+  "environment": {
+   "python": "<x.y.z>",
+   "numpy": "<x.y.z>"
+  },
+  "reviewedCommit": "<full SHA of the reviewed commit; the authorization file must be the ONLY change after it>",
+  "ownerApproval": {
+   "approverGitHubLogin": "jaehojung1879-netizen",
+   "date": "<YYYY-MM-DD>"
+  },
+  "independentReview": {
+   "reviewer": "<non-author reviewer identity (not the implementing agent)>",
+   "reviewUrl": "<https://github.com/jaehojung1879-netizen/Investment/pull/400#... review record>",
+   "reviewedCommit": "<the same full SHA as reviewedCommit>",
+   "specSha256": "3a2170e48dd102d393de6e540ecce2252b1e5f059e8c186b7f8a73310cc16e2f"
+  }
+ },
+ "identityVerificationBeforeRun": [
+  "gh api repos/jaehojung1879-netizen/Investment/commits/<authorization commit> --jq '.author.login, .commit.verification.verified' -> jaehojung1879-netizen, true (the owner's own GitHub-verified commit; the agent's commits read 'claude')",
+  "the review record at reviewUrl exists, is not authored by the implementing agent, and quotes reviewedCommit and specSha256",
+  "git diff --name-only <reviewedCommit> HEAD -> exactly research/global_alpha_buffett_v1/approval/authorization-e2.json"
+ ],
+ "gateRefusesWhen": [
+  "argv, script path or cwd differs",
+  "spec, any code file or any input digest differs",
+  "authorization field differs or is a placeholder",
+  "approver is not the repository owner, reviewer is the implementing agent, or the review record names another commit or spec",
+  "a required environment key is missing, or a Python/numpy(/scipy) version differs",
+  "tree dirty, authorization uncommitted, or any other file changed since reviewedCommit",
+  "remote is not this repository",
+  "result or FAILED_AFTER_LOCK exists, result directory in fetched history",
+  "any ref under the study lock prefix exists on the remote",
+  "the non-force lock push is refused"
+ ],
+ "inputsPreparation": "place the exact zips in research/global_alpha_buffett_v1/inputs/e2 (gitignored). Re-capture with code/fetch_sources.py; a digest mismatch means the vendor re-issued the file: do NOT edit the digest, write a new spec version",
+ "vintageRisk": "JKP files carry vendor vintage 2026-04-14 (Last-Modified 2026-08-04) and are replaced at the next JKP update; the [kor]_[mkt] file is pinned in sources/source-manifest-addendum-e2.jsonl",
+ "preflight": "python -I research/global_alpha_buffett_v1/code/preflight_inputs.py --study E2 <dir with the zips> (structure only: tables, columns, months, sentinels; writes no return)",
+ "syntheticCheck": "python -I research/global_alpha_buffett_v1/code/run_e2_jkp.py --synthetic <scratch dir> (invented inputs, SYN/SYNTHETIC labels)",
+ "committedInputs": [],
+ "riskOfRunning": "none to production; public portfolio returns; result is PUBLISHED_HISTORY_RECOMPUTATION, not out-of-sample"
+}
