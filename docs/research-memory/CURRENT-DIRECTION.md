@@ -19,7 +19,16 @@
 | [academic-industry-alpha-transfer-v1](https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7467786615) / Codex | 일곱 선행연구와 OSAP 검산, 직접 고객 수익 전이 우선 후보. 발표 후 감쇠, 상위 롱·SPY 경제성 불명확, 상위 10/20% 구현 및 2025 의존성. COMPL 과거 자료 1977~2016, 최신 링크/권리 미확인. | 최우선 신규 연구 후보: 고객 연결의 정보 가치 및 일반 산업/기업 모멘텀 대비 순증분. 아래 관문. |
 | 기타 기존 연구 / 양측 | #391 ER-G1 M2 STOP, #392 NI-P1 v2 승인/실행 경계 별도(전향 결과 미확인), #395 reasoning cards 정정 및 단위 연결 도구, #382 prospective ops 기본 OFF, #398 KRX collector main 병합. | 실제 승인·활성·만기 상태는 #292 최신 확인. 지적 여정 보존, 연구 우선순위와 기존 운영 책임을 혼동하지 않는다. |
 
-#404~411은 조회 시 open PR이며 main 반영을 가정하지 않는다. #403 공개 PR 제목/본문과 단회 실행은 별도 인계에서 확인한다. 비공개 IAR/Cloud 수치를 새로 복제하지 않았다. 최신 Claude·Codex 인계 이후의 작업은 미확인.
+(12/7 갱신) #413(#405~411 포함)·#403·#404·#400은 이 문서와 함께 통합 PR [#414](https://github.com/jaehojung1879-netizen/Investment/pull/414)로 정확한 검토 HEAD 그대로 main에 반영된다. 닫는 PR의 원본 SHA는 [PR 보존 색인](PR-ARCHIVE-INDEX-ko.md)에 있다. #403 공개 PR 제목/본문과 단회 실행은 별도 인계에서 확인한다. 비공개 IAR/Cloud 수치를 새로 복제하지 않았다. 최신 Claude·Codex 인계 이후의 작업은 미확인.
+
+## 2026-12-07 갱신 (Claude, #292 기준)
+
+| 항목 | 상태 | 다음 결정 |
+|---|---|---|
+| Phase 7 structural-v2 ([#413](https://github.com/jaehojung1879-netizen/Investment/pull/413)) | **연구 완료, 투자 우위 미입증.** Mission 08 `SOURCE_BLOCKED`, Mission 09 완료. SK하이닉스·삼성중공업 추가 가치평가·모형·수집은 하지 않는다. 재사용 지식 7개는 [7471380706 §2](https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7471380706)에 있다 | 종료 |
+| KODEX 200 기준선 | replay-v16 069500은 분배금이 이중 반영되어 공식 총수익보다 연 약 2.2~2.7%p 높다([감사](../weekly-decision/kodex200-benchmark-audit.md)). 2026-12-07 영향 검토 결과: 정정해도 과거에 폐기된 전략 중 비용 후 경제적 우위를 회복하는 것은 없다. 통합 D는 같은 구간 공식 대비 15.01% 대 17.51%다. #405는 이미 두 기준을 함께 보고했다 | 재실행 없음. 학습 라벨 수준 편향은 새 replay 세대가 필요하므로 별도 승인 사안이다 |
+| 미국 모멘텀 ETF(SPMO) | IAR: SPY 대비 우호적, QQQ 대비 열위, 통계적으로 미확증. 수치는 비공개 Cloud에만 있다 | SPY·QQQ·SPMO와 80:20 두 혼합의 동일 기간 단회 비교 설계(#292). 비공개 자료에 접근하지 못하면 HOLD |
+| 연구 운영 | 투자 철학(가치·퀄리티·모멘텀·패시브 혼합)을 미리 배제하지 않는다. 연구 기본 수명은 2~3회다. 한 회차 지시에 목적·금지·종료 조건·승인 경계를 모두 담는다 | [철학 §7](RESEARCH-PHILOSOPHY.md) |
 
 ## 최우선 경제 가설 (제안)
 
