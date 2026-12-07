@@ -1,6 +1,6 @@
 {
   "contract": "DART_RAW_FILINGS_V1",
-  "updatedAt": "2026-12-06T12:41:34Z",
+  "updatedAt": "2026-12-07T14:17:50Z",
   "universeSize": 119,
   "years": [
     2015,
@@ -8,45 +8,59 @@
   ],
   "firstServedYear": 2015,
   "progress": {
-    "collected": 4124,
-    "absent": 1374,
+    "collected": 4093,
+    "absent": 1405,
     "pending": 214,
     "total": 5712,
     "completePct": 96.25
   },
   "progressScope": "CURRENT_UNIVERSE_AND_REQUESTED_YEARS",
-  "storedFilingsAll": 7525,
+  "storedFilingsAll": 7526,
   "retryScheduling": {
     "policy": "DUE_UNTRIED_THEN_OLDEST_ATTEMPT",
-    "trackedPendingAll": 123
+    "trackedPendingAll": 125
   },
   "absences": {
-    "recorded": 1949,
-    "settled": 1712,
-    "awaitingDeadline": 237,
+    "recorded": 1948,
+    "settled": 1749,
+    "awaitingDeadline": 199,
     "unconfirmedIncludesLegacyAndPreGrace": true
   },
   "thisRun": {
-    "calls": 118,
-    "recordsWritten": 0,
-    "shardsChanged": 0,
+    "calls": 156,
+    "recordsWritten": 1,
+    "shardsChanged": 1,
     "stopReason": "WORK_LIST_EXHAUSTED",
     "statuses": {
-      "013": 118
+      "000": 1,
+      "013": 155
     },
     "attemptStatuses": {
-      "CFS=013": 118,
-      "OFS=013": 118
+      "CFS=000": 1,
+      "CFS=013": 155,
+      "OFS=013": 155
     },
     "refused": {
       "NO_CORP_CODE": 96,
-      "EMPTY_RESPONSE": 118
+      "EMPTY_RESPONSE": 155
     },
     "noCorpCodeTickers": [
       "005387.KS",
       "005935.KS"
     ],
-    "fsDiv": {},
-    "amountFieldsSeen": {}
+    "fsDiv": {
+      "CFS": 1
+    },
+    "amountFieldsSeen": {
+      "3분기|BS|thstrm_amount": 48,
+      "3분기|BS|frmtrm_amount": 48,
+      "3분기|CIS|thstrm_amount": 66,
+      "3분기|CIS|thstrm_add_amount": 66,
+      "3분기|CIS|frmtrm_add_amount": 66,
+      "3분기|CF|thstrm_amount": 41,
+      "3분기|CF|frmtrm_amount": 41,
+      "3분기|SCE|thstrm_amount": 112,
+      "3분기|SCE|frmtrm_amount": 1
+    }
   }
 }
