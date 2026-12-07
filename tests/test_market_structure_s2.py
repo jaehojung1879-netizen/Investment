@@ -84,3 +84,24 @@ def test_mde_shrinks_with_effective_sample_and_clustering_inflates_it():
     clustered = pm.mde(100, 10, 0.2, 0.3)
     assert independent["nEffective"] == 100
     assert clustered["mdePctPoints"] > independent["mdePctPoints"]
+
+
+def test_realtime_layer_never_trades_kr_before_observation():
+    from research.market_structure_discovery_s2 import fact_vs_realtime_v2 as fr
+    led = {"events": [{"action": "ADD", "code": "000001", "name": "a", "firstSeen": "2016-06-10",
+                       "lastAbsent": "2016-06-08", "regularReview": True, "weightPct": 0.4,
+                       "intervalDays": 2, "pdfArtifact": "PDF_TEMPORARY_EXCLUSION"}]}
+    (e,) = fr.kr_layer(led, "KOSDAQ150")
+    assert e["realtime"]["preEffectiveTradable"] is False
+    assert e["realtime"]["firstTradableCloseNotBefore"] == "2016-06-13"
+    assert e["fact"]["pdfTemporaryExclusion"] is True and "pdfArtifact" not in e["realtime"]
+
+
+def test_us_announcement_after_close_trades_next_weekday():
+    from research.market_structure_discovery_s2 import fact_vs_realtime_v2 as fr
+    sp = {"rows": [{"ticker": "X", "action": "ADD", "announcedEt": "2025-12-05T17:49",
+                    "effectiveDate": "2025-12-22", "timing": "BEFORE_OPEN", "url": "u"}]}
+    (e,) = fr.us_layer(sp)
+    assert e["realtime"]["firstTradableOpen"] == "2025-12-08"
+    assert e["realtime"]["lastIndexTradeClose"] == "2025-12-19"
+    assert e["realtime"]["preEffectiveWeekdaysAvailable"] == 10

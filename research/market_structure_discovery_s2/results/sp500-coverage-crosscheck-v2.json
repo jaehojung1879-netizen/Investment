@@ -1,0 +1,897 @@
+{
+ "pinnedJoins2013to2026": 329,
+ "excludedPinnedLabelArtifacts": 2,
+ "excludedBeforeListingStart": 0,
+ "recallAll": {
+  "matched": 204,
+  "of": 327,
+  "pct": 62.4
+ },
+ "recallStillMember": {
+  "matched": 145,
+  "of": 222,
+  "pct": 65.3
+ },
+ "recallDepartedLater": {
+  "matched": 59,
+  "of": 105,
+  "pct": 56.2
+ },
+ "matchedWithPinnedLagOver200Days": 59,
+ "missCauses": {
+  "PARSE_MISS_TICKER_IN_COLLECTED_TEXT": 75,
+  "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT": 48
+ },
+ "recallByPinnedYear": {
+  "2013": {
+   "matched": 12,
+   "of": 23,
+   "pct": 52.2
+  },
+  "2014": {
+   "matched": 13,
+   "of": 22,
+   "pct": 59.1
+  },
+  "2015": {
+   "matched": 11,
+   "of": 17,
+   "pct": 64.7
+  },
+  "2016": {
+   "matched": 25,
+   "of": 42,
+   "pct": 59.5
+  },
+  "2017": {
+   "matched": 8,
+   "of": 12,
+   "pct": 66.7
+  },
+  "2018": {
+   "matched": 20,
+   "of": 34,
+   "pct": 58.8
+  },
+  "2020": {
+   "matched": 29,
+   "of": 58,
+   "pct": 50.0
+  },
+  "2021": {
+   "matched": 14,
+   "of": 24,
+   "pct": 58.3
+  },
+  "2022": {
+   "matched": 14,
+   "of": 23,
+   "pct": 60.9
+  },
+  "2023": {
+   "matched": 13,
+   "of": 18,
+   "pct": 72.2
+  },
+  "2024": {
+   "matched": 15,
+   "of": 19,
+   "pct": 78.9
+  },
+  "2025": {
+   "matched": 8,
+   "of": 9,
+   "pct": 88.9
+  },
+  "2026": {
+   "matched": 22,
+   "of": 26,
+   "pct": 84.6
+  }
+ },
+ "parsedAdds": 233,
+ "parsedAddsNeverInPinnedMembership": 15,
+ "parsedAddsNeverInPinnedMembershipList": [
+  {
+   "ticker": "AMSG",
+   "effectiveDate": "2016-12-01"
+  },
+  {
+   "ticker": "BE",
+   "effectiveDate": "2026-09-21"
+  },
+  {
+   "ticker": "GDI",
+   "effectiveDate": "2020-03-03"
+  },
+  {
+   "ticker": "KRFTV",
+   "effectiveDate": "2012-10-01"
+  },
+  {
+   "ticker": "MBC",
+   "effectiveDate": "2022-12-15"
+  },
+  {
+   "ticker": "NWSAV",
+   "effectiveDate": "2013-06-28"
+  },
+  {
+   "ticker": "OKTA",
+   "effectiveDate": "2026-11-04"
+  },
+  {
+   "ticker": "P",
+   "effectiveDate": "2026-09-21"
+  },
+  {
+   "ticker": "SN",
+   "effectiveDate": "2026-12-02"
+  },
+  {
+   "ticker": "SOLS",
+   "effectiveDate": "2025-10-30"
+  },
+  {
+   "ticker": "TWLO",
+   "effectiveDate": "2026-10-06"
+  },
+  {
+   "ticker": "VYLR",
+   "effectiveDate": "2026-10-01"
+  },
+  {
+   "ticker": "WCG",
+   "effectiveDate": "2018-09-17"
+  },
+  {
+   "ticker": "WR",
+   "effectiveDate": "2018-06-05"
+  },
+  {
+   "ticker": "WSH",
+   "effectiveDate": "2016-01-04"
+  }
+ ],
+ "misses": [
+  {
+   "ticker": "ABBV",
+   "pinnedJoin": "2013-05-05",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "ACT",
+   "pinnedJoin": "2013-05-05",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "ADT",
+   "pinnedJoin": "2013-05-05",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "ALLE",
+   "pinnedJoin": "2014-01-19",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "AMCR",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "ANDV",
+   "pinnedJoin": "2018-04-02",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "ANTM",
+   "pinnedJoin": "2015-09-22",
+   "departed": true,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "APTV",
+   "pinnedJoin": "2018-04-02",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "ARNC",
+   "pinnedJoin": "2017-03-08",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "AVGO",
+   "pinnedJoin": "2014-07-28",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "AWK",
+   "pinnedJoin": "2016-06-12",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "BALL",
+   "pinnedJoin": "2022-12-24",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "BBWI",
+   "pinnedJoin": "2021-08-05",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "BHF",
+   "pinnedJoin": "2018-04-02",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "BHGE",
+   "pinnedJoin": "2018-04-02",
+   "departed": true,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "BIO",
+   "pinnedJoin": "2020-07-17",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "BKNG",
+   "pinnedJoin": "2018-04-02",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "BKR",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "BNY",
+   "pinnedJoin": "2026-05-22",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "BR",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "BRO",
+   "pinnedJoin": "2021-09-23",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "BXLT",
+   "pinnedJoin": "2016-02-23",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "CARR",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "CBRE",
+   "pinnedJoin": "2018-04-02",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "CHTR",
+   "pinnedJoin": "2017-03-08",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "COR",
+   "pinnedJoin": "2023-09-04",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "CPAY",
+   "pinnedJoin": "2024-03-27",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "CPGX",
+   "pinnedJoin": "2016-02-23",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "CPRI",
+   "pinnedJoin": "2020-05-10",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "CSRA",
+   "pinnedJoin": "2016-02-23",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "CTRA",
+   "pinnedJoin": "2021-10-04",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "CTVA",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "CZR",
+   "pinnedJoin": "2021-03-23",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "DAY",
+   "pinnedJoin": "2024-02-03",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "DISCK",
+   "pinnedJoin": "2016-02-23",
+   "departed": true,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "DOC",
+   "pinnedJoin": "2024-03-05",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "DWDP",
+   "pinnedJoin": "2018-04-02",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "DXC",
+   "pinnedJoin": "2018-04-02",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "ECHO",
+   "pinnedJoin": "2026-06-25",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "EG",
+   "pinnedJoin": "2023-07-12",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "ELV",
+   "pinnedJoin": "2022-12-24",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "ES",
+   "pinnedJoin": "2015-09-22",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "EVHC",
+   "pinnedJoin": "2017-03-08",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "EVRG",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "FB",
+   "pinnedJoin": "2014-01-19",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "FBHS",
+   "pinnedJoin": "2016-06-23",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "FDS",
+   "pinnedJoin": "2022-12-24",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "FI",
+   "pinnedJoin": "2023-06-08",
+   "departed": true,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "FLT",
+   "pinnedJoin": "2020-05-10",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "FOX",
+   "pinnedJoin": "2016-02-23",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "FOXA",
+   "pinnedJoin": "2013-10-05",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "FTV",
+   "pinnedJoin": "2016-07-06",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "GEN",
+   "pinnedJoin": "2022-12-24",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "GHC",
+   "pinnedJoin": "2014-01-19",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "GL",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "GM",
+   "pinnedJoin": "2013-06-08",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "GNRC",
+   "pinnedJoin": "2021-03-23",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "GOOGL",
+   "pinnedJoin": "2014-07-28",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "GRMN",
+   "pinnedJoin": "2013-05-05",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "HFC",
+   "pinnedJoin": "2020-05-10",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "HPE",
+   "pinnedJoin": "2016-02-23",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "HUBB",
+   "pinnedJoin": "2023-10-18",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "HWM",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "IQV",
+   "pinnedJoin": "2018-04-02",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "J",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "KHC",
+   "pinnedJoin": "2016-02-23",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "KRFT",
+   "pinnedJoin": "2013-05-05",
+   "departed": true,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "LB",
+   "pinnedJoin": "2014-01-19",
+   "departed": true,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "LHX",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "LIN",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "LUMN",
+   "pinnedJoin": "2021-02-11",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "LYV",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "MDLZ",
+   "pinnedJoin": "2013-05-05",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "META",
+   "pinnedJoin": "2022-12-24",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "MHFI",
+   "pinnedJoin": "2013-06-08",
+   "departed": true,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "MRSH",
+   "pinnedJoin": "2026-03-04",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "MTCH",
+   "pinnedJoin": "2021-09-23",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "NAVI",
+   "pinnedJoin": "2014-07-28",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "NLOK",
+   "pinnedJoin": "2020-05-10",
+   "departed": true,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "NOW",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "NWS",
+   "pinnedJoin": "2016-02-23",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "O",
+   "pinnedJoin": "2015-09-22",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "OTIS",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "PARA",
+   "pinnedJoin": "2022-12-24",
+   "departed": true,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "PEAK",
+   "pinnedJoin": "2020-05-10",
+   "departed": true,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "PENN",
+   "pinnedJoin": "2021-03-23",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "PNR",
+   "pinnedJoin": "2013-05-05",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "PSKY",
+   "pinnedJoin": "2025-08-12",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "PYPL",
+   "pinnedJoin": "2016-02-23",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "RTX",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "RVTY",
+   "pinnedJoin": "2023-05-18",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "SBAC",
+   "pinnedJoin": "2018-04-02",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "SEDG",
+   "pinnedJoin": "2022-12-24",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "SIVB",
+   "pinnedJoin": "2018-04-02",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "SPGI",
+   "pinnedJoin": "2016-06-12",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "STE",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "SW",
+   "pinnedJoin": "2024-07-13",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "SYF",
+   "pinnedJoin": "2016-02-23",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "TDY",
+   "pinnedJoin": "2020-07-17",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "TECH",
+   "pinnedJoin": "2021-08-29",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "TFC",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "TGNA",
+   "pinnedJoin": "2015-09-22",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "TPR",
+   "pinnedJoin": "2018-04-02",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "TSCO",
+   "pinnedJoin": "2014-05-01",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "TT",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "TTWO",
+   "pinnedJoin": "2018-04-02",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "TWTR",
+   "pinnedJoin": "2020-05-10",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "TYL",
+   "pinnedJoin": "2020-07-17",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "UA",
+   "pinnedJoin": "2014-07-28",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "UAA",
+   "pinnedJoin": "2017-03-08",
+   "departed": true,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "VIAC",
+   "pinnedJoin": "2020-05-10",
+   "departed": true,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "VMRK",
+   "pinnedJoin": "2026-08-19",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "VRSK",
+   "pinnedJoin": "2016-02-23",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "VTRS",
+   "pinnedJoin": "2021-02-11",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "WBA",
+   "pinnedJoin": "2015-09-22",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "WBD",
+   "pinnedJoin": "2022-12-24",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "WELL",
+   "pinnedJoin": "2018-04-02",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "WLTW",
+   "pinnedJoin": "2016-02-23",
+   "departed": true,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "WRK",
+   "pinnedJoin": "2016-02-23",
+   "departed": true,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "WTW",
+   "pinnedJoin": "2022-12-24",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "ZBH",
+   "pinnedJoin": "2015-09-22",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "ZBRA",
+   "pinnedJoin": "2020-05-10",
+   "departed": false,
+   "cause": "PARSE_MISS_TICKER_IN_COLLECTED_TEXT"
+  },
+  {
+   "ticker": "ZTS",
+   "pinnedJoin": "2013-08-04",
+   "departed": false,
+   "cause": "LISTING_MISS_TICKER_NOT_IN_ANY_COLLECTED_TEXT"
+  }
+ ],
+ "note": "Pinned joins lag effective dates and carry upstream symbol errors (v2.27); recall here is a lower bound on parse/listing coverage."
+}

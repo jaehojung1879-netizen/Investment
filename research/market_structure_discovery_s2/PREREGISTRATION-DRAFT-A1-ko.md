@@ -1,5 +1,7 @@
 # 사전등록 초안 A1 · KOSPI 200 정기변경 추종 자금 압력 (`kr-index-reconstitution-pressure-v1`, 초안)
 
+> **대체됨(2026-11-26):** [v2 초안](PREREGISTRATION-DRAFT-A1-v2-ko.md)이 이 문서를 대체한다. 35일 재편입 사후 제외, 다음 월요일 PDF, 효력일 정보 가용성 문제를 고쳤다. 이 v1 본문은 기록으로 보존한다.
+
 상태: **DRAFT_NOT_REGISTERED / NOT_AUTHORIZED.** 이 문서를 근거로 과거 수익률을 조회하거나 실행하지 않는다. 등록은 아래 §7의 원천 조건이 충족되고, 정확한 코드·원천 해시와 Owner 승인이 있을 때 별도 커밋으로 한다. 2013~2026 한국 가격은 이 저장소에서 이미 노출된 역사이므로, 실행하더라도 증거 등급은 `EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_KR_HISTORY`다. 확증은 전향 관측으로만 한다.
 
 ## 1. 질문

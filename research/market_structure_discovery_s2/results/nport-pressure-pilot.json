@@ -1,0 +1,151 @@
+{
+ "source": "GCAP N-PORT release (nport.zip, 7,402,820,315 bytes, Drive 1dGUfDF...), read by HTTP range",
+ "outcomeFree": true,
+ "distressThreshold": -0.05,
+ "inputParquetSha256": {
+  "2025q3": "16c98babffcb882800398830aa8002b525f1568189cd0d68c8fefb22d37014b1",
+  "2025q4": "dca35d4801262af4ed3b4490cb21f56d2cc21f83c376dcd739ca4ad032b9e8d3",
+  "2026q1": "598aba2f9cb73887c4e6289d9bff23799174bb607c0ce1a3dc56d650e5d3606a",
+  "2026q2": "3627f8e66a2f24bc2c61b8efb392d7a1a76123d528fe7e7d8b6f606fd4d01f3a"
+ },
+ "rawDataInGit": false,
+ "pairs": [
+  {
+   "pair": "2025q3->2025q4",
+   "seriesMatched": 12311,
+   "equitySeries": 5425,
+   "distressedSeries": 877,
+   "distressedSharePct": 16.22,
+   "scaledTradeQuantiles": {
+    "p05": -0.144,
+    "p25": -0.0308,
+    "p50": 0.0,
+    "p75": 0.0273,
+    "p95": 0.2768
+   },
+   "stocks": 8712,
+   "splitSuspectCusipsExcluded": 551,
+   "stocksWithDistressedHolder": 4730,
+   "stocksDistressedShareOver10pct": 1844,
+   "holdersMedian": 9.0,
+   "holderHHIMedian": 0.2876,
+   "expectedVsActualLogCorr": 0.803,
+   "actualOverExpectedMedian": 1.372,
+   "publicLagDaysOfLaterReport": {
+    "p10": 52.0,
+    "p50": 57.0,
+    "p90": 60.0
+   }
+  },
+  {
+   "pair": "2025q4->2026q1",
+   "seriesMatched": 12516,
+   "equitySeries": 5476,
+   "distressedSeries": 922,
+   "distressedSharePct": 16.95,
+   "scaledTradeQuantiles": {
+    "p05": -0.1534,
+    "p25": -0.0311,
+    "p50": 0.0,
+    "p75": 0.0342,
+    "p95": 0.3162
+   },
+   "stocks": 8784,
+   "splitSuspectCusipsExcluded": 642,
+   "stocksWithDistressedHolder": 4655,
+   "stocksDistressedShareOver10pct": 1854,
+   "holdersMedian": 9.0,
+   "holderHHIMedian": 0.2986,
+   "expectedVsActualLogCorr": 0.736,
+   "actualOverExpectedMedian": 1.282,
+   "publicLagDaysOfLaterReport": {
+    "p10": 52.0,
+    "p50": 58.0,
+    "p90": 60.0
+   }
+  },
+  {
+   "pair": "2026q1->2026q2",
+   "seriesMatched": 12661,
+   "equitySeries": 5431,
+   "distressedSeries": 944,
+   "distressedSharePct": 17.47,
+   "scaledTradeQuantiles": {
+    "p05": -0.1512,
+    "p25": -0.033,
+    "p50": 0.0,
+    "p75": 0.0322,
+    "p95": 0.2745
+   },
+   "stocks": 8862,
+   "splitSuspectCusipsExcluded": 641,
+   "stocksWithDistressedHolder": 4619,
+   "stocksDistressedShareOver10pct": 1752,
+   "holdersMedian": 9.0,
+   "holderHHIMedian": 0.3035,
+   "expectedVsActualLogCorr": 0.714,
+   "actualOverExpectedMedian": 1.358,
+   "publicLagDaysOfLaterReport": {
+    "p10": 53.0,
+    "p50": 57.0,
+    "p90": 60.0
+   }
+  }
+ ],
+ "exante": [
+  {
+   "prev": "2025q3->2025q4",
+   "next": "2025q4->2026q1",
+   "fundsInBoth": 5243,
+   "pDistressedNextGivenDistressedPrev": 0.385,
+   "pDistressedNextGivenNotPrev": 0.129,
+   "fundScaledTradeRankCorrPrevNext": 0.403,
+   "stocks": 8517,
+   "stockExanteVsRealisedSellFractionRankCorr": 0.274,
+   "realisedSellFractionTopDecileExante": 0.0418,
+   "realisedSellFractionOtherStocks": 0.0398
+  },
+  {
+   "prev": "2025q4->2026q1",
+   "next": "2026q1->2026q2",
+   "fundsInBoth": 5218,
+   "pDistressedNextGivenDistressedPrev": 0.374,
+   "pDistressedNextGivenNotPrev": 0.135,
+   "fundScaledTradeRankCorrPrevNext": 0.371,
+   "stocks": 8637,
+   "stockExanteVsRealisedSellFractionRankCorr": 0.287,
+   "realisedSellFractionTopDecileExante": 0.0463,
+   "realisedSellFractionOtherStocks": 0.0439
+  }
+ ],
+ "publicLagByFile": {
+  "2025q3": {
+   "reports": 12492,
+   "p10": 52.0,
+   "p50": 57.0,
+   "p90": 60.0,
+   "max": 328.0
+  },
+  "2025q4": {
+   "reports": 12706,
+   "p10": 52.0,
+   "p50": 57.0,
+   "p90": 60.0,
+   "max": 234.0
+  },
+  "2026q1": {
+   "reports": 12861,
+   "p10": 52.0,
+   "p50": 58.0,
+   "p90": 60.0,
+   "max": 138.0
+  },
+  "2026q2": {
+   "reports": 13133,
+   "p10": 53.0,
+   "p50": 57.0,
+   "p90": 60.0,
+   "max": 138.0
+  }
+ }
+}
