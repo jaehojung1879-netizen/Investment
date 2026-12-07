@@ -1,0 +1,60 @@
+{
+  "version": "v0",
+  "source": "Codex HANDOFF phase-06-industry-supply-demand-v1, issue #292 comment 7460594929 (2026-12-06T16:17:18Z). Figures copied as published; no figure added from outside the handoff except the PIT repository data named in protocol.json.",
+  "timingRule": "Release time of day is not in the handoff, so every information date is the next trading session after the event date.",
+  "cases": {
+    "NVDA": {
+      "industry": "SEMI_AI", "region": "US", "eventDate": "2023-05-24", "informationDate": "2023-05-25",
+      "facts": {"guidedRevenueUsdBn": 11.0, "guidedRevenueBandPct": 2.0, "guidedGrossMarginPct": 68.6, "guidedGrossMarginBandPp": 0.5,
+                "priorQuarterRevenueUsdBn": 7.192, "priorQuarterGrossMarginPct": 64.6},
+      "firmVsExpected": "Guidance (company expectation), not a contract.",
+      "unverifiableAtEvent": ["operating expense guidance (not in handoff)", "packaging (CoWoS) supply constraint, confirmed only in July 2023", "market cap level (replay Close is not as-traded)"],
+      "sources": ["https://www.sec.gov/Archives/edgar/data/1045810/000104581023000087/q1fy24pr.htm"]
+    },
+    "MU": {
+      "industry": "SEMI_MEMORY", "region": "US", "eventDate": "2024-02-26", "informationDate": "2024-02-27",
+      "facts": {"guidedRevenueUsdBn": 5.3, "guidedRevenueBandUsdBn": 0.2, "guidedGrossMarginPct": 12.0, "guidedGrossMarginBandPp": 1.5,
+                "hbm3eVolumeProduction": true, "nvidiaH200Adoption": true},
+      "firmVsExpected": "Guidance plus a product adoption announcement; no contracted volume, price or margin.",
+      "unverifiableAtEvent": ["HBM volume, price and contribution margin", "operating expense guidance (not in handoff)"],
+      "sources": ["https://investors.micron.com/news/press-release/2024/Micron-Commences-Volume-Production-of-Industry-Leading-HBM3E-Solution-to-Accelerate-the-Growth-of-AI-02-26-2024/default.aspx"]
+    },
+    "010140.KS": {
+      "industry": "SHIP", "region": "KR", "eventDate": "2024-02-07", "informationDate": "2024-02-08",
+      "facts": {"newOrderShips": 15, "newOrderKrwTn": 4.5716, "newOrderDeliveryEnd": "2028-10", "targetRevenueKrwTn2024": 9.7, "targetOperatingProfitKrwTn2024": 0.4},
+      "firmVsExpected": "Order 2024-02-06: firm (DART single sales/supply contract). FY2024 revenue/OP: management target.",
+      "unverifiableAtEvent": ["mix of earlier high-price orders in FY2024 revenue", "progress-rate recognition schedule", "steel and labour cost", "advance and final payment timing"],
+      "sources": ["https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240206800046", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240207800815"]
+    },
+    "047810.KS": {
+      "industry": "DEFENSE", "region": "KR", "eventDate": "2022-09-16", "informationDate": "2022-09-19",
+      "facts": {"executiveContractAircraft": 48, "executiveContractUsdBn": 3.0, "firstDeliveryAircraft": 12, "firstDeliveryYear": 2023, "contractIncludesSupport": true},
+      "firmVsExpected": "Firm executive contract (customer disclosure). Aircraft share of the contract value not disclosed.",
+      "unverifiableAtEvent": ["split between aircraft and support/logistics value", "margin on export aircraft", "revenue recognition timing beyond the first 12"],
+      "sources": ["https://www.gov.pl/web/obrona-narodowa/samoloty-fa-50-wzmocnia-zdolnosci-sil-powietrznych"]
+    },
+    "373220.KS": {
+      "industry": "BATTERY", "region": "KR", "eventDate": "2024-04-25", "informationDate": "2024-04-26",
+      "facts": {"globalEvBatteryDemandGrowth2023Pct": 40.0, "cellCapacityTwh2023": 2.50, "cellCapacityIncreaseTwh2023": 0.78,
+                "q1EbitKrwTn": 0.1573, "q1IraCreditKrwTn": 0.1889},
+      "firmVsExpected": "Reported quarter and industry statistics; no contracted volumes.",
+      "unverifiableAtEvent": ["EV battery demand level in the same unit as capacity (only growth given)", "regional effective volume and chemistry mix", "utilization", "margin excluding subsidy beyond Q1"],
+      "sources": ["https://www.iea.org/reports/global-ev-outlook-2024/trends-in-electric-vehicle-batteries", "https://www.iea.org/reports/global-ev-outlook-2024/outlook-for-battery-and-energy-demand", "https://news.lgensol.com/company-news/press-releases/2642/"]
+    },
+    "011170.KS": {
+      "industry": "PETROCHEM", "region": "KR", "eventDate": "2024-02-07", "informationDate": "2024-02-08",
+      "facts": {"competitorCapacityStartedMtEthylene": 1.0, "competitorCapacityAnnouncedMtEthylene": 1.65, "companyReportsFallingDemandAndPrices": true},
+      "firmVsExpected": "Hainan capacity started (official, 2023-02); Panjin announced (2023); company statement qualitative.",
+      "unverifiableAtEvent": ["product spreads by product", "effective operating rate of new Chinese capacity", "import substitution"],
+      "sources": ["https://www.nea.gov.cn/2023-02/24/c_1310699965.htm", "https://www.aramco.com/en/news-media/news/2023/aramco-jv-hapco-to-commence-construction-of-petrochemical-complex-in-china", "https://www.lottechem.com/ko/media/news/882/view.do"]
+    }
+  },
+  "realizedForScoringOnly": {
+    "NVDA": {"targetEbitUsdBn": 6.800, "source": "handoff (FQ2 FY24 EBIT)"},
+    "MU": {"targetEbitUsdBn": 0.191, "source": "handoff (FQ2 FY24 EBIT)"},
+    "010140.KS": {"targetEbitKrwTn": 0.503, "source": "handoff (FY2024)"},
+    "047810.KS": {"targetEbitKrwTn": 0.248, "source": "handoff (FY2023)"},
+    "373220.KS": {"targetEbitKrwTn": null, "source": "not in handoff; read from the PIT DART store (FY2024 quarters) by the scoring step"},
+    "011170.KS": {"targetEbitKrwTn": -0.8948, "source": "handoff (FY2024 operating loss)"}
+  }
+}

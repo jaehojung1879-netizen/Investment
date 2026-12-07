@@ -1,0 +1,465 @@
+{
+  "studyId": "fundamental-expectation-gap-v1",
+  "phase": "Phase 7 — Fundamental Economics & Expectation Gap",
+  "controlTower": "issue #292",
+  "evidenceClass": "POINT_IN_TIME_COMPANY_ANALYSIS_NOT_A_BACKTEST",
+  "frozenBeforeValuation": true,
+  "asOf": "2026-12-07",
+  "statement": "Company-level economic analysis fixed to information public on or before 2026-12-07. It is a dated set of judgements to be scored prospectively, not evidence of predictive power. No production model, seal, ledger, research spec or weight is changed. No investment recommendation: the four classes are research labels only.",
+  "whatWasSeenBeforeFreezing": "Selection and scenario numbers were written after reading the Q3 2026 DART statements, KRX closes to 2026-12-01 (including the 3/6/12-month price changes: all eight names are down 26-61% over six months) and the public facts in inputs/public-facts-20261207.json. No valuation output (scenario value, implied persistence, class) had been computed. Prices being known is unavoidable for a current-market study and is disclosed rather than hidden.",
+  "selection": {
+    "rule": "Three industries fixed by the request (AI/semiconductors, shipbuilding, petrochemicals). Within each, the largest listed Korean operating companies by market capitalisation that (a) are in the repository's PIT Top120 universe with DART statements in ledger/fundamentals/kr-raw, and (b) are pure enough that the industry drives most of operating profit. Holding companies (HD Korea Shipbuilding & Offshore, SK Square) are excluded in favour of the operating company. LG Chem is included although LG Energy Solution dominates its consolidated value, because the petrochemical judgement cannot be made without it and it is the second-largest Korean NCC operator.",
+    "companies": [
+      {
+        "ticker": "005930.KS",
+        "name": "삼성전자",
+        "industry": "SEMI",
+        "reason": "Largest memory producer; DS division 99.1% of Q3 2026 operating profit. Lagged in HBM to 2025, so it is the less favourable semiconductor case."
+      },
+      {
+        "ticker": "000660.KS",
+        "name": "SK하이닉스",
+        "industry": "SEMI",
+        "reason": "HBM leader; 80% Q3 2026 operating margin; the purest AI-memory exposure."
+      },
+      {
+        "ticker": "329180.KS",
+        "name": "HD현대중공업",
+        "industry": "SHIP",
+        "reason": "Largest Korean shipyard (operating company of HD Korea Shipbuilding)."
+      },
+      {
+        "ticker": "010140.KS",
+        "name": "삼성중공업",
+        "industry": "SHIP",
+        "reason": "LNG carrier and FLNG specialist; Phase 6 case continuity."
+      },
+      {
+        "ticker": "042660.KS",
+        "name": "한화오션",
+        "industry": "SHIP",
+        "reason": "Third large yard; naval losses and a 61% six-month price fall make it an unfavourable case that is kept, not dropped."
+      },
+      {
+        "ticker": "051910.KS",
+        "name": "LG화학",
+        "industry": "PETROCHEM",
+        "reason": "Second-largest Korean NCC operator; parent of LG Energy Solution (76.6% after the October 2026 disposal)."
+      },
+      {
+        "ticker": "011170.KS",
+        "name": "롯데케미칼",
+        "industry": "PETROCHEM",
+        "reason": "Largest pure commodity NCC operator; at the centre of the Daesan and Yeosu restructurings; Phase 6 case continuity."
+      },
+      {
+        "ticker": "011780.KS",
+        "name": "금호석유화학",
+        "industry": "PETROCHEM",
+        "reason": "Downstream synthetic rubber/resin producer; profitable through 2025, first quarterly loss in about ten years in Q3 2026."
+      }
+    ],
+    "noChangeRule": "The eight names and the industries are not changed after any outcome. A name that becomes unanalysable is reported as UNKNOWN, not replaced."
+  },
+  "inputs": {
+    "accounting": "DART consolidated statements from origin/signal-history ledger/fundamentals/kr-raw (contract DART_RAW_STATEMENT_ROWS_V1, updated 2026-11-25). Annual reports FY2019-FY2025 and the Q3 2026 report (availableFrom 2026-11-11..16). Accounts by IFRS element id. Units KRW.",
+    "prices": "KRX as-traded close and listed shares on 2026-12-01, origin/signal-history ledger/prices/kr/krx-prices-2026.jsonl.gz (latest session stored). Market cap = close x listed shares (treasury shares not deducted; Samsung adds the preferred line 005935). Closes for 2026-12-04 from news reports are a sensitivity only (Samsung 188,800, SK hynix 1,253,000).",
+    "benchmark": "KODEX 200 (069500.KS) from ledger/benchmarks, for the price-momentum approach only.",
+    "publicFacts": "inputs/public-facts-20261207.json: each fact with publication date, source URL, status (REPORTED / GUIDANCE / INDUSTRY_FORECAST / CONTRACT / ANNOUNCEMENT / ANALYST) and unit. Secondary news summaries are labelled as such."
+  },
+  "framework": {
+    "name": "Minimal economic-expectation frame (MEEF-v1)",
+    "steps": [
+      "1. Year 0 (FY2026E) = nine months reported + a Q4 estimate fixed by an industry rule below.",
+      "2. Explicit years t = 1, 2, 3 (FY2027-2029) and t = 5 (FY2031): revenue growth and operating margin per scenario (bear / base / bull), each tied to a named driver. FY2030 margin is the mean of FY2029 and FY2031; FY2030-31 revenue grows at the long-run rate stated per company.",
+      "3. Normalised margin (FY2031) rule, the same for every company: bear = min(H, L), base = (H + L) / 2, bull = max(H, L), where H = mean operating margin over the FY2019-2025 annual reports available in the store and L = FY2025 margin. This neither forces the historical average (L can dominate) nor grants an unsupported optimistic level (nothing above max(H, L)).",
+      "4. Free cash flow to the firm = OP x (1 - 0.24) - k x revenue (no tax on a loss). k = net reinvestment rate from FY2019-2025: [sum(capex + intangible purchases) - sum(OCF - 0.76 x OP)] / sum(revenue), floored at 0.01. It carries capex, working capital and depreciation together because D&A is not in the store.",
+      "5. Equity value = PV of FCFF FY2027-2031 + terminal value at FY2031 FCFF x (1 + g) / (r - g), g = 3% (Codex Mission 07), terminal floored at 0 (a perpetual loss is replaced by restructuring) + net cash at 30 Sep 2026 (cash, short-term deposits and current investments minus borrowings, bonds and lease liabilities). r in {8, 10, 12}% (Codex Mission 07). FY2026 Q4 cash flow is ignored (valuation date 2026-12-07). Equity value floored at 0.",
+      "6. Implied persistence D: the number of years the Q3 2026 run-rate FCFF (Q3 x 4) must last before the base normalised FCFF (FY2031 base, growing at g) takes over, for the value to equal the market cap at r = 10%. Reported as a number of years; 'below normal' if the market cap is below the value with immediate normalisation and run-rate is above normal; 'above run-rate' if no D up to 50 reaches the market cap.",
+      "7. Codex Mission 07 reading: required base FCFE = market cap / m(h, r), h in {10, 20}%, r in {8, 10, 12}%, g = 3%, against the Q3 run-rate and FY2026E FCFF."
+    ],
+    "parentWithListedSubsidiary": "LG Chem: LG Energy Solution stake valued at market (76.6% x 373220.KS market cap). Residual (petrochemicals, advanced materials, life sciences) economics = consolidated minus LG Energy Solution. Net debt ex-LGES = consolidated net debt - LGES net debt. If the market value of the stake exceeds the parent's own market cap, the parent's price is governed by the holding discount rather than by operating expectations, and the class is HOLD_STRUCTURAL (판단 보류) whatever the residual valuation says.",
+    "classes": {
+      "LONG": "market cap <= 0.80 x base value (r = 10%) and bear value > 0",
+      "UNDERWEIGHT": "1.25 x base value <= market cap < bull value (relative to holding the ETF, which owns the name)",
+      "AVOID": "market cap >= bull value (the price exceeds even the bull case)",
+      "HOLD": "otherwise; also when bull / bear > 4 or bear value <= 0 (range too wide to decide) or HOLD_STRUCTURAL",
+      "robustness": "classes are recomputed at r = 8% and 12% and reported; the r = 10% class is the registered one."
+    }
+  },
+  "q4Rule": {
+    "SEMI": "Q4 2026 revenue = Q3 x (1 + q4 x memoryShare); q4 = 0.05 / 0.10 / 0.15 (TrendForce Q4 2026 conventional DRAM contract +10-15%; bear below the band); memoryShare = 1.0 for SK hynix, 0.6 for Samsung (assumption: memory share of consolidated revenue is not disclosed in the sources read). Q4 OP = Q3 OP + the revenue increase (price increases fall to operating profit).",
+    "SHIP": "Q4 = Q3 revenue and margin (HD HHI, Samsung Heavy); Hanwha Ocean Q4 = mean of the three 2026 quarters (Q2 revenue was lumpy).",
+    "PETROCHEM": "Q4 revenue = Q3; margin = Q3 for Lotte Chemical (latest state), nine-month margin for Kumho (company guided Q4 improvement) and for the LG Chem residual."
+  },
+  "scenarios": {
+    "000660.KS": {
+      "growth": {
+        "2027": [
+          0.2,
+          0.4,
+          0.6
+        ],
+        "2028": [
+          -0.4,
+          -0.1,
+          0.1
+        ],
+        "2029": [
+          -0.15,
+          -0.1,
+          0.05
+        ]
+      },
+      "margin": {
+        "2027": [
+          0.7,
+          0.78,
+          0.82
+        ],
+        "2028": [
+          0.35,
+          0.65,
+          0.8
+        ],
+        "2029": [
+          0.15,
+          0.5,
+          0.7
+        ]
+      },
+      "longRunGrowth": 0.08,
+      "drivers": "2027: TrendForce base (DRAM contract growth narrowing, plateau 2H27) and its 2027 DRAM revenue +69%; >50% of 2027-28 capacity under LTAs with 14 customers; bull = shortage through 2029 as the company says. 2028: TrendForce base decline from 1Q28 / bear decline from 4Q27 with a 2019/2023-size downturn (revenue -33% / -27% then). 2029: continued normalisation."
+    },
+    "005930.KS": {
+      "growth": {
+        "2027": [
+          0.1,
+          0.25,
+          0.4
+        ],
+        "2028": [
+          -0.3,
+          -0.08,
+          0.05
+        ],
+        "2029": [
+          -0.1,
+          -0.06,
+          0.03
+        ]
+      },
+      "margin": {
+        "2027": [
+          0.45,
+          0.52,
+          0.56
+        ],
+        "2028": [
+          0.25,
+          0.42,
+          0.52
+        ],
+        "2029": [
+          0.12,
+          0.32,
+          0.45
+        ]
+      },
+      "longRunGrowth": 0.06,
+      "drivers": "Memory about 60% of revenue (assumption), so growth is about 0.6 x SK hynix's; Q3 2026 margin 55%; 2027 HBM supply sold out at agreed prices (management); non-memory (MX, display) squeezed by memory cost."
+    },
+    "329180.KS": {
+      "growth": {
+        "2027": [
+          -0.05,
+          0.0,
+          0.05
+        ],
+        "2028": [
+          0.0,
+          0.03,
+          0.06
+        ],
+        "2029": [
+          -0.03,
+          0.03,
+          0.05
+        ]
+      },
+      "margin": {
+        "2027": [
+          0.13,
+          0.155,
+          0.17
+        ],
+        "2028": [
+          0.11,
+          0.15,
+          0.17
+        ],
+        "2029": [
+          0.09,
+          0.13,
+          0.16
+        ]
+      },
+      "longRunGrowth": 0.02,
+      "drivers": "Backlog of about three years at 2024-26 prices; management: 2027 revenue may decline slightly with profit achievable; Q3 2026 margin 15.6% hurt by won appreciation; Clarksons newbuild index 187.33 (Nov 2026, near record) but LNG carrier price 245 m$ and slipping; Korean share 14.1%, China ~76%."
+    },
+    "010140.KS": {
+      "growth": {
+        "2027": [
+          0.05,
+          0.1,
+          0.15
+        ],
+        "2028": [
+          0.0,
+          0.05,
+          0.1
+        ],
+        "2029": [
+          -0.05,
+          0.03,
+          0.08
+        ]
+      },
+      "margin": {
+        "2027": [
+          0.09,
+          0.11,
+          0.13
+        ],
+        "2028": [
+          0.08,
+          0.11,
+          0.14
+        ],
+        "2029": [
+          0.06,
+          0.1,
+          0.13
+        ]
+      },
+      "longRunGrowth": 0.02,
+      "drivers": "2026 orders 13.1 bn$ = 94% of target (commercial 153% of its target, offshore 54%); Q3 2026 margin 10.7%; LNG carrier price softening; FLNG timing uncertain."
+    },
+    "042660.KS": {
+      "growth": {
+        "2027": [
+          0.0,
+          0.05,
+          0.1
+        ],
+        "2028": [
+          0.0,
+          0.05,
+          0.1
+        ],
+        "2029": [
+          -0.05,
+          0.03,
+          0.08
+        ]
+      },
+      "margin": {
+        "2027": [
+          0.08,
+          0.11,
+          0.13
+        ],
+        "2028": [
+          0.07,
+          0.1,
+          0.13
+        ],
+        "2029": [
+          0.05,
+          0.09,
+          0.12
+        ]
+      },
+      "longRunGrowth": 0.02,
+      "drivers": "Q3 2026 OP 485.7 bn below 532 bn consensus; naval segment loss 70.6 bn; commercial backlog priced 2023-25; US naval/MRO contracts; Canadian submarine competition outcome UNKNOWN and not in any scenario."
+    },
+    "051910.KS": {
+      "growth": {
+        "2027": [
+          -0.05,
+          0.0,
+          0.05
+        ],
+        "2028": [
+          0.0,
+          0.02,
+          0.05
+        ],
+        "2029": [
+          0.0,
+          0.02,
+          0.05
+        ]
+      },
+      "margin": {
+        "2027": [
+          -0.03,
+          0.0,
+          0.03
+        ],
+        "2028": [
+          -0.02,
+          0.02,
+          0.05
+        ],
+        "2029": [
+          -0.01,
+          0.03,
+          0.06
+        ]
+      },
+      "longRunGrowth": 0.02,
+      "scope": "residual ex-LGES",
+      "drivers": "Q3 2026 petrochemicals -175.6 bn, advanced materials +39.7 bn, life sciences +23.2 bn; Yeosu restructuring (1.39 Mt/yr ethylene idled over three years) approved, merger under FTC review; ethylene spread below break-even."
+    },
+    "011170.KS": {
+      "growth": {
+        "2027": [
+          -0.15,
+          -0.1,
+          -0.05
+        ],
+        "2028": [
+          -0.05,
+          0.0,
+          0.05
+        ],
+        "2029": [
+          0.0,
+          0.02,
+          0.05
+        ]
+      },
+      "margin": {
+        "2027": [
+          -0.05,
+          -0.02,
+          0.01
+        ],
+        "2028": [
+          -0.04,
+          0.0,
+          0.03
+        ],
+        "2029": [
+          -0.03,
+          0.01,
+          0.04
+        ]
+      },
+      "longRunGrowth": 0.01,
+      "drivers": "Q3 2026 OP -281.4 bn on 5.395 tn; Daesan NCC (1.1 Mt) moved into the 50/50 H&L Advanced from September 2026 (deconsolidation lowers revenue); Yeosu restructuring planned 1H27; ABS spread about 200 $/t into 1H27; China capacity additions continue; Ulsan (S-Oil Shaheen) new capacity."
+    },
+    "011780.KS": {
+      "growth": {
+        "2027": [
+          -0.05,
+          0.0,
+          0.05
+        ],
+        "2028": [
+          0.0,
+          0.02,
+          0.05
+        ],
+        "2029": [
+          0.0,
+          0.02,
+          0.05
+        ]
+      },
+      "margin": {
+        "2027": [
+          0.02,
+          0.05,
+          0.08
+        ],
+        "2028": [
+          0.03,
+          0.06,
+          0.1
+        ],
+        "2029": [
+          0.03,
+          0.07,
+          0.11
+        ]
+      },
+      "longRunGrowth": 0.02,
+      "drivers": "Q3 2026 OP -20.8 bn (first loss in about ten years; consensus +82.2 bn); synthetic rubber +2.3 bn, resins -13.9 bn; company expects Q4 improvement from easing feedstock volatility and NB latex volume; butadiene tight."
+    }
+  },
+  "momentumGuidanceApproach": {
+    "B": "LONG if the 12-month price return minus KODEX 200's (skipping the latest month) > 0 and the latest company outlook is not negative; AVOID if that relative return < 0 and the latest outlook or result versus consensus is negative; HOLD otherwise. Fixed with the protocol; used for the current comparison and for the prospective protocol.",
+    "benchmarkNote": "KODEX 200 in the ledger ends 2026-09-15; the 12-1 month window (2025-12-01 to 2026-11-02) uses the cap-weighted return of every KRX line in the price ledger as the market proxy, checked against KODEX 200 over the overlapping sessions."
+  },
+  "notDone": "No historical backtest, no new factor, no threshold search, no dashboard, no data infrastructure. Phase 6B valuation thresholds are not re-optimised.",
+  "bFlags": {
+    "005930.KS": {
+      "outlookNegative": false,
+      "missedConsensus": true,
+      "basis": "SEMI-4: 2027 HBM sold out (outlook positive); net profit 75.1 tn vs 87.4 tn consensus (OP consensus not in the sources read)"
+    },
+    "000660.KS": {
+      "outlookNegative": false,
+      "missedConsensus": false,
+      "basis": "SEMI-3: OP 83.3 tn beat; booked through 2029"
+    },
+    "329180.KS": {
+      "outlookNegative": false,
+      "missedConsensus": null,
+      "basis": "SHIP-2: 2027 revenue may decline slightly, profit achievable (neutral); consensus not in the sources read"
+    },
+    "010140.KS": {
+      "outlookNegative": false,
+      "missedConsensus": null,
+      "basis": "SHIP-4: 94% of order target; consensus not in the sources read"
+    },
+    "042660.KS": {
+      "outlookNegative": true,
+      "missedConsensus": true,
+      "basis": "SHIP-5: OP 485.7 bn vs 532 bn; analyst: Q4 not easy either, target cut"
+    },
+    "051910.KS": {
+      "outlookNegative": true,
+      "missedConsensus": null,
+      "basis": "PETRO-3: Q4 weighed by oil prices and maintenance (company); pre-result consensus comparison not in the sources read"
+    },
+    "011170.KS": {
+      "outlookNegative": false,
+      "missedConsensus": true,
+      "basis": "PETRO-2: loss -281.4 bn vs -163.2 bn consensus; company expects gradual Q4 improvement"
+    },
+    "011780.KS": {
+      "outlookNegative": false,
+      "missedConsensus": true,
+      "basis": "PETRO-5: -20.8 bn vs +82.2 bn consensus; company expects Q4 improvement"
+    }
+  },
+  "preValuationAmendments": [
+    {
+      "id": "A1_B_FLAGS",
+      "reason": "Approach-B outlook/consensus flags and the market-proxy rule written into the protocol before any valuation or class was computed (the first protocol commit named the rule but not the per-company flags)."
+    }
+  ],
+  "postComputationCorrections": [
+    {
+      "id": "C1_CAPEX_SIGN",
+      "seenOutcomes": true,
+      "reason": "First run showed LG Chem FY2023-24 capex stored as negative numbers in DART (other years and companies positive), which turned the LG Chem residual reinvestment rate to -0.835 (floored to 0.01). Purchases of PP&E and intangibles are outflows; the code now takes their absolute value. Data-handling defect; no scenario, threshold or rule changed. Affects only LG Chem, whose class is HOLD_STRUCTURAL by the pre-registered holding rule either way."
+    }
+  ],
+  "postComputationSensitivities": {
+    "why": "First run showed two rule effects the registration did not anticipate: Hanwha Ocean's reinvestment rate comes from only FY2023-25 (capex missing earlier in the store), years of heavy working-capital build (OCF -1.94 and -2.90 tn), giving k = 0.183 and a zero value in every scenario; and the normalised-margin rule pulls shipbuilders toward their 2019-22 loss years. Two sensitivities are published beside the registered result and NEVER replace it: (a) k = median of the same-industry companies; (b) normalised margin = FY2025 margin for every scenario; (c) both."
+  }
+}

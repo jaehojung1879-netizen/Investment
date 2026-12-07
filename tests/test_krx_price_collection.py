@@ -43,6 +43,23 @@ def _fake(responses):
     return call
 
 
+def _fixture_calendar(responses):
+    """The fixture is the whole world: a day is a session iff it serves its own bars.
+
+    The collectors now check an empty or wrongly dated answer against the pinned
+    XKRX calendar. These fixtures predate that and serve markets on days the real
+    calendar calls shut (2013-01-01), so they are handed the calendar their own
+    responses imply. Tests of the calendar rule itself are in
+    `test_krx_collection_done_integrity.py`.
+    """
+    days = set()
+    for key, answer in responses.items():
+        rows = answer.get("OutBlock_1", []) if isinstance(answer, dict) else []
+        if any(isinstance(r, dict) and r.get("BAS_DD") == key for r in rows):
+            days.add(f"{key[:4]}-{key[4:6]}-{key[6:]}")
+    return days.__contains__
+
+
 def _collect(tmp_path, targets, responses, monkeypatch, **kwargs):
     call = _fake(responses)
     monkeypatch.setattr(CP, "call", call)
@@ -50,7 +67,9 @@ def _collect(tmp_path, targets, responses, monkeypatch, **kwargs):
                         keep=kwargs.pop("keep", None),
                         max_calls=kwargs.pop("max_calls", 100),
                         max_minutes=kwargs.pop("max_minutes", 10),
-                        pace=0.0, log=lambda *a: None, **kwargs)
+                        pace=0.0, log=lambda *a: None,
+                        is_session=kwargs.pop("is_session", _fixture_calendar(responses)),
+                        today=kwargs.pop("today", "2026-11-30"), **kwargs)
     result["asked"] = call.asked
     return result
 
@@ -137,11 +156,26 @@ def test_no_universe_and_no_all_issues_refuses(tmp_path, monkeypatch, capsys):
 
 # ---------------------------------------------------------------- the store
 
-def test_sessions_are_dated_by_what_krx_served(tmp_path, monkeypatch):
-    _collect(tmp_path, ["2013-01-02"],
-             {"20130102": _session(["000001"], "2013-01-03")}, monkeypatch)
-    rows = HS.read_jsonl(tmp_path / "krx-prices-2013.jsonl.gz")
-    assert {r["date"] for r in rows} == {"2013-01-03"}
+def test_another_session_s_bars_are_never_stored_under_the_day_asked(
+        tmp_path, monkeypatch):
+    """Replaces `test_sessions_are_dated_by_what_krx_served` (2026-11-30).
+
+    The old test stored a 01-03 answer to a 01-02 request and marked 01-02
+    done, so an open 01-02 was certified with no bars of its own. On an open
+    session that answer is now deferred; on a shut day nothing is stored,
+    because the served session is collected under its own request.
+    """
+    open_day = _collect(tmp_path, ["2013-01-02"],
+                        {"20130102": _session(["000001"], "2013-01-03")}, monkeypatch,
+                        is_session={"2013-01-02", "2013-01-03"}.__contains__)
+    assert open_day["deferred"] == [("2013-01-02", "RESPONSE_DATE_MISMATCH:2013-01-03")]
+    assert CP.load_done(tmp_path) == set()
+    assert not list(tmp_path.glob("krx-prices-*.jsonl.gz"))
+    shut_day = _collect(tmp_path / "shut", ["2013-01-02"],
+                        {"20130102": _session(["000001"], "2013-01-03")}, monkeypatch,
+                        is_session={"2013-01-03"}.__contains__)
+    assert shut_day["closed"] == ["2013-01-02"]
+    assert not list((tmp_path / "shut").glob("krx-prices-*.jsonl.gz"))
 
 
 def test_a_rerun_that_collects_nothing_new_writes_no_bytes(tmp_path, monkeypatch):

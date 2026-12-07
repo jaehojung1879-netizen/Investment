@@ -1,0 +1,85 @@
+{
+ "studyId": "kr-industry-economic-alpha-v1",
+ "evidenceClass": "POST_OUTCOME_EXPLORATORY_INDUSTRY_ALLOCATION_ON_EXPOSED_KR_HISTORY",
+ "frozenBefore": "any number of this study is computed; written after kr-alpha-attribution-v1 (#406) found that +3.35 pp/yr of OCF/P top-30% CW excess came from industry allocation (+3.20 before 2025)",
+ "question": "Can the industry allocation inside OCF/P become an investment policy of its own: does valuing industries by their own cash flow (or earnings) relative to market cap, alone or with industry momentum, add net compounded return over the market after costs and risk, and is any gain dynamic judgement of relative attractiveness at the time or a persistent tilt toward industries that happened to do well?",
+ "priorStudiesLinked": {
+  "PR329_adaptiveCocktail": "industry momentum (REL_MOM_126, breadth) is rebalance-phase dependent (CAGR 7.6-19.7% across four phases, only one phase above the ETF); 0 of 228 state/macro policies survived BY correction. Not repeated: no macro or state conditioning here; phase sensitivity is required.",
+  "PR360_industryRealEconomy": "industry exports/customs/industrial-activity predictors: all four primary hypotheses unsupported. Not repeated: no real-economy series here; only filing-based cash flow and earnings aggregated from the PIT matrix.",
+  "GAB_PR403": "KR OCF/P HOLD because of the sign conflict with kr-factor-anatomy-v1 (D10-D1 -4.13 pp); #406 resolved it as breadth and industry allocation.",
+  "PR404_405_406": "Track A KR_VALUE_CFP_T3; #405 C1 OCF/P top30 CW; #406 attribution: industry term +3.35 [+0.2, +6.7], within-cell -0.20.",
+  "xmanMission04": "within-industry operating-margin rank persists (3y Q4 retention 59.3%) while the gap to the industry median shrinks (-3.24 pp); accounting-state models did not improve margin forecasts. Used as context only: it measures firm margins, not industry valuation."
+ },
+ "inheritsUnchanged": {
+  "code": "research/kr_investable_alpha_construction_v1 (engine, strategies, run) and research/kr_alpha_attribution_v1/attrib.py imported, never edited",
+  "inputs": "signal-history 4ea107ed Phase B PIT matrix (digest 32e49b57...), replay-v16 Close, PIT Top120; monthly_attr.pkl of #406 (dpProxy, sizeTercile, official KODEX)",
+  "population": "eligible names of #405/#406 on the last weekly-grid date of each month",
+  "window": "2017-04-28 (run.primary_start) to 2026-09-14",
+  "execution": "decision on the month's last weekly-grid date, executed at the next KR session close; costs buy 5.5bp, sell 5.5bp + dated KR sell tax; cash earns zero",
+  "terminal": "headline TERMINAL_TOTAL_LOSS, sensitivity TERMINAL_AT_LAST_PRICE",
+  "statistic": "annualised log excess with 252-session moving-block bootstrap 95% interval (63 for from2025), attrib.logex",
+  "benchmarks": "official KODEX 200 total return (issuer price + official distributions) is the primary benchmark; replay 069500.KS and the eligible-universe cap weight (U_CW) are reported beside it"
+ },
+ "industryDefinitions": {
+  "industry": "the Phase B matrix industry label of the name on the decision date (14 groups)",
+  "neutralIndustries": "FINANCIALS and unlabelled names are held at their universe cap weight by every industry rule of method (b) and by the momentum rules: a bank's operating cash flow carries deposit and loan flows and is not comparable with an industrial company's. Rotation applies to the remaining weight over the 12 other industries.",
+  "aggregateOcfYield": "sum over members with measured B03 of (B03_ocfYield x marketCap) / sum of the same members' marketCap = industry TTM operating cash flow / industry market cap; missing when measured members hold < 50% of the industry's cap or fewer than 3 members are measured",
+  "aggregateEarningsYield": "the same with B02_earningsYield",
+  "relativeStrength126": "industry buy-and-hold return of the date's members over the trailing 126 replay sessions ending on the decision date (members weighted by cap at the window start, reconstructed as cap_t / (1 + r_i)); a member without 126 prior sessions is left out; missing below 3 members. Same horizon as #329 REL_MOM_126; ranking is unaffected by subtracting the universe return.",
+  "cashFlowChange12m": "sum of (B03 x marketCap) at t over members measured at t and at the decision 12 months earlier, divided by the same members' sum 12 months earlier, minus 1; missing when the earlier sum is <= 0 or fewer than 3 matched members"
+ },
+ "rules": {
+  "U_CW": "eligible-universe cap weight (market control)",
+  "IND_EW": "the 12 rotatable industries at equal weight of the rotatable share, cap weight inside; neutral industries at cap weight",
+  "A_MIRROR": "method (a): the industry weights of C1 (firm-level OCF/P top 30% CW) on each date, spread over every eligible member of each industry by cap weight (identical to #406 C1__IM)",
+  "B_OCFP_SELECT": "method (b): the top 4 of 12 rotatable industries by aggregate OCF yield receive the rotatable share in proportion to their cap; members cap-weighted",
+  "B_OCFP_TILT": "method (b): every rotatable industry at cap x (1 - k + 2k x pct of aggregate OCF yield), k = 1; an industry without the yield keeps pct 0.5",
+  "B_EP_SELECT": "method (b) with aggregate earnings yield instead of OCF yield",
+  "MOM_SELECT": "industry momentum alone: top 4 rotatable industries by relativeStrength126, as B_OCFP_SELECT",
+  "HIER_OCFP_MOM": "top 4 by the mean of the OCF-yield pct and the relativeStrength126 pct (both required)",
+  "MOM_CFCHG": "top 4 by the mean of the relativeStrength126 pct and the cashFlowChange12m pct (both required): tests whether cash-flow change adds to momentum",
+  "selectionTies": "an industry without the required score is not selected; if fewer than 4 are scorable, only those are held and the unused rotatable share stays in the neutral industries pro rata (never in cash)"
+ },
+ "allocationControls": {
+  "FIXED_EXPOST": "for each dynamic rule, its own industry weights averaged over every decision of the window, applied at every date (members cap-weighted). Uses future decisions; ATTRIBUTION ONLY, never a strategy.",
+  "FIXED_EXANTE": "for each dynamic rule, the expanding mean of its own industry weights over decisions up to and including the current one. Available in advance; a strategy.",
+  "decomposition": "L(R vs U) = L(FIXED_EXPOST vs U) [persistent tilt] + L(R vs FIXED_EXPOST) [timing]; for A_MIRROR additionally L(C1 vs A_MIRROR) [company choice inside industries]"
+ },
+ "phaseSensitivity": "every rule except U_CW is also run with quarterly rebalancing (every = 3) at phases 0, 1, 2; the spread of L(R vs U) across phases is published",
+ "metrics": "CAGR, MDD, annual turnover and cost drag, L vs official KODEX / replay KODEX / U_CW (full, pre2025, from2025), rolling 6- and 12-month excess wealth vs official KODEX (overlapping, descriptive: median, share > 0, 10th percentile, minimum), break-even cost multiple vs U_CW (both books scaled) and vs official KODEX (candidate only), gross contribution by industry",
+ "regimeVsSignal": "pre2025/from2025 is an ex-post split of the window chosen after the 2025 rally was seen; it describes when a rule earned, not a signal. Every rule's signal is computed from information available on its decision date.",
+ "policyTest": {
+  "POLICY_CANDIDATE_FOR_PROSPECTIVE_PAPER_OBSERVATION_IF_ALL": [
+   "T1 L(R vs U_CW) > 0 full, TERMINAL_TOTAL_LOSS",
+   "T2 L(R vs U_CW) > 0 pre2025",
+   "T3 L(R vs its FIXED_EXANTE) > 0 full (dynamic judgement beats the persistent tilt available in advance)",
+   "T4 L(R vs U_CW) > 0 at all three quarterly phases",
+   "T5 break-even cost multiple vs U_CW >= 2",
+   "T6 L(R vs official KODEX) > 0 full"
+  ],
+  "appliesTo": ["A_MIRROR", "B_OCFP_SELECT", "B_OCFP_TILT", "B_EP_SELECT", "MOM_SELECT", "HIER_OCFP_MOM", "MOM_CFCHG"],
+  "valueAddsToMomentum": "L(HIER_OCFP_MOM vs MOM_SELECT) and L(MOM_CFCHG vs MOM_SELECT), full and pre2025, both > 0 to be read as adding; reported with intervals",
+  "notRequired": "an interval excluding zero; seven rules on one exposed history carry no multiplicity correction and no result is called significant or independent OOS",
+  "consequence": "a candidate gets a written prospective paper rule only; nothing is invested, no production, ledger, seal or operating weight changes"
+ },
+ "skChainAccountingTest": {
+  "subject": "B5_CAP10 (frozen #406 primary; preserved as the existing prospective candidate, never re-optimised here)",
+  "names": "SK Square 402340.KS and SK 034730.KS (named after #406 showed SK Square was the largest single contributor: POST_OUTCOME)",
+  "signature": "monthly percentiles of E/P, OCF/P, B/M and ROA for SK Square, SK and SK Hynix; an equity-method holding company books its share of investee profit in earnings and assets but not in operating cash flow, so E/P and ROA can rank high while OCF/P does not; months where SK Square passes the B5 screen and the weight it receives",
+  "lookThrough": "past-only 252-session beta of SK Square and SK daily returns on SK Hynix's, and the combined look-through Hynix weight w_Hynix + beta_SKSQ x w_SKSQ + beta_SK x w_SK on each decision",
+  "D1_EXCLUDE_SK_HOLDCOS": "B5_CAP10 with SK Square and SK removed from the population before screening; same everything else",
+  "D2_LOOKTHROUGH_CAP": "B5_CAP10 with SK Hynix and SK Square treated as one position under the 10% cap (water-filled together, split back in their pre-cap proportion)",
+  "reading": "if D1 keeps B5_CAP10's excess, the return does not depend on the holding-company accounting signature; if only D2 loses it, the dependence is on doubled Hynix exposure, not on accounting",
+  "forbidden": "replacing B5_CAP10 by D1 or D2; any other exclusion set"
+ },
+ "forbidden": [
+  "changing any #405/#406 rule, breadth, k, cap or screen",
+  "adding rules after results without the POST_OUTCOME label",
+  "macro, state or real-economy conditioning (#329, #360)",
+  "subtracting the benchmark accrual or splicing the replay and official KODEX series",
+  "assigning 0% to an unresolved terminal event",
+  "calling any result independent OOS or an investable full-market result",
+  "changing seals, production, ledgers or operating weights"
+ ],
+ "preOutcomeRevisions": []
+}

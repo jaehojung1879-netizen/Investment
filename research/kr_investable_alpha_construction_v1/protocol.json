@@ -1,0 +1,119 @@
+{
+ "studyId": "kr-investable-alpha-construction-v1",
+ "status": "FROZEN_BEFORE_ANY_PORTFOLIO_OUTCOME",
+ "evidenceClass": "POST_OUTCOME_EXPLORATORY_ON_EXPOSED_KR_HISTORY",
+ "evidenceStatement": "Every Korean date through 2026-09-14 is already outcome-exposed by kr-factor-anatomy-v1, the KR alpha atlas, the integrated alpha portfolio and the S2/K2 studies. Nothing here is independent out-of-sample evidence, nothing promotes or changes production, and no sealed study is rerun or edited.",
+ "registryConflict": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md classes KR price/fundamental factor stock selection as A (closed by Phase D). The owner's Phase 2 directive (2026-12-06) explicitly orders this separate exploratory construction study; it is recorded as exploratory on exposed history and cannot reopen or overturn the closed verdict.",
+ "inputs": {
+  "sourceCommit": "4ea107ed0cde289f0a049a65ff13d2441a786710",
+  "loader": "pipeline.kr_alpha_atlas_inputs.load_inputs (git-pinned route, blob-verified)",
+  "featureMatrix": "pipeline.kr_alpha_atlas_matrix.build_matrix over regional_alpha_features.weekly_grid(2013-01-01, 2026-09-14, KR); expected digest 32e49b57a7541eea66f76373baef50c6302a394247b313f6099f718d46d54b0c",
+  "existingFourFactor": "replay-v16 signals (KR) alphaPercentile and factorPercentiles at the same commit",
+  "priceBasis": "replay-v16 Close: as-traded close with forward-accumulated dividend factor where the vendor served distributions (partial distributions; not price return, not full TSR)",
+  "tradingValueBasis": "PROXY_ASTRADED_CLOSE_X_VOLUME",
+  "rawRedistribution": "no raw input bytes are committed; only code, specs, derived aggregates"
+ },
+ "universe": {
+  "definition": "PIT KRX Top120 by market cap (membership snapshot strictly older than the decision date), common shares only (kr_continuing_dividend_sample.is_likely_common_share), priced on the decision date, E04_tradabilityGuard20 == 20 (traded on every one of the last 20 sessions)",
+  "scopeLimit": "Top120 large caps only; no statement about the whole Korean market, mid or small caps"
+ },
+ "calendar": {
+  "decision": "last weekly-grid date of each calendar month (signals use only data visible at that close)",
+  "execution": "next KR session close after the decision date",
+  "primaryWindow": "first decision month at which B01_bookToMarket, B02_earningsYield, A07_momentum12_1 and C01_returnOnAssets are each measured on >=60% of the eligible universe, through the last decision with a following session (data availability rule, fixed before outcomes)",
+  "momentumOnlyWindow": "first decision month at which A07 is measured on >=60% of the eligible universe; reported separately for price-only strategies"
+ },
+ "costs": {
+  "buyBps": 5.5,
+  "sellBps": "5.5 + dated KR sell tax from pipeline.benchmark_alpha.REALISTIC_COSTS[KR].sellTaxSchedule (30 -> 25 (2019-06-03) -> 23 (2021) -> 20 (2023) -> 18 (2024) -> 15 (2025) -> 20 (2026))",
+  "source": "commission 1.5bp + half of 8bp spread (benchmark_alpha REALISTIC_COSTS KR)",
+  "benchmarkA0": "buy-and-hold, no cost",
+  "stress": [
+   1,
+   2,
+   3
+  ],
+  "breakEven": "cost multiple at which net annualized excess over KODEX 200 reaches zero",
+  "taxes": "pre-tax only; KR domestic listed-share capital gains of a non-major holder are untaxed and dividend withholding is not modelled (distributions are partial anyway). No after-tax claim is made."
+ },
+ "unresolvedEvents": {
+  "untradable": "a name with zero volume on an execution session cannot be bought or sold that session; it stays at its drifted weight",
+  "termination": "a held name whose price series ends before 2026-09-14 has unresolved terminal consideration. Two bounds are always computed and reported side by side: TERMINAL_AT_LAST_PRICE (cash at the last priced close) and TERMINAL_TOTAL_LOSS (value 0). A conclusion that differs between the bounds is reported as BOUND_DEPENDENT. Names are never selected by later survival.",
+  "benchmarkIntegrity": "069500.KS replay series carries the unresolved accrual (BENCHMARK_EXTERNAL_RECONCILIATION_UNRESOLVED; about +2.7pp/yr over a same-data constituent reference 2017-2024). Excess over KODEX 200 is reported as computed and flagged; the universe cap-weighted portfolio (same data, same basis) is reported beside it as the internal reference."
+ },
+ "signals": {
+  "VALUE_BM": "B01_bookToMarket (higher = cheaper)",
+  "VALUE_EP": "B02_earningsYield",
+  "VALUE_OCFP": "B03_ocfYield (internal DART cash-flow statement, receipt-dated; reported with its own coverage)",
+  "VALUE_COMPOSITE": "mean of available within-date percentiles of B01 and B02 (both required)",
+  "MOM_12_1": "A07_momentum12_1",
+  "MOM_RISKADJ": "A07_momentum12_1 / F01_totalVolatility63",
+  "QUALITY_PROFIT": "C01_returnOnAssets",
+  "EXISTING_4F": "replay-v16 alphaPercentile (production longterm 4-sleeve composite)",
+  "percentiles": "within-date over the eligible universe; a missing signal excludes the name from that signal's ranking (never imputed)"
+ },
+ "studyA": {
+  "rule": "move one axis at a time; the rung chosen for the next axis is recorded with its reason",
+  "A0": "KODEX 200 (069500.KS) buy and hold",
+  "A1": "eligible universe cap-weighted and equal-weighted, monthly",
+  "A2": "top 5 by signal, equal weight, monthly (existing concentrated reference)",
+  "A3": "top 10%, 20%, 30% of the ranked names, equal weight, monthly",
+  "A3Selection": "for each signal the breadth carried forward is the one with the highest net information ratio versus universe cap-weighted over the primary window; a tie within 0.02 goes to the broader rung (outcome-based choice, recorded as such)",
+  "A4": "at the chosen breadth: equal, cap, cap x positive score (score = within-date percentile in (0,1])",
+  "A5": "rebalance every 1, 3, 6 months (one phase; phase sensitivity reported for the chosen setting)",
+  "A6": "buffer: enter at the chosen breadth q, an incumbent is kept while its rank stays within 2q",
+  "A7": "active tilt on the full eligible universe: weight proportional to cap x (1 - k + 2k x pct), k = 0.5 and 1.0",
+  "industryControl": "industry-neutral variant of the chosen setting (top q within each matrix industry with >=3 eligible names)"
+ },
+ "studyB": {
+  "B0": "EXISTING_4F",
+  "B1": "single value (VALUE_COMPOSITE; BM, EP, OCFP individually reported)",
+  "B2": "single MOM_RISKADJ",
+  "B3": "value-eligible (VALUE_COMPOSITE top half) then top momentum",
+  "B4": "quality-eligible (QUALITY_PROFIT > 0 and top half) then mean of value and momentum percentiles",
+  "B5": "quality+value universe (both top half), weight cap x momentum percentile tilt (A7 form, k=1)",
+  "thresholds": "screens at the top half only; a 1/3 screen reported as sensitivity",
+  "construction": "the A-ladder construction chosen for the corresponding family"
+ },
+ "studyC": {
+  "fixedHold": "staggered tranches: one new tranche each month held fixed 6 or 12 months (each tranche 1/6 or 1/12 of capital)",
+  "separation": "value and quality eligibility refreshed every 6 months, momentum ranking refreshed monthly within it",
+  "longHorizons": "24-60 months not computed: universe and terminal economics are not fully resolvable over those spans"
+ },
+ "concentration": {
+  "split": [
+   "pre-2025 (decisions before 2025-01-01)",
+   "2025 onward"
+  ],
+  "exSemis": "005930.KS and 000660.KS removed from the eligible universe before ranking; every strategy and universe reference recomputed (a reconstructed control, not an ETF)",
+  "industryExposure": "average active weight by matrix industry versus universe cap weight"
+ },
+ "metrics": [
+  "CAGR",
+  "annual net excess vs KODEX200",
+  "annual net excess vs universe CW",
+  "terminal wealth multiple",
+  "MDD",
+  "Sharpe (zero cash)",
+  "Sortino",
+  "tracking error",
+  "annual one-way turnover",
+  "names replaced per year",
+  "gross vs net",
+  "rolling 6/12m excess and beat rate",
+  "mean win / mean loss",
+  "worst 12m excess",
+  "longest relative-drawdown duration",
+  "excess by ex-post benchmark phase (up/down/recovery)",
+  "excess by real-time state (KODEX above/below 10m SMA)",
+  "break-even cost multiple"
+ ],
+ "uncertainty": "12-month moving-block bootstrap 95% interval on annualized net excess; number of strategies evaluated is published beside every headline; no multiplicity-adjusted claim of significance",
+ "candidateRule": "a candidate (max 3) must have, under BOTH terminal bounds: net excess > 0 vs KODEX200 and vs universe CW over the primary window; > 0 vs universe CW pre-2025 and ex-semis; break-even cost multiple >= 2; MDD not more than 5pp deeper than KODEX200. Zero candidates is a valid result.",
+ "preOutcomeRevisions": [
+  {
+   "id": "R1_E04_IS_A_COUNT",
+   "reason": "E04_tradabilityGuard20 is the number of traded sessions in the last 20, not a boolean; the guard's own meaning is 20 of 20. Found when building the cross-sections, before any portfolio was valued."
+  }
+ ]
+}

@@ -1,0 +1,485 @@
+{
+ "evidenceClass": "SYNTHETIC_CALIBRATION_NOT_EVIDENCE",
+ "months": 323,
+ "sims": 1000,
+ "perms": 199,
+ "alpha": 0.05,
+ "monthlySdOfDifferential": 0.03,
+ "seedBase": 7000000,
+ "rejectionRates": {
+  "H0_IID_NORMAL": {
+   "MONTHLY|MEAN_NW_MONTHLY": {
+    "rate": 0.052,
+    "mcSe": 0.007,
+    "n": 1000
+   },
+   "H12|VR_PERM": {
+    "rate": 0.047,
+    "mcSe": 0.0067,
+    "n": 1000
+   },
+   "H12|VR_LM_Z2": {
+    "rate": 0.049,
+    "mcSe": 0.0068,
+    "n": 1000
+   },
+   "H12|WIN_PERM": {
+    "rate": 0.04,
+    "mcSe": 0.0062,
+    "n": 1000
+   },
+   "H12|MEAN_NW": {
+    "rate": 0.131,
+    "mcSe": 0.0107,
+    "n": 1000
+   },
+   "H36|VR_PERM": {
+    "rate": 0.053,
+    "mcSe": 0.0071,
+    "n": 1000
+   },
+   "H36|VR_LM_Z2": {
+    "rate": 0.023,
+    "mcSe": 0.0047,
+    "n": 1000
+   },
+   "H36|WIN_PERM": {
+    "rate": 0.051,
+    "mcSe": 0.007,
+    "n": 1000
+   },
+   "H36|MEAN_NW": {
+    "rate": 0.183,
+    "mcSe": 0.0122,
+    "n": 1000
+   },
+   "H60|VR_PERM": {
+    "rate": 0.051,
+    "mcSe": 0.007,
+    "n": 1000
+   },
+   "H60|VR_LM_Z2": {
+    "rate": 0.022,
+    "mcSe": 0.0046,
+    "n": 1000
+   },
+   "H60|WIN_PERM": {
+    "rate": 0.053,
+    "mcSe": 0.0071,
+    "n": 1000
+   },
+   "H60|MEAN_NW": {
+    "rate": 0.253,
+    "mcSe": 0.0137,
+    "n": 1000
+   }
+  },
+  "H0_IID_T3": {
+   "MONTHLY|MEAN_NW_MONTHLY": {
+    "rate": 0.053,
+    "mcSe": 0.0071,
+    "n": 1000
+   },
+   "H12|VR_PERM": {
+    "rate": 0.043,
+    "mcSe": 0.0064,
+    "n": 1000
+   },
+   "H12|VR_LM_Z2": {
+    "rate": 0.04,
+    "mcSe": 0.0062,
+    "n": 1000
+   },
+   "H12|WIN_PERM": {
+    "rate": 0.052,
+    "mcSe": 0.007,
+    "n": 1000
+   },
+   "H12|MEAN_NW": {
+    "rate": 0.143,
+    "mcSe": 0.0111,
+    "n": 1000
+   },
+   "H36|VR_PERM": {
+    "rate": 0.049,
+    "mcSe": 0.0068,
+    "n": 1000
+   },
+   "H36|VR_LM_Z2": {
+    "rate": 0.035,
+    "mcSe": 0.0058,
+    "n": 1000
+   },
+   "H36|WIN_PERM": {
+    "rate": 0.044,
+    "mcSe": 0.0065,
+    "n": 1000
+   },
+   "H36|MEAN_NW": {
+    "rate": 0.199,
+    "mcSe": 0.0126,
+    "n": 1000
+   },
+   "H60|VR_PERM": {
+    "rate": 0.048,
+    "mcSe": 0.0068,
+    "n": 1000
+   },
+   "H60|VR_LM_Z2": {
+    "rate": 0.023,
+    "mcSe": 0.0047,
+    "n": 1000
+   },
+   "H60|WIN_PERM": {
+    "rate": 0.051,
+    "mcSe": 0.007,
+    "n": 1000
+   },
+   "H60|MEAN_NW": {
+    "rate": 0.256,
+    "mcSe": 0.0138,
+    "n": 1000
+   }
+  },
+  "H0_GARCH11_T5": {
+   "MONTHLY|MEAN_NW_MONTHLY": {
+    "rate": 0.049,
+    "mcSe": 0.0068,
+    "n": 1000
+   },
+   "H12|VR_PERM": {
+    "rate": 0.094,
+    "mcSe": 0.0092,
+    "n": 1000
+   },
+   "H12|VR_LM_Z2": {
+    "rate": 0.038,
+    "mcSe": 0.006,
+    "n": 1000
+   },
+   "H12|WIN_PERM": {
+    "rate": 0.084,
+    "mcSe": 0.0088,
+    "n": 1000
+   },
+   "H12|MEAN_NW": {
+    "rate": 0.123,
+    "mcSe": 0.0104,
+    "n": 1000
+   },
+   "H36|VR_PERM": {
+    "rate": 0.06,
+    "mcSe": 0.0075,
+    "n": 1000
+   },
+   "H36|VR_LM_Z2": {
+    "rate": 0.021,
+    "mcSe": 0.0045,
+    "n": 1000
+   },
+   "H36|WIN_PERM": {
+    "rate": 0.072,
+    "mcSe": 0.0082,
+    "n": 1000
+   },
+   "H36|MEAN_NW": {
+    "rate": 0.159,
+    "mcSe": 0.0116,
+    "n": 1000
+   },
+   "H60|VR_PERM": {
+    "rate": 0.059,
+    "mcSe": 0.0075,
+    "n": 1000
+   },
+   "H60|VR_LM_Z2": {
+    "rate": 0.019,
+    "mcSe": 0.0043,
+    "n": 1000
+   },
+   "H60|WIN_PERM": {
+    "rate": 0.061,
+    "mcSe": 0.0076,
+    "n": 1000
+   },
+   "H60|MEAN_NW": {
+    "rate": 0.223,
+    "mcSe": 0.0132,
+    "n": 1000
+   }
+  },
+  "H1_PERSIST_AR1_0.10": {
+   "MONTHLY|MEAN_NW_MONTHLY": {
+    "rate": 0.082,
+    "mcSe": 0.0087,
+    "n": 1000
+   },
+   "H12|VR_PERM": {
+    "rate": 0.186,
+    "mcSe": 0.0123,
+    "n": 1000
+   },
+   "H12|VR_LM_Z2": {
+    "rate": 0.154,
+    "mcSe": 0.0114,
+    "n": 1000
+   },
+   "H12|WIN_PERM": {
+    "rate": 0.061,
+    "mcSe": 0.0076,
+    "n": 1000
+   },
+   "H12|MEAN_NW": {
+    "rate": 0.144,
+    "mcSe": 0.0111,
+    "n": 1000
+   },
+   "H36|VR_PERM": {
+    "rate": 0.132,
+    "mcSe": 0.0107,
+    "n": 1000
+   },
+   "H36|VR_LM_Z2": {
+    "rate": 0.076,
+    "mcSe": 0.0084,
+    "n": 1000
+   },
+   "H36|WIN_PERM": {
+    "rate": 0.054,
+    "mcSe": 0.0071,
+    "n": 1000
+   },
+   "H36|MEAN_NW": {
+    "rate": 0.189,
+    "mcSe": 0.0124,
+    "n": 1000
+   },
+   "H60|VR_PERM": {
+    "rate": 0.112,
+    "mcSe": 0.01,
+    "n": 1000
+   },
+   "H60|VR_LM_Z2": {
+    "rate": 0.053,
+    "mcSe": 0.0071,
+    "n": 1000
+   },
+   "H60|WIN_PERM": {
+    "rate": 0.045,
+    "mcSe": 0.0066,
+    "n": 1000
+   },
+   "H60|MEAN_NW": {
+    "rate": 0.252,
+    "mcSe": 0.0137,
+    "n": 1000
+   }
+  },
+  "H1_REVERT_TEMPORARY_COMPONENT": {
+   "MONTHLY|MEAN_NW_MONTHLY": {
+    "rate": 0.02,
+    "mcSe": 0.0044,
+    "n": 1000
+   },
+   "H12|VR_PERM": {
+    "rate": 0.049,
+    "mcSe": 0.0068,
+    "n": 1000
+   },
+   "H12|VR_LM_Z2": {
+    "rate": 0.043,
+    "mcSe": 0.0064,
+    "n": 1000
+   },
+   "H12|WIN_PERM": {
+    "rate": 0.058,
+    "mcSe": 0.0074,
+    "n": 1000
+   },
+   "H12|MEAN_NW": {
+    "rate": 0.075,
+    "mcSe": 0.0083,
+    "n": 1000
+   },
+   "H36|VR_PERM": {
+    "rate": 0.024,
+    "mcSe": 0.0048,
+    "n": 1000
+   },
+   "H36|VR_LM_Z2": {
+    "rate": 0.017,
+    "mcSe": 0.0041,
+    "n": 1000
+   },
+   "H36|WIN_PERM": {
+    "rate": 0.046,
+    "mcSe": 0.0066,
+    "n": 1000
+   },
+   "H36|MEAN_NW": {
+    "rate": 0.132,
+    "mcSe": 0.0107,
+    "n": 1000
+   },
+   "H60|VR_PERM": {
+    "rate": 0.01,
+    "mcSe": 0.0031,
+    "n": 1000
+   },
+   "H60|VR_LM_Z2": {
+    "rate": 0.004,
+    "mcSe": 0.002,
+    "n": 1000
+   },
+   "H60|WIN_PERM": {
+    "rate": 0.038,
+    "mcSe": 0.006,
+    "n": 1000
+   },
+   "H60|MEAN_NW": {
+    "rate": 0.205,
+    "mcSe": 0.0128,
+    "n": 1000
+   }
+  },
+  "H1_MEAN_2PCT": {
+   "MONTHLY|MEAN_NW_MONTHLY": {
+    "rate": 0.173,
+    "mcSe": 0.012,
+    "n": 1000
+   },
+   "H12|VR_PERM": {
+    "rate": 0.05,
+    "mcSe": 0.0069,
+    "n": 1000
+   },
+   "H12|VR_LM_Z2": {
+    "rate": 0.044,
+    "mcSe": 0.0065,
+    "n": 1000
+   },
+   "H12|WIN_PERM": {
+    "rate": 0.054,
+    "mcSe": 0.0071,
+    "n": 1000
+   },
+   "H12|MEAN_NW": {
+    "rate": 0.305,
+    "mcSe": 0.0146,
+    "n": 1000
+   },
+   "H36|VR_PERM": {
+    "rate": 0.059,
+    "mcSe": 0.0075,
+    "n": 1000
+   },
+   "H36|VR_LM_Z2": {
+    "rate": 0.033,
+    "mcSe": 0.0056,
+    "n": 1000
+   },
+   "H36|WIN_PERM": {
+    "rate": 0.044,
+    "mcSe": 0.0065,
+    "n": 1000
+   },
+   "H36|MEAN_NW": {
+    "rate": 0.358,
+    "mcSe": 0.0152,
+    "n": 1000
+   },
+   "H60|VR_PERM": {
+    "rate": 0.061,
+    "mcSe": 0.0076,
+    "n": 1000
+   },
+   "H60|VR_LM_Z2": {
+    "rate": 0.032,
+    "mcSe": 0.0056,
+    "n": 1000
+   },
+   "H60|WIN_PERM": {
+    "rate": 0.061,
+    "mcSe": 0.0076,
+    "n": 1000
+   },
+   "H60|MEAN_NW": {
+    "rate": 0.415,
+    "mcSe": 0.0156,
+    "n": 1000
+   }
+  },
+  "H1_MEAN_4PCT": {
+   "MONTHLY|MEAN_NW_MONTHLY": {
+    "rate": 0.492,
+    "mcSe": 0.0158,
+    "n": 1000
+   },
+   "H12|VR_PERM": {
+    "rate": 0.05,
+    "mcSe": 0.0069,
+    "n": 1000
+   },
+   "H12|VR_LM_Z2": {
+    "rate": 0.049,
+    "mcSe": 0.0068,
+    "n": 1000
+   },
+   "H12|WIN_PERM": {
+    "rate": 0.059,
+    "mcSe": 0.0075,
+    "n": 1000
+   },
+   "H12|MEAN_NW": {
+    "rate": 0.647,
+    "mcSe": 0.0151,
+    "n": 1000
+   },
+   "H36|VR_PERM": {
+    "rate": 0.049,
+    "mcSe": 0.0068,
+    "n": 1000
+   },
+   "H36|VR_LM_Z2": {
+    "rate": 0.035,
+    "mcSe": 0.0058,
+    "n": 1000
+   },
+   "H36|WIN_PERM": {
+    "rate": 0.057,
+    "mcSe": 0.0073,
+    "n": 1000
+   },
+   "H36|MEAN_NW": {
+    "rate": 0.682,
+    "mcSe": 0.0147,
+    "n": 1000
+   },
+   "H60|VR_PERM": {
+    "rate": 0.05,
+    "mcSe": 0.0069,
+    "n": 1000
+   },
+   "H60|VR_LM_Z2": {
+    "rate": 0.022,
+    "mcSe": 0.0046,
+    "n": 1000
+   },
+   "H60|WIN_PERM": {
+    "rate": 0.063,
+    "mcSe": 0.0077,
+    "n": 1000
+   },
+   "H60|MEAN_NW": {
+    "rate": 0.705,
+    "mcSe": 0.0144,
+    "n": 1000
+   }
+  }
+ },
+ "horizons": [
+  12,
+  36,
+  60
+ ]
+}

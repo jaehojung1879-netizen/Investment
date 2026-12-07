@@ -1,0 +1,295 @@
+{
+ "schema": "global-alpha-buffett-v1/approval-packet/2",
+ "study": "global-alpha-buffett-v1-e1b-us-large-cap-long-only-horizon",
+ "studyKey": "E1B",
+ "historical_execution_authorized": false,
+ "whatApprovalWouldAllow": "exactly ONE execution: `cd <repository root> && python -I research/global_alpha_buffett_v1/code/run_e1_horizon.py --execute --study E1B`, writing only research/global_alpha_buffett_v1/results/e1b/e1b-result.json",
+ "specFile": "prereg/horizon-structure-largecap-v1.json",
+ "specSha256": "d4e2a45c46aac4a20b5961d69323878ab73cec96fc3fdbc7d30237d3e521f6d4",
+ "codeSha256": {
+  "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "2f2a3a80f005aa6763bc28fe8c048beea6ef6593b97d26d00da10a78433f2dfc",
+  "research/global_alpha_buffett_v1/code/horizon_stats.py": "2094a1d2111f361f8ef5aea0e3938d390ac74f7465d37e4e3dafe97ff71a6b5a",
+  "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
+  "research/global_alpha_buffett_v1/code/economics.py": "8306d49e74a1b5f3c6dbfc111b29edd802949039cfa53071a4de2c20117c0a89",
+  "research/global_alpha_buffett_v1/code/exec_gate.py": "ba84da4c25cb35f443ed53a3ea416c4ee4ab8636ca3700ace9409126e0bdf992"
+ },
+ "inputs": [
+  {
+   "file": "25_Portfolios_5x5_CSV.zip",
+   "sha256": "ec3a80f94edf98b730790e4fff4f30ed5f0a00494a665c20e15665f580e41557",
+   "bytes": 549163,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_5x5_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "25_Portfolios_ME_AC_5x5_CSV.zip",
+   "sha256": "af9ea3f17ce817064775246393f0aa1c93c91d3c5359a9be004c6fba0b0aff8b",
+   "bytes": 534621,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_AC_5x5_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "25_Portfolios_ME_BETA_5x5_CSV.zip",
+   "sha256": "7b525374e7523889eec6db40d99a0e72e60ae2e64d24325384a8fbcf80110280",
+   "bytes": 465790,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_BETA_5x5_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "25_Portfolios_ME_INV_5x5_CSV.zip",
+   "sha256": "b9743e512cbd8daa4ce417bf5e14d8d9ed2dfda3584ce3c9df1ad283238b1889",
+   "bytes": 385984,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_INV_5x5_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "25_Portfolios_ME_NI_5x5_CSV.zip",
+   "sha256": "8abfce65c5eeb8be938251694f7d04f4e755394031bd08a3aa34f0e6759e9b2b",
+   "bytes": 692610,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_NI_5x5_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-27"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "25_Portfolios_ME_OP_5x5_CSV.zip",
+   "sha256": "8315899edcbd6497ca0e1cdcb173c3f97c2d9b3be5fb22fbb2adbf5c16e5ed88",
+   "bytes": 384973,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_OP_5x5_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "25_Portfolios_ME_Prior_12_2_CSV.zip",
+   "sha256": "771c7ffd401b4b1b1278690832ea6f0634cfec25055d6ea746ad96f80ec66061",
+   "bytes": 427495,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_Prior_12_2_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "25_Portfolios_ME_Prior_60_13_CSV.zip",
+   "sha256": "3b222783fadc67eedf5a990d5dd6b9f8a8c7d89e03cc538a7e71b74b0ad23084",
+   "bytes": 421531,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_Prior_60_13_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "25_Portfolios_ME_RESVAR_5x5_CSV.zip",
+   "sha256": "6f3179fd21d708684759a0b2fe834f64b20c23df9aa7f17605e4cbc1ba7364ca",
+   "bytes": 490773,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_RESVAR_5x5_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "25_Portfolios_ME_VAR_5x5_CSV.zip",
+   "sha256": "5aa05cbb2e17da21b7770ea819ba38b79181eb11b4c735abfe23d64ee4d57ba0",
+   "bytes": 492085,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_VAR_5x5_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "6_Portfolios_ME_CFP_2x3_CSV.zip",
+   "sha256": "4f3d1b19ab55c947d7e1f3ce3123cd212f82d0819d4090fae5f3ba9f593d56cb",
+   "bytes": 57750,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/6_Portfolios_ME_CFP_2x3_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "6_Portfolios_ME_DP_2x3_CSV.zip",
+   "sha256": "062db6d7caba22270d99cfb6056b9c751f7f169de160825e88286f8d92f527f9",
+   "bytes": 73120,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/6_Portfolios_ME_DP_2x3_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "6_Portfolios_ME_EP_2x3_CSV.zip",
+   "sha256": "b40414f0754fb71fc34dd715531600b4d869e7da66121ea7ea686d3238c3a941",
+   "bytes": 57546,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/6_Portfolios_ME_EP_2x3_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+   "bytes": 13078,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  }
+ ],
+ "argv": [
+  "--execute",
+  "--study",
+  "E1B"
+ ],
+ "script": "research/global_alpha_buffett_v1/code/run_e1_horizon.py",
+ "cwd": "repository root",
+ "resultPath": "research/global_alpha_buffett_v1/results/e1b/e1b-result.json",
+ "authorizationPath": "research/global_alpha_buffett_v1/approval/authorization-e1b.json",
+ "inputDir": "research/global_alpha_buffett_v1/inputs/french",
+ "lockRef": "refs/tags/global-alpha-buffett-v1-e1b-execution-lock",
+ "lockRefPrefix": "refs/tags/global-alpha-buffett-v1-e1b-",
+ "registeredTests": {
+  "primaryMEAN": 13,
+  "primaryVR": 39,
+  "allRegistered": 260
+ },
+ "environmentTemplate": {
+  "python": "<exact version of the executing environment>",
+  "numpy": "<exact version of the executing environment>",
+  "developmentEnvironment": "synthetic checks ran on Python 3.13.18 / numpy 2.3.1 / scipy 1.16.0; CI runs Python 3.11 (all pinned in requirements.txt)"
+ },
+ "authorizationTemplate": {
+  "historicalExecutionAuthorized": true,
+  "studyId": "global-alpha-buffett-v1-e1b-us-large-cap-long-only-horizon",
+  "specSha256": "d4e2a45c46aac4a20b5961d69323878ab73cec96fc3fdbc7d30237d3e521f6d4",
+  "argv": [
+   "--execute",
+   "--study",
+   "E1B"
+  ],
+  "script": "research/global_alpha_buffett_v1/code/run_e1_horizon.py",
+  "resultPath": "research/global_alpha_buffett_v1/results/e1b/e1b-result.json",
+  "codeSha256": {
+   "research/global_alpha_buffett_v1/code/run_e1_horizon.py": "2f2a3a80f005aa6763bc28fe8c048beea6ef6593b97d26d00da10a78433f2dfc",
+   "research/global_alpha_buffett_v1/code/horizon_stats.py": "2094a1d2111f361f8ef5aea0e3938d390ac74f7465d37e4e3dafe97ff71a6b5a",
+   "research/global_alpha_buffett_v1/code/french_monthly.py": "b875f209147d77b5152f5ff134da567ff6d74b1af9ae321e4bf93cd87ef5c36b",
+   "research/global_alpha_buffett_v1/code/economics.py": "8306d49e74a1b5f3c6dbfc111b29edd802949039cfa53071a4de2c20117c0a89",
+   "research/global_alpha_buffett_v1/code/exec_gate.py": "ba84da4c25cb35f443ed53a3ea416c4ee4ab8636ca3700ace9409126e0bdf992"
+  },
+  "inputSha256": {
+   "25_Portfolios_5x5_CSV.zip": "ec3a80f94edf98b730790e4fff4f30ed5f0a00494a665c20e15665f580e41557",
+   "25_Portfolios_ME_AC_5x5_CSV.zip": "af9ea3f17ce817064775246393f0aa1c93c91d3c5359a9be004c6fba0b0aff8b",
+   "25_Portfolios_ME_BETA_5x5_CSV.zip": "7b525374e7523889eec6db40d99a0e72e60ae2e64d24325384a8fbcf80110280",
+   "25_Portfolios_ME_INV_5x5_CSV.zip": "b9743e512cbd8daa4ce417bf5e14d8d9ed2dfda3584ce3c9df1ad283238b1889",
+   "25_Portfolios_ME_NI_5x5_CSV.zip": "8abfce65c5eeb8be938251694f7d04f4e755394031bd08a3aa34f0e6759e9b2b",
+   "25_Portfolios_ME_OP_5x5_CSV.zip": "8315899edcbd6497ca0e1cdcb173c3f97c2d9b3be5fb22fbb2adbf5c16e5ed88",
+   "25_Portfolios_ME_Prior_12_2_CSV.zip": "771c7ffd401b4b1b1278690832ea6f0634cfec25055d6ea746ad96f80ec66061",
+   "25_Portfolios_ME_Prior_60_13_CSV.zip": "3b222783fadc67eedf5a990d5dd6b9f8a8c7d89e03cc538a7e71b74b0ad23084",
+   "25_Portfolios_ME_RESVAR_5x5_CSV.zip": "6f3179fd21d708684759a0b2fe834f64b20c23df9aa7f17605e4cbc1ba7364ca",
+   "25_Portfolios_ME_VAR_5x5_CSV.zip": "5aa05cbb2e17da21b7770ea819ba38b79181eb11b4c735abfe23d64ee4d57ba0",
+   "6_Portfolios_ME_CFP_2x3_CSV.zip": "4f3d1b19ab55c947d7e1f3ce3123cd212f82d0819d4090fae5f3ba9f593d56cb",
+   "6_Portfolios_ME_DP_2x3_CSV.zip": "062db6d7caba22270d99cfb6056b9c751f7f169de160825e88286f8d92f527f9",
+   "6_Portfolios_ME_EP_2x3_CSV.zip": "b40414f0754fb71fc34dd715531600b4d869e7da66121ea7ea686d3238c3a941",
+   "F-F_Research_Data_Factors_CSV.zip": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618"
+  },
+  "environment": {
+   "python": "<x.y.z>",
+   "numpy": "<x.y.z>"
+  },
+  "reviewedCommit": "<full SHA of the reviewed commit; the authorization file must be the ONLY change after it>",
+  "ownerApproval": {
+   "approverGitHubLogin": "jaehojung1879-netizen",
+   "date": "<YYYY-MM-DD>"
+  },
+  "independentReview": {
+   "reviewer": "<non-author reviewer identity (not the implementing agent)>",
+   "reviewUrl": "<https://github.com/jaehojung1879-netizen/Investment/pull/400#... review record>",
+   "reviewedCommit": "<the same full SHA as reviewedCommit>",
+   "specSha256": "d4e2a45c46aac4a20b5961d69323878ab73cec96fc3fdbc7d30237d3e521f6d4"
+  }
+ },
+ "identityVerificationBeforeRun": [
+  "gh api repos/jaehojung1879-netizen/Investment/commits/<authorization commit> --jq '.author.login, .commit.verification.verified' -> jaehojung1879-netizen, true (the owner's own GitHub-verified commit; the agent's commits read 'claude')",
+  "the review record at reviewUrl exists, is not authored by the implementing agent, and quotes reviewedCommit and specSha256",
+  "git diff --name-only <reviewedCommit> HEAD -> exactly research/global_alpha_buffett_v1/approval/authorization-e1b.json"
+ ],
+ "gateRefusesWhen": [
+  "argv, script path or cwd differs",
+  "spec, any code file or any input digest differs",
+  "authorization field differs or is a placeholder",
+  "approver is not the repository owner, reviewer is the implementing agent, or the review record names another commit or spec",
+  "a required environment key is missing, or a Python/numpy(/scipy) version differs",
+  "tree dirty, authorization uncommitted, or any other file changed since reviewedCommit",
+  "remote is not this repository",
+  "result or FAILED_AFTER_LOCK exists, result directory in fetched history",
+  "any ref under the study lock prefix exists on the remote",
+  "the non-force lock push is refused"
+ ],
+ "inputsPreparation": "place the exact zips in research/global_alpha_buffett_v1/inputs/french (gitignored). Re-capture with code/fetch_sources.py; a digest mismatch means the vendor re-issued the file: do NOT edit the digest, write a new spec version",
+ "vintageRisk": "French re-computes and re-issues every file at each monthly update (current vintage Last-Modified 2026-10-27). After the next update the pinned bytes are no longer downloadable from the vendor; the owner should keep a private copy of the pinned zips (not committed: no redistribution licence) or execute before the update",
+ "preflight": "python -I research/global_alpha_buffett_v1/code/preflight_inputs.py --study E1B <dir with the zips> (structure only: tables, columns, months, sentinels; writes no return)",
+ "syntheticCheck": "python -I research/global_alpha_buffett_v1/code/run_e1_horizon.py --synthetic <scratch dir> (invented inputs, SYN/SYNTHETIC labels)",
+ "committedInputs": [],
+ "riskOfRunning": "none to production; public portfolio returns; result is PUBLISHED_HISTORY_RECOMPUTATION, not out-of-sample"
+}

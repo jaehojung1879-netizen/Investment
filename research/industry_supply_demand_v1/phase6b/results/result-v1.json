@@ -1,0 +1,677 @@
+{
+ "studyId": "industry-supply-demand-v1/phase6b",
+ "inputVersion": "v1",
+ "inputSha256": "882649accd44f554920d7181865cc383d1b97bc61437911fab702dae93e9c72d",
+ "protocolSha256": "fa26fc4b97ec9d92322702f372f4a76d6ebc964ee85f55be6f0240a9e762f5cd",
+ "proxyHead": "f1400709df966b1a6c2b45e763c3883ad663b6a0",
+ "cases": {
+  "NVDA": {
+   "caseId": "nvda",
+   "eventDate": "2023-05-24",
+   "entryDate": "2023-05-25",
+   "financialTarget": "FY2024 Q2, USD bn, consolidated GAAP",
+   "proxy": {
+    "state": "UNDEFINED",
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD",
+    "relativeWidth": 1.5353440518025854,
+    "coversRealized": false
+   },
+   "proxyRange": {
+    "low": 388355594.1023417,
+    "mid": 1339389788.4786353,
+    "high": 2444779738.8881373,
+    "margins": [
+     0.06418039895923677,
+     0.22128851540616246,
+     0.40380417835983784
+    ],
+    "revenue": [
+     6051000000.0,
+     6052685499.833833,
+     6054369592.752321
+    ]
+   },
+   "basket410AtEventDate": null,
+   "economicV0": {
+    "state": "DEMAND_LEADS",
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD",
+    "relativeWidth": 0.13833042364389575,
+    "coversRealized": false
+   },
+   "economicV1": {
+    "range": {
+     "low": 4631180000.000001,
+     "mid": 4836000000.0,
+     "high": 5043020000.0
+    },
+    "state": "DEMAND_LEADS",
+    "stateBasis": {
+     "demandQuantified": true
+    },
+    "lastComparableRevenue": 7.192,
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD",
+    "relativeWidth": 0.08516129032258045,
+    "coversRealized": false
+   },
+   "marketCap": null,
+   "marketCapBasis": "UNRESOLVED",
+   "requiredAnnualNetEarnings": null,
+   "valuationReading": null,
+   "realizedTargetEbit": 6800000000.0,
+   "realizedSource": "handoff (FQ2 FY24 EBIT)",
+   "returnsSessions": {
+    "entry": "2023-05-25",
+    "6m": {
+     "logExcess": 0.12889901116444888,
+     "stockLog": 0.22964963207490266,
+     "end": "2023-11-24"
+    },
+    "12m": {
+     "logExcess": 0.8391297023800197,
+     "stockLog": 1.098590674612882,
+     "end": "2024-05-28"
+    },
+    "24m": {
+     "logExcess": 0.8911489994069536,
+     "stockLog": 1.2698268327951059,
+     "end": "2025-05-30"
+    }
+   },
+   "returnsCalendar": {
+    "6m": {
+     "exit": "2023-11-27",
+     "stockMinusBenchmark": 0.16642206897889777,
+     "logRatio": 0.14040817542333717
+    },
+    "12m": {
+     "exit": "2024-05-28",
+     "stockMinusBenchmark": 1.7037039648197647,
+     "logRatio": 0.8391297023800196
+    },
+    "24m": {
+     "exit": "2025-05-27",
+     "stockMinusBenchmark": 2.1052708388648815,
+     "logRatio": 0.8909016205408438
+    }
+   },
+   "unknown": [
+    "제품별 주문·출하·취소량",
+    "제품당 ASP와 마진",
+    "고객별 확정 물량 및 CoWoS 적격 배정",
+    "분기 수준이 연간으로 유지될지"
+   ]
+  },
+  "MU": {
+   "caseId": "mu",
+   "eventDate": "2024-02-26",
+   "entryDate": "2024-02-27",
+   "financialTarget": "FY2024 Q2, USD bn, consolidated GAAP",
+   "proxy": {
+    "state": "OVERSUPPLY_RISK",
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "RELATIVE_SHORT",
+    "relativeWidth": 6.62804026038113,
+    "coversRealized": true
+   },
+   "proxyRange": {
+    "low": -2589364783.3248696,
+    "mid": 729387375.1582817,
+    "high": 2245044104.6379375,
+    "margins": [
+     -0.6236122393717844,
+     0.16329532916513423,
+     0.47504107165423987
+    ],
+    "revenue": [
+     4152203276.0828238,
+     4466676290.665243,
+     4726000000.0
+    ]
+   },
+   "basket410AtEventDate": null,
+   "economicV0": {
+    "state": "DEMAND_LEADS",
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD",
+    "relativeWidth": 0.6181960324440539,
+    "coversRealized": false
+   },
+   "economicV1": {
+    "range": {
+     "low": -549500000.0,
+     "mid": -434000000.00000006,
+     "high": -312499999.9999999
+    },
+    "state": "DEMAND_LEADS",
+    "stateBasis": {
+     "demandQuantified": true
+    },
+    "lastComparableRevenue": 4.726,
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD",
+    "relativeWidth": 0.546082949308756,
+    "coversRealized": false
+   },
+   "marketCap": 102774323579.86028,
+   "marketCapBasis": "APPROXIMATE_REPLAY_CLOSE_X_DILUTED_SHARES",
+   "requiredAnnualNetEarnings": 10277432357.986027,
+   "valuationReading": {
+    "requiredBaseFcfe": {
+     "h0.10_r0.08": 3688412876.305629,
+     "h0.10_r0.10": 5213190326.514651,
+     "h0.10_r0.12": 6762846792.164428,
+     "h0.20_r0.08": 2457459590.3912816,
+     "h0.20_r0.10": 3510659634.27962,
+     "h0.20_r0.12": 4600882628.775091
+    },
+    "requiredMin": 2457459590.3912816,
+    "requiredMax": 6762846792.164428,
+    "suppliedFcfeAtMid": {
+     "0.6": -781200000.0000001,
+     "0.8": -1041600000.0000002,
+     "1.0": -1302000000.0000002
+    }
+   },
+   "realizedTargetEbit": 191000000.0,
+   "realizedSource": "handoff (FQ2 FY24 EBIT)",
+   "returnsSessions": {
+    "entry": "2024-02-27",
+    "6m": {
+     "logExcess": -0.043448641618298145,
+     "stockLog": 0.06522016511159143,
+     "end": "2024-08-27"
+    },
+    "12m": {
+     "logExcess": -0.1480982903923071,
+     "stockLog": 0.023456787563199338,
+     "end": "2025-02-28"
+    },
+    "24m": {
+     "logExcess": 1.1080811522946004,
+     "stockLog": 1.4267066722091197,
+     "end": "2026-03-03"
+    }
+   },
+   "returnsCalendar": {
+    "6m": {
+     "exit": "2024-08-27",
+     "stockMinusBenchmark": -0.047399075793887135,
+     "logRatio": -0.043448641618298145
+    },
+    "12m": {
+     "exit": "2025-02-27",
+     "stockMinusBenchmark": -0.1649642524177477,
+     "logRatio": -0.15213397187659922
+    },
+    "24m": {
+     "exit": "2026-02-27",
+     "stockMinusBenchmark": 3.1368807353148913,
+     "logRatio": 1.1823883352119848
+    }
+   },
+   "unknown": [
+    "고객별 계약 가격·물량·납기",
+    "HBM 가동률·적격 수율",
+    "HBM이 대체하는 기존 DRAM 물량과 공헌이익",
+    "채택만으로 추정하는 전사 이익 상향폭"
+   ]
+  },
+  "010140.KS": {
+   "caseId": "ship",
+   "eventDate": "2024-02-07",
+   "entryDate": "2024-02-08",
+   "financialTarget": "FY2024, KRW tn, consolidated",
+   "proxy": {
+    "state": "OVERSUPPLY_RISK",
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "UNDERWEIGHT",
+    "relativeWidth": 5.781508798189165,
+    "coversRealized": false
+   },
+   "proxyRange": {
+    "low": -3041560383233.039,
+    "mid": -580806116055.9822,
+    "high": 316375286786.69904,
+    "margins": [
+     -0.42180535555905524,
+     -0.07419449797508082,
+     0.037460823792358856
+    ],
+    "revenue": [
+     7210814995940.0,
+     7828156155879.018,
+     8445497315818.033
+    ]
+   },
+   "basket410AtEventDate": {
+    "date": "2024-01-26",
+    "economicState": "DEMAND_LEADS",
+    "priceVsEconomics": "HIGH_HALF",
+    "decision": "HOLD"
+   },
+   "economicV0": {
+    "state": "DEMAND_LEADS",
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "HOLD",
+    "relativeWidth": 1.0700000000000003,
+    "coversRealized": true
+   },
+   "economicV1": {
+    "range": {
+     "low": 252000000000.0,
+     "mid": 400000000000.0,
+     "high": 630000000000.0
+    },
+    "state": "DEMAND_LEADS",
+    "stateBasis": {
+     "demandQuantified": true
+    },
+    "lastComparableRevenue": 7.21081499594,
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "HOLD",
+    "relativeWidth": 0.945,
+    "coversRealized": true
+   },
+   "marketCap": 6450400000000.0,
+   "marketCapBasis": "PIT_FRAME_2024-01-26_SCALED_BY_CLOSE_RATIO",
+   "requiredAnnualNetEarnings": 645040000000.0,
+   "valuationReading": {
+    "requiredBaseFcfe": {
+     "h0.10_r0.08": 231494964779.1608,
+     "h0.10_r0.10": 327194202898.5507,
+     "h0.10_r0.12": 424454916643.4585,
+     "h0.20_r0.08": 154236941579.50375,
+     "h0.20_r0.10": 220338681065.22693,
+     "h0.20_r0.12": 288764083040.54724
+    },
+    "requiredMin": 154236941579.50375,
+    "requiredMax": 424454916643.4585,
+    "suppliedFcfeAtMid": {
+     "0.6": 180000000000.0,
+     "0.8": 240000000000.0,
+     "1.0": 300000000000.0
+    }
+   },
+   "realizedTargetEbit": 503000000000.0,
+   "realizedSource": "handoff (FY2024)",
+   "returnsSessions": {
+    "entry": "2024-02-08",
+    "6m": {
+     "logExcess": 0.3507995914025702,
+     "stockLog": 0.3819995731821584,
+     "end": "2024-08-14"
+    },
+    "12m": {
+     "logExcess": 0.7016755567202277,
+     "stockLog": 0.7127357839381353,
+     "end": "2025-02-26"
+    },
+    "24m": {
+     "logExcess": 0.5424865455181003,
+     "stockLog": 1.4371612344528366,
+     "end": "2026-03-12"
+    }
+   },
+   "returnsCalendar": {
+    "6m": {
+     "exit": "2024-08-08",
+     "stockMinusBenchmark": 0.49629768489364245,
+     "logRatio": 0.40517147406220133
+    },
+    "12m": {
+     "exit": "2025-02-10",
+     "stockMinusBenchmark": 0.7517298832940895,
+     "logRatio": 0.5756543706945515
+    },
+    "24m": {
+     "exit": "2026-02-09",
+     "stockMinusBenchmark": 1.509467945640682,
+     "logRatio": 0.5039560143572887
+    }
+   },
+   "unknown": [
+    "도크별 적격 LNG선 생산량·병목",
+    "선박별 이익과 강재·인건비",
+    "수주 잔고의 취소 위험·프로젝트별 매출 인식 및 현금시기",
+    "경쟁 조선소 동급 선종의 순증 인도능력"
+   ]
+  },
+  "047810.KS": {
+   "caseId": "defense",
+   "eventDate": "2022-09-16",
+   "entryDate": "2022-09-19",
+   "financialTarget": "FY2023, KRW tn, consolidated",
+   "proxy": {
+    "state": "NEUTRAL",
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "HOLD",
+    "relativeWidth": 5.42494535187843,
+    "coversRealized": true
+   },
+   "proxyRange": {
+    "low": -488881109795.63904,
+    "mid": 158223516815.0845,
+    "high": 369472822308.21216,
+    "margins": [
+     -0.1950453634242859,
+     0.06256808020528096,
+     0.14482634048439813
+    ],
+    "revenue": [
+     2506499519971.498,
+     2528821665871.249,
+     2551143811771.0
+    ]
+   },
+   "basket410AtEventDate": {
+    "date": "2022-08-26",
+    "economicState": "DEMAND_LEADS",
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "HOLD"
+   },
+   "economicV0": {
+    "state": "DEMAND_LEADS",
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "HOLD",
+    "relativeWidth": 5.295611238118894,
+    "coversRealized": true
+   },
+   "economicV1": {
+    "range": {
+     "low": 82499999999.99998,
+     "mid": 170000000000.0,
+     "high": 276500000000.0
+    },
+    "state": "DEMAND_LEADS",
+    "stateBasis": {
+     "demandQuantified": true
+    },
+    "lastComparableRevenue": 2.551143811771,
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "HOLD",
+    "relativeWidth": 1.1411764705882352,
+    "coversRealized": true
+   },
+   "marketCap": 4766532732300.0,
+   "marketCapBasis": "PIT_FRAME_2022-08-26_SCALED_BY_CLOSE_RATIO",
+   "requiredAnnualNetEarnings": 476653273230.0,
+   "valuationReading": {
+    "requiredBaseFcfe": {
+     "h0.10_r0.08": 171063550629.80676,
+     "h0.10_r0.10": 241780645841.30432,
+     "h0.10_r0.12": 313651595802.85144,
+     "h0.20_r0.08": 113973618778.45522,
+     "h0.20_r0.10": 162819598085.26825,
+     "h0.20_r0.12": 213382651265.8694
+    },
+    "requiredMin": 113973618778.45522,
+    "requiredMax": 313651595802.85144,
+    "suppliedFcfeAtMid": {
+     "0.6": 76500000000.0,
+     "0.8": 102000000000.0,
+     "1.0": 127500000000.0
+    }
+   },
+   "realizedTargetEbit": 248000000000.0,
+   "realizedSource": "handoff (FY2023)",
+   "returnsSessions": {
+    "entry": "2022-09-19",
+    "6m": {
+     "logExcess": -0.15641836205596188,
+     "stockLog": -0.11328133720337591,
+     "end": "2023-03-22"
+    },
+    "12m": {
+     "logExcess": -0.08770955280214937,
+     "stockLog": 0.01708048065986783,
+     "end": "2023-09-21"
+    },
+    "24m": {
+     "logExcess": -0.07505238963298584,
+     "stockLog": 0.09185450569146579,
+     "end": "2024-10-10"
+    }
+   },
+   "returnsCalendar": {
+    "6m": {
+     "exit": "2023-03-20",
+     "stockMinusBenchmark": -0.13148822454167997,
+     "logRatio": -0.1367880541172111
+    },
+    "12m": {
+     "exit": "2023-09-19",
+     "stockMinusBenchmark": -0.11941184212588718,
+     "logRatio": -0.11163559250359216
+    },
+    "24m": {
+     "exit": "2024-09-19",
+     "stockMinusBenchmark": -0.06014244512315092,
+     "logRatio": -0.05263547278161307
+    }
+   },
+   "unknown": [
+    "패키지 중 훈련·지원의 가격",
+    "납기별 원가·검수·현금 시점",
+    "후속 36대의 실제 승인·개발·수율",
+    "경쟁 공급사의 적격 인도 슬롯"
+   ]
+  },
+  "373220.KS": {
+   "caseId": "battery",
+   "eventDate": "2024-04-25",
+   "entryDate": "2024-04-26",
+   "financialTarget": "FY2024, KRW tn, consolidated",
+   "proxy": {
+    "state": "UNDEFINED",
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD",
+    "relativeWidth": null,
+    "coversRealized": null
+   },
+   "proxyRange": null,
+   "basket410AtEventDate": {
+    "date": "2024-03-29",
+    "economicState": "UNDEFINED",
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD"
+   },
+   "economicV0": {
+    "state": "OVERSUPPLY_RISK",
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "UNDERWEIGHT",
+    "relativeWidth": 0.5,
+    "coversRealized": true
+   },
+   "economicV1": {
+    "range": {
+     "low": -354000000000.0,
+     "mid": 580000000000.0,
+     "high": 1770000000000.0
+    },
+    "state": "OVERSUPPLY_RISK",
+    "stateBasis": {
+     "overhang": true,
+     "coreLoss": true
+    },
+    "lastComparableRevenue": null,
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "UNDERWEIGHT",
+    "relativeWidth": 3.6620689655172414,
+    "coversRealized": true
+   },
+   "marketCap": 87048000000000.0,
+   "marketCapBasis": "PIT_FRAME_2024-04-26_SCALED_BY_CLOSE_RATIO",
+   "requiredAnnualNetEarnings": 8704800000000.0,
+   "valuationReading": {
+    "requiredBaseFcfe": {
+     "h0.10_r0.08": 3124019238201.722,
+     "h0.10_r0.10": 4415478260869.565,
+     "h0.10_r0.12": 5728009361276.785,
+     "h0.20_r0.08": 2081423987754.6575,
+     "h0.20_r0.10": 2973465445455.456,
+     "h0.20_r0.12": 3896864675138.5273
+    },
+    "requiredMin": 2081423987754.6575,
+    "requiredMax": 5728009361276.785,
+    "suppliedFcfeAtMid": {
+     "0.6": 261000000000.0,
+     "0.8": 348000000000.0,
+     "1.0": 435000000000.0
+    }
+   },
+   "realizedTargetEbit": 575387000000.0,
+   "realizedSource": "PIT DART store FY2024 quarters (Q4 = FY - Q3 YTD), visible 2025-03-12",
+   "returnsSessions": {
+    "entry": "2024-04-26",
+    "6m": {
+     "logExcess": 0.16945308406789594,
+     "stockLog": 0.12136085700426753,
+     "end": "2024-11-05"
+    },
+    "12m": {
+     "logExcess": -0.18342572750884945,
+     "stockLog": -0.19204610668594935,
+     "end": "2025-05-15"
+    },
+    "24m": {
+     "logExcess": -1.1419391237122272,
+     "stockLog": 0.17241602780455162,
+     "end": "2026-05-28"
+    }
+   },
+   "returnsCalendar": {
+    "6m": {
+     "exit": "2024-10-28",
+     "stockMinusBenchmark": 0.15072426246793214,
+     "logRatio": 0.14458710494840302
+    },
+    "12m": {
+     "exit": "2025-04-28",
+     "stockMinusBenchmark": -0.02562310384410571,
+     "logRatio": -0.027175906557706127
+    },
+    "24m": {
+     "exit": "2026-04-27",
+     "stockMinusBenchmark": -1.6105129698597664,
+     "logRatio": -0.8290700773020762
+    }
+   },
+   "unknown": [
+    "LGES 계약별 소진량·종류별 ASP",
+    "지역·화학 조성 일치한 적격 셀 공급 성장",
+    "보조금 기간과 수취 시점",
+    "라인별 단위비·유휴 원가"
+   ]
+  },
+  "011170.KS": {
+   "caseId": "petro",
+   "eventDate": "2024-02-07",
+   "entryDate": "2024-02-08",
+   "financialTarget": "FY2024, KRW tn, consolidated",
+   "proxy": {
+    "state": "UNDEFINED",
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD",
+    "relativeWidth": null,
+    "coversRealized": null
+   },
+   "proxyRange": null,
+   "basket410AtEventDate": {
+    "date": "2024-01-26",
+    "economicState": "OVERSUPPLY_RISK",
+    "priceVsEconomics": "LOW_HALF",
+    "decision": "HOLD"
+   },
+   "economicV0": {
+    "state": "UNDEFINED",
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD",
+    "relativeWidth": null,
+    "coversRealized": null
+   },
+   "economicV1": {
+    "range": {
+     "low": -860000000000.0,
+     "mid": -340000000000.0,
+     "high": 430000000000.0
+    },
+    "state": "OVERSUPPLY_RISK",
+    "stateBasis": {
+     "overhang": true,
+     "coreLoss": true
+    },
+    "lastComparableRevenue": null,
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "UNDERWEIGHT",
+    "relativeWidth": 3.7941176470588234,
+    "coversRealized": false
+   },
+   "marketCap": 5761848939300.0,
+   "marketCapBasis": "PIT_FRAME_2024-01-26_SCALED_BY_CLOSE_RATIO",
+   "requiredAnnualNetEarnings": 576184893930.0,
+   "valuationReading": {
+    "requiredBaseFcfe": {
+     "h0.10_r0.08": 206783923053.7794,
+     "h0.10_r0.10": 292267699819.5652,
+     "h0.10_r0.12": 379146271741.71857,
+     "h0.20_r0.08": 137772844822.14124,
+     "h0.20_r0.10": 196818522228.45694,
+     "h0.20_r0.12": 257939821650.61304
+    },
+    "requiredMin": 137772844822.14124,
+    "requiredMax": 379146271741.71857,
+    "suppliedFcfeAtMid": {
+     "0.6": -153000000000.0,
+     "0.8": -204000000000.0,
+     "1.0": -255000000000.0
+    }
+   },
+   "realizedTargetEbit": -894800000000.0,
+   "realizedSource": "handoff (FY2024 operating loss)",
+   "returnsSessions": {
+    "entry": "2024-02-08",
+    "6m": {
+     "logExcess": -0.5078518314848427,
+     "stockLog": -0.47665184970525454,
+     "end": "2024-08-14"
+    },
+    "12m": {
+     "logExcess": -0.6920125404358918,
+     "stockLog": -0.6809523132179842,
+     "end": "2025-02-26"
+    },
+    "24m": {
+     "logExcess": -1.4619893967194217,
+     "stockLog": -0.5673147077846855,
+     "end": "2026-03-12"
+    }
+   },
+   "returnsCalendar": {
+    "6m": {
+     "exit": "2024-08-08",
+     "stockMinusBenchmark": -0.3231230152377099,
+     "logRatio": -0.3934082092729977
+    },
+    "12m": {
+     "exit": "2025-02-10",
+     "stockMinusBenchmark": -0.5639605312524965,
+     "logRatio": -0.8768038044828566
+    },
+    "24m": {
+     "exit": "2026-02-09",
+     "stockMinusBenchmark": -1.7296863296568987,
+     "logRatio": -1.3897115798109407
+    }
+   },
+   "unknown": [
+    "중국 신규 설비의 수율·가동 및 전세계 실제 공급 순증률",
+    "제품별 실제 변동단가·수율·부산물 이익",
+    "톤 기준 고객 수요와 재고",
+    "각 사업부에 귀속되는 EBIT와 운전자본"
+   ]
+  }
+ }
+}

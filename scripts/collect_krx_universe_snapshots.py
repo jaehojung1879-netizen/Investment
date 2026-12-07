@@ -56,6 +56,7 @@ sys.path.insert(0, str(ROOT))
 
 from pipeline import historical_store as HS  # noqa: E402
 from pipeline import krx_universe as KU  # noqa: E402
+from pipeline import replay_calendar as RC  # noqa: E402
 
 # The service root and the one endpoint probes run #4 proved. Both overridable,
 # because a wrong base is the single thing that would make a working endpoint
@@ -78,6 +79,87 @@ HOLIDAY_STEPS = 7
 
 class Refused(RuntimeError):
     """The service declined. Not a fact about the data, so nothing is marked done."""
+
+
+# A DONE MARKER IS A CLAIM ABOUT THE CALENDAR, SO IT NEEDS A CALENDAR. An empty
+# answer was read as "the exchange was shut" with nothing to check it against,
+# so an empty answer for an open session, or for a session that had not closed
+# yet, was marked done and never asked again. The pinned XKRX calendar the
+# replay already uses is the independent witness. A date is final only once
+# its KST day has ended.
+def calendar_session(day: str) -> bool:
+    return bool(len(RC.sessions(day, day, "KR")))
+
+
+def kst_today() -> str:
+    return (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date().isoformat()
+
+
+def row_dates(payload: dict) -> set:
+    """Every `BAS_DD` the rows carry, as ISO dates.
+
+    A missing stamp is None, and so is a row that is not an object at all: the
+    shared parsers skip such a row silently, so without this a response with a
+    malformed row would still read as one cleanly dated session.
+    """
+    key = next((k for k in KU.ROWS_KEYS if k in (payload or {})), None)
+    rows = (payload or {}).get(key) if key else None
+    out: set = set()
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict):
+            out.add(None)
+            continue
+        stamp = KU._first(row, KU.DATE_KEYS)
+        ok = bool(stamp) and len(stamp) == 8 and stamp.isdigit()
+        out.add(f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:]}" if ok else None)
+    return out
+
+
+def malformed_rows(payload: dict) -> int:
+    """Rows the shared parsers would drop without saying so.
+
+    A row that is not an object, a row with no issue code, and a second row for
+    a code already seen. `parse_issues`/`parse_bars` skip all three, so a
+    response that lost rows this way would otherwise be certified exactly like a
+    clean one. A row whose figures read as "-" is NOT counted: that is KRX
+    stating it has no figure (a suspended issue), not a broken row.
+    """
+    key = next((k for k in KU.ROWS_KEYS if k in (payload or {})), None)
+    rows = (payload or {}).get(key) if key else None
+    bad, seen = 0, set()
+    for row in rows if isinstance(rows, list) else []:
+        code = KU._first(row, KU.CODE_KEYS) if isinstance(row, dict) else None
+        if not code or code in seen:
+            bad += 1
+        else:
+            seen.add(code)
+    return bad
+
+
+def atomic_bytes(path: Path, payload: bytes) -> bool:
+    """Replace a file whole or not at all. True if the bytes changed."""
+    if path.exists() and path.read_bytes() == payload:
+        return False
+    tmp = path.with_name("." + path.name + ".tmp")
+    tmp.write_bytes(payload)
+    os.replace(tmp, path)
+    return True
+
+
+def atomic_shard(path: Path, rows: list[dict]) -> bool:
+    """`HS.write_shard` into a temporary file, then one rename.
+
+    An interrupted write leaves the previous complete shard in place instead of
+    a truncated one, so already valid observations cannot be lost.
+    """
+    tmp = path.with_name("." + path.name + ".tmp")
+    tmp.unlink(missing_ok=True)
+    HS.write_shard(tmp, rows)
+    if not tmp.exists():
+        return False
+    payload = tmp.read_bytes()
+    tmp.unlink()
+    return atomic_bytes(path, payload)
 
 
 def call(base: str, path: str, params: dict, auth_key: str,
@@ -139,8 +221,8 @@ def load_done(store: Path) -> dict[str, int]:
 
 
 def save_done(store: Path, done: dict[str, int]) -> None:
-    (store / DONE_NAME).write_text(
-        json.dumps(dict(sorted(done.items())), indent=0) + "\n", encoding="utf-8")
+    atomic_bytes(store / DONE_NAME, (json.dumps(
+        dict(sorted(done.items())), indent=0) + "\n").encode("utf-8"))
 
 
 def pending_dates(targets: list[str], done: dict[str, int], top: int) -> list[str]:
@@ -153,12 +235,60 @@ def pending_dates(targets: list[str], done: dict[str, int], top: int) -> list[st
     return [date for date in targets if done.get(date, 0) < top]
 
 
+def window(requested: str) -> list[str]:
+    """The requested date and the days the holiday walk may step forward to."""
+    first = dt.date.fromisoformat(requested)
+    return [(first + dt.timedelta(days=k)).isoformat() for k in range(HOLIDAY_STEPS + 1)]
+
+
+def first_session(requested: str, is_session) -> str | None:
+    """The one session a request may be answered with, or None if the window is shut.
+
+    The holiday walk exists to date a snapshot by the session that actually
+    followed the day asked about. That is the FIRST open day in the window,
+    never a later one: accepting any later session would let a source failure
+    on the first one be papered over by the next, and the month would be
+    certified with a snapshot from the wrong day.
+    """
+    return next((d for d in window(requested) if is_session(d)), None)
+
+
+def unsupported_done(done: dict[str, int], targets: list[str], shards: dict,
+                     is_session, today: str) -> tuple[list[str], list[tuple[str, list[str]]]]:
+    """(reopened, conflicts): done markers no stored snapshot supports.
+
+    A marker is supported only by rows dated the window's FIRST calendar
+    session. A shut window stays done. A first session that has not ended yet
+    cannot have been collected, so its marker is premature and is reopened. A
+    final first session with no row of its own is reopened even when rows of
+    some other day in the window are stored. Those other rows are reported as
+    a conflict and left byte for byte as they are: this function never edits
+    the store.
+    """
+    dated = {row.get("date") for rows in shards.values() for row in rows}
+    wanted = set(targets)
+    reopened, conflicts = [], []
+    for requested in sorted(done):
+        if requested not in wanted:
+            continue
+        first = first_session(requested, is_session)
+        if first is None:
+            continue
+        if first >= today or first not in dated:
+            reopened.append(requested)
+            others = [d for d in window(requested) if d != first and d in dated]
+            if others:
+                conflicts.append((requested, others))
+    return reopened, conflicts
+
+
 def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
             top: int, max_calls: int, max_minutes: float, pace: float,
-            log=print) -> dict:
+            log=print, is_session=None, today: str | None = None) -> dict:
     store.mkdir(parents=True, exist_ok=True)
+    is_session = is_session or calendar_session
+    today = today or kst_today()
     done = load_done(store)
-    pending = pending_dates(targets, done, top)
 
     shards: dict[int, list[dict]] = {}
     for path in sorted(store.glob("krx-universe-*.jsonl.gz")):
@@ -167,6 +297,18 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
         except ValueError:
             continue
         shards[year] = HS.read_jsonl(path)
+
+    reopened, conflicts = unsupported_done(done, targets, shards, is_session, today)
+    for requested in reopened:
+        done.pop(requested)
+    pending = pending_dates(targets, done, top)
+    # Retryable, never done: (requested, reason). A reason other than
+    # NOT_YET_FINAL is the source failing to answer for a session that happened.
+    deferred: list[tuple[str, str]] = []
+    if reopened:
+        log(f"근거 없는 완료 표시 {len(reopened)}건을 다시 요청: {', '.join(reopened)}")
+    for requested, others in conflicts:
+        log(f"  {requested}: 첫 거래일이 아닌 날짜의 행 {', '.join(others)} — 보존, 수정하지 않음")
 
     log(f"수집 대상 {len(targets)}일 · 이미 완료 {len(targets) - len(pending)}일 "
         f"· 남은 {len(pending)}일")
@@ -189,14 +331,19 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
 
         rows: list[dict] = []
         served = requested
+        reason: str | None = None
+        walked = 0
         # Walk forward over closed sessions. Each step is a call and is charged
         # to the budget, because a holiday costs the quota exactly as a trading
         # day does.
-        for offset in range(HOLIDAY_STEPS + 1):
+        for probe in window(requested):
             if calls >= max_calls:
                 break
-            probe = (dt.date.fromisoformat(requested)
-                     + dt.timedelta(days=offset)).isoformat()
+            if probe >= today:
+                # Not final yet. An empty answer for it says nothing about
+                # whether the exchange opened.
+                reason = "NOT_YET_FINAL"
+                break
             if pace and calls:
                 time.sleep(pace)
             try:
@@ -217,11 +364,41 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
                 break
             if issues:
                 served = KU.served_date(payload, probe)
+                # KRX may answer a shut day with the next open session. That is
+                # the holiday walk working, and it is accepted only when the
+                # calendar agrees: the asked day closed, the served day a final
+                # session inside the same window, every row on that one day.
+                # The served day must be the window's FIRST session, whether
+                # KRX was asked for it directly or for a shut day before it.
+                first = first_session(requested, is_session)
+                consistent = (row_dates(payload) == {served}
+                              and served == first and served < today
+                              and (served == probe or not is_session(probe)))
+                if not consistent:
+                    reason = f"RESPONSE_DATE_MISMATCH:{probe}->{served}"
+                    break
+                if malformed_rows(payload):
+                    reason = f"MALFORMED_ROWS:{served}:{malformed_rows(payload)}"
+                    break
                 rows = KU.snapshot_rows(served, KU.rank_issues(issues, top))
+                if not rows:
+                    reason = f"ZERO_RANKED_ROWS:{served}"
+                break
+            if is_session(probe):
+                reason = f"EMPTY_RESPONSE_ON_EXPECTED_SESSION:{probe}"
                 break
             holidays.append(probe)
+            walked += 1
         if stopped:
             break
+        if reason or (not rows and walked < len(window(requested))):
+            # Budget ran out inside the walk, or the answer certifies nothing.
+            if not reason:
+                stopped = f"콜 예산 {max_calls} 소진"
+                break
+            deferred.append((requested, reason))
+            log(f"  {requested}: 완료 표시하지 않음 — {reason}")
+            continue
         if not rows:
             log(f"  {requested}: {HOLIDAY_STEPS}일을 내다봐도 거래일이 없음 — 건너뜀")
             # Marked done: the exchange was shut, which is a fact about the
@@ -241,17 +418,33 @@ def collect(store: Path, targets: list[str], *, auth_key: str, base: str,
         path = store / f"krx-universe-{year}.jsonl.gz"
         # Byte-deterministic: an unchanged shard returns False and is not
         # re-committed, so a re-run that collects nothing new is a no-op diff.
-        if HS.write_shard(path, merged):
+        if atomic_shard(path, merged):
             written.append(path.name)
+    # Done is written after the shards, so an interrupted run never certifies
+    # rows it did not keep.
     save_done(store, done)
 
     remaining = len(pending_dates(targets, done, top))
     log(f"\n{len(collected)}일 수집 · {calls}콜 · 휴장 {len(holidays)}건 "
-        f"· 샤드 {len(written)}개 기록 · 남은 {remaining}일")
+        f"· 샤드 {len(written)}개 기록 · 보류 {len(deferred)}일 · 남은 {remaining}일")
     if stopped:
         log(f"중단: {stopped}")
     return {"collected": collected, "calls": calls, "holidays": holidays,
-            "written": written, "remaining": remaining, "stopped": stopped}
+            "written": written, "remaining": remaining, "stopped": stopped,
+            "deferred": deferred, "reopened": reopened, "conflicts": conflicts}
+
+
+def exit_code(result: dict, kept) -> int:
+    """Non-zero only when this run kept nothing and the source failed.
+
+    A refusal, or an expected session the source would not answer, with zero
+    rows kept must not read as a finished collection. Dates that are merely not
+    final yet are an ordinary wait. Rows kept before a failure are real, so that
+    run still exits 0 and its commit step keeps them.
+    """
+    source_failed = bool(result["stopped"]) or any(
+        reason != "NOT_YET_FINAL" for _, reason in result.get("deferred", []))
+    return 1 if source_failed and not kept else 0
 
 
 def main(argv=None) -> int:
@@ -282,7 +475,7 @@ def main(argv=None) -> int:
     # A refusal is not a broken run — the store keeps everything collected
     # before it and the next run resumes — but it must not read as success
     # either, or an unsubscribed key would look like a finished backfill.
-    return 1 if result["stopped"] and not result["collected"] else 0
+    return exit_code(result, result["collected"])
 
 
 if __name__ == "__main__":
