@@ -451,5 +451,15 @@
       "id": "A1_B_FLAGS",
       "reason": "Approach-B outlook/consensus flags and the market-proxy rule written into the protocol before any valuation or class was computed (the first protocol commit named the rule but not the per-company flags)."
     }
-  ]
+  ],
+  "postComputationCorrections": [
+    {
+      "id": "C1_CAPEX_SIGN",
+      "seenOutcomes": true,
+      "reason": "First run showed LG Chem FY2023-24 capex stored as negative numbers in DART (other years and companies positive), which turned the LG Chem residual reinvestment rate to -0.835 (floored to 0.01). Purchases of PP&E and intangibles are outflows; the code now takes their absolute value. Data-handling defect; no scenario, threshold or rule changed. Affects only LG Chem, whose class is HOLD_STRUCTURAL by the pre-registered holding rule either way."
+    }
+  ],
+  "postComputationSensitivities": {
+    "why": "First run showed two rule effects the registration did not anticipate: Hanwha Ocean's reinvestment rate comes from only FY2023-25 (capex missing earlier in the store), years of heavy working-capital build (OCF -1.94 and -2.90 tn), giving k = 0.183 and a zero value in every scenario; and the normalised-margin rule pulls shipbuilders toward their 2019-22 loss years. Two sensitivities are published beside the registered result and NEVER replace it: (a) k = median of the same-industry companies; (b) normalised margin = FY2025 margin for every scenario; (c) both."
+  }
 }

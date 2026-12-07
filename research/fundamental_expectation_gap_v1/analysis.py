@@ -75,6 +75,9 @@ def load_statements(tickers):
                  "intang": first(R, {"ifrs-full_PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities"}, ("CF",)),
                  "cash": sum(num(x["thstrm_amount"]) or 0 for x in R if x["sj_div"] == "BS" and x["account_id"] in CASH_IDS),
                  "debt": sum(num(x["thstrm_amount"]) or 0 for x in R if x["sj_div"] == "BS" and x["account_id"] in DEBT_IDS)}
+            for key in ("capex", "intang"):      # C1: purchases are outflows; DART stores some years with the opposite sign
+                if d[key] is not None:
+                    d[key] = abs(d[key])
             if q == 4:
                 d["revFY"], d["opFY"] = d["revQ"], d["opQ"]
             out[(r["ticker"], y, q)] = d
@@ -299,7 +302,25 @@ def main(out):
             "classMEEF": cls, "registeredClass": cls["r10"],
             "runRateFcff": fa / TN, "normalisedFcffBase2031": fn / TN, "fy2026EFcffBase": fy26 / TN,
             "impliedPersistence": ip, "codexRequiredBaseFcfe": codex,
-            "subsidiary": sub}
+            "subsidiary": sub,
+            "_sens": {"fy": fy, "sc": sc, "q4": q4, "ytd": (ytd_rev, ytd_op), "netcash": netcash, "mc": mc, "nm": nm, "k": k,
+                      "stake": stake if t == "051910.KS" else 0.0}}
+    # POST_COMPUTATION_SENSITIVITY: never changes the registered class
+    ks = {}
+    for t, c in rep["companies"].items():
+        ks.setdefault(c["industry"], []).append(c["_sens"]["k"])
+    for t, c in rep["companies"].items():
+        x = c.pop("_sens")
+        peer_k = float(np.median(ks[c["industry"]]))
+        out_s = {}
+        for label, kk, norm in (("peerMedianK", peer_k, None), ("normalisedAtFY2025Margin", x["k"], x["nm"]["L"]),
+                                ("both", peer_k, x["nm"]["L"])):
+            vv = {}
+            for i, s_ in enumerate(SC):
+                path = build_path(x["ytd"][0] + x["q4"][s_][0], x["sc"], i, x["nm"][s_] if norm is None else norm, x["sc"]["longRunGrowth"])
+                vv[s_] = (value_path(path, kk, 0.10, x["netcash"])[0] + x["stake"]) / TN
+            out_s[label] = {"k": kk, "value_r10": vv, "classIfApplied": classify(x["mc"] / TN, vv, c["classMEEF"]["r10"] == "HOLD_STRUCTURAL")}
+        c["postComputationSensitivity"] = out_s
     # approach B: 12-1 month relative momentum vs the cap-weighted proxy
     out_b = {}
     flags = proto.get("bFlags", {})
