@@ -1,0 +1,76 @@
+{
+  "studyId": "industry-supply-demand-v1/phase6b",
+  "evidenceClass": "EXPLORATORY_CASE_STUDY_ON_KNOWN_OUTCOMES",
+  "frozenBeforeComputation": true,
+  "purpose": "Join Codex phase-06-industry-supply-demand-v1 economic facts (issue #292 comment 7460594929) with Claude #410's proxy procedure on the same six cases, and ask: (1) did real economic information improve the economic judgement over the proxies, (2) did it narrow the range of future operating profit that was reasonable at the time, (3) is there any evidence that the improved judgement connects to investment returns, (4) what procedure can be tested prospectively.",
+  "knownOutcomeStatement": "All six cases are famous successes or failures and their outcomes are known to both authors (Codex chose them; the handoff itself quotes realized figures). Nothing here is evidence of predictive power. Realized figures are used ONLY to score range coverage and returns, never to set a range, a state or a decision. The procedure below is developed on known cases and can only be validated on future independent cases.",
+  "inputs": {
+    "economicFacts": "inputs/codex-phase6-cases-v0.json: only figures the Codex handoff states as public at the event date, each tagged with its source link and the handoff comment id. Realized figures are kept in a separate block of the same file and are read only by the scoring step. Version v0 = the Phase 6 handoff as published. A later Codex Phase 6B package is run as a separate input version and published beside v0; no version is selected on outcomes.",
+    "accounting": "PIT statements visible at the information date: KR DART (MatrixInputs.accounting, #409 quarter_fields); US Finnhub financials-reported (ledger/fundamentals/us on signal-history, availableFrom = SEC acceptance date).",
+    "prices": "replay-v16 Close (as-traded close x forward-accumulated total-return factor; used only for return RATIOS). Benchmarks: official KODEX 200 total return for KR names; SPY total return (replay-v16 benchmark component) for US names.",
+    "marketCap": "KR: PIT Top120 frame marketCap at the last monthly date on or before the information date, scaled by the Close ratio to the information date. US: replay Close is not an as-traded price level (NVDA's Close is 4.36x its scale), so market cap is NOT derived from it. US market cap is UNRESOLVED unless the Codex package supplies shares outstanding and the as-traded close at the event (requested). MU has had no split since listing; its replay Close is used as an approximate as-traded level x the latest PIT diluted share count, labelled APPROXIMATE."
+  },
+  "informationDate": "The first full trading session after the public release time (after-close releases -> next session). Every accounting fact must have availableFrom <= informationDate; if the latest quarter's filing is not yet visible, the previous visible quarter is used and disclosed.",
+  "target": {
+    "NVDA": "Operating income, fiscal Q2 FY2024 (the guided quarter). Annualized x4 for valuation.",
+    "MU": "Operating income, fiscal Q2 FY2024 (the guided quarter). Annualized x4 for valuation.",
+    "010140.KS": "Operating income, FY2024 (the year management targeted).",
+    "047810.KS": "Operating income, FY2023 (the year of the first 12 deliveries).",
+    "373220.KS": "Operating income, FY2024.",
+    "011170.KS": "Operating income, FY2024."
+  },
+  "proxyRange": {
+    "definition": "The #410 construction at company level for the same target: D = company revenue TTM YoY (PIT) clamped to [-0.5, 1.0]; base revenue R0 = last visible quarter revenue (quarter target) or TTM revenue (year target); revenue low/mid/high = R0 x (1 + min(D,0))^L, R0 x (1 + D/2)^L, R0 x (1 + max(D,0))^L with L = 0.25 (quarter) or 1 (year); operating margin low/mid/high = minimum / median / maximum of the company's visible quarterly operating margins (>= 8 quarters). EBIT = revenue x margin, same-scenario pairing.",
+    "proxyState": "#410 rule at company level: DEMAND_LEADS if D > 0 and D - S > 0 with S = capex TTM YoY; OVERSUPPLY_RISK if D - S < 0 and capex intensity (capex/revenue TTM) above the median of its visible quarterly history (>= 8); else NEUTRAL. The #410 basket decision at the last monthly date on or before the information date is also reported for the four KR cases."
+  },
+  "economicRange": {
+    "NVDA": "Revenue = guidance 11.0bn x [0.98, 1.02]; gross margin = guidance 68.6% +/- 0.5pp; operating expense = last visible quarter's operating expense x [1.00, 1.10] (assumption: the handoff carries no opex guidance). EBIT = revenue x GM - opex; low pairs low revenue, low GM, high opex.",
+    "MU": "Revenue = guidance 5.3bn +/- 0.2bn; gross margin = guidance 12.0% +/- 1.5pp; operating expense = last visible quarter x [1.00, 1.10]. HBM3E adoption is recorded but not quantified (handoff: no volume, price or contribution margin) and does not enter the range.",
+    "010140.KS": "Point target: revenue 9.7tn x [0.95, 1.05]; operating margin = target margin (0.4 / 9.7) +/- 2.0pp. The 15-ship 4.5716tn order (deliveries to 2028-10) adds visibility beyond FY2024, not FY2024 revenue.",
+    "047810.KS": "Revenue = visible TTM revenue + [0, 12/48 x USD 3.0bn x USD/KRW at the information date] (first 12 of 48 aircraft in 2023; the aircraft share of the contract value is not disclosed, so the upper bound attributes the whole per-aircraft value); operating margin = the proxy margin range (no margin information in the handoff). The contract shifts the revenue level; it cannot narrow the margin.",
+    "373220.KS": "Run-rate: FY2024 EBIT = 4 x Q1 2024 reported EBIT (0.1573tn) x [0.75, 1.25]. Core EBIT excluding the IRA credit (4 x (0.1573 - 0.1889)tn) is reported beside it. Demand +40% vs cell capacity +0.78TWh to 2.50TWh (+45%) is recorded; the demand level is not, so utilization is not computed.",
+    "011170.KS": "Oversupply rule: confirmed competitor capacity start (Hainan 1.0 Mt/yr ethylene) and announced expansion (Panjin 1.65 Mt/yr) plus company-reported falling demand and prices cap the margin at the proxy median: margin = [proxy minimum, proxy median]; revenue = TTM x [1 + min(D, 0), 1] (no growth credit)."
+  },
+  "economicState": {
+    "rule": "DEMAND_LEADS if the economic facts quantify demand growth (guided revenue mid > last visible comparable revenue, or a firm contract adding revenue in the target period) and no confirmed competitor capacity overhang is recorded; OVERSUPPLY_RISK if a confirmed capacity addition at least as fast as demand, or a negative core (ex-subsidy) operating profit, is recorded; NEUTRAL otherwise."
+  },
+  "decision": {
+    "requiredEarnings": "Market cap / 10.0 (#409 K_MID) against annual net earnings = annualized target EBIT x 0.75 (#410 conversion).",
+    "classes": "#410 classes: RICH_VS_ECON if required > high; HIGH_HALF if mid < required <= high; LOW_HALF if low <= required <= mid; CHEAP_VS_ECON if required < low; UNDEFINED if market cap unresolved or high <= 0.",
+    "mapping": "#410 mapping unchanged: LONG if DEMAND_LEADS and LOW_HALF/CHEAP; RELATIVE_SHORT (UNDERWEIGHT inside a KR ban window; US names have no ban) if OVERSUPPLY_RISK and HIGH_HALF/RICH; HOLD otherwise.",
+    "fcfeCheck": "Descriptive: Mission 07 required FCFE per 100 of market cap 3.42 (20% growth) / 5.07 (10%) against annualized economic-mid EBIT x 0.75 x cash conversion {0.6, 0.8, 1.0} per 100 of market cap. Capex, working capital and customer prepayments are not reconciled (not supplied)."
+  },
+  "scoring": {
+    "rangeCoverage": "Realized target EBIT inside [low, high] for proxy and economic ranges. Realized values: from the Codex handoff where stated, otherwise the PIT store once visible (source recorded).",
+    "rangeWidth": "(high - low) / |mid|. 'Narrower' means smaller relative width AND realized inside the range; a narrow range that misses is reported as a miss, not an improvement.",
+    "returns": "Stock minus benchmark log return over 126 / 252 / 504 sessions from the information date. Known cases: reported, never called predictive."
+  },
+  "completionQuestions": {
+    "Q1": "Per case: did the economic state or decision change versus the proxy, and in the direction the economics (not the price) later confirmed (realized EBIT versus the range mid)?",
+    "Q2": "Count of cases where the economic range is narrower than the proxy range and covers the realized EBIT.",
+    "Q3": "Returns by decision. n = 6, no statistic.",
+    "Q4": "A prospective receipt template (prospective-receipt-template.json) that records the same fields before outcomes."
+  },
+  "noChange": "No seal, ledger, production model, weight or prior result is changed.",
+  "postComputationCorrections": [
+    {
+      "id": "C1_US_YEAR_TO_DATE_INCOME",
+      "seenOutcomes": true,
+      "reason": "First run printed negative NVDA quarterly revenue: Finnhub stores NVDA 10-Q income statements as fiscal year-to-date (periodDays 181/272) while MU's are quarterly, and the first code treated every 10-Q as a quarter. Fixed by converting each value to year-to-date by periodDays before differencing. A data-handling defect; no range rule, state rule, threshold or input changed. The defective output is not kept as a result because it was arithmetically wrong (negative revenue)."
+    },
+    {
+      "id": "C2_REQUIRED_EARNINGS_REPORTING",
+      "seenOutcomes": true,
+      "reason": "requiredAnnualNetEarnings was reported only when the proxy range existed; it is market cap / 10 by definition and is now reported whenever market cap exists. Decisions were already computed from the economic range with the same market cap; no decision changed."
+    }
+  ],
+  "inputVersionV1": {
+    "seenOutcomes": "Case outcomes are public and known; the v1 result itself had not been computed when this mapping was written.",
+    "source": "Codex HANDOFF on PR #410, comment 7467446200 (2026-12-06T23:56:43Z), JSON between the PHASE6B CASE INPUTS markers, SHA-256 882649accd44f554920d7181865cc383d1b97bc61437911fab702dae93e9c72d (verified), stored byte-identical as inputs/codex-phase6b-cases-v1.json.",
+    "economicRange": "Codex scenario_input is the economic range. revenue*gross_margin-opex: low = revenue_low x GM_low - max(opex), mid = base x base - opex_base, high = revenue_high x GM_high - min(opex). revenue*operating_margin and (base_sales+stress)*margin: low/high = minimum/maximum over the corner combinations (a negative margin makes the high-revenue corner the low end), mid = base x base. No other input is added.",
+    "economicState": "The frozen v0 rule applied to Codex observations available on or before information_cutoff_date: guidance revenue base above the last reported comparable revenue, or an executed contract adding target-period revenue -> demand quantified; a capacity_operational competitor addition or capacity increment at least the demand growth, or reported / guided EBIT excluding subsidy below zero -> OVERSUPPLY_RISK (precedence as v0).",
+    "cutoff": "#410 basket state taken at the last monthly date on or before event_date (Codex step 1; v0 used informationDate and so read BATTERY at 2024-04-26 instead of 2024-03-29, both UNDEFINED). Accounting and market cap as in v0.",
+    "valuationReading": "Descriptive, beside the unchanged decision rule: Codex formula m = sum(((1+h)/(1+r))^t, t=1..5) + ((1+h)/(1+r))^5 (1+g)/(r-g), g = 0.03, h in {0.10, 0.20}, r in {0.08, 0.10, 0.12}; required base FCFE = market cap / m; supplied FCFE = annualized EBIT mid x (1 - tax) x conversion {0.6, 0.8, 1.0}, tax 0.25 (NVDA 0.14).",
+    "returnsReading": "Added beside v0's session-count returns: entry = close on entry_date; exit = first common session on or after entry + 6/12/24 calendar months; simple cumulative stock minus benchmark and log ratio on the same endpoints."
+  }
+}

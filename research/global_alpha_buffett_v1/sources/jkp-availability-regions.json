@@ -1,0 +1,423 @@
+{
+ "retrievedFrom": "https://data.jkpfactors.com/public/availability.json",
+ "dropdown_regions": [
+  {
+   "group": "Regions",
+   "options": [
+    {
+     "value": "world",
+     "label": "World"
+    },
+    {
+     "value": "world_ex_us",
+     "label": "World ex-US"
+    },
+    {
+     "value": "all_regions",
+     "label": "All Regions"
+    },
+    {
+     "value": "developed",
+     "label": "Developed Markets"
+    },
+    {
+     "value": "emerging",
+     "label": "Emerging Markets"
+    },
+    {
+     "value": "frontier",
+     "label": "Frontier Markets"
+    }
+   ]
+  },
+  {
+   "group": "Countries",
+   "options": [
+    {
+     "value": "all_countries",
+     "label": "All Countries"
+    },
+    {
+     "value": "arg",
+     "label": "Argentina"
+    },
+    {
+     "value": "aus",
+     "label": "Australia"
+    },
+    {
+     "value": "aut",
+     "label": "Austria"
+    },
+    {
+     "value": "bhr",
+     "label": "Bahrain"
+    },
+    {
+     "value": "bgd",
+     "label": "Bangladesh"
+    },
+    {
+     "value": "bel",
+     "label": "Belgium"
+    },
+    {
+     "value": "bmu",
+     "label": "Bermuda"
+    },
+    {
+     "value": "bwa",
+     "label": "Botswana"
+    },
+    {
+     "value": "bra",
+     "label": "Brazil"
+    },
+    {
+     "value": "bgr",
+     "label": "Bulgaria"
+    },
+    {
+     "value": "can",
+     "label": "Canada"
+    },
+    {
+     "value": "chl",
+     "label": "Chile"
+    },
+    {
+     "value": "chn",
+     "label": "China"
+    },
+    {
+     "value": "col",
+     "label": "Colombia"
+    },
+    {
+     "value": "hrv",
+     "label": "Croatia"
+    },
+    {
+     "value": "cyp",
+     "label": "Cyprus"
+    },
+    {
+     "value": "cze",
+     "label": "Czech Republic"
+    },
+    {
+     "value": "dnk",
+     "label": "Denmark"
+    },
+    {
+     "value": "ecu",
+     "label": "Ecuador"
+    },
+    {
+     "value": "egy",
+     "label": "Egypt"
+    },
+    {
+     "value": "est",
+     "label": "Estonia"
+    },
+    {
+     "value": "fin",
+     "label": "Finland"
+    },
+    {
+     "value": "fra",
+     "label": "France"
+    },
+    {
+     "value": "deu",
+     "label": "Germany"
+    },
+    {
+     "value": "gha",
+     "label": "Ghana"
+    },
+    {
+     "value": "grc",
+     "label": "Greece"
+    },
+    {
+     "value": "ggy",
+     "label": "Guernsey"
+    },
+    {
+     "value": "hkg",
+     "label": "Hong Kong"
+    },
+    {
+     "value": "hun",
+     "label": "Hungary"
+    },
+    {
+     "value": "isl",
+     "label": "Iceland"
+    },
+    {
+     "value": "ind",
+     "label": "India"
+    },
+    {
+     "value": "idn",
+     "label": "Indonesia"
+    },
+    {
+     "value": "irn",
+     "label": "Iran"
+    },
+    {
+     "value": "irl",
+     "label": "Ireland"
+    },
+    {
+     "value": "isr",
+     "label": "Israel"
+    },
+    {
+     "value": "ita",
+     "label": "Italy"
+    },
+    {
+     "value": "civ",
+     "label": "Ivory Coast"
+    },
+    {
+     "value": "jam",
+     "label": "Jamaica"
+    },
+    {
+     "value": "jpn",
+     "label": "Japan"
+    },
+    {
+     "value": "jor",
+     "label": "Jordan"
+    },
+    {
+     "value": "kaz",
+     "label": "Kazakhstan"
+    },
+    {
+     "value": "ken",
+     "label": "Kenya"
+    },
+    {
+     "value": "kor",
+     "label": "Korea"
+    },
+    {
+     "value": "kwt",
+     "label": "Kuwait"
+    },
+    {
+     "value": "lva",
+     "label": "Latvia"
+    },
+    {
+     "value": "lbn",
+     "label": "Lebanon"
+    },
+    {
+     "value": "ltu",
+     "label": "Lithuania"
+    },
+    {
+     "value": "lux",
+     "label": "Luxembourg"
+    },
+    {
+     "value": "mwi",
+     "label": "Malawi"
+    },
+    {
+     "value": "mys",
+     "label": "Malaysia"
+    },
+    {
+     "value": "mlt",
+     "label": "Malta"
+    },
+    {
+     "value": "mus",
+     "label": "Mauritius"
+    },
+    {
+     "value": "mex",
+     "label": "Mexico"
+    },
+    {
+     "value": "mar",
+     "label": "Morocco"
+    },
+    {
+     "value": "nam",
+     "label": "Namibia"
+    },
+    {
+     "value": "nld",
+     "label": "Netherlands"
+    },
+    {
+     "value": "nzl",
+     "label": "New Zealand"
+    },
+    {
+     "value": "nga",
+     "label": "Nigeria"
+    },
+    {
+     "value": "nor",
+     "label": "Norway"
+    },
+    {
+     "value": "omn",
+     "label": "Oman"
+    },
+    {
+     "value": "pak",
+     "label": "Pakistan"
+    },
+    {
+     "value": "pse",
+     "label": "Palestine"
+    },
+    {
+     "value": "per",
+     "label": "Peru"
+    },
+    {
+     "value": "phl",
+     "label": "Philippines"
+    },
+    {
+     "value": "pol",
+     "label": "Poland"
+    },
+    {
+     "value": "prt",
+     "label": "Portugal"
+    },
+    {
+     "value": "qat",
+     "label": "Qatar"
+    },
+    {
+     "value": "rou",
+     "label": "Romania"
+    },
+    {
+     "value": "rus",
+     "label": "Russian Federation"
+    },
+    {
+     "value": "sau",
+     "label": "Saudi Arabia"
+    },
+    {
+     "value": "srb",
+     "label": "Serbia"
+    },
+    {
+     "value": "sgp",
+     "label": "Singapore"
+    },
+    {
+     "value": "svk",
+     "label": "Slovakia"
+    },
+    {
+     "value": "svn",
+     "label": "Slovenia"
+    },
+    {
+     "value": "zaf",
+     "label": "South Africa"
+    },
+    {
+     "value": "esp",
+     "label": "Spain"
+    },
+    {
+     "value": "lka",
+     "label": "Sri Lanka"
+    },
+    {
+     "value": "swe",
+     "label": "Sweden"
+    },
+    {
+     "value": "che",
+     "label": "Switzerland"
+    },
+    {
+     "value": "twn",
+     "label": "Taiwan"
+    },
+    {
+     "value": "tza",
+     "label": "Tanzania"
+    },
+    {
+     "value": "tha",
+     "label": "Thailand"
+    },
+    {
+     "value": "tto",
+     "label": "Trinidad and Tobago"
+    },
+    {
+     "value": "tun",
+     "label": "Tunisia"
+    },
+    {
+     "value": "tur",
+     "label": "Turkey"
+    },
+    {
+     "value": "uga",
+     "label": "Uganda"
+    },
+    {
+     "value": "ukr",
+     "label": "Ukraine"
+    },
+    {
+     "value": "are",
+     "label": "United Arab Emirates"
+    },
+    {
+     "value": "gbr",
+     "label": "United Kingdom"
+    },
+    {
+     "value": "usa",
+     "label": "United States"
+    },
+    {
+     "value": "ury",
+     "label": "Uruguay"
+    },
+    {
+     "value": "ven",
+     "label": "Venezuela"
+    },
+    {
+     "value": "vnm",
+     "label": "Vietnam"
+    },
+    {
+     "value": "zmb",
+     "label": "Zambia"
+    },
+    {
+     "value": "zwe",
+     "label": "Zimbabwe"
+    }
+   ]
+  }
+ ]
+}

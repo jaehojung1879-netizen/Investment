@@ -1,0 +1,131 @@
+{
+ "schema": "global-alpha-buffett-v1/prereg/buffett-replication/1",
+ "status": "PREREGISTERED_NOT_EXECUTED",
+ "evidenceClass": "PUBLISHED_HISTORY_RECOMPUTATION_NOT_OUT_OF_SAMPLE (2017-2025 is post-sample for FKP 2018)",
+ "stageE4_annual": {
+  "dependent": "Berkshire per-share market value change (buffett/berkshire-published-performance-1965-2025.csv) minus RF, calendar years",
+  "excluded": "1965-1967 (fiscal years ending 9/30 and a 15-month 1967): not calendar-aligned",
+  "regressors": {
+   "M1": [
+    "Mkt-RF"
+   ],
+   "M2": [
+    "Mkt-RF",
+    "SMB",
+    "HML",
+    "UMD"
+   ],
+   "M3": [
+    "Mkt-RF",
+    "SMB",
+    "HML",
+    "UMD",
+    "BAB"
+   ],
+   "M4": [
+    "Mkt-RF",
+    "SMB",
+    "HML",
+    "UMD",
+    "BAB",
+    "QMJ"
+   ],
+   "M5_FF5": [
+    "Mkt-RF",
+    "SMB",
+    "HML",
+    "RMW",
+    "CMA",
+    "UMD"
+   ]
+  },
+  "regressorSources": {
+   "FF": "French annual tables (Jan-Dec) of F-F_Research_Data_Factors, 5_Factors_2x3, Momentum",
+   "BAB_QMJ": "AQR monthly USA series compounded to calendar years (AQR terms of use: no redistribution; derived coefficients only)"
+  },
+  "samples": {
+   "FKP_ORIGINAL_ANNUAL_APPROX": [
+    1977,
+    2016
+   ],
+   "POST_SAMPLE": [
+    2017,
+    2025
+   ],
+   "LAST_5": [
+    2021,
+    2025
+   ],
+   "LAST_10": [
+    2016,
+    2025
+   ],
+   "LAST_20": [
+    2006,
+    2025
+   ],
+   "LAST_30": [
+    1996,
+    2025
+   ],
+   "FULL": [
+    1968,
+    2025
+   ]
+  },
+  "inference": "OLS with White SE; with n=9 (post-sample) report MDE and the alpha CI, not a verdict",
+  "comparison": "intercepts against FKP Table 4 (13.4% CAPM / 5.4% full model, monthly 1976-2017) are a consistency check of frequency and sample, not a replication"
+ },
+ "stageE5_monthly_blocked": {
+  "status": "SOURCE_ADMISSION_REQUIRED",
+  "needs": [
+   "Berkshire Class A monthly total return 1976- (candidate: Yahoo BRK-A adjusted close; research use, not redistributed; needs admission review)",
+   "13F public portfolio (SEC EDGAR; blocked from CI egress per repository vendor-refusal findings)",
+   "insurance float and its cost by year (hand-collected from letters 1977-2024 captured in sources; FKP Table 3 method)"
+  ]
+ },
+ "decomposition": [
+  "market beta",
+  "value (HML)",
+  "profitability/quality (RMW, QMJ)",
+  "low beta (BAB)",
+  "momentum (UMD)",
+  "leverage (~1.7x in FKP) and financing cost (float cost vs T-bill)",
+  "cash",
+  "residual"
+ ],
+ "distinctions": [
+  "unlevered long-only individual vs permanent capital with float",
+  "whole-company stock return vs public stock portfolio vs private businesses (residual, imprecise)",
+  "BAB/QMJ built decades later: loadings describe WHAT was bought, not what was knowable"
+ ],
+ "investmentComparison": {
+  "weights": {
+   "momentum": 0.3,
+   "value": 0.25,
+   "quality": 0.25,
+   "lowvol": 0.2
+  },
+  "fkpBerkshireLoadings": {
+   "HML": 0.4,
+   "QMJ": 0.47,
+   "BAB": 0.27,
+   "UMD": -0.05
+  },
+  "label": "EXTERNAL_PROXY_NOT_REPLICA: a blend of academic long-short factors is not Investment's 3-5 name long-only book"
+ },
+ "inputsNeeded": [
+  {
+   "file": "F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618"
+  },
+  {
+   "file": "F-F_Research_Data_5_Factors_2x3_CSV.zip",
+   "sha256": "17d7a575e71d6764a70ddec3f8d887756c0eebf3a60f64d6ba95d2adde3fed26"
+  },
+  {
+   "file": "F-F_Momentum_Factor_CSV.zip",
+   "sha256": "27ed60e5b2caa9ea334a261cddfa864a9926f6bf45e9677c95dfd835c5abb315"
+  }
+ ]
+}

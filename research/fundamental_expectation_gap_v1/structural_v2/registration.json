@@ -1,0 +1,89 @@
+{
+ "schema": "FEG_STRUCTURAL_REVERSE_DCF_V2_REGISTRATION",
+ "studyId": "fundamental-expectation-gap-v1/structural-v2",
+ "evidenceClass": "POST_OUTCOME_DIAGNOSTIC",
+ "status": "REGISTERED_BEFORE_REVERSE_COMPUTATION",
+ "relationToV1": "MEEF-v1 (protocol.json, results/result.json, analysis.py, REPORT-ko.md) is preserved byte-for-byte and its classes are never changed. v1 reproduces byte-identically (sha256 24864d7a...) from the pinned source commit below. Everything here is a separately labelled diagnostic requested after GPT review #292 comment 7469696968; it was designed after v1 results were seen.",
+ "trigger": "GPT review https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7469696968 and owner directive (Phase 7 structural earnings & reverse valuation, same PR #413).",
+ "scope": ["000660.KS", "010140.KS"],
+ "otherSixFirms": "Keep v1 as EXPLORATORY. Only the implied-duration definition error is recomputed for them, reported without class change.",
+ "source": {
+  "repository": "jaehojung1879-netizen/Investment",
+  "signalHistoryCommit": "f5bd0124c19c1938e8b05504a3cfea222725898b",
+  "rule": "Every ledger read uses `git show <commit>:<path>`; never a branch name. Blob SHAs below are verified before use and a mismatch raises SOURCE_BLOB_MOVED.",
+  "blobs": {
+   "ledger/fundamentals/kr-raw/raw-2019.jsonl.gz": "5ac63676a6a4308b4bfbaab3b4ae934930f57a5a",
+   "ledger/fundamentals/kr-raw/raw-2020.jsonl.gz": "b60633709b72eabf063d7315c32d772fb2e3a06b",
+   "ledger/fundamentals/kr-raw/raw-2021.jsonl.gz": "4bac1077ea51b41c5be271e2631cdee4752fc08b",
+   "ledger/fundamentals/kr-raw/raw-2022.jsonl.gz": "b11bf883a460442e31bd44258f7d7ec56976df84",
+   "ledger/fundamentals/kr-raw/raw-2023.jsonl.gz": "b4222012c3b538c798926a2ea2f84dc0bdd57103",
+   "ledger/fundamentals/kr-raw/raw-2024.jsonl.gz": "d3c1ff49c5be2091c9412ec85a1754a797acfbee",
+   "ledger/fundamentals/kr-raw/raw-2025.jsonl.gz": "969bf26d93991eb7c1a094c654058644cfbe607e",
+   "ledger/fundamentals/kr-raw/raw-2026.jsonl.gz": "9f6b7ffa46a54446df53d28e01016b91175066f6",
+   "ledger/fundamentals/kr/shares.jsonl.gz": "626ebea21ea736727af5e73c8029ae74c22808c1",
+   "ledger/prices/kr/krx-prices-2019.jsonl.gz": "7568625868d99faa31703019f1cc441a755113ed",
+   "ledger/prices/kr/krx-prices-2020.jsonl.gz": "8ee2e5776d315585772682cebec883e27be5869c",
+   "ledger/prices/kr/krx-prices-2021.jsonl.gz": "45a356de93880272e005114af23cdf5892ca66f4",
+   "ledger/prices/kr/krx-prices-2022.jsonl.gz": "aa999d58f8a299fd749c79b0f34949c3ada11fc0",
+   "ledger/prices/kr/krx-prices-2023.jsonl.gz": "4c50fd23448aef8f3a8bd71badda84534701c4bd",
+   "ledger/prices/kr/krx-prices-2024.jsonl.gz": "f59e014c5d58397bf83c80ee4954c427a940d51c",
+   "ledger/prices/kr/krx-prices-2025.jsonl.gz": "827dae314862285fdbc84ec5393583438fc39885",
+   "ledger/prices/kr/krx-prices-2026.jsonl.gz": "079bc028e7b4904ef6d14ca73044a6128fe547f3",
+   "ledger/benchmarks/069500.KS.jsonl.gz": "f24df3f32a01f6abec67099396814a497979ec7b"
+  },
+  "officialKodex200": {
+   "files": {
+    "prices": {"url": "https://www.samsungfund.com/excel_standar.do?fId=2ETF01&gijunYMD=20261204", "bytes": 1210368, "sha256": "6bdfce26f19b17a278ae9fec318b7313e29153070f887960a3284fac7414ae94"},
+    "distributions": {"url": "https://www.samsungfund.com/excel-divid-list.do?id=2ETF01", "bytes": 15360, "sha256": "6d25e6eca4ed30cec356032889eedcc63d36057fb775ff2a3286354be6af1e17"}
+   },
+   "receipt": "Downloaded 2026-12-07 by Claude; both SHA-256 equal the values Codex pinned in origin/codex/iar-etf-v1-sources research/iar_etf_v1_sources/source-manifest.json (captured 2026-12-06).",
+   "rights": "Issuer files are not redistributed. Raw bytes stay in the session scratch area; only hashes and the derived period returns needed for the A benchmark are committed.",
+   "totalReturnRule": "Market close (and separately NAV) with each cash distribution reinvested at the close of its ex-date; ex-date = the trading session immediately before the record date (KRX T+2), trading sessions taken from the issuer file itself."
+  }
+ },
+ "timestamps": {
+  "priceSession": "2026-12-01",
+  "informationCutoff": "2026-12-01",
+  "balanceSheet": "2026-09-30 (DART Q3 2026, available 2026-11-16)",
+  "rule": "Price and admitted facts share one date. Facts published 2026-12-02..07 are listed as post-cutoff and not used. v1 used a 2026-12-01 close with facts to 2026-12-07; that mismatch is correction P1."
+ },
+ "definitions": {
+  "fcff": "FCFF = NOPAT - net reinvestment; NOPAT = OP x (1 - 0.24) when OP > 0 else OP; net reinvestment = k x revenue. k is a scenario parameter, not a measured maintenance rate (D&A is not in the pinned store).",
+  "discountRate": "r in {8%, 10%, 12%} is a GENERIC scenario rate applied to FCFF, not an estimated WACC. Both firms are close to unlevered at market value (debt < 1.5% of EV for SK hynix, < 10% for Samsung Heavy), so r is read as an unlevered cost of capital range; no beta or equity premium is estimated.",
+  "terminalGrowth": "g in {2%, 3%, 4%}; 3% is the v1 value.",
+  "multipleVsDuration": "EV / run-rate FCFF is a MULTIPLE (x), never a number of years. The implied duration is a separate discounted break-even: T* such that sum_{t=1..T} F_high/(1+r)^t + [F_norm/(r-g)]/(1+r)^T = EV.",
+  "timeZeroNormalisation": "An 'immediate normalisation' value applies the normal margin to a time-zero revenue level that is stated explicitly (the current run-rate, or a stated multiple of it). Scenario-year (FY2031) revenue is never used at time zero.",
+  "durationMonotonicity": "With F_high the run-rate flow and TV = F_norm/(r-g), V(T+1) - V(T) = [F_high - r x TV]/(1+r)^(T+1). V rises with T iff F_high > r x TV (v1 tested F_high >= F_norm, which is the wrong condition).",
+  "equityBridge": "Equity value = EV + cash & equivalents + short-term deposits + current investments - borrowings - bonds - lease liabilities - non-controlling interests - declared dividends not yet in the 30 Sep balance sheet's cash outflow; non-operating long-term investments are shown on a separate line and enter only the sensitivity. Market equity = price x shares outstanding net of treasury from the latest DART share-count filing (carried forward when the quarter is absent, as the PIT invariant allows)."
+ },
+ "skHynix": {
+  "chain": "demand -> bit shipments by product -> price and mix -> cost per bit and yield -> operating profit -> capex and cash flow",
+  "observable": {"timeZeroRevenue": "4 x Q3 2026 revenue (DART)", "timeZeroMargin": "Q3 2026 OP / revenue (DART)", "costRatio": "1 - timeZeroMargin"},
+  "unknown": ["HBM revenue share", "DRAM/NAND revenue split", "LTA price floor (none disclosed; ceilings reported)", "2027 capex amount", "cost per bit trend", "yield"],
+  "model": "High phase of T years: price per bit moves with cost per bit, so the margin stays at the time-zero margin m0 and revenue grows h per year (h = (1+bit growth)(1 - cost-per-bit decline) - 1). At T+1 the price per bit falls by d relative to cost; margin becomes m_n = 1 - (1 - m0)/(1 - d) and revenue R_T x (1+h)(1-d); thereafter growth g. d is the 'price decline the market tolerates' (competitor additions, end of shortage).",
+  "economicRange": {
+   "T": {"low": 1.0, "base": 2.0, "high": 3.0, "basis": "HX-2 LTAs cover >50% of 2027-28 capacity but with market-linked ranges and reported ceilings; MEM-1 prices peak 2027 and fall from early 2028; MEM-2 new supply late 2028; a 2029-2030 shortage is a company claim (HX-3), used only for the upper bound."},
+   "h": {"low": 0.0, "base": 0.07, "high": 0.15, "basis": "HX-3 2027 DRAM demand +mid-20s, NAND +high-teens, capacity constrained; MEM-1 1Q27 contract +3-8%; cost-per-bit decline UNKNOWN."},
+   "m_n": {"low": 0.19, "base": 0.34, "high": 0.49, "basis": "Reference bounds, not a forecast: 0.19 = FY2019-25 mean (includes the 2023 loss), 0.49 = FY2025 (HBM-era realised year). No public fact pins a structurally higher through-cycle margin (no price floor disclosed), and none pins a lower one; the range is therefore kept wide and marked UNRESOLVED_BY_PUBLIC_FACTS."},
+   "k": {"low": 0.117, "base": 0.117, "high": 0.217, "basis": "0.117 = v1 FY2019-25 net reinvestment rate; +0.05 and +0.10 because HX-3 says 2027 investment rises significantly (amount UNKNOWN)."}
+  },
+  "grids": {"T": [0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6], "h": [0.0, 0.07, 0.15], "k": [0.117, 0.167, 0.217], "r": [0.08, 0.10, 0.12], "g": [0.02, 0.03, 0.04], "revenueMultiple": [0.4, 0.6, 0.8, 1.0, 1.2]}
+ },
+ "samsungHeavy": {
+  "chain": "confirmed orders -> delivery and progress (cost-to-cost) -> contract price -> cost and FX -> operating profit -> advances and working capital -> cash flow",
+  "observable": {"timeZeroRevenue": "4 x Q3 2026 revenue (DART)", "backlogUsd": 35.9, "backlogDate": "2026-06-30", "krwPerUsd": 1345},
+  "unknown": ["end-September 2026 backlog", "backlog by contract year and margin", "delivery schedule", "2H26 steel-plate price", "share of FLNG vs LNG carriers in revenue"],
+  "model": "Backlog (USD x KRW/USD) converts to revenue at the time-zero run-rate until exhausted, at backlog margin m_b. Afterwards revenue = R_n (multiple of the run-rate) at m_n = 1 - (1 - m_b)(1 + c)/(1 + p), p = price change of new contracts against the backlog vintages, c = cost change; growth g after. Base FCFF excludes working-capital changes (sustainable flow); the net contract liability (contract liabilities - contract assets) is shown as persistent in the base and as debt-like in the unwind sensitivity.",
+  "economicRange": {
+   "m_b": {"low": 0.081, "base": 0.107, "high": 0.13, "basis": "0.081 FY2025 margin, 0.107 Q3 2026 (SH-1), 0.13 = Q3 plus a premium for 2024-26 vintages contracted at index 185-190 (SHIP-IDX); vintage margins UNKNOWN."},
+   "p": {"low": -0.10, "base": -0.03, "high": 0.05, "basis": "SHIP-IDX: index flat (+0.13 m/m), LNG carrier price down from peak to about USD 245 m."},
+   "c": {"low": 0.08, "base": 0.03, "high": 0.0, "basis": "SH-5 plate prices under upward pressure, magnitude UNKNOWN (low case = adverse cost +8%)."},
+   "R_n": {"low": 0.8, "base": 1.0, "high": 1.3, "basis": "SH-4 2026 orders USD 13.1 bn (about 1.4x the revenue run-rate in KRW) vs earlier years' lower intake; one strong order year is not a normal level."},
+   "k": {"low": 0.03, "base": 0.02, "high": 0.0, "basis": "FY2025 gross capex / revenue = 2.0%; D&A UNKNOWN, so 0 bounds the case where capex equals depreciation."}
+  },
+  "grids": {"m_b": [0.081, 0.107, 0.13], "p": [-0.15, -0.10, -0.05, 0.0, 0.05, 0.10], "c": [0.0, 0.03, 0.08], "R_n": [0.6, 0.8, 1.0, 1.3, 1.6], "r": [0.08, 0.10, 0.12], "g": [0.02, 0.03, 0.04], "fx": [1210, 1345, 1480]}
+ },
+ "comparison": "For each firm: (1) economic range first (registered above), (2) the range the price requires (computed), (3) overlap, (4) direction of the gap, (5) new information that would move the judgement, (6) refutation conditions. If the required range lies inside a wide economic range the result is NOT_DETERMINED, not a forced class.",
+ "holdingScenarios": "Bear/base/bull = the registered low/base/high corners. Annualised total return to H in {1,2,3,5} years = ((EV_H + net cash_0 + sum FCFF_1..H) / market equity_0)^(1/H) - 1, i.e. the price converges to the scenario value at H and every FCFF is either paid out (dividends/buybacks) or held as cash. Valuation gap is NOT a realisable return; the convergence assumption is stated with every number. Empirical downside: worst trailing 252-session return and maximum drawdown of the stock since 2019 from the pinned ledger.",
+ "notDone": ["no class threshold change", "no new firms", "no backtest", "no automatic writer, schedule or registration", "no production, seal, ledger or weight change"]
+}

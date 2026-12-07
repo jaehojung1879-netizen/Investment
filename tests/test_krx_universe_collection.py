@@ -51,6 +51,23 @@ def _fake(responses, log=None):
     return call
 
 
+def _fixture_calendar(responses):
+    """The fixture is the whole world: a day is a session iff it serves its own bars.
+
+    The collectors now check an empty or wrongly dated answer against the pinned
+    XKRX calendar. These fixtures predate that and serve markets on days the real
+    calendar calls shut (2013-01-01), so they are handed the calendar their own
+    responses imply. Tests of the calendar rule itself are in
+    `test_krx_collection_done_integrity.py`.
+    """
+    days = set()
+    for key, answer in responses.items():
+        rows = answer.get("OutBlock_1", []) if isinstance(answer, dict) else []
+        if any(isinstance(r, dict) and r.get("BAS_DD") == key for r in rows):
+            days.add(f"{key[:4]}-{key[4:6]}-{key[6:]}")
+    return days.__contains__
+
+
 def _collect(tmp_path, targets, responses, monkeypatch, **kwargs):
     call = _fake(responses)
     monkeypatch.setattr(CC, "call", call)
@@ -58,7 +75,9 @@ def _collect(tmp_path, targets, responses, monkeypatch, **kwargs):
                         top=kwargs.pop("top", 10),
                         max_calls=kwargs.pop("max_calls", 100),
                         max_minutes=kwargs.pop("max_minutes", 10),
-                        pace=0.0, log=lambda *a: None, **kwargs)
+                        pace=0.0, log=lambda *a: None,
+                        is_session=kwargs.pop("is_session", _fixture_calendar(responses)),
+                        today=kwargs.pop("today", "2026-11-30"), **kwargs)
     result["asked"] = call.asked
     return result
 

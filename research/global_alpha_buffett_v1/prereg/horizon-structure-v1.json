@@ -1,0 +1,455 @@
+{
+ "schema": "global-alpha-buffett-v1/prereg/horizon-structure/1",
+ "studyId": "global-alpha-buffett-v1-e1-us-long-only-horizon",
+ "status": "PREREGISTERED_NOT_EXECUTED",
+ "evidenceClass": "PUBLISHED_HISTORY_RECOMPUTATION_NOT_OUT_OF_SAMPLE",
+ "question": "For US value-weighted long-only sort legs, how do win rate, dispersion and annualised excess over the CRSP VW market behave from 1 to 120 months, and is any change with horizon more than the i.i.d. arithmetic of a positive-mean series?",
+ "whatThisCannotAnswer": [
+  "Annualised LOG excess of a monthly-rebalanced leg is horizon-invariant by identity; a rise with horizon is not a finding.",
+  "Single-stock fixed buy-and-hold over h months (buy the first selection, never rebalance) is NOT_ESTIMABLE from portfolio returns.",
+  "Published French history is not new out-of-sample evidence; every number re-reads data the literature has already mined.",
+  "No transaction costs, taxes or capacity are in French returns; long-only legs carry their own market beta.",
+  "Vendor vintage: French re-computes the full history each update (CRSP 202609); this is today's vintage, not the real-time one."
+ ],
+ "inputs": [
+  {
+   "file": "10_Portfolios_Prior_12_2_CSV.zip",
+   "sha256": "688467caa28578a8dca70698537c4f03c406b246350b6f3e9c396e15e1e7964f",
+   "bytes": 119215,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Portfolios_Prior_12_2_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "10_Portfolios_Prior_60_13_CSV.zip",
+   "sha256": "189fa43d7291d9dbafa0b9347546152bbf6b3f37aef397ca18a6dadb5369e826",
+   "bytes": 113662,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Portfolios_Prior_60_13_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+   "bytes": 13078,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_AC_CSV.zip",
+   "sha256": "98d4733e85d23a841503d151c67d559d2b2f79029bf4443e8d29af65f82ad723",
+   "bytes": 114843,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_AC_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_BE-ME_CSV.zip",
+   "sha256": "211a32e84a6992160317715076cb1b79ff067a4d9738e704678ddc63f29195de",
+   "bytes": 218775,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_BE-ME_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-27"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_BETA_CSV.zip",
+   "sha256": "23e0f94cb5c65fdd25b0becff4875f28ec4bc18976c9d2027a1abe38a00194c7",
+   "bytes": 116326,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_BETA_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_CF-P_CSV.zip",
+   "sha256": "209bb9311a641d028e5026f6c2bd727e97a4ce2fd2e08c4392fea0311f0a32e6",
+   "bytes": 164489,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_CF-P_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-27"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_D-P_CSV.zip",
+   "sha256": "427c4f967135bf2a411cde0a630b6360274691daed908d720c1d729dd7638cb9",
+   "bytes": 202402,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_D-P_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-27"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_E-P_CSV.zip",
+   "sha256": "cf609cb700cb8b4d63aa40d6b06a1579b956213adb59c83bb4d6523b9e359a28",
+   "bytes": 163925,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_E-P_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-27"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_INV_CSV.zip",
+   "sha256": "691a47c0043d8ab6839ebd5aec47181ffed59b5bc80775b985da4bd5de117b0e",
+   "bytes": 135809,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_INV_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_ME_CSV.zip",
+   "sha256": "05a799e6fcea1c6f185d4ce4b5faf8f8c73e031b74f563774bec7abd74843cfc",
+   "bytes": 200897,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_ME_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-27"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_NI_CSV.zip",
+   "sha256": "341cff586603b6bf9b89f5d03e5e8996618eaf83d7309ca95598744a9208f970",
+   "bytes": 127610,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_NI_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-27"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_OP_CSV.zip",
+   "sha256": "2bdf5bdbe9e8231d37b8607de6361fc51213487e763e1bc855f7cd3c055183cf",
+   "bytes": 135350,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_OP_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_RESVAR_CSV.zip",
+   "sha256": "b1702ba01a9de7ce7d4ee21c7ddbace93df5da791a6ebfa67998959fe232b9b2",
+   "bytes": 146817,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_RESVAR_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_VAR_CSV.zip",
+   "sha256": "8050738aaf7afa1ec0a37fdd8012720b49600159adda39061d098cc8d34a71c6",
+   "bytes": 147699,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_VAR_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  }
+ ],
+ "benchmark": {
+  "file": "F-F_Research_Data_Factors_CSV.zip",
+  "table": null,
+  "construct": "MKT = (Mkt-RF) + RF, CRSP VW all NYSE/AMEX/NASDAQ, dividends included",
+  "riskFree": "RF (one-month T-bill) from the same table"
+ },
+ "legs": [
+  {
+   "legId": "VALUE_BM_D10",
+   "file": "Portfolios_Formed_on_BE-ME_CSV.zip",
+   "table": "Value Weight Returns -- Monthly",
+   "column": "Hi 10",
+   "economicDirection": "high B/M (Fama-French 1992)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "VALUE_EP_D10",
+   "file": "Portfolios_Formed_on_E-P_CSV.zip",
+   "table": "Value Weight Returns -- Monthly",
+   "column": "Hi 10",
+   "economicDirection": "high E/P (Basu 1977)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "VALUE_CFP_D10",
+   "file": "Portfolios_Formed_on_CF-P_CSV.zip",
+   "table": "Value Weight Returns -- Monthly",
+   "column": "Hi 10",
+   "economicDirection": "high CF/P (Lakonishok-Shleifer-Vishny 1994)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "YIELD_DP_D10",
+   "file": "Portfolios_Formed_on_D-P_CSV.zip",
+   "table": "Value Weight Returns -- Monthly",
+   "column": "Hi 10",
+   "economicDirection": "high D/P",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "PROFIT_OP_D10",
+   "file": "Portfolios_Formed_on_OP_CSV.zip",
+   "table": "Average Value Weight Returns -- Monthly",
+   "column": "Hi 10",
+   "economicDirection": "high operating profitability (Fama-French 2015)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "INVEST_CONS_D1",
+   "file": "Portfolios_Formed_on_INV_CSV.zip",
+   "table": "Average Value Weight Returns -- Monthly",
+   "column": "Lo 10",
+   "economicDirection": "low asset growth (Cooper-Gulen-Schill 2008)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "MOM_12_2_D10",
+   "file": "10_Portfolios_Prior_12_2_CSV.zip",
+   "table": "Value Weight Returns -- Monthly",
+   "column": "Hi PRIOR",
+   "economicDirection": "past winners (Jegadeesh-Titman 1993)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "LTREV_60_13_D1",
+   "file": "10_Portfolios_Prior_60_13_CSV.zip",
+   "table": "Value Weight Returns -- Monthly",
+   "column": "Lo PRIOR",
+   "economicDirection": "long-term losers (DeBondt-Thaler 1985)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "LOWBETA_D1",
+   "file": "Portfolios_Formed_on_BETA_CSV.zip",
+   "table": "Value Weighted Returns -- Monthly",
+   "column": "Lo 10",
+   "economicDirection": "low beta (Black-Jensen-Scholes 1972; Frazzini-Pedersen 2014), UNLEVERED",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "LOWVAR_D1",
+   "file": "Portfolios_Formed_on_VAR_CSV.zip",
+   "table": "Value Weighted Returns -- Monthly",
+   "column": "Lo 10",
+   "economicDirection": "low total variance (Ang et al. 2006)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "LOWRESVAR_D1",
+   "file": "Portfolios_Formed_on_RESVAR_CSV.zip",
+   "table": "Value Weighted Returns -- Monthly",
+   "column": "Lo 10",
+   "economicDirection": "low residual variance (Ang et al. 2006)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "LOWACCRUAL_D1",
+   "file": "Portfolios_Formed_on_AC_CSV.zip",
+   "table": "Value Weighted Returns -- Monthly",
+   "column": "Lo 10",
+   "economicDirection": "low accruals (Sloan 1996)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "REPURCHASER_NI_NEG",
+   "file": "Portfolios_Formed_on_NI_CSV.zip",
+   "table": "Value Weighted Returns -- Monthly",
+   "column": "< 0",
+   "economicDirection": "net repurchasers (Pontiff-Woodgate 2008)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "SMALL_ME_D1",
+   "file": "Portfolios_Formed_on_ME_CSV.zip",
+   "table": "Average Value Weight Returns -- Monthly",
+   "column": "Lo 10",
+   "economicDirection": "small size (Banz 1981)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  }
+ ],
+ "secondaryLegs": "quintile versions (Hi 20 / Lo 20) and equal-weight tables are NOT in E1; a later spec may add them",
+ "estimands": {
+  "d_t": "ln(1+R_leg,t) - ln(1+R_MKT,t)",
+  "annualisedLogExcess(h)": "(12/h) mean over overlapping windows of sum_h d (identity check, not a finding)",
+  "annualisedGeometricExcessMeanOverWindows(h)": "mean over windows of [prod(1+R_leg)^(12/h) - prod(1+R_MKT)^(12/h)]",
+  "winRate(h)": "share of overlapping h-month windows with sum_h d > 0",
+  "iidGaussianImpliedWinRate(h)": "Phi(sqrt(h) mu/sigma) of monthly d",
+  "winRateMinusImplied(h)": "the horizon effect that is NOT i.i.d. arithmetic",
+  "varianceRatio(h)": "Var(sum_h d) / (h Var(d)); <1 mean reversion of relative performance, >1 persistence",
+  "vsRiskFree": "same statistics against RF, secondary"
+ },
+ "statistics": {
+  "horizonsMonths": [
+   1,
+   3,
+   6,
+   12,
+   24,
+   36,
+   48,
+   60,
+   84,
+   120
+  ],
+  "primaryHorizons": [
+   12,
+   60,
+   120
+  ],
+  "meanInference": "Newey-West HAC on overlapping window sums, Bartlett lag max(h-1, floor(4(T/100)^(2/9)))",
+  "intervals": "stationary bootstrap (Politis-Romano) of the paired monthly series, mean block max(h,12), percentile 95%",
+  "bootstrapReps": 2000,
+  "iidNullReps": 2000,
+  "seedBase": 20261205,
+  "iidNull": "permutation of paired months; two-sided, +1 correction",
+  "minNonOverlappingWindows": 4,
+  "multiplicity": {
+   "primary": "Holm within each statistic family (MEAN, WINGAP, VR) over 14 legs x {12,60,120} on the primary sample (42 tests each)",
+   "secondary": "Benjamini-Yekutieli over every inference test in the inference samples",
+   "missingP": "treated as 1, never dropped"
+  }
+ },
+ "samples": {
+  "fixed": {
+   "COMMON": [
+    "196307",
+    "202609"
+   ],
+   "ERA_E1_1926_1962": [
+    "192607",
+    "196212"
+   ],
+   "ERA_E2_1963_1989": [
+    "196301",
+    "198912"
+   ],
+   "ERA_E3_1990_2009": [
+    "199001",
+    "200912"
+   ],
+   "ERA_E4_2010_2019": [
+    "201001",
+    "201912"
+   ],
+   "ERA_E5_2020_PLUS": [
+    "202001",
+    "202609"
+   ]
+  },
+  "inferenceSamples": [
+   "MAXIMAL",
+   "COMMON"
+  ],
+  "primary": "COMMON",
+  "recentWindow": [
+   "201301",
+   "202609"
+  ],
+  "eraBoundariesFixedBeforeOutcome": true,
+  "note": "MAXIMAL is each leg's own first-to-last month; eras get point estimates and NW only"
+ },
+ "decisionLanguage": {
+  "allowed": [
+   "horizon pattern consistent with i.i.d. arithmetic",
+   "variance ratio below/above 1 with Holm-adjusted p",
+   "win rate above the i.i.d.-implied value with Holm-adjusted p",
+   "recent window percentile"
+  ],
+  "forbidden": [
+   "alpha",
+   "out-of-sample",
+   "investable",
+   "Investment model supported/refuted",
+   "premium is dead"
+  ],
+  "economicVsStatistical": "every MEAN reading is reported in %/yr beside its p-value and the MDE row for its sample length"
+ },
+ "execution": {
+  "command": "python -I research/global_alpha_buffett_v1/code/run_e1_horizon.py --execute research/global_alpha_buffett_v1/results/e1 --raw RAW_DIR --authorization research/global_alpha_buffett_v1/approval/authorization-e1.json",
+  "oneShot": true,
+  "outputs": [
+   "results/e1/e1-result.json"
+  ],
+  "rawDir": "a directory holding the exact input zips; obtained by code/fetch_sources.py and accepted only if every digest matches"
+ },
+ "stagedSuccessors": [
+  {
+   "stage": "E2",
+   "what": "JKP country tercile long legs (pf3 or pf1 by factor direction) vs each country's market, incl. Korea from 1988; also developed/emerging/world",
+   "inputs": "jkp portfolios_{loc} zips listed in sources/source-manifest.jsonl",
+   "status": "SPEC_TO_BE_FROZEN_AFTER_E1_REVIEW",
+   "rightsNote": "CC BY-NC 4.0; derived statistics only, raw not committed"
+  },
+  {
+   "stage": "E3",
+   "what": "OSAP HoldPer 1/3/6/12 long legs: event-time decay of the signal up to 12 months (beyond 12 NOT_ESTIMABLE)",
+   "status": "SPEC_TO_BE_FROZEN_AFTER_E1_REVIEW"
+  },
+  {
+   "stage": "E4",
+   "what": "Buffett annual regression (prereg/buffett-replication-v1.json)",
+   "status": "SPEC_FROZEN_HERE_SEPARATE_APPROVAL"
+  }
+ ]
+}

@@ -1,0 +1,479 @@
+{
+ "studyId": "industry-supply-demand-v1/phase6b",
+ "evidenceClass": "EXPLORATORY_CASE_STUDY_ON_KNOWN_OUTCOMES",
+ "inputVersion": "v0",
+ "protocolSha256": "ec6e59d302140bd50cd062411c42379f676fdb8b53a5851013890bdc4bf22ae7",
+ "inputSha256": "0ec39edad1e50d757a7bcd31b1cc860447adac0b9c0266437c655682e353c7ef",
+ "cases": {
+  "NVDA": {
+   "industry": "SEMI_AI",
+   "region": "US",
+   "eventDate": "2023-05-24",
+   "informationDate": "2023-05-25",
+   "proxy": {
+    "demandGrowth": 0.002229323028906993,
+    "supplyGrowth": null,
+    "marginObs": 37,
+    "range": {
+     "low": 388355594.1023417,
+     "mid": 1339389788.4786353,
+     "high": 2444779738.8881373,
+     "margins": [
+      0.06418039895923677,
+      0.22128851540616246,
+      0.40380417835983784
+     ],
+     "revenue": [
+      6051000000.0,
+      6052685499.833833,
+      6054369592.752321
+     ]
+    },
+    "supplyBuildup": null,
+    "state": "UNDEFINED",
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD",
+    "relativeWidth": 1.5353440518025854,
+    "coversRealized": false
+   },
+   "basket410": null,
+   "economic": {
+    "range": {
+     "low": 4506479999.999998,
+     "mid": 4840149999.999999,
+     "high": 5176020000.0,
+     "opexQuarterUsdBn": 2.577,
+     "opexQuarter": "(2023, 4)",
+     "growthQuantified": true,
+     "lastQuarterRevenueUsdBn": 6.051,
+     "capacityOverhang": false,
+     "coreLoss": false
+    },
+    "state": "DEMAND_LEADS",
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD",
+    "relativeWidth": 0.13833042364389575,
+    "coversRealized": false
+   },
+   "marketCap": null,
+   "marketCapBasis": "UNRESOLVED",
+   "requiredAnnualNetEarnings": null,
+   "fcfePer100AtEconomicMid": null,
+   "mission07RequiredFcfePer100": {
+    "growth20": 3.42,
+    "growth10": 5.07
+   },
+   "realizedTargetEbit": 6800000000.0,
+   "realizedSource": "handoff (FQ2 FY24 EBIT)",
+   "returns": {
+    "entry": "2023-05-25",
+    "6m": {
+     "logExcess": 0.12889901116444888,
+     "stockLog": 0.22964963207490266,
+     "end": "2023-11-24"
+    },
+    "12m": {
+     "logExcess": 0.8391297023800197,
+     "stockLog": 1.098590674612882,
+     "end": "2024-05-28"
+    },
+    "24m": {
+     "logExcess": 0.8911489994069536,
+     "stockLog": 1.2698268327951059,
+     "end": "2025-05-30"
+    }
+   }
+  },
+  "MU": {
+   "industry": "SEMI_MEMORY",
+   "region": "US",
+   "eventDate": "2024-02-26",
+   "informationDate": "2024-02-27",
+   "proxy": {
+    "demandGrowth": -0.4041464133156577,
+    "supplyGrowth": -0.3757888187716647,
+    "marginObs": 21,
+    "range": {
+     "low": -2589364783.3248696,
+     "mid": 729387375.1582817,
+     "high": 2245044104.6379375,
+     "margins": [
+      -0.6236122393717844,
+      0.16329532916513423,
+      0.47504107165423987
+     ],
+     "revenue": [
+      4152203276.0828238,
+      4466676290.665243,
+      4726000000.0
+     ]
+    },
+    "supplyBuildup": true,
+    "state": "OVERSUPPLY_RISK",
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "RELATIVE_SHORT",
+    "relativeWidth": 6.62804026038113,
+    "coversRealized": true
+   },
+   "basket410": null,
+   "economic": {
+    "range": {
+     "low": -666800000.0000001,
+     "mid": -511650000.00000006,
+     "high": -350499999.99999994,
+     "opexQuarterUsdBn": 1.093,
+     "opexQuarter": "(2024, 1)",
+     "growthQuantified": true,
+     "lastQuarterRevenueUsdBn": 4.726,
+     "capacityOverhang": false,
+     "coreLoss": false
+    },
+    "state": "DEMAND_LEADS",
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD",
+    "relativeWidth": 0.6181960324440539,
+    "coversRealized": false
+   },
+   "marketCap": 102774323579.86028,
+   "marketCapBasis": "APPROXIMATE_REPLAY_CLOSE_X_DILUTED_SHARES",
+   "requiredAnnualNetEarnings": 10277432357.986027,
+   "fcfePer100AtEconomicMid": {
+    "0.6": -0.8961090357207411,
+    "0.8": -1.194812047627655,
+    "1.0": -1.4935150595345685
+   },
+   "mission07RequiredFcfePer100": {
+    "growth20": 3.42,
+    "growth10": 5.07
+   },
+   "realizedTargetEbit": 191000000.0,
+   "realizedSource": "handoff (FQ2 FY24 EBIT)",
+   "returns": {
+    "entry": "2024-02-27",
+    "6m": {
+     "logExcess": -0.043448641618298145,
+     "stockLog": 0.06522016511159143,
+     "end": "2024-08-27"
+    },
+    "12m": {
+     "logExcess": -0.1480982903923071,
+     "stockLog": 0.023456787563199338,
+     "end": "2025-02-28"
+    },
+    "24m": {
+     "logExcess": 1.1080811522946004,
+     "stockLog": 1.4267066722091197,
+     "end": "2026-03-03"
+    }
+   }
+  },
+  "010140.KS": {
+   "industry": "SHIP",
+   "region": "KR",
+   "eventDate": "2024-02-07",
+   "informationDate": "2024-02-08",
+   "proxy": {
+    "demandGrowth": 0.1712264592245416,
+    "supplyGrowth": 1.8162115541413542,
+    "marginObs": 29,
+    "range": {
+     "low": -3041560383233.039,
+     "mid": -580806116055.9822,
+     "high": 316375286786.69904,
+     "margins": [
+      -0.42180535555905524,
+      -0.07419449797508082,
+      0.037460823792358856
+     ],
+     "revenue": [
+      7210814995940.0,
+      7828156155879.018,
+      8445497315818.033
+     ]
+    },
+    "supplyBuildup": true,
+    "state": "OVERSUPPLY_RISK",
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "UNDERWEIGHT",
+    "relativeWidth": 5.781508798189165,
+    "coversRealized": false
+   },
+   "basket410": {
+    "date": "2024-01-26",
+    "economicState": "DEMAND_LEADS",
+    "priceVsEconomics": "HIGH_HALF",
+    "decision": "HOLD"
+   },
+   "economic": {
+    "range": {
+     "low": 195700000000.0,
+     "mid": 400000000000.0,
+     "high": 623700000000.0001,
+     "targetMargin": 0.04123711340206186,
+     "growthQuantified": true,
+     "ttmRevenueKrwTn": 7.21081499594,
+     "capacityOverhang": false,
+     "coreLoss": false
+    },
+    "state": "DEMAND_LEADS",
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "HOLD",
+    "relativeWidth": 1.0700000000000003,
+    "coversRealized": true
+   },
+   "marketCap": 6450400000000.0,
+   "marketCapBasis": "PIT_FRAME_2024-01-26_SCALED_BY_CLOSE_RATIO",
+   "requiredAnnualNetEarnings": 645040000000.0,
+   "fcfePer100AtEconomicMid": {
+    "0.6": 2.790524618628302,
+    "0.8": 3.7206994915044027,
+    "1.0": 4.6508743643805035
+   },
+   "mission07RequiredFcfePer100": {
+    "growth20": 3.42,
+    "growth10": 5.07
+   },
+   "realizedTargetEbit": 503000000000.0,
+   "realizedSource": "handoff (FY2024)",
+   "returns": {
+    "entry": "2024-02-08",
+    "6m": {
+     "logExcess": 0.3507995914025702,
+     "stockLog": 0.3819995731821584,
+     "end": "2024-08-14"
+    },
+    "12m": {
+     "logExcess": 0.7016755567202277,
+     "stockLog": 0.7127357839381353,
+     "end": "2025-02-26"
+    },
+    "24m": {
+     "logExcess": 0.5424865455181003,
+     "stockLog": 1.4371612344528366,
+     "end": "2026-03-12"
+    }
+   }
+  },
+  "047810.KS": {
+   "industry": "DEFENSE",
+   "region": "KR",
+   "eventDate": "2022-09-16",
+   "informationDate": "2022-09-19",
+   "proxy": {
+    "demandGrowth": -0.01749971585040122,
+    "supplyGrowth": -0.6732529206298528,
+    "marginObs": 26,
+    "range": {
+     "low": -488881109795.63904,
+     "mid": 158223516815.0845,
+     "high": 369472822308.21216,
+     "margins": [
+      -0.1950453634242859,
+      0.06256808020528096,
+      0.14482634048439813
+     ],
+     "revenue": [
+      2506499519971.498,
+      2528821665871.249,
+      2551143811771.0
+     ]
+    },
+    "supplyBuildup": false,
+    "state": "NEUTRAL",
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "HOLD",
+    "relativeWidth": 5.42494535187843,
+    "coversRealized": true
+   },
+   "basket410": {
+    "date": "2022-08-26",
+    "economicState": "DEMAND_LEADS",
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "HOLD"
+   },
+   "economic": {
+    "range": {
+     "low": -497588771914.49274,
+     "mid": 192305344678.8316,
+     "high": 520785572517.05524,
+     "addedRevenueKrwTn": 1.0447875,
+     "fx": 1393.05,
+     "growthQuantified": true,
+     "capacityOverhang": false,
+     "coreLoss": false
+    },
+    "state": "DEMAND_LEADS",
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "HOLD",
+    "relativeWidth": 5.295611238118894,
+    "coversRealized": true
+   },
+   "marketCap": 4766532732300.0,
+   "marketCapBasis": "PIT_FRAME_2022-08-26_SCALED_BY_CLOSE_RATIO",
+   "requiredAnnualNetEarnings": 476653273230.0,
+   "fcfePer100AtEconomicMid": {
+    "0.6": 1.8155210499040721,
+    "0.8": 2.4206947332054303,
+    "1.0": 3.0258684165067873
+   },
+   "mission07RequiredFcfePer100": {
+    "growth20": 3.42,
+    "growth10": 5.07
+   },
+   "realizedTargetEbit": 248000000000.0,
+   "realizedSource": "handoff (FY2023)",
+   "returns": {
+    "entry": "2022-09-19",
+    "6m": {
+     "logExcess": -0.15641836205596188,
+     "stockLog": -0.11328133720337591,
+     "end": "2023-03-22"
+    },
+    "12m": {
+     "logExcess": -0.08770955280214937,
+     "stockLog": 0.01708048065986783,
+     "end": "2023-09-21"
+    },
+    "24m": {
+     "logExcess": -0.07505238963298584,
+     "stockLog": 0.09185450569146579,
+     "end": "2024-10-10"
+    }
+   }
+  },
+  "373220.KS": {
+   "industry": "BATTERY",
+   "region": "KR",
+   "eventDate": "2024-04-25",
+   "informationDate": "2024-04-26",
+   "proxy": {
+    "demandGrowth": null,
+    "supplyGrowth": 0.5979338562166441,
+    "marginObs": 0,
+    "range": null,
+    "supplyBuildup": null,
+    "state": "UNDEFINED",
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD",
+    "relativeWidth": null,
+    "coversRealized": null
+   },
+   "basket410": {
+    "date": "2024-04-26",
+    "economicState": "UNDEFINED",
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD"
+   },
+   "economic": {
+    "range": {
+     "low": 471900000000.0,
+     "mid": 629200000000.0,
+     "high": 786500000000.0,
+     "coreExIraAnnualKrwTn": -0.12640000000000007,
+     "capacityGrowth": 0.4534883720930233,
+     "demandGrowth": 0.4,
+     "growthQuantified": false,
+     "capacityOverhang": true,
+     "coreLoss": true
+    },
+    "state": "OVERSUPPLY_RISK",
+    "priceVsEconomics": "RICH_VS_ECON",
+    "decision": "UNDERWEIGHT",
+    "relativeWidth": 0.5,
+    "coversRealized": true
+   },
+   "marketCap": 87048000000000.0,
+   "marketCapBasis": "PIT_FRAME_2024-04-26_SCALED_BY_CLOSE_RATIO",
+   "requiredAnnualNetEarnings": 8704800000000.0,
+   "fcfePer100AtEconomicMid": {
+    "0.6": 0.32526881720430106,
+    "0.8": 0.4336917562724014,
+    "1.0": 0.5421146953405018
+   },
+   "mission07RequiredFcfePer100": {
+    "growth20": 3.42,
+    "growth10": 5.07
+   },
+   "realizedTargetEbit": 575387000000.0,
+   "realizedSource": "PIT DART store FY2024 quarters (Q4 = FY - Q3 YTD), visible 2025-03-12",
+   "returns": {
+    "entry": "2024-04-26",
+    "6m": {
+     "logExcess": 0.16945308406789594,
+     "stockLog": 0.12136085700426753,
+     "end": "2024-11-05"
+    },
+    "12m": {
+     "logExcess": -0.18342572750884945,
+     "stockLog": -0.19204610668594935,
+     "end": "2025-05-15"
+    },
+    "24m": {
+     "logExcess": -1.1419391237122272,
+     "stockLog": 0.17241602780455162,
+     "end": "2026-05-28"
+    }
+   }
+  },
+  "011170.KS": {
+   "industry": "PETROCHEM",
+   "region": "KR",
+   "eventDate": "2024-02-07",
+   "informationDate": "2024-02-08",
+   "proxy": {
+    "demandGrowth": null,
+    "supplyGrowth": 0.5895792266562494,
+    "marginObs": 0,
+    "range": null,
+    "supplyBuildup": null,
+    "state": "UNDEFINED",
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD",
+    "relativeWidth": null,
+    "coversRealized": null
+   },
+   "basket410": {
+    "date": "2024-01-26",
+    "economicState": "OVERSUPPLY_RISK",
+    "priceVsEconomics": "LOW_HALF",
+    "decision": "HOLD"
+   },
+   "economic": {
+    "range": null,
+    "state": "UNDEFINED",
+    "priceVsEconomics": "UNDEFINED",
+    "decision": "HOLD",
+    "relativeWidth": null,
+    "coversRealized": null
+   },
+   "marketCap": 5761848939300.0,
+   "marketCapBasis": "PIT_FRAME_2024-01-26_SCALED_BY_CLOSE_RATIO",
+   "requiredAnnualNetEarnings": 576184893930.0,
+   "fcfePer100AtEconomicMid": null,
+   "mission07RequiredFcfePer100": {
+    "growth20": 3.42,
+    "growth10": 5.07
+   },
+   "realizedTargetEbit": -894800000000.0,
+   "realizedSource": "handoff (FY2024 operating loss)",
+   "returns": {
+    "entry": "2024-02-08",
+    "6m": {
+     "logExcess": -0.5078518314848427,
+     "stockLog": -0.47665184970525454,
+     "end": "2024-08-14"
+    },
+    "12m": {
+     "logExcess": -0.6920125404358918,
+     "stockLog": -0.6809523132179842,
+     "end": "2025-02-26"
+    },
+    "24m": {
+     "logExcess": -1.4619893967194217,
+     "stockLog": -0.5673147077846855,
+     "end": "2026-03-12"
+    }
+   }
+  }
+ }
+}

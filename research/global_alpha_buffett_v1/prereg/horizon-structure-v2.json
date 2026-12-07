@@ -1,0 +1,839 @@
+{
+ "schema": "global-alpha-buffett-v1/prereg/horizon-structure/2",
+ "studyId": "global-alpha-buffett-v1-e1-us-long-only-horizon",
+ "status": "PREREGISTERED_NOT_EXECUTED",
+ "evidenceClass": "PUBLISHED_HISTORY_RECOMPUTATION_NOT_OUT_OF_SAMPLE",
+ "question": "For US value-weighted long-only sort legs, how do win rate, dispersion and annualised excess over the CRSP VW market behave from 1 to 120 months, and is any change with horizon more than the i.i.d. arithmetic of a positive-mean series?",
+ "whatThisCannotAnswer": [
+  "Annualised LOG excess of a monthly-rebalanced leg is horizon-invariant by identity; a rise with horizon is not a finding.",
+  "Single-stock fixed buy-and-hold over h months (buy the first selection, never rebalance) is NOT_ESTIMABLE from portfolio returns.",
+  "Published French history is not new out-of-sample evidence; every number re-reads data the literature has already mined.",
+  "No transaction costs, taxes or capacity are in French returns; long-only legs carry their own market beta.",
+  "Vendor vintage: French re-computes the full history each update (CRSP 202609); this is today's vintage, not the real-time one.",
+  "Economics are GROSS: no turnover is observed, so costs are an assumed annual drag and a break-even level, not a measured cost.",
+  "A large-cap restriction is a separate study (E1B), never pooled with E1."
+ ],
+ "inputs": [
+  {
+   "file": "10_Portfolios_Prior_12_2_CSV.zip",
+   "sha256": "688467caa28578a8dca70698537c4f03c406b246350b6f3e9c396e15e1e7964f",
+   "bytes": 119215,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Portfolios_Prior_12_2_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "10_Portfolios_Prior_60_13_CSV.zip",
+   "sha256": "189fa43d7291d9dbafa0b9347546152bbf6b3f37aef397ca18a6dadb5369e826",
+   "bytes": 113662,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Portfolios_Prior_60_13_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+   "bytes": 13078,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_AC_CSV.zip",
+   "sha256": "98d4733e85d23a841503d151c67d559d2b2f79029bf4443e8d29af65f82ad723",
+   "bytes": 114843,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_AC_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_BE-ME_CSV.zip",
+   "sha256": "211a32e84a6992160317715076cb1b79ff067a4d9738e704678ddc63f29195de",
+   "bytes": 218775,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_BE-ME_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-27"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_BETA_CSV.zip",
+   "sha256": "23e0f94cb5c65fdd25b0becff4875f28ec4bc18976c9d2027a1abe38a00194c7",
+   "bytes": 116326,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_BETA_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_CF-P_CSV.zip",
+   "sha256": "209bb9311a641d028e5026f6c2bd727e97a4ce2fd2e08c4392fea0311f0a32e6",
+   "bytes": 164489,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_CF-P_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-27"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_D-P_CSV.zip",
+   "sha256": "427c4f967135bf2a411cde0a630b6360274691daed908d720c1d729dd7638cb9",
+   "bytes": 202402,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_D-P_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-27"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_E-P_CSV.zip",
+   "sha256": "cf609cb700cb8b4d63aa40d6b06a1579b956213adb59c83bb4d6523b9e359a28",
+   "bytes": 163925,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_E-P_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-27"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_INV_CSV.zip",
+   "sha256": "691a47c0043d8ab6839ebd5aec47181ffed59b5bc80775b985da4bd5de117b0e",
+   "bytes": 135809,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_INV_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_ME_CSV.zip",
+   "sha256": "05a799e6fcea1c6f185d4ce4b5faf8f8c73e031b74f563774bec7abd74843cfc",
+   "bytes": 200897,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_ME_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-27"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_NI_CSV.zip",
+   "sha256": "341cff586603b6bf9b89f5d03e5e8996618eaf83d7309ca95598744a9208f970",
+   "bytes": 127610,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_NI_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-27"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_OP_CSV.zip",
+   "sha256": "2bdf5bdbe9e8231d37b8607de6361fc51213487e763e1bc855f7cd3c055183cf",
+   "bytes": 135350,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_OP_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_RESVAR_CSV.zip",
+   "sha256": "b1702ba01a9de7ce7d4ee21c7ddbace93df5da791a6ebfa67998959fe232b9b2",
+   "bytes": 146817,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_RESVAR_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  },
+  {
+   "file": "Portfolios_Formed_on_VAR_CSV.zip",
+   "sha256": "8050738aaf7afa1ec0a37fdd8012720b49600159adda39061d098cc8d34a71c6",
+   "bytes": 147699,
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_VAR_CSV.zip",
+   "vendorVintage": {
+    "database": "CRSP",
+    "databaseVintage": "202609",
+    "memberDate": "2026-10-26"
+   },
+   "rawCommitted": false,
+   "rights": "no licence stated; (c) Fama/French; re-capture with code/fetch_sources.py and verify the digest"
+  }
+ ],
+ "benchmark": {
+  "file": "F-F_Research_Data_Factors_CSV.zip",
+  "table": null,
+  "construct": "MKT = (Mkt-RF) + RF, CRSP VW all NYSE/AMEX/NASDAQ, dividends included",
+  "riskFree": "RF (one-month T-bill) from the same table"
+ },
+ "legs": [
+  {
+   "legId": "VALUE_BM_D10",
+   "file": "Portfolios_Formed_on_BE-ME_CSV.zip",
+   "table": "Value Weight Returns -- Monthly",
+   "column": "Hi 10",
+   "economicDirection": "high B/M (Fama-French 1992)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "VALUE_EP_D10",
+   "file": "Portfolios_Formed_on_E-P_CSV.zip",
+   "table": "Value Weight Returns -- Monthly",
+   "column": "Hi 10",
+   "economicDirection": "high E/P (Basu 1977)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "VALUE_CFP_D10",
+   "file": "Portfolios_Formed_on_CF-P_CSV.zip",
+   "table": "Value Weight Returns -- Monthly",
+   "column": "Hi 10",
+   "economicDirection": "high CF/P (Lakonishok-Shleifer-Vishny 1994)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "YIELD_DP_D10",
+   "file": "Portfolios_Formed_on_D-P_CSV.zip",
+   "table": "Value Weight Returns -- Monthly",
+   "column": "Hi 10",
+   "economicDirection": "high D/P",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "PROFIT_OP_D10",
+   "file": "Portfolios_Formed_on_OP_CSV.zip",
+   "table": "Average Value Weight Returns -- Monthly",
+   "column": "Hi 10",
+   "economicDirection": "high operating profitability (Fama-French 2015)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "INVEST_CONS_D1",
+   "file": "Portfolios_Formed_on_INV_CSV.zip",
+   "table": "Average Value Weight Returns -- Monthly",
+   "column": "Lo 10",
+   "economicDirection": "low asset growth (Cooper-Gulen-Schill 2008)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "MOM_12_2_D10",
+   "file": "10_Portfolios_Prior_12_2_CSV.zip",
+   "table": "Value Weight Returns -- Monthly",
+   "column": "Hi PRIOR",
+   "economicDirection": "past winners (Jegadeesh-Titman 1993)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "LTREV_60_13_D1",
+   "file": "10_Portfolios_Prior_60_13_CSV.zip",
+   "table": "Value Weight Returns -- Monthly",
+   "column": "Lo PRIOR",
+   "economicDirection": "long-term losers (DeBondt-Thaler 1985)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "LOWBETA_D1",
+   "file": "Portfolios_Formed_on_BETA_CSV.zip",
+   "table": "Value Weighted Returns -- Monthly",
+   "column": "Lo 10",
+   "economicDirection": "low beta (Black-Jensen-Scholes 1972; Frazzini-Pedersen 2014), UNLEVERED",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "LOWVAR_D1",
+   "file": "Portfolios_Formed_on_VAR_CSV.zip",
+   "table": "Value Weighted Returns -- Monthly",
+   "column": "Lo 10",
+   "economicDirection": "low total variance (Ang et al. 2006)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "LOWRESVAR_D1",
+   "file": "Portfolios_Formed_on_RESVAR_CSV.zip",
+   "table": "Value Weighted Returns -- Monthly",
+   "column": "Lo 10",
+   "economicDirection": "low residual variance (Ang et al. 2006)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "LOWACCRUAL_D1",
+   "file": "Portfolios_Formed_on_AC_CSV.zip",
+   "table": "Value Weighted Returns -- Monthly",
+   "column": "Lo 10",
+   "economicDirection": "low accruals (Sloan 1996)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "REPURCHASER_NI_NEG",
+   "file": "Portfolios_Formed_on_NI_CSV.zip",
+   "table": "Value Weighted Returns -- Monthly",
+   "column": "< 0",
+   "economicDirection": "net repurchasers (Pontiff-Woodgate 2008)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  },
+  {
+   "legId": "SMALL_ME_D1",
+   "file": "Portfolios_Formed_on_ME_CSV.zip",
+   "table": "Average Value Weight Returns -- Monthly",
+   "column": "Lo 10",
+   "economicDirection": "small size (Banz 1981)",
+   "construction": "value-weighted, monthly returns incl. dividends, NYSE breakpoints, annual (June) re-sort for accounting legs, monthly for prior-return legs"
+  }
+ ],
+ "secondaryLegs": "quintile versions (Hi 20 / Lo 20) and equal-weight tables are NOT in E1; a later spec may add them",
+ "estimands": {
+  "d_t": "ln(1+R_leg,t) - ln(1+R_MKT,t)",
+  "annualisedLogExcess(h)": "(12/h) mean over overlapping windows of sum_h d (identity check, not a finding)",
+  "annualisedGeometricExcessMeanOverWindows(h)": "mean over windows of [prod(1+R_leg)^(12/h) - prod(1+R_MKT)^(12/h)]",
+  "winRate(h)": "share of overlapping h-month windows with sum_h d > 0",
+  "iidGaussianImpliedWinRate(h)": "Phi(sqrt(h) mu/sigma) of monthly d",
+  "winRateMinusImplied(h)": "the horizon effect that is NOT i.i.d. arithmetic",
+  "varianceRatio(h)": "Var(sum_h d) / (h Var(d)); <1 mean reversion of relative performance, >1 persistence",
+  "vsRiskFree": "same statistics against RF, secondary",
+  "annualisedLogExcessFullSampleIdentity": "12 mean(d): the population identity; horizon-invariant",
+  "boundaryEffect": "overlapping-window mean minus the identity: first and last h-1 months are under-weighted",
+  "permutationExpectedWinRate(h)": "win rate expected if the same monthly d were i.i.d. (empirical marginal)"
+ },
+ "statistics": {
+  "horizonsMonths": [
+   1,
+   3,
+   6,
+   12,
+   24,
+   36,
+   48,
+   60,
+   84,
+   120
+  ],
+  "primaryHorizons": [
+   12,
+   60,
+   120
+  ],
+  "minNonOverlappingWindows": 4,
+  "bootstrapReps": 2000,
+  "iidNullReps": 2000,
+  "seedBase": 20261205,
+  "tests": {
+   "MEAN": {
+    "what": "annualised log excess 12*mean(d), d = ln(1+R_leg) - ln(1+R_MKT)",
+    "test": "Newey-West t on the monthly series, Bartlett lag floor(4(T/100)^(2/9)), normal two-sided p; ONE test per leg and sample",
+    "perHorizonReadings": "overlapping-window HAC SEs are reported, labelled descriptive (measured oversized)"
+   },
+   "VR": {
+    "what": "Var(sum_h d) / (h Var(d)), h > 1",
+    "estimator": "overlapping h-month sums of d, sample variance (ddof=1) centred on the WINDOW mean, divided by h times the monthly sample variance (ddof=1); no Lo-MacKinlay small-sample bias correction (theirs centres on h times the full monthly mean and scales by q(T-q+1)(1-q/T)). The z2 statistic pairs this ratio with Lo-MacKinlay's heteroskedasticity-robust asymptotic variance theta(h); the size of THIS pairing is what prereg/null-calibration-* measured (conservative at long horizons)",
+    "test": "z = (VR - 1) / sqrt(theta(h)/T), theta(h) = Lo-MacKinlay (1988) heteroskedasticity-robust asymptotic variance; two-sided normal p",
+    "descriptive": [
+     "stationary-bootstrap 95% interval",
+     "permutation-null p (destroys volatility clustering)"
+    ]
+   },
+   "WINRATE": {
+    "test": "NONE (descriptive)",
+    "references": [
+     "iidGaussianImpliedWinRate = Phi(sqrt(h) mu/sigma)",
+     "permutationExpectedWinRate (i.i.d., empirical marginal)"
+    ]
+   }
+  },
+  "intervals": "stationary bootstrap (Politis-Romano) of the paired monthly series, mean block max(h,12), percentile 95%; descriptive",
+  "multiplicity": {
+   "primary": "Holm within MEAN (one per leg, primary sample) and within VR (leg x primary horizons, primary sample)",
+   "secondary": "Benjamini-Yekutieli over every registered test: per leg x inference sample, 1 MEAN + one VR per horizon > 1",
+   "missingP": "every key exists before any statistic; an unmeasured test is p = 1, never dropped"
+  },
+  "calibration": {
+   "prereg/null-calibration-v1-n759.json": {
+    "sha256": "f5facfb6db0e1a82c320f87f1bc6b58f663dde8f21ef76a412d8178979bf2e90",
+    "months": 759,
+    "sims": 1000,
+    "evidenceClass": "SYNTHETIC_CALIBRATION_NOT_EVIDENCE",
+    "rejectionRateAtNominal5pct": {
+     "H0_IID_NORMAL": {
+      "MONTHLY|MEAN_NW_MONTHLY": 0.049,
+      "H12|VR_LM_Z2": 0.048,
+      "H60|VR_LM_Z2": 0.032,
+      "H120|VR_LM_Z2": 0.024,
+      "H12|VR_PERM": 0.047,
+      "H60|VR_PERM": 0.049,
+      "H120|VR_PERM": 0.051,
+      "H12|WIN_PERM": 0.046,
+      "H60|WIN_PERM": 0.065,
+      "H120|WIN_PERM": 0.047,
+      "H12|MEAN_NW": 0.121,
+      "H60|MEAN_NW": 0.156,
+      "H120|MEAN_NW": 0.219
+     },
+     "H0_IID_T3": {
+      "MONTHLY|MEAN_NW_MONTHLY": 0.053,
+      "H12|VR_LM_Z2": 0.064,
+      "H60|VR_LM_Z2": 0.04,
+      "H120|VR_LM_Z2": 0.024,
+      "H12|VR_PERM": 0.062,
+      "H60|VR_PERM": 0.054,
+      "H120|VR_PERM": 0.06,
+      "H12|WIN_PERM": 0.053,
+      "H60|WIN_PERM": 0.061,
+      "H120|WIN_PERM": 0.05,
+      "H12|MEAN_NW": 0.126,
+      "H60|MEAN_NW": 0.169,
+      "H120|MEAN_NW": 0.248
+     },
+     "H0_GARCH11_T5": {
+      "MONTHLY|MEAN_NW_MONTHLY": 0.041,
+      "H12|VR_LM_Z2": 0.048,
+      "H60|VR_LM_Z2": 0.037,
+      "H120|VR_LM_Z2": 0.029,
+      "H12|VR_PERM": 0.135,
+      "H60|VR_PERM": 0.1,
+      "H120|VR_PERM": 0.062,
+      "H12|WIN_PERM": 0.105,
+      "H60|WIN_PERM": 0.095,
+      "H120|WIN_PERM": 0.09,
+      "H12|MEAN_NW": 0.114,
+      "H60|MEAN_NW": 0.16,
+      "H120|MEAN_NW": 0.23
+     },
+     "H1_PERSIST_AR1_0.10": {
+      "MONTHLY|MEAN_NW_MONTHLY": 0.06,
+      "H12|VR_LM_Z2": 0.295,
+      "H60|VR_LM_Z2": 0.11,
+      "H120|VR_LM_Z2": 0.069,
+      "H12|VR_PERM": 0.315,
+      "H60|VR_PERM": 0.148,
+      "H120|VR_PERM": 0.107,
+      "H12|WIN_PERM": 0.053,
+      "H60|WIN_PERM": 0.059,
+      "H120|WIN_PERM": 0.057,
+      "H12|MEAN_NW": 0.12,
+      "H60|MEAN_NW": 0.158,
+      "H120|MEAN_NW": 0.223
+     },
+     "H1_REVERT_TEMPORARY_COMPONENT": {
+      "MONTHLY|MEAN_NW_MONTHLY": 0.026,
+      "H12|VR_LM_Z2": 0.047,
+      "H60|VR_LM_Z2": 0.016,
+      "H120|VR_LM_Z2": 0.004,
+      "H12|VR_PERM": 0.042,
+      "H60|VR_PERM": 0.021,
+      "H120|VR_PERM": 0.012,
+      "H12|WIN_PERM": 0.061,
+      "H60|WIN_PERM": 0.038,
+      "H120|WIN_PERM": 0.037,
+      "H12|MEAN_NW": 0.074,
+      "H60|MEAN_NW": 0.136,
+      "H120|MEAN_NW": 0.208
+     },
+     "H1_MEAN_2PCT": {
+      "MONTHLY|MEAN_NW_MONTHLY": 0.344,
+      "H12|VR_LM_Z2": 0.039,
+      "H60|VR_LM_Z2": 0.045,
+      "H120|VR_LM_Z2": 0.028,
+      "H12|VR_PERM": 0.044,
+      "H60|VR_PERM": 0.059,
+      "H120|VR_PERM": 0.056,
+      "H12|WIN_PERM": 0.051,
+      "H60|WIN_PERM": 0.057,
+      "H120|WIN_PERM": 0.056,
+      "H12|MEAN_NW": 0.488,
+      "H60|MEAN_NW": 0.509,
+      "H120|MEAN_NW": 0.557
+     },
+     "H1_MEAN_4PCT": {
+      "MONTHLY|MEAN_NW_MONTHLY": 0.866,
+      "H12|VR_LM_Z2": 0.042,
+      "H60|VR_LM_Z2": 0.033,
+      "H120|VR_LM_Z2": 0.029,
+      "H12|VR_PERM": 0.045,
+      "H60|VR_PERM": 0.052,
+      "H120|VR_PERM": 0.06,
+      "H12|WIN_PERM": 0.056,
+      "H60|WIN_PERM": 0.054,
+      "H120|WIN_PERM": 0.058,
+      "H12|MEAN_NW": 0.928,
+      "H60|MEAN_NW": 0.927,
+      "H120|MEAN_NW": 0.927
+     }
+    }
+   },
+   "prereg/null-calibration-v1-n1203.json": {
+    "sha256": "a0d266706587e951455b0423a47b51dcdb8e36c91480ddccb06cf00343c05b71",
+    "months": 1203,
+    "sims": 1000,
+    "evidenceClass": "SYNTHETIC_CALIBRATION_NOT_EVIDENCE",
+    "rejectionRateAtNominal5pct": {
+     "H0_IID_NORMAL": {
+      "MONTHLY|MEAN_NW_MONTHLY": 0.036,
+      "H12|VR_LM_Z2": 0.04,
+      "H60|VR_LM_Z2": 0.036,
+      "H120|VR_LM_Z2": 0.029,
+      "H12|VR_PERM": 0.043,
+      "H60|VR_PERM": 0.04,
+      "H120|VR_PERM": 0.046,
+      "H12|WIN_PERM": 0.047,
+      "H60|WIN_PERM": 0.056,
+      "H120|WIN_PERM": 0.054,
+      "H12|MEAN_NW": 0.098,
+      "H60|MEAN_NW": 0.13,
+      "H120|MEAN_NW": 0.163
+     },
+     "H0_IID_T3": {
+      "MONTHLY|MEAN_NW_MONTHLY": 0.052,
+      "H12|VR_LM_Z2": 0.057,
+      "H60|VR_LM_Z2": 0.039,
+      "H120|VR_LM_Z2": 0.028,
+      "H12|VR_PERM": 0.053,
+      "H60|VR_PERM": 0.046,
+      "H120|VR_PERM": 0.051,
+      "H12|WIN_PERM": 0.059,
+      "H60|WIN_PERM": 0.051,
+      "H120|WIN_PERM": 0.058,
+      "H12|MEAN_NW": 0.099,
+      "H60|MEAN_NW": 0.118,
+      "H120|MEAN_NW": 0.165
+     },
+     "H0_GARCH11_T5": {
+      "MONTHLY|MEAN_NW_MONTHLY": 0.044,
+      "H12|VR_LM_Z2": 0.05,
+      "H60|VR_LM_Z2": 0.05,
+      "H120|VR_LM_Z2": 0.033,
+      "H12|VR_PERM": 0.168,
+      "H60|VR_PERM": 0.121,
+      "H120|VR_PERM": 0.085,
+      "H12|WIN_PERM": 0.097,
+      "H60|WIN_PERM": 0.098,
+      "H120|WIN_PERM": 0.09,
+      "H12|MEAN_NW": 0.115,
+      "H60|MEAN_NW": 0.141,
+      "H120|MEAN_NW": 0.184
+     },
+     "H1_PERSIST_AR1_0.10": {
+      "MONTHLY|MEAN_NW_MONTHLY": 0.069,
+      "H12|VR_LM_Z2": 0.393,
+      "H60|VR_LM_Z2": 0.146,
+      "H120|VR_LM_Z2": 0.096,
+      "H12|VR_PERM": 0.422,
+      "H60|VR_PERM": 0.193,
+      "H120|VR_PERM": 0.148,
+      "H12|WIN_PERM": 0.043,
+      "H60|WIN_PERM": 0.057,
+      "H120|WIN_PERM": 0.047,
+      "H12|MEAN_NW": 0.129,
+      "H60|MEAN_NW": 0.15,
+      "H120|MEAN_NW": 0.176
+     },
+     "H1_REVERT_TEMPORARY_COMPONENT": {
+      "MONTHLY|MEAN_NW_MONTHLY": 0.016,
+      "H12|VR_LM_Z2": 0.057,
+      "H60|VR_LM_Z2": 0.033,
+      "H120|VR_LM_Z2": 0.014,
+      "H12|VR_PERM": 0.053,
+      "H60|VR_PERM": 0.022,
+      "H120|VR_PERM": 0.006,
+      "H12|WIN_PERM": 0.046,
+      "H60|WIN_PERM": 0.045,
+      "H120|WIN_PERM": 0.031,
+      "H12|MEAN_NW": 0.045,
+      "H60|MEAN_NW": 0.093,
+      "H120|MEAN_NW": 0.142
+     },
+     "H1_MEAN_2PCT": {
+      "MONTHLY|MEAN_NW_MONTHLY": 0.48,
+      "H12|VR_LM_Z2": 0.043,
+      "H60|VR_LM_Z2": 0.041,
+      "H120|VR_LM_Z2": 0.036,
+      "H12|VR_PERM": 0.05,
+      "H60|VR_PERM": 0.052,
+      "H120|VR_PERM": 0.057,
+      "H12|WIN_PERM": 0.063,
+      "H60|WIN_PERM": 0.063,
+      "H120|WIN_PERM": 0.06,
+      "H12|MEAN_NW": 0.617,
+      "H60|MEAN_NW": 0.624,
+      "H120|MEAN_NW": 0.642
+     },
+     "H1_MEAN_4PCT": {
+      "MONTHLY|MEAN_NW_MONTHLY": 0.968,
+      "H12|VR_LM_Z2": 0.041,
+      "H60|VR_LM_Z2": 0.051,
+      "H120|VR_LM_Z2": 0.03,
+      "H12|VR_PERM": 0.048,
+      "H60|VR_PERM": 0.049,
+      "H120|VR_PERM": 0.049,
+      "H12|WIN_PERM": 0.045,
+      "H60|WIN_PERM": 0.056,
+      "H120|WIN_PERM": 0.061,
+      "H12|MEAN_NW": 0.987,
+      "H60|MEAN_NW": 0.986,
+      "H120|MEAN_NW": 0.982
+     }
+    }
+   }
+  }
+ },
+ "samples": {
+  "fixed": {
+   "COMMON": [
+    "196307",
+    "202609"
+   ],
+   "ERA_E1_1926_1962": [
+    "192607",
+    "196212"
+   ],
+   "ERA_E2_1963_1989": [
+    "196301",
+    "198912"
+   ],
+   "ERA_E3_1990_2009": [
+    "199001",
+    "200912"
+   ],
+   "ERA_E4_2010_2019": [
+    "201001",
+    "201912"
+   ],
+   "ERA_E5_2020_PLUS": [
+    "202001",
+    "202609"
+   ],
+   "RECENT_2013_PLUS": [
+    "201301",
+    "202609"
+   ]
+  },
+  "inferenceSamples": [
+   "MAXIMAL",
+   "COMMON"
+  ],
+  "primary": "COMMON",
+  "recentWindow": [
+   "201301",
+   "202609"
+  ],
+  "eraBoundariesFixedBeforeOutcome": true,
+  "note": "MAXIMAL is each leg's own first-to-last month; eras and RECENT_2013_PLUS get point estimates, economics and the NW mean reading, no registered test"
+ },
+ "decisionLanguage": {
+  "allowed": [
+   "horizon pattern consistent with i.i.d. arithmetic",
+   "variance ratio below/above 1 with Holm-adjusted p",
+   "win rate above the i.i.d.-implied value with Holm-adjusted p",
+   "recent window percentile"
+  ],
+  "forbidden": [
+   "alpha",
+   "out-of-sample",
+   "investable",
+   "Investment model supported/refuted",
+   "premium is dead"
+  ],
+  "economicVsStatistical": "every MEAN reading is reported in %/yr beside its p-value and the MDE row for its sample length"
+ },
+ "stagedSuccessors": [
+  {
+   "stage": "E2",
+   "what": "JKP country tercile long legs (pf3 or pf1 by factor direction) vs each country's market, incl. Korea from 1988; also developed/emerging/world",
+   "inputs": "jkp portfolios_{loc} zips listed in sources/source-manifest.jsonl",
+   "status": "SPEC_TO_BE_FROZEN_AFTER_E1_REVIEW",
+   "rightsNote": "CC BY-NC 4.0; derived statistics only, raw not committed"
+  },
+  {
+   "stage": "E3",
+   "what": "OSAP HoldPer 1/3/6/12 long legs: event-time decay of the signal up to 12 months (beyond 12 NOT_ESTIMABLE)",
+   "status": "SPEC_TO_BE_FROZEN_AFTER_E1_REVIEW"
+  },
+  {
+   "stage": "E4",
+   "what": "Buffett annual regression (prereg/buffett-replication-v1.json)",
+   "status": "SPEC_FROZEN_HERE_SEPARATE_APPROVAL"
+  }
+ ],
+ "specVersion": 2,
+ "supersedes": {
+  "file": "prereg/horizon-structure-v1.json",
+  "sha256": "771f2b90ed26c92bd486adeeba4287d1c593a97bd339bcb95ba61cea7e9c750b",
+  "reason": "v1 had no exact argv, no fixed result path and no lock; its packet's code digests no longer match. v1 is unexecutable and kept unchanged"
+ },
+ "economics": {
+  "portfolioType": "LONG_ONLY_UNLEVERED_SORT_LEG",
+  "costBasis": "GROSS of costs and taxes; vendor returns include dividends",
+  "outputs": [
+   "cagrLeg",
+   "cagrMarket",
+   "cagrDifference",
+   "volatility",
+   "sharpe (vs RF)",
+   "trackingError",
+   "informationRatio",
+   "maxDrawdown and longest months below peak (leg, market, and leg/market relative wealth = underperformance)",
+   "CAPM beta, annual alpha with NW t, residual vol, appraisal ratio",
+   "worst 3/5/10-year holding windows (leg and excess, annualised)",
+   "CAGR difference after an assumed annual cost drag",
+   "break-even annual cost",
+   "recentWindowRank: the 2013-01..2026-09 window's percentile among all rolling windows of that length"
+  ],
+  "costGridAnnual": [
+   0.0,
+   0.0025,
+   0.005,
+   0.01,
+   0.02
+  ],
+  "worstWindowsMonths": [
+   36,
+   60,
+   120
+  ],
+  "neverMixed": "every leg is long-only and unlevered; long-short factors (HML, UMD, BAB, QMJ) and levered books are never passed through these functions and never compared on the same line"
+ },
+ "execution": {
+  "script": "research/global_alpha_buffett_v1/code/run_e1_horizon.py",
+  "argv": [
+   "--execute",
+   "--study",
+   "E1"
+  ],
+  "command": "cd <repository root> && python -I research/global_alpha_buffett_v1/code/run_e1_horizon.py --execute --study E1",
+  "specPath": "research/global_alpha_buffett_v1/prereg/horizon-structure-v2.json",
+  "resultPath": "research/global_alpha_buffett_v1/results/e1/e1-result.json",
+  "authorizationPath": "research/global_alpha_buffett_v1/approval/authorization-e1.json",
+  "inputDir": "research/global_alpha_buffett_v1/inputs/french",
+  "inputDirCommitted": false,
+  "codeFiles": [
+   "research/global_alpha_buffett_v1/code/run_e1_horizon.py",
+   "research/global_alpha_buffett_v1/code/horizon_stats.py",
+   "research/global_alpha_buffett_v1/code/french_monthly.py",
+   "research/global_alpha_buffett_v1/code/economics.py",
+   "research/global_alpha_buffett_v1/code/exec_gate.py"
+  ],
+  "repository": "jaehojung1879-netizen/Investment",
+  "lockRef": "refs/tags/global-alpha-buffett-v1-e1-execution-lock",
+  "lockRefPrefix": "refs/tags/global-alpha-buffett-v1-e1-",
+  "oneShot": true,
+  "afterLock": "any failure writes FAILED_AFTER_LOCK.json next to the result path and consumes the study; nothing deletes or moves a ref"
+ },
+ "preOutcomeRevisions": [
+  {
+   "id": "R1_EXACT_ARGV_AND_FIXED_PATHS",
+   "defect": "v1 check_authorization compared a stored command string with nothing: the real argv, the output path and the raw directory were free, so one approval could be spent repeatedly by choosing a new output path",
+   "fix": "argv must equal execution.argv exactly; script, result path, authorization path and input directory are fixed in the spec; cwd must be the repository root (code/exec_gate.py)"
+  },
+  {
+   "id": "R2_DURABLE_ONE_SHOT",
+   "defect": "v1 refused only when the chosen output file existed locally",
+   "fix": "refuse when the result or FAILED_AFTER_LOCK exists locally, when the result directory appears anywhere in fetched history, or when any ref under the STUDY lock prefix exists on the remote; then the lock tag is pushed ABSENT-ONLY (--force-with-lease=<ref>: and porcelain flag '*') before any input byte is parsed: a plain non-force push of an existing tag at the same commit exits 0 ('up to date') and was found NOT to be a lock in the throwaway-repository test. The prefix belongs to the study, so a later spec version cannot reopen it"
+  },
+  {
+   "id": "R3_ENVIRONMENT_AND_HISTORY",
+   "defect": "v1 bound neither the interpreter nor the commit",
+   "fix": "exact Python and numpy versions from the authorization; clean tree; the authorization is committed and is the ONLY change since the reviewed commit; the remote is this repository"
+  },
+  {
+   "id": "R4_REGISTERED_DENOMINATOR",
+   "defect": "v1 built Holm/BY families from the tests that happened to run, so an unmeasurable test silently shrank the denominator",
+   "fix": "every registered key is created before any statistic (run_e1_horizon.test_keys); an unmeasured test keeps its slot with p = 1"
+  },
+  {
+   "id": "R5_MEAN_TEST_OVERSIZED",
+   "defect": "the per-horizon HAC t on OVERLAPPING window sums rejected a true null 12-25% of the time at a nominal 5% (synthetic calibration, n = 759)",
+   "fix": "the mean is tested ONCE per leg and sample with a Newey-West t on the monthly differential (annualised log excess is horizon-invariant, so per-horizon tests repeat one hypothesis); per-horizon overlapping HAC SEs are descriptive"
+  },
+  {
+   "id": "R6_VR_PERMUTATION_OVERSIZED_UNDER_VOLATILITY_CLUSTERING",
+   "defect": "the permutation VR test destroys volatility clustering and rejected 10-14% of the time under a GARCH(1,1)-t5 null",
+   "fix": "the primary VR test is the heteroskedasticity-robust Lo-MacKinlay (1988) z2; the permutation null is kept as a descriptive reading"
+  },
+  {
+   "id": "R7_WIN_RATE_TEST_DROPPED",
+   "defect": "the win-rate permutation test was oversized under volatility clustering (9-10.5%) and had near-nominal power against persistence and reversion",
+   "fix": "win rate is descriptive with three references side by side: observed, Phi(sqrt(h) mu/sigma) (normal i.i.d.), and the permutation-expected win rate (i.i.d. with the empirical distribution)"
+  },
+  {
+   "id": "R8_NOT_AN_EFFECTIVE_SAMPLE",
+   "defect": "v1 reported floor(T/h) next to inference as if it were an effective sample size",
+   "fix": "nonOverlappingWindows is a count; the HAC effective sample of the monthly mean and the serial-dependence diagnostics (skew, excess kurtosis, ACF of d and d^2) are reported per sample"
+  },
+  {
+   "id": "R9_IDENTITY_VS_BOUNDARY",
+   "defect": "v1 called the overlapping-window annualised log excess an identity",
+   "fix": "the population identity is 12*mean(d); the overlapping-window mean differs from it by an edge effect, reported as boundaryEffect"
+  },
+  {
+   "id": "R10_ECONOMIC_OUTPUTS",
+   "defect": "v1 reported no investor-facing economics",
+   "fix": "CAGR and its difference to the market, MDD, Sharpe, IR, CAPM beta and alpha, longest underperformance, worst 3/5/10-year windows, an annual-cost grid and break-even cost, the 2013+ window's percentile among rolling windows; E1B adds the large-cap restriction"
+  },
+  {
+   "id": "R11_VR_ESTIMATOR_NAMED",
+   "source": "independent review https://github.com/jaehojung1879-netizen/Investment/pull/400#pullrequestreview-6205133085 at f536bd22 (no outcome existed)",
+   "defect": "the spec said 'Lo-MacKinlay z2' but the ratio is the overlapping-window sample-variance ratio, not their bias-corrected VR; the two differ at long horizons",
+   "fix": "the calibrated estimator is kept and named in statistics.tests.VR.estimator and in every result (multiplicity.varianceRatioEstimator)"
+  },
+  {
+   "id": "R12_INFERENCE_ONLY_WHERE_REGISTERED",
+   "source": "independent review https://github.com/jaehojung1879-netizen/Investment/pull/400#pullrequestreview-6205133085 at f536bd22 (no outcome existed)",
+   "defect": "analyse looped over every horizon (E2: H84 got bootstrap, permutation and z2 p-values outside its registered h <= 60) and published a mean-test p for ERA/RECENT samples that carry no registered test",
+   "fix": "bootstrap, permutation and z2 run only for spec horizons in inference samples; unregistered samples report the NW mean and SE without p; a non-finite p is p = 1 in Holm and BY"
+  },
+  {
+   "id": "R13_POST_LOCK_FAILURE_BOUNDARY",
+   "source": "independent review https://github.com/jaehojung1879-netizen/Investment/pull/400#pullrequestreview-6205133085 at f536bd22 (no outcome existed)",
+   "defect": "after the lock, directory creation, serialisation, the temp write and os.replace sat outside the block that records FAILED_AFTER_LOCK",
+   "fix": "everything after the lock is one failure boundary; if the failure record itself cannot be written the remote lock alone marks the study consumed; refs are never deleted and the study is never re-run"
+  }
+ ]
+}
