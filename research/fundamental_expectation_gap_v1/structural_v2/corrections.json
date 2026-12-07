@@ -4,69 +4,158 @@
  "rule": "MEEF-v1 files and classes are not changed. Each item is one of: ERROR_FIX (a defect in v1 code or reporting), DEFINITION_OR_ASSUMPTION_CHANGE (v1 was internally consistent but used a definition or assumption that is replaced in the diagnostic), POST_HOC_SENSITIVITY (a reading added after v1 results were seen), PROCESS (source, timestamp or protocol). 'Effect if applied' is reported for information only.",
  "trigger": "GPT review #292 comment 7469696968 (items numbered as in that review) plus items found while auditing the bridge.",
  "items": [
-  {"id": "P1", "gpt": "4", "category": "PROCESS", "title": "Price and information timestamps differ",
+  {
+   "id": "P1",
+   "gpt": "4",
+   "category": "PROCESS",
+   "title": "Price and information timestamps differ",
    "v1": "Prices are 2026-12-01 closes; the fact list runs to 2026-12-07 (SEMI-5 2026-12-04, SHIP-3 2026-12-03).",
    "fix": "structural-v2 admits only facts published <= 2026-12-01 and lists later facts as post-cutoff. KODEX 200 official close TR moved -0.92% from 2026-12-01 to 2026-12-04 (post-cutoff).",
-   "effectIfApplied": "No v1 number uses the post-cutoff facts as an input; they appear in the v1 narrative only. No class change."},
-  {"id": "P2", "gpt": "4", "category": "PROCESS", "title": "Mutable origin/signal-history reference",
+   "effectIfApplied": "No v1 number uses the post-cutoff facts as an input; they appear in the v1 narrative only. No class change."
+  },
+  {
+   "id": "P2",
+   "gpt": "4",
+   "category": "PROCESS",
+   "title": "Mutable origin/signal-history reference",
    "v1": "analysis.py reads `origin/signal-history`, a moving branch.",
    "fix": "Pinned to commit f5bd0124c19c1938e8b05504a3cfea222725898b with per-file blob SHAs (registration.json). v1 re-run at the pinned commit reproduces results/result.json byte-for-byte (sha256 24864d7a...).",
-   "effectIfApplied": "None: same bytes."},
-  {"id": "E1", "gpt": "1", "category": "ERROR_FIX", "title": "EV / run-rate FCFF reported in years",
+   "effectIfApplied": "None: same bytes."
+  },
+  {
+   "id": "E1",
+   "gpt": "1",
+   "category": "ERROR_FIX",
+   "title": "EV / run-rate FCFF reported in years",
    "v1": "REPORT-ko.md and the handoff print 'EV/현재 FCF 3.5년' etc.",
    "fix": "It is a multiple (x). Values unchanged: 3.5x Samsung, 3.9x SK hynix, 9.0x HD HHI, 15.9x Samsung Heavy. The discounted duration is a separate quantity.",
-   "effectIfApplied": "Label only."},
-  {"id": "E2", "gpt": "1", "category": "ERROR_FIX", "title": "Implied-duration monotonicity condition",
+   "effectIfApplied": "Label only."
+  },
+  {
+   "id": "E2",
+   "gpt": "1",
+   "category": "ERROR_FIX",
+   "title": "Implied-duration monotonicity condition",
    "v1": "implied_persistence assumes value rises with duration when run-rate FCFF >= normal FCFF.",
    "fix": "Value rises with duration iff run-rate FCFF > r x terminal value of the normal flow (structural.breakeven_duration, closed form). Tested in check_structural.py.",
-   "effectIfApplied": "Solved durations unchanged to 0.02 years (Samsung 1.79 -> 1.78, HD HHI 15.59 -> 15.57, Kumho 3.96 -> 3.96). Status labels change where both flows are negative or the tail dominates: Hanwha Ocean ABOVE_RUN_RATE -> ABOVE_IMMEDIATE_NORMAL; LG Chem residual WORSE_THAN_50Y_OF_RUN_RATE -> BELOW_PERPETUAL_RUN_RATE; Lotte Chemical ABOVE_NORMAL_REQUIRED -> ABOVE_IMMEDIATE_NORMAL. Duration is not an input to any class."},
-  {"id": "D1", "gpt": "1", "category": "DEFINITION_OR_ASSUMPTION_CHANGE", "title": "Immediate normalisation used FY2031 scenario revenue",
+   "effectIfApplied": "Solved durations unchanged to 0.02 years (Samsung 1.79 -> 1.78, HD HHI 15.59 -> 15.57, Kumho 3.96 -> 3.96). Status labels change where both flows are negative or the tail dominates: Hanwha Ocean ABOVE_RUN_RATE -> ABOVE_IMMEDIATE_NORMAL; LG Chem residual WORSE_THAN_50Y_OF_RUN_RATE -> BELOW_PERPETUAL_RUN_RATE; Lotte Chemical ABOVE_NORMAL_REQUIRED -> ABOVE_IMMEDIATE_NORMAL. Duration is not an input to any class."
+  },
+  {
+   "id": "D1",
+   "gpt": "1",
+   "category": "DEFINITION_OR_ASSUMPTION_CHANGE",
+   "title": "Immediate normalisation used FY2031 scenario revenue",
    "v1": "The 'normal' flow in implied_persistence is the base-path FY2031 FCFF, i.e. five years of scenario revenue growth placed at time zero.",
    "fix": "Normal flow at a stated time-zero revenue (4 x Q3 2026). For SK hynix the diagnostic goes further: normal margin and normal price arrive together (revenue x (1 - d)), because a normal margin on peak-price revenue is internally inconsistent.",
-   "effectIfApplied": "Samsung 1.78 -> 2.15 years, HD HHI 15.57 -> 17.51, Kumho 3.96 -> 3.04; SK hynix still BELOW_IMMEDIATE_NORMAL under the v1 construct, but under the joint price-margin model the price requires about 3.8 years of current pricing at a 34% normal margin (structural-result.json requiredDurationAtMn). The v1 reading 'SK hynix trades below immediate normalisation' is withdrawn as an artefact of the construct."},
-  {"id": "E3", "gpt": "3", "category": "ERROR_FIX", "title": "Treasury shares counted in market equity",
+   "effectIfApplied": "Samsung 1.78 -> 2.15 years, HD HHI 15.57 -> 17.51, Kumho 3.96 -> 3.04; SK hynix still BELOW_IMMEDIATE_NORMAL under the v1 construct, but under the joint price-margin model the price requires about 3.8 years of current pricing at a 34% normal margin (structural-result.json requiredDurationAtMn). The v1 reading 'SK hynix trades below immediate normalisation' is withdrawn as an artefact of the construct."
+  },
+  {
+   "id": "E3",
+   "gpt": "3",
+   "category": "ERROR_FIX",
+   "title": "Treasury shares counted in market equity",
    "v1": "Market cap = close x KRX listed shares, which include treasury shares.",
    "fix": "Shares outstanding net of treasury from DART share-count filings (Samsung Heavy 854,150,416 at 2026 H1, carried forward; SK hynix 711,116,596 at Q3 2026, paired with the Q3 balance sheet).",
-   "effectIfApplied": "Samsung Heavy 14.19 -> 13.78 tn KRW (-2.9%): still above the v1 bull value 13.1, so AVOID would stand. SK hynix 890.6 -> 896.0 tn (+0.6%, pairing with Q3 cash): HOLD would stand. Not audited for the other six firms."},
-  {"id": "E4", "gpt": "3", "category": "ERROR_FIX", "title": "Debt items missing from the v1 id set",
+   "effectIfApplied": "Samsung Heavy 14.19 -> 13.78 tn KRW (-2.9%): still above the v1 bull value 13.1, so AVOID would stand. SK hynix 890.6 -> 896.0 tn (+0.6%, pairing with Q3 cash): HOLD would stand. Not audited for the other six firms."
+  },
+  {
+   "id": "E4",
+   "gpt": "3",
+   "category": "ERROR_FIX",
+   "title": "Debt items missing from the v1 id set",
    "v1": "DEBT_IDS omits ifrs-full_CurrentPortionOfLongtermBorrowings and NoncurrentPortionOfNoncurrentLoansReceived.",
    "fix": "Added. Samsung Heavy current portion of long-term borrowings 0.099 tn KRW was missed (0.7% of market equity); SK hynix none.",
-   "effectIfApplied": "Samsung Heavy net cash -0.132 -> -0.231 tn before NCI; no class change. Other six firms not re-audited."},
-  {"id": "D2", "gpt": "3", "category": "DEFINITION_OR_ASSUMPTION_CHANGE", "title": "Non-controlling interests and preferred capital",
+   "effectIfApplied": "Samsung Heavy net cash -0.132 -> -0.231 tn before NCI; no class change. Other six firms not re-audited."
+  },
+  {
+   "id": "D2",
+   "gpt": "3",
+   "category": "DEFINITION_OR_ASSUMPTION_CHANGE",
+   "title": "Non-controlling interests and preferred capital",
    "v1": "NCI not deducted.",
    "fix": "Deducted (SK hynix 0.593 tn; Samsung Heavy -0.054 tn). Samsung Heavy preferred capital 0.115 bn KRW (about 23k shares, not in the KRX ledger) ignored as immaterial. LG Chem preferred shares, PRS/EB and LGES residual eliminations remain unaudited (firm outside the two-firm scope; v1 note already lists the EB/PRS gap).",
-   "effectIfApplied": "< 0.1% of market equity for both firms."},
-  {"id": "D3", "gpt": "3", "category": "DEFINITION_OR_ASSUMPTION_CHANGE", "title": "Operating cash flow includes dividends received",
+   "effectIfApplied": "< 0.1% of market equity for both firms."
+  },
+  {
+   "id": "D3",
+   "gpt": "3",
+   "category": "DEFINITION_OR_ASSUMPTION_CHANGE",
+   "title": "Operating cash flow includes dividends received",
    "v1": "k uses reported OCF.",
    "fix": "SK hynix 9M 2026 OCF includes 14.017 tn KRW of dividends received (Kioxia-related per HX-5/HX-6). Excluding it lifts the 9M net reinvestment rate from 10.3% to 16.2% of revenue; gross capex + intangibles intensity 13.5%.",
-   "effectIfApplied": "v1 k uses FY2019-25 where dividends received were small (FY2025 0.96 tn on 97 tn revenue); the diagnostic keeps 0.117 as base and +5 / +10 pp as the reinvestment-burden grid."},
-  {"id": "D4", "gpt": "3", "category": "POST_HOC_SENSITIVITY", "title": "Non-operating assets and declared dividend in the SK hynix bridge",
+   "effectIfApplied": "v1 k uses FY2019-25 where dividends received were small (FY2025 0.96 tn on 97 tn revenue); the diagnostic keeps 0.117 as base and +5 / +10 pp as the reinvestment-burden grid."
+  },
+  {
+   "id": "D4",
+   "gpt": "3",
+   "category": "POST_HOC_SENSITIVITY",
+   "title": "Non-operating assets and declared dividend in the SK hynix bridge",
    "v1": "Long-term investments (84.0 tn incl. Kioxia) and equity-method stakes (1.2 tn) excluded; the 20,000 KRW Q3 dividend (14.2 tn) not deducted.",
    "fix": "Kept out of the base (fair value and record date not verified) and shown as sensitivities.",
-   "effectIfApplied": "Required price decline after 2 years (h = 7%, r = 10%, g = 3%) 65.5% base; 67.7% if long-term investments are added at carrying value; 65.1% if the dividend is deducted."},
-  {"id": "D5", "gpt": "3", "category": "DEFINITION_OR_ASSUMPTION_CHANGE", "title": "Discount rate is a generic scenario rate",
+   "effectIfApplied": "Required price decline after 2 years (h = 7%, r = 10%, g = 3%) 65.5% base; 67.7% if long-term investments are added at carrying value; 65.1% if the dividend is deducted."
+  },
+  {
+   "id": "D5",
+   "gpt": "3",
+   "category": "DEFINITION_OR_ASSUMPTION_CHANGE",
+   "title": "Discount rate is a generic scenario rate",
    "v1": "r in {8, 10, 12}% applied to FCFF without saying whether it is a WACC.",
    "fix": "Labelled as a generic unlevered rate range; no WACC is estimated. Both firms have debt below 10% of EV at market.",
-   "effectIfApplied": "Label only."},
-  {"id": "D6", "gpt": "2", "category": "DEFINITION_OR_ASSUMPTION_CHANGE", "title": "Mechanical historical margin anchors",
+   "effectIfApplied": "Label only."
+  },
+  {
+   "id": "D6",
+   "gpt": "2",
+   "category": "DEFINITION_OR_ASSUMPTION_CHANGE",
+   "title": "Mechanical historical margin anchors",
    "v1": "Normal margin bear/base/bull = min/mid/max of the FY2019-25 mean and FY2025 margin for every firm; this forces Samsung Heavy's normal margin to 1.1% (base) because its 2019-22 losses enter the mean.",
    "fix": "SK hynix: price-versus-cost model (normal margin follows from the price decline the market tolerates); historical margins kept only as reference bounds. Samsung Heavy: backlog margin and new-order price/cost change replace the historical mean.",
-   "effectIfApplied": "Not a class re-run. Samsung Heavy's structural base normal margin is 5.2% vs v1 base 1.1%; the price still requires 14.9% (structural-result.json)."},
-  {"id": "P3", "gpt": "4", "category": "PROCESS", "title": "KODEX 200 proxy is not the A benchmark",
+   "effectIfApplied": "Not a class re-run. Samsung Heavy's structural base normal margin is 5.2% vs v1 base 1.1%; the price still requires 14.9% (structural-result.json)."
+  },
+  {
+   "id": "P3",
+   "gpt": "4",
+   "category": "PROCESS",
+   "title": "KODEX 200 proxy is not the A benchmark",
    "v1": "Cap-weighted KRX ledger proxy (daily correlation 0.992).",
    "fix": "Official issuer market close and NAV with distributions reinvested on the ex-date (files hashed, equal to Codex's IAR receipts). 2025-01-02 -> 2026-09-15: proxy +174.7%, official close TR +235.8%, official NAV TR +237.0%, ledger 069500 series +246.2%.",
-   "effectIfApplied": "Approach B's 12-1 relative momentum re-read against the official TR (+68.7% over 2025-12-01 -> 2026-11-02) changes no B class for any of the eight firms."},
-  {"id": "P4", "gpt": "5", "category": "PROCESS", "title": "AVOID scored as inverse excess return",
+   "effectIfApplied": "Approach B's 12-1 relative momentum re-read against the official TR (+68.7% over 2025-12-01 -> 2026-11-02) changes no B class for any of the eight firms."
+  },
+  {
+   "id": "P4",
+   "gpt": "5",
+   "category": "PROCESS",
+   "title": "AVOID scored as inverse excess return",
    "v1": "prospective-protocol.json scores UNDERWEIGHT/AVOID as KODEX 200 minus the stock.",
    "fix": "prospective-scorecard-v2.json defines a direct-holding book (capital, PCF weights, reallocation pro rata, costs and sell tax) and keeps a sign-only directional diagnostic in a separate table that is never called portfolio performance.",
-   "effectIfApplied": "Proposal only; nothing registered."},
-  {"id": "P5", "gpt": "5", "category": "PROCESS", "title": "Prospective re-run and forecast scoring",
+   "effectIfApplied": "Proposal only; nothing registered."
+  },
+  {
+   "id": "P5",
+   "gpt": "5",
+   "category": "PROCESS",
+   "title": "Prospective re-run and forecast scoring",
    "v1": "analysis.py raises PRICE_SESSION_MOVED unless the last session is 2026-12-01; quarterly forecasts would be annual / 4; percentage error around zero profit.",
    "fix": "Scorecard v2: snapshot date is a parameter pinned with source commit and blob SHAs; quarterly forecasts come from the quarterly mechanics (price x volume, backlog conversion), never annual / 4; error = (actual - forecast) / actual revenue (margin points) and MASE against seasonal naive.",
-   "effectIfApplied": "Proposal only."},
-  {"id": "P6", "gpt": "5", "category": "PROCESS", "title": "Disposition of local test failures",
+   "effectIfApplied": "Proposal only."
+  },
+  {
+   "id": "P6",
+   "gpt": "5",
+   "category": "PROCESS",
+   "title": "Disposition of local test failures",
    "v1": "PR body reported 34 local failures with a sampled base comparison.",
-   "fix": "See base-failure-disposition in the structural report; GitHub CI 'Tests' succeeded on #413 head 77c5866f.",
-   "effectIfApplied": "None on results."}
+   "fix": "Full local `pytest -q` on head a71ca378 (Python 3.13, shallow clone): 35 failed, 7,127 passed. 31 = registration-commit ancestry not visible in a shallow clone (HISTORICAL_CI_REGISTRATION_NOT_ANCESTOR 20, git merge-base --is-ancestor 8, and 3 regex mismatches where the same ancestry error fires before the expected refusal); 1 = installed threadpoolctl 3.8.0 vs registered 3.7.0; 3 = KR industry-membership v2/v3/v4 gzip byte reproduction (local Python 3.13 vs CI 3.11). All 35 test modules outside research/fundamental_expectation_gap_v1/, which this PR neither imports nor changes. GitHub CI 'Tests' succeeded on #413 head 77c5866f.",
+   "effectIfApplied": "None on results."
+  },
+  {
+   "id": "M1",
+   "gpt": "-",
+   "category": "POST_REGISTRATION_INPUT_COMPARISON",
+   "title": "Codex Mission 09 receipts (#413 comment 7470443931)",
+   "v1": "structural-v2 registration left the end-September 2026 Samsung Heavy backlog UNKNOWN and converted the end-June delivery-basis USD 35.9 bn at 1,345 KRW/USD into a 48.3 tn KRW revenue backlog.",
+   "fix": "Not merged into the registration. mission09_comparison.py re-runs the registered machinery with Mission 09's end-September revenue-basis backlog 35.0 tn KRW (3Q IR 2026-10-29, before the cutoff; delivery basis USD 36.3 bn is not unrecognised revenue). SK hynix cash-flow receipts agree to 0.01 tn.",
+   "effectIfApplied": "Samsung Heavy required normal margin (R_n 1.0, g 3%) 10.7/14.9/19.7% -> 10.5/14.3/18.5% at r 8/10/12%; allowed new-order price change at m_b 10.7%, r 10%: +4.9/+8.1/+13.3% -> +4.2/+7.3/+12.5% for cost 0/+3/+8%. Direction and the comparison reading unchanged. SK hynix net capex (cash capex - D&A 12.09) = 8.4% of 9M revenue; k grid unchanged."
+  }
  ]
 }

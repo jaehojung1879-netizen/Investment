@@ -164,3 +164,25 @@ def test_registered_scope_and_no_class_fields():
     for forbidden in ('"weight"', '"position"', '"classMEEF"', '"registeredClass"'):
         assert forbidden not in text
     assert math.isfinite(res["firms"]["000660.KS"]["bridge"]["ev"])
+
+
+# ---------------------------------------------------------------- Mission 09 post-registration comparison
+def test_mission09_registered_backlog_row_reproduces_structural_result(tmp_path):
+    import mission09_comparison as M
+    doc = M.main(tmp_path / "m9.json")
+    res = json.loads((HERE / "results" / "structural-result.json").read_text())
+    reg_row = doc["samsungHeavy"]["backlog"]["registered_endJune_usd35.9_x1345"]
+    assert reg_row["requiredNormalMargin_Rn1_g3"]["r10"] == pytest.approx(
+        res["firms"]["010140.KS"]["requiredNormalMargin"]["r10_g3"]["R1.0"], abs=1e-9)
+    assert doc["label"] == "POST_REGISTRATION_INPUT_COMPARISON"
+    committed = json.loads((HERE / "results" / "mission09-comparison.json").read_text())
+    assert json.loads((tmp_path / "m9.json").read_text()) == committed
+
+
+def test_mission09_comparison_does_not_touch_registered_files():
+    import mission09_comparison as M
+    before = {p: hashlib.sha256((HERE / p).read_bytes()).hexdigest() for p in ("registration.json", "results/structural-result.json")}
+    M.main(HERE / ".m9_tmp.json")
+    (HERE / ".m9_tmp.json").unlink()
+    after = {p: hashlib.sha256((HERE / p).read_bytes()).hexdigest() for p in before}
+    assert before == after
