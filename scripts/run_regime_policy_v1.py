@@ -2,9 +2,18 @@
 
   validate   (default) the committed spec equals the module protocol, and an invented market runs end to end. No real value is read.
   readiness  observation DATES and file presence only: which inputs exist, for which windows. No value is read.
-  execute    --market KR|US. Refused unless docs/research-program/authorizations/regime-policy-v1.json exists, names an owner, pins this spec's
-             protocolSha256 and the sha256 of every harness file, and authorizes that market. An exclusive marker is written BEFORE the first value
-             is read, and a second execute for the same market is refused while the marker exists: one execution per market, no retry for a result.
+  execute    --market KR|US --approval-comment <id>. The order is fixed and every step before the lock reads no value:
+             1. authorization: the committed docs/research-program/authorizations/regime-policy-v1.json (bytes equal to HEAD) pins this spec's
+                protocolSha256 and the sha256 of every harness file (each equal to HEAD), names the market, and the repository owner's GitHub comment
+                <id> (author_association OWNER, posted directly, not through a GitHub app such as Claude or Codex, which write under the owner's
+                account) quotes that file's sha256. No committed result or marker for the market.
+             2. lock state: no ref under refs/tags/regime-policy-v1-execution-lock-<MARKET>; HEAD exists on GitHub.
+             3. pre-lock source check, values never read: KR committed inputs equal their pinned sha256; US vendor identity probes. A failing REQUIRED
+                source stops here and spends nothing; a failing optional instrument (a defensive ETF, the satellite) is recorded NOT_TESTED.
+             4. the lock: ONE atomic POST /git/refs creating refs/tags/regime-policy-v1-execution-lock-<MARKET> on HEAD (422 = already claimed).
+                Durable (a git ref on GitHub, not a runner file) and exclusive (GitHub creates a ref once). Only POST and GET are ever issued.
+             5. the marker, then the first value. Any failure after the lock is written as <MARKET>-failure.json and consumes that market.
+             Markets are independent: one market's lock, source failure or result never touches the other.
 """
 from __future__ import annotations
 
@@ -13,7 +22,12 @@ import csv
 import hashlib
 import io
 import json
+import os
+import subprocess
 import sys
+import time
+import traceback
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -35,6 +49,8 @@ from pipeline import rp1_c1_us_exposure as U  # noqa: E402
 SPEC_PATH = ROOT / "docs" / "research-program" / "proposals" / "regime-policy-v1.json"
 AUTH_PATH = ROOT / "docs" / "research-program" / "authorizations" / "regime-policy-v1.json"
 RESULT_DIR = ROOT / "docs" / "research-program" / "results" / "regime-policy-v1"
+REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "jaehojung1879-netizen/Investment")
+LOCK_PREFIX = "refs/tags/regime-policy-v1-execution-lock"
 HARNESS_FILES = ("pipeline/regime_policy_v1.py", "scripts/run_regime_policy_v1.py", "docs/research-program/proposals/regime-policy-v1.json")
 KR_SNAPSHOT = ROOT / "data" / "kr-market-risk-anatomy-v1" / "sources"
 KODEX_TR = ROOT / "docs" / "audits" / "kr-alpha-atlas-phase-c-integrity" / "benchmark-reconciliation-corrected.json"
@@ -111,25 +127,92 @@ def readiness():
 
 
 # --------------------------------------------------------------------------------------------------------------------------------- execute
-def authorize(market):
+ACKNOWLEDGMENTS = ("oneExecutionPerMarket", "anyFailureAfterTheLockConsumesThatMarket", "developmentEvidenceNotValidation",
+                   "noProductionLedgerOrWeightChange")
+
+
+def _git(args):
+    return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True).stdout
+
+
+def gh_api(method, path, payload=None):
+    """(status, body) for one GitHub REST call through the authenticated `gh` CLI (sandbox, a person's computer or Actions alike)."""
+    cmd = ["gh", "api", "-i", "-X", method, "repos/" + REPOSITORY + path]
+    if payload is not None:
+        cmd += ["--input", "-"]
+    run = subprocess.run(cmd, input=json.dumps(payload).encode() if payload is not None else None, capture_output=True)
+    head, _, body = run.stdout.decode(errors="replace").replace("\r\n", "\n").partition("\n\n")
+    try:
+        status = int(head.split("\n", 1)[0].split()[1])
+    except (IndexError, ValueError):
+        return 0, {"error": run.stderr.decode(errors="replace")[:200]}
+    try:
+        return status, json.loads(body or "{}")
+    except ValueError:
+        return status, {}
+
+
+def lock_ref(market):
+    return LOCK_PREFIX + "-" + market
+
+
+def authorize(market, comment_id, git=_git, api=gh_api):
+    """Steps 1-2. Returns (spec, authorization sha256, HEAD). Raises SystemExit before any value is read."""
     spec = load_spec()
     if not AUTH_PATH.exists():
         raise SystemExit("NO_OWNER_AUTHORIZATION: " + AUTH_PATH.name)
-    auth = json.loads(AUTH_PATH.read_text())
-    if not auth.get("owner") or auth.get("protocolSha256") != spec["protocolSha256"]:
+    raw = AUTH_PATH.read_bytes()
+    auth = json.loads(raw)
+    if auth.get("studyId") != R.STUDY or auth.get("protocolSha256") != spec["protocolSha256"]:
         raise SystemExit("AUTHORIZATION_DOES_NOT_PIN_THIS_PROTOCOL")
     for f in HARNESS_FILES:
         if auth.get("harnessSha256", {}).get(f) != sha_file(ROOT / f):
             raise SystemExit("AUTHORIZATION_DOES_NOT_PIN_THIS_HARNESS_FILE: " + f)
     if market not in auth.get("markets", []):
         raise SystemExit("MARKET_NOT_AUTHORIZED: " + market)
-    marker = RESULT_DIR / f"{market}-EXECUTION-STARTED.json"
-    if marker.exists():
-        raise SystemExit("ALREADY_EXECUTED_FOR_THIS_MARKET: no retry for a result")
-    RESULT_DIR.mkdir(parents=True, exist_ok=True)
-    marker.write_text(json.dumps({"market": market, "protocolSha256": spec["protocolSha256"], "valuesReadBeforeThisMarker": 0,
-                                  "startedAt": datetime.now(timezone.utc).isoformat()}, indent=1) + "\n")
-    return spec
+    if any(auth.get("acknowledgments", {}).get(k) is not True for k in ACKNOWLEDGMENTS):
+        raise SystemExit("ACKNOWLEDGMENT_MISSING")
+    for rel, data in [(str(AUTH_PATH.relative_to(ROOT)), raw)] + [(f, (ROOT / f).read_bytes()) for f in HARNESS_FILES]:
+        if git(["show", "HEAD:" + rel]) != data:
+            raise SystemExit("NOT_COMMITTED_AT_HEAD: " + rel)
+    for name in (f"{market}-result.json", f"{market}-execution-started.json", f"{market}-failure.json"):
+        if (RESULT_DIR / name).exists():
+            raise SystemExit("ALREADY_EXECUTED_FOR_THIS_MARKET: " + name)
+    auth_sha = hashlib.sha256(raw).hexdigest()
+    if not comment_id:
+        raise SystemExit("OWNER_APPROVAL_COMMENT_REQUIRED")
+    status, repo = api("GET", "")
+    owner = (repo.get("owner") or {}).get("login") if status == 200 else None
+    status, comment = api("GET", "/issues/comments/" + str(int(comment_id)))
+    if status != 200 or not owner or (comment.get("user") or {}).get("login") != owner or comment.get("author_association") != "OWNER" \
+            or auth.get("ownerLogin") != owner or auth_sha not in (comment.get("body") or ""):
+        raise SystemExit("OWNER_APPROVAL_COMMENT_DOES_NOT_QUOTE_THIS_AUTHORIZATION")
+    if comment.get("performed_via_github_app") is not None:
+        # Claude and Codex post under the owner's account through their GitHub apps; such a comment could be written by the agent itself.
+        raise SystemExit("APPROVAL_COMMENT_POSTED_THROUGH_AN_APP_NOT_BY_THE_OWNER")
+    head = git(["rev-parse", "HEAD"]).decode().strip()
+    status, refs = api("GET", "/git/matching-refs/" + lock_ref(market)[len("refs/"):])
+    if status != 200 or not isinstance(refs, list):
+        raise SystemExit("EXECUTION_LOCK_STATE_UNVERIFIABLE")
+    if refs:
+        raise SystemExit("EXECUTION_LOCK_ALREADY_EXISTS: " + market)
+    status, _ = api("GET", "/git/commits/" + head)
+    if status != 200:
+        raise SystemExit("HEAD_IS_NOT_ON_GITHUB")
+    return spec, auth_sha, head
+
+
+def claim_lock(market, head, api=gh_api):
+    """Step 4: one atomic ref creation. GitHub creates a ref once, so two concurrent runs cannot both succeed."""
+    status, _ = api("POST", "/git/refs", {"ref": lock_ref(market), "sha": head})
+    if status == 422:
+        raise SystemExit("EXECUTION_LOCK_ALREADY_EXISTS: " + market)
+    if status != 201:
+        raise SystemExit(f"EXECUTION_LOCK_NOT_CREATED_NOTHING_SPENT: HTTP {status}")
+    status, body = api("GET", "/git/ref/" + lock_ref(market)[len("refs/"):])
+    if status != 200 or (body.get("object") or {}).get("sha") != head:
+        raise RuntimeError("EXECUTION_LOCK_NOT_ON_THE_AUTHORIZED_COMMIT")
+    return lock_ref(market)
 
 
 def _normalized(sid):
@@ -174,10 +257,57 @@ def kr_inputs(spec):
             "ref_close": tr, "forward_worst": M.forward_targets(tr, K.FALSE_ALARM_HORIZON)["forwardWorstLoss"]}
 
 
-def _get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "research-client/1.0"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read()
+def _get(url, attempts=4):
+    """GET with a bounded backoff on 429 / 5xx; any other refusal is raised at once."""
+    for k in range(attempts):
+        req = urllib.request.Request(url, headers={"User-Agent": "research-client/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 500, 502, 503, 504) or k == attempts - 1:
+                raise
+        time.sleep(5 * 2 ** k)
+    raise RuntimeError("UNREACHABLE")
+
+
+def probe_yahoo(ticker):
+    """Pre-lock identity probe: the vendor's metadata for the last 5 sessions (after the analysis window). No in-window value is read."""
+    meta = json.loads(_get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=5d&interval=1d"))["chart"]["result"][0]["meta"]
+    symbol = ticker.replace("%5E", "^").upper()
+    if (meta.get("symbol") or "").upper() != symbol or meta.get("currency") != "USD":
+        raise ValueError("IDENTITY_OR_CURRENCY_MISMATCH")
+    return {"symbol": meta.get("symbol"), "currency": meta.get("currency"), "instrumentType": meta.get("instrumentType"),
+            "firstTradeDate": meta.get("firstTradeDate")}
+
+
+def preflight(spec, market, fetch_probe=probe_yahoo, fetch=None):
+    """Step 3, before the lock. Returns {"required": ..., "optional": ...}; raises SystemExit when a REQUIRED source fails (nothing spent)."""
+    pins = spec["markets"][market]["inputSha256"]
+    out = {"inputs": {}, "required": {}, "optional": {}}
+    for rel, digest in pins.items():
+        if not (ROOT / rel).exists() or sha_file(ROOT / rel) != digest:
+            raise SystemExit("PINNED_INPUT_CHANGED_NOTHING_SPENT: " + rel)
+        out["inputs"][rel] = "SHA256_MATCH"
+    if market == "KR":
+        return out
+    m = spec["markets"]["US"]
+    for ticker in ("%5EGSPC", m["market"]):
+        try:
+            out["required"][ticker] = fetch_probe(ticker)
+        except Exception as error:
+            raise SystemExit(f"US_REQUIRED_SOURCE_BLOCKED_BEFORE_LOCK_NOTHING_SPENT: {ticker}: {str(error)[:120]}") from error
+    try:
+        (fetch or _get)("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2026-11-01")
+        out["required"]["FRED_DTB3"] = "REACHABLE"
+    except Exception as error:
+        raise SystemExit("US_REQUIRED_SOURCE_BLOCKED_BEFORE_LOCK_NOTHING_SPENT: FRED_DTB3: " + str(error)[:120]) from error
+    for ticker in list(m["defensive"]) + [m["satellite"]]:
+        try:
+            out["optional"][ticker] = {"status": "PROBED", **fetch_probe(ticker)}
+        except Exception as error:   # an optional instrument never blocks another policy
+            out["optional"][ticker] = {"status": "NOT_TESTED", "reason": "PRE_LOCK_PROBE_FAILED: " + str(error)[:120]}
+    return out
 
 
 def yahoo_total_return(ticker, start, end):
@@ -211,7 +341,7 @@ def fred_csv(series_id):
     return pd.Series({pd.Timestamp(d): float(v) for d, v in rows if v not in (".", "")}).sort_index()
 
 
-def us_inputs(spec):
+def us_inputs(spec, optional_ok):
     m = spec["markets"]["US"]
     start, end = m["windowStart"], m["windowEnd"]
     sessions = U.market_sessions("US", U.GRID_START, end)
@@ -226,6 +356,9 @@ def us_inputs(spec):
     window = sessions[(sessions >= first) & (sessions <= pd.Timestamp(end))]
     returns, income, status = {}, {}, {}
     for asset in [m["market"]] + list(m["defensive"]) + [m["satellite"]]:
+        if asset != m["market"] and asset not in optional_ok:
+            status[asset] = {"status": "NOT_TESTED", "reason": "PRE_LOCK_PROBE_FAILED"}
+            continue
         try:
             r, inc, _, meta = yahoo_total_return(asset, U.GRID_START, end)
             returns[asset], income[asset], status[asset] = r.reindex(window), inc.reindex(window).fillna(0.0), {"status": "ACQUIRED", **meta}
@@ -258,36 +391,52 @@ def us_reproduction_gate(states, close, schedule):
     return {"status": "REPRODUCES_SEALED_US_C1" if ok else "REPRODUCTION_MISMATCH_NOT_INTERPRETED", "candidates": out}
 
 
-def execute(market):
-    spec = authorize(market)
-    config = {k: v for k, v in spec["markets"][market]["config"].items()}
-    config["costs"] = {a: tuple(c) for a, c in config["costs"].items()}
-    if market == "KR":
-        inputs, status = kr_inputs(spec), {}
-    else:
-        inputs, status, _ = us_inputs(spec)
-        gate = us_reproduction_gate(inputs["states"], inputs["signal_close"], inputs["schedule"])
-        if gate["status"] != "REPRODUCES_SEALED_US_C1":
-            path = RESULT_DIR / "US-result.json"
-            path.write_text(json.dumps({"reproduction": gate, "instrumentStatus": status, "arms": None}, indent=1, default=str) + "\n")
-            raise SystemExit("REPRODUCTION_MISMATCH_NOT_INTERPRETED")
-        config["defensive"] = [d for d in config["defensive"] if status.get(d, {}).get("status") == "ACQUIRED"]
-        if status.get(config.get("satellite"), {}).get("status") != "ACQUIRED":
-            config["satellite"] = None
-    result = R.run_market(inputs, config)
-    result["instrumentStatus"] = status
-    if market == "US":
-        result["reproduction"] = gate
-    result["protocolSha256"] = spec["protocolSha256"]
-    path = RESULT_DIR / f"{market}-result.json"
-    path.write_text(json.dumps(result, indent=1, default=str, sort_keys=True) + "\n")
-    print(json.dumps({"market": market, "result": str(path.relative_to(ROOT)), "sha256": sha_file(path)}))
+def _write(path, document):
+    RESULT_DIR.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(document, indent=1, default=str, sort_keys=True, ensure_ascii=False) + "\n")
+    return sha_file(path)
+
+
+def execute(market, comment_id=None, git=_git, api=gh_api, probe=probe_yahoo):
+    spec, auth_sha, head = authorize(market, comment_id, git, api)
+    checks = preflight(spec, market, probe)
+    ref = claim_lock(market, head, api)
+    _write(RESULT_DIR / f"{market}-execution-started.json",
+           {"study": R.STUDY, "market": market, "protocolSha256": spec["protocolSha256"], "authorizationSha256": auth_sha, "approvalCommentId": comment_id,
+            "head": head, "lockRef": ref, "valuesReadBeforeThisMarker": 0, "preflight": checks, "startedAt": datetime.now(timezone.utc).isoformat()})
+    try:
+        config = {k: v for k, v in spec["markets"][market]["config"].items()}
+        config["costs"] = {a: tuple(c) for a, c in config["costs"].items()}
+        gate, status = None, {}
+        if market == "KR":
+            inputs = kr_inputs(spec)
+        else:
+            inputs, status, _ = us_inputs(spec, [t for t, v in checks["optional"].items() if v["status"] == "PROBED"])
+            gate = us_reproduction_gate(inputs["states"], inputs["signal_close"], inputs["schedule"])
+            if gate["status"] != "REPRODUCES_SEALED_US_C1":
+                sha = _write(RESULT_DIR / "US-result.json", {"reproduction": gate, "instrumentStatus": status, "arms": None, "lockRef": ref})
+                raise SystemExit("REPRODUCTION_MISMATCH_NOT_INTERPRETED (result written, sha256 " + sha + ")")
+            config["defensive"] = [d for d in config["defensive"] if status.get(d, {}).get("status") == "ACQUIRED"]
+            if status.get(config.get("satellite"), {}).get("status") != "ACQUIRED":
+                config["satellite"] = None
+        result = R.run_market(inputs, config)
+        result.update({"instrumentStatus": status, "reproduction": gate, "protocolSha256": spec["protocolSha256"], "authorizationSha256": auth_sha,
+                       "lockRef": ref, "head": head, "taxScenarioNature": spec["markets"][market]["taxScenarioNature"]})
+        sha = _write(RESULT_DIR / f"{market}-result.json", result)
+        report = RESULT_DIR / f"{market}-report-ko.md"
+        report.write_text(R.report_markdown(json.loads(json.dumps(result, default=str)), spec.get("codexLink")))
+        print(json.dumps({"market": market, "result": f"{market}-result.json", "sha256": sha, "report": report.name, "reportSha256": sha_file(report)}))
+    except (Exception, SystemExit) as error:   # after the lock every failure is recorded and consumes this market (never the other)
+        _write(RESULT_DIR / f"{market}-failure.json", {"market": market, "lockRef": ref, "consumed": True, "error": repr(error)[:500],
+                                                       "traceback": traceback.format_exc()[-4000:]})
+        raise SystemExit("FAILED_AFTER_LOCK_MARKET_CONSUMED: " + repr(error)[:200]) from error
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("command", nargs="?", default="validate", choices=("validate", "readiness", "execute"))
     parser.add_argument("--market", choices=("KR", "US"))
+    parser.add_argument("--approval-comment", help="id of the repository owner's GitHub comment quoting the authorization file's sha256")
     args = parser.parse_args(argv)
     if args.command == "validate":
         validate()
@@ -296,7 +445,7 @@ def main(argv=None):
     else:
         if not args.market:
             raise SystemExit("--market required")
-        execute(args.market)
+        execute(args.market, args.approval_comment)
 
 
 if __name__ == "__main__":

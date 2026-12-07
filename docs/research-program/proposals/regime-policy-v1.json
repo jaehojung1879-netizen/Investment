@@ -4,7 +4,7 @@
  "status": "PREREGISTERED_NOT_AUTHORIZED",
  "scientificStatus": "EXPLORATORY_POLICY_COMPARISON_ON_OUTCOME_EXPOSED_HISTORY",
  "evidenceStatement": "Designed after the sealed C0/C1 results and the #289 design were read; every historical number is development evidence about a fixed policy family, never validation, never a production signal, never liveValidated.",
- "protocolSha256": "db6da909e83c5a4124b214fa8436243c5b6657501c2bc4d48b925155f9f637d9",
+ "protocolSha256": "b5661a99666c3dcfd7fc71e20995208eefcba11141cc750d6811427ea762dc61",
  "protocol": {
   "studyId": "regime-policy-v1",
   "scientificStatus": "EXPLORATORY_POLICY_COMPARISON_ON_OUTCOME_EXPOSED_HISTORY",
@@ -224,7 +224,30 @@
   "costStress": [
    1.0,
    2.0
-  ]
+  ],
+  "classificationRequirements": {
+   "candidateNeeds": [
+    "NON_INFERIOR_BOTH_AXES_AND_MEANINGFUL_ON_ONE",
+    "COST_X2",
+    "LEAVE_ONE_EPISODE_OUT"
+   ],
+   "matchedStatic": "required for exposure arms; not defined for the defensive sleeve or the satellite",
+   "missingCheck": "NOT_TESTED, never INVESTABLE_CANDIDATE",
+   "sameRuleFor": [
+    "exposure",
+    "defensive",
+    "satellite"
+   ]
+  },
+  "taxAccounting": {
+   "distributions": "taxed when paid; the net amount is reinvested and added to cost basis",
+   "tradeCosts": "buy cost added to basis; sell cost deducted from proceeds",
+   "gains": "average cost, netted per calendar year, no loss carry-forward, paid at the next year's first session",
+   "payment": "from cash first, the remainder by a pro rata sale paying sell costs; that sale's realized gain belongs to the new year",
+   "liquidation": "sell everything at the last close, sell costs paid, final-year gains tax paid",
+   "nature": "flat-rate scenario in the measurement currency; never a statement of a person's tax liability"
+  },
+  "isolation": "a defensive instrument or the satellite that fails (no data, a gap, under one year) is NOT_TESTED alone; nothing else stops"
  },
  "questions": {
   "A": "Does responding after a break starts (no prediction) improve after-cost compounding or risk? -> C0/C1 BASE vs PASSIVE and vs ex-post matched static",
@@ -305,14 +328,32 @@
       "income": 0.0,
       "cash": 0.0
      },
-     "KR_RESIDENT_US_LISTED": {
+     "USD_BASIS_FLAT_RATE_SCENARIO": {
       "gains": 0.22,
       "income": 0.15,
       "cash": 0.154
      }
     }
    },
-   "fx": "USD is the measurement currency; an unhedged KRW reading is out of this packet (DEXKOUS is a noon-New-York rate, timing-mismatched)"
+   "fx": "USD is the measurement currency; an unhedged KRW reading is out of this packet (DEXKOUS is a noon-New-York rate, timing-mismatched)",
+   "taxScenarioNature": "USD 기준 정률 시나리오(양도 22%, 분배 15%, 현금이자 15.4%; 기존 값 유지)이며 한국 거주자의 실제 원화 세금이 아니다. 실제 해외 상장 ETF 양도세는 원화 환산 손익(환차손익 포함)에 연 250만원 기본공제를 적용하고, 분배금은 미국 원천징수 후 외국납부세액공제를 받으며, 금융소득 연 2천만원 초과 종합과세는 계좌 규모에 달린다. 이 패킷은 원화 세액을 계산하지 않는다.",
+   "inputSha256": {
+    "data/kr-market-risk-anatomy-v1/sources/FRED_DGS10/normalized.csv": "db7dc41d9d40ad5608e0ead00086ec15f5969cf785aa378f05cda576a160bc92",
+    "data/kr-market-risk-anatomy-v1/sources/FRED_DGS3MO/normalized.csv": "7ce2bdbe2547e4fc16c18a36295871d16099d60f51f10edfc2cd8d42218dc06c",
+    "data/kr-market-risk-anatomy-v1/sources/FRED_VIXCLS/normalized.csv": "dd0ccfe0a13f5e72a842dc27d53733748f24fb380808a7b2fb9babb40caa00ef",
+    "docs/research-program/results/rp1-c1-us-exposure-formal-20261024/payload/result.json.gz.b64": "c71e8814ea37ffee9e7e007a5a890285e7947dcd7795a1978d96aa02bb0cff1d"
+   },
+   "requiredSources": [
+    "YAHOO ^GSPC",
+    "YAHOO SPY",
+    "FRED DTB3"
+   ],
+   "optionalSources": [
+    "YAHOO DVY",
+    "YAHOO SPLV",
+    "YAHOO COWZ",
+    "YAHOO SPMO"
+   ]
   },
   "KR": {
    "order": 2,
@@ -343,14 +384,24 @@
       "income": 0.0,
       "cash": 0.0
      },
-     "KR_RESIDENT_KR_LISTED_EQUITY_ETF": {
+     "KRW_KR_LISTED_DOMESTIC_EQUITY_ETF_SCENARIO": {
       "gains": 0.0,
       "income": 0.154,
       "cash": 0.154
      }
     }
    },
-   "costsReason": "the sealed KR market-model costs (conservative for an ETF); 2x stress is the only sensitivity"
+   "costsReason": "the sealed KR market-model costs (conservative for an ETF); 2x stress is the only sensitivity",
+   "taxScenarioNature": "원화 기준 국내 상장 국내주식형 ETF 개인 시나리오: 매매차익 비과세, 분배금·현금이자 15.4%. 금융소득 연 2천만원 초과 종합과세와 ISA·연금계좌 과세이연은 반영하지 않는다.",
+   "inputSha256": {
+    "data/kr-market-risk-anatomy-v1/sources/FDR_KS200/normalized.csv": "729a94b81dd45d1c5d1ab2ff692ec249bd5c9c4f24598d648d7f88010f193478",
+    "data/kr-market-risk-anatomy-v1/sources/FRED_DGS10/normalized.csv": "db7dc41d9d40ad5608e0ead00086ec15f5969cf785aa378f05cda576a160bc92",
+    "data/kr-market-risk-anatomy-v1/sources/FRED_DGS3MO/normalized.csv": "7ce2bdbe2547e4fc16c18a36295871d16099d60f51f10edfc2cd8d42218dc06c",
+    "data/kr-market-risk-anatomy-v1/sources/FRED_VIXCLS/normalized.csv": "dd0ccfe0a13f5e72a842dc27d53733748f24fb380808a7b2fb9babb40caa00ef",
+    "data/kr-market-risk-anatomy-v1/sources/YAHOO_069500/normalized.csv": "d13d2c4e4df7f30eee0282749ffadb7e7b900267ebb77103028c1ccc1da278c3",
+    "docs/audits/kr-alpha-atlas-phase-c-integrity/benchmark-reconciliation-corrected.json": "58580c4370ec2c5afa124f849afbc4fa7b5c879012e75ebbd48ee7c7a0e659a9",
+    "data/bok-policy-rates.json": "a7edf0e532c7b54da9d962ebf12ff2552c90c783439fef99d7c761c5b9ea69ff"
+   }
   }
  },
  "metrics": [
@@ -369,8 +420,8 @@
   "ex-post exposure- and risk-matched static control (not tradable)"
  ],
  "classification": {
-  "NOT_TESTED": "input not ready or instrument refused",
-  "INVESTABLE_CANDIDATE": "non-inferior on return and MDD and meaningful on one versus its comparator, the same versus the exposure-matched static control, non-inferior at 2x costs, leave-one-episode-out sign stable; still exploratory, needs prospective receipts",
+  "NOT_TESTED": "input not ready, instrument refused, or the frozen bar met but a required robustness check could not be run (an unverified comparison is never INVESTABLE_CANDIDATE)",
+  "INVESTABLE_CANDIDATE": "non-inferior on return and MDD and meaningful on one versus its comparator; the same versus the exposure-matched static control (exposure arms only); non-inferior at 2x costs on both sides; leave-one-episode-out sign stable. The same bar for exposure arms, the defensive sleeve and the satellite. Still exploratory, needs prospective receipts.",
   "RISK_ONLY_TRADEOFF": "meaningful drawdown protection with a return loss beyond 0.50 pp/yr",
   "NOT_SUPPORTED": "the frozen bar was not met on this history; never read as proof of no effect"
  },
@@ -387,8 +438,36 @@
  "execution": {
   "authorized": false,
   "authorizationFile": "docs/research-program/authorizations/regime-policy-v1.json",
-  "oneShot": "one execution per market; the marker is written before the first value is read; no retry for a result, no threshold change after",
-  "kr": "committed inputs; runnable in the sandbox or Actions once authorized",
-  "us": "vendor acquisition in a GitHub Actions run on main (Yahoo rate-limits the authoring sandbox)"
- }
+  "ownerApproval": "the repository owner's GitHub comment (author_association OWNER) quoting the committed authorization file's sha256; the runner reads the comment by id (--approval-comment) and refuses otherwise",
+  "oneShot": "one execution per market. Lock = ONE atomic POST /git/refs creating refs/tags/regime-policy-v1-execution-lock-<MARKET> on the executed commit (durable on GitHub, exclusive because a ref is created once; 422 refuses). Any ref under that name refuses. Taken after authorization and the pre-lock source check, before the marker and the first value. A failure after it is recorded and consumes that market only.",
+  "preLockChecks": "KR: committed inputs equal inputSha256. US: inputSha256, vendor identity probes of the required sources (a failure stops before the lock, nothing spent) and of the optional instruments (a failure is NOT_TESTED for that instrument only).",
+  "environment": "any environment with an authenticated gh CLI that reaches the sources. KR: committed inputs. US: Yahoo answers HTTP 429 to the authoring sandbox (2026-12-07), so the US pre-lock check refuses there and spends nothing; a new workflow cannot be added without editing workflow-inventory files that Phase C pins, so none is added."
+ },
+ "codexLink": [
+  {
+   "instrument": "SPLV (US 저변동)",
+   "source": "#404 국면별 알파, 실시간 국면, 학술 포트폴리오, 비용 전",
+   "prior": "대형 저변동 시장 대비 RT_BEAR −2.42%/년, RT_CORRECTION −2.62%"
+  },
+  {
+   "instrument": "DVY (US 고배당)",
+   "source": "#404 동일",
+   "prior": "대형 고배당 +1.09 / +1.92%/년 (t<1)"
+  },
+  {
+   "instrument": "COWZ (US 현금흐름 가치)",
+   "source": "#404 동일",
+   "prior": "대형 현금흐름 가치 +3.23 / +2.53%/년 (t≈0.9)"
+  },
+  {
+   "instrument": "SPMO (US 모멘텀 위성)",
+   "source": "#404 동일; IAR-ETF-v1 SPMO vs SPY는 Stage B 미실행(결과 없음)",
+   "prior": "대형 모멘텀 상승 +3.22 (t 4.07), 반등 +5.19 (t 2.62), 하락 −0.17%/년"
+  },
+  {
+   "instrument": "KODEX200 (KR, 방어·위성 NOT_TESTED)",
+   "source": "IAR-ETF-v1 KR 고배당 161510·279530 (Stage B 미실행, 원자료 비공개)",
+   "prior": "결과 없음. 이 연구의 KR 비교군에 추가하지 않는다"
+  }
+ ]
 }
