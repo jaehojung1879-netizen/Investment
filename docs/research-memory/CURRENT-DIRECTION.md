@@ -26,7 +26,7 @@
 | 항목 | 상태 | 다음 결정 |
 |---|---|---|
 | Phase 7 structural-v2 ([#413](https://github.com/jaehojung1879-netizen/Investment/pull/413)) | **연구 완료, 투자 우위 미입증.** Mission 08 `SOURCE_BLOCKED`, Mission 09 완료. SK하이닉스·삼성중공업 추가 가치평가·모형·수집은 하지 않는다. 재사용 지식 7개는 [7471380706 §2](https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7471380706)에 있다 | 종료 |
-| KODEX 200 기준선 | replay-v16 069500은 분배금이 이중 반영되어 공식 총수익보다 연 약 2.2~2.7%p 높다([감사](../weekly-decision/kodex200-benchmark-audit.md)). 2026-12-07 영향 검토 결과: 정정해도 과거에 폐기된 전략 중 비용 후 경제적 우위를 회복하는 것은 없다. 통합 D는 같은 구간 공식 대비 15.01% 대 17.51%다. #405는 이미 두 기준을 함께 보고했다 | 재실행 없음. 학습 라벨 수준 편향은 새 replay 세대가 필요하므로 별도 승인 사안이다 |
+| KODEX 200 기준선 | replay-v16 069500은 분배금이 이중 반영되어 공식 총수익보다 연 약 2.2~2.7%p 높다([감사](../weekly-decision/kodex200-benchmark-audit.md)). 2026-12-07 영향 검토 결과: 정정해도 과거에 폐기된 전략 중 비용 후 경제적 우위를 회복하는 것은 없다. 통합 D는 같은 구간 공식 대비 15.01% 대 17.51%다. #406(kr-alpha-attribution-v1)은 이미 두 기준을 함께 보고했다 | 재실행 없음. 학습 라벨 수준 편향은 새 replay 세대가 필요하므로 별도 승인 사안이다 |
 | 미국 모멘텀 ETF(SPMO) | IAR: SPY 대비 우호적, QQQ 대비 열위, 통계적으로 미확증. 수치는 비공개 Cloud에만 있다 | SPY·QQQ·SPMO와 80:20 두 혼합의 동일 기간 단회 비교 설계(#292). 비공개 자료에 접근하지 못하면 HOLD |
 | 연구 운영 | 투자 철학(가치·퀄리티·모멘텀·패시브 혼합)을 미리 배제하지 않는다. 연구 기본 수명은 2~3회다. 한 회차 지시에 목적·금지·종료 조건·승인 경계를 모두 담는다 | [철학 §7](RESEARCH-PHILOSOPHY.md) |
 
