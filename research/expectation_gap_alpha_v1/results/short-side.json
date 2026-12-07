@@ -1,0 +1,6297 @@
+{
+ "studyId": "expectation-gap-alpha-v1/short-side",
+ "evidenceClass": "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_KR_HISTORY",
+ "protocolSha256": "83678144f127c5a14ed57d950c71f6fd9738999f907a2b0333678c8ce4855664",
+ "groups": {
+  "HOLDOUT": [
+   "AUTOS",
+   "BASIC_MATERIALS",
+   "CAPITAL_GOODS_DEFENSE",
+   "CHEMICALS",
+   "COMMUNICATION_MEDIA_SOFTWARE",
+   "CONSTRUCTION_ENGINEERING",
+   "CONSUMER_RETAIL_SERVICES",
+   "ELECTRONICS_ELECTRICAL",
+   "ENERGY_UTILITIES",
+   "FOOD_BEVERAGE_TOBACCO",
+   "HEALTHCARE",
+   "HOLDINGS_BUSINESS_SERVICES",
+   "TRANSPORT_LOGISTICS"
+  ],
+  "GENERATING": [
+   "AUTO",
+   "BATTERY",
+   "BIO",
+   "COSMETICS",
+   "DEFENSE",
+   "DISPLAY",
+   "INTERNET_GAMES",
+   "PETROCHEM",
+   "POWER_EQUIP",
+   "REFINING",
+   "SEMI",
+   "SHIP",
+   "SHIPPING",
+   "STEEL"
+  ]
+ },
+ "counts": {
+  "HOLDOUT": {
+   "N1": {
+    "activeGroupMonths": 130,
+    "groupsEverActive": 9,
+    "windowStart": "2013-02-28",
+    "n1Events": 14
+   },
+   "N2": {
+    "activeGroupMonths": 64,
+    "groupsEverActive": 7,
+    "windowStart": "2019-06-28",
+    "n1Events": null
+   },
+   "N3": {
+    "activeGroupMonths": 44,
+    "groupsEverActive": 7,
+    "windowStart": "2018-10-26",
+    "n1Events": null
+   }
+  },
+  "GENERATING": {
+   "N1": {
+    "activeGroupMonths": 247,
+    "groupsEverActive": 12,
+    "windowStart": "2013-02-28",
+    "n1Events": 22
+   },
+   "N2": {
+    "activeGroupMonths": 319,
+    "groupsEverActive": 10,
+    "windowStart": "2019-02-28",
+    "n1Events": null
+   },
+   "N3": {
+    "activeGroupMonths": 52,
+    "groupsEverActive": 6,
+    "windowStart": "2018-10-26",
+    "n1Events": null
+   }
+  }
+ },
+ "results": {
+  "HOLDOUT": {
+   "N1": {
+    "windowStart": "2013-03-04",
+    "activeMonthsShare": 0.4024390243902439,
+    "meanFlaggedGroups": 0.7926829268292683,
+    "S3_relativeValue": {
+     "fee1pct": {
+      "absolute": {
+       "cagr": 0.07273176720101326,
+       "mdd": -0.36224405222624545,
+       "worst21SessionReturn": -0.2139595824657311,
+       "kodexCagr": 0.1303630574623278,
+       "kodexMdd": -0.40805500320177956
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.05233042248328007,
+        "ci95": [
+         -0.15897956017814746,
+         0.006163581812627598
+        ],
+        "relativeCagr": -0.05098476094105304,
+        "relativeCagrCi95": [
+         -0.146986205759064,
+         0.006182615768695666
+        ],
+        "cagrDifferenceReference": -0.05763129026131453,
+        "sessions": 3322,
+        "check_relCagrEqualsRatio": 6.245004513516506e-17
+       },
+       "pre2025": {
+        "annLogExcess": -0.01040457906717933,
+        "ci95": [
+         -0.048452383122609216,
+         0.017709356632239732
+        ],
+        "relativeCagr": -0.010350638672189319,
+        "relativeCagrCi95": [
+         -0.04729729704641488,
+         0.01786709707317036
+        ],
+        "cagrDifferenceReference": -0.01071142910016798,
+        "sessions": 2908,
+        "check_relCagrEqualsRatio": 8.673617379884035e-18
+       },
+       "from2025": {
+        "annLogExcess": -0.347663795549875,
+        "ci95": [
+         -0.9248911708357556,
+         0.16398726848526715
+        ],
+        "relativeCagr": -0.2936636902903417,
+        "relativeCagrCi95": [
+         -0.6034254243937706,
+         0.17819931473529996
+        ],
+        "cagrDifferenceReference": -0.6190392017192989,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 0.0
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.050605973604995816,
+       "ci95": [
+        -0.05840715822943647,
+        0.13833651539580621
+       ],
+       "relativeCagr": 0.051908331966597325,
+       "relativeCagrCi95": [
+        -0.05673418919750495,
+        0.1483619267280215
+       ],
+       "cagrDifferenceReference": 0.052935902293768544,
+       "sessions": 3322,
+       "check_relCagrEqualsRatio": 6.245004513516506e-17
+      },
+      "shortActiveSessionShare": 0.2858002406738869,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.027143567690176958,
+        "ci95": [
+         -0.047989365477256275,
+         0.09398733887803658
+        ],
+        "relativeCagr": 0.027515310174290084,
+        "relativeCagrCi95": [
+         -0.04685607674566216,
+         0.09854583700629797
+        ],
+        "cagrDifferenceReference": 0.02805999953738114,
+        "sessions": 3322,
+        "check_relCagrEqualsRatio": 9.71445146547012e-17
+       },
+       "pre2025": {
+        "annLogExcess": -0.013536685380216544,
+        "ci95": [
+         -0.049140064856453586,
+         0.012350025767105623
+        ],
+        "relativeCagr": -0.013445476473936372,
+        "relativeCagrCi95": [
+         -0.04795222807515745,
+         0.012426602251144166
+        ],
+        "cagrDifferenceReference": -0.013698932754718562,
+        "sessions": 2908,
+        "check_relCagrEqualsRatio": 4.180683577104105e-16
+       },
+       "from2025": {
+        "annLogExcess": 0.3136455519429479,
+        "ci95": [
+         -0.1364726897402549,
+         1.0610226109391265
+        ],
+        "relativeCagr": 0.36840462221893233,
+        "relativeCagrCi95": [
+         -0.12756985377182314,
+         1.8893241335174182
+        ],
+        "cagrDifferenceReference": 0.37814897853755003,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 1.3322676295501878e-15
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.04785586444462586,
+       "mdd": -0.3250270720746502,
+       "worst21SessionReturn": -0.2120635085363829,
+       "kodexCagr": 0.1303630574623278,
+       "kodexMdd": -0.40805500320177956
+      }
+     },
+     "fee3pct": {
+      "absolute": {
+       "cagr": 0.06700272733566215,
+       "mdd": -0.3757577981913076,
+       "worst21SessionReturn": -0.2153748939511767,
+       "kodexCagr": 0.1303630574623278,
+       "kodexMdd": -0.40805500320177956
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.05768534251665003,
+        "ci95": [
+         -0.1647923012766309,
+         0.0020969592332179985
+        ],
+        "relativeCagr": -0.05605307932560217,
+        "relativeCagrCi95": [
+         -0.1519301711823848,
+         0.002099159389841693
+        ],
+        "cagrDifferenceReference": -0.06336033012666564,
+        "sessions": 3322,
+        "check_relCagrEqualsRatio": 3.95516952522712e-16
+       },
+       "pre2025": {
+        "annLogExcess": -0.014361909921594139,
+        "ci95": [
+         -0.05377752152708043,
+         0.012542665687053109
+        ],
+        "relativeCagr": -0.014259269650924073,
+        "relativeCagrCi95": [
+         -0.05235708680084567,
+         0.012621654817606725
+        ],
+        "cagrDifferenceReference": -0.014756302555168244,
+        "sessions": 2908,
+        "check_relCagrEqualsRatio": 9.367506770274758e-17
+       },
+       "from2025": {
+        "annLogExcess": -0.36287233362788207,
+        "ci95": [
+         -0.9429152109383323,
+         0.15127012314680813
+        ],
+        "relativeCagr": -0.30432475783562624,
+        "relativeCagrCi95": [
+         -0.6105092689252078,
+         0.16331085283255553
+        ],
+        "cagrDifferenceReference": -0.6415125920665461,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 8.326672684688674e-16
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.045251053571625864,
+       "ci95": [
+        -0.06294097065667675,
+        0.13258587013167344
+       ],
+       "relativeCagr": 0.046290501906193465,
+       "relativeCagrCi95": [
+        -0.061001099458307985,
+        0.14177705642593313
+       ],
+       "cagrDifferenceReference": 0.04720686242841743,
+       "sessions": 3322,
+       "check_relCagrEqualsRatio": 4.163336342344337e-16
+      },
+      "shortActiveSessionShare": 0.2858002406738869,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.021845634498625043,
+        "ci95": [
+         -0.05373218888365549,
+         0.08628809248431143
+        ],
+        "relativeCagr": 0.022085997474868686,
+        "relativeCagrCi95": [
+         -0.05231412666882663,
+         0.09012033854749199
+        ],
+        "cagrDifferenceReference": 0.022523208897222702,
+        "sessions": 3322,
+        "check_relCagrEqualsRatio": 2.949029909160572e-16
+       },
+       "pre2025": {
+        "annLogExcess": -0.017431198761547893,
+        "ci95": [
+         -0.055535669695280857,
+         0.00795120237538453
+        ],
+        "relativeCagr": -0.017280154318345585,
+        "relativeCagrCi95": [
+         -0.05402171968837047,
+         0.007982897133112241
+        ],
+        "cagrDifferenceReference": -0.017605896857358916,
+        "sessions": 2908,
+        "check_relCagrEqualsRatio": 1.457167719820518e-16
+       },
+       "from2025": {
+        "annLogExcess": 0.29845308426879724,
+        "ci95": [
+         -0.15076992797658625,
+         1.0431679807733876
+        ],
+        "relativeCagr": 0.3477723039903457,
+        "relativeCagrCi95": [
+         -0.1399544516819734,
+         1.8381941316162762
+        ],
+        "cagrDifferenceReference": 0.356970932464161,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 2.7755575615628914e-16
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.04231907380446742,
+       "mdd": -0.3473560896071368,
+       "worst21SessionReturn": -0.21348023553412743,
+       "kodexCagr": 0.1303630574623278,
+       "kodexMdd": -0.40805500320177956
+      }
+     },
+     "fee6pct": {
+      "absolute": {
+       "cagr": 0.05843644326019515,
+       "mdd": -0.3955344945727326,
+       "worst21SessionReturn": -0.21749839841844465,
+       "kodexCagr": 0.1303630574623278,
+       "kodexMdd": -0.40805500320177956
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.06574610527798948,
+        "ci95": [
+         -0.17674610454911113,
+         -0.002527657697363817
+        ],
+        "relativeCagr": -0.06363142684759074,
+        "relativeCagrCi95": [
+         -0.1620074799957264,
+         -0.002524465860503004
+        ],
+        "cagrDifferenceReference": -0.07192661420213264,
+        "sessions": 3322,
+        "check_relCagrEqualsRatio": 4.718447854656915e-16
+       },
+       "pre2025": {
+        "annLogExcess": -0.02032366481334357,
+        "ci95": [
+         -0.06286565597740051,
+         0.0072840676579858585
+        ],
+        "relativeCagr": -0.020118531177145942,
+        "relativeCagrCi95": [
+         -0.06093037639406392,
+         0.0073106610088516455
+        ],
+        "cagrDifferenceReference": -0.020819799350404233,
+        "sessions": 2908,
+        "check_relCagrEqualsRatio": 1.491862189340054e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.3857320689013971,
+        "ci95": [
+         -0.9742406233100653,
+         0.12975952385474646
+        ],
+        "relativeCagr": -0.3200473182543879,
+        "relativeCagrCi95": [
+         -0.6225211065738487,
+         0.13855455519078125
+        ],
+        "cagrDifferenceReference": -0.674655542905962,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 0.0
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.03719029081028641,
+       "ci95": [
+        -0.0714216451432422,
+        0.12441699222533499
+       ],
+       "relativeCagr": 0.03789050307285223,
+       "relativeCagrCi95": [
+        -0.06893077146717239,
+        0.13248801124890291
+       ],
+       "cagrDifferenceReference": 0.03864057835295043,
+       "sessions": 3322,
+       "check_relCagrEqualsRatio": 4.579669976578771e-16
+      },
+      "shortActiveSessionShare": 0.2858002406738869,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.013872421420067943,
+        "ci95": [
+         -0.06247376710993361,
+         0.0773100873136195
+        ],
+        "relativeCagr": 0.013969089949721094,
+        "relativeCagrCi95": [
+         -0.0605622933436823,
+         0.0803770356692921
+        ],
+        "cagrDifferenceReference": 0.014245620167242734,
+        "sessions": 3322,
+        "check_relCagrEqualsRatio": 1.9081958235744878e-16
+       },
+       "pre2025": {
+        "annLogExcess": -0.023296377938893744,
+        "ci95": [
+         -0.06571509473438367,
+         0.0036309890828346483
+        ],
+        "relativeCagr": -0.023027112350350876,
+        "relativeCagrCi95": [
+         -0.06360238909888603,
+         0.0036375891094850422
+        ],
+        "cagrDifferenceReference": -0.02346118891615956,
+        "sessions": 2908,
+        "check_relCagrEqualsRatio": 3.885780586188048e-16
+       },
+       "from2025": {
+        "annLogExcess": 0.27561755690984974,
+        "ci95": [
+         -0.16944711675491336,
+         1.0210139829348663
+        ],
+        "relativeCagr": 0.31734395858155656,
+        "relativeCagrCi95": [
+         -0.15586860629260274,
+         1.7760081622578954
+        ],
+        "cagrDifferenceReference": 0.32573775285415385,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 1.942890293094024e-15
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.034041485074487454,
+       "mdd": -0.38372030055028006,
+       "worst21SessionReturn": -0.21560586322626074,
+       "kodexCagr": 0.1303630574623278,
+       "kodexMdd": -0.40805500320177956
+      }
+     },
+     "fee3pct_shortTotalLossSensitivity": {
+      "vsKodex": {
+       "annLogExcess": -0.05768534251665003,
+       "ci95": [
+        -0.1647923012766309,
+        0.0020969592332179985
+       ],
+       "relativeCagr": -0.05605307932560217,
+       "relativeCagrCi95": [
+        -0.1519301711823848,
+        0.002099159389841693
+       ],
+       "cagrDifferenceReference": -0.06336033012666564,
+       "sessions": 3322,
+       "check_relCagrEqualsRatio": 3.95516952522712e-16
+      }
+     }
+    },
+    "S2_underweight": {
+     "vsTop120CW": {
+      "full": {
+       "annLogExcess": 0.0019046254987593538,
+       "ci95": [
+        -0.0009439852293459444,
+        0.0043341540860207545
+       ],
+       "relativeCagr": 0.00190644044998917,
+       "relativeCagrCi95": [
+        -0.0009435398154550687,
+        0.004343560115993011
+       ],
+       "cagrDifferenceReference": 0.002127495332779006,
+       "sessions": 3322,
+       "check_relCagrEqualsRatio": 1.6284716630732277e-16
+      },
+      "pre2025": {
+       "annLogExcess": 8.392778271149577e-06,
+       "ci95": [
+        -0.0010612554160858976,
+        0.0017373085111935934
+       ],
+       "relativeCagr": 8.39281349061166e-06,
+       "relativeCagrCi95": [
+        -0.0010606924837127652,
+        0.0017388185059407557
+       ],
+       "cagrDifferenceReference": 8.635711271631763e-06,
+       "sessions": 2908,
+       "check_relCagrEqualsRatio": 2.0262722164217373e-17
+      },
+      "from2025": {
+       "annLogExcess": 0.01510587896599585,
+       "ci95": [
+        -0.00025925066466292603,
+        0.04710248644292666
+       ],
+       "relativeCagr": 0.015220549427459323,
+       "relativeCagrCi95": [
+        -0.0002592170621132525,
+        0.04822943288076696
+       ],
+       "cagrDifferenceReference": 0.03009483262175605,
+       "sessions": 413,
+       "check_relCagrEqualsRatio": 4.388850394221322e-16
+      }
+     },
+     "vsKodex": {
+      "full": {
+       "annLogExcess": -0.01092672228224007,
+       "ci95": [
+        -0.019777476779429162,
+        0.001165652231536812
+       ],
+       "relativeCagr": -0.010867242489169914,
+       "relativeCagrCi95": [
+        -0.019583185457816225,
+        0.0011663318681469123
+       ],
+       "cagrDifferenceReference": -0.01228392944624268,
+       "sessions": 3322,
+       "check_relCagrEqualsRatio": 1.214306433183765e-17
+      },
+      "pre2025": {
+       "annLogExcess": -0.005724417417934702,
+       "ci95": [
+        -0.017161209267854107,
+        0.002149264199269038
+       ],
+       "relativeCagr": -0.005708064159719231,
+       "relativeCagrCi95": [
+        -0.01701479446419276,
+        0.0021515755231534405
+       ],
+       "cagrDifferenceReference": -0.005907029168192635,
+       "sessions": 2908,
+       "check_relCagrEqualsRatio": 2.419939248987646e-16
+      },
+      "from2025": {
+       "annLogExcess": -0.04892048794785637,
+       "ci95": [
+        -0.08107783749361652,
+        -0.028724542539252593
+       ],
+       "relativeCagr": -0.04774315741585681,
+       "relativeCagrCi95": [
+        -0.0778780870073993,
+        -0.02831591476338829
+       ],
+       "cagrDifferenceReference": -0.10064194870346288,
+       "sessions": 413,
+       "check_relCagrEqualsRatio": 1.033895191682177e-15
+      }
+     },
+     "top120CWvsKodex": {
+      "annLogExcess": -0.012831347780999425,
+      "ci95": [
+       -0.02286778600253097,
+       0.001418700990732909
+      ],
+      "relativeCagr": -0.012749377011112938,
+      "relativeCagrCi95": [
+       -0.022608299905251778,
+       0.0014197078230585056
+      ],
+      "cagrDifferenceReference": -0.014411424779021687,
+      "sessions": 3322,
+      "check_relCagrEqualsRatio": 1.7867651802561113e-16
+     },
+     "absolute": {
+      "cagr": 0.11807912801608511,
+      "mdd": -0.40850213316334816,
+      "worst21SessionReturn": -0.3637070518518135,
+      "kodexCagr": 0.1303630574623278,
+      "kodexMdd": -0.40805500320177956
+     }
+    },
+    "events": {
+     "totalLossBound": {
+      "6m": {
+       "n": 10,
+       "groups": 7,
+       "mean": -0.005035996914991151,
+       "median": 0.006792276227737412,
+       "shareNegative": 0.5,
+       "ci95": [
+        -0.08464064208776975,
+        0.0752791067415862
+       ]
+      },
+      "12m": {
+       "n": 10,
+       "groups": 7,
+       "mean": -0.0954271612501525,
+       "median": -0.012176061839270447,
+       "shareNegative": 0.5,
+       "ci95": [
+        -0.24036114375249695,
+        0.0217093117054272
+       ]
+      },
+      "24m": {
+       "n": 9,
+       "groups": 6,
+       "mean": -0.18621971231291773,
+       "median": -0.06772465714093935,
+       "shareNegative": 0.6666666666666666,
+       "ci95": [
+        -0.4099513901017252,
+        0.011265050395843941
+       ]
+      },
+      "36m": {
+       "n": 6,
+       "groups": 6,
+       "mean": -0.052515300014440554,
+       "median": -0.031530790411941886,
+       "shareNegative": 0.6666666666666666,
+       "ci95": [
+        -0.1591868816494075,
+        0.059157445336535545
+       ]
+      },
+      "toEnd": {
+       "n": 14,
+       "groups": 9,
+       "mean": -0.36724902128783665,
+       "median": -0.4901760555520457,
+       "shareNegative": 0.8571428571428571,
+       "ci95": [
+        -0.546019832504519,
+        -0.1572296213842949
+       ]
+      }
+     },
+     "lastPriceBound": {
+      "6m": {
+       "n": 10,
+       "groups": 7,
+       "mean": -0.005035996914991151,
+       "median": 0.006792276227737412,
+       "shareNegative": 0.5,
+       "ci95": [
+        -0.08464064208776975,
+        0.0752791067415862
+       ]
+      },
+      "12m": {
+       "n": 10,
+       "groups": 7,
+       "mean": -0.0954271612501525,
+       "median": -0.012176061839270447,
+       "shareNegative": 0.5,
+       "ci95": [
+        -0.24036114375249695,
+        0.0217093117054272
+       ]
+      },
+      "24m": {
+       "n": 9,
+       "groups": 6,
+       "mean": -0.18621971231291773,
+       "median": -0.06772465714093935,
+       "shareNegative": 0.6666666666666666,
+       "ci95": [
+        -0.4099513901017252,
+        0.011265050395843941
+       ]
+      },
+      "36m": {
+       "n": 6,
+       "groups": 6,
+       "mean": -0.052515300014440554,
+       "median": -0.031530790411941886,
+       "shareNegative": 0.6666666666666666,
+       "ci95": [
+        -0.1591868816494075,
+        0.059157445336535545
+       ]
+      },
+      "toEnd": {
+       "n": 14,
+       "groups": 9,
+       "mean": -0.36724902128783665,
+       "median": -0.4901760555520457,
+       "shareNegative": 0.8571428571428571,
+       "ci95": [
+        -0.546019832504519,
+        -0.1572296213842949
+       ]
+      }
+     },
+     "list": [
+      {
+       "group": "CAPITAL_GOODS_DEFENSE",
+       "date": "2026-04-30",
+       "out": {
+        "6m": null,
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.3842667934470335,
+         "logExcessAtLastPrice": -0.3842667934470335,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "CHEMICALS",
+       "date": "2025-05-30",
+       "out": {
+        "6m": {
+         "logExcess": 0.04790584678634509,
+         "logExcessAtLastPrice": 0.04790584678634509,
+         "end": "2025-12-05"
+        },
+        "12m": {
+         "logExcess": -0.648487430751277,
+         "logExcessAtLastPrice": -0.648487430751277,
+         "end": "2026-06-16"
+        },
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.5961355918455814,
+         "logExcessAtLastPrice": -0.5961355918455814,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "CHEMICALS",
+       "date": "2026-08-28",
+       "out": {
+        "6m": null,
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.09619404342969864,
+         "logExcessAtLastPrice": -0.09619404342969864,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "COMMUNICATION_MEDIA_SOFTWARE",
+       "date": "2019-05-31",
+       "out": {
+        "6m": {
+         "logExcess": -0.08743401167821453,
+         "logExcessAtLastPrice": -0.08743401167821453,
+         "end": "2019-12-04"
+        },
+        "12m": {
+         "logExcess": -0.19776087962987066,
+         "logExcessAtLastPrice": -0.19776087962987066,
+         "end": "2020-06-10"
+        },
+        "24m": {
+         "logExcess": -0.3127858736235568,
+         "logExcessAtLastPrice": -0.3127858736235568,
+         "end": "2021-06-16"
+        },
+        "36m": {
+         "logExcess": -0.0321914427449795,
+         "logExcessAtLastPrice": -0.0321914427449795,
+         "end": "2022-06-24"
+        },
+        "toEnd": {
+         "logExcess": -0.7102962272875134,
+         "logExcessAtLastPrice": -0.7102962272875134,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "COMMUNICATION_MEDIA_SOFTWARE",
+       "date": "2026-03-27",
+       "out": {
+        "6m": null,
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.2873850580354214,
+         "logExcessAtLastPrice": -0.2873850580354214,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "CONSTRUCTION_ENGINEERING",
+       "date": "2026-03-27",
+       "out": {
+        "6m": null,
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.2715011292183161,
+         "logExcessAtLastPrice": -0.2715011292183161,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "CONSUMER_RETAIL_SERVICES",
+       "date": "2021-02-26",
+       "out": {
+        "6m": {
+         "logExcess": 0.05115995060518363,
+         "logExcessAtLastPrice": 0.05115995060518363,
+         "end": "2021-08-30"
+        },
+        "12m": {
+         "logExcess": 0.04483942032396832,
+         "logExcessAtLastPrice": 0.04483942032396832,
+         "end": "2022-03-08"
+        },
+        "24m": {
+         "logExcess": 0.07147278660213219,
+         "logExcessAtLastPrice": 0.07147278660213219,
+         "end": "2023-03-14"
+        },
+        "36m": {
+         "logExcess": 0.0042744555188565445,
+         "logExcessAtLastPrice": 0.0042744555188565445,
+         "end": "2024-03-22"
+        },
+        "toEnd": {
+         "logExcess": -0.4400838869427026,
+         "logExcessAtLastPrice": -0.4400838869427026,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "ELECTRONICS_ELECTRICAL",
+       "date": "2019-11-29",
+       "out": {
+        "6m": {
+         "logExcess": -0.008139148124735242,
+         "logExcessAtLastPrice": -0.008139148124735242,
+         "end": "2020-06-08"
+        },
+        "12m": {
+         "logExcess": 0.036384752995476485,
+         "logExcessAtLastPrice": 0.036384752995476485,
+         "end": "2020-12-08"
+        },
+        "24m": {
+         "logExcess": 0.24348245745113206,
+         "logExcessAtLastPrice": 0.24348245745113206,
+         "end": "2021-12-15"
+        },
+        "36m": {
+         "logExcess": 0.18635756384740942,
+         "logExcessAtLastPrice": 0.18635756384740942,
+         "end": "2022-12-22"
+        },
+        "toEnd": {
+         "logExcess": 0.43313584044245307,
+         "logExcessAtLastPrice": 0.43313584044245307,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "ELECTRONICS_ELECTRICAL",
+       "date": "2024-03-29",
+       "out": {
+        "6m": {
+         "logExcess": 0.021723700580210066,
+         "logExcessAtLastPrice": 0.021723700580210066,
+         "end": "2024-10-10"
+        },
+        "12m": {
+         "logExcess": -0.1773691354108418,
+         "logExcessAtLastPrice": -0.1773691354108418,
+         "end": "2025-04-16"
+        },
+        "24m": {
+         "logExcess": 0.10328955637346902,
+         "logExcessAtLastPrice": 0.10328955637346902,
+         "end": "2026-04-29"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": 0.43560152997673274,
+         "logExcessAtLastPrice": 0.43560152997673274,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "ENERGY_UTILITIES",
+       "date": "2020-05-29",
+       "out": {
+        "6m": {
+         "logExcess": -0.26885927571561075,
+         "logExcessAtLastPrice": -0.26885927571561075,
+         "end": "2020-12-01"
+        },
+        "12m": {
+         "logExcess": -0.19965429533437068,
+         "logExcessAtLastPrice": -0.19965429533437068,
+         "end": "2021-06-07"
+        },
+        "24m": {
+         "logExcess": -0.04294676782004182,
+         "logExcessAtLastPrice": -0.04294676782004182,
+         "end": "2022-06-15"
+        },
+        "36m": {
+         "logExcess": -0.27722752435462455,
+         "logExcessAtLastPrice": -0.27722752435462455,
+         "end": "2023-06-21"
+        },
+        "toEnd": {
+         "logExcess": -0.5402682241613888,
+         "logExcessAtLastPrice": -0.5402682241613888,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "FOOD_BEVERAGE_TOBACCO",
+       "date": "2019-05-31",
+       "out": {
+        "6m": {
+         "logExcess": -0.07389361722814733,
+         "logExcessAtLastPrice": -0.07389361722814733,
+         "end": "2019-12-04"
+        },
+        "12m": {
+         "logExcess": -0.06073687667401738,
+         "logExcessAtLastPrice": -0.06073687667401738,
+         "end": "2020-06-10"
+        },
+        "24m": {
+         "logExcess": -0.41404945064142723,
+         "logExcessAtLastPrice": -0.41404945064142723,
+         "end": "2021-06-16"
+        },
+        "36m": {
+         "logExcess": -0.16543471427440098,
+         "logExcessAtLastPrice": -0.16543471427440098,
+         "end": "2022-06-24"
+        },
+        "toEnd": {
+         "logExcess": -0.9077550314577346,
+         "logExcessAtLastPrice": -0.9077550314577346,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "FOOD_BEVERAGE_TOBACCO",
+       "date": "2024-02-29",
+       "out": {
+        "6m": {
+         "logExcess": 0.14032085280482245,
+         "logExcessAtLastPrice": 0.14032085280482245,
+         "end": "2024-09-04"
+        },
+        "12m": {
+         "logExcess": 0.09920491344699812,
+         "logExcessAtLastPrice": 0.09920491344699812,
+         "end": "2025-03-19"
+        },
+        "24m": {
+         "logExcess": -0.4053208245140215,
+         "logExcessAtLastPrice": -0.4053208245140215,
+         "end": "2026-04-01"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.637277411526645,
+         "logExcessAtLastPrice": -0.637277411526645,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "TRANSPORT_LOGISTICS",
+       "date": "2021-05-28",
+       "out": {
+        "6m": {
+         "logExcess": -0.09871392670136424,
+         "logExcessAtLastPrice": -0.09871392670136424,
+         "end": "2021-12-01"
+        },
+        "12m": {
+         "logExcess": 0.10294517143571004,
+         "logExcessAtLastPrice": 0.10294517143571004,
+         "end": "2022-06-08"
+        },
+        "24m": {
+         "logExcess": -0.06772465714093935,
+         "logExcessAtLastPrice": -0.06772465714093935,
+         "end": "2023-06-14"
+        },
+        "36m": {
+         "logExcess": -0.030870138078904263,
+         "logExcessAtLastPrice": -0.030870138078904263,
+         "end": "2024-06-25"
+        },
+        "toEnd": {
+         "logExcess": -0.5751949608618536,
+         "logExcessAtLastPrice": -0.5751949608618536,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "TRANSPORT_LOGISTICS",
+       "date": "2024-05-31",
+       "out": {
+        "6m": {
+         "logExcess": 0.22556965952159938,
+         "logExcessAtLastPrice": 0.22556965952159938,
+         "end": "2024-12-06"
+        },
+        "12m": {
+         "logExcess": 0.04636274709669929,
+         "logExcessAtLastPrice": 0.04636274709669929,
+         "end": "2025-06-19"
+        },
+        "24m": {
+         "logExcess": -0.8513946375030061,
+         "logExcessAtLastPrice": -0.8513946375030061,
+         "end": "2026-07-01"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.5638653102350096,
+         "logExcessAtLastPrice": -0.5638653102350096,
+         "end": "2026-09-14"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "N2": {
+    "windowStart": "2019-07-01",
+    "activeMonthsShare": 0.5795454545454546,
+    "meanFlaggedGroups": 0.6931818181818182,
+    "S3_relativeValue": {
+     "fee1pct": {
+      "absolute": {
+       "cagr": 0.20485828476590373,
+       "mdd": -0.39328952192172206,
+       "worst21SessionReturn": -0.2438640312700766,
+       "kodexCagr": 0.2335283209382637,
+       "kodexMdd": -0.4080550032017797
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.02351666252084931,
+        "ci95": [
+         -0.15436803408755528,
+         0.08350437313562431
+        ],
+        "relativeCagr": -0.02324230071227935,
+        "relativeCagrCi95": [
+         -0.14304342626334662,
+         0.08708996927435392
+        ],
+        "cagrDifferenceReference": -0.02867003617235997,
+        "sessions": 1769,
+        "check_relCagrEqualsRatio": 1.7694179454963432e-16
+       },
+       "pre2025": {
+        "annLogExcess": 0.015772924028718095,
+        "ci95": [
+         -0.15391488993838132,
+         0.1207219604207481
+        ],
+        "relativeCagr": 0.01589797319350007,
+        "relativeCagrCi95": [
+         -0.14265501340900186,
+         0.12831115359227632
+        ],
+        "cagrDifferenceReference": 0.01666489965922313,
+        "sessions": 1355,
+        "check_relCagrEqualsRatio": 2.1163626406917047e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.1524776950564056,
+        "ci95": [
+         -0.6267723837562604,
+         0.4168375934191717
+        ],
+        "relativeCagr": -0.14142195572233054,
+        "relativeCagrCi95": [
+         -0.465686419918556,
+         0.5171560967915619
+        ],
+        "cagrDifferenceReference": -0.29811562501778277,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 4.163336342344337e-16
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.1650360910133609,
+       "ci95": [
+        -0.047211165232266775,
+        0.3838075796437071
+       ],
+       "relativeCagr": 0.17943568497232087,
+       "relativeCagrCi95": [
+        -0.04611405122630219,
+        0.4678629677907461
+       ],
+       "cagrDifferenceReference": 0.18330340041103543,
+       "sessions": 1769,
+       "check_relCagrEqualsRatio": 4.440892098500626e-16
+      },
+      "shortActiveSessionShare": 0.2870036101083033,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.05047600171183728,
+        "ci95": [
+         -0.0029242277210953346,
+         0.15476389269578908
+        ],
+        "relativeCagr": 0.05177162233365975,
+        "relativeCagrCi95": [
+         -0.002919956331732373,
+         0.16738230107564195
+        ],
+        "cagrDifferenceReference": 0.05288755366592501,
+        "sessions": 1769,
+        "check_relCagrEqualsRatio": 6.869504964868156e-16
+       },
+       "pre2025": {
+        "annLogExcess": 0.10376502020004494,
+        "ci95": [
+         0.005653275208429079,
+         0.19156619420398524
+        ],
+        "relativeCagr": 0.10933975185383266,
+        "relativeCagrCi95": [
+         0.0056692851239880495,
+         0.21114500126590033
+        ],
+        "cagrDifferenceReference": 0.11153321023521023,
+        "sessions": 1355,
+        "check_relCagrEqualsRatio": 7.216449660063518e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.12423621148382777,
+        "ci95": [
+         -0.22945873613865425,
+         0.1843318152713546
+        ],
+        "relativeCagr": -0.11682879893771668,
+        "relativeCagrCi95": [
+         -0.20503622876411357,
+         0.20241473648193123
+        ],
+        "cagrDifferenceReference": -0.11991893781346707,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 6.522560269672795e-16
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.07444243802079331,
+       "mdd": -0.33438811197748186,
+       "worst21SessionReturn": -0.2420317324797956,
+       "kodexCagr": 0.2335283209382637,
+       "kodexMdd": -0.4080550032017797
+      }
+     },
+     "fee3pct": {
+      "absolute": {
+       "cagr": 0.19270156209695588,
+       "mdd": -0.3991493692004636,
+       "worst21SessionReturn": -0.24519188558423666,
+       "kodexCagr": 0.2335283209382637,
+       "kodexMdd": -0.4080550032017797
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.03365766222741538,
+        "ci95": [
+         -0.165770546583544,
+         0.07649371406257256
+        ],
+        "relativeCagr": -0.03309754478134174,
+        "relativeCagrCi95": [
+         -0.15275938585855017,
+         0.0794954046752714
+        ],
+        "cagrDifferenceReference": -0.04082675884130782,
+        "sessions": 1769,
+        "check_relCagrEqualsRatio": 2.2898349882893854e-16
+       },
+       "pre2025": {
+        "annLogExcess": 0.005500693313802478,
+        "ci95": [
+         -0.1676421262392611,
+         0.11257370671053757
+        ],
+        "relativeCagr": 0.005515849905111931,
+        "relativeCagrCi95": [
+         -0.15434358121914282,
+         0.11915474308754642
+        ],
+        "cagrDifferenceReference": 0.00578193736303434,
+        "sessions": 1355,
+        "check_relCagrEqualsRatio": 3.7296554733501353e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.16221269714406847,
+        "ci95": [
+         -0.6386591932613113,
+         0.40873420191107324
+        ],
+        "relativeCagr": -0.14973966263952268,
+        "relativeCagrCi95": [
+         -0.4720001045362997,
+         0.5049116646764057
+        ],
+        "cagrDifferenceReference": -0.3156492419421726,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 8.326672684688674e-17
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.15489509130679485,
+       "ci95": [
+        -0.05111956136065573,
+        0.37072823610029143
+       ],
+       "relativeCagr": 0.16753547005961505,
+       "relativeCagrCi95": [
+        -0.04983493928661643,
+        0.448789291253537
+       ],
+       "cagrDifferenceReference": 0.17114667774208758,
+       "sessions": 1769,
+       "check_relCagrEqualsRatio": 9.43689570931383e-16
+      },
+      "shortActiveSessionShare": 0.2870036101083033,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.04109698544469037,
+        "ci95": [
+         -0.010110215558786844,
+         0.14417053876210248
+        ],
+        "relativeCagr": 0.041953154935318274,
+        "relativeCagrCi95": [
+         -0.010059279133406316,
+         0.15508107782612632
+        ],
+        "cagrDifferenceReference": 0.04285745033827082,
+        "sessions": 1769,
+        "check_relCagrEqualsRatio": 1.3877787807814457e-17
+       },
+       "pre2025": {
+        "annLogExcess": 0.09448466945864437,
+        "ci95": [
+         -0.0025541992972540357,
+         0.17917277631021641
+        ],
+        "relativeCagr": 0.099092313323669,
+        "relativeCagrCi95": [
+         -0.002550940105694451,
+         0.19622740607162967
+        ],
+        "cagrDifferenceReference": 0.10108019843868665,
+        "sessions": 1355,
+        "check_relCagrEqualsRatio": 2.498001805406602e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.1339616461617576,
+        "ci95": [
+         -0.24157499914957795,
+         0.1755169313942116
+        ],
+        "relativeCagr": -0.12537639086752314,
+        "relativeCagrCi95": [
+         -0.21461010199436675,
+         0.19186216836864478
+        ],
+        "cagrDifferenceReference": -0.12869261480411887,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 8.604228440844963e-16
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.06441233469313912,
+       "mdd": -0.341484737614266,
+       "worst21SessionReturn": -0.24336098421310703,
+       "kodexCagr": 0.2335283209382637,
+       "kodexMdd": -0.4080550032017797
+      }
+     },
+     "fee6pct": {
+      "absolute": {
+       "cagr": 0.1744328845831049,
+       "mdd": -0.4082500331705152,
+       "worst21SessionReturn": -0.24718398447624002,
+       "kodexCagr": 0.2335283209382637,
+       "kodexMdd": -0.4080550032017797
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.049093236880139016,
+        "ci95": [
+         -0.18322921688658841,
+         0.06692876267584315
+        ],
+        "relativeCagr": -0.047907644560773684,
+        "relativeCagrCi95": [
+         -0.16742270691151037,
+         0.0692193071391446
+        ],
+        "cagrDifferenceReference": -0.05909543635515879,
+        "sessions": 1769,
+        "check_relCagrEqualsRatio": 4.371503159461554e-16
+       },
+       "pre2025": {
+        "annLogExcess": -0.010190860843269525,
+        "ci95": [
+         -0.19195387589655918,
+         0.10239846114341503
+        ],
+        "relativeCagr": -0.010139109965428248,
+        "relativeCagrCi95": [
+         -0.1746550640910389,
+         0.10782480893430162
+        ],
+        "cagrDifferenceReference": -0.010628225884591114,
+        "sessions": 1355,
+        "check_relCagrEqualsRatio": 3.0184188481996443e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.176845810165462,
+        "ci95": [
+         -0.6566100938427217,
+         0.39768292778202075
+        ],
+        "relativeCagr": -0.1620910283912395,
+        "relativeCagrCi95": [
+         -0.4813936149394196,
+         0.48837203366089244
+        ],
+        "cagrDifferenceReference": -0.3416857587057083,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 6.106226635438361e-16
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.1394595166540712,
+       "ci95": [
+        -0.06364247797174226,
+        0.3562139251675227
+       ],
+       "relativeCagr": 0.14965226300570536,
+       "relativeCagrCi95": [
+        -0.06165958306333955,
+        0.4279129821165932
+       ],
+       "cagrDifferenceReference": 0.1528780002282366,
+       "sessions": 1769,
+       "check_relCagrEqualsRatio": 1.1379786002407855e-15
+      },
+      "shortActiveSessionShare": 0.2870036101083033,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.026871306359796638,
+        "ci95": [
+         -0.019936089936027943,
+         0.1290233328302352
+        ],
+        "relativeCagr": 0.027235595568419094,
+        "relativeCagrCi95": [
+         -0.019738680131476775,
+         0.13771667000595259
+        ],
+        "cagrDifferenceReference": 0.0278226556812311,
+        "sessions": 1769,
+        "check_relCagrEqualsRatio": 1.2802259252708836e-15
+       },
+       "pre2025": {
+        "annLogExcess": 0.080368283176971,
+        "ci95": [
+         -0.014736243616124795,
+         0.16097129895259407
+        ],
+        "relativeCagr": 0.08368609755129866,
+        "relativeCagrCi95": [
+         -0.014628196565169567,
+         0.17465125460871345
+        ],
+        "cagrDifferenceReference": 0.08536491947074043,
+        "sessions": 1355,
+        "check_relCagrEqualsRatio": 1.915134717478395e-15
+       },
+       "from2025": {
+        "annLogExcess": -0.14858034565209557,
+        "ci95": [
+         -0.2597534388391319,
+         0.16092757348791567
+        ],
+        "relativeCagr": -0.1380692479999706,
+        "relativeCagrCi95": [
+         -0.2287582793833819,
+         0.17459989355967168
+        ],
+        "cagrDifferenceReference": -0.14172119987031184,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 8.326672684688674e-16
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.0493775400360994,
+       "mdd": -0.3520109994336258,
+       "worst21SessionReturn": -0.2453551792458175,
+       "kodexCagr": 0.2335283209382637,
+       "kodexMdd": -0.4080550032017797
+      }
+     },
+     "fee3pct_shortTotalLossSensitivity": {
+      "vsKodex": {
+       "annLogExcess": -0.03365766222741538,
+       "ci95": [
+        -0.165770546583544,
+        0.07649371406257256
+       ],
+       "relativeCagr": -0.03309754478134174,
+       "relativeCagrCi95": [
+        -0.15275938585855017,
+        0.0794954046752714
+       ],
+       "cagrDifferenceReference": -0.04082675884130782,
+       "sessions": 1769,
+       "check_relCagrEqualsRatio": 2.2898349882893854e-16
+      }
+     }
+    },
+    "S2_underweight": {
+     "vsTop120CW": {
+      "full": {
+       "annLogExcess": 0.0020518878202756535,
+       "ci95": [
+        -0.0009281021442171264,
+        0.0055716351426600245
+       ],
+       "relativeCagr": 0.0020539943826526474,
+       "relativeCagrCi95": [
+        -0.0009276715906316128,
+        0.0055871855687607535
+       ],
+       "cagrDifferenceReference": 0.0024858680472306105,
+       "sessions": 1769,
+       "check_relCagrEqualsRatio": 1.231653667943533e-16
+      },
+      "pre2025": {
+       "annLogExcess": 0.003557478146669875,
+       "ci95": [
+        -0.00046110051974328643,
+        0.007600139711962887
+       ],
+       "relativeCagr": 0.003563813482430376,
+       "relativeCagrCi95": [
+        -0.00046099422923612975,
+        0.007629094079716056
+       ],
+       "cagrDifferenceReference": 0.003714475956164698,
+       "sessions": 1355,
+       "check_relCagrEqualsRatio": 3.5735303605122226e-16
+      },
+      "from2025": {
+       "annLogExcess": -0.0023794316624420058,
+       "ci95": [
+        -0.002353904663876914,
+        0.002559245527478709
+       ],
+       "relativeCagr": -0.0023766030588583146,
+       "relativeCagrCi95": [
+        -0.0023511364027938323,
+        0.002562523191833185
+       ],
+       "cagrDifferenceReference": -0.0046991385958568,
+       "sessions": 413,
+       "check_relCagrEqualsRatio": 9.13331910101789e-16
+      }
+     },
+     "vsKodex": {
+      "full": {
+       "annLogExcess": -0.016991192059743046,
+       "ci95": [
+        -0.03580638239323494,
+        0.006349627631322817
+       ],
+       "relativeCagr": -0.016847655856115938,
+       "relativeCagrCi95": [
+        -0.03517291708958621,
+        0.006369829251806116
+       ],
+       "cagrDifferenceReference": -0.020782060639940925,
+       "sessions": 1769,
+       "check_relCagrEqualsRatio": 4.2327252813834093e-16
+      },
+      "pre2025": {
+       "annLogExcess": -0.0021491513956474854,
+       "ci95": [
+        -0.022214921208465972,
+        0.0095338081806429
+       ],
+       "relativeCagr": -0.002146843623333523,
+       "relativeCagrCi95": [
+        -0.021969986930886778,
+        0.009579399701610609
+       ],
+       "cagrDifferenceReference": -0.0022504084722905215,
+       "sessions": 1355,
+       "check_relCagrEqualsRatio": 3.152859917587847e-16
+      },
+      "from2025": {
+       "annLogExcess": -0.06640579857629385,
+       "ci95": [
+        -0.11711045768447143,
+        -0.03504044327938594
+       ],
+       "relativeCagr": -0.06424893921326272,
+       "relativeCagrCi95": [
+        -0.11051306293049536,
+        -0.03443363520236993
+       ],
+       "cagrDifferenceReference": -0.13543591992107595,
+       "sessions": 413,
+       "check_relCagrEqualsRatio": 7.494005416219807e-16
+      }
+     },
+     "top120CWvsKodex": {
+      "annLogExcess": -0.019043079880018705,
+      "ci95": [
+       -0.038137865021686444,
+       0.004837500276099262
+      ],
+      "relativeCagr": -0.018862905935935672,
+      "relativeCagrCi95": [
+       -0.03741977440066575,
+       0.004849219870786754
+      ],
+      "cagrDifferenceReference": -0.023267928687171535,
+      "sessions": 1769,
+      "check_relCagrEqualsRatio": 3.0878077872387166e-16
+     },
+     "absolute": {
+      "cagr": 0.21274626029832278,
+      "mdd": -0.404831859305401,
+      "worst21SessionReturn": -0.3596482875886301,
+      "kodexCagr": 0.2335283209382637,
+      "kodexMdd": -0.4080550032017797
+     }
+    },
+    "events": {
+     "totalLossBound": {
+      "6m": {
+       "n": 7,
+       "groups": 5,
+       "mean": -0.15584529907848702,
+       "median": -0.15810203355455127,
+       "shareNegative": 0.8571428571428571,
+       "ci95": [
+        -0.24178464707110078,
+        -0.08022090305114199
+       ]
+      },
+      "12m": {
+       "n": 6,
+       "groups": 5,
+       "mean": -0.1266503078851194,
+       "median": -0.12003138415441039,
+       "shareNegative": 0.6666666666666666,
+       "ci95": [
+        -0.5425865230589141,
+        0.2304104930832378
+       ]
+      },
+      "24m": {
+       "n": 4,
+       "groups": 4,
+       "mean": -0.2055819247502092,
+       "median": -0.2178572144368494,
+       "shareNegative": 1.0,
+       "ci95": [
+        -0.3169648286694545,
+        -0.09419902083096386
+       ]
+      },
+      "36m": {
+       "n": 2,
+       "groups": 2,
+       "mean": -0.3099918032685306,
+       "median": -0.3099918032685306,
+       "shareNegative": 1.0,
+       "ci95": [
+        -0.38636989329050037,
+        -0.23361371324656086
+       ]
+      },
+      "toEnd": {
+       "n": 8,
+       "groups": 5,
+       "mean": -0.3424478609050875,
+       "median": -0.3704124959223922,
+       "shareNegative": 0.75,
+       "ci95": [
+        -0.6003070483767078,
+        -0.0670436766313537
+       ]
+      }
+     },
+     "lastPriceBound": {
+      "6m": {
+       "n": 7,
+       "groups": 5,
+       "mean": -0.15584529907848702,
+       "median": -0.15810203355455127,
+       "shareNegative": 0.8571428571428571,
+       "ci95": [
+        -0.24178464707110078,
+        -0.08022090305114199
+       ]
+      },
+      "12m": {
+       "n": 6,
+       "groups": 5,
+       "mean": -0.1266503078851194,
+       "median": -0.12003138415441039,
+       "shareNegative": 0.6666666666666666,
+       "ci95": [
+        -0.5425865230589141,
+        0.2304104930832378
+       ]
+      },
+      "24m": {
+       "n": 4,
+       "groups": 4,
+       "mean": -0.2055819247502092,
+       "median": -0.2178572144368494,
+       "shareNegative": 1.0,
+       "ci95": [
+        -0.3169648286694545,
+        -0.09419902083096386
+       ]
+      },
+      "36m": {
+       "n": 2,
+       "groups": 2,
+       "mean": -0.3099918032685306,
+       "median": -0.3099918032685306,
+       "shareNegative": 1.0,
+       "ci95": [
+        -0.38636989329050037,
+        -0.23361371324656086
+       ]
+      },
+      "toEnd": {
+       "n": 8,
+       "groups": 5,
+       "mean": -0.3424478609050875,
+       "median": -0.3704124959223922,
+       "shareNegative": 0.75,
+       "ci95": [
+        -0.6003070483767078,
+        -0.0670436766313537
+       ]
+      }
+     },
+     "list": [
+      {
+       "group": "CAPITAL_GOODS_DEFENSE",
+       "date": "2024-09-27",
+       "out": {
+        "6m": {
+         "logExcess": 0.030009188647869205,
+         "logExcessAtLastPrice": 0.030009188647869205,
+         "end": "2025-04-09"
+        },
+        "12m": {
+         "logExcess": 0.5935859163914977,
+         "logExcessAtLastPrice": 0.5935859163914977,
+         "end": "2025-10-17"
+        },
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.050020871675120905,
+         "logExcessAtLastPrice": -0.050020871675120905,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "CAPITAL_GOODS_DEFENSE",
+       "date": "2026-08-28",
+       "out": {
+        "6m": null,
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": 0.04525614369876977,
+         "logExcessAtLastPrice": 0.04525614369876977,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "CONSTRUCTION_ENGINEERING",
+       "date": "2022-08-26",
+       "out": {
+        "6m": {
+         "logExcess": -0.11294368129906222,
+         "logExcessAtLastPrice": -0.11294368129906222,
+         "end": "2023-03-03"
+        },
+        "12m": {
+         "logExcess": -0.15823202236624548,
+         "logExcessAtLastPrice": -0.15823202236624548,
+         "end": "2023-09-04"
+        },
+        "24m": {
+         "logExcess": -0.31277436429881916,
+         "logExcessAtLastPrice": -0.31277436429881916,
+         "end": "2024-09-13"
+        },
+        "36m": {
+         "logExcess": -0.38636989329050037,
+         "logExcessAtLastPrice": -0.38636989329050037,
+         "end": "2025-09-30"
+        },
+        "toEnd": {
+         "logExcess": -0.4833223736072194,
+         "logExcessAtLastPrice": -0.4833223736072194,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "CONSTRUCTION_ENGINEERING",
+       "date": "2025-10-31",
+       "out": {
+        "6m": {
+         "logExcess": -0.18311531985606294,
+         "logExcessAtLastPrice": -0.18311531985606294,
+         "end": "2026-05-11"
+        },
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.2575026182375651,
+         "logExcessAtLastPrice": -0.2575026182375651,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "CONSUMER_RETAIL_SERVICES",
+       "date": "2020-10-30",
+       "out": {
+        "6m": {
+         "logExcess": -0.17673557109318114,
+         "logExcessAtLastPrice": -0.17673557109318114,
+         "end": "2021-05-06"
+        },
+        "12m": {
+         "logExcess": -0.15670261056306584,
+         "logExcessAtLastPrice": -0.15670261056306584,
+         "end": "2021-11-09"
+        },
+        "24m": {
+         "logExcess": -0.06545797708704804,
+         "logExcessAtLastPrice": -0.06545797708704804,
+         "end": "2022-11-16"
+        },
+        "36m": {
+         "logExcess": -0.23361371324656086,
+         "logExcessAtLastPrice": -0.23361371324656086,
+         "end": "2023-11-23"
+        },
+        "toEnd": {
+         "logExcess": -0.6235660013868886,
+         "logExcessAtLastPrice": -0.6235660013868886,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "ELECTRONICS_ELECTRICAL",
+       "date": "2023-08-25",
+       "out": {
+        "6m": {
+         "logExcess": -0.15810203355455127,
+         "logExcessAtLastPrice": -0.15810203355455127,
+         "end": "2024-03-06"
+        },
+        "12m": {
+         "logExcess": -0.08336015774575493,
+         "logExcessAtLastPrice": -0.08336015774575493,
+         "end": "2024-09-06"
+        },
+        "24m": {
+         "logExcess": -0.3211552930400899,
+         "logExcessAtLastPrice": -0.3211552930400899,
+         "end": "2025-09-23"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": 0.2776021027190649,
+         "logExcessAtLastPrice": 0.2776021027190649,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "FOOD_BEVERAGE_TOBACCO",
+       "date": "2023-08-25",
+       "out": {
+        "6m": {
+         "logExcess": -0.11587876719761644,
+         "logExcessAtLastPrice": -0.11587876719761644,
+         "end": "2024-03-06"
+        },
+        "12m": {
+         "logExcess": 0.037502793171364596,
+         "logExcessAtLastPrice": 0.037502793171364596,
+         "end": "2024-09-06"
+        },
+        "24m": {
+         "logExcess": -0.12294006457487969,
+         "logExcessAtLastPrice": -0.12294006457487969,
+         "end": "2025-09-23"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.7700621130869232,
+         "logExcessAtLastPrice": -0.7700621130869232,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "FOOD_BEVERAGE_TOBACCO",
+       "date": "2025-04-25",
+       "out": {
+        "6m": {
+         "logExcess": -0.3741509091968042,
+         "logExcessAtLastPrice": -0.3741509091968042,
+         "end": "2025-11-05"
+        },
+        "12m": {
+         "logExcess": -0.9926957661985125,
+         "logExcessAtLastPrice": -0.9926957661985125,
+         "end": "2026-05-13"
+        },
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.8779671556648172,
+         "logExcessAtLastPrice": -0.8779671556648172,
+         "end": "2026-09-14"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "N3": {
+    "windowStart": "2018-10-29",
+    "activeMonthsShare": 0.3541666666666667,
+    "meanFlaggedGroups": 0.4583333333333333,
+    "S3_relativeValue": {
+     "fee1pct": {
+      "absolute": {
+       "cagr": 0.0712511384815091,
+       "mdd": -0.3897292974158726,
+       "worst21SessionReturn": -0.32969034608378844,
+       "kodexCagr": 0.22440510978289185,
+       "kodexMdd": -0.4080550032017797
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.133627847686659,
+        "ci95": [
+         -0.2310175680931202,
+         -0.01417584136640696
+        ],
+        "relativeCagr": -0.12508439410918437,
+        "relativeCagrCi95": [
+         -0.20627447833112142,
+         -0.014075837232465553
+        ],
+        "cagrDifferenceReference": -0.15315397130138275,
+        "sessions": 1934,
+        "check_relCagrEqualsRatio": 3.3306690738754696e-16
+       },
+       "pre2025": {
+        "annLogExcess": -0.03237245567687338,
+        "ci95": [
+         -0.07002880318015837,
+         -0.004386610595291554
+        ],
+        "relativeCagr": -0.03185407652654517,
+        "relativeCagrCi95": [
+         -0.06763303561446102,
+         -0.004377003471737782
+        ],
+        "cagrDifferenceReference": -0.03366644385479378,
+        "sessions": 1520,
+        "check_relCagrEqualsRatio": 9.020562075079397e-17
+       },
+       "from2025": {
+        "annLogExcess": -0.5066104716638027,
+        "ci95": [
+         -1.1747419105519596,
+         0.01805455785041836
+        ],
+        "relativeCagr": -0.3974655709893405,
+        "relativeCagrCi95": [
+         -0.6911013071058418,
+         0.01821852668849981
+        ],
+        "cagrDifferenceReference": -0.837852202745542,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 1.1657341758564144e-15
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.04786016194229202,
+       "ci95": [
+        -0.09138428312472152,
+        0.23761475813945007
+       ],
+       "relativeCagr": 0.049023951595447056,
+       "relativeCagrCi95": [
+        -0.08733307899396965,
+        0.26822052706826643
+       ],
+       "cagrDifferenceReference": 0.05006269292480203,
+       "sessions": 1934,
+       "check_relCagrEqualsRatio": 9.020562075079397e-17
+      },
+      "shortActiveSessionShare": 0.095367027677497,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": -0.04386266220171648,
+        "ci95": [
+         -0.06425262437232175,
+         0.0040519582590568025
+        ],
+        "relativeCagr": -0.04291460755208683,
+        "relativeCagrCi95": [
+         -0.06223193346472693,
+         0.0040601785409197
+        ],
+        "cagrDifferenceReference": -0.04382390137779124,
+        "sessions": 1934,
+        "check_relCagrEqualsRatio": 4.0245584642661925e-16
+       },
+       "pre2025": {
+        "annLogExcess": -0.023897536383388828,
+        "ci95": [
+         -0.05292362153628429,
+         -0.002769690345768271
+        ],
+        "relativeCagr": -0.023614251352337388,
+        "relativeCagrCi95": [
+         -0.05154754894299143,
+         -0.0027658582921462724
+        ],
+        "cagrDifferenceReference": -0.024080807391107184,
+        "sessions": 1520,
+        "check_relCagrEqualsRatio": 8.638922910364499e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.11744826487982825,
+        "ci95": [
+         -0.30650248260599466,
+         0.31537122184374866
+        ],
+        "relativeCagr": -0.11081348727240428,
+        "relativeCagrCi95": [
+         -0.26398330906235723,
+         0.37076807557125036
+        ],
+        "cagrDifferenceReference": -0.11374452027190074,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 1.3877787807814457e-16
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": -0.02263545582108417,
+       "mdd": -0.2833119730447584,
+       "worst21SessionReturn": -0.1869847464150055,
+       "kodexCagr": 0.22440510978289185,
+       "kodexMdd": -0.4080550032017797
+      }
+     },
+     "fee3pct": {
+      "absolute": {
+       "cagr": 0.06754731998855501,
+       "mdd": -0.39192356467757283,
+       "worst21SessionReturn": -0.32969034608378867,
+       "kodexCagr": 0.22440510978289185,
+       "kodexMdd": -0.4080550032017797
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.1370913083794924,
+        "ci95": [
+         -0.2360621010770387,
+         -0.015071668061599677
+        ],
+        "relativeCagr": -0.12810938842141106,
+        "relativeCagrCi95": [
+         -0.2102683707747925,
+         -0.014958658930247153
+        ],
+        "cagrDifferenceReference": -0.15685778979433684,
+        "sessions": 1934,
+        "check_relCagrEqualsRatio": 1.1102230246251565e-16
+       },
+       "pre2025": {
+        "annLogExcess": -0.03350036449728591,
+        "ci95": [
+         -0.07222162094070537,
+         -0.004654203332699215
+        ],
+        "relativeCagr": -0.032945441257423325,
+        "relativeCagrCi95": [
+         -0.0696753064710635,
+         -0.004643389311757163
+        ],
+        "cagrDifferenceReference": -0.03481990279768854,
+        "sessions": 1520,
+        "check_relCagrEqualsRatio": 3.885780586188048e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.5186780541648033,
+        "ci95": [
+         -1.1901740412107276,
+         0.0072144409417067255
+        ],
+        "relativeCagr": -0.4046930083640418,
+        "relativeCagrCi95": [
+         -0.6958316783632073,
+         0.007240527716856382
+        ],
+        "cagrDifferenceReference": -0.8530875457955709,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 2.7755575615628914e-16
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.04439670124945865,
+       "ci95": [
+        -0.09289274684619404,
+        0.23502901256651057
+       ],
+       "relativeCagr": 0.04539698293058389,
+       "relativeCagrCi95": [
+        -0.08870876608619951,
+        0.2649454675150348
+       ],
+       "cagrDifferenceReference": 0.04635887443184794,
+       "sessions": 1934,
+       "check_relCagrEqualsRatio": 5.828670879282072e-16
+      },
+      "shortActiveSessionShare": 0.095367027677497,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": -0.04732294088252717,
+        "ci95": [
+         -0.06767771654104535,
+         0.0012238913919565427
+        ],
+        "relativeCagr": -0.04622066648989441,
+        "relativeCagrCi95": [
+         -0.06543838120134216,
+         0.0012246406526662615
+        ],
+        "cagrDifferenceReference": -0.04720001056541012,
+        "sessions": 1934,
+        "check_relCagrEqualsRatio": 9.71445146547012e-17
+       },
+       "pre2025": {
+        "annLogExcess": -0.02502496406907263,
+        "ci95": [
+         -0.055034702031311465,
+         -0.0030326921669402134
+        ],
+        "relativeCagr": -0.024714435371772075,
+        "relativeCagrCi95": [
+         -0.053547696433869474,
+         -0.003028098201251844
+        ],
+        "cagrDifferenceReference": -0.025202728178325695,
+        "sessions": 1520,
+        "check_relCagrEqualsRatio": 5.377642775528102e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.12950271738938857,
+        "ci95": [
+         -0.32114303875014205,
+         0.2998319009580851
+        ],
+        "relativeCagr": -0.121467798901078,
+        "relativeCagrCi95": [
+         -0.2746805052242479,
+         0.3496319166743351
+        ],
+        "cagrDifferenceReference": -0.12468064000660262,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 2.7755575615628914e-16
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": -0.026011565008703053,
+       "mdd": -0.2866423274227493,
+       "worst21SessionReturn": -0.18837252406160432,
+       "kodexCagr": 0.22440510978289185,
+       "kodexMdd": -0.4080550032017797
+      }
+     },
+     "fee6pct": {
+      "absolute": {
+       "cagr": 0.06200372587395697,
+       "mdd": -0.3952076745890104,
+       "worst21SessionReturn": -0.32969034608378833,
+       "kodexCagr": 0.22440510978289185,
+       "kodexMdd": -0.4080550032017797
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.14229767020633055,
+        "ci95": [
+         -0.24435096435466983,
+         -0.015939931324947528
+        ],
+        "relativeCagr": -0.13263697007743697,
+        "relativeCagrCi95": [
+         -0.216787293721305,
+         -0.015813562944994076
+        ],
+        "cagrDifferenceReference": -0.16240138390893488,
+        "sessions": 1934,
+        "check_relCagrEqualsRatio": 3.885780586188048e-16
+       },
+       "pre2025": {
+        "annLogExcess": -0.03519587810820234,
+        "ci95": [
+         -0.07570574321236444,
+         -0.0050564040140837424
+        ],
+        "relativeCagr": -0.0345837061815625,
+        "relativeCagrCi95": [
+         -0.07291103135186715,
+         -0.005043641922464607
+        ],
+        "cagrDifferenceReference": -0.03655137832930144,
+        "sessions": 1520,
+        "check_relCagrEqualsRatio": 4.2327252813834093e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.5368183037641063,
+        "ci95": [
+         -1.2166042432765352,
+         -0.006438980457264012
+        ],
+        "relativeCagr": -0.41539466693827304,
+        "relativeCagrCi95": [
+         -0.7037655991496289,
+         -0.00641829464492649
+        ],
+        "cagrDifferenceReference": -0.8756465014986563,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 5.551115123125783e-17
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.039190339422620526,
+       "ci95": [
+        -0.09509772682881494,
+        0.23113030936399026
+       ],
+       "relativeCagr": 0.03996841179984097,
+       "relativeCagrCi95": [
+        -0.09071593132250762,
+        0.26002342160244496
+       ],
+       "cagrDifferenceReference": 0.0408152803172499,
+       "sessions": 1934,
+       "check_relCagrEqualsRatio": 6.938893903907228e-17
+      },
+      "shortActiveSessionShare": 0.095367027677497,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": -0.05252450874633849,
+        "ci95": [
+         -0.07219524102298885,
+         -0.0019615009020470973
+        ],
+        "relativeCagr": -0.05116893388908972,
+        "relativeCagrCi95": [
+         -0.0696507642584892,
+         -0.001959578416343983
+        ],
+        "cagrDifferenceReference": -0.052253124058993405,
+        "sessions": 1934,
+        "check_relCagrEqualsRatio": 0.0
+       },
+       "pre2025": {
+        "annLogExcess": -0.026719752935557534,
+        "ci95": [
+         -0.058637852778441336,
+         -0.0034279788364855396
+        ],
+        "relativeCagr": -0.026365938618387447,
+        "relativeCagrCi95": [
+         -0.05695177037995839,
+         -0.003422110025002942
+        ],
+        "cagrDifferenceReference": -0.026886860823234104,
+        "sessions": 1520,
+        "check_relCagrEqualsRatio": 1.2836953722228372e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.14762318511712288,
+        "ci95": [
+         -0.3407145179329556,
+         0.28207064364194834
+        ],
+        "relativeCagr": -0.13724384694263442,
+        "relativeCagrCi95": [
+         -0.2887380682482733,
+         0.3258723811322327
+        ],
+        "cagrDifferenceReference": -0.14087396683388687,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 1.0547118733938987e-15
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": -0.031064678502286336,
+       "mdd": -0.2916192936265807,
+       "worst21SessionReturn": -0.19045472989782952,
+       "kodexCagr": 0.22440510978289185,
+       "kodexMdd": -0.4080550032017797
+      }
+     },
+     "fee3pct_shortTotalLossSensitivity": {
+      "vsKodex": {
+       "annLogExcess": -0.1370913083794924,
+       "ci95": [
+        -0.2360621010770387,
+        -0.015071668061599677
+       ],
+       "relativeCagr": -0.12810938842141106,
+       "relativeCagrCi95": [
+        -0.2102683707747925,
+        -0.014958658930247153
+       ],
+       "cagrDifferenceReference": -0.15685778979433684,
+       "sessions": 1934,
+       "check_relCagrEqualsRatio": 1.1102230246251565e-16
+      }
+     }
+    },
+    "S2_underweight": {
+     "vsTop120CW": {
+      "full": {
+       "annLogExcess": -0.0015208606809845443,
+       "ci95": [
+        -0.0033822710010360637,
+        0.00019358517724154015
+       ],
+       "relativeCagr": -0.0015197047584523662,
+       "relativeCagrCi95": [
+        -0.003376557565751154,
+        0.00019360391606113036
+       ],
+       "cagrDifferenceReference": -0.001825732240397393,
+       "sessions": 1934,
+       "check_relCagrEqualsRatio": 2.7668839441830073e-16
+      },
+      "pre2025": {
+       "annLogExcess": -0.0006439290439337361,
+       "ci95": [
+        -0.0030012627899337198,
+        0.0005530423043012283
+       ],
+       "relativeCagr": -0.0006437217661200475,
+       "relativeCagrCi95": [
+        -0.0029967635030728884,
+        0.0005531952603921651
+       ],
+       "cagrDifferenceReference": -0.0006755424383118047,
+       "sessions": 1520,
+       "check_relCagrEqualsRatio": 4.49293380277993e-16
+      },
+      "from2025": {
+       "annLogExcess": -0.004314995475534703,
+       "ci95": [
+        -0.007299131116833447,
+        0.0037461411988877038
+       ],
+       "relativeCagr": -0.004305699258409322,
+       "relativeCagrCi95": [
+        -0.007272557154223878,
+        0.0037531667559989553
+       ],
+       "cagrDifferenceReference": -0.00851344421691258,
+       "sessions": 413,
+       "check_relCagrEqualsRatio": 2.5413698923060224e-16
+      }
+     },
+     "vsKodex": {
+      "full": {
+       "annLogExcess": -0.020510906008698926,
+       "ci95": [
+        -0.036208687421771205,
+        0.0017329519317266261
+       ],
+       "relativeCagr": -0.020301988178784765,
+       "relativeCagrCi95": [
+        -0.03556099380886707,
+        0.0017344543606791682
+       ],
+       "cagrDifferenceReference": -0.024857858064855742,
+       "sessions": 1934,
+       "check_relCagrEqualsRatio": 1.734723475976807e-16
+      },
+      "pre2025": {
+       "annLogExcess": -0.007730785876753777,
+       "ci95": [
+        -0.02528235227047088,
+        0.0027917160225306792
+       ],
+       "relativeCagr": -0.007700980208154361,
+       "relativeCagrCi95": [
+        -0.02496543006617926,
+        0.002795616490527667
+       ],
+       "cagrDifferenceReference": -0.008139134643838641,
+       "sessions": 1520,
+       "check_relCagrEqualsRatio": 4.536301889679351e-16
+      },
+      "from2025": {
+       "annLogExcess": -0.06834136238938593,
+       "ci95": [
+        -0.11681436891447702,
+        -0.03890716492631482
+       ],
+       "relativeCagr": -0.06605839338266553,
+       "relativeCagrCi95": [
+        -0.11024965684350457,
+        -0.0381600025112021
+       ],
+       "cagrDifferenceReference": -0.1392502255421315,
+       "sessions": 413,
+       "check_relCagrEqualsRatio": 8.326672684688674e-17
+      }
+     },
+     "top120CWvsKodex": {
+      "annLogExcess": -0.018990045327714384,
+      "ci95": [
+       -0.03508194692767146,
+       0.003175935962984515
+      ],
+      "relativeCagr": -0.018810870389574064,
+      "relativeCagrCi95": [
+       -0.034473708897562794,
+       0.003180984590896484
+      ],
+      "cagrDifferenceReference": -0.02303212582445835,
+      "sessions": 1934,
+      "check_relCagrEqualsRatio": 1.214306433183765e-16
+     },
+     "absolute": {
+      "cagr": 0.1995472517180361,
+      "mdd": -0.40488262404302533,
+      "worst21SessionReturn": -0.35964828758863,
+      "kodexCagr": 0.22440510978289185,
+      "kodexMdd": -0.4080550032017797
+     }
+    },
+    "events": {
+     "totalLossBound": {
+      "6m": {
+       "n": 11,
+       "groups": 7,
+       "mean": 0.03499677364463645,
+       "median": -0.019065768344677228,
+       "shareNegative": 0.7272727272727273,
+       "ci95": [
+        -0.07056671819815502,
+        0.20019981469240222
+       ]
+      },
+      "12m": {
+       "n": 9,
+       "groups": 7,
+       "mean": 0.024800478167516814,
+       "median": 0.036384752995476485,
+       "shareNegative": 0.4444444444444444,
+       "ci95": [
+        -0.11371348205657099,
+        0.1472788076288743
+       ]
+      },
+      "24m": {
+       "n": 9,
+       "groups": 7,
+       "mean": -0.06675853819469527,
+       "median": 0.00025405815687590483,
+       "shareNegative": 0.4444444444444444,
+       "ci95": [
+        -0.2972169333865518,
+        0.15328200495117109
+       ]
+      },
+      "36m": {
+       "n": 6,
+       "groups": 6,
+       "mean": 0.028867056268357668,
+       "median": 0.006003973032500727,
+       "shareNegative": 0.5,
+       "ci95": [
+        -0.1017786385022982,
+        0.1489440452217598
+       ]
+      },
+      "toEnd": {
+       "n": 12,
+       "groups": 7,
+       "mean": -0.23318237222605753,
+       "median": -0.2997173133298324,
+       "shareNegative": 0.75,
+       "ci95": [
+        -0.4424893497288823,
+        0.015025237392579526
+       ]
+      }
+     },
+     "lastPriceBound": {
+      "6m": {
+       "n": 11,
+       "groups": 7,
+       "mean": 0.03499677364463645,
+       "median": -0.019065768344677228,
+       "shareNegative": 0.7272727272727273,
+       "ci95": [
+        -0.07056671819815502,
+        0.20019981469240222
+       ]
+      },
+      "12m": {
+       "n": 9,
+       "groups": 7,
+       "mean": 0.024800478167516814,
+       "median": 0.036384752995476485,
+       "shareNegative": 0.4444444444444444,
+       "ci95": [
+        -0.11371348205657099,
+        0.1472788076288743
+       ]
+      },
+      "24m": {
+       "n": 9,
+       "groups": 7,
+       "mean": -0.06675853819469527,
+       "median": 0.00025405815687590483,
+       "shareNegative": 0.4444444444444444,
+       "ci95": [
+        -0.2972169333865518,
+        0.15328200495117109
+       ]
+      },
+      "36m": {
+       "n": 6,
+       "groups": 6,
+       "mean": 0.028867056268357668,
+       "median": 0.006003973032500727,
+       "shareNegative": 0.5,
+       "ci95": [
+        -0.1017786385022982,
+        0.1489440452217598
+       ]
+      },
+      "toEnd": {
+       "n": 12,
+       "groups": 7,
+       "mean": -0.23318237222605753,
+       "median": -0.2997173133298324,
+       "shareNegative": 0.75,
+       "ci95": [
+        -0.4424893497288823,
+        0.015025237392579526
+       ]
+      }
+     },
+     "list": [
+      {
+       "group": "CAPITAL_GOODS_DEFENSE",
+       "date": "2024-03-29",
+       "out": {
+        "6m": {
+         "logExcess": -0.03521061841948004,
+         "logExcessAtLastPrice": -0.03521061841948004,
+         "end": "2024-10-10"
+        },
+        "12m": {
+         "logExcess": 0.1541617826547036,
+         "logExcessAtLastPrice": 0.1541617826547036,
+         "end": "2025-04-16"
+        },
+        "24m": {
+         "logExcess": 0.45370212619982664,
+         "logExcessAtLastPrice": 0.45370212619982664,
+         "end": "2026-04-29"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": 0.01826697733973875,
+         "logExcessAtLastPrice": 0.01826697733973875,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "COMMUNICATION_MEDIA_SOFTWARE",
+       "date": "2021-02-26",
+       "out": {
+        "6m": {
+         "logExcess": 0.12706557388238188,
+         "logExcessAtLastPrice": 0.12706557388238188,
+         "end": "2021-08-30"
+        },
+        "12m": {
+         "logExcess": 0.2990634960112585,
+         "logExcessAtLastPrice": 0.2990634960112585,
+         "end": "2022-03-08"
+        },
+        "24m": {
+         "logExcess": 0.2574719197167281,
+         "logExcessAtLastPrice": 0.2574719197167281,
+         "end": "2023-03-14"
+        },
+        "36m": {
+         "logExcess": 0.25447059878536926,
+         "logExcessAtLastPrice": 0.25447059878536926,
+         "end": "2024-03-22"
+        },
+        "toEnd": {
+         "logExcess": -0.3345693781637224,
+         "logExcessAtLastPrice": -0.3345693781637224,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "COMMUNICATION_MEDIA_SOFTWARE",
+       "date": "2024-03-29",
+       "out": {
+        "6m": {
+         "logExcess": 0.043618568896508704,
+         "logExcessAtLastPrice": 0.043618568896508704,
+         "end": "2024-10-10"
+        },
+        "12m": {
+         "logExcess": 0.15501104663014242,
+         "logExcessAtLastPrice": 0.15501104663014242,
+         "end": "2025-04-16"
+        },
+        "24m": {
+         "logExcess": -0.5358051052340475,
+         "logExcessAtLastPrice": -0.5358051052340475,
+         "end": "2026-04-29"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.65359840403479,
+         "logExcessAtLastPrice": -0.65359840403479,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "CONSTRUCTION_ENGINEERING",
+       "date": "2019-02-28",
+       "out": {
+        "6m": {
+         "logExcess": -0.08969154415584925,
+         "logExcessAtLastPrice": -0.08969154415584925,
+         "end": "2019-09-02"
+        },
+        "12m": {
+         "logExcess": -0.3711241556355997,
+         "logExcessAtLastPrice": -0.3711241556355997,
+         "end": "2020-03-09"
+        },
+        "24m": {
+         "logExcess": -0.5162934791494435,
+         "logExcessAtLastPrice": -0.5162934791494435,
+         "end": "2021-03-17"
+        },
+        "36m": {
+         "logExcess": -0.2375519773816575,
+         "logExcessAtLastPrice": -0.2375519773816575,
+         "end": "2022-03-24"
+        },
+        "toEnd": {
+         "logExcess": -0.7245416980164755,
+         "logExcessAtLastPrice": -0.7245416980164755,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "CONSTRUCTION_ENGINEERING",
+       "date": "2025-10-31",
+       "out": {
+        "6m": {
+         "logExcess": -0.18311531985606294,
+         "logExcessAtLastPrice": -0.18311531985606294,
+         "end": "2026-05-11"
+        },
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.2575026182375651,
+         "logExcessAtLastPrice": -0.2575026182375651,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "CONSUMER_RETAIL_SERVICES",
+       "date": "2020-08-28",
+       "out": {
+        "6m": {
+         "logExcess": -0.11347974781221887,
+         "logExcessAtLastPrice": -0.11347974781221887,
+         "end": "2021-03-09"
+        },
+        "12m": {
+         "logExcess": -0.09643822914774158,
+         "logExcessAtLastPrice": -0.09643822914774158,
+         "end": "2021-09-06"
+        },
+        "24m": {
+         "logExcess": 0.00025405815687590483,
+         "logExcessAtLastPrice": 0.00025405815687590483,
+         "end": "2022-09-16"
+        },
+        "36m": {
+         "logExcess": -0.04208179370597663,
+         "logExcessAtLastPrice": -0.04208179370597663,
+         "end": "2023-09-20"
+        },
+        "toEnd": {
+         "logExcess": -0.5319767372872496,
+         "logExcessAtLastPrice": -0.5319767372872496,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "CONSUMER_RETAIL_SERVICES",
+       "date": "2024-03-29",
+       "out": {
+        "6m": {
+         "logExcess": -0.003644795853583862,
+         "logExcessAtLastPrice": -0.003644795853583862,
+         "end": "2024-10-10"
+        },
+        "12m": {
+         "logExcess": -0.009486951111905093,
+         "logExcessAtLastPrice": -0.009486951111905093,
+         "end": "2025-04-16"
+        },
+        "24m": {
+         "logExcess": -0.4500888557570844,
+         "logExcessAtLastPrice": -0.4500888557570844,
+         "end": "2026-04-29"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.45515128936546567,
+         "logExcessAtLastPrice": -0.45515128936546567,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "CONSUMER_RETAIL_SERVICES",
+       "date": "2026-03-27",
+       "out": {
+        "6m": null,
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.11487615619668516,
+         "logExcessAtLastPrice": -0.11487615619668516,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "ELECTRONICS_ELECTRICAL",
+       "date": "2019-11-29",
+       "out": {
+        "6m": {
+         "logExcess": -0.008139148124735242,
+         "logExcessAtLastPrice": -0.008139148124735242,
+         "end": "2020-06-08"
+        },
+        "12m": {
+         "logExcess": 0.036384752995476485,
+         "logExcessAtLastPrice": 0.036384752995476485,
+         "end": "2020-12-08"
+        },
+        "24m": {
+         "logExcess": 0.24348245745113206,
+         "logExcessAtLastPrice": 0.24348245745113206,
+         "end": "2021-12-15"
+        },
+        "36m": {
+         "logExcess": 0.18635756384740942,
+         "logExcessAtLastPrice": 0.18635756384740942,
+         "end": "2022-12-22"
+        },
+        "toEnd": {
+         "logExcess": 0.43313584044245307,
+         "logExcessAtLastPrice": 0.43313584044245307,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "ELECTRONICS_ELECTRICAL",
+       "date": "2026-01-30",
+       "out": {
+        "6m": {
+         "logExcess": 0.7375612334775368,
+         "logExcessAtLastPrice": 0.7375612334775368,
+         "end": "2026-08-10"
+        },
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": 0.6958298421167076,
+         "logExcessAtLastPrice": 0.6958298421167076,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "ENERGY_UTILITIES",
+       "date": "2021-06-25",
+       "out": {
+        "6m": {
+         "logExcess": -0.019065768344677228,
+         "logExcessAtLastPrice": -0.019065768344677228,
+         "end": "2021-12-29"
+        },
+        "12m": {
+         "logExcess": 0.21789903826457604,
+         "logExcessAtLastPrice": 0.21789903826457604,
+         "end": "2022-07-06"
+        },
+        "24m": {
+         "logExcess": 0.024221260300812952,
+         "logExcessAtLastPrice": 0.024221260300812952,
+         "end": "2023-07-12"
+        },
+        "36m": {
+         "logExcess": 0.04794619934427895,
+         "logExcessAtLastPrice": 0.04794619934427895,
+         "end": "2024-07-23"
+        },
+        "toEnd": {
+         "logExcess": -0.2648652484959425,
+         "logExcessAtLastPrice": -0.2648652484959425,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "TRANSPORT_LOGISTICS",
+       "date": "2020-11-27",
+       "out": {
+        "6m": {
+         "logExcess": -0.07093392359881898,
+         "logExcessAtLastPrice": -0.07093392359881898,
+         "end": "2021-06-04"
+        },
+        "12m": {
+         "logExcess": -0.16226647715325934,
+         "logExcessAtLastPrice": -0.16226647715325934,
+         "end": "2021-12-07"
+        },
+        "24m": {
+         "logExcess": -0.07777122543705776,
+         "logExcessAtLastPrice": -0.07777122543705776,
+         "end": "2022-12-14"
+        },
+        "36m": {
+         "logExcess": -0.03593825327927749,
+         "logExcessAtLastPrice": -0.03593825327927749,
+         "end": "2023-12-21"
+        },
+        "toEnd": {
+         "logExcess": -0.6083395968136938,
+         "logExcessAtLastPrice": -0.6083395968136938,
+         "end": "2026-09-14"
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "GENERATING": {
+   "N1": {
+    "windowStart": "2013-03-04",
+    "activeMonthsShare": 0.573170731707317,
+    "meanFlaggedGroups": 1.5060975609756098,
+    "S3_relativeValue": {
+     "fee1pct": {
+      "absolute": {
+       "cagr": 0.053163826833555916,
+       "mdd": -0.620808401900709,
+       "worst21SessionReturn": -0.5843891735382571,
+       "kodexCagr": 0.1303630574623278,
+       "kodexMdd": -0.40805500320177956
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.07074006882252952,
+        "ci95": [
+         -0.1934150478675718,
+         0.07940813106798777
+        ],
+        "relativeCagr": -0.068295960416545,
+        "relativeCagrCi95": [
+         -0.17586015434135013,
+         0.08264609342023649
+        ],
+        "cagrDifferenceReference": -0.07719923062877188,
+        "sessions": 3322,
+        "check_relCagrEqualsRatio": 4.163336342344337e-17
+       },
+       "pre2025": {
+        "annLogExcess": -0.01283416473765718,
+        "ci95": [
+         -0.19141475936719823,
+         0.09894616128899095
+        ],
+        "relativeCagr": -0.012752158049411206,
+        "relativeCagrCi95": [
+         -0.17420998703024587,
+         0.10400685965254344
+        ],
+        "cagrDifferenceReference": -0.013196657824353641,
+        "sessions": 2908,
+        "check_relCagrEqualsRatio": 5.204170427930421e-18
+       },
+       "from2025": {
+        "annLogExcess": -0.4786362168797485,
+        "ci95": [
+         -0.9516826360551439,
+         0.023860257331507956
+        ],
+        "relativeCagr": -0.3803721461483652,
+        "relativeCagrCi95": [
+         -0.6139091737595223,
+         0.02414719082900061
+        ],
+        "cagrDifferenceReference": -0.8018194877110567,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 4.996003610813204e-16
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.032196327265746366,
+       "ci95": [
+        -0.04919911869460359,
+        0.17663394347548556
+       ],
+       "relativeCagr": 0.03272023654395395,
+       "relativeCagrCi95": [
+        -0.04800844849015979,
+        0.19319423663959825
+       ],
+       "cagrDifferenceReference": 0.033367961926311196,
+       "sessions": 3322,
+       "check_relCagrEqualsRatio": 1.1102230246251565e-16
+      },
+      "shortActiveSessionShare": 0.5192539109506619,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.051443784438111456,
+        "ci95": [
+         -0.025698296655552576,
+         0.18157036600904303
+        ],
+        "relativeCagr": 0.052790001447112246,
+        "relativeCagrCi95": [
+         -0.025370905887262308,
+         0.19909890954590168
+        ],
+        "cagrDifferenceReference": 0.05383502518421279,
+        "sessions": 3322,
+        "check_relCagrEqualsRatio": 2.983724378680108e-16
+       },
+       "pre2025": {
+        "annLogExcess": 0.02698165801848965,
+        "ci95": [
+         -0.05639943829594759,
+         0.10451421567260072
+        ],
+        "relativeCagr": 0.027348958975063512,
+        "relativeCagrCi95": [
+         -0.0548384732300031,
+         0.11017117558400549
+        ],
+        "cagrDifferenceReference": 0.02786450525849271,
+        "sessions": 2908,
+        "check_relCagrEqualsRatio": 3.469446951953614e-18
+       },
+       "from2025": {
+        "annLogExcess": 0.22381014621219975,
+        "ci95": [
+         -0.3223509517137182,
+         1.0815413125193145
+        ],
+        "relativeCagr": 0.25083352140218,
+        "relativeCagrCi95": [
+         -0.27555609911765316,
+         1.9492217220762573
+        ],
+        "cagrDifferenceReference": 0.25746810485141713,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 1.6653345369377348e-16
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.07363089009145751,
+       "mdd": -0.6192096355834913,
+       "worst21SessionReturn": -0.5828562371814956,
+       "kodexCagr": 0.1303630574623278,
+       "kodexMdd": -0.40805500320177956
+      }
+     },
+     "fee3pct": {
+      "absolute": {
+       "cagr": 0.04056709939572256,
+       "mdd": -0.6226203828422354,
+       "worst21SessionReturn": -0.5862214124285663,
+       "kodexCagr": 0.1303630574623278,
+       "kodexMdd": -0.40805500320177956
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.08277301849303768,
+        "ci95": [
+         -0.20995238973907418,
+         0.0704947079917012
+        ],
+        "relativeCagr": -0.07943992637922714,
+        "relativeCagrCi95": [
+         -0.1893771609836547,
+         0.07303889088497201
+        ],
+        "cagrDifferenceReference": -0.08979595806660523,
+        "sessions": 3322,
+        "check_relCagrEqualsRatio": 2.220446049250313e-16
+       },
+       "pre2025": {
+        "annLogExcess": -0.024168184052525098,
+        "ci95": [
+         -0.2074028595219776,
+         0.08845961213651722
+        ],
+        "relativeCagr": -0.023878472122406118,
+        "relativeCagrCi95": [
+         -0.187307816754005,
+         0.09249012837728247
+        ],
+        "cagrDifferenceReference": -0.024710799909063885,
+        "sessions": 2908,
+        "check_relCagrEqualsRatio": 1.0408340855860843e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.4956195840414727,
+        "ci95": [
+         -0.9723489190866944,
+         0.008636512075967613
+        ],
+        "relativeCagr": -0.39080665613178184,
+        "relativeCagrCi95": [
+         -0.6218063523182475,
+         0.008673914343893661
+        ],
+        "cagrDifferenceReference": -0.8238152976938296,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 6.106226635438361e-16
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.020163377595238206,
+       "ci95": [
+        -0.06616886839398695,
+        0.1664955467478795
+       ],
+       "relativeCagr": 0.020368031684818516,
+       "relativeCagrCi95": [
+        -0.06402720527714295,
+        0.18115827586306502
+       ],
+       "cagrDifferenceReference": 0.02077123448847784,
+       "sessions": 3322,
+       "check_relCagrEqualsRatio": 1.942890293094024e-16
+      },
+      "shortActiveSessionShare": 0.5192539109506619,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.04053967686961001,
+        "ci95": [
+         -0.037425402352156696,
+         0.17056721159695093
+        ],
+        "relativeCagr": 0.04137262728878417,
+        "relativeCagrCi95": [
+         -0.036733727561137304,
+         0.1859773606874822
+        ],
+        "cagrDifferenceReference": 0.042191634229450825,
+        "sessions": 3322,
+        "check_relCagrEqualsRatio": 4.163336342344337e-17
+       },
+       "pre2025": {
+        "annLogExcess": 0.01693446148226963,
+        "ci95": [
+         -0.06861561086679956,
+         0.09301744933829856
+        ],
+        "relativeCagr": 0.01707866231292223,
+        "relativeCagrCi95": [
+         -0.06631449032756982,
+         0.09748088541624864
+        ],
+        "cagrDifferenceReference": 0.01740060659202247,
+        "sessions": 2908,
+        "check_relCagrEqualsRatio": 2.0816681711721685e-17
+       },
+       "from2025": {
+        "annLogExcess": 0.20684598685327826,
+        "ci95": [
+         -0.3382316433967806,
+         1.0648621144728516
+        ],
+        "relativeCagr": 0.22979315288133467,
+        "relativeCagrCi95": [
+         -0.2869698999476989,
+         1.9004390279218595
+        ],
+        "cagrDifferenceReference": 0.23587121549566303,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 1.7208456881689926e-15
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.061987499136695545,
+       "mdd": -0.6210244023787188,
+       "worst21SessionReturn": -0.5846901859275124,
+       "kodexCagr": 0.1303630574623278,
+       "kodexMdd": -0.40805500320177956
+      }
+     },
+     "fee6pct": {
+      "absolute": {
+       "cagr": 0.021578206591228,
+       "mdd": -0.62533693641878,
+       "worst21SessionReturn": -0.5889702916876478,
+       "kodexCagr": 0.1303630574623278,
+       "kodexMdd": -0.40805500320177956
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.10119017802685074,
+        "ci95": [
+         -0.2378577120295368,
+         0.054951795073341546
+        ],
+        "relativeCagr": -0.09623885896919035,
+        "relativeCagrCi95": [
+         -0.2116851491656985,
+         0.05648968544018206
+        ],
+        "cagrDifferenceReference": -0.10878485087109979,
+        "sessions": 3322,
+        "check_relCagrEqualsRatio": 2.7755575615628914e-17
+       },
+       "pre2025": {
+        "annLogExcess": -0.041580779426930226,
+        "ci95": [
+         -0.23637683586648922,
+         0.07598976393658351
+        ],
+        "relativeCagr": -0.040728157218118045,
+        "relativeCagrCi95": [
+         -0.21051688768232935,
+         0.07895152988447583
+        ],
+        "cagrDifferenceReference": -0.04214781157364955,
+        "sessions": 2908,
+        "check_relCagrEqualsRatio": 2.0816681711721685e-17
+       },
+       "from2025": {
+        "annLogExcess": -0.521154636396333,
+        "ci95": [
+         -1.0034166896426875,
+         -0.015049072050006308
+        ],
+        "relativeCagr": -0.4061655109423443,
+        "relativeCagrCi95": [
+         -0.6333753438787512,
+         -0.014936400673211423
+        ],
+        "cagrDifferenceReference": -0.8561915618886058,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 8.881784197001252e-16
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.001746218061425183,
+       "ci95": [
+        -0.09134090033975943,
+        0.1477730342830394
+       ],
+       "relativeCagr": 0.001747743588022342,
+       "relativeCagrCi95": [
+        -0.08729348410233151,
+        0.15924975655011359
+       ],
+       "cagrDifferenceReference": 0.0017823416839832795,
+       "sessions": 3322,
+       "check_relCagrEqualsRatio": 1.3162214373974024e-16
+      },
+      "shortActiveSessionShare": 0.5192539109506619,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.023989559524228415,
+        "ci95": [
+         -0.05707323775023583,
+         0.15284692327503094
+        ],
+        "relativeCagr": 0.024279623868199963,
+        "relativeCagrCi95": [
+         -0.05547510804477326,
+         0.16514660846396936
+        ],
+        "cagrDifferenceReference": 0.02476026002229359,
+        "sessions": 3322,
+        "check_relCagrEqualsRatio": 3.469446951953614e-17
+       },
+       "pre2025": {
+        "annLogExcess": 0.0016505980679043697,
+        "ci95": [
+         -0.0882663056074799,
+         0.07795302024883696
+        ],
+        "relativeCagr": 0.0016519610547065533,
+        "relativeCagrCi95": [
+         -0.0844829630638641,
+         0.08107186898965471
+        ],
+        "cagrDifferenceReference": 0.0016831016324119208,
+        "sessions": 2908,
+        "check_relCagrEqualsRatio": 1.0842021724855044e-18
+       },
+       "from2025": {
+        "annLogExcess": 0.18133989723491623,
+        "ci95": [
+         -0.36442949717314743,
+         1.0379538933598313
+        ],
+        "relativeCagr": 0.19882258653329793,
+        "relativeCagrCi95": [
+         -0.30540719497751884,
+         1.8234340529274573
+        ],
+        "cagrDifferenceReference": 0.20408147312299607,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 1.3877787807814457e-15
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.04455612492953831,
+       "mdd": -0.6237451366848912,
+       "worst21SessionReturn": -0.587441630406875,
+       "kodexCagr": 0.1303630574623278,
+       "kodexMdd": -0.40805500320177956
+      }
+     },
+     "fee3pct_shortTotalLossSensitivity": {
+      "vsKodex": {
+       "annLogExcess": -0.08277301849303768,
+       "ci95": [
+        -0.20995238973907418,
+        0.0704947079917012
+       ],
+       "relativeCagr": -0.07943992637922714,
+       "relativeCagrCi95": [
+        -0.1893771609836547,
+        0.07303889088497201
+       ],
+       "cagrDifferenceReference": -0.08979595806660523,
+       "sessions": 3322,
+       "check_relCagrEqualsRatio": 2.220446049250313e-16
+      }
+     }
+    },
+    "S2_underweight": {
+     "vsTop120CW": {
+      "full": {
+       "annLogExcess": 0.003201008283870993,
+       "ci95": [
+        -0.00593254854697432,
+        0.011739063978701985
+       ],
+       "relativeCagr": 0.00320613698176245,
+       "relativeCagrCi95": [
+        -0.0059149857287637995,
+        0.011808237201548664
+       ],
+       "cagrDifferenceReference": 0.0035778937994046522,
+       "sessions": 3322,
+       "check_relCagrEqualsRatio": 4.137315490204685e-16
+      },
+      "pre2025": {
+       "annLogExcess": 0.0010065036023318183,
+       "ci95": [
+        -0.008581301633248944,
+        0.011947017427690087
+       ],
+       "relativeCagr": 0.0010070102970650037,
+       "relativeCagrCi95": [
+        -0.008544587358201494,
+        0.012018668093345826
+       ],
+       "cagrDifferenceReference": 0.001036154345956497,
+       "sessions": 2908,
+       "check_relCagrEqualsRatio": 1.7694179454963432e-16
+      },
+      "from2025": {
+       "annLogExcess": 0.01702813532324779,
+       "ci95": [
+        0.00711965067581111,
+        0.04129110435795727
+       ],
+       "relativeCagr": 0.017173940440262415,
+       "relativeCagrCi95": [
+        0.007145055644396314,
+        0.04215543738221852
+       ],
+       "cagrDifferenceReference": 0.03395717516433727,
+       "sessions": 413,
+       "check_relCagrEqualsRatio": 2.0816681711721685e-17
+      }
+     },
+     "vsKodex": {
+      "full": {
+       "annLogExcess": -0.009630339497128434,
+       "ci95": [
+        -0.02138440259960637,
+        0.0076192510164155985
+       ],
+       "relativeCagr": -0.009584116278480251,
+       "relativeCagrCi95": [
+        -0.02115737740805333,
+        0.007648351370123808
+       ],
+       "cagrDifferenceReference": -0.010833530979617034,
+       "sessions": 3322,
+       "check_relCagrEqualsRatio": 3.694961003830599e-16
+      },
+      "pre2025": {
+       "annLogExcess": -0.004726306593874035,
+       "ci95": [
+        -0.021013906388203375,
+        0.00957792913005513
+       ],
+       "relativeCagr": -0.004715155182111962,
+       "relativeCagrCi95": [
+        -0.020794652734913842,
+        0.009623944285899922
+       ],
+       "cagrDifferenceReference": -0.004879510533507769,
+       "sessions": 2908,
+       "check_relCagrEqualsRatio": 1.1015494072452725e-16
+      },
+      "from2025": {
+       "annLogExcess": -0.04699823159060443,
+       "ci95": [
+        -0.10068376586666815,
+        -0.002254700549831308
+       ],
+       "relativeCagr": -0.04591091519101892,
+       "relativeCagrCi95": [
+        -0.09578106743165465,
+        -0.002252160621830907
+       ],
+       "cagrDifferenceReference": -0.09677960616088166,
+       "sessions": 413,
+       "check_relCagrEqualsRatio": 6.106226635438361e-16
+      }
+     },
+     "top120CWvsKodex": {
+      "annLogExcess": -0.012831347780999425,
+      "ci95": [
+       -0.02286778600253097,
+       0.001418700990732909
+      ],
+      "relativeCagr": -0.012749377011112938,
+      "relativeCagrCi95": [
+       -0.022608299905251778,
+       0.0014197078230585056
+      ],
+      "cagrDifferenceReference": -0.014411424779021687,
+      "sessions": 3322,
+      "check_relCagrEqualsRatio": 1.7867651802561113e-16
+     },
+     "absolute": {
+      "cagr": 0.11952952648271076,
+      "mdd": -0.4069502900248758,
+      "worst21SessionReturn": -0.36175806711372105,
+      "kodexCagr": 0.1303630574623278,
+      "kodexMdd": -0.40805500320177956
+     }
+    },
+    "events": {
+     "totalLossBound": {
+      "6m": {
+       "n": 20,
+       "groups": 11,
+       "mean": -0.1052475288827639,
+       "median": -0.11898111736220451,
+       "shareNegative": 0.65,
+       "ci95": [
+        -0.21969347240916684,
+        0.0023204103745950604
+       ]
+      },
+      "12m": {
+       "n": 19,
+       "groups": 11,
+       "mean": -0.15385476166558307,
+       "median": -0.21264831855244232,
+       "shareNegative": 0.631578947368421,
+       "ci95": [
+        -0.2874089619824491,
+        -0.015009577693506429
+       ]
+      },
+      "24m": {
+       "n": 17,
+       "groups": 11,
+       "mean": -0.3288360740275959,
+       "median": -0.3659980082237221,
+       "shareNegative": 0.6470588235294118,
+       "ci95": [
+        -0.5298599805599604,
+        -0.13130858295449624
+       ]
+      },
+      "36m": {
+       "n": 12,
+       "groups": 10,
+       "mean": -0.060611259069593915,
+       "median": -0.11008425437600092,
+       "shareNegative": 0.5,
+       "ci95": [
+        -0.3188348043934965,
+        0.21674973795786923
+       ]
+      },
+      "toEnd": {
+       "n": 22,
+       "groups": 12,
+       "mean": -0.9863089256321161,
+       "median": -1.0155020305475395,
+       "shareNegative": 0.7727272727272727,
+       "ci95": [
+        -1.33684980854255,
+        -0.635255199213346
+       ]
+      }
+     },
+     "lastPriceBound": {
+      "6m": {
+       "n": 20,
+       "groups": 11,
+       "mean": -0.1052475288827639,
+       "median": -0.11898111736220451,
+       "shareNegative": 0.65,
+       "ci95": [
+        -0.21969347240916684,
+        0.0023204103745950604
+       ]
+      },
+      "12m": {
+       "n": 19,
+       "groups": 11,
+       "mean": -0.15385476166558307,
+       "median": -0.21264831855244232,
+       "shareNegative": 0.631578947368421,
+       "ci95": [
+        -0.2874089619824491,
+        -0.015009577693506429
+       ]
+      },
+      "24m": {
+       "n": 17,
+       "groups": 11,
+       "mean": -0.3288360740275959,
+       "median": -0.3659980082237221,
+       "shareNegative": 0.6470588235294118,
+       "ci95": [
+        -0.5298599805599604,
+        -0.13130858295449624
+       ]
+      },
+      "36m": {
+       "n": 12,
+       "groups": 10,
+       "mean": -0.060611259069593915,
+       "median": -0.11008425437600092,
+       "shareNegative": 0.5,
+       "ci95": [
+        -0.3188348043934965,
+        0.21674973795786923
+       ]
+      },
+      "toEnd": {
+       "n": 22,
+       "groups": 12,
+       "mean": -0.9820376926005324,
+       "median": -1.0155020305475395,
+       "shareNegative": 0.7727272727272727,
+       "ci95": [
+        -1.335205452446262,
+        -0.6306608715807697
+       ]
+      }
+     },
+     "list": [
+      {
+       "group": "SEMI",
+       "date": "2020-07-31",
+       "out": {
+        "6m": {
+         "logExcess": 0.0546107038150588,
+         "logExcessAtLastPrice": 0.0546107038150588,
+         "end": "2021-02-05"
+        },
+        "12m": {
+         "logExcess": 0.0052563978740352455,
+         "logExcessAtLastPrice": 0.0052563978740352455,
+         "end": "2021-08-09"
+        },
+        "24m": {
+         "logExcess": 0.008298201731342197,
+         "logExcessAtLastPrice": 0.008298201731342197,
+         "end": "2022-08-18"
+        },
+        "36m": {
+         "logExcess": 0.11778790620085569,
+         "logExcessAtLastPrice": 0.11778790620085569,
+         "end": "2023-08-24"
+        },
+        "toEnd": {
+         "logExcess": 0.6415928578663499,
+         "logExcessAtLastPrice": 0.6415928578663499,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "SHIP",
+       "date": "2022-01-28",
+       "out": {
+        "6m": {
+         "logExcess": 0.2850158914466441,
+         "logExcessAtLastPrice": 0.2850158914466441,
+         "end": "2022-08-05"
+        },
+        "12m": {
+         "logExcess": 0.11706535724003854,
+         "logExcessAtLastPrice": 0.11706535724003854,
+         "end": "2023-02-09"
+        },
+        "24m": {
+         "logExcess": 0.1629428128533541,
+         "logExcessAtLastPrice": 0.1629428128533541,
+         "end": "2024-02-20"
+        },
+        "36m": {
+         "logExcess": 1.0353448216148513,
+         "logExcessAtLastPrice": 1.0353448216148513,
+         "end": "2025-03-07"
+        },
+        "toEnd": {
+         "logExcess": 0.24186582008687393,
+         "logExcessAtLastPrice": 0.3358329467817166,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "AUTO",
+       "date": "2021-04-30",
+       "out": {
+        "6m": {
+         "logExcess": 0.06899431531552458,
+         "logExcessAtLastPrice": 0.06899431531552458,
+         "end": "2021-11-05"
+        },
+        "12m": {
+         "logExcess": 0.06118745991006942,
+         "logExcessAtLastPrice": 0.06118745991006942,
+         "end": "2022-05-11"
+        },
+        "24m": {
+         "logExcess": 0.19497533904212483,
+         "logExcessAtLastPrice": 0.19497533904212483,
+         "end": "2023-05-17"
+        },
+        "36m": {
+         "logExcess": 0.2994291562426903,
+         "logExcessAtLastPrice": 0.2994291562426903,
+         "end": "2024-05-29"
+        },
+        "toEnd": {
+         "logExcess": -0.44353423973749795,
+         "logExcessAtLastPrice": -0.44353423973749795,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "DEFENSE",
+       "date": "2021-08-27",
+       "out": {
+        "6m": {
+         "logExcess": 0.11484945631873249,
+         "logExcessAtLastPrice": 0.11484945631873249,
+         "end": "2022-03-08"
+        },
+        "12m": {
+         "logExcess": 0.5016360739123755,
+         "logExcessAtLastPrice": 0.5016360739123755,
+         "end": "2022-09-07"
+        },
+        "24m": {
+         "logExcess": 0.22250332533838008,
+         "logExcessAtLastPrice": 0.22250332533838008,
+         "end": "2023-09-13"
+        },
+        "36m": {
+         "logExcess": 0.33496819325202926,
+         "logExcessAtLastPrice": 0.33496819325202926,
+         "end": "2024-09-27"
+        },
+        "toEnd": {
+         "logExcess": 0.3646961636393563,
+         "logExcessAtLastPrice": 0.3646961636393563,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "DISPLAY",
+       "date": "2019-02-28",
+       "out": {
+        "6m": {
+         "logExcess": -0.32435484427440864,
+         "logExcessAtLastPrice": -0.32435484427440864,
+         "end": "2019-09-02"
+        },
+        "12m": {
+         "logExcess": -0.4214905742909764,
+         "logExcessAtLastPrice": -0.4214905742909764,
+         "end": "2020-03-09"
+        },
+        "24m": {
+         "logExcess": -0.3659980082237221,
+         "logExcessAtLastPrice": -0.3659980082237221,
+         "end": "2021-03-17"
+        },
+        "36m": {
+         "logExcess": -0.32499332166922146,
+         "logExcessAtLastPrice": -0.32499332166922146,
+         "end": "2022-03-24"
+        },
+        "toEnd": {
+         "logExcess": -2.21460514162408,
+         "logExcessAtLastPrice": -2.21460514162408,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "DISPLAY",
+       "date": "2023-10-27",
+       "out": {
+        "6m": {
+         "logExcess": -0.2621183686022344,
+         "logExcessAtLastPrice": -0.2621183686022344,
+         "end": "2024-05-03"
+        },
+        "12m": {
+         "logExcess": -0.23665275671194588,
+         "logExcessAtLastPrice": -0.23665275671194588,
+         "end": "2024-11-11"
+        },
+        "24m": {
+         "logExcess": -0.546940020377296,
+         "logExcessAtLastPrice": -0.546940020377296,
+         "end": "2025-11-25"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": -1.5407058794720883,
+         "logExcessAtLastPrice": -1.5407058794720883,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "STEEL",
+       "date": "2018-10-26",
+       "out": {
+        "6m": {
+         "logExcess": -0.08843918530063667,
+         "logExcessAtLastPrice": -0.08843918530063667,
+         "end": "2019-05-03"
+        },
+        "12m": {
+         "logExcess": -0.26922651642553896,
+         "logExcessAtLastPrice": -0.26922651642553896,
+         "end": "2019-11-06"
+        },
+        "24m": {
+         "logExcess": -0.3324739291649358,
+         "logExcessAtLastPrice": -0.3324739291649358,
+         "end": "2020-11-12"
+        },
+        "36m": {
+         "logExcess": -0.3055006246459382,
+         "logExcessAtLastPrice": -0.3055006246459382,
+         "end": "2021-11-19"
+        },
+        "toEnd": {
+         "logExcess": -1.1460183128361066,
+         "logExcessAtLastPrice": -1.1460183128361066,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "STEEL",
+       "date": "2025-03-28",
+       "out": {
+        "6m": {
+         "logExcess": -0.32583519506808645,
+         "logExcessAtLastPrice": -0.32583519506808645,
+         "end": "2025-10-01"
+        },
+        "12m": {
+         "logExcess": -0.6660061561457448,
+         "logExcessAtLastPrice": -0.6660061561457448,
+         "end": "2026-04-13"
+        },
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.966083143165473,
+         "logExcessAtLastPrice": -0.966083143165473,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "PETROCHEM",
+       "date": "2020-02-28",
+       "out": {
+        "6m": {
+         "logExcess": 0.20484745256282416,
+         "logExcessAtLastPrice": 0.20484745256282416,
+         "end": "2020-09-01"
+        },
+        "12m": {
+         "logExcess": 0.3512681665708751,
+         "logExcessAtLastPrice": 0.3512681665708751,
+         "end": "2021-03-10"
+        },
+        "24m": {
+         "logExcess": 0.183319448333838,
+         "logExcessAtLastPrice": 0.183319448333838,
+         "end": "2022-03-17"
+        },
+        "36m": {
+         "logExcess": 0.3057600612467935,
+         "logExcessAtLastPrice": 0.3057600612467935,
+         "end": "2023-03-22"
+        },
+        "toEnd": {
+         "logExcess": -1.45979960513541,
+         "logExcessAtLastPrice": -1.45979960513541,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "PETROCHEM",
+       "date": "2023-11-24",
+       "out": {
+        "6m": {
+         "logExcess": -0.22306232649263716,
+         "logExcessAtLastPrice": -0.22306232649263716,
+         "end": "2024-06-04"
+        },
+        "12m": {
+         "logExcess": -0.7134204369814349,
+         "logExcessAtLastPrice": -0.7134204369814349,
+         "end": "2024-12-09"
+        },
+        "24m": {
+         "logExcess": -0.8940781436406202,
+         "logExcessAtLastPrice": -0.8940781436406202,
+         "end": "2025-12-23"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": -1.4868212884848493,
+         "logExcessAtLastPrice": -1.4868212884848493,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "PETROCHEM",
+       "date": "2025-02-28",
+       "out": {
+        "6m": {
+         "logExcess": -0.12497881564307838,
+         "logExcessAtLastPrice": -0.12497881564307838,
+         "end": "2025-09-04"
+        },
+        "12m": {
+         "logExcess": -0.4491800540716077,
+         "logExcessAtLastPrice": -0.4491800540716077,
+         "end": "2026-03-17"
+        },
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.9413596952101143,
+         "logExcessAtLastPrice": -0.9413596952101143,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "REFINING",
+       "date": "2020-02-28",
+       "out": {
+        "6m": {
+         "logExcess": -0.0343150040689067,
+         "logExcessAtLastPrice": -0.0343150040689067,
+         "end": "2020-09-01"
+        },
+        "12m": {
+         "logExcess": 0.09420272729823646,
+         "logExcessAtLastPrice": 0.09420272729823646,
+         "end": "2021-03-10"
+        },
+        "24m": {
+         "logExcess": 0.12545095379109183,
+         "logExcessAtLastPrice": 0.12545095379109183,
+         "end": "2022-03-17"
+        },
+        "36m": {
+         "logExcess": 0.08533211589393636,
+         "logExcessAtLastPrice": 0.08533211589393636,
+         "end": "2023-03-22"
+        },
+        "toEnd": {
+         "logExcess": -0.9240160023700745,
+         "logExcessAtLastPrice": -0.9240160023700745,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "REFINING",
+       "date": "2023-11-24",
+       "out": {
+        "6m": {
+         "logExcess": -0.2851214782227478,
+         "logExcessAtLastPrice": -0.2851214782227478,
+         "end": "2024-06-04"
+        },
+        "12m": {
+         "logExcess": -0.21329190863280298,
+         "logExcessAtLastPrice": -0.21329190863280298,
+         "end": "2024-12-09"
+        },
+        "24m": {
+         "logExcess": -0.6752186765394637,
+         "logExcessAtLastPrice": -0.6752186765394637,
+         "end": "2025-12-23"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.8727300245856204,
+         "logExcessAtLastPrice": -0.8727300245856204,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "REFINING",
+       "date": "2025-11-28",
+       "out": {
+        "6m": {
+         "logExcess": -0.7460952995616532,
+         "logExcessAtLastPrice": -0.7460952995616532,
+         "end": "2026-06-10"
+        },
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.3224736700613405,
+         "logExcessAtLastPrice": -0.3224736700613405,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "SHIPPING",
+       "date": "2026-08-28",
+       "out": {
+        "6m": null,
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": 0.0011475219638411725,
+         "logExcessAtLastPrice": 0.0011475219638411725,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "BIO",
+       "date": "2024-07-26",
+       "out": {
+        "6m": {
+         "logExcess": 0.20010284753547092,
+         "logExcessAtLastPrice": 0.20010284753547092,
+         "end": "2025-02-10"
+        },
+        "12m": {
+         "logExcess": -0.1381567917147269,
+         "logExcessAtLastPrice": -0.1381567917147269,
+         "end": "2025-08-13"
+        },
+        "24m": {
+         "logExcess": -0.9971094263595657,
+         "logExcessAtLastPrice": -0.9971094263595657,
+         "end": "2026-08-27"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": -1.064920917929606,
+         "logExcessAtLastPrice": -1.064920917929606,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "INTERNET_GAMES",
+       "date": "2022-05-27",
+       "out": {
+        "6m": {
+         "logExcess": -0.24086174608173697,
+         "logExcessAtLastPrice": -0.24086174608173697,
+         "end": "2022-12-01"
+        },
+        "12m": {
+         "logExcess": -0.3353391202735197,
+         "logExcessAtLastPrice": -0.3353391202735197,
+         "end": "2023-06-07"
+        },
+        "24m": {
+         "logExcess": -0.6104665631233065,
+         "logExcessAtLastPrice": -0.6104665631233065,
+         "end": "2024-06-18"
+        },
+        "36m": {
+         "logExcess": -0.4079166678848363,
+         "logExcessAtLastPrice": -0.4079166678848363,
+         "end": "2025-07-03"
+        },
+        "toEnd": {
+         "logExcess": -1.6905019599993518,
+         "logExcessAtLastPrice": -1.6905019599993518,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "INTERNET_GAMES",
+       "date": "2024-02-29",
+       "out": {
+        "6m": {
+         "logExcess": -0.11298341908133064,
+         "logExcessAtLastPrice": -0.11298341908133064,
+         "end": "2024-09-04"
+        },
+        "12m": {
+         "logExcess": 0.03622669163351293,
+         "logExcessAtLastPrice": 0.03622669163351293,
+         "end": "2025-03-19"
+        },
+        "24m": {
+         "logExcess": -0.8086492084260374,
+         "logExcessAtLastPrice": -0.8086492084260374,
+         "end": "2026-04-01"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": -1.2263693441971104,
+         "logExcessAtLastPrice": -1.2263693441971104,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "COSMETICS",
+       "date": "2018-07-27",
+       "out": {
+        "6m": {
+         "logExcess": -0.1634129472311409,
+         "logExcessAtLastPrice": -0.1634129472311409,
+         "end": "2019-02-07"
+        },
+        "12m": {
+         "logExcess": -0.21264831855244232,
+         "logExcessAtLastPrice": -0.21264831855244232,
+         "end": "2019-08-08"
+        },
+        "24m": {
+         "logExcess": -0.14639584768743996,
+         "logExcessAtLastPrice": -0.14639584768743996,
+         "end": "2020-08-14"
+        },
+        "36m": {
+         "logExcess": -0.4364551922816783,
+         "logExcessAtLastPrice": -0.4364551922816783,
+         "end": "2021-08-23"
+        },
+        "toEnd": {
+         "logExcess": -2.402572505937744,
+         "logExcessAtLastPrice": -2.402572505937744,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "COSMETICS",
+       "date": "2019-10-25",
+       "out": {
+        "6m": {
+         "logExcess": 0.13006306543891052,
+         "logExcessAtLastPrice": 0.13006306543891052,
+         "end": "2020-04-29"
+        },
+        "12m": {
+         "logExcess": -0.0595712876997661,
+         "logExcessAtLastPrice": -0.0595712876997661,
+         "end": "2020-11-03"
+        },
+        "24m": {
+         "logExcess": -0.39565242096538533,
+         "logExcessAtLastPrice": -0.39565242096538533,
+         "end": "2021-11-10"
+        },
+        "36m": {
+         "logExcess": -0.7177658208723662,
+         "logExcessAtLastPrice": -0.7177658208723662,
+         "end": "2022-11-17"
+        },
+        "toEnd": {
+         "logExcess": -2.2275092530105733,
+         "logExcessAtLastPrice": -2.2275092530105733,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "COSMETICS",
+       "date": "2021-04-30",
+       "out": {
+        "6m": {
+         "logExcess": -0.2318556804598455,
+         "logExcessAtLastPrice": -0.2318556804598455,
+         "end": "2021-11-05"
+        },
+        "12m": {
+         "logExcess": -0.3750994245847144,
+         "logExcessAtLastPrice": -0.3750994245847144,
+         "end": "2022-05-11"
+        },
+        "24m": {
+         "logExcess": -0.7147210950514885,
+         "logExcessAtLastPrice": -0.7147210950514885,
+         "end": "2023-05-17"
+        },
+        "36m": {
+         "logExcess": -0.7133257359322431,
+         "logExcessAtLastPrice": -0.7133257359322431,
+         "end": "2024-05-29"
+        },
+        "toEnd": {
+         "logExcess": -2.0820100676576954,
+         "logExcessAtLastPrice": -2.0820100676576954,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "COSMETICS",
+       "date": "2026-04-30",
+       "out": {
+        "6m": null,
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": 0.06393232395175645,
+         "logExcessAtLastPrice": 0.06393232395175645,
+         "end": "2026-09-14"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "N2": {
+    "windowStart": "2019-03-04",
+    "activeMonthsShare": 0.9782608695652174,
+    "meanFlaggedGroups": 3.467391304347826,
+    "S3_relativeValue": {
+     "fee1pct": {
+      "absolute": {
+       "cagr": 0.1882638074243106,
+       "mdd": -0.34755142312833487,
+       "worst21SessionReturn": -0.32969034608378855,
+       "kodexCagr": 0.2198425264239232,
+       "kodexMdd": -0.4080550032017797
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.026228517302121383,
+        "ci95": [
+         -0.19906521459741058,
+         0.14842441094124734
+        ],
+        "relativeCagr": -0.025887537379262117,
+        "relativeCagrCi95": [
+         -0.18050355154071407,
+         0.16000511076590845
+        ],
+        "cagrDifferenceReference": -0.03157871899961262,
+        "sessions": 1851,
+        "check_relCagrEqualsRatio": 1.457167719820518e-16
+       },
+       "pre2025": {
+        "annLogExcess": 0.07104215208009584,
+        "ci95": [
+         -0.023216134392845846,
+         0.17929413303193645
+        ],
+        "relativeCagr": 0.0736264805039614,
+        "relativeCagrCi95": [
+         -0.022948713435991832,
+         0.19637258511711053
+        ],
+        "cagrDifferenceReference": 0.07678694391377028,
+        "sessions": 1437,
+        "check_relCagrEqualsRatio": 1.3877787807814457e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.3666651090295636,
+        "ci95": [
+         -0.890165882581531,
+         0.08494773253014926
+        ],
+        "relativeCagr": -0.30695830040693395,
+        "relativeCagrCi95": [
+         -0.5894123622343405,
+         0.08866016369903991
+        ],
+        "cagrDifferenceReference": -0.6470640652140258,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 0.0
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.15133690749605658,
+       "ci95": [
+        0.025120857200861157,
+        0.29963264219883423
+       ],
+       "relativeCagr": 0.16338854638516342,
+       "relativeCagrCi95": [
+        0.0254390447283114,
+        0.34936301748432236
+       ],
+       "cagrDifferenceReference": 0.16688207634535268,
+       "sessions": 1851,
+       "check_relCagrEqualsRatio": 2.220446049250313e-16
+      },
+      "shortActiveSessionShare": 0.463898916967509,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.11372115096366588,
+        "ci95": [
+         0.018503551972245343,
+         0.22281820156830495
+        ],
+        "relativeCagr": 0.12043964780315089,
+        "relativeCagrCi95": [
+         0.018675803471329962,
+         0.2495933789682305
+        ],
+        "cagrDifferenceReference": 0.12301485596372119,
+        "sessions": 1851,
+        "check_relCagrEqualsRatio": 1.1379786002407855e-15
+       },
+       "pre2025": {
+        "annLogExcess": 0.04587543500943788,
+        "ci95": [
+         -0.0167334335966006,
+         0.13260024761727113
+        ],
+        "relativeCagr": 0.046943990265913206,
+        "relativeCagrCi95": [
+         -0.01659420735600983,
+         0.14179347242712778
+        ],
+        "cagrDifferenceReference": 0.04787927446299878,
+        "sessions": 1437,
+        "check_relCagrEqualsRatio": 8.673617379884035e-16
+       },
+       "from2025": {
+        "annLogExcess": 0.34861348116426655,
+        "ci95": [
+         0.11541080820812348,
+         0.9403122970390433
+        ],
+        "relativeCagr": 0.41710134810994803,
+        "relativeCagrCi95": [
+         0.12233440706711186,
+         1.5607810177959958
+        ],
+        "cagrDifferenceReference": 0.4281337399743035,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 1.4432899320127035e-15
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.1443965870426791,
+       "mdd": -0.3394010585848686,
+       "worst21SessionReturn": -0.2538586394611929,
+       "kodexCagr": 0.2198425264239232,
+       "kodexMdd": -0.4080550032017797
+      }
+     },
+     "fee3pct": {
+      "absolute": {
+       "cagr": 0.17113822102675935,
+       "mdd": -0.35900783478258524,
+       "worst21SessionReturn": -0.32969034608378855,
+       "kodexCagr": 0.2198425264239232,
+       "kodexMdd": -0.4080550032017797
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.04074565931895317,
+        "ci95": [
+         -0.21361922897832802,
+         0.13673500022495255
+        ],
+        "relativeCagr": -0.03992671540968873,
+        "relativeCagrCi95": [
+         -0.19234414157314206,
+         0.14652427958340045
+        ],
+        "cagrDifferenceReference": -0.04870430539716386,
+        "sessions": 1851,
+        "check_relCagrEqualsRatio": 1.1102230246251565e-16
+       },
+       "pre2025": {
+        "annLogExcess": 0.05740192964579756,
+        "ci95": [
+         -0.037396785658847104,
+         0.16413688241611107
+        ],
+        "relativeCagr": 0.05908140107341967,
+        "relativeCagrCi95": [
+         -0.03670616167122302,
+         0.17837560295335292
+        ],
+        "cagrDifferenceReference": 0.06161750771622909,
+        "sessions": 1437,
+        "check_relCagrEqualsRatio": 3.677613769070831e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.3842772415760375,
+        "ci95": [
+         -0.9102394621336201,
+         0.06698702203768701
+        ],
+        "relativeCagr": -0.31905738459636623,
+        "relativeCagrCi95": [
+         -0.5975721537360111,
+         0.069281600988232
+        ],
+        "cagrDifferenceReference": -0.6725687757581029,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 2.220446049250313e-16
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.13681976547922478,
+       "ci95": [
+        0.009477958037961897,
+        0.28873522342143254
+       ],
+       "relativeCagr": 0.14662146912457852,
+       "relativeCagrCi95": [
+        0.009523016122619595,
+        0.33473827430382
+       ],
+       "cagrDifferenceReference": 0.14975648994780144,
+       "sessions": 1851,
+       "check_relCagrEqualsRatio": 5.551115123125783e-16
+      },
+      "shortActiveSessionShare": 0.463898916967509,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.09918225675166699,
+        "ci95": [
+         0.0045201978185896415,
+         0.20732956828284616
+        ],
+        "relativeCagr": 0.10426754143455272,
+        "relativeCagrCi95": [
+         0.004530429323081912,
+         0.23038800182963806
+        ],
+        "cagrDifferenceReference": 0.10649696196576941,
+        "sessions": 1851,
+        "check_relCagrEqualsRatio": 9.71445146547012e-16
+       },
+       "pre2025": {
+        "annLogExcess": 0.032145738895658936,
+        "ci95": [
+         -0.032353189637331664,
+         0.12067130643072753
+        ],
+        "relativeCagr": 0.03266799423186874,
+        "relativeCagrCi95": [
+         -0.031835424009221895,
+         0.12825400157786318
+        ],
+        "cagrDifferenceReference": 0.03331885195790485,
+        "sessions": 1437,
+        "check_relCagrEqualsRatio": 1.0130785099704553e-15
+       },
+       "from2025": {
+        "annLogExcess": 0.3312190340411435,
+        "ci95": [
+         0.09543368160120304,
+         0.921341937637895
+        ],
+        "relativeCagr": 0.39266479990253284,
+        "relativeCagrCi95": [
+         0.10013586036589296,
+         1.5126599615267724
+        ],
+        "cagrDifferenceReference": 0.40305084148090375,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 3.7192471324942744e-15
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.12787869304472732,
+       "mdd": -0.3411976902828806,
+       "worst21SessionReturn": -0.25526988720347654,
+       "kodexCagr": 0.2198425264239232,
+       "kodexMdd": -0.4080550032017797
+      }
+     },
+     "fee6pct": {
+      "absolute": {
+       "cagr": 0.14580884947601058,
+       "mdd": -0.3758535043386454,
+       "worst21SessionReturn": -0.32969034608378855,
+       "kodexCagr": 0.2198425264239232,
+       "kodexMdd": -0.4080550032017797
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": -0.06261096734608866,
+        "ci95": [
+         -0.2377578201257819,
+         0.11590798289546925
+        ],
+        "relativeCagr": -0.06069117557734989,
+        "relativeCagrCi95": [
+         -0.21160639896130198,
+         0.12289254205884109
+        ],
+        "cagrDifferenceReference": -0.07403367694791263,
+        "sessions": 1851,
+        "check_relCagrEqualsRatio": 1.5265566588595902e-16
+       },
+       "pre2025": {
+        "annLogExcess": 0.036860163468409146,
+        "ci95": [
+         -0.05957907885270256,
+         0.1436308528792331
+        ],
+        "relativeCagr": 0.0375479235904514,
+        "relativeCagrCi95": [
+         -0.05783897436770112,
+         0.15445786505954653
+        ],
+        "cagrDifferenceReference": 0.039159692043997385,
+        "sessions": 1437,
+        "check_relCagrEqualsRatio": 3.95516952522712e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.41081403941393413,
+        "ci95": [
+         -0.9404042780526494,
+         0.0428153026152572
+        ],
+        "relativeCagr": -0.3368897674967194,
+        "relativeCagrCi95": [
+         -0.6095300549841177,
+         0.04374510005649498
+        ],
+        "cagrDifferenceReference": -0.7101592046751855,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 6.661338147750939e-16
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.11495445745208933,
+       "ci95": [
+        -0.013960880957240114,
+        0.27196871661687105
+       ],
+       "relativeCagr": 0.12182234576059249,
+       "relativeCagrCi95": [
+        -0.013863879790616528,
+        0.31254593979133116
+       ],
+       "cagrDifferenceReference": 0.12442711839705267,
+       "sessions": 1851,
+       "check_relCagrEqualsRatio": 6.800116025829084e-16
+      },
+      "shortActiveSessionShare": 0.463898916967509,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.07728307261791921,
+        "ci95": [
+         -0.018990684733968543,
+         0.18600432803878916
+        ],
+        "relativeCagr": 0.08034785000665456,
+        "relativeCagrCi95": [
+         -0.018811497767839476,
+         0.2044274731751717
+        ],
+        "cagrDifferenceReference": 0.0820658261282683,
+        "sessions": 1851,
+        "check_relCagrEqualsRatio": 8.881784197001252e-16
+       },
+       "pre2025": {
+        "annLogExcess": 0.011465596335826039,
+        "ci95": [
+         -0.056823505806982456,
+         0.10266572205011686
+        ],
+        "relativeCagr": 0.011531578218242865,
+        "relativeCagrCi95": [
+         -0.055239200552461905,
+         0.10812092676580165
+        ],
+        "cagrDifferenceReference": 0.011761326537758077,
+        "sessions": 1437,
+        "check_relCagrEqualsRatio": 1.1761425167122752e-15
+       },
+       "from2025": {
+        "annLogExcess": 0.3050178278575429,
+        "ci95": [
+         0.06857903259764515,
+         0.8949871545470441
+        ],
+        "relativeCagr": 0.3566491889391078,
+        "relativeCagrCi95": [
+         0.07098526435378096,
+         1.4473043525274716
+        ],
+        "cagrDifferenceReference": 0.3660826123224421,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 9.992007221626409e-16
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.1034475572072262,
+       "mdd": -0.3438893576986065,
+       "worst21SessionReturn": -0.25738723435815436,
+       "kodexCagr": 0.2198425264239232,
+       "kodexMdd": -0.4080550032017797
+      }
+     },
+     "fee3pct_shortTotalLossSensitivity": {
+      "vsKodex": {
+       "annLogExcess": -0.04074565931895317,
+       "ci95": [
+        -0.21361922897832802,
+        0.13673500022495255
+       ],
+       "relativeCagr": -0.03992671540968873,
+       "relativeCagrCi95": [
+        -0.19234414157314206,
+        0.14652427958340045
+       ],
+       "cagrDifferenceReference": -0.04870430539716386,
+       "sessions": 1851,
+       "check_relCagrEqualsRatio": 1.1102230246251565e-16
+      }
+     }
+    },
+    "S2_underweight": {
+     "vsTop120CW": {
+      "full": {
+       "annLogExcess": -0.004851315246022057,
+       "ci95": [
+        -0.05655594014369694,
+        0.04933619507947064
+       ],
+       "relativeCagr": -0.0048395666226507365,
+       "relativeCagrCi95": [
+        -0.05498638118112849,
+        0.05057348901265551
+       ],
+       "cagrDifferenceReference": -0.005792311508855175,
+       "sessions": 1851,
+       "check_relCagrEqualsRatio": 1.0408340855860843e-17
+      },
+      "pre2025": {
+       "annLogExcess": 0.00032850407418338965,
+       "ci95": [
+        -0.06096009752434937,
+        0.022055436897993122
+       ],
+       "relativeCagr": 0.000328558037555668,
+       "relativeCagrCi95": [
+        -0.059139218298570655,
+        0.022300456065676235
+       ],
+       "cagrDifferenceReference": 0.00034046462452930193,
+       "sessions": 1437,
+       "check_relCagrEqualsRatio": 1.5813088685701082e-16
+      },
+      "from2025": {
+       "annLogExcess": -0.023108092174967176,
+       "ci95": [
+        -0.2130733836191953,
+        0.12541606645553852
+       ],
+       "relativeCagr": -0.022843144945185998,
+       "relativeCagrCi95": [
+        -0.19190316602976543,
+        0.13362001622129516
+       ],
+       "cagrDifferenceReference": -0.04516661024336055,
+       "sessions": 413,
+       "check_relCagrEqualsRatio": 1.97758476261356e-16
+      }
+     },
+     "vsKodex": {
+      "full": {
+       "annLogExcess": -0.023866828659848866,
+       "ci95": [
+        -0.08999823290455458,
+        0.05111963407582619
+       ],
+       "relativeCagr": -0.0235842683083464,
+       "relativeCagrCi95": [
+        -0.08606719972370996,
+        0.052448794490899744
+       ],
+       "cagrDifferenceReference": -0.028769093437113202,
+       "sessions": 1851,
+       "check_relCagrEqualsRatio": 1.9081958235744878e-16
+      },
+      "pre2025": {
+       "annLogExcess": -0.006103639315573149,
+       "ci95": [
+        -0.08330424126262555,
+        0.023404568113356724
+       ],
+       "relativeCagr": -0.0060850499492841,
+       "relativeCagrCi95": [
+        -0.07992881898416913,
+        0.023680604313636153
+       ],
+       "cagrDifferenceReference": -0.006346254580823718,
+       "sessions": 1437,
+       "check_relCagrEqualsRatio": 2.8275992658421956e-16
+      },
+      "from2025": {
+       "annLogExcess": -0.08713445908881902,
+       "ci95": [
+        -0.2806314487317496,
+        0.05205343551477768
+       ],
+       "relativeCagr": -0.08344615164782357,
+       "relativeCagrCi95": [
+        -0.2446933465851222,
+        0.05343203169232752
+       ],
+       "cagrDifferenceReference": -0.17590339156857926,
+       "sessions": 413,
+       "check_relCagrEqualsRatio": 4.718447854656915e-16
+      }
+     },
+     "top120CWvsKodex": {
+      "annLogExcess": -0.019015513413826804,
+      "ci95": [
+       -0.03588690839287912,
+       0.004165275310985751
+      ],
+      "relativeCagr": -0.018835859080611136,
+      "relativeCagrCi95": [
+       -0.03525060762682528,
+       0.0041739621269997204
+      ],
+      "cagrDifferenceReference": -0.022976781928258028,
+      "sessions": 1851,
+      "check_relCagrEqualsRatio": 3.365363543395006e-16
+     },
+     "absolute": {
+      "cagr": 0.19107343298681,
+      "mdd": -0.41359933933037885,
+      "worst21SessionReturn": -0.37016643237806823,
+      "kodexCagr": 0.2198425264239232,
+      "kodexMdd": -0.4080550032017797
+     }
+    },
+    "events": {
+     "totalLossBound": {
+      "6m": {
+       "n": 20,
+       "groups": 10,
+       "mean": -0.04074442580236276,
+       "median": -0.0925169698708965,
+       "shareNegative": 0.55,
+       "ci95": [
+        -0.12107853000216363,
+        0.04484920999249874
+       ]
+      },
+      "12m": {
+       "n": 19,
+       "groups": 9,
+       "mean": -0.024398988702520535,
+       "median": -0.009595040543010242,
+       "shareNegative": 0.5263157894736842,
+       "ci95": [
+        -0.17421756753052228,
+        0.11813414397626697
+       ]
+      },
+      "24m": {
+       "n": 17,
+       "groups": 9,
+       "mean": -0.0857659526649892,
+       "median": -0.10521778308583456,
+       "shareNegative": 0.5882352941176471,
+       "ci95": [
+        -0.3173990444299325,
+        0.1844159420341454
+       ]
+      },
+      "36m": {
+       "n": 15,
+       "groups": 8,
+       "mean": -0.3396565867463213,
+       "median": 0.09775270052280462,
+       "shareNegative": 0.4,
+       "ci95": [
+        -0.7238799334191575,
+        0.020411722000258696
+       ]
+      },
+      "toEnd": {
+       "n": 21,
+       "groups": 10,
+       "mean": -0.7012721202373353,
+       "median": -0.9171201278931264,
+       "shareNegative": 0.7142857142857143,
+       "ci95": [
+        -1.035598422495281,
+        -0.33935916175216985
+       ]
+      }
+     },
+     "lastPriceBound": {
+      "6m": {
+       "n": 20,
+       "groups": 10,
+       "mean": -0.04074442580236276,
+       "median": -0.0925169698708965,
+       "shareNegative": 0.55,
+       "ci95": [
+        -0.12107853000216363,
+        0.04484920999249874
+       ]
+      },
+      "12m": {
+       "n": 19,
+       "groups": 9,
+       "mean": -0.024398988702520535,
+       "median": -0.009595040543010242,
+       "shareNegative": 0.5263157894736842,
+       "ci95": [
+        -0.17421756753052228,
+        0.11813414397626697
+       ]
+      },
+      "24m": {
+       "n": 17,
+       "groups": 9,
+       "mean": -0.0857659526649892,
+       "median": -0.10521778308583456,
+       "shareNegative": 0.5882352941176471,
+       "ci95": [
+        -0.3173990444299325,
+        0.1844159420341454
+       ]
+      },
+      "36m": {
+       "n": 15,
+       "groups": 8,
+       "mean": -0.3396565867463213,
+       "median": 0.09775270052280462,
+       "shareNegative": 0.4,
+       "ci95": [
+        -0.7238799334191575,
+        0.020411722000258696
+       ]
+      },
+      "toEnd": {
+       "n": 21,
+       "groups": 10,
+       "mean": -0.7012721202373353,
+       "median": -0.9171201278931264,
+       "shareNegative": 0.7142857142857143,
+       "ci95": [
+        -1.035598422495281,
+        -0.33935916175216985
+       ]
+      }
+     },
+     "list": [
+      {
+       "group": "SEMI",
+       "date": "2020-08-28",
+       "out": {
+        "6m": {
+         "logExcess": 0.16821123615265443,
+         "logExcessAtLastPrice": 0.16821123615265443,
+         "end": "2021-03-09"
+        },
+        "12m": {
+         "logExcess": 0.05545285305388165,
+         "logExcessAtLastPrice": 0.05545285305388165,
+         "end": "2021-09-06"
+        },
+        "24m": {
+         "logExcess": 0.07137674222272108,
+         "logExcessAtLastPrice": 0.07137674222272108,
+         "end": "2022-09-16"
+        },
+        "36m": {
+         "logExcess": 0.19954898519299002,
+         "logExcessAtLastPrice": 0.19954898519299002,
+         "end": "2023-09-20"
+        },
+        "toEnd": {
+         "logExcess": 0.7289542084366581,
+         "logExcessAtLastPrice": 0.7289542084366581,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "SEMI",
+       "date": "2022-11-25",
+       "out": {
+        "6m": {
+         "logExcess": 0.09520549190374548,
+         "logExcessAtLastPrice": 0.09520549190374548,
+         "end": "2023-06-01"
+        },
+        "12m": {
+         "logExcess": 0.13955024312969994,
+         "logExcessAtLastPrice": 0.13955024312969994,
+         "end": "2023-12-05"
+        },
+        "24m": {
+         "logExcess": 0.03415441370776632,
+         "logExcessAtLastPrice": 0.03415441370776632,
+         "end": "2024-12-17"
+        },
+        "36m": {
+         "logExcess": 0.4099422048368283,
+         "logExcessAtLastPrice": 0.4099422048368283,
+         "end": "2026-01-05"
+        },
+        "toEnd": {
+         "logExcess": 0.6305512643311874,
+         "logExcessAtLastPrice": 0.6305512643311874,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "SEMI",
+       "date": "2025-03-28",
+       "out": {
+        "6m": {
+         "logExcess": 0.10754687212360407,
+         "logExcessAtLastPrice": 0.10754687212360407,
+         "end": "2025-10-01"
+        },
+        "12m": {
+         "logExcess": 0.43467256130333193,
+         "logExcessAtLastPrice": 0.43467256130333193,
+         "end": "2026-04-13"
+        },
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": 0.5662032671786044,
+         "logExcessAtLastPrice": 0.5662032671786044,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "SHIP",
+       "date": "2021-03-26",
+       "out": {
+        "6m": {
+         "logExcess": -0.1804756980679919,
+         "logExcessAtLastPrice": -0.1804756980679919,
+         "end": "2021-09-29"
+        },
+        "12m": {
+         "logExcess": -0.21558750323818976,
+         "logExcessAtLastPrice": -0.21558750323818976,
+         "end": "2022-04-05"
+        },
+        "24m": {
+         "logExcess": -0.2196077336011876,
+         "logExcessAtLastPrice": -0.2196077336011876,
+         "end": "2023-04-10"
+        },
+        "36m": {
+         "logExcess": 0.171921715270955,
+         "logExcessAtLastPrice": 0.171921715270955,
+         "end": "2024-04-19"
+        },
+        "toEnd": {
+         "logExcess": 0.06545472014187703,
+         "logExcessAtLastPrice": 0.06545472014187703,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "AUTO",
+       "date": "2025-11-28",
+       "out": {
+        "6m": {
+         "logExcess": -0.13701294906531078,
+         "logExcessAtLastPrice": -0.13701294906531078,
+         "end": "2026-06-10"
+        },
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.37130059833874657,
+         "logExcessAtLastPrice": -0.37130059833874657,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "BATTERY",
+       "date": "2020-05-29",
+       "out": {
+        "6m": {
+         "logExcess": 0.12050942091758808,
+         "logExcessAtLastPrice": 0.12050942091758808,
+         "end": "2020-12-01"
+        },
+        "12m": {
+         "logExcess": 0.09273629372005036,
+         "logExcessAtLastPrice": 0.09273629372005036,
+         "end": "2021-06-07"
+        },
+        "24m": {
+         "logExcess": 0.22776581586848388,
+         "logExcessAtLastPrice": 0.22776581586848388,
+         "end": "2022-06-15"
+        },
+        "36m": {
+         "logExcess": 0.5975310239936663,
+         "logExcessAtLastPrice": 0.5975310239936663,
+         "end": "2023-06-21"
+        },
+        "toEnd": {
+         "logExcess": -0.9680849514829937,
+         "logExcessAtLastPrice": -0.9680849514829937,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "BATTERY",
+       "date": "2025-03-28",
+       "out": {
+        "6m": {
+         "logExcess": -0.31135451258040325,
+         "logExcessAtLastPrice": -0.31135451258040325,
+         "end": "2025-10-01"
+        },
+        "12m": {
+         "logExcess": -0.5964781733316424,
+         "logExcessAtLastPrice": -0.5964781733316424,
+         "end": "2026-04-13"
+        },
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.8947996536219506,
+         "logExcessAtLastPrice": -0.8947996536219506,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "DEFENSE",
+       "date": "2023-08-25",
+       "out": {
+        "6m": {
+         "logExcess": 0.2511583050490191,
+         "logExcessAtLastPrice": 0.2511583050490191,
+         "end": "2024-03-06"
+        },
+        "12m": {
+         "logExcess": 0.506046734807928,
+         "logExcessAtLastPrice": 0.506046734807928,
+         "end": "2024-09-06"
+        },
+        "24m": {
+         "logExcess": 1.3661504001255278,
+         "logExcessAtLastPrice": 1.3661504001255278,
+         "end": "2025-09-23"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": 0.5931101844667859,
+         "logExcessAtLastPrice": 0.5931101844667859,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "STEEL",
+       "date": "2019-11-29",
+       "out": {
+        "6m": {
+         "logExcess": -0.19419721328432574,
+         "logExcessAtLastPrice": -0.19419721328432574,
+         "end": "2020-06-08"
+        },
+        "12m": {
+         "logExcess": -0.1211767309826112,
+         "logExcessAtLastPrice": -0.1211767309826112,
+         "end": "2020-12-08"
+        },
+        "24m": {
+         "logExcess": -0.10521778308583456,
+         "logExcessAtLastPrice": -0.10521778308583456,
+         "end": "2021-12-15"
+        },
+        "36m": {
+         "logExcess": 0.1547247389152087,
+         "logExcessAtLastPrice": 0.1547247389152087,
+         "end": "2022-12-22"
+        },
+        "toEnd": {
+         "logExcess": -0.9560370105956768,
+         "logExcessAtLastPrice": -0.9560370105956768,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "STEEL",
+       "date": "2023-03-31",
+       "out": {
+        "6m": {
+         "logExcess": 0.2060703869075754,
+         "logExcessAtLastPrice": 0.2060703869075754,
+         "end": "2023-10-10"
+        },
+        "12m": {
+         "logExcess": -0.1404123643935207,
+         "logExcessAtLastPrice": -0.1404123643935207,
+         "end": "2024-04-12"
+        },
+        "24m": {
+         "logExcess": -0.4449047550251071,
+         "logExcessAtLastPrice": -0.4449047550251071,
+         "end": "2025-04-28"
+        },
+        "36m": {
+         "logExcess": -1.1199248631799072,
+         "logExcessAtLastPrice": -1.1199248631799072,
+         "end": "2026-05-13"
+        },
+        "toEnd": {
+         "logExcess": -1.3442344511176652,
+         "logExcessAtLastPrice": -1.3442344511176652,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "PETROCHEM",
+       "date": "2023-05-26",
+       "out": {
+        "6m": {
+         "logExcess": -0.15027948006330255,
+         "logExcessAtLastPrice": -0.15027948006330255,
+         "end": "2023-12-01"
+        },
+        "12m": {
+         "logExcess": -0.29691935981290146,
+         "logExcessAtLastPrice": -0.29691935981290146,
+         "end": "2024-06-11"
+        },
+        "24m": {
+         "logExcess": -0.694627535667182,
+         "logExcessAtLastPrice": -0.694627535667182,
+         "end": "2025-06-26"
+        },
+        "36m": {
+         "logExcess": -1.7479776763119927,
+         "logExcessAtLastPrice": -1.7479776763119927,
+         "end": "2026-07-08"
+        },
+        "toEnd": {
+         "logExcess": -1.6172784237367333,
+         "logExcessAtLastPrice": -1.6172784237367333,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "REFINING",
+       "date": "2020-04-29",
+       "out": {
+        "6m": {
+         "logExcess": -0.12472391076606663,
+         "logExcessAtLastPrice": -0.12472391076606663,
+         "end": "2020-11-04"
+        },
+        "12m": {
+         "logExcess": 0.21057400929972592,
+         "logExcessAtLastPrice": 0.21057400929972592,
+         "end": "2021-05-10"
+        },
+        "24m": {
+         "logExcess": 0.2974535303432475,
+         "logExcessAtLastPrice": 0.2974535303432475,
+         "end": "2022-05-17"
+        },
+        "36m": {
+         "logExcess": 0.09775270052280462,
+         "logExcessAtLastPrice": 0.09775270052280462,
+         "end": "2023-05-23"
+        },
+        "toEnd": {
+         "logExcess": -0.9171201278931264,
+         "logExcessAtLastPrice": -0.9171201278931264,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "REFINING",
+       "date": "2023-05-26",
+       "out": {
+        "6m": {
+         "logExcess": -0.22954653528193505,
+         "logExcessAtLastPrice": -0.22954653528193505,
+         "end": "2023-12-01"
+        },
+        "12m": {
+         "logExcess": -0.4950649575702586,
+         "logExcessAtLastPrice": -0.4950649575702586,
+         "end": "2024-06-11"
+        },
+        "24m": {
+         "logExcess": -0.7040688405504988,
+         "logExcessAtLastPrice": -0.7040688405504988,
+         "end": "2025-06-26"
+        },
+        "36m": {
+         "logExcess": -1.3163613023915461,
+         "logExcessAtLastPrice": -1.3163613023915461,
+         "end": "2026-07-08"
+        },
+        "toEnd": {
+         "logExcess": -1.0353968792267725,
+         "logExcessAtLastPrice": -1.0353968792267725,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "SHIPPING",
+       "date": "2019-02-28",
+       "out": {
+        "6m": {
+         "logExcess": 0.20837741272076588,
+         "logExcessAtLastPrice": 0.20837741272076588,
+         "end": "2019-09-02"
+        },
+        "12m": {
+         "logExcess": -0.09631282290871235,
+         "logExcessAtLastPrice": -0.09631282290871235,
+         "end": "2020-03-09"
+        },
+        "24m": {
+         "logExcess": -0.0917843782267285,
+         "logExcessAtLastPrice": -0.0917843782267285,
+         "end": "2021-03-17"
+        },
+        "36m": {
+         "logExcess": 0.2028188723623606,
+         "logExcessAtLastPrice": 0.2028188723623606,
+         "end": "2022-03-24"
+        },
+        "toEnd": {
+         "logExcess": -0.9762821798502723,
+         "logExcessAtLastPrice": -0.9762821798502723,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "SHIPPING",
+       "date": "2020-05-29",
+       "out": {
+        "6m": {
+         "logExcess": -0.06031002897572635,
+         "logExcessAtLastPrice": -0.06031002897572635,
+         "end": "2020-12-01"
+        },
+        "12m": {
+         "logExcess": 0.12100828464419927,
+         "logExcessAtLastPrice": 0.12100828464419927,
+         "end": "2021-06-07"
+        },
+        "24m": {
+         "logExcess": 0.4291683401926385,
+         "logExcessAtLastPrice": 0.4291683401926385,
+         "end": "2022-06-15"
+        },
+        "36m": {
+         "logExcess": 0.15184001227837918,
+         "logExcessAtLastPrice": 0.15184001227837918,
+         "end": "2023-06-21"
+        },
+        "toEnd": {
+         "logExcess": -0.7818871559905077,
+         "logExcessAtLastPrice": -0.7818871559905077,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "SHIPPING",
+       "date": "2024-03-29",
+       "out": {
+        "6m": {
+         "logExcess": 0.1033220348841582,
+         "logExcessAtLastPrice": 0.1033220348841582,
+         "end": "2024-10-10"
+        },
+        "12m": {
+         "logExcess": 0.2942421362446372,
+         "logExcessAtLastPrice": 0.2942421362446372,
+         "end": "2025-04-16"
+        },
+        "24m": {
+         "logExcess": -0.693111992255392,
+         "logExcessAtLastPrice": -0.693111992255392,
+         "end": "2026-04-29"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.708230213715881,
+         "logExcessAtLastPrice": -0.708230213715881,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "SHIPPING",
+       "date": "2026-05-29",
+       "out": {
+        "6m": null,
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": 0.35361784960405285,
+         "logExcessAtLastPrice": 0.35361784960405285,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "INTERNET_GAMES",
+       "date": "2019-08-30",
+       "out": {
+        "6m": {
+         "logExcess": 0.09486385046349133,
+         "logExcessAtLastPrice": 0.09486385046349133,
+         "end": "2020-03-09"
+        },
+        "12m": {
+         "logExcess": 0.5151810599640284,
+         "logExcessAtLastPrice": 0.5151810599640284,
+         "end": "2020-09-08"
+        },
+        "24m": {
+         "logExcess": 0.41569094661232747,
+         "logExcessAtLastPrice": 0.41569094661232747,
+         "end": "2021-09-14"
+        },
+        "36m": {
+         "logExcess": 0.04875696457523287,
+         "logExcessAtLastPrice": 0.04875696457523287,
+         "end": "2022-09-26"
+        },
+        "toEnd": {
+         "logExcess": -1.5370198440527738,
+         "logExcessAtLastPrice": -1.5370198440527738,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "INTERNET_GAMES",
+       "date": "2020-08-28",
+       "out": {
+        "6m": {
+         "logExcess": -0.23097516473510143,
+         "logExcessAtLastPrice": -0.23097516473510143,
+         "end": "2021-03-09"
+        },
+        "12m": {
+         "logExcess": -0.009595040543010242,
+         "logExcessAtLastPrice": -0.009595040543010242,
+         "end": "2021-09-06"
+        },
+        "24m": {
+         "logExcess": -0.47147413934918964,
+         "logExcessAtLastPrice": -0.47147413934918964,
+         "end": "2022-09-16"
+        },
+        "36m": {
+         "logExcess": -0.7597307693173591,
+         "logExcessAtLastPrice": -0.7597307693173591,
+         "end": "2023-09-20"
+        },
+        "toEnd": {
+         "logExcess": -2.0906484347290792,
+         "logExcessAtLastPrice": -2.0906484347290792,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "INTERNET_GAMES",
+       "date": "2021-11-26",
+       "out": {
+        "6m": {
+         "logExcess": -0.32180284014712013,
+         "logExcessAtLastPrice": -0.32180284014712013,
+         "end": "2022-06-03"
+        },
+        "12m": {
+         "logExcess": -0.5791224777034871,
+         "logExcessAtLastPrice": -0.5791224777034871,
+         "end": "2022-12-06"
+        },
+        "24m": {
+         "logExcess": -0.6898230002228035,
+         "logExcessAtLastPrice": -0.6898230002228035,
+         "end": "2023-12-13"
+        },
+        "36m": {
+         "logExcess": -0.7161347233365412,
+         "logExcessAtLastPrice": -0.7161347233365412,
+         "end": "2024-12-26"
+        },
+        "toEnd": {
+         "logExcess": -2.022966963802049,
+         "logExcessAtLastPrice": -2.022966963802049,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "INTERNET_GAMES",
+       "date": "2023-03-31",
+       "out": {
+        "6m": {
+         "logExcess": -0.22947519420257342,
+         "logExcessAtLastPrice": -0.22947519420257342,
+         "end": "2023-10-10"
+        },
+        "12m": {
+         "logExcess": -0.2823755310310389,
+         "logExcessAtLastPrice": -0.2823755310310389,
+         "end": "2024-04-12"
+        },
+        "24m": {
+         "logExcess": -0.18516122639360505,
+         "logExcessAtLastPrice": -0.18516122639360505,
+         "end": "2025-04-28"
+        },
+        "36m": {
+         "logExcess": -1.469556684605899,
+         "logExcessAtLastPrice": -1.469556684605899,
+         "end": "2026-05-13"
+        },
+        "toEnd": {
+         "logExcess": -1.4433191309889806,
+         "logExcessAtLastPrice": -1.4433191309889806,
+         "end": "2026-09-14"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "N3": {
+    "windowStart": "2018-10-29",
+    "activeMonthsShare": 0.4791666666666667,
+    "meanFlaggedGroups": 0.5416666666666666,
+    "S3_relativeValue": {
+     "fee1pct": {
+      "absolute": {
+       "cagr": 0.2820651719582026,
+       "mdd": -0.37017532204075887,
+       "worst21SessionReturn": -0.29159129364195213,
+       "kodexCagr": 0.22440510978289185,
+       "kodexMdd": -0.4080550032017797
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": 0.046017091991393956,
+        "ci95": [
+         -0.03239617334872828,
+         0.1857368781934995
+        ],
+        "relativeCagr": 0.04709230769670312,
+        "relativeCagrCi95": [
+         -0.03187703842156336,
+         0.20410539230596755
+        ],
+        "cagrDifferenceReference": 0.05766006217531072,
+        "sessions": 1934,
+        "check_relCagrEqualsRatio": 6.453171330633722e-16
+       },
+       "pre2025": {
+        "annLogExcess": 0.06056067863258989,
+        "ci95": [
+         -0.02807686478529403,
+         0.22657930164358883
+        ],
+        "relativeCagr": 0.06243206253925666,
+        "relativeCagrCi95": [
+         -0.02768637274933315,
+         0.2543020741060449
+        ],
+        "cagrDifferenceReference": 0.06598419283840418,
+        "sessions": 1520,
+        "check_relCagrEqualsRatio": 3.95516952522712e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.007397519637241515,
+        "ci95": [
+         -0.2589849605480169,
+         0.4830596046619932
+        ],
+        "relativeCagr": -0.007370225333701336,
+        "relativeCagrCi95": [
+         -0.22816536907371412,
+         0.621026522870586
+        ],
+        "cagrDifferenceReference": -0.015536338192016608,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 9.046582927219049e-16
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.22750510162034504,
+       "ci95": [
+        0.012392783279381269,
+        0.4929120208058362
+       ],
+       "relativeCagr": 0.25546384463768307,
+       "relativeCagrCi95": [
+        0.012469892019492916,
+        0.6370764863831647
+       ],
+       "cagrDifferenceReference": 0.2608767264014955,
+       "sessions": 1934,
+       "check_relCagrEqualsRatio": 1.6653345369377348e-16
+      },
+      "shortActiveSessionShare": 0.17900120336943443,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.02129626364058076,
+        "ci95": [
+         -0.10535793476005612,
+         0.13674248618163537
+        ],
+        "relativeCagr": 0.02152464742223925,
+        "relativeCagrCi95": [
+         -0.09999767718900937,
+         0.14653286244661864
+        ],
+        "cagrDifferenceReference": 0.021980721242272905,
+        "sessions": 1934,
+        "check_relCagrEqualsRatio": 2.220446049250313e-16
+       },
+       "pre2025": {
+        "annLogExcess": -0.02038409264602397,
+        "ci95": [
+         -0.14265236325258168,
+         0.10893764723609417
+        ],
+        "relativeCagr": -0.020177741501596784,
+        "relativeCagrCi95": [
+         -0.1329445631589375,
+         0.11509281905445679
+        ],
+        "cagrDifferenceReference": -0.020576401065512062,
+        "sessions": 1520,
+        "check_relCagrEqualsRatio": 6.591949208711867e-16
+       },
+       "from2025": {
+        "annLogExcess": 0.17474768693181394,
+        "ci95": [
+         -0.08552172449689947,
+         0.9643279637267782
+        ],
+        "relativeCagr": 0.19094568753978017,
+        "relativeCagrCi95": [
+         -0.08196680097186318,
+         1.6230242965472024
+        ],
+        "cagrDifferenceReference": 0.19599622899521552,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 2.498001805406602e-16
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.043169166798979974,
+       "mdd": -0.3998039296649951,
+       "worst21SessionReturn": -0.2898465011226019,
+       "kodexCagr": 0.22440510978289185,
+       "kodexMdd": -0.4080550032017797
+      }
+     },
+     "fee3pct": {
+      "absolute": {
+       "cagr": 0.27420242178831944,
+       "mdd": -0.3755964350471078,
+       "worst21SessionReturn": -0.2927666779411381,
+       "kodexCagr": 0.22440510978289185,
+       "kodexMdd": -0.4080550032017797
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": 0.03986532995700339,
+        "ci95": [
+         -0.03772076608635163,
+         0.17855216936093074
+        ],
+        "relativeCagr": 0.0406706175983355,
+        "relativeCagrCi95": [
+         -0.037018199470977994,
+         0.195485249348126
+        ],
+        "cagrDifferenceReference": 0.049797312005427585,
+        "sessions": 1934,
+        "check_relCagrEqualsRatio": 3.7470027081099033e-16
+       },
+       "pre2025": {
+        "annLogExcess": 0.0541759379515421,
+        "ci95": [
+         -0.035299186456945984,
+         0.2187907927316301
+        ],
+        "relativeCagr": 0.05567031829064661,
+        "relativeCagrCi95": [
+         -0.03468343659314632,
+         0.24457087617634354
+        ],
+        "cagrDifferenceReference": 0.05883773285810645,
+        "sessions": 1520,
+        "check_relCagrEqualsRatio": 2.1510571102112408e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.012706725301450476,
+        "ci95": [
+         -0.2628160736229013,
+         0.474800056919715
+        ],
+        "relativeCagr": -0.012626335723843909,
+        "relativeCagrCi95": [
+         -0.231116697773095,
+         0.6076927183138344
+        ],
+        "cagrDifferenceReference": -0.026616149852920046,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 1.618497003086361e-15
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.22135333958595443,
+       "ci95": [
+        0.003908758135722501,
+        0.4882072634402389
+       ],
+       "relativeCagr": 0.24776423718119925,
+       "relativeCagrCi95": [
+        0.003916407293793424,
+        0.629392528478113
+       ],
+       "cagrDifferenceReference": 0.25301397623161237,
+       "sessions": 1934,
+       "check_relCagrEqualsRatio": 1.942890293094024e-16
+      },
+      "shortActiveSessionShare": 0.17900120336943443,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.015148856255071395,
+        "ci95": [
+         -0.11172926380527583,
+         0.13002919111376587
+        ],
+        "relativeCagr": 0.015264181792081158,
+        "relativeCagrCi95": [
+         -0.10571365959062798,
+         0.13886162747873385
+        ],
+        "cagrDifferenceReference": 0.015587606076951088,
+        "sessions": 1934,
+        "check_relCagrEqualsRatio": 6.192962809237201e-16
+       },
+       "pre2025": {
+        "annLogExcess": -0.026764984229843757,
+        "ci95": [
+         -0.14985509411444645,
+         0.10130265219679993
+        ],
+        "relativeCagr": -0.026409976351195557,
+        "relativeCagrCi95": [
+         -0.13916729288652813,
+         0.10661150949099225
+        ],
+        "cagrDifferenceReference": -0.02693176862682467,
+        "sessions": 1520,
+        "check_relCagrEqualsRatio": 1.0928757898653885e-15
+       },
+       "from2025": {
+        "annLogExcess": 0.16944470708636958,
+        "ci95": [
+         -0.09244953979569169,
+         0.9560940592530772
+        ],
+        "relativeCagr": 0.18464684264662046,
+        "relativeCagrCi95": [
+         -0.08830478586944067,
+         1.6015152383435123
+        ],
+        "cagrDifferenceReference": 0.18953077873031798,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 3.3306690738754696e-16
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.03677605163365816,
+       "mdd": -0.4074966801518216,
+       "worst21SessionReturn": -0.29102320478441057,
+       "kodexCagr": 0.22440510978289185,
+       "kodexMdd": -0.4080550032017797
+      }
+     },
+     "fee6pct": {
+      "absolute": {
+       "cagr": 0.2624732904678584,
+       "mdd": -0.3844556050893435,
+       "worst21SessionReturn": -0.29452972818471823,
+       "kodexCagr": 0.22440510978289185,
+       "kodexMdd": -0.4080550032017797
+      },
+      "vsKodex": {
+       "full": {
+        "annLogExcess": 0.03061762450270716,
+        "ci95": [
+         -0.045252399539259254,
+         0.16771794300905604
+        ],
+        "relativeCagr": 0.03109116450168767,
+        "relativeCagrCi95": [
+         -0.044243781042247673,
+         0.18260300215744926
+        ],
+        "cagrDifferenceReference": 0.038068180684966535,
+        "sessions": 1934,
+        "check_relCagrEqualsRatio": 3.0878077872387166e-16
+       },
+       "pre2025": {
+        "annLogExcess": 0.04457785219196074,
+        "ci95": [
+         -0.04619056306211946,
+         0.2094840618663275
+        ],
+        "relativeCagr": 0.04558637473306445,
+        "relativeCagrCi95": [
+         -0.04514001619032354,
+         0.2330417225704139
+        ],
+        "cagrDifferenceReference": 0.04818005394742331,
+        "sessions": 1520,
+        "check_relCagrEqualsRatio": 1.8735013540549517e-16
+       },
+       "from2025": {
+        "annLogExcess": -0.020687287030373657,
+        "ci95": [
+         -0.27028438023899787,
+         0.46460600144271214
+        ],
+        "relativeCagr": -0.02047477307660614,
+        "relativeCagrCi95": [
+         -0.2368375648410591,
+         0.5913870611453232
+        ],
+        "cagrDifferenceReference": -0.04316055269957042,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 9.159339953157541e-16
+       }
+      },
+      "vsCash": {
+       "annLogExcess": 0.2121056341316582,
+       "ci95": [
+        -0.009161128728179984,
+        0.48118691172376266
+       ],
+       "relativeCagr": 0.23627847138400895,
+       "relativeCagrCi95": [
+        -0.009119293438687377,
+        0.6179936786278631
+       ],
+       "cagrDifferenceReference": 0.24128484491115132,
+       "sessions": 1934,
+       "check_relCagrEqualsRatio": 4.163336342344337e-16
+      },
+      "shortActiveSessionShare": 0.17900120336943443,
+      "pureOverlayVsCash": {
+       "full": {
+        "annLogExcess": 0.0059073843702237665,
+        "ci95": [
+         -0.12132743360576329,
+         0.12059822802332361
+        ],
+        "relativeCagr": 0.005924867374594028,
+        "relativeCagrCi95": [
+         -0.11425611020945038,
+         0.12817155358490145
+        ],
+        "cagrDifferenceReference": 0.006050406104391337,
+        "sessions": 1934,
+        "check_relCagrEqualsRatio": 6.071532165918825e-17
+       },
+       "pre2025": {
+        "annLogExcess": -0.0363576875445201,
+        "ci95": [
+         -0.1622739859399149,
+         0.08729401747870363
+        ],
+        "relativeCagr": -0.03570468463393225,
+        "relativeCagrCi95": [
+         -0.14979177247486467,
+         0.0912174695661749
+        ],
+        "cagrDifferenceReference": -0.03641011611172118,
+        "sessions": 1520,
+        "check_relCagrEqualsRatio": 1.8735013540549517e-16
+       },
+       "from2025": {
+        "annLogExcess": 0.16147352648833704,
+        "ci95": [
+         -0.0991829094052211,
+         0.9434032042790235
+        ],
+        "relativeCagr": 0.17524134498108643,
+        "relativeCagrCi95": [
+         -0.09442294568618684,
+         1.5687083994732927
+        ],
+        "cagrDifferenceReference": 0.1798765042713364,
+        "sessions": 413,
+        "check_relCagrEqualsRatio": 5.273559366969494e-16
+       }
+      },
+      "pureOverlayAbsolute": {
+       "cagr": 0.027238851661098407,
+       "mdd": -0.4192810573874386,
+       "worst21SessionReturn": -0.29278823408432675,
+       "kodexCagr": 0.22440510978289185,
+       "kodexMdd": -0.4080550032017797
+      }
+     },
+     "fee3pct_shortTotalLossSensitivity": {
+      "vsKodex": {
+       "annLogExcess": 0.03986532995700339,
+       "ci95": [
+        -0.03772076608635163,
+        0.17855216936093074
+       ],
+       "relativeCagr": 0.0406706175983355,
+       "relativeCagrCi95": [
+        -0.037018199470977994,
+        0.195485249348126
+       ],
+       "cagrDifferenceReference": 0.049797312005427585,
+       "sessions": 1934,
+       "check_relCagrEqualsRatio": 3.7470027081099033e-16
+      }
+     }
+    },
+    "S2_underweight": {
+     "vsTop120CW": {
+      "full": {
+       "annLogExcess": 0.0032347293168339397,
+       "ci95": [
+        -0.0008663369542498008,
+        0.007366241363772526
+       ],
+       "relativeCagr": 0.0032399666993595476,
+       "relativeCagrCi95": [
+        -0.0008659617927372331,
+        0.007393438859779965
+       ],
+       "cagrDifferenceReference": 0.0038924084615354904,
+       "sessions": 1934,
+       "check_relCagrEqualsRatio": 1.0538445116559103e-16
+      },
+      "pre2025": {
+       "annLogExcess": 0.0017119523484499803,
+       "ci95": [
+        -0.0014224362783016235,
+        0.007190493521783301
+       ],
+       "relativeCagr": 0.0017134185754558706,
+       "relativeCagrCi95": [
+        -0.00142142509532332,
+        0.007216407193788554
+       ],
+       "cagrDifferenceReference": 0.0017981168623357746,
+       "sessions": 1520,
+       "check_relCagrEqualsRatio": 5.659535340374333e-17
+      },
+      "from2025": {
+       "annLogExcess": 0.008846970772669804,
+       "ci95": [
+        -0.00048652147053099363,
+        0.03448244569317552
+       ],
+       "relativeCagr": 0.008886220881398928,
+       "relativeCagrCi95": [
+        -0.00048640313815154223,
+        0.03508385803699789
+       ],
+       "cagrDifferenceReference": 0.017570280977056818,
+       "sessions": 413,
+       "check_relCagrEqualsRatio": 2.5153490401663703e-16
+      }
+     },
+     "vsKodex": {
+      "full": {
+       "annLogExcess": -0.01575531601088044,
+       "ci95": [
+        -0.03169269178525059,
+        0.0066290425114924915
+       ],
+       "relativeCagr": -0.015631850283862703,
+       "relativeCagrCi95": [
+        -0.03119574215532924,
+        0.006651063245704514
+       ],
+       "cagrDifferenceReference": -0.01913971736292286,
+       "sessions": 1934,
+       "check_relCagrEqualsRatio": 1.214306433183765e-16
+      },
+      "pre2025": {
+       "annLogExcess": -0.0053749044843700595,
+       "ci95": [
+        -0.024017008344442717,
+        0.009011098349088293
+       ],
+       "relativeCagr": -0.0053604855303291555,
+       "relativeCagrCi95": [
+        -0.023730895104505743,
+        0.009051820521076217
+       ],
+       "cagrDifferenceReference": -0.005665475343191062,
+       "sessions": 1520,
+       "check_relCagrEqualsRatio": 3.9898639947466563e-17
+      },
+      "from2025": {
+       "annLogExcess": -0.05517939614118142,
+       "ci95": [
+        -0.09292435076307973,
+        -0.030651306949411976
+       ],
+       "relativeCagr": -0.053684632600301076,
+       "relativeCagrCi95": [
+        -0.08873756600351729,
+        -0.030186318584339206
+       ],
+       "cagrDifferenceReference": -0.11316650034816211,
+       "sessions": 413,
+       "check_relCagrEqualsRatio": 4.649058915617843e-16
+      }
+     },
+     "top120CWvsKodex": {
+      "annLogExcess": -0.018990045327714384,
+      "ci95": [
+       -0.03508194692767146,
+       0.003175935962984515
+      ],
+      "relativeCagr": -0.018810870389574064,
+      "relativeCagrCi95": [
+       -0.034473708897562794,
+       0.003180984590896484
+      ],
+      "cagrDifferenceReference": -0.02303212582445835,
+      "sessions": 1934,
+      "check_relCagrEqualsRatio": 1.214306433183765e-16
+     },
+     "absolute": {
+      "cagr": 0.205265392419969,
+      "mdd": -0.40756602142798193,
+      "worst21SessionReturn": -0.362328387465903,
+      "kodexCagr": 0.22440510978289185,
+      "kodexMdd": -0.4080550032017797
+     }
+    },
+    "events": {
+     "totalLossBound": {
+      "6m": {
+       "n": 8,
+       "groups": 5,
+       "mean": 0.01117769574994092,
+       "median": -0.020168528532245426,
+       "shareNegative": 0.5,
+       "ci95": [
+        -0.12853395189956196,
+        0.15812806845345964
+       ]
+      },
+      "12m": {
+       "n": 8,
+       "groups": 5,
+       "mean": -0.08426070518515966,
+       "median": -0.17730643730431608,
+       "shareNegative": 0.625,
+       "ci95": [
+        -0.25933065086660534,
+        0.10118076503546376
+       ]
+      },
+      "24m": {
+       "n": 8,
+       "groups": 5,
+       "mean": -0.24323821113051958,
+       "median": -0.266046484760083,
+       "shareNegative": 0.75,
+       "ci95": [
+        -0.5277740294673203,
+        0.041885114008983905
+       ]
+      },
+      "36m": {
+       "n": 7,
+       "groups": 5,
+       "mean": -0.1626384392715044,
+       "median": -0.3967723226368106,
+       "shareNegative": 0.5714285714285714,
+       "ci95": [
+        -0.6080629492569918,
+        0.2928394691997439
+       ]
+      },
+      "toEnd": {
+       "n": 10,
+       "groups": 6,
+       "mean": -0.9693778286026274,
+       "median": -1.0550412283363682,
+       "shareNegative": 0.7,
+       "ci95": [
+        -1.5366692576393948,
+        -0.3654012804460963
+       ]
+      }
+     },
+     "lastPriceBound": {
+      "6m": {
+       "n": 8,
+       "groups": 5,
+       "mean": 0.01117769574994092,
+       "median": -0.020168528532245426,
+       "shareNegative": 0.5,
+       "ci95": [
+        -0.12853395189956196,
+        0.15812806845345964
+       ]
+      },
+      "12m": {
+       "n": 8,
+       "groups": 5,
+       "mean": -0.08426070518515966,
+       "median": -0.17730643730431608,
+       "shareNegative": 0.625,
+       "ci95": [
+        -0.25933065086660534,
+        0.10118076503546376
+       ]
+      },
+      "24m": {
+       "n": 8,
+       "groups": 5,
+       "mean": -0.24323821113051958,
+       "median": -0.266046484760083,
+       "shareNegative": 0.75,
+       "ci95": [
+        -0.5277740294673203,
+        0.041885114008983905
+       ]
+      },
+      "36m": {
+       "n": 7,
+       "groups": 5,
+       "mean": -0.1626384392715044,
+       "median": -0.3967723226368106,
+       "shareNegative": 0.5714285714285714,
+       "ci95": [
+        -0.6080629492569918,
+        0.2928394691997439
+       ]
+      },
+      "toEnd": {
+       "n": 10,
+       "groups": 6,
+       "mean": -0.9532848932522091,
+       "median": -1.0550412283363682,
+       "shareNegative": 0.7,
+       "ci95": [
+        -1.5290823262630746,
+        -0.34410821228858457
+       ]
+      }
+     },
+     "list": [
+      {
+       "group": "SHIP",
+       "date": "2021-09-24",
+       "out": {
+        "6m": {
+         "logExcess": 0.017227661692366333,
+         "logExcessAtLastPrice": 0.017227661692366333,
+         "end": "2022-04-01"
+        },
+        "12m": {
+         "logExcess": 0.21530974556860605,
+         "logExcessAtLastPrice": 0.21530974556860605,
+         "end": "2022-10-05"
+        },
+        "24m": {
+         "logExcess": 0.26999187313688255,
+         "logExcessAtLastPrice": 0.26999187313688255,
+         "end": "2023-10-13"
+        },
+        "36m": {
+         "logExcess": 0.6351855491453537,
+         "logExcessAtLastPrice": 0.6351855491453537,
+         "end": "2024-10-25"
+        },
+        "toEnd": {
+         "logExcess": 0.08416478039631115,
+         "logExcessAtLastPrice": 0.24509413390049442,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "BATTERY",
+       "date": "2026-03-27",
+       "out": {
+        "6m": null,
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": -0.37963232463852153,
+         "logExcessAtLastPrice": -0.37963232463852153,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "DEFENSE",
+       "date": "2021-11-26",
+       "out": {
+        "6m": {
+         "logExcess": 0.4499129658923896,
+         "logExcessAtLastPrice": 0.4499129658923896,
+         "end": "2022-06-03"
+        },
+        "12m": {
+         "logExcess": 0.36295028976064486,
+         "logExcessAtLastPrice": 0.36295028976064486,
+         "end": "2022-12-06"
+        },
+        "24m": {
+         "logExcess": 0.41959877048332545,
+         "logExcessAtLastPrice": 0.41959877048332545,
+         "end": "2023-12-13"
+        },
+        "36m": {
+         "logExcess": 0.6975847068268489,
+         "logExcessAtLastPrice": 0.6975847068268489,
+         "end": "2024-12-26"
+        },
+        "toEnd": {
+         "logExcess": 0.5037711739087761,
+         "logExcessAtLastPrice": 0.5037711739087761,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "SHIPPING",
+       "date": "2019-11-29",
+       "out": {
+        "6m": {
+         "logExcess": -0.1367915626398905,
+         "logExcessAtLastPrice": -0.1367915626398905,
+         "end": "2020-06-08"
+        },
+        "12m": {
+         "logExcess": -0.3203580095267044,
+         "logExcessAtLastPrice": -0.3203580095267044,
+         "end": "2020-12-08"
+        },
+        "24m": {
+         "logExcess": -0.14526600522053182,
+         "logExcessAtLastPrice": -0.14526600522053182,
+         "end": "2021-12-15"
+        },
+        "36m": {
+         "logExcess": 0.23918893025499224,
+         "logExcessAtLastPrice": 0.23918893025499224,
+         "end": "2022-12-22"
+        },
+        "toEnd": {
+         "logExcess": -0.9607324677563841,
+         "logExcessAtLastPrice": -0.9607324677563841,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "INTERNET_GAMES",
+       "date": "2021-12-30",
+       "out": {
+        "6m": {
+         "logExcess": -0.25869989812245303,
+         "logExcessAtLastPrice": -0.25869989812245303,
+         "end": "2022-07-08"
+        },
+        "12m": {
+         "logExcess": -0.45993607226227484,
+         "logExcessAtLastPrice": -0.45993607226227484,
+         "end": "2023-01-10"
+        },
+        "24m": {
+         "logExcess": -0.5673461897406202,
+         "logExcessAtLastPrice": -0.5673461897406202,
+         "end": "2024-01-19"
+        },
+        "36m": {
+         "logExcess": -0.530711992799476,
+         "logExcessAtLastPrice": -0.530711992799476,
+         "end": "2025-02-06"
+        },
+        "toEnd": {
+         "logExcess": -1.9275584509198251,
+         "logExcessAtLastPrice": -1.9275584509198251,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "COSMETICS",
+       "date": "2018-10-26",
+       "out": {
+        "6m": {
+         "logExcess": 0.18507157107303887,
+         "logExcessAtLastPrice": 0.18507157107303887,
+         "end": "2019-05-03"
+        },
+        "12m": {
+         "logExcess": 0.13045416523867662,
+         "logExcessAtLastPrice": 0.13045416523867662,
+         "end": "2019-11-06"
+        },
+        "24m": {
+         "logExcess": -0.02298576173623,
+         "logExcessAtLastPrice": -0.02298576173623,
+         "end": "2020-11-12"
+        },
+        "36m": {
+         "logExcess": -0.3967723226368106,
+         "logExcessAtLastPrice": -0.3967723226368106,
+         "end": "2021-11-19"
+        },
+        "toEnd": {
+         "logExcess": -2.1811075328617275,
+         "logExcessAtLastPrice": -2.1811075328617275,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "COSMETICS",
+       "date": "2020-08-28",
+       "out": {
+        "6m": {
+         "logExcess": -0.17107564528349017,
+         "logExcessAtLastPrice": -0.17107564528349017,
+         "end": "2021-03-09"
+        },
+        "12m": {
+         "logExcess": -0.2478928856515934,
+         "logExcessAtLastPrice": -0.2478928856515934,
+         "end": "2021-09-06"
+        },
+        "24m": {
+         "logExcess": -0.6113679399753623,
+         "logExcessAtLastPrice": -0.6113679399753623,
+         "end": "2022-09-16"
+        },
+        "36m": {
+         "logExcess": -0.9255808768992927,
+         "logExcessAtLastPrice": -0.9255808768992927,
+         "end": "2023-09-20"
+        },
+        "toEnd": {
+         "logExcess": -2.1940249449268223,
+         "logExcessAtLastPrice": -2.1940249449268223,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "COSMETICS",
+       "date": "2022-08-26",
+       "out": {
+        "6m": {
+         "logExcess": 0.06134119214442344,
+         "logExcessAtLastPrice": 0.06134119214442344,
+         "end": "2023-03-03"
+        },
+        "12m": {
+         "logExcess": -0.23169763360379603,
+         "logExcessAtLastPrice": -0.23169763360379603,
+         "end": "2023-09-04"
+        },
+        "24m": {
+         "logExcess": -0.3868269642996342,
+         "logExcessAtLastPrice": -0.3868269642996342,
+         "end": "2024-09-13"
+        },
+        "36m": {
+         "logExcess": -0.8573630687921465,
+         "logExcessAtLastPrice": -0.8573630687921465,
+         "end": "2025-09-30"
+        },
+        "toEnd": {
+         "logExcess": -1.5532408542634872,
+         "logExcessAtLastPrice": -1.5532408542634872,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "COSMETICS",
+       "date": "2023-12-28",
+       "out": {
+        "6m": {
+         "logExcess": -0.05756471875685718,
+         "logExcessAtLastPrice": -0.05756471875685718,
+         "end": "2024-07-08"
+        },
+        "12m": {
+         "logExcess": -0.12291524100483613,
+         "logExcessAtLastPrice": -0.12291524100483613,
+         "end": "2025-01-14"
+        },
+        "24m": {
+         "logExcess": -0.9017034716919861,
+         "logExcessAtLastPrice": -0.9017034716919861,
+         "end": "2026-01-28"
+        },
+        "36m": null,
+        "toEnd": {
+         "logExcess": -1.1493499889163523,
+         "logExcessAtLastPrice": -1.1493499889163523,
+         "end": "2026-09-14"
+        }
+       }
+      },
+      {
+       "group": "COSMETICS",
+       "date": "2026-04-30",
+       "out": {
+        "6m": null,
+        "12m": null,
+        "24m": null,
+        "36m": null,
+        "toEnd": {
+         "logExcess": 0.06393232395175645,
+         "logExcessAtLastPrice": 0.06393232395175645,
+         "end": "2026-09-14"
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "cashCagrReference": 0.01979828812210993,
+ "decision": {
+  "N1": {
+   "T1_holdoutOverlayLowerBoundAboveZero": false,
+   "T2_signConsistency": false,
+   "T3_holdoutEvent12mNegative": false,
+   "verdict": "GENERATING_SAMPLE_ONLY",
+   "withdrawnSR1Reading_capitalPathVsKodex": {
+    "annLogExcess": -0.05768534251665003,
+    "ci95": [
+     -0.1647923012766309,
+     0.0020969592332179985
+    ]
+   }
+  },
+  "N2": {
+   "T1_holdoutOverlayLowerBoundAboveZero": false,
+   "T2_signConsistency": false,
+   "T3_holdoutEvent12mNegative": false,
+   "verdict": "GENERATING_SAMPLE_ONLY",
+   "withdrawnSR1Reading_capitalPathVsKodex": {
+    "annLogExcess": -0.03365766222741538,
+    "ci95": [
+     -0.165770546583544,
+     0.07649371406257256
+    ]
+   }
+  },
+  "N3": {
+   "T1_holdoutOverlayLowerBoundAboveZero": false,
+   "T2_signConsistency": false,
+   "T3_holdoutEvent12mNegative": false,
+   "verdict": "GENERATING_SAMPLE_ONLY",
+   "withdrawnSR1Reading_capitalPathVsKodex": {
+    "annLogExcess": -0.1370913083794924,
+    "ci95": [
+     -0.2360621010770387,
+     -0.015071668061599677
+    ]
+   }
+  }
+ }
+}

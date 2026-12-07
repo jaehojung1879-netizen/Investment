@@ -1,0 +1,718 @@
+{
+  "schema": "investment.industry-physical-case-inputs.v1",
+  "research_id": "phase-06b-industry-joint-evidence-v1",
+  "case_dates_source": "https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7460594929",
+  "proxy_head": "f1400709df966b1a6c2b45e763c3883ad663b6a0",
+  "proxy_file": "https://github.com/jaehojung1879-netizen/Investment/blob/f1400709df966b1a6c2b45e763c3883ad663b6a0/research/industry_supply_demand_v1/results/result.json",
+  "valuation": {
+    "years_explicit": 5,
+    "growth_sensitivities": [
+      0.1,
+      0.2
+    ],
+    "cost_of_equity": [
+      0.08,
+      0.1,
+      0.12
+    ],
+    "terminal_growth": 0.03,
+    "operating_cash_conversion": [
+      0.6,
+      0.8,
+      1.0
+    ],
+    "normalized_tax_except_nvda": 0.25,
+    "formula": "m=sum(((1+h)/(1+r))**t for t in range(1,6))+((1+h)/(1+r))**5*(1+g)/(r-g); required_base_fcfe=equity_market_value/m. For interim operating profit, a 4x scale comparison is conditional. Historical Phase 6 amount assumptions are not audited FCFE."
+  },
+  "returns_policy": {
+    "entry": "regular close on first trading session after event market date",
+    "exit": "first common session at or after entry date plus 6/12/24 calendar months",
+    "primary_relative": "cumulative stock total return minus matched benchmark total return",
+    "optional_relative": "log((1+stock_total_return)/(1+benchmark_total_return)) on the same endpoints",
+    "price_source": "use authorized price/market-cap, total-return and corporate-action data in analyst's environment",
+    "data_boundary": "no stock prices, stock shares, market caps or subsequent returns in this packet"
+  },
+  "observation_columns": [
+    "available_date",
+    "source_key",
+    "status",
+    "metric",
+    "value",
+    "unit",
+    "scope_period",
+    "financial_bridge",
+    "availability_limit"
+  ],
+  "numeric_range_schema": {
+    "minimum": "low",
+    "central": "base",
+    "maximum": "high",
+    "null": "unknown / withhold, never zero"
+  },
+  "sources": {
+    "v_meta": "https://investor.atmeta.com/investor-news/press-release-details/2023/Meta-Reports-First-Quarter-2023-Results/default.aspx",
+    "v_tsmc": "https://investor.tsmc.com/english/quarterly-results/2023/q1",
+    "v_guide": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000087/q1fy24pr.htm",
+    "m_guide": "https://investors.micron.com/news/press-release/2023/Micron-Technology-Inc--Reports-Results-for-the-First-Quarter-of-Fiscal-2024-12-20-2023/default.aspx",
+    "m_adopt": "https://investors.micron.com/news/press-release/2024/Micron-Commences-Volume-Production-of-Industry-Leading-HBM3E-Solution-to-Accelerate-the-Growth-of-AI-02-26-2024/default.aspx",
+    "s_qatar": "https://qna.org.qa/en/news/news-details?date=27%2F09%2F2023&id=0043-qatarenergy-signs-new-lng-ship-building-agreement-valued-at-qr142-billion",
+    "s_backlog": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231114002370",
+    "s_sign": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240206800046",
+    "s_guide": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240207800815",
+    "d_framework": "https://www.gov.pl/web/obrona-narodowa/k2-tanks-k9-howitzers-and-fa-50-aircrafts--the-polish-army-will-receive-powerful-weapons-and-the-polish-defence-industry-will-receive-a-strong-impulse-for-development",
+    "d_results": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220808800244",
+    "d_sign": "https://www.gov.pl/web/obrona-narodowa/samoloty-fa-50-wzmocnia-zdolnosci-sil-powietrznych",
+    "d_dapa": "https://dapa.go.kr/dapa/doc/selectDoc.do?bbsSeq=326&docSeq=15713&menuSeq=3069",
+    "b_guide": "https://news.lgensol.com/company-news/press-releases/2389/",
+    "b_iea_d": "https://www.iea.org/reports/global-ev-outlook-2024/trends-in-electric-vehicle-batteries",
+    "b_iea_s": "https://www.iea.org/reports/global-ev-outlook-2024/outlook-for-battery-and-energy-demand",
+    "b_1q": "https://news.lgensol.com/company-news/press-releases/2642/",
+    "p_china": "https://www.nea.gov.cn/2023-02/24/c_1310699965.htm",
+    "p_aramco": "https://www.aramco.com/en/news-media/news/2023/aramco-jv-hapco-to-commence-construction-of-petrochemical-complex-in-china",
+    "p_qr": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231214000388",
+    "p_23fy": "https://www.lottechem.com/ko/media/news/882/view.do",
+    "m_remarks": "https://s25.q4cdn.com/621799436/files/doc_financials/2024/q1/Q1-FY24-Prepared-Remarks.pdf#page=3",
+    "m_remarks_supply": "https://s25.q4cdn.com/621799436/files/doc_financials/2024/q1/Q1-FY24-Prepared-Remarks.pdf#page=6",
+    "d_amount_time": "https://en.yna.co.kr/view/AEN20220916008600325"
+  },
+  "cases": [
+    {
+      "case_id": "nvda",
+      "name": "NVIDIA",
+      "ticker": "NVDA",
+      "event_date": "2023-05-24",
+      "information_cutoff_date": "2023-05-24",
+      "clock": "America/New_York, guidance after regular close; prior release clock day",
+      "entry_date": "2023-05-25",
+      "benchmark": "SPY",
+      "scope": "AI accelerator issuer",
+      "proxy_basket": "SEMI",
+      "proxy_state_date": "2023-04-28",
+      "proxy_relation": "context only; Korean broad semiconductor basket, different geography and product",
+      "delivery_signal": "공개 가이던스의 FY24 2분기. 공급량 확대 발표. 적격 CoWoS 할당·확정 인도 물량 없음.",
+      "financial_target": "FY2024 Q2, USD bn, consolidated GAAP",
+      "scenario_input": {
+        "structure": "revenue*GAAP_gross_margin-GAAP_opex",
+        "revenue": [
+          10.78,
+          11.0,
+          11.22
+        ],
+        "gross_margin": [
+          0.681,
+          0.686,
+          0.691
+        ],
+        "operating_expense": [
+          2.71,
+          2.71,
+          2.71
+        ],
+        "tax": 0.14,
+        "status": "issuer-guided immediately following quarter; combined endpoints"
+      },
+      "unknown": [
+        "제품별 주문·출하·취소량",
+        "제품당 ASP와 마진",
+        "고객별 확정 물량 및 CoWoS 적격 배정",
+        "분기 수준이 연간으로 유지될지"
+      ],
+      "observations": [
+        [
+          "2023-04-20",
+          "v_tsmc",
+          "capacity_investment_plan",
+          "supplier_total_capex",
+          {
+            "low": 32,
+            "high": 36
+          },
+          "USD bn",
+          "TSMC FY2023 전체",
+          "공급사의 계획 규모를 확인",
+          "CoWoS 및 NVIDIA 할당으로 전환 금지"
+        ],
+        [
+          "2023-04-26",
+          "v_meta",
+          "customer_capex_plan",
+          "customer_total_capex",
+          {
+            "low": 30,
+            "high": 33
+          },
+          "USD bn",
+          "Meta CY2023 전체",
+          "AI 용도가 포함되는 고객 투자 의지",
+          "공급사 발주, 확정계약 또는 전액 AI CAPEX로 취급 금지"
+        ],
+        [
+          "2023-05-24",
+          "v_guide",
+          "reported",
+          "revenue_and_gaap_gross_margin",
+          {
+            "revenue": 7.192,
+            "gross_margin_pct": 64.6,
+            "ebit": 2.14
+          },
+          "USD bn and percent",
+          "NVIDIA FY24 Q1",
+          "다음 분기 가이던스와 비교 기준",
+          null
+        ],
+        [
+          "2023-05-24",
+          "v_guide",
+          "issuer_guidance",
+          "next_quarter_revenue_gross_margin_opex",
+          {
+            "revenue": 11,
+            "range_pct": 2,
+            "gross_margin_pct": 68.6,
+            "margin_range_pp": 0.5,
+            "opex": 2.71
+          },
+          "USD bn and percent",
+          "NVIDIA FY24 Q2",
+          "GAAP EBIT 범위로 산출",
+          "가격·수량·믹스 효과의 개별 귀속은 비공개"
+        ]
+      ]
+    },
+    {
+      "case_id": "mu",
+      "name": "Micron",
+      "ticker": "MU",
+      "event_date": "2024-02-26",
+      "information_cutoff_date": "2024-02-26",
+      "clock": "America/New_York, exact release minute not verified; conservative prior regular close",
+      "entry_date": "2024-02-27",
+      "benchmark": "SPY",
+      "scope": "memory/HBM issuer",
+      "proxy_basket": "SEMI",
+      "proxy_state_date": "2024-01-26",
+      "proxy_relation": "context only; Korean semiconductor basket, company and geography differ",
+      "delivery_signal": "2023-12-20에 CY2024 초 양산 계획과 FY2024 HBM 매출 수억 달러 전망. 2024-02-26 실제 양산 개시 및 H200 채택 확인. 구속 공급량·가격·개별 인도일 미공개.",
+      "financial_target": "FY2024 Q2, USD bn, consolidated GAAP",
+      "scenario_input": {
+        "structure": "revenue*GAAP_gross_margin-GAAP_opex",
+        "revenue": [
+          5.1,
+          5.3,
+          5.5
+        ],
+        "gross_margin": [
+          0.105,
+          0.12,
+          0.135
+        ],
+        "operating_expense": [
+          1.085,
+          1.07,
+          1.055
+        ],
+        "status": "previous issuer guidance; adoption did not quantify a revision"
+      },
+      "unknown": [
+        "고객별 계약 가격·물량·납기",
+        "HBM 가동률·적격 수율",
+        "HBM이 대체하는 기존 DRAM 물량과 공헌이익",
+        "채택만으로 추정하는 전사 이익 상향폭"
+      ],
+      "observations": [
+        [
+          "2023-12-20",
+          "m_guide",
+          "issuer_guidance",
+          "next_quarter_revenue_gross_margin_opex_eps",
+          {
+            "revenue": 5.3,
+            "revenue_error": 0.2,
+            "gaap_gross_margin_pct": 12,
+            "margin_range_pp": 1.5,
+            "opex": 1.07,
+            "opex_range": 0.015,
+            "gaap_eps_usd": -0.45,
+            "eps_range_usd": 0.07
+          },
+          "USD bn and percent except EPS",
+          "Micron FY24 Q2",
+          "공표 GAAP EBIT 및 EPS 기준",
+          "HBM 채택 신규 이익 귀속 없음"
+        ],
+        [
+          "2023-12-20",
+          "m_remarks",
+          "issuer_guidance",
+          "hbm_segment_revenue_and_ramp",
+          {
+            "revenue_scale": "several_hundred_million_usd",
+            "production_ramp": "early_CY2024",
+            "qualification": "final stages for GH200/H200"
+          },
+          "qualitative USD scale and timeline",
+          "Micron FY2024 HBM segment",
+          "고객 인증 계획과 제품 매출 규모의 단서",
+          "숫자 범위·고객별 보장 물량·이익률 미공개; 2월 전사 이익 증분으로 중복 가산 금지"
+        ],
+        [
+          "2023-12-20",
+          "m_remarks_supply",
+          "issuer_technical_estimate",
+          "hbm3e_wafer_tradeoff_and_capex",
+          {
+            "die_area_vs_ddr5_approx_x": 2.0,
+            "wafer_per_bit_vs_ddr5_above_x": 2.0,
+            "fy24_total_capex_usd_bn": [
+              7.5,
+              8.0
+            ]
+          },
+          "ratios and USD bn",
+          "Micron FY24 / industry design reference",
+          "HBM 램프가 범용 DRAM 공급 증가도 제약할 수 있음",
+          "회사 기술 추정; 세부 적격수율·공급량·ASP 근거가 아님"
+        ],
+        [
+          "2024-02-26",
+          "m_adopt",
+          "production_and_adoption_confirmed",
+          "customer_adoption",
+          {
+            "customer": "NVIDIA",
+            "platform": "H200",
+            "product": "HBM3E",
+            "volume": null,
+            "price": null
+          },
+          "product and named customer",
+          "HBM3E production beginning",
+          "고객 적격성과 제품 믹스 경로",
+          "확정 가격·공급 총량·인도·이익 약정 미공개"
+        ]
+      ]
+    },
+    {
+      "case_id": "ship",
+      "name": "삼성중공업",
+      "ticker": "010140.KS",
+      "event_date": "2024-02-07",
+      "information_cutoff_date": "2024-02-07",
+      "clock": "Asia/Seoul, date verified; conservative prior regular close",
+      "entry_date": "2024-02-08",
+      "benchmark": "069500",
+      "scope": "LNG carrier shipbuilder, consolidated issuer",
+      "proxy_basket": "SHIP",
+      "proxy_state_date": "2024-01-26",
+      "proxy_relation": "KR industry baseline; issuer versus industry basket and cutoff gap remain",
+      "delivery_signal": "15척 건조계약의 계약상 종료일 2028-10-16. 단일 월·분기 출하 가정 대신 공정률과 계약별 일정 필요.",
+      "financial_target": "FY2024, KRW tn, consolidated",
+      "scenario_input": {
+        "structure": "revenue*operating_margin",
+        "revenue": [
+          9.0,
+          9.7,
+          10.5
+        ],
+        "operating_margin": [
+          0.028,
+          0.04123711340206186,
+          0.06
+        ],
+        "status": "mid equals company guidance; outer points are prior Phase 6 stress assumptions"
+      },
+      "unknown": [
+        "도크별 적격 LNG선 생산량·병목",
+        "선박별 이익과 강재·인건비",
+        "수주 잔고의 취소 위험·프로젝트별 매출 인식 및 현금시기",
+        "경쟁 조선소 동급 선종의 순증 인도능력"
+      ],
+      "observations": [
+        [
+          "2023-09-27",
+          "s_qatar",
+          "executed_contract",
+          "competing_shipyard_lng_order",
+          17,
+          "ships",
+          "QatarEnergy to HD Hyundai Heavy Industries",
+          "고객의 확정 동급 선박 발주",
+          "자사 주문 또는 경쟁사 증설량이 아님"
+        ],
+        [
+          "2023-11-14",
+          "s_backlog",
+          "reported_backlog",
+          "order_backlog",
+          {
+            "ship_offshore": 29.7673,
+            "total": 30.2582
+          },
+          "KRW tn",
+          "삼성중공업 2023-09-30 잔고",
+          "다년 매출 가시성 확인",
+          "연간 매출 환산에는 인도·공정 가정 필요"
+        ],
+        [
+          "2024-02-06",
+          "s_sign",
+          "executed_contract",
+          "lng_carriers_package",
+          {
+            "ships": 15,
+            "contract_krw_tn": 4.5716,
+            "contract_end": "2028-10-16"
+          },
+          "ships and KRW tn",
+          "중동 지역 선주, 다년 계약",
+          "계약액을 출하·공정 일정에 맞춰 인식",
+          "선박별 현금·원가 자료는 미공개"
+        ],
+        [
+          "2024-02-07",
+          "s_guide",
+          "issuer_guidance",
+          "annual_revenue_ebit_order_target",
+          {
+            "revenue_krw_tn": 9.7,
+            "ebit_krw_tn": 0.4,
+            "orders_usd_bn": 9.7
+          },
+          "KRW tn or USD bn as named",
+          "FY2024 연결 및 신규 조선해양 수주 목표",
+          "그룹 EBIT 중간 시나리오",
+          "수주 목표는 신규 확정계약이 아님"
+        ]
+      ]
+    },
+    {
+      "case_id": "defense",
+      "name": "한국항공우주",
+      "ticker": "047810.KS",
+      "event_date": "2022-09-16",
+      "information_cutoff_date": "2022-09-16",
+      "clock": "Europe/Warsaw customer announcement date; valuation/entry on Asia/Seoul exchange calendar",
+      "entry_date": "2022-09-19",
+      "benchmark": "069500",
+      "scope": "KAI consolidated issuer / Polish FA-50 purchase",
+      "proxy_basket": "DEFENSE",
+      "proxy_state_date": "2022-08-26",
+      "proxy_relation": "KR industry baseline; reported sales fallback, not a purchase order",
+      "delivery_signal": "2건의 본계약. 최초 12대 2023년, 그 외 36대는 고객 발표상 2025~2028년 예정. 현금 및 검수 일정 미공개.",
+      "financial_target": "FY2023, KRW tn, consolidated",
+      "scenario_input": {
+        "structure": "(base_sales+first_batch_recognition_stress)*operating_margin",
+        "base_sales": [
+          2.55,
+          2.75,
+          2.9
+        ],
+        "first_batch_recognition_stress": [
+          0.2,
+          0.65,
+          1.05
+        ],
+        "operating_margin": [
+          0.03,
+          0.05,
+          0.07
+        ],
+        "status": "prior Phase 6 stresses, not company earnings outlook",
+        "upper_revenue_assumption": "1.05 KRW tn is illustrative proportional package allocation; always mark FX/recognition as analyst assumptions, use contemporaneous USD ~3bn rather than later KRW revision as a PIT fact"
+      },
+      "unknown": [
+        "패키지 중 훈련·지원의 가격",
+        "납기별 원가·검수·현금 시점",
+        "후속 36대의 실제 승인·개발·수율",
+        "경쟁 공급사의 적격 인도 슬롯"
+      ],
+      "observations": [
+        [
+          "2022-07-27",
+          "d_framework",
+          "framework",
+          "planned_purchase",
+          48,
+          "aircraft",
+          "폴란드 전체 기본계약",
+          "고객 확보 가능성 확인",
+          "이행계약·수익 인식으로 선계상 금지"
+        ],
+        [
+          "2022-08-08",
+          "d_results",
+          "reported",
+          "quarter_revenue_ebit",
+          {
+            "revenue": 0.6685,
+            "ebit": 0.0344
+          },
+          "KRW tn",
+          "2022년 2Q 연결",
+          "기존 이익 규모·마진 앵커",
+          "첫 계약 물량 실적이 아님"
+        ],
+        [
+          "2022-09-16",
+          "d_sign",
+          "executed_contract",
+          "signed_quantity_delivery_schedule",
+          {
+            "total": 48,
+            "initial": 12,
+            "initial_year": 2023,
+            "follow_up": 36,
+            "follow_up_from": 2025,
+            "follow_up_to": 2028
+          },
+          "aircraft and calendar years",
+          "폴란드 실행계약, 교육·물류·지원 포함",
+          "분할 인도 시나리오의 상한 근거",
+          "2022-09-19의 한국 후속 공시는 본 이벤트 입력에 소급 금지"
+        ],
+        [
+          "2022-09-16",
+          "d_amount_time",
+          "executed_contract",
+          "approx_package_amount",
+          3.0,
+          "USD bn",
+          "2022-09-16 19:12 KST 보도에서 방위사업청을 인용한 약 30억 달러; 정부 원문으로 계약을 확인",
+          "총계약 규모의 근거",
+          "당일 이용 가능성을 확인하는 보조 출처. 패키지 금액이며 개별 판매가가 아님."
+        ]
+      ],
+      "additional_official_contract_source": "d_dapa"
+    },
+    {
+      "case_id": "battery",
+      "name": "LG에너지솔루션",
+      "ticker": "373220.KS",
+      "event_date": "2024-04-25",
+      "information_cutoff_date": "2024-04-25",
+      "clock": "Asia/Seoul, date verified; conservative prior regular close",
+      "entry_date": "2024-04-26",
+      "benchmark": "069500",
+      "scope": "consolidated cell manufacturer / IEA global different scopes",
+      "proxy_basket": "BATTERY",
+      "proxy_state_date": "2024-03-29",
+      "proxy_relation": "KR industry baseline; #410 SD_R1 missing full covered state, CAPEX-only diagnostic available",
+      "delivery_signal": "중국 셀 저가동과 미국·중국 증설, LGES의 당분기 가동률 조정 및 초기 공장 비용. GWh 단위의 고객 확정 납품량은 자료 범위 밖.",
+      "financial_target": "FY2024, KRW tn, consolidated",
+      "scenario_input": {
+        "structure": "revenue*operating_margin",
+        "revenue": [
+          24.5,
+          29.0,
+          35.4
+        ],
+        "operating_margin_including_ira": [
+          -0.01,
+          0.02,
+          0.05
+        ],
+        "status": "prior Phase 6 stresses anchored to Q1 annualization, January range and margin screens"
+      },
+      "unknown": [
+        "LGES 계약별 소진량·종류별 ASP",
+        "지역·화학 조성 일치한 적격 셀 공급 성장",
+        "보조금 기간과 수취 시점",
+        "라인별 단위비·유휴 원가"
+      ],
+      "observations": [
+        [
+          "2024-01-26",
+          "b_guide",
+          "issuer_guidance",
+          "fy_revenue_growth_guidance",
+          "mid-single-digit YoY",
+          "qualitative percent guidance",
+          "LGES FY2024 vs FY2023 (33.7455 KRW tn)",
+          "연간 매출 상단의 근거",
+          "공식 범위 숫자를 5%로 단정하지 않음"
+        ],
+        [
+          "2024-04-23",
+          "b_iea_d",
+          "published_external_observation",
+          "ev_battery_demand",
+          {
+            "above_gwh": 750,
+            "yoy_pct": 40
+          },
+          "GWh and percent",
+          "2023 global EV battery use",
+          "시장 수요와 용도 확인",
+          "전체 셀 설비와 분모 다름"
+        ],
+        [
+          "2024-04-23",
+          "b_iea_s",
+          "published_external_observation",
+          "cell_capacity_and_increment",
+          {
+            "total_twh": 2.5,
+            "increase_twh": 0.78
+          },
+          "TWh",
+          "2023 global battery manufacturing capacity",
+          "동년 명목 설비 약 +45%",
+          "실제 공급량 또는 EV 전용 1:1 잔여 공급량이 아님"
+        ],
+        [
+          "2024-04-23",
+          "b_iea_d",
+          "published_external_observation",
+          "china_cell_output_and_pack_price",
+          {
+            "below_china_max_output_pct": 40,
+            "global_pack_price_yoy_approx_pct": -14
+          },
+          "percent",
+          "IEA maximum 85% utilization factor; pack prices across uses",
+          "저가동과 판가 하락을 독립 확인",
+          "원재료·화학조성 구성 변화도 가격에 영향"
+        ],
+        [
+          "2024-04-25",
+          "b_1q",
+          "reported",
+          "q1_results_and_credit",
+          {
+            "revenue": 6.1287,
+            "ebit": 0.1573,
+            "ira_credit": 0.1889,
+            "ebit_excluding_credit": -0.0316
+          },
+          "KRW tn",
+          "LGES 2024 Q1 연결",
+          "보조금과 영업손익을 따로 추정; 가동률 조정·고정비 방향 확인",
+          "분기 정확 가동률의 5월 공시는 이 날짜에 사용 불가"
+        ]
+      ]
+    },
+    {
+      "case_id": "petro",
+      "name": "롯데케미칼",
+      "ticker": "011170.KS",
+      "event_date": "2024-02-07",
+      "information_cutoff_date": "2024-02-07",
+      "clock": "Asia/Seoul, regular release date; prior close applied consistently in Phase 6",
+      "entry_date": "2024-02-08",
+      "benchmark": "069500",
+      "scope": "consolidated petrochemical issuer and China ethylene facilities",
+      "proxy_basket": "PETROCHEM",
+      "proxy_state_date": "2024-01-26",
+      "proxy_relation": "KR industry baseline; domestic CAPEX cannot identify China operational expansion",
+      "delivery_signal": "하이난 설비는 가동, 판진은 당시 증설 계획. 국내 NC 가동은 분기 공시의 비교 기간만 반영.",
+      "financial_target": "FY2024, KRW tn, consolidated",
+      "scenario_input": {
+        "structure": "revenue*operating_margin",
+        "revenue": [
+          18.5,
+          20.0,
+          21.5
+        ],
+        "operating_margin": [
+          -0.04,
+          -0.017,
+          0.02
+        ],
+        "status": "prior Phase 6 stress anchored to contemporaneous FY2023 preliminary release; not company guidance"
+      },
+      "unknown": [
+        "중국 신규 설비의 수율·가동 및 전세계 실제 공급 순증률",
+        "제품별 실제 변동단가·수율·부산물 이익",
+        "톤 기준 고객 수요와 재고",
+        "각 사업부에 귀속되는 EBIT와 운전자본"
+      ],
+      "observations": [
+        [
+          "2023-02-24",
+          "p_china",
+          "capacity_operational",
+          "competitor_ethylene_capacity",
+          1.0,
+          "million tonnes/year",
+          "Sinopec Hainan completed and started production",
+          "당시 실제 진입한 경쟁 설비",
+          "명목능력이며 100% 운영 또는 한국 기업 판매 감소로 직결하지 않음"
+        ],
+        [
+          "2023-03-26",
+          "p_aramco",
+          "capacity_investment_plan",
+          "future_competitor_ethylene_capacity",
+          {
+            "nameplate": 1.65,
+            "planned_full_operation_year": 2026
+          },
+          "million tonnes/year and year",
+          "Panjin HAPCO 2023 reporting",
+          "미래 경쟁 시나리오에만 반영",
+          "2024 가동량으로 합산 금지"
+        ],
+        [
+          "2023-12-14",
+          "p_qr",
+          "reported",
+          "reference_prices",
+          {
+            "unit": "USD/t",
+            "periods": [
+              "FY2022",
+              "2023_Jan_to_Sep"
+            ],
+            "pe": [
+              1074,
+              972
+            ],
+            "pp": [
+              1035,
+              849
+            ],
+            "naphtha": [
+              785,
+              646
+            ]
+          },
+          "USD/t",
+          "회사 분기공시 국제가격, 집계기간 다름",
+          "제품가격−납사의 단순 차이 289→326 및 250→203",
+          "실제 크래커 이익에는 원료 투입률·에너지비·부산물·시차 필요"
+        ],
+        [
+          "2023-12-14",
+          "p_qr",
+          "reported",
+          "nc_nameplate_output_utilization",
+          {
+            "nameplate_mt": 2.633515,
+            "output_mt": 2.331231,
+            "utilization_pct": 88.4,
+            "fy2022_utilization_pct": 85.5
+          },
+          "million tonnes and percent",
+          "2023년 9개월, 비교치는 FY2022",
+          "회사 가동률 둔화가 당시에 확인됐다고 가정하지 않음",
+          "9개월과 연간의 계절 차이"
+        ],
+        [
+          "2024-02-07",
+          "p_23fy",
+          "reported_preliminary",
+          "fy_revenue_ebit",
+          {
+            "revenue": 19.9491,
+            "ebit": -0.3332
+          },
+          "KRW tn",
+          "FY2023 연결 잠정",
+          "연간 EBIT와 판가·원가 민감도 앵커",
+          "3월 정정 수치 및 2024 실적은 나중에만 공개"
+        ]
+      ]
+    }
+  ]
+}

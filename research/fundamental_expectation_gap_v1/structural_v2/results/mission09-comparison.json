@@ -1,0 +1,176 @@
+{
+ "label": "POST_REGISTRATION_INPUT_COMPARISON",
+ "mission09": {
+  "hynix": {
+   "capexAndIntangiblesCash": 31.96,
+   "depreciationAndAmortisation": 12.09,
+   "dividendsReceived": 14.02,
+   "fabApprovals": {
+    "M17_NAND_2028_12": 19.1,
+    "Y2_DRAM_2029_06": 35.2,
+    "note": "multi-year building approvals; equipment, timing and yield not disclosed"
+   },
+   "inventoryIncrease": 5.28,
+   "ocf": 145.63,
+   "period": "9M 2026",
+   "publishedAt": "2026-11-16 (3Q26 filing, SEC 6-K copy)",
+   "receivablesIncrease": 47.44
+  },
+  "shi": {
+   "backlogDate": "2026-09-30",
+   "contractAssetsKrwTn": [
+    2.18,
+    3.07
+   ],
+   "contractLiabilitiesKrwTn": [
+    4.58,
+    5.27
+   ],
+   "dartCashPlusShortTermKrwTn": 1.1,
+   "deliveryBasisUsdBn": 36.3,
+   "irCashAndDepositsKrwTn": 2.04,
+   "note": "Mission 09: the delivery-basis figure is not unrecognised revenue backlog; the revenue-basis figure is.",
+   "publishedAt": "2026-10-29 (3Q26 IR)",
+   "revenueBasisKrwTn": 35.0,
+   "units": 156
+  },
+  "source": "#413 issue comment 7470443931 (Codex Mission 09 HANDOFF), read 2026-12-07; receipts cite issuer IR and DART/SEC filings"
+ },
+ "rule": "Registered ranges, grids and structural-result.json unchanged. Readings below are input comparisons, not a re-registration.",
+ "samsungHeavy": {
+  "backlog": {
+   "endSept_deliveryBasis_usd36.3_x1345": {
+    "allowedNewbuildPriceChange_mb0.107_R1": {
+     "c0.0": 0.04943959047286717,
+     "c0.03": 0.08092277818705307,
+     "c0.08": 0.13339475771069653
+    },
+    "backlogKrwTn": 48.8235,
+    "backlogYears": 3.874369386762478,
+    "corners_r10_g3": {
+     "base": {
+      "equityLimitedLiability": 4.604301017903573,
+      "ev": 4.782064029094573,
+      "m_n": 0.05176288659793815
+     },
+     "bear": {
+      "equityLimitedLiability": 0.0,
+      "ev": -11.622643162214091,
+      "m_n": -0.1028
+     },
+     "bull": {
+      "equityLimitedLiability": 24.670853204341405,
+      "ev": 24.848616215532406,
+      "m_n": 0.17142857142857149
+     }
+    },
+    "requiredNormalMargin_Rn1_g3": {
+     "r10": 0.1490696481179798,
+     "r12": 0.1969457043407526,
+     "r8": 0.10725526379818401
+    }
+   },
+   "endSept_revenueBasis_krw35.0": {
+    "allowedNewbuildPriceChange_mb0.107_R1": {
+     "c0.0": 0.04179162358379995,
+     "c0.03": 0.07304537229131391,
+     "c0.08": 0.12513495347050407
+    },
+    "backlogKrwTn": 35.0,
+    "backlogYears": 2.7774110528062663,
+    "corners_r10_g3": {
+     "base": {
+      "equityLimitedLiability": 4.27123625834942,
+      "ev": 4.44899926954042,
+      "m_n": 0.05176288659793815
+     },
+     "bear": {
+      "equityLimitedLiability": 0.0,
+      "ev": -13.332130646612018,
+      "m_n": -0.1028
+     },
+     "bull": {
+      "equityLimitedLiability": 25.975453875611873,
+      "ev": 26.15321688680287,
+      "m_n": 0.17142857142857149
+     }
+    },
+    "requiredNormalMargin_Rn1_g3": {
+     "r10": 0.14282282580843902,
+     "r12": 0.18450289488968002,
+     "r8": 0.1050186631561148
+    }
+   },
+   "registered_endJune_usd35.9_x1345": {
+    "allowedNewbuildPriceChange_mb0.107_R1": {
+     "c0.0": 0.04928636389506724,
+     "c0.03": 0.08076495481191925,
+     "c0.08": 0.13322927300667275
+    },
+    "backlogKrwTn": 48.2855,
+    "backlogYears": 3.8316766111507703,
+    "corners_r10_g3": {
+     "base": {
+      "equityLimitedLiability": 4.58887491932572,
+      "ev": 4.76663793051672,
+      "m_n": 0.05176288659793815
+     },
+     "bear": {
+      "equityLimitedLiability": 0.0,
+      "ev": -11.673279320946419,
+      "m_n": -0.1028
+     },
+     "bull": {
+      "equityLimitedLiability": 24.696785468921306,
+      "ev": 24.874548480112306,
+      "m_n": 0.17142857142857149
+     }
+    },
+    "requiredNormalMargin_Rn1_g3": {
+     "r10": 0.1489453873344116,
+     "r12": 0.19660525892456876,
+     "r8": 0.10725472344984438
+    }
+   }
+  },
+  "cashDefinition": {
+   "addIrMinusDartCash_0.94tn": {
+    "ev": 13.015209221271,
+    "requiredNormalMargin_Rn1_r10_revenueBasis": 0.13381857034884997
+   }
+  },
+  "contract": {
+   "bridgeNetLiabilityAtQ3": 2.198377822991,
+   "mission09NetLiabilityAtQ3": 2.1999999999999997,
+   "netContractAssetChange_9M": 0.20000000000000018,
+   "note": "Advances are carried once, as contract liabilities; the bridge already treats the net liability as persistent (base) or debt-like (sensitivity)."
+  }
+ },
+ "schema": "FEG_STRUCTURAL_V2_MISSION09_COMPARISON",
+ "skHynix": {
+  "fabApprovalsPerYearIfSpreadOver3y_shareOfR0": 0.0432536357930881,
+  "grossCapexIntensity": 0.13513141208486476,
+  "netCapexIntensity_capexMinusDA": 0.08401317766352512,
+  "receiptsAgree": {
+   "capexAndIntangibles": [
+    31.959566,
+    31.96
+   ],
+   "dividendsReceived": [
+    14.017349,
+    14.02
+   ],
+   "ocf": [
+    145.634314,
+    145.63
+   ]
+  },
+  "receivablesAndInventoryAbsorption": 0.22290763595475813,
+  "registeredKGrid": [
+   0.117,
+   0.167,
+   0.217
+  ],
+  "revenue9M": 236.510516
+ }
+}
