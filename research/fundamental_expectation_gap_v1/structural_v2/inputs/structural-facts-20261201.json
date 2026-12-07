@@ -1,0 +1,176 @@
+{
+ "schema": "FEG_STRUCTURAL_FACTS_V2",
+ "studyId": "fundamental-expectation-gap-v1/structural-v2",
+ "evidenceClass": "POST_OUTCOME_DIAGNOSTIC_NOT_V1",
+ "informationCutoff": "2026-12-01",
+ "priceSession": "2026-12-01",
+ "admissionRule": "A fact is admitted to the economic range only if it was published on or before 2026-12-01 (KST), the same date as the pinned KRX close. Later facts are listed under postCutoff and are never used in a range, a grid or a class.",
+ "codexMission09": "NOT_AVAILABLE_AT_AUTHORING: no Mission 09 handoff existed on #292 or any branch at 2026-12-07 03:00 UTC. The facts below were collected by Claude from public sources; Codex source receipts, when posted, are compared with this list rather than silently merged.",
+ "secondaryWarning": "Most entries are press summaries (secondary). Company releases are marked primary. Numbers that conflict across sources are recorded as ranges, never averaged.",
+ "facts": [
+  {
+   "id": "HX-1",
+   "firm": "000660.KS",
+   "publishedAt": "2026-10-28",
+   "primary": true,
+   "fact": "Q3 2026 revenue 104.6155 tn KRW, operating profit 83.3338 tn KRW (79.7%), net profit 39.7756 tn KRW.",
+   "source": "https://news.skhynix.com/en/q3-2026-business-results/",
+   "use": "time-zero run-rate; cross-checked against DART receipt 20261116001715 (same figures)."
+  },
+  {
+   "id": "HX-2",
+   "firm": "000660.KS",
+   "publishedAt": "2026-10-28",
+   "primary": false,
+   "fact": "Volume secured through long-term agreements (LTAs) exceeds 50% of total 2027 and 2028 production capacity, with 14 major customers; prices are set within an agreed range that reflects market conditions. TrendForce reports that some LTAs signed after 2Q26 include price ceilings; no source describes a floor.",
+   "source": "https://www.mt.co.kr/en/industry/2026/10/28/2026102808472971712",
+   "use": "supports volume certainty for 2027-28; does NOT support a price floor. Price terms: UNKNOWN."
+  },
+  {
+   "id": "HX-3",
+   "firm": "000660.KS",
+   "publishedAt": "2026-10-28",
+   "primary": false,
+   "fact": "Company expects 2027 DRAM bit demand growth in the mid-20% range and NAND in the high-teens; 2027 investment to rise significantly (no amount); HBM4 to overtake HBM3E in shipments and revenue in Q4 2026; 2027 HBM supply negotiations completed.",
+   "source": "https://www.guru3d.com/story/sk-hynix-posts-record-quarter-and-expects-memory-shortage-through-2030/",
+   "use": "demand range; reinvestment burden direction. 2027 capex amount: UNKNOWN. HBM revenue share: UNKNOWN."
+  },
+  {
+   "id": "HX-4",
+   "firm": "000660.KS",
+   "publishedAt": "2026-10-28",
+   "primary": false,
+   "fact": "Q3 DRAM ASP rose by a high-20% rate quarter on quarter (another summary says about 20%); NAND ASP by a mid-20% rate; DRAM bit shipments about +10% q/q; Q4 DRAM shipments guided about +20%.",
+   "source": "https://www.tomshardware.com/tech-industry/sk-hynix-operating-profit-rises-557-percent",
+   "use": "price x volume decomposition of the latest quarter; ASP figure recorded as a range (20%-high 20s) because sources conflict."
+  },
+  {
+   "id": "HX-5",
+   "firm": "000660.KS",
+   "publishedAt": "2026-10-28",
+   "primary": false,
+   "fact": "2026 shareholder returns about 100 tn KRW (cash dividends >30 tn, buybacks and cancellation >60 tn, incl. the 40 tn programme completed 2026-11-21); Q3 dividend 20,000 KRW/share = 10,000 regular + 10,000 special tied to Kioxia gains; policy returns at least 50% of free cash flow.",
+   "source": "https://www.rttnews.com/3703940/sk-hynix-plans-krw-100-trln-in-shareholder-returns-for-2026.aspx",
+   "use": "bridge (dividend declared on Q3 earnings is cash that leaves after the 30 Sep balance sheet) and payout assumption in holding scenarios."
+  },
+  {
+   "id": "HX-6",
+   "firm": "000660.KS",
+   "publishedAt": "2026-11-21",
+   "primary": false,
+   "fact": "After a bond swap SK hynix is to hold about 14.1% of Kioxia (closing in December); stake classified as a long-term investment; carrying value not disclosed in these sources. Reported realised gains on Kioxia differ (about 20 tn vs about 40 tn KRW).",
+   "source": "https://247wallst.com/investing/2026/11/21/sk-hynix-is-about-to-become-the-biggest-shareholder-of-rival-kioxia/",
+   "use": "non-operating asset in the bridge; value UNKNOWN, so it is shown as a separate line at 0 / carrying value of all long-term investments (83.998 tn KRW) rather than netted."
+  },
+  {
+   "id": "MEM-1",
+   "firm": "industry",
+   "publishedAt": "2026-11-25",
+   "primary": false,
+   "fact": "TrendForce: conventional DRAM contract price growth narrows through 2027; prices peak in 2027 and fall from early 2028 or sooner if server demand stalls; Q4 2026 conventional DRAM contract +10-15%, 1Q27 +3-8%.",
+   "source": "https://www.trendforce.com/presscenter/news/20261125-13321.html",
+   "use": "duration of the high-price phase (v1 fact SEMI-1/2)."
+  },
+  {
+   "id": "MEM-2",
+   "firm": "industry",
+   "publishedAt": "2026-10-06",
+   "primary": false,
+   "fact": "Next major supply wave (Micron Idaho/Japan, SK hynix Cheongju) arrives late 2028; Samsung Pyeongtaek P5 phase 1 tool-in considered for 2Q27 (mid-2027 ramp); Micron next major additions 2H28.",
+   "source": "https://www.trendforce.com/news/2026-10-06/news-micron-sees-tighter-memory-supply-through-fy28-when-will-the-big-threes-new-capacity-arrive/",
+   "use": "competitor additions timing."
+  },
+  {
+   "id": "MEM-3",
+   "firm": "industry",
+   "publishedAt": "2026-09-24",
+   "primary": false,
+   "fact": "CXMT monthly DRAM capacity to rise from about 320k to 420k wafers by 2027; seen as mainly conventional DRAM, unlikely to affect high-end HBM; direct competition possible from 2028.",
+   "source": "https://www.trendforce.com/news/2026-09-24/news-cxmt-ymtc-ramp-memory-capacity-but-chinas-ai-cloud-boom-could-soak-up-new-supply-through-2027/",
+   "use": "competitor additions size (conventional DRAM)."
+  },
+  {
+   "id": "HX-7",
+   "firm": "000660.KS",
+   "publishedAt": "2026-10-28",
+   "primary": false,
+   "fact": "FnGuide consensus operating profit 262.69 tn KRW (2026) and 403.84 tn KRW (2027).",
+   "source": "https://www.rttnews.com/3703940/sk-hynix-plans-krw-100-trln-in-shareholder-returns-for-2026.aspx",
+   "use": "public-guidance reference for approach B only; never an input to C."
+  },
+  {
+   "id": "SH-1",
+   "firm": "010140.KS",
+   "publishedAt": "2026-10-29",
+   "primary": false,
+   "fact": "Q3 2026 revenue 3.1504 tn KRW, operating profit 338.4 bn KRW (10.7%), +42.1% y/y; attributed to high-value vessels entering revenue; fewer working days in the quarter; 2026 revenue guidance 12.8 tn KRW.",
+   "source": "https://news.mtn.co.kr/article/2026102913523838232",
+   "use": "time-zero run-rate; matches DART receipt 20261116001822."
+  },
+  {
+   "id": "SH-2",
+   "firm": "010140.KS",
+   "publishedAt": "UNVERIFIED_DAY (reports the end-June 2026 backlog; indexed before 2026-12-01)",
+   "primary": false,
+   "fact": "Order backlog at end-June 2026 USD 35.9 bn; 2026 order target USD 13.9 bn. Earlier: 134 ships / USD 28.7 bn (late January), 137 vessels / USD 29.5 bn (March).",
+   "source": "https://biz.heraldcorp.com/article/10808443",
+   "use": "backlog stock. End-September 2026 backlog: UNKNOWN (not found). Vintage (contract-year) composition and delivery schedule: UNKNOWN. Exact publication day not verified."
+  },
+  {
+   "id": "SH-3",
+   "firm": "010140.KS",
+   "publishedAt": "2026-10-14",
+   "primary": false,
+   "fact": "Commercial-vessel orders year to date USD 7.3 bn = about 9.82 tn KRW, above the 2025 full-year commercial figure (USD 7.1 bn).",
+   "source": "https://www.wikitree.co.kr/articles/1159373",
+   "use": "implied conversion rate 1,345 KRW/USD used to convert the USD backlog (+-10% sensitivity)."
+  },
+  {
+   "id": "SH-4",
+   "firm": "010140.KS",
+   "publishedAt": "2026-12-01",
+   "primary": false,
+   "fact": "2026 orders USD 13.1 bn (51 vessels/units), 94% of the USD 13.9 bn target; offshore at 54% of its target in early October.",
+   "source": "https://zdnet.co.kr/view/?no=20261201092115",
+   "use": "new-order run-rate (v1 fact SHIP-4)."
+  },
+  {
+   "id": "SHIP-IDX",
+   "firm": "industry",
+   "publishedAt": "2026-12-01",
+   "primary": false,
+   "fact": "Clarksons newbuilding price index 187.33 at end-November 2026 (+0.13 m/m); LNG carrier newbuild price about USD 245 m, down from the peak.",
+   "source": "https://cyprusshippingnews.com/2026/10/30/lng-carrier-prices-fall-to-245-million-threatening-korean-shipbuilders-margins/",
+   "use": "price change of new orders against the backlog vintages (v1 fact SHIP-1)."
+  },
+  {
+   "id": "SH-5",
+   "firm": "industry",
+   "publishedAt": "2026-02-12",
+   "primary": false,
+   "fact": "Shipbuilding steel-plate price talks for 2H25 and 1H26 were combined and unresolved in February 2026; steelmakers call current prices 'abnormally low'. 2H26 outcome: UNKNOWN.",
+   "source": "https://biz.newdaily.co.kr/site/data/html/2026/02/12/2026021200086.amp.html",
+   "use": "cost-change direction (up) only; magnitude UNKNOWN."
+  }
+ ],
+ "postCutoff": [
+  {
+   "id": "SEMI-5",
+   "publishedAt": "2026-12-04",
+   "fact": "KOSPI -5.01% to 5,241.55 on reports about OpenAI revenue (v1 fact).",
+   "status": "EXCLUDED_AFTER_PRICE_SESSION"
+  },
+  {
+   "id": "SHIP-3",
+   "publishedAt": "2026-12-03",
+   "fact": "HD Korea Shipbuilding 2026 orders 99.2% of target (v1 fact).",
+   "status": "EXCLUDED_AFTER_PRICE_SESSION"
+  },
+  {
+   "id": "KODEX-1204",
+   "publishedAt": "2026-12-04",
+   "fact": "KODEX 200 official market close 82,330 KRW on 2026-12-04 (-5.26% that day) per the issuer's price file.",
+   "status": "EXCLUDED_AFTER_PRICE_SESSION"
+  }
+ ]
+}
