@@ -63,5 +63,14 @@
       "seenOutcomes": true,
       "reason": "requiredAnnualNetEarnings was reported only when the proxy range existed; it is market cap / 10 by definition and is now reported whenever market cap exists. Decisions were already computed from the economic range with the same market cap; no decision changed."
     }
-  ]
+  ],
+  "inputVersionV1": {
+    "seenOutcomes": "Case outcomes are public and known; the v1 result itself had not been computed when this mapping was written.",
+    "source": "Codex HANDOFF on PR #410, comment 7467446200 (2026-12-06T23:56:43Z), JSON between the PHASE6B CASE INPUTS markers, SHA-256 882649accd44f554920d7181865cc383d1b97bc61437911fab702dae93e9c72d (verified), stored byte-identical as inputs/codex-phase6b-cases-v1.json.",
+    "economicRange": "Codex scenario_input is the economic range. revenue*gross_margin-opex: low = revenue_low x GM_low - max(opex), mid = base x base - opex_base, high = revenue_high x GM_high - min(opex). revenue*operating_margin and (base_sales+stress)*margin: low/high = minimum/maximum over the corner combinations (a negative margin makes the high-revenue corner the low end), mid = base x base. No other input is added.",
+    "economicState": "The frozen v0 rule applied to Codex observations available on or before information_cutoff_date: guidance revenue base above the last reported comparable revenue, or an executed contract adding target-period revenue -> demand quantified; a capacity_operational competitor addition or capacity increment at least the demand growth, or reported / guided EBIT excluding subsidy below zero -> OVERSUPPLY_RISK (precedence as v0).",
+    "cutoff": "#410 basket state taken at the last monthly date on or before event_date (Codex step 1; v0 used informationDate and so read BATTERY at 2024-04-26 instead of 2024-03-29, both UNDEFINED). Accounting and market cap as in v0.",
+    "valuationReading": "Descriptive, beside the unchanged decision rule: Codex formula m = sum(((1+h)/(1+r))^t, t=1..5) + ((1+h)/(1+r))^5 (1+g)/(r-g), g = 0.03, h in {0.10, 0.20}, r in {0.08, 0.10, 0.12}; required base FCFE = market cap / m; supplied FCFE = annualized EBIT mid x (1 - tax) x conversion {0.6, 0.8, 1.0}, tax 0.25 (NVDA 0.14).",
+    "returnsReading": "Added beside v0's session-count returns: entry = close on entry_date; exit = first common session on or after entry + 6/12/24 calendar months; simple cumulative stock minus benchmark and log ratio on the same endpoints."
+  }
 }
