@@ -1,0 +1,34 @@
+{
+  "schema": "FEG_PROSPECTIVE_COMPARISON_V1",
+  "status": "PROPOSAL_NOT_REGISTERED",
+  "authorization": "Prospective registration and any automatic recording require a separate owner approval. Nothing in this file writes a receipt, schedules a job or changes a weight.",
+  "evidenceClass": "PROSPECTIVE_PAPER",
+  "question": "Does combining real industry/company economics with the expectation gap (approach C) change investment judgements relative to holding the regional ETF (A) and to price momentum plus public guidance (B), and are the economic earnings ranges more accurate than the alternatives?",
+  "approaches": {
+    "A": "Hold KODEX 200 (069500.KS, total return). Every company judgement is measured against it.",
+    "B": "Price momentum and public guidance: LONG if the stock's 12-1 month return minus the market's > 0 and the latest company outlook is not negative; AVOID if that relative return < 0 and the outlook or latest result versus consensus is negative; HOLD otherwise (protocol.json momentumGuidanceApproach, bFlags).",
+    "C": "MEEF-v1 class at r = 10% (protocol.json framework.classes): LONG / UNDERWEIGHT / AVOID / HOLD (incl. HOLD_STRUCTURAL)."
+  },
+  "universe": "The eight companies in protocol.json, fixed. Additions only by a pre-stated rule in a new registered version, never by outcome.",
+  "snapshots": "One snapshot per Korean earnings season (after each Q4/Q1/Q2/Q3 report, at the first session after the last of the eight filings). Each snapshot re-runs the frozen MEEF-v1 code with new DART statements, prices and facts; scenario tables may be revised only with a dated fact and the revision is recorded beside the prior table. The 2026-12-07 snapshot (results/result.json) is snapshot 0.",
+  "earningsAccuracy": {
+    "shortHorizon": "3, 6 and 12 months: the company's next 1, 2 and 4 reported quarters of operating profit against (a) the MEEF bear-bull range for the corresponding period (quarterly = annual path / 4), (b) the approach-B implicit forecast = last reported quarter x 4 (run-rate), (c) a naive seasonal forecast (same quarter one year earlier). Scored: inside-range rate, absolute percentage error of the base, and the signed error.",
+    "longHorizon": "24 and 36 months: FY2027 and FY2028 annual operating profit and free cash flow (OCF - capex - intangibles) against the MEEF bear/base/bull path and against the run-rate. Scored the same way.",
+    "unit": "KRW, consolidated, DART first-release figures (restatements recorded separately)."
+  },
+  "investmentEconomics": {
+    "horizons": "6, 12, 24 and 36 months from each snapshot's first session.",
+    "measure": "Stock total return minus KODEX 200 total return, log and simple, same endpoints. UNDERWEIGHT and AVOID are scored as KODEX 200 minus the stock (what avoiding the name inside an ETF-like book earns); LONG as the stock minus KODEX 200; HOLD as zero active position. Short-sale restrictions are recorded; no short is assumed.",
+    "separation": "Earnings accuracy and investment economics are reported in separate tables and never combined into one score."
+  },
+  "judgement": {
+    "earnings": "C's economic ranges are judged more informative than B's run-rate only if, over at least 24 company-quarters and 16 company-years, C's inside-range rate is at least B's coverage-equivalent and C's base absolute error is lower, in at least two of the three industries.",
+    "investment": "C is judged to add investment value over A and B only if, over at least three non-overlapping 12-month windows (snapshots one year apart), the mean relative return of C's active classes beats both B's and zero, with the per-industry signs reported. Eight names cannot give a statistical test; the result is reported as a dated count, not as significance.",
+    "noRescue": "A failure is reported as a failure. Scenario numbers, thresholds and the class rule are not changed after a scored window; a new version is a new registration."
+  },
+  "dataPrerequisites": [
+    "DART Q4 2026 annual reports (~March 2027) for the first accuracy check",
+    "A KODEX 200 total-return series beyond 2026-09-15 in the ledger (the benchmark shard currently ends there)",
+    "Consensus operating profit (FnGuide or equivalent) if approach B is to use it beyond the flags; currently blocked in this repository (#354 SOURCE_BLOCKED)"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "studyId": "expectation-gap-alpha-v1/short-side",
+  "parent": "research/expectation_gap_alpha_v1/protocol.json (unchanged)",
+  "evidenceClass": "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_KR_HISTORY",
+  "frozenBeforeOutcomes": true,
+  "framing": "Negative predictability is treated as information. Three uses are kept apart: (1) long active vs the market, (2) long-only underweight of an industry vs the market, (3) relative value: long official KODEX 200 + short the industry basket. Absolute return (what the capital earns) and relative return (vs KODEX 200 or vs the same-universe market portfolio) are reported separately. Failed long strategies are NOT inverted and optimized; each short hypothesis below has a stated economic mechanism and is tested as its own hypothesis.",
+  "independenceStatement": "#408 and the parent Phase 5 results generated these hypotheses on the 14 baskets. Results on those baskets are GENERATING_SAMPLE_CONSISTENCY only. The primary test sample is a cross-sectional holdout: Top120 members NOT in any of the 14 baskets, grouped by their KIND v4 industry (13 groups; FINANCIALS excluded because operating margin and capex are not defined for banks and insurers). The holdout shares the market and the period, so it is not independent out-of-sample evidence; only prospective receipts can be.",
+  "holdoutGroups": "For each decision date d and KIND v4 industry g != FINANCIALS: members = PIT Top120 frame rows with industry g and ticker not in any #408 basket. A group signal is defined only if the group has >= 3 members at d. Industry labels are the repository's restored classification (KIND v4), not a verified point-in-time vintage; disclosed.",
+  "hypotheses": {
+    "N1_UNPRICED_TURN": {
+      "signal": "#408 FUND turn (basket operating-income YoY turns positive after >= 2 non-positive quarters, formal + scale-checked preliminary quarters, 12-month refractory) AND 126-session cap-weighted return of the group <= Top120 universe return at d. Unchanged #408 functions.",
+      "mechanism": "Price aggregates information beyond reported earnings (order books, competitors, pricing). A visible profit turn that the price does not confirm is more likely a transient rebound in a weak industry; kr-us-earnings-expectations-v1 found the same direction in the US (good surprise with weak price reaction -> worse next 6 months).",
+      "prediction": "Group underperforms official KODEX 200 over the following 6-12 months.",
+      "holding": "12 monthly decisions from the event (the #408 event window), exited early only by a ban rule below."
+    },
+    "N2_OVERSUPPLY": {
+      "signal": "State at d: group operating margin (OP_TTM / REV_TTM) below its own expanding median AND capex intensity (CAPEX_TTM / REV_TTM) above its own expanding median (both >= 24 earlier-or-equal observations, parent protocol definitions).",
+      "mechanism": "Capacity added into already falling margins extends margin compression (structural oversupply); the cheapness against past normal earnings is a value trap.",
+      "prediction": "Group underperforms official KODEX 200 while the state holds.",
+      "holding": "Monthly: in while the state holds, out when it does not."
+    },
+    "N3_EXPECTATION_COLLAPSE": {
+      "signal": "State at d: parent gapClass RICH (price requires earnings above through-cycle normal under the most generous scenario) AND revenue TTM growth < 0 AND 126-session relative return vs Top120 < 0.",
+      "mechanism": "A price that still embeds above-normal growth while revenue shrinks and the price trend has already turned is exposed to expectation collapse.",
+      "prediction": "Group underperforms official KODEX 200 while the state holds.",
+      "holding": "Monthly: in while the state holds, out when it does not."
+    }
+  },
+  "implementations": {
+    "S2_UNDERWEIGHT_LONG_ONLY": "Monthly, Top120 cap-weighted portfolio excluding the members of flagged groups (no shorting, held directly as stocks), compared with the Top120 cap-weighted portfolio (same universe, same engine, same costs). Relative excess is the underweight's value; also reported vs official KODEX 200. Terminal handling: total loss headline (a removed name's delisting loss is avoided only if it was removed before).",
+    "S3_RELATIVE_VALUE": "Per unit of capital: long 1.0 official KODEX 200 + short 1.0 equal-weighted across flagged groups (cap-weighted inside a group); when nothing is flagged the capital holds only KODEX 200 (absolute return = KODEX) and, separately reported, the pure overlay is flat. Overlay = KODEX return - short-basket return - borrow fee - trading costs - short-sale tax. Gross exposure 2.0 while active.",
+    "shortCosts": {
+      "trading": "Short open = sale: SELL_BPS + dated KR securities transaction tax (applies to short sales). Cover = BUY_BPS. Same constants as the attribution harness.",
+      "borrowFeeGridAnnual": [
+        0.01,
+        0.03,
+        0.06
+      ],
+      "borrowFeeHeadline": 0.03,
+      "borrowFeeNote": "An assumption grid, not a measured rate: no KR stock-loan fee history is available in this repository. Retail access (대주) is narrower and costlier than institutional borrowing; single-stock futures could replace borrowing for listed names but are not modelled.",
+      "rebate": "0 (short proceeds held as collateral, no interest credited) - conservative.",
+      "terminalForShort": "A short leg is valued with the TERMINAL_AT_LAST_PRICE bound (a delisted short earns nothing beyond its last traded price; forced buy-in and unresolved consideration are not credited to the short). Total-loss bound reported as sensitivity."
+    },
+    "shortSaleBans": "Windows 2020-03-16..2021-05-02 and 2023-11-05..2025-03-31 (pipeline/kr_short_selling._BAN_WINDOWS). During a ban no short may be opened or increased; an existing short may be held until its own exit rule closes it and is not reopened before the ban ends. The May-2021 resumption covered only KOSPI200/KOSDAQ150 names; Top120 members are treated as shortable after 2021-05-03 (approximation, disclosed).",
+    "S1_LONG": "Reported from the parent study and #408 (no new long rule)."
+  },
+  "evaluation": {
+    "window": "N1: full #408 window (2013-02 .. 2026-09). N2/N3: from the first decision with >= 5 holdout groups having the state defined.",
+    "eventLevel": "N1 events, and N2/N3 state onsets (first month a group enters the state after >= 3 months out, 12-month refractory): group buy-and-hold minus KODEX log return at 6/12/24/36 months, total-loss and last-price bounds.",
+    "calendar": "S2 vs Top120 CW and vs KODEX; S3 absolute (CAGR, MDD, worst month) and overlay vs cash (BOK policy rate proxy), at each borrow fee.",
+    "statistics": "252-session moving-block bootstrap (attribution harness logex); event bootstrap for event means."
+  },
+  "decisionRule": {
+    "perHypothesis_SUPPORTED_DEVELOPMENT": "On the HOLDOUT sample, all of: (1) S3 overlay at the 3% borrow fee has annualized log return over cash > 0 with 95% lower bound > 0; (2) the overlay point estimate is > 0 in both pre-2025 and from-2025 (if both have >= 2x252 sessions active-or-flat) and on the generating 14-basket sample; (3) at event level the 12m mean group-minus-KODEX log return is < 0 with event-bootstrap 95% upper bound < 0.",
+    "otherwise": "NOT_SUPPORTED. A result that holds on the generating baskets but not on the holdout is reported as GENERATING_SAMPLE_ONLY.",
+    "noPromotion": "Any outcome is exploratory; a supported hypothesis only justifies prospective short/underweight receipts. No production, seal, ledger or weight change."
+  },
+  "preOutcomeRevisions": [
+    {
+      "id": "SR1_OVERLAY_TEST_MEASURED_AGAINST_KODEX",
+      "reason": "Clarification before any outcome: with zero rebate the margin capital IS the KODEX holding, so 'overlay return over cash' in decision test (1) is implemented as the annualized log excess of the S3 capital path over official KODEX 200 (i.e. the pair's net increment), with its 95% block-bootstrap bound. Cash (BOK policy-rate proxy) is reported beside it for absolute comparison."
+    },
+    {
+      "id": "SR2_ETF_SALE_TAX",
+      "reason": "Domestic equity ETF sales are exempt from the KR securities transaction tax; KODEX 200 legs in S3 pay commission/spread (BUY_BPS / SELL_BPS) only. Single-stock short opens pay SELL_BPS + dated transaction tax."
+    }
+  ],
+  "postOutcomeCorrections": [
+    {
+      "id": "PC1_WITHDRAW_SR1",
+      "seenOutcomes": true,
+      "reason": "SR1 replaced the original test (1) 'overlay ... annualized log return over cash' by 'S3 capital path vs official KODEX 200'. That was a specification error: the capital path holds KODEX + the short, so its excess over KODEX is the naked short of the basket (-r_basket), not the relative-value pair (r_KODEX - r_basket). The error was found only after the first outcome run. The verdict is recomputed with the ORIGINAL text: the pure overlay (capital in cash at the BOK policy-rate proxy; while flagged, long KODEX and short the flagged groups in equal 1.0 notional, zero rebate, flat otherwise) vs cash. The withdrawn SR1 reading is still published beside each verdict. No signal, group, cost, fee, ban rule or threshold changed."
+    }
+  ]
+}

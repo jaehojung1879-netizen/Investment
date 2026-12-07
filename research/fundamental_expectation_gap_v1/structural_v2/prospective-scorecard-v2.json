@@ -1,0 +1,38 @@
+{
+ "schema": "FEG_PROSPECTIVE_SCORECARD_V2",
+ "status": "PROPOSAL_NOT_REGISTERED_NOT_ACTIVATED",
+ "authorization": "Registration, any automatic writer and any schedule need a separate owner approval. This file writes nothing and supersedes nothing until approved; prospective-protocol.json (v1 proposal) stays as written.",
+ "scope": ["000660.KS", "010140.KS"],
+ "snapshot": {
+  "zero": "2026-12-01 close; structural-result.json (sha256 aebd97bb...).",
+  "cadence": "One snapshot after each quarterly DART filing of both firms: snapshot date = first KRX session after the later of the two receipts.",
+  "timestampRule": "Price close, admitted public facts and benchmark level share the snapshot date. Facts published after it wait for the next snapshot.",
+  "sourceRule": "Ledger inputs read by commit SHA with per-file blob SHAs recorded in the snapshot; issuer benchmark files recorded by SHA-256 and not redistributed. The snapshot date is a parameter, not a hard-coded constant."
+ },
+ "approaches": {
+  "A": "Official KODEX 200 total return: issuer market close with cash distributions reinvested at the ex-date close (NAV TR reported beside it).",
+  "B": "Price momentum and public outlook: 12-1 month stock return minus A's total return; outlook/consensus flags dated <= snapshot. Classes as v1 (LONG / AVOID / HOLD).",
+  "C": "Structural reverse valuation: for each firm, the registered economic range is compared with the range the price requires; outputs ABOVE_ECONOMIC_RANGE / UPPER_PART_OF_RANGE / INSIDE_RANGE / BELOW_ECONOMIC_RANGE / NOT_DETERMINED. Research labels map to LONG / HOLD / UNDERWEIGHT / AVOID / WITHHOLD only through the table below; no weight is changed in any real account."
+ },
+ "cToResearchLabel": {
+  "BELOW_ECONOMIC_RANGE": "LONG", "INSIDE_RANGE": "HOLD", "UPPER_PART_OF_RANGE": "UNDERWEIGHT",
+  "ABOVE_ECONOMIC_RANGE": "AVOID", "NOT_DETERMINED": "WITHHOLD",
+  "rule": "UPPER_PART_OF_RANGE = the price's requirement lies above the registered base but inside the range at r = 10%; NOT_DETERMINED when the conclusion flips across r in {8,10,12}%."
+ },
+ "earningsAccuracy": {
+  "quarterly": "Horizons 3, 6, 12 months = next 1, 2, 4 reported quarters of operating profit. Forecasts: (C) SK hynix: last quarter revenue x (1 + guided bit growth) x (1 + price change from the latest dated contract-price fact), cost per unit held at the latest quarter; Samsung Heavy: revenue at the backlog conversion run-rate, margin at the latest quarter's margin until a dated vintage fact says otherwise. (N1) seasonal naive: same quarter one year earlier. (N2) last quarter repeated. Annual figures are never divided by four.",
+  "annual": "Horizons 24 and 36 months = FY2027 and FY2028 operating profit and FCFF against C's corner paths, N1 (last fiscal year) and N2 (4 x last quarter).",
+  "errorMetrics": "Margin-point error = (actual OP - forecast OP) / actual revenue; MASE = mean absolute error / mean absolute error of N1. Percentage error on profit is not used (near-zero denominators). FCFF is scored against reported OCF - dividends received - capex - intangibles, with the definition difference (tax paid vs 24% NOPAT, working capital) reported beside it.",
+  "minimumForJudgement": "8 company-quarters and 4 company-years per firm before any accuracy statement; with two firms this is descriptive, not a test."
+ },
+ "investmentEconomics": {
+  "book": "Direct-holding replica of KODEX 200 at the issuer PCF weights on the snapshot date, capital 100 (paper).",
+  "labelToWeight": {"LONG": "index weight + 2% of capital, funded pro rata from the other constituents", "HOLD": "index weight", "UNDERWEIGHT": "50% of index weight, released weight pro rata to the other constituents", "AVOID": "0, released weight pro rata to the other constituents", "WITHHOLD": "index weight"},
+  "costs": "15 bp per side on traded notional (commission + half spread, assumption) plus the securities transaction tax on sells at the rate in force on the trade date (to be sourced at registration; not assumed here).",
+  "measure": "Book total return minus the replica's unmodified total return and minus A, at 6, 12, 24, 36 months; structural.underweight_excess is the accounting identity.",
+  "directionalDiagnostic": "Separately: sign of (stock TR - A) per label. Reported in its own table and never described as a portfolio result.",
+  "separation": "Earnings accuracy and investment economics are separate tables; no combined score."
+ },
+ "holdingScenarioCaveat": "Valuation-gap returns in structural-result.json assume convergence to a scenario value at H; they are not forecasts of realised returns.",
+ "noRescue": "Ranges, grids and the label table are frozen at registration. A failure is reported as a failure; a revision is a new registered version."
+}

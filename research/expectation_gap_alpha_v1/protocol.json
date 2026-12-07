@@ -1,0 +1,82 @@
+{
+  "studyId": "expectation-gap-alpha-v1",
+  "evidenceClass": "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_KR_HISTORY",
+  "frozenBeforeOutcomes": true,
+  "question": "Does a point-in-time judgement of (a) the expectation already embedded in an industry basket's price, relative to its through-cycle earnings, and (b) whether the industry is building supply, add net value to the industry price-momentum policy of kr-industry-inflection-v1 (#408), with the official KODEX 200 held whenever no basket qualifies?",
+  "notAQuestion": "Which industry will boom next. No new factor search; no re-run of a sealed study; no post hoc ticker selection.",
+  "reuse": {
+    "baskets": "research/kr_industry_inflection_v1/protocol.json industries (14 baskets, fixed by primary business before #408 outcomes, failures and delisted names included). Unchanged.",
+    "events": "kr-industry-inflection-v1 FUND (36) and MOM (81) events, recomputed by importing its unmodified study.py functions; no rule changed.",
+    "momentumBaseline": "kr-industry-inflection-v1 MOM_STATE: hold, equal weight, every basket whose 126-session cap-weighted return exceeds the Top120 universe's at the decision date; official KODEX 200 when none. Monthly decisions, same cost model and switching cost.",
+    "prices": "replay-v16 Close via the attribution harness (signal-history 4ea107ed); benchmark official KODEX 200 total return.",
+    "accounting": "DART receipt-dated filings in MatrixInputs.accounting (kr-candidate-merged, availableFrom = receipt-visible date). Preliminary earnings are NOT used for the expectation fields (they carry no equity, net income or capex)."
+  },
+  "notAvailableAndNotImputed": [
+    "Analyst consensus / forecast revisions (SOURCE_BLOCKED, #354). Expectations are therefore reverse-engineered from price, never read from forecasts.",
+    "Codex Mission 06 event data (private cloud, not in the repository). Missions 02-05 and M3 summaries on codex/* branches are cited only.",
+    "Order backlog, supply contracts, company guidance, capacity (physical) data, product prices. Supply is proxied by accounting capex only.",
+    "Net debt / cash (no cash account in the store). Valuation is on equity market cap against net income, not enterprise value."
+  ],
+  "pointInTimeFields": {
+    "quarterValue": "Q1-Q3 thstrm_amount; Q4 = FY thstrm_amount - Q3 thstrm_add_amount (income statement: 당기순이익, 영업이익, 매출액). Cash-flow capex (유형자산의취득) is stated year-to-date: Q1 = cum Q1, Qk = cum Qk - cum Qk-1. A quarter is visible from its filing's availableFrom (and, for Q4/derived quarters, the later of the two filings it needs).",
+    "ttm": "Sum of the four most recent consecutive fiscal quarters all visible at d. Missing any one -> undefined.",
+    "equity": "Latest visible 자본총계.",
+    "basketCoverage": "A basket-level field at d is defined only if members with that field defined carry >= 50% of the basket's PIT market cap; ratios are computed on the covered members only (numerator and denominator on the same set)."
+  },
+  "expectation": {
+    "roeSeries": "ROE_b(d) = sum NI_TTM / sum equity over covered members (equity > 0 required for the basket sum).",
+    "normalizedEarnings": "E_norm(d) = mean of ROE_b(d') over all earlier-or-equal monthly decision dates d' where defined (expanding, at least 24 observations) x current covered equity. Never uses a later observation.",
+    "scenarioGrid": "Value of 1 unit of earnings held flat for 5 years with full distribution, plus terminal P/E M at year 5, discounted at r: r in {8%,10%,12%}, M in {8,10,12}. Multiples K: low 8.144 (r=12%,M=8), mid 10.000 (r=10%,M=10), high 12.160 (r=8%,M=12).",
+    "gap": "G_K = ln(E_norm x K / covered market cap).",
+    "gapClass": "CHEAP if G_low >= 0 (no-growth normalized earnings justify the price under the harshest scenario); RICH if G_high < 0 (even the most generous scenario requires earnings growth above through-cycle normal); NEUTRAL otherwise; UNDEFINED if E_norm or market cap undefined or E_norm <= 0.",
+    "impliedGrowthRange": "Descriptive only: annual 5-year net-income growth g that equates the 9-scenario value of current NI_TTM (if > 0) to covered market cap, reported as [min, median, max]; and required year-5 earnings relative to E_norm. A range, never a point estimate."
+  },
+  "mechanismProxies": {
+    "capexIntensity": "CAPEX_TTM / REV_TTM over covered members; compared with its own expanding median (>= 24 earlier-or-equal observations).",
+    "supplyDiscipline": "capexIntensity <= own expanding median.",
+    "marginLevel": "OP_TTM / REV_TTM vs own expanding median (>= 24 obs).",
+    "revenueGrowth": "REV_TTM(d) / REV_TTM(d - 12 months) - 1 on the basket series.",
+    "mechanismClass": "Descriptive only, assigned in this order: SUPPLY_BUILDUP if capex intensity > own expanding median; CYCLICAL_REBOUND if margin level below own expanding median; STRUCTURAL_DEMAND_CANDIDATE if revenue growth >= 10%; SUPPLY_TIGHT_OR_MATURE otherwise; UNDEFINED if any input undefined.",
+    "limitation": "Accounting proxies cannot separate demand from supply shocks (Codex Mission 05). 'Growth-expectation collapse' is an outcome, not an ex-ante state; it is only tagged descriptively in case studies, labelled post hoc."
+  },
+  "policies": {
+    "B0_MOM_STATE": "Baseline (#408 rule, unchanged).",
+    "P1_GAP": "MOM_STATE baskets whose gapClass is CHEAP or NEUTRAL (RICH and UNDEFINED excluded).",
+    "P2_SUPPLY": "MOM_STATE baskets with supplyDiscipline true (UNDEFINED excluded).",
+    "P3_BOTH": "MOM_STATE baskets passing both P1 and P2.",
+    "KODEX": "Official KODEX 200, the passive alternative.",
+    "allocation": "Monthly decision, equal weight over qualifying baskets, cap-weighted inside a basket, 100% official KODEX 200 when none qualify. Exit = the basket stops qualifying at a monthly decision. Same costs and switching rule as #408 (kr_industry_inflection_v1.study.calendar).",
+    "evaluationWindow": "From the first monthly decision at which at least 7 of the 14 baskets have both filters defined, to 2026-09-14. B0 is scored on the same window. B0 over the full #408 window is reported for reference only."
+  },
+  "eventLevel": {
+    "events": "#408 FUND and MOM events, each tagged with gapClass, supplyDiscipline and mechanismClass at its own date.",
+    "horizons": {
+      "6m": 126,
+      "12m": 252,
+      "24m": 504,
+      "36m": 756
+    },
+    "outcome": "Net log excess of the cap-weighted basket buy-and-hold over official KODEX 200 (terminal total loss headline, last-price sensitivity)."
+  },
+  "caseStudies": "DEFENSE 2021-08, SHIP 2022-01, AUTO 2021-04 (#408 successes) against BATTERY, PETROCHEM and DISPLAY FUND/MOM events (#408 failures): states at the time and subsequent margin path. Descriptive.",
+  "decisionRule": {
+    "ADDED_VALUE_DEVELOPMENT_SUPPORTED": "For at least one of P1-P3, all of: (1) annualized log excess vs B0 > 0 on the evaluation window with 252-session block-bootstrap 95% lower bound > 0; (2) the same sign vs B0 in both pre-2025 and from-2025; (3) annualized log excess vs official KODEX 200 > 0; (4) at event level, MOM events passing the policy's filter have a higher mean 12m and 24m log excess than MOM events failing it.",
+    "NO_EVIDENCE_OF_ADDED_VALUE": "Otherwise.",
+    "INSUFFICIENT_COVERAGE": "If fewer than 36 monthly decisions lie in the evaluation window.",
+    "statusOfAnyResult": "Exploratory on exposed history; never promotion, never independent OOS. A positive result would only justify prospective receipts."
+  },
+  "preOutcomeRevisions": [
+    {
+      "id": "R1_NONPOSITIVE_NORMALIZED_EARNINGS_IS_RICH",
+      "reason": "Outcome-free state check (no forward price read): SHIP's expanding mean ROE is negative on every date, so E_norm <= 0 made gapClass UNDEFINED throughout. A positive market cap against non-positive through-cycle earnings requires earnings above normal under every scenario, which is the RICH definition. Rule: E_norm <= 0 with market cap > 0 -> RICH; UNDEFINED only when E_norm or market cap cannot be computed."
+    },
+    {
+      "id": "R2_UNDEFINED_JUDGEMENT_DEFERS_TO_BASELINE",
+      "reason": "Same check: PIT accounting is missing for long spans for reasons unrelated to economics (AUTO NI undefined until 2023-11: Hyundai Motor's net income line absent and Kia/Hyundai annual reports stored only under amendment receipts dated 2021-12-10 / 2022-02-17; DISPLAY has no revenue line). Excluding a momentum basket because a filter is undefined would credit or debit the policy for data availability rather than for the judgement. Rule: a filter that is UNDEFINED at a date passes (the basket stays as in B0); the event-level pass/fail tables put UNDEFINED in its own group; the share of momentum basket-months with an undefined judgement is reported."
+    },
+    {
+      "id": "R3_DISCLOSURE_AMENDMENT_VISIBILITY",
+      "reason": "Filings served only as their latest amendment carry the amendment receipt date (AGENTS v2.33). These are used at that later date, never back-dated; it lowers coverage and is disclosed, not repaired."
+    }
+  ]
+}

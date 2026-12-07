@@ -1,0 +1,261 @@
+{
+ "evidenceClass": "SOURCE_AUDIT_NO_OUTCOME",
+ "ocfpDefinition": {
+  "feature": "B03_ocfYield = TTM operating cash flow (영업활동현금흐름) / signal-date market cap of the issue",
+  "ttm": "dart_derive.trailing_twelve_months roll-forward: FY(y-1) - cum(y-1, stage) + cum(y, stage); never annualised; None if a leg is missing",
+  "visibility": "latest report period whose DART receipt-dated availableFrom precedes the signal date; the Phase B matrix makes a filing visible the session after receipt",
+  "marketCap": "KRX as-traded close x listed shares of THAT issue on the signal date (BarsMarket); whole-entity numerator including NCI over one issue's cap (ISSUE_CAP_ACCOUNTING_PROXY)",
+  "basis": "consolidated preferred, separate only where it is the filer's only statement; a TTM spanning mixed bases is dropped"
+ },
+ "filings": {
+  "filings": 9351,
+  "tickers": 250,
+  "lagDaysByStage": {
+   "FY": {
+    "median": 89.0,
+    "p90": 224.0,
+    "max": 2679,
+    "negative": 0
+   },
+   "H1": {
+    "median": 45.0,
+    "p90": 48.0,
+    "max": 1686,
+    "negative": 0
+   },
+   "Q1": {
+    "median": 45.0,
+    "p90": 47.0,
+    "max": 1777,
+    "negative": 0
+   },
+   "Q3": {
+    "median": 45.0,
+    "p90": 47.0,
+    "max": 1594,
+    "negative": 0
+   }
+  },
+  "basisShare": {
+   "CFS": 0.9607,
+   "OFS": 0.0393
+  },
+  "ocfLinePresentByYear": {
+   "2015": 0.9357,
+   "2016": 0.9443,
+   "2017": 0.957,
+   "2018": 0.9638,
+   "2019": 0.9684,
+   "2020": 0.9693,
+   "2021": 0.9693,
+   "2022": 0.9721,
+   "2023": 0.9854,
+   "2024": 0.9958,
+   "2025": 1.0,
+   "2026": 1.0
+  },
+  "netIncomeLinePresentByYear": {
+   "2015": 0.9829,
+   "2016": 0.9771,
+   "2017": 0.9792,
+   "2018": 0.9879,
+   "2019": 0.9802,
+   "2020": 0.9808,
+   "2021": 0.9693,
+   "2022": 0.9818,
+   "2023": 0.982,
+   "2024": 0.9906,
+   "2025": 1.0,
+   "2026": 0.9979
+  },
+  "nonDecemberSuspect": 0
+ },
+ "coverageAmongEligible": {
+  "2013": {
+   "eligibleNameMonths": 1280,
+   "measured": 0.0,
+   "missingNoDartRecord": 0.0258,
+   "missingWithRecords": 0.9742,
+   "capWeightMeasured": 0.0,
+   "negativeOcfShare": 0.0
+  },
+  "2014": {
+   "eligibleNameMonths": 1391,
+   "measured": 0.0,
+   "missingNoDartRecord": 0.018,
+   "missingWithRecords": 0.982,
+   "capWeightMeasured": 0.0,
+   "negativeOcfShare": 0.0
+  },
+  "2015": {
+   "eligibleNameMonths": 1384,
+   "measured": 0.0,
+   "missingNoDartRecord": 0.0087,
+   "missingWithRecords": 0.9913,
+   "capWeightMeasured": 0.0,
+   "negativeOcfShare": 0.0
+  },
+  "2016": {
+   "eligibleNameMonths": 1382,
+   "measured": 0.047,
+   "missingNoDartRecord": 0.0087,
+   "missingWithRecords": 0.9443,
+   "capWeightMeasured": 0.0479,
+   "negativeOcfShare": 0.0036
+  },
+  "2017": {
+   "eligibleNameMonths": 1367,
+   "measured": 0.4989,
+   "missingNoDartRecord": 0.0139,
+   "missingWithRecords": 0.4872,
+   "capWeightMeasured": 0.5656,
+   "negativeOcfShare": 0.0315
+  },
+  "2018": {
+   "eligibleNameMonths": 1392,
+   "measured": 0.6466,
+   "missingNoDartRecord": 0.0172,
+   "missingWithRecords": 0.3362,
+   "capWeightMeasured": 0.7274,
+   "negativeOcfShare": 0.0438
+  },
+  "2019": {
+   "eligibleNameMonths": 1396,
+   "measured": 0.692,
+   "missingNoDartRecord": 0.0172,
+   "missingWithRecords": 0.2908,
+   "capWeightMeasured": 0.7716,
+   "negativeOcfShare": 0.0322
+  },
+  "2020": {
+   "eligibleNameMonths": 1385,
+   "measured": 0.7061,
+   "missingNoDartRecord": 0.0087,
+   "missingWithRecords": 0.2852,
+   "capWeightMeasured": 0.778,
+   "negativeOcfShare": 0.0448
+  },
+  "2021": {
+   "eligibleNameMonths": 1386,
+   "measured": 0.7157,
+   "missingNoDartRecord": 0.0087,
+   "missingWithRecords": 0.2756,
+   "capWeightMeasured": 0.7724,
+   "negativeOcfShare": 0.0512
+  },
+  "2022": {
+   "eligibleNameMonths": 1412,
+   "measured": 0.7167,
+   "missingNoDartRecord": 0.0085,
+   "missingWithRecords": 0.2748,
+   "capWeightMeasured": 0.7908,
+   "negativeOcfShare": 0.0878
+  },
+  "2023": {
+   "eligibleNameMonths": 1391,
+   "measured": 0.7541,
+   "missingNoDartRecord": 0.0086,
+   "missingWithRecords": 0.2372,
+   "capWeightMeasured": 0.8384,
+   "negativeOcfShare": 0.1143
+  },
+  "2024": {
+   "eligibleNameMonths": 1396,
+   "measured": 0.8295,
+   "missingNoDartRecord": 0.0086,
+   "missingWithRecords": 0.1619,
+   "capWeightMeasured": 0.8831,
+   "negativeOcfShare": 0.1411
+  },
+  "2025": {
+   "eligibleNameMonths": 1399,
+   "measured": 0.9228,
+   "missingNoDartRecord": 0.0086,
+   "missingWithRecords": 0.0686,
+   "capWeightMeasured": 0.9527,
+   "negativeOcfShare": 0.1766
+  },
+  "2026": {
+   "eligibleNameMonths": 1048,
+   "measured": 0.959,
+   "missingNoDartRecord": 0.0086,
+   "missingWithRecords": 0.0324,
+   "capWeightMeasured": 0.987,
+   "negativeOcfShare": 0.2032
+  }
+ },
+ "partialDistributions": {
+  "2014": {
+   "universeCapWeightedDpProxy": 0.0128,
+   "namesWithAnyObservedDistribution": 0.802,
+   "capShareWithObservedDistribution": 0.884,
+   "kodexOfficialDistributionYield": 0.0116
+  },
+  "2015": {
+   "universeCapWeightedDpProxy": 0.0156,
+   "namesWithAnyObservedDistribution": 0.896,
+   "capShareWithObservedDistribution": 0.916,
+   "kodexOfficialDistributionYield": 0.0166
+  },
+  "2016": {
+   "universeCapWeightedDpProxy": 0.0204,
+   "namesWithAnyObservedDistribution": 0.852,
+   "capShareWithObservedDistribution": 0.95,
+   "kodexOfficialDistributionYield": 0.0238
+  },
+  "2017": {
+   "universeCapWeightedDpProxy": 0.022,
+   "namesWithAnyObservedDistribution": 0.816,
+   "capShareWithObservedDistribution": 0.911,
+   "kodexOfficialDistributionYield": 0.028
+  },
+  "2018": {
+   "universeCapWeightedDpProxy": 0.0228,
+   "namesWithAnyObservedDistribution": 0.828,
+   "capShareWithObservedDistribution": 0.913,
+   "kodexOfficialDistributionYield": 0.022
+  },
+  "2019": {
+   "universeCapWeightedDpProxy": 0.0253,
+   "namesWithAnyObservedDistribution": 0.803,
+   "capShareWithObservedDistribution": 0.899,
+   "kodexOfficialDistributionYield": 0.0262
+  },
+  "2020": {
+   "universeCapWeightedDpProxy": 0.0212,
+   "namesWithAnyObservedDistribution": 0.826,
+   "capShareWithObservedDistribution": 0.894,
+   "kodexOfficialDistributionYield": 0.0223
+  },
+  "2021": {
+   "universeCapWeightedDpProxy": 0.0227,
+   "namesWithAnyObservedDistribution": 0.733,
+   "capShareWithObservedDistribution": 0.796,
+   "kodexOfficialDistributionYield": 0.0244
+  },
+  "2022": {
+   "universeCapWeightedDpProxy": 0.0221,
+   "namesWithAnyObservedDistribution": 0.778,
+   "capShareWithObservedDistribution": 0.798,
+   "kodexOfficialDistributionYield": 0.0203
+  },
+  "2023": {
+   "universeCapWeightedDpProxy": 0.0239,
+   "namesWithAnyObservedDistribution": 0.793,
+   "capShareWithObservedDistribution": 0.823,
+   "kodexOfficialDistributionYield": 0.0253
+  },
+  "2024": {
+   "universeCapWeightedDpProxy": 0.0218,
+   "namesWithAnyObservedDistribution": 0.778,
+   "capShareWithObservedDistribution": 0.793,
+   "kodexOfficialDistributionYield": 0.0234
+  },
+  "2025": {
+   "universeCapWeightedDpProxy": 0.0236,
+   "namesWithAnyObservedDistribution": 0.826,
+   "capShareWithObservedDistribution": 0.879,
+   "kodexOfficialDistributionYield": 0.0275
+  }
+ }
+}
