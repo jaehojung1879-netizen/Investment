@@ -51,5 +51,17 @@
     "Q3": "Returns by decision. n = 6, no statistic.",
     "Q4": "A prospective receipt template (prospective-receipt-template.json) that records the same fields before outcomes."
   },
-  "noChange": "No seal, ledger, production model, weight or prior result is changed."
+  "noChange": "No seal, ledger, production model, weight or prior result is changed.",
+  "postComputationCorrections": [
+    {
+      "id": "C1_US_YEAR_TO_DATE_INCOME",
+      "seenOutcomes": true,
+      "reason": "First run printed negative NVDA quarterly revenue: Finnhub stores NVDA 10-Q income statements as fiscal year-to-date (periodDays 181/272) while MU's are quarterly, and the first code treated every 10-Q as a quarter. Fixed by converting each value to year-to-date by periodDays before differencing. A data-handling defect; no range rule, state rule, threshold or input changed. The defective output is not kept as a result because it was arithmetically wrong (negative revenue)."
+    },
+    {
+      "id": "C2_REQUIRED_EARNINGS_REPORTING",
+      "seenOutcomes": true,
+      "reason": "requiredAnnualNetEarnings was reported only when the proxy range existed; it is market cap / 10 by definition and is now reported whenever market cap exists. Decisions were already computed from the economic range with the same market cap; no decision changed."
+    }
+  ]
 }
