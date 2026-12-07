@@ -281,9 +281,9 @@
  ],
  "execution": {
   "authorized": false,
-  "oneShot": "atomic POST of refs/tags/grand-synthesis-batch-v1-execution-lock at the authorized HEAD before any input is parsed; 422 refuses; any failure after the lock consumes the batch",
+  "oneShot": "before any input is parsed: no ref under refs/tags/grand-synthesis-batch-v1-execution-lock (a tag lock taken elsewhere still refuses), then the lock = results/grand-synthesis-batch-v1-execution-started.json created exclusively, committed alone on the authorized HEAD and pushed to the authorization's executionBranch with --force-with-lease=<branch>:<HEAD> (one compare-and-swap on GitHub; the cloud sandbox answers 403 to POST /git/refs and to tag pushes, measured 2026-12-07); any failure after the lock consumes the batch",
   "ownerApproval": "a DIRECT owner comment (not posted through an app) on issue #292 quoting the SHA-256 of docs/research-program/authorizations/grand-synthesis-batch-v1.json",
   "command": "python research/grand_synthesis_v1/run_batch.py execute --approval-comment <comment id> --inputs <dir outside git>",
-  "environment": "this cloud sandbox reached French, JKP and Hugging Face on 2026-12-07; Yahoo is not needed"
+  "environment": "this cloud sandbox, on the session branch named in the authorization; it reached French, JKP and Hugging Face on 2026-12-07 and all 49 pinned files verified; Yahoo is not needed"
  }
 }

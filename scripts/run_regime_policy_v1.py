@@ -7,12 +7,15 @@
                 protocolSha256 and the sha256 of every harness file (each equal to HEAD), names the market, and the repository owner's GitHub comment
                 <id> (author_association OWNER, posted directly, not through a GitHub app such as Claude or Codex, which write under the owner's
                 account) quotes that file's sha256. No committed result or marker for the market.
-             2. lock state: no ref under refs/tags/regime-policy-v1-execution-lock-<MARKET>; HEAD exists on GitHub.
+             2. lock state: no ref under refs/tags/regime-policy-v1-execution-lock-<MARKET> (a tag lock taken by any other executor
+                still refuses) and HEAD exists on GitHub; the authorization names the execution branch.
              3. pre-lock source check, values never read: KR committed inputs equal their pinned sha256; US vendor identity probes. A failing REQUIRED
-                source stops here and spends nothing; a failing optional instrument (a defensive ETF, the satellite) is recorded NOT_TESTED.
-             4. the lock: ONE atomic POST /git/refs creating refs/tags/regime-policy-v1-execution-lock-<MARKET> on HEAD (422 = already claimed).
-                Durable (a git ref on GitHub, not a runner file) and exclusive (GitHub creates a ref once). Only POST and GET are ever issued.
-             5. the marker, then the first value. Any failure after the lock is written as <MARKET>-failure.json and consumes that market.
+                source stops here with nothing spent; a failing OPTIONAL instrument is NOT_TESTED for that instrument only.
+             4. the lock = the marker: <MARKET>-execution-started.json created exclusively, committed alone on the authorized HEAD and pushed
+                to the execution branch with --force-with-lease=<branch>:<HEAD> (one compare-and-swap on GitHub: of two runs from one tip
+                exactly one succeeds). The cloud sandbox may push only its own branch (POST /git/refs and tag pushes answer 403), so this
+                is the durable, exclusive lock it can take. `claim_branch_lock`.
+             5. the first value. Any failure after the lock is written as <MARKET>-failure.json and consumes that market.
              Markets are independent: one market's lock, source failure or result never touches the other.
 """
 from __future__ import annotations
@@ -135,9 +138,9 @@ def _git(args):
     return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True).stdout
 
 
-def gh_api(method, path, payload=None):
-    """(status, body) for one GitHub REST call through the authenticated `gh` CLI (sandbox, a person's computer or Actions alike)."""
-    cmd = ["gh", "api", "-i", "-X", method, "repos/" + REPOSITORY + path]
+def gh_call(method, full_path, payload=None):
+    """(status, body) for one GitHub REST call through the authenticated `gh` CLI. `full_path` starts at "repos/"."""
+    cmd = ["gh", "api", "-i", "-X", method, full_path]
     if payload is not None:
         cmd += ["--input", "-"]
     run = subprocess.run(cmd, input=json.dumps(payload).encode() if payload is not None else None, capture_output=True)
@@ -150,6 +153,68 @@ def gh_api(method, path, payload=None):
         return status, json.loads(body or "{}")
     except ValueError:
         return status, {}
+
+
+def gh_api(method, path, payload=None):
+    """Same call with a path relative to this repository (e.g. "/git/matching-refs/...")."""
+    return gh_call(method, "repos/" + REPOSITORY + path, payload)
+
+
+def _run_git(repo, args):
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+
+
+def _remote_tip(repo, remote, branch):
+    out = _run_git(repo, ["ls-remote", remote, "refs/heads/" + branch])
+    if out.returncode != 0:
+        return None
+    fields = out.stdout.split()
+    return fields[0] if fields else ""
+
+
+def claim_branch_lock(marker, document, head, branch, repo=ROOT, remote="origin"):
+    """The one-shot lock, taken with the only GitHub write this cloud sandbox is allowed: a push to its own session branch.
+
+    The sandbox proxy refuses POST /git/refs and any tag push (HTTP 403, measured 2026-12-07), so the tag lock cannot be
+    created here. Instead: the marker file is created exclusively (O_CREAT|O_EXCL), committed ALONE on top of the
+    authorized HEAD, and pushed with `--force-with-lease=refs/heads/<branch>:<head>`, which GitHub applies only if the
+    branch tip is still exactly <head> -- one compare-and-swap, so of two runs from the same tip exactly one succeeds and
+    the marker is durable on GitHub before any value is read. A run is refused unless it is on the authorized branch, the
+    tracked tree is clean and the remote tip IS the authorized HEAD. If the push is refused the local commit and marker are
+    undone and nothing is spent; if the outcome cannot be read back the lock is treated as possibly taken (never retried)."""
+    marker = Path(marker)
+    current = _run_git(repo, ["rev-parse", "--abbrev-ref", "HEAD"]).stdout.strip()
+    if current != branch:
+        raise SystemExit(f"NOT_ON_THE_AUTHORIZED_EXECUTION_BRANCH_NOTHING_SPENT: {current} != {branch}")
+    if _run_git(repo, ["rev-parse", "HEAD"]).stdout.strip() != head:
+        raise SystemExit("LOCAL_HEAD_IS_NOT_THE_AUTHORIZED_HEAD_NOTHING_SPENT")
+    if _run_git(repo, ["status", "--porcelain", "--untracked-files=no"]).stdout.strip():
+        raise SystemExit("TRACKED_TREE_NOT_CLEAN_NOTHING_SPENT")
+    if _remote_tip(repo, remote, branch) != head:
+        raise SystemExit("REMOTE_BRANCH_TIP_IS_NOT_THE_AUTHORIZED_HEAD_NOTHING_SPENT")
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        fd = os.open(str(marker), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+    except FileExistsError:
+        raise SystemExit("EXECUTION_MARKER_ALREADY_EXISTS: " + marker.name) from None
+    with os.fdopen(fd, "w") as handle:
+        handle.write(json.dumps({**document, "lock": "BRANCH_MARKER_COMPARE_AND_SWAP", "lockBranch": branch, "lockFromHead": head},
+                                indent=1, default=str, sort_keys=True, ensure_ascii=False) + "\n")
+    rel = str(marker.resolve().relative_to(Path(repo).resolve()))
+    added = _run_git(repo, ["add", "--", rel])
+    committed = added.returncode == 0 and _run_git(repo, ["commit", "-q", "-m", "execution lock: " + rel, "--", rel]).returncode == 0
+    lock_commit = _run_git(repo, ["rev-parse", "HEAD"]).stdout.strip() if committed else head
+    pushed = _run_git(repo, ["push", "--porcelain", f"--force-with-lease=refs/heads/{branch}:{head}", remote,
+                             f"HEAD:refs/heads/{branch}"]) if committed and lock_commit != head else None
+    tip = _remote_tip(repo, remote, branch)
+    if committed and lock_commit != head and tip == lock_commit:
+        return {"lock": "BRANCH_MARKER_COMPARE_AND_SWAP", "branch": branch, "fromHead": head, "lockCommit": lock_commit, "marker": rel}
+    if tip is None:
+        raise SystemExit("EXECUTION_LOCK_STATE_UNKNOWN_DO_NOT_RETRY: " + ((pushed.stderr if pushed else "") or "")[:200])
+    if committed and lock_commit != head:
+        _run_git(repo, ["reset", "-q", "--mixed", head])
+    marker.unlink(missing_ok=True)
+    raise SystemExit("EXECUTION_LOCK_NOT_TAKEN_NOTHING_SPENT: " + (((pushed.stdout + pushed.stderr) if pushed else "commit failed") or "")[-300:])
 
 
 def lock_ref(market):
@@ -172,6 +237,8 @@ def authorize(market, comment_id, git=_git, api=gh_api):
         raise SystemExit("MARKET_NOT_AUTHORIZED: " + market)
     if any(auth.get("acknowledgments", {}).get(k) is not True for k in ACKNOWLEDGMENTS):
         raise SystemExit("ACKNOWLEDGMENT_MISSING")
+    if not isinstance(auth.get("executionBranch"), str) or not auth["executionBranch"]:
+        raise SystemExit("AUTHORIZATION_NAMES_NO_EXECUTION_BRANCH")
     for rel, data in [(str(AUTH_PATH.relative_to(ROOT)), raw)] + [(f, (ROOT / f).read_bytes()) for f in HARNESS_FILES]:
         if git(["show", "HEAD:" + rel]) != data:
             raise SystemExit("NOT_COMMITTED_AT_HEAD: " + rel)
@@ -199,20 +266,7 @@ def authorize(market, comment_id, git=_git, api=gh_api):
     status, _ = api("GET", "/git/commits/" + head)
     if status != 200:
         raise SystemExit("HEAD_IS_NOT_ON_GITHUB")
-    return spec, auth_sha, head
-
-
-def claim_lock(market, head, api=gh_api):
-    """Step 4: one atomic ref creation. GitHub creates a ref once, so two concurrent runs cannot both succeed."""
-    status, _ = api("POST", "/git/refs", {"ref": lock_ref(market), "sha": head})
-    if status == 422:
-        raise SystemExit("EXECUTION_LOCK_ALREADY_EXISTS: " + market)
-    if status != 201:
-        raise SystemExit(f"EXECUTION_LOCK_NOT_CREATED_NOTHING_SPENT: HTTP {status}")
-    status, body = api("GET", "/git/ref/" + lock_ref(market)[len("refs/"):])
-    if status != 200 or (body.get("object") or {}).get("sha") != head:
-        raise RuntimeError("EXECUTION_LOCK_NOT_ON_THE_AUTHORIZED_COMMIT")
-    return lock_ref(market)
+    return spec, auth_sha, head, auth["executionBranch"]
 
 
 def _normalized(sid):
@@ -397,13 +451,13 @@ def _write(path, document):
     return sha_file(path)
 
 
-def execute(market, comment_id=None, git=_git, api=gh_api, probe=probe_yahoo):
-    spec, auth_sha, head = authorize(market, comment_id, git, api)
+def execute(market, comment_id=None, git=_git, api=gh_api, probe=probe_yahoo, lock=claim_branch_lock):
+    spec, auth_sha, head, branch = authorize(market, comment_id, git, api)
     checks = preflight(spec, market, probe)
-    ref = claim_lock(market, head, api)
-    _write(RESULT_DIR / f"{market}-execution-started.json",
-           {"study": R.STUDY, "market": market, "protocolSha256": spec["protocolSha256"], "authorizationSha256": auth_sha, "approvalCommentId": comment_id,
-            "head": head, "lockRef": ref, "valuesReadBeforeThisMarker": 0, "preflight": checks, "startedAt": datetime.now(timezone.utc).isoformat()})
+    ref = lock(RESULT_DIR / f"{market}-execution-started.json",
+               {"study": R.STUDY, "market": market, "protocolSha256": spec["protocolSha256"], "authorizationSha256": auth_sha,
+                "approvalCommentId": comment_id, "head": head, "valuesReadBeforeThisMarker": 0, "preflight": checks,
+                "startedAt": datetime.now(timezone.utc).isoformat()}, head, branch)
     try:
         config = {k: v for k, v in spec["markets"][market]["config"].items()}
         config["costs"] = {a: tuple(c) for a, c in config["costs"].items()}

@@ -283,11 +283,29 @@ class FakeGitHub:
         raise AssertionError(path)
 
 
+class FakeBranchLock:
+    """Simulated compare-and-swap on the execution branch tip; `claim_branch_lock` itself is tested on real git repositories below."""
+    def __init__(self, tip="abc123"):
+        self.tip, self.calls = tip, []
+
+    def __call__(self, marker, document, head, branch):
+        import os
+        self.calls.append((Path(marker).name, head, branch))
+        if self.tip != head:
+            raise SystemExit("REMOTE_BRANCH_TIP_IS_NOT_THE_AUTHORIZED_HEAD_NOTHING_SPENT")
+        Path(marker).parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(str(marker), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        with os.fdopen(fd, "w") as handle:
+            handle.write(json.dumps(document, default=str))
+        self.tip = "lock-" + head
+        return {"lock": "BRANCH_MARKER_COMPARE_AND_SWAP", "branch": branch, "fromHead": head, "lockCommit": self.tip}
+
+
 def _authorized(runner, tmp_path, monkeypatch, markets=("KR", "US")):
     spec = runner.load_spec()
     auth = {"studyId": R.STUDY, "ownerLogin": "owner", "protocolSha256": spec["protocolSha256"], "markets": list(markets),
             "harnessSha256": {f: runner.sha_file(ROOT / f) for f in runner.HARNESS_FILES},
-            "acknowledgments": {k: True for k in runner.ACKNOWLEDGMENTS}}
+            "acknowledgments": {k: True for k in runner.ACKNOWLEDGMENTS}, "executionBranch": "exec-branch"}
     path = ROOT / "docs" / "research-program" / "authorizations" / "_test-regime-policy-v1.json"
     raw = json.dumps(auth).encode()
     monkeypatch.setattr(runner, "AUTH_PATH", path)
@@ -331,10 +349,10 @@ def test_owner_comment_and_lock_state_are_checked_before_any_value(tmp_path, mon
     try:
         read = []
         monkeypatch.setattr(runner, "_normalized", lambda sid: read.append(sid))
-        api = FakeGitHub(**{"comment_body": "승인 " + auth_sha, **change})
+        api, lock = FakeGitHub(**{"comment_body": "승인 " + auth_sha, **change}), FakeBranchLock()
         with pytest.raises(SystemExit, match=error):
-            runner.execute("KR", "7", git=git, api=api)
-        assert read == [] and not any(m == "POST" for m, _ in api.calls) and not (tmp_path / "results").exists()
+            runner.execute("KR", "7", git=git, api=api, lock=lock)
+        assert read == [] and not lock.calls and not any(m == "POST" for m, _ in api.calls) and not (tmp_path / "results").exists()
     finally:
         path.unlink()
 
@@ -353,27 +371,91 @@ def test_lock_is_atomic_marker_precedes_values_and_a_second_run_is_refused(tmp_p
         spec = runner.load_spec()
         monkeypatch.setitem(spec["markets"]["KR"], "config", {**config, "costs": {k: list(v) for k, v in config["costs"].items()}})
         monkeypatch.setattr(runner, "load_spec", lambda: spec)
-        api = FakeGitHub(comment_body="owner approves " + auth_sha)
-        runner.execute("KR", "7", git=git, api=api)
+        api, lock = FakeGitHub(comment_body="owner approves " + auth_sha), FakeBranchLock()
+        runner.execute("KR", "7", git=git, api=api, lock=lock)
         assert order == [("values", True)]
-        assert [c for c in api.calls if c[0] == "POST"] == [("POST", "/git/refs")]
-        assert api.refs == {"refs/tags/regime-policy-v1-execution-lock-KR": "abc123"}
+        assert lock.calls == [("KR-execution-started.json", "abc123", "exec-branch")] and not any(m == "POST" for m, _ in api.calls)
         marker = json.loads((tmp_path / "results" / "KR-execution-started.json").read_text())
-        assert marker["valuesReadBeforeThisMarker"] == 0 and marker["lockRef"].endswith("-KR")
+        assert marker["valuesReadBeforeThisMarker"] == 0 and marker["head"] == "abc123"
+        result = json.loads((tmp_path / "results" / "KR-result.json").read_text())
+        assert result["lockRef"]["lockCommit"] == "lock-abc123"
         assert "## 1. 노출 정책" in (tmp_path / "results" / "KR-report-ko.md").read_text()
         with pytest.raises(SystemExit, match="ALREADY_EXECUTED_FOR_THIS_MARKET"):
-            runner.execute("KR", "7", git=git, api=api)
-        (tmp_path / "results" / "KR-result.json").unlink()
-        (tmp_path / "results" / "KR-execution-started.json").unlink()
-        (tmp_path / "results" / "KR-report-ko.md").unlink()
-        with pytest.raises(SystemExit, match="EXECUTION_LOCK_ALREADY_EXISTS"):    # the durable ref refuses even with local files gone
-            runner.execute("KR", "7", git=git, api=api)
-        racing = FakeGitHub(comment_body="owner approves " + auth_sha)
-        racing.refs["refs/tags/regime-policy-v1-execution-lock-KR"] = "other"     # claimed between the check and the POST
-        with pytest.raises(SystemExit, match="EXECUTION_LOCK_ALREADY_EXISTS"):
-            runner.claim_lock("KR", "abc123", racing)
+            runner.execute("KR", "7", git=git, api=api, lock=lock)
+        for name in ("KR-result.json", "KR-execution-started.json", "KR-report-ko.md"):
+            (tmp_path / "results" / name).unlink()
+        with pytest.raises(SystemExit, match="REMOTE_BRANCH_TIP_IS_NOT_THE_AUTHORIZED_HEAD"):   # the durable branch marker refuses with local files gone
+            runner.execute("KR", "7", git=git, api=api, lock=lock)
+        tagged = FakeGitHub(comment_body="owner approves " + auth_sha, refs={"refs/tags/regime-policy-v1-execution-lock-KR": "x"})
+        with pytest.raises(SystemExit, match="EXECUTION_LOCK_ALREADY_EXISTS"):                  # a tag lock taken elsewhere still refuses
+            runner.execute("KR", "7", git=git, api=tagged, lock=FakeBranchLock())
     finally:
         path.unlink()
+
+
+def _git(repo, *args):
+    import subprocess
+    out = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True)
+    return out.stdout.strip()
+
+
+@pytest.fixture
+def branch_repos(tmp_path):
+    """A bare 'GitHub' remote and two clones on the execution branch at the same tip."""
+    remote, a, b = tmp_path / "remote.git", tmp_path / "a", tmp_path / "b"
+    _git(tmp_path, "init", "-q", "--bare", str(remote))
+    _git(tmp_path, "clone", "-q", str(remote), str(a))
+    for repo in (a,):
+        _git(repo, "config", "user.name", "t")
+        _git(repo, "config", "user.email", "t@example.invalid")
+        _git(repo, "checkout", "-q", "-b", "exec")
+        (repo / "README").write_text("x")
+        _git(repo, "add", "README")
+        _git(repo, "commit", "-q", "-m", "base")
+        _git(repo, "push", "-q", "origin", "exec")
+    _git(tmp_path, "clone", "-q", "-b", "exec", str(remote), str(b))
+    _git(b, "config", "user.name", "t")
+    _git(b, "config", "user.email", "t@example.invalid")
+    return remote, a, b, _git(a, "rev-parse", "HEAD")
+
+
+def test_branch_lock_is_one_compare_and_swap_and_the_loser_spends_nothing(branch_repos, monkeypatch):
+    runner = _runner()
+    remote, a, b, head = branch_repos
+    info = runner.claim_branch_lock(a / "results" / "KR-execution-started.json", {"valuesReadBeforeThisMarker": 0}, head, "exec", repo=a)
+    assert _git(remote, "rev-parse", "exec") == info["lockCommit"] != head
+    assert _git(remote, "show", "exec:results/KR-execution-started.json").startswith("{")
+    assert _git(remote, "diff", "--name-only", head, "exec") == "results/KR-execution-started.json"   # the lock commit holds the marker only
+    # the second clone is still at the old tip: refused before anything is written
+    with pytest.raises(SystemExit, match="REMOTE_BRANCH_TIP_IS_NOT_THE_AUTHORIZED_HEAD_NOTHING_SPENT"):
+        runner.claim_branch_lock(b / "results" / "KR-execution-started.json", {}, head, "exec", repo=b)
+    assert not (b / "results").exists() and _git(b, "rev-parse", "HEAD") == head
+    # a race: both read the old tip before either pushed -> GitHub's lease refuses the second push; its commit and marker are undone
+    real, seen = runner._remote_tip, []
+
+    def stale_once(repo, remote_name, branch):
+        seen.append(1)
+        return head if len(seen) == 1 else real(repo, remote_name, branch)
+    monkeypatch.setattr(runner, "_remote_tip", stale_once)
+    with pytest.raises(SystemExit, match="EXECUTION_LOCK_NOT_TAKEN_NOTHING_SPENT"):
+        runner.claim_branch_lock(b / "results" / "KR-execution-started.json", {}, head, "exec", repo=b)
+    assert not (b / "results" / "KR-execution-started.json").exists() and _git(b, "rev-parse", "HEAD") == head
+    assert _git(remote, "rev-parse", "exec") == info["lockCommit"]
+
+
+def test_branch_lock_refuses_a_wrong_branch_a_dirty_tree_and_an_existing_marker(branch_repos):
+    runner = _runner()
+    remote, a, b, head = branch_repos
+    with pytest.raises(SystemExit, match="NOT_ON_THE_AUTHORIZED_EXECUTION_BRANCH"):
+        runner.claim_branch_lock(a / "m.json", {}, head, "other", repo=a)
+    (a / "README").write_text("changed")
+    with pytest.raises(SystemExit, match="TRACKED_TREE_NOT_CLEAN"):
+        runner.claim_branch_lock(a / "m.json", {}, head, "exec", repo=a)
+    _git(a, "checkout", "-q", "README")
+    (a / "m.json").write_text("{}")
+    with pytest.raises(SystemExit, match="EXECUTION_MARKER_ALREADY_EXISTS"):
+        runner.claim_branch_lock(a / "m.json", {}, head, "exec", repo=a)
+    assert _git(remote, "rev-parse", "exec") == head
 
 
 def test_us_required_source_failure_stops_before_the_lock_and_optional_failure_does_not(tmp_path, monkeypatch):
@@ -398,11 +480,11 @@ def test_failure_after_the_lock_consumes_only_that_market(tmp_path, monkeypatch)
     git, auth_sha, path = _authorized(runner, tmp_path, monkeypatch)
     try:
         monkeypatch.setattr(runner, "kr_inputs", lambda spec: (_ for _ in ()).throw(ValueError("BROKEN")))
-        api = FakeGitHub(comment_body=auth_sha)
+        api, lock = FakeGitHub(comment_body=auth_sha), FakeBranchLock()
         with pytest.raises(SystemExit, match="FAILED_AFTER_LOCK_MARKET_CONSUMED"):
-            runner.execute("KR", "7", git=git, api=api)
+            runner.execute("KR", "7", git=git, api=api, lock=lock)
         failure = json.loads((tmp_path / "results" / "KR-failure.json").read_text())
-        assert failure["consumed"] is True and list(api.refs) == ["refs/tags/regime-policy-v1-execution-lock-KR"]
+        assert failure["consumed"] is True and failure["lockRef"]["lockCommit"] == "lock-abc123" and len(lock.calls) == 1
         assert not (tmp_path / "results" / "US-failure.json").exists()
     finally:
         path.unlink()
@@ -493,4 +575,5 @@ def test_committed_authorization_request_pins_the_current_harness_and_authorizes
     assert auth["protocolSha256"] == runner.load_spec()["protocolSha256"]
     assert auth["harnessSha256"] == {f: runner.sha_file(ROOT / f) for f in runner.HARNESS_FILES}
     assert set(auth["acknowledgments"]) == set(runner.ACKNOWLEDGMENTS) and "comment" in auth["effectiveOnlyWith"]
+    assert auth["executionBranch"] == "claude/wonderful-goldberg-k5vc0j"
     assert not list((ROOT / "docs" / "research-program" / "results" / "regime-policy-v1").glob("*.json"))

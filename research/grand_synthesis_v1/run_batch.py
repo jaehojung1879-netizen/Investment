@@ -456,8 +456,16 @@ def _osap(inp, mkt) -> dict:
 
 # ------------------------------------------------------------------ gate
 def gh(method: str, path: str, payload: dict | None = None):
-    from run_regime_policy_v1 import gh_api  # same tested `gh api -i` wrapper as regime-policy-v1
-    return gh_api(method, path, payload)
+    """`path` is a FULL REST path ("repos/<owner>/<repo>/..."). The first version passed it to regime-policy-v1's `gh_api`, which
+    prefixes "repos/<repository>" again, so every call went to "repos/<repo>repos/<repo>/..." and the gate refused before the lock."""
+    from run_regime_policy_v1 import gh_call  # same tested `gh api -i` wrapper as regime-policy-v1, without the repository prefix
+    return gh_call(method, path, payload)
+
+
+def branch_lock(marker: pathlib.Path, document: dict, head: str, branch: str) -> dict:
+    """regime-policy-v1's `claim_branch_lock`: exclusive marker committed alone on HEAD, one compare-and-swap push to the branch."""
+    from run_regime_policy_v1 import claim_branch_lock
+    return claim_branch_lock(marker, document, head, branch, repo=REPO)
 
 
 def authorize(comment_id: str, git, api) -> dict:
@@ -471,6 +479,8 @@ def authorize(comment_id: str, git, api) -> dict:
             raise SystemExit(f"AUTHORIZATION_PINS_DIFFERENT_CODE: {rel}")
     if any(auth.get("acknowledgments", {}).get(a) is not True for a in ACKNOWLEDGMENTS):
         raise SystemExit("ACKNOWLEDGMENTS_INCOMPLETE")
+    if not isinstance(auth.get("executionBranch"), str) or not auth["executionBranch"]:
+        raise SystemExit("AUTHORIZATION_NAMES_NO_EXECUTION_BRANCH")
     for rel in (str(AUTH_PATH), *HARNESS):
         if git("status", "--porcelain", "--", rel).strip():
             raise SystemExit(f"UNCOMMITTED_CHANGE: {rel}")
@@ -494,36 +504,23 @@ def authorize(comment_id: str, git, api) -> dict:
     return auth
 
 
-def claim_lock(repo: str, head: str, api) -> None:
-    st, _ = api("POST", f"repos/{repo}/git/refs", {"ref": LOCK_REF, "sha": head})
-    if st == 422:
-        raise SystemExit("EXECUTION_LOCK_ALREADY_EXISTS")
-    if st != 201:
-        raise SystemExit("EXECUTION_LOCK_NOT_CREATED_NOTHING_SPENT")
-    st, ref = api("GET", f"repos/{repo}/git/ref/{LOCK_REF[5:]}")
-    if st != 200 or ref["object"]["sha"] != head:
-        raise SystemExit("EXECUTION_LOCK_NOT_VERIFIED")
-
-
-def execute(comment_id: str, inp: pathlib.Path, git, api, fetcher=fetch) -> pathlib.Path:
+def execute(comment_id: str, inp: pathlib.Path, git, api, fetcher=fetch, lock=branch_lock) -> pathlib.Path:
     auth = authorize(comment_id, git, api)
     status = fetcher(inp)
     ready = block_ready(status)
     if all(v is not None for v in ready.values()):
         raise SystemExit("NO_BLOCK_HAS_ITS_INPUTS_NOTHING_SPENT")
     head = git("rev-parse", "HEAD").strip()
-    claim_lock(auth["repository"], head, api)
-    RESULTS.mkdir(exist_ok=True)
     marker = RESULTS / "grand-synthesis-batch-v1-execution-started.json"
-    marker.write_text(json.dumps({"head": head, "lock": LOCK_REF, "inputs": status, "valuesReadBeforeMarker": 0,
-                                  "at": datetime.datetime.now(datetime.timezone.utc).isoformat()}, indent=1))
+    lock_info = lock(marker, {"head": head, "inputs": status, "valuesReadBeforeMarker": 0,
+                              "at": datetime.datetime.now(datetime.timezone.utc).isoformat()}, head, auth["executionBranch"])
     try:
         res = run_real(inp, ready)
     except (Exception, SystemExit) as error:
         (RESULTS / "grand-synthesis-batch-v1-failure.json").write_text(json.dumps(
-            {"error": f"{type(error).__name__}: {error}", "head": head}, indent=1))
+            {"error": f"{type(error).__name__}: {error}", "head": head, "lock": lock_info, "consumed": True}, indent=1))
         raise SystemExit("FAILED_AFTER_LOCK_BATCH_CONSUMED") from error
-    res |= {"protocolSha256": sha(PROTOCOL_PATH), "head": head, "inputs": status,
+    res |= {"protocolSha256": sha(PROTOCOL_PATH), "head": head, "inputs": status, "lock": lock_info,
             "evidenceClass": PROTOCOL["evidenceClass"], "investabilityLabel": PROTOCOL["investabilityLabel"]}
     out = RESULTS / "grand-synthesis-batch-v1-result.json"
     out.write_text(json.dumps(res, indent=1, default=str))

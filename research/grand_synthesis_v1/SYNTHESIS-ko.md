@@ -117,9 +117,9 @@
 
 ### 6.1 GS-B1 — 일괄 실증 1회
 
-- **사양:** [`protocol.json`](protocol.json), sha256 `63fb5935b7cf8a8bc1c92ee4a0814ff7bf852f77d8fa2f1ec88fa90af6bb6ef5`. 결과를 보기 전에 고정했다. 고정 전에 읽은 것은 열 머리글과 파일 구조뿐이다.
-- **코드:** [`run_batch.py`](run_batch.py), sha256 `b4c831e74c9d7770005fbb5dce028df1a60e1d4be75c8e168ab551bf2fea6688`. 합성 시험은 [`tests/test_grand_synthesis_v1.py`](../../tests/test_grand_synthesis_v1.py) 14건이다.
-- **승인 파일:** [`grand-synthesis-batch-v1.json`](../../docs/research-program/authorizations/grand-synthesis-batch-v1.json), sha256 `dfc69354bfd75e7bcb259856bf020dcb3df9b2d36d1c77fcaea30cb1212c4f13`.
+- **사양:** [`protocol.json`](protocol.json), sha256 `6c859ee1d2aa88a9eed2732f27d9e0b41585bf3d601a34352871fe8cbf341847`. 결과를 보기 전에 고정했다. 고정 전에 읽은 것은 열 머리글과 파일 구조뿐이다. 2026-12-07 재승인본은 `execution` 항목(잠금 방식·실행 환경)만 바뀌었고 가설·비교군·임계값·블록은 그대로다.
+- **코드:** [`run_batch.py`](run_batch.py), sha256 `5b6080c7ec3231dd81a8c582b65fe9969a12d2dc27f77503ae1779aea4f1f6d8`. 합성 시험은 [`tests/test_grand_synthesis_v1.py`](../../tests/test_grand_synthesis_v1.py) 15건이다(GitHub 경로 회귀 시험 1건 추가).
+- **승인 파일:** [`grand-synthesis-batch-v1.json`](../../docs/research-program/authorizations/grand-synthesis-batch-v1.json), sha256 `d1d756e96c086534fc10d23792d38fae2ddb841c769e53fdbcc3272d3e7b7372`(이전 `dfc69354…`는 승인됐으나 실행 전 경로 버그로 아무것도 소진되지 않았고, 코드가 바뀌어 더는 유효하지 않다).
 - **블록**(서로 독립이다. 한 원천 실패는 해당 블록만 `NOT_TESTED`):
   - **A** 미국 대형 조인트 코너 4개 대 두 단일 레그 50/50 혼합
   - **B** 미국 대형 9레그 상관 + 혼합 5종(가치+모멘텀, 가치+수익성, 모멘텀+저변동, 가치+모멘텀+수익성, 6원리 균등)
@@ -130,15 +130,16 @@
 - **확증 가족(Holm 0.05, 7칸):** A1~A4 코너−혼합, B M4, D K4, E 발표 후 롱온리 초과. 나머지는 서술이다. `ECONOMICALLY_PROMISING_EXPLORATORY`는 검증이 아니다.
 - **단회·잠금:**
   - 소유자 **직접 댓글**(앱 경유 불가)이 승인 파일 sha256을 인용하면 실행할 수 있다.
-  - 원자적 `refs/tags/grand-synthesis-batch-v1-execution-lock`을 만든 뒤 표식 파일을 쓰고, 그다음에 값을 읽는다.
+  - `refs/tags/grand-synthesis-batch-v1-execution-lock`이 이미 있으면 거부한다(다른 실행기가 만든 태그 잠금 존중).
+  - 잠금 = 표식 파일을 배타 생성해 승인된 HEAD 위에 단독 커밋하고, 승인 파일의 실행 브랜치로 `--force-with-lease=<브랜치>:<HEAD>` 푸시 1회(GitHub의 비교·교체: 같은 끝점에서 두 실행 중 하나만 성공). 원격 샌드박스는 태그 생성(API·git push 모두 HTTP 403)이 막혀 있어 이 방식만 쓸 수 있다. 그다음에 값을 읽는다.
   - 잠금 이후 실패는 소진이다. 재실행·재시드·창 변경은 없다.
 - **명령:** `python research/grand_synthesis_v1/run_batch.py execute --approval-comment <댓글 ID> --inputs <저장소 밖 경로>`
 - **산출:** `results/grand-synthesis-batch-v1-result.json`. 실행 후 한국어 성과표(원리×지역×국면×기간)를 커밋한다.
 
 ### 6.2 regime-policy-v1 (#415) — 별도 기존 패킷
 
-- 승인 파일 sha256: `98023ec6bbf7d952d859f29c6d98e7a74ad0bd6e3844e9206c905e7dcf101f20`. 시장별(KR/US) 단회 잠금이며, 명령은 `python scripts/run_regime_policy_v1.py execute --market KR --approval-comment <ID>`다.
-- US는 Yahoo에 접근할 수 있는 환경에서만 실행한다. US 필수 원천이 실패하면 잠금 전에 멈추므로 아무것도 소진되지 않는다.
+- 승인 파일 sha256: `6a5558a1c433f62c5f321adf41353ac51b718e0cfde7bf43ca553d2a26db8b44`(이전 `98023ec6…`는 실행 전 잠금 단계에서 HTTP 403으로 멈춰 소진되지 않았다). 프로토콜 sha256 `b5661a99…`와 `pipeline/regime_policy_v1.py`는 그대로다. 시장별(KR/US) 단회 잠금(위와 같은 브랜치 비교·교체 방식)이며, 명령은 `python scripts/run_regime_policy_v1.py execute --market KR --approval-comment <ID>`다.
+- US는 Yahoo가 응답할 때만 실행된다(샌드박스는 2026-12-07 HTTP 429). US 필수 원천이 실패하면 잠금 전에 멈추므로 아무것도 소진되지 않고, KR·GS-B1은 US를 기다리지 않는다.
 
 ### 6.3 패킷 밖(재실행·실행 금지 또는 차단)
 
@@ -150,7 +151,7 @@
 | KR-DP-ETF Stage B | Stage A(원천·적합도 감사, 결과 무관)와 ETF 원천 확보가 먼저 |
 | 고객 연결 | 데이터 권리 확인이 먼저(Codex) |
 
-**승인 방법(한 번에):** #292에 소유자 계정으로 직접 쓴 댓글 하나에 두 sha256(`dfc69354…`, `98023ec6…`)을 모두 인용하면 GS-B1과 regime-policy-v1 KR이 각각 승인된다. 각 실행기는 자기 sha가 본문에 있는지만 확인한다. 한쪽만 승인하려면 해당 sha만 인용한다.
+**승인 방법(한 번에):** #292에 소유자 계정으로 직접 쓴 댓글 하나에 두 sha256(`d1d756e9…`, `6a5558a1…`)을 모두 인용하면 GS-B1과 regime-policy-v1(KR, US)이 각각 승인된다. 각 실행기는 자기 sha가 본문에 있는지만 확인한다. 한쪽만 승인하려면 해당 sha만 인용한다.
 
 ## 7. 실전 우선순위와 중단 조건
 

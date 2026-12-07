@@ -82,6 +82,17 @@ def test_every_needed_file_is_pinned_in_a_gab_manifest():
     assert missing == []
 
 
+class FakeLock:
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, marker, document, head, branch):
+        self.calls.append((head, branch))
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text(json.dumps(document))
+        return {"lock": "BRANCH_MARKER_COMPARE_AND_SWAP", "branch": branch, "lockCommit": "lock-" + head}
+
+
 class FakeGitHub:
     def __init__(self, app=None, author="owner", quote=True, lock_exists=False):
         self.app, self.author, self.quote, self.lock_exists, self.calls = app, author, quote, lock_exists, []
@@ -107,7 +118,7 @@ class FakeGitHub:
 def gated(tmp_path, monkeypatch):
     auth = {"repository": "o/r", "ownerLogin": "owner", "protocolSha256": rb.sha(rb.PROTOCOL_PATH),
             "harnessSha256": {rel: rb.sha(REPO / rel) for rel in rb.HARNESS},
-            "acknowledgments": {a: True for a in rb.ACKNOWLEDGMENTS}}
+            "acknowledgments": {a: True for a in rb.ACKNOWLEDGMENTS}, "executionBranch": "exec-branch"}
     path = tmp_path / "auth.json"
     path.write_text(json.dumps(auth))
     monkeypatch.setattr(rb, "AUTH_PATH", path)
@@ -126,38 +137,54 @@ def test_gate_refuses_before_anything_is_spent(gated, kw, reason):
     git, auth_sha = gated
     api = FakeGitHub(**kw)
     api.auth_sha = auth_sha
+    lock = FakeLock()
     with pytest.raises(SystemExit, match=reason):
-        rb.execute("1", pathlib.Path("/nonexistent"), git, api, fetcher=lambda inp: {})
-    assert not any(m == "POST" for m, _ in api.calls)
+        rb.execute("1", pathlib.Path("/nonexistent"), git, api, fetcher=lambda inp: {}, lock=lock)
+    assert not any(m == "POST" for m, _ in api.calls) and not lock.calls
 
 
 def test_lock_precedes_values_and_a_failure_after_it_consumes_the_batch(gated, monkeypatch):
     git, auth_sha = gated
-    api = FakeGitHub()
+    api, lock = FakeGitHub(), FakeLock()
     api.auth_sha = auth_sha
     seen = {}
 
     def boom(inp, ready):
-        seen["posted"] = any(m == "POST" for m, _ in api.calls)
+        seen["locked"] = lock.calls == [("abc", "exec-branch")]
         seen["marker"] = (rb.RESULTS / "grand-synthesis-batch-v1-execution-started.json").exists()
         raise RuntimeError("parse")
     monkeypatch.setattr(rb, "run_real", boom)
     ok = {f: "OK" for fs in rb.needed_files().values() for f in fs}
     with pytest.raises(SystemExit, match="FAILED_AFTER_LOCK_BATCH_CONSUMED"):
-        rb.execute("1", pathlib.Path("/nonexistent"), git, api, fetcher=lambda inp: ok)
-    assert seen == {"posted": True, "marker": True}
-    assert (rb.RESULTS / "grand-synthesis-batch-v1-failure.json").exists()
+        rb.execute("1", pathlib.Path("/nonexistent"), git, api, fetcher=lambda inp: ok, lock=lock)
+    assert seen == {"locked": True, "marker": True} and not any(m == "POST" for m, _ in api.calls)
+    failure = json.loads((rb.RESULTS / "grand-synthesis-batch-v1-failure.json").read_text())
+    assert failure["consumed"] is True and failure["lock"]["lockCommit"] == "lock-abc"
     with pytest.raises(SystemExit, match="ALREADY_STARTED"):
-        rb.execute("1", pathlib.Path("/nonexistent"), git, api, fetcher=lambda inp: ok)
+        rb.execute("1", pathlib.Path("/nonexistent"), git, api, fetcher=lambda inp: ok, lock=lock)
 
 
 def test_no_input_at_all_spends_nothing(gated):
     git, auth_sha = gated
-    api = FakeGitHub()
+    api, lock = FakeGitHub(), FakeLock()
     api.auth_sha = auth_sha
     with pytest.raises(SystemExit, match="NOTHING_SPENT"):
-        rb.execute("1", pathlib.Path("/nonexistent"), git, api, fetcher=lambda inp: {})
-    assert not any(m == "POST" for m, _ in api.calls)
+        rb.execute("1", pathlib.Path("/nonexistent"), git, api, fetcher=lambda inp: {}, lock=lock)
+    assert not any(m == "POST" for m, _ in api.calls) and not lock.calls
+
+
+def test_real_github_wrapper_sends_the_full_path_once(monkeypatch):
+    """Regression: the first wrapper prefixed "repos/<repository>" to a path that already started with "repos/", so the
+    real gate read "repos/<repo>repos/<repo>/..." and refused (GITHUB_READ_FAILED_NOTHING_SPENT, 2026-12-07)."""
+    import run_regime_policy_v1 as runner   # on sys.path via run_batch, as in the real call
+    sent = []
+
+    class Done:
+        stdout, stderr = b"HTTP/2.0 200 OK\r\n\r\n{}", b""
+    monkeypatch.setattr(runner.subprocess, "run", lambda cmd, **kw: sent.append(cmd) or Done())
+    for path in ("repos/o/r", "repos/o/r/issues/comments/9", f"repos/o/r/git/matching-refs/{rb.LOCK_REF[5:]}"):
+        assert rb.gh("GET", path) == (200, {})
+    assert [c[5] for c in sent] == ["repos/o/r", "repos/o/r/issues/comments/9", f"repos/o/r/git/matching-refs/{rb.LOCK_REF[5:]}"]
 
 
 def test_committed_authorization_pins_the_current_protocol_and_code():
@@ -165,3 +192,4 @@ def test_committed_authorization_pins_the_current_protocol_and_code():
     assert auth["protocolSha256"] == rb.sha(rb.PROTOCOL_PATH)
     assert auth["harnessSha256"] == {rel: rb.sha(REPO / rel) for rel in rb.HARNESS}
     assert rb.PROTOCOL["execution"]["authorized"] is False
+    assert auth["executionBranch"] == "claude/wonderful-goldberg-k5vc0j"
