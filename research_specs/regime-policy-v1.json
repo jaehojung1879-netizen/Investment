@@ -1,0 +1,394 @@
+{
+ "studyId": "regime-policy-v1",
+ "title": "Regime-conditional exposure policy: post-break response, fast re-entry and the de-risked sleeve",
+ "status": "PREREGISTERED_NOT_AUTHORIZED",
+ "scientificStatus": "EXPLORATORY_POLICY_COMPARISON_ON_OUTCOME_EXPOSED_HISTORY",
+ "evidenceStatement": "Designed after the sealed C0/C1 results and the #289 design were read; every historical number is development evidence about a fixed policy family, never validation, never a production signal, never liveValidated.",
+ "protocolSha256": "db6da909e83c5a4124b214fa8436243c5b6657501c2bc4d48b925155f9f637d9",
+ "protocol": {
+  "studyId": "regime-policy-v1",
+  "scientificStatus": "EXPLORATORY_POLICY_COMPARISON_ON_OUTCOME_EXPOSED_HISTORY",
+  "evidenceStatement": "Designed after the sealed C0/C1 results and the #289 design were read; every historical number is development evidence about a fixed policy family, never validation, never a production signal, never liveValidated.",
+  "overlays": {
+   "source": "#289 C1c design (closed, unmerged, head 92d78cd5), values unchanged",
+   "breakoutLookbackPriorCloses": 20,
+   "hardExitTargetAtFast2": 0.0,
+   "fast2BlocksReentry": true,
+   "arms": [
+    "BASE",
+    "HARD_EXIT",
+    "FAST_REENTRY",
+    "COMBINED"
+   ]
+  },
+  "bases": {
+   "primary": "C0",
+   "auxiliary": "C1",
+   "mappingTables": {
+    "C0": [
+     {
+      "slow": 0,
+      "transition": 0,
+      "fast": 0,
+      "equityRiskMultiplier": 1.0
+     },
+     {
+      "slow": 0,
+      "transition": 0,
+      "fast": 1,
+      "equityRiskMultiplier": 0.7
+     },
+     {
+      "slow": 0,
+      "transition": 0,
+      "fast": 2,
+      "equityRiskMultiplier": 0.4
+     },
+     {
+      "slow": 0,
+      "transition": 1,
+      "fast": 0,
+      "equityRiskMultiplier": 1.0
+     },
+     {
+      "slow": 0,
+      "transition": 1,
+      "fast": 1,
+      "equityRiskMultiplier": 0.7
+     },
+     {
+      "slow": 0,
+      "transition": 1,
+      "fast": 2,
+      "equityRiskMultiplier": 0.4
+     },
+     {
+      "slow": 1,
+      "transition": 0,
+      "fast": 0,
+      "equityRiskMultiplier": 1.0
+     },
+     {
+      "slow": 1,
+      "transition": 0,
+      "fast": 1,
+      "equityRiskMultiplier": 0.7
+     },
+     {
+      "slow": 1,
+      "transition": 0,
+      "fast": 2,
+      "equityRiskMultiplier": 0.4
+     },
+     {
+      "slow": 1,
+      "transition": 1,
+      "fast": 0,
+      "equityRiskMultiplier": 1.0
+     },
+     {
+      "slow": 1,
+      "transition": 1,
+      "fast": 1,
+      "equityRiskMultiplier": 0.7
+     },
+     {
+      "slow": 1,
+      "transition": 1,
+      "fast": 2,
+      "equityRiskMultiplier": 0.4
+     }
+    ],
+    "C1": [
+     {
+      "slow": 0,
+      "transition": 0,
+      "fast": 0,
+      "equityRiskMultiplier": 1.0
+     },
+     {
+      "slow": 0,
+      "transition": 0,
+      "fast": 1,
+      "equityRiskMultiplier": 1.0
+     },
+     {
+      "slow": 0,
+      "transition": 0,
+      "fast": 2,
+      "equityRiskMultiplier": 0.4
+     },
+     {
+      "slow": 0,
+      "transition": 1,
+      "fast": 0,
+      "equityRiskMultiplier": 1.0
+     },
+     {
+      "slow": 0,
+      "transition": 1,
+      "fast": 1,
+      "equityRiskMultiplier": 0.7
+     },
+     {
+      "slow": 0,
+      "transition": 1,
+      "fast": 2,
+      "equityRiskMultiplier": 0.4
+     },
+     {
+      "slow": 1,
+      "transition": 0,
+      "fast": 0,
+      "equityRiskMultiplier": 1.0
+     },
+     {
+      "slow": 1,
+      "transition": 0,
+      "fast": 1,
+      "equityRiskMultiplier": 0.7
+     },
+     {
+      "slow": 1,
+      "transition": 0,
+      "fast": 2,
+      "equityRiskMultiplier": 0.4
+     },
+     {
+      "slow": 1,
+      "transition": 1,
+      "fast": 0,
+      "equityRiskMultiplier": 1.0
+     },
+     {
+      "slow": 1,
+      "transition": 1,
+      "fast": 1,
+      "equityRiskMultiplier": 0.7
+     },
+     {
+      "slow": 1,
+      "transition": 1,
+      "fast": 2,
+      "equityRiskMultiplier": 0.4
+     }
+    ]
+   }
+  },
+  "exposureArms": [
+   "C0_BASE",
+   "C0_HARD_EXIT",
+   "C0_FAST_REENTRY",
+   "C0_COMBINED",
+   "C1_BASE",
+   "C1_HARD_EXIT",
+   "C1_FAST_REENTRY",
+   "C1_COMBINED"
+  ],
+  "sleeves": [
+   "CASH_ELIGIBLE",
+   "CASH_ZERO_SENSITIVITY",
+   "ONE_PRE_FIXED_DEFENSIVE_ETF"
+  ],
+  "satellite": {
+   "weight": 0.2,
+   "modes": [
+    "FIXED_MIX",
+    "CONDITIONAL_MIX"
+   ],
+   "conditionalRule": "satellite only when FAST == 0"
+  },
+  "staticControls": {
+   "EXPOSURE": "arm mean market weight",
+   "RISK": "arm vol / passive vol, capped at 1",
+   "tradable": false,
+   "rebalance": "every weekly execution"
+  },
+  "bands": {
+   "return": 0.005,
+   "meaningfulDrawdown": 0.1,
+   "nonInferiorDrawdown": 0.1,
+   "source": "kr_market_risk_model (sealed)"
+  },
+  "classes": [
+   "NOT_TESTED",
+   "NOT_SUPPORTED",
+   "RISK_ONLY_TRADEOFF",
+   "INVESTABLE_CANDIDATE"
+  ],
+  "rollingYears": [
+   1,
+   3,
+   5
+  ],
+  "costStress": [
+   1.0,
+   2.0
+  ]
+ },
+ "questions": {
+  "A": "Does responding after a break starts (no prediction) improve after-cost compounding or risk? -> C0/C1 BASE vs PASSIVE and vs ex-post matched static",
+  "B": "Is a pre-fixed defensive ETF better than cash or holding the market for the de-risked share? -> same clock, same re-entry",
+  "C": "Does fast re-entry cut missed-rebound cost? -> FAST_REENTRY vs BASE (re-entry effect), rebound and time-to-full-exposure metrics",
+  "D": "Does the full attack/defence/re-entry path improve after-cost compounding? -> COMBINED vs BASE, decomposition exit + re-entry + interaction"
+ },
+ "notQuestions": [
+  "early-warning prediction (closed: #367 failed to beat the base rate)",
+  "threshold search",
+  "best-ETF-per-state selection",
+  "re-running sealed C0/C1 or IAR"
+ ],
+ "markets": {
+  "US": {
+   "order": 1,
+   "windowStart": "1993-02-01",
+   "windowEnd": "2026-09-17",
+   "windowReason": "identical to the sealed US C1 window so the BASE arms must reproduce it before anything new is read",
+   "signal": "YAHOO ^GSPC price index + the sealed KR-snapshot FRED DGS10/DGS3MO/VIXCLS bytes (exactly the sealed US C1 inputs)",
+   "market": "SPY",
+   "defensive": [
+    "DVY",
+    "SPLV",
+    "COWZ"
+   ],
+   "satellite": "SPMO",
+   "instrumentRule": "defensive: the oldest still-listed US equity ETF whose index explicitly targets the style (high dividend DVY 2003-11, low volatility SPLV 2011-05, free-cash-flow value COWZ 2016-12); satellite: SPMO because it is the instrument the owner's direction decomposed (outcome-exposed, stated). Live windows are the vendor's first session, not these dates. No other instrument is admissible.",
+   "totalReturn": "native close + cash distributions reinvested at the ex-date close ((P_t + D_t)/P_{t-1}); the vendor adjusted close is never used, so no distribution is counted twice. Not externally reconciled to the issuer NAV total return; stated.",
+   "cash": {
+    "eligible": "FRED DTB3, rate known at the previous session, /360",
+    "sensitivity": "zero"
+   },
+   "acquire": [
+    "YAHOO ^GSPC",
+    "YAHOO SPY (close + dividends)",
+    "YAHOO DVY",
+    "YAHOO SPLV",
+    "YAHOO COWZ",
+    "YAHOO SPMO",
+    "FRED DTB3 (public CSV)"
+   ],
+   "storage": "runner temp only; no raw vendor bytes in git, logs or artifacts (the rp1-c1 rights rule)",
+   "reproductionGate": "C0 and C1, price index, zero cash, sealed costs: net annualized return and MDD equal the sealed US C1 result to 1e-9, else REPRODUCTION_MISMATCH_NOT_INTERPRETED",
+   "config": {
+    "market": "SPY",
+    "defensive": [
+     "DVY",
+     "SPLV",
+     "COWZ"
+    ],
+    "satellite": "SPMO",
+    "costs": {
+     "SPY": [
+      0.0008,
+      0.00083
+     ],
+     "DVY": [
+      0.0008,
+      0.00083
+     ],
+     "SPLV": [
+      0.0008,
+      0.00083
+     ],
+     "COWZ": [
+      0.0008,
+      0.00083
+     ],
+     "SPMO": [
+      0.0008,
+      0.00083
+     ]
+    },
+    "taxScenarios": {
+     "PRE_TAX": {
+      "gains": 0.0,
+      "income": 0.0,
+      "cash": 0.0
+     },
+     "KR_RESIDENT_US_LISTED": {
+      "gains": 0.22,
+      "income": 0.15,
+      "cash": 0.154
+     }
+    }
+   },
+   "fx": "USD is the measurement currency; an unhedged KRW reading is out of this packet (DEXKOUS is a noon-New-York rate, timing-mismatched)"
+  },
+  "KR": {
+   "order": 2,
+   "windowStart": "2012-01-02",
+   "windowEnd": "2026-09-14",
+   "signal": "FDR_KS200 + sealed FRED snapshot (exactly the sealed KR C1 inputs)",
+   "market": "KODEX200 official corrected total return (3,612 sessions, official distribution schedule)",
+   "cash": {
+    "eligible": "BOK policy-rate proxy (not an investable deposit, MMF, CD or bill return; verified through 2026-09-07)",
+    "sensitivity": "zero"
+   },
+   "defensive": "NOT_TESTED: no verified KR ETF price-plus-distribution source in the repository (Yahoo KR distributions are unverified, v2.27)",
+   "satellite": "NOT_TESTED: same reason",
+   "outcomeExposure": "C0/C1 were designed on this KR history; every KR number is development evidence only",
+   "config": {
+    "market": "KODEX200",
+    "defensive": [],
+    "satellite": null,
+    "costs": {
+     "KODEX200": [
+      0.0015,
+      0.0045
+     ]
+    },
+    "taxScenarios": {
+     "PRE_TAX": {
+      "gains": 0.0,
+      "income": 0.0,
+      "cash": 0.0
+     },
+     "KR_RESIDENT_KR_LISTED_EQUITY_ETF": {
+      "gains": 0.0,
+      "income": 0.154,
+      "cash": 0.154
+     }
+    }
+   },
+   "costsReason": "the sealed KR market-model costs (conservative for an ETF); 2x stress is the only sensitivity"
+  }
+ },
+ "metrics": [
+  "after-cost CAGR and annual log growth",
+  "MDD",
+  "monthly CVaR 5%",
+  "relative MDD versus passive",
+  "rolling 1/3/5-year worst, p10, median, share trailing passive",
+  "one-way turnover and cost",
+  "false-alarm activations and forgone return over each false exit",
+  "avoided loss in each >=15% episode",
+  "rebound missed H63 and sessions until full exposure",
+  "per-episode P&L versus passive",
+  "leave-one-episode-out sign stability",
+  "after-tax terminal wealth and after-tax liquidation value per tax scenario",
+  "ex-post exposure- and risk-matched static control (not tradable)"
+ ],
+ "classification": {
+  "NOT_TESTED": "input not ready or instrument refused",
+  "INVESTABLE_CANDIDATE": "non-inferior on return and MDD and meaningful on one versus its comparator, the same versus the exposure-matched static control, non-inferior at 2x costs, leave-one-episode-out sign stable; still exploratory, needs prospective receipts",
+  "RISK_ONLY_TRADEOFF": "meaningful drawdown protection with a return loss beyond 0.50 pp/yr",
+  "NOT_SUPPORTED": "the frozen bar was not met on this history; never read as proof of no effect"
+ },
+ "comparators": {
+  "exposure arm": "its own BASE (one thing differs); a BASE versus PASSIVE",
+  "defensive": "cash on the same arm, and hold",
+  "satellite": "CONDITIONAL_MIX versus FIXED_MIX at full equity exposure"
+ },
+ "outOfScope": [
+  "pre-launch academic portfolios (French/JKP monthly legs): different clock and gross of costs; #404 already describes them",
+  "Codex Mission 02 and IAR private data: not accessible to this harness and never published",
+  "any extension past the sealed window end (a prospective step, not this packet)"
+ ],
+ "execution": {
+  "authorized": false,
+  "authorizationFile": "docs/research-program/authorizations/regime-policy-v1.json",
+  "oneShot": "one execution per market; the marker is written before the first value is read; no retry for a result, no threshold change after",
+  "kr": "committed inputs; runnable in the sandbox or Actions once authorized",
+  "us": "vendor acquisition in a GitHub Actions run on main (Yahoo rate-limits the authoring sandbox)"
+ }
+}
