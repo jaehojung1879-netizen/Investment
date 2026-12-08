@@ -1,0 +1,54 @@
+{
+  "version": "context-pilot-questions-v1",
+  "note": "Gold sources were located by literal search on 2026-12-08 (main bd09026). gold = files that must be cited; facts = strings a correct answer contains (any form listed in a sub-list counts).",
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "replay-v16의 KODEX 200(069500) 기준선은 공식 총수익과 얼마나, 왜 다르며, 정정하면 과거에 폐기된 한국 전략 중 비용 후 우위를 회복하는 것이 있는가? 통합 D의 같은 구간 수치를 함께 제시하라.",
+      "gold": ["docs/research-memory/CURRENT-DIRECTION.md"],
+      "facts": [["이중", "twice"], ["15.01"], ["17.51"]]
+    },
+    {
+      "id": "Q2",
+      "text": "최종 정책에서 SPMO 위성 비중은 얼마이며 그 근거 상수는 무엇이고, 확증된 정책인가 전향 기록 후보인가? 이전 보고의 오류도 언급하라.",
+      "gold": ["research/grand_synthesis_v1/FINAL-POLICY-ko.md"],
+      "facts": [["20%"], ["SATELLITE_WEIGHT"], ["전향"], ["10%"]]
+    },
+    {
+      "id": "Q3",
+      "text": "우리은행(000030) 종결 처리가 한국 전략 백테스트에 어떤 영향을 주었고, 무엇이 미검증으로 남아 있는가?",
+      "gold": ["research/alpha_mechanism_decomposition_v1/REPORT-ko.md"],
+      "facts": [["0원", "0 원"], ["19%"], ["주식이전"]]
+    },
+    {
+      "id": "Q4",
+      "text": "고객 연결 정보(academic-industry-alpha-transfer-v1)를 최우선 신규 연구 후보로 둔 근거와 남은 제약(자료 기간·권리·감쇠)은 무엇인가?",
+      "gold": ["docs/research-memory/CURRENT-DIRECTION.md"],
+      "facts": [["COMPL"], ["1977"], ["감쇠"]]
+    },
+    {
+      "id": "Q5",
+      "text": "Phase 7 structural-v2의 최종 상태와 Mission 08의 판정, 그리고 추가로 하지 않기로 한 작업은 무엇인가?",
+      "gold": ["docs/research-memory/CURRENT-DIRECTION.md"],
+      "facts": [["SOURCE_BLOCKED"], ["Mission 08"], ["SK하이닉스", "삼성중공업"]]
+    },
+    {
+      "id": "Q6",
+      "text": "한국 가격·재무·거래량 팩터 기반 종목 선택 연구 계열(31특징 ML, 아틀라스, 토너먼트, 통합 포트폴리오)의 Evidence Registry상 결론과 재탐색 제한은 무엇인가?",
+      "gold": ["research/next_alpha_program_v1/EVIDENCE-MAP-ko.md"],
+      "facts": [["NO_MODEL_EVIDENCE"], ["Phase D"], ["지명 0"]]
+    },
+    {
+      "id": "Q7",
+      "text": "한국 가치·모멘텀·수익성 복합점수(K4) 직접 투자 후보의 학술 근거 크기, 개인 20~30종목 구현 시 주의점, 비용 항목, 현재 판정은 무엇인가?",
+      "gold": ["research/grand_synthesis_v1/FINAL-POLICY-ko.md"],
+      "facts": [["K4"], ["5.3"], ["20~30", "20-30"], ["거래세"]]
+    },
+    {
+      "id": "Q8",
+      "text": "연구 철학 문서가 정한 최상위 목적과 기본 대조군, 그리고 새 연구 착수 전 조사 순서의 첫 두 단계는 무엇인가? 이것이 현재 방향 문서의 '입증된 신규 정책 없음' 판단과 어떻게 연결되는가?",
+      "gold": ["docs/research-memory/RESEARCH-PHILOSOPHY.md", "docs/research-memory/CURRENT-DIRECTION.md"],
+      "facts": [["순복리"], ["069500", "KODEX 200"], ["SPY"], ["학술", "선행연구"]]
+    }
+  ]
+}
