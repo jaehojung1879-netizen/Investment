@@ -1,0 +1,13 @@
+{
+ "consumed": true,
+ "error": "SystemExit('DISTRIBUTION_WITHOUT_PREVIOUS_TRADED_CLOSE: 2023-07-28')",
+ "lockRef": {
+  "branch": "claude/wonderful-goldberg-k5vc0j",
+  "fromHead": "1026cfd05f14f81aa4f489520e9c291a08e7f7a6",
+  "lock": "BRANCH_MARKER_COMPARE_AND_SWAP",
+  "lockCommit": "f3e6ea038ff8f1c7925e7fc08b332b70554a4855",
+  "marker": "docs/research-program/results/regime-policy-v1/KR-execution-started.json"
+ },
+ "market": "KR",
+ "traceback": "Traceback (most recent call last):\n  File \"/home/user/Investment/scripts/run_regime_policy_v1.py\", line 466, in execute\n    inputs = kr_inputs(spec)\n  File \"/home/user/Investment/scripts/run_regime_policy_v1.py\", line 303, in kr_inputs\n    raise SystemExit(\"DISTRIBUTION_WITHOUT_PREVIOUS_TRADED_CLOSE: \" + d[\"exDate\"])\nSystemExit: DISTRIBUTION_WITHOUT_PREVIOUS_TRADED_CLOSE: 2023-07-28\n"
+}
