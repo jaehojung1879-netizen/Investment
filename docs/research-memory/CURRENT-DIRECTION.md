@@ -1,10 +1,17 @@
 # Investment Lab — 현재 연구 방향 (Current Direction)
 
-2026-12-07 KST · 의사결정 스냅샷, 새 연구·실행·병합·운용 승인이 아니다. 최신 상태는 [Control Tower #292](https://github.com/jaehojung1879-netizen/Investment/issues/292)와 해당 PR의 정확 HEAD를 다시 확인한다. [철학](RESEARCH-PHILOSOPHY.md), [지적 여정](INTELLECTUAL-JOURNAL.md), [Evidence Registry](../../research/next_alpha_program_v1/EVIDENCE-MAP-ko.md)가 함께 읽는 문서다.
+2026-12-08 KST · 의사결정 스냅샷, 새 연구·실행·병합·운용 승인이 아니다. 최신 상태는 [Control Tower #292](https://github.com/jaehojung1879-netizen/Investment/issues/292)와 해당 PR의 정확 HEAD를 다시 확인한다. [철학](RESEARCH-PHILOSOPHY.md), [지적 여정](INTELLECTUAL-JOURNAL.md), [Evidence Registry](../../research/next_alpha_program_v1/EVIDENCE-MAP-ko.md)가 함께 읽는 문서다.
 
 ## 현재 판단
 
 입증된 신규 투자 정책은 없다. 기본 대안은 KR KODEX 200, US SPY(보조 QQQ), 기존 운영 정책 불변. 6~12개월 및 24~60개월의 조건부 투자 가능성을 연구한다. 목표는 기업 이익 예측 점수 향상이 아니라 실제 경제적 정보의 가격 반영 차이를 비용·세금·위험 후 순수익으로 전환하는 것이다. 단일 팩터·단순 PER·과거 대리지표 반복보다 선행연구와 실제 경제정보를 활용한다.
+
+## 2026-12-08 갱신 · 실전 투자정책
+
+- 기존 운영 기준은 한국 KODEX 200과 미국 SPY다. 새 비용·세금 후 독립 확증 전략과 실제 비중 변경은 없다. [최종 승인 실행](https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7501162875)
+- 미국 대형 B/M 급등은 202609 French BIG HiBM 승인 원천에서 확인했다. 2020~2026-09 CAGR 25.83% 대 시장 14.97%, 100년 로그 초과의 46.79%가 이 기간에 집중됐다. 2025~2026-09가 최근 기여의 95.95%였고, 2026-04 해당 칸은 13종목이다. 산업·기업 보유 귀속은 미식별이다. [E1B 결과](https://github.com/jaehojung1879-netizen/Investment/tree/results/global-alpha-buffett-v1-e1b)
+- 한국 OCF/P의 #406 업종 효과 +3.35, 노출 통제 후 선택 −0.20 연 로그 %p는 함께 읽는다. B5_CAP10의 공식 대비 구간은 0을 포함한다. #416 165종목은 현재 단면·모의매수 가능성이다. 배당 제외 모멘텀과 DART OPE·장부·모집단 차이를 학술 K4와 구분한다. [#406](https://github.com/jaehojung1879-netizen/Investment/pull/406) · [#416](https://github.com/jaehojung1879-netizen/Investment/pull/416)
+- #415 및 Grand Synthesis 종료. GS-B1의 학술 혼합 성과를 보존하고 미국 국면은 위험-수익 교환, KR 국면 및 OSAP E는 기술적 미실행으로 기록한다. 새 역사 실험은 비인가 상태다. 다음 후보는 한국 전체 모의 바스켓을 공식 KODEX 200 및 동일 모집단 상한가중과 비교하는 한 건이다. 측정 가능한 노출과 실행 적격성을 우선하고 기존 B5/CAP10·시장 국면·ETF를 반복 최적화하지 않는다. [#415](https://github.com/jaehojung1879-netizen/Investment/pull/415)
 
 ## 확인된 연구 상태
 
@@ -30,9 +37,9 @@
 | 미국 모멘텀 ETF(SPMO) | IAR: SPY 대비 우호적, QQQ 대비 열위, 통계적으로 미확증. 수치는 비공개 Cloud에만 있다 | SPY·QQQ·SPMO와 80:20 두 혼합의 동일 기간 단회 비교 설계(#292). 비공개 자료에 접근하지 못하면 HOLD |
 | 연구 운영 | 투자 철학(가치·퀄리티·모멘텀·패시브 혼합)을 미리 배제하지 않는다. 연구 기본 수명은 2~3회다. 한 회차 지시에 목적·금지·종료 조건·승인 경계를 모두 담는다 | [철학 §7](RESEARCH-PHILOSOPHY.md) |
 
-## 최우선 과제 (2026-12-07, GPT 7473092161 및 소유자 지시 기준)
+## 보존 · 실행 전 과제 (2026-12-07, GPT 7473092161 및 소유자 지시 기준)
 
-이전 P1(고객-공급사 정보 전이)·P2(다년 요구 이익 가치평가)·P3(조건부 방어)와 "바로 다음 행동" 원문은 [지적 여정 12월 7일 둘째 항목](INTELLECTUAL-JOURNAL.md)에 그대로 보존했다. 최신 방향은 다음과 같다.
+이전 P1(고객-공급사 정보 전이)·P2(다년 요구 이익 가치평가)·P3(조건부 방어)와 "바로 다음 행동" 원문은 [지적 여정 12월 7일 둘째 항목](INTELLECTUAL-JOURNAL.md)에 그대로 보존했다. 아래는 12월 7일의 보존된 실행 전 상태다. 최신 상태는 이 문서 상단의 12월 8일 갱신을 적용한다.
 
 | 순서 | 과제 | 상태 | 경계 |
 |---|---|---|---|
