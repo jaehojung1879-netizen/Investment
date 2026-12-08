@@ -1,0 +1,14 @@
+{
+ "lock": "BRANCH_MARKER_COMPARE_AND_SWAP",
+ "lockBranch": "claude/wonderful-goldberg-k5vc0j",
+ "lockFromHead": "e05fa5a7e030d409d348bc1ae574fe5a5e8e400d",
+ "measured": {
+  "POST /git/refs (gh api)": "HTTP 403: Write access to this GitHub API path is not permitted through this proxy",
+  "branch push with a stale lease (shallow clone at f0161b38)": "rejected (stale info); clone HEAD and marker undone; remote tip unchanged",
+  "branch push with the current lease": "this commit (the probe record itself)",
+  "git push of a new tag (--force-with-lease=<tag>:)": "HTTP 403 (RPC failed); no tag created (GET ref -> 404)",
+  "workflow_dispatch": "403 Resource not accessible by integration (AGENTS v2.29/v2.35; not re-dispatched)"
+ },
+ "studies": "GS-B1 and regime-policy-v1 KR/US use claim_branch_lock with their own marker files; no study marker exists yet",
+ "what": "execution-environment probe for the branch compare-and-swap lock; NOT a study lock, no study value read"
+}

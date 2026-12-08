@@ -1,0 +1,66 @@
+{
+ "approvalCommentId": "7501032725",
+ "authorizationSha256": "6a5558a1c433f62c5f321adf41353ac51b718e0cfde7bf43ca553d2a26db8b44",
+ "head": "d026f7fd6bedfa3ab7e358be7c81514ca4b2a6c4",
+ "lock": "BRANCH_MARKER_COMPARE_AND_SWAP",
+ "lockBranch": "claude/wonderful-goldberg-k5vc0j",
+ "lockFromHead": "d026f7fd6bedfa3ab7e358be7c81514ca4b2a6c4",
+ "market": "US",
+ "preflight": {
+  "inputs": {
+   "data/kr-market-risk-anatomy-v1/sources/FRED_DGS10/normalized.csv": "SHA256_MATCH",
+   "data/kr-market-risk-anatomy-v1/sources/FRED_DGS3MO/normalized.csv": "SHA256_MATCH",
+   "data/kr-market-risk-anatomy-v1/sources/FRED_VIXCLS/normalized.csv": "SHA256_MATCH",
+   "docs/research-program/results/rp1-c1-us-exposure-formal-20261024/payload/result.json.gz.b64": "SHA256_MATCH"
+  },
+  "optional": {
+   "COWZ": {
+    "currency": "USD",
+    "firstTradeDate": 1482417000,
+    "instrumentType": "ETF",
+    "status": "PROBED",
+    "symbol": "COWZ"
+   },
+   "DVY": {
+    "currency": "USD",
+    "firstTradeDate": 1068215400,
+    "instrumentType": "ETF",
+    "status": "PROBED",
+    "symbol": "DVY"
+   },
+   "SPLV": {
+    "currency": "USD",
+    "firstTradeDate": 1304602200,
+    "instrumentType": "ETF",
+    "status": "PROBED",
+    "symbol": "SPLV"
+   },
+   "SPMO": {
+    "currency": "USD",
+    "firstTradeDate": 1444656600,
+    "instrumentType": "ETF",
+    "status": "PROBED",
+    "symbol": "SPMO"
+   }
+  },
+  "required": {
+   "%5EGSPC": {
+    "currency": "USD",
+    "firstTradeDate": -1325583000,
+    "instrumentType": "INDEX",
+    "symbol": "^GSPC"
+   },
+   "FRED_DTB3": "REACHABLE",
+   "SPY": {
+    "currency": "USD",
+    "firstTradeDate": 728317800,
+    "instrumentType": "ETF",
+    "symbol": "SPY"
+   }
+  }
+ },
+ "protocolSha256": "b5661a99666c3dcfd7fc71e20995208eefcba11141cc750d6811427ea762dc61",
+ "startedAt": "2026-12-08T00:45:54.412689+00:00",
+ "study": "regime-policy-v1",
+ "valuesReadBeforeThisMarker": 0
+}

@@ -1,0 +1,289 @@
+{
+ "studyId": "grand-synthesis-batch-v1",
+ "status": "PREREGISTERED_NOT_AUTHORIZED",
+ "evidenceClass": "EXPLORATORY_AND_CONFIRMATORY_ON_EXPOSED_PUBLIC_HISTORY",
+ "investabilityLabel": "ACADEMIC_PORTFOLIO_GROSS_OF_COSTS_NOT_INVESTABLE",
+ "purpose": "One batched historical test for the cells that existing results (GAB E1/E1B/E2 stored readings, regime-conditional-alpha-v1 track A/B, the Evidence Registry) leave open: joint-sort vs static-mix complementarity, cross-family correlation, international replication of large-cap legs, Korean static mixes, and long-only post-publication decay. No new firm-level data, no factor-zoo rebuild, no model, no threshold search.",
+ "frozenBeforeOutcomes": true,
+ "readBeforeFreeze": [
+  "French CSV column headers and table titles of the files below (no return value)",
+  "OSAP DecilesVW / LiqScreen parquet schema and the set of port labels (no return value)",
+  "digest checks of those files against the GAB manifest (all matched, CRSP 202609 vintage)"
+ ],
+ "notIndependentOf": [
+  "GAB E1/E1B/E2 (same vendor series, same exposed history)",
+  "regime-conditional-alpha-v1 (same regime calendar)"
+ ],
+ "doNotRecompute": [
+  "E1/E1B/E2 single-leg statistics (stored on results/global-alpha-buffett-v1-*)",
+  "regime-conditional-alpha-v1 single-leg regime tables",
+  "IAR-ETF-v1 (executed 2026-12-06, private receipt)",
+  "regime-policy-v1 (#415, separate approval)"
+ ],
+ "inputs": {
+  "rule": "re-fetch each file named here from its GAB manifest URL into a directory outside git and verify the GAB-pinned SHA-256; a mismatch marks ONLY the blocks that need that file NOT_TESTED (SOURCE_DIGEST_MISMATCH); other blocks run",
+  "manifests": [
+   "research/global_alpha_buffett_v1/sources/source-manifest.jsonl",
+   "research/global_alpha_buffett_v1/sources/source-manifest-addendum-e2.jsonl"
+  ],
+  "rawCommitted": false,
+  "rights": {
+   "french": "public research download, raw bytes not redistributed",
+   "jkp": "CC-BY-NC-4.0 with attribution",
+   "osap": "CC-BY-4.0 with attribution",
+   "aqr": "EXCLUDED (personal read-only terms)"
+  },
+  "runtime": "python 3.11+, numpy, pandas, pyarrow==19.0.1 (OSAP parquet only)"
+ },
+ "benchmarks": {
+  "US": "F-F_Research_Data_Factors Mkt-RF + RF (CRSP VW, USD)",
+  "INTL": "<region>_5_Factors Mkt-RF + RF (USD)",
+  "KR": "JKP [kor]_[mkt] capped VW + US RF (USD)",
+  "etfNote": "academic market proxies, NOT SPY/QQQ/KODEX 200; KODEX 200 differs (2025-26 two-name concentration, AGENTS v2.46/v2.47)"
+ },
+ "samples": {
+  "US_COMMON": [
+   "1963-07",
+   "2026-09"
+  ],
+  "RECENT": [
+   "2013-01",
+   null
+  ],
+  "ERA_2000": [
+   "2000-01",
+   null
+  ]
+ },
+ "blocks": {
+  "A_US_JOINT_VS_MIX": {
+   "question": "Does holding the intersection of two characteristics (joint sort) beat holding the two single-characteristic legs as a 50/50 monthly-rebalanced mix, inside the large-cap half?",
+   "cells": {
+    "A1_VALUE_X_PROFIT": {
+     "corner": [
+      "32_Portfolios_ME_BEME_OP_2x4x4_CSV.zip",
+      "Average Value Weight",
+      "BIG HiBM HiOP"
+     ],
+     "components": [
+      "L_VALUE_BIG_HiBM",
+      "L_PROFIT_BIG_HiOP"
+     ]
+    },
+    "A2_PROFIT_X_INVEST": {
+     "corner": [
+      "32_Portfolios_ME_OP_INV_2x4x4_CSV.zip",
+      "Average Value Weight",
+      "BIG HiOP LoINV"
+     ],
+     "components": [
+      "L_PROFIT_BIG_HiOP",
+      "L_INVEST_BIG_LoINV"
+     ]
+    },
+    "A3_VALUE_X_INVEST": {
+     "corner": [
+      "32_Portfolios_ME_BEME_INV_2x4x4_CSV.zip",
+      "Average Value Weight",
+      "BIG HiBM LoINV"
+     ],
+     "components": [
+      "L_VALUE_BIG_HiBM",
+      "L_INVEST_BIG_LoINV"
+     ]
+    },
+    "A4_GROWTH_X_PROFIT": {
+     "corner": [
+      "32_Portfolios_ME_BEME_OP_2x4x4_CSV.zip",
+      "Average Value Weight",
+      "BIG LoBM HiOP"
+     ],
+     "components": [
+      "L_PROFIT_BIG_HiOP",
+      "MARKET"
+     ]
+    }
+   },
+   "components": "regime-conditional-alpha-v1 US_LARGE legs (2x3 big half, top/bottom 30%); MARKET = CRSP VW",
+   "breadthCaveat": "the 2x4x4 corner is a quartile x quartile cell of the big half (about 1/16 of big stocks before overlap), the 2x3 legs are 30% cells: a corner gap mixes INTERSECTION with CONCENTRATION",
+   "primaryStatistic": "mean of d = ln(1+R_corner) - ln(1+R_mix), annualised x12, Newey-West t (lag floor(4(T/100)^(2/9))), two-sided normal p, sample US_COMMON"
+  },
+  "B_US_CORRELATION_AND_MIXES": {
+   "question": "Which large-cap principles are independent sources and does a static mix improve risk-adjusted excess over its parts?",
+   "legs": [
+    "L_VALUE_BIG_HiBM",
+    "L_VALUE_BIG_HiEP",
+    "L_VALUE_BIG_HiCFP",
+    "L_YIELD_BIG_HiDP",
+    "L_PROFIT_BIG_HiOP",
+    "L_INVEST_BIG_LoINV",
+    "L_MOM_BIG_HiPRIOR",
+    "L_LOWVAR_ME5_VAR1",
+    "L_LOWBETA_ME5_BETA1"
+   ],
+   "mixes": {
+    "M1_VALUE_MOMENTUM": [
+     "L_VALUE_BIG_HiBM",
+     "L_MOM_BIG_HiPRIOR"
+    ],
+    "M2_VALUE_PROFIT": [
+     "L_VALUE_BIG_HiBM",
+     "L_PROFIT_BIG_HiOP"
+    ],
+    "M3_MOMENTUM_LOWVAR": [
+     "L_MOM_BIG_HiPRIOR",
+     "L_LOWVAR_ME5_VAR1"
+    ],
+    "M4_VALUE_MOMENTUM_PROFIT": [
+     "L_VALUE_BIG_HiBM",
+     "L_MOM_BIG_HiPRIOR",
+     "L_PROFIT_BIG_HiOP"
+    ],
+    "M5_SIX_FAMILY_EQUAL": [
+     "L_VALUE_BIG_HiBM",
+     "L_YIELD_BIG_HiDP",
+     "L_PROFIT_BIG_HiOP",
+     "L_INVEST_BIG_LoINV",
+     "L_MOM_BIG_HiPRIOR",
+     "L_LOWVAR_ME5_VAR1"
+    ]
+   },
+   "mixRule": "equal weights, rebalanced monthly, gross of costs; mix arithmetic mean equals the component average, so the reported gain is in tracking error, information ratio, relative drawdown, worst windows and horizon beat rates",
+   "correlation": "Pearson correlation of monthly log excess over the market on US_COMMON; also of the LS factors UMD/HML/RMW/CMA for reference",
+   "primaryStatistic": "M4 mean log excess over market, US_COMMON, NW t"
+  },
+  "C_INTERNATIONAL_REPLICATION": {
+   "question": "Do the large-cap value, profitability, investment and momentum legs keep their sign outside the US (out-of-geography check)?",
+   "regions": {
+    "Developed_ex_US": "Developed_ex_US",
+    "Europe": "Europe",
+    "Japan": "Japan",
+    "Asia_Pacific_ex_Japan": "Asia_Pacific_ex_Japan",
+    "North_America": "North_America",
+    "Emerging": "Emerging_Markets"
+   },
+   "legs": {
+    "BIG_HiBM": [
+     "6_Portfolios_ME_BE-ME_CSV.zip",
+     "BIG HiBM"
+    ],
+    "BIG_HiOP": [
+     "6_Portfolios_ME_OP_CSV.zip",
+     "BIG HiOP"
+    ],
+    "BIG_LoINV": [
+     "6_Portfolios_ME_INV_CSV.zip",
+     "BIG LoINV"
+    ],
+    "BIG_HiPRIOR": [
+     "6_Portfolios_ME_Prior_12_2_CSV.zip",
+     "BIG HiPRIOR"
+    ]
+   },
+   "mix": "equal-weight of the four legs per region",
+   "statistic": "descriptive: per-region annualised log excess, NW t, 2013+ sign; count of regions with positive full-sample excess per leg"
+  },
+  "D_KR_CORRELATION_AND_MIXES": {
+   "question": "Within Korea (JKP, USD, capped VW market), which value/quality/momentum/low-risk legs are independent and does a static mix help?",
+   "legs": "regime-conditional-alpha-v1 KR_LEGS (GAB E2 definitions, >= 5 stocks, longest valid run)",
+   "mixes": {
+    "K1_VALUE_MOMENTUM": [
+     "KR_VALUE_CFP_T3",
+     "KR_MOM_12_1_T3"
+    ],
+    "K2_VALUE_PROFIT": [
+     "KR_VALUE_CFP_T3",
+     "KR_PROFIT_OPE_T3"
+    ],
+    "K3_YIELD_LOWBETA": [
+     "KR_YIELD_DP_T3",
+     "KR_LOWBETA_T1"
+    ],
+    "K4_VALUE_MOMENTUM_PROFIT": [
+     "KR_VALUE_CFP_T3",
+     "KR_MOM_12_1_T3",
+     "KR_PROFIT_OPE_T3"
+    ],
+    "K5_SIX_FAMILY_EQUAL": [
+     "KR_VALUE_BM_T3",
+     "KR_YIELD_DP_T3",
+     "KR_PROFIT_OPE_T3",
+     "KR_INVEST_CONS_T1",
+     "KR_MOM_12_1_T3",
+     "KR_LOWBETA_T1"
+    ]
+   },
+   "commonSample": "months where every component is valid",
+   "primaryStatistic": "K4 mean log excess over the JKP KR market, common sample, NW t"
+  },
+  "E_OSAP_LONG_ONLY_PUBLICATION_DECAY": {
+   "question": "Does the LONG decile of published predictors (value-weighted, long-only, vs CRSP VW) keep earning after the paper's sample ends and after publication?",
+   "files": [
+    "Portfolios_Full_Sets_Alt_PredictorAltPorts_DecilesVW.parquet",
+    "Portfolios_Full_Sets_Alt_PredictorAltPorts_LiqScreen_ME_gt_NYSE20pct.parquet"
+   ],
+   "timeline": "research/global_alpha_buffett_v1/theory/publication-timeline.csv (212 predictors; sampleStartYear, sampleEndYear, publicationYear, categoryEconomic)",
+   "longPort": "identified per signal from the vendor's own LS series: '10' if LS = p10 - p01, '01' if LS = p01 - p10 (max abs gap 1e-6 in the vendor unit); a signal matching neither is excluded and counted",
+   "units": "OSAP returns are percent; divided by 100 (checked: the identity is unit-free)",
+   "periods": {
+    "IN_SAMPLE": "sampleStartYear..sampleEndYear",
+    "POST_SAMPLE_PRE_PUB": "sampleEndYear+1..publicationYear",
+    "POST_PUB": "publicationYear+1..end"
+   },
+   "estimators": {
+    "pooledMeans": "per period, mean monthly long-leg log excess over all signal-months, SE clustered by calendar month",
+    "decayRegression": "within-signal demeaned OLS of long-leg log excess on POST_SAMPLE and POST_PUB dummies, SE clustered by month; decay ratios = coefficient / pooled in-sample mean",
+    "byCategory": "the same pooled means by OSAP categoryEconomic (descriptive)"
+   },
+   "primaryStatistic": "pooled POST_PUB mean long-leg log excess (DecilesVW), H0 = 0, month-clustered t"
+  },
+  "F_HORIZON_REGIME_ECONOMICS": {
+   "applyTo": "every new series of blocks A-D (corners, mixes, international legs)",
+   "functions": [
+    "regime-conditional-alpha-v1 track_a.analyse_leg (ex-post and real-time regimes, 6/12/24/36/48/60 month windows)",
+    "global_alpha_buffett_v1 economics.leg_economics (CAGR difference, CAPM alpha, TE, IR, relative MDD, worst 36/60 months, break-even annual cost)"
+   ],
+   "costs": "turnover of vendor legs is not observed: break-even annual cost only, never an invented cost number"
+  }
+ },
+ "multipleTesting": {
+  "primaryFamily": [
+   "A1_VALUE_X_PROFIT",
+   "A2_PROFIT_X_INVEST",
+   "A3_VALUE_X_INVEST",
+   "A4_GROWTH_X_PROFIT",
+   "B_M4",
+   "D_K4",
+   "E_POST_PUB"
+  ],
+  "method": "Holm at 0.05 over the 7 registered slots; a slot that cannot be computed keeps p = 1",
+  "everythingElse": "descriptive, no p-value is a decision"
+ },
+ "decisionLanguage": {
+  "STATISTICALLY_SUPPORTED": "primary slot Holm-adjusted p < 0.05 with the sign stated",
+  "ECONOMICALLY_PROMISING_EXPLORATORY": "positive full-sample excess, positive 2013+ excess, positive in at least 3 of the 4 regime blocks, break-even cost >= 1.0 %/yr; NOT a validation",
+  "NOT_SUPPORTED": "neither of the above",
+  "NOT_TESTED": "input missing or digest mismatch; reason recorded",
+  "forbidden": [
+   "investable",
+   "validated",
+   "alpha (for a gross academic leg)",
+   "best factor",
+   "promote"
+  ]
+ },
+ "stopConditions": [
+  "A: if no corner beats its mix (Holm), joint sorts are dropped from practice candidates; static mixes are the default way to combine",
+  "B/D: a pair with correlation > 0.8 of excess is one information source, never counted twice",
+  "C: a leg positive in fewer than 4 of 6 regions is not carried to practice candidates",
+  "E: if the pooled POST_PUB long-leg excess is not distinguishable from zero, published long-only sorts are treated as exhausted for selection and only structural exposures (market, trend, risk control) stay in practice",
+  "no rerun, reseed, re-window or threshold change after any outcome; a later question is a new registration"
+ ],
+ "execution": {
+  "authorized": false,
+  "oneShot": "before any input is parsed: no ref under refs/tags/grand-synthesis-batch-v1-execution-lock (a tag lock taken elsewhere still refuses), then the lock = results/grand-synthesis-batch-v1-execution-started.json created exclusively, committed alone on the authorized HEAD and pushed to the authorization's executionBranch with --force-with-lease=<branch>:<HEAD> (one compare-and-swap on GitHub; the cloud sandbox answers 403 to POST /git/refs and to tag pushes, measured 2026-12-07); any failure after the lock consumes the batch",
+  "ownerApproval": "a DIRECT owner comment (not posted through an app) on issue #292 quoting the SHA-256 of docs/research-program/authorizations/grand-synthesis-batch-v1.json",
+  "command": "python research/grand_synthesis_v1/run_batch.py execute --approval-comment <comment id> --inputs <dir outside git>",
+  "environment": "this cloud sandbox, on the session branch named in the authorization; it reached French, JKP and Hugging Face on 2026-12-07 and all 49 pinned files verified; Yahoo is not needed"
+ }
+}
