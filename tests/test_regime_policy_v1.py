@@ -576,4 +576,9 @@ def test_committed_authorization_request_pins_the_current_harness_and_authorizes
     assert auth["harnessSha256"] == {f: runner.sha_file(ROOT / f) for f in runner.HARNESS_FILES}
     assert set(auth["acknowledgments"]) == set(runner.ACKNOWLEDGMENTS) and "comment" in auth["effectiveOnlyWith"]
     assert auth["executionBranch"] == "claude/wonderful-goldberg-k5vc0j"
-    assert not list((ROOT / "docs" / "research-program" / "results" / "regime-policy-v1").glob("*.json"))
+    # Both one-shot executions have since run (owner comment 7501032725). This line used to assert that no result existed,
+    # which encoded the pre-execution state; it now pins the exact post-execution set, so a rerun or a silent extra or
+    # missing record still fails. Each market's execution-started marker is the spent one-shot lock.
+    results = ROOT / "docs" / "research-program" / "results" / "regime-policy-v1"
+    assert {p.name for p in results.glob("*.json")} == {
+        "KR-execution-started.json", "KR-failure.json", "US-execution-started.json", "US-result.json"}
