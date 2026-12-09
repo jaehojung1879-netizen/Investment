@@ -1577,6 +1577,21 @@
      "terminal_equity": 1058.8639414320005
     }
    },
+   "disclosedFundMetrics": {
+    "appleWeight": 0.08926705,
+    "earningsGrowthForTenPercentNetAtFlatMultiple": 0.1212146,
+    "forwardPER": 22.149757,
+    "holdingsDate": "2026-12-08",
+    "holdingsSource": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46090E103/holdings/fund?idType=cusip&productType=ETF",
+    "micronWeight": 0.03582853,
+    "sectorClassification": "Invesco Technology",
+    "sectorDate": "2026-11-30",
+    "sectorSource": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46090E103/weightedHoldings/fund?idType=cusip&productType=ETF&breakdown=sector",
+    "technologyWeight": 0.61722168,
+    "top10SecuritiesWeight": 0.44673383,
+    "valuationDate": "2026-11-30",
+    "valuationSource": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46090E103?expand=nav&idType=cusip&variationType=fundCharacteristics&productType=ETF"
+   },
    "economicHorizonMonths": 60,
    "entryValue": 649.73,
    "falsifier": "밸류에이션·산업 노출 변화 시 갱신",
@@ -1587,7 +1602,7 @@
    "region": "US",
    "source": "https://www.invesco.com/qqq-etf/en/about.html",
    "status": "LIVE_ETF_ILLUSTRATIVE_RANGE",
-   "thesis": "현재 동일기준 선행배수 미확인. 이익 경로와 상대 배수 변동 가정."
+   "thesis": "11/30 운용사 선행 PER 22.15배, 기술 61.72%. 12/08 Micron 3.58%. 동일 제공사 SPMO보다 높은 성장 정상화와 배수 하락을 반영한다."
   },
   "SPMO": {
    "cases": {
@@ -1622,6 +1637,21 @@
      "terminal_equity": 185.59026196200006
     }
    },
+   "disclosedFundMetrics": {
+    "appleWeight": 0.11513923,
+    "earningsGrowthForTenPercentNetAtFlatMultiple": 0.11737333,
+    "forwardPER": 17.907556,
+    "holdingsDate": "2026-12-08",
+    "holdingsSource": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138E339/holdings/fund?idType=cusip&productType=ETF",
+    "micronWeight": 0.07148656,
+    "sectorClassification": "Invesco Information Technology",
+    "sectorDate": "2026-11-30",
+    "sectorSource": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138E339/weightedHoldings/fund?idType=cusip&productType=ETF&breakdown=sector",
+    "technologyWeight": 0.47461488,
+    "top10SecuritiesWeight": 0.49763203,
+    "valuationDate": "2026-11-30",
+    "valuationSource": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138E339?expand=nav&idType=cusip&variationType=fundCharacteristics&productType=ETF"
+   },
    "economicHorizonMonths": 60,
    "entryValue": 125.65,
    "falsifier": "밸류에이션·산업 노출 변화 시 갱신",
@@ -1632,7 +1662,7 @@
    "region": "US",
    "source": "https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-momentum-etf.html",
    "status": "LIVE_ETF_ILLUSTRATIVE_RANGE",
-   "thesis": "하위 자산의 정기 교체가 있는 현재 성장 민감도."
+   "thesis": "11/30 운용사 선행 PER 17.91배, IT 47.46%. 12/08 Apple·Micron 합 18.66%. 현재 보유의 이익과 정기 교체로 생기는 노출 변동을 함께 본다."
   },
   "SPY": {
    "cases": {
@@ -1667,6 +1697,17 @@
      "terminal_equity": 1070.6814574299317
     }
    },
+   "disclosedFundMetrics": {
+    "appleWeight": 0.0824,
+    "earningsGrowthForTenPercentNetAtFlatMultiple": 0.11572243,
+    "forwardPER": 18.91,
+    "holdingsDate": "2026-12-08",
+    "issuerWeightedEstimatedEpsGrowthThreeToFiveYears": 0.2064,
+    "sectorClassification": "SSGA Information Technology",
+    "sectorDate": "2026-12-08",
+    "technologyWeight": 0.3443,
+    "valuationDate": "2026-12-08"
+   },
    "economicHorizonMonths": 60,
    "entryValue": 724.36,
    "falsifier": "밸류에이션·산업 노출 변화 시 갱신",
@@ -1677,7 +1718,7 @@
    "region": "US",
    "source": "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy",
    "status": "LIVE_ETF_ILLUSTRATIVE_RANGE",
-   "thesis": "FY1 18.91배와 관측 분배금."
+   "thesis": "12/08 운용사 FY1 PER 18.91배, 정보기술 34.43%, Apple 8.24%, 연간 관측 분배금 $7.58."
   },
   "TGT": {
    "cases": {
