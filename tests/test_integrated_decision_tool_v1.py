@@ -27,6 +27,7 @@ DECIDE = _load("idt_decide", TOOL / "decide.py")
 ROLEMAP = _load("idt_rolemap", TOOL / "build_role_map.py")
 RUNNER = _load("idt_runner", TOOL / "backtest_runner.py")
 POLICY = json.loads((TOOL / "policy-v1.json").read_text())
+AS_OF = "2026-12-09"
 
 
 # ---------------------------------------------------------------- join port reproduces #423
@@ -68,44 +69,87 @@ def _th(status, suff="PARTIAL_SECONDARY_SOURCES", falsifiers=()):
 
 
 def test_negative_price_direction_is_an_attribute_not_a_cap():
-    row = DECIDE.decide_row(_rec(mom=-0.45), _th("CONDITIONAL"), POLICY, set(), set())
+    row = DECIDE.decide_row(_rec(mom=-0.45), _th("CONDITIONAL"), POLICY, set(), set(), AS_OF)
     assert row["directBook"]["level"] == 2
     assert any(c["ref"] == "#408" and c["kind"] == "ATTRIBUTE" for c in row["counterEvidence"])
 
 
 def test_independent_thesis_with_sufficient_evidence_can_reach_buy():
-    row = DECIDE.decide_row(_rec(legs=(), member=False, mom=None), _th("SUPPORT", "SUFFICIENT"), POLICY, set(), set())
+    row = DECIDE.decide_row(_rec(legs=(), member=False, mom=None), _th("SUPPORT", "SUFFICIENT"), POLICY, set(), set(), AS_OF)
     assert row["directBook"]["level"] == 1 and row["directBook"]["action"] == "BUY_ADD"
     assert row["directBook"]["independentThesis"] is True
     assert not any(c["ref"] == "#409" for c in row["counterEvidence"])
 
 
 def test_support_without_primary_source_sufficiency_stays_conditional():
-    row = DECIDE.decide_row(_rec(), _th("SUPPORT"), POLICY, set(), set())
+    row = DECIDE.decide_row(_rec(), _th("SUPPORT"), POLICY, set(), set(), AS_OF)
     assert row["directBook"]["level"] == 2
 
 
 def test_triggered_falsifier_exits_a_held_name_and_unknown_never_triggers():
     f = {"id": "F", "metric": "m", "comparator": "<", "threshold": 5, "unit": "", "source": "", "checkAt": ""}
     held = {"SYN_A"}
-    hit = DECIDE.decide_row(_rec(), _th("CONDITIONAL", falsifiers=[{**f, "observed": 3}]), POLICY, held, set())
+    hit = DECIDE.decide_row(_rec(), _th("CONDITIONAL", falsifiers=[{**f, "observed": 3, "observedDisclosedOn": "2026-11-01"}]), POLICY, held, set(), AS_OF)
     assert hit["directBook"]["level"] == 5 and hit["directBook"]["action"] == "EXIT"
-    unknown = DECIDE.decide_row(_rec(), _th("CONDITIONAL", falsifiers=[{**f, "observed": None}]), POLICY, held, set())
+    unknown = DECIDE.decide_row(_rec(), _th("CONDITIONAL", falsifiers=[{**f, "observed": None}]), POLICY, held, set(), AS_OF)
     assert unknown["directBook"]["action"] == "HOLD"
     assert unknown["directBook"]["falsifiers"][0]["state"] == "UNKNOWN"
 
 
 def test_reentry_after_exit_requires_level_one():
     ex = {"SYN_A"}
-    assert DECIDE.decide_row(_rec(), _th("SUPPORT", "SUFFICIENT"), POLICY, set(), ex)["directBook"]["action"] == "REENTER"
-    assert DECIDE.decide_row(_rec(), _th("CONDITIONAL"), POLICY, set(), ex)["directBook"]["action"] == "OBSERVE_UNTIL_CONDITIONS"
+    assert DECIDE.decide_row(_rec(), _th("SUPPORT", "SUFFICIENT"), POLICY, set(), ex, AS_OF)["directBook"]["action"] == "REENTER"
+    assert DECIDE.decide_row(_rec(), _th("CONDITIONAL"), POLICY, set(), ex, AS_OF)["directBook"]["action"] == "OBSERVE_UNTIL_CONDITIONS"
 
 
 def test_negative_economic_review_never_removes_a_group_member():
     out = DECIDE.run(MANIFEST)
     kepco = next(r for r in out["rows"] if r["ticker"] == "015760.KS")
     assert kepco["directBook"]["level"] == 5
-    assert kepco["groupBook"] == {"member": True, "action": "FOLLOW_GROUP_REBALANCE", "route": "KR_K4_GROUP"}
+    assert kepco["groupBook"] == {"member": True, "action": "FOLLOW_GROUP_REBALANCE", "route": "KR_K4_GROUP",
+                                  "researchSetOnly": None}
+
+
+# ---------------------------------------------------------------- acceptance cases from the Codex review (c077cf91)
+def test_us_group_comparator_is_exactly_the_100_replica_rows_and_nasdaq_only_names_are_research_set():
+    m = json.loads(MANIFEST.read_text())
+    sp = DECIDE.parse(ROOT / m["inputs"]["usGroupBook"])["books"]["SPMO_REPLICA_SP500"]["weights"]
+    out = DECIDE.run(MANIFEST)
+    us = {r["ticker"]: r for r in out["rows"] if r["region"] == "US"}
+    members = {t: r["groupWeight"] for t, r in us.items() if r["groupBook"]["member"]}
+    assert members == {t: w for t, w in sp.items() if w > 0} and len(members) == 100
+    research = sorted(t for t, r in us.items() if r["groupBook"]["researchSetOnly"])
+    assert research == ["AAPL", "ADI", "ADP", "CCEP", "COST", "CTAS", "DXCM", "FTNT", "MDLZ", "REGN", "SBUX", "STX", "WDC"]
+    for t in research:
+        assert us[t]["groupBook"]["action"] is None and us[t]["directBook"]["action"] != "GROUP_ONLY"
+    shadow = RUNNER.shadow(TOOL / "out-20261209/decisions.json")
+    assert not set(research) & set(shadow["paths"]["QUANT_ONLY"]["members"])
+    assert set(members) <= set(shadow["paths"]["QUANT_ONLY"]["members"])
+
+
+def test_amd_disclosed_inventory_falsifier_applies_with_its_dates():
+    out = DECIDE.run(MANIFEST)
+    amd = next(r for r in out["rows"] if r["ticker"] == "AMD")
+    f = amd["directBook"]["falsifiers"][0]
+    assert f["id"] == "AMD-F1" and f["state"] == "TRIGGERED" and f["observed"] == 35.37
+    assert (f["observedPeriodEnd"], f["observedDisclosedOn"], f["ruleEffectiveFrom"]) == ("2026-09-26", "2026-11-04", "2026-12-09")
+    assert f["knownBeforeRule"] is True
+    assert amd["directBook"]["level"] == 5
+    assert amd["groupBook"]["member"] is True  # the group book is untouched by a direct-book falsifier
+
+
+def test_observation_not_yet_public_is_not_used_and_undated_value_is_refused():
+    f = {"id": "F", "comparator": ">", "threshold": 25, "observed": 35, "observedDisclosedOn": "2026-11-04"}
+    assert DECIDE.falsifier_state(f, "2026-11-03") == {"id": "F", "state": "UNKNOWN", "pendingObservationDisclosedOn": "2026-11-04"}
+    assert DECIDE.falsifier_state(f, "2026-11-04")["state"] == "TRIGGERED"
+    with pytest.raises(ValueError):
+        DECIDE.falsifier_state({**f, "observedDisclosedOn": None}, "2026-12-09")
+
+
+def test_every_conditional_name_has_a_valid_until_and_next_event():
+    out = DECIDE.run(MANIFEST)
+    lvl2 = [r for r in out["rows"] if r["directBook"]["level"] == 2]
+    assert lvl2 and all(r["directBook"]["validUntil"] and r["directBook"]["nextEvent"] for r in lvl2)
 
 
 def test_accounting_unsuitability_blocks_only_that_leg():

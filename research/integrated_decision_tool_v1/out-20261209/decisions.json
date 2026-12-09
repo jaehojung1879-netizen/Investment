@@ -14,11 +14,11 @@
   "byLevel": {
    "1": 0,
    "2": 12,
-   "3": 31,
+   "3": 30,
    "4": 16,
-   "5": 5
+   "5": 6
   },
-  "groupOnly": 230,
+  "groupOnly": 218,
   "independentOnly": 0,
   "kr": 171,
   "rows": 337,
@@ -173,10 +173,10 @@
    "ticker": "ABBV"
   },
   {
-   "level": 3,
+   "level": 5,
    "name": "Advanced Micro Devices",
    "previousLevel": null,
-   "reason": "관찰",
+   "reason": "2026-12-09 Codex 검토: 공개된 3Q 재고 증가율 35.37%가 AMD-F1(>25%)을 이미 충족. 작성 시 서술에 약 35%를 적고도 관측값을 비워 둔 작성 오류. 임계값을 고치지 않고 반증을 적용(수준 5, 직접 장부만; SPMO 그룹 구성은 불변). 재고 증가 원인(MI450 출하 대비 여부)과 완제품·재공품 구성은 미확인",
    "ticker": "AMD"
   },
   {
@@ -282,7 +282,7 @@
  "inputs": {
   "carryover": {
    "path": "research/integrated_decision_tool_v1/carryover-corrections-20261209.json",
-   "sha256": "317079a3c6d42951a21148a591cb0dbd17d802d04ed08a3d62bb8f313150b819"
+   "sha256": "0baa120a6b60e734fbc909aaf0a1bdf92093b4ebfca358ca875e9cad904dbb11"
   },
   "economicNotes": {
    "path": "research/investment_opportunities_v1/integration-inputs-20261209.json",
@@ -294,7 +294,7 @@
   },
   "policy": {
    "path": "research/integrated_decision_tool_v1/policy-v1.json",
-   "sha256": "683a2ef47886822c9dd27a060fbcd141599f4fe09df369370f0f7abfc6fad903"
+   "sha256": "35b14a6862b6879de7f51231a6ce80d0e8f4dbd63a9427ea47b53e74bfe0f148"
   },
   "previousDecisions": {
    "path": "research/investment_opportunities_v1/research-decisions-20261209.json",
@@ -302,7 +302,7 @@
   },
   "theses": {
    "path": "research/integrated_decision_tool_v1/theses-20261209.json",
-   "sha256": "483ebec537cde6f13582d85d78739fd5322af48adef42e72327e1e307227096d"
+   "sha256": "1b563219e4885f806f131a99a7fa5ee72d86fd2d7cec942ac61b61e335ec3ee5"
   },
   "usGroupBook": {
    "path": "research/active_alpha_portfolio_v1/us-book-20261207.json",
@@ -621,6 +621,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -664,6 +665,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -700,6 +702,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -749,18 +752,22 @@
     "falsifiers": [],
     "independentThesis": false,
     "level": 2,
-    "nextEvent": null,
+    "nextEvent": {
+     "date": "2027-02",
+     "event": "4Q26 실적·자동차 부문 순현금·2027 환원"
+    },
     "priorStatus": "THESIS_ONLY",
     "reason": "조건부: 4Q26 자동차 부문 순현금과 2027 주주환원 계획; 관세 후 영업이익률 8% 이상",
     "reviewDepth": "CARRYOVER",
     "status": "CONDITIONAL",
-    "validUntil": null,
+    "validUntil": "2027-02-28",
     "verdict": "조건 확인 후 투자 가능"
    },
    "economicStatus": "THESIS_ONLY",
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -797,6 +804,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -833,6 +841,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -869,6 +878,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -912,18 +922,22 @@
     "falsifiers": [],
     "independentThesis": false,
     "level": 2,
-    "nextEvent": null,
+    "nextEvent": {
+     "date": "2027-02",
+     "event": "4Q26 실적·2027 1분기 DRAM 계약가"
+    },
     "priorStatus": "CONDITIONAL",
     "reason": "조건부: HBM 장기계약의 가격 조건(고정/연동·최소구매) 공시 또는 확인; 2027 1Q DRAM 계약가 방향",
     "reviewDepth": "CARRYOVER",
     "status": "CONDITIONAL",
-    "validUntil": null,
+    "validUntil": "2027-02-28",
     "verdict": "조건 확인 후 투자 가능"
    },
    "economicStatus": "CONDITIONAL",
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -973,6 +987,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1009,6 +1024,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1045,6 +1061,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1081,6 +1098,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1117,6 +1135,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1160,6 +1179,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1194,6 +1214,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1233,6 +1254,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1272,6 +1294,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1315,6 +1338,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1351,6 +1375,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1387,6 +1412,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1421,6 +1447,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1464,6 +1491,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1507,6 +1535,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1550,6 +1579,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1593,6 +1623,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1629,6 +1660,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1672,6 +1704,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1730,6 +1763,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1769,6 +1803,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1805,6 +1840,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1848,6 +1884,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1891,6 +1928,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1927,6 +1965,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -1970,6 +2009,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2013,6 +2053,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2054,6 +2095,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2095,6 +2137,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2142,6 +2185,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -2172,6 +2216,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2218,6 +2263,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2261,6 +2307,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2297,6 +2344,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2338,6 +2386,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2391,6 +2440,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2433,6 +2483,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2481,6 +2532,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2515,6 +2567,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2551,6 +2604,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2585,6 +2639,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2619,6 +2674,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2655,6 +2711,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2694,6 +2751,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2737,6 +2795,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2773,6 +2832,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2812,6 +2872,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2855,6 +2916,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2891,6 +2953,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2934,6 +2997,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -2977,6 +3041,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3011,6 +3076,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3047,6 +3113,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3095,6 +3162,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3129,6 +3197,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3182,6 +3251,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3246,6 +3316,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3301,6 +3372,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3340,6 +3412,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3402,6 +3475,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3448,6 +3522,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3491,6 +3566,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3540,6 +3616,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -3570,6 +3647,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3609,6 +3687,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3652,6 +3731,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3713,6 +3793,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3749,6 +3830,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3785,7 +3867,12 @@
     "falsifiers": [
      {
       "id": "SKT-F1",
-      "state": "UNKNOWN"
+      "knownBeforeRule": false,
+      "observed": 830,
+      "observedDisclosedOn": "2026-12-09",
+      "observedPeriodEnd": "2026-09-30",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED"
      },
      {
       "id": "SKT-F2",
@@ -3813,6 +3900,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3859,6 +3947,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3895,6 +3984,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3938,6 +4028,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -3996,6 +4087,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4035,6 +4127,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4073,7 +4166,12 @@
     "falsifiers": [
      {
       "id": "SEA-F1",
-      "state": "UNKNOWN"
+      "knownBeforeRule": false,
+      "observed": 17.2,
+      "observedDisclosedOn": "2026-12-09",
+      "observedPeriodEnd": "2026-09-30",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED"
      }
     ],
     "independentThesis": false,
@@ -4093,6 +4191,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4132,6 +4231,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4168,6 +4268,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4207,6 +4308,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4250,6 +4352,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4293,6 +4396,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4336,6 +4440,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4372,6 +4477,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4419,6 +4525,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4478,6 +4585,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4514,6 +4622,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4564,6 +4673,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -4615,6 +4725,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4661,6 +4772,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4720,6 +4832,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4781,6 +4894,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4820,6 +4934,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4877,6 +4992,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4941,6 +5057,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -4978,18 +5095,22 @@
     "falsifiers": [],
     "independentThesis": true,
     "level": 2,
-    "nextEvent": null,
+    "nextEvent": {
+     "date": "2027-02",
+     "event": "2026 연말 CET1·2027 환원"
+    },
     "priorStatus": "THESIS_ONLY",
     "reason": "조건부: CET1 13.1% 이상 유지와 2027 환원 계획",
     "reviewDepth": "CARRYOVER",
     "status": "CONDITIONAL",
-    "validUntil": null,
+    "validUntil": "2027-02-28",
     "verdict": "조건 확인 후 투자 가능"
    },
    "economicStatus": "THESIS_ONLY",
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5024,6 +5145,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5071,6 +5193,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -5115,6 +5238,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5162,7 +5286,12 @@
     "falsifiers": [
      {
       "id": "LGE-F1",
-      "state": "UNKNOWN"
+      "knownBeforeRule": false,
+      "observed": 4.02,
+      "observedDisclosedOn": "2026-12-09",
+      "observedPeriodEnd": "2026-09-30",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED"
      },
      {
       "id": "LGE-F2",
@@ -5190,6 +5319,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5236,6 +5366,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5279,6 +5410,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5322,6 +5454,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5365,6 +5498,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5406,6 +5540,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5452,6 +5587,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5491,6 +5627,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5539,6 +5676,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5578,6 +5716,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5621,6 +5760,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5660,6 +5800,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5696,6 +5837,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5743,6 +5885,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5782,6 +5925,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5821,6 +5965,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5857,6 +6002,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5893,6 +6039,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5929,6 +6076,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -5965,6 +6113,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6008,6 +6157,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6051,6 +6201,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6088,18 +6239,22 @@
     "falsifiers": [],
     "independentThesis": false,
     "level": 2,
-    "nextEvent": null,
+    "nextEvent": {
+     "date": "2027-02",
+     "event": "2026 연말 CET1·2027 1차 환원"
+    },
     "priorStatus": "THESIS_ONLY",
     "reason": "조건부: 연말 CET1 확정치 13% 이상과 2027 1차 환원 규모",
     "reviewDepth": "CARRYOVER",
     "status": "CONDITIONAL",
-    "validUntil": null,
+    "validUntil": "2027-02-28",
     "verdict": "조건 확인 후 투자 가능"
    },
    "economicStatus": "THESIS_ONLY",
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6146,6 +6301,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6189,6 +6345,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6232,6 +6389,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6268,6 +6426,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6309,6 +6468,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6352,6 +6512,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6388,6 +6549,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6427,6 +6589,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6463,6 +6626,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6506,6 +6670,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6556,6 +6721,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6602,6 +6768,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6645,6 +6812,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6692,6 +6860,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -6722,6 +6891,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6765,6 +6935,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6808,6 +6979,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6857,18 +7029,22 @@
     "falsifiers": [],
     "independentThesis": false,
     "level": 2,
-    "nextEvent": null,
+    "nextEvent": {
+     "date": "2027-02",
+     "event": "4Q26 수주·증설 후 마진"
+    },
     "priorStatus": "CONDITIONAL",
     "reason": "조건부: 4Q26 수주와 증설 후 마진",
     "reviewDepth": "CARRYOVER",
     "status": "CONDITIONAL",
-    "validUntil": null,
+    "validUntil": "2027-02-28",
     "verdict": "조건 확인 후 투자 가능"
    },
    "economicStatus": "CONDITIONAL",
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6906,18 +7082,22 @@
     "falsifiers": [],
     "independentThesis": true,
     "level": 2,
-    "nextEvent": null,
+    "nextEvent": {
+     "date": "2027-02",
+     "event": "4Q26 실적·순현금"
+    },
     "priorStatus": "THESIS_ONLY",
     "reason": "조건부: 순현금·해외 성장의 공시 원문 확인",
     "reviewDepth": "CARRYOVER",
     "status": "CONDITIONAL",
-    "validUntil": null,
+    "validUntil": "2027-02-28",
     "verdict": "조건 확인 후 투자 가능"
    },
    "economicStatus": "THESIS_ONLY",
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -6948,6 +7128,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -6984,6 +7165,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7020,6 +7202,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7077,6 +7260,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7119,6 +7303,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7172,6 +7357,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7237,6 +7423,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7280,6 +7467,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7319,6 +7507,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7355,6 +7544,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7391,6 +7581,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7434,6 +7625,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7475,6 +7667,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7536,6 +7729,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7593,6 +7787,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7632,6 +7827,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7675,6 +7871,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7731,6 +7928,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7777,6 +7975,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7823,6 +8022,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7859,6 +8059,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7895,6 +8096,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7931,6 +8133,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7967,6 +8170,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "KR_K4_GROUP"
    },
    "groupMember": true,
@@ -7997,15 +8201,16 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "GROUP_ONLY",
+    "action": "NOT_REVIEWED",
     "level": null,
     "reason": "개별 경제 검토 없음"
    },
    "economicStatus": null,
    "groupBook": {
-    "action": "FOLLOW_GROUP_REBALANCE",
-    "member": true,
-    "route": "US_MOMENTUM_ETF"
+    "action": null,
+    "member": false,
+    "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED",
+    "route": null
    },
    "groupMember": true,
    "groupWeight": 0.0,
@@ -8063,6 +8268,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8096,6 +8302,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8150,6 +8357,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -8174,15 +8382,16 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "GROUP_ONLY",
+    "action": "NOT_REVIEWED",
     "level": null,
     "reason": "개별 경제 검토 없음"
    },
    "economicStatus": null,
    "groupBook": {
-    "action": "FOLLOW_GROUP_REBALANCE",
-    "member": true,
-    "route": "US_MOMENTUM_ETF"
+    "action": null,
+    "member": false,
+    "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED",
+    "route": null
    },
    "groupMember": true,
    "groupWeight": 0.0,
@@ -8205,15 +8414,16 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "GROUP_ONLY",
+    "action": "NOT_REVIEWED",
     "level": null,
     "reason": "개별 경제 검토 없음"
    },
    "economicStatus": null,
    "groupBook": {
-    "action": "FOLLOW_GROUP_REBALANCE",
-    "member": true,
-    "route": "US_MOMENTUM_ETF"
+    "action": null,
+    "member": false,
+    "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED",
+    "route": null
    },
    "groupMember": true,
    "groupWeight": 0.0,
@@ -8246,6 +8456,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8279,6 +8490,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8304,33 +8516,39 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "OBSERVE",
+    "action": "AVOID",
     "conditions": [],
-    "correction": null,
+    "correction": "2026-12-09 Codex 검토: 공개된 3Q 재고 증가율 35.37%가 AMD-F1(>25%)을 이미 충족. 작성 시 서술에 약 35%를 적고도 관측값을 비워 둔 작성 오류. 임계값을 고치지 않고 반증을 적용(수준 5, 직접 장부만; SPMO 그룹 구성은 불변). 재고 증가 원인(MI450 출하 대비 여부)과 완제품·재공품 구성은 미확인",
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
     "falsifiers": [
      {
       "id": "AMD-F1",
-      "state": "UNKNOWN"
+      "knownBeforeRule": true,
+      "observed": 35.37,
+      "observedDisclosedOn": "2026-11-04",
+      "observedPeriodEnd": "2026-09-26",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "TRIGGERED"
      }
     ],
     "independentThesis": false,
-    "level": 3,
+    "level": 5,
     "nextEvent": {
      "date": "2027-02",
      "event": "4Q26 실적"
     },
     "priorStatus": null,
-    "reason": "관찰",
+    "reason": "철회 조건 충족",
     "reviewDepth": "DEEP",
     "status": "OBSERVE",
     "validUntil": "2027-02-28",
-    "verdict": "관찰"
+    "verdict": "정보 신뢰성·경제적 위험 회피"
    },
    "economicStatus": null,
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8365,6 +8583,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8401,6 +8620,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -8432,6 +8652,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8468,6 +8689,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -8500,6 +8722,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8533,6 +8756,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -8564,6 +8788,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -8596,6 +8821,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8629,6 +8855,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8663,18 +8890,22 @@
     "falsifiers": [],
     "independentThesis": true,
     "level": 2,
-    "nextEvent": null,
+    "nextEvent": {
+     "date": "2027-02",
+     "event": "4Q26 실적·정상 FCF"
+    },
     "priorStatus": "CONDITIONAL",
     "reason": "조건부: 운전자본 제외 정상 FCF $80억 이상, AI 예약 채널 참여",
     "reviewDepth": "CARRYOVER",
     "status": "CONDITIONAL",
-    "validUntil": null,
+    "validUntil": "2027-02-28",
     "verdict": "조건 확인 후 투자 가능"
    },
    "economicStatus": "CONDITIONAL",
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -8704,6 +8935,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -8735,6 +8967,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8768,6 +9001,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8803,6 +9037,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8836,6 +9071,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8863,15 +9099,16 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "GROUP_ONLY",
+    "action": "NOT_REVIEWED",
     "level": null,
     "reason": "개별 경제 검토 없음"
    },
    "economicStatus": null,
    "groupBook": {
-    "action": "FOLLOW_GROUP_REBALANCE",
-    "member": true,
-    "route": "US_MOMENTUM_ETF"
+    "action": null,
+    "member": false,
+    "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED",
+    "route": null
    },
    "groupMember": true,
    "groupWeight": 0.0,
@@ -8902,6 +9139,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8938,6 +9176,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -8978,6 +9217,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -9021,6 +9261,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -9050,6 +9291,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9096,6 +9338,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -9125,6 +9368,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9160,6 +9404,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9187,15 +9432,16 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "GROUP_ONLY",
+    "action": "NOT_REVIEWED",
     "level": null,
     "reason": "개별 경제 검토 없음"
    },
    "economicStatus": null,
    "groupBook": {
-    "action": "FOLLOW_GROUP_REBALANCE",
-    "member": true,
-    "route": "US_MOMENTUM_ETF"
+    "action": null,
+    "member": false,
+    "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED",
+    "route": null
    },
    "groupMember": true,
    "groupWeight": 0.0,
@@ -9226,6 +9472,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9261,6 +9508,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9294,6 +9542,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9328,6 +9577,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9356,15 +9606,16 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "GROUP_ONLY",
+    "action": "NOT_REVIEWED",
     "level": null,
     "reason": "개별 경제 검토 없음"
    },
    "economicStatus": null,
    "groupBook": {
-    "action": "FOLLOW_GROUP_REBALANCE",
-    "member": true,
-    "route": "US_MOMENTUM_ETF"
+    "action": null,
+    "member": false,
+    "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED",
+    "route": null
    },
    "groupMember": true,
    "groupWeight": 0.0,
@@ -9411,6 +9662,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9446,6 +9698,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -9477,6 +9730,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -9508,6 +9762,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9548,6 +9803,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -9580,6 +9836,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9613,6 +9870,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9646,6 +9904,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -9678,6 +9937,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9713,6 +9973,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9748,6 +10009,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9775,15 +10037,16 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "GROUP_ONLY",
+    "action": "NOT_REVIEWED",
     "level": null,
     "reason": "개별 경제 검토 없음"
    },
    "economicStatus": null,
    "groupBook": {
-    "action": "FOLLOW_GROUP_REBALANCE",
-    "member": true,
-    "route": "US_MOMENTUM_ETF"
+    "action": null,
+    "member": false,
+    "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED",
+    "route": null
    },
    "groupMember": true,
    "groupWeight": 0.0,
@@ -9816,6 +10079,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9851,6 +10115,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9886,6 +10151,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -9919,6 +10185,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -9951,6 +10218,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -10008,6 +10276,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10044,6 +10313,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10077,6 +10347,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10112,6 +10383,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -10143,6 +10415,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -10175,6 +10448,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10208,6 +10482,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10244,6 +10519,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -10276,6 +10552,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10322,6 +10599,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -10351,6 +10629,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10376,15 +10655,16 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "GROUP_ONLY",
+    "action": "NOT_REVIEWED",
     "level": null,
     "reason": "개별 경제 검토 없음"
    },
    "economicStatus": null,
    "groupBook": {
-    "action": "FOLLOW_GROUP_REBALANCE",
-    "member": true,
-    "route": "US_MOMENTUM_ETF"
+    "action": null,
+    "member": false,
+    "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED",
+    "route": null
    },
    "groupMember": true,
    "groupWeight": 0.0,
@@ -10424,6 +10704,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -10456,6 +10737,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -10488,6 +10770,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -10519,6 +10802,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10553,6 +10837,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10586,6 +10871,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10619,6 +10905,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10654,6 +10941,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10689,6 +10977,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10722,6 +11011,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10757,6 +11047,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10790,6 +11081,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10823,6 +11115,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10856,6 +11149,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -10904,6 +11198,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -10940,6 +11235,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -10972,6 +11268,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -11023,6 +11320,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11056,6 +11354,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11090,6 +11389,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11142,6 +11442,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11177,6 +11478,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -11216,6 +11518,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -11248,6 +11551,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11300,6 +11604,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11334,6 +11639,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -11365,6 +11671,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -11403,6 +11710,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -11435,6 +11743,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -11473,6 +11782,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -11505,6 +11815,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11540,6 +11851,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11573,6 +11885,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -11604,6 +11917,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11630,15 +11944,16 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "GROUP_ONLY",
+    "action": "NOT_REVIEWED",
     "level": null,
     "reason": "개별 경제 검토 없음"
    },
    "economicStatus": null,
    "groupBook": {
-    "action": "FOLLOW_GROUP_REBALANCE",
-    "member": true,
-    "route": "US_MOMENTUM_ETF"
+    "action": null,
+    "member": false,
+    "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED",
+    "route": null
    },
    "groupMember": true,
    "groupWeight": 0.0,
@@ -11669,6 +11984,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11709,6 +12025,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -11741,6 +12058,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11775,6 +12093,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11819,6 +12138,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11876,6 +12196,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11909,6 +12230,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11943,6 +12265,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -11985,18 +12308,22 @@
     "falsifiers": [],
     "independentThesis": false,
     "level": 2,
-    "nextEvent": null,
+    "nextEvent": {
+     "date": "2027-01",
+     "event": "FQ1'27 실적(12월)"
+    },
     "priorStatus": "CONDITIONAL",
     "reason": "조건부: SEC 자본 분모 정정 확인과 HBM 가이던스; AI 메모리 군집 중복",
     "reviewDepth": "CARRYOVER",
     "status": "CONDITIONAL",
-    "validUntil": null,
+    "validUntil": "2027-01-31",
     "verdict": "조건 확인 후 투자 가능"
    },
    "economicStatus": "CONDITIONAL",
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12041,6 +12368,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -12073,6 +12401,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12106,6 +12435,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -12144,6 +12474,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -12176,6 +12507,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -12207,6 +12539,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12240,6 +12573,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12296,6 +12630,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -12325,6 +12660,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12358,6 +12694,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -12396,6 +12733,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -12428,6 +12766,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -12478,6 +12817,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12512,6 +12852,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12547,6 +12888,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12591,6 +12933,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -12620,6 +12963,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12653,6 +12997,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12686,6 +13031,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12721,6 +13067,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12754,6 +13101,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12800,6 +13148,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -12829,6 +13178,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -12852,15 +13202,16 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "GROUP_ONLY",
+    "action": "NOT_REVIEWED",
     "level": null,
     "reason": "개별 경제 검토 없음"
    },
    "economicStatus": null,
    "groupBook": {
-    "action": "FOLLOW_GROUP_REBALANCE",
-    "member": true,
-    "route": "US_MOMENTUM_ETF"
+    "action": null,
+    "member": false,
+    "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED",
+    "route": null
    },
    "groupMember": true,
    "groupWeight": 0.0,
@@ -12891,6 +13242,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12927,6 +13279,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -12952,15 +13305,16 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "GROUP_ONLY",
+    "action": "NOT_REVIEWED",
     "level": null,
     "reason": "개별 경제 검토 없음"
    },
    "economicStatus": null,
    "groupBook": {
-    "action": "FOLLOW_GROUP_REBALANCE",
-    "member": true,
-    "route": "US_MOMENTUM_ETF"
+    "action": null,
+    "member": false,
+    "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED",
+    "route": null
    },
    "groupMember": true,
    "groupWeight": 0.0,
@@ -12991,6 +13345,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13026,6 +13381,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -13057,6 +13413,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13109,6 +13466,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13146,6 +13504,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13181,6 +13540,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13206,15 +13566,16 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "GROUP_ONLY",
+    "action": "NOT_REVIEWED",
     "level": null,
     "reason": "개별 경제 검토 없음"
    },
    "economicStatus": null,
    "groupBook": {
-    "action": "FOLLOW_GROUP_REBALANCE",
-    "member": true,
-    "route": "US_MOMENTUM_ETF"
+    "action": null,
+    "member": false,
+    "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED",
+    "route": null
    },
    "groupMember": true,
    "groupWeight": 0.0,
@@ -13247,6 +13608,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -13278,6 +13640,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13313,6 +13676,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13356,6 +13720,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -13388,6 +13753,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13423,6 +13789,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13456,6 +13823,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13492,6 +13860,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -13523,6 +13892,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13569,6 +13939,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -13601,6 +13972,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -13652,6 +14024,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13698,6 +14071,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13741,6 +14115,7 @@
    "groupBook": {
     "action": null,
     "member": false,
+    "researchSetOnly": null,
     "route": null
    },
    "groupMember": false,
@@ -13773,6 +14148,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13808,6 +14184,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13856,9 +14233,10 @@
    },
    "economicStatus": "CAUTION",
    "groupBook": {
-    "action": "FOLLOW_GROUP_REBALANCE",
-    "member": true,
-    "route": "US_MOMENTUM_ETF"
+    "action": null,
+    "member": false,
+    "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED",
+    "route": null
    },
    "groupMember": true,
    "groupWeight": 0.0,
@@ -13891,6 +14269,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13926,6 +14305,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,
@@ -13978,6 +14358,7 @@
    "groupBook": {
     "action": "FOLLOW_GROUP_REBALANCE",
     "member": true,
+    "researchSetOnly": null,
     "route": "US_MOMENTUM_ETF"
    },
    "groupMember": true,

@@ -26,13 +26,15 @@
  },
  "groupBook": {
   "noEconomicExclusion": {"rule": "a negative economic review does not remove a member from the group book", "evidence": "#409 expectation filter -7.04pp [-26.1, +2.2] vs B0; scope: removing group members by past-normal-earnings expectation only"},
-  "action": "FOLLOW_GROUP_REBALANCE"
+  "action": "FOLLOW_GROUP_REBALANCE",
+  "memberRule": {"rule": "a group member is a name the group book holds at weight > 0; names listed only by the unvalidated Nasdaq momentum replica (group weight 0) are researchSetOnly and never a rebalance or shadow comparator", "correction": "2026-12-09 Codex review c077cf91: 13 zero-weight Nasdaq-only names were marked FOLLOW_GROUP_REBALANCE"}
  },
  "directBook": {
   "statusToLevel": {"SUPPORT": 1, "CONDITIONAL": 2, "OBSERVE": 3, "DATA_BLOCKED": 3, "PRICE_UNATTRACTIVE": 4, "AVOID_ECONOMIC": 5, "AVOID_RELIABILITY": 5},
   "supportRequiresSufficiency": "SUFFICIENT",
   "supportWithoutSufficiencyLevel": 2,
   "falsifierTriggeredLevel": 5,
+  "falsifierObservationRule": {"rule": "an observation counts only when observedDisclosedOn <= asOf; a value without a disclosure date is an error; an observation public before ruleEffectiveFrom is still applied and flagged knownBeforeRule (a threshold already crossed when written is withdrawn, not re-specified); a missing disclosure date may be replaced only by the later bound of the date the observation was read", "correction": "2026-12-09 Codex review c077cf91: AMD-F1 inventory +35.37% (disclosed 2026-11-04) was left unobserved"},
   "levels": {"1": "현재 투자 논거 충분", "2": "조건 확인 후 투자 가능", "3": "관찰", "4": "현재 가격 매력 부족", "5": "정보 신뢰성·경제적 위험 회피"},
   "actions": {
    "notHeld": {"1": "BUY_ADD", "2": "OBSERVE_UNTIL_CONDITIONS", "3": "OBSERVE", "4": "AVOID", "5": "AVOID"},

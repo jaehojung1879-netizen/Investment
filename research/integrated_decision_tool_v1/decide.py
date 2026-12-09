@@ -98,13 +98,28 @@ def join_candidates(k: dict, u: dict, notes: dict) -> dict:
 
 
 # ---------------------------------------------------------------- theses
-def falsifier_state(f: dict) -> str:
+def falsifier_state(f: dict, as_of: str) -> dict:
+    """Evaluate one falsifier at as_of from its dated observation.
+
+    An observation counts only once it was public (disclosedOn <= as_of). A value without a disclosure
+    date is a data error, never silently used. An observation public before the rule's own effective
+    date is still applied: a threshold already crossed when it was written is an authoring defect, and the
+    thesis is withdrawn rather than the threshold re-specified (knownBeforeRule records it)."""
     obs = f.get("observed")
+    out = {"id": f["id"], "state": "UNKNOWN"}
     if obs is None:
-        return "UNKNOWN"
+        return out
+    disclosed = f.get("observedDisclosedOn")
+    if not disclosed:
+        raise ValueError(f"{f['id']}: observed value without observedDisclosedOn")
+    if disclosed > as_of:
+        return {**out, "pendingObservationDisclosedOn": disclosed}
     thr, op = f["threshold"], f["comparator"]
     hit = {"<": lambda a, b: a < b, ">": lambda a, b: a > b, "==": lambda a, b: a == b}[op](obs, thr)
-    return "TRIGGERED" if hit else "NOT_TRIGGERED"
+    eff = f.get("ruleEffectiveFrom")
+    return {**out, "state": "TRIGGERED" if hit else "NOT_TRIGGERED", "observed": obs,
+            "observedPeriodEnd": f.get("observedPeriodEnd"), "observedDisclosedOn": disclosed,
+            "ruleEffectiveFrom": eff, "knownBeforeRule": bool(eff and disclosed < eff)}
 
 
 def thesis_index(theses: dict, carry: dict, notes: dict) -> dict:
@@ -116,7 +131,9 @@ def thesis_index(theses: dict, carry: dict, notes: dict) -> dict:
                   "status": ov["status"] if ov else carry["defaultStatusMap"][n[1]],
                   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES", "conditions": ov["conditions"] if ov else [],
                   "correction": ov["correction"] if ov else None, "priorStatus": n[1], "priorImplication": n[2],
-                  "falsifiers": [], "cluster": None, "validUntil": None, "nextEvent": None}
+                  "falsifiers": [], "cluster": None,
+                  "validUntil": ov.get("validUntil") if ov else None,
+                  "nextEvent": ov.get("nextEvent") if ov else None}
     for th in theses["theses"]:
         prior = out.get(th["ticker"])
         out[th["ticker"]] = {**th, "priorStatus": prior["priorStatus"] if prior else None}
@@ -124,9 +141,9 @@ def thesis_index(theses: dict, carry: dict, notes: dict) -> dict:
 
 
 # ---------------------------------------------------------------- decisions
-def direct_level(th: dict, policy: dict) -> tuple[int, str, list]:
+def direct_level(th: dict, policy: dict, as_of: str) -> tuple[int, str, list]:
     dp = policy["directBook"]
-    fstates = [{"id": f["id"], "state": falsifier_state(f)} for f in th.get("falsifiers") or []]
+    fstates = [falsifier_state(f, as_of) for f in th.get("falsifiers") or []]
     if any(s["state"] == "TRIGGERED" for s in fstates):
         return dp["falsifierTriggeredLevel"], "철회 조건 충족", fstates
     status = th["status"]
@@ -153,17 +170,22 @@ def counter_evidence(rec: dict, th: dict | None, policy: dict) -> list:
     return out
 
 
-def decide_row(rec: dict, th: dict | None, policy: dict, held: set, exited: set) -> dict:
+def decide_row(rec: dict, th: dict | None, policy: dict, held: set, exited: set, as_of: str) -> dict:
     for k in LEGACY_DECISION_KEYS:
         rec.pop(k, None)
     t = rec["ticker"]
-    group = {"member": rec["groupMember"], "action": policy["groupBook"]["action"] if rec["groupMember"] else None,
-             "route": ("KR_K4_GROUP" if rec["region"] == "KR" else "US_MOMENTUM_ETF") if rec["groupMember"] else None}
+    # A group member is a name the group book actually holds (weight > 0). The #423 join also lists the
+    # Nasdaq research replica's names; those with zero group weight are a research set, never a rebalance.
+    member = bool(rec["groupMember"]) and (rec.get("groupWeight") or 0) > 0
+    research_only = bool(rec["groupMember"]) and not member
+    group = {"member": member, "action": policy["groupBook"]["action"] if member else None,
+             "route": ("KR_K4_GROUP" if rec["region"] == "KR" else "US_MOMENTUM_ETF") if member else None,
+             "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED" if research_only else None}
     if th is None:
-        direct = {"level": None, "action": "GROUP_ONLY" if rec["groupMember"] else "NOT_REVIEWED",
+        direct = {"level": None, "action": "GROUP_ONLY" if member else "NOT_REVIEWED",
                   "reason": "개별 경제 검토 없음"}
     else:
-        level, why, fstates = direct_level(th, policy)
+        level, why, fstates = direct_level(th, policy, as_of)
         table = ("held" if t in held else "previouslyExited" if t in exited else "notHeld")
         direct = {"level": level, "verdict": policy["directBook"]["levels"][str(level)],
                   "action": policy["directBook"]["actions"][table][str(level)], "reason": why,
@@ -210,12 +232,12 @@ def run(manifest_path: Path) -> dict:
     us = [ROUTES.us_record(r) for r in cand["us"]]
     seen = {r["ticker"] for r in kr + us}
     extra = independent_rows(idx, seen)
-    rows = [decide_row(r, idx.get(r["ticker"]), policy, held, exited) for r in kr + us + extra]
+    rows = [decide_row(r, idx.get(r["ticker"]), policy, held, exited, m["asOf"]) for r in kr + us + extra]
 
     # Review queue: research-selected names with no thesis (more valid legs first, then weight) + expired theses.
     q = {}
     for region in ("KR", "US"):
-        pend = [r for r in rows if r["region"] == region and r["groupMember"] and r["directBook"]["level"] is None
+        pend = [r for r in rows if r["region"] == region and r["groupBook"]["member"] and r["directBook"]["level"] is None
                 and r["validLegs"]]
         pend.sort(key=lambda r: (-len(r["validLegs"]), -(r["groupWeight"] or 0), r["ticker"]))
         q[region] = [{"ticker": r["ticker"], "name": r["name"], "validLegs": r["validLegs"],
