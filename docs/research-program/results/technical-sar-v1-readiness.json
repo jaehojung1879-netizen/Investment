@@ -1,0 +1,612 @@
+{
+ "inputs": {
+  "KS200": {
+   "path": "data/kr-market-risk-anatomy-v1/sources/FDR_KS200/raw_fdr.csv",
+   "sha256": "49731bdbdfcf9fda103f9d5b17f6e21a790b3748b004b9eb6f4073941bf5aadf",
+   "windowStart": "1995-02-01"
+  },
+  "SPY": {
+   "path": "research/market_risk_discovery_v1/data/raw/yahoo-SPY-chart-20261110.json.gz",
+   "sha256": "5a4920f340161f9be7fec0472df581b09964428cb95d433f18b2d29d131301b4"
+  }
+ },
+ "nature": "OUTCOME_FREE_READINESS_AND_PRE_OUTCOME_POWER",
+ "parameters": {
+  "afMax": 0.2,
+  "afStart": 0.02,
+  "afStep": 0.02
+ },
+ "power": {
+  "crossSection": {
+   "KR_TOP120_2013_2026": {
+    "annualVol": 0.35,
+    "marketShare": 0.55,
+    "mde80": 0.02306,
+    "names": 120,
+    "nullMean": -0.0001,
+    "nullSd": 0.00824,
+    "sessions": 3380,
+    "sims": 60
+   },
+   "US_500_2013_2026": {
+    "annualVol": 0.3,
+    "marketShare": 0.5,
+    "mde80": 0.00992,
+    "names": 500,
+    "nullMean": 0.00018,
+    "nullSd": 0.00354,
+    "sessions": 3480,
+    "sims": 60
+   }
+  },
+  "note": "iid Gaussian random walks; real returns have volatility clustering and fat tails, so these MDEs are lower bounds. Annualised units: time series = long-minus-short mean daily log return x 252; cross section = date-averaged 20-session long-minus-short excess log return x 252/20.",
+  "timeSeries": {
+   "KR_KS200_FULL": {
+    "annualVol": 0.24,
+    "mde80": 0.22886,
+    "nullMean": -0.00402,
+    "nullSd": 0.08174,
+    "sessions": 7978,
+    "sims": 400
+   },
+   "KR_SINCE_2013": {
+    "annualVol": 0.24,
+    "mde80": 0.37029,
+    "nullMean": -0.00496,
+    "nullSd": 0.13225,
+    "sessions": 3380,
+    "sims": 400
+   },
+   "US_SINCE_2013": {
+    "annualVol": 0.18,
+    "mde80": 0.26667,
+    "nullMean": -0.00518,
+    "nullSd": 0.09524,
+    "sessions": 3480,
+    "sims": 400
+   },
+   "US_SPY_FULL": {
+    "annualVol": 0.18,
+    "mde80": 0.17792,
+    "nullMean": -0.00285,
+    "nullSd": 0.06354,
+    "sessions": 8503,
+    "sims": 400
+   }
+  }
+ },
+ "signals": {
+  "KS200_FULL": {
+   "downReversals": 376,
+   "eventsByYear": {
+    "1995": {
+     "down": 14,
+     "up": 13
+    },
+    "1996": {
+     "down": 13,
+     "up": 13
+    },
+    "1997": {
+     "down": 14,
+     "up": 14
+    },
+    "1998": {
+     "down": 12,
+     "up": 13
+    },
+    "1999": {
+     "down": 13,
+     "up": 13
+    },
+    "2000": {
+     "down": 12,
+     "up": 11
+    },
+    "2001": {
+     "down": 11,
+     "up": 11
+    },
+    "2002": {
+     "down": 13,
+     "up": 13
+    },
+    "2003": {
+     "down": 13,
+     "up": 14
+    },
+    "2004": {
+     "down": 13,
+     "up": 13
+    },
+    "2005": {
+     "down": 12,
+     "up": 12
+    },
+    "2006": {
+     "down": 14,
+     "up": 14
+    },
+    "2007": {
+     "down": 10,
+     "up": 9
+    },
+    "2008": {
+     "down": 11,
+     "up": 11
+    },
+    "2009": {
+     "down": 13,
+     "up": 14
+    },
+    "2010": {
+     "down": 12,
+     "up": 12
+    },
+    "2011": {
+     "down": 12,
+     "up": 11
+    },
+    "2012": {
+     "down": 11,
+     "up": 11
+    },
+    "2013": {
+     "down": 11,
+     "up": 12
+    },
+    "2014": {
+     "down": 12,
+     "up": 11
+    },
+    "2015": {
+     "down": 12,
+     "up": 12
+    },
+    "2016": {
+     "down": 11,
+     "up": 11
+    },
+    "2017": {
+     "down": 13,
+     "up": 13
+    },
+    "2018": {
+     "down": 13,
+     "up": 13
+    },
+    "2019": {
+     "down": 10,
+     "up": 11
+    },
+    "2020": {
+     "down": 10,
+     "up": 10
+    },
+    "2021": {
+     "down": 11,
+     "up": 10
+    },
+    "2022": {
+     "down": 10,
+     "up": 10
+    },
+    "2023": {
+     "down": 10,
+     "up": 11
+    },
+    "2024": {
+     "down": 11,
+     "up": 10
+    },
+    "2025": {
+     "down": 10,
+     "up": 11
+    },
+    "2026": {
+     "down": 9,
+     "up": 9
+    }
+   },
+   "firstSession": "1995-02-04",
+   "lastSession": "2026-09-17",
+   "longShareOfSessions": 0.5497,
+   "longSpellSessions": {
+    "count": 375,
+    "median": 11.0,
+    "p25": 6.0,
+    "p75": 16.0
+   },
+   "reversalsPerFullYear": {
+    "max": 28,
+    "median": 23.0,
+    "min": 19
+   },
+   "roundTripsPerYear": 11.89,
+   "sessions": 7978,
+   "shortSpellSessions": {
+    "count": 376,
+    "median": 8.5,
+    "p25": 5.0,
+    "p75": 13.0
+   },
+   "shortSpellsOfAtMost5Sessions": 0.3271,
+   "upReversals": 376,
+   "warmupSessions": 8
+  },
+  "KS200_SINCE_2013": {
+   "downReversals": 153,
+   "eventsByYear": {
+    "2013": {
+     "down": 11,
+     "up": 11
+    },
+    "2014": {
+     "down": 12,
+     "up": 11
+    },
+    "2015": {
+     "down": 12,
+     "up": 12
+    },
+    "2016": {
+     "down": 11,
+     "up": 11
+    },
+    "2017": {
+     "down": 13,
+     "up": 13
+    },
+    "2018": {
+     "down": 13,
+     "up": 13
+    },
+    "2019": {
+     "down": 10,
+     "up": 11
+    },
+    "2020": {
+     "down": 10,
+     "up": 10
+    },
+    "2021": {
+     "down": 11,
+     "up": 10
+    },
+    "2022": {
+     "down": 10,
+     "up": 10
+    },
+    "2023": {
+     "down": 10,
+     "up": 11
+    },
+    "2024": {
+     "down": 11,
+     "up": 10
+    },
+    "2025": {
+     "down": 10,
+     "up": 11
+    },
+    "2026": {
+     "down": 9,
+     "up": 9
+    }
+   },
+   "firstSession": "2013-01-02",
+   "lastSession": "2026-09-17",
+   "longShareOfSessions": 0.556,
+   "longSpellSessions": {
+    "count": 152,
+    "median": 12.0,
+    "p25": 7.0,
+    "p75": 16.0
+   },
+   "reversalsPerFullYear": {
+    "max": 26,
+    "median": 21.0,
+    "min": 20
+   },
+   "roundTripsPerYear": 11.46,
+   "sessions": 3367,
+   "shortSpellSessions": {
+    "count": 153,
+    "median": 9.0,
+    "p25": 5.0,
+    "p75": 13.0
+   },
+   "shortSpellsOfAtMost5Sessions": 0.281,
+   "upReversals": 153,
+   "warmupSessions": 2
+  },
+  "SPY_FULL": {
+   "downReversals": 413,
+   "eventsByYear": {
+    "1993": {
+     "down": 10,
+     "up": 9
+    },
+    "1994": {
+     "down": 9,
+     "up": 10
+    },
+    "1995": {
+     "down": 12,
+     "up": 11
+    },
+    "1996": {
+     "down": 11,
+     "up": 12
+    },
+    "1997": {
+     "down": 12,
+     "up": 12
+    },
+    "1998": {
+     "down": 13,
+     "up": 13
+    },
+    "1999": {
+     "down": 14,
+     "up": 14
+    },
+    "2000": {
+     "down": 12,
+     "up": 12
+    },
+    "2001": {
+     "down": 12,
+     "up": 12
+    },
+    "2002": {
+     "down": 10,
+     "up": 9
+    },
+    "2003": {
+     "down": 12,
+     "up": 13
+    },
+    "2004": {
+     "down": 13,
+     "up": 13
+    },
+    "2005": {
+     "down": 11,
+     "up": 10
+    },
+    "2006": {
+     "down": 13,
+     "up": 13
+    },
+    "2007": {
+     "down": 12,
+     "up": 12
+    },
+    "2008": {
+     "down": 12,
+     "up": 13
+    },
+    "2009": {
+     "down": 13,
+     "up": 13
+    },
+    "2010": {
+     "down": 11,
+     "up": 10
+    },
+    "2011": {
+     "down": 13,
+     "up": 14
+    },
+    "2012": {
+     "down": 15,
+     "up": 14
+    },
+    "2013": {
+     "down": 14,
+     "up": 15
+    },
+    "2014": {
+     "down": 15,
+     "up": 15
+    },
+    "2015": {
+     "down": 13,
+     "up": 13
+    },
+    "2016": {
+     "down": 14,
+     "up": 13
+    },
+    "2017": {
+     "down": 10,
+     "up": 11
+    },
+    "2018": {
+     "down": 12,
+     "up": 12
+    },
+    "2019": {
+     "down": 11,
+     "up": 11
+    },
+    "2020": {
+     "down": 11,
+     "up": 11
+    },
+    "2021": {
+     "down": 13,
+     "up": 13
+    },
+    "2022": {
+     "down": 13,
+     "up": 12
+    },
+    "2023": {
+     "down": 9,
+     "up": 10
+    },
+    "2024": {
+     "down": 13,
+     "up": 13
+    },
+    "2025": {
+     "down": 13,
+     "up": 13
+    },
+    "2026": {
+     "down": 12,
+     "up": 11
+    }
+   },
+   "firstSession": "1993-01-29",
+   "lastSession": "2026-11-09",
+   "longShareOfSessions": 0.601,
+   "longSpellSessions": {
+    "count": 412,
+    "median": 11.5,
+    "p25": 6.0,
+    "p75": 17.0
+   },
+   "reversalsPerFullYear": {
+    "max": 30,
+    "median": 25.0,
+    "min": 19
+   },
+   "roundTripsPerYear": 12.26,
+   "sessions": 8503,
+   "shortSpellSessions": {
+    "count": 412,
+    "median": 7.0,
+    "p25": 4.0,
+    "p75": 11.0
+   },
+   "shortSpellsOfAtMost5Sessions": 0.4005,
+   "upReversals": 412,
+   "warmupSessions": 11
+  },
+  "SPY_SINCE_2013": {
+   "downReversals": 173,
+   "eventsByYear": {
+    "2013": {
+     "down": 14,
+     "up": 14
+    },
+    "2014": {
+     "down": 15,
+     "up": 15
+    },
+    "2015": {
+     "down": 13,
+     "up": 13
+    },
+    "2016": {
+     "down": 14,
+     "up": 13
+    },
+    "2017": {
+     "down": 10,
+     "up": 11
+    },
+    "2018": {
+     "down": 12,
+     "up": 12
+    },
+    "2019": {
+     "down": 11,
+     "up": 11
+    },
+    "2020": {
+     "down": 11,
+     "up": 11
+    },
+    "2021": {
+     "down": 13,
+     "up": 13
+    },
+    "2022": {
+     "down": 13,
+     "up": 12
+    },
+    "2023": {
+     "down": 9,
+     "up": 10
+    },
+    "2024": {
+     "down": 13,
+     "up": 13
+    },
+    "2025": {
+     "down": 13,
+     "up": 13
+    },
+    "2026": {
+     "down": 12,
+     "up": 11
+    }
+   },
+   "firstSession": "2013-01-02",
+   "lastSession": "2026-11-09",
+   "longShareOfSessions": 0.6258,
+   "longSpellSessions": {
+    "count": 172,
+    "median": 12.0,
+    "p25": 7.0,
+    "p75": 17.0
+   },
+   "reversalsPerFullYear": {
+    "max": 30,
+    "median": 25.5,
+    "min": 19
+   },
+   "roundTripsPerYear": 12.59,
+   "sessions": 3485,
+   "shortSpellSessions": {
+    "count": 172,
+    "median": 6.5,
+    "p25": 3.0,
+    "p75": 10.0
+   },
+   "shortSpellsOfAtMost5Sessions": 0.4477,
+   "upReversals": 172,
+   "warmupSessions": 22
+  }
+ },
+ "study": "technical-sar-v1",
+ "switchingCost": {
+  "KODEX200_LOW_ASSUMPTION_3BP": {
+   "annualDrag1x": 0.00713,
+   "annualDrag2x": 0.01427,
+   "breakEvenCashMinusShortStateReturn": 0.01584,
+   "breakEvenStateSpreadAtAssumedPremium6pct": 0.13797,
+   "oneWayCosts": [
+    0.0003,
+    0.0003
+   ],
+   "roundTripsPerYear": 11.89
+  },
+  "KODEX200_SEALED": {
+   "annualDrag1x": 0.07134,
+   "annualDrag2x": 0.14268,
+   "breakEvenCashMinusShortStateReturn": 0.15843,
+   "breakEvenStateSpreadAtAssumedPremium6pct": 0.39736,
+   "oneWayCosts": [
+    0.0015,
+    0.0045
+   ],
+   "roundTripsPerYear": 11.89
+  },
+  "SPY_SEALED": {
+   "annualDrag1x": 0.01998,
+   "annualDrag2x": 0.03997,
+   "breakEvenCashMinusShortStateReturn": 0.05008,
+   "breakEvenStateSpreadAtAssumedPremium6pct": 0.18317,
+   "oneWayCosts": [
+    0.0008,
+    0.00083
+   ],
+   "roundTripsPerYear": 12.26
+  }
+ }
+}
