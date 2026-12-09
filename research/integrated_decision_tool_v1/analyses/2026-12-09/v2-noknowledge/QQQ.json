@@ -1,0 +1,314 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "ETF",
+  "bestHorizonMonths": 24,
+  "chain": "하이퍼스케일러 AI 설비투자 → GPU, HBM/DRAM, 네트워킹 매출과 마진(NVDA, MU, AVGO) → 지수 forward EPS 성장. Bloomberg 컨센서스 기준 차기 12개월 +43%로, 10년 평균 18%의 두 배가 넘는다. 반대 방향의 연결도 있다. 설비투자 자금조달 우려와 메모리 가격 정점 우려가 생기면 반도체 이익 하향과 배수 압축이 동시에 온다. 10년물 금리 약 5%와 Fed 재인상은 장기 성장주의 할인율을 높여 배수를 누른다.",
+  "changesVsPrior": "이전 판단(priorThesis)과 연구 지식이 패킷에 없어 최초 분석이다. 비교 대상이 없다. 이전 출력에서 바뀐 것은 출처 검증 오류 수정뿐이다. 발행일을 확인할 수 없는 Invesco About 페이지와 StockMarketGuides 출처는 목록에서 뺐다. HeadTopics(Scotia 인용) 기사는 발행일 2026-12-09를 확인해 기재했다. 분석 수치, 시나리오, status는 바뀌지 않았다.",
+  "cluster": "US_LARGE_CAP_GROWTH_TECH",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "Nasdaq Global Indexes 원문(2026-11-26 Market Update)과 Invesco 공식 보유 종목 및 분배금 공시로 forward P/E 16.75, 이익 성장 43%, 상위 비중, 직전·12월 분배금을 직접 확인한다. 이번에 Nasdaq 원문은 접속 시간 초과로, Invesco 페이지는 데이터 로드 실패로 확인하지 못했다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-15",
+    "text": "Micron FQ1(2026-11-30 종료 분기) 실적과 가이던스에서 메모리 가격과 마진 추세를 확인한다. 하방 시나리오의 재료이며 매수를 막는 조건은 아니다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-03-01",
+    "text": "NVDA FY2027 4분기 실적(2027-02 예상)과 하이퍼스케일러들의 2027 설비투자 가이던스(2027-01~02)를 확인한다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "Fed의 2027년 상반기 추가 인상 경로와 10년물 금리 추이를 확인한다.",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 18.05,
+   "metric": "NDX 합산 forward NTM EPS (QQQ 주당 환산)",
+   "metricPeriod": "NTM 2026-12~2027-11 (≈CY2027)",
+   "metricValue": 36.0,
+   "requiredToMatchEtf": "(1) 현금(T-bill) 대비: Fed 인상 후 1년 T-bill 약 4.2% 가정 시 24개월 누적 약 8.6%다. QQQ가 이를 맞추려면 2028-12 가격이 약 $700(누적 분배금 약 $6 포함 시)이어야 한다. 배수가 18배로 유지되면 CY2029 EPS가 ≥$38.9여야 한다. 지금 NTM 36 대비 2년간 +8%만 있으면 되므로, 컨센서스 2027(+32%)을 크게 깎아도 달성 가능하다. 배수가 16배(11월 저점)로 내려가면 ≥$43.8이 필요하다. (2) SPY 대비: S&P 500의 forward P/E는 약 17.2~17.5배이고 forward EPS는 약 $419(StreetStats, 12-04), CY2027 성장률은 +16.5%(FactSet 12-04)다. QQQ의 S&P 대비 배수 프리미엄은 약 3~5%로 역사적으로 낮다. 따라서 상대 배수가 유지된다는 전제에서 NDX의 NTM EPS 성장이 S&P와 비슷하기만 하면(연 12~16%) SPY와 같은 수익을 낸다. 컨센서스 갭(32% 대 16.5%)의 절반 이상이 실현되면 QQQ가 우위다. (3) SPMO 대비: SPMO의 현재 구성과 배수는 확인하지 못했다. 다만 모멘텀 지수는 반기 리밸런싱에서 AI 반도체 비중을 줄일 수 있다. 그 경우 반도체 반등에 대한 노출은 QQQ가 더 크다."
+  },
+  "currentState": "NDX는 2026-10-06 사상 최고 31,224에서 2026-11-20 종가 25,029까지 19.8% 하락했다. 이후 일부 반등해 2026-12-07 26,454로, 고점 대비 약 -15%다. Forward P/E는 2026-10-06 약 22.3배에서 2026-11-20 16.75배(Nasdaq 공식 수치)로 내려왔고, 12-07에는 약 18.5배(XTB)다. 2027·2028 이익 추정치는 10월 이후 오히려 각각 +2.6%, +3.6% 올랐다. 하락은 배수 압축에서 나왔고 이익 하향은 아직 없다. 매크로: 10년물 약 5.0%, Fed는 12-09에 25bp 인상(4.00~4.25%)이 사실상 확실하고 2027년 추가 인상이 예상된다. SOX는 6월 고점 대비 -42.5%(11-26), NVDA는 11월 -27%, MU는 고점 대비 약 -50%다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "ETF라 희석이 없다. 구성 기업 차원에서는 하이퍼스케일러들이 FCF의 큰 몫을 AI 설비투자에 재투자하고 있다(이 재투자가 반도체 매출의 원천이다). 그 자금조달(회사채, 리스) 증가가 11월 매도의 원인 중 하나로 거론된다. 주식보상 희석은 대형 기술주에서 자사주 매입으로 대부분 상쇄된다(지수 EPS에 반영). 운용보수 0.18%/년은 분배금과 NAV에 반영된다.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "애널리스트 이익 추정은 상승 중이다(10월 이후 2027 +2.6%, 2028 +3.6%). 가격은 고점 대비 -15%다. 시장은 메모리·AI 설비투자 정점에 따른 이익 하향을 선반영하고 있다. 기준 시나리오는 CY2027 컨센서스를 약 7% 깎고, 이후 연 10% 성장과 20배 배수(10년 평균 24배보다 낮은 금리 조정치)를 가정한다. 이 가정에서도 24개월 약 +26%로 현금 대비 우위다. 이익 하향 폭에 따라 결과의 분산이 크다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-03-01",
+    "comparator": "<",
+    "id": "QQQ-F1",
+    "metric": "NDX 합산 forward 12M EPS 변화율 (2026-12 초 수준 대비)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Nasdaq Global Indexes 월간 Market Update / FactSet·Bloomberg 컨센서스",
+    "threshold": -10,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-06-30",
+    "comparator": ">",
+    "id": "QQQ-F2",
+    "metric": "미국 10년물 국채 수익률",
+    "observed": 5.0,
+    "observedDisclosedOn": "2026-12-08",
+    "observedPeriodEnd": "2026-12-08",
+    "onCross": "REVIEW",
+    "source": "U.S. Treasury Daily Par Yield Curve",
+    "threshold": 5.75,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-06-30",
+    "comparator": "<",
+    "id": "QQQ-F3",
+    "metric": "NDX forward P/E (같은 출처 기준)",
+    "observed": 16.75,
+    "observedDisclosedOn": "2026-11-26",
+    "observedPeriodEnd": "2026-11-20",
+    "onCross": "REVIEW",
+    "source": "Nasdaq Global Indexes Market Update",
+    "threshold": 15.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "배"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "CY2027 실적이 컨센서스에서 얼마나 깎이는지가 드러난다. 배수 18배는 하단에 가까워 하향이 10% 이내라면 상방이 우세하다.",
+   "24": "최적 기간이다. 반도체 사이클 정상화 여부와 금리 고점이 함께 판가름 나고, 기간 말 NTM(FY2029)이 정상화된 이익을 반영한다.",
+   "36": "플랫폼과 소프트웨어의 구조적 성장이 지배하는 구간이다. 집중도가 높아 AI 투자 수익화의 실패나 성공에 결과가 크게 갈린다.",
+   "6": "매크로(Fed 추가 인상 경로, 10년물 5%)와 반도체 실적 가이던스(MU FQ1, NVDA 2027-02)에 좌우되는 구간이다. 변동성이 높아 방향을 신뢰하기 어렵다.",
+   "60": "역사적으로 NDX는 장기 이익 성장이 S&P를 웃돌았다. 다만 현재 구성은 반도체 비중이 높아 경로 변동성이 크다. 장기 보유 시 SPY 대비 초과수익 가능성은 있으나 보장되지 않는다."
+  },
+  "industryMethod": "INDEX: 지수 구성 종목의 합산 forward NTM EPS × 지수 forward P/E. 분배금은 지수 배당에서 보수 0.18%를 뺀 값이다. QQQ 주당 EPS는 NDX 지표를 QQQ/NDX 비율(약 1/40.7)로 환산했다. 2026-12-07 NDX 26,454, 2026-12-08 QQQ 649.73으로 비율이 맞는지 확인했다.",
+  "industryStructure": "상위 5종목이 약 32.4%다(2026-12-03, P&I: NVDA 8.04%, AAPL 7.77%, MSFT 6.11%, GOOGL 5.71%, MU 4.75%). 메모리 단일 종목(MU)이 5위로 올라와 있어, 과거 QQQ보다 경기순환 반도체 비중이 높은 구성이다. 플랫폼 기업의 네트워크 효과와 높은 ROIC는 구조적이다. 반면 반도체, 특히 메모리 이익은 공급 사이클에 묶여 있다.",
+  "mechanism": "QQQ는 금융업을 제외한 나스닥 상장 대형주 100개를 시가총액 가중(수정 방식)으로 담는다. 주주 수익은 세 가지에서 나온다: (1) 구성 기업의 이익 성장, 특히 AI 인프라(NVDA, AVGO, MU, AMD 등), 플랫폼(MSFT, GOOGL, AMZN, META), 소비자 기기(AAPL) (2) 지수 배수의 변화 (3) 약 0.46%의 배당. 구성 기업의 대규모 자사주 매입은 지수 주당 EPS 성장에 이미 반영되어 있어 분배금에 따로 넣지 않는다.",
+  "name": "Invesco QQQ Trust, Series 1",
+  "nextEvent": {
+   "date": "2026-12-18",
+   "event": "Nasdaq-100 연례 재구성(12-21 개장 전 효력 발생) 및 QQQ 분기 분배금 배당락(2026-12-21 예정)"
+  },
+  "priceRef": {
+   "close": 649.73,
+   "currency": "USD",
+   "date": "2026-12-08"
+  },
+  "priceRequires": "현재 약 18배는 다음을 반영한다. 컨센서스 CY2027 성장(+32%)이 대부분 실현되더라도 그 이익이 지속되지 않는다고 보는 시장의 의심, 그리고 10년물 5%와 Fed 인상 사이클의 할인율이다. 현재 가격이 정당화되려면 반도체 이익 하향이 제한적이어야 하고(지수 NTM EPS 하향이 -10% 이내), 금리가 더 급등하지 않아야 한다.",
+  "risks": [
+   "메모리 슈퍼사이클 정점: MU가 상위 5위(4.75%)다. 브로커들의 대규모 목표가 하향(BNP $1,700→$775)과 메모리 가격 약세 보도가 나왔다. 반도체 비중이 높아 정점 이익에 배수를 곱하는 위험이 있다.",
+   "AI 설비투자 정체와 자금조달 위험: 하이퍼스케일러 차입 증가, CoreWeave 등 2차 수요처의 신용 위험.",
+   "금리: Fed가 12-09 인상 후 2027년 상반기 약 79bp 추가 긴축을 시장이 가격에 반영 중이다. 10년물 5% 이상이 지속되면 장기 성장주 배수가 더 압축된다.",
+   "집중: 상위 5종목 약 32%, 반도체와 AI 관련이 지수 이익 성장의 대부분을 차지한다. 단일 테마 위험이다.",
+   "출처마다 forward P/E 정의가 달라(16.75~22.6) 배수의 역사 위치 판단에 측정 오차가 있다."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "메모리 가격 반전과 하이퍼스케일러 설비투자 정체가 함께 온다. 반도체 이익이 2019·2023년형으로 급감해 CY2027 실적이 컨센서스를 크게 밑돌고 CY2028에 역성장한다. CY2029 EPS는 31로, CY2026 추정(약 27)보다 약 15% 높은 수준에 그친다. Fed가 2027년 상반기 추가 인상(약 75bp)을 하고 10년물은 5% 이상을 유지한다.",
+    "cumulativeDistributionsPerShare": 5.8,
+    "horizonMonths": 24,
+    "impliedPrice": 496.0,
+    "impliedTotalReturn": -0.228,
+    "metric": "NDX 합산 forward NTM EPS (QQQ 주당 환산)",
+    "metricPeriod": "NTM 2029-01~12 (FY2029)",
+    "metricValue": 31.0,
+    "multiple": 16.0,
+    "multipleBasis": "Nasdaq 공식 forward P/E 저점 16.75(2026-11-20), 2018 4분기와 코로나 저점 약 17~18배 근방. 10년물 5% 이상과 반도체 하강이 겹치는 국면의 하단이다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "CY2027 이익은 컨센서스(약 36)에서 약 7% 깎인 33.5이고 반도체 정상화를 반영한다. 2028·2029년은 각각 +10% 성장한다(플랫폼과 소프트웨어의 구조적 성장, 자사주 매입). 금리는 고점권에서 안정된다. 분배금은 분기 약 $0.76~0.80 × 8회다.",
+    "cumulativeDistributionsPerShare": 6.2,
+    "horizonMonths": 24,
+    "impliedPrice": 812.0,
+    "impliedTotalReturn": 0.259,
+    "metric": "NDX 합산 forward NTM EPS (QQQ 주당 환산)",
+    "metricPeriod": "NTM 2029-01~12 (FY2029)",
+    "metricValue": 40.6,
+    "multiple": 20.0,
+    "multipleBasis": "NDX forward P/E 10년 평균 약 24배(Nasdaq), 같은 기간 S&P 500 10년 평균 19.1배(FactSet). 10년물이 그 10년 평균(약 2.5~3%)보다 약 2%p 높다는 점을 감안해 평균보다 낮게 잡았고, 현재 18배와 10년 평균 사이로 정했다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "컨센서스가 실현된다: CY2027 약 36, 2028 +20%(43.2), 2029 +18%. AI 수요가 공급 부족을 유지하고 메모리 가격 하락은 제한적이다. 인플레이션이 진정되어 2027년 하반기 Fed가 인상을 멈추고 10년물이 4.5% 근방으로 내려온다.",
+    "cumulativeDistributionsPerShare": 6.6,
+    "horizonMonths": 24,
+    "impliedPrice": 1122.0,
+    "impliedTotalReturn": 0.737,
+    "metric": "NDX 합산 forward NTM EPS (QQQ 주당 환산)",
+    "metricPeriod": "NTM 2029-01~12 (FY2029)",
+    "metricValue": 51.0,
+    "multiple": 22.0,
+    "multipleBasis": "10년 평균 약 24배를 조금 밑돈다. 2026-10 고점 22.3배와 같은 수준이다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 3.01,
+   "basis": "직전 분기 분배금 $0.7514(배당락 2026-09-21, 지급 2026-10-08)×4. 이 금액은 발행일 표시가 없는 2차 집계 사이트들에서 일치하게 확인됐고, Invesco 원천으로는 확인하지 못했다. 배당수익률은 약 0.46%다. 2026-12-21 배당락 예정분은 미공시이며, 추정치는 $0.79 내외다. 자사주 매입은 지수 EPS에 반영되어 있어 제외했다.",
+   "metric": "QQQ 분배금(지수 배당에서 보수를 뺀 값) 연환산",
+   "unit": "USD/주"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-26",
+    "publisher": "Nasdaq Global Indexes",
+    "title": "Nasdaq-100 Market Update: Beyond the Headlines of a 20% Drawdown",
+    "url": "https://www.nasdaq.com/articles/global-indexes/beyond-the-headlines-of-20-percent-drawdown"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-03",
+    "publisher": "Admiral Markets",
+    "title": "Nasdaq 100 P/E Below Its 2022 Lows: Cheap or a Trap?",
+    "url": "https://admiralmarkets.com/analytics/traders-blog/nasdaq-100-pe-ratio-below-2022-lows"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "XTB",
+    "title": "What's next for US100?",
+    "url": "https://www.xtb.com/en/market-analysis/what-s-next-for-us100"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-03",
+    "publisher": "Pensions & Investments",
+    "title": "QQQ fund profile (holdings as of 2026-12-03)",
+    "url": "https://etf.pionline.com/fund/QQQ"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-03-31",
+    "publisher": "Invesco (hosted by TISCO)",
+    "title": "Invesco QQQ Trust fact sheet (as of 2026-03-31)",
+    "url": "https://www.tiscoasset.com/wp-content/uploads/Invesco_QQQ_Trus.pdf?ver=2"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "FactSet",
+    "title": "FactSet Earnings Insight (2026-12-04 edition)",
+    "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "HeadTopics (Scotia 인용)",
+    "title": "Scotia Wealth Manager Rams Up on Nasdaq-100 and ASML Amid Low Valuations",
+    "url": "https://ca.headtopics.com/news/scotia-wealth-manager-rams-up-on-nasdaq-100-and-asml-amid-90600442"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "StreetStats",
+    "title": "Stock Market Valuation - S&P 500",
+    "url": "https://streetstats.finance/valuation/market"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "CNBC",
+    "title": "Stock market today: live updates (Fed decision)",
+    "url": "https://cnbc.com/2026/12/08/stock-market-today-live-updates.html"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-30",
+    "publisher": "24/7 Wall St.",
+    "title": "Micron vs Nvidia: Is the Memory Maker a Better Buy Than the AI Chip Giant?",
+    "url": "https://247wallst.com/investing/2026/11/30/micron-vs-nvidia-is-the-memory-maker-a-better-buy-than-the-ai-chip-giant/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-25",
+    "publisher": "N Globe News",
+    "title": "Memory Chip Stocks Plunge: Micron Drops 11% as Selloff Spreads to Asia",
+    "url": "https://nglobenews.com/en/article/us-memory-chip-selloff-micron-11-percent-asia-rout-2026-11-25"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-29",
+    "publisher": "Boyce Wealth",
+    "title": "Nasdaq 100 P/E Falls to 17.3x",
+    "url": "https://www.boycewealth.com/thought-leadership/the-nasdaq-100-s-p-e-fell-to-17-3x-charts-and-chat-nov-29-2026"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "Forward P/E 약 18배는 Nasdaq 기준 10년 평균(약 24배) 대비 약 25% 할인이다. 11-20 저점 16.75배는 2018년 4분기 이후 최저 수준이다.",
+   "10월 이후 가격은 하락했지만 2027·2028 이익 추정치는 각각 +2.6%, +3.6% 상향됐다. 하락이 이익 하향이 아니라 배수 압축에서 나왔다.",
+   "S&P 500 대비 배수 프리미엄이 약 3~5%(18.0 대 17.2~17.5)로 축소됐다. 반면 컨센서스 성장률 격차는 약 2배(2027 +32% 대 +16.5%)다.",
+   "상위 플랫폼 기업(MSFT, GOOGL, AAPL, AMZN, META)의 높은 ROIC와 자사주 매입이 지수 주당 EPS를 받친다."
+  ],
+  "structuralVsCyclical": "혼합형이다. 소프트웨어, 플랫폼, 클라우드 이익은 구조적 성장에 가깝다. AI 반도체와 메모리 이익은 설비투자 사이클과 가격 사이클에 노출된 경기순환 성분이다. 컨센서스 성장률 43%(차기 12개월), 2027 +32%, 2028 +20%(Scotia 인용, 2026-12-09 보도)의 상당 부분이 이 경기순환 성분에서 나온다. 그래서 지금의 낮은 P/E 일부는 '정점 이익에 붙은 낮은 배수'일 수 있다.",
+  "ticker": "QQQ",
+  "uncertainty": "(1) 지수 forward EPS는 공시값이 아니다. XTB의 18.5배와 NDX 26,454, Nasdaq의 16.75배와 25,029에서 역산했다. QQQ 환산 NTM EPS 36.0은 약 ±4% 오차가 있다. 출처별 forward P/E 정의(블렌디드 NTM, 차기 회계연도)가 달라 값이 16.75~22.6배로 퍼진다. 그래서 같은 출처끼리만 비교했다. (2) Nasdaq 원문은 접속 시간 초과로 직접 열지 못했다. 16.75배, 43% 성장, 10년 평균 약 24배는 Admiral Markets와 검색 요약을 거친 2차 인용이다. (3) 2027 +32%, 2028 +20% 성장 컨센서스는 Scotia를 인용한 2차 기사(HeadTopics, 2026-12-09 15:13 게시, 기준일 당일)에서 나왔고 Scotia 원문은 확인하지 못했다. CY2026 기준 EPS 약 27은 이 성장률로 역산한 값이다. (4) FactSet 12-04 PDF는 텍스트 추출에 실패했다. S&P 17.5배와 CY2027 +16.5%는 검색 요약에 의존한다. (5) 12월 분배금 금액은 미공시다. 직전 분기 $0.7514(배당락 2026-09-21)와 직전 4개 분기 흐름($0.79/0.73/0.81/0.75)은 발행일이 표시되지 않은 2차 집계 사이트(Market Chameleon, DividendRanks, StockMarketGuides)에서 서로 일치하게 확인했다. 발행일을 특정할 수 없어 sources 목록에서는 뺐다. Invesco 원천으로 재확인이 필요하다. (6) Fed 12-09 결정은 기준일 당일 보도라 결과 수치(4.00~4.25%)의 확정성이 제한적이다. (7) SPY와 NDX의 중복 비중, SPMO 현재 구성은 확인하지 못했다. (8) 시나리오의 이익 경로와 배수는 분석가 가정이며 확률을 붙이지 않았다. (9) 발행일을 확인할 수 없는 Invesco 'About' 페이지는 출처에서 뺐다. 상품 구조(비금융 나스닥 대형주 100개, 보수 0.18%)는 2026-03-31 Invesco 팩트시트로 뒷받침된다.",
+  "validUntil": "2027-03-01",
+  "versusAlternatives": "SPY 대비: SPY는 forward P/E 약 17.2~17.5배에 CY2027 성장률 +16.5%다. NDX 구성 대형 기술주를 상당 비중 이미 담고 있어(정확한 중복 비중은 미확인) 두 ETF를 함께 보유하면 노출이 겹친다. QQQ는 같은 배수 근방에서 더 높은 성장을 제공하는 대신 반도체 경기순환 노출과 집중이 더 크다. 지금처럼 배수 프리미엄이 거의 사라진 국면에서는 상대 가치가 QQQ 쪽으로 기운다. 하방 시나리오에서는 QQQ의 하락 폭이 더 크다. SPMO 대비: 모멘텀 전략은 11월 AI 매도 이후 리밸런싱에서 반도체 비중을 줄일 가능성이 있다. 그렇다면 하방 방어는 낫고 반등 포착은 늦다. 현재 구성은 확인하지 못했다. 현금(T-bill 약 4.2%) 대비: 24개월 약 8.6%가 확정이다. QQQ 기준 시나리오는 +26%로 우위지만, 하방 -23%를 감수해야 한다. 결론적으로 QQQ는 SPY 핵심 보유에 더하는 성장 기울기 용도로, 축소 비중이 타당하다."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "SPMO",
+   "cash (USD T-bill)"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "ETF",
+  "industryMethod": "INDEX",
+  "name": "Invesco QQQ",
+  "priceRef": {
+   "close": 649.73,
+   "currency": "USD",
+   "date": "2026-12-08",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v1-noknowledge",
+  "ticker": "QQQ",
+  "trigger": ""
+ },
+ "packetSha256": "5171f07cd5835c80a27ac1960cf632b4ed2b962d99a58e6504f8b4ac82d9b453",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\"ticker\":\"QQQ\",\"name\":\"Invesco QQQ Trust, Series 1\",\"asOf\":\"2026-12-09\",\"assetType\":\"ETF\",\"priceRef\":{\"date\":\"2026-12-08\",\"close\":649.73,\"currency\":\"USD\"},\"industryMethod\":\"INDEX: 지수 구성 종목의 합산 forward NTM EPS × 지수 forward P/E. 분배금은 지수 배당에서 보수 0.18%를 뺀 값이다. QQQ 주당 EPS는 NDX 지표를 QQQ/NDX 비율(약 1/40.7)로 환산했다. 2026-12-07 NDX 26,454, 2026-12-08 QQQ 649.73으로 비율이 맞는지 확인했다.\",\"mechanism\":\"QQQ는 금융업을 제외한 나스닥 상장 대형주 100개를 시가총액 가중(수정 방식)으로 담는다. 주주 수익은 세 가지에서 나온다: (1) 구성 기업의 이익 성장, 특히 AI 인프라(NVDA, AVGO, MU, AMD 등), 플랫폼(MSFT, GOOGL, AMZN, META), 소비자 기기(AAPL) (2) 지수 배수의 변화 (3) 약 0.46%의 배당. 구성 기업의 대규모 자사주 매입은 지수 주당 EPS 성장에 이미 반영되어 있어 분배금에 따로 넣지 않는다.\",\"chain\":\"하이퍼스케일러 AI 설비투자 → GPU, HBM/DRAM, 네트워킹 매출과 마진(NVDA, MU, AVGO) → 지수 forward EPS 성장. Bloomberg 컨센서스 기준 차기 12개월 +43%로, 10년 평균 18%의 두 배가 넘는다. 반대 방향의 연결도 있다. 설비투자 자금조달 우려와 메모리 가격 정점 우려가 생기면 반도체 이익 하향과 배수 압축이 동시에 온다. 10년물 금리 약 5%와 Fed 재인상은 장기 성장주의 할인율을 높여 배수를 누른다.\",\"industryStructure\":\"상위 5종목이 약 32.4%다(2026-12-03, P&I: NVDA 8.04%, AAPL 7.77%, MSFT 6.11%, GOOGL 5.71%, MU 4.75%). 메모리 단일 종목(MU)이 5위로 올라와 있어, 과거 QQQ보다 경기순환 반도체 비중이 높은 구성이다. 플랫폼 기업의 네트워크 효과와 높은 ROIC는 구조적이다. 반면 반도체, 특히 메모리 이익은 공급 사이클에 묶여 있다.\",\"structuralVsCyclical\":\"혼합형이다. 소프트웨어, 플랫폼, 클라우드 이익은 구조적 성장에 가깝다. AI 반도체와 메모리 이익은 설비투자 사이클과 가격 사이클에 노출된 경기순환 성분이다. 컨센서스 성장률 43%(차기 12개월), 2027 +32%, 2028 +20%(Scotia 인용)의 상당 부분이 이 경기순환 성분에서 나온다. 그래서 지금의 낮은 P/E 일부는 '정점 이익에 붙은 낮은 배수'일 수 있다.\",\"currentState\":\"NDX는 2026-10-06 사상 최고 31,224에서 2026-11-20 종가 25,029까지 19.8% 하락했다. 이후 일부 반등해 2026-12-07 26,454로, 고점 대비 약 -15%다. Forward P/E는 2026-10-06 약 22.3배에서 2026-11-20 16.75배(Nasdaq 공식 수치)로 내려왔고, 12-07에는 약 18.5배(XTB)다. 2027·2028 이익 추정치는 10월 이후 오히려 각각 +2.6%, +3.6% 올랐다. 하락은 배수 압축에서 나왔고 이익 하향은 아직 없다. 매크로: 10년물 약 5.0%, Fed는 12-09에 25bp 인상(4.00~4.25%)이 사실상 확실하고 2027년 추가 인상이 예상된다. SOX는 6월 고점 대비 -42.5%(11-26), NVDA는 11월 -27%, MU는 고점 대비 약 -50%다.\",\"shareholderCash\":{\"metric\":\"QQQ 분배금(지수 배당에서 보수를 뺀 값) 연환산\",\"annualValue\":3.01,\"unit\":\"USD/주\",\"basis\":\"직전 분기 분배금 $0.7514(배당락 2026-09-21)×4. 배당수익률은 약 0.46%다. 2026-12-21 배당락 예정분은 미공시이며, 추정치는 $0.79 내외다. 자사주 매입은 지수 EPS에 반영되어 있어 제외했다.\"},\"currentImplied\":{\"metric\":\"NDX 합산 forward NTM EPS (QQQ 주당 환산)\",\"metricPeriod\":\"NTM 2026-12~2027-11 (≈CY2027)\",\"metricValue\":36.0,\"impliedMultiple\":18.05,\"requiredToMatchEtf\":\"(1) 현금(T-bill) 대비: Fed 인상 후 1년 T-bill 약 4.2% 가정 시 24개월 누적 약 8.6%다. QQQ가 이를 맞추려면 2028-12 가격이 약 $700(누적 분배금 약 $6 포함 시)이어야 한다. 배수가 18배로 유지되면 CY2029 EPS가 ≥$38.9여야 한다. 지금 NTM 36 대비 2년간 +8%만 있으면 되므로, 컨센서스 2027(+32%)을 크게 깎아도 달성 가능하다. 배수가 16배(11월 저점)로 내려가면 ≥$43.8이 필요하다. (2) SPY 대비: S&P 500의 forward P/E는 약 17.2~17.5배이고 forward EPS는 약 $419(StreetStats, 12-04), CY2027 성장률은 +16.5%(FactSet 12-04)다. QQQ의 S&P 대비 배수 프리미엄은 약 3~5%로 역사적으로 낮다. 따라서 상대 배수가 유지된다는 전제에서 NDX의 NTM EPS 성장이 S&P와 비슷하기만 하면(연 12~16%) SPY와 같은 수익을 낸다. 컨센서스 갭(32% 대 16.5%)의 절반 이상이 실현되면 QQQ가 우위다. (3) SPMO 대비: SPMO의 현재 구성과 배수는 확인하지 못했다. 다만 모멘텀 지수는 반기 리밸런싱에서 AI 반도체 비중을 줄일 수 있다. 그 경우 반도체 반등에 대한 노출은 QQQ가 더 크다.\"},\"priceRequires\":\"현재 약 18배는 다음을 반영한다. 컨센서스 CY2027 성장(+32%)이 대부분 실현되더라도 그 이익이 지속되지 않는다고 보는 시장의 의심, 그리고 10년물 5%와 Fed 인상 사이클의 할인율이다. 현재 가격이 정당화되려면 반도체 이익 하향이 제한적이어야 하고(지수 NTM EPS 하향이 -10% 이내), 금리가 더 급등하지 않아야 한다.\",\"expectationGap\":\"애널리스트 이익 추정은 상승 중이다(10월 이후 2027 +2.6%, 2028 +3.6%). 가격은 고점 대비 -15%다. 시장은 메모리·AI 설비투자 정점에 따른 이익 하향을 선반영하고 있다. 기준 시나리오는 CY2027 컨센서스를 약 7% 깎고, 이후 연 10% 성장과 20배 배수(10년 평균 24배보다 낮은 금리 조정치)를 가정한다. 이 가정에서도 24개월 약 +26%로 현금 대비 우위다. 이익 하향 폭에 따라 결과의 분산이 크다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"ETF라 희석이 없다. 구성 기업 차원에서는 하이퍼스케일러들이 FCF의 큰 몫을 AI 설비투자에 재투자하고 있다(이 재투자가 반도체 매출의 원천이다). 그 자금조달(회사채, 리스) 증가가 11월 매도의 원인 중 하나로 거론된다. 주식보상 희석은 대형 기술주에서 자사주 매입으로 대부분 상쇄된다(지수 EPS에 반영). 운용보수 0.18%/년은 분배금과 NAV에 반영된다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"NDX 합산 forward NTM EPS (QQQ 주당 환산)\",\"metricPeriod\":\"NTM 2029-01~12 (FY2029)\",\"metricValue\":31.0,\"multiple\":16.0,\"multipleBasis\":\"Nasdaq 공식 forward P/E 저점 16.75(2026-11-20), 2018 4분기와 코로나 저점 약 17~18배 근방. 10년물 5% 이상과 반도체 하강이 겹치는 국면의 하단이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5.8,\"impliedPrice\":496.0,\"impliedTotalReturn\":-0.228,\"assumptions\":\"메모리 가격 반전과 하이퍼스케일러 설비투자 정체가 함께 온다. 반도체 이익이 2019·2023년형으로 급감해 CY2027 실적이 컨센서스를 크게 밑돌고 CY2028에 역성장한다. CY2029 EPS는 31로, CY2026 추정(약 27)보다 약 15% 높은 수준에 그친다. Fed가 2027년 상반기 추가 인상(약 75bp)을 하고 10년물은 5% 이상을 유지한다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"NDX 합산 forward NTM EPS (QQQ 주당 환산)\",\"metricPeriod\":\"NTM 2029-01~12 (FY2029)\",\"metricValue\":40.6,\"multiple\":20.0,\"multipleBasis\":\"NDX forward P/E 10년 평균 약 24배(Nasdaq), 같은 기간 S&P 500 10년 평균 19.1배(FactSet). 10년물이 그 10년 평균(약 2.5~3%)보다 약 2%p 높다는 점을 감안해 평균보다 낮게 잡았고, 현재 18배와 10년 평균 사이로 정했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":6.2,\"impliedPrice\":812.0,\"impliedTotalReturn\":0.259,\"assumptions\":\"CY2027 이익은 컨센서스(약 36)에서 약 7% 깎인 33.5이고 반도체 정상화를 반영한다. 2028·2029년은 각각 +10% 성장한다(플랫폼과 소프트웨어의 구조적 성장, 자사주 매입). 금리는 고점권에서 안정된다. 분배금은 분기 약 $0.76~0.80 × 8회다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"NDX 합산 forward NTM EPS (QQQ 주당 환산)\",\"metricPeriod\":\"NTM 2029-01~12 (FY2029)\",\"metricValue\":51.0,\"multiple\":22.0,\"multipleBasis\":\"10년 평균 약 24배를 조금 밑돈다. 2026-10 고점 22.3배와 같은 수준이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":6.6,\"impliedPrice\":1122.0,\"impliedTotalReturn\":0.737,\"assumptions\":\"컨센서스가 실현된다: CY2027 약 36, 2028 +20%(43.2), 2029 +18%. AI 수요가 공급 부족을 유지하고 메모리 가격 하락은 제한적이다. 인플레이션이 진정되어 2027년 하반기 Fed가 인상을 멈추고 10년물이 4.5% 근방으로 내려온다.\"}],\"horizonView\":{\"6\":\"매크로(Fed 추가 인상 경로, 10년물 5%)와 반도체 실적 가이던스(MU FQ1, NVDA 2027-02)에 좌우되는 구간이다. 변동성이 높아 방향을 신뢰하기 어렵다.\",\"12\":\"CY2027 실적이 컨센서스에서 얼마나 깎이는지가 드러난다. 배수 18배는 하단에 가까워 하향이 10% 이내라면 상방이 우세하다.\",\"24\":\"최적 기간이다. 반도체 사이클 정상화 여부와 금리 고점이 함께 판가름 나고, 기간 말 NTM(FY2029)이 정상화된 이익을 반영한다.\",\"36\":\"플랫폼과 소프트웨어의 구조적 성장이 지배하는 구간이다. 집중도가 높아 AI 투자 수익화의 실패나 성공에 결과가 크게 갈린다.\",\"60\":\"역사적으로 NDX는 장기 이익 성장이 S&P를 웃돌았다. 다만 현재 구성은 반도체 비중이 높아 경로 변동성이 크다. 장기 보유 시 SPY 대비 초과수익 가능성은 있으나 보장되지 않는다.\"},\"falsifiers\":[{\"id\":\"QQQ-F1\",\"metric\":\"NDX 합산 forward 12M EPS 변화율 (2026-12 초 수준 대비)\",\"comparator\":\"<\",\"threshold\":-10,\"unit\":\"%\",\"source\":\"Nasdaq Global Indexes 월간 Market Update / FactSet·Bloomberg 컨센서스\",\"checkAt\":\"2027-03-01\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"QQQ-F2\",\"metric\":\"미국 10년물 국채 수익률\",\"comparator\":\">\",\"threshold\":5.75,\"unit\":\"%\",\"source\":\"U.S. Treasury Daily Par Yield Curve\",\"checkAt\":\"2027-06-30\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":5.0,\"observedPeriodEnd\":\"2026-12-08\",\"observedDisclosedOn\":\"2026-12-08\"},{\"id\":\"QQQ-F3\",\"metric\":\"NDX forward P/E (같은 출처 기준)\",\"comparator\":\"<\",\"threshold\":15.0,\"unit\":\"배\",\"source\":\"Nasdaq Global Indexes Market Update\",\"checkAt\":\"2027-06-30\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":16.75,\"observedPeriodEnd\":\"2026-11-20\",\"observedDisclosedOn\":\"2026-11-26\"}],\"strengtheners\":[\"Forward P/E 약 18배는 Nasdaq 기준 10년 평균(약 24배) 대비 약 25% 할인이다. 11-20 저점 16.75배는 2018년 4분기 이후 최저 수준이다.\",\"10월 이후 가격은 하락했지만 2027·2028 이익 추정치는 각각 +2.6%, +3.6% 상향됐다. 하락이 이익 하향이 아니라 배수 압축에서 나왔다.\",\"S&P 500 대비 배수 프리미엄이 약 3~5%(18.0 대 17.2~17.5)로 축소됐다. 반면 컨센서스 성장률 격차는 약 2배(2027 +32% 대 +16.5%)다.\",\"상위 플랫폼 기업(MSFT, GOOGL, AAPL, AMZN, META)의 높은 ROIC와 자사주 매입이 지수 주당 EPS를 받친다.\"],\"risks\":[\"메모리 슈퍼사이클 정점: MU가 상위 5위(4.75%)다. 브로커들의 대규모 목표가 하향(BNP $1,700→$775)과 메모리 가격 약세 보도가 나왔다. 반도체 비중이 높아 정점 이익에 배수를 곱하는 위험이 있다.\",\"AI 설비투자 정체와 자금조달 위험: 하이퍼스케일러 차입 증가, CoreWeave 등 2차 수요처의 신용 위험.\",\"금리: Fed가 12-09 인상 후 2027년 상반기 약 79bp 추가 긴축을 시장이 가격에 반영 중이다. 10년물 5% 이상이 지속되면 장기 성장주 배수가 더 압축된다.\",\"집중: 상위 5종목 약 32%, 반도체와 AI 관련이 지수 이익 성장의 대부분을 차지한다. 단일 테마 위험이다.\",\"출처마다 forward P/E 정의가 달라(16.75~22.6) 배수의 역사 위치 판단에 측정 오차가 있다.\"],\"versusAlternatives\":\"SPY 대비: SPY는 forward P/E 약 17.2~17.5배에 CY2027 성장률 +16.5%다. NDX 구성 대형 기술주를 상당 비중 이미 담고 있어(정확한 중복 비중은 미확인) 두 ETF를 함께 보유하면 노출이 겹친다. QQQ는 같은 배수 근방에서 더 높은 성장을 제공하는 대신 반도체 경기순환 노출과 집중이 더 크다. 지금처럼 배수 프리미엄이 거의 사라진 국면에서는 상대 가치가 QQQ 쪽으로 기운다. 하방 시나리오에서는 QQQ의 하락 폭이 더 크다. SPMO 대비: 모멘텀 전략은 11월 AI 매도 이후 리밸런싱에서 반도체 비중을 줄일 가능성이 있다. 그렇다면 하방 방어는 낫고 반등 포착은 늦다. 현재 구성은 확인하지 못했다. 현금(T-bill 약 4.2%) 대비: 24개월 약 8.6%가 확정이다. QQQ 기준 시나리오는 +26%로 우위지만, 하방 -23%를 감수해야 한다. 결론적으로 QQQ는 SPY 핵심 보유에 더하는 성장 기울기 용도로, 축소 비중이 타당하다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"Nasdaq Global Indexes 원문(2026-11-26 Market Update)과 Invesco 공식 보유 종목 및 분배금 공시로 forward P/E 16.75, 이익 성장 43%, 상위 비중, 12월 분배금을 직접 확인한다. 이번에 Nasdaq 원문은 접속 시간 초과로, Invesco 페이지는 데이터 로드 실패로 확인하지 못했다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"Micron FQ1(2026-11-30 종료 분기) 실적과 가이던스에서 메모리 가격과 마진 추세를 확인한다. 하방 시나리오의 재료이며 매수를 막는 조건은 아니다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-01-15\"},{\"text\":\"NVDA FY2027 4분기 실적(2027-02 예상)과 하이퍼스케일러들의 2027 설비투자 가이던스(2027-01~02)를 확인한다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-03-01\"},{\"text\":\"Fed의 2027년 상반기 추가 인상 경로와 10년물 금리 추이를 확인한다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"}],\"cluster\":\"US_LARGE_CAP_GROWTH_TECH\",\"horizon\":\"24M\",\"validUntil\":\"2027-03-01\",\"nextEvent\":{\"date\":\"2026-12-18\",\"event\":\"Nasdaq-100 연례 재구성(12-21 개장 전 효력 발생) 및 QQQ 분기 분배금 배당락(2026-12-21 예정)\"},\"sources\":[{\"title\":\"Nasdaq-100 Market Update: Beyond the Headlines of a 20% Drawdown\",\"url\":\"https://www.nasdaq.com/articles/global-indexes/beyond-the-headlines-of-20-percent-drawdown\",\"publisher\":\"Nasdaq Global Indexes\",\"published\":\"2026-11-26\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Nasdaq 100 P/E Below Its 2022 Lows: Cheap or a Trap?\",\"url\":\"https://admiralmarkets.com/analytics/traders-blog/nasdaq-100-pe-ratio-below-2022-lows\",\"publisher\":\"Admiral Markets\",\"published\":\"2026-12-03\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"What's next for US100?\",\"url\":\"https://www.xtb.com/en/market-analysis/what-s-next-for-us100\",\"publisher\":\"XTB\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"QQQ fund profile (holdings as of 2026-12-03)\",\"url\":\"https://etf.pionline.com/fund/QQQ\",\"publisher\":\"Pensions & Investments\",\"published\":\"2026-12-03\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Invesco QQQ Trust fact sheet (as of 2026-03-31)\",\"url\":\"https://www.tiscoasset.com/wp-content/uploads/Invesco_QQQ_Trus.pdf?ver=2\",\"publisher\":\"Invesco (hosted by TISCO)\",\"published\":\"2026-03-31\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Invesco QQQ – About\",\"url\":\"https://www.invesco.com/qqq-etf/en/about.html\",\"publisher\":\"Invesco\",\"published\":\"unknown\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"FactSet Earnings Insight (2026-12-04 edition)\",\"url\":\"https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf\",\"publisher\":\"FactSet\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Scotia Wealth Manager Rams Up on Nasdaq-100 and ASML Amid Low Valuations\",\"url\":\"https://ca.headtopics.com/news/scotia-wealth-manager-rams-up-on-nasdaq-100-and-asml-amid-90600442\",\"publisher\":\"HeadTopics (Scotia 인용)\",\"published\":\"unknown (2026-12 추정)\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Stock Market Valuation - S&P 500\",\"url\":\"https://streetstats.finance/valuation/market\",\"publisher\":\"StreetStats\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Stock market today: live updates (Fed decision)\",\"url\":\"https://cnbc.com/2026/12/08/stock-market-today-live-updates.html\",\"publisher\":\"CNBC\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Micron vs Nvidia: Is the Memory Maker a Better Buy Than the AI Chip Giant?\",\"url\":\"https://247wallst.com/investing/2026/11/30/micron-vs-nvidia-is-the-memory-maker-a-better-buy-than-the-ai-chip-giant/\",\"publisher\":\"24/7 Wall St.\",\"published\":\"2026-11-30\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Memory Chip Stocks Plunge: Micron Drops 11% as Selloff Spreads to Asia\",\"url\":\"https://nglobenews.com/en/article/us-memory-chip-selloff-micron-11-percent-asia-rout-2026-11-25\",\"publisher\":\"N Globe News\",\"published\":\"2026-11-25\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Invesco QQQ Trust Dividends\",\"url\":\"https://www.stockmarketguides.com/dividends/QQQ\",\"publisher\":\"StockMarketGuides\",\"published\":\"unknown\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Nasdaq 100 P/E Falls to 17.3x\",\"url\":\"https://www.boycewealth.com/thought-leadership/the-nasdaq-100-s-p-e-fell-to-17-3x-charts-and-chat-nov-29-2026\",\"publisher\":\"Boyce Wealth\",\"published\":\"2026-11-29\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"(1) 지수 forward EPS는 공시값이 아니다. XTB의 18.5배와 NDX 26,454, Nasdaq의 16.75배와 25,029에서 역산했다. QQQ 환산 NTM EPS 36.0은 약 ±4% 오차가 있다. 출처별 forward P/E 정의(블렌디드 NTM, 차기 회계연도)가 달라 값이 16.75~22.6배로 퍼진다. 그래서 같은 출처끼리만 비교했다. (2) Nasdaq 원문은 접속 시간 초과로 직접 열지 못했다. 16.75배, 43% 성장, 10년 평균 약 24배는 Admiral Markets와 검색 요약을 거친 2차 인용이다. (3) 2027 +32%, 2028 +20% 성장 컨센서스는 Scotia를 인용한 2차 기사에서 나왔고 날짜를 확인하지 못했다. CY2026 기준 EPS 약 27은 이 성장률로 역산한 값이다. (4) FactSet 12-04 PDF는 텍스트 추출에 실패했다. S&P 17.5배와 CY2027 +16.5%는 검색 요약에 의존한다. (5) 12월 분배금 금액은 미공시다. 직전 분기 $0.7514도 2차 사이트 기준이다. (6) Fed 12-09 결정은 기준일 당일 보도라 결과 수치(4.00~4.25%)의 확정성이 제한적이다. (7) SPY와 NDX의 중복 비중, SPMO 현재 구성은 확인하지 못했다. (8) 시나리오의 이익 경로와 배수는 분석가 가정이며 확률을 붙이지 않았다.\",\"changesVsPrior\":\"이전 판단(priorThesis)과 연구 지식이 패킷에 없어 최초 분석이다. 비교 대상이 없다.\"}\n\n=== REPAIR ROUND ===\n{\"ticker\":\"QQQ\",\"name\":\"Invesco QQQ Trust, Series 1\",\"asOf\":\"2026-12-09\",\"assetType\":\"ETF\",\"priceRef\":{\"date\":\"2026-12-08\",\"close\":649.73,\"currency\":\"USD\"},\"industryMethod\":\"INDEX: 지수 구성 종목의 합산 forward NTM EPS × 지수 forward P/E. 분배금은 지수 배당에서 보수 0.18%를 뺀 값이다. QQQ 주당 EPS는 NDX 지표를 QQQ/NDX 비율(약 1/40.7)로 환산했다. 2026-12-07 NDX 26,454, 2026-12-08 QQQ 649.73으로 비율이 맞는지 확인했다.\",\"mechanism\":\"QQQ는 금융업을 제외한 나스닥 상장 대형주 100개를 시가총액 가중(수정 방식)으로 담는다. 주주 수익은 세 가지에서 나온다: (1) 구성 기업의 이익 성장, 특히 AI 인프라(NVDA, AVGO, MU, AMD 등), 플랫폼(MSFT, GOOGL, AMZN, META), 소비자 기기(AAPL) (2) 지수 배수의 변화 (3) 약 0.46%의 배당. 구성 기업의 대규모 자사주 매입은 지수 주당 EPS 성장에 이미 반영되어 있어 분배금에 따로 넣지 않는다.\",\"chain\":\"하이퍼스케일러 AI 설비투자 → GPU, HBM/DRAM, 네트워킹 매출과 마진(NVDA, MU, AVGO) → 지수 forward EPS 성장. Bloomberg 컨센서스 기준 차기 12개월 +43%로, 10년 평균 18%의 두 배가 넘는다. 반대 방향의 연결도 있다. 설비투자 자금조달 우려와 메모리 가격 정점 우려가 생기면 반도체 이익 하향과 배수 압축이 동시에 온다. 10년물 금리 약 5%와 Fed 재인상은 장기 성장주의 할인율을 높여 배수를 누른다.\",\"industryStructure\":\"상위 5종목이 약 32.4%다(2026-12-03, P&I: NVDA 8.04%, AAPL 7.77%, MSFT 6.11%, GOOGL 5.71%, MU 4.75%). 메모리 단일 종목(MU)이 5위로 올라와 있어, 과거 QQQ보다 경기순환 반도체 비중이 높은 구성이다. 플랫폼 기업의 네트워크 효과와 높은 ROIC는 구조적이다. 반면 반도체, 특히 메모리 이익은 공급 사이클에 묶여 있다.\",\"structuralVsCyclical\":\"혼합형이다. 소프트웨어, 플랫폼, 클라우드 이익은 구조적 성장에 가깝다. AI 반도체와 메모리 이익은 설비투자 사이클과 가격 사이클에 노출된 경기순환 성분이다. 컨센서스 성장률 43%(차기 12개월), 2027 +32%, 2028 +20%(Scotia 인용, 2026-12-09 보도)의 상당 부분이 이 경기순환 성분에서 나온다. 그래서 지금의 낮은 P/E 일부는 '정점 이익에 붙은 낮은 배수'일 수 있다.\",\"currentState\":\"NDX는 2026-10-06 사상 최고 31,224에서 2026-11-20 종가 25,029까지 19.8% 하락했다. 이후 일부 반등해 2026-12-07 26,454로, 고점 대비 약 -15%다. Forward P/E는 2026-10-06 약 22.3배에서 2026-11-20 16.75배(Nasdaq 공식 수치)로 내려왔고, 12-07에는 약 18.5배(XTB)다. 2027·2028 이익 추정치는 10월 이후 오히려 각각 +2.6%, +3.6% 올랐다. 하락은 배수 압축에서 나왔고 이익 하향은 아직 없다. 매크로: 10년물 약 5.0%, Fed는 12-09에 25bp 인상(4.00~4.25%)이 사실상 확실하고 2027년 추가 인상이 예상된다. SOX는 6월 고점 대비 -42.5%(11-26), NVDA는 11월 -27%, MU는 고점 대비 약 -50%다.\",\"shareholderCash\":{\"metric\":\"QQQ 분배금(지수 배당에서 보수를 뺀 값) 연환산\",\"annualValue\":3.01,\"unit\":\"USD/주\",\"basis\":\"직전 분기 분배금 $0.7514(배당락 2026-09-21, 지급 2026-10-08)×4. 이 금액은 발행일 표시가 없는 2차 집계 사이트들에서 일치하게 확인됐고, Invesco 원천으로는 확인하지 못했다. 배당수익률은 약 0.46%다. 2026-12-21 배당락 예정분은 미공시이며, 추정치는 $0.79 내외다. 자사주 매입은 지수 EPS에 반영되어 있어 제외했다.\"},\"currentImplied\":{\"metric\":\"NDX 합산 forward NTM EPS (QQQ 주당 환산)\",\"metricPeriod\":\"NTM 2026-12~2027-11 (≈CY2027)\",\"metricValue\":36.0,\"impliedMultiple\":18.05,\"requiredToMatchEtf\":\"(1) 현금(T-bill) 대비: Fed 인상 후 1년 T-bill 약 4.2% 가정 시 24개월 누적 약 8.6%다. QQQ가 이를 맞추려면 2028-12 가격이 약 $700(누적 분배금 약 $6 포함 시)이어야 한다. 배수가 18배로 유지되면 CY2029 EPS가 ≥$38.9여야 한다. 지금 NTM 36 대비 2년간 +8%만 있으면 되므로, 컨센서스 2027(+32%)을 크게 깎아도 달성 가능하다. 배수가 16배(11월 저점)로 내려가면 ≥$43.8이 필요하다. (2) SPY 대비: S&P 500의 forward P/E는 약 17.2~17.5배이고 forward EPS는 약 $419(StreetStats, 12-04), CY2027 성장률은 +16.5%(FactSet 12-04)다. QQQ의 S&P 대비 배수 프리미엄은 약 3~5%로 역사적으로 낮다. 따라서 상대 배수가 유지된다는 전제에서 NDX의 NTM EPS 성장이 S&P와 비슷하기만 하면(연 12~16%) SPY와 같은 수익을 낸다. 컨센서스 갭(32% 대 16.5%)의 절반 이상이 실현되면 QQQ가 우위다. (3) SPMO 대비: SPMO의 현재 구성과 배수는 확인하지 못했다. 다만 모멘텀 지수는 반기 리밸런싱에서 AI 반도체 비중을 줄일 수 있다. 그 경우 반도체 반등에 대한 노출은 QQQ가 더 크다.\"},\"priceRequires\":\"현재 약 18배는 다음을 반영한다. 컨센서스 CY2027 성장(+32%)이 대부분 실현되더라도 그 이익이 지속되지 않는다고 보는 시장의 의심, 그리고 10년물 5%와 Fed 인상 사이클의 할인율이다. 현재 가격이 정당화되려면 반도체 이익 하향이 제한적이어야 하고(지수 NTM EPS 하향이 -10% 이내), 금리가 더 급등하지 않아야 한다.\",\"expectationGap\":\"애널리스트 이익 추정은 상승 중이다(10월 이후 2027 +2.6%, 2028 +3.6%). 가격은 고점 대비 -15%다. 시장은 메모리·AI 설비투자 정점에 따른 이익 하향을 선반영하고 있다. 기준 시나리오는 CY2027 컨센서스를 약 7% 깎고, 이후 연 10% 성장과 20배 배수(10년 평균 24배보다 낮은 금리 조정치)를 가정한다. 이 가정에서도 24개월 약 +26%로 현금 대비 우위다. 이익 하향 폭에 따라 결과의 분산이 크다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"ETF라 희석이 없다. 구성 기업 차원에서는 하이퍼스케일러들이 FCF의 큰 몫을 AI 설비투자에 재투자하고 있다(이 재투자가 반도체 매출의 원천이다). 그 자금조달(회사채, 리스) 증가가 11월 매도의 원인 중 하나로 거론된다. 주식보상 희석은 대형 기술주에서 자사주 매입으로 대부분 상쇄된다(지수 EPS에 반영). 운용보수 0.18%/년은 분배금과 NAV에 반영된다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"NDX 합산 forward NTM EPS (QQQ 주당 환산)\",\"metricPeriod\":\"NTM 2029-01~12 (FY2029)\",\"metricValue\":31.0,\"multiple\":16.0,\"multipleBasis\":\"Nasdaq 공식 forward P/E 저점 16.75(2026-11-20), 2018 4분기와 코로나 저점 약 17~18배 근방. 10년물 5% 이상과 반도체 하강이 겹치는 국면의 하단이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5.8,\"impliedPrice\":496.0,\"impliedTotalReturn\":-0.228,\"assumptions\":\"메모리 가격 반전과 하이퍼스케일러 설비투자 정체가 함께 온다. 반도체 이익이 2019·2023년형으로 급감해 CY2027 실적이 컨센서스를 크게 밑돌고 CY2028에 역성장한다. CY2029 EPS는 31로, CY2026 추정(약 27)보다 약 15% 높은 수준에 그친다. Fed가 2027년 상반기 추가 인상(약 75bp)을 하고 10년물은 5% 이상을 유지한다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"NDX 합산 forward NTM EPS (QQQ 주당 환산)\",\"metricPeriod\":\"NTM 2029-01~12 (FY2029)\",\"metricValue\":40.6,\"multiple\":20.0,\"multipleBasis\":\"NDX forward P/E 10년 평균 약 24배(Nasdaq), 같은 기간 S&P 500 10년 평균 19.1배(FactSet). 10년물이 그 10년 평균(약 2.5~3%)보다 약 2%p 높다는 점을 감안해 평균보다 낮게 잡았고, 현재 18배와 10년 평균 사이로 정했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":6.2,\"impliedPrice\":812.0,\"impliedTotalReturn\":0.259,\"assumptions\":\"CY2027 이익은 컨센서스(약 36)에서 약 7% 깎인 33.5이고 반도체 정상화를 반영한다. 2028·2029년은 각각 +10% 성장한다(플랫폼과 소프트웨어의 구조적 성장, 자사주 매입). 금리는 고점권에서 안정된다. 분배금은 분기 약 $0.76~0.80 × 8회다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"NDX 합산 forward NTM EPS (QQQ 주당 환산)\",\"metricPeriod\":\"NTM 2029-01~12 (FY2029)\",\"metricValue\":51.0,\"multiple\":22.0,\"multipleBasis\":\"10년 평균 약 24배를 조금 밑돈다. 2026-10 고점 22.3배와 같은 수준이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":6.6,\"impliedPrice\":1122.0,\"impliedTotalReturn\":0.737,\"assumptions\":\"컨센서스가 실현된다: CY2027 약 36, 2028 +20%(43.2), 2029 +18%. AI 수요가 공급 부족을 유지하고 메모리 가격 하락은 제한적이다. 인플레이션이 진정되어 2027년 하반기 Fed가 인상을 멈추고 10년물이 4.5% 근방으로 내려온다.\"}],\"horizonView\":{\"6\":\"매크로(Fed 추가 인상 경로, 10년물 5%)와 반도체 실적 가이던스(MU FQ1, NVDA 2027-02)에 좌우되는 구간이다. 변동성이 높아 방향을 신뢰하기 어렵다.\",\"12\":\"CY2027 실적이 컨센서스에서 얼마나 깎이는지가 드러난다. 배수 18배는 하단에 가까워 하향이 10% 이내라면 상방이 우세하다.\",\"24\":\"최적 기간이다. 반도체 사이클 정상화 여부와 금리 고점이 함께 판가름 나고, 기간 말 NTM(FY2029)이 정상화된 이익을 반영한다.\",\"36\":\"플랫폼과 소프트웨어의 구조적 성장이 지배하는 구간이다. 집중도가 높아 AI 투자 수익화의 실패나 성공에 결과가 크게 갈린다.\",\"60\":\"역사적으로 NDX는 장기 이익 성장이 S&P를 웃돌았다. 다만 현재 구성은 반도체 비중이 높아 경로 변동성이 크다. 장기 보유 시 SPY 대비 초과수익 가능성은 있으나 보장되지 않는다.\"},\"falsifiers\":[{\"id\":\"QQQ-F1\",\"metric\":\"NDX 합산 forward 12M EPS 변화율 (2026-12 초 수준 대비)\",\"comparator\":\"<\",\"threshold\":-10,\"unit\":\"%\",\"source\":\"Nasdaq Global Indexes 월간 Market Update / FactSet·Bloomberg 컨센서스\",\"checkAt\":\"2027-03-01\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"QQQ-F2\",\"metric\":\"미국 10년물 국채 수익률\",\"comparator\":\">\",\"threshold\":5.75,\"unit\":\"%\",\"source\":\"U.S. Treasury Daily Par Yield Curve\",\"checkAt\":\"2027-06-30\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":5.0,\"observedPeriodEnd\":\"2026-12-08\",\"observedDisclosedOn\":\"2026-12-08\"},{\"id\":\"QQQ-F3\",\"metric\":\"NDX forward P/E (같은 출처 기준)\",\"comparator\":\"<\",\"threshold\":15.0,\"unit\":\"배\",\"source\":\"Nasdaq Global Indexes Market Update\",\"checkAt\":\"2027-06-30\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":16.75,\"observedPeriodEnd\":\"2026-11-20\",\"observedDisclosedOn\":\"2026-11-26\"}],\"strengtheners\":[\"Forward P/E 약 18배는 Nasdaq 기준 10년 평균(약 24배) 대비 약 25% 할인이다. 11-20 저점 16.75배는 2018년 4분기 이후 최저 수준이다.\",\"10월 이후 가격은 하락했지만 2027·2028 이익 추정치는 각각 +2.6%, +3.6% 상향됐다. 하락이 이익 하향이 아니라 배수 압축에서 나왔다.\",\"S&P 500 대비 배수 프리미엄이 약 3~5%(18.0 대 17.2~17.5)로 축소됐다. 반면 컨센서스 성장률 격차는 약 2배(2027 +32% 대 +16.5%)다.\",\"상위 플랫폼 기업(MSFT, GOOGL, AAPL, AMZN, META)의 높은 ROIC와 자사주 매입이 지수 주당 EPS를 받친다.\"],\"risks\":[\"메모리 슈퍼사이클 정점: MU가 상위 5위(4.75%)다. 브로커들의 대규모 목표가 하향(BNP $1,700→$775)과 메모리 가격 약세 보도가 나왔다. 반도체 비중이 높아 정점 이익에 배수를 곱하는 위험이 있다.\",\"AI 설비투자 정체와 자금조달 위험: 하이퍼스케일러 차입 증가, CoreWeave 등 2차 수요처의 신용 위험.\",\"금리: Fed가 12-09 인상 후 2027년 상반기 약 79bp 추가 긴축을 시장이 가격에 반영 중이다. 10년물 5% 이상이 지속되면 장기 성장주 배수가 더 압축된다.\",\"집중: 상위 5종목 약 32%, 반도체와 AI 관련이 지수 이익 성장의 대부분을 차지한다. 단일 테마 위험이다.\",\"출처마다 forward P/E 정의가 달라(16.75~22.6) 배수의 역사 위치 판단에 측정 오차가 있다.\"],\"versusAlternatives\":\"SPY 대비: SPY는 forward P/E 약 17.2~17.5배에 CY2027 성장률 +16.5%다. NDX 구성 대형 기술주를 상당 비중 이미 담고 있어(정확한 중복 비중은 미확인) 두 ETF를 함께 보유하면 노출이 겹친다. QQQ는 같은 배수 근방에서 더 높은 성장을 제공하는 대신 반도체 경기순환 노출과 집중이 더 크다. 지금처럼 배수 프리미엄이 거의 사라진 국면에서는 상대 가치가 QQQ 쪽으로 기운다. 하방 시나리오에서는 QQQ의 하락 폭이 더 크다. SPMO 대비: 모멘텀 전략은 11월 AI 매도 이후 리밸런싱에서 반도체 비중을 줄일 가능성이 있다. 그렇다면 하방 방어는 낫고 반등 포착은 늦다. 현재 구성은 확인하지 못했다. 현금(T-bill 약 4.2%) 대비: 24개월 약 8.6%가 확정이다. QQQ 기준 시나리오는 +26%로 우위지만, 하방 -23%를 감수해야 한다. 결론적으로 QQQ는 SPY 핵심 보유에 더하는 성장 기울기 용도로, 축소 비중이 타당하다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"Nasdaq Global Indexes 원문(2026-11-26 Market Update)과 Invesco 공식 보유 종목 및 분배금 공시로 forward P/E 16.75, 이익 성장 43%, 상위 비중, 직전·12월 분배금을 직접 확인한다. 이번에 Nasdaq 원문은 접속 시간 초과로, Invesco 페이지는 데이터 로드 실패로 확인하지 못했다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"Micron FQ1(2026-11-30 종료 분기) 실적과 가이던스에서 메모리 가격과 마진 추세를 확인한다. 하방 시나리오의 재료이며 매수를 막는 조건은 아니다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-01-15\"},{\"text\":\"NVDA FY2027 4분기 실적(2027-02 예상)과 하이퍼스케일러들의 2027 설비투자 가이던스(2027-01~02)를 확인한다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-03-01\"},{\"text\":\"Fed의 2027년 상반기 추가 인상 경로와 10년물 금리 추이를 확인한다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"}],\"cluster\":\"US_LARGE_CAP_GROWTH_TECH\",\"horizon\":\"24M\",\"validUntil\":\"2027-03-01\",\"nextEvent\":{\"date\":\"2026-12-18\",\"event\":\"Nasdaq-100 연례 재구성(12-21 개장 전 효력 발생) 및 QQQ 분기 분배금 배당락(2026-12-21 예정)\"},\"sources\":[{\"title\":\"Nasdaq-100 Market Update: Beyond the Headlines of a 20% Drawdown\",\"url\":\"https://www.nasdaq.com/articles/global-indexes/beyond-the-headlines-of-20-percent-drawdown\",\"publisher\":\"Nasdaq Global Indexes\",\"published\":\"2026-11-26\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Nasdaq 100 P/E Below Its 2022 Lows: Cheap or a Trap?\",\"url\":\"https://admiralmarkets.com/analytics/traders-blog/nasdaq-100-pe-ratio-below-2022-lows\",\"publisher\":\"Admiral Markets\",\"published\":\"2026-12-03\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"What's next for US100?\",\"url\":\"https://www.xtb.com/en/market-analysis/what-s-next-for-us100\",\"publisher\":\"XTB\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"QQQ fund profile (holdings as of 2026-12-03)\",\"url\":\"https://etf.pionline.com/fund/QQQ\",\"publisher\":\"Pensions & Investments\",\"published\":\"2026-12-03\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Invesco QQQ Trust fact sheet (as of 2026-03-31)\",\"url\":\"https://www.tiscoasset.com/wp-content/uploads/Invesco_QQQ_Trus.pdf?ver=2\",\"publisher\":\"Invesco (hosted by TISCO)\",\"published\":\"2026-03-31\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"FactSet Earnings Insight (2026-12-04 edition)\",\"url\":\"https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf\",\"publisher\":\"FactSet\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Scotia Wealth Manager Rams Up on Nasdaq-100 and ASML Amid Low Valuations\",\"url\":\"https://ca.headtopics.com/news/scotia-wealth-manager-rams-up-on-nasdaq-100-and-asml-amid-90600442\",\"publisher\":\"HeadTopics (Scotia 인용)\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Stock Market Valuation - S&P 500\",\"url\":\"https://streetstats.finance/valuation/market\",\"publisher\":\"StreetStats\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Stock market today: live updates (Fed decision)\",\"url\":\"https://cnbc.com/2026/12/08/stock-market-today-live-updates.html\",\"publisher\":\"CNBC\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Micron vs Nvidia: Is the Memory Maker a Better Buy Than the AI Chip Giant?\",\"url\":\"https://247wallst.com/investing/2026/11/30/micron-vs-nvidia-is-the-memory-maker-a-better-buy-than-the-ai-chip-giant/\",\"publisher\":\"24/7 Wall St.\",\"published\":\"2026-11-30\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Memory Chip Stocks Plunge: Micron Drops 11% as Selloff Spreads to Asia\",\"url\":\"https://nglobenews.com/en/article/us-memory-chip-selloff-micron-11-percent-asia-rout-2026-11-25\",\"publisher\":\"N Globe News\",\"published\":\"2026-11-25\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Nasdaq 100 P/E Falls to 17.3x\",\"url\":\"https://www.boycewealth.com/thought-leadership/the-nasdaq-100-s-p-e-fell-to-17-3x-charts-and-chat-nov-29-2026\",\"publisher\":\"Boyce Wealth\",\"published\":\"2026-11-29\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"(1) 지수 forward EPS는 공시값이 아니다. XTB의 18.5배와 NDX 26,454, Nasdaq의 16.75배와 25,029에서 역산했다. QQQ 환산 NTM EPS 36.0은 약 ±4% 오차가 있다. 출처별 forward P/E 정의(블렌디드 NTM, 차기 회계연도)가 달라 값이 16.75~22.6배로 퍼진다. 그래서 같은 출처끼리만 비교했다. (2) Nasdaq 원문은 접속 시간 초과로 직접 열지 못했다. 16.75배, 43% 성장, 10년 평균 약 24배는 Admiral Markets와 검색 요약을 거친 2차 인용이다. (3) 2027 +32%, 2028 +20% 성장 컨센서스는 Scotia를 인용한 2차 기사(HeadTopics, 2026-12-09 15:13 게시, 기준일 당일)에서 나왔고 Scotia 원문은 확인하지 못했다. CY2026 기준 EPS 약 27은 이 성장률로 역산한 값이다. (4) FactSet 12-04 PDF는 텍스트 추출에 실패했다. S&P 17.5배와 CY2027 +16.5%는 검색 요약에 의존한다. (5) 12월 분배금 금액은 미공시다. 직전 분기 $0.7514(배당락 2026-09-21)와 직전 4개 분기 흐름($0.79/0.73/0.81/0.75)은 발행일이 표시되지 않은 2차 집계 사이트(Market Chameleon, DividendRanks, StockMarketGuides)에서 서로 일치하게 확인했다. 발행일을 특정할 수 없어 sources 목록에서는 뺐다. Invesco 원천으로 재확인이 필요하다. (6) Fed 12-09 결정은 기준일 당일 보도라 결과 수치(4.00~4.25%)의 확정성이 제한적이다. (7) SPY와 NDX의 중복 비중, SPMO 현재 구성은 확인하지 못했다. (8) 시나리오의 이익 경로와 배수는 분석가 가정이며 확률을 붙이지 않았다. (9) 발행일을 확인할 수 없는 Invesco 'About' 페이지는 출처에서 뺐다. 상품 구조(비금융 나스닥 대형주 100개, 보수 0.18%)는 2026-03-31 Invesco 팩트시트로 뒷받침된다.\",\"changesVsPrior\":\"이전 판단(priorThesis)과 연구 지식이 패킷에 없어 최초 분석이다. 비교 대상이 없다. 이전 출력에서 바뀐 것은 출처 검증 오류 수정뿐이다. 발행일을 확인할 수 없는 Invesco About 페이지와 StockMarketGuides 출처는 목록에서 뺐다. HeadTopics(Scotia 인용) 기사는 발행일 2026-12-09를 확인해 기재했다. 분석 수치, 시나리오, status는 바뀌지 않았다.\"}",
+ "rawResponseSha256": "313a7ce3e2fa5fa7474c968c0ac050152dbe73c38c827046500b7161828b3932",
+ "runner": "claude-cli headless, web tools only, turns=19, reportedCostUsd=0.699237; repair round turns=4, reportedCostUsd=0.3895532, prior errors=['source published after asOf: https://www.invesco.com/qqq-etf/en/about.html', 'source published after asOf: https://ca.headtopics.com/news/scotia-wealth-manager-rams-up-on-nasdaq-100-and-asml-amid-90600442', 'source published after asOf: https://www.stockmarketguides.com/dividends/QQQ']",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T22:26:01+00:00",
+ "ticker": "QQQ",
+ "valid": true
+}

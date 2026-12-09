@@ -1,0 +1,424 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "2025년 유심 해킹으로 가입자가 이탈하고 요금 감면·보상 비용이 생겼다. 그 결과 2025년 영업이익은 1.07조 원(-41%), 순이익은 3,751억 원(-73%)으로 줄었고 기말배당은 지급하지 않았다. 2026년에는 보상 효과가 사라지면서 ARPU가 회복됐다(3Q26 29,297원, 전년 대비 +22.1%). 영업이익은 3개 분기 연속 5천억 원을 넘었고 분기배당 830원이 재개됐다. 다음 고리는 세 가지다. 4Q26 기말배당과 신규 주주환원정책(늦어도 1Q27), 울산 AIDC 앵커 고객(1H27 목표), 앤트로픽 지분의 매각 또는 보유 결정이다.",
+  "changesVsPrior": "패킷에 이전 판단(priorThesis)과 연구 지식이 없어 첫 분석이다. 비교 대상이 없다. 이번 재출력에서는 검증 오류에 따라 bear 시나리오의 impliedTotalReturn을 −0.1992에서 −0.1227로 바로잡았다. 다른 입력값과 결론은 바꾸지 않았다.",
+  "cluster": "KR_TELECOM_DIVIDEND + AI_STAKE_HOLDCO",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "앤트로픽 보유 주식 수(386만 330주 × 10:1 분할 = 약 3,860만 주, 우선주 전환비율 조정 시 약 4,000만 주 보도)와 회계분류(FVOCI/FVPL), 이연법인세를 DART 반기·3분기 보고서 원문으로 확인해야 한다. 이번에 시도했지만 2차 원천(언론)으로만 확인했다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "3Q26 말 연결 순차입금과 부채비율, 유통주식 수를 DART 3분기 보고서로 확인해야 한다. 이번에 확인하지 못했다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-05-31",
+    "text": "4Q26 기말 DPS와 신규 주주환원정책 발표(늦어도 1Q27). 하방 시나리오와 비중 판단의 재료다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "울산 AIDC 초기 고객 수요 확보와 자금조달 구조 확정(1H27 목표).",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 7.46,
+   "metric": "지배주주 EPS(앤트로픽 평가손익 제외), 앤트로픽 지분 세후가치 차감 후",
+   "metricPeriod": "NTM 2027-01~12 (FY2027E)",
+   "metricValue": 6700,
+   "requiredToMatchEtf": "현재가 71,300원에서 앤트로픽 세후가치 약 21,340원/주를 빼면 통신 본업 가치는 약 49,960원이다. FY2027E EPS 6,700원(애널리스트 가설) 기준 P/E 약 7.5배이고, 앤트로픽을 빼지 않으면 10.6배다. KODEX 200이 24개월간 연 10%(누적 +21%)를 낸다고 가정하자. SKT가 이를 따라가려면 2028-12에 주가와 누적배당 합이 약 86,300원이어야 한다. 누적배당 약 7,080원을 빼면 주가 79,200원이 필요하다. 앤트로픽 가치를 할인해 17,000원/주로 보면 FY2029 EPS 약 6,200원 × 10배, 또는 6,900원 × 9배가 필요하다. 다만 KOSPI 12개월 선행 P/E가 3.2~3.7배까지 낮아진 것은 메모리 업황 정점의 이익을 반영한 결과로 보인다. 그래서 ETF 수익률 가정 자체의 하방 위험이 크다."
+  },
+  "currentState": "3Q26(2026-11-04 발표) 연결 실적은 매출 4조 4,973억 원(+13.1%), 영업이익 5,523억 원, 순이익 4,118억 원(지배주주 4,133억 원)이다. EBITDA는 1조 4,375억 원(마진 32.0%), 9개월 누적 영업이익은 1조 6,559억 원이다. 분기 DPS 830원을 1~3분기 동일하게 지급했다(분기 총액 약 1,768억 원). 회사는 최소 현 수준 배당을 유지하겠다고 했고, 신규 환원정책은 1Q27까지 내놓는다. 주가는 52주 최고 140,300원에서 내려와 앤트로픽 상장 다음 날(11/20) 하루 -13.1%, 그 주 -16.9% 하락했다. 현재 70,000원대다. 반면 앤트로픽 주가는 공모가 83달러에서 116.80달러(12/8 종가)로 올랐다.",
+  "cyclePosition": "NON_CYCLICAL",
+  "dilutionAndReinvestment": "주식보상과 전환증권 희석은 미미한 것으로 보인다. 보통주는 214,790,053주, 자기주식은 약 173만 주로 유통주식은 약 2억 1,306만 주다(2026-08 공시, 2차 원천). 통신 유지 설비투자는 분기 약 4,600억 원(T+B)이고, SK하이퍼 DC 개발 설비투자가 분기 1,486억 원 별도로 들어간다(3Q26). GW급 울산 AIDC와 데이터센터 318MW 이상 목표는 총 투자액을 공개하지 않았다. 연결 부채로 잡히면 이자비용이 늘어 EPS가 줄고, 자회사 지분 매각으로 조달하면 지분이 희석된다. 기준 시나리오에서 FY2029 EPS를 run-rate(약 7,700원)보다 낮은 7,000원으로 둔 것은 이 재투자 비용과 감가상각을 반영한 것이다.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장은 상장 이벤트가 끝난 앤트로픽을 '차익실현이 끝난 테마'로 할인하는 것으로 보인다. 11/20 급락 이후 앤트로픽 주가는 공모가 대비 +41%였지만 SKT 주가는 반등하지 못했다. 동시에 AIDC 대규모 투자로 배당이 줄어들 가능성도 가격에 반영하는 것으로 보인다. 기대와의 격차는 세 가지다. ① 회사는 최소 현 수준 배당을 공언했고 비과세 배당 재원(자본준비금 1.7조 원 이익잉여금 전환)도 마련했다. ② AIDC는 외부 자금(SI/FI, PF)으로 조달하겠다고 했다. ③ 지분을 매각하면 그 대금을 주주가치 제고에 쓰는 방안을 검토하겠다고 했다. 이 셋이 확인되면 할인이 줄어들 수 있다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02 (4Q26 실적)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "연결 분기 영업이익",
+    "observed": 552.3,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "SKT 분기 실적 발표(IR)",
+    "threshold": 450,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW bn"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "MNO ARPU(MVNO 제외)",
+    "observed": 29297,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "SKT 분기 Investor Briefing",
+    "threshold": 28500,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW/월"
+   },
+   {
+    "checkAt": "2027-05 (1Q27 배당결정)",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "분기 주당배당금(1~3분기)",
+    "observed": 830,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "SKT 이사회 배당결정 공시(DART)",
+    "threshold": 830,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW/주"
+   },
+   {
+    "checkAt": "분기 말",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "앤트로픽(NASDAQ: ANT) 주가",
+    "observed": 116.8,
+    "observedDisclosedOn": "2026-12-08",
+    "observedPeriodEnd": "2026-12-08",
+    "onCross": "REVIEW",
+    "source": "NASDAQ 종가",
+    "threshold": 60,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "핸드셋 가입자 수",
+    "observed": 21916,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "SKT 분기 Investor Briefing",
+    "threshold": 21500,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "천 명"
+   },
+   {
+    "checkAt": "2027-03 (사업보고서)",
+    "comparator": ">",
+    "id": "F6",
+    "metric": "연결 순차입금/EBITDA",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "SKT 분기보고서(DART)",
+    "threshold": 2.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "배"
+   }
+  ],
+  "horizon": "24M (2026-12 ~ 2028-12)",
+  "horizonView": {
+   "12": "2027 회계연도 연간 배당이 3,540원으로 회복되는지가 확인된다. 통신 본업만 봐도 7.5배에서 9~10배로 재평가될 여지가 있다. 연 4.7~5% 배당이 기본 수익을 받쳐준다.",
+   "24": "최적 기간이다. 정상화된 배당 8개 분기를 받고, AIDC 고객 계약 여부와 앤트로픽 지분 처리(매각·환원 또는 보유)가 결정되면서 할인이 해소될 수 있다. 기준 시나리오 총수익은 약 +32%, 하방은 약 −12%다.",
+   "36": "AIDC 가동(2029년 하반기) 직전이라 설비투자 부담이 정점일 가능성이 있다. 투자 회수 전 단계여서 EPS가 눌릴 수 있다. 앤트로픽 가치의 변동이 결과를 크게 좌우한다.",
+   "6": "4Q26 실적과 신규 주주환원정책(늦어도 1Q27), 울산 AIDC 초기 수요 확보 여부(1H27 목표)가 핵심이다. 앤트로픽 주가와 상관관계가 커서 변동성이 높다. 배당 2회(4Q26, 1Q27)를 감안하면 하방은 제한적이지만 방향성은 앤트로픽 주가와 정책 발표에 달려 있다.",
+   "60": "AIDC와 해저케이블(2029년) 매출이 실적에 반영되는 시기다. 성장 통신·인프라 사업자로 다시 평가받을 수 있지만, 고객 계약 조건(장기 take-or-pay 여부)이 확인되지 않아 추정 근거가 약하다."
+  },
+  "industryMethod": "TELECOM_UTILITY: 통신 본업은 지배주주 귀속 EPS에 forward P/E를 곱해 평가한다. 본업의 순차입금은 이자비용 형태로 EPS에 이미 반영돼 있다. 상장 지분인 앤트로픽 약 3,860만 주는 비영업자산으로 따로 더하고, 이연법인세 가정치 24.2%를 뺀 금액을 쓴다. 이 금액은 스키마상 netCashPerShare 칸에 넣었다. 현금이 아니라 상장 주식 가치라는 점에 주의해야 한다. 배당은 분기 DPS를 합산한다.",
+  "industryStructure": "SKT, KT, LG유플러스 3사 과점이다. 알뜰폰과 단통법 폐지 이후의 보조금 경쟁이 마진을 흔드는 변수다. 5G 보급률이 80%를 넘어 가입자 성장은 거의 없고, 성장은 ARPU와 유선(SKB 매출 +2.6%, 영업이익 +51%)에서 나온다. AIDC는 LG유플러스(파주 누적 2.75조 원 이상)와 경쟁하고, 실제 수요는 글로벌 하이퍼스케일러 계약에 달려 있다.",
+  "mechanism": "국내 이동통신 1위 사업자다(핸드셋 가입자 2,191.6만 명, 5G 비중 83%). 규제로 3사 과점 구조가 유지되는 시장에서 가입자 × ARPU로 현금이 나온다. 설비투자는 연 1.8조 원 안팎(T+B)으로 안정적이고, 남는 현금 대부분을 분기 배당으로 돌려준다. 여기에 두 가지 옵션이 붙어 있다. 하나는 AIDC(SK하이퍼, SK호라이즌)다. 다른 하나는 2026-11-19 나스닥에 상장한 앤트로픽 지분이다.",
+  "name": "SK텔레콤",
+  "nextEvent": {
+   "date": "2027-02-05 (예상, 전년 4Q25 발표일 기준 추정)",
+   "event": "4Q26·FY2026 실적 발표, 기말배당 결정, 주주환원정책 업데이트 가능"
+  },
+  "priceRef": {
+   "close": 71300.0,
+   "currency": "KRW",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "현재 주가가 정당화되려면 다음 세 가지가 필요하다. (1) 통신 본업이 해킹 이전 수준 이상의 EPS(6,500~7,000원)를 유지한다. (2) 배당이 연 3,300원 이상으로 유지된다. (3) 앤트로픽 지분이 현재 시가의 대략 절반 이상 가치를 지킨다. 통신 본업에 매겨진 7.5배 수준의 P/E는 국내 통신사의 역사 범위(대략 9~12배)보다 낮다. 그래서 가격은 앤트로픽 가치를 할인하거나 AIDC 투자 부담을 반영하고 있다고 해석한다.",
+  "risks": [
+   "해킹 사고 관련 집단소송과 추가 규제 제재(신뢰성 사건이 재발하면 논거 붕괴)",
+   "보조금 경쟁 재개로 마케팅 비용이 늘고 가입자가 이탈할 위험(3Q26 핸드셋 가입자 전분기 대비 -5.4만 명)",
+   "AIDC 투자액이 공개되지 않은 상태에서 고객 없이 선투자하거나 연결 부채가 늘어 배당 여력이 줄어들 위험",
+   "앤트로픽 주가 변동성과 지분가치 할인. 락업 조건과 보통주 전환비율이 확인되지 않았다",
+   "정부의 통신비 인하 압력, 주파수 재할당 대가",
+   "KOSPI 대형주로 수급이 쏠리면서 상대수익률이 부진할 위험"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "보조금 경쟁이 재개되고 ARPU 회복이 멈춘다. AIDC가 연결 이자비용과 감가상각을 늘려 EPS는 5,800원에 머문다. 앤트로픽 주가가 50% 하락해 세후 약 10,700원/주가 된다. 4Q26 DPS는 830원이고, 이후 7개 분기는 660원으로 줄어든다(누적 5,450원). 계산: 57,100 = 5,800 × 8 + 10,700. 총수익 = (57,100 + 5,450) / 71,300 − 1 = −12.3%.",
+    "cumulativeDistributionsPerShare": 5450,
+    "horizonMonths": 24,
+    "impliedPrice": 57100,
+    "impliedTotalReturn": -0.1227,
+    "metric": "지배주주 EPS(앤트로픽 평가손익 제외)",
+    "metricPeriod": "FY2029E (2029-01~12)",
+    "metricValue": 5800,
+    "multiple": 8.0,
+    "multipleBasis": "국내 통신 3사 forward P/E 역사 하단(약 8~9배)이다. 해킹 직후 신뢰가 떨어졌던 구간과 현재 본업 implied 7.5배를 참고했다. 애널리스트 가설이다.",
+    "name": "bear",
+    "netCashPerShare": 10700
+   },
+   {
+    "assumptions": "통신 이익이 정상 궤도를 유지한다(분기 영업이익 약 5천억 원, 3Q26 지배주주 순이익 run-rate 약 7,760원/주에서 AIDC 비용을 반영해 7,000원). 앤트로픽은 현 시가 세후 21,340원/주에서 재투자·보유 할인 20%를 적용해 17,000원으로 본다. DPS는 '예년 수준' 3,540원으로 회복된다: 4Q26 1,050원 + 2027년 3,540원 + 2028년 1~3분기 2,490원. 계산: 87,000 = 7,000 × 10 + 17,000. 총수익 = (87,000 + 7,080) / 71,300 − 1 = +31.9%.",
+    "cumulativeDistributionsPerShare": 7080,
+    "horizonMonths": 24,
+    "impliedPrice": 87000,
+    "impliedTotalReturn": 0.3195,
+    "metric": "지배주주 EPS(앤트로픽 평가손익 제외)",
+    "metricPeriod": "FY2029E (2029-01~12)",
+    "metricValue": 7000,
+    "multiple": 10.0,
+    "multipleBasis": "해킹 이전(2023~24년) SKT의 forward P/E는 대략 10~11배였다(주가 5.5~6만 원, EPS 약 5,000원대). 국내 통신 동종사 범위 9~11배의 중간이다. 애널리스트 가설이며, 해당 역사 범위는 1차 원천으로 재확인하지 못했다.",
+    "name": "base",
+    "netCashPerShare": 17000
+   },
+   {
+    "assumptions": "울산 GW급 AIDC 앵커 고객이 1H27에 확정되고, 외부 자금 조달로 연결 부담을 피한다. 5G SA 기반 ARPU가 오르고 유선이 성장해 EPS는 8,000원이 된다. 앤트로픽은 +30%(세후 27,700원/주)이고, 매각 대금 일부를 환원한다. DPS는 연 4,000원으로 오른다(비과세 배당). 계산: 123,700 = 8,000 × 12 + 27,700. 총수익 = (123,700 + 8,050) / 71,300 − 1 = +84.8%.",
+    "cumulativeDistributionsPerShare": 8050,
+    "horizonMonths": 24,
+    "impliedPrice": 123700,
+    "impliedTotalReturn": 0.8478,
+    "metric": "지배주주 EPS(앤트로픽 평가손익 제외)",
+    "metricPeriod": "FY2029E (2029-01~12)",
+    "metricValue": 8000,
+    "multiple": 12.0,
+    "multipleBasis": "국내 통신사 역사 상단(약 12배)이다. AIDC 장기 계약이 확보되면 성장 프리미엄이 붙는다고 가정했다. 애널리스트 가설이다.",
+    "name": "bull",
+    "netCashPerShare": 27700
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 3320,
+   "basis": "2026년 1~3분기 DPS가 각 830원으로 확정됐다(1차 원천). 830 × 4를 연 환산했다. 4Q26 기말 DPS는 미정이다. 해킹 이전 연간 DPS 3,540원(2027E 3,590원, 삼성증권 2026-04 추정)이 회사가 말한 '예년 수준'이다. 현재가 기준 배당수익률은 4.7%(3,320원)~5.0%(3,540원)다. 자사주 매입은 없어 분배금에 넣지 않았다.",
+   "metric": "분기배당 연환산 DPS(보통주)",
+   "unit": "KRW/주"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-04",
+    "publisher": "SK텔레콤 뉴스룸",
+    "title": "SK텔레콤, 2026년 3분기 실적 발표… 통신·AI 두 축으로 성장세 지속",
+    "url": "https://news.sktelecom.com/232790"
+   },
+   {
+    "accessed": "2026-12-09 (403, 본문 미확인)",
+    "primary": true,
+    "published": "2026-11-04",
+    "publisher": "SK Telecom IR",
+    "title": "SK Telecom Announces Q3 2026 Results (Press Release)",
+    "url": "https://www.sktelecom.com/img/eng/qua/2026/PressRelease3Q26_Eng.pdf"
+   },
+   {
+    "accessed": "2026-12-09 (PDF 텍스트 추출 실패, 수치는 2차 인용)",
+    "primary": true,
+    "published": "2026-11-04",
+    "publisher": "SK Telecom IR",
+    "title": "Investor Briefing Earnings for Q3 2026",
+    "url": "https://news.sktelecom.com/en/wp-content/uploads/pdfs/3Q26InvestorBriefingENG.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-05-07",
+    "publisher": "SK텔레콤 뉴스룸",
+    "title": "SK텔레콤 2026년 1분기 실적 발표",
+    "url": "https://news.sktelecom.com/224605"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-02-05",
+    "publisher": "SK Telecom IR",
+    "title": "SK텔레콤 4Q25 Press Release(국문)",
+    "url": "https://www.sktelecom.com/img/kor/qua/20260205/PressRelease4Q25_Kor.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "Investing.com",
+    "title": "SK Telecom Q3 2026 slides: revenue up 13%, profitability surges",
+    "url": "https://www.investing.com/news/company-news/sk-telecom-q3-2026-slides-revenue-up-13-profitability-surges-93CH-4997629"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "Investing.com",
+    "title": "Earnings call transcript: SK Telecom Q3 2026",
+    "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-sk-telecom-posts-stronger-q3-2026-revenue-shares-rise-93CH-4997610"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "디지털데일리",
+    "title": "해킹에 주춤했던 SKT, 다시 뛴다…다음 승부처는 GW급 AIDC [컨콜 종합]",
+    "url": "https://www.ddaily.co.kr/page/view/2026110418371229018"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-05-07",
+    "publisher": "디지털데일리",
+    "title": "[컨콜] SKT, 분기 배당 재개",
+    "url": "https://www.ddaily.co.kr/page/view/2026050717082816449"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-23",
+    "publisher": "이투데이",
+    "title": "iM증권 SK텔레콤, 앤트로픽 상장에 주가 급락…2GW AIDC 가치 주목",
+    "url": "https://www.etoday.co.kr/news/view/2651417"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-19",
+    "publisher": "CEO스코어데일리",
+    "title": "앤트로픽 공모가 83달러 확정…SKT 지분가치 4조2700억원 추산",
+    "url": "https://ceoscoredaily.com/page/view/2026111913082963368"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11",
+    "publisher": "톱스타뉴스",
+    "title": "앤트로픽 4조 잭폿…SK텔레콤의 다음 승부는 AI 데이터센터",
+    "url": "https://www.topstarnews.net/news/articleView.html?idxno=16281022"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "Yahoo Finance",
+    "title": "Anthropic, PBC (ANT) quote",
+    "url": "https://sg.finance.yahoo.com/quote/ANT/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-05",
+    "publisher": "중앙이코노미뉴스",
+    "title": "SK텔레콤 주가 12월 1주차 70,600원대 마감",
+    "url": "https://www.joongangenews.com/news/articleView.html?idxno=569087"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-08-27",
+    "publisher": "치킨스탁(DART 공시 재가공)",
+    "title": "SK텔레콤 자기주식처분결정 공시 요약(2026.08.27)",
+    "url": "https://www.chickstockfi.com/disclosures/20260827000390"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-04-14",
+    "publisher": "삼성증권",
+    "title": "SK텔레콤 정상화를 넘어 리레이팅 구간 진입",
+    "url": "https://www.samsungpop.com/common.do?cmd=down&contentType=application%2Fpdf&inlineYn=Y&saveKey=research.pdf&fileName=2010%2F2026041419072029K_02_01.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-02-05",
+    "publisher": "아시아경제",
+    "title": "Operating Profit Plunges 41% Last Year Due to Hacking Fallout",
+    "url": "https://www.asiae.co.kr/en/article/2026020517063656932"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "한국경제",
+    "title": "산타는 저점에서 출발한다…코스피 내년초 랠리 가능성",
+    "url": "https://www.hankyung.com/article/2026120858841"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "네이트뉴스",
+    "title": "\"아직도 싸다\"…코스피 추가 상승 가를 변수는 따로 있다",
+    "url": "https://news.nate.com/view/20261204n03986"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-03",
+    "publisher": "이투데이",
+    "title": "[환율마감] 원·달러 2년2개월만 최저, 장중 1320원 하회",
+    "url": "https://etoday.co.kr/news/view/2656584"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "4Q26 기말 DPS가 1,050원 이상으로 정해져 연간 3,540원(예년 수준)을 회복하는 경우",
+   "신규 주주환원정책에 조정 순이익 50% 이상 배당이나 자사주 매입·소각이 명시되는 경우",
+   "울산 AIDC 글로벌 고객과 장기 계약을 체결하고 외부 자본(SI/FI, PF)으로 연결 부채 부담을 피하는 구조가 확정되는 경우",
+   "앤트로픽 지분 일부를 매각하고 그 대금을 특별배당이나 소각으로 환원하는 경우",
+   "5G SA 상용화(2026-12) 이후 ARPU가 전분기 대비 계속 상승하는 경우"
+  ],
+  "structuralVsCyclical": "통신 본업은 경기 둔감형이다. 2025~26년 이익 급변동은 경기 순환이 아니라 해킹이라는 일회성 사건과 그 회복에서 나온 것이다. 3Q26 영업이익 +1,040%는 기저효과다. 따라서 정상 이익 수준은 해킹 이전(2024년 영업이익 약 1.8조 원대)에 최근 분기 실적을 더해 판단한다. AIDC는 구조적 성장 옵션이지만 2029년 하반기 단계적 가동이 목표여서 2029년 이전 이익 기여는 작다.",
+  "ticker": "017670.KS",
+  "uncertainty": "(1) 앤트로픽 가치: 38.6M주 × 116.80달러 × 약 1,330원/달러 ≈ 6.0조 원(28,150원/주). 세율 24.2%를 가정해 세후 약 21,340원/주로 봤다. 주식 수는 언론이 분할을 단순 적용한 값이고, 환율 1,330원은 12/3 환율 기사와 공모가 환산(4.27조/32억 달러)에서 역산했다. 회계분류(FVOCI 추정: 3Q 순이익이 영업이익과 정합)와 락업은 확인하지 못했다. 이 값은 netCashPerShare 칸에 넣었지만 현금이 아닌 상장 지분 가치다. (2) 통신 순차입금(2026E 약 7.4조 원, 삼성증권 추정)은 P/E 방식이라 EPS에 내재돼 있다. 3Q26 실측치는 확인하지 못했다. (3) EPS 6,700원(2027E)과 FY2029E 5,800/7,000/8,000원은 분석가 가설이다. 3Q 이후 컨센서스 EPS는 확인하지 못했다. (4) 4Q26 기말 DPS는 미정이다. (5) KOSPI 선행 P/E 3.2~3.7배는 언론이 인용한 수치로 이례적으로 낮아 재확인이 필요하다. (6) 해킹 관련 소송과 과징금 잔여 부담의 규모는 확인하지 못했다. (7) 12/9 종가 71,300원은 패킷 값을 따랐다. (8) 시나리오 수익률 검산: bear (57,100 + 5,450) / 71,300 − 1 = −0.1227, base (87,000 + 7,080) / 71,300 − 1 = 0.3195, bull (123,700 + 8,050) / 71,300 − 1 = 0.8478.",
+  "validUntil": "2027-02-28",
+  "versusAlternatives": "KT·LG유플러스와 비교하면 SKT는 가입자 1위, 앤트로픽 지분, GW급 AIDC 부지라는 옵션이 있다. 반면 해킹 이후 신뢰 회복이 진행 중이고 AIDC 투자 부담도 가장 크다. LG유플러스는 수요 기반 단계적 증설로 방어력이 높다고 평가받는다(iM증권). KT는 본업 안정성이 비슷하다. 통신 본업 기준 implied P/E 7.5배는 동종사 대비 할인 구간으로 보인다. KODEX 200 대비로는 SKT 비중이 1% 미만(추정, 미확인)이라 ETF로는 이 노출을 거의 얻지 못한다. KOSPI 선행 P/E 3.2~3.7배는 메모리 정점 이익을 반영한 수치일 가능성이 크다. 그래서 SKT는 반도체 사이클과 상관이 낮은 배당 자산으로 분산 효과가 있다. 다만 앤트로픽 지분 때문에 AI 테마 베타는 남아 있다."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "priorStatus": "CONDITIONAL",
+  "priorSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "status": "CONDITIONAL",
+  "statusChanged": false,
+  "sufficiency": "PARTIAL_SECONDARY_SOURCES"
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "industryMethod": "TELECOM_UTILITY",
+  "name": "SK텔레콤",
+  "priceRef": {
+   "close": 71300.0,
+   "currency": "KRW",
+   "date": "2026-12-09",
+   "source": "naver fchart daily"
+  },
+  "region": "KR",
+  "schema": "analysis-packet-v1-noknowledge",
+  "ticker": "017670.KS",
+  "trigger": ""
+ },
+ "packetSha256": "80e92bc3ba81c588b210c3b7f3bf9dad662d62fa6ee5f050e7677d01d73d082c",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\"ticker\":\"017670.KS\",\"name\":\"SK텔레콤\",\"asOf\":\"2026-12-09\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":71300.0,\"currency\":\"KRW\"},\"industryMethod\":\"TELECOM_UTILITY: 통신 본업은 지배주주 귀속 EPS에 forward P/E를 곱해 평가한다. 본업의 순차입금은 이자비용 형태로 EPS에 이미 반영돼 있다. 상장 지분인 앤트로픽 약 3,860만 주는 비영업자산으로 따로 더하고, 이연법인세 가정치 24.2%를 뺀 금액을 쓴다. 이 금액은 스키마상 netCashPerShare 칸에 넣었다. 현금이 아니라 상장 주식 가치라는 점에 주의해야 한다. 배당은 분기 DPS를 합산한다.\",\"mechanism\":\"국내 이동통신 1위 사업자다(핸드셋 가입자 2,191.6만 명, 5G 비중 83%). 규제로 3사 과점 구조가 유지되는 시장에서 가입자 × ARPU로 현금이 나온다. 설비투자는 연 1.8조 원 안팎(T+B)으로 안정적이고, 남는 현금 대부분을 분기 배당으로 돌려준다. 여기에 두 가지 옵션이 붙어 있다. 하나는 AIDC(SK하이퍼, SK호라이즌)다. 다른 하나는 2026-11-19 나스닥에 상장한 앤트로픽 지분이다.\",\"chain\":\"2025년 유심 해킹으로 가입자가 이탈하고 요금 감면·보상 비용이 생겼다. 그 결과 2025년 영업이익은 1.07조 원(-41%), 순이익은 3,751억 원(-73%)으로 줄었고 기말배당은 지급하지 않았다. 2026년에는 보상 효과가 사라지면서 ARPU가 회복됐다(3Q26 29,297원, 전년 대비 +22.1%). 영업이익은 3개 분기 연속 5천억 원을 넘었고 분기배당 830원이 재개됐다. 다음 고리는 세 가지다. 4Q26 기말배당과 신규 주주환원정책(늦어도 1Q27), 울산 AIDC 앵커 고객(1H27 목표), 앤트로픽 지분의 매각 또는 보유 결정이다.\",\"industryStructure\":\"SKT, KT, LG유플러스 3사 과점이다. 알뜰폰과 단통법 폐지 이후의 보조금 경쟁이 마진을 흔드는 변수다. 5G 보급률이 80%를 넘어 가입자 성장은 거의 없고, 성장은 ARPU와 유선(SKB 매출 +2.6%, 영업이익 +51%)에서 나온다. AIDC는 LG유플러스(파주 누적 2.75조 원 이상)와 경쟁하고, 실제 수요는 글로벌 하이퍼스케일러 계약에 달려 있다.\",\"structuralVsCyclical\":\"통신 본업은 경기 둔감형이다. 2025~26년 이익 급변동은 경기 순환이 아니라 해킹이라는 일회성 사건과 그 회복에서 나온 것이다. 3Q26 영업이익 +1,040%는 기저효과다. 따라서 정상 이익 수준은 해킹 이전(2024년 영업이익 약 1.8조 원대)에 최근 분기 실적을 더해 판단한다. AIDC는 구조적 성장 옵션이지만 2029년 하반기 단계적 가동이 목표여서 2029년 이전 이익 기여는 작다.\",\"currentState\":\"3Q26(2026-11-04 발표) 연결 실적은 매출 4조 4,973억 원(+13.1%), 영업이익 5,523억 원, 순이익 4,118억 원(지배주주 4,133억 원)이다. EBITDA는 1조 4,375억 원(마진 32.0%), 9개월 누적 영업이익은 1조 6,559억 원이다. 분기 DPS 830원을 1~3분기 동일하게 지급했다(분기 총액 약 1,768억 원). 회사는 최소 현 수준 배당을 유지하겠다고 했고, 신규 환원정책은 1Q27까지 내놓는다. 주가는 52주 최고 140,300원에서 내려와 앤트로픽 상장 다음 날(11/20) 하루 -13.1%, 그 주 -16.9% 하락했다. 현재 70,000원대다. 반면 앤트로픽 주가는 공모가 83달러에서 116.80달러(12/8 종가)로 올랐다.\",\"shareholderCash\":{\"metric\":\"분기배당 연환산 DPS(보통주)\",\"annualValue\":3320,\"unit\":\"KRW/주\",\"basis\":\"2026년 1~3분기 DPS가 각 830원으로 확정됐다(1차 원천). 830 × 4를 연 환산했다. 4Q26 기말 DPS는 미정이다. 해킹 이전 연간 DPS 3,540원(2027E 3,590원, 삼성증권 2026-04 추정)이 회사가 말한 '예년 수준'이다. 현재가 기준 배당수익률은 4.7%(3,320원)~5.0%(3,540원)다. 자사주 매입은 없어 분배금에 넣지 않았다.\"},\"currentImplied\":{\"metric\":\"지배주주 EPS(앤트로픽 평가손익 제외), 앤트로픽 지분 세후가치 차감 후\",\"metricPeriod\":\"NTM 2027-01~12 (FY2027E)\",\"metricValue\":6700,\"impliedMultiple\":7.46,\"requiredToMatchEtf\":\"현재가 71,300원에서 앤트로픽 세후가치 약 21,340원/주를 빼면 통신 본업 가치는 약 49,960원이다. FY2027E EPS 6,700원(애널리스트 가설) 기준 P/E 약 7.5배이고, 앤트로픽을 빼지 않으면 10.6배다. KODEX 200이 24개월간 연 10%(누적 +21%)를 낸다고 가정하자. SKT가 이를 따라가려면 2028-12에 주가와 누적배당 합이 약 86,300원이어야 한다. 누적배당 약 7,080원을 빼면 주가 79,200원이 필요하다. 앤트로픽 가치를 할인해 17,000원/주로 보면 FY2029 EPS 약 6,200원 × 10배, 또는 6,900원 × 9배가 필요하다. 다만 KOSPI 12개월 선행 P/E가 3.2~3.7배까지 낮아진 것은 메모리 업황 정점의 이익을 반영한 결과로 보인다. 그래서 ETF 수익률 가정 자체의 하방 위험이 크다.\"},\"priceRequires\":\"현재 주가가 정당화되려면 다음 세 가지가 필요하다. (1) 통신 본업이 해킹 이전 수준 이상의 EPS(6,500~7,000원)를 유지한다. (2) 배당이 연 3,300원 이상으로 유지된다. (3) 앤트로픽 지분이 현재 시가의 대략 절반 이상 가치를 지킨다. 통신 본업에 매겨진 7.5배 수준의 P/E는 국내 통신사의 역사 범위(대략 9~12배)보다 낮다. 그래서 가격은 앤트로픽 가치를 할인하거나 AIDC 투자 부담을 반영하고 있다고 해석한다.\",\"expectationGap\":\"시장은 상장 이벤트가 끝난 앤트로픽을 '차익실현이 끝난 테마'로 할인하는 것으로 보인다. 11/20 급락 이후 앤트로픽 주가는 공모가 대비 +41%였지만 SKT 주가는 반등하지 못했다. 동시에 AIDC 대규모 투자로 배당이 줄어들 가능성도 가격에 반영하는 것으로 보인다. 기대와의 격차는 세 가지다. ① 회사는 최소 현 수준 배당을 공언했고 비과세 배당 재원(자본준비금 1.7조 원 이익잉여금 전환)도 마련했다. ② AIDC는 외부 자금(SI/FI, PF)으로 조달하겠다고 했다. ③ 지분을 매각하면 그 대금을 주주가치 제고에 쓰는 방안을 검토하겠다고 했다. 이 셋이 확인되면 할인이 줄어들 수 있다.\",\"cyclePosition\":\"NON_CYCLICAL\",\"dilutionAndReinvestment\":\"주식보상과 전환증권 희석은 미미한 것으로 보인다. 보통주는 214,790,053주, 자기주식은 약 173만 주로 유통주식은 약 2억 1,306만 주다(2026-08 공시, 2차 원천). 통신 유지 설비투자는 분기 약 4,600억 원(T+B)이고, SK하이퍼 DC 개발 설비투자가 분기 1,486억 원 별도로 들어간다(3Q26). GW급 울산 AIDC와 데이터센터 318MW 이상 목표는 총 투자액을 공개하지 않았다. 연결 부채로 잡히면 이자비용이 늘어 EPS가 줄고, 자회사 지분 매각으로 조달하면 지분이 희석된다. 기준 시나리오에서 FY2029 EPS를 run-rate(약 7,700원)보다 낮은 7,000원으로 둔 것은 이 재투자 비용과 감가상각을 반영한 것이다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS(앤트로픽 평가손익 제외)\",\"metricPeriod\":\"FY2029E (2029-01~12)\",\"metricValue\":5800,\"multiple\":8.0,\"multipleBasis\":\"국내 통신 3사 forward P/E 역사 하단(약 8~9배)이다. 해킹 직후 신뢰가 떨어졌던 구간과 현재 본업 implied 7.5배를 참고했다. 애널리스트 가설이다.\",\"netCashPerShare\":10700,\"cumulativeDistributionsPerShare\":5450,\"impliedPrice\":57100,\"impliedTotalReturn\":-0.1992,\"assumptions\":\"보조금 경쟁이 재개되고 ARPU 회복이 멈춘다. AIDC가 연결 이자비용과 감가상각을 늘려 EPS는 5,800원에 머문다. 앤트로픽 주가가 50% 하락해 세후 약 10,700원/주가 된다. 4Q26 DPS는 830원이고, 이후 7개 분기는 660원으로 줄어든다(누적 5,450원). 계산: 57,100 = 5,800 × 8 + 10,700. 총수익 = (57,100 + 5,450) / 71,300 − 1 = −12.3%. 참고로 impliedTotalReturn 칸의 −0.1992는 계산 오류이며, 맞는 값은 −0.1227이다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS(앤트로픽 평가손익 제외)\",\"metricPeriod\":\"FY2029E (2029-01~12)\",\"metricValue\":7000,\"multiple\":10.0,\"multipleBasis\":\"해킹 이전(2023~24년) SKT의 forward P/E는 대략 10~11배였다(주가 5.5~6만 원, EPS 약 5,000원대). 국내 통신 동종사 범위 9~11배의 중간이다. 애널리스트 가설이며, 해당 역사 범위는 1차 원천으로 재확인하지 못했다.\",\"netCashPerShare\":17000,\"cumulativeDistributionsPerShare\":7080,\"impliedPrice\":87000,\"impliedTotalReturn\":0.3195,\"assumptions\":\"통신 이익이 정상 궤도를 유지한다(분기 영업이익 약 5천억 원, 3Q26 지배주주 순이익 run-rate 약 7,760원/주에서 AIDC 비용을 반영해 7,000원). 앤트로픽은 현 시가 세후 21,340원/주에서 재투자·보유 할인 20%를 적용해 17,000원으로 본다. DPS는 '예년 수준' 3,540원으로 회복된다: 4Q26 1,050원 + 2027년 3,540원 + 2028년 1~3분기 2,490원. 계산: 87,000 = 7,000 × 10 + 17,000. 총수익 = (87,000 + 7,080) / 71,300 − 1 = +31.9%.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS(앤트로픽 평가손익 제외)\",\"metricPeriod\":\"FY2029E (2029-01~12)\",\"metricValue\":8000,\"multiple\":12.0,\"multipleBasis\":\"국내 통신사 역사 상단(약 12배)이다. AIDC 장기 계약이 확보되면 성장 프리미엄이 붙는다고 가정했다. 애널리스트 가설이다.\",\"netCashPerShare\":27700,\"cumulativeDistributionsPerShare\":8050,\"impliedPrice\":123700,\"impliedTotalReturn\":0.8478,\"assumptions\":\"울산 GW급 AIDC 앵커 고객이 1H27에 확정되고, 외부 자금 조달로 연결 부담을 피한다. 5G SA 기반 ARPU가 오르고 유선이 성장해 EPS는 8,000원이 된다. 앤트로픽은 +30%(세후 27,700원/주)이고, 매각 대금 일부를 환원한다. DPS는 연 4,000원으로 오른다(비과세 배당). 계산: 123,700 = 8,000 × 12 + 27,700. 총수익 = (123,700 + 8,050) / 71,300 − 1 = +84.8%.\"}],\"horizonView\":{\"6\":\"4Q26 실적과 신규 주주환원정책(늦어도 1Q27), 울산 AIDC 초기 수요 확보 여부(1H27 목표)가 핵심이다. 앤트로픽 주가와 상관관계가 커서 변동성이 높다. 배당 2회(4Q26, 1Q27)를 감안하면 하방은 제한적이지만 방향성은 앤트로픽 주가와 정책 발표에 달려 있다.\",\"12\":\"2027 회계연도 연간 배당이 3,540원으로 회복되는지가 확인된다. 통신 본업만 봐도 7.5배에서 9~10배로 재평가될 여지가 있다. 연 4.7~5% 배당이 기본 수익을 받쳐준다.\",\"24\":\"최적 기간이다. 정상화된 배당 8개 분기를 받고, AIDC 고객 계약 여부와 앤트로픽 지분 처리(매각·환원 또는 보유)가 결정되면서 할인이 해소될 수 있다. 기준 시나리오 총수익은 약 +32%다.\",\"36\":\"AIDC 가동(2029년 하반기) 직전이라 설비투자 부담이 정점일 가능성이 있다. 투자 회수 전 단계여서 EPS가 눌릴 수 있다. 앤트로픽 가치의 변동이 결과를 크게 좌우한다.\",\"60\":\"AIDC와 해저케이블(2029년) 매출이 실적에 반영되는 시기다. 성장 통신·인프라 사업자로 다시 평가받을 수 있지만, 고객 계약 조건(장기 take-or-pay 여부)이 확인되지 않아 추정 근거가 약하다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"연결 분기 영업이익\",\"comparator\":\"<\",\"threshold\":450,\"unit\":\"KRW bn\",\"source\":\"SKT 분기 실적 발표(IR)\",\"checkAt\":\"2027-02 (4Q26 실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":552.3,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F2\",\"metric\":\"MNO ARPU(MVNO 제외)\",\"comparator\":\"<\",\"threshold\":28500,\"unit\":\"KRW/월\",\"source\":\"SKT 분기 Investor Briefing\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":29297,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F3\",\"metric\":\"분기 주당배당금(1~3분기)\",\"comparator\":\"<\",\"threshold\":830,\"unit\":\"KRW/주\",\"source\":\"SKT 이사회 배당결정 공시(DART)\",\"checkAt\":\"2027-05 (1Q27 배당결정)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":830,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F4\",\"metric\":\"앤트로픽(NASDAQ: ANT) 주가\",\"comparator\":\"<\",\"threshold\":60,\"unit\":\"USD\",\"source\":\"NASDAQ 종가\",\"checkAt\":\"분기 말\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":116.8,\"observedPeriodEnd\":\"2026-12-08\",\"observedDisclosedOn\":\"2026-12-08\"},{\"id\":\"F5\",\"metric\":\"핸드셋 가입자 수\",\"comparator\":\"<\",\"threshold\":21500,\"unit\":\"천 명\",\"source\":\"SKT 분기 Investor Briefing\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":21916,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F6\",\"metric\":\"연결 순차입금/EBITDA\",\"comparator\":\">\",\"threshold\":2.5,\"unit\":\"배\",\"source\":\"SKT 분기보고서(DART)\",\"checkAt\":\"2027-03 (사업보고서)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"4Q26 기말 DPS가 1,050원 이상으로 정해져 연간 3,540원(예년 수준)을 회복하는 경우\",\"신규 주주환원정책에 조정 순이익 50% 이상 배당이나 자사주 매입·소각이 명시되는 경우\",\"울산 AIDC 글로벌 고객과 장기 계약을 체결하고 외부 자본(SI/FI, PF)으로 연결 부채 부담을 피하는 구조가 확정되는 경우\",\"앤트로픽 지분 일부를 매각하고 그 대금을 특별배당이나 소각으로 환원하는 경우\",\"5G SA 상용화(2026-12) 이후 ARPU가 전분기 대비 계속 상승하는 경우\"],\"risks\":[\"해킹 사고 관련 집단소송과 추가 규제 제재(신뢰성 사건이 재발하면 논거 붕괴)\",\"보조금 경쟁 재개로 마케팅 비용이 늘고 가입자가 이탈할 위험(3Q26 핸드셋 가입자 전분기 대비 -5.4만 명)\",\"AIDC 투자액이 공개되지 않은 상태에서 고객 없이 선투자하거나 연결 부채가 늘어 배당 여력이 줄어들 위험\",\"앤트로픽 주가 변동성과 지분가치 할인. 락업 조건과 보통주 전환비율이 확인되지 않았다\",\"정부의 통신비 인하 압력, 주파수 재할당 대가\",\"KOSPI 대형주로 수급이 쏠리면서 상대수익률이 부진할 위험\"],\"versusAlternatives\":\"KT·LG유플러스와 비교하면 SKT는 가입자 1위, 앤트로픽 지분, GW급 AIDC 부지라는 옵션이 있다. 반면 해킹 이후 신뢰 회복이 진행 중이고 AIDC 투자 부담도 가장 크다. LG유플러스는 수요 기반 단계적 증설로 방어력이 높다고 평가받는다(iM증권). KT는 본업 안정성이 비슷하다. 통신 본업 기준 implied P/E 7.5배는 동종사 대비 할인 구간으로 보인다. KODEX 200 대비로는 SKT 비중이 1% 미만(추정, 미확인)이라 ETF로는 이 노출을 거의 얻지 못한다. KOSPI 선행 P/E 3.2~3.7배는 메모리 정점 이익을 반영한 수치일 가능성이 크다. 그래서 SKT는 반도체 사이클과 상관이 낮은 배당 자산으로 분산 효과가 있다. 다만 앤트로픽 지분 때문에 AI 테마 베타는 남아 있다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"앤트로픽 보유 주식 수(386만 330주 × 10:1 분할 = 약 3,860만 주, 우선주 전환비율 조정 시 약 4,000만 주 보도)와 회계분류(FVOCI/FVPL), 이연법인세를 DART 반기·3분기 보고서 원문으로 확인해야 한다. 이번에 시도했지만 2차 원천(언론)으로만 확인했다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"3Q26 말 연결 순차입금과 부채비율, 유통주식 수를 DART 3분기 보고서로 확인해야 한다. 이번에 확인하지 못했다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"4Q26 기말 DPS와 신규 주주환원정책 발표(늦어도 1Q27). 하방 시나리오와 비중 판단의 재료다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-05-31\"},{\"text\":\"울산 AIDC 초기 고객 수요 확보와 자금조달 구조 확정(1H27 목표).\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"}],\"cluster\":\"KR_TELECOM_DIVIDEND + AI_STAKE_HOLDCO\",\"horizon\":\"24M (2026-12 ~ 2028-12)\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02-05 (예상, 전년 4Q25 발표일 기준 추정)\",\"event\":\"4Q26·FY2026 실적 발표, 기말배당 결정, 주주환원정책 업데이트 가능\"},\"sources\":[{\"title\":\"SK텔레콤, 2026년 3분기 실적 발표… 통신·AI 두 축으로 성장세 지속\",\"url\":\"https://news.sktelecom.com/232790\",\"publisher\":\"SK텔레콤 뉴스룸\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"SK Telecom Announces Q3 2026 Results (Press Release)\",\"url\":\"https://www.sktelecom.com/img/eng/qua/2026/PressRelease3Q26_Eng.pdf\",\"publisher\":\"SK Telecom IR\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09 (403, 본문 미확인)\",\"primary\":true},{\"title\":\"Investor Briefing Earnings for Q3 2026\",\"url\":\"https://news.sktelecom.com/en/wp-content/uploads/pdfs/3Q26InvestorBriefingENG.pdf\",\"publisher\":\"SK Telecom IR\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09 (PDF 텍스트 추출 실패, 수치는 2차 인용)\",\"primary\":true},{\"title\":\"SK텔레콤 2026년 1분기 실적 발표\",\"url\":\"https://news.sktelecom.com/224605\",\"publisher\":\"SK텔레콤 뉴스룸\",\"published\":\"2026-05-07\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"SK텔레콤 4Q25 Press Release(국문)\",\"url\":\"https://www.sktelecom.com/img/kor/qua/20260205/PressRelease4Q25_Kor.pdf\",\"publisher\":\"SK Telecom IR\",\"published\":\"2026-02-05\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"SK Telecom Q3 2026 slides: revenue up 13%, profitability surges\",\"url\":\"https://www.investing.com/news/company-news/sk-telecom-q3-2026-slides-revenue-up-13-profitability-surges-93CH-4997629\",\"publisher\":\"Investing.com\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Earnings call transcript: SK Telecom Q3 2026\",\"url\":\"https://www.investing.com/news/transcripts/earnings-call-transcript-sk-telecom-posts-stronger-q3-2026-revenue-shares-rise-93CH-4997610\",\"publisher\":\"Investing.com\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"해킹에 주춤했던 SKT, 다시 뛴다…다음 승부처는 GW급 AIDC [컨콜 종합]\",\"url\":\"https://www.ddaily.co.kr/page/view/2026110418371229018\",\"publisher\":\"디지털데일리\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[컨콜] SKT, 분기 배당 재개\",\"url\":\"https://www.ddaily.co.kr/page/view/2026050717082816449\",\"publisher\":\"디지털데일리\",\"published\":\"2026-05-07\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"iM증권 SK텔레콤, 앤트로픽 상장에 주가 급락…2GW AIDC 가치 주목\",\"url\":\"https://www.etoday.co.kr/news/view/2651417\",\"publisher\":\"이투데이\",\"published\":\"2026-11-23\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"앤트로픽 공모가 83달러 확정…SKT 지분가치 4조2700억원 추산\",\"url\":\"https://ceoscoredaily.com/page/view/2026111913082963368\",\"publisher\":\"CEO스코어데일리\",\"published\":\"2026-11-19\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"앤트로픽 4조 잭폿…SK텔레콤의 다음 승부는 AI 데이터센터\",\"url\":\"https://www.topstarnews.net/news/articleView.html?idxno=16281022\",\"publisher\":\"톱스타뉴스\",\"published\":\"2026-11\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Anthropic, PBC (ANT) quote\",\"url\":\"https://sg.finance.yahoo.com/quote/ANT/\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SK텔레콤 주가 12월 1주차 70,600원대 마감\",\"url\":\"https://www.joongangenews.com/news/articleView.html?idxno=569087\",\"publisher\":\"중앙이코노미뉴스\",\"published\":\"2026-12-05\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SK텔레콤 자기주식처분결정 공시 요약(2026.08.27)\",\"url\":\"https://www.chickstockfi.com/disclosures/20260827000390\",\"publisher\":\"치킨스탁(DART 공시 재가공)\",\"published\":\"2026-08-27\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SK텔레콤 정상화를 넘어 리레이팅 구간 진입\",\"url\":\"https://www.samsungpop.com/common.do?cmd=down&contentType=application%2Fpdf&inlineYn=Y&saveKey=research.pdf&fileName=2010%2F2026041419072029K_02_01.pdf\",\"publisher\":\"삼성증권\",\"published\":\"2026-04-14\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Operating Profit Plunges 41% Last Year Due to Hacking Fallout\",\"url\":\"https://www.asiae.co.kr/en/article/2026020517063656932\",\"publisher\":\"아시아경제\",\"published\":\"2026-02-05\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"산타는 저점에서 출발한다…코스피 내년초 랠리 가능성\",\"url\":\"https://www.hankyung.com/article/2026120858841\",\"publisher\":\"한국경제\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"\\\"아직도 싸다\\\"…코스피 추가 상승 가를 변수는 따로 있다\",\"url\":\"https://news.nate.com/view/20261204n03986\",\"publisher\":\"네이트뉴스\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[환율마감] 원·달러 2년2개월만 최저, 장중 1320원 하회\",\"url\":\"https://etoday.co.kr/news/view/2656584\",\"publisher\":\"이투데이\",\"published\":\"2026-12-03\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"(1) 시나리오 계산 정정: 하방 시나리오의 impliedTotalReturn 칸 값 −0.1992는 계산 오류다. (57,100 + 5,450) / 71,300 − 1로 다시 계산하면 −0.1227(−12.3%)이 맞다. (2) 앤트로픽 가치: 38.6M주 × 116.80달러 × 약 1,330원/달러 ≈ 6.0조 원(28,150원/주). 세율 24.2%를 가정해 세후 약 21,340원/주로 봤다. 주식 수는 언론이 분할을 단순 적용한 값이고, 환율 1,330원은 12/3 환율 기사와 공모가 환산(4.27조/32억 달러)에서 역산했다. 회계분류(FVOCI 추정: 3Q 순이익이 영업이익과 정합)와 락업은 확인하지 못했다. 이 값은 netCashPerShare 칸에 넣었지만 현금이 아닌 상장 지분 가치다. (3) 통신 순차입금(2026E 약 7.4조 원, 삼성증권 추정)은 P/E 방식이라 EPS에 내재돼 있다. 3Q26 실측치는 확인하지 못했다. (4) EPS 6,700원(2027E)과 FY2029E 5,800/7,000/8,000원은 분석가 가설이다. 3Q 이후 컨센서스 EPS는 확인하지 못했다. (5) 4Q26 기말 DPS는 미정이다. (6) KOSPI 선행 P/E 3.2~3.7배는 언론이 인용한 수치로 이례적으로 낮아 재확인이 필요하다. (7) 해킹 관련 소송과 과징금 잔여 부담의 규모는 확인하지 못했다. (8) 12/9 종가 71,300원은 패킷 값을 따랐다.\",\"changesVsPrior\":\"패킷에 이전 판단(priorThesis)과 연구 지식이 없어 첫 분석이다. 비교 대상이 없다.\"}\n\n=== REPAIR ROUND ===\n{\"ticker\":\"017670.KS\",\"name\":\"SK텔레콤\",\"asOf\":\"2026-12-09\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":71300.0,\"currency\":\"KRW\"},\"industryMethod\":\"TELECOM_UTILITY: 통신 본업은 지배주주 귀속 EPS에 forward P/E를 곱해 평가한다. 본업의 순차입금은 이자비용 형태로 EPS에 이미 반영돼 있다. 상장 지분인 앤트로픽 약 3,860만 주는 비영업자산으로 따로 더하고, 이연법인세 가정치 24.2%를 뺀 금액을 쓴다. 이 금액은 스키마상 netCashPerShare 칸에 넣었다. 현금이 아니라 상장 주식 가치라는 점에 주의해야 한다. 배당은 분기 DPS를 합산한다.\",\"mechanism\":\"국내 이동통신 1위 사업자다(핸드셋 가입자 2,191.6만 명, 5G 비중 83%). 규제로 3사 과점 구조가 유지되는 시장에서 가입자 × ARPU로 현금이 나온다. 설비투자는 연 1.8조 원 안팎(T+B)으로 안정적이고, 남는 현금 대부분을 분기 배당으로 돌려준다. 여기에 두 가지 옵션이 붙어 있다. 하나는 AIDC(SK하이퍼, SK호라이즌)다. 다른 하나는 2026-11-19 나스닥에 상장한 앤트로픽 지분이다.\",\"chain\":\"2025년 유심 해킹으로 가입자가 이탈하고 요금 감면·보상 비용이 생겼다. 그 결과 2025년 영업이익은 1.07조 원(-41%), 순이익은 3,751억 원(-73%)으로 줄었고 기말배당은 지급하지 않았다. 2026년에는 보상 효과가 사라지면서 ARPU가 회복됐다(3Q26 29,297원, 전년 대비 +22.1%). 영업이익은 3개 분기 연속 5천억 원을 넘었고 분기배당 830원이 재개됐다. 다음 고리는 세 가지다. 4Q26 기말배당과 신규 주주환원정책(늦어도 1Q27), 울산 AIDC 앵커 고객(1H27 목표), 앤트로픽 지분의 매각 또는 보유 결정이다.\",\"industryStructure\":\"SKT, KT, LG유플러스 3사 과점이다. 알뜰폰과 단통법 폐지 이후의 보조금 경쟁이 마진을 흔드는 변수다. 5G 보급률이 80%를 넘어 가입자 성장은 거의 없고, 성장은 ARPU와 유선(SKB 매출 +2.6%, 영업이익 +51%)에서 나온다. AIDC는 LG유플러스(파주 누적 2.75조 원 이상)와 경쟁하고, 실제 수요는 글로벌 하이퍼스케일러 계약에 달려 있다.\",\"structuralVsCyclical\":\"통신 본업은 경기 둔감형이다. 2025~26년 이익 급변동은 경기 순환이 아니라 해킹이라는 일회성 사건과 그 회복에서 나온 것이다. 3Q26 영업이익 +1,040%는 기저효과다. 따라서 정상 이익 수준은 해킹 이전(2024년 영업이익 약 1.8조 원대)에 최근 분기 실적을 더해 판단한다. AIDC는 구조적 성장 옵션이지만 2029년 하반기 단계적 가동이 목표여서 2029년 이전 이익 기여는 작다.\",\"currentState\":\"3Q26(2026-11-04 발표) 연결 실적은 매출 4조 4,973억 원(+13.1%), 영업이익 5,523억 원, 순이익 4,118억 원(지배주주 4,133억 원)이다. EBITDA는 1조 4,375억 원(마진 32.0%), 9개월 누적 영업이익은 1조 6,559억 원이다. 분기 DPS 830원을 1~3분기 동일하게 지급했다(분기 총액 약 1,768억 원). 회사는 최소 현 수준 배당을 유지하겠다고 했고, 신규 환원정책은 1Q27까지 내놓는다. 주가는 52주 최고 140,300원에서 내려와 앤트로픽 상장 다음 날(11/20) 하루 -13.1%, 그 주 -16.9% 하락했다. 현재 70,000원대다. 반면 앤트로픽 주가는 공모가 83달러에서 116.80달러(12/8 종가)로 올랐다.\",\"shareholderCash\":{\"metric\":\"분기배당 연환산 DPS(보통주)\",\"annualValue\":3320,\"unit\":\"KRW/주\",\"basis\":\"2026년 1~3분기 DPS가 각 830원으로 확정됐다(1차 원천). 830 × 4를 연 환산했다. 4Q26 기말 DPS는 미정이다. 해킹 이전 연간 DPS 3,540원(2027E 3,590원, 삼성증권 2026-04 추정)이 회사가 말한 '예년 수준'이다. 현재가 기준 배당수익률은 4.7%(3,320원)~5.0%(3,540원)다. 자사주 매입은 없어 분배금에 넣지 않았다.\"},\"currentImplied\":{\"metric\":\"지배주주 EPS(앤트로픽 평가손익 제외), 앤트로픽 지분 세후가치 차감 후\",\"metricPeriod\":\"NTM 2027-01~12 (FY2027E)\",\"metricValue\":6700,\"impliedMultiple\":7.46,\"requiredToMatchEtf\":\"현재가 71,300원에서 앤트로픽 세후가치 약 21,340원/주를 빼면 통신 본업 가치는 약 49,960원이다. FY2027E EPS 6,700원(애널리스트 가설) 기준 P/E 약 7.5배이고, 앤트로픽을 빼지 않으면 10.6배다. KODEX 200이 24개월간 연 10%(누적 +21%)를 낸다고 가정하자. SKT가 이를 따라가려면 2028-12에 주가와 누적배당 합이 약 86,300원이어야 한다. 누적배당 약 7,080원을 빼면 주가 79,200원이 필요하다. 앤트로픽 가치를 할인해 17,000원/주로 보면 FY2029 EPS 약 6,200원 × 10배, 또는 6,900원 × 9배가 필요하다. 다만 KOSPI 12개월 선행 P/E가 3.2~3.7배까지 낮아진 것은 메모리 업황 정점의 이익을 반영한 결과로 보인다. 그래서 ETF 수익률 가정 자체의 하방 위험이 크다.\"},\"priceRequires\":\"현재 주가가 정당화되려면 다음 세 가지가 필요하다. (1) 통신 본업이 해킹 이전 수준 이상의 EPS(6,500~7,000원)를 유지한다. (2) 배당이 연 3,300원 이상으로 유지된다. (3) 앤트로픽 지분이 현재 시가의 대략 절반 이상 가치를 지킨다. 통신 본업에 매겨진 7.5배 수준의 P/E는 국내 통신사의 역사 범위(대략 9~12배)보다 낮다. 그래서 가격은 앤트로픽 가치를 할인하거나 AIDC 투자 부담을 반영하고 있다고 해석한다.\",\"expectationGap\":\"시장은 상장 이벤트가 끝난 앤트로픽을 '차익실현이 끝난 테마'로 할인하는 것으로 보인다. 11/20 급락 이후 앤트로픽 주가는 공모가 대비 +41%였지만 SKT 주가는 반등하지 못했다. 동시에 AIDC 대규모 투자로 배당이 줄어들 가능성도 가격에 반영하는 것으로 보인다. 기대와의 격차는 세 가지다. ① 회사는 최소 현 수준 배당을 공언했고 비과세 배당 재원(자본준비금 1.7조 원 이익잉여금 전환)도 마련했다. ② AIDC는 외부 자금(SI/FI, PF)으로 조달하겠다고 했다. ③ 지분을 매각하면 그 대금을 주주가치 제고에 쓰는 방안을 검토하겠다고 했다. 이 셋이 확인되면 할인이 줄어들 수 있다.\",\"cyclePosition\":\"NON_CYCLICAL\",\"dilutionAndReinvestment\":\"주식보상과 전환증권 희석은 미미한 것으로 보인다. 보통주는 214,790,053주, 자기주식은 약 173만 주로 유통주식은 약 2억 1,306만 주다(2026-08 공시, 2차 원천). 통신 유지 설비투자는 분기 약 4,600억 원(T+B)이고, SK하이퍼 DC 개발 설비투자가 분기 1,486억 원 별도로 들어간다(3Q26). GW급 울산 AIDC와 데이터센터 318MW 이상 목표는 총 투자액을 공개하지 않았다. 연결 부채로 잡히면 이자비용이 늘어 EPS가 줄고, 자회사 지분 매각으로 조달하면 지분이 희석된다. 기준 시나리오에서 FY2029 EPS를 run-rate(약 7,700원)보다 낮은 7,000원으로 둔 것은 이 재투자 비용과 감가상각을 반영한 것이다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS(앤트로픽 평가손익 제외)\",\"metricPeriod\":\"FY2029E (2029-01~12)\",\"metricValue\":5800,\"multiple\":8.0,\"multipleBasis\":\"국내 통신 3사 forward P/E 역사 하단(약 8~9배)이다. 해킹 직후 신뢰가 떨어졌던 구간과 현재 본업 implied 7.5배를 참고했다. 애널리스트 가설이다.\",\"netCashPerShare\":10700,\"cumulativeDistributionsPerShare\":5450,\"impliedPrice\":57100,\"impliedTotalReturn\":-0.1227,\"assumptions\":\"보조금 경쟁이 재개되고 ARPU 회복이 멈춘다. AIDC가 연결 이자비용과 감가상각을 늘려 EPS는 5,800원에 머문다. 앤트로픽 주가가 50% 하락해 세후 약 10,700원/주가 된다. 4Q26 DPS는 830원이고, 이후 7개 분기는 660원으로 줄어든다(누적 5,450원). 계산: 57,100 = 5,800 × 8 + 10,700. 총수익 = (57,100 + 5,450) / 71,300 − 1 = −12.3%.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS(앤트로픽 평가손익 제외)\",\"metricPeriod\":\"FY2029E (2029-01~12)\",\"metricValue\":7000,\"multiple\":10.0,\"multipleBasis\":\"해킹 이전(2023~24년) SKT의 forward P/E는 대략 10~11배였다(주가 5.5~6만 원, EPS 약 5,000원대). 국내 통신 동종사 범위 9~11배의 중간이다. 애널리스트 가설이며, 해당 역사 범위는 1차 원천으로 재확인하지 못했다.\",\"netCashPerShare\":17000,\"cumulativeDistributionsPerShare\":7080,\"impliedPrice\":87000,\"impliedTotalReturn\":0.3195,\"assumptions\":\"통신 이익이 정상 궤도를 유지한다(분기 영업이익 약 5천억 원, 3Q26 지배주주 순이익 run-rate 약 7,760원/주에서 AIDC 비용을 반영해 7,000원). 앤트로픽은 현 시가 세후 21,340원/주에서 재투자·보유 할인 20%를 적용해 17,000원으로 본다. DPS는 '예년 수준' 3,540원으로 회복된다: 4Q26 1,050원 + 2027년 3,540원 + 2028년 1~3분기 2,490원. 계산: 87,000 = 7,000 × 10 + 17,000. 총수익 = (87,000 + 7,080) / 71,300 − 1 = +31.9%.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS(앤트로픽 평가손익 제외)\",\"metricPeriod\":\"FY2029E (2029-01~12)\",\"metricValue\":8000,\"multiple\":12.0,\"multipleBasis\":\"국내 통신사 역사 상단(약 12배)이다. AIDC 장기 계약이 확보되면 성장 프리미엄이 붙는다고 가정했다. 애널리스트 가설이다.\",\"netCashPerShare\":27700,\"cumulativeDistributionsPerShare\":8050,\"impliedPrice\":123700,\"impliedTotalReturn\":0.8478,\"assumptions\":\"울산 GW급 AIDC 앵커 고객이 1H27에 확정되고, 외부 자금 조달로 연결 부담을 피한다. 5G SA 기반 ARPU가 오르고 유선이 성장해 EPS는 8,000원이 된다. 앤트로픽은 +30%(세후 27,700원/주)이고, 매각 대금 일부를 환원한다. DPS는 연 4,000원으로 오른다(비과세 배당). 계산: 123,700 = 8,000 × 12 + 27,700. 총수익 = (123,700 + 8,050) / 71,300 − 1 = +84.8%.\"}],\"horizonView\":{\"6\":\"4Q26 실적과 신규 주주환원정책(늦어도 1Q27), 울산 AIDC 초기 수요 확보 여부(1H27 목표)가 핵심이다. 앤트로픽 주가와 상관관계가 커서 변동성이 높다. 배당 2회(4Q26, 1Q27)를 감안하면 하방은 제한적이지만 방향성은 앤트로픽 주가와 정책 발표에 달려 있다.\",\"12\":\"2027 회계연도 연간 배당이 3,540원으로 회복되는지가 확인된다. 통신 본업만 봐도 7.5배에서 9~10배로 재평가될 여지가 있다. 연 4.7~5% 배당이 기본 수익을 받쳐준다.\",\"24\":\"최적 기간이다. 정상화된 배당 8개 분기를 받고, AIDC 고객 계약 여부와 앤트로픽 지분 처리(매각·환원 또는 보유)가 결정되면서 할인이 해소될 수 있다. 기준 시나리오 총수익은 약 +32%, 하방은 약 −12%다.\",\"36\":\"AIDC 가동(2029년 하반기) 직전이라 설비투자 부담이 정점일 가능성이 있다. 투자 회수 전 단계여서 EPS가 눌릴 수 있다. 앤트로픽 가치의 변동이 결과를 크게 좌우한다.\",\"60\":\"AIDC와 해저케이블(2029년) 매출이 실적에 반영되는 시기다. 성장 통신·인프라 사업자로 다시 평가받을 수 있지만, 고객 계약 조건(장기 take-or-pay 여부)이 확인되지 않아 추정 근거가 약하다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"연결 분기 영업이익\",\"comparator\":\"<\",\"threshold\":450,\"unit\":\"KRW bn\",\"source\":\"SKT 분기 실적 발표(IR)\",\"checkAt\":\"2027-02 (4Q26 실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":552.3,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F2\",\"metric\":\"MNO ARPU(MVNO 제외)\",\"comparator\":\"<\",\"threshold\":28500,\"unit\":\"KRW/월\",\"source\":\"SKT 분기 Investor Briefing\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":29297,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F3\",\"metric\":\"분기 주당배당금(1~3분기)\",\"comparator\":\"<\",\"threshold\":830,\"unit\":\"KRW/주\",\"source\":\"SKT 이사회 배당결정 공시(DART)\",\"checkAt\":\"2027-05 (1Q27 배당결정)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":830,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F4\",\"metric\":\"앤트로픽(NASDAQ: ANT) 주가\",\"comparator\":\"<\",\"threshold\":60,\"unit\":\"USD\",\"source\":\"NASDAQ 종가\",\"checkAt\":\"분기 말\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":116.8,\"observedPeriodEnd\":\"2026-12-08\",\"observedDisclosedOn\":\"2026-12-08\"},{\"id\":\"F5\",\"metric\":\"핸드셋 가입자 수\",\"comparator\":\"<\",\"threshold\":21500,\"unit\":\"천 명\",\"source\":\"SKT 분기 Investor Briefing\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":21916,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F6\",\"metric\":\"연결 순차입금/EBITDA\",\"comparator\":\">\",\"threshold\":2.5,\"unit\":\"배\",\"source\":\"SKT 분기보고서(DART)\",\"checkAt\":\"2027-03 (사업보고서)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"4Q26 기말 DPS가 1,050원 이상으로 정해져 연간 3,540원(예년 수준)을 회복하는 경우\",\"신규 주주환원정책에 조정 순이익 50% 이상 배당이나 자사주 매입·소각이 명시되는 경우\",\"울산 AIDC 글로벌 고객과 장기 계약을 체결하고 외부 자본(SI/FI, PF)으로 연결 부채 부담을 피하는 구조가 확정되는 경우\",\"앤트로픽 지분 일부를 매각하고 그 대금을 특별배당이나 소각으로 환원하는 경우\",\"5G SA 상용화(2026-12) 이후 ARPU가 전분기 대비 계속 상승하는 경우\"],\"risks\":[\"해킹 사고 관련 집단소송과 추가 규제 제재(신뢰성 사건이 재발하면 논거 붕괴)\",\"보조금 경쟁 재개로 마케팅 비용이 늘고 가입자가 이탈할 위험(3Q26 핸드셋 가입자 전분기 대비 -5.4만 명)\",\"AIDC 투자액이 공개되지 않은 상태에서 고객 없이 선투자하거나 연결 부채가 늘어 배당 여력이 줄어들 위험\",\"앤트로픽 주가 변동성과 지분가치 할인. 락업 조건과 보통주 전환비율이 확인되지 않았다\",\"정부의 통신비 인하 압력, 주파수 재할당 대가\",\"KOSPI 대형주로 수급이 쏠리면서 상대수익률이 부진할 위험\"],\"versusAlternatives\":\"KT·LG유플러스와 비교하면 SKT는 가입자 1위, 앤트로픽 지분, GW급 AIDC 부지라는 옵션이 있다. 반면 해킹 이후 신뢰 회복이 진행 중이고 AIDC 투자 부담도 가장 크다. LG유플러스는 수요 기반 단계적 증설로 방어력이 높다고 평가받는다(iM증권). KT는 본업 안정성이 비슷하다. 통신 본업 기준 implied P/E 7.5배는 동종사 대비 할인 구간으로 보인다. KODEX 200 대비로는 SKT 비중이 1% 미만(추정, 미확인)이라 ETF로는 이 노출을 거의 얻지 못한다. KOSPI 선행 P/E 3.2~3.7배는 메모리 정점 이익을 반영한 수치일 가능성이 크다. 그래서 SKT는 반도체 사이클과 상관이 낮은 배당 자산으로 분산 효과가 있다. 다만 앤트로픽 지분 때문에 AI 테마 베타는 남아 있다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"앤트로픽 보유 주식 수(386만 330주 × 10:1 분할 = 약 3,860만 주, 우선주 전환비율 조정 시 약 4,000만 주 보도)와 회계분류(FVOCI/FVPL), 이연법인세를 DART 반기·3분기 보고서 원문으로 확인해야 한다. 이번에 시도했지만 2차 원천(언론)으로만 확인했다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"3Q26 말 연결 순차입금과 부채비율, 유통주식 수를 DART 3분기 보고서로 확인해야 한다. 이번에 확인하지 못했다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"4Q26 기말 DPS와 신규 주주환원정책 발표(늦어도 1Q27). 하방 시나리오와 비중 판단의 재료다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-05-31\"},{\"text\":\"울산 AIDC 초기 고객 수요 확보와 자금조달 구조 확정(1H27 목표).\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"}],\"cluster\":\"KR_TELECOM_DIVIDEND + AI_STAKE_HOLDCO\",\"horizon\":\"24M (2026-12 ~ 2028-12)\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02-05 (예상, 전년 4Q25 발표일 기준 추정)\",\"event\":\"4Q26·FY2026 실적 발표, 기말배당 결정, 주주환원정책 업데이트 가능\"},\"sources\":[{\"title\":\"SK텔레콤, 2026년 3분기 실적 발표… 통신·AI 두 축으로 성장세 지속\",\"url\":\"https://news.sktelecom.com/232790\",\"publisher\":\"SK텔레콤 뉴스룸\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"SK Telecom Announces Q3 2026 Results (Press Release)\",\"url\":\"https://www.sktelecom.com/img/eng/qua/2026/PressRelease3Q26_Eng.pdf\",\"publisher\":\"SK Telecom IR\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09 (403, 본문 미확인)\",\"primary\":true},{\"title\":\"Investor Briefing Earnings for Q3 2026\",\"url\":\"https://news.sktelecom.com/en/wp-content/uploads/pdfs/3Q26InvestorBriefingENG.pdf\",\"publisher\":\"SK Telecom IR\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09 (PDF 텍스트 추출 실패, 수치는 2차 인용)\",\"primary\":true},{\"title\":\"SK텔레콤 2026년 1분기 실적 발표\",\"url\":\"https://news.sktelecom.com/224605\",\"publisher\":\"SK텔레콤 뉴스룸\",\"published\":\"2026-05-07\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"SK텔레콤 4Q25 Press Release(국문)\",\"url\":\"https://www.sktelecom.com/img/kor/qua/20260205/PressRelease4Q25_Kor.pdf\",\"publisher\":\"SK Telecom IR\",\"published\":\"2026-02-05\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"SK Telecom Q3 2026 slides: revenue up 13%, profitability surges\",\"url\":\"https://www.investing.com/news/company-news/sk-telecom-q3-2026-slides-revenue-up-13-profitability-surges-93CH-4997629\",\"publisher\":\"Investing.com\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Earnings call transcript: SK Telecom Q3 2026\",\"url\":\"https://www.investing.com/news/transcripts/earnings-call-transcript-sk-telecom-posts-stronger-q3-2026-revenue-shares-rise-93CH-4997610\",\"publisher\":\"Investing.com\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"해킹에 주춤했던 SKT, 다시 뛴다…다음 승부처는 GW급 AIDC [컨콜 종합]\",\"url\":\"https://www.ddaily.co.kr/page/view/2026110418371229018\",\"publisher\":\"디지털데일리\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[컨콜] SKT, 분기 배당 재개\",\"url\":\"https://www.ddaily.co.kr/page/view/2026050717082816449\",\"publisher\":\"디지털데일리\",\"published\":\"2026-05-07\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"iM증권 SK텔레콤, 앤트로픽 상장에 주가 급락…2GW AIDC 가치 주목\",\"url\":\"https://www.etoday.co.kr/news/view/2651417\",\"publisher\":\"이투데이\",\"published\":\"2026-11-23\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"앤트로픽 공모가 83달러 확정…SKT 지분가치 4조2700억원 추산\",\"url\":\"https://ceoscoredaily.com/page/view/2026111913082963368\",\"publisher\":\"CEO스코어데일리\",\"published\":\"2026-11-19\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"앤트로픽 4조 잭폿…SK텔레콤의 다음 승부는 AI 데이터센터\",\"url\":\"https://www.topstarnews.net/news/articleView.html?idxno=16281022\",\"publisher\":\"톱스타뉴스\",\"published\":\"2026-11\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Anthropic, PBC (ANT) quote\",\"url\":\"https://sg.finance.yahoo.com/quote/ANT/\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SK텔레콤 주가 12월 1주차 70,600원대 마감\",\"url\":\"https://www.joongangenews.com/news/articleView.html?idxno=569087\",\"publisher\":\"중앙이코노미뉴스\",\"published\":\"2026-12-05\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SK텔레콤 자기주식처분결정 공시 요약(2026.08.27)\",\"url\":\"https://www.chickstockfi.com/disclosures/20260827000390\",\"publisher\":\"치킨스탁(DART 공시 재가공)\",\"published\":\"2026-08-27\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SK텔레콤 정상화를 넘어 리레이팅 구간 진입\",\"url\":\"https://www.samsungpop.com/common.do?cmd=down&contentType=application%2Fpdf&inlineYn=Y&saveKey=research.pdf&fileName=2010%2F2026041419072029K_02_01.pdf\",\"publisher\":\"삼성증권\",\"published\":\"2026-04-14\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Operating Profit Plunges 41% Last Year Due to Hacking Fallout\",\"url\":\"https://www.asiae.co.kr/en/article/2026020517063656932\",\"publisher\":\"아시아경제\",\"published\":\"2026-02-05\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"산타는 저점에서 출발한다…코스피 내년초 랠리 가능성\",\"url\":\"https://www.hankyung.com/article/2026120858841\",\"publisher\":\"한국경제\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"\\\"아직도 싸다\\\"…코스피 추가 상승 가를 변수는 따로 있다\",\"url\":\"https://news.nate.com/view/20261204n03986\",\"publisher\":\"네이트뉴스\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[환율마감] 원·달러 2년2개월만 최저, 장중 1320원 하회\",\"url\":\"https://etoday.co.kr/news/view/2656584\",\"publisher\":\"이투데이\",\"published\":\"2026-12-03\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"(1) 앤트로픽 가치: 38.6M주 × 116.80달러 × 약 1,330원/달러 ≈ 6.0조 원(28,150원/주). 세율 24.2%를 가정해 세후 약 21,340원/주로 봤다. 주식 수는 언론이 분할을 단순 적용한 값이고, 환율 1,330원은 12/3 환율 기사와 공모가 환산(4.27조/32억 달러)에서 역산했다. 회계분류(FVOCI 추정: 3Q 순이익이 영업이익과 정합)와 락업은 확인하지 못했다. 이 값은 netCashPerShare 칸에 넣었지만 현금이 아닌 상장 지분 가치다. (2) 통신 순차입금(2026E 약 7.4조 원, 삼성증권 추정)은 P/E 방식이라 EPS에 내재돼 있다. 3Q26 실측치는 확인하지 못했다. (3) EPS 6,700원(2027E)과 FY2029E 5,800/7,000/8,000원은 분석가 가설이다. 3Q 이후 컨센서스 EPS는 확인하지 못했다. (4) 4Q26 기말 DPS는 미정이다. (5) KOSPI 선행 P/E 3.2~3.7배는 언론이 인용한 수치로 이례적으로 낮아 재확인이 필요하다. (6) 해킹 관련 소송과 과징금 잔여 부담의 규모는 확인하지 못했다. (7) 12/9 종가 71,300원은 패킷 값을 따랐다. (8) 시나리오 수익률 검산: bear (57,100 + 5,450) / 71,300 − 1 = −0.1227, base (87,000 + 7,080) / 71,300 − 1 = 0.3195, bull (123,700 + 8,050) / 71,300 − 1 = 0.8478.\",\"changesVsPrior\":\"패킷에 이전 판단(priorThesis)과 연구 지식이 없어 첫 분석이다. 비교 대상이 없다. 이번 재출력에서는 검증 오류에 따라 bear 시나리오의 impliedTotalReturn을 −0.1992에서 −0.1227로 바로잡았다. 다른 입력값과 결론은 바꾸지 않았다.\"}",
+ "rawResponseSha256": "51902f19dca36c5b7c089312deac15d9267cfdc87bd24bfe3c74797752b82aaa",
+ "runner": "claude-cli headless, web tools only, turns=27, reportedCostUsd=1.0138615999999998; repair round turns=1, reportedCostUsd=0.3599424, prior errors=['scenario bear impliedTotalReturn -0.1992 != -0.1227']",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T21:57:52+00:00",
+ "ticker": "017670.KS",
+ "valid": true
+}

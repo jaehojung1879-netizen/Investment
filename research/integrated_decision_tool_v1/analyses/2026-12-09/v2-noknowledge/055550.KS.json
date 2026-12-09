@@ -1,0 +1,379 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "기준금리와 시장금리가 오른다 → 대출 자산수익률이 3.84%에서 3.94%로 올랐지만 고금리 정기예금으로 돈이 몰려 부채비용률은 2.30%에서 2.45%로 더 빨리 올랐다 → 3분기 은행 NIM이 3bp 내렸다. 회사는 2027년부터 대출금리 재산정 효과로 NIM이 점차 회복된다고 본다 → 이자이익 증가와 대손비용률 40bp대 초반 유지 → ROE 10% 이상 → CET1 13%를 넘는 자본으로 총주주환원율 50% 이상 → 주식 수 감소와 BPS 증가 → P/B 재평가.",
+  "changesVsPrior": "패킷에 priorThesis와 researchKnowledge가 없다(schema: analysis-packet-v1-noknowledge). 이번이 첫 판단이므로 비교할 이전 논거가 없다.",
+  "cluster": "KR_BANKS_VALUEUP",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "신한금융지주 3분기 IR(팩트북)에서 9월 말 BPS(지배주주 보통주 자본/유통주식수), 11월 4일 소각 후 발행주식수, 지배주주 순이익 1조 5,846억원, 대손비용률 0.42%를 primary로 확인해야 한다. 이번에는 IR 페이지 접속이 실패(ECONNRESET)해 확인하지 못했다. BPS가 125,000원 이상으로 확인되면 기준 시나리오를 유지하고 SUPPORT로 상향한다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "증안펀드 출자 약정 증액 규모와 위험가중치 처리 결정(5대 금융 회장단 협의, 이사회 의결)",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02-10",
+    "text": "FY2026 결산 주주환원 발표: 연간 총주주환원율, 2027년 자사주 매입 규모, 비과세 배당 실행 여부",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "개인정보 유출 관련 금융당국 제재 수위와 고객 보상 비용 확정",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 0.71,
+   "metric": "P/B(12개월 선행 BPS 기준) 및 NTM EPS 기준 P/E",
+   "metricPeriod": "FY2027 (NTM 2027-01~12). BPS는 2026년 말 컨센서스 추정치 약 131,700원",
+   "metricValue": 131700,
+   "requiredToMatchEtf": "현재 P/B 0.71배에 COE 11.5%, 장기 성장률 4%를 넣고 거꾸로 풀면 시장이 반영한 지속 ROE는 약 9.3%다. 경영진 목표(10~12%)와 3분기 누적 ROE 11.9%보다 낮다. NTM EPS 약 12,800~13,200원(2027E, 증권사 추정 범위) 기준 P/E는 약 7.1~7.3배다. KODEX 200은 코스피 12개월 선행 PER 3~5배 수준이다(유안타 3.3배, GS 목표 기준 4.9배). 이 배수는 반도체 메모리 정점 이익에 기댄 것이고, 증권사의 2027년 코스피 목표 7,300~9,200(현재 약 5,100~5,200)은 +40~75%를 뜻한다. 24개월 동안 ETF가 +50%를 낸다고 가정하면 신한지주는 기간 말 주가가 약 132,000원이어야 한다(배당 누적 약 6,700원 포함). 2029년 말 BPS 약 166,000원에 P/B 약 0.80배를 받아야 하는 수준이다. 이를 위해서는 ROE 11% 이상의 유지, 총주주환원율 55% 이상, 증안펀드·롯데손보에 따른 자본 잠식 제한이 동시에 필요하다. 반대로 메모리 사이클이 꺾여 ETF가 횡보하면 신한지주의 기준 시나리오(+32%)가 앞선다."
+  },
+  "currentState": "3분기 지배주주 순이익은 1조 5,846억원(전분기 대비 −12.9%), 누적은 5조 274억원(전년 대비 +12.7%)으로 이미 2025년 연간 실적(4조 9,716억원)을 넘었다. 9월 말 CET1은 13.62%(+12bp)다. 3분기 DPS는 740원, 자사주 매입은 4,500억원 추가(2026년 내 2,000억, 2027년 1월까지 2,500억)로 2026년 자사주 매입 합계가 1.6조원이다. 기존 자사주 6,538,515주는 11월 4일 소각했다. 주가는 3개월 동안 −20.9%(12/4 종가 87,200원)로 4대 지주 중 가장 많이 내렸다. 원인으로는 고금리 예금 쏠림에 따른 마진 압박, 증안펀드 증액 압박으로 주주환원이 줄 수 있다는 우려, 신한은행 개인정보 유출에 따른 제재 우려, 롯데손해보험 인수 부담이 거론된다. 12/8에는 비과세 배당 기대로 2.7% 반등했다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "주식보상 희석은 미미하다. 신종자본증권 배당은 보통주 이익에서 차감한다. 재투자와 자본 소요는 네 가지다. (1) 롯데손해보험 지분 77%를 6,933억원에 인수(CET1 약 −19bp)하고, 보통주 약 3,000억원을 포함해 총 약 9,000억원의 자본 확충 수요가 있다. (2) 증안펀드 출자 약정을 1조원에서 2조원으로 늘리는 방안이 논의 중이며, 미납 약정도 RWA에 반영돼 CET1 약 4~7bp가 줄어든다. (3) RWA가 연 4~5% 늘면 CET1 13%를 유지하는 데 이익의 약 40~50%가 유보돼야 한다. (4) 자사주 소각으로 주식 수가 연 2~3% 줄어든다(소각 후 약 4.63억주로 추정, 2027년 말 목표 4.5억주). 시나리오의 주당 지표는 이 감소를 반영했고, 자사주 매입액은 분배금에 넣지 않았다.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장은 3분기 NIM 하락과 비이자이익 급감을 연장해 반영하고 있다. 그러나 대손비용률은 40bp대 초반으로 안정적이고, 회사는 2027년 NIM 안정·회복을 제시했다. 증안펀드 전액 납입 시 CET1 영향은 약 4~7bp, 롯데손보 인수는 약 19bp로 추정돼 CET1 13.62% 대비 감당 가능한 범위다. 비과세 배당으로 세후 배당수익률도 높아진다. 정상 ROE를 10.5%로 보수적으로 잡아도 공정 P/B는 0.7배 이상이고 BPS가 연 8% 안팎으로 커지므로, 시장 기대와 정상화 경로 사이에 차이가 있다. 다만 개인정보 유출 제재와 정책 개입의 범위는 정량화하기 어렵다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02(FY2026 결산) 및 매 분기",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "그룹 CET1 비율(분기말)",
+    "observed": 13.62,
+    "observedDisclosedOn": "2026-10-27",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "신한금융지주 분기 실적발표 IR",
+    "threshold": 13.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기",
+    "comparator": ">",
+    "id": "F2",
+    "metric": "그룹 대손비용률(누적 연환산)",
+    "observed": 0.42,
+    "observedDisclosedOn": "2026-10-27",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "신한금융지주 분기 실적발표 IR",
+    "threshold": 0.55,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-04(1Q27) 및 매 분기",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "신한은행 분기 NIM",
+    "observed": 1.58,
+    "observedDisclosedOn": "2026-10-27",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "신한금융지주 분기 실적발표 IR",
+    "threshold": 1.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02(FY2026 결산)",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "연간 총주주환원율(배당+자사주 / 지배주주 순이익)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "신한금융지주 결산 실적발표 및 이사회 결의 공시",
+    "threshold": 45,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02 및 2028-02",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "그룹 ROE(연간, 일회성 포함 공시치)",
+    "observed": 11.9,
+    "observedDisclosedOn": "2026-10-27",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "신한금융지주 결산 실적발표 IR",
+    "threshold": 9.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "24M (2026-12 → 2028-12)",
+  "horizonView": {
+   "12": "2027년 상반기 NIM 회복 여부와 대손비용률 40bp대 유지가 확인되면 P/B 0.75~0.8배까지 회복이 가능하다. 연간 총환원수익률 약 7%가 하방을 받친다.",
+   "24": "최적 기간이다. 자사주 소각에 따른 BPS 복리 성장(연 약 8%)과 배당이 쌓이고, 정상 ROE 10.5%가 확인되면 기준 시나리오 총수익률은 약 +32%다.",
+   "36": "롯데손보 통합 효과와 2027년 이후 새 밸류업 목표(ROE 12%, 환원율 50% 이상)의 달성 여부로 판단한다. 금리 사이클이 인하로 돌아서면 NIM 하방이 재료가 된다.",
+   "6": "2027년 2월 결산 발표에서 연간 순이익 약 6.1조원, 2026년 총주주환원율, 2027년 자사주 규모와 비과세 배당 실행이 단기 촉매다. 증안펀드 증액 결정과 개인정보 유출 제재 결과는 단기 하방 재료다. 6개월 수익률은 방향성 판단이 어렵다.",
+   "60": "한 번 이상의 신용 사이클(대손비용 60bp 이상)과 정책 개입을 거칠 가능성이 크다. 장기 수익률은 BPS 성장률과 배당을 합친 연 약 10~11% 수준에, 배수 재평가가 더해지는지에 달려 있다."
+  },
+  "industryMethod": "BANK. 가치는 정상화 ROE와 자기자본비용(COE)으로 정한 P/B를 기간 말 12개월 선행 BPS에 곱해 구했다. 주주환원 여력은 CET1 비율과 목표 수준의 차이로 본다. 대손비용률은 업황의 정상 수준과 비교하고, 비이자이익에서는 사옥 매각익과 롯데손해보험 염가매수차익 같은 일회성 항목을 뺀다. 은행 회계에 맞지 않는 OCF/P와 순현금/주는 쓰지 않았다(netCashPerShare는 null).",
+  "industryStructure": "KB·신한·하나·우리·농협 5대 금융지주가 국내 원화 대출과 예금의 대부분을 차지하는 과점 구조다. 진입 규제가 강하고 예금 기반이 고착돼 있다. 대신 금융당국이 가계대출 총량, 상생금융, 증안펀드 출자처럼 이익과 자본 배분에 개입하므로 정책 리스크가 항상 붙어 있다. 신한은 카드·증권·생명 비중이 높아 비이자이익의 변동성이 KB보다 크다.",
+  "mechanism": "그룹 이익의 중심은 은행 예대마진이다. 2026년 3분기 누적 그룹 NIM은 1.93%, 은행 NIM은 1.59%다. 여기에 카드·증권·보험·자산운용의 수수료와 보험이익이 더해진다. 이익에서 대손비용과 판관비(누적 CIR 37.6%)를 빼면 자본이 쌓인다. CET1 13%대를 넘는 잉여 자본은 배당과 자사주 매입·소각으로 주주에게 돌아간다. P/B가 1배 아래라서 자사주를 소각할수록 BPS와 EPS가 커진다.",
+  "name": "신한지주",
+  "nextEvent": {
+   "date": "2027-02-05",
+   "event": "FY2026 결산 실적 및 주주환원(배당, 자사주, 비과세 배당) 발표(예상일, 회사 공지로 미확인)"
+  },
+  "priceRef": {
+   "close": 93100,
+   "currency": "KRW",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "현 주가 93,100원은 2026년 말 BPS의 0.71배, 2027년 말 추정 BPS(약 142,000원)의 0.66배다. 이 가격은 ROE가 9% 초반으로 내려가 주주환원율 50% 확대가 멈추는 경로를 반영한다. NIM 하락 지속, 증안펀드 출자로 인한 초과자본 감소, 정책 개입 할인을 포함한 가격이다.",
+  "risks": [
+   "금리 인상기의 고금리 예금 쏠림으로 조달비용이 오르고 NIM이 계속 줄어드는 위험(3분기 부채비용률 2.30% → 2.45%)",
+   "증안펀드 증액(4대 지주 각 1조 → 2조원 논의)과 그 밖의 정책 출연 요구로 초과자본과 주주환원이 줄어드는 위험",
+   "신한은행 개인정보 유출에 따른 과징금, 고객 보상, 신뢰도 하락. 규모와 시점은 확인하지 못했다.",
+   "롯데손해보험 인수에 따른 추가 자본 소요(총 약 9,000억원)와 보험 부채 리스크('승자의 저주' 우려)",
+   "증시 위축이 이어지면 증권·펀드·방카·신탁 수수료가 부진해 비이자이익 변동성이 커지는 위험(3분기 −45.5%)",
+   "금리 인상으로 가계·자영업자 대출 부실이 늘어 대손비용이 정상 수준 위로 오르는 위험",
+   "주주환원 규제나 정권·당국의 상생금융 요구 같은 정책 개입 할인"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "금리 인상 국면에서 고금리 예금 쏠림이 이어져 은행 NIM이 1.50% 아래로 떨어진다. 증시 부진으로 증권·펀드 수수료 약세가 지속되고, 대손비용률은 55~60bp로 오른다. 증안펀드 증액과 롯데손보 자본 소요, 개인정보 유출 제재로 총주주환원율이 45% 수준에 머문다. ROE는 약 8.5%, BPS 성장률은 연 6%다(2026년 말 131,700원 → 2029년 말 156,860원). 분기 배당은 740원에서 동결되어 8회 지급된다.",
+    "cumulativeDistributionsPerShare": 5920,
+    "horizonMonths": 24,
+    "impliedPrice": 78430,
+    "impliedTotalReturn": -0.094,
+    "metric": "12개월 선행 BPS(지배주주 보통주)",
+    "metricPeriod": "2029-12말 BPS (기간 말 2028-12 기준 12개월 선행)",
+    "metricValue": 156860,
+    "multiple": 0.5,
+    "multipleBasis": "밸류업 정책 이전(2023~2024년) 국내 은행지주 선행 P/B 0.4~0.55배 구간의 상단이다. 2025년 실적 기준 P/B 0.64배(대신)보다 낮다. ROE 8.5%가 COE 11.5%를 크게 밑도는 상황에 맞는 배수다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "2027년부터 대출 재산정으로 NIM이 안정되고(은행 1.55~1.60%), 대손비용률은 40bp대를 유지한다. 일회성 항목을 뺀 정상 ROE는 10.5%다(3분기 누적 11.9%에서 사옥 매각익 등을 제외). 총주주환원율은 50~55%로, 2026년 이후 매년 1.5조원 이상 자사주를 소각한다. 증안펀드와 롯데손보 영향은 CET1 약 −25bp로 흡수된다. BPS는 연 8% 성장한다(증권사 2026→2027 BPS 성장률 8.0~8.4%와 일치). 분기 DPS는 2027년 약 810원, 2028년 약 890원으로 늘어 8회 누적 약 6,700원이다.",
+    "cumulativeDistributionsPerShare": 6700,
+    "horizonMonths": 24,
+    "impliedPrice": 116130,
+    "impliedTotalReturn": 0.319,
+    "metric": "12개월 선행 BPS(지배주주 보통주)",
+    "metricPeriod": "2029-12말 BPS (기간 말 2028-12 기준 12개월 선행)",
+    "metricValue": 165900,
+    "multiple": 0.7,
+    "multipleBasis": "2026년 중 실제 거래 범위(선행 BPS 기준 약 0.65~0.86배)의 중간이다. 정상 ROE 10.5%, COE 11.5%, 성장률 4.5%를 고든식 P/B=(ROE−g)/(COE−g)에 넣으면 0.86배가 나오는데, 국내 정책 개입 할인을 반영해 낮췄다. 증권사 목표 P/B 0.97~0.98배보다 보수적이다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "NIM이 회복되고 증시가 반등해 비이자이익이 정상화되며, 롯데손보 이익이 더해져 ROE가 11.5~12%(경영진 목표 상단)에 이른다. 증안펀드 위험가중치 완화 등으로 CET1 여력이 유지되고, 총주주환원율은 55~60%(2027년 KB의 60%대 기대와 수렴)다. 비과세 배당으로 배당 투자 수요가 늘어 재평가된다. BPS는 연 9% 성장하고 분기 DPS는 8회 누적 약 7,200원이다.",
+    "cumulativeDistributionsPerShare": 7200,
+    "horizonMonths": 24,
+    "impliedPrice": 153500,
+    "impliedTotalReturn": 0.726,
+    "metric": "12개월 선행 BPS(지배주주 보통주)",
+    "metricPeriod": "2029-12말 BPS (기간 말 2028-12 기준 12개월 선행)",
+    "metricValue": 170560,
+    "multiple": 0.9,
+    "multipleBasis": "2026년 9월 고점 부근의 P/B 약 0.86~0.91배(치킨스탁 9/15 기준 0.91배)다. 증권사 목표 P/B 0.97~0.98배보다 낮다. ROE 12%가 COE에 근접할 때 정당화되는 수준이다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 2.98,
+   "basis": "2026년 자사주 매입 1.6조원(회사 발표, 2차 보도로 확인)과 2026년 현금배당 약 1.38조원(iM증권 추정)을 더했다. 시가총액 약 43.1조원(93,100원 × 소각 후 약 4.63억주, 추정)을 기준으로 한 총환원수익률은 약 6.9%다. 배당만 보면 2,960원/93,100원 = 3.2%이고, 비과세 배당이 적용되면 세후 수익률이 올라간다.",
+   "metric": "총주주환원(현금배당 + 자사주 매입·소각)",
+   "unit": "KRW trillion (2026년)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-27",
+    "publisher": "비즈워치",
+    "title": "신한지주, 누적 순익 5조원 돌파…3분기는 1.5조 그쳐",
+    "url": "https://news.bizwatch.co.kr/article/finance/2026/10/27/0012"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-27",
+    "publisher": "허프포스트코리아",
+    "title": "신한금융지주 3분기 만에 지난해 연간 순이익 넘어섰다: ROE 10% 목표도 1년 앞당겨 달성 전망",
+    "url": "https://www.huffingtonpost.kr/article/261577"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-27",
+    "publisher": "The Motley Fool",
+    "title": "Shinhan Financial (SHG) Q3 2026 Earnings Call Transcript",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/10/27/shinhan-financial-shg-q3-2026-earnings-call-transcript/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-28",
+    "publisher": "GuruFocus",
+    "title": "Shinhan Financial Group (SHG) Q3 2026 Earnings Call Highlights",
+    "url": "https://www.gurufocus.com/news/9144433/shinhan-financial-group-co-ltd-shg-q3-2026-earnings-call-highlights-net-income-falls-129-qoq-as-noninterest-income-slumps-but-capital-returns-and-roe-strengthen"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-27",
+    "publisher": "The Korea Herald",
+    "title": "Shinhan Financial Group Q3 net profit (building sale gain 165.6 billion won)",
+    "url": "https://www.koreaherald.com/article/10916310"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-28",
+    "publisher": "머니투데이방송",
+    "title": "\"금리 올라도 이자마진 줄었다\"…신한은행, 연말까지 조달비용 부담",
+    "url": "https://news.mtn.co.kr/article/2026102814124667155"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-28",
+    "publisher": "아시아타임즈",
+    "title": "신한지주 3분기 순익 1.58조⋯ SK증권 \"무난한 실적⋯ 내년 1분기 NIM개선 전망\"",
+    "url": "https://www.asiatime.co.kr/article/20261028500264"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-09",
+    "publisher": "EBN",
+    "title": "신한지주, 개인정보 유출에도 주주환원 이상무",
+    "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1727146"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-25",
+    "publisher": "뉴스핌",
+    "title": "[리포트 브리핑] 신한지주, '최대 실적, 최대 주주환원율' 목표가 130,000원 - 키움증권",
+    "url": "https://www.newspim.com/news/view/20261125000879"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-29",
+    "publisher": "전자신문",
+    "title": "5대 금융, 증안펀드 약정액 최대 10조원 확대 검토…당국에 자본규제 완화 요구",
+    "url": "https://www.etnews.com/20261129000021"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-07",
+    "publisher": "마이데일리",
+    "title": "[MD포커스] 신한·KB 주가 급락에도…한투증권이 12월 은행주 담으라는 이유",
+    "url": "https://www.mydaily.co.kr/page/view/2026120710484159384"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "한국경제",
+    "title": "내년에 쏠쏠하겠네…비과세 배당 기대에 금융지주 쑥",
+    "url": "https://www.hankyung.com/article/2026120869886"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "더페어",
+    "title": "[심층분석] 극단적 저평가 구간 통과속 상반된 시각 교차…2027년 국내 증시 전망과 핵심 변수",
+    "url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=96951"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-04-24",
+    "publisher": "한화투자증권(알파스퀘어 게재)",
+    "title": "신한지주 Value up 2.0: 성장과 환원의 합리적 지점을 제시 (한화투자증권)",
+    "url": "https://file.alphasquare.co.kr/media/pdfs/market-report/%EC%8B%A0%ED%95%9C%EC%A7%80%EC%A3%BCValue20260424%ED%95%9C%ED%99%94%ED%88%AC%EC%9E%90%EC%A6%9D%EA%B6%8C."
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-04-27",
+    "publisher": "키움증권",
+    "title": "신한지주 BUY 목표주가 140,000원 (키움증권)",
+    "url": "https://bbn.kiwoom.com/rfCR12029"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10 (정확한 일자 미확인)",
+    "publisher": "knowingasset",
+    "title": "신한지주 자기주식 소각 일정(6,538,516주, 2026-11-04)",
+    "url": "https://www.knowingasset.com/app/calendar/13312"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "FY2026 결산(2027년 2월)에서 2027년 자사주 매입 규모를 1.6조원 이상으로 정하고 총주주환원율 55% 이상을 제시하는 경우",
+   "2026년 결산 배당부터 비과세 배당이 실제로 실행되는 경우(자본준비금 감액 결의)",
+   "1Q27 은행 NIM이 전분기보다 오르고 대손비용률이 40bp대 초반을 유지하는 경우",
+   "증안펀드 출자분의 위험가중치가 완화되거나 증액 규모가 1조원 안팎으로 제한되는 경우",
+   "롯데손해보험 인수 이후 그룹 CET1이 13.3% 이상을 유지하고 보험 이익이 경상적으로 기여하는 경우"
+  ],
+  "structuralVsCyclical": "구조적 요인: 밸류업 정책, 자사주 소각 의무화 흐름, 2026년 결산부터 시작할 비과세 배당(자본준비금 감액). 이 셋이 주주환원율과 할인율을 구조적으로 개선한다. 경기적 요인: 3분기 NIM 하락(예금 비용), 3분기 비이자이익 45.5% 급감(증시 위축), 매우 낮은 대손비용률(42bp). 3분기 누적 ROE 11.9%에는 경기와 일회성 요인(신한카드 사옥 매각익)이 섞여 있어 그대로 정상 이익으로 보지 않는다.",
+  "ticker": "055550.KS",
+  "uncertainty": "(1) 신한금융 IR 페이지(shinhangroup.com) 접속이 두 번 실패해 primary 원천을 하나도 확인하지 못했다. 모든 핵심 숫자는 여러 2차 보도가 일치하는 값을 썼다. (2) 9월 말 실제 BPS와 소각 후 발행주식수를 확인하지 못했다. 2026년 말 BPS 131,700원은 Wisereport 컨센서스이고, 증권사 추정 범위는 127,000~134,000원이다. 주식 수 약 4.63억주는 '6,538,515주 = 발행주식 1.39%'에서 역산했다. (3) 사옥 매각익이 보도마다 다르다. 영업외손익 2,498억원(비즈워치)과 세전 1,656억원(코리아헤럴드)이 엇갈린다. 정상 ROE는 일회성을 약 0.3~0.5%p 빼 10.5%로 가정했다. (4) AI 생성 녹취록의 '은행 NIM 5.18%'는 오기로 보고 쓰지 않았다. NIM은 MTN 보도의 1.58%(3분기)를 썼다. (5) CET1 13% 반증 기준이 회사의 공식 주주환원 기준선과 일치하는지 primary로 확인하지 못했다. (6) 개인정보 유출의 규모, 일시, 제재 수위는 확인하지 못했다. (7) KODEX 200의 지수 forward EPS와 PER은 출처마다 3.3~4.9배로 달라 정확한 값을 확인하지 못했다. 신한지주의 지수 편입 비중도 확인하지 못했다. (8) 2026년 현금배당 1.383조원은 iM증권 추정치다. (9) 시나리오의 P/B와 BPS 성장률은 분석가 가정이며 확률을 붙이지 않았다.",
+  "validUntil": "2027-02-10",
+  "versusAlternatives": "동종 비교: 3개월 하락률은 신한 −20.9%로 KB(−13.2%), 하나(−7.7%), 우리(−5.1%)보다 커서 상대 밸류에이션 차이가 벌어졌다. KB는 2027년 업계 최초로 주주환원율 60%대에 이를 것으로 기대되고 모멘텀이 가장 강하지만, 더 높은 P/B에 거래된다. 우리는 2025년 결산부터 비과세 배당을 시작해 배당 매력이 앞서지만 비은행 포트폴리오가 약하다. 신한은 카드·증권 비중이 높아 이익 변동성이 크고, 롯데손보와 개인정보 유출이라는 고유 리스크가 있다. 대신 낙폭이 커서 같은 정상 ROE 가정에서 기대수익률이 더 높다. ETF 대비: KODEX 200은 코스피 12개월 선행 PER 3~5배라는 극단적으로 낮은 배수에 있지만, 이익이 반도체 메모리 정점에 쏠려 있다. 증권사의 2027년 목표치는 +40~75%를 뜻하지만 메모리 사이클이 꺾이면 이익 하향 위험이 크다. 신한지주는 메모리 사이클과 상관이 낮은 분산 자산으로, 연 약 7%의 환원수익률이 하방을 받친다. ETF 안의 신한지주 편입 비중(lookThrough)은 확인하지 못했다(대략 1~2%로 추정). 따라서 ETF 보유가 이 종목 노출을 크게 대신하지 못한다. 은행 ETF(TIGER 은행)에는 신한이 약 18% 담겨 있다."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "priorStatus": "CONDITIONAL",
+  "priorSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "status": "CONDITIONAL",
+  "statusChanged": false,
+  "sufficiency": "PARTIAL_SECONDARY_SOURCES"
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "industryMethod": "BANK — 정상화 ROE 대 자기자본비용으로 본 P/B, CET1 목표가 묶는 주주환원 여력, 대손비용률, 비이자이익 일회성 분리. OCF/P는 은행 회계에 맞지 않아 쓰지 않음(해당 다리만 차단).",
+  "name": "신한지주",
+  "priceRef": {
+   "close": 93100.0,
+   "currency": "KRW",
+   "date": "2026-12-09",
+   "source": "naver fchart daily"
+  },
+  "region": "KR",
+  "schema": "analysis-packet-v1-noknowledge",
+  "ticker": "055550.KS",
+  "trigger": ""
+ },
+ "packetSha256": "b5fa53ae45e935da67d6227c8459049c9e3af1e5930f816aafeae1b3cefb25f2",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\"ticker\":\"055550.KS\",\"name\":\"신한지주\",\"asOf\":\"2026-12-09\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":93100,\"currency\":\"KRW\"},\"industryMethod\":\"BANK. 가치는 정상화 ROE와 자기자본비용(COE)으로 정한 P/B를 기간 말 12개월 선행 BPS에 곱해 구했다. 주주환원 여력은 CET1 비율과 목표 수준의 차이로 본다. 대손비용률은 업황의 정상 수준과 비교하고, 비이자이익에서는 사옥 매각익과 롯데손해보험 염가매수차익 같은 일회성 항목을 뺀다. 은행 회계에 맞지 않는 OCF/P와 순현금/주는 쓰지 않았다(netCashPerShare는 null).\",\"mechanism\":\"그룹 이익의 중심은 은행 예대마진이다. 2026년 3분기 누적 그룹 NIM은 1.93%, 은행 NIM은 1.59%다. 여기에 카드·증권·보험·자산운용의 수수료와 보험이익이 더해진다. 이익에서 대손비용과 판관비(누적 CIR 37.6%)를 빼면 자본이 쌓인다. CET1 13%대를 넘는 잉여 자본은 배당과 자사주 매입·소각으로 주주에게 돌아간다. P/B가 1배 아래라서 자사주를 소각할수록 BPS와 EPS가 커진다.\",\"chain\":\"기준금리와 시장금리가 오른다 → 대출 자산수익률이 3.84%에서 3.94%로 올랐지만 고금리 정기예금으로 돈이 몰려 부채비용률은 2.30%에서 2.45%로 더 빨리 올랐다 → 3분기 은행 NIM이 3bp 내렸다. 회사는 2027년부터 대출금리 재산정 효과로 NIM이 점차 회복된다고 본다 → 이자이익 증가와 대손비용률 40bp대 초반 유지 → ROE 10% 이상 → CET1 13%를 넘는 자본으로 총주주환원율 50% 이상 → 주식 수 감소와 BPS 증가 → P/B 재평가.\",\"industryStructure\":\"KB·신한·하나·우리·농협 5대 금융지주가 국내 원화 대출과 예금의 대부분을 차지하는 과점 구조다. 진입 규제가 강하고 예금 기반이 고착돼 있다. 대신 금융당국이 가계대출 총량, 상생금융, 증안펀드 출자처럼 이익과 자본 배분에 개입하므로 정책 리스크가 항상 붙어 있다. 신한은 카드·증권·생명 비중이 높아 비이자이익의 변동성이 KB보다 크다.\",\"structuralVsCyclical\":\"구조적 요인: 밸류업 정책, 자사주 소각 의무화 흐름, 2026년 결산부터 시작할 비과세 배당(자본준비금 감액). 이 셋이 주주환원율과 할인율을 구조적으로 개선한다. 경기적 요인: 3분기 NIM 하락(예금 비용), 3분기 비이자이익 45.5% 급감(증시 위축), 매우 낮은 대손비용률(42bp). 3분기 누적 ROE 11.9%에는 경기와 일회성 요인(신한카드 사옥 매각익)이 섞여 있어 그대로 정상 이익으로 보지 않는다.\",\"currentState\":\"3분기 지배주주 순이익은 1조 5,846억원(전분기 대비 −12.9%), 누적은 5조 274억원(전년 대비 +12.7%)으로 이미 2025년 연간 실적(4조 9,716억원)을 넘었다. 9월 말 CET1은 13.62%(+12bp)다. 3분기 DPS는 740원, 자사주 매입은 4,500억원 추가(2026년 내 2,000억, 2027년 1월까지 2,500억)로 2026년 자사주 매입 합계가 1.6조원이다. 기존 자사주 6,538,515주는 11월 4일 소각했다. 주가는 3개월 동안 −20.9%(12/4 종가 87,200원)로 4대 지주 중 가장 많이 내렸다. 원인으로는 고금리 예금 쏠림에 따른 마진 압박, 증안펀드 증액 압박으로 주주환원이 줄 수 있다는 우려, 신한은행 개인정보 유출에 따른 제재 우려, 롯데손해보험 인수 부담이 거론된다. 12/8에는 비과세 배당 기대로 2.7% 반등했다.\",\"shareholderCash\":{\"metric\":\"총주주환원(현금배당 + 자사주 매입·소각)\",\"annualValue\":2.98,\"unit\":\"KRW trillion (2026년)\",\"basis\":\"2026년 자사주 매입 1.6조원(회사 발표, 2차 보도로 확인)과 2026년 현금배당 약 1.38조원(iM증권 추정)을 더했다. 시가총액 약 43.1조원(93,100원 × 소각 후 약 4.63억주, 추정)을 기준으로 한 총환원수익률은 약 6.9%다. 배당만 보면 2,960원/93,100원 = 3.2%이고, 비과세 배당이 적용되면 세후 수익률이 올라간다.\"},\"currentImplied\":{\"metric\":\"P/B(12개월 선행 BPS 기준) 및 NTM EPS 기준 P/E\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12). BPS는 2026년 말 컨센서스 추정치 약 131,700원\",\"metricValue\":131700,\"impliedMultiple\":0.71,\"requiredToMatchEtf\":\"현재 P/B 0.71배에 COE 11.5%, 장기 성장률 4%를 넣고 거꾸로 풀면 시장이 반영한 지속 ROE는 약 9.3%다. 경영진 목표(10~12%)와 3분기 누적 ROE 11.9%보다 낮다. NTM EPS 약 12,800~13,200원(2027E, 증권사 추정 범위) 기준 P/E는 약 7.1~7.3배다. KODEX 200은 코스피 12개월 선행 PER 3~5배 수준이다(유안타 3.3배, GS 목표 기준 4.9배). 이 배수는 반도체 메모리 정점 이익에 기댄 것이고, 증권사의 2027년 코스피 목표 7,300~9,200(현재 약 5,100~5,200)은 +40~75%를 뜻한다. 24개월 동안 ETF가 +50%를 낸다고 가정하면 신한지주는 기간 말 주가가 약 132,000원이어야 한다(배당 누적 약 6,700원 포함). 2029년 말 BPS 약 166,000원에 P/B 약 0.80배를 받아야 하는 수준이다. 이를 위해서는 ROE 11% 이상의 유지, 총주주환원율 55% 이상, 증안펀드·롯데손보에 따른 자본 잠식 제한이 동시에 필요하다. 반대로 메모리 사이클이 꺾여 ETF가 횡보하면 신한지주의 기준 시나리오(+32%)가 앞선다.\"},\"priceRequires\":\"현 주가 93,100원은 2026년 말 BPS의 0.71배, 2027년 말 추정 BPS(약 142,000원)의 0.66배다. 이 가격은 ROE가 9% 초반으로 내려가 주주환원율 50% 확대가 멈추는 경로를 반영한다. NIM 하락 지속, 증안펀드 출자로 인한 초과자본 감소, 정책 개입 할인을 포함한 가격이다.\",\"expectationGap\":\"시장은 3분기 NIM 하락과 비이자이익 급감을 연장해 반영하고 있다. 그러나 대손비용률은 40bp대 초반으로 안정적이고, 회사는 2027년 NIM 안정·회복을 제시했다. 증안펀드 전액 납입 시 CET1 영향은 약 4~7bp, 롯데손보 인수는 약 19bp로 추정돼 CET1 13.62% 대비 감당 가능한 범위다. 비과세 배당으로 세후 배당수익률도 높아진다. 정상 ROE를 10.5%로 보수적으로 잡아도 공정 P/B는 0.7배 이상이고 BPS가 연 8% 안팎으로 커지므로, 시장 기대와 정상화 경로 사이에 차이가 있다. 다만 개인정보 유출 제재와 정책 개입의 범위는 정량화하기 어렵다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"주식보상 희석은 미미하다. 신종자본증권 배당은 보통주 이익에서 차감한다. 재투자와 자본 소요는 네 가지다. (1) 롯데손해보험 지분 77%를 6,933억원에 인수(CET1 약 −19bp)하고, 보통주 약 3,000억원을 포함해 총 약 9,000억원의 자본 확충 수요가 있다. (2) 증안펀드 출자 약정을 1조원에서 2조원으로 늘리는 방안이 논의 중이며, 미납 약정도 RWA에 반영돼 CET1 약 4~7bp가 줄어든다. (3) RWA가 연 4~5% 늘면 CET1 13%를 유지하는 데 이익의 약 40~50%가 유보돼야 한다. (4) 자사주 소각으로 주식 수가 연 2~3% 줄어든다(소각 후 약 4.63억주로 추정, 2027년 말 목표 4.5억주). 시나리오의 주당 지표는 이 감소를 반영했고, 자사주 매입액은 분배금에 넣지 않았다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"12개월 선행 BPS(지배주주 보통주)\",\"metricPeriod\":\"2029-12말 BPS (기간 말 2028-12 기준 12개월 선행)\",\"metricValue\":156860,\"multiple\":0.5,\"multipleBasis\":\"밸류업 정책 이전(2023~2024년) 국내 은행지주 선행 P/B 0.4~0.55배 구간의 상단이다. 2025년 실적 기준 P/B 0.64배(대신)보다 낮다. ROE 8.5%가 COE 11.5%를 크게 밑도는 상황에 맞는 배수다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5920,\"impliedPrice\":78430,\"impliedTotalReturn\":-0.094,\"assumptions\":\"금리 인상 국면에서 고금리 예금 쏠림이 이어져 은행 NIM이 1.50% 아래로 떨어진다. 증시 부진으로 증권·펀드 수수료 약세가 지속되고, 대손비용률은 55~60bp로 오른다. 증안펀드 증액과 롯데손보 자본 소요, 개인정보 유출 제재로 총주주환원율이 45% 수준에 머문다. ROE는 약 8.5%, BPS 성장률은 연 6%다(2026년 말 131,700원 → 2029년 말 156,860원). 분기 배당은 740원에서 동결되어 8회 지급된다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"12개월 선행 BPS(지배주주 보통주)\",\"metricPeriod\":\"2029-12말 BPS (기간 말 2028-12 기준 12개월 선행)\",\"metricValue\":165900,\"multiple\":0.7,\"multipleBasis\":\"2026년 중 실제 거래 범위(선행 BPS 기준 약 0.65~0.86배)의 중간이다. 정상 ROE 10.5%, COE 11.5%, 성장률 4.5%를 고든식 P/B=(ROE−g)/(COE−g)에 넣으면 0.86배가 나오는데, 국내 정책 개입 할인을 반영해 낮췄다. 증권사 목표 P/B 0.97~0.98배보다 보수적이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":6700,\"impliedPrice\":116130,\"impliedTotalReturn\":0.319,\"assumptions\":\"2027년부터 대출 재산정으로 NIM이 안정되고(은행 1.55~1.60%), 대손비용률은 40bp대를 유지한다. 일회성 항목을 뺀 정상 ROE는 10.5%다(3분기 누적 11.9%에서 사옥 매각익 등을 제외). 총주주환원율은 50~55%로, 2026년 이후 매년 1.5조원 이상 자사주를 소각한다. 증안펀드와 롯데손보 영향은 CET1 약 −25bp로 흡수된다. BPS는 연 8% 성장한다(증권사 2026→2027 BPS 성장률 8.0~8.4%와 일치). 분기 DPS는 2027년 약 810원, 2028년 약 890원으로 늘어 8회 누적 약 6,700원이다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"12개월 선행 BPS(지배주주 보통주)\",\"metricPeriod\":\"2029-12말 BPS (기간 말 2028-12 기준 12개월 선행)\",\"metricValue\":170560,\"multiple\":0.9,\"multipleBasis\":\"2026년 9월 고점 부근의 P/B 약 0.86~0.91배(치킨스탁 9/15 기준 0.91배)다. 증권사 목표 P/B 0.97~0.98배보다 낮다. ROE 12%가 COE에 근접할 때 정당화되는 수준이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":7200,\"impliedPrice\":153500,\"impliedTotalReturn\":0.726,\"assumptions\":\"NIM이 회복되고 증시가 반등해 비이자이익이 정상화되며, 롯데손보 이익이 더해져 ROE가 11.5~12%(경영진 목표 상단)에 이른다. 증안펀드 위험가중치 완화 등으로 CET1 여력이 유지되고, 총주주환원율은 55~60%(2027년 KB의 60%대 기대와 수렴)다. 비과세 배당으로 배당 투자 수요가 늘어 재평가된다. BPS는 연 9% 성장하고 분기 DPS는 8회 누적 약 7,200원이다.\"}],\"horizonView\":{\"6\":\"2027년 2월 결산 발표에서 연간 순이익 약 6.1조원, 2026년 총주주환원율, 2027년 자사주 규모와 비과세 배당 실행이 단기 촉매다. 증안펀드 증액 결정과 개인정보 유출 제재 결과는 단기 하방 재료다. 6개월 수익률은 방향성 판단이 어렵다.\",\"12\":\"2027년 상반기 NIM 회복 여부와 대손비용률 40bp대 유지가 확인되면 P/B 0.75~0.8배까지 회복이 가능하다. 연간 총환원수익률 약 7%가 하방을 받친다.\",\"24\":\"최적 기간이다. 자사주 소각에 따른 BPS 복리 성장(연 약 8%)과 배당이 쌓이고, 정상 ROE 10.5%가 확인되면 기준 시나리오 총수익률은 약 +32%다.\",\"36\":\"롯데손보 통합 효과와 2027년 이후 새 밸류업 목표(ROE 12%, 환원율 50% 이상)의 달성 여부로 판단한다. 금리 사이클이 인하로 돌아서면 NIM 하방이 재료가 된다.\",\"60\":\"한 번 이상의 신용 사이클(대손비용 60bp 이상)과 정책 개입을 거칠 가능성이 크다. 장기 수익률은 BPS 성장률과 배당을 합친 연 약 10~11% 수준에, 배수 재평가가 더해지는지에 달려 있다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"그룹 CET1 비율(분기말)\",\"comparator\":\"<\",\"threshold\":13.0,\"unit\":\"%\",\"source\":\"신한금융지주 분기 실적발표 IR\",\"checkAt\":\"2027-02(FY2026 결산) 및 매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":13.62,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-27\"},{\"id\":\"F2\",\"metric\":\"그룹 대손비용률(누적 연환산)\",\"comparator\":\">\",\"threshold\":0.55,\"unit\":\"%\",\"source\":\"신한금융지주 분기 실적발표 IR\",\"checkAt\":\"매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":0.42,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-27\"},{\"id\":\"F3\",\"metric\":\"신한은행 분기 NIM\",\"comparator\":\"<\",\"threshold\":1.5,\"unit\":\"%\",\"source\":\"신한금융지주 분기 실적발표 IR\",\"checkAt\":\"2027-04(1Q27) 및 매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1.58,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-27\"},{\"id\":\"F4\",\"metric\":\"연간 총주주환원율(배당+자사주 / 지배주주 순이익)\",\"comparator\":\"<\",\"threshold\":45,\"unit\":\"%\",\"source\":\"신한금융지주 결산 실적발표 및 이사회 결의 공시\",\"checkAt\":\"2027-02(FY2026 결산)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F5\",\"metric\":\"그룹 ROE(연간, 일회성 포함 공시치)\",\"comparator\":\"<\",\"threshold\":9.0,\"unit\":\"%\",\"source\":\"신한금융지주 결산 실적발표 IR\",\"checkAt\":\"2027-02 및 2028-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":11.9,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-27\"}],\"strengtheners\":[\"FY2026 결산(2027년 2월)에서 2027년 자사주 매입 규모를 1.6조원 이상으로 정하고 총주주환원율 55% 이상을 제시하는 경우\",\"2026년 결산 배당부터 비과세 배당이 실제로 실행되는 경우(자본준비금 감액 결의)\",\"1Q27 은행 NIM이 전분기보다 오르고 대손비용률이 40bp대 초반을 유지하는 경우\",\"증안펀드 출자분의 위험가중치가 완화되거나 증액 규모가 1조원 안팎으로 제한되는 경우\",\"롯데손해보험 인수 이후 그룹 CET1이 13.3% 이상을 유지하고 보험 이익이 경상적으로 기여하는 경우\"],\"risks\":[\"금리 인상기의 고금리 예금 쏠림으로 조달비용이 오르고 NIM이 계속 줄어드는 위험(3분기 부채비용률 2.30% → 2.45%)\",\"증안펀드 증액(4대 지주 각 1조 → 2조원 논의)과 그 밖의 정책 출연 요구로 초과자본과 주주환원이 줄어드는 위험\",\"신한은행 개인정보 유출에 따른 과징금, 고객 보상, 신뢰도 하락. 규모와 시점은 확인하지 못했다.\",\"롯데손해보험 인수에 따른 추가 자본 소요(총 약 9,000억원)와 보험 부채 리스크('승자의 저주' 우려)\",\"증시 위축이 이어지면 증권·펀드·방카·신탁 수수료가 부진해 비이자이익 변동성이 커지는 위험(3분기 −45.5%)\",\"금리 인상으로 가계·자영업자 대출 부실이 늘어 대손비용이 정상 수준 위로 오르는 위험\",\"주주환원 규제나 정권·당국의 상생금융 요구 같은 정책 개입 할인\"],\"versusAlternatives\":\"동종 비교: 3개월 하락률은 신한 −20.9%로 KB(−13.2%), 하나(−7.7%), 우리(−5.1%)보다 커서 상대 밸류에이션 차이가 벌어졌다. KB는 2027년 업계 최초로 주주환원율 60%대에 이를 것으로 기대되고 모멘텀이 가장 강하지만, 더 높은 P/B에 거래된다. 우리는 2025년 결산부터 비과세 배당을 시작해 배당 매력이 앞서지만 비은행 포트폴리오가 약하다. 신한은 카드·증권 비중이 높아 이익 변동성이 크고, 롯데손보와 개인정보 유출이라는 고유 리스크가 있다. 대신 낙폭이 커서 같은 정상 ROE 가정에서 기대수익률이 더 높다. ETF 대비: KODEX 200은 코스피 12개월 선행 PER 3~5배라는 극단적으로 낮은 배수에 있지만, 이익이 반도체 메모리 정점에 쏠려 있다. 증권사의 2027년 목표치는 +40~75%를 뜻하지만 메모리 사이클이 꺾이면 이익 하향 위험이 크다. 신한지주는 메모리 사이클과 상관이 낮은 분산 자산으로, 연 약 7%의 환원수익률이 하방을 받친다. ETF 안의 신한지주 편입 비중(lookThrough)은 확인하지 못했다(대략 1~2%로 추정). 따라서 ETF 보유가 이 종목 노출을 크게 대신하지 못한다. 은행 ETF(TIGER 은행)에는 신한이 약 18% 담겨 있다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"신한금융지주 3분기 IR(팩트북)에서 9월 말 BPS(지배주주 보통주 자본/유통주식수), 11월 4일 소각 후 발행주식수, 지배주주 순이익 1조 5,846억원, 대손비용률 0.42%를 primary로 확인해야 한다. 이번에는 IR 페이지 접속이 실패(ECONNRESET)해 확인하지 못했다. BPS가 125,000원 이상으로 확인되면 기준 시나리오를 유지하고 SUPPORT로 상향한다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"증안펀드 출자 약정 증액 규모와 위험가중치 처리 결정(5대 금융 회장단 협의, 이사회 의결)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2026-12-31\"},{\"text\":\"FY2026 결산 주주환원 발표: 연간 총주주환원율, 2027년 자사주 매입 규모, 비과세 배당 실행 여부\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-10\"},{\"text\":\"개인정보 유출 관련 금융당국 제재 수위와 고객 보상 비용 확정\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"}],\"cluster\":\"KR_BANKS_VALUEUP\",\"horizon\":\"24M (2026-12 → 2028-12)\",\"validUntil\":\"2027-02-10\",\"nextEvent\":{\"date\":\"2027-02-05\",\"event\":\"FY2026 결산 실적 및 주주환원(배당, 자사주, 비과세 배당) 발표(예상일, 회사 공지로 미확인)\"},\"sources\":[{\"title\":\"신한지주, 누적 순익 5조원 돌파…3분기는 1.5조 그쳐\",\"url\":\"https://news.bizwatch.co.kr/article/finance/2026/10/27/0012\",\"publisher\":\"비즈워치\",\"published\":\"2026-10-27\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"신한금융지주 3분기 만에 지난해 연간 순이익 넘어섰다: ROE 10% 목표도 1년 앞당겨 달성 전망\",\"url\":\"https://www.huffingtonpost.kr/article/261577\",\"publisher\":\"허프포스트코리아\",\"published\":\"2026-10-27\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Shinhan Financial (SHG) Q3 2026 Earnings Call Transcript\",\"url\":\"https://www.fool.com/earnings/call-transcripts/2026/10/27/shinhan-financial-shg-q3-2026-earnings-call-transcript/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-10-27\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Shinhan Financial Group (SHG) Q3 2026 Earnings Call Highlights\",\"url\":\"https://www.gurufocus.com/news/9144433/shinhan-financial-group-co-ltd-shg-q3-2026-earnings-call-highlights-net-income-falls-129-qoq-as-noninterest-income-slumps-but-capital-returns-and-roe-strengthen\",\"publisher\":\"GuruFocus\",\"published\":\"2026-10-28\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Shinhan Financial Group Q3 net profit (building sale gain 165.6 billion won)\",\"url\":\"https://www.koreaherald.com/article/10916310\",\"publisher\":\"The Korea Herald\",\"published\":\"2026-10-27\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"\\\"금리 올라도 이자마진 줄었다\\\"…신한은행, 연말까지 조달비용 부담\",\"url\":\"https://news.mtn.co.kr/article/2026102814124667155\",\"publisher\":\"머니투데이방송\",\"published\":\"2026-10-28\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"신한지주 3분기 순익 1.58조⋯ SK증권 \\\"무난한 실적⋯ 내년 1분기 NIM개선 전망\\\"\",\"url\":\"https://www.asiatime.co.kr/article/20261028500264\",\"publisher\":\"아시아타임즈\",\"published\":\"2026-10-28\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"신한지주, 개인정보 유출에도 주주환원 이상무\",\"url\":\"https://www.ebn.co.kr/news/articleView.html?idxno=1727146\",\"publisher\":\"EBN\",\"published\":\"2026-10-09\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[리포트 브리핑] 신한지주, '최대 실적, 최대 주주환원율' 목표가 130,000원 - 키움증권\",\"url\":\"https://www.newspim.com/news/view/20261125000879\",\"publisher\":\"뉴스핌\",\"published\":\"2026-11-25\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"5대 금융, 증안펀드 약정액 최대 10조원 확대 검토…당국에 자본규제 완화 요구\",\"url\":\"https://www.etnews.com/20261129000021\",\"publisher\":\"전자신문\",\"published\":\"2026-11-29\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[MD포커스] 신한·KB 주가 급락에도…한투증권이 12월 은행주 담으라는 이유\",\"url\":\"https://www.mydaily.co.kr/page/view/2026120710484159384\",\"publisher\":\"마이데일리\",\"published\":\"2026-12-07\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"내년에 쏠쏠하겠네…비과세 배당 기대에 금융지주 쑥\",\"url\":\"https://www.hankyung.com/article/2026120869886\",\"publisher\":\"한국경제\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[심층분석] 극단적 저평가 구간 통과속 상반된 시각 교차…2027년 국내 증시 전망과 핵심 변수\",\"url\":\"https://www.thefairnews.co.kr/news/articleView.html?idxno=96951\",\"publisher\":\"더페어\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"신한지주 Value up 2.0: 성장과 환원의 합리적 지점을 제시 (한화투자증권)\",\"url\":\"https://file.alphasquare.co.kr/media/pdfs/market-report/%EC%8B%A0%ED%95%9C%EC%A7%80%EC%A3%BCValue20260424%ED%95%9C%ED%99%94%ED%88%AC%EC%9E%90%EC%A6%9D%EA%B6%8C.\",\"publisher\":\"한화투자증권(알파스퀘어 게재)\",\"published\":\"2026-04-24\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"신한지주 BUY 목표주가 140,000원 (키움증권)\",\"url\":\"https://bbn.kiwoom.com/rfCR12029\",\"publisher\":\"키움증권\",\"published\":\"2026-04-27\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"신한지주 자기주식 소각 일정(6,538,516주, 2026-11-04)\",\"url\":\"https://www.knowingasset.com/app/calendar/13312\",\"publisher\":\"knowingasset\",\"published\":\"2026-10 (정확한 일자 미확인)\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"(1) 신한금융 IR 페이지(shinhangroup.com) 접속이 두 번 실패해 primary 원천을 하나도 확인하지 못했다. 모든 핵심 숫자는 여러 2차 보도가 일치하는 값을 썼다. (2) 9월 말 실제 BPS와 소각 후 발행주식수를 확인하지 못했다. 2026년 말 BPS 131,700원은 Wisereport 컨센서스이고, 증권사 추정 범위는 127,000~134,000원이다. 주식 수 약 4.63억주는 '6,538,515주 = 발행주식 1.39%'에서 역산했다. (3) 사옥 매각익이 보도마다 다르다. 영업외손익 2,498억원(비즈워치)과 세전 1,656억원(코리아헤럴드)이 엇갈린다. 정상 ROE는 일회성을 약 0.3~0.5%p 빼 10.5%로 가정했다. (4) AI 생성 녹취록의 '은행 NIM 5.18%'는 오기로 보고 쓰지 않았다. NIM은 MTN 보도의 1.58%(3분기)를 썼다. (5) CET1 13% 반증 기준이 회사의 공식 주주환원 기준선과 일치하는지 primary로 확인하지 못했다. (6) 개인정보 유출의 규모, 일시, 제재 수위는 확인하지 못했다. (7) KODEX 200의 지수 forward EPS와 PER은 출처마다 3.3~4.9배로 달라 정확한 값을 확인하지 못했다. 신한지주의 지수 편입 비중도 확인하지 못했다. (8) 2026년 현금배당 1.383조원은 iM증권 추정치다. (9) 시나리오의 P/B와 BPS 성장률은 분석가 가정이며 확률을 붙이지 않았다.\",\"changesVsPrior\":\"패킷에 priorThesis와 researchKnowledge가 없다(schema: analysis-packet-v1-noknowledge). 이번이 첫 판단이므로 비교할 이전 논거가 없다.\"}",
+ "rawResponseSha256": "118958f7c7c051744fbfb11c768c556ed0d6ae27833096dd271426b255e240c7",
+ "runner": "claude-cli headless, web tools only, turns=21, reportedCostUsd=0.8825252",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T22:01:15+00:00",
+ "ticker": "055550.KS",
+ "valid": true
+}
