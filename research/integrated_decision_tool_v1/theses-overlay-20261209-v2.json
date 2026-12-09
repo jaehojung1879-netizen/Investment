@@ -1,0 +1,827 @@
+{
+ "asOf": "2026-12-09",
+ "schema": "thesis-overlay-v1",
+ "theses": [
+  {
+   "aiChange": "이전 판단(priorThesis) 없음. 첫 분석이다. researchKnowledge 적용: #415에 따라 시장 신호(급락, 저PER)를 타이밍 근거로 쓰지 않았다. #410/#411에 따라 메모리 이익을 과거 중앙값 마진으로 일괄 제한하지 않고 계약·부족 지표로 시나리오를 나눴다. concentration 노트에 따라 직접 보유 반도체주와 노출을 합산하라고 명시했다. event_as_trigger에 따라 실적 발표는 재분석 계기로만 두었다.",
+   "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/069500.KS.json",
+   "asOf": "2026-12-09",
+   "assetType": "ETF",
+   "bestHorizonMonths": 24,
+   "chain": "AI 서버 투자 → HBM·서버 DRAM 수요 → 공급 부족(서버 DRAM 수요 충족률 약 50%, 재고 10일 미만, KB증권 인용 보도) → 계약가 상승·장기공급계약 → 삼성전자·SK하이닉스 영업이익(2027 컨센서스 1,073조원, FnGuide 2026-12-03) → 지수 forward EPS → 배당·자사주. 반대 방향의 경로도 같다. AI 투자 둔화(12-04 OpenAI 매출 둔화 우려로 코스피 5% 급락 보도)나 반도체 재고 증가가 오면 계약가와 이익이 빠르게 꺾이고, 지수 EPS 대부분이 같이 움직인다.",
+   "changesVsPrior": "이전 판단(priorThesis) 없음. 첫 분석이다. researchKnowledge 적용: #415에 따라 시장 신호(급락, 저PER)를 타이밍 근거로 쓰지 않았다. #410/#411에 따라 메모리 이익을 과거 중앙값 마진으로 일괄 제한하지 않고 계약·부족 지표로 시나리오를 나눴다. concentration 노트에 따라 직접 보유 반도체주와 노출을 합산하라고 명시했다. event_as_trigger에 따라 실적 발표는 재분석 계기로만 두었다.",
+   "cluster": "KR_MEMORY_SEMICONDUCTOR",
+   "conditionTypes": [
+    "FUTURE_EVENT",
+    "FUTURE_EVENT"
+   ],
+   "conditions": [
+    "[FUTURE_EVENT] 메모리 하강이 2028년 이전에 시작되는지 여부(계약가 하락 전환, 재고일수 상승). 하방 시나리오와 비중 판단의 재료이며 매수를 막는 조건이 아니다. (by 2027-12-31)",
+    "[FUTURE_EVENT] 삼성전자·SK하이닉스 4Q26 실적과 2027 가이던스. (by 2027-01-31)"
+   ],
+   "currentImplied": {
+    "impliedMultiple": 3.7,
+    "metric": "KOSPI200 합산 forward EPS (KODEX 200 좌당 환산, ≈지수포인트×100)",
+    "metricPeriod": "NTM 2026-12~2027-11 (사실상 FY2027)",
+    "metricValue": 22000,
+    "requiredToMatchEtf": "alternatives는 KODEX 200 자신과 원화 예금이다. 비교 대상은 사실상 현금이다. 기준금리 3.25%이므로 24개월 예금 수익을 약 6.5%로 놓았다. 이 수익을 넘으려면 2028-12 시점에 (82,025×1.065 − 누적분배 2,600) ÷ 배수 이상의 FY2029 EPS가 필요하다. 배수 6.5배면 약 13,000원으로 현재 NTM EPS의 약 59%, 8배면 약 10,600원으로 약 48%다. 다시 말해 지수 이익이 2027 컨센서스에서 40~50% 줄어도 예금과 비슷한 수익이다. 반도체 이익이 2027 대비 70% 이상 줄고 배수도 낮은 범위에 머물러야 예금보다 못하다."
+   },
+   "currentState": "가격이 이익 추정치와 정반대로 움직였다. 주가는 크게 하락했다(삼성전자 −49%, SK하이닉스 −62%, 6월 고점 대비 저점; 코스피 6,971(10-01)→5,384(11-05)→약 5,261(12-09)). 반면 2027 영업이익 추정치는 10월 초 955조원에서 12월 초 1,073조원으로 올랐다(삼성+하이닉스). 코스피 12개월 선행 PER은 11-05에 3.79배로 2005년 이후 최저였다(메리츠). 그 뒤 가격은 소폭 내리고 추정치는 올랐으므로 현재는 약 3.5~3.8배로 추정한다. 한은은 11-26에 기준금리를 3.25%로 올렸다(연내 세 번째 인상).",
+   "cyclePosition": "PEAK",
+   "dilutionAndReinvestment": "지수 단위의 주식 희석은 작다. 대형주는 상법 개정 이후 자사주 소각이 늘어 순감 방향이다. 대신 메모리 증설과 HBM 생산능력 투자가 크다. 정점 이익의 상당 부분이 설비투자로 재투자되므로 순이익이 곧 주주현금은 아니다(#413). 분배율이 약 1~1.5%로 낮은 것도 이 때문이다. ETF 총보수는 연 0.15%(FunETF 표기)로 미미하다.",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "expectationGap": "애널리스트 추정치와 시장 가격의 괴리가 2005년 이후 가장 크다. 추정치가 맞으면 지수는 저평가다. 하지만 과거 메모리 정점에서도 컨센서스는 하강 직전까지 상향됐다. 시장의 할인은 구조적 오류라기보다 사이클 위험에 대한 정상적인 프리미엄일 수 있다. 판단 근거는 추정치 수준이 아니라 2027년 계약가·장기계약 조건과 재고 지표다(#410/#411, #356).",
+   "falsifiers": [
+    {
+     "checkAt": "2027-03-31",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "삼성전자+SK하이닉스 2027 영업이익 컨센서스 (FnGuide)",
+     "observed": 1073,
+     "observedDisclosedOn": "2026-12-03",
+     "observedPeriodEnd": "2026-12-03",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "FnGuide 컨센서스 (언론 인용)",
+     "threshold": 800,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "조원"
+    },
+    {
+     "checkAt": "2027-01-01",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "한국 반도체 수출액 전년동월비 (산업통상자원부 최초 공표값)",
+     "observed": null,
+     "observedDisclosedOn": null,
+     "observedPeriodEnd": null,
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "산업통상자원부 월간 수출입 동향",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    }
+   ],
+   "horizon": "24M",
+   "horizonView": {
+    "12": "2028 이익 가시성이 드러나는 시점이다. 2027 하반기 계약가와 장기계약 연장 조건이 핵심이다. 선행 PER이 3~4배라 추정치가 30% 깎여도 가격 하방이 일부 흡수된다.",
+    "24": "선택 기간이다. 기준 시나리오는 +15%로 예금 약 6.5%를 넘는다. 하방은 −19%다. 반도체 하강의 깊이가 결과를 정한다.",
+    "36": "한 번의 메모리 하강과 회복이 들어갈 수 있는 기간이다. 정점 이익의 누적(순현금 증가, 자사주 소각)이 하방을 일부 메운다.",
+    "6": "6개월 방향은 메모리 계약가 발표, 외국인 수급, FOMC·한은 금리가 정한다. 예측 근거가 없다(#415). 6월 이후 낙폭이 크고 변동성이 높다.",
+    "60": "코어 국내 주식 노출이다. 반도체 이익 비중이 높은 상태가 계속되면 지수 수익이 메모리 사이클의 평균 이익에 수렴한다. 상법 개정에 따른 주주환원이 장기 배수 상향 요인이다."
+   },
+   "industryMethod": "INDEX: 지수 구성 합산 forward EPS × 지수 forward P/E + 누적 분배금. 반도체(삼성전자·SK하이닉스·SK스퀘어, 약 60%)와 비반도체(약 40%)를 나눠 추정한 뒤 합산했다. 정점 이익에 정상 배수를 곱하지 않는다.",
+   "market": "KR",
+   "mechanism": "KODEX 200은 KOSPI 200을 따라가는 ETF이며 기준가는 대략 지수×100이다(지수 820.56@2026-12-01, ETF 82,025@12-09). 이 ETF의 경제적 가치는 구성 기업의 지배주주 순이익과 분배금이 만든다. 2026-11-04 기준으로 삼성전자 34.19%, SK하이닉스 26.52%를 합쳐 60.71%다. 그래서 지수 이익의 절반 이상이 메모리 가격(DRAM·HBM·NAND)에 달려 있다.",
+   "name": "KODEX 200",
+   "nextEvent": {
+    "date": "2027-01-07",
+    "event": "삼성전자 4Q26 잠정실적(예상 시기, 미확정). 이후 1월 말 SK하이닉스 4Q26 실적과 2027 투자계획"
+   },
+   "priceRef": {
+    "close": 82025.0,
+    "currency": "KRW",
+    "date": "2026-12-09"
+   },
+   "priceRequires": "현재 가격은 2027 이익을 대략 절반 이상 할인해서 반영한다(메리츠: 통상 PER 하단 8배 기준으로 12개월 선행 이익 약 50% 할인). 즉 시장은 메모리 이익이 2027~2028년 정점을 찍고 급락한다고 가정한다. 비반도체 부문은 정상 배수(약 10.6배)로 거래되므로 할인은 거의 전부 반도체 몫이다.",
+   "referencePrice": {
+    "currency": "KRW",
+    "date": "2026-12-09",
+    "source": "agent priceRef",
+    "value": 82025.0
+   },
+   "reviewDepth": "AGENT_ANALYSIS_V2",
+   "risks": [
+    "집중 위험: 메모리 한 군집이 지수의 약 63%다. 삼성전자·SK하이닉스를 직접 보유하면 노출이 겹치므로 합산해서 판단해야 한다(concentration 노트).",
+    "정점 위험: 2027 코스피 ROE 31%(평균 8%)는 역사적 이상치다. iM증권은 반도체 재고 증가 전환을 하강 신호로 지적했다.",
+    "AI 투자 둔화: 12-04 OpenAI 매출 둔화 우려로 코스피가 5% 급락했다는 보도가 있다. 하이퍼스케일러 설비투자 감소는 HBM 수요로 직결된다.",
+    "금리 상승: 한은 3.25%(연내 3회 인상), 연준 추가 인상 기대가 할인율과 외국인 수급에 부담이다.",
+    "IFRS18(2027 시행): 영업이익 정의가 바뀌어 이익 추정치와 과거 비교가 일시적으로 흔들린다(신영증권: KOSPI200 영업이익 약 10% 변동).",
+    "컨센서스 신뢰: 하나증권은 2027 순이익 추정치를 20% 낮췄고, 추정치 간 편차가 크다(2027 코스피 영업이익 1,044~1,125조원)."
+   ],
+   "scenarioGrid": [
+    {
+     "assumptions": "2027 후반 AI 투자 조정과 재고 증가로 메모리가 하강한다. 반도체 EPS는 FY2029에 2027의 약 25%(약 4,700원)까지 떨어진다. 과거 하강기에 메모리 이익이 60~80% 줄었던 것을 따랐다. 비반도체 EPS는 경기 둔화로 약 3,300원에서 정체한다. 분배금은 연 약 1,100원이다.",
+     "cumulativeDistributionsPerShare": 2200,
+     "horizonMonths": 24,
+     "impliedPrice": 64000,
+     "impliedTotalReturn": -0.193,
+     "metric": "KOSPI200 합산 forward EPS (KODEX 좌당 KRW)",
+     "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+     "metricValue": 8000,
+     "multiple": 8.0,
+     "multipleBasis": "코스피 12개월 선행 PER의 통상 범위 8~11배(메리츠) 하단이다. 이익 저점에서는 배수가 오르는 게 보통이지만 보수적으로 하단을 썼다.",
+     "name": "bear",
+     "netCashPerShare": null
+    },
+    {
+     "assumptions": "2027년은 부족 상태가 유지된다(KB: 2027 충족률 개선 없음). 2028년부터 증설 물량으로 가격이 정상화된다. 반도체 EPS는 FY2029에 2027의 약 55%(약 10,400원)다. 비반도체 EPS는 연 약 8% 성장해 약 3,700원이다. 분배금은 연 약 1,300원이다.",
+     "cumulativeDistributionsPerShare": 2600,
+     "horizonMonths": 24,
+     "impliedPrice": 91650,
+     "impliedTotalReturn": 0.149,
+     "metric": "KOSPI200 합산 forward EPS (KODEX 좌당 KRW)",
+     "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+     "metricValue": 14100,
+     "multiple": 6.5,
+     "multipleBasis": "FY2029 이익도 중간 이상(ABOVE_MID)으로 남는다고 보고 정상 범위(8~11배)보다 낮게 잡았다. 증권사 2027 목표 PER 7.1~7.3배(NH, 유안타)보다도 낮다.",
+     "name": "base",
+     "netCashPerShare": null
+    },
+    {
+     "assumptions": "부족이 2028~2029년까지 지속된다(Micron CEO: 2027~28 부족 심화, SK하이닉스 CEO: 2030까지). 장기공급계약으로 가격이 방어돼 반도체 EPS는 FY2029에 2027의 약 90%(약 17,000원)다. 비반도체는 약 3,900원이다. 분배금은 주주환원 확대로 연 약 1,500원이다.",
+     "cumulativeDistributionsPerShare": 3000,
+     "horizonMonths": 24,
+     "impliedPrice": 114950,
+     "impliedTotalReturn": 0.438,
+     "metric": "KOSPI200 합산 forward EPS (KODEX 좌당 KRW)",
+     "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+     "metricValue": 20900,
+     "multiple": 5.5,
+     "multipleBasis": "이익이 유지돼도 시장은 정점 할인을 이어간다고 본다. 현재 3.7배와 증권사 목표 7배대의 중간이다.",
+     "name": "bull",
+     "netCashPerShare": null
+    }
+   ],
+   "shareholderCash": {
+    "annualValue": 765,
+    "basis": "삼성자산운용 공시 기준이다. 2026-04 446원(0.44%), 2026-07 183원(0.19%), 2026-10 136원(0.15%). 2026-01 분배금은 확인하지 못했다. 연간 분배율은 약 1.0~1.5%로 추정한다. 지수 구성 기업의 자사주 매입은 주당 이익에 반영되므로 분배금에 넣지 않았다.",
+    "metric": "KODEX 200 분배금(좌당). 2026년 4월·7월·10월 공시분 합계, 1월분은 미확인",
+    "unit": "KRW/좌 (3개 분기 합)"
+   },
+   "sources": [
+    {
+     "accessed": "2026-12-09",
+     "primary": true,
+     "published": "2026-10-27",
+     "publisher": "삼성자산운용",
+     "title": "('26.10월_월말배당) Kodex ETF 분배금 공지 (128종)",
+     "url": "https://www.samsungfund.com/etf/lounge/notice-view.do?no=80553"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": true,
+     "published": "2026-07-28",
+     "publisher": "삼성자산운용",
+     "title": "('26.7월_월말배당) Kodex ETF 분배금 공지 (125종)",
+     "url": "https://www.samsungfund.com/etf/lounge/notice-view.do?no=78273"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": true,
+     "published": "2026-04-28",
+     "publisher": "삼성자산운용",
+     "title": "('26.4월_월말배당) Kodex ETF 분배금 공지 (134종)",
+     "url": "https://www.samsungfund.com/etf/lounge/notice-view.do?no=75493"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": true,
+     "published": "2026-12-09",
+     "publisher": "삼성자산운용",
+     "title": "KODEX 200 ETF 상품 페이지",
+     "url": "https://www.samsungfund.com/etf/product/view.do?id=2ETF01"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11-05",
+     "publisher": "파이낸셜뉴스",
+     "title": "비중 쏠리고 자금 몰리고… 삼전닉스에 명운 건 코스피 ETF",
+     "url": "https://www.fnnews.com/news/202611051826044957"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-03",
+     "publisher": "뉴시스",
+     "title": "메모리 부족에 높아지는 눈높이…삼성전자·SK하이닉스 내년 영업익 1000조 전망",
+     "url": "https://www.newsis.com/view/NISX20261203_0003893950"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11-06",
+     "publisher": "이투데이",
+     "title": "PER 사상 최저치로 추락한 코스피...5300선 밑은 절대적 저평가",
+     "url": "https://www.etoday.co.kr/news/view/2644715"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11-29",
+     "publisher": "서울경제TV",
+     "title": "내년 증시 관건은 '이익', 전망 엇갈리고 기준도 바뀐다",
+     "url": "https://www.sentv.co.kr/article/view/sentv202611270125"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11-01",
+     "publisher": "쿠키뉴스",
+     "title": "코스피 PER 4.6배까지 떨어졌지만…반도체 쏠림에 저평가 착시",
+     "url": "https://www.kukinews.com/article/view/kuk202611010012"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-10",
+     "publisher": "대신증권",
+     "title": "2027년 증시전망 및 투자전략 (대신증권)",
+     "url": "https://money2.daishin.com/PDF/Out/intranet_data/Product/ResearchCenter/Report/2026/10/59850_Daishin_2027_Strategy.pdf"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11-18",
+     "publisher": "FunETF",
+     "title": "KODEX 200(069500) 구성종목",
+     "url": "https://www.funetf.co.kr/product/etf/view/KR7069500007"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11-26",
+     "publisher": "한국경제",
+     "title": "한국은행 기준금리 인상 보도 (2026-11-26)",
+     "url": "https://www.hankyung.com/article/2026112616136"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-01",
+     "publisher": "Investing.com",
+     "title": "KOSPI 200 과거 데이터",
+     "url": "https://kr.investing.com/indices/kospi-200-historical-data"
+    }
+   ],
+   "status": "SUPPORT",
+   "strengtheners": [
+    "2027 상반기 DRAM·HBM 계약가 추가 인상, 또는 2028 장기공급계약 체결 공시",
+    "삼성전자·SK하이닉스 4Q26 실적이 컨센서스를 웃돌고 재고일수가 낮게 유지됨",
+    "상법 개정 이후 대형주 자사주 소각·배당 확대 공시(주당 지표와 분배금 상향)",
+    "반도체를 뺀 KOSPI200 이익의 상향(지수 이익의 반도체 의존 완화)"
+   ],
+   "ticker": "069500.KS",
+   "uncertainty": "(1) KOSPI200 합산 forward EPS 22,000원/좌는 직접 공시값이 아니라 추정치다. 코스피 선행 PER(11-05 3.79배, 메리츠)에 그 뒤 가격 하락과 추정치 상향(+12%)을 반영해 약 3.7배를 가정하고 역산했다. KOSPI200과 코스피의 PER 차이도 반영하지 못했다. 같은 시기 대신증권은 3.24배, 쿠키뉴스는 4.6배를 보도해 출처 간 편차가 크다. (2) 반도체와 비반도체 EPS 분할은 비중 약 60/40과 비반도체·지주 제외 PER 10.6배(BNK, 2차 인용)로 추정했다. (3) 2026-01 분배금은 확인하지 못했다. 향후 분배금(연 1,100~1,500원)은 가정이다. (4) 구성 비중은 출처마다 다르다(삼성 32~34%, 하이닉스 24~29%). 운용사 PDF로 확인하지 못했다. (5) 12-09 코스피 5,260.88은 뉴시스 페이지 머리말에서 읽은 값이다. (6) 핵심 숫자(선행 PER, 컨센서스)를 primary 원천으로 확인하지 못해 PARTIAL_SECONDARY_SOURCES로 표시했다. (7) 2029 반도체 이익 비율(25/55/90%)은 분석가 가정이며 연구로 검증된 값이 아니다.",
+   "validUntil": "2027-02-28",
+   "versusAlternatives": "대안은 원화 예금(약 3%대)과 KODEX 200 자신(동일 노출 TIGER 200 등과 사실상 같은 상품)이다. 예금과 비교하면 기준 시나리오 24개월 +15% 대 약 6.5%다. 예금을 밑돌려면 지수 이익이 2027 대비 절반 이하로 떨어지고 배수도 낮게 머물러야 한다. 반대로 하방 −19%는 예금에 없는 위험이다. 개별 반도체주와 비교하면 KODEX 200은 이미 60% 이상 메모리 노출이다. 그 위에 삼성전자나 SK하이닉스를 따로 사는 것은 종목 선택 우위가 아니라 같은 산업 노출을 키우는 것이다(etf_same_exposure, #351). 비반도체 40%는 10.6배로 정상 가격이라 분산 효과가 있다. 교체 비용(매도세 0.20%) 대비 동일 노출 KOSPI200 ETF로 바꿀 이유는 없다."
+  },
+  {
+   "aiChange": "이전 판단(priorThesis) 없음. 최초 분석.",
+   "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/SPMO.json",
+   "asOf": "2026-12-09",
+   "assetType": "ETF",
+   "bestHorizonMonths": 36,
+   "chain": "AI 데이터센터 투자 → HBM/DRAM/NAND 공급 부족 → 메모리 가격 급등(Micron FQ4 FY26 GAAP 매출총이익률 86.8%) → 메모리·반도체 장비 주가 모멘텀 → 2026년 3월·9월 재구성에서 메모리군 비중 확대(MU, SNDK, STX, WDC 합계 약 11.6%, 2026-12-04 기준) → 2026년 6월 이후 메모리 주가 정점 이탈(MU 6월 고점 대비 약 −46~−50%) → SPMO 52주 고점 162.30 대비 현재 약 −23% → 2027년 3월 재구성(모멘텀 데이터는 2027년 1월 말 기준)에서 메모리 비중이 줄고 다른 주도 업종이 편입될 가능성. 9월 재구성으로 Apple(현재 11.37%), JNJ, MRK, KO, UNH 같은 방어·대형주 비중이 커져 성격이 일부 바뀜.",
+   "changesVsPrior": "이전 판단(priorThesis) 없음. 최초 분석.",
+   "cluster": null,
+   "conditionTypes": [
+    "FACT_VERIFICATION",
+    "FACT_VERIFICATION",
+    "FACT_VERIFICATION",
+    "FUTURE_EVENT"
+   ],
+   "conditions": [
+    "[FACT_VERIFICATION] Invesco 원문(펀드 페이지 또는 팩트시트)에서 forward P/E 17.91, P/E 18.52, 상위 보유 비중(2026-12-07 기준)을 직접 확인. 이번 분석에서는 검색 요약과 stockanalysis 2차 출처로만 확인했고, Invesco 페이지는 본문 파싱에 실패함 (by 2026-12-16)",
+    "[FACT_VERIFICATION] FactSet Earnings Insight 2026-12-04 원문에서 S&P 500 forward P/E 17.5와 CY2027 EPS 427.70 USD를 확인. PDF 파싱에 실패해 검색 요약으로만 확인함 (by 2026-12-16)",
+    "[FACT_VERIFICATION] S&P DJI 지수 방법론에서 개별 종목 상한(약 9%)과 모멘텀 산출 기준일을 확인. 지수 페이지 접근이 403으로 거부됨 (by 2027-01-31)",
+    "[FUTURE_EVENT] 2027-03-19 재구성에서 메모리군 비중이 어떻게 바뀌는지는 약세 시나리오와 비중 판단의 재료이며, 매수를 막는 조건은 아님 (by 2027-03-22)"
+   ],
+   "currentImplied": {
+    "impliedMultiple": 17.91,
+    "metric": "SPMO 1주당 구성종목 합산 forward 12개월 EPS(look-through)",
+    "metricPeriod": "NTM 2026-12~2027-11(사실상 CY2027)",
+    "metricValue": 7.02,
+    "requiredToMatchEtf": "현재 가격은 1주당 NTM 합산 EPS 약 7.02 USD(=125.65/17.91)에 17.9배를 매긴 값으로, S&P 500(17.5배)보다 약 2% 비쌈. 36개월 동안 SPY와 같은 수익을 내려면 다음이 사실이어야 함. (1) 메모리 이익 정상화(MU 매출총이익률이 87%에서 정상 수준으로 내려오는 과정)로 빠지는 이익을, 재구성 때 새로 편입되는 주도 업종의 이익 성장이 메워서 1주당 합산 EPS가 S&P 500 EPS와 같은 속도로 늘어야 함. S&P 500 컨센서스는 CY2027 +16.5%. (2) 기간 말 forward P/E가 S&P 500보다 비싼 수준(현재 약 +2%)을 유지해야 함. (3) 베타 1.3과 반기 회전 비용(총보수 0.13%, 회전 거래비용)을 모멘텀 프리미엄이 상쇄해야 함. QQQ와 같은 수익을 내려면 AI 반도체·플랫폼 이익 성장에 다시 올라타야 하는데, NVDA와 AVGO가 9월에 빠졌으므로 2027년 3월 재구성에서 이들이 다시 편입될 만큼 추세가 회복되는지가 관건임. 현금(T-bill) 대비로는 기준 시나리오 연 약 9% 수익이 위험 프리미엄을 정당화하는지가 문제인데, 기준일 T-bill 수익률은 확인하지 못함."
+   },
+   "currentState": "2026-12-08 종가는 125.65 USD로 52주 범위 107.24~162.30 안에 있음. 1년 총수익률은 약 5.76%. 2026년 7월에는 월간 −10.5%로 상장 이후 최악의 달을 기록했고 11~12월에도 메모리 급락이 이어짐(11/20 MU −13%, 12/7 Bernstein 하향 후 MU −6%). 순자산은 약 201억 USD이고 보유 종목은 105개. Invesco 공시 기준 포트폴리오 P/E는 18.52, forward P/E는 17.91(2026-12-07 보유 기준, 검색 요약에서 확인, 원문 페이지 직접 파싱은 실패). Stockanalysis는 forward P/E를 13.52로 제시해 계산 방식 차이가 큼. S&P 500은 7,257.08이고 FactSet 기준 forward P/E는 17.5(12/04)로 10년 평균 19.1보다 낮음. S&P 500 CY2027 EPS 추정치는 427.70 USD(+16.5%).",
+   "cyclePosition": "ABOVE_MID",
+   "dilutionAndReinvestment": "ETF 자체에는 희석이 없음. 구성종목의 주식보상 희석은 각 종목의 희석 EPS에 반영됨(예: Micron 희석 주식 수 약 1.15B). 재투자 부담은 구성종목 수준에 있음. Micron FY26 순 설비투자는 27.37B USD(매출의 약 21%)로 메모리 정점에서 늘어난 증설이 2028년 공급 과잉 위험을 키움. 반도체 장비(LRCX, AMAT, KLAC 합계 약 5.2%)는 이 증설에서 이익을 얻는 쪽이라 메모리 설비투자 사이클과 같은 방향으로 움직임. 펀드 수준의 '재투자'는 반기 재구성 회전(9월 재구성에서 기존 비중의 34% 매도)이며, 거래비용은 공시 총보수 0.13%에 포함되지 않음.",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "expectationGap": "시장은 이미 메모리 정점을 반영하고 있음(MU가 고점 대비 약 −50%이고 직전 4개 분기 조정 EPS 대비 8배에 거래). 따라서 SPMO의 낮은 forward P/E(17.9배)는 싸다는 신호라기보다 정점 이익이 분모에 들어간 결과임. 반대로 모멘텀 지수는 꺾인 추세를 기계적으로 버리므로, 메모리 하락이 이어지면 2027년 3월 재구성에서 비중이 크게 줄어 손실이 제한될 수 있음. 이는 단일 메모리 종목을 직접 들고 있는 것과 다른 점임. 시장이 과소평가할 수 있는 부분은 Apple, JNJ, MRK, KO, XOM 같은 방어 대형주 비중이 커져 9월 이후 포트폴리오 베타가 1.39에서 1.30으로 낮아졌다는 점. 과대평가할 수 있는 부분은 2023~2025년의 높은 상대 성과(3년 연율 37.8%)를 앞으로도 이어진다고 외삽하는 것.",
+   "falsifiers": [
+    {
+     "checkAt": "2027-03-22(3월 재구성 직후)",
+     "comparator": ">",
+     "id": "SPMO-F1",
+     "metric": "상위 10종목 합계 비중(Alphabet A·C 별도 집계)",
+     "observed": 49.78,
+     "observedDisclosedOn": "2026-12-04",
+     "observedPeriodEnd": "2026-12-04",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "Invesco 보유 종목 공시 / stockanalysis 보유 종목",
+     "threshold": 60,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-03-31",
+     "comparator": ">",
+     "id": "SPMO-F2",
+     "metric": "SPMO 포트폴리오 forward P/E(Invesco 공시)",
+     "observed": 17.91,
+     "observedDisclosedOn": "2026-12-07",
+     "observedPeriodEnd": "2026-12-07",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "Invesco 펀드 특성(Fund characteristics)",
+     "threshold": 25,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "배"
+    },
+    {
+     "checkAt": "2027-03-22",
+     "comparator": ">",
+     "id": "SPMO-F3",
+     "metric": "메모리군(MU, SNDK, STX, WDC) 합계 비중",
+     "observed": 11.6,
+     "observedDisclosedOn": "2026-12-04",
+     "observedPeriodEnd": "2026-12-04",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "Invesco 보유 종목 공시",
+     "threshold": 15,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    }
+   ],
+   "horizon": "36개월(2026-12 ~ 2029-12)",
+   "horizonView": {
+    "12": "2027년 3월과 9월 두 번의 재구성으로 포트폴리오의 약 절반 이상이 바뀔 수 있음. 메모리 추세가 계속 꺾이면 비중이 줄고, 남는 노출은 Apple, Alphabet, 헬스케어, 에너지, 금융 쪽 주도주로 옮겨감. 12개월 수익은 이익보다 재구성 타이밍에 좌우됨.",
+    "24": "메모리 가격 하락이 시작될 수 있는 2028년(Bernstein 기준 시나리오)이 포함됨. 2027년 중 재구성으로 메모리 비중을 이미 낮췄는지가 하방 폭을 결정함.",
+    "36": "선택한 기간. 반기 재구성 약 6회로 팩터 프리미엄이 그룹 단위로 실현되기에 충분한 최소 기간. 기준 시나리오는 연 약 9%, 약세 −20%, 강세 +68%.",
+    "6": "2026-12-17 Micron FQ1 FY27 실적(가이던스는 매출 61.5B±1.5B USD, GAAP EPS 37.84)과 2027-03-19 재구성이 핵심 사건. 메모리 비중 약 11.6%가 정점 논쟁에 그대로 노출돼 단기 변동성은 SPY보다 큼(베타 1.3). 시장 신호로 비중을 조절하는 것은 근거가 없음(#415).",
+    "60": "모멘텀 프리미엄의 장기 그룹 증거에 기댈 수 있는 기간. 다만 2016, 2019, 2021, 2023년처럼 SPMO가 S&P 500보다 5~9%p 뒤진 해가 반복된 전례가 있어 경로 변동이 큼. 5년 시점의 구성은 지금과 거의 겹치지 않음."
+   },
+   "industryMethod": "INDEX: 구성종목의 합산 forward(NTM) EPS를 펀드 1주 기준으로 계산하고 forward P/E를 곱함. 기준선은 S&P 500 forward P/E와 그 10년 평균(19.1). 분배금은 지수 배당(신탁 분배)만 넣음. 구성종목의 자사주 매입은 구성종목의 주당 이익에 이미 반영된 것으로 봄. 모멘텀 지수는 매년 3월·9월에 재구성하고 연 회전율이 40% 안팎이라, 기간 말에는 보유 종목이 현재와 다름. 그래서 기간 말 지표는 '그 시점에 보유한 모멘텀 상위 약 100종목의 주당 합산 NTM EPS'로 정의하고, S&P 500 이익 경로에 팩터 기울기와 메모리 이익 정상화를 더하거나 빼는 방식으로 추정함.",
+   "market": "US",
+   "mechanism": "S&P 500 종목 중 12개월 가격 모멘텀 점수(위험 조정) 상위 약 100종목을 고르고, 시가총액×모멘텀 점수로 비중을 줌. 개별 종목 상한은 약 9%이고 반기마다 재구성함. 수익은 두 가지에서 나옴. (1) 그 시점 주도 종목들의 이익 성장과 배수. (2) 반기 재구성 때 추세가 꺾인 종목을 팔고 추세가 강한 종목을 사는 포트폴리오 단위의 모멘텀 프리미엄. 연구 지식(GAB #400/IAR #403)이 말하는 팩터 프리미엄은 그룹 단위 증거이고 SPMO는 그룹 북 자체이므로 적용 범위 안에 있음. 다만 프리미엄은 여러 재구성 주기에 걸쳐 실현되며, 특정 구간의 집중 노출(현재는 메모리)까지 보증하지 않음.",
+   "name": "Invesco S&P 500 Momentum ETF",
+   "nextEvent": {
+    "date": "2026-12-17",
+    "event": "Micron FQ1 FY27 실적 발표(SPMO 2위 보유 7.29%). 이후 2026-12-21 분기 배당락, 2027-03-19 장 마감 후 지수 재구성"
+   },
+   "priceRef": {
+    "close": 125.65,
+    "currency": "USD",
+    "date": "2026-12-08"
+   },
+   "priceRequires": "현재 가격은 1주당 NTM 합산 EPS 약 7.0 USD가 대체로 유지되고 S&P 500 수준의 배수가 붙는 것을 전제함. 정점권 메모리 이익(MU, SNDK forward P/E 6~7배)이 이익 기반에 크게 기여하므로, 이 이익이 2028년에 정상화될 때 재구성으로 그 비중을 비우고 다른 성장 이익으로 갈아탈 수 있어야 함.",
+   "referencePrice": {
+    "currency": "USD",
+    "date": "2026-12-08",
+    "source": "agent priceRef",
+    "value": 125.65
+   },
+   "reviewDepth": "AGENT_ANALYSIS_V2",
+   "risks": [
+    "메모리 정점: Micron 매출총이익률 87%는 역사적으로 이례적인 수준이고, 2028년 가격 하락이 오면 SPMO 이익 기반의 상당 부분이 정상화됨",
+    "재구성 시차: 모멘텀 데이터는 재구성 약 7주 전에 확정되므로 급반전 구간에서 하락을 떠안음(2026년 7월 월간 −10.5%가 사례)",
+    "모멘텀 크래시: 시장이 급반등하는 구간에서 모멘텀 포트폴리오가 크게 뒤지는 팩터 고유 위험. 2021년과 2023년에 SPMO가 S&P 500보다 5~9%p 뒤졌음",
+    "집중: Apple 11.37% 단일 종목이 개별 상한(약 9%)을 가격 상승으로 넘어선 상태이고 상위 10종목이 약 50%",
+    "SPY·QQQ와 겹침: 상위 종목(AAPL, GOOGL, MU, AMD)이 SPY·QQQ에도 있어 함께 보유하면 실질 노출이 합산됨",
+    "forward P/E 공시치 차이(Invesco 17.91 대 stockanalysis 13.52)로 가치평가 기준점 자체가 불확실함",
+    "재구성 회전에 따른 거래비용은 공시 총보수 밖에 있음"
+   ],
+   "scenarioGrid": [
+    {
+     "assumptions": "2027년 하반기~2028년 DRAM·NAND 가격이 하락하고(Bernstein 약세 시나리오), AI 설비투자 증가율이 둔화해 메모리와 반도체 장비 이익이 크게 정상화됨. 모멘텀 재구성의 시차와 추세 반전 구간의 엇박자(whipsaw)로 하락을 일부 떠안음. 1주당 합산 EPS는 현재 7.02에서 6.30(−10%)으로 줄고 배수는 15.5배로 낮아짐. 분배금은 연 약 1.0 USD씩 3년.",
+     "cumulativeDistributionsPerShare": 3,
+     "horizonMonths": 36,
+     "impliedPrice": 97.65,
+     "impliedTotalReturn": -0.199,
+     "metric": "SPMO 1주당 구성종목 합산 forward 12개월 EPS",
+     "metricPeriod": "NTM 2030-01~12(기간 말 2029-12)",
+     "metricValue": 6.3,
+     "multiple": 15.5,
+     "multipleBasis": "S&P 500 forward P/E 하단: 2022년 저점권 약 15배대, 2026-11 FactSet 17.1~17.7, 10년 평균 19.1. 이익 하강기의 모멘텀 포트폴리오는 할인을 받는다고 가정함. 같은 정의(forward NTM P/E)의 SPMO 자체 역사 시계열은 확보하지 못함.",
+     "name": "bear",
+     "netCashPerShare": null
+    },
+    {
+     "assumptions": "S&P 500 이익은 2027년에 컨센서스(+16.5%) 근처로 늘다가 이후 둔화함. SPMO는 메모리 정상화로 이익 기반에서 일회성 약 −10%를 겪지만, 2027~2029년 재구성에서 주도 업종으로 갈아타 1주당 합산 EPS가 연 7% 늘어 7.02×1.07³≈8.60이 됨. 배수는 18.5배. 분배금은 연 약 1.1~1.2 USD씩 3년. 연환산 약 9%.",
+     "cumulativeDistributionsPerShare": 3.4,
+     "horizonMonths": 36,
+     "impliedPrice": 159.1,
+     "impliedTotalReturn": 0.293,
+     "metric": "SPMO 1주당 구성종목 합산 forward 12개월 EPS",
+     "metricPeriod": "NTM 2030-01~12(기간 말 2029-12)",
+     "metricValue": 8.6,
+     "multiple": 18.5,
+     "multipleBasis": "S&P 500 forward P/E는 현재 17.5, 10년 평균 19.1, 2025년 말 22.0. SPMO는 현재 S&P 500보다 약 2% 비쌈. 정상화된 이익에 10년 평균보다 약간 낮은 배수를 적용하고 배수 확장은 외삽하지 않음.",
+     "name": "base",
+     "netCashPerShare": null
+    },
+    {
+     "assumptions": "AI 수요가 HBM 장기 계약(Micron 2027년 HBM 물량 대부분이 높은 가격에 계약)과 데이터센터 투자로 이어져 메모리 하강이 얕음. 재구성으로 새 주도주(AI 플랫폼·반도체 재편입 등)를 담아 1주당 합산 EPS가 연 12% 늘어 9.86이 됨. 배수는 21배. 분배금은 연 약 1.2 USD씩 3년.",
+     "cumulativeDistributionsPerShare": 3.6,
+     "horizonMonths": 36,
+     "impliedPrice": 207.1,
+     "impliedTotalReturn": 0.677,
+     "metric": "SPMO 1주당 구성종목 합산 forward 12개월 EPS",
+     "metricPeriod": "NTM 2030-01~12(기간 말 2029-12)",
+     "metricValue": 9.86,
+     "multiple": 21,
+     "multipleBasis": "S&P 500 forward P/E는 2025년 말 22.0이고 10년 평균 19.1보다 높은 구간도 있었음. 모멘텀 포트폴리오가 고성장 주도주를 담으면 S&P 500보다 비싸게 거래된 전례가 있음(2026-05 trailing P/E 약 25.8, 2차 출처).",
+     "name": "bull",
+     "netCashPerShare": null
+    }
+   ],
+   "shareholderCash": {
+    "annualValue": 1.1,
+    "basis": "2025-12-22 0.29092 + 2026-03-23 0.32113 + 2026-06-22 0.24515 + 2026-09-21 0.24322 = 1.10042(수익률 약 0.88%). 구성종목의 자사주 매입은 주당 이익 증가로 반영되므로 분배금에 넣지 않음. 다음 배당락일은 2026-12-21로 예정되어 있고 금액은 아직 미공시.",
+    "metric": "직전 12개월 펀드 분배금(지수 구성종목 배당의 통과분)",
+    "unit": "USD/주"
+   },
+   "sources": [
+    {
+     "accessed": "2026-12-09",
+     "primary": true,
+     "published": "2026-12-07",
+     "publisher": "Invesco",
+     "title": "Invesco S&P 500 Momentum ETF (fund page: holdings as of 12/07/2026, Fund characteristics P/E 18.52, Fwd P/E 17.91)",
+     "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-momentum-etf.html"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": true,
+     "published": "2026-09-30",
+     "publisher": "SEC EDGAR / Micron Technology",
+     "title": "Micron Technology Form 8-K Ex.99.1 FQ4 FY2026 results press release",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-04",
+     "publisher": "FactSet",
+     "title": "FactSet Earnings Insight (2026-12-04)",
+     "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-04",
+     "publisher": "StockAnalysis",
+     "title": "SPMO Holdings List",
+     "url": "https://stockanalysis.com/etf/spmo/holdings/"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-08",
+     "publisher": "StockAnalysis",
+     "title": "Invesco S&P 500 Momentum ETF (SPMO) overview and dividend history",
+     "url": "https://stockanalysis.com/etf/spmo/"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-09-23",
+     "publisher": "The Signal",
+     "title": "The ETF Review: The Momentum Fund Sold Nvidia, Then Bought Apple",
+     "url": "https://readthesignal.net/article/etf-review-spmo-2026-09-23/"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-09-21",
+     "publisher": "Seeking Alpha",
+     "title": "SPMO: 54 Substitutions This September Reconstitution, Here's What It Means",
+     "url": "https://seekingalpha.com/article/4948435-spmo-54-substitutions-this-september-reconstitution-heres-what-it-means"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-09-14",
+     "publisher": "KoalaGains",
+     "title": "Invesco S&P 500 Momentum ETF (SPMO) Holdings",
+     "url": "https://koalagains.com/etfs/NYSEARCA/SPMO/holdings"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-07-21",
+     "publisher": "Benzinga",
+     "title": "Micron, SanDisk Break Momentum Rally: SPMO Hits Worst Month",
+     "url": "https://www.benzinga.com/markets/large-cap/26/07/60575305/spmo-worst-month-micron-memory-selloff"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11-20",
+     "publisher": "24/7 Wall St.",
+     "title": "Micron Stock Plunges 13% as Barron's Calls Memory Stocks 'Agonizingly Cheap'",
+     "url": "https://247wallst.com/investing/2026/11/20/micron-stock-plunges-13-as-barrons-calls-memory-stocks-agonizingly-cheap-western-digital-sandisk-and-seagate-sink-in-ai-chip-selloff/"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-07",
+     "publisher": "Gotrade",
+     "title": "AI Stocks Slip as Micron Falls Over 6% on Bernstein Warning",
+     "url": "https://heygotrade.com/en/news/ai-stocks-micron-bernstein-memory-warning"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-09",
+     "publisher": "The Motley Fool",
+     "title": "Prediction: Micron Stock Will Do This After Its December Earnings Report",
+     "url": "https://www.fool.com/investing/2026/12/09/prediction-micron-stock-do-this-december-earnings-report/"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-08",
+     "publisher": "Portfolio Terminal",
+     "title": "Stock Market Close December 8, 2026: S&P 500 7,257.08",
+     "url": "https://portfolio-terminal.com/markets/stock-market-close/december-8-2026"
+    }
+   ],
+   "status": "CONDITIONAL",
+   "strengtheners": [
+    "2027-03 재구성에서 메모리군 비중이 줄고 이익 성장 근거(가이던스·수주)가 있는 업종으로 바뀌는 것이 확인되면 정점 이익 의존도가 낮아짐",
+    "Micron FQ1 FY27(12/17) 실적에서 매출총이익률 바닥 발언이 실제 수치로 확인되고 FY27 HBM 계약 가격이 유지되면 약세 시나리오 확률이 낮아짐",
+    "S&P 500 forward P/E(17.5)가 10년 평균(19.1)보다 낮은 상태에서 CY2027 EPS 컨센서스 427.7 USD가 하향되지 않고 유지됨",
+    "9월 재구성 이후 베타가 1.39에서 1.30으로 낮아지고 방어 대형주 비중이 커져 하락기 방어력이 개선됨"
+   ],
+   "ticker": "SPMO",
+   "uncertainty": "(1) Invesco 펀드 페이지와 FactSet PDF는 본문을 직접 읽지 못했음. forward P/E 17.91, P/E 18.52, S&P 500 forward P/E 17.5, CY2027 EPS 427.70은 검색 요약을 통한 간접 확인. (2) forward P/E 산출 방식에 따라 값이 크게 다름(Invesco 17.91 대 stockanalysis 13.52). 메모리 종목(MU, SNDK 약 6~7배)의 가중 방식 때문일 가능성이 큼. 1주당 NTM EPS 7.02는 Invesco 값에서 역산한 것. (3) 기간 말 지표는 재구성 이후의 미지의 포트폴리오에 대한 것이라 EPS 성장률(약세 −10% 누적, 기준 연 7%, 강세 연 12%)은 분석가 가정임. (4) SPMO 자체의 forward P/E 역사 시계열을 확보하지 못해 배수 근거로 S&P 500 시계열을 대신 씀. (5) S&P DJI 방법론(종목 상한, 기준일)은 403으로 원문 확인 실패. (6) 구성종목 자사주 매입 수익률, T-bill 수익률, 2026년 12월 분배금은 확인하지 못함(null). (7) 메모리 정점 시점은 애널리스트마다 다름(NAND 6개월, DRAM 1년 내 또는 2027년 정점·2028년 정상화). (8) 패킷 quant와 lookThrough가 비어 있어 기존 포트폴리오와의 중복을 계산하지 못함.",
+   "validUntil": "2027-03-19",
+   "versusAlternatives": "SPY 대비: 배수는 거의 같음(17.9배 대 17.5배). 차이는 (1) 모멘텀 팩터 기울기, (2) 기술주 52% 대 39% 비중과 정점권 메모리 약 11.6%, (3) 베타 1.3. 장기 그룹 증거상 모멘텀 프리미엄은 SPY보다 우위의 근거가 되지만(10년 연율 20.4% 대 15.6%, 2차 출처), 단기적으로는 메모리 정상화 노출이 SPY보다 큼. 연구 노트(#348, #351)에 따르면 SPMO의 성과는 '같은 노출의 ETF 혼합'(예: SPY + 반도체 ETF 일부)과 비교해야 하며, 업종 노출로 설명되는 수익은 팩터 우위가 아님. QQQ 대비: QQQ는 NVDA·AVGO·MSFT 같은 AI 핵심주를 계속 보유하지만, SPMO는 9월 재구성에서 NVDA와 AVGO를 뺐고 대신 JNJ, MRK, KO, XOM 같은 비기술 주도주를 담아 업종 분산이 더 큼. 현금(T-bill) 대비: 기준 시나리오 연 약 9%는 위험자산 수익으로 의미 있지만, 약세 시나리오 −20%는 SPY 약세보다 깊을 수 있음. 교체 판단: SPY에서 SPMO로 전부 갈아탈 만큼 증거 차이가 뚜렷하지는 않음(alpha-reliability / switch-hurdle). 따라서 SPY 핵심 보유에 더하는 팩터 위성(satellite) 비중으로 쓰는 것이 타당함. lookThrough 데이터가 비어 있어 기존 보유와의 중복은 계산하지 못함."
+  },
+  {
+   "aiChange": "이전 판단 없음(priorThesis null). 첫 분석이다.",
+   "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/SPY.json",
+   "asOf": "2026-12-09",
+   "assetType": "ETF",
+   "bestHorizonMonths": 24,
+   "chain": "AI 인프라 투자(하이퍼스케일러 설비투자) → 반도체·네트워크·전력 공급사 매출과 마진 급증, 클라우드·광고·소프트웨어 이익 개선 → 2026년 지수 EPS 약 +34%(FactSet 집계 추정), 3분기 혼합 이익 성장률 +32.9% → 2027년 컨센서스 +16.5%(바텀업 $427.70) → 지수 주당 EPS 상승. 이와 별도로 금융·헬스케어·산업재의 경상 이익과 연 1조 달러대 자사주 매입이 주당 EPS를 받친다. 가격은 9월 말 이후 3.2% 하락했고 같은 기간 forward EPS는 4.8% 상승했다. 그 결과 배수가 약 20배에서 17~18배로 압축됐다.",
+   "changesVsPrior": "이전 판단 없음(priorThesis null). 첫 분석이다.",
+   "cluster": null,
+   "conditionTypes": [
+    "FUTURE_EVENT",
+    "FUTURE_EVENT",
+    "FACT_VERIFICATION"
+   ],
+   "conditions": [
+    "[FUTURE_EVENT] NVIDIA가 연장 기한(2026-12-09)까지 3분기 10-Q를 제출하는지, 이후 8-K Item 4.02(과거 재무제표 비신뢰)가 나오는지. 나오면 SPY 판정은 유지하되 bear 비중 판단과 AI 공급망 집중 노출을 재검토한다. (by 2026-12-31)",
+    "[FUTURE_EVENT] 2027년 1~2월 4분기 실적 시즌의 하이퍼스케일러 2027년 설비투자 가이던스와 CY2027 바텀업 EPS 변화(F1). (by 2027-02-28)",
+    "[FACT_VERIFICATION] 지수 forward EPS·CY2026/CY2027 EPS 수치를 S&P Dow Jones Indices 공식 지수 이익 자료(1차 원천)로 대조한다. 이번 분석은 FactSet 집계(2차)와 State Street 공시(1차, FY1 P/E 18.82)를 함께 썼다. (by 2027-01-15)"
+   ],
+   "currentImplied": {
+    "impliedMultiple": 17.2,
+    "metric": "S&P 500 바텀업 forward 12개월 EPS (SPY 1주 환산)",
+    "metricPeriod": "NTM 2026-12~2027-11 (CY2027 대부분)",
+    "metricValue": 42.17,
+    "requiredToMatchEtf": "현재 가격은 지수 NTM EPS 약 $423(CY2026 약 $367과 CY2027 $427.70의 시간 가중; SPY 1주 기준 약 $42.17)에 17.2배를 반영한다. (1) 현금(미 국채 단기물) 대비: T-bill 수익률은 이번 세션에서 확인하지 못했다. 연 3.5%로 가정하면 24개월 뒤 SPY는 분배금 약 $16을 더해 약 $760 이상이어야 한다. 배수가 17.2배로 유지되면 2028년 말 NTM(CY2029) EPS가 지수 기준 약 $443 이상이면 된다. 이는 2027년 컨센서스 대비 2년간 약 +3.6%뿐이다. 기준 경로 EPS($485)가 실현되면 배수가 약 15.7배까지 내려가도 현금과 같다. (2) QQQ 대비: QQQ가 이기는 경로는 AI 설비투자 공급사·플랫폼 이익이 컨센서스를 더 웃도는 경우다. SPY가 같은 수익을 내려면 지수의 비기술 업종(약 55%) 이익이 기술 업종만큼 늘거나, 기술주 배수가 압축돼야 한다. (3) SPMO 대비: SPMO는 최근 12개월 승자에 집중한다. SPY가 같은 수익을 내려면 모멘텀 상위 종목(최근 AI 공급망 위주)의 상대 이익 우위가 꺾여야 한다."
+   },
+   "currentState": "지수 forward 12개월 P/E는 FactSet 2026-12-04 기준 17.5배다. 이후 가격이 하락해 2026-12-08 SPY 종가 기준으로는 약 17.2배로 추정된다. 5년 평균 19.7배, 10년 평균 19.1배보다 낮다. State Street 공시 기준 지수 FY1 P/E는 18.82배, trailing P/E는 22.03배(2026-12-07)다. 2027년 바텀업 EPS는 $427.70으로 FactSet 추적 이래 최고이고, 매출 성장 컨센서스는 +10.0%다. 지수 비중 5.01%인 NVIDIA는 2026-12-04 NT 10-Q를 냈다. 사유는 내부통제 중대한 취약점 인정과 CEO 관련 이사회 조사이며, 회사는 과거 재무제표의 왜곡은 없다고 밝혔다. 그 여파로 12-07 지수가 1.0% 하락했다. 지수 차원에서는 상위 종목 신뢰성 사건이 배수에 주는 위험이다.",
+   "cyclePosition": "ABOVE_MID",
+   "dilutionAndReinvestment": "지수 EPS는 구성 종목 희석 EPS의 합산이라 주식보상(대형 기술주에서 큼)과 자사주 매입에 따른 주식 수 감소가 이미 반영돼 있다. 연 $1조 이상의 매입이 주식보상 희석을 상쇄하고 남는다. 재투자 측면에서 하이퍼스케일러의 AI 설비투자가 매우 커서 이들 기업은 EPS 대비 FCF 전환율이 낮아지고 자사주 매입이 줄고 있다(Neuberger: AI 설비투자 기업은 매입 축소). EPS 지표는 설비투자를 감가상각으로만 차감하므로, 설비투자가 감가상각을 크게 웃도는 지금은 EPS가 주주 현금(FCF)을 과대 표시한다(연구 #413/#420/#422). 이 점을 배수를 평균 이하(기준 18배)로 두는 근거 중 하나로 썼다.",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "expectationGap": "컨센서스 CY2027 $427.70은 증권사 하향식 전망(Citi $415, Morgan Stanley 기본 $420, Goldman $415)보다 약 2~3% 높다. 기대 격차의 핵심은 2027년 이익의 대략 절반이 기대는 AI 설비투자 사이클의 지속 여부다. 시장은 이미 그 위험을 배수 압축(20배→17배대)으로 반영하고 있다. 그래서 이익이 컨센서스에서 소폭 하향돼도 배수 경로는 평균 회귀 쪽에 여유가 있다. 반대로 설비투자 둔화가 실제 공급사 이익 감소로 이어지면 이익과 배수가 동시에 하락할 수 있다(bear).",
+   "falsifiers": [
+    {
+     "checkAt": "2027-03-31",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "FactSet S&P 500 CY2027 바텀업 EPS 컨센서스",
+     "observed": 427.7,
+     "observedDisclosedOn": "2026-12-04",
+     "observedPeriodEnd": "2026-12-03",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "FactSet Earnings Insight (주간)",
+     "threshold": 400,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD (지수 단위)"
+    },
+    {
+     "checkAt": "2027-06-30",
+     "comparator": ">",
+     "id": "F2",
+     "metric": "FactSet S&P 500 forward 12개월 P/E",
+     "observed": 17.5,
+     "observedDisclosedOn": "2026-12-04",
+     "observedPeriodEnd": "2026-12-03",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "FactSet Earnings Insight (주간)",
+     "threshold": 21.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "배"
+    },
+    {
+     "checkAt": "2027-06-30",
+     "comparator": ">",
+     "id": "F3",
+     "metric": "SPY 상위 10종목 합산 비중",
+     "observed": 35.96,
+     "observedDisclosedOn": "2026-12-08",
+     "observedPeriodEnd": "2026-12-08",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "State Street SPY 펀드 페이지",
+     "threshold": 42.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    }
+   ],
+   "horizon": "24M",
+   "horizonView": {
+    "12": "2027년 이익이 컨센서스보다 몇 % 낮게 실현되는지와 하이퍼스케일러의 2027~28년 설비투자 가이던스가 핵심이다. 17배대 배수는 소폭 하향을 견딜 여유가 있다.",
+    "24": "기준 투자기간. 2028년 말 시점 CY2029 EPS × 배수가 수익을 결정한다. 기준 경로 연 약 10.6%, bear -16% 누적. AI 설비투자 사이클의 한 번의 소화 국면을 포함할 만큼 긴 기간이다.",
+    "36": "설비투자 사이클이 한 번 순환한 뒤의 정상 이익이 드러나는 기간이다. 배수 변동의 비중이 줄고 이익 성장과 배당·매입이 수익의 대부분을 설명한다.",
+    "6": "배수와 상위 종목 사건(NVIDIA 10-Q·조사, 2027년 1~2월 4분기 실적 및 설비투자 가이던스)이 가격을 지배한다. 이익의 방향성 정보는 적다. 연구 #415에 따라 시장 타이밍 판단으로 비중을 조절하지 않는다.",
+    "60": "지수 이익의 장기 성장(명목 GDP에 마진 구조 개선과 매입 효과를 더한 값)이 지배한다. 현재 시작 배수가 평균 이하라 장기 기대수익에 불리하지 않다. 상위 종목 교체는 지수가 자동으로 처리한다."
+   },
+   "industryMethod": "INDEX: 지수 합산 forward EPS × 지수 forward P/E(자체 역사 범위 대비) + 지수 배당. 자사주 매입은 지수 주당 EPS 증가로만 반영. 상위 10종목 집중도와 경기 위치 점검. 지수 단위 EPS를 SPY 1주 단위로 바꿀 때는 SPY/지수 비율 약 0.0997을 썼다(근사치, uncertainty 참조).",
+   "market": "US",
+   "mechanism": "SPY는 S&P 500 구성 503개 기업의 이익과 배당을 시가총액 비중대로 그대로 받는다. 보유자의 경제적 수익은 세 가지로 나뉜다. (1) 지수 주당 이익의 성장: 매출 성장, 마진, 자사주 매입에 따른 주식 수 감소가 만든다. (2) forward P/E의 변화. (3) 지수 배당(약 1.18%)에서 보수 0.0945%를 뺀 분배금.",
+   "name": "SPDR S&P 500 ETF Trust",
+   "nextEvent": {
+    "date": "2026-12-09",
+    "event": "NVIDIA 3분기(분기 말 2026-10-25) 10-Q 연장 제출 기한. 다음 사건은 2026-12-18 SPY 배당락."
+   },
+   "priceRef": {
+    "close": 724.36,
+    "currency": "USD",
+    "date": "2026-12-08"
+   },
+   "priceRequires": "현재 가격은 지수 EPS가 2026년 +34% 뒤 2027년에도 두 자릿수에 가깝게 늘고(시장 컨센서스 +16.5%), 그 이익에 과거 평균보다 약 10% 낮은 배수를 주는 상태를 반영한다. 가격 자체가 요구하는 것은 크지 않다. 2027년 이익이 컨센서스보다 약 6% 낮게 실현되고(FactSet 25년 평균 과대추정 5.9%) 2028년 성장이 한 자릿수여도, 배수 17배 안팎이면 가격이 정당화된다.",
+   "referencePrice": {
+    "currency": "USD",
+    "date": "2026-12-08",
+    "source": "agent priceRef",
+    "value": 724.36
+   },
+   "reviewDepth": "AGENT_ANALYSIS_V2",
+   "risks": [
+    "AI 설비투자 사이클이 둔화하면 2026~27년 이익 성장의 큰 부분(반도체·메모리·네트워크 공급사)이 경기적으로 되돌려진다. 이익 하향과 배수 하락이 동시에 올 수 있다(bear).",
+    "NVIDIA(지수 5.01%)가 내부통제 중대한 취약점을 인정하고 10-Q를 지연했다(NT 10-Q 2026-12-04, 연장 기한 2026-12-09). CEO 관련 이사회 조사와 대만 통제품목 선적 재평가가 진행 중이다. 이후 8-K Item 4.02(재무제표 비신뢰)가 나오면 해당 종목 이익과 AI 공급망 배수 전반에 하방 압력이 생긴다. 현재 회사는 과거 재무제표 왜곡이 없다고 밝혔다. 보고서에 이어 기한을 넘기면 Nasdaq 결함 통지가 나온다.",
+    "이익의 질 문제. 하이퍼스케일러 설비투자가 감가상각을 크게 웃돌아 EPS가 FCF보다 크다. 설비투자 기업은 자사주 매입을 줄이고 있다.",
+    "컨센서스 과대추정. 2001~2025년 연초 바텀업 추정은 평균 5.9% 과대였다(25년 중 16년).",
+    "집중. IT 34.43%에 커뮤니케이션·경기소비재 대형 플랫폼을 더하면 기술 관련 노출이 50%를 넘는다.",
+    "금리·정책. 2026년 11월 중간선거 이후 재정·관세·수출통제(대중 반도체) 변화가 AI 공급망 이익에 직접 영향을 준다."
+   ],
+   "scenarioGrid": [
+    {
+     "assumptions": "AI 설비투자 소화 국면. 하이퍼스케일러가 2027년 하반기부터 설비투자를 줄이고 반도체·메모리·네트워크 공급사 이익이 감소한다. 경기 둔화가 겹친다. 지수 EPS는 CY2027 약 $380(컨센서스 대비 -11%), CY2028 약 $360, CY2029 약 $395로 회복한다. 상위 종목의 신뢰성 사건(NVIDIA 조사 확대 등)이 배수를 추가로 누른다. 배당은 감소 없이 정체한다.",
+     "cumulativeDistributionsPerShare": 15.0,
+     "horizonMonths": 24,
+     "impliedPrice": 590.7,
+     "impliedTotalReturn": -0.164,
+     "metric": "S&P 500 바텀업 EPS, SPY 1주 환산(지수 EPS×0.0997)",
+     "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12 기준)",
+     "metricValue": 39.38,
+     "multiple": 15.0,
+     "multipleBasis": "지수 forward P/E 역사 범위 하단. 2018-12 약 14배, 2022-10 약 15배 저점, 10년 평균 19.1배 대비 -21%. 이익 하향과 신뢰성 사건이 겹친 국면의 배수.",
+     "name": "bear",
+     "netCashPerShare": null
+    },
+    {
+     "assumptions": "CY2027 지수 EPS는 약 $412로, 컨센서스 $427.70 대비 -3.7%(FactSet 역사적 과대추정 0.6~5.9% 사이, 하향식 $415~420 부근)다. 이후 CY2028 +9%(약 $449), CY2029 +8%(약 $485). AI 설비투자는 증가율이 둔화하나 절대 규모는 유지되고, 비기술 업종이 중간 한 자릿수로 성장하며, 자사주 매입이 연 약 1~2%p 주당 효과를 낸다. 분배금은 연 약 $7.9→$8.4로 24개월 누적 약 $16.3이다. 연환산 약 10.6%.",
+     "cumulativeDistributionsPerShare": 16.3,
+     "horizonMonths": 24,
+     "impliedPrice": 870.3,
+     "impliedTotalReturn": 0.224,
+     "metric": "S&P 500 바텀업 EPS, SPY 1주 환산(지수 EPS×0.0997)",
+     "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12 기준)",
+     "metricValue": 48.35,
+     "multiple": 18.0,
+     "multipleBasis": "현재 17.2배와 10년 평균 19.1배 사이. 경기 위치가 ABOVE_MID이고 설비투자로 EPS 대비 FCF 전환율이 낮아 평균보다 1배 낮게 둔다. 현재 대비 +0.8배는 평균 회귀분의 일부일 뿐 확장 외삽이 아니다.",
+     "name": "base",
+     "netCashPerShare": null
+    },
+    {
+     "assumptions": "CY2027 컨센서스 $427.70가 그대로 실현되고 CY2028 +14%(약 $488), CY2029 +12%(약 $546). AI 수요가 설비투자에서 추론·소프트웨어 수익화로 넓어지며 공급사 이익 감소 없이 수요처 이익이 늘어난다. NVIDIA 사건이 회계 재작성 없이 종결되고 배수가 5년 평균으로 회귀한다.",
+     "cumulativeDistributionsPerShare": 17.0,
+     "horizonMonths": 24,
+     "impliedPrice": 1089.0,
+     "impliedTotalReturn": 0.527,
+     "metric": "S&P 500 바텀업 EPS, SPY 1주 환산(지수 EPS×0.0997)",
+     "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12 기준)",
+     "metricValue": 54.45,
+     "multiple": 20.0,
+     "multipleBasis": "5년 평균 19.7배 수준. 2026년 중반 실제 관측 범위(20~20.5배) 안이며 역대 고점(약 22~24배)보다 낮다.",
+     "name": "bull",
+     "netCashPerShare": null
+    }
+   ],
+   "shareholderCash": {
+    "annualValue": 1.18,
+    "basis": "State Street SPY 페이지(지수 특성 2026-12-07 기준). 직전 분기 분배금은 $1.88883(2026-09-18 배당락)이다. 자사주 매입은 2026년 6월까지 12개월간 약 $1.10조로 사상 최대(Neuberger Berman, Bloomberg 데이터)지만, 이중계산 금지 규약에 따라 분배금에는 넣지 않고 주당 EPS 경로에만 반영했다.",
+    "metric": "지수 배당수익률(자사주 매입은 주당 EPS 증가로 별도 반영)",
+    "unit": "% (index dividend yield; 펀드 분배수익률 1.05%, 30일 SEC 수익률 1.03%)"
+   },
+   "sources": [
+    {
+     "accessed": "2026-12-09",
+     "primary": true,
+     "published": "2026-12-08",
+     "publisher": "State Street Global Advisors",
+     "title": "SPDR S&P 500 ETF Trust (SPY) fund page",
+     "url": "https://www.ssga.com/us/en/intermediary/etfs/spdr-sp-500-etf-trust-spy"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": true,
+     "published": "2026-12-04",
+     "publisher": "SEC EDGAR / NVIDIA",
+     "title": "NVIDIA Corp Form 12b-25 Notification of Late Filing (Q3 FY27 10-Q)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-04",
+     "publisher": "FactSet",
+     "title": "FactSet Earnings Insight (2026-12-04)",
+     "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-04",
+     "publisher": "FactSet",
+     "title": "Are Industry Analysts Overestimating S&P 500 EPS For 2027?",
+     "url": "https://insight.factset.com/are-industry-analysts-overestimating-sp-500-eps-for-2027"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11-20",
+     "publisher": "FactSet",
+     "title": "FactSet Earnings Insight (2026-11-20)",
+     "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-07",
+     "publisher": "CFO Dive",
+     "title": "Nvidia discloses material weaknesses, delays 10-Q",
+     "url": "https://www.cfodive.com/news/nvidia-discloses-material-weaknesses-delays-10-q-Jensen-Huang/876614/"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-07",
+     "publisher": "La Nacion (AP)",
+     "title": "How major US stock indexes fared Monday 12/7/2026",
+     "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-1272026-nid07122026/"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-08",
+     "publisher": "The Motley Fool",
+     "title": "Nvidia Is Supposed to Submit Its 10-Q Filing by Dec. 9",
+     "url": "https://www.fool.com/investing/2026/12/08/nvidia-is-supposed-to-submit-its-10-q-filing-by-dec-9-here-s-what-would-happen-if-it-misses-the-deadline/"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-04",
+     "publisher": "BigGo Finance",
+     "title": "Citigroup Sets S&P 500 End-2027 Target at 8,300",
+     "url": "https://finance.biggo.com/news/73dd1314-588a-4d0b-977d-b7a0792fa5a1"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-07",
+     "publisher": "Neuberger Berman",
+     "title": "Market Signals: Equity buybacks — shifting buyer base drives record-high activity",
+     "url": "https://www.nb.com/insights/market-signals-equity-buybacks-shifting-buyer-base-drives-record-high-activity"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11",
+     "publisher": "Dividend Vision",
+     "title": "SPY dividend calendar",
+     "url": "https://www.dividendvision.com/dividends/spy-dividend-calendar"
+    }
+   ],
+   "status": "SUPPORT",
+   "strengtheners": [
+    "배수가 압축됐다. 9월 말 이후 가격 -3.2%, forward EPS +4.8%로 forward P/E가 17.5배까지 내려와 5년 평균 19.7배, 10년 평균 19.1배보다 낮다(FactSet 2026-12-04).",
+    "CY2027 바텀업 EPS $427.70(+16.5%), 매출 +10.0%. 성장이 매출에 기반한다.",
+    "CY2025 시작 시점 추정 $274.36 대 실제 $274.72로, 최근 해에는 컨센서스 과대추정이 없었다(FactSet).",
+    "자사주 매입이 연 $1.1조로 사상 최대(2026년 6월까지 12개월)라 주당 EPS를 지지한다.",
+    "상위 10종목 비중이 약 36%로 일부 시점 스냅숏(약 38%)보다 낮다. NVIDIA 비중이 5.01%로 내려가 단일 종목 사건의 지수 영향이 제한된다.",
+    "보수 0.0945%, 503개 종목. 같은 노출 ETF 대비 비용 우위가 없는 대신 유동성이 최고 수준이다."
+   ],
+   "ticker": "SPY",
+   "uncertainty": "(1) 지수 EPS(CY2026 약 $367, CY2027 $427.70, NTM 약 $423)는 FactSet 집계(2차)다. CY2026 값은 CY2027 $427.70과 +16.5% 성장률에서 역산했고, NTM은 시간 가중 근사치다. FactSet 12-04 PDF 원문은 이번 세션에서 텍스트로 읽지 못해 헤드라인 수치는 검색 요약과 FactSet 블로그로 확인했다. (2) State Street 공시 FY1 P/E 18.82배는 FactSet NTM 17.5배와 정의(회계연도 FY1, 집계 방식)가 달라 직접 비교할 수 없다. (3) SPY/지수 환산 비율 0.0997은 역사적 근사다. 2026-12-08 지수 종가를 확인하지 못했다(12-07 종가 7,222.54). 비율 오차 ±0.5%는 모든 시나리오에 같은 방향으로 작용한다. (4) T-bill 수익률을 확인하지 못해 현금 비교는 3.5% 가정이다. (5) 2026년 3분기 이후 S&P DJI 공식 자사주 매입 집계를 확인하지 못했다(최신은 Neuberger/Bloomberg의 2026년 6월까지 12개월 $1.10조). (6) 12월 분배금 금액은 아직 공시되지 않았다. 누적 분배금은 직전 분기 $1.88883의 연환산(약 $7.56)에 성장을 가정한 값이다. (7) NVIDIA 10-Q가 12-09 기한 안에 제출됐는지 확인하지 못했다. (8) 시나리오 이익 경로(CY2028·CY2029)는 분석가 가정이며 원천 숫자가 아니다.",
+   "validUntil": "2027-03-09",
+   "versusAlternatives": "QQQ 대비: QQQ는 AI 플랫폼·반도체 비중이 더 높아 bull 경로에서 SPY를 이기고, 설비투자 소화(bear)와 NVIDIA 같은 상위 종목 신뢰성 사건에서는 더 크게 진다. SPY가 이미 같은 대형 기술주를 약 50% 담고 있으므로(lookThrough), QQQ 추가는 노출을 늘리는 결정이지 다른 근거가 아니다. SPMO 대비: 모멘텀 프리미엄은 포트폴리오 차원의 증거다(연구 GAB #400/IAR #403). 그러나 SPMO는 최근 승자인 AI 공급망에 더 집중돼 있어 이번 국면에서는 사이클 위험이 SPY보다 크다. 교체 기준(alpha-reliability/switch-hurdle)으로 보면 SPY를 SPMO로 바꿀 명확한 증거 차이가 이번 분석에서 확인되지 않았다. 현금(T-bill) 대비: 기준 경로 연 약 10.6%로 현금보다 높다. bear 경로(-16% 누적)는 현금보다 낮지만 연구 #415에 따라 시장 신호에 의한 회피는 하지 않는다. 결론: SPY는 미국 주식 노출의 기본 보유분으로 적합하다. 개별 종목·전략은 SPY 노출과 합산해 비교해야 한다(연구 #348/#351)."
+  }
+ ]
+}

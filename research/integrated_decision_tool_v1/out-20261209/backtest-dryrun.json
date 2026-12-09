@@ -1,0 +1,145 @@
+{
+ "evidenceClass": "OUTCOME_FREE_DRY_RUN",
+ "inputs": 41,
+ "months": [
+  "2016-01-04",
+  "2026-12-01",
+  131
+ ],
+ "pitConstants": {
+  "2016-01-04": {
+   "breakpointMonth": "2015-12",
+   "fxDate": "2016-01-04",
+   "p20": 540.31,
+   "p80": 10197.92,
+   "usdkrw": 1191.46
+  },
+  "2026-11-02": {
+   "breakpointMonth": "2026-10",
+   "fxDate": "2026-11-02",
+   "p20": 1011.61,
+   "p80": 23179.82,
+   "usdkrw": 1344.51
+  }
+ },
+ "readValues": "characteristics and weights only; next-date bar PRESENCE, no return",
+ "refCommit": "1ca604a8b7c95dd5185a26ef652c61e3c0d9ff76",
+ "returnBasis": "A: price return (KRX bars, no distributions)",
+ "variants": {
+  "BENCHMARK_KOSPI200_PROXY": {
+   "constructionFailureCount": 0,
+   "constructionFailures": [],
+   "firstMonthWithAnUnpricedHolding": {
+    "count": 1,
+    "month": "2016-10-04",
+    "names": [
+     "003450.KS"
+    ],
+    "next": "2016-11-01"
+   },
+   "heldNameMonthsMarkedAtAnEarlierTrade": 83,
+   "monthsBuilt": 130,
+   "namesPerMonth": [
+    200,
+    200,
+    200
+   ]
+  },
+  "INTEGRATED_K4_LEG_BLOCK": {
+   "constructionFailureCount": 3,
+   "constructionFailures": [
+    {
+     "error": "IndexError: index 0 is out of bounds for axis 0 with size 0",
+     "month": "2016-01-04"
+    },
+    {
+     "error": "IndexError: index 0 is out of bounds for axis 0 with size 0",
+     "month": "2016-02-01"
+    },
+    {
+     "error": "IndexError: index 0 is out of bounds for axis 0 with size 0",
+     "month": "2016-03-02"
+    }
+   ],
+   "firstMonthWithAnUnpricedHolding": {
+    "count": 1,
+    "month": "2016-05-02",
+    "names": [
+     "008020.KS"
+    ],
+    "next": "2016-06-01"
+   },
+   "heldNameMonthsMarkedAtAnEarlierTrade": 45,
+   "monthsBuilt": 127,
+   "namesPerMonth": [
+    77,
+    141,
+    163
+   ]
+  },
+  "INTEGRATED_POLICY_MACHINE_READABLE": {
+   "constructionFailureCount": 3,
+   "constructionFailures": [
+    {
+     "error": "IndexError: index 0 is out of bounds for axis 0 with size 0",
+     "month": "2016-01-04"
+    },
+    {
+     "error": "IndexError: index 0 is out of bounds for axis 0 with size 0",
+     "month": "2016-02-01"
+    },
+    {
+     "error": "IndexError: index 0 is out of bounds for axis 0 with size 0",
+     "month": "2016-03-02"
+    }
+   ],
+   "firstMonthWithAnUnpricedHolding": {
+    "count": 1,
+    "month": "2016-05-02",
+    "names": [
+     "008020.KS"
+    ],
+    "next": "2016-06-01"
+   },
+   "heldNameMonthsMarkedAtAnEarlierTrade": 96,
+   "monthsBuilt": 127,
+   "namesPerMonth": [
+    214,
+    228,
+    241
+   ]
+  },
+  "QUANT_ONLY_K4": {
+   "constructionFailureCount": 3,
+   "constructionFailures": [
+    {
+     "error": "IndexError: index 0 is out of bounds for axis 0 with size 0",
+     "month": "2016-01-04"
+    },
+    {
+     "error": "IndexError: index 0 is out of bounds for axis 0 with size 0",
+     "month": "2016-02-01"
+    },
+    {
+     "error": "IndexError: index 0 is out of bounds for axis 0 with size 0",
+     "month": "2016-03-02"
+    }
+   ],
+   "firstMonthWithAnUnpricedHolding": {
+    "count": 1,
+    "month": "2016-05-02",
+    "names": [
+     "008020.KS"
+    ],
+    "next": "2016-06-01"
+   },
+   "heldNameMonthsMarkedAtAnEarlierTrade": 51,
+   "monthsBuilt": 127,
+   "namesPerMonth": [
+    77,
+    148,
+    173
+   ]
+  }
+ }
+}

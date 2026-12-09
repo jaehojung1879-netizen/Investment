@@ -51,13 +51,34 @@ def annualised(total_return: float, months: float) -> float:
     return (1 + total_return) ** (12 / months) - 1 if total_return > -1 else -1.0
 
 
-def etf_comparison(th: dict | None, region: str, as_of: str, alloc: dict) -> dict:
-    """Base-case annualised return from the thesis's own computed scenarios against the ETF reference.
-    A thesis without computed scenarios cannot pass (text scenarios are not arithmetic)."""
-    ref = alloc["etfReferenceReturn"][region]
+def scenario_annualised(th: dict | None) -> dict | None:
     grid = {s["name"]: s for s in (th or {}).get("scenarioGrid") or []}
     if not {"bear", "base", "bull"} <= set(grid):
-        return {"passes": False, "reason": "no computed scenario grid", "etfReference": ref}
+        return None
+    return {k: annualised(grid[k]["impliedTotalReturn"], grid[k]["horizonMonths"]) for k in ("bear", "base", "bull")} | {
+        "horizonMonths": grid["base"]["horizonMonths"]}
+
+
+def etf_reference(region: str, alloc: dict, theses: dict | None) -> tuple[float, str]:
+    """v2: the core ETF's own analysed base case (annualised); v1 or no ETF analysis: the stated assumption."""
+    if "etfReference" in alloc:
+        if alloc["etfReference"].get("forceFixed"):
+            return alloc["etfReference"]["fallback"][region], "fixed (sensitivity)"
+        core = alloc["core"][region]
+        sa = scenario_annualised((theses or {}).get(core))
+        if sa is not None:
+            return sa["base"], f"{core} agent analysis base case"
+        return alloc["etfReference"]["fallback"][region], "fallback assumption"
+    return alloc["etfReferenceReturn"][region], "fixed assumption (v1)"
+
+
+def etf_comparison(th: dict | None, region: str, as_of: str, alloc: dict, theses: dict | None = None) -> dict:
+    """Base-case annualised return from the thesis's own computed scenarios against the ETF reference.
+    A thesis without computed scenarios cannot pass (text scenarios are not arithmetic)."""
+    ref, ref_src = etf_reference(region, alloc, theses)
+    grid = {s["name"]: s for s in (th or {}).get("scenarioGrid") or []}
+    if not {"bear", "base", "bull"} <= set(grid):
+        return {"passes": False, "reason": "no computed scenario grid", "etfReference": ref, "etfReferenceSource": ref_src}
     h = grid["base"]["horizonMonths"]
     rt = PF.cost_rates(region, as_of, False)
     cost_pa = (rt["buy"] + rt["sell"]) / (h / 12)
@@ -65,7 +86,7 @@ def etf_comparison(th: dict | None, region: str, as_of: str, alloc: dict) -> dic
     bear = annualised(grid["bear"]["impliedTotalReturn"], grid["bear"]["horizonMonths"])
     bull = annualised(grid["bull"]["impliedTotalReturn"], grid["bull"]["horizonMonths"])
     hurdle = ref + alloc["evidenceMargin"] + cost_pa
-    return {"passes": base >= hurdle, "baseAnnualised": round(base, 4), "bearAnnualised": round(bear, 4),
+    return {"passes": base >= hurdle, "etfReferenceSource": ref_src, "baseAnnualised": round(base, 4), "bearAnnualised": round(bear, 4),
             "bullAnnualised": round(bull, 4), "horizonMonths": h, "etfReference": ref, "hurdle": round(hurdle, 4),
             "excessOverHurdle": round(base - hurdle, 4),
             "reason": "base case clears ETF reference + margin + amortised round trip" if base >= hurdle
@@ -92,8 +113,158 @@ def look_through(t: str, row: dict | None, region: str, core_w: float, strat_w: 
     return core_w * etf + strat_w * sleeve
 
 
-def build_targets(region: str, capital: float, ctx: dict, held_direct: dict, promote: frozenset = frozenset()) -> dict:
-    """Target weights for one region and capital. held_direct: {ticker: current weight} of direct holdings.
+_k4c_spec = importlib.util.spec_from_file_location("k4_compact", HERE / "k4_compact.py")
+K4C = importlib.util.module_from_spec(_k4c_spec)
+_k4c_spec.loader.exec_module(K4C)
+
+
+FACT_CHECKS: dict = {}  # ticker -> [check]; filled by context() from the manifest's factChecks input
+
+
+def open_conditions(th: dict) -> list[tuple[str | None, str, dict | None]]:
+    """(type, text, check) for every condition; a FACT_VERIFICATION condition is closed only by a dated, sourced
+    check (fact-checks file) that VERIFIED it. A CONTRADICTED check keeps it open and is reported."""
+    types = th.get("conditionTypes")
+    conds = th.get("conditions") or []
+    if types is None:  # v1 thesis: untyped prose conditions cannot be told apart, so none qualifies
+        types = [None] * len(conds)
+    out = []
+    for ty, text in zip(types, conds):
+        chk = next((c for c in FACT_CHECKS.get(th.get("ticker"), []) if c["conditionPrefix"] in text), None)
+        out.append((None if ty == "FACT_VERIFICATION" and chk and chk["status"] == "VERIFIED" else ty, text, chk))
+    return out
+
+
+def sizing_tier(th: dict | None, row: dict | None) -> str:
+    """Evidence tier that sets a direct position's size (v2). Uncertainty about FUTURE events does not block a buy;
+    unverified PUBLIC facts do (they are a research task, not a risk) until a sourced check closes them."""
+    d = (row or {}).get("directBook") or {}
+    if not th or d.get("reviewRequired") or d.get("level") == 5:
+        return "OTHER"
+    st, suff = th.get("status"), th.get("evidenceSufficiency")
+    oc = open_conditions(th)
+    if any(c and c["status"] == "CONTRADICTED" for _, _, c in oc):
+        return "OTHER"
+    types = [ty if ty is not None or c is None else "VERIFIED" for ty, _, c in oc]
+    facts_open = "FACT_VERIFICATION" in types
+    typed = all(types)
+    if st == "CONDITIONAL" and typed and not facts_open and not any(t == "FUTURE_EVENT" for t in types):
+        return "SUPPORT_PARTIAL"  # every stated condition was a public fact and every one is verified
+    if st == "SUPPORT":
+        return "SUPPORT_SUFFICIENT" if suff == "SUFFICIENT" else "SUPPORT_PARTIAL"
+    if st == "CONDITIONAL" and typed and not facts_open:
+        return "CONDITIONAL_FUTURE_EVENTS_ONLY"
+    return "OTHER"
+
+
+def build_targets_v2(region: str, capital: float, ctx: dict, held_direct: dict, held_group: dict | None = None,
+                     promote: frozenset = frozenset()) -> dict:
+    """Policy v2: core ETF + strategy sleeve + active overweights sized by evidence tier; a name enters only if its
+    own base case beats the core ETF's analysed base case after round-trip cost; per-name and per-cluster active caps."""
+    alloc, rows, theses, prices, k4 = ctx["alloc"], ctx["rows"], ctx["theses"], ctx["prices"], ctx["k4"]
+    core, reserve = alloc["core"][region], alloc["cashReserve"]
+    notes, direct, watch, rejected = [], {}, [], []
+    s_w = alloc["strategySleeve"][region]["weight"]
+    if region == "KR":
+        sleeve = {t: h["weight"] for t, h in k4.items()}
+        dev = integer_deviation(sleeve, prices, s_w * capital)
+        kept = {t: w for t, w in (held_group or {}).items() if t in k4 and w > 0}
+        if dev > alloc["sleeveMaxDeviation"] and kept:
+            # #355 / Codex 7550900870: an integer-share limit on BUILDING the full book is not a reason to SELL members
+            # already held; they stay at their drifted weight (scaled down only if above the sleeve budget).
+            tot = sum(kept.values())
+            k = min(1.0, s_w / tot)
+            notes.append(f"K4 sleeve not implementable in full at {capital:,.0f} (deviation {dev:.1%}); {len(kept)} held "
+                         f"K4 members kept at current weight (x{k:.2f}), no switch to {core} for an implementation limit")
+            strat = {t: w * k for t, w in kept.items()}
+            s_w = sum(strat.values())
+        elif dev > alloc["sleeveMaxDeviation"]:
+            cmp_ = K4C.compact({"holdings": list(k4.values())}, s_w * capital, alloc["sleeveMaxDeviation"])["topN"]
+            if cmp_.get("implementable") and cmp_["activeShareVsK4"] <= alloc.get("compactMaxActiveShare", 0.0):
+                notes.append(f"K4 full book not implementable at {capital:,.0f} (deviation {dev:.1%}); compact top-"
+                             f"{cmp_['names']} K4 used (active share vs K4 {cmp_['activeShareVsK4']:.1%} <= "
+                             f"{alloc['compactMaxActiveShare']:.0%}); K4 evidence is NOT attributed to it")
+                tot = sum(h["targetWeight"] for h in cmp_["holdings"])
+                strat = {h["ticker"]: s_w * h["targetWeight"] / tot for h in cmp_["holdings"]}
+            else:
+                notes.append(f"K4 group sleeve not implementable at {capital:,.0f} (integer-share deviation {dev:.1%} > "
+                             f"{alloc['sleeveMaxDeviation']:.0%}; compact book active share "
+                             f"{cmp_.get('activeShareVsK4', 1.0):.1%} too far from K4); its {s_w:.0%} stays in {core}")
+                s_w, strat = 0.0, {}
+        else:
+            strat = {t: s_w * w for t, w in sleeve.items()}
+    else:
+        strat, dev = {"SPMO": s_w}, integer_deviation({"SPMO": 1.0}, prices, s_w * capital)
+    for t, w_now in sorted(held_direct.items()):
+        r = rows.get(t) or {}
+        if (r.get("directBook") or {}).get("level") == 5:
+            rejected.append({"ticker": t, "action": "EXIT", "why": "level 5 / withdrawn"})
+            continue
+        direct[t] = min(w_now, alloc["activeNameMax"])
+    cands = []
+    for t, th in theses.items():
+        r = rows.get(t) or {}
+        if t in direct or t in ETF_SET or (r.get("region") or th.get("market")) != region:
+            continue
+        tier = sizing_tier(th, r)
+        if tier == "OTHER" and t in promote:  # what-if: the open facts verified as the thesis states them
+            tier = "CONDITIONAL_FUTURE_EVENTS_ONLY"
+        cmp = etf_comparison(th, region, ctx["asOf"], alloc, theses)
+        if tier == "OTHER":
+            if (r.get("directBook") or {}).get("level") == 2:
+                watch.append({"ticker": t, "name": r.get("name") or th.get("name"), "conditions": th.get("conditions"),
+                              "nextEvent": th.get("nextEvent"), "validUntil": th.get("validUntil")})
+            continue
+        if not cmp["passes"]:
+            rejected.append({"ticker": t, "action": "NOT_BOUGHT", "why": cmp["reason"], "tier": tier, "etfComparison": cmp})
+            continue
+        if price_of(prices, t) is None:
+            rejected.append({"ticker": t, "action": "NOT_BOUGHT", "why": "no snapshot price", "tier": tier})
+            continue
+        cands.append((t, r, th, tier, cmp))
+    cands.sort(key=lambda x: (-x[4]["excessOverHurdle"], x[0]))
+    budget = alloc["activeBudget"] - sum(direct.values())
+    cluster_w = {}
+    for t, w in direct.items():
+        cl = (rows.get(t) or {}).get("cluster") or (theses.get(t) or {}).get("cluster")
+        if cl:
+            cluster_w[cl] = cluster_w.get(cl, 0.0) + w
+    for t, r, th, tier, cmp in cands:
+        w = alloc["activeNameMax"] * alloc["sizing"][tier]
+        cl = r.get("cluster") or th.get("cluster")
+        if cl:
+            w = min(w, alloc["activeClusterMax"] - cluster_w.get(cl, 0.0))
+        w = min(w, budget)
+        if w <= 1e-9:
+            rejected.append({"ticker": t, "action": "NOT_BOUGHT", "why": "active budget or cluster cap exhausted",
+                             "tier": tier, "etfComparison": cmp})
+            continue
+        direct[t] = w
+        budget -= w
+        if cl:
+            cluster_w[cl] = cluster_w.get(cl, 0.0) + w
+    core_w = 1 - s_w - sum(direct.values()) - reserve
+    targets = dict(strat)
+    for t, w in direct.items():
+        targets[t] = targets.get(t, 0.0) + w
+    targets[core] = targets.get(core, 0.0) + core_w
+    return {"targets": targets, "core": core, "coreWeight": core_w, "strategyWeight": s_w,
+            "strategySleeveDeviation": round(dev, 4), "direct": direct, "watch": watch, "rejected": rejected,
+            "notes": notes, "tiers": {t: sizing_tier(theses.get(t), rows.get(t)) for t in direct}}
+
+
+ETF_SET = {"069500.KS", "SPY", "QQQ", "SPMO"}
+
+
+def price_of(prices: dict, t: str):
+    return prices.get(t)
+
+
+def build_targets(region: str, capital: float, ctx: dict, held_direct: dict, promote: frozenset = frozenset(),
+                  held_group: dict | None = None) -> dict:
+    if "activeBudget" in ctx["alloc"]:
+        return build_targets_v2(region, capital, ctx, held_direct, held_group, promote)
+    """v1 target weights for one region and capital. held_direct: {ticker: current weight} of direct holdings.
     promote: level-2 tickers treated as level 1 (what-if: their stated conditions confirmed)."""
     alloc, rows, theses, prices, k4 = ctx["alloc"], ctx["rows"], ctx["theses"], ctx["prices"], ctx["k4"]
     core = alloc["core"][region]
@@ -105,11 +276,31 @@ def build_targets(region: str, capital: float, ctx: dict, held_direct: dict, pro
     if region == "KR":
         sleeve = {t: h["weight"] for t, h in k4.items()}
         dev = integer_deviation(sleeve, prices, s_w * capital)
-        if dev > alloc["sleeveMaxDeviation"]:
-            notes.append(f"K4 group sleeve not implementable at {capital:,.0f} (integer-share deviation {dev:.1%} > "
-                         f"{alloc['sleeveMaxDeviation']:.0%}); its {s_w:.0%} stays in {core}")
-            s_w, sleeve = 0.0, {}
-        strat = {t: s_w * w for t, w in sleeve.items()}
+        kept = {t: w for t, w in (held_group or {}).items() if t in k4 and w > 0}
+        if dev > alloc["sleeveMaxDeviation"] and kept:
+            # #355 / Codex 7550900870: an integer-share limit on BUILDING the full book is not a reason to SELL members
+            # already held; they stay at their drifted weight (scaled down only if above the sleeve budget).
+            tot = sum(kept.values())
+            k = min(1.0, s_w / tot)
+            notes.append(f"K4 sleeve not implementable in full at {capital:,.0f} (deviation {dev:.1%}); {len(kept)} held "
+                         f"K4 members kept at current weight (x{k:.2f}), no switch to {core} for an implementation limit")
+            strat = {t: w * k for t, w in kept.items()}
+            s_w = sum(strat.values())
+        elif dev > alloc["sleeveMaxDeviation"]:
+            cmp_ = K4C.compact({"holdings": list(k4.values())}, s_w * capital, alloc["sleeveMaxDeviation"])["topN"]
+            if cmp_.get("implementable") and cmp_["activeShareVsK4"] <= alloc.get("compactMaxActiveShare", 0.0):
+                notes.append(f"K4 full book not implementable at {capital:,.0f} (deviation {dev:.1%}); compact top-"
+                             f"{cmp_['names']} K4 used (active share vs K4 {cmp_['activeShareVsK4']:.1%} <= "
+                             f"{alloc['compactMaxActiveShare']:.0%}); K4 evidence is NOT attributed to it")
+                tot = sum(h["targetWeight"] for h in cmp_["holdings"])
+                strat = {h["ticker"]: s_w * h["targetWeight"] / tot for h in cmp_["holdings"]}
+            else:
+                notes.append(f"K4 group sleeve not implementable at {capital:,.0f} (integer-share deviation {dev:.1%} > "
+                             f"{alloc['sleeveMaxDeviation']:.0%}; compact book active share "
+                             f"{cmp_.get('activeShareVsK4', 1.0):.1%} too far from K4); its {s_w:.0%} stays in {core}")
+                s_w, strat = 0.0, {}
+        else:
+            strat = {t: s_w * w for t, w in sleeve.items()}
         sleeve_dev = dev
     else:
         strat = {"SPMO": s_w}
@@ -142,7 +333,7 @@ def build_targets(region: str, capital: float, ctx: dict, held_direct: dict, pro
         promoted = t in promote and d.get("level") == 2
         if not promoted and (d.get("level") != 1 or d.get("action") not in ("BUY_ADD", "REENTER")):
             continue
-        cmp = etf_comparison(theses.get(t), region, ctx["asOf"], alloc)
+        cmp = etf_comparison(theses.get(t), region, ctx["asOf"], alloc, theses)
         if not cmp["passes"]:
             rejected.append({"ticker": t, "action": "NOT_BOUGHT", "why": cmp["reason"], "etfComparison": cmp})
             continue
@@ -189,6 +380,10 @@ def context(manifest_path: Path) -> dict:
     dec = json.loads((ROOT / m["output"] / "decisions.json").read_text())
     prices = {t: v["close"] for t, v in json.loads((ROOT / m["inputs"]["prices"]).read_text())["closes"].items()}
     k4 = {h["ticker"]: h for h in parse(ROOT / m["inputs"]["krGroupBook"])["holdings"]}
+    FACT_CHECKS.clear()
+    if m["inputs"].get("factChecks"):
+        for c in json.loads((ROOT / m["inputs"]["factChecks"]).read_text())["checks"]:
+            FACT_CHECKS.setdefault(c["ticker"], []).append(c)
     return {"manifest": m, "asOf": m["asOf"], "alloc": policy["allocation"], "policy": policy,
             "rows": {r["ticker"]: r for r in dec["rows"]}, "theses": DECIDE.load_theses(m), "prices": prices,
             "k4": k4, "decisionsSha": DECIDE.sha256(ROOT / m["output"] / "decisions.json")}
@@ -200,7 +395,7 @@ def line_detail(t: str, ctx: dict, region: str) -> dict:
     return {"name": r.get("name") or th.get("name") or t, "level": d.get("level"), "mechanism": th.get("mechanism"),
             "risks": th.get("risks"), "horizon": th.get("horizon"), "nextEvent": th.get("nextEvent"),
             "validUntil": th.get("validUntil"), "falsifiers": d.get("falsifiers"),
-            "etfComparison": etf_comparison(th, region, ctx["asOf"], ctx["alloc"]),
+            "etfComparison": etf_comparison(th, region, ctx["asOf"], ctx["alloc"], ctx["theses"]),
             "analysisRecord": th.get("analysisRecord")}
 
 
@@ -244,7 +439,7 @@ def opportunity_table(region: str, ctx: dict) -> list[dict]:
             continue
         th = ctx["theses"][t]
         d = r.get("directBook") or {}
-        cmp = etf_comparison(th, region, ctx["asOf"], ctx["alloc"])
+        cmp = etf_comparison(th, region, ctx["asOf"], ctx["alloc"], ctx["theses"])
         out.append({"ticker": t, "name": r.get("name") or th.get("name"), "level": d.get("level"),
                     "status": th.get("status"), "sufficiency": th.get("evidenceSufficiency"),
                     "cluster": r.get("cluster") or th.get("cluster"), "source": th.get("reviewDepth"),
@@ -260,6 +455,22 @@ def etf_alternatives(region: str, ctx: dict) -> list[dict]:
     """ETFs compete for the same capital. Only the core ETF carries a stated reference return, and it is an
     assumption (policy allocation.etfReferenceReturn), not an estimate; QQQ and SPMO get no invented number."""
     a = ctx["alloc"]
+    if "etfReference" in a:  # v2: every ETF valued by the same scenario method as a stock (agent analysis)
+        out = []
+        for t in (["069500.KS"] if region == "KR" else ["SPY", "QQQ", "SPMO"]):
+            th = ctx["theses"].get(t) or {}
+            sa = scenario_annualised(th)
+            role = ("CORE" if t == a["core"][region] else "STRATEGY_SLEEVE" if t == "SPMO" else "ALTERNATIVE_NOT_HELD")
+            out.append({"ticker": t, "role": role, "annualised": {k: round(v, 4) for k, v in sa.items()
+                                                                if k != "horizonMonths"} if sa else None,
+                        "horizonMonths": sa["horizonMonths"] if sa else None,
+                        "currentImplied": th.get("currentImplied"), "status": th.get("status"),
+                        "basis": "AGENT_ANALYSIS_V2_SCENARIOS (no probability)" if sa else "NOT_ANALYSED",
+                        "analysisRecord": th.get("analysisRecord")})
+        if region == "KR":
+            out.append({"ticker": "K4_GROUP_BOOK", "role": "STRATEGY_SLEEVE", "annualised": None,
+                        "basis": "academic K4 (#416); no scenario valuation; historical replay NOT_READY"})
+        return out
     rows = [{"ticker": a["core"][region], "role": "CORE", "referenceReturn": a["etfReferenceReturn"][region],
              "basis": "ASSUMPTION_NOT_ESTIMATE", "why": a["why"]["core"]}]
     if region == "US":
@@ -290,7 +501,9 @@ def rebalance_from(prev: PF.State, ctx: dict, held_direct: set) -> dict:
     region = prev.region
     v = prev.value(ctx["prices"])
     w_now = prev.weights(ctx["prices"])
-    tg = build_targets(region, v, ctx, held_direct={t: w_now.get(t, 0.0) for t in held_direct})
+    tg = build_targets(region, v, ctx, held_direct={t: w_now.get(t, 0.0) for t in held_direct},
+                       held_group={t: w for t, w in w_now.items() if t in ctx["k4"] and t not in held_direct}
+                       if region == "KR" else None)
     reasons = {}
     for t in set(w_now) | set(tg["targets"]):
         if t not in tg["targets"]:

@@ -141,7 +141,7 @@
  ],
  "execution": {
   "runner": "research/integrated_decision_tool_v1/backtest_runner.py",
-  "authorization": "docs/research-program/authorizations/integrated-decision-backtest-v1.json (absent): owner file with protocolSha256, runnerSha256 and returnBasis A_PRICE_BOTH_SIDES; execute refuses otherwise",
+  "authorization": "docs/research-program/authorizations/integrated-decision-backtest-v1.json (absent): owner file pinning protocolSha256, runnerSha256, dependencySha256 (build.py, apply_research_routes.py, benchmark_alpha.py, portfolio_validation.py, bt-inputs), refCommit, start and returnBasis A_PRICE_BOTH_SIDES; execute also requires a new output path and writes a one-shot lock file before reading any value",
   "oneShot": true
  },
  "primaryComparisonFrozen20261209": {
@@ -153,9 +153,9 @@
    "INTEGRATED_K4_LEG_BLOCK vs QUANT_ONLY_K4 (leg-block increment)"
   ],
   "returnBasis": "A_PRICE_BOTH_SIDES: diagnostic only, never reported as economic (total-return) performance",
-  "period": "2016-01 to latest month with a matured next bar; last 60 months reported on the same path",
+  "period": "common start = first monthly snapshot at which every variant builds a book (dry run: 2016-04-01; K4 cannot build 2016-01..03 for lack of visible filings) to the latest month with a next mark; last 60 months reported on the same path",
   "aiLayer": "ABSENT historically; reported as NOT_TESTED, never proxied by a quant variant",
-  "blockRule": "a held name without a next-date bar blocks the path (no zero fill); blocked paths are reported as blocked",
+  "blockRule": "primary: a held name that never trades again blocks the path (no zero fill, no last-price exit). R4: two pre-declared bounds run beside it -- LAST_TRADE (exit at the last traded close) and ZERO (total loss) -- applied identically to every variant including the benchmark; a difference is read only where its sign holds under both.",
   "inference": "circular 6-month block bootstrap of the paired monthly difference (95%); no promotion from this run",
   "metrics": [
    "cagr",
@@ -173,6 +173,14 @@
   "notAvailable": [
    "after-tax CAGR: KR listed stocks carry no capital-gains tax for the assumed investor; sell tax is in costs",
    "industry vs selection attribution: needs PIT industry map (not in this runner)"
-  ]
+  ],
+  "suspensionRule": "a held name is marked at its last traded KRX close on or before each date; prices after the date never value the position. A name that never trades again after the date (termination or halt at ledger end) blocks the path.",
+  "preOutcomeRevisions": [
+   "R1 2026-12-09: presence-only dry run #1 blocked every path in 2016-01..04 on temporary halts (split halts); rule changed from 'bar on the exact date' to 'last trade on or before the date, blocked after 92 days stale'.",
+   "R2 2026-12-09: dry run #2 blocked the benchmark in 2016-10 (042660.KS, a 15-month halt that later resumed) and K4 in 2017-12 (011810.KS). The 92-day cutoff was an arbitrary proxy for termination; replaced by 'blocked only if the name never trades again'. No return, NAV or performance value had been read at either revision.",
+   "R3 2026-12-09: Codex review (#292, 7550900870) found the runner started each holding period at the close of the snapshot it read; execution moved to the next session close. No return value had been read.",
+   "R4 2026-12-09: dry run #3 under R2 still blocked every path (benchmark 2016-10 003450.KS; K4 2016-05 008020.KS): genuine terminations with no sealed terminal consideration. Primary stays BLOCK; LAST_TRADE and ZERO bounds added and declared before any return was read (the promotion-gate 'bound the bias' rule)."
+  ],
+  "executionTiming": "R3: weights from the snapshot of date t trade at the next KRX session close; the holding period runs to the execution close after the next snapshot."
  }
 }

@@ -26,7 +26,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PROMPT = HERE / "prompts/company-analysis-v1.md"
+PROMPT_VERSION = "v2"
+PROMPT = HERE / f"prompts/company-analysis-{PROMPT_VERSION}.md"
 KNOWLEDGE = HERE / "prompts/knowledge-pack-v2.json"  # v1 records keep their own hash
 STATUSES = {"SUPPORT", "CONDITIONAL", "OBSERVE", "PRICE_UNATTRACTIVE", "AVOID_ECONOMIC", "AVOID_RELIABILITY",
             "DATA_BLOCKED"}
@@ -34,11 +35,28 @@ REQUIRED = ("ticker", "name", "asOf", "priceRef", "industryMethod", "mechanism",
             "shareholderCash", "priceRequires", "expectationGap", "scenarioGrid", "horizonView", "falsifiers",
             "risks", "versusAlternatives", "status", "evidenceSufficiency", "conditions", "validUntil", "nextEvent",
             "sources", "uncertainty", "changesVsPrior")
+REQUIRED_V2 = ("assetType", "currentImplied", "cyclePosition", "dilutionAndReinvestment", "bestHorizonMonths")
+HORIZONS = (6, 12, 24, 36, 60)
+ETF_TICKERS = {"069500.KS": ("KODEX 200", "KR"), "SPY": ("SPDR S&P 500 ETF", "US"), "QQQ": ("Invesco QQQ", "US"),
+               "SPMO": ("Invesco S&P 500 Momentum ETF", "US")}
 PRICE_MOVE_REVIEW = 0.20          # |price / thesis reference - 1| that sends a thesis back for review (hypothesis)
 ARITH_TOL = 0.02                  # tolerance on the agent's own scenario arithmetic
 CLUSTER_METHOD = {"AI_MEMORY": "MEMORY", "BANK": "BANK", "BANKS": "BANK", "SHIPBUILDING": "SHIPBUILDING",
                   "AUTO": "AUTO", "AUTOS": "AUTO", "ENERGY": "ENERGY_E&P", "POWER_EQUIPMENT": "POWER_EQUIPMENT",
                   "AI_INFRA_POWER_COOLING": "POWER_EQUIPMENT", "AI_COMPUTE": "PLATFORM_SOFTWARE"}
+
+
+ARM = {"knowledge": True}  # False: the paired no-research-knowledge arm (same prompt, budget, tickers, validator)
+
+
+def arm_suffix() -> str:
+    return "" if ARM["knowledge"] else "-noknowledge"
+
+
+def record_dir(as_of: str) -> Path:
+    """v1 records stay where they were written; each prompt version after v1 has its own folder."""
+    return (HERE / "analyses" / as_of if PROMPT_VERSION == "v1"
+            else HERE / "analyses" / as_of / (PROMPT_VERSION + arm_suffix()))
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -120,22 +138,32 @@ def queue(ctx: dict, limit: int | None = None) -> list[dict]:
 
 # ------------------------------------------------------------------------------------------ packet
 def packet(ctx: dict, ticker: str, reason: str = "") -> dict:
-    r = ctx["rows"].get(ticker) or {"ticker": ticker, "name": ticker, "region": "KR" if ticker.endswith(".KS") else "US"}
+    etf = ETF_TICKERS.get(ticker)
+    r = ctx["rows"].get(ticker) or {"ticker": ticker, "name": etf[0] if etf else ticker,
+                                    "region": etf[1] if etf else ("KR" if ticker.endswith(".KS") else "US")}
     th = ctx["theses"].get(ticker)
     kp = load_json(KNOWLEDGE)
-    meth = industry_method(r, th)
+    meth = "INDEX" if etf else industry_method(r, th)
     px = ctx["prices"].get("closes", {}).get(ticker)
     region = r.get("region")
     alts = ["KODEX 200 (069500)"] if region == "KR" else ["SPY", "QQQ", "SPMO"]
+    if etf:
+        alts = [a for a in alts if ticker not in a] + (["cash (KRW deposit)"] if region == "KR" else ["cash (USD T-bill)"])
     look = {k: r.get(k) for k in ("groupWeight", "spyWeight", "qqqWeight", "ndxMomentumWeight", "kospi200ProxyWeight")
             if r.get(k) is not None}
+    if not ARM["knowledge"]:
+        # paired control: the same asset, price, alternatives and output discipline, none of the repository's research
+        return {"schema": "analysis-packet-v1-noknowledge", "asOf": ctx["asOf"], "ticker": ticker, "name": r.get("name"),
+                "region": region, "assetType": "ETF" if etf else "STOCK", "trigger": "", "priceRef": px,
+                "alternatives": alts, "industryMethod": meth}
     return {
         "schema": "analysis-packet-v1", "asOf": ctx["asOf"], "ticker": ticker, "name": r.get("name"), "region": region,
+        "assetType": "ETF" if etf else "STOCK",
         "trigger": reason, "priceRef": px,
         "quant": {k: r.get(k) for k in ("validLegs", "invalidLegs", "legs", "mom121", "groupBook", "cluster")},
         "lookThrough": look, "alternatives": alts, "industryMethod": meth,
         "industryMethodGuide": kp["industryMethods"].get(meth, kp["industryMethods"]["GENERIC"]),
-        "researchKnowledge": kp["general"],
+        "researchKnowledge": kp["general"], "researchNotes": kp.get("researchNotes", {}),
         "priorThesis": th,
         "priorDecision": {k: r["directBook"].get(k) for k in ("level", "status", "action", "conditions", "falsifiers")}
         if r.get("directBook") else None,
@@ -196,6 +224,40 @@ def validate(a: dict, as_of: str) -> list[str]:
             errs.append(f"source published after asOf: {s.get('url')}")
     if a["evidenceSufficiency"] == "SUFFICIENT" and not any(s.get("primary") for s in a["sources"]):
         errs.append("SUFFICIENT without a primary source")
+    if PROMPT_VERSION != "v1":
+        errs += validate_v2(a, as_of)
+    return errs
+
+
+def validate_v2(a: dict, as_of: str) -> list[str]:
+    """v2 valuation discipline: one horizon, forward-NTM metric dated to the horizon end, stated multiple basis,
+    typed conditions, numeric falsifiers."""
+    errs = [f"missing {k}" for k in REQUIRED_V2 if k not in a]
+    if errs:
+        return errs
+    h = a["bestHorizonMonths"]
+    if h not in HORIZONS:
+        errs.append(f"bestHorizonMonths {h} not in {HORIZONS}")
+    end_year = int(as_of[:4]) + (int(as_of[5:7]) - 1 + int(h or 0)) // 12
+    for s in a["scenarioGrid"]:
+        if s.get("horizonMonths") != h:
+            errs.append(f"scenario {s.get('name')} horizon {s.get('horizonMonths')} != bestHorizonMonths {h}")
+        if not s.get("multipleBasis"):
+            errs.append(f"scenario {s.get('name')} without multipleBasis")
+        years = [int(y) for y in re.findall(r"20\d\d", str(s.get("metricPeriod") or ""))]
+        if not years:
+            errs.append(f"scenario {s.get('name')} metricPeriod missing a year")
+        elif max(years) not in (end_year, end_year + 1):
+            errs.append(f"scenario {s.get('name')} metricPeriod {s.get('metricPeriod')} is not the forward 12 months "
+                        f"at the horizon end ({end_year}/{end_year + 1})")
+    for c in a["conditions"]:
+        if not isinstance(c, dict) or c.get("type") not in ("FACT_VERIFICATION", "FUTURE_EVENT"):
+            errs.append(f"condition without type: {str(c)[:60]}")
+    for f in a["falsifiers"]:
+        if f.get("comparator") not in ("<", ">") or not _num(f.get("threshold")):
+            errs.append(f"falsifier {f.get('id')} not numeric")
+        if f.get("observed") is not None and not _num(f.get("observed")):
+            errs.append(f"falsifier {f.get('id')} observed not numeric")
     return errs
 
 
@@ -208,6 +270,16 @@ def to_thesis(a: dict, record_path: str) -> dict:
                "aiChange": a["changesVsPrior"], "analysisRecord": record_path})
     for f in th["falsifiers"]:
         f.setdefault("ruleEffectiveFrom", a["asOf"])
+    typed = [c for c in th.get("conditions") or [] if isinstance(c, dict)]
+    if typed:  # v2: text list for decide.py, types kept beside it for sizing
+        th["conditionTypes"] = [c.get("type") for c in typed]
+        th["conditions"] = [f"[{c.get('type')}] {c.get('text')}" + (f" (by {c['by']})" if c.get("by") else "")
+                            for c in typed]
+    for k in ("assetType", "currentImplied", "cyclePosition", "dilutionAndReinvestment", "bestHorizonMonths"):
+        if k in a:
+            th[k] = a[k]
+    if PROMPT_VERSION != "v1":
+        th["reviewDepth"] = f"AGENT_ANALYSIS_{PROMPT_VERSION.upper()}"
     return th
 
 
@@ -231,10 +303,10 @@ def extract_json(text: str) -> dict:
 def ingest(ctx: dict, analysis: dict, *, raw: str, pkt: dict, runner: str, started: str) -> dict:
     as_of = ctx["asOf"]
     errs = validate(analysis, as_of)
-    rec_dir = HERE / "analyses" / as_of
+    rec_dir = record_dir(as_of)
     rec_dir.mkdir(parents=True, exist_ok=True)
-    rel = f"research/integrated_decision_tool_v1/analyses/{as_of}/{analysis.get('ticker', pkt['ticker'])}.json"
-    record = {"schema": "analysis-run-record-v1", "asOf": as_of, "ticker": pkt["ticker"], "runner": runner,
+    rel = str((rec_dir / f"{pkt['ticker']}.json").relative_to(ROOT))
+    record = {"schema": "analysis-run-record-v1", "promptVersion": PROMPT_VERSION, "asOf": as_of, "ticker": pkt["ticker"], "runner": runner,
               "startedAt": started, "promptSha256": sha256(PROMPT), "knowledgePackSha256": sha256(KNOWLEDGE),
               "packetSha256": sha256_bytes(json.dumps(pkt, sort_keys=True, ensure_ascii=False).encode()),
               "packet": pkt, "rawResponseSha256": sha256_bytes(raw.encode()), "rawResponse": raw,
@@ -247,23 +319,24 @@ def ingest(ctx: dict, analysis: dict, *, raw: str, pkt: dict, runner: str, start
 def build_overlay(as_of: str) -> Path:
     """All valid run records of one date -> a deterministic thesis overlay decide.py reads."""
     theses = []
-    for p in sorted((HERE / "analyses" / as_of).glob("*.json")):
+    for p in sorted(record_dir(as_of).glob("*.json")):
         rec = load_json(p)
         if rec["valid"]:
             theses.append(to_thesis(rec["analysis"], str(p.relative_to(ROOT))))
-    out = HERE / f"theses-overlay-{as_of.replace('-', '')}.json"
+    tag = "" if PROMPT_VERSION == "v1" else f"-{PROMPT_VERSION}{arm_suffix()}"
+    out = HERE / f"theses-overlay-{as_of.replace('-', '')}{tag}.json"
     out.write_text(json.dumps({"schema": "thesis-overlay-v1", "asOf": as_of, "theses": theses},
                               ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     return out
 
 
 # ------------------------------------------------------------------------------------------ runner
-def run_claude_cli(prompt_text: str, timeout: int = 1800) -> dict:
+def run_claude_cli(prompt_text: str, timeout: int = 1800, max_turns: int = 60) -> dict:
     """Headless Claude Code in an empty directory: web tools only, no repository, no MCP servers."""
     with tempfile.TemporaryDirectory() as tmp:
         cmd = ["claude", "-p", prompt_text, "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch",
                "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}', "--setting-sources", "",
-               "--output-format", "json", "--max-turns", "60"]
+               "--output-format", "json", "--max-turns", str(max_turns)]
         res = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=timeout)
     if res.returncode != 0:
         raise RuntimeError(f"claude-cli exit {res.returncode}: {res.stderr[-500:]}")
@@ -279,7 +352,9 @@ def run(ctx: dict, tickers: list[str], reasons: dict, runner: str, workers: int,
 
     def one(t):
         pkt = packet(ctx, t, reasons.get(t, ""))
-        prior = HERE / "analyses" / ctx["asOf"] / f"{t}.json"
+        prior = record_dir(ctx["asOf"]) / f"{t}.json"
+        if prior.exists() and load_json(prior)["valid"]:
+            return {"ticker": t, "skipped": "valid record already stored"}
         if repair and prior.exists() and not load_json(prior)["valid"]:
             rec = load_json(prior)  # repair an invalid stored run instead of starting over
             raw, errs = rec["rawResponse"], rec["errors"]
@@ -318,8 +393,15 @@ def run(ctx: dict, tickers: list[str], reasons: dict, runner: str, workers: int,
             runner += f"; repair round turns={res2['turns']}, reportedCostUsd={res2['costUsd']}, prior errors={errs}"
         return ingest(ctx, analysis, raw=raw, pkt=pkt, started=started, runner=runner)
 
+    def guarded(t):
+        try:
+            return one(t)
+        except (RuntimeError, subprocess.TimeoutExpired, json.JSONDecodeError) as e:
+            # a failed call (usage limit, timeout) leaves no record; the next run retries the ticker
+            return {"ticker": t, "failed": f"{type(e).__name__}: {str(e)[:300]}"}
+
     with cf.ThreadPoolExecutor(max_workers=workers) as ex:
-        return list(ex.map(one, tickers))
+        return list(ex.map(guarded, tickers))
 
 
 def main(argv=None) -> None:
@@ -331,7 +413,10 @@ def main(argv=None) -> None:
     ap.add_argument("--runner", default="claude-cli")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--file", default=None, help="agent JSON for ingest")
+    ap.add_argument("--no-knowledge", action="store_true",
+                    help="paired control arm: strip research knowledge, routes and prior theses from the packet")
     a = ap.parse_args(argv)
+    ARM["knowledge"] = not a.no_knowledge
     ctx = context(Path(a.manifest))
     if a.mode == "overlay":
         print(build_overlay(ctx["asOf"]))

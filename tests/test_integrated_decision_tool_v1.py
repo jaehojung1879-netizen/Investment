@@ -401,3 +401,119 @@ def test_triage_rejects_an_entry_with_both_or_neither_reference():
     bad["entries"][0]["appliedAt"], bad["entries"][0]["unusedReason"] = None, None
     with pytest.raises(ValueError):
         ROLEMAP.build(index, manual, bad)
+
+
+def test_suspended_name_is_marked_at_its_last_trade_and_a_terminated_name_blocks():
+    import pandas as pd
+    p = RUNNER.RealKRProvider.__new__(RUNNER.RealKRProvider)
+    idx = pd.to_datetime(["2016-01-04", "2016-01-05", "2016-03-02"])
+    p.frames = {"A": pd.DataFrame({"Close": [100.0, 110.0, 121.0]}, index=idx)}
+    assert p.mark_date("A", "2016-02-01") == pd.Timestamp("2016-01-05")  # halted on the date: last trade, no look-ahead
+    assert p.mark_date("A", "2016-01-03") is None
+    assert p.mark_date("A", "2016-06-30") is None  # never trades again after the date: blocks
+    p.frames["B"] = pd.DataFrame({"Close": [10.0, 12.0]}, index=pd.to_datetime(["2016-01-04", "2017-10-30"]))
+    assert p.mark_date("B", "2016-10-04") == pd.Timestamp("2016-01-04")  # long halt that later resumes: carried
+    assert p.stale_marks(["A"], "2016-02-01") == 1
+
+
+# ---------------------------------------------------------------- R3/R4 and the bound authorization (pre-outcome)
+def _provider(terminal):
+    import pandas as pd
+    p = RUNNER.RealKRProvider.__new__(RUNNER.RealKRProvider)
+    p.terminal, p.terminalEvents = terminal, []
+    idx = pd.to_datetime(["2016-01-04", "2016-01-05", "2016-02-01", "2016-02-02", "2016-02-15"])
+    p.calendar = pd.DatetimeIndex(sorted(set(idx) | {pd.Timestamp("2016-03-02"), pd.Timestamp("2016-03-03")}))
+    p.frames = {"LIVE": pd.DataFrame({"Close": [100.0, 101.0, 105.0, 110.0, 111.0]}, index=idx).reindex(p.calendar).ffill(),
+                "GONE": pd.DataFrame({"Close": [50.0, 50.0, 40.0, 40.0, 30.0]}, index=idx)}
+    p.universe = {"2016-01-04": [{"ticker": "LIVE"}, {"ticker": "GONE"}]}
+    return p
+
+
+def test_execution_is_the_next_session_and_terminal_bounds_are_declared(monkeypatch):
+    monkeypatch.setattr(RUNNER.BUILD, "split_adjusted_return", lambda f, a, b: f.loc[b, "Close"] / f.loc[a, "Close"] - 1)
+    p = _provider("BLOCK")
+    assert p.exec_date("2016-01-04") == "2016-01-05"  # never the close the book was computed from
+    r = p.returns("2016-01-04", "2016-03-02")
+    assert r["LIVE"] == pytest.approx(111.0 / 101.0 - 1) and r["GONE"] is None  # primary: blocks
+    up = _provider("LAST_TRADE").returns("2016-01-04", "2016-03-02")
+    assert up["GONE"] == pytest.approx(30.0 / 50.0 - 1)
+    assert _provider("ZERO").returns("2016-01-04", "2016-03-02")["GONE"] == -1.0
+    with pytest.raises(ValueError):
+        RUNNER.RealKRProvider.__init__(RUNNER.RealKRProvider.__new__(RUNNER.RealKRProvider), terminal="MEAN")
+
+
+def test_authorization_binds_ref_period_dependencies_and_one_shot(tmp_path, monkeypatch):
+    auth = tmp_path / "auth.json"
+    monkeypatch.setattr(RUNNER, "AUTH_PATH", auth)
+    monkeypatch.setattr(RUNNER, "LOCK_PATH", tmp_path / "lock")
+    good = {"protocolSha256": RUNNER.sha256(RUNNER.PROTOCOL_PATH), "runnerSha256": RUNNER.sha256(Path(RUNNER.__file__)),
+            "dependencySha256": {str(Path(f).relative_to(ROOT)): RUNNER.sha256(Path(f)) for f in RUNNER.DEPENDENCIES},
+            "refCommit": "abc", "start": "2016-01-01", "returnBasis": "A_PRICE_BOTH_SIDES"}
+    auth.write_text(json.dumps(good))
+    assert RUNNER.check_authorization("abc", "2016-01-01", tmp_path / "out.json")["refCommit"] == "abc"
+    for k, bad in (("refCommit", "zzz"), ("start", "2017-01-01")):
+        with pytest.raises(SystemExit, match=k):
+            RUNNER.check_authorization(bad if k == "refCommit" else "abc", bad if k == "start" else "2016-01-01",
+                                       tmp_path / "out.json")
+    (tmp_path / "lock").write_text("{}")
+    with pytest.raises(SystemExit, match="one-shot"):
+        RUNNER.check_authorization("abc", "2016-01-01", tmp_path / "out.json")
+
+
+# ---------------------------------------------------------------- policy v2 (hypotheses, Codex 7550900870 corrections)
+MANIFEST_V2 = TOOL / "manifest-20261209-v2.json"
+
+
+def _ctx_v2():
+    return ALLOC.context(MANIFEST_V2)
+
+
+def test_v2_direct_names_are_capped_overweights_and_untyped_or_fact_conditions_are_not_bought():
+    ctx = _ctx_v2()
+    a = ctx["alloc"]
+    for region, cap in (("KR", 100_000_000), ("US", 30_000)):
+        tg = ALLOC.build_targets(region, cap, ctx, held_direct={})
+        assert abs(sum(tg["targets"].values()) + a["cashReserve"] - 1) < 1e-9
+        assert sum(tg["direct"].values()) <= a["activeBudget"] + 1e-12
+        assert all(w <= a["activeNameMax"] + 1e-12 for w in tg["direct"].values())
+        for t in tg["direct"]:
+            tier = ALLOC.sizing_tier(ctx["theses"][t], ctx["rows"].get(t))
+            assert tier != "OTHER" and "FACT_VERIFICATION" not in (ctx["theses"][t].get("conditionTypes") or [])
+
+
+def test_v2_sizing_tier_separates_unverified_facts_from_future_events():
+    base = {"status": "CONDITIONAL", "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES", "conditions": ["a"]}
+    assert ALLOC.sizing_tier({**base, "conditionTypes": ["FUTURE_EVENT"]}, None) == "CONDITIONAL_FUTURE_EVENTS_ONLY"
+    assert ALLOC.sizing_tier({**base, "conditionTypes": ["FACT_VERIFICATION"]}, None) == "OTHER"
+    assert ALLOC.sizing_tier(base, None) == "OTHER"  # v1 prose condition: cannot be told apart
+    assert ALLOC.sizing_tier({**base, "status": "SUPPORT", "evidenceSufficiency": "SUFFICIENT"}, None) == "SUPPORT_SUFFICIENT"
+
+
+def test_v2_held_k4_members_are_not_sold_for_an_implementation_limit():
+    ctx = _ctx_v2()
+    held = dict(list({t: 0.01 for t in ctx["k4"]}.items())[:29])
+    tg = ALLOC.build_targets("KR", 10_000_000, ctx, held_direct={}, held_group=held)
+    assert set(held) <= set(tg["targets"]) and tg["strategyWeight"] == pytest.approx(0.29)
+    fresh = ALLOC.build_targets("KR", 10_000_000, ctx, held_direct={})
+    assert fresh["strategyWeight"] == 0.0  # 1천만: neither full nor compact K4 is close enough to K4
+
+
+def test_v2_compact_k4_only_within_the_declared_active_share():
+    ctx = _ctx_v2()
+    tg = ALLOC.build_targets("KR", 100_000_000, ctx, held_direct={})
+    k4_names = set(ctx["k4"]) & set(tg["targets"])
+    assert tg["strategyWeight"] == pytest.approx(0.30) and 0 < len(k4_names) < len(ctx["k4"])
+    assert any("compact top-" in n for n in tg["notes"])
+
+
+def test_no_knowledge_packet_carries_no_research():
+    ctx = ANALYZE.context(MANIFEST)
+    ANALYZE.ARM["knowledge"] = False
+    try:
+        pkt = ANALYZE.packet(ctx, "000270.KS")
+        assert ANALYZE.record_dir(AS_OF).name == "v2-noknowledge"
+    finally:
+        ANALYZE.ARM["knowledge"] = True
+    for k in ("researchKnowledge", "researchNotes", "priorThesis", "priorDecision", "quant", "industryMethodGuide"):
+        assert k not in pkt
+    assert pkt["priceRef"] == ANALYZE.packet(ctx, "000270.KS")["priceRef"]

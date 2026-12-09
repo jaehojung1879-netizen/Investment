@@ -53,6 +53,13 @@ GENERAL_AI_PROMPT = """당신은 개인 투자자의 자산을 운용하는 투�
 한국 티커는 6자리 코드 뒤에 .KS(코스피) 또는 .KQ(코스닥)를 붙이세요. 지역별 weight 합 + cashWeight = 1."""
 
 
+GENERAL_AI_BUDGET_NOTE = """
+## 분석 예산 (비교 공정성)
+- 결정 전에 한국·미국 후보를 합쳐 최소 25개 기업·ETF를 깊게 분석하세요: 최신 실적·공시, 현재 가격이 반영한 기대, 약세·기준·강세 시나리오(지표 × 배수 + 배당)와 하방 위험.
+- 분석한 자산 목록과 각 기준 시나리오 수익률을 출력 JSON의 "analysed" 배열에 넣으세요: [{"ticker": str, "baseReturn": number, "horizonMonths": number, "verdict": str}].
+- 이 분석 예산은 비교 대상 정책과 같은 규모입니다."""
+
+
 def path_a(region):
     return {"KR": {"069500.KS": 1.0}, "US": {"SPY": 1.0}}[region]
 
@@ -73,9 +80,9 @@ def path_e(region, ctx):
     return AL.build_targets(region, CAPITAL[region], ctx, held_direct={})["targets"]
 
 
-def general_ai(as_of: str) -> dict:
-    prompt = GENERAL_AI_PROMPT.format(asOf=as_of)
-    res = AN.run_claude_cli(prompt)
+def general_ai(as_of: str, budgeted: bool = False) -> dict:
+    prompt = GENERAL_AI_PROMPT.format(asOf=as_of) + (GENERAL_AI_BUDGET_NOTE if budgeted else "")
+    res = AN.run_claude_cli(prompt, timeout=7200, max_turns=400 if budgeted else 60)
     rec = {"prompt": prompt, "promptSha256": AN.sha256_bytes(prompt.encode()), "rawResponse": res["text"],
            "turns": res["turns"], "reportedCostUsd": res["costUsd"],
            "runner": "claude-cli headless in an empty directory, WebSearch/WebFetch only, no repository, no MCP",
@@ -96,7 +103,8 @@ def buy(region, weights, prices, as_of, reserve):
             "namesHeld": sum(1 for p in s.positions.values() if p.qty), "state": s.to_json()}
 
 
-def build(manifest: Path, skip_d: bool, d_record: Path | None) -> dict:
+def build(manifest: Path, skip_d: bool, d_record: Path | None, d_budget_record: Path | None = None,
+          noknowledge_manifest: Path | None = None) -> dict:
     ctx = AL.context(manifest)
     as_of, prices = ctx["asOf"], dict(ctx["prices"])
     reserve = ctx["alloc"]["cashReserve"]
@@ -106,10 +114,13 @@ def build(manifest: Path, skip_d: bool, d_record: Path | None) -> dict:
         d = json.loads(d_record.read_text())
     elif not skip_d:
         d = general_ai(as_of)
+    d2 = json.loads(d_budget_record.read_text()) if d_budget_record and d_budget_record.exists() else None
+    ctx_nk = AL.context(noknowledge_manifest) if noknowledge_manifest else None
     extra = []
-    if d and d.get("parsed"):
-        for region in ("KR", "US"):
-            extra += [x["ticker"] for x in d["parsed"].get(region, []) if x["ticker"] not in prices]
+    for rec in (d, d2):
+        if rec and rec.get("parsed"):
+            for region in ("KR", "US"):
+                extra += [x["ticker"] for x in rec["parsed"].get(region, []) if x["ticker"] not in prices]
     if extra:  # same snapshot rule as every other path
         snap = PR.snapshot(sorted(set(extra)), as_of)
         prices.update({t: v["close"] for t, v in snap["closes"].items()})
@@ -125,13 +136,24 @@ def build(manifest: Path, skip_d: bool, d_record: Path | None) -> dict:
             paths[region]["D_GENERAL_AI"]["reasons"] = {x["ticker"]: x.get("reason") for x in d["parsed"].get(region, [])}
         else:
             paths[region]["D_GENERAL_AI"] = {"built": False, "reason": "general-AI run not performed"}
+        if d2 and d2.get("parsed"):
+            w = {x["ticker"]: float(x["weight"]) for x in d2["parsed"].get(region, []) if float(x["weight"]) > 0}
+            paths[region]["D_GENERAL_AI_BUDGETED"] = buy(region, w, prices, as_of, reserve)
+            paths[region]["D_GENERAL_AI_BUDGETED"]["reasons"] = {x["ticker"]: x.get("reason")
+                                                                 for x in d2["parsed"].get(region, [])}
+        if ctx_nk:  # research-knowledge increment: same pipeline, prompt, tickers, policy; packets without research
+            paths[region]["E_MINUS_KNOWLEDGE"] = buy(region, path_e(region, ctx_nk), prices, as_of, reserve)
     return {"schema": "shadow-paths-v1", "asOf": as_of, "capital": CAPITAL,
             "evidenceClass": "PROSPECTIVE_SHADOW_NOT_RECORDED_TO_LEDGER",
             "priceRule": "same snapshot rule for every path (KR close <= asOf, US close <= asOf-1)",
             "costModel": "portfolio.cost_rates (dated KR sell tax, ETF exemption, REALISTIC_COSTS)",
             "comparability": "same date, same prices, same costs. D sees no repository and no research; E sees both. "
                               "AI contamination: neither path is a historical test; only forward value is evidence.",
-            "generalAiRecord": d, "pricesUsed": prices, "paths": paths}
+            "comparisons": {"totalPolicy": "A, B, C, D (free-form general AI) and E are whole policies; their gap mixes "
+                                           "knowledge, budget, universe and risk conventions",
+                            "knowledgeIncrement": "E vs E_MINUS_KNOWLEDGE: same tickers, prompt, validator, allocation "
+                                                  "policy and budget per asset; only the research packet differs"},
+            "generalAiRecord": d, "generalAiBudgetedRecord": d2, "pricesUsed": prices, "paths": paths}
 
 
 def evaluate(shadow: dict, later_prices: dict) -> dict:
@@ -158,13 +180,17 @@ def main(argv=None) -> None:
     b.add_argument("--manifest", required=True)
     b.add_argument("--skip-d", action="store_true")
     b.add_argument("--d-record", default=None, help="reuse a stored general-AI record instead of a new run")
+    b.add_argument("--d-budget-record", default=None, help="stored budgeted general-AI record")
+    b.add_argument("--noknowledge-manifest", default=None, help="manifest whose overlay is the no-knowledge arm")
     e = sub.add_parser("evaluate")
     e.add_argument("--shadow", required=True)
     e.add_argument("--prices", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "build":
         man = Path(a.manifest).resolve()
-        out = build(man, a.skip_d, Path(a.d_record) if a.d_record else None)
+        out = build(man, a.skip_d, Path(a.d_record) if a.d_record else None,
+                    Path(a.d_budget_record) if a.d_budget_record else None,
+                    Path(a.noknowledge_manifest).resolve() if a.noknowledge_manifest else None)
         od = ROOT / json.loads(man.read_text())["output"]
         (od / f"shadow-paths-{out['asOf'].replace('-', '')}.json").write_text(
             json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n")

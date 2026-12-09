@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PROTOCOL_PATH = HERE / "backtest-protocol-v1.json"
 AUTH_PATH = ROOT / "docs/research-program/authorizations/integrated-decision-backtest-v1.json"
+LOCK_PATH = ROOT / "docs/research-program/authorizations/integrated-decision-backtest-v1.lock"
 
 
 def _load(name, rel):
@@ -47,6 +48,10 @@ from pipeline import benchmark_alpha as BA  # noqa: E402  (path set by build.py)
 from pipeline import portfolio_validation as PV  # noqa: E402
 ROUTES = _load("apply_research_routes", "research/investment_opportunities_v1/apply_research_routes.py")
 BLOCKED_CLASSES = ("BANK", "INSURANCE", "SECURITIES", "HOLDCO")
+DEPENDENCIES = (ROOT / "research/kr_vmp_model_portfolio_v1/build.py",
+                ROOT / "research/investment_opportunities_v1/apply_research_routes.py",
+                ROOT / "pipeline/benchmark_alpha.py", ROOT / "pipeline/portfolio_validation.py",
+                HERE / "bt-inputs/nyse-me-breakpoints.json", HERE / "bt-inputs/usdkrw-dexkous.json")
 
 
 def sha256(path: Path) -> str:
@@ -223,11 +228,19 @@ class RealKRProvider:
     each snapshot (DART filings visible on that date, 12-1 momentum from KRX bars). NYSE breakpoints and USDKRW are
     the values of the month before / the day of each snapshot (bt-inputs/, current vintage of both series), not the
     2026 constants build.py uses for its single current date. Returns: split-adjusted KRX as-traded closes between
-    consecutive snapshots -- PRICE RETURN ONLY (return basis A); a name without a bar on either date has no return
-    and blocks a path that holds it."""
+    consecutive snapshots -- PRICE RETURN ONLY (return basis A). A held name is marked at its last traded close on or
+    before each date (a suspension carries the last trade, as KRX itself does); a name that never trades again
+    has no return and blocks a path that holds it."""
 
-    def __init__(self, ref: str = "origin/signal-history", start: str = "2016-01-01", tmp: Path | None = None):
+    TERMINAL_RULES = ("BLOCK", "LAST_TRADE", "ZERO")
+
+    def __init__(self, ref: str = "origin/signal-history", start: str = "2016-01-01", tmp: Path | None = None,
+                 terminal: str = "BLOCK"):
         import gzip
+        if terminal not in self.TERMINAL_RULES:
+            raise ValueError(terminal)
+        self.terminal = terminal
+        self.terminalEvents = []
         from collections import defaultdict
         self.ref = ref
         self.commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", ref], capture_output=True, text=True,
@@ -280,17 +293,53 @@ class RealKRProvider:
             BUILD.NYSE_P20_USD_M, BUILD.NYSE_P80_USD_M, BUILD.USDKRW = c["p20"], c["p80"], c["usdkrw"]
         return self._chars[month]
 
-    def has_bar(self, ticker: str, date: str) -> bool:
+    def mark_date(self, ticker: str, date: str):
+        """Last traded session on or before `date`: a halted name is carried at its last trade, as KRX itself does
+        (the panel drops zero-volume rows). Only prices on or before `date` value the position. A name that never
+        trades again after `date` (termination, or halted at the end of the ledger) returns None and blocks the path:
+        its terminal consideration is unresolved, so no value is invented for it."""
         f = self.frames.get(ticker)
-        return f is not None and pd.Timestamp(date) in f.index
+        if f is None or f.empty:
+            return None
+        d = pd.Timestamp(date)
+        idx = f.index[f.index <= d]
+        if idx.empty or (idx[-1] < d and f.index[-1] <= d):
+            return None
+        return idx[-1]
+
+    def has_bar(self, ticker: str, date: str) -> bool:
+        return self.mark_date(ticker, date) is not None
+
+    def exec_date(self, signal_date: str) -> str:
+        """R3: a book built from the snapshot of `signal_date` (its closes, volumes and universe) trades at the NEXT
+        exchange session's close, never at the close it was computed from."""
+        later = self.calendar[self.calendar > pd.Timestamp(signal_date)]
+        return later[0].strftime("%Y-%m-%d") if len(later) else signal_date
 
     def returns(self, month: str, month_next: str) -> dict:
+        """Holding-period return from the execution close after `month` to the execution close after `month_next`.
+        A name that never trades again inside the period follows the pre-declared terminal rule (R4): BLOCK (primary,
+        None), LAST_TRADE (upper bound: exits at its last traded close) or ZERO (lower bound: total loss)."""
         out = {}
+        e0, e1 = self.exec_date(month), self.exec_date(month_next)
         for t in {r["ticker"] for r in self.universe[month]}:
-            f = self.frames.get(t)
-            out[t] = (BUILD.split_adjusted_return(f, pd.Timestamp(month), pd.Timestamp(month_next))
-                      if f is not None and not f.empty else None)
+            a, b = self.mark_date(t, e0), self.mark_date(t, e1)
+            if a is None:
+                out[t] = None
+            elif b is not None:
+                out[t] = 0.0 if a == b else BUILD.split_adjusted_return(self.frames[t], a, b)
+            elif self.terminal == "BLOCK":
+                out[t] = None
+            else:
+                last = self.frames[t].index[-1]
+                out[t] = (-1.0 if self.terminal == "ZERO" else
+                          0.0 if a == last else BUILD.split_adjusted_return(self.frames[t], a, last))
+                self.terminalEvents.append({"ticker": t, "period": [e0, e1], "lastTrade": last.strftime("%Y-%m-%d")})
         return out
+
+    def stale_marks(self, names, date: str) -> int:
+        d = pd.Timestamp(date)
+        return sum(1 for t in names if (m := self.mark_date(t, date)) is not None and m != d)
 
 
 VARIANTS = ("BENCHMARK_KOSPI200_PROXY", "QUANT_ONLY_K4", "INTEGRATED_K4_LEG_BLOCK", "INTEGRATED_POLICY_MACHINE_READABLE")
@@ -303,9 +352,10 @@ def dryrun(ref: str, start: str) -> dict:
     classes = ROUTES.KR_ACCOUNTING_CLASS  # today's explicit FINANCIALS map (a name financial only in the past is missed)
     out = {"evidenceClass": "OUTCOME_FREE_DRY_RUN", "refCommit": p.commit, "inputs": len(p.inputs),
            "months": [p.months[0], p.months[-1], len(p.months)], "returnBasis": "A: price return (KRX bars, no distributions)",
-           "readValues": "characteristics and weights only; next-date bar PRESENCE, no return", "variants": {}}
+           "readValues": "characteristics and weights only; next-session bar PRESENCE, no return",
+           "executionTiming": "R3 next session close after each snapshot", "variants": {}}
     for v in VARIANTS:
-        first_block, names_per_month, fails = None, [], []
+        first_block, names_per_month, fails, stale, terminal = None, [], [], 0, 0
         for t, t_next in zip(p.months[:-1], p.months[1:]):
             try:
                 w = target_weights(p.chars(t), v, classes)
@@ -313,15 +363,20 @@ def dryrun(ref: str, start: str) -> dict:
                 fails.append({"month": t, "error": f"{type(e).__name__}: {e}"[:160]})
                 continue
             names_per_month.append(len(w))
-            missing = sorted(tk for tk in w if not (p.has_bar(tk, t) and p.has_bar(tk, t_next)))
+            e0, e1 = p.exec_date(t), p.exec_date(t_next)
+            missing = sorted(tk for tk in w if not (p.has_bar(tk, e0) and p.has_bar(tk, e1)))
+            terminal += len(missing)
+            stale += p.stale_marks([tk for tk in w if tk not in missing], e1)
             if missing and first_block is None:
                 first_block = {"month": t, "next": t_next, "names": missing[:10], "count": len(missing)}
         out["variants"][v] = {"monthsBuilt": len(names_per_month), "constructionFailures": fails[:5],
                               "constructionFailureCount": len(fails),
                               "namesPerMonth": [min(names_per_month), int(np.median(names_per_month)), max(names_per_month)]
                               if names_per_month else None,
-                              "firstMonthWithAnUnpricedHolding": first_block}
-    out["pitConstants"] = {m: p.pit_constants(m) for m in (p.months[0], p.months[-1])}
+                              "firstMonthWithAnUnpricedHolding": first_block,
+                              "heldNameMonthsMarkedAtAnEarlierTrade": stale,
+                              "heldNamePeriodsWithoutALaterTrade": terminal}
+    out["pitConstants"] = {m: p.pit_constants(m) for m in (p.months[0], p.months[-2])}  # last month is only a t+1 mark
     return out
 
 
@@ -391,31 +446,62 @@ def yearly(run: dict) -> dict:
     return {y: round(v - 1, 6) for y, v in out.items()}
 
 
-def execute(ref: str, start: str, out_path: Path | None) -> dict:
-    """One authorised run of the frozen protocol. Refuses without an owner file pinning protocol and runner."""
+def first_constructible(p, classes) -> int:
+    """Index of the first month at which every variant builds a book (K4 needs visible filings; DART starts 2015)."""
+    for i, m in enumerate(p.months[:-1]):
+        try:
+            for v in VARIANTS:
+                if not target_weights(p.chars(m), v, classes):
+                    raise ValueError("empty book")
+        except (IndexError, ValueError, KeyError):
+            continue
+        return i
+    raise SystemExit("no month where every variant builds")
+
+
+def check_authorization(ref_commit: str, start: str, out_path: Path | None) -> dict:
+    """The owner file binds everything one run depends on; any mismatch refuses before a value is read."""
     if not AUTH_PATH.exists():
         raise SystemExit("REFUSED: no owner authorization file " + str(AUTH_PATH.relative_to(ROOT)))
     auth = json.loads(AUTH_PATH.read_text())
-    if auth.get("protocolSha256") != sha256(PROTOCOL_PATH) or auth.get("runnerSha256") != sha256(Path(__file__)):
-        raise SystemExit("REFUSED: authorization does not pin this protocol and runner")
-    if auth.get("returnBasis") not in ("A_PRICE_BOTH_SIDES",):
-        raise SystemExit("REFUSED: only return basis A (price return on both sides, diagnostic) is implemented")
-    p = RealKRProvider(ref, start)
+    need = {"protocolSha256": sha256(PROTOCOL_PATH), "runnerSha256": sha256(Path(__file__)),
+            "dependencySha256": {str(Path(f).relative_to(ROOT)): sha256(Path(f)) for f in DEPENDENCIES},
+            "refCommit": ref_commit, "start": start, "returnBasis": "A_PRICE_BOTH_SIDES"}
+    for k, v in need.items():
+        if auth.get(k) != v:
+            raise SystemExit(f"REFUSED: authorization field {k} does not match this run")
+    if out_path is None or out_path.exists() or LOCK_PATH.exists():
+        raise SystemExit("REFUSED: one-shot -- an output path that does not exist yet is required and no lock may exist")
+    return auth
+
+
+def execute(ref: str, start: str, out_path: Path | None) -> dict:
+    """One authorised run of the frozen protocol: primary (BLOCK) plus the two pre-declared terminal bounds."""
+    commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", ref], capture_output=True, text=True,
+                            check=True).stdout.strip()
+    auth = check_authorization(commit, start, out_path)
+    LOCK_PATH.write_text(json.dumps({"refCommit": commit, "start": start, "out": str(out_path)}) + "\n")
     classes = ROUTES.KR_ACCOUNTING_CLASS
-    runs = {v: replay(p, p.months, v, classes) for v in VARIANTS}
-    bench = runs["BENCHMARK_KOSPI200_PROXY"]
     res = {"evidenceClass": "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_KR_HISTORY",
            "returnBasis": "A: price return on both sides (no distributions) - diagnostic, not economic performance",
-           "refCommit": p.commit, "inputsSha256": p.inputs, "authorization": auth,
+           "refCommit": commit, "authorization": auth,
            "primaryComparison": "INTEGRATED_POLICY_MACHINE_READABLE vs BENCHMARK_KOSPI200_PROXY (frozen before run)",
-           "aiLayer": "ABSENT in history (no point-in-time analysis); never proxied", "variants": {}}
-    for v, run in runs.items():
-        b = None if v == "BENCHMARK_KOSPI200_PROXY" else bench
-        res["variants"][v] = {"full": metrics(run, b), "last60m": metrics(_slice(run, 60), _slice(bench, 60) if b else None)
-                              if not run.get("blocked") and not bench.get("blocked") else None,
-                              "yearly": yearly(run)}
-    if out_path:
-        out_path.write_text(json.dumps(res, ensure_ascii=False, indent=1, sort_keys=True, default=str) + "\n")
+           "aiLayer": "ABSENT in history (no point-in-time analysis); never proxied",
+           "readingRule": "a difference is read only where its sign is the same under LAST_TRADE and ZERO", "bounds": {}}
+    for rule in RealKRProvider.TERMINAL_RULES:
+        p = RealKRProvider(ref, start, terminal=rule)
+        months = p.months[first_constructible(p, classes):]
+        runs = {v: replay(p, months, v, classes) for v in VARIANTS}
+        bench = runs["BENCHMARK_KOSPI200_PROXY"]
+        out = {"inputsSha256": p.inputs, "terminalEvents": p.terminalEvents, "variants": {}}
+        for v, run in runs.items():
+            b = None if v == "BENCHMARK_KOSPI200_PROXY" else bench
+            out["variants"][v] = {"full": metrics(run, b),
+                                  "last60m": metrics(_slice(run, 60), _slice(bench, 60) if b else None)
+                                  if not run.get("blocked") and not bench.get("blocked") else None,
+                                  "yearly": yearly(run)}
+        res["bounds"][rule] = out
+    out_path.write_text(json.dumps(res, ensure_ascii=False, indent=1, sort_keys=True, default=str) + "\n")
     return res
 
 
