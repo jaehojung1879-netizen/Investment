@@ -1,0 +1,488 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "고객 신약 승인·판매 증가 → 위탁생산 물량 계약 → 공장 가동률 상승 → 매출과 고정비 레버리지 → 영업이익 → (달러 매출이라 원·달러 환율이 원화 이익을 좌우) → 순이익 → 증설 재투자 후 남는 FCF. 배당은 하지 않으므로 주주가치는 주당 이익 성장으로 쌓인다.",
+  "changesVsPrior": "이전 판단(priorThesis)이 없는 첫 분석이다. 이전 조치는 GROUP_ONLY였다. 이번 분석은 직접 보유 북에서 OBSERVE를 제시하고 그룹 북 보유는 바꾸지 않는다(#409). 기준 시나리오 수익이 ETF 기준선을 조금 넘지만, 하방(−18%)과 미확인 사실(주식 수, 순현금)을 고려하면 직접 매수 근거로는 부족하다. 1월 가이던스, 생물보안법 명단, 인수 종결을 확인한 뒤 다시 분석한다.",
+  "cluster": null,
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "유상증자 신주 227만 주가 2026-11-30에 상장됐는지, 그리고 상장 후 총발행주식 수를 KRX·DART 원문에서 확인. 현재는 언론 보도의 '예정'과 확정 발행가 1,174,000원만 확인됨",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "2026년 3분기 분기보고서(DART)에서 현금·차입금·순현금과 1~3분기 영업현금흐름·설비투자를 확인해 netCashPerShare와 주주 FCF를 채움",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "배당 정책 변경이 없는지 확인(현재 무배당 가정)",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-03-31",
+    "text": "폴리펩타이드 인수 종결(각국 규제 승인, 스퀴즈아웃, 상장폐지)",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2026-12-18",
+    "text": "미국 생물보안법 우려 바이오기업 명단 발표 내용",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "2027년 매출 가이던스와 6공장 착공 일정 발표",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 30.9,
+   "metric": "희석 주식 수 기준 지배주주 EPS (분석가 산출)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 46300,
+   "requiredToMatchEtf": "가정: KODEX 200의 24개월 총수익률을 약 +18%(연 8~9%, 배당 포함)로 둔다. 이것은 시장 전망이 아니라 비교 기준선이다. 이 수익을 맞추려면 2028년 12월 말 주가가 약 1,686,000원이어야 한다. 이 회사는 배당이 없으므로 가격만으로 달성해야 한다. 기간 말 forward P/E 32배를 유지한다면 FY2029 EPS 약 52,700원이 필요하다. 이는 순이익 약 2.56조 원, 영업이익 약 3.4조 원이다(2027E 단독 2.85조 + 폴리펩타이드 약 0.11조 대비 연 약 7~8% 성장). P/E가 28배로 낮아지면 EPS 약 60,200원(영업이익 약 3.8조 원)이 필요하다. 그러려면 5공장 풀가동, 록빌 정상화, 폴리펩타이드 이익률 회복, 원·달러 1,350원 이상이 함께 필요하다."
+  },
+  "currentState": "2026년 3분기 연결 매출은 1조4,903억 원(+18.5% YoY), 영업이익 6,401억 원(+1.0%), EBITDA 7,515억 원, 순이익 3,911억 원(−21.2%, 외환 손익 감소)이다. 1~3분기 누적은 매출 4조684억 원, 영업이익 1조8,073억 원이다. 회사는 2026년 매출 성장 가이던스를 15~20%에서 20%로 올렸다(보도 기준 연 매출 약 5조4,684억 원). 누적 수주는 219억 달러를 넘었다. 폴리펩타이드 인수 자금은 주주배정 유상증자로 조달했다. 신주 227만 주(인적분할 후 주식 수의 약 4.9%)를 주당 1,174,000원에 발행해 약 2조6,650억 원을 모았고, 11월 17일 납입, 11월 30일 상장 예정이었다. 폴리펩타이드 공개매수(주당 CHF 44.31, 지분가치 약 CHF 14.6억)에는 지분 97.66%가 응했고, 각국 승인 뒤 2026년 말~2027년 1분기 종결 예정이다. 6공장 착공은 지연되고 있다(KB증권). 주가는 12월 초 1,336,000~1,364,000원대였는데, 패킷 기준가는 1,429,000원으로 그보다 높다.",
+  "cyclePosition": "MID",
+  "dilutionAndReinvestment": "인적분할 후 발행주식은 약 4,629만 주로 추정했다(7,117.4만 주 × 0.6503913. 재상장 공시로 확정 수치는 확인하지 못했다). 여기에 유상증자 신주 227만 주를 더하면 약 4,856만 주다. 주식보상과 전환증권은 확인된 것이 없어 희석 효과를 미미하다고 가정했다. 성장 재투자는 다음과 같다. 송도 제2캠퍼스 시설 투자(증자 자금 중 2,948억 원 배정, 6공장 착공 지연), Bio Campus III 부지 확보, 록빌 인수와 정상화, 폴리펩타이드 인수(약 2.7조 원) 및 그 뒤의 설비투자다. 향후 큰 인수나 증설에 다시 증자할 가능성도 희석 위험으로 남는다. 2026년 증자는 보유 현금과 차입 대신 주식으로 조달한 선례다.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "기대와 실제가 어긋날 수 있는 지점은 세 가지다. (+) 생물보안법 명단에 경쟁사가 포함되면 수주가 옮겨올 수 있지만, 이는 정책 변수라 확률을 붙이지 않는다. (+) 2026년 3분기의 파업·환율 손실은 일회성 성격이라 2027년 이익률이 돌아올 여지가 있다. (−) 폴리펩타이드는 컨센서스 기준 2027년 영업이익률이 약 12%(매출 약 9,100억 원, 영업이익 약 1,100억 원)다. 연결 이익률을 낮추고, PPA 상각과 통합 비용이 생긴다. (−) 6공장 착공 지연으로 2029년 이후 성장 단계가 늦어진다. 증권사 2027년 영업이익 추정은 2.62~2.87조 원(폴리펩타이드 제외)으로 범위가 좁다. 그래서 기대 차이의 핵심은 2028~2029년 증설 일정과 단가에 있다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-04 (1Q27 실적)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "분기 연결 영업이익률",
+    "observed": 43.0,
+    "observedDisclosedOn": "2026-10-21",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "삼성바이오로직스 분기 실적 공시(DART)·IR",
+    "threshold": 38,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-01 말",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "회사 2027년 연결 매출 성장 가이던스(하단)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "4Q26 실적 발표 IR",
+    "threshold": 8,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "% YoY"
+   },
+   {
+    "checkAt": "2028-01 (FY2027 실적)",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "폴리펩타이드 부문 연간 영업이익률(연결 편입 후)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "삼성바이오로직스 사업부문 공시 또는 IR",
+    "threshold": 5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2028-01",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "연간 연결 영업이익",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "FY2027 사업보고서·잠정실적",
+    "threshold": 2600,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW 십억"
+   }
+  ],
+  "horizon": "24개월 (2026-12 ~ 2028-12, 기간 말 지표 FY2029 EPS)",
+  "horizonView": {
+   "12": "2027년 이익률이 돌아오는지(파업·환율 일회성 해소)와 폴리펩타이드 첫 연결 실적이 확인되는 기간이다. 2027E 31배에서 시작하므로 이익 성장만큼의 수익(약 10~20%)이 기준이다.",
+   "24": "적정 기간이다. 5공장 풀가동과 인수 통합이 FY2029 forward 이익에 반영된다. 기준 시나리오 총수익은 약 +28%, 하방 −18%, 상방 +81%다.",
+   "36": "6공장 착공 시점과 제2캠퍼스 증설 속도가 성장 단계를 정한다. 착공이 늦어지면 2029~2030년 성장이 한 자릿수로 둔화할 수 있다.",
+   "6": "6개월 안에는 생물보안법 명단(2026-12-18 보도), 폴리펩타이드 인수 종결, 2027년 가이던스(1월 실적 발표)가 주가를 움직인다. 이 기간에는 이익이 아니라 사건과 배수가 주가를 결정하므로 방향을 예측하지 않는다(#415).",
+   "60": "업계 설비가 몇 번 늘고 줄어드는 기간이다. 항체 블록버스터 특허 만료 후 바이오시밀러로 물량이 전환되는지, ADC·펩타이드·AAV 등 새 생산 방식에서 수주를 얻는지에 달렸다. 현재 정보로는 판단 근거가 부족하다."
+  },
+  "industryMethod": "PHARMA 가이드를 위탁개발생산(CDMO)에 맞게 바꿔 적용했다. 이 회사는 자체 의약품을 팔지 않고 생산을 위탁받는다. 2025년 11월 인적분할로 바이오시밀러 사업(삼성에피스홀딩스)을 떼어냈다. 그래서 약물별 특허 만료, 임상 결과, IRA 약가는 간접 변수다. 직접 변수는 공장별 생산능력과 가동률, 수주 계약(금액·기간·최소구매 조건), 원·달러 환율, 증설 일정이다. 주된 지표는 희석 주식 수 기준 forward 지배주주 EPS와 P/E이고, EV/EBITDA로 교차 확인한다. 증설 투자가 커서 FCF가 순이익보다 작다는 점을 따로 고려했다.",
+  "industryStructure": "대형 바이오의약품 CDMO 시장은 Lonza, 삼성바이오로직스, WuXi Biologics, Fujifilm Diosynth, Boehringer Ingelheim 등 소수가 과점한다. 공장 건설과 규제 인증에 3~4년이 걸려 진입장벽이 높다. 다만 2026~2028년에는 경쟁사 신규 설비(Fujifilm 홀리스프링스, Lonza 바카빌 등)가 동시에 늘어 가격 경쟁이 생길 수 있다. 미국 생물보안법은 중국 CDMO(WuXi)를 제한할 수 있는 정책 변수이고, 우려 기업 명단 발표가 2026-12-18로 보도됐다. 펩타이드 CDMO는 GLP-1 수요로 커지고 있지만 Bachem 등과 경쟁하고 이익률이 항체 CDMO보다 낮다.",
+  "mechanism": "글로벌 제약사·바이오텍은 항체 등 바이오의약품을 직접 생산하지 않고 장기 계약으로 맡긴다. 이 회사는 송도의 대형 배양 설비(1~5공장, 785kL)와 미국 록빌(60kL, 2026년 3월 인수)에서 생산하고, 배치당 단가와 최소구매 약정으로 매출을 올린다. 공장을 다 지으면 감가상각 외 고정비가 크지 않아서 가동률이 오르면 영업이익률이 크게 오른다. 1~4공장은 풀가동이고 5공장(180kL)은 램프업 중이다. 펩타이드 CDMO인 폴리펩타이드그룹을 인수하면 항체에 펩타이드(GLP-1 계열 등)가 생산 품목으로 더해진다.",
+  "name": "삼성바이오로직스",
+  "nextEvent": {
+   "date": "2026-12-18",
+   "event": "미국 생물보안법 우려 바이오기업 명단 발표(보도 기준). 이어서 2027년 1월 말 4Q26 실적과 2027년 가이던스"
+  },
+  "priceRef": {
+   "close": 1429000,
+   "currency": "KRW",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "현재가 1,429,000원은 2027E EPS의 약 31배다. 이 가격은 2027~2029년에 영업이익이 연 10% 안팎으로 자라고 가격 경쟁 때문에 이익률이 40% 아래로 크게 떨어지지 않는다는 기대를 반영한다. 6공장 지연과 유상증자 희석(4.9%)은 이미 공개됐다. 따라서 주가는 고성장 프리미엄(과거 50~80배)이 아니라 성숙기 대형 CDMO 수준의 배수를 반영한다.",
+  "risks": [
+   "경쟁사의 대형 신규 설비가 2026~2028년에 동시에 가동돼 계약 단가가 떨어짐",
+   "원·달러 하락: 매출 대부분이 달러이고, 2026년 3분기 이익 증가폭이 환율로 제한됨",
+   "폴리펩타이드 통합 위험: 이익률이 낮고, 인수가에 프리미엄 40%가 붙었으며, PPA 상각이 있음. 각국 승인 지연이나 거래 무산 위험(FUTURE_EVENT)",
+   "노사 분쟁 재발: 2026년 5월 파업 손실 약 1,500억 원 추정",
+   "향후 대형 증설이나 인수에 추가 증자로 희석될 수 있음(2026년 선례)",
+   "생물보안법이 약화되거나 유예돼 반사이익이 사라짐",
+   "고객사 블록버스터의 특허 만료·판매 부진으로 계약 물량이 줄어듦"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "업계 설비가 동시에 늘어 신규 계약 단가가 떨어지고, 생물보안법이 약화되거나 유예돼 경쟁 강도가 유지된다. 원·달러는 1,300원 근처로 내려간다. 폴리펩타이드 이익률은 5~10%에 머물고 PPA 상각 부담이 있다. 6공장은 2028년 이후로 더 지연된다. 2029년 영업이익은 약 3.0조 원으로 2027년 수준에 정체하고, 순이익 약 2.28조 원, 주식 4,856만 주다. 순현금은 확인하지 못해 null로 두고 0으로 계산했다. 배당은 없다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 1175000,
+    "impliedTotalReturn": -0.178,
+    "metric": "희석 EPS(지배주주)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 47000,
+    "multiple": 25,
+    "multipleBasis": "Samsung Biologics의 forward P/E는 2021~2024년 대체로 50~80배였고, 분할 후 2026년에는 약 30~36배(다음 금융 표시 추정 PER 약 35.7배)다. 하방에서는 성장이 한 자릿수로 둔화된 Lonza급 대형 CDMO의 과거 하단인 20배대 중반을 적용했다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "5공장은 2027~2028년에 풀가동되고, 록빌은 정상화된다. 원·달러는 1,350~1,450원이다. 폴리펩타이드 영업이익은 약 0.2조 원으로 오른다. 2029년 연결 영업이익은 약 3.6조 원(2027E 약 2.96조 대비 연 약 10%)이다. 법인세율 약 23%를 적용해 순이익 약 2.77조 원, 주식 4,856만 주다. 6공장은 2029년 이후 이익에 기여하므로 FY2029 이익에는 반영하지 않았다. 순현금은 null(인수 대금을 증자로 대부분 충당해 대략 중립으로 추정하지만 확인하지 못함). 배당은 없다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 1824000,
+    "impliedTotalReturn": 0.276,
+    "metric": "희석 EPS(지배주주)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 57000,
+    "multiple": 32,
+    "multipleBasis": "현재 2027E 기준 약 31배 근처로, 성장률이 연 10% 안팎으로 둔화한 상태를 반영했다. KB증권 목표가가 내포한 12개월 forward P/E 40.5배보다는 보수적이다. 과거 50~80배 범위는 고성장기 수치라 쓰지 않았다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "생물보안법으로 중국 CDMO 물량이 넘어와 대형 수주가 늘어난다. 원·달러는 1,450원 이상을 유지한다. 폴리펩타이드는 GLP-1 펩타이드 수요로 이익률이 15~20%로 오른다. 6공장 착공이 앞당겨진다. 2029년 영업이익 약 4.3조 원, 순이익 약 3.3조 원, 주식 4,856만 주다. 배당은 없다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 2584000,
+    "impliedTotalReturn": 0.808,
+    "metric": "희석 EPS(지배주주)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 68000,
+    "multiple": 38,
+    "multipleBasis": "KB증권 목표가가 내포한 forward P/E 40.5배보다 약간 낮다. 2023~2025년 범위의 하단이며, 성장률이 연 15~20%로 다시 높아질 때 정당화되는 수준이다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": null,
+   "basis": "이 회사는 현금 배당을 하지 않는 것으로 파악했다. 다만 2026년 정책 변경 여부는 1차 원천으로 확인하지 못했다. 2026년 분기 현금흐름표(영업현금흐름, 설비투자)는 검색에서 확인하지 못해 null로 뒀다. 송도 제2캠퍼스(6~8공장)와 Bio Campus III 증설, 록빌 인수, 폴리펩타이드 인수(약 2.7조 원, 증자로 조달)가 이어진다. 따라서 향후 2~3년 주주 FCF는 순이익보다 크게 작다. 주주가치는 배당이 아니라 증설 재투자의 수익으로 쌓인다(#413/#420/#422 적용).",
+   "metric": "주주 FCF(영업현금흐름 − 설비투자 − 리스 원금, 지배주주 귀속)",
+   "unit": "KRW 십억"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-21",
+    "publisher": "Samsung Biologics via PR Newswire APAC",
+    "title": "Samsung Biologics Reports Third Quarter 2026 Financial Results",
+    "url": "https://en.prnasia.com/releases/global/samsung-biologics-reports-third-quarter-2026-financial-results-552570.shtml"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-21",
+    "publisher": "The Korea Times",
+    "title": "Samsung Biologics Q3 net income down over 20%",
+    "url": "https://www.koreatimes.co.kr/business/companies/20261021/samsung-biologics-q3-net-income-down-over-20"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-21",
+    "publisher": "Seoul Economic Daily",
+    "title": "Samsung Biologics Posts 19% Sales Growth in Q3 Despite Strike, Currency Swings",
+    "url": "https://en.sedaily.com/culture/2026/10/21/samsung-biologics-posts-19-percent-sales-growth-in-q3"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-22",
+    "publisher": "MoneyToday",
+    "title": "Samsung Biologics posts earnings surprise despite strike and currency headwinds",
+    "url": "https://www.mt.co.kr/en/thebio/2026/10/22/2026102118545468165"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-21",
+    "publisher": "전자신문",
+    "title": "삼성바이오, 3분기 매출 18.5%↑ 파죽지세…가이던스 20%로 상향",
+    "url": "https://www.etnews.com/20261021000403"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-08-28",
+    "publisher": "인베스트조선",
+    "title": "삼성바이오로직스, 3조원 유상증자…폴리펩타이드 인수·시설투자에 투입",
+    "url": "https://www.investchosun.com/site/data/html_dir/2026/08/28/2026082880010.html"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-08-28",
+    "publisher": "데일리팜",
+    "title": "[데일리팜] 삼성로직스, 3조원 유증…폴리펩타이드 인수·2캠퍼스 증설",
+    "url": "https://dailypharm.com/user/news/341878"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-08",
+    "publisher": "Samsung Biologics via PR Newswire",
+    "title": "Samsung Biologics announces all-cash offer to acquire PolyPeptide",
+    "url": "https://www.prnewswire.com/news-releases/samsung-biologics-announces-all-cash-offer-to-acquire-polypeptide-accelerating-multi-modality-strategy-and-expanding-global-network-across-us-europe-and-india-302829249.html"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11",
+    "publisher": "BioPharm International",
+    "title": "Samsung Biologics Secures 97.66% of PolyPeptide Shares in Tender Offer",
+    "url": "https://www.biopharminternational.com/view/samsung-biologics-polypeptide-tender-offer-provisional-result"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-11",
+    "publisher": "디지털데일리",
+    "title": "삼성바이오로직스, 2.7조 유상증자 청약률 96.8%",
+    "url": "https://www.ddaily.co.kr/page/view/2026111110465931988"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-11",
+    "publisher": "비즈니스포스트",
+    "title": "삼성바이오로직스 2.7조 유상증자 청약률 96.8% 기록, 30일 신주 상장 예정",
+    "url": "https://www.businesspost.co.kr/BP?command=article_view&num=451729"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "파이낸셜뉴스",
+    "title": "삼성바이오로직스, 항체 넘어 펩타이드로…내년 외형 확장 본격화 (KB증권 인용)",
+    "url": "https://www.fnnews.com/news/202612090822264694"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "KB증권",
+    "title": "삼성바이오로직스 (207940) 주가전망, 목표주가 - KB증권",
+    "url": "https://kbthink.com/securities-view.html?docId=20261207163508937K"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-17",
+    "publisher": "아주경제",
+    "title": "한투證 \"삼성바이오로직스, 인수 효과로 실적 확대 기대…목표가 195만원\"",
+    "url": "https://www.ajunews.com/view/20261117081720877"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2025-05",
+    "publisher": "바이오스펙테이터",
+    "title": "삼성바이오로직스 인적분할 (분할비율 0.6503913:0.3496087)",
+    "url": "https://www.biospectator.com/news/view/25173"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12",
+    "publisher": "다음 금융",
+    "title": "삼성바이오로직스 시세·추정 PER",
+    "url": "https://m.finance.daum.net/quotes/A207940"
+   }
+  ],
+  "status": "OBSERVE",
+  "strengtheners": [
+   "2027년 매출 성장 가이던스가 15% 이상이고 1분기 영업이익률이 45% 이상으로 돌아옴",
+   "생물보안법 우려 기업 명단에 중국 CDMO가 포함되고, 이후 대형 다년 수주가 공시됨",
+   "6공장 착공 일정이 확정·공시됨",
+   "폴리펩타이드 인수 후 GLP-1 계열 장기 공급계약이 공시됨"
+  ],
+  "structuralVsCyclical": "주로 구조적이다. 매출은 장기 계약(5~10년)과 상업화된 블록버스터 항체 물량에 묶여 있어 경기 민감도가 낮다. 순환 요소는 세 가지다. ① 업계 전체 설비가 늘었다 줄었다 하는 사이클(공급 과잉 구간에 단가 하락 위험), ② 원·달러 환율, ③ 바이오텍 자금조달 환경(초기 단계 수주)이다. 2026년 3분기 영업이익률이 43.0%로 2025년 3분기 50.4%보다 낮다. 회사와 언론은 원인으로 환율 하락(분기 평균 약 1,424원, 전분기 대비 약 −5%), 5월 파업 손실(약 1,500억 원 추정), 록빌·5공장 램프업 비용을 든다. 이 하락은 경기 정점 이후의 마진 붕괴로 보기 어렵다.",
+  "ticker": "207940.KS",
+  "uncertainty": "① FY2027 EPS 46,300원은 컨센서스가 아니라 분석가가 직접 산출한 값이다. KB증권의 2027E 영업이익 2.85조(폴리펩타이드 제외)에 폴리펩타이드 컨센서스 약 0.11조를 더하고, PPA 상각 약 0.04조를 빼고, 세율 23%를 적용한 뒤 4,856만 주로 나눴다. 증권사의 2027년 순이익·EPS 추정치는 확인하지 못했다. ② 주식 수는 분할비율로 계산한 추정치(약 4,629만 주)에 신주 227만 주를 더한 값이다. 재상장·신주 상장 공시 원문으로 확인하지 못했다. ③ 순현금, 영업현금흐름, 설비투자를 확인하지 못해 netCashPerShare와 주주 FCF는 null이다. 인수 대금 약 2.7조 원을 증자 2.665조 원으로 충당해 순현금 변화는 대략 중립으로 추정한다. ④ 1차 원천은 회사 보도자료(PR Newswire)뿐이다. DART 공시 원문은 직접 열람하지 못했다. ⑤ 패킷 기준가 1,429,000원은 언론이 보도한 12월 8일 종가 1,364,000원보다 약 4.8% 높다. 같은 날 급등했거나 데이터 시점이 다를 수 있다. ⑥ 폴리펩타이드 거래 종결 시점, 각국 승인, 인수 후 이익률이 불확실하다. ⑦ 과거 forward P/E 범위(50~80배)는 분할 전 바이오시밀러를 포함한 회사의 기록이다. 순수 CDMO 회사의 배수 이력은 짧다. ⑧ KODEX 200 비교 수익률 +18%는 가정이지 전망이 아니다.",
+  "validUntil": "2027-01-31",
+  "versusAlternatives": "업종 내 비교: Lonza는 지역과 생산 방식이 다양하지만 성장률이 비슷하거나 낮다. WuXi Biologics는 배수가 낮지만 생물보안법 위험이 크다. Fujifilm Diosynth는 모회사에 포함돼 있어 직접 비교가 어렵다. 이 회사는 단일 부지 대형 설비의 원가 우위와 높은 이익률(40%대)에서 앞서지만, 성장이 증설 일정에 묶여 있다. ETF 대안과 비교: KODEX 200은 삼성전자·SK하이닉스 비중이 커서 전기전자 군집에 집중돼 있다(연구 노트 concentration). 바이오 CDMO는 이 군집과 다른 노출이라 분산 효과는 있다. 다만 기준 시나리오 24개월 수익 +28%는 KODEX 200 기준선(약 +18%로 가정)을 조금 넘을 뿐이다. 그 차이는 하방 −18%를 감수할 만큼 크지 않고, 종목 선택 우위를 보여주는 증거도 업종 노출과 구분되지 않는다(#348/#351, #195). 그룹 북에서는 이미 약 2.1% 비중으로 보유하고 있고 그룹 리밸런스를 따른다. 이번 판단은 그룹 북을 바꾸지 않는다(#409). 단일 종목이 팩터 레그의 알파를 물려받지도 않는다(#400/#403)."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "industryMethod": "PHARMA",
+  "industryMethodGuide": "product revenue by drug and patent expiry, pipeline readouts, pricing (IRA), guidance, acquired IPR&D effects on GAAP EPS",
+  "lookThrough": {
+   "groupWeight": 0.02102070994191602
+  },
+  "name": "삼성바이오로직스",
+  "priceRef": {
+   "close": 1429000.0,
+   "currency": "KRW",
+   "date": "2026-12-09",
+   "source": "naver fchart daily"
+  },
+  "priorDecision": {
+   "action": "GROUP_ONLY",
+   "conditions": null,
+   "falsifiers": null,
+   "level": null,
+   "status": null
+  },
+  "priorThesis": null,
+  "quant": {
+   "cluster": null,
+   "groupBook": {
+    "action": "FOLLOW_GROUP_REBALANCE",
+    "member": true,
+    "researchSetOnly": null,
+    "route": "KR_K4_GROUP"
+   },
+   "invalidLegs": [],
+   "legs": [
+    "ope_be"
+   ],
+   "mom121": -0.07467330429371499,
+   "validLegs": [
+    "ope_be"
+   ]
+  },
+  "region": "KR",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "researchNotes": {
+   "concentration": {
+    "scope": "KR",
+    "source": "kr-integrated-alpha-portfolio-v1 post-outcome audit (#203, #206)",
+    "text": "통합 KR 포트폴리오의 초과성과는 2025-26년과 전기전자 산업에 집중됐다. KODEX 200은 삼성전자·SK하이닉스 비중이 크므로 같은 군집 종목의 직접 보유는 간접 노출과 합산해 판단"
+   },
+   "etf_same_exposure": {
+    "scope": "all",
+    "source": "followup_round8_v1 (#348), kr_us_exposure_preserving_v1 (#351)",
+    "text": "개별 종목·전략은 같은 노출의 ETF 혼합과 비교해야 한다. 산업 노출로 설명되는 수익은 종목 선택 우위가 아니다"
+   },
+   "event_as_trigger": {
+    "scope": "KR",
+    "source": "broad_alpha_screen_v1 (#327), corporate_event_outcome_v1, alpha_mechanism_sprint_v1 (#308)",
+    "text": "자사주·배당·잠정실적 등 기업 사건 단독으로는 지지된 초과수익이 없었다. 사건은 재분석 계기이며 매수 근거가 아니다"
+   },
+   "hold_on_missing": {
+    "scope": "held names",
+    "source": "kr-integrated-alpha-portfolio-v1 prelock availability (#202)",
+    "text": "정보 부재는 매도 근거가 아니다. 분석이 갱신되지 않은 보유 종목은 유지하고 재분석 대상으로 표시"
+   },
+   "industry_first_release": {
+    "scope": "MEMORY, semiconductors",
+    "source": "research/industry_first_release_v1 (#356)",
+    "text": "한국 반도체 수출액 최초 공표값은 사실상 최종값(개정 최대 0.2%). 수출 속보치를 그 시점 정보로 써도 개정 누출이 거의 없다. 단가·물량 구분 없이 금액만으로 이익을 추정하지 말 것"
+   },
+   "m3_backlog": {
+    "scope": "POWER_EQUIPMENT, SHIPBUILDING, 수주산업",
+    "source": "research/m3_backlog_v1 (#302)",
+    "text": "실제 수주잔고 예측이 이익 지속성 예측을 개선하지 못했다. 수주잔고 규모만으로 이익 지속을 주장하지 말고 수주 선가·원가·인식 시점·수금 조건을 함께 제시할 것"
+   },
+   "nonreliance": {
+    "scope": "US",
+    "source": "research/us_nonreliance_source_pilot_v1 (#375)",
+    "text": "SEC 8-K Item 4.02(과거 재무제표 비신뢰)·내부통제 중대한 취약점은 정보 신뢰성 문제다. 확인되면 AVOID_RELIABILITY 후보. 보도만 있고 원문이 없으면 원문 확인 전 판정 보류"
+   },
+   "within_industry": {
+    "scope": "KR",
+    "source": "kr-stock-within-industry-anatomy-v1 (#195)",
+    "text": "산업 수준 관계가 산업 내 종목 선택보다 뚜렷했다. 기업 우위를 주장하기 전에 산업의 수급·가격 국면을 먼저 판단"
+   }
+  },
+  "schema": "analysis-packet-v1",
+  "ticker": "207940.KS",
+  "trigger": "new research-selected candidate without analysis"
+ },
+ "packetSha256": "f7311649f09ea46a06262e39a56734bc6a4247e24b17cdcdde41f6b37cd31c5a",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\n \"ticker\": \"207940.KS\",\n \"name\": \"삼성바이오로직스\",\n \"asOf\": \"2026-12-09\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-09\", \"close\": 1429000, \"currency\": \"KRW\"},\n \"industryMethod\": \"PHARMA 가이드를 위탁개발생산(CDMO)에 맞게 바꿔 적용했다. 이 회사는 자체 의약품을 팔지 않고 생산을 위탁받는다. 2025년 11월 인적분할로 바이오시밀러 사업(삼성에피스홀딩스)을 떼어냈다. 그래서 약물별 특허 만료, 임상 결과, IRA 약가는 간접 변수다. 직접 변수는 공장별 생산능력과 가동률, 수주 계약(금액·기간·최소구매 조건), 원·달러 환율, 증설 일정이다. 주된 지표는 희석 주식 수 기준 forward 지배주주 EPS와 P/E이고, EV/EBITDA로 교차 확인한다. 증설 투자가 커서 FCF가 순이익보다 작다는 점을 따로 고려했다.\",\n \"mechanism\": \"글로벌 제약사·바이오텍은 항체 등 바이오의약품을 직접 생산하지 않고 장기 계약으로 맡긴다. 이 회사는 송도의 대형 배양 설비(1~5공장, 785kL)와 미국 록빌(60kL, 2026년 3월 인수)에서 생산하고, 배치당 단가와 최소구매 약정으로 매출을 올린다. 공장을 다 지으면 감가상각 외 고정비가 크지 않아서 가동률이 오르면 영업이익률이 크게 오른다. 1~4공장은 풀가동이고 5공장(180kL)은 램프업 중이다. 펩타이드 CDMO인 폴리펩타이드그룹을 인수하면 항체에 펩타이드(GLP-1 계열 등)가 생산 품목으로 더해진다.\",\n \"chain\": \"고객 신약 승인·판매 증가 → 위탁생산 물량 계약 → 공장 가동률 상승 → 매출과 고정비 레버리지 → 영업이익 → (달러 매출이라 원·달러 환율이 원화 이익을 좌우) → 순이익 → 증설 재투자 후 남는 FCF. 배당은 하지 않으므로 주주가치는 주당 이익 성장으로 쌓인다.\",\n \"industryStructure\": \"대형 바이오의약품 CDMO 시장은 Lonza, 삼성바이오로직스, WuXi Biologics, Fujifilm Diosynth, Boehringer Ingelheim 등 소수가 과점한다. 공장 건설과 규제 인증에 3~4년이 걸려 진입장벽이 높다. 다만 2026~2028년에는 경쟁사 신규 설비(Fujifilm 홀리스프링스, Lonza 바카빌 등)가 동시에 늘어 가격 경쟁이 생길 수 있다. 미국 생물보안법은 중국 CDMO(WuXi)를 제한할 수 있는 정책 변수이고, 우려 기업 명단 발표가 2026-12-18로 보도됐다. 펩타이드 CDMO는 GLP-1 수요로 커지고 있지만 Bachem 등과 경쟁하고 이익률이 항체 CDMO보다 낮다.\",\n \"structuralVsCyclical\": \"주로 구조적이다. 매출은 장기 계약(5~10년)과 상업화된 블록버스터 항체 물량에 묶여 있어 경기 민감도가 낮다. 순환 요소는 세 가지다. ① 업계 전체 설비가 늘었다 줄었다 하는 사이클(공급 과잉 구간에 단가 하락 위험), ② 원·달러 환율, ③ 바이오텍 자금조달 환경(초기 단계 수주)이다. 2026년 3분기 영업이익률이 43.0%로 2025년 3분기 50.4%보다 낮다. 회사와 언론은 원인으로 환율 하락(분기 평균 약 1,424원, 전분기 대비 약 −5%), 5월 파업 손실(약 1,500억 원 추정), 록빌·5공장 램프업 비용을 든다. 이 하락은 경기 정점 이후의 마진 붕괴로 보기 어렵다.\",\n \"currentState\": \"2026년 3분기 연결 매출은 1조4,903억 원(+18.5% YoY), 영업이익 6,401억 원(+1.0%), EBITDA 7,515억 원, 순이익 3,911억 원(−21.2%, 외환 손익 감소)이다. 1~3분기 누적은 매출 4조684억 원, 영업이익 1조8,073억 원이다. 회사는 2026년 매출 성장 가이던스를 15~20%에서 20%로 올렸다(보도 기준 연 매출 약 5조4,684억 원). 누적 수주는 219억 달러를 넘었다. 폴리펩타이드 인수 자금은 주주배정 유상증자로 조달했다. 신주 227만 주(인적분할 후 주식 수의 약 4.9%)를 주당 1,174,000원에 발행해 약 2조6,650억 원을 모았고, 11월 17일 납입, 11월 30일 상장 예정이었다. 폴리펩타이드 공개매수(주당 CHF 44.31, 지분가치 약 CHF 14.6억)에는 지분 97.66%가 응했고, 각국 승인 뒤 2026년 말~2027년 1분기 종결 예정이다. 6공장 착공은 지연되고 있다(KB증권). 주가는 12월 초 1,336,000~1,364,000원대였는데, 패킷 기준가는 1,429,000원으로 그보다 높다.\",\n \"shareholderCash\": {\"metric\": \"주주 FCF(영업현금흐름 − 설비투자 − 리스 원금, 지배주주 귀속)\", \"annualValue\": null, \"unit\": \"KRW 십억\", \"basis\": \"이 회사는 현금 배당을 하지 않는 것으로 파악했다. 다만 2026년 정책 변경 여부는 1차 원천으로 확인하지 못했다. 2026년 분기 현금흐름표(영업현금흐름, 설비투자)는 검색에서 확인하지 못해 null로 뒀다. 송도 제2캠퍼스(6~8공장)와 Bio Campus III 증설, 록빌 인수, 폴리펩타이드 인수(약 2.7조 원, 증자로 조달)가 이어진다. 따라서 향후 2~3년 주주 FCF는 순이익보다 크게 작다. 주주가치는 배당이 아니라 증설 재투자의 수익으로 쌓인다(#413/#420/#422 적용).\"},\n \"currentImplied\": {\"metric\": \"희석 주식 수 기준 지배주주 EPS (분석가 산출)\", \"metricPeriod\": \"FY2027 (NTM 2027-01~12)\", \"metricValue\": 46300, \"impliedMultiple\": 30.9,\n   \"requiredToMatchEtf\": \"가정: KODEX 200의 24개월 총수익률을 약 +18%(연 8~9%, 배당 포함)로 둔다. 이것은 시장 전망이 아니라 비교 기준선이다. 이 수익을 맞추려면 2028년 12월 말 주가가 약 1,686,000원이어야 한다. 이 회사는 배당이 없으므로 가격만으로 달성해야 한다. 기간 말 forward P/E 32배를 유지한다면 FY2029 EPS 약 52,700원이 필요하다. 이는 순이익 약 2.56조 원, 영업이익 약 3.4조 원이다(2027E 단독 2.85조 + 폴리펩타이드 약 0.11조 대비 연 약 7~8% 성장). P/E가 28배로 낮아지면 EPS 약 60,200원(영업이익 약 3.8조 원)이 필요하다. 그러려면 5공장 풀가동, 록빌 정상화, 폴리펩타이드 이익률 회복, 원·달러 1,350원 이상이 함께 필요하다.\"},\n \"priceRequires\": \"현재가 1,429,000원은 2027E EPS의 약 31배다. 이 가격은 2027~2029년에 영업이익이 연 10% 안팎으로 자라고 가격 경쟁 때문에 이익률이 40% 아래로 크게 떨어지지 않는다는 기대를 반영한다. 6공장 지연과 유상증자 희석(4.9%)은 이미 공개됐다. 따라서 주가는 고성장 프리미엄(과거 50~80배)이 아니라 성숙기 대형 CDMO 수준의 배수를 반영한다.\",\n \"expectationGap\": \"기대와 실제가 어긋날 수 있는 지점은 세 가지다. (+) 생물보안법 명단에 경쟁사가 포함되면 수주가 옮겨올 수 있지만, 이는 정책 변수라 확률을 붙이지 않는다. (+) 2026년 3분기의 파업·환율 손실은 일회성 성격이라 2027년 이익률이 돌아올 여지가 있다. (−) 폴리펩타이드는 컨센서스 기준 2027년 영업이익률이 약 12%(매출 약 9,100억 원, 영업이익 약 1,100억 원)다. 연결 이익률을 낮추고, PPA 상각과 통합 비용이 생긴다. (−) 6공장 착공 지연으로 2029년 이후 성장 단계가 늦어진다. 증권사 2027년 영업이익 추정은 2.62~2.87조 원(폴리펩타이드 제외)으로 범위가 좁다. 그래서 기대 차이의 핵심은 2028~2029년 증설 일정과 단가에 있다.\",\n \"cyclePosition\": \"MID\",\n \"dilutionAndReinvestment\": \"인적분할 후 발행주식은 약 4,629만 주로 추정했다(7,117.4만 주 × 0.6503913. 재상장 공시로 확정 수치는 확인하지 못했다). 여기에 유상증자 신주 227만 주를 더하면 약 4,856만 주다. 주식보상과 전환증권은 확인된 것이 없어 희석 효과를 미미하다고 가정했다. 성장 재투자는 다음과 같다. 송도 제2캠퍼스 시설 투자(증자 자금 중 2,948억 원 배정, 6공장 착공 지연), Bio Campus III 부지 확보, 록빌 인수와 정상화, 폴리펩타이드 인수(약 2.7조 원) 및 그 뒤의 설비투자다. 향후 큰 인수나 증설에 다시 증자할 가능성도 희석 위험으로 남는다. 2026년 증자는 보유 현금과 차입 대신 주식으로 조달한 선례다.\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 24, \"metric\": \"희석 EPS(지배주주)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\", \"metricValue\": 47000, \"multiple\": 25, \"multipleBasis\": \"Samsung Biologics의 forward P/E는 2021~2024년 대체로 50~80배였고, 분할 후 2026년에는 약 30~36배(다음 금융 표시 추정 PER 약 35.7배)다. 하방에서는 성장이 한 자릿수로 둔화된 Lonza급 대형 CDMO의 과거 하단인 20배대 중반을 적용했다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 1175000, \"impliedTotalReturn\": -0.178, \"assumptions\": \"업계 설비가 동시에 늘어 신규 계약 단가가 떨어지고, 생물보안법이 약화되거나 유예돼 경쟁 강도가 유지된다. 원·달러는 1,300원 근처로 내려간다. 폴리펩타이드 이익률은 5~10%에 머물고 PPA 상각 부담이 있다. 6공장은 2028년 이후로 더 지연된다. 2029년 영업이익은 약 3.0조 원으로 2027년 수준에 정체하고, 순이익 약 2.28조 원, 주식 4,856만 주다. 순현금은 확인하지 못해 null로 두고 0으로 계산했다. 배당은 없다.\"},\n  {\"name\": \"base\", \"horizonMonths\": 24, \"metric\": \"희석 EPS(지배주주)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\", \"metricValue\": 57000, \"multiple\": 32, \"multipleBasis\": \"현재 2027E 기준 약 31배 근처로, 성장률이 연 10% 안팎으로 둔화한 상태를 반영했다. KB증권 목표가가 내포한 12개월 forward P/E 40.5배보다는 보수적이다. 과거 50~80배 범위는 고성장기 수치라 쓰지 않았다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 1824000, \"impliedTotalReturn\": 0.276, \"assumptions\": \"5공장은 2027~2028년에 풀가동되고, 록빌은 정상화된다. 원·달러는 1,350~1,450원이다. 폴리펩타이드 영업이익은 약 0.2조 원으로 오른다. 2029년 연결 영업이익은 약 3.6조 원(2027E 약 2.96조 대비 연 약 10%)이다. 법인세율 약 23%를 적용해 순이익 약 2.77조 원, 주식 4,856만 주다. 6공장은 2029년 이후 이익에 기여하므로 FY2029 이익에는 반영하지 않았다. 순현금은 null(인수 대금을 증자로 대부분 충당해 대략 중립으로 추정하지만 확인하지 못함). 배당은 없다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 24, \"metric\": \"희석 EPS(지배주주)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\", \"metricValue\": 68000, \"multiple\": 38, \"multipleBasis\": \"KB증권 목표가가 내포한 forward P/E 40.5배보다 약간 낮다. 2023~2025년 범위의 하단이며, 성장률이 연 15~20%로 다시 높아질 때 정당화되는 수준이다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 2584000, \"impliedTotalReturn\": 0.808, \"assumptions\": \"생물보안법으로 중국 CDMO 물량이 넘어와 대형 수주가 늘어난다. 원·달러는 1,450원 이상을 유지한다. 폴리펩타이드는 GLP-1 펩타이드 수요로 이익률이 15~20%로 오른다. 6공장 착공이 앞당겨진다. 2029년 영업이익 약 4.3조 원, 순이익 약 3.3조 원, 주식 4,856만 주다. 배당은 없다.\"}\n ],\n \"horizonView\": {\n  \"6\": \"6개월 안에는 생물보안법 명단(2026-12-18 보도), 폴리펩타이드 인수 종결, 2027년 가이던스(1월 실적 발표)가 주가를 움직인다. 이 기간에는 이익이 아니라 사건과 배수가 주가를 결정하므로 방향을 예측하지 않는다(#415).\",\n  \"12\": \"2027년 이익률이 돌아오는지(파업·환율 일회성 해소)와 폴리펩타이드 첫 연결 실적이 확인되는 기간이다. 2027E 31배에서 시작하므로 이익 성장만큼의 수익(약 10~20%)이 기준이다.\",\n  \"24\": \"적정 기간이다. 5공장 풀가동과 인수 통합이 FY2029 forward 이익에 반영된다. 기준 시나리오 총수익은 약 +28%, 하방 −18%, 상방 +81%다.\",\n  \"36\": \"6공장 착공 시점과 제2캠퍼스 증설 속도가 성장 단계를 정한다. 착공이 늦어지면 2029~2030년 성장이 한 자릿수로 둔화할 수 있다.\",\n  \"60\": \"업계 설비가 몇 번 늘고 줄어드는 기간이다. 항체 블록버스터 특허 만료 후 바이오시밀러로 물량이 전환되는지, ADC·펩타이드·AAV 등 새 생산 방식에서 수주를 얻는지에 달렸다. 현재 정보로는 판단 근거가 부족하다.\"\n },\n \"falsifiers\": [\n  {\"id\": \"F1\", \"metric\": \"분기 연결 영업이익률\", \"comparator\": \"<\", \"threshold\": 38, \"unit\": \"%\", \"source\": \"삼성바이오로직스 분기 실적 공시(DART)·IR\", \"checkAt\": \"2027-04 (1Q27 실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 43.0, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-21\"},\n  {\"id\": \"F2\", \"metric\": \"회사 2027년 연결 매출 성장 가이던스(하단)\", \"comparator\": \"<\", \"threshold\": 8, \"unit\": \"% YoY\", \"source\": \"4Q26 실적 발표 IR\", \"checkAt\": \"2027-01 말\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F3\", \"metric\": \"폴리펩타이드 부문 연간 영업이익률(연결 편입 후)\", \"comparator\": \"<\", \"threshold\": 5, \"unit\": \"%\", \"source\": \"삼성바이오로직스 사업부문 공시 또는 IR\", \"checkAt\": \"2028-01 (FY2027 실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F4\", \"metric\": \"연간 연결 영업이익\", \"comparator\": \"<\", \"threshold\": 2600, \"unit\": \"KRW 십억\", \"source\": \"FY2027 사업보고서·잠정실적\", \"checkAt\": \"2028-01\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null}\n ],\n \"strengtheners\": [\n  \"2027년 매출 성장 가이던스가 15% 이상이고 1분기 영업이익률이 45% 이상으로 돌아옴\",\n  \"생물보안법 우려 기업 명단에 중국 CDMO가 포함되고, 이후 대형 다년 수주가 공시됨\",\n  \"6공장 착공 일정이 확정·공시됨\",\n  \"폴리펩타이드 인수 후 GLP-1 계열 장기 공급계약이 공시됨\"\n ],\n \"risks\": [\n  \"경쟁사의 대형 신규 설비가 2026~2028년에 동시에 가동돼 계약 단가가 떨어짐\",\n  \"원·달러 하락: 매출 대부분이 달러이고, 2026년 3분기 이익 증가폭이 환율로 제한됨\",\n  \"폴리펩타이드 통합 위험: 이익률이 낮고, 인수가에 프리미엄 40%가 붙었으며, PPA 상각이 있음. 각국 승인 지연이나 거래 무산 위험(FUTURE_EVENT)\",\n  \"노사 분쟁 재발: 2026년 5월 파업 손실 약 1,500억 원 추정\",\n  \"향후 대형 증설이나 인수에 추가 증자로 희석될 수 있음(2026년 선례)\",\n  \"생물보안법이 약화되거나 유예돼 반사이익이 사라짐\",\n  \"고객사 블록버스터의 특허 만료·판매 부진으로 계약 물량이 줄어듦\"\n ],\n \"versusAlternatives\": \"업종 내 비교: Lonza는 지역과 생산 방식이 다양하지만 성장률이 비슷하거나 낮다. WuXi Biologics는 배수가 낮지만 생물보안법 위험이 크다. Fujifilm Diosynth는 모회사에 포함돼 있어 직접 비교가 어렵다. 이 회사는 단일 부지 대형 설비의 원가 우위와 높은 이익률(40%대)에서 앞서지만, 성장이 증설 일정에 묶여 있다. ETF 대안과 비교: KODEX 200은 삼성전자·SK하이닉스 비중이 커서 전기전자 군집에 집중돼 있다(연구 노트 concentration). 바이오 CDMO는 이 군집과 다른 노출이라 분산 효과는 있다. 다만 기준 시나리오 24개월 수익 +28%는 KODEX 200 기준선(약 +18%로 가정)을 조금 넘을 뿐이다. 그 차이는 하방 −18%를 감수할 만큼 크지 않고, 종목 선택 우위를 보여주는 증거도 업종 노출과 구분되지 않는다(#348/#351, #195). 그룹 북에서는 이미 약 2.1% 비중으로 보유하고 있고 그룹 리밸런스를 따른다. 이번 판단은 그룹 북을 바꾸지 않는다(#409). 단일 종목이 팩터 레그의 알파를 물려받지도 않는다(#400/#403).\",\n \"status\": \"OBSERVE\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\"text\": \"유상증자 신주 227만 주가 2026-11-30에 상장됐는지, 그리고 상장 후 총발행주식 수를 KRX·DART 원문에서 확인. 현재는 언론 보도의 '예정'과 확정 발행가 1,174,000원만 확인됨\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2026-12-31\"},\n  {\"text\": \"2026년 3분기 분기보고서(DART)에서 현금·차입금·순현금과 1~3분기 영업현금흐름·설비투자를 확인해 netCashPerShare와 주주 FCF를 채움\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2026-12-31\"},\n  {\"text\": \"배당 정책 변경이 없는지 확인(현재 무배당 가정)\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2027-01-31\"},\n  {\"text\": \"폴리펩타이드 인수 종결(각국 규제 승인, 스퀴즈아웃, 상장폐지)\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-03-31\"},\n  {\"text\": \"미국 생물보안법 우려 바이오기업 명단 발표 내용\", \"type\": \"FUTURE_EVENT\", \"by\": \"2026-12-18\"},\n  {\"text\": \"2027년 매출 가이던스와 6공장 착공 일정 발표\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-01-31\"}\n ],\n \"cluster\": null,\n \"horizon\": \"24개월 (2026-12 ~ 2028-12, 기간 말 지표 FY2029 EPS)\",\n \"validUntil\": \"2027-01-31\",\n \"nextEvent\": {\"date\": \"2026-12-18\", \"event\": \"미국 생물보안법 우려 바이오기업 명단 발표(보도 기준). 이어서 2027년 1월 말 4Q26 실적과 2027년 가이던스\"},\n \"sources\": [\n  {\"title\": \"Samsung Biologics Reports Third Quarter 2026 Financial Results\", \"url\": \"https://en.prnasia.com/releases/global/samsung-biologics-reports-third-quarter-2026-financial-results-552570.shtml\", \"publisher\": \"Samsung Biologics via PR Newswire APAC\", \"published\": \"2026-10-21\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Samsung Biologics Q3 net income down over 20%\", \"url\": \"https://www.koreatimes.co.kr/business/companies/20261021/samsung-biologics-q3-net-income-down-over-20\", \"publisher\": \"The Korea Times\", \"published\": \"2026-10-21\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Samsung Biologics Posts 19% Sales Growth in Q3 Despite Strike, Currency Swings\", \"url\": \"https://en.sedaily.com/culture/2026/10/21/samsung-biologics-posts-19-percent-sales-growth-in-q3\", \"publisher\": \"Seoul Economic Daily\", \"published\": \"2026-10-21\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Samsung Biologics posts earnings surprise despite strike and currency headwinds\", \"url\": \"https://www.mt.co.kr/en/thebio/2026/10/22/2026102118545468165\", \"publisher\": \"MoneyToday\", \"published\": \"2026-10-22\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"삼성바이오, 3분기 매출 18.5%↑ 파죽지세…가이던스 20%로 상향\", \"url\": \"https://www.etnews.com/20261021000403\", \"publisher\": \"전자신문\", \"published\": \"2026-10-21\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"삼성바이오로직스, 3조원 유상증자…폴리펩타이드 인수·시설투자에 투입\", \"url\": \"https://www.investchosun.com/site/data/html_dir/2026/08/28/2026082880010.html\", \"publisher\": \"인베스트조선\", \"published\": \"2026-08-28\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"[데일리팜] 삼성로직스, 3조원 유증…폴리펩타이드 인수·2캠퍼스 증설\", \"url\": \"https://dailypharm.com/user/news/341878\", \"publisher\": \"데일리팜\", \"published\": \"2026-08-28\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Samsung Biologics announces all-cash offer to acquire PolyPeptide\", \"url\": \"https://www.prnewswire.com/news-releases/samsung-biologics-announces-all-cash-offer-to-acquire-polypeptide-accelerating-multi-modality-strategy-and-expanding-global-network-across-us-europe-and-india-302829249.html\", \"publisher\": \"Samsung Biologics via PR Newswire\", \"published\": \"2026-08\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Samsung Biologics Secures 97.66% of PolyPeptide Shares in Tender Offer\", \"url\": \"https://www.biopharminternational.com/view/samsung-biologics-polypeptide-tender-offer-provisional-result\", \"publisher\": \"BioPharm International\", \"published\": \"2026-11\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"삼성바이오로직스, 2.7조 유상증자 청약률 96.8%\", \"url\": \"https://www.ddaily.co.kr/page/view/2026111110465931988\", \"publisher\": \"디지털데일리\", \"published\": \"2026-11-11\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"삼성바이오로직스 2.7조 유상증자 청약률 96.8% 기록, 30일 신주 상장 예정\", \"url\": \"https://www.businesspost.co.kr/BP?command=article_view&num=451729\", \"publisher\": \"비즈니스포스트\", \"published\": \"2026-11-11\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"삼성바이오로직스, 항체 넘어 펩타이드로…내년 외형 확장 본격화 (KB증권 인용)\", \"url\": \"https://www.fnnews.com/news/202612090822264694\", \"publisher\": \"파이낸셜뉴스\", \"published\": \"2026-12-09\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"삼성바이오로직스 (207940) 주가전망, 목표주가 - KB증권\", \"url\": \"https://kbthink.com/securities-view.html?docId=20261207163508937K\", \"publisher\": \"KB증권\", \"published\": \"2026-12-09\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"한투證 \\\"삼성바이오로직스, 인수 효과로 실적 확대 기대…목표가 195만원\\\"\", \"url\": \"https://www.ajunews.com/view/20261117081720877\", \"publisher\": \"아주경제\", \"published\": \"2026-11-17\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"삼성바이오로직스 인적분할 (분할비율 0.6503913:0.3496087)\", \"url\": \"https://www.biospectator.com/news/view/25173\", \"publisher\": \"바이오스펙테이터\", \"published\": \"2025-05\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"삼성바이오로직스 시세·추정 PER\", \"url\": \"https://m.finance.daum.net/quotes/A207940\", \"publisher\": \"다음 금융\", \"published\": \"2026-12\", \"accessed\": \"2026-12-09\", \"primary\": false}\n ],\n \"uncertainty\": \"① FY2027 EPS 46,300원은 컨센서스가 아니라 분석가가 직접 산출한 값이다. KB증권의 2027E 영업이익 2.85조(폴리펩타이드 제외)에 폴리펩타이드 컨센서스 약 0.11조를 더하고, PPA 상각 약 0.04조를 빼고, 세율 23%를 적용한 뒤 4,856만 주로 나눴다. 증권사의 2027년 순이익·EPS 추정치는 확인하지 못했다. ② 주식 수는 분할비율로 계산한 추정치(약 4,629만 주)에 신주 227만 주를 더한 값이다. 재상장·신주 상장 공시 원문으로 확인하지 못했다. ③ 순현금, 영업현금흐름, 설비투자를 확인하지 못해 netCashPerShare와 주주 FCF는 null이다. 인수 대금 약 2.7조 원을 증자 2.665조 원으로 충당해 순현금 변화는 대략 중립으로 추정한다. ④ 1차 원천은 회사 보도자료(PR Newswire)뿐이다. DART 공시 원문은 직접 열람하지 못했다. ⑤ 패킷 기준가 1,429,000원은 언론이 보도한 12월 8일 종가 1,364,000원보다 약 4.8% 높다. 같은 날 급등했거나 데이터 시점이 다를 수 있다. ⑥ 폴리펩타이드 거래 종결 시점, 각국 승인, 인수 후 이익률이 불확실하다. ⑦ 과거 forward P/E 범위(50~80배)는 분할 전 바이오시밀러를 포함한 회사의 기록이다. 순수 CDMO 회사의 배수 이력은 짧다. ⑧ KODEX 200 비교 수익률 +18%는 가정이지 전망이 아니다.\",\n \"changesVsPrior\": \"이전 판단(priorThesis)이 없는 첫 분석이다. 이전 조치는 GROUP_ONLY였다. 이번 분석은 직접 보유 북에서 OBSERVE를 제시하고 그룹 북 보유는 바꾸지 않는다(#409). 기준 시나리오 수익이 ETF 기준선을 조금 넘지만, 하방(−18%)과 미확인 사실(주식 수, 순현금)을 고려하면 직접 매수 근거로는 부족하다. 1월 가이던스, 생물보안법 명단, 인수 종결을 확인한 뒤 다시 분석한다.\"\n}",
+ "rawResponseSha256": "06036d964291e232534ca4857f7767cc5de7cea4389b9874d077781361dcdd5e",
+ "runner": "claude-cli headless, web tools only, turns=13, reportedCostUsd=0.7090986",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T15:21:14+00:00",
+ "ticker": "207940.KS",
+ "valid": true
+}

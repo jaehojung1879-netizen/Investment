@@ -1,5 +1,6 @@
 {
  "evidenceClass": "OUTCOME_FREE_DRY_RUN",
+ "executionTiming": "R3 next session close after each snapshot",
  "inputs": 41,
  "months": [
   "2016-01-04",
@@ -22,7 +23,7 @@
    "usdkrw": 1344.51
   }
  },
- "readValues": "characteristics and weights only; next-date bar PRESENCE, no return",
+ "readValues": "characteristics and weights only; next-session bar PRESENCE, no return",
  "refCommit": "1ca604a8b7c95dd5185a26ef652c61e3c0d9ff76",
  "returnBasis": "A: price return (KRX bars, no distributions)",
  "variants": {
@@ -37,7 +38,8 @@
     ],
     "next": "2016-11-01"
    },
-   "heldNameMonthsMarkedAtAnEarlierTrade": 83,
+   "heldNameMonthsMarkedAtAnEarlierTrade": 81,
+   "heldNamePeriodsWithoutALaterTrade": 21,
    "monthsBuilt": 130,
    "namesPerMonth": [
     200,
@@ -69,7 +71,8 @@
     ],
     "next": "2016-06-01"
    },
-   "heldNameMonthsMarkedAtAnEarlierTrade": 45,
+   "heldNameMonthsMarkedAtAnEarlierTrade": 44,
+   "heldNamePeriodsWithoutALaterTrade": 20,
    "monthsBuilt": 127,
    "namesPerMonth": [
     77,
@@ -101,7 +104,8 @@
     ],
     "next": "2016-06-01"
    },
-   "heldNameMonthsMarkedAtAnEarlierTrade": 96,
+   "heldNameMonthsMarkedAtAnEarlierTrade": 94,
+   "heldNamePeriodsWithoutALaterTrade": 30,
    "monthsBuilt": 127,
    "namesPerMonth": [
     214,
@@ -133,7 +137,8 @@
     ],
     "next": "2016-06-01"
    },
-   "heldNameMonthsMarkedAtAnEarlierTrade": 51,
+   "heldNameMonthsMarkedAtAnEarlierTrade": 50,
+   "heldNamePeriodsWithoutALaterTrade": 20,
    "monthsBuilt": 127,
    "namesPerMonth": [
     77,

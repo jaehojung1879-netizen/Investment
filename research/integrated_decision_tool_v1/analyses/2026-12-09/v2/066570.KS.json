@@ -1,0 +1,825 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 12,
+  "chain": "AIDC 냉각 수주(3Q26 누적 3조원 초과, 북미 Air Control Concepts 5GW 장기 공급 계약; 회사 컨콜) → 리드타임 6~9개월(2차 출처) → 4Q26~2027 ES 매출 인식 → 생산능력(약 2,200억원 투자, 버지니아 거점 2027 가동 계획, 평택·창원 라인 신설; 수주에 맞춰 단계적 증설) → ES 마진(3Q26 영업이익 872억/매출 2.17조 = 4.0%) → 연결 영업이익(1~3Q26 누적 4.035조) → 지배주주 순이익(1~3Q 연결 순이익 2.495조 중 지배 약 2.15조, 비지배 약 0.35조로 약 14%가 이노텍·인도 소수주주 몫) → 배당(지배순이익에서 일회성을 뺀 금액의 25% 이상, 최소 1,000원; IR primary)과 자사주 소각(2026년 73만주 11월 소각 완료, 2027년 1,000억원 추가 환원)",
+  "changesVsPrior": "status를 CONDITIONAL에서 PRICE_UNATTRACTIVE로 바꾼다. 직접 장부 판단에만 해당하며, #409에 따라 그룹 장부(FOLLOW_GROUP_REBALANCE)는 바꾸지 않는다. #202에 따라 이는 그룹 장부의 매도 근거도 아니다. 이유는 다음과 같다. (a) 시점 규약 정정: 이전 격자는 24개월 기간 말에 FY2028 EPS를 썼으나 이는 기간 말 기준 trailing이었다. v2 규약에 맞춰 bestHorizonMonths를 12로, 지표를 FY2028(기간 말 2027-12 기준 NTM)로 바꿨다. AIDC 인식, 버지니아 가동, HS 정상화 여부가 2027년 안에 관측되기 때문이다. (b) 배수 정정: IR에서 주식 수를 primary로 확인했다(보통 162,296,049주, 우선 17,039,459주, 11월 소각 반영). 이전의 'PER 약 10.5배'는 보통주 시가총액만을 전체 지배순이익과 나눈 오류였고, 정정하면 trailing 약 12배, forward 약 11배다. 따라서 현재가는 '이익 정체'가 아니라 '2026 수준 유지와 소폭 성장'을 반영한다. (c) base 격자 수익은 +1.4%(이전 -1.2%)로, 사실 확인이 남아서가 아니라 가격 때문에 매력이 없다. bear(-44%)와 bull(+59%)의 폭은 비슷하다. (d) 새로 확인한 사실: 배당 정책(일회성 제외 지배순이익의 25% 이상, 최소 1,000원, 연 2회)과 FY2025 DPS 1,350원, 지배순이익 1~3Q 약 2.15조(3Q 6,632억은 2차 출처), 연결 순이익 1~3Q 2.495조(비지배 약 14%), 2Q 관세 환급 일회성, 순차입금 약 4.9조. 이에 따라 cyclePosition을 ABOVE_MID로 두었다. (e) 조건을 유형별로 나눴다. 1~3Q 지배순이익과 일회성 규모는 FACT_VERIFICATION이고, FY2026 2.0조, ES 인식, F3 원인 분해, 배당 결정은 매수를 막지 않는 FUTURE_EVENT다. (f) 사건형 LGE-F5(5GW 계약 해지)는 v2 규칙에 따라 risks로 옮겼고, 수치형 LGE-F6(FY2027 지배순이익 < 1.8조)을 추가했다. F1~F4의 임계는 바꾸지 않았다(사후 목표 이동 방지). F2에는 하한값 3.0을 observed로 기록했다. (g) netCashPerShare를 null로 둔 근거를 명시했다(PER 방식에서 순차입금을 차감하면 이중계산). (h) validUntil 2027-03-31은 유지한다.",
+  "cluster": "AI_INFRA_POWER_COOLING",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "1~3Q26 지배주주 순이익(1Q 약 0.816조, 2Q 0.668조, 3Q 0.663조, 합계 약 2.15조)을 DART 3분기보고서(2026-11 공시) 연결손익계산서의 '지배기업 소유주지분'으로 확인한다. 이번 분석에서 시도했으나 1Q·2Q는 증권사 인용, 3Q는 RTTNews 2차 출처만 확인했고, 회사 3Q 실적 PDF는 파싱에 실패했다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "2Q26 미국 관세 환급 등 2026년 일회성 이익의 규모를 확인한다(정상화 이익과 배당 산정 기준에 필요).",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-03-31",
+    "text": "FY2026 지배주주 순이익 2.0조원 이상(4Q 지배순이익 약 -0.15조 이상이면 충족). 2026 사업보고서로 확인한다. 하방 판단의 재료이며 매수를 막는 조건이 아니다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "4Q26 잠정실적이 LGE-F3를 넘는 경우 원인을 분해한다. 계절성·이노텍·일회성 비용이면 유지, HS·VS 본업 마진 훼손이면 bear 쪽으로 이동한다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-07-31",
+    "text": "AIDC 수주의 2027 매출 인식: 1Q27·2Q27 ES 매출에서 실제 인식을 확인한다(LGE-F4와 연동).",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02-28",
+    "text": "FY2026 결산배당 결정: 일회성 제외 지배순이익의 25% 이상 정책이 주당 약 2,800원(중간배당 포함) 수준으로 이행되는지 확인한다(이사회, 통상 1~2월).",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 11.05,
+   "metric": "지배주주 EPS(원, 지배순이익 / 보통+우선 1.793억주)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 13430,
+   "requiredToMatchEtf": "FY2027E 지배순이익 약 2.4조원은 분석자 환산치다. DB 2027E 영업이익 4.66조에 2026년 지배순이익/영업이익 비율 약 0.52를 곱했다. 이 기준에서 현재가는 forward PER 약 11배, 2026E(지배순이익 약 2.2조, EPS 약 12,270원) 기준 trailing PER 약 12배를 반영한다. 이전 판단의 'PER 약 10.5배'는 보통주 시가총액만을 전체 지배순이익과 나눈 오류였고, 정정 후 실제 배수는 더 높다. KODEX 200의 12개월 수익률을 r이라 하면, LG전자가 이를 따라잡으려면 2027-12 시점에 (FY2028 EPS × 배수 + 배당 약 2,800원)/148,400 − 1 ≥ r이어야 한다. 배수 11배가 유지되면 FY2028 지배순이익이 약 2.4조 × (1 + r) − 0.05조 이상이어야 한다. 예를 들어 r = 10%이면 약 2.6조원으로, 2026년 대비 약 +18%(일회성 제외 기준으로는 더 큼)다. 배수가 13배로 재평가되면 약 2.2조원 유지로 충분하다. 즉 ETF를 이기려면 이익이 일회성 없이 구조적으로 증가하거나 B2B 재평가가 일어나야 하며, 둘 다 현재 관측으로는 검증되지 않았다. KODEX 200의 forward 수익률 자체는 이번 분석에서 추정하지 않았다."
+  },
+  "currentState": "3Q26 확정실적(2026-10-28): 매출 23.82조(+8.9%), 영업이익 7,819억(+13.5%, 이익률 3.3%, 컨센서스 약 1.03조를 약 24% 하회)이다. 연결 순이익은 7,084억, 지배주주 순이익은 6,632억(+72.2%, RTTNews 2차 출처)이다. 1~3Q 연결 순이익은 1Q 1.005조, 2Q 0.781조, 3Q 0.708조로 합계 2.495조다. 지배순이익은 1Q 약 0.816조(메리츠 인용), 2Q 0.668조, 3Q 0.663조로 합계 약 2.15조다. 부문별 영업이익/매출은 HS 2,592억/7.04조, MS 1,467억/5.02조, VS 1,903억/2.83조, ES 872억/2.17조다. 재무상태: 자산 70.8조, 부채 41.2조, 자본 29.6조(비지배 포함), 현금 8.25조, 순차입금비율 16.4%(이전 판단 기준)로 순차입금 약 4.9조(분석자 환산)다. 주식 수는 11-30 기준 보통주 162,296,049주, 우선주 17,039,459주, 합계 179,335,508주다(IR primary, 11월 소각 반영). 4Q 가이던스는 TV 수요 전년 대비 감소, LCD 패널·메모리 원가 상승 압력, 전기차 수요 약세다. 기준가 148,400원은 실적 발표 후 약 25% 하락한 수준이다(#408에 따라 가격은 맥락일 뿐 근거가 아님).",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "주식보상과 전환증권의 희석은 확인된 바가 없고 미미할 것으로 본다. 주식 수는 자사주 소각으로 감소 중이다. 2025-07에 보통주 76.1만주, 2026-11에 73.0만주를 소각했고, 2027년 1,000억원 환원이 모두 매입·소각이라면 약 0.67만주... 정정: 약 67만주(약 0.4%)가 줄어 시나리오 분모를 1.787억주로 두었다. 1,000억원이 배당과 매입 중 어디로 갈지는 미확정이다. 성장 재투자: AIDC 생산능력에 약 2,200억원(버지니아, 평택, 창원)을 쓰고, 증설 후 고정비가 ES 마진을 압박할 수 있다(3Q ES 마진이 신사업 대응 비용으로 전년 대비 하락). 연결 CAPEX(이노텍 포함)는 primary로 확인하지 못했다. 이노텍 CAPEX는 연결 현금흐름을 줄이지만 주주 몫은 약 41% 지분 비율만큼만 귀속된다.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장은 3Q 이노텍 부진과 4Q 계절성에 반응해 가격을 약 25% 낮췄다. 반면 증권사들은 10월에 목표가를 올리며(DB 26.5만, 삼성 25만, 신한 29만, IBK 20만; 2차 출처) 2027년 이익과 AIDC로 시선을 옮겼다. 정정된 배수(forward 약 11배, trailing 약 12배)로 보면 현재가는 '이익 정체'보다 '2026 수준 유지와 소폭 성장'을 반영한다. 셀사이드 목표가는 PER 17~20배 수준의 재평가를 뜻하는데, AIDC 이익 기여가 3~5%에 그치는 점을 고려하면 이 재평가는 아직 이익으로 확인되지 않은 기대다. 갭을 좁힐 관측값은 세 가지다. (1) 4Q26 잠정실적에서 이노텍과 일회성을 제외한 본업 흐름, (2) 1H27 ES 매출 성장과 마진, (3) 2027년 HS 마진이 관세 환급 없이 유지되는지.",
+  "falsifiers": [
+   {
+    "checkAt": "매 분기(다음: 2027-01 말 4Q26 확정실적)",
+    "comparator": "<",
+    "id": "LGE-F1",
+    "metric": "ES division operating margin (%)",
+    "observed": 4.02,
+    "observedDisclosedOn": "2026-10-28",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "LG전자 분기 실적 IR(사업본부별 실적)",
+    "threshold": 3.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2Q27 results (2027-07)",
+    "comparator": "<",
+    "id": "LGE-F2",
+    "metric": "AIDC cumulative orders (KRW tn) by 2Q27",
+    "observed": 3.0,
+    "observedDisclosedOn": "2026-10-28",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "LG전자 IR·실적 발표",
+    "threshold": 3.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW tn"
+   },
+   {
+    "checkAt": "2027-01",
+    "comparator": "<",
+    "id": "LGE-F3",
+    "metric": "consolidated operating profit FY2026 (KRW tn)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "4Q26 잠정실적 공시",
+    "threshold": 4.3,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW tn"
+   },
+   {
+    "checkAt": "2027-07 (2Q27 확정실적)",
+    "comparator": "<",
+    "id": "LGE-F4",
+    "metric": "ES division revenue YoY growth, 1H27 (%)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "LG전자 1Q27·2Q27 실적 IR",
+    "threshold": 10,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2028-01 (4Q27 확정실적), 2028-03 사업보고서",
+    "comparator": "<",
+    "id": "LGE-F6",
+    "metric": "FY2027 net income attributable to owners of the parent (KRW tn)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "LG전자 2027 사업보고서·4Q27 실적",
+    "threshold": 1.8,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW tn"
+   }
+  ],
+  "horizon": "12개월(기본), 24~36개월 B2B 재평가 점검",
+  "horizonView": {
+   "12": "기본 판단 기간이다. 1H27 ES 매출에서 AIDC 인식이 시작되는지(3Q26 수주분은 약 9개월 뒤인 2Q~3Q27부터), ES 마진이 3% 이상을 유지하는지, 버지니아 거점이 가동되는지, HS 마진이 관세 환급 없이 유지되는지를 본다. base 격자의 기대 수익은 약 +1%로 가격 매력은 중립 이하다.",
+   "24": "2028년 이익은 AIDC가 반복 수주로 이어지는지와 VS 수주잔고 전환에 좌우된다. B2B 이익 비중이 약 40%를 넘는 것이 관측되면 배수 재평가 가설을 다시 검토한다.",
+   "36": "AIDC 수주가 5GW 단일 대형 계약에 그치는지, 다수 고객의 반복 수주로 넓어지는지가 B2B 재평가의 지속성을 가른다. 인도법인의 성장과 추가 지분 매각 여부도 주주가치에 영향을 준다.",
+   "6": "4Q26 잠정실적(2027-01 초)은 계절성(연말 마케팅비, TV 수요 감소, 패널·메모리 원가)으로 약할 가능성이 크다. 1~3Q 누적 영업이익이 4.035조이므로 4Q 영업이익이 0.265조에 못 미치면 LGE-F3(4.3조)를 넘는다. 이는 재검토 사유일 뿐 논거 붕괴가 아니다. FY2026 배당 결정(일회성 제외 기준의 해석)과 3월 사업보고서의 지배순이익을 확인한다. #415에 따라 시장 타이밍으로 판단하지 않는다.",
+   "60": "가전·TV의 구조적 저마진과 중국 경쟁이 장기 상한이다. B2B(전장+HVAC) 비중이 이익의 절반을 넘으면 배수 체계가 바뀔 수 있으나, 현재 관측으로 검증되지 않은 가설이다."
+  },
+  "industryMethod": "POWER_EQUIPMENT(AIDC 냉각·HVAC 부문 점검용)와 연결 전체 평가의 혼합이다. 연결 이익은 대부분 가전(HS)·TV(MS)·전장(VS)·인도법인에서 나오므로, 지배주주 EPS(보통주와 우선주 합산 분모)에 forward PER을 곱한 격자로 평가한다. ES 부문은 수주, 리드타임, 증설, 증설 후 마진을 점검 항목으로 둔다(#302: 수주 규모만으로 이익 지속을 주장하지 않는다). PER 방식은 순차입의 이자비용이 이미 순이익에 반영되어 있으므로 순현금 가산 항을 쓰지 않는다(netCashPerShare=null, 이중계산 방지).",
+  "industryStructure": "가전은 글로벌 과점 구조이나 중국 업체(하이얼·미디어 등)와 가격 경쟁이 심하고, 북미 관세가 원가를 흔든다. TV는 패널 원가에 종속되어 구조적 저마진이다. 전장(VS)은 수주잔고형 사업으로, 3Q26 영업이익 1,903억, 이익률 약 6.7%로 분기 최대를 냈다. AIDC 냉각은 엔비디아 레퍼런스 인증, 칠러·CDU 품목, 북미 현지 생산이 진입 요건이다. 버티브·트레인·캐리어·존슨컨트롤즈 등 기존 HVAC 강자와 경쟁하며 LG는 후발 진입자다. 산업 수준에서는 한국 전기전자 업종의 2025~26 초과성과가 컸고(#203/#206), 산업 국면 판단이 종목 선택보다 우선한다(#195).",
+  "mechanism": "가전(HS)과 TV(MS)는 경기에 따라 오르내리는 저마진 이익을 낸다. 그 위에 전장(VS)과 ES(HVAC·AI 데이터센터 냉각)의 B2B 매출을 쌓아 이익 구성을 바꾸고, 이를 근거로 낮은 배수가 재평가되는 것이 수익원이다. 규모로 보면 AIDC는 2027년 연결 이익을 바꾸는 주동인이 아니다. AIDC 매출 1~2조원에 두 자릿수 초반 마진을 가정하면 영업이익 기여는 0.1~0.2조원으로, 연결 영업이익(2026E 약 4.25조)의 3~5%다(분석자 추정). 따라서 12~24개월 이익은 HS·VS·인도법인·이노텍이 결정하고, AIDC는 배수 재평가와 장기 옵션의 근거로 작동한다.",
+  "name": "LG전자",
+  "nextEvent": {
+   "date": "2027-01",
+   "event": "4Q26 잠정실적(통상 1월 첫째 주), 1월 말 확정실적·사업본부별 실적·FY2026 배당 결정"
+  },
+  "priceRef": {
+   "close": 148400,
+   "currency": "KRW",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "보통주 시가총액은 162,296,049주 × 148,400원 = 약 24.1조원(IR 주식 수 primary)이다. 우선주 약 1,704만주를 더한 전체 지분가치는 우선주 할인에 따라 약 25조원 안팎이다. 현재가가 정당화되려면 2027 지배순이익이 일회성 없이 약 2.3~2.4조원을 내고 시장이 forward PER 11배를 유지해야 한다. 2026년 이익에는 2Q 관세 환급 같은 일회성이 섞여 있어, 2027년에 이를 대체할 본업 증익이 필요하다. 인도법인 83% 지분의 시장가치는 약 Rs 1.20 lakh crore(2026-11-09, Kotak Neo) × 83% ≈ Rs 1.0 lakh crore로, 환율 가정에 따라 약 15~17조원이다(미검증). 지주 할인 30%를 적용하면 약 11~12조원, 주당 약 6만~6.5만원으로 하방을 부분적으로 받친다. 인도 이익은 이미 연결 EPS에 포함되어 있으므로 시나리오 가격에 더하지 않는다.",
+  "risks": [
+   "4Q 계절성: 4Q25 영업적자 1,094억 전례가 있고, 4Q26에는 TV 수요 감소와 패널·메모리 원가 상승이 예고됐다. 4Q 영업이익이 0.265조에 못 미치면 LGE-F3를 넘는다",
+   "2026 이익에 섞인 일회성(2Q 미국 관세 환급, 규모 미확인)이 2027년에 빠지면서 증익 기저가 높아진다",
+   "LG이노텍 실적 변동과 환율(3Q 컨센서스 미달의 주원인)",
+   "ES 마진이 신사업 비용으로 이미 하락했고(3Q 4.0%), 증설 후 고정비 부담이 있다",
+   "AIDC 수주가 소수 대형 고객에 집중되어 있다. 북미 5GW 장기 공급계약이 해지·축소되면(공시 또는 회사 확인) 재분석한다. 사건형이므로 falsifier에서 risk로 옮겼다(구 LGE-F5)",
+   "북미 관세와 중국 가전 가격 경쟁",
+   "순차입 상태(순차입금 약 4.9조, 분석자 환산)라 하방에서 레버리지가 이익 변동을 키운다",
+   "인도법인 추가 지분 매각이나 지배구조 변화로 연결 이익에서 지배주주 몫이 더 줄 수 있다",
+   "AI_INFRA_POWER_COOLING 군집 내 다른 보유 종목과의 경제적 중복(다만 LG전자의 AIDC 노출은 희석되어 있다)"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "FY2028 지배순이익 1.6조원. 관세 환급 같은 일회성이 사라지고, 북미 관세와 중국 가격 경쟁으로 HS 마진이 2025년 수준으로 돌아가며, TV는 패널 원가 상승으로 적자를 낸다. 이노텍 부진이 지속되고, AIDC는 납기·증설 비용 때문에 ES 마진이 3% 아래에 머문다. 분배금은 FY2026 결산배당 약 1,500원(일회성을 넓게 제외해 배당 산정 이익이 낮게 잡힘)과 2027 중간배당 500원이다. 인도 지분 가치(지주 할인 후 주당 약 6만원대, 미검증)가 이 가격 아래를 일부 받친다.",
+    "cumulativeDistributionsPerShare": 2000,
+    "horizonMonths": 12,
+    "impliedPrice": 80550,
+    "impliedTotalReturn": -0.4437,
+    "metric": "지배주주 EPS(원, 지배순이익 / 보통+우선 약 1.787억주)",
+    "metricPeriod": "FY2028 (기간 말 2027-12 기준 NTM 2028-01~12)",
+    "metricValue": 8950,
+    "multiple": 9,
+    "multipleBasis": "LG전자 forward PER의 역사 범위 하단부다. 분석자 기억으로는 대략 7~14배이며 primary로 검증하지 못했다. 이익이 정상화 수준 이하로 떨어지는 국면에서는 배수가 이익만큼 압축되지 않으므로 최저치(7배)보다 높은 9배를 쓴다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "FY2028 지배순이익 2.4조원으로, 2026E 약 2.2조에서 일회성 제외 후 소폭 증가한다. 가전·전장은 2026년 마진을 유지하고, AIDC 매출이 2027년 1~2조원으로 인식되나 연결 이익 기여는 0.1~0.2조다. 이노텍은 정상화된다. 분배금은 FY2026 결산배당 약 2,300원(일회성 제외 지배순이익 약 2.0조의 25% ≈ 주당 약 2,800원에서 이미 지급한 중간배당 500원을 뺀 값)과 2027 중간배당 500원이다. 배당 결정은 이사회 재량이라 미확정이다.",
+    "cumulativeDistributionsPerShare": 2800,
+    "horizonMonths": 12,
+    "impliedPrice": 147730,
+    "impliedTotalReturn": 0.0144,
+    "metric": "지배주주 EPS(원, 지배순이익 / 보통+우선 약 1.787억주)",
+    "metricPeriod": "FY2028 (기간 말 2027-12 기준 NTM 2028-01~12)",
+    "metricValue": 13430,
+    "multiple": 11,
+    "multipleBasis": "현재 forward PER 약 11배(FY2027E 기준, 분석자 환산)를 유지한다. 역사 범위(대략 7~14배, 미검증)의 중상단이다. 동종 비교로 보면 글로벌 가전 업체(월풀·일렉트로룩스·하이얼)의 forward PER은 대체로 한 자릿수 후반~10배대 초반으로 알려져 있으나, 이번 분석에서 primary로 확인하지 못했다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "FY2028 지배순이익 3.2조원. 1H27 ES 매출이 +30% 이상 늘고, CDU 액체냉각과 버지니아 현지 생산으로 ES 마진이 6% 이상으로 오른다. VS는 수주잔고 전환으로 한 자릿수 후반 마진을 내고, HS는 관세 영향을 현지 생산으로 흡수한다. 시장이 B2B 비중 상승을 인정해 PER 13배를 적용한다. 분배금은 FY2026 결산배당 약 2,500원과 2027 중간배당 500원이다.",
+    "cumulativeDistributionsPerShare": 3000,
+    "horizonMonths": 12,
+    "impliedPrice": 232830,
+    "impliedTotalReturn": 0.5891,
+    "metric": "지배주주 EPS(원, 지배순이익 / 보통+우선 약 1.787억주)",
+    "metricPeriod": "FY2028 (기간 말 2027-12 기준 NTM 2028-01~12)",
+    "metricValue": 17910,
+    "multiple": 13,
+    "multipleBasis": "역사 범위 상단(약 14배, 미검증)에 근접한 재평가다. B2B(VS+ES) 이익 비중이 의미 있게 오르면 국내 전력·냉각 동종사(수십 배)와 가전 동종사(약 10배) 사이로 이동한다는 가설이며, 관측으로 검증되지 않았다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 0.34,
+   "basis": "FY2025 결산배당(보통 850원, 우선 900원)은 약 0.154조, 2026 중간배당(500원)은 약 0.090조(Edaily 897억), 2026 자사주 매입은 0.100조로, 합계 약 0.34조원이다. 보통주와 우선주를 합친 시가총액(약 25조원, 우선주 가격 미확인)의 약 1.35%다. 배당 정책은 IR primary로 확인했다. FY2024~FY2026 동안 일회성을 제외한 지배주주 순이익의 25% 이상을 지급하고, 보통주 최소 1,000원을 보장한다. #413/#420/#422에 따라 OCF에서 유지 설비투자, 리스 원금, 이노텍·인도 소수지분 몫을 빼야 하나, 2026 OCF와 CAPEX의 primary 값은 확인하지 못했다(3Q 투자활동 현금흐름 -9,869억은 CAPEX가 아니다).",
+   "metric": "주주 귀속 현금 = 현금배당 지급액 + 자사주 매입(소각분). 영업현금흐름이 아니다.",
+   "unit": "KRW tn (2026 역년 지급 기준, 분석자 합산)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-30 (주식 수 기준일, 페이지 갱신일 미표기)",
+    "publisher": "LG Electronics",
+    "title": "LG전자 IR 주식 정보(발행주식 수, 소각 이력, 배당 이력, 배당 정책)",
+    "url": "https://www.lg.com/global/investor-relations/stock-information/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-28",
+    "publisher": "LG Electronics",
+    "title": "LG Electronics Releases Third Quarter 2026 Financial Results",
+    "url": "https://www.lg.com/global/newsroom/news/corporate/lg-electronics-releases-third-quarter-2026-financial-results/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-28",
+    "publisher": "LG Electronics",
+    "title": "Q3 2026 Earnings Release (PDF, 파싱 실패, 검색 요약으로 연결 순이익 2Q 781.3/3Q 708.4십억원 확인)",
+    "url": "https://www.lge.co.kr/kr/upload/admin/investment/result/2026_Q3_Earnings_Release_of_LGE_EN.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-04-29",
+    "publisher": "LG Electronics",
+    "title": "LG Electronics Releases First Quarter 2026 Financial Results",
+    "url": "https://www.lg.com/global/newsroom/news/corporate/lg-electronics-releases-first-quarter-2026-financial-results/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-28",
+    "publisher": "RTTNews",
+    "title": "LG Electronics Q3 Operating Profit Rises (지배주주 순이익 6,632억)",
+    "url": "https://www.rttnews.com/3703878/lg-electronics-q3-operating-profit-rises.aspx"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-07-30",
+    "publisher": "Dow Jones / Morningstar",
+    "title": "LG Electronics Posts Solid Quarterly Net Profit (2Q26, 관세 환급 일회성 언급)",
+    "url": "https://www.morningstar.com/news/dow-jones/202607301570/lg-electronics-posts-solid-quarterly-net-profit"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-28",
+    "publisher": "Investing.com",
+    "title": "Earnings call transcript: LG Electronics posts solid Q3 2026 growth",
+    "url": "https://ng.investing.com/news/stock-market-news/earnings-call-transcript-lg-electronics-posts-solid-q3-2026-growth-93CH-2761993"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-28",
+    "publisher": "Investing.com",
+    "title": "LG전자 2026년 3분기 실적 발표: 매출·영업이익 동반 성장",
+    "url": "https://kr.investing.com/news/transcripts/article-93CH-2145027"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-07-29",
+    "publisher": "Edaily",
+    "title": "LG Electronics interim dividend 500 won, buyback completed, 2027 return plan",
+    "url": "https://en.edaily.co.kr/news/eda202607295670/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-28",
+    "publisher": "파이낸셜뉴스",
+    "title": "LG전자 영업익 4조 뚫었다… 전장이 끌고 냉각설비로 점프",
+    "url": "https://www.fnnews.com/news/202610281814014228"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-28",
+    "publisher": "디일렉",
+    "title": "LG전자 2026년 3분기 실적발표 컨퍼런스콜 전문",
+    "url": "https://www.thelec.kr/news/articleView.html?idxno=64461"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-29",
+    "publisher": "뉴스웨이",
+    "title": "LG전자, 3분기 실적 부진에도 목표가 상향···AI 냉각솔루션 기대",
+    "url": "https://newsway.co.kr/news/view?ud=2026102908434440424"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-20",
+    "publisher": "디지털데일리",
+    "title": "AIDC 냉각 수주 3조·로봇 부품 양산 채비…LG전자, 미래사업 속도전",
+    "url": "https://www.ddaily.co.kr/page/view/2026111918084312983"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-07-30",
+    "publisher": "메리츠증권",
+    "title": "LG전자 (066570) 주요 지표 및 뉴스(2Q26 지배주주순이익 6,680억)",
+    "url": "https://home.imeritz.com/include/resource/research/WorkFlow/20260730173728431K_02.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-26",
+    "publisher": "Business Today",
+    "title": "LG Electronics shares in focus: promoters to sell 2% stake",
+    "url": "https://www.businesstoday.in/markets/stocks/story/lg-electronics-shares-in-focus-promoters-to-sell-2-stake-stock-up-11-in-a-month-569564-2026-11-26"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-09",
+    "publisher": "Kotak Neo",
+    "title": "LG Electronics India Share Price (시가총액 Rs 120,292 crore, 2026-11-09)",
+    "url": "https://www.kotakneo.com/stocks/lg-electronics-india-share-price/"
+   }
+  ],
+  "status": "PRICE_UNATTRACTIVE",
+  "strengtheners": [
+   "AIDC 누적 수주 3조원 초과와 북미 5GW 장기 공급 계약을 회사 실적 발표에서 확인했다(1H 약 6,000억 대비 한 분기 만에 약 5배)",
+   "엔비디아 레퍼런스 인증과 CDU 액체냉각 품목 확장 협의, 버지니아·평택·창원 증설 약 2,200억원",
+   "VS 3분기 최대 실적(영업이익 1,903억, 이익률 약 6.7%)",
+   "배당 정책이 지배순이익(일회성 제외)의 25% 이상과 최소 1,000원으로 명시되어 있다(IR primary). 2026 이익이 증가했으므로 FY2026 DPS가 2025년 1,350원보다 크게 늘어날 여지가 있다",
+   "자사주 소각으로 주식 수 감소: 2026-11에 73만주(보통 58.9만, 우선 14.2만) 소각을 완료했고, 2027년 1,000억원 추가 환원 계획이 있다",
+   "인도법인 83% 지분의 시장가치(약 15~17조원, 미검증 환산)가 보통주 시가총액의 약 3분의 2다"
+  ],
+  "structuralVsCyclical": "구조적 요인은 B2B(VS+ES) 비중 상승, 구독·온라인 채널, 인도법인 성장이다. 순환적 요인은 TV·패널 원가, 가전 수요, 물류비, 환율이다. 2026년 이익에는 일회성 요인이 섞여 있다. 2Q26에는 미국 관세 환급이 포함됐고(Dow Jones 보도, 규모 미확인), 4Q25 적자(-1,094억)는 구조조정 비용 영향을 받았다. 정상화 관점에서 2026년 지배순이익 약 2.2조원은 상단에 가깝다.",
+  "ticker": "066570.KS",
+  "uncertainty": "(1) 지배주주 순이익: 3Q 6,632억은 RTTNews(2차 출처)이며, 연결 순이익 7,084억과의 차이(약 450억)가 비지배 몫이라는 해석과 일치한다. 1Q 약 0.816조와 2Q 0.668조는 증권사 인용이다. DART 분기보고서와 회사 3Q PDF(압축 스트림이라 파싱 실패)는 직접 읽지 못했다. (2) 4Q26 12월 컨센서스를 찾지 못했다. FY2027E 지배순이익 약 2.4조는 DB 10월 영업이익 추정 4.66조에 2026 지배순이익/영업이익 비율(약 0.52)을 곱한 분석자 환산이다. (3) 2Q26 관세 환급 일회성의 규모를 확인하지 못해 정상화 이익과 FY2026 배당 산정 기준이 불확실하다. 시나리오 분배금(2,000/2,800/3,000원)은 정책(25% 이상, 최소 1,000원)에 기반한 가정이다. (4) 우선주 가격을 확인하지 못해 전체 지분가치는 근사치다. EPS 분모는 보통+우선 1.787억주(2027 매입 가정 반영)이며, 우선주 배당 우대(+50원)는 무시했다. (5) forward PER의 역사 범위(약 7~14배)와 동종사 배수는 분석자 기억이며 primary로 검증하지 못했다. (6) 인도 지분 가치는 11-09 시가총액과 미검증 환율(INR/KRW 약 15~17)로 환산했다. (7) 순차입금 약 4.9조는 순차입금비율 16.4% × 자본 29.6조로 환산한 값이고, OCF와 CAPEX는 미확인이다. (8) LGE-F2의 observed 3.0은 '3조원 초과'의 하한값이다. (9) 시나리오는 확률 없는 민감도 격자이며, 그룹(K4) 소속에서 단일 종목 알파를 상속하지 않는다(#400/#403).",
+  "validUntil": "2027-03-31",
+  "versusAlternatives": "HD현대일렉트릭과 LS ELECTRIC은 같은 AI 인프라·전력 수요에 노출되어 있다. 이들은 공급 병목에 따른 가격 결정력이 이익으로 확인되어 높은 배수를 받는다. LG전자는 AIDC가 이익의 한 자릿수 %에 불과해 군집 노출로서는 희석된 대체재이고, 가전 동종사 대비로는 정정된 배수(forward 약 11배)상 뚜렷이 싸지 않다. KODEX 200은 삼성전자·SK하이닉스 비중이 크고 LG전자 비중은 작다(정확한 비중 미확인). base 격자 기대 수익이 약 +1%이므로, 같은 산업 노출을 ETF로 갖는 것 대비 직접 보유의 초과 근거는 현재 없다(#348/#351). 그룹 장부에는 이미 2.54%가 담겨 있고 #409에 따라 이 판단으로 그룹 장부(FOLLOW_GROUP_REBALANCE)를 바꾸지 않는다. alpha-reliability 규칙상 증거가 비슷한 다른 이름으로 교체할 근거도 없다(왕복 비용, 매도세 0.20% 포함)."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "priorStatus": "CONDITIONAL",
+  "priorSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "status": "PRICE_UNATTRACTIVE",
+  "statusChanged": true,
+  "sufficiency": "PARTIAL_SECONDARY_SOURCES"
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "industryMethod": "POWER_EQUIPMENT (AIDC 냉각·HVAC 부문에 적용. 연결 전체는 가전·TV·전장·인도법인이 이익의 대부분이므로 지배주주 순이익 × PER 격자로 평가하고 수주·리드타임·설비 증설·증설 후 마진은 ES 부문 점검 항목으로 둔다)",
+  "industryMethodGuide": "revenue drivers, margin structure, capital intensity, FCF to shareholders, balance sheet",
+  "lookThrough": {
+   "groupWeight": 0.025407010475527503
+  },
+  "name": "LG전자",
+  "priceRef": {
+   "close": 148400.0,
+   "currency": "KRW",
+   "date": "2026-12-09",
+   "source": "naver fchart daily"
+  },
+  "priorDecision": {
+   "action": "OBSERVE_UNTIL_CONDITIONS",
+   "conditions": [
+    "2026 지배주주 순이익 2.0조원 이상 확인(2026 사업보고서, 2027-03). 1Q 약 0.82조, 2Q 0.668조(증권사 인용)에 3Q 순이익 0.708조(지배 구분 미확인)를 더하면 누적 2조 부근이며, 4Q 손익에 따라 결정됨",
+    "AIDC 수주의 2027 매출 인식 확인: 회사가 리드타임 6~9개월과 2027 매출 1조원 조기 달성을 언급했다(컨콜, 2차 출처). 이제 1Q27 ES 매출에서 실제 인식을 확인해야 함",
+    "4Q26 잠정실적이 LGE-F3를 넘는 경우 원인 분해: 계절성·이노텍·일회성 비용이면 유지, HS·VS 본업 마진 훼손이면 하향"
+   ],
+   "falsifiers": [
+    {
+     "id": "LGE-F1",
+     "knownBeforeRule": true,
+     "observed": 4.02,
+     "observedDisclosedOn": "2026-10-28",
+     "observedPeriodEnd": "2026-09-30",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "state": "NOT_TRIGGERED",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    },
+    {
+     "id": "LGE-F2",
+     "kind": "UNPARSED_OBSERVATION",
+     "observedDisclosedOn": "2026-10-28",
+     "observedText": "3조원 초과(3Q26 누적, 정확한 값 미공개)",
+     "onCross": "REVIEW",
+     "state": "UNKNOWN",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    },
+    {
+     "id": "LGE-F3",
+     "onCross": "REVIEW",
+     "state": "UNKNOWN",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    },
+    {
+     "id": "LGE-F4",
+     "onCross": "REVIEW",
+     "state": "UNKNOWN",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    },
+    {
+     "id": "LGE-F5",
+     "onCross": "REVIEW",
+     "state": "UNKNOWN",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    }
+   ],
+   "level": 2,
+   "status": "CONDITIONAL"
+  },
+  "priorThesis": {
+   "aiChange": "status(CONDITIONAL)와 evidenceSufficiency는 유지한다. 변경 사항은 다음과 같다. (a) LGE-F1의 observedDisclosedOn을 검토일 상한(2026-12-09)에서 실제 확정 발표일 2026-10-28로 정정했다. (b) LGE-F2에 관측값을 기록했다: 3Q26 누적 3조원 초과로 이미 임계 이상이며 미발동이다. (c) LGE-F3는 임계를 바꾸지 않았다(사후 목표 이동 방지). 다만 DB 추정과 4Q 계절성으로 볼 때 넘을 가능성이 높아, 넘을 경우의 원인 분해 기준을 conditions에 추가했다. (d) 2027 매출 인식을 직접 관측할 LGE-F4(1H27 ES 매출 성장 <10%)와 계약 이벤트 LGE-F5를 추가했다. (e) 기준가가 152,700원에서 148,400원으로 하락했다. 3Q 영업이익이 컨센서스를 약 24% 밑돈 뒤 한 달간 주가가 약 25% 하락했다(#408에 따라 가격은 맥락일 뿐 판단 근거가 아님). (f) 새로 확인한 사실: AIDC 연결 이익 기여가 작아 이 종목의 AI_INFRA 군집 노출이 희석되어 있다는 점, 인도법인 지분 85%→83%와 그 가치가 하방 요인이라는 점, 순차입 상태(순현금 아님). (g) validUntil을 2027-02-28에서 2027-03-31로 늘렸다. 조건 1의 확인 원천인 사업보고서가 3월에 공시되기 때문이다.",
+   "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/066570.KS.json",
+   "asOf": "2026-12-09",
+   "chain": "AIDC 냉각 수주(3Q26 누적 3조원 초과, 1H 6,000억에서 한 분기 동안 2.4조 이상 증가, 북미 Air Control Concept 5GW 장기 공급 본계약) → 리드타임(일반 약 6개월, 대형 데이터센터 약 9개월)을 거쳐 4Q26~2027년 매출 인식 → 생산능력(2,200억원 추가 투자, 버지니아 공장 1H27 가동 목표, 평택·창원 증설) → ES본부 마진(3Q26 4.0%: 872억/2.17조, 신사업 대응 비용으로 전년 대비 하락) → 연결 영업이익 → 지배주주 순이익(LG이노텍 약 59% 소수지분, 인도법인 17% 소수지분 차감) → 배당·자사주 소각(2026년 매입 73만주 4Q 전량 소각, 2027년 1,000억원 추가 환원 계획)",
+   "changesVsPrior": "status(CONDITIONAL)와 evidenceSufficiency는 유지한다. 변경 사항은 다음과 같다. (a) LGE-F1의 observedDisclosedOn을 검토일 상한(2026-12-09)에서 실제 확정 발표일 2026-10-28로 정정했다. (b) LGE-F2에 관측값을 기록했다: 3Q26 누적 3조원 초과로 이미 임계 이상이며 미발동이다. (c) LGE-F3는 임계를 바꾸지 않았다(사후 목표 이동 방지). 다만 DB 추정과 4Q 계절성으로 볼 때 넘을 가능성이 높아, 넘을 경우의 원인 분해 기준을 conditions에 추가했다. (d) 2027 매출 인식을 직접 관측할 LGE-F4(1H27 ES 매출 성장 <10%)와 계약 이벤트 LGE-F5를 추가했다. (e) 기준가가 152,700원에서 148,400원으로 하락했다. 3Q 영업이익이 컨센서스를 약 24% 밑돈 뒤 한 달간 주가가 약 25% 하락했다(#408에 따라 가격은 맥락일 뿐 판단 근거가 아님). (f) 새로 확인한 사실: AIDC 연결 이익 기여가 작아 이 종목의 AI_INFRA 군집 노출이 희석되어 있다는 점, 인도법인 지분 85%→83%와 그 가치가 하방 요인이라는 점, 순차입 상태(순현금 아님). (g) validUntil을 2027-02-28에서 2027-03-31로 늘렸다. 조건 1의 확인 원천인 사업보고서가 3월에 공시되기 때문이다.",
+   "cluster": "AI_INFRA_POWER_COOLING",
+   "conditions": [
+    "2026 지배주주 순이익 2.0조원 이상 확인(2026 사업보고서, 2027-03). 1Q 약 0.82조, 2Q 0.668조(증권사 인용)에 3Q 순이익 0.708조(지배 구분 미확인)를 더하면 누적 2조 부근이며, 4Q 손익에 따라 결정됨",
+    "AIDC 수주의 2027 매출 인식 확인: 회사가 리드타임 6~9개월과 2027 매출 1조원 조기 달성을 언급했다(컨콜, 2차 출처). 이제 1Q27 ES 매출에서 실제 인식을 확인해야 함",
+    "4Q26 잠정실적이 LGE-F3를 넘는 경우 원인 분해: 계절성·이노텍·일회성 비용이면 유지, HS·VS 본업 마진 훼손이면 하향"
+   ],
+   "currentState": "3Q26(2026-10-28 확정 발표): 매출 23.82조(+8.9%), 영업이익 7,819억(+13.5%, 이익률 3.3%), 순이익 7,084억(지배·비지배 구분 미확인). 영업이익은 컨센서스 약 1.03조를 약 24% 밑돌았다. 부진의 주원인은 LG이노텍으로, DB 추정 이노텍 제외 영업이익은 7,012억(+46%)이다. 부문별: HS 2,592억/7.04조, MS 1,467억/5.02조(흑자 유지), VS 1,903억/2.83조(3분기 최대), ES 872억/2.17조. 1~3Q 누적 영업이익 4.03조(+55.9%). 순차입금비율 16.4%(순현금 아님), 부채비율 139.3%. 실적 발표 후 한 달간 주가가 약 25% 하락했다(DB). 기준일 종가 148,400원으로 이전 기준가 152,700원(12/1) 대비 -2.8%다. 12-1 모멘텀은 +76%다. 회사의 4Q 가이던스는 TV 수요 전년 대비 감소, 가전 수요 회복 제한, ES '어려운 여건 지속'이다. 인도법인 지분은 2026-11-26에 85%에서 83%로 낮아졌다(최소 공모주주 요건 충족).",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "expectationGap": "시장은 3Q 이노텍 부진과 4Q 계절성에 반응해 가격을 낮췄다. 반면 증권사들은 목표가를 올렸고(DB 26.5만, 삼성 25만, 신한 29만, IBK 20만), 시선을 2027년 이익(DB 2027E 영업이익 4.66조, 신한 ES 2027 매출 +33%·영업이익 +93%)으로 옮겼다. 분석자 판단으로는 시장이 '이익 정체'를, 셀사이드가 '2027 재평가'를 가격에 넣고 있다. 차이를 좁힐 관측값은 (1) 4Q26 잠정실적에서 계절성과 이노텍을 제외한 본업 흐름, (2) 2027년 상반기 ES 매출 성장과 마진이다. 2027 이익 추정에서 AIDC 비중은 작아서 갭의 대부분은 가전·전장 마진 지속 여부에 달려 있다.",
+   "falsifiers": [
+    {
+     "checkAt": "each quarter (다음 2027-01 말 4Q26 확정실적)",
+     "comparator": "<",
+     "id": "LGE-F1",
+     "metric": "ES division operating margin (%)",
+     "observed": 4.02,
+     "observedDisclosedOn": "2026-10-28",
+     "observedPeriodEnd": "2026-09-30",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "LG전자 분기 실적 IR(사업본부별 실적)",
+     "threshold": 3.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2Q27 results (2027-07)",
+     "comparator": "<",
+     "id": "LGE-F2",
+     "metric": "AIDC cumulative orders (KRW tn) by 2Q27",
+     "observed": "3조원 초과(3Q26 누적, 정확한 값 미공개)",
+     "observedDisclosedOn": "2026-10-28",
+     "observedPeriodEnd": "2026-09-30",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "LG전자 IR·실적 발표",
+     "threshold": 3.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW tn"
+    },
+    {
+     "checkAt": "2027-01",
+     "comparator": "<",
+     "id": "LGE-F3",
+     "metric": "consolidated operating profit FY2026 (KRW tn)",
+     "observed": null,
+     "observedDisclosedOn": null,
+     "observedPeriodEnd": null,
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "4Q26 잠정실적 공시",
+     "threshold": 4.3,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW tn"
+    },
+    {
+     "checkAt": "2027-07 (2Q27 확정실적)",
+     "comparator": "<",
+     "id": "LGE-F4",
+     "metric": "ES division revenue YoY growth, 1H27 (%)",
+     "observed": null,
+     "observedDisclosedOn": null,
+     "observedPeriodEnd": null,
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "LG전자 1Q27·2Q27 실적 IR",
+     "threshold": 10,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "상시",
+     "comparator": "==",
+     "id": "LGE-F5",
+     "metric": "북미 5GW AIDC 칠러 장기 공급계약 해지·축소 공시 또는 회사 확인",
+     "observed": null,
+     "observedDisclosedOn": null,
+     "observedPeriodEnd": null,
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "DART 공시·LG전자 IR",
+     "threshold": "true",
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "event"
+    }
+   ],
+   "horizon": "12~36개월",
+   "horizonView": {
+    "12": "1H27 ES 매출에서 AIDC 인식이 시작되는지(1H26 수주분은 4Q26부터, 3Q26 수주분은 약 9개월 뒤인 2Q~3Q27부터)와 ES 마진이 4%를 유지하는지가 핵심이다. 버지니아 공장 1H27 가동 여부도 본다.",
+    "24": "base 격자는 현재가 근처(-1%)로, 가격 매력은 중립이다. 수익은 bull 조건(ES 마진 상승 + PER 재평가)이 실현되는지에 달렸다.",
+    "36": "AIDC 수주가 일회성 대형 계약(5GW)에 그치는지 반복 수주로 이어지는지에 따라 B2B 재평가의 지속성이 갈린다.",
+    "6": "4Q26 잠정실적(1월 초)은 계절성(연말 마케팅비, TV 수요 감소, 패널 원가)으로 약할 가능성이 크다. DB의 2026E 영업이익 4.25조는 4Q 약 0.22조를 뜻하며, 이 경우 LGE-F3(4.3조)를 넘게 된다. 이는 재검토 사유일 뿐 논거 붕괴는 아니다. 3월 사업보고서에서 지배순이익 2.0조 조건을 확인한다. #415에 따라 시장 타이밍으로 판단하지 않는다.",
+    "60": "가전·TV의 구조적 저마진과 중국 경쟁이 장기 상한이다. B2B(전장+HVAC) 비중이 이익의 절반을 넘으면 배수 체계가 바뀔 수 있으나, 이는 현재 관측으로 검증되지 않은 가설이다."
+   },
+   "industryMethod": "POWER_EQUIPMENT (AIDC 냉각·HVAC 부문에 적용. 연결 전체는 가전·TV·전장·인도법인이 이익의 대부분이므로 지배주주 순이익 × PER 격자로 평가하고 수주·리드타임·설비 증설·증설 후 마진은 ES 부문 점검 항목으로 둔다)",
+   "market": "KR",
+   "mechanism": "가전(HS)·TV(MS)의 순환 이익 위에 전장(VS)과 ES(HVAC·AI 데이터센터 냉각) B2B 매출을 쌓아 이익 구성을 바꾸는 구조다. 수익원은 B2B 비중이 오르며 낮은 배수가 재평가되는 것이다. 다만 규모로 보면 AIDC는 2027년 연결 영업이익을 바꾸는 주동인이 아니다. 회사가 밝힌 2027년 AIDC 매출 1조원(조기 달성 예상)이나 DB증권 추정 냉각 매출 약 2조원에 두 자릿수 초반 마진을 가정해도 영업이익 기여는 0.1~0.2조원이다. 이는 연결 영업이익(2026E 약 4.25조, DB)의 3~5% 수준이다(분석자 계산, 미검증). 따라서 2027년까지 이익은 HS·VS·인도법인이 결정하고, AIDC는 배수 재평가의 근거로 작동한다.",
+   "name": "LG전자",
+   "nextEvent": {
+    "date": "2027-01",
+    "event": "4Q26 잠정실적(통상 1월 첫째 주), 이후 1월 말 확정실적·사업본부별 실적"
+   },
+   "priceRef": {
+    "close": 148400,
+    "currency": "KRW",
+    "date": "2026-12-09"
+   },
+   "priceRequires": "보통주 시가총액은 약 24.2조원이다(약 1.63억주 × 148,400원, 이전 판단의 24.87조/152,700원에서 역산). 우선주 1,700여만 주는 별도다. 지배주주 순이익 2.3조원을 가정하면 PER 약 10.5배, DB 2027E BPS 138,914원 기준 PBR 약 1.07배다. 이 가격은 이익이 2026년 수준에서 정체한다고 볼 때 정당화되는 수준이며, AIDC 매출 확대와 B2B 재평가는 크게 반영되지 않았다. 인도법인 83% 지분 가치는 Rs 1.19 lakh crore(12/1) × 83% ≈ Rs 0.99 lakh crore로, 환율에 따라 대략 15조원 안팎이다(미검증). 이는 보통주 시가총액의 약 3분의 2이며, 지주 할인을 적용해도 하방을 제한하는 요인이다(인도 이익은 이미 연결 이익에 포함되어 있어 이중 계산은 피함).",
+   "priorStatus": "CONDITIONAL",
+   "referencePrice": {
+    "currency": "KRW",
+    "date": "2026-12-09",
+    "source": "agent priceRef",
+    "value": 148400
+   },
+   "reviewDepth": "AGENT_ANALYSIS_V1",
+   "risks": [
+    "4Q 계절성: 4Q25 영업적자 1,094억 전례, 4Q26 TV 수요 감소와 패널 원가 상승 가이던스. LGE-F3를 넘을 가능성이 높음",
+    "LG이노텍 실적 변동과 환율(3Q 컨센서스 미달의 주원인)",
+    "ES 마진이 신사업 대응 비용으로 이미 전년 대비 하락(3Q 4.0%). 증설 후 고정비 부담",
+    "AIDC 수주가 소수 대형 고객에 집중(5GW 단일 계약 의존도)",
+    "북미 관세와 중국 가전 가격 경쟁",
+    "AI_INFRA_POWER_COOLING 군집 내 다른 보유 종목과의 경제적 중복",
+    "보통주·우선주 구분과 소수지분(이노텍 약 59%, 인도 17%) 차감으로 연결 이익이 주주 몫보다 커 보이는 문제"
+   ],
+   "scenarioGrid": [
+    {
+     "assumptions": "지배순이익 1.5조원. 북미 관세와 중국 가전 가격 경쟁으로 HS 마진이 축소되고, TV는 패널 원가 상승으로 다시 적자를 내며, 이노텍 부진이 지속된다. AIDC는 납기 지연과 신사업 비용으로 ES 마진이 3%대에 머문다. 순차입 상태라 순현금 가산은 없다. 분배금은 2년간 배당 약 2,100원/년이다. 인도 지분 가치(지주 할인 30% 적용 시 주당 약 6만원대, 미검증)가 이 가격 아래를 일부 받친다.",
+     "cumulativeDistributionsPerShare": 4200,
+     "horizonMonths": 24,
+     "impliedPrice": 75000,
+     "impliedTotalReturn": -0.4663,
+     "metric": "FY2028E 지배주주 EPS (원, 지배순이익 / 보통+우선 약 1.8억주)",
+     "metricValue": 8333,
+     "multiple": 9,
+     "name": "bear",
+     "netCashPerShare": null
+    },
+    {
+     "assumptions": "지배순이익 2.3조원. 가전·전장은 2026년 수준을 유지하고 AIDC 매출이 2027년 1~2조로 인식되나 연결 이익 기여는 0.1~0.2조원이다. 이노텍은 정상화된다. 분배금은 배당성향 25% 가정으로 연 약 3,000원 × 2년이다. 성장률을 기간별로 일정하게 적용하지 않았다(2027년 AIDC 매출 인식, 2028년 정체 가정).",
+     "cumulativeDistributionsPerShare": 6000,
+     "horizonMonths": 24,
+     "impliedPrice": 140580,
+     "impliedTotalReturn": -0.0123,
+     "metric": "FY2028E 지배주주 EPS (원)",
+     "metricValue": 12780,
+     "multiple": 11,
+     "name": "base",
+     "netCashPerShare": null
+    },
+    {
+     "assumptions": "지배순이익 3.2조원. ES 매출이 2027년 +30% 이상 늘고 AIDC 액체냉각(CDU)으로 품목이 확장되어 ES 마진이 6% 이상으로 오른다. VS는 수주잔고 전환으로 한 자릿수 후반 마진을 낸다. 시장은 B2B 비중 상승을 반영해 PER을 13배로 재평가한다. 분배금은 연 약 3,800원 × 2년이다.",
+     "cumulativeDistributionsPerShare": 7600,
+     "horizonMonths": 24,
+     "impliedPrice": 231140,
+     "impliedTotalReturn": 0.6088,
+     "metric": "FY2028E 지배주주 EPS (원)",
+     "metricValue": 17780,
+     "multiple": 13,
+     "name": "bull",
+     "netCashPerShare": null
+    }
+   ],
+   "shareholderCash": {
+    "annualValue": null,
+    "basis": "#413/#420/#422에 따라 연결 OCF에서 유지 설비투자, 리스, 이노텍·인도법인 소수지분 몫을 차감해야 하나 2026년 OCF·CAPEX의 primary 값을 확인하지 못했다. 확인된 것은 2026년 매입 자사주 73만주 4Q 소각과 2027년 1,000억원 추가 환원 계획(3Q 컨콜, 2차 출처)이다. 연간 배당 총액과 배당성향 정책(25% 이상으로 알려짐)은 이번 검토에서 primary로 확인하지 못해 null로 둔다. 시나리오의 분배금은 배당성향 25% 가정에서 나온 값이다.",
+    "metric": "주주 귀속 현금 = 배당 + 자사주 소각 (영업현금흐름 아님)",
+    "unit": "KRW tn"
+   },
+   "sources": [
+    {
+     "accessed": "2026-12-09",
+     "primary": true,
+     "published": "2026-10-28",
+     "publisher": "LG Electronics",
+     "title": "LG Electronics Releases Third Quarter 2026 Financial Results",
+     "url": "https://www.lg.com/global/newsroom/news/corporate/lg-electronics-releases-third-quarter-2026-financial-results/"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": true,
+     "published": "2026-10-07",
+     "publisher": "LG Electronics",
+     "title": "LG Electronics Releases Preliminary Earnings for Third Quarter 2026",
+     "url": "https://www.lg.com/global/newsroom/news/corporate/lg-electronics-releases-preliminary-earnings-for-third-quarter-2026/"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-10-28",
+     "publisher": "디일렉",
+     "title": "LG전자 2026년 3분기 실적발표 컨퍼런스콜 전문",
+     "url": "https://www.thelec.kr/news/articleView.html?idxno=64461"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-10-29",
+     "publisher": "뉴스웨이",
+     "title": "LG전자, 3분기 실적 부진에도 목표가 상향···AI 냉각솔루션 기대",
+     "url": "https://newsway.co.kr/news/view?ud=2026102908434440424"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-10-08",
+     "publisher": "sateconomy",
+     "title": "LG전자, 이익 전망 낮췄는데 목표가는 상향…2027년 가치로 시선 이동",
+     "url": "http://sateconomy.co.kr/news/view/1065571765190097"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11-20",
+     "publisher": "디지털데일리",
+     "title": "AIDC 냉각 수주 3조·로봇 부품 양산 채비…LG전자, 미래사업 속도전",
+     "url": "https://www.ddaily.co.kr/page/view/2026111918084312983"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-10-07",
+     "publisher": "전자신문",
+     "title": "LG전자, 3분기 누적 영업이익 4조 첫 돌파",
+     "url": "https://www.etnews.com/20261007000259"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11-26",
+     "publisher": "Business Today",
+     "title": "LG Electronics shares in focus: promoters to sell 2% stake",
+     "url": "https://www.businesstoday.in/markets/stocks/story/lg-electronics-shares-in-focus-promoters-to-sell-2-stake-stock-up-11-in-a-month-569564-2026-11-26"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-01",
+     "publisher": "MarketsMojo",
+     "title": "LG Electronics India Ltd stock analysis",
+     "url": "https://www.marketsmojo.com/stocks-analysis/lg-electronics-india-10039828-0"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-07-30",
+     "publisher": "메리츠증권",
+     "title": "LG전자 (066570) 주요 지표 및 뉴스(2Q26 지배주주순이익 6,680억)",
+     "url": "https://home.imeritz.com/include/resource/research/WorkFlow/20260730173728431K_02.pdf"
+    }
+   ],
+   "status": "CONDITIONAL",
+   "strengtheners": [
+    "AIDC 누적 수주 3조원 초과를 회사 발표(primary)로 확인. 1H 6,000억 대비 한 분기 만에 5배",
+    "북미 5GW 장기 공급 본계약과 엔비디아 DSX Ready 인증(국내 유일), CDU 액체냉각 확장 협의",
+    "생산능력 2,200억원 추가 투자, 버지니아 공장 1H27 가동 목표, 2027년 조직개편으로 ES 산하 어플라이드사업부 신설",
+    "VS 3분기 최대 실적(영업이익 1,903억, 이익률 약 6.7%)",
+    "인도법인 83% 지분의 시장가치가 보통주 시가총액의 약 3분의 2(미검증 환산)",
+    "자사주 73만주 4Q 소각, 2027년 1,000억원 추가 환원 계획"
+   ],
+   "ticker": "066570.KS",
+   "uncertainty": "(1) 지배주주 순이익: 3Q 순이익 7,084억의 지배·비지배 구분을 확인하지 못했다. 1Q 약 8,157억과 2Q 6,680억은 메리츠 자료의 검색 요약에서 얻었고 원문 PDF는 접속 실패(ECONNRESET)로 읽지 못했다. DART 분기보고서는 직접 확인하지 못했다. (2) 4Q26 컨센서스(12월 기준)를 찾지 못했다. F3 판단은 DB의 10월 추정(2026E 영업이익 4.25조)에 의존한다. IBK의 '1H 2.7조/2H 0.7조'는 회사 발표 누적치(1~3Q 4.03조)와 맞지 않아 별도 기준으로 추정하고 사용하지 않았다. (3) 보통주 주식 수는 이전 판단의 시가총액에서 역산했고 우선주 가격은 미확인이다. EPS 분모 약 1.8억주(보통+우선)는 근사치다. (4) 인도법인 지분 가치는 비공식 집계 시가총액과 미검증 환율로 환산했다. (5) 배당 정책·DPS, OCF·CAPEX를 primary로 확인하지 못했다. 시나리오 분배금은 배당성향 25% 가정이다. (6) AIDC 마진과 연결 이익 기여(0.1~0.2조)는 분석자 추정이다. 시나리오는 확률 없는 민감도 격자다. 그룹 소속(K4)에서 단일 종목 알파를 상속하지 않는다(#400/#403).",
+   "validUntil": "2027-03-31",
+   "versusAlternatives": "HD현대일렉트릭·LS ELECTRIC은 같은 AI 인프라·전력 수요에 노출되어 있으나, 공급 병목에 따른 가격 결정력과 수주잔고가 이미 이익으로 확인되어 높은 배수를 받는다. LG전자는 AIDC 노출이 이익의 한 자릿수 %에 불과하고 PER 약 10배대라 'AI 인프라 저배수 경로'이지만 순수도는 낮다. 군집 노출을 원하면 LG전자는 대체재가 아니라 희석된 노출이다. KODEX 200 대비 LG전자 비중은 작고(정확한 비중 미확인), 그룹 장부에 이미 2.54%가 담겨 있다. 직접 장부에 추가하려면 그룹 비중 위에 별도 증거가 필요하나 현재는 조건 미충족이다. alpha-reliability 규칙상 증거가 비슷한 다른 이름으로 교체할 근거도 없다(왕복 비용 0.20% 매도세 포함). #409에 따라 이 판단은 그룹 장부(FOLLOW_GROUP_REBALANCE)를 바꾸지 않는다."
+  },
+  "quant": {
+   "cluster": "AI_INFRA_POWER_COOLING",
+   "groupBook": {
+    "action": "FOLLOW_GROUP_REBALANCE",
+    "member": true,
+    "researchSetOnly": null,
+    "route": "KR_K4_GROUP"
+   },
+   "invalidLegs": [],
+   "legs": [
+    "ocf_me",
+    "ret_12_1"
+   ],
+   "mom121": 0.7605140186915889,
+   "validLegs": [
+    "ocf_me",
+    "ret_12_1"
+   ]
+  },
+  "region": "KR",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "researchNotes": {
+   "concentration": {
+    "scope": "KR",
+    "source": "kr-integrated-alpha-portfolio-v1 post-outcome audit (#203, #206)",
+    "text": "통합 KR 포트폴리오의 초과성과는 2025-26년과 전기전자 산업에 집중됐다. KODEX 200은 삼성전자·SK하이닉스 비중이 크므로 같은 군집 종목의 직접 보유는 간접 노출과 합산해 판단"
+   },
+   "etf_same_exposure": {
+    "scope": "all",
+    "source": "followup_round8_v1 (#348), kr_us_exposure_preserving_v1 (#351)",
+    "text": "개별 종목·전략은 같은 노출의 ETF 혼합과 비교해야 한다. 산업 노출로 설명되는 수익은 종목 선택 우위가 아니다"
+   },
+   "event_as_trigger": {
+    "scope": "KR",
+    "source": "broad_alpha_screen_v1 (#327), corporate_event_outcome_v1, alpha_mechanism_sprint_v1 (#308)",
+    "text": "자사주·배당·잠정실적 등 기업 사건 단독으로는 지지된 초과수익이 없었다. 사건은 재분석 계기이며 매수 근거가 아니다"
+   },
+   "hold_on_missing": {
+    "scope": "held names",
+    "source": "kr-integrated-alpha-portfolio-v1 prelock availability (#202)",
+    "text": "정보 부재는 매도 근거가 아니다. 분석이 갱신되지 않은 보유 종목은 유지하고 재분석 대상으로 표시"
+   },
+   "industry_first_release": {
+    "scope": "MEMORY, semiconductors",
+    "source": "research/industry_first_release_v1 (#356)",
+    "text": "한국 반도체 수출액 최초 공표값은 사실상 최종값(개정 최대 0.2%). 수출 속보치를 그 시점 정보로 써도 개정 누출이 거의 없다. 단가·물량 구분 없이 금액만으로 이익을 추정하지 말 것"
+   },
+   "m3_backlog": {
+    "scope": "POWER_EQUIPMENT, SHIPBUILDING, 수주산업",
+    "source": "research/m3_backlog_v1 (#302)",
+    "text": "실제 수주잔고 예측이 이익 지속성 예측을 개선하지 못했다. 수주잔고 규모만으로 이익 지속을 주장하지 말고 수주 선가·원가·인식 시점·수금 조건을 함께 제시할 것"
+   },
+   "nonreliance": {
+    "scope": "US",
+    "source": "research/us_nonreliance_source_pilot_v1 (#375)",
+    "text": "SEC 8-K Item 4.02(과거 재무제표 비신뢰)·내부통제 중대한 취약점은 정보 신뢰성 문제다. 확인되면 AVOID_RELIABILITY 후보. 보도만 있고 원문이 없으면 원문 확인 전 판정 보류"
+   },
+   "within_industry": {
+    "scope": "KR",
+    "source": "kr-stock-within-industry-anatomy-v1 (#195)",
+    "text": "산업 수준 관계가 산업 내 종목 선택보다 뚜렷했다. 기업 우위를 주장하기 전에 산업의 수급·가격 국면을 먼저 판단"
+   }
+  },
+  "schema": "analysis-packet-v1",
+  "ticker": "066570.KS",
+  "trigger": "conditional: verify conditions for promotion or demotion"
+ },
+ "packetSha256": "23a7473aaf2f5ed2c6f25e9eff02e16717321cf06e7a973bb7996ef4ef8635db",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\n \"ticker\": \"066570.KS\",\n \"name\": \"LG전자\",\n \"asOf\": \"2026-12-09\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-09\", \"close\": 148400, \"currency\": \"KRW\"},\n \"industryMethod\": \"POWER_EQUIPMENT(AIDC 냉각·HVAC 부문 점검용)와 연결 전체 평가의 혼합이다. 연결 이익은 대부분 가전(HS)·TV(MS)·전장(VS)·인도법인에서 나오므로, 지배주주 EPS(보통주와 우선주 합산 분모)에 forward PER을 곱한 격자로 평가한다. ES 부문은 수주, 리드타임, 증설, 증설 후 마진을 점검 항목으로 둔다(#302: 수주 규모만으로 이익 지속을 주장하지 않는다). PER 방식은 순차입의 이자비용이 이미 순이익에 반영되어 있으므로 순현금 가산 항을 쓰지 않는다(netCashPerShare=null, 이중계산 방지).\",\n \"mechanism\": \"가전(HS)과 TV(MS)는 경기에 따라 오르내리는 저마진 이익을 낸다. 그 위에 전장(VS)과 ES(HVAC·AI 데이터센터 냉각)의 B2B 매출을 쌓아 이익 구성을 바꾸고, 이를 근거로 낮은 배수가 재평가되는 것이 수익원이다. 규모로 보면 AIDC는 2027년 연결 이익을 바꾸는 주동인이 아니다. AIDC 매출 1~2조원에 두 자릿수 초반 마진을 가정하면 영업이익 기여는 0.1~0.2조원으로, 연결 영업이익(2026E 약 4.25조)의 3~5%다(분석자 추정). 따라서 12~24개월 이익은 HS·VS·인도법인·이노텍이 결정하고, AIDC는 배수 재평가와 장기 옵션의 근거로 작동한다.\",\n \"chain\": \"AIDC 냉각 수주(3Q26 누적 3조원 초과, 북미 Air Control Concepts 5GW 장기 공급 계약; 회사 컨콜) → 리드타임 6~9개월(2차 출처) → 4Q26~2027 ES 매출 인식 → 생산능력(약 2,200억원 투자, 버지니아 거점 2027 가동 계획, 평택·창원 라인 신설; 수주에 맞춰 단계적 증설) → ES 마진(3Q26 영업이익 872억/매출 2.17조 = 4.0%) → 연결 영업이익(1~3Q26 누적 4.035조) → 지배주주 순이익(1~3Q 연결 순이익 2.495조 중 지배 약 2.15조, 비지배 약 0.35조로 약 14%가 이노텍·인도 소수주주 몫) → 배당(지배순이익에서 일회성을 뺀 금액의 25% 이상, 최소 1,000원; IR primary)과 자사주 소각(2026년 73만주 11월 소각 완료, 2027년 1,000억원 추가 환원)\",\n \"industryStructure\": \"가전은 글로벌 과점 구조이나 중국 업체(하이얼·미디어 등)와 가격 경쟁이 심하고, 북미 관세가 원가를 흔든다. TV는 패널 원가에 종속되어 구조적 저마진이다. 전장(VS)은 수주잔고형 사업으로, 3Q26 영업이익 1,903억, 이익률 약 6.7%로 분기 최대를 냈다. AIDC 냉각은 엔비디아 레퍼런스 인증, 칠러·CDU 품목, 북미 현지 생산이 진입 요건이다. 버티브·트레인·캐리어·존슨컨트롤즈 등 기존 HVAC 강자와 경쟁하며 LG는 후발 진입자다. 산업 수준에서는 한국 전기전자 업종의 2025~26 초과성과가 컸고(#203/#206), 산업 국면 판단이 종목 선택보다 우선한다(#195).\",\n \"structuralVsCyclical\": \"구조적 요인은 B2B(VS+ES) 비중 상승, 구독·온라인 채널, 인도법인 성장이다. 순환적 요인은 TV·패널 원가, 가전 수요, 물류비, 환율이다. 2026년 이익에는 일회성 요인이 섞여 있다. 2Q26에는 미국 관세 환급이 포함됐고(Dow Jones 보도, 규모 미확인), 4Q25 적자(-1,094억)는 구조조정 비용 영향을 받았다. 정상화 관점에서 2026년 지배순이익 약 2.2조원은 상단에 가깝다.\",\n \"currentState\": \"3Q26 확정실적(2026-10-28): 매출 23.82조(+8.9%), 영업이익 7,819억(+13.5%, 이익률 3.3%, 컨센서스 약 1.03조를 약 24% 하회)이다. 연결 순이익은 7,084억, 지배주주 순이익은 6,632억(+72.2%, RTTNews 2차 출처)이다. 1~3Q 연결 순이익은 1Q 1.005조, 2Q 0.781조, 3Q 0.708조로 합계 2.495조다. 지배순이익은 1Q 약 0.816조(메리츠 인용), 2Q 0.668조, 3Q 0.663조로 합계 약 2.15조다. 부문별 영업이익/매출은 HS 2,592억/7.04조, MS 1,467억/5.02조, VS 1,903억/2.83조, ES 872억/2.17조다. 재무상태: 자산 70.8조, 부채 41.2조, 자본 29.6조(비지배 포함), 현금 8.25조, 순차입금비율 16.4%(이전 판단 기준)로 순차입금 약 4.9조(분석자 환산)다. 주식 수는 11-30 기준 보통주 162,296,049주, 우선주 17,039,459주, 합계 179,335,508주다(IR primary, 11월 소각 반영). 4Q 가이던스는 TV 수요 전년 대비 감소, LCD 패널·메모리 원가 상승 압력, 전기차 수요 약세다. 기준가 148,400원은 실적 발표 후 약 25% 하락한 수준이다(#408에 따라 가격은 맥락일 뿐 근거가 아님).\",\n \"shareholderCash\": {\n  \"metric\": \"주주 귀속 현금 = 현금배당 지급액 + 자사주 매입(소각분). 영업현금흐름이 아니다.\",\n  \"annualValue\": 0.34,\n  \"unit\": \"KRW tn (2026 역년 지급 기준, 분석자 합산)\",\n  \"basis\": \"FY2025 결산배당(보통 850원, 우선 900원)은 약 0.154조, 2026 중간배당(500원)은 약 0.090조(Edaily 897억), 2026 자사주 매입은 0.100조로, 합계 약 0.34조원이다. 보통주와 우선주를 합친 시가총액(약 25조원, 우선주 가격 미확인)의 약 1.35%다. 배당 정책은 IR primary로 확인했다. FY2024~FY2026 동안 일회성을 제외한 지배주주 순이익의 25% 이상을 지급하고, 보통주 최소 1,000원을 보장한다. #413/#420/#422에 따라 OCF에서 유지 설비투자, 리스 원금, 이노텍·인도 소수지분 몫을 빼야 하나, 2026 OCF와 CAPEX의 primary 값은 확인하지 못했다(3Q 투자활동 현금흐름 -9,869억은 CAPEX가 아니다).\"\n },\n \"currentImplied\": {\n  \"metric\": \"지배주주 EPS(원, 지배순이익 / 보통+우선 1.793억주)\",\n  \"metricPeriod\": \"FY2027 (NTM 2027-01~12)\",\n  \"metricValue\": 13430,\n  \"impliedMultiple\": 11.05,\n  \"requiredToMatchEtf\": \"FY2027E 지배순이익 약 2.4조원은 분석자 환산치다. DB 2027E 영업이익 4.66조에 2026년 지배순이익/영업이익 비율 약 0.52를 곱했다. 이 기준에서 현재가는 forward PER 약 11배, 2026E(지배순이익 약 2.2조, EPS 약 12,270원) 기준 trailing PER 약 12배를 반영한다. 이전 판단의 'PER 약 10.5배'는 보통주 시가총액만을 전체 지배순이익과 나눈 오류였고, 정정 후 실제 배수는 더 높다. KODEX 200의 12개월 수익률을 r이라 하면, LG전자가 이를 따라잡으려면 2027-12 시점에 (FY2028 EPS × 배수 + 배당 약 2,800원)/148,400 − 1 ≥ r이어야 한다. 배수 11배가 유지되면 FY2028 지배순이익이 약 2.4조 × (1 + r) − 0.05조 이상이어야 한다. 예를 들어 r = 10%이면 약 2.6조원으로, 2026년 대비 약 +18%(일회성 제외 기준으로는 더 큼)다. 배수가 13배로 재평가되면 약 2.2조원 유지로 충분하다. 즉 ETF를 이기려면 이익이 일회성 없이 구조적으로 증가하거나 B2B 재평가가 일어나야 하며, 둘 다 현재 관측으로는 검증되지 않았다. KODEX 200의 forward 수익률 자체는 이번 분석에서 추정하지 않았다.\"\n },\n \"priceRequires\": \"보통주 시가총액은 162,296,049주 × 148,400원 = 약 24.1조원(IR 주식 수 primary)이다. 우선주 약 1,704만주를 더한 전체 지분가치는 우선주 할인에 따라 약 25조원 안팎이다. 현재가가 정당화되려면 2027 지배순이익이 일회성 없이 약 2.3~2.4조원을 내고 시장이 forward PER 11배를 유지해야 한다. 2026년 이익에는 2Q 관세 환급 같은 일회성이 섞여 있어, 2027년에 이를 대체할 본업 증익이 필요하다. 인도법인 83% 지분의 시장가치는 약 Rs 1.20 lakh crore(2026-11-09, Kotak Neo) × 83% ≈ Rs 1.0 lakh crore로, 환율 가정에 따라 약 15~17조원이다(미검증). 지주 할인 30%를 적용하면 약 11~12조원, 주당 약 6만~6.5만원으로 하방을 부분적으로 받친다. 인도 이익은 이미 연결 EPS에 포함되어 있으므로 시나리오 가격에 더하지 않는다.\",\n \"expectationGap\": \"시장은 3Q 이노텍 부진과 4Q 계절성에 반응해 가격을 약 25% 낮췄다. 반면 증권사들은 10월에 목표가를 올리며(DB 26.5만, 삼성 25만, 신한 29만, IBK 20만; 2차 출처) 2027년 이익과 AIDC로 시선을 옮겼다. 정정된 배수(forward 약 11배, trailing 약 12배)로 보면 현재가는 '이익 정체'보다 '2026 수준 유지와 소폭 성장'을 반영한다. 셀사이드 목표가는 PER 17~20배 수준의 재평가를 뜻하는데, AIDC 이익 기여가 3~5%에 그치는 점을 고려하면 이 재평가는 아직 이익으로 확인되지 않은 기대다. 갭을 좁힐 관측값은 세 가지다. (1) 4Q26 잠정실적에서 이노텍과 일회성을 제외한 본업 흐름, (2) 1H27 ES 매출 성장과 마진, (3) 2027년 HS 마진이 관세 환급 없이 유지되는지.\",\n \"cyclePosition\": \"ABOVE_MID\",\n \"dilutionAndReinvestment\": \"주식보상과 전환증권의 희석은 확인된 바가 없고 미미할 것으로 본다. 주식 수는 자사주 소각으로 감소 중이다. 2025-07에 보통주 76.1만주, 2026-11에 73.0만주를 소각했고, 2027년 1,000억원 환원이 모두 매입·소각이라면 약 0.67만주... 정정: 약 67만주(약 0.4%)가 줄어 시나리오 분모를 1.787억주로 두었다. 1,000억원이 배당과 매입 중 어디로 갈지는 미확정이다. 성장 재투자: AIDC 생산능력에 약 2,200억원(버지니아, 평택, 창원)을 쓰고, 증설 후 고정비가 ES 마진을 압박할 수 있다(3Q ES 마진이 신사업 대응 비용으로 전년 대비 하락). 연결 CAPEX(이노텍 포함)는 primary로 확인하지 못했다. 이노텍 CAPEX는 연결 현금흐름을 줄이지만 주주 몫은 약 41% 지분 비율만큼만 귀속된다.\",\n \"bestHorizonMonths\": 12,\n \"scenarioGrid\": [\n  {\n   \"name\": \"bear\",\n   \"horizonMonths\": 12,\n   \"metric\": \"지배주주 EPS(원, 지배순이익 / 보통+우선 약 1.787억주)\",\n   \"metricPeriod\": \"FY2028 (기간 말 2027-12 기준 NTM 2028-01~12)\",\n   \"metricValue\": 8950,\n   \"multiple\": 9,\n   \"multipleBasis\": \"LG전자 forward PER의 역사 범위 하단부다. 분석자 기억으로는 대략 7~14배이며 primary로 검증하지 못했다. 이익이 정상화 수준 이하로 떨어지는 국면에서는 배수가 이익만큼 압축되지 않으므로 최저치(7배)보다 높은 9배를 쓴다.\",\n   \"netCashPerShare\": null,\n   \"cumulativeDistributionsPerShare\": 2000,\n   \"impliedPrice\": 80550,\n   \"impliedTotalReturn\": -0.4437,\n   \"assumptions\": \"FY2028 지배순이익 1.6조원. 관세 환급 같은 일회성이 사라지고, 북미 관세와 중국 가격 경쟁으로 HS 마진이 2025년 수준으로 돌아가며, TV는 패널 원가 상승으로 적자를 낸다. 이노텍 부진이 지속되고, AIDC는 납기·증설 비용 때문에 ES 마진이 3% 아래에 머문다. 분배금은 FY2026 결산배당 약 1,500원(일회성을 넓게 제외해 배당 산정 이익이 낮게 잡힘)과 2027 중간배당 500원이다. 인도 지분 가치(지주 할인 후 주당 약 6만원대, 미검증)가 이 가격 아래를 일부 받친다.\"\n  },\n  {\n   \"name\": \"base\",\n   \"horizonMonths\": 12,\n   \"metric\": \"지배주주 EPS(원, 지배순이익 / 보통+우선 약 1.787억주)\",\n   \"metricPeriod\": \"FY2028 (기간 말 2027-12 기준 NTM 2028-01~12)\",\n   \"metricValue\": 13430,\n   \"multiple\": 11,\n   \"multipleBasis\": \"현재 forward PER 약 11배(FY2027E 기준, 분석자 환산)를 유지한다. 역사 범위(대략 7~14배, 미검증)의 중상단이다. 동종 비교로 보면 글로벌 가전 업체(월풀·일렉트로룩스·하이얼)의 forward PER은 대체로 한 자릿수 후반~10배대 초반으로 알려져 있으나, 이번 분석에서 primary로 확인하지 못했다.\",\n   \"netCashPerShare\": null,\n   \"cumulativeDistributionsPerShare\": 2800,\n   \"impliedPrice\": 147730,\n   \"impliedTotalReturn\": 0.0144,\n   \"assumptions\": \"FY2028 지배순이익 2.4조원으로, 2026E 약 2.2조에서 일회성 제외 후 소폭 증가한다. 가전·전장은 2026년 마진을 유지하고, AIDC 매출이 2027년 1~2조원으로 인식되나 연결 이익 기여는 0.1~0.2조다. 이노텍은 정상화된다. 분배금은 FY2026 결산배당 약 2,300원(일회성 제외 지배순이익 약 2.0조의 25% ≈ 주당 약 2,800원에서 이미 지급한 중간배당 500원을 뺀 값)과 2027 중간배당 500원이다. 배당 결정은 이사회 재량이라 미확정이다.\"\n  },\n  {\n   \"name\": \"bull\",\n   \"horizonMonths\": 12,\n   \"metric\": \"지배주주 EPS(원, 지배순이익 / 보통+우선 약 1.787억주)\",\n   \"metricPeriod\": \"FY2028 (기간 말 2027-12 기준 NTM 2028-01~12)\",\n   \"metricValue\": 17910,\n   \"multiple\": 13,\n   \"multipleBasis\": \"역사 범위 상단(약 14배, 미검증)에 근접한 재평가다. B2B(VS+ES) 이익 비중이 의미 있게 오르면 국내 전력·냉각 동종사(수십 배)와 가전 동종사(약 10배) 사이로 이동한다는 가설이며, 관측으로 검증되지 않았다.\",\n   \"netCashPerShare\": null,\n   \"cumulativeDistributionsPerShare\": 3000,\n   \"impliedPrice\": 232830,\n   \"impliedTotalReturn\": 0.5891,\n   \"assumptions\": \"FY2028 지배순이익 3.2조원. 1H27 ES 매출이 +30% 이상 늘고, CDU 액체냉각과 버지니아 현지 생산으로 ES 마진이 6% 이상으로 오른다. VS는 수주잔고 전환으로 한 자릿수 후반 마진을 내고, HS는 관세 영향을 현지 생산으로 흡수한다. 시장이 B2B 비중 상승을 인정해 PER 13배를 적용한다. 분배금은 FY2026 결산배당 약 2,500원과 2027 중간배당 500원이다.\"\n  }\n ],\n \"horizonView\": {\n  \"6\": \"4Q26 잠정실적(2027-01 초)은 계절성(연말 마케팅비, TV 수요 감소, 패널·메모리 원가)으로 약할 가능성이 크다. 1~3Q 누적 영업이익이 4.035조이므로 4Q 영업이익이 0.265조에 못 미치면 LGE-F3(4.3조)를 넘는다. 이는 재검토 사유일 뿐 논거 붕괴가 아니다. FY2026 배당 결정(일회성 제외 기준의 해석)과 3월 사업보고서의 지배순이익을 확인한다. #415에 따라 시장 타이밍으로 판단하지 않는다.\",\n  \"12\": \"기본 판단 기간이다. 1H27 ES 매출에서 AIDC 인식이 시작되는지(3Q26 수주분은 약 9개월 뒤인 2Q~3Q27부터), ES 마진이 3% 이상을 유지하는지, 버지니아 거점이 가동되는지, HS 마진이 관세 환급 없이 유지되는지를 본다. base 격자의 기대 수익은 약 +1%로 가격 매력은 중립 이하다.\",\n  \"24\": \"2028년 이익은 AIDC가 반복 수주로 이어지는지와 VS 수주잔고 전환에 좌우된다. B2B 이익 비중이 약 40%를 넘는 것이 관측되면 배수 재평가 가설을 다시 검토한다.\",\n  \"36\": \"AIDC 수주가 5GW 단일 대형 계약에 그치는지, 다수 고객의 반복 수주로 넓어지는지가 B2B 재평가의 지속성을 가른다. 인도법인의 성장과 추가 지분 매각 여부도 주주가치에 영향을 준다.\",\n  \"60\": \"가전·TV의 구조적 저마진과 중국 경쟁이 장기 상한이다. B2B(전장+HVAC) 비중이 이익의 절반을 넘으면 배수 체계가 바뀔 수 있으나, 현재 관측으로 검증되지 않은 가설이다.\"\n },\n \"falsifiers\": [\n  {\n   \"id\": \"LGE-F1\",\n   \"metric\": \"ES division operating margin (%)\",\n   \"comparator\": \"<\",\n   \"threshold\": 3.0,\n   \"unit\": \"%\",\n   \"source\": \"LG전자 분기 실적 IR(사업본부별 실적)\",\n   \"checkAt\": \"매 분기(다음: 2027-01 말 4Q26 확정실적)\",\n   \"thresholdBasis\": \"ANALYST_HYPOTHESIS\",\n   \"onCross\": \"REVIEW\",\n   \"observed\": 4.02,\n   \"observedPeriodEnd\": \"2026-09-30\",\n   \"observedDisclosedOn\": \"2026-10-28\"\n  },\n  {\n   \"id\": \"LGE-F2\",\n   \"metric\": \"AIDC cumulative orders (KRW tn) by 2Q27\",\n   \"comparator\": \"<\",\n   \"threshold\": 3.0,\n   \"unit\": \"KRW tn\",\n   \"source\": \"LG전자 IR·실적 발표\",\n   \"checkAt\": \"2Q27 results (2027-07)\",\n   \"thresholdBasis\": \"ANALYST_HYPOTHESIS\",\n   \"onCross\": \"REVIEW\",\n   \"observed\": 3.0,\n   \"observedPeriodEnd\": \"2026-09-30\",\n   \"observedDisclosedOn\": \"2026-10-28\"\n  },\n  {\n   \"id\": \"LGE-F3\",\n   \"metric\": \"consolidated operating profit FY2026 (KRW tn)\",\n   \"comparator\": \"<\",\n   \"threshold\": 4.3,\n   \"unit\": \"KRW tn\",\n   \"source\": \"4Q26 잠정실적 공시\",\n   \"checkAt\": \"2027-01\",\n   \"thresholdBasis\": \"ANALYST_HYPOTHESIS\",\n   \"onCross\": \"REVIEW\",\n   \"observed\": null,\n   \"observedPeriodEnd\": null,\n   \"observedDisclosedOn\": null\n  },\n  {\n   \"id\": \"LGE-F4\",\n   \"metric\": \"ES division revenue YoY growth, 1H27 (%)\",\n   \"comparator\": \"<\",\n   \"threshold\": 10,\n   \"unit\": \"%\",\n   \"source\": \"LG전자 1Q27·2Q27 실적 IR\",\n   \"checkAt\": \"2027-07 (2Q27 확정실적)\",\n   \"thresholdBasis\": \"ANALYST_HYPOTHESIS\",\n   \"onCross\": \"REVIEW\",\n   \"observed\": null,\n   \"observedPeriodEnd\": null,\n   \"observedDisclosedOn\": null\n  },\n  {\n   \"id\": \"LGE-F6\",\n   \"metric\": \"FY2027 net income attributable to owners of the parent (KRW tn)\",\n   \"comparator\": \"<\",\n   \"threshold\": 1.8,\n   \"unit\": \"KRW tn\",\n   \"source\": \"LG전자 2027 사업보고서·4Q27 실적\",\n   \"checkAt\": \"2028-01 (4Q27 확정실적), 2028-03 사업보고서\",\n   \"thresholdBasis\": \"ANALYST_HYPOTHESIS\",\n   \"onCross\": \"REVIEW\",\n   \"observed\": null,\n   \"observedPeriodEnd\": null,\n   \"observedDisclosedOn\": null\n  }\n ],\n \"strengtheners\": [\n  \"AIDC 누적 수주 3조원 초과와 북미 5GW 장기 공급 계약을 회사 실적 발표에서 확인했다(1H 약 6,000억 대비 한 분기 만에 약 5배)\",\n  \"엔비디아 레퍼런스 인증과 CDU 액체냉각 품목 확장 협의, 버지니아·평택·창원 증설 약 2,200억원\",\n  \"VS 3분기 최대 실적(영업이익 1,903억, 이익률 약 6.7%)\",\n  \"배당 정책이 지배순이익(일회성 제외)의 25% 이상과 최소 1,000원으로 명시되어 있다(IR primary). 2026 이익이 증가했으므로 FY2026 DPS가 2025년 1,350원보다 크게 늘어날 여지가 있다\",\n  \"자사주 소각으로 주식 수 감소: 2026-11에 73만주(보통 58.9만, 우선 14.2만) 소각을 완료했고, 2027년 1,000억원 추가 환원 계획이 있다\",\n  \"인도법인 83% 지분의 시장가치(약 15~17조원, 미검증 환산)가 보통주 시가총액의 약 3분의 2다\"\n ],\n \"risks\": [\n  \"4Q 계절성: 4Q25 영업적자 1,094억 전례가 있고, 4Q26에는 TV 수요 감소와 패널·메모리 원가 상승이 예고됐다. 4Q 영업이익이 0.265조에 못 미치면 LGE-F3를 넘는다\",\n  \"2026 이익에 섞인 일회성(2Q 미국 관세 환급, 규모 미확인)이 2027년에 빠지면서 증익 기저가 높아진다\",\n  \"LG이노텍 실적 변동과 환율(3Q 컨센서스 미달의 주원인)\",\n  \"ES 마진이 신사업 비용으로 이미 하락했고(3Q 4.0%), 증설 후 고정비 부담이 있다\",\n  \"AIDC 수주가 소수 대형 고객에 집중되어 있다. 북미 5GW 장기 공급계약이 해지·축소되면(공시 또는 회사 확인) 재분석한다. 사건형이므로 falsifier에서 risk로 옮겼다(구 LGE-F5)\",\n  \"북미 관세와 중국 가전 가격 경쟁\",\n  \"순차입 상태(순차입금 약 4.9조, 분석자 환산)라 하방에서 레버리지가 이익 변동을 키운다\",\n  \"인도법인 추가 지분 매각이나 지배구조 변화로 연결 이익에서 지배주주 몫이 더 줄 수 있다\",\n  \"AI_INFRA_POWER_COOLING 군집 내 다른 보유 종목과의 경제적 중복(다만 LG전자의 AIDC 노출은 희석되어 있다)\"\n ],\n \"versusAlternatives\": \"HD현대일렉트릭과 LS ELECTRIC은 같은 AI 인프라·전력 수요에 노출되어 있다. 이들은 공급 병목에 따른 가격 결정력이 이익으로 확인되어 높은 배수를 받는다. LG전자는 AIDC가 이익의 한 자릿수 %에 불과해 군집 노출로서는 희석된 대체재이고, 가전 동종사 대비로는 정정된 배수(forward 약 11배)상 뚜렷이 싸지 않다. KODEX 200은 삼성전자·SK하이닉스 비중이 크고 LG전자 비중은 작다(정확한 비중 미확인). base 격자 기대 수익이 약 +1%이므로, 같은 산업 노출을 ETF로 갖는 것 대비 직접 보유의 초과 근거는 현재 없다(#348/#351). 그룹 장부에는 이미 2.54%가 담겨 있고 #409에 따라 이 판단으로 그룹 장부(FOLLOW_GROUP_REBALANCE)를 바꾸지 않는다. alpha-reliability 규칙상 증거가 비슷한 다른 이름으로 교체할 근거도 없다(왕복 비용, 매도세 0.20% 포함).\",\n \"status\": \"PRICE_UNATTRACTIVE\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\n   \"text\": \"1~3Q26 지배주주 순이익(1Q 약 0.816조, 2Q 0.668조, 3Q 0.663조, 합계 약 2.15조)을 DART 3분기보고서(2026-11 공시) 연결손익계산서의 '지배기업 소유주지분'으로 확인한다. 이번 분석에서 시도했으나 1Q·2Q는 증권사 인용, 3Q는 RTTNews 2차 출처만 확인했고, 회사 3Q 실적 PDF는 파싱에 실패했다.\",\n   \"type\": \"FACT_VERIFICATION\",\n   \"by\": \"2026-12-31\"\n  },\n  {\n   \"text\": \"2Q26 미국 관세 환급 등 2026년 일회성 이익의 규모를 확인한다(정상화 이익과 배당 산정 기준에 필요).\",\n   \"type\": \"FACT_VERIFICATION\",\n   \"by\": \"2027-01-31\"\n  },\n  {\n   \"text\": \"FY2026 지배주주 순이익 2.0조원 이상(4Q 지배순이익 약 -0.15조 이상이면 충족). 2026 사업보고서로 확인한다. 하방 판단의 재료이며 매수를 막는 조건이 아니다.\",\n   \"type\": \"FUTURE_EVENT\",\n   \"by\": \"2027-03-31\"\n  },\n  {\n   \"text\": \"4Q26 잠정실적이 LGE-F3를 넘는 경우 원인을 분해한다. 계절성·이노텍·일회성 비용이면 유지, HS·VS 본업 마진 훼손이면 bear 쪽으로 이동한다.\",\n   \"type\": \"FUTURE_EVENT\",\n   \"by\": \"2027-01-31\"\n  },\n  {\n   \"text\": \"AIDC 수주의 2027 매출 인식: 1Q27·2Q27 ES 매출에서 실제 인식을 확인한다(LGE-F4와 연동).\",\n   \"type\": \"FUTURE_EVENT\",\n   \"by\": \"2027-07-31\"\n  },\n  {\n   \"text\": \"FY2026 결산배당 결정: 일회성 제외 지배순이익의 25% 이상 정책이 주당 약 2,800원(중간배당 포함) 수준으로 이행되는지 확인한다(이사회, 통상 1~2월).\",\n   \"type\": \"FUTURE_EVENT\",\n   \"by\": \"2027-02-28\"\n  }\n ],\n \"cluster\": \"AI_INFRA_POWER_COOLING\",\n \"horizon\": \"12개월(기본), 24~36개월 B2B 재평가 점검\",\n \"validUntil\": \"2027-03-31\",\n \"nextEvent\": {\"date\": \"2027-01\", \"event\": \"4Q26 잠정실적(통상 1월 첫째 주), 1월 말 확정실적·사업본부별 실적·FY2026 배당 결정\"},\n \"sources\": [\n  {\"title\": \"LG전자 IR 주식 정보(발행주식 수, 소각 이력, 배당 이력, 배당 정책)\", \"url\": \"https://www.lg.com/global/investor-relations/stock-information/\", \"publisher\": \"LG Electronics\", \"published\": \"2026-11-30 (주식 수 기준일, 페이지 갱신일 미표기)\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"LG Electronics Releases Third Quarter 2026 Financial Results\", \"url\": \"https://www.lg.com/global/newsroom/news/corporate/lg-electronics-releases-third-quarter-2026-financial-results/\", \"publisher\": \"LG Electronics\", \"published\": \"2026-10-28\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Q3 2026 Earnings Release (PDF, 파싱 실패, 검색 요약으로 연결 순이익 2Q 781.3/3Q 708.4십억원 확인)\", \"url\": \"https://www.lge.co.kr/kr/upload/admin/investment/result/2026_Q3_Earnings_Release_of_LGE_EN.pdf\", \"publisher\": \"LG Electronics\", \"published\": \"2026-10-28\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"LG Electronics Releases First Quarter 2026 Financial Results\", \"url\": \"https://www.lg.com/global/newsroom/news/corporate/lg-electronics-releases-first-quarter-2026-financial-results/\", \"publisher\": \"LG Electronics\", \"published\": \"2026-04-29\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"LG Electronics Q3 Operating Profit Rises (지배주주 순이익 6,632억)\", \"url\": \"https://www.rttnews.com/3703878/lg-electronics-q3-operating-profit-rises.aspx\", \"publisher\": \"RTTNews\", \"published\": \"2026-10-28\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"LG Electronics Posts Solid Quarterly Net Profit (2Q26, 관세 환급 일회성 언급)\", \"url\": \"https://www.morningstar.com/news/dow-jones/202607301570/lg-electronics-posts-solid-quarterly-net-profit\", \"publisher\": \"Dow Jones / Morningstar\", \"published\": \"2026-07-30\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Earnings call transcript: LG Electronics posts solid Q3 2026 growth\", \"url\": \"https://ng.investing.com/news/stock-market-news/earnings-call-transcript-lg-electronics-posts-solid-q3-2026-growth-93CH-2761993\", \"publisher\": \"Investing.com\", \"published\": \"2026-10-28\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"LG전자 2026년 3분기 실적 발표: 매출·영업이익 동반 성장\", \"url\": \"https://kr.investing.com/news/transcripts/article-93CH-2145027\", \"publisher\": \"Investing.com\", \"published\": \"2026-10-28\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"LG Electronics interim dividend 500 won, buyback completed, 2027 return plan\", \"url\": \"https://en.edaily.co.kr/news/eda202607295670/\", \"publisher\": \"Edaily\", \"published\": \"2026-07-29\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"LG전자 영업익 4조 뚫었다… 전장이 끌고 냉각설비로 점프\", \"url\": \"https://www.fnnews.com/news/202610281814014228\", \"publisher\": \"파이낸셜뉴스\", \"published\": \"2026-10-28\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"LG전자 2026년 3분기 실적발표 컨퍼런스콜 전문\", \"url\": \"https://www.thelec.kr/news/articleView.html?idxno=64461\", \"publisher\": \"디일렉\", \"published\": \"2026-10-28\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"LG전자, 3분기 실적 부진에도 목표가 상향···AI 냉각솔루션 기대\", \"url\": \"https://newsway.co.kr/news/view?ud=2026102908434440424\", \"publisher\": \"뉴스웨이\", \"published\": \"2026-10-29\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"AIDC 냉각 수주 3조·로봇 부품 양산 채비…LG전자, 미래사업 속도전\", \"url\": \"https://www.ddaily.co.kr/page/view/2026111918084312983\", \"publisher\": \"디지털데일리\", \"published\": \"2026-11-20\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"LG전자 (066570) 주요 지표 및 뉴스(2Q26 지배주주순이익 6,680억)\", \"url\": \"https://home.imeritz.com/include/resource/research/WorkFlow/20260730173728431K_02.pdf\", \"publisher\": \"메리츠증권\", \"published\": \"2026-07-30\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"LG Electronics shares in focus: promoters to sell 2% stake\", \"url\": \"https://www.businesstoday.in/markets/stocks/story/lg-electronics-shares-in-focus-promoters-to-sell-2-stake-stock-up-11-in-a-month-569564-2026-11-26\", \"publisher\": \"Business Today\", \"published\": \"2026-11-26\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"LG Electronics India Share Price (시가총액 Rs 120,292 crore, 2026-11-09)\", \"url\": \"https://www.kotakneo.com/stocks/lg-electronics-india-share-price/\", \"publisher\": \"Kotak Neo\", \"published\": \"2026-11-09\", \"accessed\": \"2026-12-09\", \"primary\": false}\n ],\n \"uncertainty\": \"(1) 지배주주 순이익: 3Q 6,632억은 RTTNews(2차 출처)이며, 연결 순이익 7,084억과의 차이(약 450억)가 비지배 몫이라는 해석과 일치한다. 1Q 약 0.816조와 2Q 0.668조는 증권사 인용이다. DART 분기보고서와 회사 3Q PDF(압축 스트림이라 파싱 실패)는 직접 읽지 못했다. (2) 4Q26 12월 컨센서스를 찾지 못했다. FY2027E 지배순이익 약 2.4조는 DB 10월 영업이익 추정 4.66조에 2026 지배순이익/영업이익 비율(약 0.52)을 곱한 분석자 환산이다. (3) 2Q26 관세 환급 일회성의 규모를 확인하지 못해 정상화 이익과 FY2026 배당 산정 기준이 불확실하다. 시나리오 분배금(2,000/2,800/3,000원)은 정책(25% 이상, 최소 1,000원)에 기반한 가정이다. (4) 우선주 가격을 확인하지 못해 전체 지분가치는 근사치다. EPS 분모는 보통+우선 1.787억주(2027 매입 가정 반영)이며, 우선주 배당 우대(+50원)는 무시했다. (5) forward PER의 역사 범위(약 7~14배)와 동종사 배수는 분석자 기억이며 primary로 검증하지 못했다. (6) 인도 지분 가치는 11-09 시가총액과 미검증 환율(INR/KRW 약 15~17)로 환산했다. (7) 순차입금 약 4.9조는 순차입금비율 16.4% × 자본 29.6조로 환산한 값이고, OCF와 CAPEX는 미확인이다. (8) LGE-F2의 observed 3.0은 '3조원 초과'의 하한값이다. (9) 시나리오는 확률 없는 민감도 격자이며, 그룹(K4) 소속에서 단일 종목 알파를 상속하지 않는다(#400/#403).\",\n \"changesVsPrior\": \"status를 CONDITIONAL에서 PRICE_UNATTRACTIVE로 바꾼다. 직접 장부 판단에만 해당하며, #409에 따라 그룹 장부(FOLLOW_GROUP_REBALANCE)는 바꾸지 않는다. #202에 따라 이는 그룹 장부의 매도 근거도 아니다. 이유는 다음과 같다. (a) 시점 규약 정정: 이전 격자는 24개월 기간 말에 FY2028 EPS를 썼으나 이는 기간 말 기준 trailing이었다. v2 규약에 맞춰 bestHorizonMonths를 12로, 지표를 FY2028(기간 말 2027-12 기준 NTM)로 바꿨다. AIDC 인식, 버지니아 가동, HS 정상화 여부가 2027년 안에 관측되기 때문이다. (b) 배수 정정: IR에서 주식 수를 primary로 확인했다(보통 162,296,049주, 우선 17,039,459주, 11월 소각 반영). 이전의 'PER 약 10.5배'는 보통주 시가총액만을 전체 지배순이익과 나눈 오류였고, 정정하면 trailing 약 12배, forward 약 11배다. 따라서 현재가는 '이익 정체'가 아니라 '2026 수준 유지와 소폭 성장'을 반영한다. (c) base 격자 수익은 +1.4%(이전 -1.2%)로, 사실 확인이 남아서가 아니라 가격 때문에 매력이 없다. bear(-44%)와 bull(+59%)의 폭은 비슷하다. (d) 새로 확인한 사실: 배당 정책(일회성 제외 지배순이익의 25% 이상, 최소 1,000원, 연 2회)과 FY2025 DPS 1,350원, 지배순이익 1~3Q 약 2.15조(3Q 6,632억은 2차 출처), 연결 순이익 1~3Q 2.495조(비지배 약 14%), 2Q 관세 환급 일회성, 순차입금 약 4.9조. 이에 따라 cyclePosition을 ABOVE_MID로 두었다. (e) 조건을 유형별로 나눴다. 1~3Q 지배순이익과 일회성 규모는 FACT_VERIFICATION이고, FY2026 2.0조, ES 인식, F3 원인 분해, 배당 결정은 매수를 막지 않는 FUTURE_EVENT다. (f) 사건형 LGE-F5(5GW 계약 해지)는 v2 규칙에 따라 risks로 옮겼고, 수치형 LGE-F6(FY2027 지배순이익 < 1.8조)을 추가했다. F1~F4의 임계는 바꾸지 않았다(사후 목표 이동 방지). F2에는 하한값 3.0을 observed로 기록했다. (g) netCashPerShare를 null로 둔 근거를 명시했다(PER 방식에서 순차입금을 차감하면 이중계산). (h) validUntil 2027-03-31은 유지한다.\"\n}",
+ "rawResponseSha256": "81480d6af80bfa8d86f61a7fa9629551fea31f25addd5fc1d7f2ae416589e420",
+ "runner": "claude-cli headless, web tools only, turns=15, reportedCostUsd=0.9358882",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T15:27:50+00:00",
+ "ticker": "066570.KS",
+ "valid": true
+}

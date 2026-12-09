@@ -39,6 +39,7 @@
   "evidenceMargin": 0.0,
   "noTradeBand": 0.005,
   "reduceFraction": 0.5,
+  "reratingDependentFactor": 0.5,
   "sizing": {
    "CONDITIONAL_FUTURE_EVENTS_ONLY": 0.5,
    "OTHER": 0.0,
@@ -65,6 +66,7 @@
    "evidenceMargin": "2pp/yr buffer for scenario error, a stated assumption",
    "heldGroupMembers": "members already held are not sold because the full K4 cannot be BUILT at this capital (#355: information validity is not replacement validity; Codex 7550900870)",
    "qqq": "QQQ is compared, not held by default: IAR ranked it above SPMO without confirmation, and it adds AI-compute concentration (NVDA 8.1%, reliability event) that SPY+SPMO already carry",
+   "reratingDependentFactor": "a direct position whose base case earns more than half of its return from a higher valuation multiple is sized at half its tier: the multiple is the least observable part of a scenario (#410 normal-earnings failure; no study here establishes multiple reversion). Hypothesis, fixed before any return was read",
    "strategySleeve": "group premia are portfolio-level evidence (GAB/IAR): implemented as the original group book (K4) or the ETF IAR tested (SPMO 20%, the IAR 80/20 design); 30% KR is a research risk budget, owner to set"
   }
  },
@@ -73,34 +75,15 @@
   "KR": [
    {
     "capital": 10000000,
-    "coreWeight": 0.848,
+    "coreWeight": 0.873,
     "direct": {
-     "000270.KS": 0.025,
-     "005930.KS": 0.025,
+     "000270.KS": 0.0125,
+     "005930.KS": 0.0125,
      "055550.KS": 0.025,
-     "105560.KS": 0.025,
-     "267260.KS": 0.025,
+     "105560.KS": 0.05,
      "271560.KS": 0.025
     },
     "notChosen": [
-     {
-      "action": "NOT_BOUGHT",
-      "etfComparison": {
-       "baseAnnualised": 0.049,
-       "bearAnnualised": -0.233,
-       "bullAnnualised": 0.627,
-       "etfReference": 0.07191417566892921,
-       "etfReferenceSource": "069500.KS agent analysis base case",
-       "excessOverHurdle": -0.026,
-       "horizonMonths": 12,
-       "hurdle": 0.075,
-       "passes": false,
-       "reason": "base case does not clear ETF reference + margin + amortised round trip"
-      },
-      "ticker": "000660.KS",
-      "tier": "SUPPORT_SUFFICIENT",
-      "why": "base case does not clear ETF reference + margin + amortised round trip"
-     },
      {
       "action": "NOT_BOUGHT",
       "etfComparison": {
@@ -136,10 +119,48 @@
       "ticker": "066570.KS",
       "tier": "CONDITIONAL_FUTURE_EVENTS_ONLY",
       "why": "base case does not clear ETF reference + margin + amortised round trip"
+     },
+     {
+      "action": "NOT_BOUGHT",
+      "etfComparison": {
+       "baseAnnualised": 0.1779,
+       "bearAnnualised": -0.3606,
+       "bullAnnualised": 0.7913,
+       "etfReference": 0.07191417566892921,
+       "etfReferenceSource": "069500.KS agent analysis base case",
+       "excessOverHurdle": 0.1029,
+       "horizonMonths": 12,
+       "hurdle": 0.075,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "ticker": "267260.KS",
+      "tier": "CONDITIONAL_FUTURE_EVENTS_ONLY",
+      "why": "one share (507,000) exceeds 1.5x the 2.50% target at this capital; the weight stays in 069500.KS"
+     },
+     {
+      "action": "NOT_BOUGHT",
+      "etfComparison": {
+       "baseAnnualised": 0.121,
+       "bearAnnualised": -0.308,
+       "bullAnnualised": 1.005,
+       "etfReference": 0.07191417566892921,
+       "etfReferenceSource": "069500.KS agent analysis base case",
+       "excessOverHurdle": 0.046,
+       "horizonMonths": 12,
+       "hurdle": 0.075,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "ticker": "000660.KS",
+      "tier": "SUPPORT_SUFFICIENT",
+      "why": "one share (1,229,000) exceeds 1.5x the 5.00% target at this capital; the weight stays in 069500.KS"
      }
     ],
     "notes": [
-     "K4 group sleeve not implementable at 10,000,000 (integer-share deviation 65.2% > 10%; compact book active share 75.5% too far from K4); its 30% stays in 069500.KS"
+     "K4 group sleeve not implementable at 10,000,000 (integer-share deviation 65.2% > 10%; compact book active share 75.5% too far from K4); its 30% stays in 069500.KS",
+     "005930.KS: more than half of the base case is multiple expansion (2.16 -> 4.0); size x0.5",
+     "000270.KS: more than half of the base case is multiple expansion (3.16 -> 4.0); size x0.5"
     ],
     "promoted": [
      "000270.KS",
@@ -148,7 +169,6 @@
      "055550.KS",
      "066570.KS",
      "069500.KS",
-     "105560.KS",
      "267260.KS",
      "271560.KS"
     ],
@@ -157,34 +177,17 @@
    },
    {
     "capital": 50000000,
-    "coreWeight": 0.848,
+    "coreWeight": 0.798,
     "direct": {
-     "000270.KS": 0.025,
-     "005930.KS": 0.025,
+     "000270.KS": 0.0125,
+     "000660.KS": 0.05,
+     "005930.KS": 0.0125,
      "055550.KS": 0.025,
-     "105560.KS": 0.025,
+     "105560.KS": 0.05,
      "267260.KS": 0.025,
      "271560.KS": 0.025
     },
     "notChosen": [
-     {
-      "action": "NOT_BOUGHT",
-      "etfComparison": {
-       "baseAnnualised": 0.049,
-       "bearAnnualised": -0.233,
-       "bullAnnualised": 0.627,
-       "etfReference": 0.07191417566892921,
-       "etfReferenceSource": "069500.KS agent analysis base case",
-       "excessOverHurdle": -0.026,
-       "horizonMonths": 12,
-       "hurdle": 0.075,
-       "passes": false,
-       "reason": "base case does not clear ETF reference + margin + amortised round trip"
-      },
-      "ticker": "000660.KS",
-      "tier": "SUPPORT_SUFFICIENT",
-      "why": "base case does not clear ETF reference + margin + amortised round trip"
-     },
      {
       "action": "NOT_BOUGHT",
       "etfComparison": {
@@ -223,7 +226,9 @@
      }
     ],
     "notes": [
-     "K4 group sleeve not implementable at 50,000,000 (integer-share deviation 23.7% > 10%; compact book active share 52.7% too far from K4); its 30% stays in 069500.KS"
+     "K4 group sleeve not implementable at 50,000,000 (integer-share deviation 23.7% > 10%; compact book active share 52.7% too far from K4); its 30% stays in 069500.KS",
+     "005930.KS: more than half of the base case is multiple expansion (2.16 -> 4.0); size x0.5",
+     "000270.KS: more than half of the base case is multiple expansion (3.16 -> 4.0); size x0.5"
     ],
     "promoted": [
      "000270.KS",
@@ -232,7 +237,6 @@
      "055550.KS",
      "066570.KS",
      "069500.KS",
-     "105560.KS",
      "267260.KS",
      "271560.KS"
     ],
@@ -241,34 +245,17 @@
    },
    {
     "capital": 100000000,
-    "coreWeight": 0.548,
+    "coreWeight": 0.498,
     "direct": {
-     "000270.KS": 0.025,
-     "005930.KS": 0.025,
+     "000270.KS": 0.0125,
+     "000660.KS": 0.05,
+     "005930.KS": 0.0125,
      "055550.KS": 0.025,
-     "105560.KS": 0.025,
+     "105560.KS": 0.05,
      "267260.KS": 0.025,
      "271560.KS": 0.025
     },
     "notChosen": [
-     {
-      "action": "NOT_BOUGHT",
-      "etfComparison": {
-       "baseAnnualised": 0.049,
-       "bearAnnualised": -0.233,
-       "bullAnnualised": 0.627,
-       "etfReference": 0.07191417566892921,
-       "etfReferenceSource": "069500.KS agent analysis base case",
-       "excessOverHurdle": -0.026,
-       "horizonMonths": 12,
-       "hurdle": 0.075,
-       "passes": false,
-       "reason": "base case does not clear ETF reference + margin + amortised round trip"
-      },
-      "ticker": "000660.KS",
-      "tier": "SUPPORT_SUFFICIENT",
-      "why": "base case does not clear ETF reference + margin + amortised round trip"
-     },
      {
       "action": "NOT_BOUGHT",
       "etfComparison": {
@@ -307,7 +294,9 @@
      }
     ],
     "notes": [
-     "K4 full book not implementable at 100,000,000 (deviation 17.7%); compact top-71 K4 used (active share vs K4 17.2% <= 25%); K4 evidence is NOT attributed to it"
+     "K4 full book not implementable at 100,000,000 (deviation 17.7%); compact top-71 K4 used (active share vs K4 17.2% <= 25%); K4 evidence is NOT attributed to it",
+     "005930.KS: more than half of the base case is multiple expansion (2.16 -> 4.0); size x0.5",
+     "000270.KS: more than half of the base case is multiple expansion (3.16 -> 4.0); size x0.5"
     ],
     "promoted": [
      "000270.KS",
@@ -316,7 +305,6 @@
      "055550.KS",
      "066570.KS",
      "069500.KS",
-     "105560.KS",
      "267260.KS",
      "271560.KS"
     ],
@@ -325,34 +313,17 @@
    },
    {
     "capital": 300000000,
-    "coreWeight": 0.548,
+    "coreWeight": 0.498,
     "direct": {
-     "000270.KS": 0.025,
-     "005930.KS": 0.025,
+     "000270.KS": 0.0125,
+     "000660.KS": 0.05,
+     "005930.KS": 0.0125,
      "055550.KS": 0.025,
-     "105560.KS": 0.025,
+     "105560.KS": 0.05,
      "267260.KS": 0.025,
      "271560.KS": 0.025
     },
     "notChosen": [
-     {
-      "action": "NOT_BOUGHT",
-      "etfComparison": {
-       "baseAnnualised": 0.049,
-       "bearAnnualised": -0.233,
-       "bullAnnualised": 0.627,
-       "etfReference": 0.07191417566892921,
-       "etfReferenceSource": "069500.KS agent analysis base case",
-       "excessOverHurdle": -0.026,
-       "horizonMonths": 12,
-       "hurdle": 0.075,
-       "passes": false,
-       "reason": "base case does not clear ETF reference + margin + amortised round trip"
-      },
-      "ticker": "000660.KS",
-      "tier": "SUPPORT_SUFFICIENT",
-      "why": "base case does not clear ETF reference + margin + amortised round trip"
-     },
      {
       "action": "NOT_BOUGHT",
       "etfComparison": {
@@ -390,7 +361,10 @@
       "why": "base case does not clear ETF reference + margin + amortised round trip"
      }
     ],
-    "notes": [],
+    "notes": [
+     "005930.KS: more than half of the base case is multiple expansion (2.16 -> 4.0); size x0.5",
+     "000270.KS: more than half of the base case is multiple expansion (3.16 -> 4.0); size x0.5"
+    ],
     "promoted": [
      "000270.KS",
      "005930.KS",
@@ -398,7 +372,6 @@
      "055550.KS",
      "066570.KS",
      "069500.KS",
-     "105560.KS",
      "267260.KS",
      "271560.KS"
     ],
@@ -409,11 +382,31 @@
   "US": [
    {
     "capital": 10000,
-    "coreWeight": 0.773,
+    "coreWeight": 0.673,
     "direct": {
-     "MU": 0.025
+     "AMZN": 0.025,
+     "BKNG": 0.05,
+     "GOOGL": 0.05
     },
     "notChosen": [
+     {
+      "action": "NOT_BOUGHT",
+      "etfComparison": {
+       "baseAnnualised": 0.1038,
+       "bearAnnualised": -0.3756,
+       "bullAnnualised": 0.9036,
+       "etfReference": 0.10634533487514641,
+       "etfReferenceSource": "SPY agent analysis base case",
+       "excessOverHurdle": -0.0042,
+       "horizonMonths": 12,
+       "hurdle": 0.108,
+       "passes": false,
+       "reason": "base case does not clear ETF reference + margin + amortised round trip"
+      },
+      "ticker": "MU",
+      "tier": "CONDITIONAL_FUTURE_EVENTS_ONLY",
+      "why": "base case does not clear ETF reference + margin + amortised round trip"
+     },
      {
       "action": "NOT_BOUGHT",
       "etfComparison": {
@@ -449,13 +442,54 @@
       "ticker": "ABBV",
       "tier": "CONDITIONAL_FUTURE_EVENTS_ONLY",
       "why": "base case does not clear ETF reference + margin + amortised round trip"
+     },
+     {
+      "action": "NOT_BOUGHT",
+      "etfComparison": {
+       "baseAnnualised": 0.1628,
+       "bearAnnualised": -0.0791,
+       "bullAnnualised": 0.3711,
+       "etfReference": 0.10634533487514641,
+       "etfReferenceSource": "SPY agent analysis base case",
+       "excessOverHurdle": 0.0556,
+       "horizonMonths": 24,
+       "hurdle": 0.1072,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "ticker": "MSFT",
+      "tier": "SUPPORT_SUFFICIENT",
+      "why": "one share (477) exceeds 1.5x the 2.50% target at this capital; the weight stays in SPY"
+     },
+     {
+      "action": "NOT_BOUGHT",
+      "etfComparison": {
+       "baseAnnualised": 0.1358,
+       "bearAnnualised": -0.1501,
+       "bullAnnualised": 0.3596,
+       "etfReference": 0.10634533487514641,
+       "etfReferenceSource": "SPY agent analysis base case",
+       "excessOverHurdle": 0.0286,
+       "horizonMonths": 24,
+       "hurdle": 0.1072,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "ticker": "META",
+      "tier": "CONDITIONAL_FUTURE_EVENTS_ONLY",
+      "why": "one share (661) exceeds 1.5x the 2.50% target at this capital; the weight stays in SPY"
      }
     ],
-    "notes": [],
+    "notes": [
+     "MSFT: more than half of the base case is multiple expansion (19.7 -> 23.0); size x0.5"
+    ],
     "promoted": [
      "ABBV",
+     "AMZN",
      "EOG",
+     "META",
      "MU",
+     "QQQ",
      "SPMO",
      "SPY"
     ],
@@ -464,11 +498,33 @@
    },
    {
     "capital": 30000,
-    "coreWeight": 0.773,
+    "coreWeight": 0.623,
     "direct": {
-     "MU": 0.025
+     "AMZN": 0.025,
+     "BKNG": 0.05,
+     "GOOGL": 0.05,
+     "META": 0.025,
+     "MSFT": 0.025
     },
     "notChosen": [
+     {
+      "action": "NOT_BOUGHT",
+      "etfComparison": {
+       "baseAnnualised": 0.1038,
+       "bearAnnualised": -0.3756,
+       "bullAnnualised": 0.9036,
+       "etfReference": 0.10634533487514641,
+       "etfReferenceSource": "SPY agent analysis base case",
+       "excessOverHurdle": -0.0042,
+       "horizonMonths": 12,
+       "hurdle": 0.108,
+       "passes": false,
+       "reason": "base case does not clear ETF reference + margin + amortised round trip"
+      },
+      "ticker": "MU",
+      "tier": "CONDITIONAL_FUTURE_EVENTS_ONLY",
+      "why": "base case does not clear ETF reference + margin + amortised round trip"
+     },
      {
       "action": "NOT_BOUGHT",
       "etfComparison": {
@@ -506,11 +562,16 @@
       "why": "base case does not clear ETF reference + margin + amortised round trip"
      }
     ],
-    "notes": [],
+    "notes": [
+     "MSFT: more than half of the base case is multiple expansion (19.7 -> 23.0); size x0.5"
+    ],
     "promoted": [
      "ABBV",
+     "AMZN",
      "EOG",
+     "META",
      "MU",
+     "QQQ",
      "SPMO",
      "SPY"
     ],
@@ -519,11 +580,33 @@
    },
    {
     "capital": 100000,
-    "coreWeight": 0.773,
+    "coreWeight": 0.623,
     "direct": {
-     "MU": 0.025
+     "AMZN": 0.025,
+     "BKNG": 0.05,
+     "GOOGL": 0.05,
+     "META": 0.025,
+     "MSFT": 0.025
     },
     "notChosen": [
+     {
+      "action": "NOT_BOUGHT",
+      "etfComparison": {
+       "baseAnnualised": 0.1038,
+       "bearAnnualised": -0.3756,
+       "bullAnnualised": 0.9036,
+       "etfReference": 0.10634533487514641,
+       "etfReferenceSource": "SPY agent analysis base case",
+       "excessOverHurdle": -0.0042,
+       "horizonMonths": 12,
+       "hurdle": 0.108,
+       "passes": false,
+       "reason": "base case does not clear ETF reference + margin + amortised round trip"
+      },
+      "ticker": "MU",
+      "tier": "CONDITIONAL_FUTURE_EVENTS_ONLY",
+      "why": "base case does not clear ETF reference + margin + amortised round trip"
+     },
      {
       "action": "NOT_BOUGHT",
       "etfComparison": {
@@ -561,11 +644,16 @@
       "why": "base case does not clear ETF reference + margin + amortised round trip"
      }
     ],
-    "notes": [],
+    "notes": [
+     "MSFT: more than half of the base case is multiple expansion (19.7 -> 23.0); size x0.5"
+    ],
     "promoted": [
      "ABBV",
+     "AMZN",
      "EOG",
+     "META",
      "MU",
+     "QQQ",
      "SPMO",
      "SPY"
     ],
@@ -574,7 +662,7 @@
    }
   ]
  },
- "decisionsSha256": "cfce212f622ff99ee181dac04a36b49007b68f67ec0d8aeed23c060ae7babe44",
+ "decisionsSha256": "aa61cddb418a1b1e26a3b70e3fe16c649d29af7a4c1e1e7694e56dd5d5cc34f0",
  "etfAlternatives": {
   "KR": [
    {
@@ -626,13 +714,23 @@
     "ticker": "SPY"
    },
    {
-    "analysisRecord": null,
-    "annualised": null,
-    "basis": "NOT_ANALYSED",
-    "currentImplied": null,
-    "horizonMonths": null,
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/QQQ.json",
+    "annualised": {
+     "base": 0.118,
+     "bear": -0.1089,
+     "bull": 0.3126
+    },
+    "basis": "AGENT_ANALYSIS_V2_SCENARIOS (no probability)",
+    "currentImplied": {
+     "impliedMultiple": 18.2,
+     "metric": "QQQ 1주로 환산한 Nasdaq-100 합산 forward 12개월 EPS",
+     "metricPeriod": "NTM 2026-12~2027-11(대략 CY2027)",
+     "metricValue": 35.7,
+     "requiredToMatchEtf": "현금(미국 T-bill, 약 4%+이고 금리 인상 경로라 24개월 누적 약 8.5%): 기간 말 가격이 약 699달러 이상이어야 한다(분배 6.4달러 포함). 현재 배수 18.2배가 유지되면 CY2029 EPS 38.4 이상(현재 NTM 대비 +7.5%), 17배로 더 압축되면 41.1 이상(+15%)이 필요하다. SPY: S&P 500 forward P/E는 약 17.1배(FactSet, 11월 말)이고 CY2027 이익 성장률은 약 16.5%다. QQQ가 S&P 대비 받는 배수 프리미엄은 약 1.06배로 역사적 수준(대략 1.2~1.3배, 미검증)보다 낮다. 프리미엄이 그대로면 QQQ가 SPY와 같은 수익을 내기 위해 S&P와 같은 이익 성장만 내면 된다. NTM 성장 컨센서스는 QQQ 37%, S&P 약 16%다. 그러나 반도체 이익이 정점을 지나 2028~29년 NDX 이익 성장률이 S&P를 밑돌면 SPY가 낫다. SPMO: 모멘텀 팩터 프리미엄은 포트폴리오 수준의 증거(GAB #400)다. 구성 종목 중복은 확인하지 못했다."
+    },
+    "horizonMonths": 24,
     "role": "ALTERNATIVE_NOT_HELD",
-    "status": null,
+    "status": "CONDITIONAL",
     "ticker": "QQQ"
    },
    {
@@ -661,43 +759,19 @@
  "opportunityTable": {
   "KR": [
    {
-    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/000270.KS.json",
-    "baseAnnualised": 0.3789,
-    "bearAnnualised": -0.0055,
-    "bullAnnualised": 0.7898,
-    "cluster": null,
-    "conditions": [
-     "4Q26 실적: 보증비 평가·환율 환입 등 일회성을 뺀 경상 영업이익률 5% 이상(이전 조건 ‘관세 후 8% 이상’은 3Q 5.8%, 9M 7.1%로 미충족이며, 1년 내 8%는 bull 가정으로 하향 조정)",
-     "4Q26말 연결 순현금 18조원 이상 유지(IR 원문으로 확인)",
-     "FY2026 DPS 6,800원 이상 및 2027 자사주 매입·소각 계획 공시",
-     "2027 영업이익 가이던스 7조원 이상"
-    ],
-    "excessOverHurdle": 0.3039,
-    "horizonMonths": 12,
-    "hurdle": 0.075,
-    "level": 2,
-    "name": "기아",
-    "passes": true,
-    "reason": "base case clears ETF reference + margin + amortised round trip",
-    "reviewRequired": false,
-    "source": "AGENT_ANALYSIS_V1",
-    "status": "CONDITIONAL",
-    "sufficiency": "PARTIAL_SECONDARY_SOURCES",
-    "ticker": "000270.KS"
-   },
-   {
-    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/005930.KS.json",
-    "baseAnnualised": 0.3064,
-    "bearAnnualised": -0.1149,
-    "bullAnnualised": 1.1041,
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/005930.KS.json",
+    "baseAnnualised": 0.413,
+    "bearAnnualised": -0.2471,
+    "bullAnnualised": 1.397,
     "cluster": "AI_MEMORY",
     "conditions": [
-     "2027년 1월 이사회의 잔여 2026 환원이 55조원 이상이고, 보통주 기준 현금배당 또는 보통주 소각 규모가 확인될 것(F3)",
-     "4Q26 확정실적에서 DS 영업이익이 90조원 이상이고, 2027년 HBM 완판·합의가격이 유지될 것(F2, F5)",
-     "2027년 시설투자 계획이 FCF 환원 기준액을 크게 깎지 않는 수준일 것(F4)",
-     "직접 장부 비중은 그룹 장부(5.46%)와 KODEX 200 내 삼성 비중을 합산한 총 노출로 관리하고, 시장 타이밍 판단으로 정당화하지 않을 것(#415)"
+     "[FUTURE_EVENT] 직접 장부는 축소 비중만 타당하다. bear가 -25%이고, 그룹 장부 5.46%와 KODEX 200 내 삼성 비중을 합산한 총 노출로 상한을 관리한다. 시장 타이밍 판단(#415)이나 과거 상승폭(#355)을 근거로 쓰지 않는다. (by 상시(매 리밸런스))",
+     "[FACT_VERIFICATION] 3Q26 지배주주 귀속 순이익과 3Q 말 유통주식 수(보통·우선, 3월 8,696만주 소각 반영)를 DART 분기보고서 원문으로 확인한다. 주당 지표가 약 2~5% 바뀔 수 있다. (by 2026-12-31)",
+     "[FACT_VERIFICATION] KODEX 200 내 삼성전자(보통+우선) 최신 비중을 운용사 PDF(12/11 정기변경 후)로 확인해 총 노출을 계산한다. (by 2026-12-31)",
+     "[FUTURE_EVENT] 1월 말 이사회: 잔여 환원 55~75조원의 배당·소각 배분과 차기 정책(F3). 결과는 하방과 비중 판단의 재료이며 보유를 막는 조건이 아니다. (by 2027-01-31)",
+     "[FUTURE_EVENT] 4Q26 실적: DS 영업이익(F2)과 2027년 시설투자 계획(F4), HBM 2027 완판·가격 유지 여부 (by 2027-01-29)"
     ],
-    "excessOverHurdle": 0.2314,
+    "excessOverHurdle": 0.338,
     "horizonMonths": 12,
     "hurdle": 0.075,
     "level": 2,
@@ -705,73 +779,53 @@
     "passes": true,
     "reason": "base case clears ETF reference + margin + amortised round trip",
     "reviewRequired": false,
-    "source": "AGENT_ANALYSIS_V1",
+    "source": "AGENT_ANALYSIS_V2",
     "status": "CONDITIONAL",
     "sufficiency": "PARTIAL_SECONDARY_SOURCES",
     "ticker": "005930.KS"
    },
    {
-    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/055550.KS.json",
-    "baseAnnualised": 0.1858,
-    "bearAnnualised": -0.2002,
-    "bullAnnualised": 0.5081,
-    "cluster": "KR_BANKS",
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/000270.KS.json",
+    "baseAnnualised": 0.2358,
+    "bearAnnualised": -0.1642,
+    "bullAnnualised": 0.8047,
+    "cluster": null,
     "conditions": [
-     "2026년말 CET1 13.1% 이상(롯데손보 인수 반영 후) — 2027-02 공시로 확인",
-     "2027년 총주주환원율 50% 이상과 DPS +10% 이상 계획 확인(결산배당 증액 여부 포함)",
-     "4Q26·FY26 이익을 일회성(사옥 매각익, 채권 평가) 제외 기준으로 확인해 경상 ROE 9% 이상",
-     "핵심 수치(CET1, 이익, 환원액)를 신한지주 IR·DART 원문으로 재확인(이번에는 IR 페이지 접속 실패로 보도·트랜스크립트에 의존)"
+     "[FACT_VERIFICATION] 3Q26 말 연결 순현금 19.796조를 기아 IR 프레젠테이션 또는 DART 3Q26 분기보고서 원문으로 확인(현재 GuruFocus 콜 요약 2차 원천뿐) (by 2027-01-15)",
+     "[FACT_VERIFICATION] 3Q26 판관비 내 보증비 감소 금액(보도 9,254억)과 환율·IFRS 평가 비중, 반복 가능성을 분기보고서 충당부채 변동표 또는 콜 원문으로 확인(헤럴드가 보증비 감소의 방향은 보도했으나 금액은 미확인) (by 2027-01-15)",
+     "[FACT_VERIFICATION] 최소 DPS 정책이 5,000원(한경·딜사이트·증권사, 복수 2차)인지 6,000원(GuruFocus 단일 2차)인지 2026 CEO 인베스터 데이 IR 자료 원문으로 확인(현대차그룹 뉴스룸 1차 기사에는 TSR 35% 이상만 명시) (by 2027-01-15)",
+     "[FACT_VERIFICATION] 발행주식총수·자기주식 수와 2026-12-01 자기주식처분결과보고서(접수번호 20261201000299)의 처분 주식 수·목적을 DART에서 확인 (by 2027-01-15)",
+     "[FUTURE_EVENT] 4Q26 실적: 보고 이익률 5% 이상, 일회성 제외 경상 이익률 4% 이상(bear·비중 판단 재료) (by 2027-01-31)",
+     "[FUTURE_EVENT] FY2026 DPS 수준(5,000원 하한 / 6,000원 base / 6,800원 bull)과 2027 자사주 매입·소각 계획 (by 2027-02-15)",
+     "[FUTURE_EVENT] 2027 영업이익 가이던스 7조원 이상 (by 2027-01-31)",
+     "[FUTURE_EVENT] 미국 한국산 완성차 관세 15% 유지 (by 2027-04-30)"
     ],
-    "excessOverHurdle": 0.1108,
+    "excessOverHurdle": 0.1608,
     "horizonMonths": 12,
     "hurdle": 0.075,
     "level": 2,
-    "name": "신한지주",
+    "name": "기아",
     "passes": true,
     "reason": "base case clears ETF reference + margin + amortised round trip",
     "reviewRequired": false,
-    "source": "AGENT_ANALYSIS_V1",
+    "source": "AGENT_ANALYSIS_V2",
     "status": "CONDITIONAL",
     "sufficiency": "PARTIAL_SECONDARY_SOURCES",
-    "ticker": "055550.KS"
+    "ticker": "000270.KS"
    },
    {
-    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/105560.KS.json",
-    "baseAnnualised": 0.18,
-    "bearAnnualised": -0.064,
-    "bullAnnualised": 0.418,
-    "cluster": "KR_BANKS",
-    "conditions": [
-     "2026년 연말 CET1 확정치 13% 이상(가능하면 13.5% 이상). 9월 말 잠정치 13.80%이고, 과징금과 예보료 영향은 약 −15~20bp로 추정",
-     "2027년 1차 환원 규모 2조원 이상, 공식 기반 환원 프레임 유지(신임 회장 체제에서 재확인)",
-     "2026 결산 보통주 ROE(신종자본 배당 차감) 11% 이상. 3분기 일회성(이연법인세 환급)을 제외한 기준"
-    ],
-    "excessOverHurdle": 0.105,
-    "horizonMonths": 12,
-    "hurdle": 0.075,
-    "level": 2,
-    "name": "KB금융",
-    "passes": true,
-    "reason": "base case clears ETF reference + margin + amortised round trip",
-    "reviewRequired": false,
-    "source": "AGENT_ANALYSIS_V1",
-    "status": "CONDITIONAL",
-    "sufficiency": "PARTIAL_SECONDARY_SOURCES",
-    "ticker": "105560.KS"
-   },
-   {
-    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/267260.KS.json",
-    "baseAnnualised": 0.1335,
-    "bearAnnualised": -0.327,
-    "bullAnnualised": 0.6158,
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/267260.KS.json",
+    "baseAnnualised": 0.1779,
+    "bearAnnualised": -0.3606,
+    "bullAnnualised": 0.7913,
     "cluster": "POWER_EQUIPMENT",
     "conditions": [
-     "4Q26 신규 수주 0.8억달러가 아니라 8억달러 이상, 수주잔고 85억달러 이상 유지(F1/F2)",
-     "울산 증설 가동 후 4Q26·1Q27 영업이익률 22% 이상(F3)",
-     "LTA B·C·D 체결 공시 또는 회사 IR에서 진척 확인(F4)",
-     "DART 원문으로 3Q26 실적, 배당 총액, 순현금을 primary로 확인"
+     "[FACT_VERIFICATION] DART 원문 또는 회사 IR 자료로 3Q26 실적(매출 1조1,799억원, 영업이익 2,845억원, 수주 9.8억달러, 잔고 88.43억달러, 북미 수주 4.51억달러), 3Q26 배당 총액 467.9억원, 3Q26 말 순현금을 primary로 확인한다. 이번 분석에서 DART(연결 끊김)와 회사 IR 페이지(404)를 시도했지만 실패했다. 2차 원천끼리는 숫자가 일치한다. (by 2027-01-15)",
+     "[FUTURE_EVENT] LTA B·C·D(빅테크 3곳 패키지 장기공급계약)의 체결 공시. 회사 예고는 11월 말 확정, 4Q26부터 체결이었다. 미체결은 매수를 막지 않고 bear 경로와 비중 판단의 재료다. (by 2027-02-28)",
+     "[FUTURE_EVENT] 4Q26 신규 수주 8억달러 이상과 잔고 85억달러 이상 유지(F1/F2), 북미 수주 3억달러 이상(F4) (by 2027-02-28)",
+     "[FUTURE_EVENT] 울산 증설 가동 후 4Q26·1Q27 영업이익률 22% 이상(F3) (by 2027-04-30)"
     ],
-    "excessOverHurdle": 0.0585,
+    "excessOverHurdle": 0.1029,
     "horizonMonths": 12,
     "hurdle": 0.075,
     "level": 2,
@@ -779,23 +833,126 @@
     "passes": true,
     "reason": "base case clears ETF reference + margin + amortised round trip",
     "reviewRequired": false,
-    "source": "AGENT_ANALYSIS_V1",
+    "source": "AGENT_ANALYSIS_V2",
     "status": "CONDITIONAL",
     "sufficiency": "PARTIAL_SECONDARY_SOURCES",
     "ticker": "267260.KS"
    },
    {
-    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/271560.KS.json",
-    "baseAnnualised": 0.1169,
-    "bearAnnualised": -0.0463,
-    "bullAnnualised": 0.2731,
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/105560.KS.json",
+    "baseAnnualised": 0.1737,
+    "bearAnnualised": -0.0748,
+    "bullAnnualised": 0.4084,
+    "cluster": "KR_BANKS",
+    "conditions": [
+     "[FUTURE_EVENT] 2026년 연말 CET1 확정치 13% 이상(가능하면 13.5% 이상). 9월 말 13.80%에서 과징금 등 약 −15~20bp가 빠질 것으로 추정한다. 하방 판단과 비중 판단의 재료이며 매수 차단 조건은 아니다. (by 2027-02)",
+     "[FUTURE_EVENT] 2027년 1차 환원 2조원 이상과 공식 기반 환원 프레임 유지를 공시로 확인. 신임 회장의 취임사 발언은 확인됨(언론). (by 2027-02)",
+     "[FUTURE_EVENT] 2026 결산 보통주 ROE(신종자본 배당 차감, 일회성 제외) 11% 이상 (by 2027-02)"
+    ],
+    "excessOverHurdle": 0.0987,
+    "horizonMonths": 12,
+    "hurdle": 0.075,
+    "level": 1,
+    "name": "KB금융",
+    "passes": true,
+    "reason": "base case clears ETF reference + margin + amortised round trip",
+    "reviewRequired": false,
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "SUPPORT",
+    "sufficiency": "SUFFICIENT",
+    "ticker": "105560.KS"
+   },
+   {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/207940.KS.json",
+    "baseAnnualised": 0.1296,
+    "bearAnnualised": -0.0934,
+    "bullAnnualised": 0.3446,
     "cluster": null,
     "conditions": [
-     "Confirm 2026-09 consolidated cash, short-term financial assets, borrowings and lease liabilities from the DART 3Q26 report (the secondary aggregator shows ₩1.0661tn and zero borrowings).",
-     "Confirm 3Q26 and 9M26 regional sales and OP and controlling-shareholder net income from Orion's own earnings release.",
-     "Confirm from filings whether the extra LigaChem Bio investment (reported ₩125bn) was made, its amount, and the equity-method loss."
+     "[FACT_VERIFICATION] 유상증자 신주 227만 주가 2026-11-30에 상장됐는지, 그리고 상장 후 총발행주식 수를 KRX·DART 원문에서 확인. 현재는 언론 보도의 '예정'과 확정 발행가 1,174,000원만 확인됨 (by 2026-12-31)",
+     "[FACT_VERIFICATION] 2026년 3분기 분기보고서(DART)에서 현금·차입금·순현금과 1~3분기 영업현금흐름·설비투자를 확인해 netCashPerShare와 주주 FCF를 채움 (by 2026-12-31)",
+     "[FACT_VERIFICATION] 배당 정책 변경이 없는지 확인(현재 무배당 가정) (by 2027-01-31)",
+     "[FUTURE_EVENT] 폴리펩타이드 인수 종결(각국 규제 승인, 스퀴즈아웃, 상장폐지) (by 2027-03-31)",
+     "[FUTURE_EVENT] 미국 생물보안법 우려 바이오기업 명단 발표 내용 (by 2026-12-18)",
+     "[FUTURE_EVENT] 2027년 매출 가이던스와 6공장 착공 일정 발표 (by 2027-01-31)"
     ],
-    "excessOverHurdle": 0.0434,
+    "excessOverHurdle": 0.0561,
+    "horizonMonths": 24,
+    "hurdle": 0.0735,
+    "level": 3,
+    "name": "삼성바이오로직스",
+    "passes": true,
+    "reason": "base case clears ETF reference + margin + amortised round trip",
+    "reviewRequired": false,
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "OBSERVE",
+    "sufficiency": "PARTIAL_SECONDARY_SOURCES",
+    "ticker": "207940.KS"
+   },
+   {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/055550.KS.json",
+    "baseAnnualised": 0.1227,
+    "bearAnnualised": -0.0851,
+    "bullAnnualised": 0.2818,
+    "cluster": "KR_BANKS",
+    "conditions": [
+     "[FACT_VERIFICATION] 2026-09-30 CET1 13.62%와 지배주주 보통주자본(BPS 산정 기준) 금액을 primary 원천으로 확인합니다. 후보는 신한금융 IR 3Q26 실적발표 자료와 SEC 6-K(2026-11-16) Exhibit 99.1 재무상태표입니다. 이번 분석에서 IR 페이지 접속은 4회 연결 리셋으로 실패했고, Exhibit 99.1은 크기 초과로 읽지 못했습니다. 순이익, 배당, 주식 수, BIS, RWA, 자사주는 SEC 6-K로 확인했습니다. 확인되면 이 조건은 빼고 SUPPORT를 검토합니다. (by 다음 재분석 시(늦어도 2027-01-31))",
+     "[FACT_VERIFICATION] 사옥 매각익(보도 2,498억원)의 세전·세후·지분 기준과 국고채 담합 과징금 1,473억원의 충당 반영 시점을 primary 원천(분기보고서·실적발표)으로 확인합니다. (by 2027-02 4Q26 실적 발표)",
+     "[FUTURE_EVENT] 2026년말 CET1(롯데손보 반영 후)이 13.1% 이상이고, 2027년 총환원율이 50% 이상, DPS가 +10% 이상인지 봅니다(결산배당 증액 포함). 미래 사건이라 매수를 막는 조건은 아니고, F1~F3로 감시합니다. (by 2027-02)",
+     "[FUTURE_EVENT] 롯데손보 인수의 당국 승인과 완결, 그리고 추가 출자 규모를 봅니다(F7). (by 2027-03)",
+     "[FUTURE_EVENT] 국고채 담합 불복 소송 결과와 신한은행 개인정보 유출 기관 제재 결정을 봅니다(F6). (by 2027년 중)"
+    ],
+    "excessOverHurdle": 0.0493,
+    "horizonMonths": 24,
+    "hurdle": 0.0735,
+    "level": 2,
+    "name": "신한지주",
+    "passes": true,
+    "reason": "base case clears ETF reference + margin + amortised round trip",
+    "reviewRequired": false,
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "CONDITIONAL",
+    "sufficiency": "PARTIAL_SECONDARY_SOURCES",
+    "ticker": "055550.KS"
+   },
+   {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/000660.KS.json",
+    "baseAnnualised": 0.121,
+    "bearAnnualised": -0.308,
+    "bullAnnualised": 1.005,
+    "cluster": "AI_MEMORY",
+    "conditions": [
+     "[FUTURE_EVENT] 1Q27 범용 DRAM 실제 계약가가 0% 이상인지 확인한다(TrendForce 전망 +3~8%). 매수를 막는 조건이 아니라 F1 점검 대상이고 비관 시나리오의 재료다. (by 2027-02-28)",
+     "[FUTURE_EVENT] 4Q26 실적과 함께 공시될 2027년 주주환원 정책과 capex 가이던스로 기간 말 순현금, 주식 수, 분배금 가정을 다시 계산한다. (by 2027-01-31)",
+     "[FUTURE_EVENT] 12/17 마이크론 실적의 2027년 HBM·DRAM 가격과 물량 언급으로 기준·비관 시나리오의 2028년 가정을 점검한다. (by 2026-12-17)",
+     "[FACT_VERIFICATION] DART 자기주식 취득결과 보고와 결산배당 공시로 1/28 프로그램 종료 후 발행주식 수, 자기주식 수, 임직원 보상 배분, 4Q26 결산배당 주당액을 1차로 확인한다(이번 분석에서 DART 원문은 열지 못했다). (by 2027-02-28)"
+    ],
+    "excessOverHurdle": 0.046,
+    "horizonMonths": 12,
+    "hurdle": 0.075,
+    "level": 1,
+    "name": "SK하이닉스",
+    "passes": true,
+    "reason": "base case clears ETF reference + margin + amortised round trip",
+    "reviewRequired": false,
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "SUPPORT",
+    "sufficiency": "SUFFICIENT",
+    "ticker": "000660.KS"
+   },
+   {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/271560.KS.json",
+    "baseAnnualised": 0.1195,
+    "bearAnnualised": -0.1082,
+    "bullAnnualised": 0.2996,
+    "cluster": null,
+    "conditions": [
+     "[FACT_VERIFICATION] DART 3Q26 분기보고서 원문에서 2026-09 연결 현금, 단기금융자산, 차입금·사채가 0인지, 리스부채와 기타금융부채(₩1,411억)의 성격, 리가켐 보통주·CPS·CB 장부가를 확인한다. 2차 집계와 보도(필드뉴스) 수치와 대조한다. (by 2027-01-31)",
+     "[FACT_VERIFICATION] 오리온 IR 또는 공정공시 원문에서 3Q26·9M26 지역별 매출·영업이익과 지배주주순이익을 확인한다. (by 2027-01-31)",
+     "[FUTURE_EVENT] FY2026 기말 DPS와 리가켐 지분 손상 인식 여부(4Q26 실적, 2027-02). 매수를 막는 조건은 아니며, 하방과 비중 판단의 재료다. (by 2027-03-31)",
+     "[FUTURE_EVENT] 2027년 신규 라인(중국 스낵 공장, 하노이 3공장)의 가동 일정 준수와 한국·베트남 마진 회복. (by 2027-08-31)"
+    ],
+    "excessOverHurdle": 0.046,
     "horizonMonths": 24,
     "hurdle": 0.0735,
     "level": 2,
@@ -803,7 +960,7 @@
     "passes": true,
     "reason": "base case clears ETF reference + margin + amortised round trip",
     "reviewRequired": false,
-    "source": "AGENT_ANALYSIS_V1",
+    "source": "AGENT_ANALYSIS_V2",
     "status": "CONDITIONAL",
     "sufficiency": "PARTIAL_SECONDARY_SOURCES",
     "ticker": "271560.KS"
@@ -832,29 +989,57 @@
     "ticker": "069500.KS"
    },
    {
-    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/000660.KS.json",
-    "baseAnnualised": 0.049,
-    "bearAnnualised": -0.233,
-    "bullAnnualised": 0.627,
-    "cluster": "AI_MEMORY",
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/034730.KS.json",
+    "baseAnnualised": 0.0496,
+    "bearAnnualised": -0.1773,
+    "bullAnnualised": 0.2709,
+    "cluster": null,
     "conditions": [
-     "LTA 가격 범위의 하한·상한 값은 영업비밀이라 공개되지 않을 가능성이 높다. 그래서 이를 승격 조건에서 빼고 F3(커버리지)과 F1(실측 계약가)로 대신 점검한다.",
-     "1Q27 실제 계약가가 0% 이상인지 확인한다(현재 TrendForce 전망은 +3~8%).",
-     "2027년 주주환원 정책이 공시되면 shareholderCash를 다시 계산한다.",
-     "그룹 장부는 #409에 따라 이 판단과 무관하게 FOLLOW_GROUP_REBALANCE를 유지한다. 이 판단은 직접 장부(direct book)에만 적용한다."
+     "[FACT_VERIFICATION] 소각 후 발행·유통 주식수(임직원 보상용 자사주 수 포함)를 DART 자기주식 소각 결정 공시로 확인하고 희석 주식수 57.8백만주를 확정 (by 2026-12-31)",
+     "[FACT_VERIFICATION] 3Q26 별도 순차입금과 회사 공시 NAV(2Q26 총NAV 91.1조원, 순차입금 8.5조원은 검색 스니펫으로만 확인)를 실적발표 원문으로 확인. 회사 NAV와 증권사 NAV(약 71조원) 차이의 원인 규명 (by 2026-12-31)",
+     "[FACT_VERIFICATION] 에코플랜트 잔여지분(재무적투자자 보유분 포함) 취득 총비용을 DART 포괄적 주식교환 공시 원문으로 확인 (by 2026-12-31)",
+     "[FUTURE_EVENT] 신규 기업가치 제고 계획의 배당수입 전달률(배당수입 증가분 중 DPS·자사주로 쓰는 비율) (by 2027-03-31)",
+     "[FUTURE_EVENT] FY2026 결산 DPS 공시 (by 2027-02-28)",
+     "[FUTURE_EVENT] 에코플랜트 주식교환 완료(교환일 2027-02-05) 및 반대주주 주식매수청구 규모 (by 2027-02-05)"
     ],
-    "excessOverHurdle": -0.026,
-    "horizonMonths": 12,
-    "hurdle": 0.075,
-    "level": 1,
-    "name": "SK하이닉스",
+    "excessOverHurdle": -0.0238,
+    "horizonMonths": 24,
+    "hurdle": 0.0735,
+    "level": 3,
+    "name": "SK",
     "passes": false,
     "reason": "base case does not clear ETF reference + margin + amortised round trip",
     "reviewRequired": false,
-    "source": "AGENT_ANALYSIS_V1",
-    "status": "SUPPORT",
-    "sufficiency": "SUFFICIENT",
-    "ticker": "000660.KS"
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "OBSERVE",
+    "sufficiency": "PARTIAL_SECONDARY_SOURCES",
+    "ticker": "034730.KS"
+   },
+   {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/012330.KS.json",
+    "baseAnnualised": 0.0479,
+    "bearAnnualised": -0.2132,
+    "bullAnnualised": 0.3498,
+    "cluster": "KR_AUTO_PARTS_HMG",
+    "conditions": [
+     "[FACT_VERIFICATION] 3Q26 분기보고서(DART)로 확인할 것: 부문별 영업이익(모듈·핵심부품 흑자 규모), 지분법 이익 2,007억원, 기타·금융손익 -1,948억원, 2026-09-30 순현금과 총차입금(한신평 3.8조원 대 블로터 2.9조원 불일치 해소). 이번 분석에서 DART/IR 원문 확인을 시도했으나 PDF를 해독하지 못해 미확인이다. (by 2026-12-31)",
+     "[FACT_VERIFICATION] 보스턴다이내믹스 지분율 원천 확인(11.3% 대 12.5%). 현재 발행주식 수와 2026년 8월 소각 후 주식 수를 확인한다. (by 2026-12-31)",
+     "[FUTURE_EVENT] FY2026 연간 실적과 지배주주순이익 확정치, 2027 주주가치 제고 정책(DPS, 매입 규모)을 확인한다. (by 2027-01-31)",
+     "[FUTURE_EVENT] 아틀라스 액추에이터 양산 공급 계약(수량·단가)과 BD 상장 일정. bull 시나리오의 재료이며 매수 차단 조건이 아니다. (by 2028-06-30)",
+     "[FUTURE_EVENT] 램프 사업 매각 종결(기업결합 승인)과 대금 유입. (by 2027-12-31)"
+    ],
+    "excessOverHurdle": -0.0256,
+    "horizonMonths": 24,
+    "hurdle": 0.0735,
+    "level": 3,
+    "name": "현대모비스 (Hyundai Mobis)",
+    "passes": false,
+    "reason": "base case does not clear ETF reference + margin + amortised round trip",
+    "reviewRequired": false,
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "OBSERVE",
+    "sufficiency": "PARTIAL_SECONDARY_SOURCES",
+    "ticker": "012330.KS"
    },
    {
     "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/017670.KS.json",
@@ -1516,54 +1701,156 @@
   ],
   "US": [
    {
-    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/MU.json",
-    "baseAnnualised": 0.2533,
-    "bearAnnualised": -0.2106,
-    "bullAnnualised": 1.0095,
-    "cluster": "AI_MEMORY",
-    "conditions": [
-     "2026-12-17 FQ1'27 실적: 매출 600억달러 이상, 그리고 FQ2 가이던스 QoQ 증가(MU-F1, F2)",
-     "SCA 하한 가격 밴드와 고객 예치금 수치를 1차 원천(10-K 또는 prepared remarks 원문)으로 확인",
-     "HBM 수치 공개 또는 HBM4/4E 출하 비중 확인(HBM 가이던스 조건 승계)",
-     "AI 메모리 군집(그룹 장부 + NDX 모멘텀 + 한국 메모리)의 합산 노출 한도 안에서만 직접 장부 추가"
-    ],
-    "excessOverHurdle": 0.1453,
-    "horizonMonths": 12,
-    "hurdle": 0.108,
-    "level": 2,
-    "name": "Micron Technology",
-    "passes": true,
-    "reason": "base case clears ETF reference + margin + amortised round trip",
-    "reviewRequired": false,
-    "source": "AGENT_ANALYSIS_V1",
-    "status": "CONDITIONAL",
-    "sufficiency": "PARTIAL_SECONDARY_SOURCES",
-    "ticker": "MU"
-   },
-   {
-    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/BKNG.json",
-    "baseAnnualised": 0.1473,
-    "bearAnnualised": -0.0921,
-    "bullAnnualised": 0.3625,
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/BKNG.json",
+    "baseAnnualised": 0.1766,
+    "bearAnnualised": -0.111,
+    "bullAnnualised": 0.4088,
     "cluster": null,
     "conditions": [
-     "FY2026 운전자본 제외 정상 FCF(OCF − 운전자본 변동 − capex) $80억 이상이 10-K로 확인될 것(현재 TTM 추정 약 $80~82억으로 경계선, 9M 기준으로는 전년보다 감소)",
-     "2027 가이던스에서 4Q26 둔화가 일시적임이 확인될 것(room nights 성장 회복, 조정 EPS 성장 10% 이상)",
-     "AI 예약 채널 참여: ChatGPT 앱, OpenTable–OpenAI 연동, Agoda–Muse로 참여는 확인됨. 승격하려면 AI 경유 예약의 규모나 경제성 공시, 또는 직접 유입 60% 이상 유지가 필요",
-     "FTC 합의 총액이 $20억 이하이고 영업 관행 제한이 없을 것"
+     "[FUTURE_EVENT] FY26 10-K로 연간 경상 운전자본 제외 FCF가 $75억 이상인지 확인한다(TTM 9월 기준 약 $90억으로 이미 충족, 결산 확인은 사후 점검용) (by 2027-02)",
+     "[FUTURE_EVENT] FY27 가이던스에서 4Q26 둔화가 일시적임을 확인한다(조정 EPS 성장 하단 10% 이상, room nights 회복) (by 2027-02)",
+     "[FUTURE_EVENT] FTC 합의 총액이 $20억 이하이고 영업 관행 제한이 경미할 것 (by 2027-06)",
+     "[FUTURE_EVENT] AI 경유 예약의 규모·경제성 공시, 또는 직접 유입 60% 이상 유지를 수치로 공개할 것 (by 2027-12)"
     ],
-    "excessOverHurdle": 0.0402,
+    "excessOverHurdle": 0.0695,
     "horizonMonths": 24,
     "hurdle": 0.1072,
-    "level": 2,
+    "level": 1,
     "name": "Booking",
     "passes": true,
     "reason": "base case clears ETF reference + margin + amortised round trip",
-    "reviewRequired": true,
-    "source": "AGENT_ANALYSIS_V1",
-    "status": "CONDITIONAL",
+    "reviewRequired": false,
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "SUPPORT",
     "sufficiency": "SUFFICIENT",
     "ticker": "BKNG"
+   },
+   {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/MSFT.json",
+    "baseAnnualised": 0.1628,
+    "bearAnnualised": -0.0791,
+    "bullAnnualised": 0.3711,
+    "cluster": null,
+    "conditions": [
+     "[FUTURE_EVENT] OpenAI가 Azure 구매 약정(2025-10 추가 $250B 포함)을 일정대로 이행하는지. 미이행·연기는 하방 시나리오와 비중 상한의 재료이지 매수 차단 조건이 아님 (by 2027-12-31)",
+     "[FUTURE_EVENT] Q2 FY27 실적에서 Azure 49~50%(cc) 가이던스 달성과 Microsoft Cloud 총이익률 약 65% 유지 (by 2027-01-31)",
+     "[FUTURE_EVENT] CY2027 설비투자 계획 규모와 FY28 FCF 방향(FY27 FCF 양(+) 유지 가이던스 이후) (by 2027-07-31)"
+    ],
+    "excessOverHurdle": 0.0556,
+    "horizonMonths": 24,
+    "hurdle": 0.1072,
+    "level": 1,
+    "name": "Microsoft Corporation",
+    "passes": true,
+    "reason": "base case clears ETF reference + margin + amortised round trip",
+    "reviewRequired": false,
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "SUPPORT",
+    "sufficiency": "SUFFICIENT",
+    "ticker": "MSFT"
+   },
+   {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/AMZN.json",
+    "baseAnnualised": 0.158,
+    "bearAnnualised": -0.1932,
+    "bullAnnualised": 0.4251,
+    "cluster": null,
+    "conditions": [
+     "[FACT_VERIFICATION] 2026년 1분기 Anthropic 관련 비영업 평가이익 금액. 2차 출처마다 $16.8B, $15.6B, $12.3B로 다르다. 1분기 보도자료·10-Q 원문으로 확인해 정상 EPS 산정을 확정한다. 이번 분석에서는 원문을 열람하지 못했다. (by 2027-01-15)",
+     "[FACT_VERIFICATION] Anthropic 지분(우선주·전환사채)의 2026-09-30 장부가치. 10-Q 주석으로 확인해 비영업 자산 가치(시나리오에 미반영된 상방 요소)를 정량화한다. (by 2027-01-15)",
+     "[FACT_VERIFICATION] FY2027 정상 EPS 컨센서스(약 $10.45~10.68, 2차 집계)가 비영업 평가이익을 제외한 값인지 확인한다. (by 2027-01-15)",
+     "[FUTURE_EVENT] 2027년 현금 설비투자 가이던스 규모와 2028년 설비투자 증가 둔화 신호. 매수를 막는 조건이 아니며 하방·비중 판단의 재료다. (by 2027-02 (Q4 2026 실적))",
+     "[FUTURE_EVENT] 2027년 감가상각 증가를 흡수한 AWS 마진 유지(33% 이상) 여부. (by 2027-10 (Q3 2027 실적))"
+    ],
+    "excessOverHurdle": 0.0509,
+    "horizonMonths": 24,
+    "hurdle": 0.1072,
+    "level": 2,
+    "name": "Amazon.com, Inc.",
+    "passes": true,
+    "reason": "base case clears ETF reference + margin + amortised round trip",
+    "reviewRequired": false,
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "CONDITIONAL",
+    "sufficiency": "PARTIAL_SECONDARY_SOURCES",
+    "ticker": "AMZN"
+   },
+   {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/META.json",
+    "baseAnnualised": 0.1358,
+    "bearAnnualised": -0.1501,
+    "bullAnnualised": 0.3596,
+    "cluster": "US_MEGACAP_AI_CAPEX",
+    "conditions": [
+     "[FACT_VERIFICATION] SEC 원문 확인: 2026년 3분기 10-Q Item 4(공시 통제·내부통제) 결론에 중대한 취약점이 없는지, 2026년 중 8-K Item 4.02 공시가 없는지(이번 분석에서 시도했으나 해당 부분을 읽지 못함). 2026-10-21과 2026-11-18 8-K의 항목은 각각 1.01/2.02/8.01/9.01과 8.01로, Item 4.02는 없었다. (by 2026-12-31)",
+     "[FACT_VERIFICATION] FY2027·FY2028 EPS 컨센서스를 일관된 데이터원으로 재확인(현재 2차 출처 간 편차가 큼: FY2027 33.78~35.56달러, FY2028 39.35~42.40달러) (by 2027-01-31)",
+     "[FUTURE_EVENT] 2027년 설비투자·총비용 가이던스 발표(4분기 실적). 2,300억 달러를 넘으면 하방 시나리오에 무게를 더 둔다. (by 2027-01-31)",
+     "[FUTURE_EVENT] Class C 재분류 소송 결과와 주식배당 지급 여부·시점. 지급 시 주당 지표와 가격 기준을 분할 후(÷2) 기준으로 바꾸고, ATM 발행 규모를 희석에 반영한다. (by 2027-06-30)",
+     "[FUTURE_EVENT] 주 법무장관 합의의 법원 승인, 그리고 청소년 사용시간 제한 시행이 Instagram·Facebook 사용시간·노출에 미치는 영향 (by 2027-12-31)"
+    ],
+    "excessOverHurdle": 0.0286,
+    "horizonMonths": 24,
+    "hurdle": 0.1072,
+    "level": 2,
+    "name": "Meta Platforms, Inc.",
+    "passes": true,
+    "reason": "base case clears ETF reference + margin + amortised round trip",
+    "reviewRequired": false,
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "CONDITIONAL",
+    "sufficiency": "PARTIAL_SECONDARY_SOURCES",
+    "ticker": "META"
+   },
+   {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/GOOGL.json",
+    "baseAnnualised": 0.1354,
+    "bearAnnualised": -0.0735,
+    "bullAnnualised": 0.3775,
+    "cluster": null,
+    "conditions": [
+     "[FACT_VERIFICATION] 10-Q(2026-09-30) Item 4 내부통제 결론과 8-K Item 4.02 부재를 원문으로 확인한다. 이번에 10-Q를 읽었지만 Item 4 부분은 잘려서 확인하지 못했다. 관련 보도도 찾지 못했다. (by 2026-12-31)",
+     "[FACT_VERIFICATION] 부채 유동성 부분·기업어음·금융리스를 포함한 총차입금을 10-Q 원문에서 확인해 순현금 $140B(현금·유가증권 $265.1B − 장기부채 $125.1B) 추정을 확정한다. (by 2026-12-31)",
+     "[FUTURE_EVENT] 2027년 설비투자 가이던스와 감가상각 증가 폭(4분기 콜). $300B를 크게 넘고 Cloud 마진 가이던스가 없으면 하방 시나리오 가능성이 커진다. (by 2027-02-28)",
+     "[FUTURE_EVENT] 검색 독점 사건 항소 결과와 광고기술 구제명령 이행(수수료 영향) (by 2027-12-31)"
+    ],
+    "excessOverHurdle": 0.0283,
+    "horizonMonths": 24,
+    "hurdle": 0.1072,
+    "level": 1,
+    "name": "Alphabet Inc. (Class A)",
+    "passes": true,
+    "reason": "base case clears ETF reference + margin + amortised round trip",
+    "reviewRequired": false,
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "SUPPORT",
+    "sufficiency": "SUFFICIENT",
+    "ticker": "GOOGL"
+   },
+   {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/QQQ.json",
+    "baseAnnualised": 0.118,
+    "bearAnnualised": -0.1089,
+    "bullAnnualised": 0.3126,
+    "cluster": "US_MEGACAP_TECH_AI",
+    "conditions": [
+     "[FACT_VERIFICATION] NDX forward P/E(약 18.2~18.5배)와 QQQ 1주 환산 NTM EPS(약 35.7)를 지수 제공자 Nasdaq의 2026-11-26 Market Update 원문이나 Invesco 운용사 공시로 확인. 이번 분석에서 nasdaq.com 접속이 세 번 시간 초과됐다. LSEG/XTB, stockanalysis, Admiral 세 출처가 서로 일치하므로 확인되면 SUPPORT로 바꿀 후보다 (by 2026-12-16)",
+     "[FACT_VERIFICATION] 상위 10종목 비중을 Invesco 공식 보유 내역(날짜 표기)으로 확인하고, Alphabet 두 클래스 합산 비중과 AVGO 비중 확인 (by 2026-12-16)",
+     "[FUTURE_EVENT] NVDA 10-Q 제출과 재무제표 비신뢰(Item 4.02) 여부, 이사회 조사 결과. 지수 비중 5.4%라 ETF 판단을 막는 조건은 아니고 약세 시나리오의 재료다 (by 2027-03-31)",
+     "[FUTURE_EVENT] 하이퍼스케일러의 2027년 설비투자 가이던스(1~2월 실적 발표) (by 2027-02-28)",
+     "[FUTURE_EVENT] FOMC 금리 경로(2026-12-09 결정, 2027년 1월 회의) (by 2027-01-31)"
+    ],
+    "excessOverHurdle": 0.0109,
+    "horizonMonths": 24,
+    "hurdle": 0.1072,
+    "level": 2,
+    "name": "Invesco QQQ Trust, Series 1",
+    "passes": true,
+    "reason": "base case clears ETF reference + margin + amortised round trip",
+    "reviewRequired": false,
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "CONDITIONAL",
+    "sufficiency": "PARTIAL_SECONDARY_SOURCES",
+    "ticker": "QQQ"
    },
    {
     "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/SPY.json",
@@ -1588,6 +1875,32 @@
     "status": "SUPPORT",
     "sufficiency": "PARTIAL_SECONDARY_SOURCES",
     "ticker": "SPY"
+   },
+   {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/MU.json",
+    "baseAnnualised": 0.1038,
+    "bearAnnualised": -0.3756,
+    "bullAnnualised": 0.9036,
+    "cluster": "AI_MEMORY",
+    "conditions": [
+     "[FUTURE_EVENT] FQ1'27 실적: 매출 600억달러 이상, FQ2 가이던스 QoQ 증가(MU-F1, F2). 매수를 막는 조건이 아니라 하방·비중 판단 재료 (by 2026-12-17)",
+     "[FUTURE_EVENT] 자사주 351.6억달러 승인의 실제 집행 규모(블랙아웃 이후)와 희석주식 수 감소(MU-F10) (by 2027-03 FQ2'27 실적)",
+     "[FUTURE_EVENT] HBM 매출 또는 HBM4/4E 출하 비중의 회사 수치 공개 (by 2027-03)",
+     "[FACT_VERIFICATION] 잔여이행의무 약 1,340억달러(최소 물량·최소 가격 기준)와 12개월 인식 비율을 10-K 수익 주석 원문에서 직접 대조(이번에는 2차 요약으로만 확인) (by 2026-12-17)",
+     "[FUTURE_EVENT] AI 메모리 군집(그룹 장부 + NDX 모멘텀 + 한국 메모리)의 합산 노출 한도 안에서만 직접 장부 추가. 하방 −38%를 고려해 축소 비중 (by 상시)"
+    ],
+    "excessOverHurdle": -0.0042,
+    "horizonMonths": 12,
+    "hurdle": 0.108,
+    "level": 2,
+    "name": "Micron Technology",
+    "passes": false,
+    "reason": "base case does not clear ETF reference + margin + amortised round trip",
+    "reviewRequired": false,
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "CONDITIONAL",
+    "sufficiency": "SUFFICIENT",
+    "ticker": "MU"
    },
    {
     "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/SPMO.json",
@@ -1615,6 +1928,30 @@
     "ticker": "SPMO"
    },
    {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/JPM.json",
+    "baseAnnualised": 0.0807,
+    "bearAnnualised": -0.1538,
+    "bullAnnualised": 0.2091,
+    "cluster": null,
+    "conditions": [
+     "[FUTURE_EVENT] 2026년 4분기 실적과 2027 가이던스 발표: NII ex-Markets 약 $107B 중심 시나리오 유지 여부, 비용 가이던스, 매입 계획 (by 2027-01-14)",
+     "[FUTURE_EVENT] Basel III endgame 재제안과 G-SIB 추가자본 개정 최종 규칙 확정, 그리고 JPM 요구 CET1 변화 (by 2027-06-30)",
+     "[FACT_VERIFICATION] 10-Q(2026-09-30) 원문에서 희석 평균 주식 수, 연초 이후 매입 주식 수, Item 4 내부통제 결론을 확인. 이번 분석에서는 문서 용량 초과로 원문을 읽지 못했다. (by 2027-01-14)"
+    ],
+    "excessOverHurdle": -0.0264,
+    "horizonMonths": 24,
+    "hurdle": 0.1072,
+    "level": 3,
+    "name": "JPMorgan Chase & Co.",
+    "passes": false,
+    "reason": "base case does not clear ETF reference + margin + amortised round trip",
+    "reviewRequired": false,
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "OBSERVE",
+    "sufficiency": "PARTIAL_SECONDARY_SOURCES",
+    "ticker": "JPM"
+   },
+   {
     "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/AMD.json",
     "baseAnnualised": 0.0484,
     "bearAnnualised": -0.4099,
@@ -1638,6 +1975,30 @@
     "status": "CONDITIONAL",
     "sufficiency": "PARTIAL_SECONDARY_SOURCES",
     "ticker": "AMD"
+   },
+   {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/BRK-B.json",
+    "baseAnnualised": 0.0443,
+    "bearAnnualised": -0.0591,
+    "bullAnnualised": 0.1176,
+    "cluster": null,
+    "conditions": [
+     "[FACT_VERIFICATION] 2026년 3분기 10-Q Item 4(통제 및 절차) 결론에 중대한 취약점이 없는지 원문을 확인한다. 이번에 읽은 발췌에는 해당 부분이 없었고, 관련 보도도 없다. (by 2027-02-27)",
+     "[FUTURE_EVENT] Buffett 유산 집행인이 재단 이전·매도 일정을 공시하는지, Berkshire가 재단 지분을 장외로 매입하는지(Form 4, 13D/A) (by 2027-12-31)",
+     "[FUTURE_EVENT] 2026년 4분기 실적과 Abel 서한에서 자본배분 방향(대형 인수, 배당 도입 여부)이 나오는지 (by 2027-02-27)"
+    ],
+    "excessOverHurdle": -0.0626,
+    "horizonMonths": 36,
+    "hurdle": 0.1069,
+    "level": 4,
+    "name": "Berkshire Hathaway Inc. Class B",
+    "passes": false,
+    "reason": "base case does not clear ETF reference + margin + amortised round trip",
+    "reviewRequired": false,
+    "source": "AGENT_ANALYSIS_V2",
+    "status": "PRICE_UNATTRACTIVE",
+    "sufficiency": "SUFFICIENT",
+    "ticker": "BRK-B"
    },
    {
     "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/EOG.json",
@@ -2122,118 +2483,217 @@
   "KR": [
    {
     "asOf": "2026-12-09",
-    "buyCost": 5458.76,
+    "buyCost": 5398.56,
     "capital": 10000000,
-    "cashAfter": 69516.24,
-    "cashAfterPct": 0.6955,
+    "cashAfter": 179051.45,
+    "cashAfterPct": 1.7915,
     "lines": [
      {
-      "amount": 9925025.0,
+      "amount": 9350850.0,
       "price": 82025.0,
-      "qty": 121,
+      "qty": 114,
       "role": "CORE_ETF",
-      "targetWeight": 0.998,
+      "targetWeight": 0.9355,
       "ticker": "069500.KS",
-      "weight": 0.992502
+      "weight": 0.935085
+     },
+     {
+      "amount": 464700.0,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/105560.KS.json",
+      "etfComparison": {
+       "baseAnnualised": 0.1737,
+       "bearAnnualised": -0.0748,
+       "bullAnnualised": 0.4084,
+       "etfReference": 0.07191417566892921,
+       "etfReferenceSource": "069500.KS agent analysis base case",
+       "excessOverHurdle": 0.0987,
+       "horizonMonths": 12,
+       "hurdle": 0.075,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "knownBeforeRule": true,
+        "observed": 13.8,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "knownBeforeRule": true,
+        "observed": 0.4,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30 (9개월 누적. 3분기 단독은 0.43%)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 1.92,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "knownBeforeRule": true,
+        "observed": 1.71,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30 (보고치 1.9075조에서 이연법인세 환급 약 0.2조를 뺀 분석자 추정. 회사 IR 요약은 이를 일회성으로 명시하지 않음)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F6",
+        "knownBeforeRule": true,
+        "observed": 13.89,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30 (9개월 그룹 ROE, 지배주주 기준. 보통주 기준은 약 13.4%로 추정)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F7",
+        "knownBeforeRule": true,
+        "observed": 0.96,
+        "observedDisclosedOn": "2026-11-16",
+        "observedPeriodEnd": "2026-09-30 BPS, 2026-12-09 가격",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "12-36개월",
+      "level": 1,
+      "mechanism": "주주가 받는 현금은 회계이익이 아니라 CET1 13%를 넘는 자본에서 나온다. 보통주 순이익(신종자본 배당 차감 후)이 CET1을 쌓는다. 그중 RWA 성장에 쓰고 남은 몫이 배당과 매입·소각으로 나간다. 연말 CET1의 13% 초과분은 다음 해 1차 환원, 13.5% 초과분은 하반기 2차 환원에 쓴다. P/B가 1배 근처이거나 아래일 때 매입·소각은 BPS를 줄이지 않고 주당 지표를 높인다. 장기 가치는 보통주 자본 × (정상화 ROE − g)/(COE − g)다.",
+      "name": "KB금융",
+      "nextEvent": {
+       "date": "2027-02",
+       "event": "2026년 4분기 실적발표: 연말 CET1 확정치, 2027년 1차 주주환원(배당·매입소각) 결의, 감액배당 시행 여부, 신임 회장 체제의 환원 프레임 공시"
+      },
+      "price": 154900.0,
+      "qty": 3,
+      "risks": [
+       "신뢰성 사건(재무제표 재작성, 감사의견 비적정, 영업정지급 제재, 환원 정책의 일방적 폐기)이 발생하면 WITHDRAW한다. 2026년 11월 과징금은 금전 제재이므로 해당하지 않는다. 이전의 사건형 반증 F6을 규칙 14에 따라 risks로 옮겼다.",
+       "증권 수수료 정상화: 3분기 순수수료가 전분기 대비 −29.7%로, 2027년 이익 성장이 둔화",
+       "제재 누적: ELS 과징금 1,736억원, 공정위 담합 예정 과징금 KB증권 3,322억원. 최종 금액은 미확정이고 추가 제재 가능성이 있음",
+       "KB손보 예보료 인상으로 CSM 약 −0.5조원, K-ICS 약 −5%p. 보험 자회사의 지주 배당 여력 감소",
+       "금리 상승기 가계 차주 부실과 부동산 PF로 대손비용 상승(3분기 충당금 전입이 전분기 대비 +8.4%)",
+       "CEO 교체 후 자본배분 우선순위 변화(인수합병, 해외, 자회사 증자). 2026년 KB증권 1.7조원 증자 선례",
+       "원화 약세 시 외화 RWA 증가와 FVOCI 평가손실로 CET1 하락",
+       "정부의 상생금융이나 횡재세 성격의 요구"
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.05,
+      "ticker": "105560.KS",
+      "validUntil": "2027-02-28",
+      "weight": 0.04647
      }
     ],
-    "namesHeld": 1,
+    "namesHeld": 2,
     "notBought": [
      {
       "action": "NOT_BOUGHT",
       "etfComparison": {
-       "baseAnnualised": 0.049,
-       "bearAnnualised": -0.233,
-       "bullAnnualised": 0.627,
+       "baseAnnualised": 0.121,
+       "bearAnnualised": -0.308,
+       "bullAnnualised": 1.005,
        "etfReference": 0.07191417566892921,
        "etfReferenceSource": "069500.KS agent analysis base case",
-       "excessOverHurdle": -0.026,
+       "excessOverHurdle": 0.046,
        "horizonMonths": 12,
        "hurdle": 0.075,
-       "passes": false,
-       "reason": "base case does not clear ETF reference + margin + amortised round trip"
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
       },
       "ticker": "000660.KS",
       "tier": "SUPPORT_SUFFICIENT",
-      "why": "base case does not clear ETF reference + margin + amortised round trip"
+      "why": "one share (1,229,000) exceeds 1.5x the 5.00% target at this capital; the weight stays in 069500.KS"
      }
     ],
     "notes": [
-     "K4 group sleeve not implementable at 10,000,000 (integer-share deviation 65.2% > 10%; compact book active share 75.5% too far from K4); its 30% stays in 069500.KS"
+     "K4 group sleeve not implementable at 10,000,000 (integer-share deviation 65.2% > 10%; compact book active share 75.5% too far from K4); its 30% stays in 069500.KS",
+     "005930.KS: more than half of the base case is multiple expansion (2.16 -> 4.0); size x0.5"
     ],
     "region": "KR",
     "state": {
-     "cash": 69516.2363,
-     "costsPaid": 5458.7638,
+     "cash": 179051.4475,
+     "costsPaid": 5398.5525,
      "dividends": 0.0,
      "positions": {
       "069500.KS": {
        "avgCost": 82070.11375,
-       "qty": 121
+       "qty": 114
+      },
+      "105560.KS": {
+       "avgCost": 154985.195,
+       "qty": 3
       }
      },
      "region": "KR",
      "taxesPaid": 0.0
     },
-    "targetDeviationOneWay": 0.002478,
+    "targetDeviationOneWay": 0.008047,
     "targetsSummary": {
      "coreEtf": "069500.KS",
-     "coreWeight": 0.998,
-     "directWeights": {},
+     "coreWeight": 0.9355,
+     "directWeights": {
+      "005930.KS": 0.0125,
+      "105560.KS": 0.05
+     },
      "strategySleeveIntegerDeviation": 0.6521,
      "strategyWeight": 0.0
     },
     "watchList": [
      {
       "conditions": [
-       "2027년 1월 이사회의 잔여 2026 환원이 55조원 이상이고, 보통주 기준 현금배당 또는 보통주 소각 규모가 확인될 것(F3)",
-       "4Q26 확정실적에서 DS 영업이익이 90조원 이상이고, 2027년 HBM 완판·합의가격이 유지될 것(F2, F5)",
-       "2027년 시설투자 계획이 FCF 환원 기준액을 크게 깎지 않는 수준일 것(F4)",
-       "직접 장부 비중은 그룹 장부(5.46%)와 KODEX 200 내 삼성 비중을 합산한 총 노출로 관리하고, 시장 타이밍 판단으로 정당화하지 않을 것(#415)"
-      ],
-      "name": "삼성전자",
-      "nextEvent": {
-       "date": "2027-01-29",
-       "event": "4Q26 확정실적 컨퍼런스콜 및 이사회(새 주주환원 정책, 잔여 2026 환원 결의). 4Q26 잠정실적은 1월 초 예정이나 정확한 날짜 미확인"
-      },
-      "ticker": "005930.KS",
-      "validUntil": "2027-01-31"
-     },
-     {
-      "conditions": [
-       "2026년 연말 CET1 확정치 13% 이상(가능하면 13.5% 이상). 9월 말 잠정치 13.80%이고, 과징금과 예보료 영향은 약 −15~20bp로 추정",
-       "2027년 1차 환원 규모 2조원 이상, 공식 기반 환원 프레임 유지(신임 회장 체제에서 재확인)",
-       "2026 결산 보통주 ROE(신종자본 배당 차감) 11% 이상. 3분기 일회성(이연법인세 환급)을 제외한 기준"
-      ],
-      "name": "KB금융",
-      "nextEvent": {
-       "date": "2027-02",
-       "event": "2026년 4분기 실적발표: 연말 CET1 확정치, 2027년 1차 주주환원(배당·매입소각) 결의, 감액배당 시행 여부"
-      },
-      "ticker": "105560.KS",
-      "validUntil": "2027-02-28"
-     },
-     {
-      "conditions": [
-       "2026년말 CET1 13.1% 이상(롯데손보 인수 반영 후) — 2027-02 공시로 확인",
-       "2027년 총주주환원율 50% 이상과 DPS +10% 이상 계획 확인(결산배당 증액 여부 포함)",
-       "4Q26·FY26 이익을 일회성(사옥 매각익, 채권 평가) 제외 기준으로 확인해 경상 ROE 9% 이상",
-       "핵심 수치(CET1, 이익, 환원액)를 신한지주 IR·DART 원문으로 재확인(이번에는 IR 페이지 접속 실패로 보도·트랜스크립트에 의존)"
+       "[FACT_VERIFICATION] 2026-09-30 CET1 13.62%와 지배주주 보통주자본(BPS 산정 기준) 금액을 primary 원천으로 확인합니다. 후보는 신한금융 IR 3Q26 실적발표 자료와 SEC 6-K(2026-11-16) Exhibit 99.1 재무상태표입니다. 이번 분석에서 IR 페이지 접속은 4회 연결 리셋으로 실패했고, Exhibit 99.1은 크기 초과로 읽지 못했습니다. 순이익, 배당, 주식 수, BIS, RWA, 자사주는 SEC 6-K로 확인했습니다. 확인되면 이 조건은 빼고 SUPPORT를 검토합니다. (by 다음 재분석 시(늦어도 2027-01-31))",
+       "[FACT_VERIFICATION] 사옥 매각익(보도 2,498억원)의 세전·세후·지분 기준과 국고채 담합 과징금 1,473억원의 충당 반영 시점을 primary 원천(분기보고서·실적발표)으로 확인합니다. (by 2027-02 4Q26 실적 발표)",
+       "[FUTURE_EVENT] 2026년말 CET1(롯데손보 반영 후)이 13.1% 이상이고, 2027년 총환원율이 50% 이상, DPS가 +10% 이상인지 봅니다(결산배당 증액 포함). 미래 사건이라 매수를 막는 조건은 아니고, F1~F3로 감시합니다. (by 2027-02)",
+       "[FUTURE_EVENT] 롯데손보 인수의 당국 승인과 완결, 그리고 추가 출자 규모를 봅니다(F7). (by 2027-03)",
+       "[FUTURE_EVENT] 국고채 담합 불복 소송 결과와 신한은행 개인정보 유출 기관 제재 결정을 봅니다(F6). (by 2027년 중)"
       ],
       "name": "신한지주",
       "nextEvent": {
        "date": "2027-02",
-       "event": "4Q26 실적, 2026년말 CET1, 2027 주주환원 계획과 결산배당 이사회"
+       "event": "4Q26·FY26 실적, 2026년말 CET1, 2027 주주환원 계획과 결산배당(비과세 배당 첫 적용) 이사회. 정확한 날짜는 미공시"
       },
       "ticker": "055550.KS",
       "validUntil": "2027-02-28"
      },
      {
       "conditions": [
-       "4Q26 실적: 보증비 평가·환율 환입 등 일회성을 뺀 경상 영업이익률 5% 이상(이전 조건 ‘관세 후 8% 이상’은 3Q 5.8%, 9M 7.1%로 미충족이며, 1년 내 8%는 bull 가정으로 하향 조정)",
-       "4Q26말 연결 순현금 18조원 이상 유지(IR 원문으로 확인)",
-       "FY2026 DPS 6,800원 이상 및 2027 자사주 매입·소각 계획 공시",
-       "2027 영업이익 가이던스 7조원 이상"
+       "[FACT_VERIFICATION] 3Q26 말 연결 순현금 19.796조를 기아 IR 프레젠테이션 또는 DART 3Q26 분기보고서 원문으로 확인(현재 GuruFocus 콜 요약 2차 원천뿐) (by 2027-01-15)",
+       "[FACT_VERIFICATION] 3Q26 판관비 내 보증비 감소 금액(보도 9,254억)과 환율·IFRS 평가 비중, 반복 가능성을 분기보고서 충당부채 변동표 또는 콜 원문으로 확인(헤럴드가 보증비 감소의 방향은 보도했으나 금액은 미확인) (by 2027-01-15)",
+       "[FACT_VERIFICATION] 최소 DPS 정책이 5,000원(한경·딜사이트·증권사, 복수 2차)인지 6,000원(GuruFocus 단일 2차)인지 2026 CEO 인베스터 데이 IR 자료 원문으로 확인(현대차그룹 뉴스룸 1차 기사에는 TSR 35% 이상만 명시) (by 2027-01-15)",
+       "[FACT_VERIFICATION] 발행주식총수·자기주식 수와 2026-12-01 자기주식처분결과보고서(접수번호 20261201000299)의 처분 주식 수·목적을 DART에서 확인 (by 2027-01-15)",
+       "[FUTURE_EVENT] 4Q26 실적: 보고 이익률 5% 이상, 일회성 제외 경상 이익률 4% 이상(bear·비중 판단 재료) (by 2027-01-31)",
+       "[FUTURE_EVENT] FY2026 DPS 수준(5,000원 하한 / 6,000원 base / 6,800원 bull)과 2027 자사주 매입·소각 계획 (by 2027-02-15)",
+       "[FUTURE_EVENT] 2027 영업이익 가이던스 7조원 이상 (by 2027-01-31)",
+       "[FUTURE_EVENT] 미국 한국산 완성차 관세 15% 유지 (by 2027-04-30)"
       ],
       "name": "기아",
       "nextEvent": {
@@ -2245,29 +2705,30 @@
      },
      {
       "conditions": [
-       "Confirm 2026-09 consolidated cash, short-term financial assets, borrowings and lease liabilities from the DART 3Q26 report (the secondary aggregator shows ₩1.0661tn and zero borrowings).",
-       "Confirm 3Q26 and 9M26 regional sales and OP and controlling-shareholder net income from Orion's own earnings release.",
-       "Confirm from filings whether the extra LigaChem Bio investment (reported ₩125bn) was made, its amount, and the equity-method loss."
+       "[FACT_VERIFICATION] DART 3Q26 분기보고서 원문에서 2026-09 연결 현금, 단기금융자산, 차입금·사채가 0인지, 리스부채와 기타금융부채(₩1,411억)의 성격, 리가켐 보통주·CPS·CB 장부가를 확인한다. 2차 집계와 보도(필드뉴스) 수치와 대조한다. (by 2027-01-31)",
+       "[FACT_VERIFICATION] 오리온 IR 또는 공정공시 원문에서 3Q26·9M26 지역별 매출·영업이익과 지배주주순이익을 확인한다. (by 2027-01-31)",
+       "[FUTURE_EVENT] FY2026 기말 DPS와 리가켐 지분 손상 인식 여부(4Q26 실적, 2027-02). 매수를 막는 조건은 아니며, 하방과 비중 판단의 재료다. (by 2027-03-31)",
+       "[FUTURE_EVENT] 2027년 신규 라인(중국 스낵 공장, 하노이 3공장)의 가동 일정 준수와 한국·베트남 마진 회복. (by 2027-08-31)"
       ],
       "name": "오리온",
       "nextEvent": {
        "date": "2027-02",
-       "event": "4Q26/FY2026 results, year-end dividend decision, year-end net cash"
+       "event": "4Q26·FY2026 연결 실적, 기말 배당 결정, 연말 순현금, 리가켐 지분 손상 여부"
       },
       "ticker": "271560.KS",
       "validUntil": "2027-02-28"
      },
      {
       "conditions": [
-       "4Q26 신규 수주 0.8억달러가 아니라 8억달러 이상, 수주잔고 85억달러 이상 유지(F1/F2)",
-       "울산 증설 가동 후 4Q26·1Q27 영업이익률 22% 이상(F3)",
-       "LTA B·C·D 체결 공시 또는 회사 IR에서 진척 확인(F4)",
-       "DART 원문으로 3Q26 실적, 배당 총액, 순현금을 primary로 확인"
+       "[FACT_VERIFICATION] DART 원문 또는 회사 IR 자료로 3Q26 실적(매출 1조1,799억원, 영업이익 2,845억원, 수주 9.8억달러, 잔고 88.43억달러, 북미 수주 4.51억달러), 3Q26 배당 총액 467.9억원, 3Q26 말 순현금을 primary로 확인한다. 이번 분석에서 DART(연결 끊김)와 회사 IR 페이지(404)를 시도했지만 실패했다. 2차 원천끼리는 숫자가 일치한다. (by 2027-01-15)",
+       "[FUTURE_EVENT] LTA B·C·D(빅테크 3곳 패키지 장기공급계약)의 체결 공시. 회사 예고는 11월 말 확정, 4Q26부터 체결이었다. 미체결은 매수를 막지 않고 bear 경로와 비중 판단의 재료다. (by 2027-02-28)",
+       "[FUTURE_EVENT] 4Q26 신규 수주 8억달러 이상과 잔고 85억달러 이상 유지(F1/F2), 북미 수주 3억달러 이상(F4) (by 2027-02-28)",
+       "[FUTURE_EVENT] 울산 증설 가동 후 4Q26·1Q27 영업이익률 22% 이상(F3) (by 2027-04-30)"
       ],
       "name": "HD현대일렉트릭",
       "nextEvent": {
        "date": "2027-01말~02초(미확정)",
-       "event": "4Q26 잠정실적: 신규 수주, 수주잔고, 울산 증설 가동 후 마진, 기말 배당, LTA 진척"
+       "event": "4Q26 잠정실적: 신규 수주(북미 포함), 수주잔고, 울산 증설 가동 후 마진, 기말배당, LTA B·C·D 진척"
       },
       "ticker": "267260.KS",
       "validUntil": "2027-02-28"
@@ -2305,118 +2766,405 @@
    },
    {
     "asOf": "2026-12-09",
-    "buyCost": 27384.05,
+    "buyCost": 27331.8,
     "capital": 50000000,
-    "cashAfter": 183440.95,
-    "cashAfterPct": 0.3671,
+    "cashAfter": 278493.2,
+    "cashAfterPct": 0.5573,
     "lines": [
      {
-      "amount": 49789175.0,
+      "amount": 44211475.0,
       "price": 82025.0,
-      "qty": 607,
+      "qty": 539,
       "role": "CORE_ETF",
-      "targetWeight": 0.998,
+      "targetWeight": 0.8855,
       "ticker": "069500.KS",
-      "weight": 0.995784
-     }
-    ],
-    "namesHeld": 1,
-    "notBought": [
+      "weight": 0.88423
+     },
      {
-      "action": "NOT_BOUGHT",
+      "amount": 2478400.0,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/105560.KS.json",
       "etfComparison": {
-       "baseAnnualised": 0.049,
-       "bearAnnualised": -0.233,
-       "bullAnnualised": 0.627,
+       "baseAnnualised": 0.1737,
+       "bearAnnualised": -0.0748,
+       "bullAnnualised": 0.4084,
        "etfReference": 0.07191417566892921,
        "etfReferenceSource": "069500.KS agent analysis base case",
-       "excessOverHurdle": -0.026,
+       "excessOverHurdle": 0.0987,
        "horizonMonths": 12,
        "hurdle": 0.075,
-       "passes": false,
-       "reason": "base case does not clear ETF reference + margin + amortised round trip"
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
       },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "knownBeforeRule": true,
+        "observed": 13.8,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "knownBeforeRule": true,
+        "observed": 0.4,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30 (9개월 누적. 3분기 단독은 0.43%)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 1.92,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "knownBeforeRule": true,
+        "observed": 1.71,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30 (보고치 1.9075조에서 이연법인세 환급 약 0.2조를 뺀 분석자 추정. 회사 IR 요약은 이를 일회성으로 명시하지 않음)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F6",
+        "knownBeforeRule": true,
+        "observed": 13.89,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30 (9개월 그룹 ROE, 지배주주 기준. 보통주 기준은 약 13.4%로 추정)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F7",
+        "knownBeforeRule": true,
+        "observed": 0.96,
+        "observedDisclosedOn": "2026-11-16",
+        "observedPeriodEnd": "2026-09-30 BPS, 2026-12-09 가격",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "12-36개월",
+      "level": 1,
+      "mechanism": "주주가 받는 현금은 회계이익이 아니라 CET1 13%를 넘는 자본에서 나온다. 보통주 순이익(신종자본 배당 차감 후)이 CET1을 쌓는다. 그중 RWA 성장에 쓰고 남은 몫이 배당과 매입·소각으로 나간다. 연말 CET1의 13% 초과분은 다음 해 1차 환원, 13.5% 초과분은 하반기 2차 환원에 쓴다. P/B가 1배 근처이거나 아래일 때 매입·소각은 BPS를 줄이지 않고 주당 지표를 높인다. 장기 가치는 보통주 자본 × (정상화 ROE − g)/(COE − g)다.",
+      "name": "KB금융",
+      "nextEvent": {
+       "date": "2027-02",
+       "event": "2026년 4분기 실적발표: 연말 CET1 확정치, 2027년 1차 주주환원(배당·매입소각) 결의, 감액배당 시행 여부, 신임 회장 체제의 환원 프레임 공시"
+      },
+      "price": 154900.0,
+      "qty": 16,
+      "risks": [
+       "신뢰성 사건(재무제표 재작성, 감사의견 비적정, 영업정지급 제재, 환원 정책의 일방적 폐기)이 발생하면 WITHDRAW한다. 2026년 11월 과징금은 금전 제재이므로 해당하지 않는다. 이전의 사건형 반증 F6을 규칙 14에 따라 risks로 옮겼다.",
+       "증권 수수료 정상화: 3분기 순수수료가 전분기 대비 −29.7%로, 2027년 이익 성장이 둔화",
+       "제재 누적: ELS 과징금 1,736억원, 공정위 담합 예정 과징금 KB증권 3,322억원. 최종 금액은 미확정이고 추가 제재 가능성이 있음",
+       "KB손보 예보료 인상으로 CSM 약 −0.5조원, K-ICS 약 −5%p. 보험 자회사의 지주 배당 여력 감소",
+       "금리 상승기 가계 차주 부실과 부동산 PF로 대손비용 상승(3분기 충당금 전입이 전분기 대비 +8.4%)",
+       "CEO 교체 후 자본배분 우선순위 변화(인수합병, 해외, 자회사 증자). 2026년 KB증권 1.7조원 증자 선례",
+       "원화 약세 시 외화 RWA 증가와 FVOCI 평가손실로 CET1 하락",
+       "정부의 상생금융이나 횡재세 성격의 요구"
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.05,
+      "ticker": "105560.KS",
+      "validUntil": "2027-02-28",
+      "weight": 0.049568
+     },
+     {
+      "amount": 2458000.0,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/000660.KS.json",
+      "etfComparison": {
+       "baseAnnualised": 0.121,
+       "bearAnnualised": -0.308,
+       "bullAnnualised": 1.005,
+       "etfReference": 0.07191417566892921,
+       "etfReferenceSource": "069500.KS agent analysis base case",
+       "excessOverHurdle": 0.046,
+       "horizonMonths": 12,
+       "hurdle": 0.075,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "knownBeforeRule": true,
+        "observed": 0.797,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "knownBeforeRule": true,
+        "observed": 50,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 98.7,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F6",
+        "knownBeforeRule": true,
+        "observed": 19.4,
+        "observedDisclosedOn": "2026-11-16",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "12개월(기간 말 2027-12, 지표 FY2028 EPS + 2027년 말 순현금)",
+      "level": 1,
+      "mechanism": "AI 가속기 1개당 HBM 탑재량이 늘고, HBM은 같은 bit에 범용 DRAM보다 웨이퍼를 약 3배 쓴다. HBM 생산이 늘수록 범용 DRAM·서버 DDR5로 갈 웨이퍼가 줄어 전체 DRAM이 부족해진다. SK하이닉스는 HBM 1위 공급사다. 3Q26부터 HBM4를 본격 출하했고, 회사는 4Q26에 HBM4가 HBM3E를 물량과 매출 모두에서 넘어선다고 밝혔다(1차). 범용 DRAM 계약가 상승과 HBM 단가 상승이 함께 3Q26 영업이익률을 80%까지 끌어올렸다. 이익은 순현금과 대규모 주주환원으로 이어지고 있다(FY2026 약 100조, FCF 50% 이상 환원 원칙).",
+      "name": "SK하이닉스",
+      "nextEvent": {
+       "date": "2026-12-17",
+       "event": "마이크론 FQ1 실적(2027년 메모리 가격·HBM 물량 선행 지표). 이어서 2027-01 하순 SK하이닉스 4Q26 실적, 2027년 주주환원·capex 가이던스(날짜 미공시)."
+      },
+      "price": 1229000.0,
+      "qty": 2,
+      "risks": [
+       "TrendForce(11/27)는 1Q27 전망을 +5~10%에서 +3~8%로 낮췄다(하향 폭은 2차 SNS 출처). 기본 시나리오는 1Q28 하락, 비관 시나리오는 4Q27 하락이다.",
+       "2028년 이익 추정의 분산이 극단적이다(영업이익 34.6~611조). BNK는 미국 중간선거 이후 데이터센터 지연, 3년 안에 DRAM 생산능력 +50%를 근거로 목표가를 105만원으로 내렸고, 모건스탠리도 '2028년 실적 절벽'을 근거로 목표가를 160만원으로 낮췄다(2차).",
+       "삼성의 2027년 DRAM capex가 크게 늘어나고 중국 업체도 증설한다. HBM4 공급 경쟁이 심해지면 단가가 압박받는다.",
+       "SK하이닉스 자체 capex가 2027년에 크게 늘어난다(금액 비공개). 기준 가정 80조를 넘으면 기간 말 순현금과 소각 규모가 줄어든다.",
+       "LTA 가격 범위의 하한·상한 값과 예치금 규모가 공개되지 않았다. 시장가 연동 구조라 하락기 방어력이 제한적일 수 있다.",
+       "투자자산(키옥시아 등) 평가손익과 원화 환율로 순이익 변동성이 크다. 3Q26 영업외손실은 32.6조였다.",
+       "재고가 늘고 있다(3Q26 19.4조, 2025년 말 14.3조).",
+       "AI capex가 꺾이면 HBM과 범용 DRAM이 동시에 영향을 받는다. 11/17까지 주가가 약 28% 하락한 것(10/30 대비)은 산업 가격이 실적보다 먼저 움직인다는 #408 패턴의 맥락이다. 판단 근거로는 쓰지 않는다.",
+       "신뢰성 사건(회계 정정, 비적정 감사의견, 주주환원 공시 번복): 발생하면 WITHDRAW. 사건형이라 falsifier에서 위험 항목으로 옮겼다. 기준일까지 발생은 확인되지 않았다."
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.05,
       "ticker": "000660.KS",
-      "tier": "SUPPORT_SUFFICIENT",
-      "why": "base case does not clear ETF reference + margin + amortised round trip"
+      "validUntil": "2027-01-31",
+      "weight": 0.04916
+     },
+     {
+      "amount": 546300.0,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/005930.KS.json",
+      "etfComparison": {
+       "baseAnnualised": 0.413,
+       "bearAnnualised": -0.2471,
+       "bullAnnualised": 1.397,
+       "etfReference": 0.07191417566892921,
+       "etfReferenceSource": "069500.KS agent analysis base case",
+       "excessOverHurdle": 0.338,
+       "horizonMonths": 12,
+       "hurdle": 0.075,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "knownBeforeRule": true,
+        "observed": 106.5,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 84.4,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-12-31(2026년 계획)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "knownBeforeRule": true,
+        "observed": 197.6,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F6",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "12M",
+      "level": 2,
+      "mechanism": "AI 가속기용 HBM과 서버 DRAM·eSSD 수요가 3사 공급 증가보다 빠르게 늘고 있다. HBM은 다이가 커서 웨이퍼당 bit가 적고, 신규 팹은 2027~2028년에야 가동한다. 그래서 계약가와 출하 bit가 함께 올라 DS 영업이익이 3Q26 106.5조원(전사 107.4조원의 99%)이 됐다. 이 이익은 FCF(시설투자 차감) 50% 정책을 거쳐 배당과 자사주 매입·소각으로 주주에게 간다. 2026년 환원 총액은 90~110조원이고, 3Q 배당 30조원은 11/27 지급됐다. 남은 이익은 순현금으로 쌓이며, 3Q26 말 순현금은 197.6조원(분기 중 +30조원)이다.",
+      "name": "삼성전자",
+      "nextEvent": {
+       "date": "2027-01-29",
+       "event": "4Q26 확정실적 컨퍼런스콜과 1월 말 이사회(차기 주주환원 정책, 2026년 잔여 55~75조원 확정, 2027년 시설투자). 4Q26 잠정실적은 1월 초 예정이며 정확한 날짜는 확인하지 못함. 1/29도 추정 날짜"
+      },
+      "price": 182100.0,
+      "qty": 3,
+      "risks": [
+       "TrendForce 약세 경로: 범용 DRAM이 4Q27부터 하락. 중국 CSP가 4Q26부터 서버 DRAM 구매를 축소했고 1Q27 상승률 전망이 +3~8%로 하향됨",
+       "NAND 계약가 1Q27 0~5% 하락 전망",
+       "2028년 3사 신규 공급(P5, M15X, 용인, 마이크론 신규 팹) 유입과 HBM 가격 재협상",
+       "LTA 가격 상한이 상승기 이익을 제한하고, 하한 조항은 공개되지 않음",
+       "2027년 시설투자 급증(P5, Taylor)으로 FCF 50% 환원 기준액이 이익보다 덜 늘어나는 것",
+       "순현금이 계속 쌓여도 환원되지 않으면 시장이 할인함(순현금 가산 가치 실현 위험)",
+       "사건형: 감사의견 비적정, 재무제표 재작성, 발표한 2026년 환원 범위(90~110조원)의 공식 번복 → 신뢰성 사건으로 WITHDRAW 검토",
+       "사건형: 2027년 HBM 완판·합의가격 철회, 주요 고객 HBM4/4E 인증 실패",
+       "AI capex 하향, 미국 수출통제, 원화 강세(3Q26 환율 영향 약 -10조원)",
+       "HBM 점유율 열위(SK하이닉스 50% 대 삼성 33%, 2Q26)",
+       "DX 원가 압박이 2027년까지 지속(회사 언급)",
+       "직접 장부, 그룹 장부(5.46%), KODEX 200(삼성 약 28%, 5월 기준)을 합친 AI 메모리 군집 집중"
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.0125,
+      "ticker": "005930.KS",
+      "validUntil": "2027-01-31",
+      "weight": 0.010926
      }
     ],
+    "namesHeld": 4,
+    "notBought": [],
     "notes": [
-     "K4 group sleeve not implementable at 50,000,000 (integer-share deviation 23.7% > 10%; compact book active share 52.7% too far from K4); its 30% stays in 069500.KS"
+     "K4 group sleeve not implementable at 50,000,000 (integer-share deviation 23.7% > 10%; compact book active share 52.7% too far from K4); its 30% stays in 069500.KS",
+     "005930.KS: more than half of the base case is multiple expansion (2.16 -> 4.0); size x0.5"
     ],
     "region": "KR",
     "state": {
-     "cash": 183440.9537,
-     "costsPaid": 27384.0463,
+     "cash": 278493.2037,
+     "costsPaid": 27331.7963,
      "dividends": 0.0,
      "positions": {
+      "000660.KS": {
+       "avgCost": 1229675.95,
+       "qty": 2
+      },
+      "005930.KS": {
+       "avgCost": 182200.155,
+       "qty": 3
+      },
       "069500.KS": {
        "avgCost": 82070.11375,
-       "qty": 607
+       "qty": 539
+      },
+      "105560.KS": {
+       "avgCost": 154985.195,
+       "qty": 16
       }
      },
      "region": "KR",
      "taxesPaid": 0.0
     },
-    "targetDeviationOneWay": 0.000835,
+    "targetDeviationOneWay": 0.001786,
     "targetsSummary": {
      "coreEtf": "069500.KS",
-     "coreWeight": 0.998,
-     "directWeights": {},
+     "coreWeight": 0.8855,
+     "directWeights": {
+      "000660.KS": 0.05,
+      "005930.KS": 0.0125,
+      "105560.KS": 0.05
+     },
      "strategySleeveIntegerDeviation": 0.2372,
      "strategyWeight": 0.0
     },
     "watchList": [
      {
       "conditions": [
-       "2027년 1월 이사회의 잔여 2026 환원이 55조원 이상이고, 보통주 기준 현금배당 또는 보통주 소각 규모가 확인될 것(F3)",
-       "4Q26 확정실적에서 DS 영업이익이 90조원 이상이고, 2027년 HBM 완판·합의가격이 유지될 것(F2, F5)",
-       "2027년 시설투자 계획이 FCF 환원 기준액을 크게 깎지 않는 수준일 것(F4)",
-       "직접 장부 비중은 그룹 장부(5.46%)와 KODEX 200 내 삼성 비중을 합산한 총 노출로 관리하고, 시장 타이밍 판단으로 정당화하지 않을 것(#415)"
-      ],
-      "name": "삼성전자",
-      "nextEvent": {
-       "date": "2027-01-29",
-       "event": "4Q26 확정실적 컨퍼런스콜 및 이사회(새 주주환원 정책, 잔여 2026 환원 결의). 4Q26 잠정실적은 1월 초 예정이나 정확한 날짜 미확인"
-      },
-      "ticker": "005930.KS",
-      "validUntil": "2027-01-31"
-     },
-     {
-      "conditions": [
-       "2026년 연말 CET1 확정치 13% 이상(가능하면 13.5% 이상). 9월 말 잠정치 13.80%이고, 과징금과 예보료 영향은 약 −15~20bp로 추정",
-       "2027년 1차 환원 규모 2조원 이상, 공식 기반 환원 프레임 유지(신임 회장 체제에서 재확인)",
-       "2026 결산 보통주 ROE(신종자본 배당 차감) 11% 이상. 3분기 일회성(이연법인세 환급)을 제외한 기준"
-      ],
-      "name": "KB금융",
-      "nextEvent": {
-       "date": "2027-02",
-       "event": "2026년 4분기 실적발표: 연말 CET1 확정치, 2027년 1차 주주환원(배당·매입소각) 결의, 감액배당 시행 여부"
-      },
-      "ticker": "105560.KS",
-      "validUntil": "2027-02-28"
-     },
-     {
-      "conditions": [
-       "2026년말 CET1 13.1% 이상(롯데손보 인수 반영 후) — 2027-02 공시로 확인",
-       "2027년 총주주환원율 50% 이상과 DPS +10% 이상 계획 확인(결산배당 증액 여부 포함)",
-       "4Q26·FY26 이익을 일회성(사옥 매각익, 채권 평가) 제외 기준으로 확인해 경상 ROE 9% 이상",
-       "핵심 수치(CET1, 이익, 환원액)를 신한지주 IR·DART 원문으로 재확인(이번에는 IR 페이지 접속 실패로 보도·트랜스크립트에 의존)"
+       "[FACT_VERIFICATION] 2026-09-30 CET1 13.62%와 지배주주 보통주자본(BPS 산정 기준) 금액을 primary 원천으로 확인합니다. 후보는 신한금융 IR 3Q26 실적발표 자료와 SEC 6-K(2026-11-16) Exhibit 99.1 재무상태표입니다. 이번 분석에서 IR 페이지 접속은 4회 연결 리셋으로 실패했고, Exhibit 99.1은 크기 초과로 읽지 못했습니다. 순이익, 배당, 주식 수, BIS, RWA, 자사주는 SEC 6-K로 확인했습니다. 확인되면 이 조건은 빼고 SUPPORT를 검토합니다. (by 다음 재분석 시(늦어도 2027-01-31))",
+       "[FACT_VERIFICATION] 사옥 매각익(보도 2,498억원)의 세전·세후·지분 기준과 국고채 담합 과징금 1,473억원의 충당 반영 시점을 primary 원천(분기보고서·실적발표)으로 확인합니다. (by 2027-02 4Q26 실적 발표)",
+       "[FUTURE_EVENT] 2026년말 CET1(롯데손보 반영 후)이 13.1% 이상이고, 2027년 총환원율이 50% 이상, DPS가 +10% 이상인지 봅니다(결산배당 증액 포함). 미래 사건이라 매수를 막는 조건은 아니고, F1~F3로 감시합니다. (by 2027-02)",
+       "[FUTURE_EVENT] 롯데손보 인수의 당국 승인과 완결, 그리고 추가 출자 규모를 봅니다(F7). (by 2027-03)",
+       "[FUTURE_EVENT] 국고채 담합 불복 소송 결과와 신한은행 개인정보 유출 기관 제재 결정을 봅니다(F6). (by 2027년 중)"
       ],
       "name": "신한지주",
       "nextEvent": {
        "date": "2027-02",
-       "event": "4Q26 실적, 2026년말 CET1, 2027 주주환원 계획과 결산배당 이사회"
+       "event": "4Q26·FY26 실적, 2026년말 CET1, 2027 주주환원 계획과 결산배당(비과세 배당 첫 적용) 이사회. 정확한 날짜는 미공시"
       },
       "ticker": "055550.KS",
       "validUntil": "2027-02-28"
      },
      {
       "conditions": [
-       "4Q26 실적: 보증비 평가·환율 환입 등 일회성을 뺀 경상 영업이익률 5% 이상(이전 조건 ‘관세 후 8% 이상’은 3Q 5.8%, 9M 7.1%로 미충족이며, 1년 내 8%는 bull 가정으로 하향 조정)",
-       "4Q26말 연결 순현금 18조원 이상 유지(IR 원문으로 확인)",
-       "FY2026 DPS 6,800원 이상 및 2027 자사주 매입·소각 계획 공시",
-       "2027 영업이익 가이던스 7조원 이상"
+       "[FACT_VERIFICATION] 3Q26 말 연결 순현금 19.796조를 기아 IR 프레젠테이션 또는 DART 3Q26 분기보고서 원문으로 확인(현재 GuruFocus 콜 요약 2차 원천뿐) (by 2027-01-15)",
+       "[FACT_VERIFICATION] 3Q26 판관비 내 보증비 감소 금액(보도 9,254억)과 환율·IFRS 평가 비중, 반복 가능성을 분기보고서 충당부채 변동표 또는 콜 원문으로 확인(헤럴드가 보증비 감소의 방향은 보도했으나 금액은 미확인) (by 2027-01-15)",
+       "[FACT_VERIFICATION] 최소 DPS 정책이 5,000원(한경·딜사이트·증권사, 복수 2차)인지 6,000원(GuruFocus 단일 2차)인지 2026 CEO 인베스터 데이 IR 자료 원문으로 확인(현대차그룹 뉴스룸 1차 기사에는 TSR 35% 이상만 명시) (by 2027-01-15)",
+       "[FACT_VERIFICATION] 발행주식총수·자기주식 수와 2026-12-01 자기주식처분결과보고서(접수번호 20261201000299)의 처분 주식 수·목적을 DART에서 확인 (by 2027-01-15)",
+       "[FUTURE_EVENT] 4Q26 실적: 보고 이익률 5% 이상, 일회성 제외 경상 이익률 4% 이상(bear·비중 판단 재료) (by 2027-01-31)",
+       "[FUTURE_EVENT] FY2026 DPS 수준(5,000원 하한 / 6,000원 base / 6,800원 bull)과 2027 자사주 매입·소각 계획 (by 2027-02-15)",
+       "[FUTURE_EVENT] 2027 영업이익 가이던스 7조원 이상 (by 2027-01-31)",
+       "[FUTURE_EVENT] 미국 한국산 완성차 관세 15% 유지 (by 2027-04-30)"
       ],
       "name": "기아",
       "nextEvent": {
@@ -2428,29 +3176,30 @@
      },
      {
       "conditions": [
-       "Confirm 2026-09 consolidated cash, short-term financial assets, borrowings and lease liabilities from the DART 3Q26 report (the secondary aggregator shows ₩1.0661tn and zero borrowings).",
-       "Confirm 3Q26 and 9M26 regional sales and OP and controlling-shareholder net income from Orion's own earnings release.",
-       "Confirm from filings whether the extra LigaChem Bio investment (reported ₩125bn) was made, its amount, and the equity-method loss."
+       "[FACT_VERIFICATION] DART 3Q26 분기보고서 원문에서 2026-09 연결 현금, 단기금융자산, 차입금·사채가 0인지, 리스부채와 기타금융부채(₩1,411억)의 성격, 리가켐 보통주·CPS·CB 장부가를 확인한다. 2차 집계와 보도(필드뉴스) 수치와 대조한다. (by 2027-01-31)",
+       "[FACT_VERIFICATION] 오리온 IR 또는 공정공시 원문에서 3Q26·9M26 지역별 매출·영업이익과 지배주주순이익을 확인한다. (by 2027-01-31)",
+       "[FUTURE_EVENT] FY2026 기말 DPS와 리가켐 지분 손상 인식 여부(4Q26 실적, 2027-02). 매수를 막는 조건은 아니며, 하방과 비중 판단의 재료다. (by 2027-03-31)",
+       "[FUTURE_EVENT] 2027년 신규 라인(중국 스낵 공장, 하노이 3공장)의 가동 일정 준수와 한국·베트남 마진 회복. (by 2027-08-31)"
       ],
       "name": "오리온",
       "nextEvent": {
        "date": "2027-02",
-       "event": "4Q26/FY2026 results, year-end dividend decision, year-end net cash"
+       "event": "4Q26·FY2026 연결 실적, 기말 배당 결정, 연말 순현금, 리가켐 지분 손상 여부"
       },
       "ticker": "271560.KS",
       "validUntil": "2027-02-28"
      },
      {
       "conditions": [
-       "4Q26 신규 수주 0.8억달러가 아니라 8억달러 이상, 수주잔고 85억달러 이상 유지(F1/F2)",
-       "울산 증설 가동 후 4Q26·1Q27 영업이익률 22% 이상(F3)",
-       "LTA B·C·D 체결 공시 또는 회사 IR에서 진척 확인(F4)",
-       "DART 원문으로 3Q26 실적, 배당 총액, 순현금을 primary로 확인"
+       "[FACT_VERIFICATION] DART 원문 또는 회사 IR 자료로 3Q26 실적(매출 1조1,799억원, 영업이익 2,845억원, 수주 9.8억달러, 잔고 88.43억달러, 북미 수주 4.51억달러), 3Q26 배당 총액 467.9억원, 3Q26 말 순현금을 primary로 확인한다. 이번 분석에서 DART(연결 끊김)와 회사 IR 페이지(404)를 시도했지만 실패했다. 2차 원천끼리는 숫자가 일치한다. (by 2027-01-15)",
+       "[FUTURE_EVENT] LTA B·C·D(빅테크 3곳 패키지 장기공급계약)의 체결 공시. 회사 예고는 11월 말 확정, 4Q26부터 체결이었다. 미체결은 매수를 막지 않고 bear 경로와 비중 판단의 재료다. (by 2027-02-28)",
+       "[FUTURE_EVENT] 4Q26 신규 수주 8억달러 이상과 잔고 85억달러 이상 유지(F1/F2), 북미 수주 3억달러 이상(F4) (by 2027-02-28)",
+       "[FUTURE_EVENT] 울산 증설 가동 후 4Q26·1Q27 영업이익률 22% 이상(F3) (by 2027-04-30)"
       ],
       "name": "HD현대일렉트릭",
       "nextEvent": {
        "date": "2027-01말~02초(미확정)",
-       "event": "4Q26 잠정실적: 신규 수주, 수주잔고, 울산 증설 가동 후 마진, 기말 배당, LTA 진척"
+       "event": "4Q26 잠정실적: 신규 수주(북미 포함), 수주잔고, 울산 증설 가동 후 마진, 기말배당, LTA B·C·D 진척"
       },
       "ticker": "267260.KS",
       "validUntil": "2027-02-28"
@@ -2488,53 +3237,348 @@
    },
    {
     "asOf": "2026-12-09",
-    "buyCost": 54278.39,
+    "buyCost": 54904.88,
     "capital": 100000000,
-    "cashAfter": 1257851.67,
-    "cashAfterPct": 1.2585,
+    "cashAfter": 118150.18,
+    "cashAfterPct": 0.1182,
     "lines": [
      {
-      "amount": 69639225.0,
+      "amount": 58401800.0,
       "price": 82025.0,
-      "qty": 849,
+      "qty": 712,
       "role": "CORE_ETF",
-      "targetWeight": 0.698,
+      "targetWeight": 0.5855,
       "ticker": "069500.KS",
-      "weight": 0.696392
+      "weight": 0.584018
      },
      {
-      "amount": 1821000.0,
+      "amount": 7374000.0,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/000660.KS.json",
+      "etfComparison": {
+       "baseAnnualised": 0.121,
+       "bearAnnualised": -0.308,
+       "bullAnnualised": 1.005,
+       "etfReference": 0.07191417566892921,
+       "etfReferenceSource": "069500.KS agent analysis base case",
+       "excessOverHurdle": 0.046,
+       "horizonMonths": 12,
+       "hurdle": 0.075,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "knownBeforeRule": true,
+        "observed": 0.797,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "knownBeforeRule": true,
+        "observed": 50,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 98.7,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F6",
+        "knownBeforeRule": true,
+        "observed": 19.4,
+        "observedDisclosedOn": "2026-11-16",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "12개월(기간 말 2027-12, 지표 FY2028 EPS + 2027년 말 순현금)",
+      "level": 1,
+      "mechanism": "AI 가속기 1개당 HBM 탑재량이 늘고, HBM은 같은 bit에 범용 DRAM보다 웨이퍼를 약 3배 쓴다. HBM 생산이 늘수록 범용 DRAM·서버 DDR5로 갈 웨이퍼가 줄어 전체 DRAM이 부족해진다. SK하이닉스는 HBM 1위 공급사다. 3Q26부터 HBM4를 본격 출하했고, 회사는 4Q26에 HBM4가 HBM3E를 물량과 매출 모두에서 넘어선다고 밝혔다(1차). 범용 DRAM 계약가 상승과 HBM 단가 상승이 함께 3Q26 영업이익률을 80%까지 끌어올렸다. 이익은 순현금과 대규모 주주환원으로 이어지고 있다(FY2026 약 100조, FCF 50% 이상 환원 원칙).",
+      "name": "SK하이닉스",
+      "nextEvent": {
+       "date": "2026-12-17",
+       "event": "마이크론 FQ1 실적(2027년 메모리 가격·HBM 물량 선행 지표). 이어서 2027-01 하순 SK하이닉스 4Q26 실적, 2027년 주주환원·capex 가이던스(날짜 미공시)."
+      },
+      "price": 1229000.0,
+      "qty": 6,
+      "risks": [
+       "TrendForce(11/27)는 1Q27 전망을 +5~10%에서 +3~8%로 낮췄다(하향 폭은 2차 SNS 출처). 기본 시나리오는 1Q28 하락, 비관 시나리오는 4Q27 하락이다.",
+       "2028년 이익 추정의 분산이 극단적이다(영업이익 34.6~611조). BNK는 미국 중간선거 이후 데이터센터 지연, 3년 안에 DRAM 생산능력 +50%를 근거로 목표가를 105만원으로 내렸고, 모건스탠리도 '2028년 실적 절벽'을 근거로 목표가를 160만원으로 낮췄다(2차).",
+       "삼성의 2027년 DRAM capex가 크게 늘어나고 중국 업체도 증설한다. HBM4 공급 경쟁이 심해지면 단가가 압박받는다.",
+       "SK하이닉스 자체 capex가 2027년에 크게 늘어난다(금액 비공개). 기준 가정 80조를 넘으면 기간 말 순현금과 소각 규모가 줄어든다.",
+       "LTA 가격 범위의 하한·상한 값과 예치금 규모가 공개되지 않았다. 시장가 연동 구조라 하락기 방어력이 제한적일 수 있다.",
+       "투자자산(키옥시아 등) 평가손익과 원화 환율로 순이익 변동성이 크다. 3Q26 영업외손실은 32.6조였다.",
+       "재고가 늘고 있다(3Q26 19.4조, 2025년 말 14.3조).",
+       "AI capex가 꺾이면 HBM과 범용 DRAM이 동시에 영향을 받는다. 11/17까지 주가가 약 28% 하락한 것(10/30 대비)은 산업 가격이 실적보다 먼저 움직인다는 #408 패턴의 맥락이다. 판단 근거로는 쓰지 않는다.",
+       "신뢰성 사건(회계 정정, 비적정 감사의견, 주주환원 공시 번복): 발생하면 WITHDRAW. 사건형이라 falsifier에서 위험 항목으로 옮겼다. 기준일까지 발생은 확인되지 않았다."
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.068416,
+      "ticker": "000660.KS",
+      "validUntil": "2027-01-31",
+      "weight": 0.07374
+     },
+     {
+      "amount": 6041100.0,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/105560.KS.json",
+      "etfComparison": {
+       "baseAnnualised": 0.1737,
+       "bearAnnualised": -0.0748,
+       "bullAnnualised": 0.4084,
+       "etfReference": 0.07191417566892921,
+       "etfReferenceSource": "069500.KS agent analysis base case",
+       "excessOverHurdle": 0.0987,
+       "horizonMonths": 12,
+       "hurdle": 0.075,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "knownBeforeRule": true,
+        "observed": 13.8,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "knownBeforeRule": true,
+        "observed": 0.4,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30 (9개월 누적. 3분기 단독은 0.43%)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 1.92,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "knownBeforeRule": true,
+        "observed": 1.71,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30 (보고치 1.9075조에서 이연법인세 환급 약 0.2조를 뺀 분석자 추정. 회사 IR 요약은 이를 일회성으로 명시하지 않음)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F6",
+        "knownBeforeRule": true,
+        "observed": 13.89,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30 (9개월 그룹 ROE, 지배주주 기준. 보통주 기준은 약 13.4%로 추정)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F7",
+        "knownBeforeRule": true,
+        "observed": 0.96,
+        "observedDisclosedOn": "2026-11-16",
+        "observedPeriodEnd": "2026-09-30 BPS, 2026-12-09 가격",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "12-36개월",
+      "level": 1,
+      "mechanism": "주주가 받는 현금은 회계이익이 아니라 CET1 13%를 넘는 자본에서 나온다. 보통주 순이익(신종자본 배당 차감 후)이 CET1을 쌓는다. 그중 RWA 성장에 쓰고 남은 몫이 배당과 매입·소각으로 나간다. 연말 CET1의 13% 초과분은 다음 해 1차 환원, 13.5% 초과분은 하반기 2차 환원에 쓴다. P/B가 1배 근처이거나 아래일 때 매입·소각은 BPS를 줄이지 않고 주당 지표를 높인다. 장기 가치는 보통주 자본 × (정상화 ROE − g)/(COE − g)다.",
+      "name": "KB금융",
+      "nextEvent": {
+       "date": "2027-02",
+       "event": "2026년 4분기 실적발표: 연말 CET1 확정치, 2027년 1차 주주환원(배당·매입소각) 결의, 감액배당 시행 여부, 신임 회장 체제의 환원 프레임 공시"
+      },
+      "price": 154900.0,
+      "qty": 39,
+      "risks": [
+       "신뢰성 사건(재무제표 재작성, 감사의견 비적정, 영업정지급 제재, 환원 정책의 일방적 폐기)이 발생하면 WITHDRAW한다. 2026년 11월 과징금은 금전 제재이므로 해당하지 않는다. 이전의 사건형 반증 F6을 규칙 14에 따라 risks로 옮겼다.",
+       "증권 수수료 정상화: 3분기 순수수료가 전분기 대비 −29.7%로, 2027년 이익 성장이 둔화",
+       "제재 누적: ELS 과징금 1,736억원, 공정위 담합 예정 과징금 KB증권 3,322억원. 최종 금액은 미확정이고 추가 제재 가능성이 있음",
+       "KB손보 예보료 인상으로 CSM 약 −0.5조원, K-ICS 약 −5%p. 보험 자회사의 지주 배당 여력 감소",
+       "금리 상승기 가계 차주 부실과 부동산 PF로 대손비용 상승(3분기 충당금 전입이 전분기 대비 +8.4%)",
+       "CEO 교체 후 자본배분 우선순위 변화(인수합병, 해외, 자회사 증자). 2026년 KB증권 1.7조원 증자 선례",
+       "원화 약세 시 외화 RWA 증가와 FVOCI 평가손실로 CET1 하락",
+       "정부의 상생금융이나 횡재세 성격의 요구"
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.061308,
+      "ticker": "105560.KS",
+      "validUntil": "2027-02-28",
+      "weight": 0.060411
+     },
+     {
+      "amount": 3095700.0,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/005930.KS.json",
+      "etfComparison": {
+       "baseAnnualised": 0.413,
+       "bearAnnualised": -0.2471,
+       "bullAnnualised": 1.397,
+       "etfReference": 0.07191417566892921,
+       "etfReferenceSource": "069500.KS agent analysis base case",
+       "excessOverHurdle": 0.338,
+       "horizonMonths": 12,
+       "hurdle": 0.075,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "knownBeforeRule": true,
+        "observed": 106.5,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 84.4,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-12-31(2026년 계획)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "knownBeforeRule": true,
+        "observed": 197.6,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F6",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "12M",
+      "level": 2,
+      "mechanism": "AI 가속기용 HBM과 서버 DRAM·eSSD 수요가 3사 공급 증가보다 빠르게 늘고 있다. HBM은 다이가 커서 웨이퍼당 bit가 적고, 신규 팹은 2027~2028년에야 가동한다. 그래서 계약가와 출하 bit가 함께 올라 DS 영업이익이 3Q26 106.5조원(전사 107.4조원의 99%)이 됐다. 이 이익은 FCF(시설투자 차감) 50% 정책을 거쳐 배당과 자사주 매입·소각으로 주주에게 간다. 2026년 환원 총액은 90~110조원이고, 3Q 배당 30조원은 11/27 지급됐다. 남은 이익은 순현금으로 쌓이며, 3Q26 말 순현금은 197.6조원(분기 중 +30조원)이다.",
+      "name": "삼성전자",
+      "nextEvent": {
+       "date": "2027-01-29",
+       "event": "4Q26 확정실적 컨퍼런스콜과 1월 말 이사회(차기 주주환원 정책, 2026년 잔여 55~75조원 확정, 2027년 시설투자). 4Q26 잠정실적은 1월 초 예정이며 정확한 날짜는 확인하지 못함. 1/29도 추정 날짜"
+      },
       "price": 182100.0,
-      "qty": 10,
-      "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.01842,
+      "qty": 17,
+      "risks": [
+       "TrendForce 약세 경로: 범용 DRAM이 4Q27부터 하락. 중국 CSP가 4Q26부터 서버 DRAM 구매를 축소했고 1Q27 상승률 전망이 +3~8%로 하향됨",
+       "NAND 계약가 1Q27 0~5% 하락 전망",
+       "2028년 3사 신규 공급(P5, M15X, 용인, 마이크론 신규 팹) 유입과 HBM 가격 재협상",
+       "LTA 가격 상한이 상승기 이익을 제한하고, 하한 조항은 공개되지 않음",
+       "2027년 시설투자 급증(P5, Taylor)으로 FCF 50% 환원 기준액이 이익보다 덜 늘어나는 것",
+       "순현금이 계속 쌓여도 환원되지 않으면 시장이 할인함(순현금 가산 가치 실현 위험)",
+       "사건형: 감사의견 비적정, 재무제표 재작성, 발표한 2026년 환원 범위(90~110조원)의 공식 번복 → 신뢰성 사건으로 WITHDRAW 검토",
+       "사건형: 2027년 HBM 완판·합의가격 철회, 주요 고객 HBM4/4E 인증 실패",
+       "AI capex 하향, 미국 수출통제, 원화 강세(3Q26 환율 영향 약 -10조원)",
+       "HBM 점유율 열위(SK하이닉스 50% 대 삼성 33%, 2Q26)",
+       "DX 원가 압박이 2027년까지 지속(회사 언급)",
+       "직접 장부, 그룹 장부(5.46%), KODEX 200(삼성 약 28%, 5월 기준)을 합친 AI 메모리 군집 집중"
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.030916,
       "ticker": "005930.KS",
-      "weight": 0.01821
+      "validUntil": "2027-01-31",
+      "weight": 0.030957
      },
      {
       "amount": 1470000.0,
       "price": 735000.0,
       "qty": 2,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.01194,
+      "targetWeight": 0.011938,
       "ticker": "402340.KS",
       "weight": 0.0147
-     },
-     {
-      "amount": 1229000.0,
-      "price": 1229000.0,
-      "qty": 1,
-      "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.01842,
-      "ticker": "000660.KS",
-      "weight": 0.01229
      },
      {
       "amount": 1180000.0,
       "price": 590000.0,
       "qty": 2,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.01131,
+      "targetWeight": 0.011308,
       "ticker": "034730.KS",
       "weight": 0.0118
      },
@@ -2543,25 +3587,16 @@
       "price": 127200.0,
       "qty": 9,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.01122,
+      "targetWeight": 0.011218,
       "ticker": "086790.KS",
       "weight": 0.011448
-     },
-     {
-      "amount": 1084300.0,
-      "price": 154900.0,
-      "qty": 7,
-      "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.01131,
-      "ticker": "105560.KS",
-      "weight": 0.010843
      },
      {
       "amount": 944000.0,
       "price": 944000.0,
       "qty": 1,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00486,
+      "targetWeight": 0.004859,
       "ticker": "009150.KS",
       "weight": 0.00944
      },
@@ -2570,7 +3605,7 @@
       "price": 148400.0,
       "qty": 6,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00855,
+      "targetWeight": 0.008548,
       "ticker": "066570.KS",
       "weight": 0.008904
      },
@@ -2579,7 +3614,7 @@
       "price": 153000.0,
       "qty": 5,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00768,
+      "targetWeight": 0.007678,
       "ticker": "010120.KS",
       "weight": 0.00765
      },
@@ -2588,7 +3623,7 @@
       "price": 24750.0,
       "qty": 30,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00744,
+      "targetWeight": 0.007439,
       "ticker": "011200.KS",
       "weight": 0.007425
      },
@@ -2597,7 +3632,7 @@
       "price": 98300.0,
       "qty": 7,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00648,
+      "targetWeight": 0.006479,
       "ticker": "000270.KS",
       "weight": 0.006881
      },
@@ -2606,7 +3641,7 @@
       "price": 170600.0,
       "qty": 4,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.006,
+      "targetWeight": 0.005999,
       "ticker": "042700.KS",
       "weight": 0.006824
      },
@@ -2615,7 +3650,7 @@
       "price": 93100.0,
       "qty": 7,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00648,
+      "targetWeight": 0.006479,
       "ticker": "055550.KS",
       "weight": 0.006517
      },
@@ -2624,7 +3659,7 @@
       "price": 304000.0,
       "qty": 2,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00486,
+      "targetWeight": 0.004859,
       "ticker": "028260.KS",
       "weight": 0.00608
      },
@@ -2633,7 +3668,7 @@
       "price": 571000.0,
       "qty": 1,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00372,
+      "targetWeight": 0.003719,
       "ticker": "000810.KS",
       "weight": 0.00571
      },
@@ -2642,7 +3677,7 @@
       "price": 278000.0,
       "qty": 2,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00486,
+      "targetWeight": 0.004859,
       "ticker": "032830.KS",
       "weight": 0.00556
      },
@@ -2651,7 +3686,7 @@
       "price": 264500.0,
       "qty": 2,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00588,
+      "targetWeight": 0.005879,
       "ticker": "329180.KS",
       "weight": 0.00529
      },
@@ -2660,7 +3695,7 @@
       "price": 175300.0,
       "qty": 3,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.006,
+      "targetWeight": 0.005999,
       "ticker": "005830.KS",
       "weight": 0.005259
      },
@@ -2669,7 +3704,7 @@
       "price": 24700.0,
       "qty": 21,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00522,
+      "targetWeight": 0.005219,
       "ticker": "005940.KS",
       "weight": 0.005187
      },
@@ -2678,7 +3713,7 @@
       "price": 507000.0,
       "qty": 1,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00372,
+      "targetWeight": 0.003719,
       "ticker": "267260.KS",
       "weight": 0.00507
      },
@@ -2687,7 +3722,7 @@
       "price": 71300.0,
       "qty": 7,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00495,
+      "targetWeight": 0.004949,
       "ticker": "017670.KS",
       "weight": 0.004991
      },
@@ -2696,7 +3731,7 @@
       "price": 25650.0,
       "qty": 19,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00501,
+      "targetWeight": 0.005009,
       "ticker": "006800.KS",
       "weight": 0.004874
      },
@@ -2705,7 +3740,7 @@
       "price": 159500.0,
       "qty": 3,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00423,
+      "targetWeight": 0.004229,
       "ticker": "267250.KS",
       "weight": 0.004785
      },
@@ -2714,7 +3749,7 @@
       "price": 461500.0,
       "qty": 1,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00486,
+      "targetWeight": 0.004859,
       "ticker": "006400.KS",
       "weight": 0.004615
      },
@@ -2723,7 +3758,7 @@
       "price": 103500.0,
       "qty": 4,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00423,
+      "targetWeight": 0.004229,
       "ticker": "010950.KS",
       "weight": 0.00414
      },
@@ -2741,7 +3776,7 @@
       "price": 67200.0,
       "qty": 6,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00432,
+      "targetWeight": 0.004319,
       "ticker": "028050.KS",
       "weight": 0.004032
      },
@@ -2750,7 +3785,7 @@
       "price": 30950.0,
       "qty": 13,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00396,
+      "targetWeight": 0.003959,
       "ticker": "003490.KS",
       "weight": 0.004024
      },
@@ -2759,7 +3794,7 @@
       "price": 91400.0,
       "qty": 4,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00396,
+      "targetWeight": 0.003959,
       "ticker": "078930.KS",
       "weight": 0.003656
      },
@@ -2768,7 +3803,7 @@
       "price": 26800.0,
       "qty": 13,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00339,
+      "targetWeight": 0.003389,
       "ticker": "015760.KS",
       "weight": 0.003484
      },
@@ -2777,7 +3812,7 @@
       "price": 168300.0,
       "qty": 2,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00261,
+      "targetWeight": 0.002609,
       "ticker": "033780.KS",
       "weight": 0.003366
      },
@@ -2786,7 +3821,7 @@
       "price": 33600.0,
       "qty": 10,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00339,
+      "targetWeight": 0.003389,
       "ticker": "316140.KS",
       "weight": 0.00336
      },
@@ -2795,7 +3830,7 @@
       "price": 55600.0,
       "qty": 6,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00351,
+      "targetWeight": 0.003509,
       "ticker": "047050.KS",
       "weight": 0.003336
      },
@@ -2804,7 +3839,7 @@
       "price": 51600.0,
       "qty": 6,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00318,
+      "targetWeight": 0.003179,
       "ticker": "042660.KS",
       "weight": 0.003096
      },
@@ -2813,7 +3848,7 @@
       "price": 15790.0,
       "qty": 19,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00306,
+      "targetWeight": 0.003059,
       "ticker": "010140.KS",
       "weight": 0.003
      },
@@ -2822,7 +3857,7 @@
       "price": 99000.0,
       "qty": 3,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00327,
+      "targetWeight": 0.003269,
       "ticker": "096770.KS",
       "weight": 0.00297
      },
@@ -2831,7 +3866,7 @@
       "price": 286500.0,
       "qty": 1,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00264,
+      "targetWeight": 0.002639,
       "ticker": "278470.KS",
       "weight": 0.002865
      },
@@ -2840,7 +3875,7 @@
       "price": 286000.0,
       "qty": 1,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00408,
+      "targetWeight": 0.004079,
       "ticker": "005490.KS",
       "weight": 0.00286
      },
@@ -2858,7 +3893,7 @@
       "price": 91200.0,
       "qty": 3,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00267,
+      "targetWeight": 0.002669,
       "ticker": "064400.KS",
       "weight": 0.002736
      },
@@ -2867,7 +3902,7 @@
       "price": 257500.0,
       "qty": 1,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00333,
+      "targetWeight": 0.003329,
       "ticker": "009540.KS",
       "weight": 0.002575
      },
@@ -2876,7 +3911,7 @@
       "price": 257000.0,
       "qty": 1,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00312,
+      "targetWeight": 0.003119,
       "ticker": "051910.KS",
       "weight": 0.00257
      },
@@ -2921,7 +3956,7 @@
       "price": 221500.0,
       "qty": 1,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.0033,
+      "targetWeight": 0.003299,
       "ticker": "086280.KS",
       "weight": 0.002215
      },
@@ -2939,7 +3974,7 @@
       "price": 107400.0,
       "qty": 2,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00252,
+      "targetWeight": 0.002519,
       "ticker": "021240.KS",
       "weight": 0.002148
      },
@@ -2957,7 +3992,7 @@
       "price": 199900.0,
       "qty": 1,
       "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.00264,
+      "targetWeight": 0.002639,
       "ticker": "180640.KS",
       "weight": 0.001999
      },
@@ -3089,33 +4124,15 @@
      }
     ],
     "namesHeld": 66,
-    "notBought": [
-     {
-      "action": "NOT_BOUGHT",
-      "etfComparison": {
-       "baseAnnualised": 0.049,
-       "bearAnnualised": -0.233,
-       "bullAnnualised": 0.627,
-       "etfReference": 0.07191417566892921,
-       "etfReferenceSource": "069500.KS agent analysis base case",
-       "excessOverHurdle": -0.026,
-       "horizonMonths": 12,
-       "hurdle": 0.075,
-       "passes": false,
-       "reason": "base case does not clear ETF reference + margin + amortised round trip"
-      },
-      "ticker": "000660.KS",
-      "tier": "SUPPORT_SUFFICIENT",
-      "why": "base case does not clear ETF reference + margin + amortised round trip"
-     }
-    ],
+    "notBought": [],
     "notes": [
-     "K4 full book not implementable at 100,000,000 (deviation 17.7%); compact top-71 K4 used (active share vs K4 17.2% <= 25%); K4 evidence is NOT attributed to it"
+     "K4 full book not implementable at 100,000,000 (deviation 17.7%); compact top-71 K4 used (active share vs K4 17.2% <= 25%); K4 evidence is NOT attributed to it",
+     "005930.KS: more than half of the base case is multiple expansion (2.16 -> 4.0); size x0.5"
     ],
     "region": "KR",
     "state": {
-     "cash": 1257851.6715,
-     "costsPaid": 54278.3285,
+     "cash": 118150.1802,
+     "costsPaid": 54904.8198,
      "dividends": 0.0,
      "positions": {
       "000270.KS": {
@@ -3124,7 +4141,7 @@
       },
       "000660.KS": {
        "avgCost": 1229675.95,
-       "qty": 1
+       "qty": 6
       },
       "000720.KS": {
        "avgCost": 79143.505,
@@ -3152,7 +4169,7 @@
       },
       "005930.KS": {
        "avgCost": 182200.155,
-       "qty": 10
+       "qty": 17
       },
       "005940.KS": {
        "avgCost": 24713.585,
@@ -3284,7 +4301,7 @@
       },
       "069500.KS": {
        "avgCost": 82070.11375,
-       "qty": 849
+       "qty": 712
       },
       "071050.KS": {
        "avgCost": 151283.16,
@@ -3316,7 +4333,7 @@
       },
       "105560.KS": {
        "avgCost": 154985.195,
-       "qty": 7
+       "qty": 39
       },
       "161390.KS": {
        "avgCost": 62034.1,
@@ -3386,65 +4403,45 @@
      "region": "KR",
      "taxesPaid": 0.0
     },
-    "targetDeviationOneWay": 0.028581,
+    "targetDeviationOneWay": 0.0283,
     "targetsSummary": {
      "coreEtf": "069500.KS",
-     "coreWeight": 0.698,
-     "directWeights": {},
+     "coreWeight": 0.5855,
+     "directWeights": {
+      "000660.KS": 0.05,
+      "005930.KS": 0.0125,
+      "105560.KS": 0.05
+     },
      "strategySleeveIntegerDeviation": 0.1769,
      "strategyWeight": 0.3
     },
     "watchList": [
      {
       "conditions": [
-       "2027년 1월 이사회의 잔여 2026 환원이 55조원 이상이고, 보통주 기준 현금배당 또는 보통주 소각 규모가 확인될 것(F3)",
-       "4Q26 확정실적에서 DS 영업이익이 90조원 이상이고, 2027년 HBM 완판·합의가격이 유지될 것(F2, F5)",
-       "2027년 시설투자 계획이 FCF 환원 기준액을 크게 깎지 않는 수준일 것(F4)",
-       "직접 장부 비중은 그룹 장부(5.46%)와 KODEX 200 내 삼성 비중을 합산한 총 노출로 관리하고, 시장 타이밍 판단으로 정당화하지 않을 것(#415)"
-      ],
-      "name": "삼성전자",
-      "nextEvent": {
-       "date": "2027-01-29",
-       "event": "4Q26 확정실적 컨퍼런스콜 및 이사회(새 주주환원 정책, 잔여 2026 환원 결의). 4Q26 잠정실적은 1월 초 예정이나 정확한 날짜 미확인"
-      },
-      "ticker": "005930.KS",
-      "validUntil": "2027-01-31"
-     },
-     {
-      "conditions": [
-       "2026년 연말 CET1 확정치 13% 이상(가능하면 13.5% 이상). 9월 말 잠정치 13.80%이고, 과징금과 예보료 영향은 약 −15~20bp로 추정",
-       "2027년 1차 환원 규모 2조원 이상, 공식 기반 환원 프레임 유지(신임 회장 체제에서 재확인)",
-       "2026 결산 보통주 ROE(신종자본 배당 차감) 11% 이상. 3분기 일회성(이연법인세 환급)을 제외한 기준"
-      ],
-      "name": "KB금융",
-      "nextEvent": {
-       "date": "2027-02",
-       "event": "2026년 4분기 실적발표: 연말 CET1 확정치, 2027년 1차 주주환원(배당·매입소각) 결의, 감액배당 시행 여부"
-      },
-      "ticker": "105560.KS",
-      "validUntil": "2027-02-28"
-     },
-     {
-      "conditions": [
-       "2026년말 CET1 13.1% 이상(롯데손보 인수 반영 후) — 2027-02 공시로 확인",
-       "2027년 총주주환원율 50% 이상과 DPS +10% 이상 계획 확인(결산배당 증액 여부 포함)",
-       "4Q26·FY26 이익을 일회성(사옥 매각익, 채권 평가) 제외 기준으로 확인해 경상 ROE 9% 이상",
-       "핵심 수치(CET1, 이익, 환원액)를 신한지주 IR·DART 원문으로 재확인(이번에는 IR 페이지 접속 실패로 보도·트랜스크립트에 의존)"
+       "[FACT_VERIFICATION] 2026-09-30 CET1 13.62%와 지배주주 보통주자본(BPS 산정 기준) 금액을 primary 원천으로 확인합니다. 후보는 신한금융 IR 3Q26 실적발표 자료와 SEC 6-K(2026-11-16) Exhibit 99.1 재무상태표입니다. 이번 분석에서 IR 페이지 접속은 4회 연결 리셋으로 실패했고, Exhibit 99.1은 크기 초과로 읽지 못했습니다. 순이익, 배당, 주식 수, BIS, RWA, 자사주는 SEC 6-K로 확인했습니다. 확인되면 이 조건은 빼고 SUPPORT를 검토합니다. (by 다음 재분석 시(늦어도 2027-01-31))",
+       "[FACT_VERIFICATION] 사옥 매각익(보도 2,498억원)의 세전·세후·지분 기준과 국고채 담합 과징금 1,473억원의 충당 반영 시점을 primary 원천(분기보고서·실적발표)으로 확인합니다. (by 2027-02 4Q26 실적 발표)",
+       "[FUTURE_EVENT] 2026년말 CET1(롯데손보 반영 후)이 13.1% 이상이고, 2027년 총환원율이 50% 이상, DPS가 +10% 이상인지 봅니다(결산배당 증액 포함). 미래 사건이라 매수를 막는 조건은 아니고, F1~F3로 감시합니다. (by 2027-02)",
+       "[FUTURE_EVENT] 롯데손보 인수의 당국 승인과 완결, 그리고 추가 출자 규모를 봅니다(F7). (by 2027-03)",
+       "[FUTURE_EVENT] 국고채 담합 불복 소송 결과와 신한은행 개인정보 유출 기관 제재 결정을 봅니다(F6). (by 2027년 중)"
       ],
       "name": "신한지주",
       "nextEvent": {
        "date": "2027-02",
-       "event": "4Q26 실적, 2026년말 CET1, 2027 주주환원 계획과 결산배당 이사회"
+       "event": "4Q26·FY26 실적, 2026년말 CET1, 2027 주주환원 계획과 결산배당(비과세 배당 첫 적용) 이사회. 정확한 날짜는 미공시"
       },
       "ticker": "055550.KS",
       "validUntil": "2027-02-28"
      },
      {
       "conditions": [
-       "4Q26 실적: 보증비 평가·환율 환입 등 일회성을 뺀 경상 영업이익률 5% 이상(이전 조건 ‘관세 후 8% 이상’은 3Q 5.8%, 9M 7.1%로 미충족이며, 1년 내 8%는 bull 가정으로 하향 조정)",
-       "4Q26말 연결 순현금 18조원 이상 유지(IR 원문으로 확인)",
-       "FY2026 DPS 6,800원 이상 및 2027 자사주 매입·소각 계획 공시",
-       "2027 영업이익 가이던스 7조원 이상"
+       "[FACT_VERIFICATION] 3Q26 말 연결 순현금 19.796조를 기아 IR 프레젠테이션 또는 DART 3Q26 분기보고서 원문으로 확인(현재 GuruFocus 콜 요약 2차 원천뿐) (by 2027-01-15)",
+       "[FACT_VERIFICATION] 3Q26 판관비 내 보증비 감소 금액(보도 9,254억)과 환율·IFRS 평가 비중, 반복 가능성을 분기보고서 충당부채 변동표 또는 콜 원문으로 확인(헤럴드가 보증비 감소의 방향은 보도했으나 금액은 미확인) (by 2027-01-15)",
+       "[FACT_VERIFICATION] 최소 DPS 정책이 5,000원(한경·딜사이트·증권사, 복수 2차)인지 6,000원(GuruFocus 단일 2차)인지 2026 CEO 인베스터 데이 IR 자료 원문으로 확인(현대차그룹 뉴스룸 1차 기사에는 TSR 35% 이상만 명시) (by 2027-01-15)",
+       "[FACT_VERIFICATION] 발행주식총수·자기주식 수와 2026-12-01 자기주식처분결과보고서(접수번호 20261201000299)의 처분 주식 수·목적을 DART에서 확인 (by 2027-01-15)",
+       "[FUTURE_EVENT] 4Q26 실적: 보고 이익률 5% 이상, 일회성 제외 경상 이익률 4% 이상(bear·비중 판단 재료) (by 2027-01-31)",
+       "[FUTURE_EVENT] FY2026 DPS 수준(5,000원 하한 / 6,000원 base / 6,800원 bull)과 2027 자사주 매입·소각 계획 (by 2027-02-15)",
+       "[FUTURE_EVENT] 2027 영업이익 가이던스 7조원 이상 (by 2027-01-31)",
+       "[FUTURE_EVENT] 미국 한국산 완성차 관세 15% 유지 (by 2027-04-30)"
       ],
       "name": "기아",
       "nextEvent": {
@@ -3456,29 +4453,30 @@
      },
      {
       "conditions": [
-       "Confirm 2026-09 consolidated cash, short-term financial assets, borrowings and lease liabilities from the DART 3Q26 report (the secondary aggregator shows ₩1.0661tn and zero borrowings).",
-       "Confirm 3Q26 and 9M26 regional sales and OP and controlling-shareholder net income from Orion's own earnings release.",
-       "Confirm from filings whether the extra LigaChem Bio investment (reported ₩125bn) was made, its amount, and the equity-method loss."
+       "[FACT_VERIFICATION] DART 3Q26 분기보고서 원문에서 2026-09 연결 현금, 단기금융자산, 차입금·사채가 0인지, 리스부채와 기타금융부채(₩1,411억)의 성격, 리가켐 보통주·CPS·CB 장부가를 확인한다. 2차 집계와 보도(필드뉴스) 수치와 대조한다. (by 2027-01-31)",
+       "[FACT_VERIFICATION] 오리온 IR 또는 공정공시 원문에서 3Q26·9M26 지역별 매출·영업이익과 지배주주순이익을 확인한다. (by 2027-01-31)",
+       "[FUTURE_EVENT] FY2026 기말 DPS와 리가켐 지분 손상 인식 여부(4Q26 실적, 2027-02). 매수를 막는 조건은 아니며, 하방과 비중 판단의 재료다. (by 2027-03-31)",
+       "[FUTURE_EVENT] 2027년 신규 라인(중국 스낵 공장, 하노이 3공장)의 가동 일정 준수와 한국·베트남 마진 회복. (by 2027-08-31)"
       ],
       "name": "오리온",
       "nextEvent": {
        "date": "2027-02",
-       "event": "4Q26/FY2026 results, year-end dividend decision, year-end net cash"
+       "event": "4Q26·FY2026 연결 실적, 기말 배당 결정, 연말 순현금, 리가켐 지분 손상 여부"
       },
       "ticker": "271560.KS",
       "validUntil": "2027-02-28"
      },
      {
       "conditions": [
-       "4Q26 신규 수주 0.8억달러가 아니라 8억달러 이상, 수주잔고 85억달러 이상 유지(F1/F2)",
-       "울산 증설 가동 후 4Q26·1Q27 영업이익률 22% 이상(F3)",
-       "LTA B·C·D 체결 공시 또는 회사 IR에서 진척 확인(F4)",
-       "DART 원문으로 3Q26 실적, 배당 총액, 순현금을 primary로 확인"
+       "[FACT_VERIFICATION] DART 원문 또는 회사 IR 자료로 3Q26 실적(매출 1조1,799억원, 영업이익 2,845억원, 수주 9.8억달러, 잔고 88.43억달러, 북미 수주 4.51억달러), 3Q26 배당 총액 467.9억원, 3Q26 말 순현금을 primary로 확인한다. 이번 분석에서 DART(연결 끊김)와 회사 IR 페이지(404)를 시도했지만 실패했다. 2차 원천끼리는 숫자가 일치한다. (by 2027-01-15)",
+       "[FUTURE_EVENT] LTA B·C·D(빅테크 3곳 패키지 장기공급계약)의 체결 공시. 회사 예고는 11월 말 확정, 4Q26부터 체결이었다. 미체결은 매수를 막지 않고 bear 경로와 비중 판단의 재료다. (by 2027-02-28)",
+       "[FUTURE_EVENT] 4Q26 신규 수주 8억달러 이상과 잔고 85억달러 이상 유지(F1/F2), 북미 수주 3억달러 이상(F4) (by 2027-02-28)",
+       "[FUTURE_EVENT] 울산 증설 가동 후 4Q26·1Q27 영업이익률 22% 이상(F3) (by 2027-04-30)"
       ],
       "name": "HD현대일렉트릭",
       "nextEvent": {
        "date": "2027-01말~02초(미확정)",
-       "event": "4Q26 잠정실적: 신규 수주, 수주잔고, 울산 증설 가동 후 마진, 기말 배당, LTA 진척"
+       "event": "4Q26 잠정실적: 신규 수주(북미 포함), 수주잔고, 울산 증설 가동 후 마진, 기말배당, LTA B·C·D 진척"
       },
       "ticker": "267260.KS",
       "validUntil": "2027-02-28"
@@ -3516,37 +4514,332 @@
    },
    {
     "asOf": "2026-12-09",
-    "buyCost": 163504.58,
+    "buyCost": 163341.23,
     "capital": 300000000,
-    "cashAfter": 2555715.57,
-    "cashAfterPct": 0.8524,
+    "cashAfter": 2852853.91,
+    "cashAfterPct": 0.9515,
     "lines": [
      {
-      "amount": 208999700.0,
+      "amount": 175287425.0,
       "price": 82025.0,
-      "qty": 2548,
+      "qty": 2137,
       "role": "CORE_ETF",
-      "targetWeight": 0.698,
+      "targetWeight": 0.5855,
       "ticker": "069500.KS",
-      "weight": 0.696666
+      "weight": 0.584291
      },
      {
-      "amount": 4916700.0,
-      "price": 182100.0,
-      "qty": 27,
-      "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.016384,
-      "ticker": "005930.KS",
-      "weight": 0.016389
-     },
-     {
-      "amount": 4916000.0,
+      "amount": 19664000.0,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/000660.KS.json",
+      "etfComparison": {
+       "baseAnnualised": 0.121,
+       "bearAnnualised": -0.308,
+       "bullAnnualised": 1.005,
+       "etfReference": 0.07191417566892921,
+       "etfReferenceSource": "069500.KS agent analysis base case",
+       "excessOverHurdle": 0.046,
+       "horizonMonths": 12,
+       "hurdle": 0.075,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "knownBeforeRule": true,
+        "observed": 0.797,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "knownBeforeRule": true,
+        "observed": 50,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 98.7,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F6",
+        "knownBeforeRule": true,
+        "observed": 19.4,
+        "observedDisclosedOn": "2026-11-16",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "12개월(기간 말 2027-12, 지표 FY2028 EPS + 2027년 말 순현금)",
+      "level": 1,
+      "mechanism": "AI 가속기 1개당 HBM 탑재량이 늘고, HBM은 같은 bit에 범용 DRAM보다 웨이퍼를 약 3배 쓴다. HBM 생산이 늘수록 범용 DRAM·서버 DDR5로 갈 웨이퍼가 줄어 전체 DRAM이 부족해진다. SK하이닉스는 HBM 1위 공급사다. 3Q26부터 HBM4를 본격 출하했고, 회사는 4Q26에 HBM4가 HBM3E를 물량과 매출 모두에서 넘어선다고 밝혔다(1차). 범용 DRAM 계약가 상승과 HBM 단가 상승이 함께 3Q26 영업이익률을 80%까지 끌어올렸다. 이익은 순현금과 대규모 주주환원으로 이어지고 있다(FY2026 약 100조, FCF 50% 이상 환원 원칙).",
+      "name": "SK하이닉스",
+      "nextEvent": {
+       "date": "2026-12-17",
+       "event": "마이크론 FQ1 실적(2027년 메모리 가격·HBM 물량 선행 지표). 이어서 2027-01 하순 SK하이닉스 4Q26 실적, 2027년 주주환원·capex 가이던스(날짜 미공시)."
+      },
       "price": 1229000.0,
-      "qty": 4,
-      "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.016384,
+      "qty": 16,
+      "risks": [
+       "TrendForce(11/27)는 1Q27 전망을 +5~10%에서 +3~8%로 낮췄다(하향 폭은 2차 SNS 출처). 기본 시나리오는 1Q28 하락, 비관 시나리오는 4Q27 하락이다.",
+       "2028년 이익 추정의 분산이 극단적이다(영업이익 34.6~611조). BNK는 미국 중간선거 이후 데이터센터 지연, 3년 안에 DRAM 생산능력 +50%를 근거로 목표가를 105만원으로 내렸고, 모건스탠리도 '2028년 실적 절벽'을 근거로 목표가를 160만원으로 낮췄다(2차).",
+       "삼성의 2027년 DRAM capex가 크게 늘어나고 중국 업체도 증설한다. HBM4 공급 경쟁이 심해지면 단가가 압박받는다.",
+       "SK하이닉스 자체 capex가 2027년에 크게 늘어난다(금액 비공개). 기준 가정 80조를 넘으면 기간 말 순현금과 소각 규모가 줄어든다.",
+       "LTA 가격 범위의 하한·상한 값과 예치금 규모가 공개되지 않았다. 시장가 연동 구조라 하락기 방어력이 제한적일 수 있다.",
+       "투자자산(키옥시아 등) 평가손익과 원화 환율로 순이익 변동성이 크다. 3Q26 영업외손실은 32.6조였다.",
+       "재고가 늘고 있다(3Q26 19.4조, 2025년 말 14.3조).",
+       "AI capex가 꺾이면 HBM과 범용 DRAM이 동시에 영향을 받는다. 11/17까지 주가가 약 28% 하락한 것(10/30 대비)은 산업 가격이 실적보다 먼저 움직인다는 #408 패턴의 맥락이다. 판단 근거로는 쓰지 않는다.",
+       "신뢰성 사건(회계 정정, 비적정 감사의견, 주주환원 공시 번복): 발생하면 WITHDRAW. 사건형이라 falsifier에서 위험 항목으로 옮겼다. 기준일까지 발생은 확인되지 않았다."
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.066384,
       "ticker": "000660.KS",
-      "weight": 0.016387
+      "validUntil": "2027-01-31",
+      "weight": 0.065547
+     },
+     {
+      "amount": 17968400.0,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/105560.KS.json",
+      "etfComparison": {
+       "baseAnnualised": 0.1737,
+       "bearAnnualised": -0.0748,
+       "bullAnnualised": 0.4084,
+       "etfReference": 0.07191417566892921,
+       "etfReferenceSource": "069500.KS agent analysis base case",
+       "excessOverHurdle": 0.0987,
+       "horizonMonths": 12,
+       "hurdle": 0.075,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "knownBeforeRule": true,
+        "observed": 13.8,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "knownBeforeRule": true,
+        "observed": 0.4,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30 (9개월 누적. 3분기 단독은 0.43%)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 1.92,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "knownBeforeRule": true,
+        "observed": 1.71,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30 (보고치 1.9075조에서 이연법인세 환급 약 0.2조를 뺀 분석자 추정. 회사 IR 요약은 이를 일회성으로 명시하지 않음)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F6",
+        "knownBeforeRule": true,
+        "observed": 13.89,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30 (9개월 그룹 ROE, 지배주주 기준. 보통주 기준은 약 13.4%로 추정)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F7",
+        "knownBeforeRule": true,
+        "observed": 0.96,
+        "observedDisclosedOn": "2026-11-16",
+        "observedPeriodEnd": "2026-09-30 BPS, 2026-12-09 가격",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "12-36개월",
+      "level": 1,
+      "mechanism": "주주가 받는 현금은 회계이익이 아니라 CET1 13%를 넘는 자본에서 나온다. 보통주 순이익(신종자본 배당 차감 후)이 CET1을 쌓는다. 그중 RWA 성장에 쓰고 남은 몫이 배당과 매입·소각으로 나간다. 연말 CET1의 13% 초과분은 다음 해 1차 환원, 13.5% 초과분은 하반기 2차 환원에 쓴다. P/B가 1배 근처이거나 아래일 때 매입·소각은 BPS를 줄이지 않고 주당 지표를 높인다. 장기 가치는 보통주 자본 × (정상화 ROE − g)/(COE − g)다.",
+      "name": "KB금융",
+      "nextEvent": {
+       "date": "2027-02",
+       "event": "2026년 4분기 실적발표: 연말 CET1 확정치, 2027년 1차 주주환원(배당·매입소각) 결의, 감액배당 시행 여부, 신임 회장 체제의 환원 프레임 공시"
+      },
+      "price": 154900.0,
+      "qty": 116,
+      "risks": [
+       "신뢰성 사건(재무제표 재작성, 감사의견 비적정, 영업정지급 제재, 환원 정책의 일방적 폐기)이 발생하면 WITHDRAW한다. 2026년 11월 과징금은 금전 제재이므로 해당하지 않는다. 이전의 사건형 반증 F6을 규칙 14에 따라 risks로 옮겼다.",
+       "증권 수수료 정상화: 3분기 순수수료가 전분기 대비 −29.7%로, 2027년 이익 성장이 둔화",
+       "제재 누적: ELS 과징금 1,736억원, 공정위 담합 예정 과징금 KB증권 3,322억원. 최종 금액은 미확정이고 추가 제재 가능성이 있음",
+       "KB손보 예보료 인상으로 CSM 약 −0.5조원, K-ICS 약 −5%p. 보험 자회사의 지주 배당 여력 감소",
+       "금리 상승기 가계 차주 부실과 부동산 PF로 대손비용 상승(3분기 충당금 전입이 전분기 대비 +8.4%)",
+       "CEO 교체 후 자본배분 우선순위 변화(인수합병, 해외, 자회사 증자). 2026년 KB증권 1.7조원 증자 선례",
+       "원화 약세 시 외화 RWA 증가와 FVOCI 평가손실로 CET1 하락",
+       "정부의 상생금융이나 횡재세 성격의 요구"
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.060078,
+      "ticker": "105560.KS",
+      "validUntil": "2027-02-28",
+      "weight": 0.059895
+     },
+     {
+      "amount": 8558700.0,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/005930.KS.json",
+      "etfComparison": {
+       "baseAnnualised": 0.413,
+       "bearAnnualised": -0.2471,
+       "bullAnnualised": 1.397,
+       "etfReference": 0.07191417566892921,
+       "etfReferenceSource": "069500.KS agent analysis base case",
+       "excessOverHurdle": 0.338,
+       "horizonMonths": 12,
+       "hurdle": 0.075,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "knownBeforeRule": true,
+        "observed": 106.5,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 84.4,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-12-31(2026년 계획)",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "knownBeforeRule": true,
+        "observed": 197.6,
+        "observedDisclosedOn": "2026-10-29",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F6",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "12M",
+      "level": 2,
+      "mechanism": "AI 가속기용 HBM과 서버 DRAM·eSSD 수요가 3사 공급 증가보다 빠르게 늘고 있다. HBM은 다이가 커서 웨이퍼당 bit가 적고, 신규 팹은 2027~2028년에야 가동한다. 그래서 계약가와 출하 bit가 함께 올라 DS 영업이익이 3Q26 106.5조원(전사 107.4조원의 99%)이 됐다. 이 이익은 FCF(시설투자 차감) 50% 정책을 거쳐 배당과 자사주 매입·소각으로 주주에게 간다. 2026년 환원 총액은 90~110조원이고, 3Q 배당 30조원은 11/27 지급됐다. 남은 이익은 순현금으로 쌓이며, 3Q26 말 순현금은 197.6조원(분기 중 +30조원)이다.",
+      "name": "삼성전자",
+      "nextEvent": {
+       "date": "2027-01-29",
+       "event": "4Q26 확정실적 컨퍼런스콜과 1월 말 이사회(차기 주주환원 정책, 2026년 잔여 55~75조원 확정, 2027년 시설투자). 4Q26 잠정실적은 1월 초 예정이며 정확한 날짜는 확인하지 못함. 1/29도 추정 날짜"
+      },
+      "price": 182100.0,
+      "qty": 47,
+      "risks": [
+       "TrendForce 약세 경로: 범용 DRAM이 4Q27부터 하락. 중국 CSP가 4Q26부터 서버 DRAM 구매를 축소했고 1Q27 상승률 전망이 +3~8%로 하향됨",
+       "NAND 계약가 1Q27 0~5% 하락 전망",
+       "2028년 3사 신규 공급(P5, M15X, 용인, 마이크론 신규 팹) 유입과 HBM 가격 재협상",
+       "LTA 가격 상한이 상승기 이익을 제한하고, 하한 조항은 공개되지 않음",
+       "2027년 시설투자 급증(P5, Taylor)으로 FCF 50% 환원 기준액이 이익보다 덜 늘어나는 것",
+       "순현금이 계속 쌓여도 환원되지 않으면 시장이 할인함(순현금 가산 가치 실현 위험)",
+       "사건형: 감사의견 비적정, 재무제표 재작성, 발표한 2026년 환원 범위(90~110조원)의 공식 번복 → 신뢰성 사건으로 WITHDRAW 검토",
+       "사건형: 2027년 HBM 완판·합의가격 철회, 주요 고객 HBM4/4E 인증 실패",
+       "AI capex 하향, 미국 수출통제, 원화 강세(3Q26 환율 영향 약 -10조원)",
+       "HBM 점유율 열위(SK하이닉스 50% 대 삼성 33%, 2Q26)",
+       "DX 원가 압박이 2027년까지 지속(회사 언급)",
+       "직접 장부, 그룹 장부(5.46%), KODEX 200(삼성 약 28%, 5월 기준)을 합친 AI 메모리 군집 집중"
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.028884,
+      "ticker": "005930.KS",
+      "validUntil": "2027-01-31",
+      "weight": 0.028529
      },
      {
       "amount": 3052800.0,
@@ -3565,15 +4858,6 @@
       "targetWeight": 0.010078,
       "ticker": "034730.KS",
       "weight": 0.009833
-     },
-     {
-      "amount": 2943100.0,
-      "price": 154900.0,
-      "qty": 19,
-      "role": "K4_GROUP_SLEEVE",
-      "targetWeight": 0.010078,
-      "ticker": "105560.KS",
-      "weight": 0.00981
      },
      {
       "amount": 2940000.0,
@@ -4918,31 +6202,14 @@
      }
     ],
     "namesHeld": 155,
-    "notBought": [
-     {
-      "action": "NOT_BOUGHT",
-      "etfComparison": {
-       "baseAnnualised": 0.049,
-       "bearAnnualised": -0.233,
-       "bullAnnualised": 0.627,
-       "etfReference": 0.07191417566892921,
-       "etfReferenceSource": "069500.KS agent analysis base case",
-       "excessOverHurdle": -0.026,
-       "horizonMonths": 12,
-       "hurdle": 0.075,
-       "passes": false,
-       "reason": "base case does not clear ETF reference + margin + amortised round trip"
-      },
-      "ticker": "000660.KS",
-      "tier": "SUPPORT_SUFFICIENT",
-      "why": "base case does not clear ETF reference + margin + amortised round trip"
-     }
+    "notBought": [],
+    "notes": [
+     "005930.KS: more than half of the base case is multiple expansion (2.16 -> 4.0); size x0.5"
     ],
-    "notes": [],
     "region": "KR",
     "state": {
-     "cash": 2555715.571,
-     "costsPaid": 163504.429,
+     "cash": 2852853.9072,
+     "costsPaid": 163341.0928,
      "dividends": 0.0,
      "positions": {
       "000080.KS": {
@@ -4975,7 +6242,7 @@
       },
       "000660.KS": {
        "avgCost": 1229675.95,
-       "qty": 4
+       "qty": 16
       },
       "000670.KS": {
        "avgCost": 29816.39,
@@ -5091,7 +6358,7 @@
       },
       "005930.KS": {
        "avgCost": 182200.155,
-       "qty": 27
+       "qty": 47
       },
       "005940.KS": {
        "avgCost": 24713.585,
@@ -5323,7 +6590,7 @@
       },
       "069500.KS": {
        "avgCost": 82070.11375,
-       "qty": 2548
+       "qty": 2137
       },
       "069620.KS": {
        "avgCost": 97653.68,
@@ -5407,7 +6674,7 @@
       },
       "105560.KS": {
        "avgCost": 154985.195,
-       "qty": 19
+       "qty": 116
       },
       "112610.KS": {
        "avgCost": 44674.5575,
@@ -5569,65 +6836,45 @@
      "region": "KR",
      "taxesPaid": 0.0
     },
-    "targetDeviationOneWay": 0.012676,
+    "targetDeviationOneWay": 0.013146,
     "targetsSummary": {
      "coreEtf": "069500.KS",
-     "coreWeight": 0.698,
-     "directWeights": {},
+     "coreWeight": 0.5855,
+     "directWeights": {
+      "000660.KS": 0.05,
+      "005930.KS": 0.0125,
+      "105560.KS": 0.05
+     },
      "strategySleeveIntegerDeviation": 0.0493,
      "strategyWeight": 0.3
     },
     "watchList": [
      {
       "conditions": [
-       "2027년 1월 이사회의 잔여 2026 환원이 55조원 이상이고, 보통주 기준 현금배당 또는 보통주 소각 규모가 확인될 것(F3)",
-       "4Q26 확정실적에서 DS 영업이익이 90조원 이상이고, 2027년 HBM 완판·합의가격이 유지될 것(F2, F5)",
-       "2027년 시설투자 계획이 FCF 환원 기준액을 크게 깎지 않는 수준일 것(F4)",
-       "직접 장부 비중은 그룹 장부(5.46%)와 KODEX 200 내 삼성 비중을 합산한 총 노출로 관리하고, 시장 타이밍 판단으로 정당화하지 않을 것(#415)"
-      ],
-      "name": "삼성전자",
-      "nextEvent": {
-       "date": "2027-01-29",
-       "event": "4Q26 확정실적 컨퍼런스콜 및 이사회(새 주주환원 정책, 잔여 2026 환원 결의). 4Q26 잠정실적은 1월 초 예정이나 정확한 날짜 미확인"
-      },
-      "ticker": "005930.KS",
-      "validUntil": "2027-01-31"
-     },
-     {
-      "conditions": [
-       "2026년 연말 CET1 확정치 13% 이상(가능하면 13.5% 이상). 9월 말 잠정치 13.80%이고, 과징금과 예보료 영향은 약 −15~20bp로 추정",
-       "2027년 1차 환원 규모 2조원 이상, 공식 기반 환원 프레임 유지(신임 회장 체제에서 재확인)",
-       "2026 결산 보통주 ROE(신종자본 배당 차감) 11% 이상. 3분기 일회성(이연법인세 환급)을 제외한 기준"
-      ],
-      "name": "KB금융",
-      "nextEvent": {
-       "date": "2027-02",
-       "event": "2026년 4분기 실적발표: 연말 CET1 확정치, 2027년 1차 주주환원(배당·매입소각) 결의, 감액배당 시행 여부"
-      },
-      "ticker": "105560.KS",
-      "validUntil": "2027-02-28"
-     },
-     {
-      "conditions": [
-       "2026년말 CET1 13.1% 이상(롯데손보 인수 반영 후) — 2027-02 공시로 확인",
-       "2027년 총주주환원율 50% 이상과 DPS +10% 이상 계획 확인(결산배당 증액 여부 포함)",
-       "4Q26·FY26 이익을 일회성(사옥 매각익, 채권 평가) 제외 기준으로 확인해 경상 ROE 9% 이상",
-       "핵심 수치(CET1, 이익, 환원액)를 신한지주 IR·DART 원문으로 재확인(이번에는 IR 페이지 접속 실패로 보도·트랜스크립트에 의존)"
+       "[FACT_VERIFICATION] 2026-09-30 CET1 13.62%와 지배주주 보통주자본(BPS 산정 기준) 금액을 primary 원천으로 확인합니다. 후보는 신한금융 IR 3Q26 실적발표 자료와 SEC 6-K(2026-11-16) Exhibit 99.1 재무상태표입니다. 이번 분석에서 IR 페이지 접속은 4회 연결 리셋으로 실패했고, Exhibit 99.1은 크기 초과로 읽지 못했습니다. 순이익, 배당, 주식 수, BIS, RWA, 자사주는 SEC 6-K로 확인했습니다. 확인되면 이 조건은 빼고 SUPPORT를 검토합니다. (by 다음 재분석 시(늦어도 2027-01-31))",
+       "[FACT_VERIFICATION] 사옥 매각익(보도 2,498억원)의 세전·세후·지분 기준과 국고채 담합 과징금 1,473억원의 충당 반영 시점을 primary 원천(분기보고서·실적발표)으로 확인합니다. (by 2027-02 4Q26 실적 발표)",
+       "[FUTURE_EVENT] 2026년말 CET1(롯데손보 반영 후)이 13.1% 이상이고, 2027년 총환원율이 50% 이상, DPS가 +10% 이상인지 봅니다(결산배당 증액 포함). 미래 사건이라 매수를 막는 조건은 아니고, F1~F3로 감시합니다. (by 2027-02)",
+       "[FUTURE_EVENT] 롯데손보 인수의 당국 승인과 완결, 그리고 추가 출자 규모를 봅니다(F7). (by 2027-03)",
+       "[FUTURE_EVENT] 국고채 담합 불복 소송 결과와 신한은행 개인정보 유출 기관 제재 결정을 봅니다(F6). (by 2027년 중)"
       ],
       "name": "신한지주",
       "nextEvent": {
        "date": "2027-02",
-       "event": "4Q26 실적, 2026년말 CET1, 2027 주주환원 계획과 결산배당 이사회"
+       "event": "4Q26·FY26 실적, 2026년말 CET1, 2027 주주환원 계획과 결산배당(비과세 배당 첫 적용) 이사회. 정확한 날짜는 미공시"
       },
       "ticker": "055550.KS",
       "validUntil": "2027-02-28"
      },
      {
       "conditions": [
-       "4Q26 실적: 보증비 평가·환율 환입 등 일회성을 뺀 경상 영업이익률 5% 이상(이전 조건 ‘관세 후 8% 이상’은 3Q 5.8%, 9M 7.1%로 미충족이며, 1년 내 8%는 bull 가정으로 하향 조정)",
-       "4Q26말 연결 순현금 18조원 이상 유지(IR 원문으로 확인)",
-       "FY2026 DPS 6,800원 이상 및 2027 자사주 매입·소각 계획 공시",
-       "2027 영업이익 가이던스 7조원 이상"
+       "[FACT_VERIFICATION] 3Q26 말 연결 순현금 19.796조를 기아 IR 프레젠테이션 또는 DART 3Q26 분기보고서 원문으로 확인(현재 GuruFocus 콜 요약 2차 원천뿐) (by 2027-01-15)",
+       "[FACT_VERIFICATION] 3Q26 판관비 내 보증비 감소 금액(보도 9,254억)과 환율·IFRS 평가 비중, 반복 가능성을 분기보고서 충당부채 변동표 또는 콜 원문으로 확인(헤럴드가 보증비 감소의 방향은 보도했으나 금액은 미확인) (by 2027-01-15)",
+       "[FACT_VERIFICATION] 최소 DPS 정책이 5,000원(한경·딜사이트·증권사, 복수 2차)인지 6,000원(GuruFocus 단일 2차)인지 2026 CEO 인베스터 데이 IR 자료 원문으로 확인(현대차그룹 뉴스룸 1차 기사에는 TSR 35% 이상만 명시) (by 2027-01-15)",
+       "[FACT_VERIFICATION] 발행주식총수·자기주식 수와 2026-12-01 자기주식처분결과보고서(접수번호 20261201000299)의 처분 주식 수·목적을 DART에서 확인 (by 2027-01-15)",
+       "[FUTURE_EVENT] 4Q26 실적: 보고 이익률 5% 이상, 일회성 제외 경상 이익률 4% 이상(bear·비중 판단 재료) (by 2027-01-31)",
+       "[FUTURE_EVENT] FY2026 DPS 수준(5,000원 하한 / 6,000원 base / 6,800원 bull)과 2027 자사주 매입·소각 계획 (by 2027-02-15)",
+       "[FUTURE_EVENT] 2027 영업이익 가이던스 7조원 이상 (by 2027-01-31)",
+       "[FUTURE_EVENT] 미국 한국산 완성차 관세 15% 유지 (by 2027-04-30)"
       ],
       "name": "기아",
       "nextEvent": {
@@ -5639,29 +6886,30 @@
      },
      {
       "conditions": [
-       "Confirm 2026-09 consolidated cash, short-term financial assets, borrowings and lease liabilities from the DART 3Q26 report (the secondary aggregator shows ₩1.0661tn and zero borrowings).",
-       "Confirm 3Q26 and 9M26 regional sales and OP and controlling-shareholder net income from Orion's own earnings release.",
-       "Confirm from filings whether the extra LigaChem Bio investment (reported ₩125bn) was made, its amount, and the equity-method loss."
+       "[FACT_VERIFICATION] DART 3Q26 분기보고서 원문에서 2026-09 연결 현금, 단기금융자산, 차입금·사채가 0인지, 리스부채와 기타금융부채(₩1,411억)의 성격, 리가켐 보통주·CPS·CB 장부가를 확인한다. 2차 집계와 보도(필드뉴스) 수치와 대조한다. (by 2027-01-31)",
+       "[FACT_VERIFICATION] 오리온 IR 또는 공정공시 원문에서 3Q26·9M26 지역별 매출·영업이익과 지배주주순이익을 확인한다. (by 2027-01-31)",
+       "[FUTURE_EVENT] FY2026 기말 DPS와 리가켐 지분 손상 인식 여부(4Q26 실적, 2027-02). 매수를 막는 조건은 아니며, 하방과 비중 판단의 재료다. (by 2027-03-31)",
+       "[FUTURE_EVENT] 2027년 신규 라인(중국 스낵 공장, 하노이 3공장)의 가동 일정 준수와 한국·베트남 마진 회복. (by 2027-08-31)"
       ],
       "name": "오리온",
       "nextEvent": {
        "date": "2027-02",
-       "event": "4Q26/FY2026 results, year-end dividend decision, year-end net cash"
+       "event": "4Q26·FY2026 연결 실적, 기말 배당 결정, 연말 순현금, 리가켐 지분 손상 여부"
       },
       "ticker": "271560.KS",
       "validUntil": "2027-02-28"
      },
      {
       "conditions": [
-       "4Q26 신규 수주 0.8억달러가 아니라 8억달러 이상, 수주잔고 85억달러 이상 유지(F1/F2)",
-       "울산 증설 가동 후 4Q26·1Q27 영업이익률 22% 이상(F3)",
-       "LTA B·C·D 체결 공시 또는 회사 IR에서 진척 확인(F4)",
-       "DART 원문으로 3Q26 실적, 배당 총액, 순현금을 primary로 확인"
+       "[FACT_VERIFICATION] DART 원문 또는 회사 IR 자료로 3Q26 실적(매출 1조1,799억원, 영업이익 2,845억원, 수주 9.8억달러, 잔고 88.43억달러, 북미 수주 4.51억달러), 3Q26 배당 총액 467.9억원, 3Q26 말 순현금을 primary로 확인한다. 이번 분석에서 DART(연결 끊김)와 회사 IR 페이지(404)를 시도했지만 실패했다. 2차 원천끼리는 숫자가 일치한다. (by 2027-01-15)",
+       "[FUTURE_EVENT] LTA B·C·D(빅테크 3곳 패키지 장기공급계약)의 체결 공시. 회사 예고는 11월 말 확정, 4Q26부터 체결이었다. 미체결은 매수를 막지 않고 bear 경로와 비중 판단의 재료다. (by 2027-02-28)",
+       "[FUTURE_EVENT] 4Q26 신규 수주 8억달러 이상과 잔고 85억달러 이상 유지(F1/F2), 북미 수주 3억달러 이상(F4) (by 2027-02-28)",
+       "[FUTURE_EVENT] 울산 증설 가동 후 4Q26·1Q27 영업이익률 22% 이상(F3) (by 2027-04-30)"
       ],
       "name": "HD현대일렉트릭",
       "nextEvent": {
        "date": "2027-01말~02초(미확정)",
-       "event": "4Q26 잠정실적: 신규 수주, 수주잔고, 울산 증설 가동 후 마진, 기말 배당, LTA 진척"
+       "event": "4Q26 잠정실적: 신규 수주(북미 포함), 수주잔고, 울산 증설 가동 후 마진, 기말배당, LTA B·C·D 진척"
       },
       "ticker": "267260.KS",
       "validUntil": "2027-02-28"
@@ -5703,17 +6951,17 @@
     "asOf": "2026-12-09",
     "buyCost": 7.98,
     "capital": 10000,
-    "cashAfter": 13.66,
-    "cashAfterPct": 0.1367,
+    "cashAfter": 17.6,
+    "cashAfterPct": 0.1761,
     "lines": [
      {
-      "amount": 7967.96,
+      "amount": 7243.6,
       "price": 724.36,
-      "qty": 11,
+      "qty": 10,
       "role": "CORE_ETF",
-      "targetWeight": 0.798,
+      "targetWeight": 0.698,
       "ticker": "SPY",
-      "weight": 0.796796
+      "weight": 0.72436
      },
      {
       "amount": 2010.4,
@@ -5723,67 +6971,298 @@
       "targetWeight": 0.2,
       "ticker": "SPMO",
       "weight": 0.20104
+     },
+     {
+      "amount": 569.1,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/GOOGL.json",
+      "etfComparison": {
+       "baseAnnualised": 0.1354,
+       "bearAnnualised": -0.0735,
+       "bullAnnualised": 0.3775,
+       "etfReference": 0.10634533487514641,
+       "etfReferenceSource": "SPY agent analysis base case",
+       "excessOverHurdle": 0.0283,
+       "horizonMonths": 24,
+       "hurdle": 0.1072,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "knownBeforeRule": true,
+        "observed": 103,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "knownBeforeRule": true,
+        "observed": 36.2,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "knownBeforeRule": true,
+        "observed": 561,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 40.7,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "knownBeforeRule": true,
+        "observed": 12,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F6",
+        "knownBeforeRule": true,
+        "observed": 19.747,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F7",
+        "knownBeforeRule": true,
+        "observed": 12368,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "24M",
+      "level": 1,
+      "mechanism": "주주 몫 현금은 Google Services(검색·YouTube 광고, 구독)의 높은 마진(3분기 2026 부문 영업이익률 40.7%)에서 나온다. 이 현금이 지금은 AI 인프라(자체 TPU, 데이터센터)에 거의 전부 재투자된다. 재투자 수익은 Google Cloud(3분기 매출 +103%, $30.7B, 영업이익률 36.2%)와 Gemini 기반 검색·구독 유지로 회수된다. 회수 속도가 감가상각 증가 속도를 앞서면 주당이익이 늘고, 뒤처지면 이익률이 압축된다.",
+      "name": "Alphabet Inc. (Class A)",
+      "nextEvent": {
+       "date": "2027-02 (미발표, 예년 기준 2월 초 추정)",
+       "event": "Q4 2026 실적 발표 및 2027년 설비투자 가이던스"
+      },
+      "price": 284.55,
+      "qty": 2,
+      "risks": [
+       "설비투자 과잉: 2027년 설비투자가 $300B를 넘고 Cloud 가격이 공급 증가로 정상화되면 감가상각이 이익을 압도한다(하방 시나리오).",
+       "검색 잠식: AI 챗봇·AI Mode가 쿼리당 광고 수익을 낮춘다(3분기 콜에서 둔화 요인으로 언급).",
+       "외부 자본 의존: 2026년 약 $90B 지분 조달, 장기부채 $46.5B → $125.1B. FCF 음수가 길어지면 추가 희석이나 차입이 이어진다.",
+       "규제: 검색 독점 판결의 항소·구제, 광고기술 행위 규제(6년 모니터, UPR 폐지)에 따른 AdX 수수료 압박. 유럽 DMA 제재 가능성도 있다.",
+       "투자 평가손익 변동: SpaceX·Anthropic 지분 평가로 회계상 EPS가 크게 흔들린다(3분기 −$8.2B). 현금 이익은 아니지만 헤드라인 EPS 미스와 주가 변동을 유발한다.",
+       "내부통제·재무제표 신뢰성: 8-K Item 4.02나 중대한 취약점 보도는 확인되지 않았지만 10-Q Item 4 원문은 이번에 읽지 못했다.",
+       "제3자 컴퓨트 임차 원가: 4분기부터 늘어나 Cloud 마진이 하락한다."
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.05,
+      "ticker": "GOOGL",
+      "validUntil": "2027-02-28",
+      "weight": 0.05691
+     },
+     {
+      "amount": 151.32,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/BKNG.json",
+      "etfComparison": {
+       "baseAnnualised": 0.1766,
+       "bearAnnualised": -0.111,
+       "bullAnnualised": 0.4088,
+       "etfReference": 0.10634533487514641,
+       "etfReferenceSource": "SPY agent analysis base case",
+       "excessOverHurdle": 0.0695,
+       "horizonMonths": 24,
+       "hurdle": 0.1072,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "knownBeforeRule": true,
+        "observed": 9.03,
+        "observedDisclosedOn": "2026-11-03",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "knownBeforeRule": true,
+        "observed": 7,
+        "observedDisclosedOn": "2026-11-03",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 1.0,
+        "observedDisclosedOn": "2026-11-03",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F7",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "24-36개월",
+      "level": 1,
+      "mechanism": "수익은 두 방식으로 번다. agency는 숙박사업자에게 수수료를 받고, merchant는 판매가와 원가의 차이를 가진다. 투숙객이 늘면 공급자가 몰리고 공급자가 늘면 투숙객이 다시 느는 양면 네트워크다. B2C 트래픽의 약 2/3가 직접 유입이어서 유료 획득비 부담이 작다. 고정비 증가는 매출 증가보다 느려 영업 레버리지가 난다(3Q26 조정매출 +9%, 조정 EBITDA 마진 47.0%). merchant 결제는 선수금(deferred merchant bookings, 9월 말 $64.5억)으로 들어와 성장기에는 운전자본이 현금을 보탠다. 주주현금은 대부분 자사주 매입으로 돌아간다. 9M26 매입은 $99억, 배당은 $9.78억이다. 발행주식은 2026-02-10 약 7.92억 주(분할 전 3,167만 주)에서 2026-10-26 7.437억 주로 약 8.5개월 만에 6.1% 줄었다.",
+      "name": "Booking",
+      "nextEvent": {
+       "date": "2027-02",
+       "event": "4Q26·FY26 실적(2027-02-16~25 사이로 예상, 미확정), 10-K, FY27 가이던스, FTC 진행 상황"
+      },
+      "price": 151.32,
+      "qty": 1,
+      "risks": [
+       "AI 에이전트가 수요 관문이 되어 take rate가 떨어지고 유료 채널 비용이 늘 위험(구조적, 단일 요인 집중)",
+       "4Q26 급둔화(room nights +1~3%, EBITDA 보합)가 순환이 아니라 추세일 위험. 둔화 원인은 primary로 확인하지 못했다",
+       "FTC가 $10억을 넘는 배상·벌금과 영업 관행 변경을 요구할 위험(10-Q에 명시). 다른 브랜드와 샌프란시스코 시 소송으로 번질 수 있다",
+       "신뢰성 사건: SEC 8-K Item 4.02 재작성 또는 10-K Item 9A 중대한 취약점이 공시되면 논거를 철회(WITHDRAW)하고 AVOID_RELIABILITY를 검토한다. 사건형이라 falsifier에서 옮겨 왔다",
+       "차입 기반 자사주 매입: 9M 매입 $99억이 FCF $78억을 웃돌고, 12월 EUR 35.5억 채권을 발행했다. 주주자본은 −$104억이다",
+       "현금 $158억 안에 고객 선수금 성격의 자금(DMB $64.5억)이 섞여 있어, 실질 순부채가 표면 수치보다 클 수 있다",
+       "EU DMA 규제와 각국 세무 분쟁",
+       "여행 수요의 경기 순환과 환율"
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.05,
+      "ticker": "BKNG",
+      "validUntil": "2027-03-31",
+      "weight": 0.015132
      }
     ],
-    "namesHeld": 2,
-    "notBought": [],
-    "notes": [],
+    "namesHeld": 4,
+    "notBought": [
+     {
+      "action": "NOT_BOUGHT",
+      "etfComparison": {
+       "baseAnnualised": 0.1628,
+       "bearAnnualised": -0.0791,
+       "bullAnnualised": 0.3711,
+       "etfReference": 0.10634533487514641,
+       "etfReferenceSource": "SPY agent analysis base case",
+       "excessOverHurdle": 0.0556,
+       "horizonMonths": 24,
+       "hurdle": 0.1072,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "ticker": "MSFT",
+      "tier": "SUPPORT_SUFFICIENT",
+      "why": "one share (477) exceeds 1.5x the 2.50% target at this capital; the weight stays in SPY"
+     }
+    ],
+    "notes": [
+     "MSFT: more than half of the base case is multiple expansion (19.7 -> 23.0); size x0.5"
+    ],
     "region": "US",
     "state": {
-     "cash": 13.6573,
-     "costsPaid": 7.9827,
+     "cash": 17.6005,
+     "costsPaid": 7.9795,
      "dividends": 0.0,
      "positions": {
+      "BKNG": {
+       "avgCost": 151.441056,
+       "qty": 1
+      },
+      "GOOGL": {
+       "avgCost": 284.77764,
+       "qty": 2
+      },
       "SPMO": {
        "avgCost": 125.75052,
        "qty": 16
       },
       "SPY": {
        "avgCost": 724.939488,
-       "qty": 11
+       "qty": 10
       }
      },
      "region": "US",
      "taxesPaid": 0.0
     },
-    "targetDeviationOneWay": 0.000884,
+    "targetDeviationOneWay": 0.034975,
     "targetsSummary": {
      "coreEtf": "SPY",
-     "coreWeight": 0.798,
-     "directWeights": {},
+     "coreWeight": 0.698,
+     "directWeights": {
+      "BKNG": 0.05,
+      "GOOGL": 0.05
+     },
      "strategySleeveIntegerDeviation": 0.0,
      "strategyWeight": 0.2
     },
     "watchList": [
      {
       "conditions": [
-       "2026-12-17 FQ1'27 실적: 매출 600억달러 이상, 그리고 FQ2 가이던스 QoQ 증가(MU-F1, F2)",
-       "SCA 하한 가격 밴드와 고객 예치금 수치를 1차 원천(10-K 또는 prepared remarks 원문)으로 확인",
-       "HBM 수치 공개 또는 HBM4/4E 출하 비중 확인(HBM 가이던스 조건 승계)",
-       "AI 메모리 군집(그룹 장부 + NDX 모멘텀 + 한국 메모리)의 합산 노출 한도 안에서만 직접 장부 추가"
+       "[FUTURE_EVENT] FQ1'27 실적: 매출 600억달러 이상, FQ2 가이던스 QoQ 증가(MU-F1, F2). 매수를 막는 조건이 아니라 하방·비중 판단 재료 (by 2026-12-17)",
+       "[FUTURE_EVENT] 자사주 351.6억달러 승인의 실제 집행 규모(블랙아웃 이후)와 희석주식 수 감소(MU-F10) (by 2027-03 FQ2'27 실적)",
+       "[FUTURE_EVENT] HBM 매출 또는 HBM4/4E 출하 비중의 회사 수치 공개 (by 2027-03)",
+       "[FACT_VERIFICATION] 잔여이행의무 약 1,340억달러(최소 물량·최소 가격 기준)와 12개월 인식 비율을 10-K 수익 주석 원문에서 직접 대조(이번에는 2차 요약으로만 확인) (by 2026-12-17)",
+       "[FUTURE_EVENT] AI 메모리 군집(그룹 장부 + NDX 모멘텀 + 한국 메모리)의 합산 노출 한도 안에서만 직접 장부 추가. 하방 −38%를 고려해 축소 비중 (by 상시)"
       ],
       "name": "Micron Technology",
       "nextEvent": {
        "date": "2026-12-17",
-       "event": "FQ1'27 실적 발표 및 FQ2 가이던스(14:30 MT)"
+       "event": "FQ1'27 실적 발표 및 FQ2 가이던스, 자사주 집행 언급"
       },
       "ticker": "MU",
       "validUntil": "2027-01-31"
-     },
-     {
-      "conditions": [
-       "FY2026 운전자본 제외 정상 FCF(OCF − 운전자본 변동 − capex) $80억 이상이 10-K로 확인될 것(현재 TTM 추정 약 $80~82억으로 경계선, 9M 기준으로는 전년보다 감소)",
-       "2027 가이던스에서 4Q26 둔화가 일시적임이 확인될 것(room nights 성장 회복, 조정 EPS 성장 10% 이상)",
-       "AI 예약 채널 참여: ChatGPT 앱, OpenTable–OpenAI 연동, Agoda–Muse로 참여는 확인됨. 승격하려면 AI 경유 예약의 규모나 경제성 공시, 또는 직접 유입 60% 이상 유지가 필요",
-       "FTC 합의 총액이 $20억 이하이고 영업 관행 제한이 없을 것"
-      ],
-      "name": "Booking",
-      "nextEvent": {
-       "date": "2027-02",
-       "event": "4Q26·FY26 실적, 10-K(운전자본 제외 FCF 확인), 2027 가이던스, FTC 진행 상황"
-      },
-      "ticker": "BKNG",
-      "validUntil": "2027-03-31"
      },
      {
       "conditions": [
@@ -5828,24 +7307,56 @@
       },
       "ticker": "AMD",
       "validUntil": "2027-02-28"
+     },
+     {
+      "conditions": [
+       "[FACT_VERIFICATION] 2026년 1분기 Anthropic 관련 비영업 평가이익 금액. 2차 출처마다 $16.8B, $15.6B, $12.3B로 다르다. 1분기 보도자료·10-Q 원문으로 확인해 정상 EPS 산정을 확정한다. 이번 분석에서는 원문을 열람하지 못했다. (by 2027-01-15)",
+       "[FACT_VERIFICATION] Anthropic 지분(우선주·전환사채)의 2026-09-30 장부가치. 10-Q 주석으로 확인해 비영업 자산 가치(시나리오에 미반영된 상방 요소)를 정량화한다. (by 2027-01-15)",
+       "[FACT_VERIFICATION] FY2027 정상 EPS 컨센서스(약 $10.45~10.68, 2차 집계)가 비영업 평가이익을 제외한 값인지 확인한다. (by 2027-01-15)",
+       "[FUTURE_EVENT] 2027년 현금 설비투자 가이던스 규모와 2028년 설비투자 증가 둔화 신호. 매수를 막는 조건이 아니며 하방·비중 판단의 재료다. (by 2027-02 (Q4 2026 실적))",
+       "[FUTURE_EVENT] 2027년 감가상각 증가를 흡수한 AWS 마진 유지(33% 이상) 여부. (by 2027-10 (Q3 2027 실적))"
+      ],
+      "name": "Amazon.com, Inc.",
+      "nextEvent": {
+       "date": "2027-02 초(정확한 날짜 미공시)",
+       "event": "2026년 4분기·연간 실적 발표 및 2027년 설비투자 가이던스"
+      },
+      "ticker": "AMZN",
+      "validUntil": "2027-02-05"
+     },
+     {
+      "conditions": [
+       "[FACT_VERIFICATION] SEC 원문 확인: 2026년 3분기 10-Q Item 4(공시 통제·내부통제) 결론에 중대한 취약점이 없는지, 2026년 중 8-K Item 4.02 공시가 없는지(이번 분석에서 시도했으나 해당 부분을 읽지 못함). 2026-10-21과 2026-11-18 8-K의 항목은 각각 1.01/2.02/8.01/9.01과 8.01로, Item 4.02는 없었다. (by 2026-12-31)",
+       "[FACT_VERIFICATION] FY2027·FY2028 EPS 컨센서스를 일관된 데이터원으로 재확인(현재 2차 출처 간 편차가 큼: FY2027 33.78~35.56달러, FY2028 39.35~42.40달러) (by 2027-01-31)",
+       "[FUTURE_EVENT] 2027년 설비투자·총비용 가이던스 발표(4분기 실적). 2,300억 달러를 넘으면 하방 시나리오에 무게를 더 둔다. (by 2027-01-31)",
+       "[FUTURE_EVENT] Class C 재분류 소송 결과와 주식배당 지급 여부·시점. 지급 시 주당 지표와 가격 기준을 분할 후(÷2) 기준으로 바꾸고, ATM 발행 규모를 희석에 반영한다. (by 2027-06-30)",
+       "[FUTURE_EVENT] 주 법무장관 합의의 법원 승인, 그리고 청소년 사용시간 제한 시행이 Instagram·Facebook 사용시간·노출에 미치는 영향 (by 2027-12-31)"
+      ],
+      "name": "Meta Platforms, Inc.",
+      "nextEvent": {
+       "date": "2027-01 하순(정확한 날짜 미확인)",
+       "event": "4분기 2026 실적 및 2027년 설비투자·비용 가이던스 발표. 그 전에 2026-12-14 배당락(0.525달러)이 있다. Class C 주식배당은 소송(재판 2027-04-19)이 끝날 때까지 발행이 보류됐다."
+      },
+      "ticker": "META",
+      "validUntil": "2027-01-31"
      }
     ]
    },
    {
     "asOf": "2026-12-09",
-    "buyCost": 23.94,
+    "buyCost": 23.78,
     "capital": 30000,
-    "cashAfter": 40.97,
-    "cashAfterPct": 0.1367,
+    "cashAfter": 250.11,
+    "cashAfterPct": 0.8344,
     "lines": [
      {
-      "amount": 23903.88,
+      "amount": 20282.08,
       "price": 724.36,
-      "qty": 33,
+      "qty": 28,
       "role": "CORE_ETF",
-      "targetWeight": 0.798,
+      "targetWeight": 0.673,
       "ticker": "SPY",
-      "weight": 0.796796
+      "weight": 0.676069
      },
      {
       "amount": 6031.2,
@@ -5855,67 +7366,381 @@
       "targetWeight": 0.2,
       "ticker": "SPMO",
       "weight": 0.20104
+     },
+     {
+      "amount": 1513.2,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/BKNG.json",
+      "etfComparison": {
+       "baseAnnualised": 0.1766,
+       "bearAnnualised": -0.111,
+       "bullAnnualised": 0.4088,
+       "etfReference": 0.10634533487514641,
+       "etfReferenceSource": "SPY agent analysis base case",
+       "excessOverHurdle": 0.0695,
+       "horizonMonths": 24,
+       "hurdle": 0.1072,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "knownBeforeRule": true,
+        "observed": 9.03,
+        "observedDisclosedOn": "2026-11-03",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "knownBeforeRule": true,
+        "observed": 7,
+        "observedDisclosedOn": "2026-11-03",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 1.0,
+        "observedDisclosedOn": "2026-11-03",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F7",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "24-36개월",
+      "level": 1,
+      "mechanism": "수익은 두 방식으로 번다. agency는 숙박사업자에게 수수료를 받고, merchant는 판매가와 원가의 차이를 가진다. 투숙객이 늘면 공급자가 몰리고 공급자가 늘면 투숙객이 다시 느는 양면 네트워크다. B2C 트래픽의 약 2/3가 직접 유입이어서 유료 획득비 부담이 작다. 고정비 증가는 매출 증가보다 느려 영업 레버리지가 난다(3Q26 조정매출 +9%, 조정 EBITDA 마진 47.0%). merchant 결제는 선수금(deferred merchant bookings, 9월 말 $64.5억)으로 들어와 성장기에는 운전자본이 현금을 보탠다. 주주현금은 대부분 자사주 매입으로 돌아간다. 9M26 매입은 $99억, 배당은 $9.78억이다. 발행주식은 2026-02-10 약 7.92억 주(분할 전 3,167만 주)에서 2026-10-26 7.437억 주로 약 8.5개월 만에 6.1% 줄었다.",
+      "name": "Booking",
+      "nextEvent": {
+       "date": "2027-02",
+       "event": "4Q26·FY26 실적(2027-02-16~25 사이로 예상, 미확정), 10-K, FY27 가이던스, FTC 진행 상황"
+      },
+      "price": 151.32,
+      "qty": 10,
+      "risks": [
+       "AI 에이전트가 수요 관문이 되어 take rate가 떨어지고 유료 채널 비용이 늘 위험(구조적, 단일 요인 집중)",
+       "4Q26 급둔화(room nights +1~3%, EBITDA 보합)가 순환이 아니라 추세일 위험. 둔화 원인은 primary로 확인하지 못했다",
+       "FTC가 $10억을 넘는 배상·벌금과 영업 관행 변경을 요구할 위험(10-Q에 명시). 다른 브랜드와 샌프란시스코 시 소송으로 번질 수 있다",
+       "신뢰성 사건: SEC 8-K Item 4.02 재작성 또는 10-K Item 9A 중대한 취약점이 공시되면 논거를 철회(WITHDRAW)하고 AVOID_RELIABILITY를 검토한다. 사건형이라 falsifier에서 옮겨 왔다",
+       "차입 기반 자사주 매입: 9M 매입 $99억이 FCF $78억을 웃돌고, 12월 EUR 35.5억 채권을 발행했다. 주주자본은 −$104억이다",
+       "현금 $158억 안에 고객 선수금 성격의 자금(DMB $64.5억)이 섞여 있어, 실질 순부채가 표면 수치보다 클 수 있다",
+       "EU DMA 규제와 각국 세무 분쟁",
+       "여행 수요의 경기 순환과 환율"
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.05,
+      "ticker": "BKNG",
+      "validUntil": "2027-03-31",
+      "weight": 0.05044
+     },
+     {
+      "amount": 1422.75,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/GOOGL.json",
+      "etfComparison": {
+       "baseAnnualised": 0.1354,
+       "bearAnnualised": -0.0735,
+       "bullAnnualised": 0.3775,
+       "etfReference": 0.10634533487514641,
+       "etfReferenceSource": "SPY agent analysis base case",
+       "excessOverHurdle": 0.0283,
+       "horizonMonths": 24,
+       "hurdle": 0.1072,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "knownBeforeRule": true,
+        "observed": 103,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "knownBeforeRule": true,
+        "observed": 36.2,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "knownBeforeRule": true,
+        "observed": 561,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 40.7,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "knownBeforeRule": true,
+        "observed": 12,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F6",
+        "knownBeforeRule": true,
+        "observed": 19.747,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F7",
+        "knownBeforeRule": true,
+        "observed": 12368,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "24M",
+      "level": 1,
+      "mechanism": "주주 몫 현금은 Google Services(검색·YouTube 광고, 구독)의 높은 마진(3분기 2026 부문 영업이익률 40.7%)에서 나온다. 이 현금이 지금은 AI 인프라(자체 TPU, 데이터센터)에 거의 전부 재투자된다. 재투자 수익은 Google Cloud(3분기 매출 +103%, $30.7B, 영업이익률 36.2%)와 Gemini 기반 검색·구독 유지로 회수된다. 회수 속도가 감가상각 증가 속도를 앞서면 주당이익이 늘고, 뒤처지면 이익률이 압축된다.",
+      "name": "Alphabet Inc. (Class A)",
+      "nextEvent": {
+       "date": "2027-02 (미발표, 예년 기준 2월 초 추정)",
+       "event": "Q4 2026 실적 발표 및 2027년 설비투자 가이던스"
+      },
+      "price": 284.55,
+      "qty": 5,
+      "risks": [
+       "설비투자 과잉: 2027년 설비투자가 $300B를 넘고 Cloud 가격이 공급 증가로 정상화되면 감가상각이 이익을 압도한다(하방 시나리오).",
+       "검색 잠식: AI 챗봇·AI Mode가 쿼리당 광고 수익을 낮춘다(3분기 콜에서 둔화 요인으로 언급).",
+       "외부 자본 의존: 2026년 약 $90B 지분 조달, 장기부채 $46.5B → $125.1B. FCF 음수가 길어지면 추가 희석이나 차입이 이어진다.",
+       "규제: 검색 독점 판결의 항소·구제, 광고기술 행위 규제(6년 모니터, UPR 폐지)에 따른 AdX 수수료 압박. 유럽 DMA 제재 가능성도 있다.",
+       "투자 평가손익 변동: SpaceX·Anthropic 지분 평가로 회계상 EPS가 크게 흔들린다(3분기 −$8.2B). 현금 이익은 아니지만 헤드라인 EPS 미스와 주가 변동을 유발한다.",
+       "내부통제·재무제표 신뢰성: 8-K Item 4.02나 중대한 취약점 보도는 확인되지 않았지만 10-Q Item 4 원문은 이번에 읽지 못했다.",
+       "제3자 컴퓨트 임차 원가: 4분기부터 늘어나 Cloud 마진이 하락한다."
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.05,
+      "ticker": "GOOGL",
+      "validUntil": "2027-02-28",
+      "weight": 0.047425
+     },
+     {
+      "amount": 476.88,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/MSFT.json",
+      "etfComparison": {
+       "baseAnnualised": 0.1628,
+       "bearAnnualised": -0.0791,
+       "bullAnnualised": 0.3711,
+       "etfReference": 0.10634533487514641,
+       "etfReferenceSource": "SPY agent analysis base case",
+       "excessOverHurdle": 0.0556,
+       "horizonMonths": 24,
+       "hurdle": 0.1072,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "MSFT-F1",
+        "knownBeforeRule": true,
+        "observed": 48,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "MSFT-F2",
+        "knownBeforeRule": true,
+        "observed": 73,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "MSFT-F3",
+        "knownBeforeRule": true,
+        "observed": 66,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "MSFT-F4",
+        "knownBeforeRule": true,
+        "observed": 18.6,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "MSFT-F5",
+        "knownBeforeRule": true,
+        "observed": 49.8,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "24M (2026-12 → 2028-12)",
+      "level": 1,
+      "mechanism": "기업 고객의 IT 지출을 구독(M365·Dynamics·보안)과 사용량 기반 클라우드(Azure)로 장기 계약화한다. AI 추론·학습 수요는 Azure 소비 매출로, Copilot·에이전트는 좌석당 과금 ARPU 상승으로 이익에 들어온다. 비용은 데이터센터·GPU 감가상각과 전력이 주이고, 소프트웨어 부문은 높은 한계이익을 낸다.",
+      "name": "Microsoft Corporation",
+      "nextEvent": {
+       "date": "2027-01-27 (예상, 회사 공식 일정 미확인)",
+       "event": "FY27 Q2(2026-12 분기) 실적 발표"
+      },
+      "price": 476.88,
+      "qty": 1,
+      "risks": [
+       "OpenAI 신용·이행 위험: 연환산 매출 약 $50B으로 내부 목표 대비 약 20% 미달(WSJ 2026-12-03 보도, 2차 인용), 2026년 현금 소진 전망 $45B(The Information, 2차 인용). OpenAI는 2025년 말 MSFT 상업 RPO의 약 45%였다(2차). 약정이 축소·연기되면 RPO와 Azure 성장이 함께 둔화한다",
+       "OpenAI 지분법 투자 손실이 GAAP 이익을 흔든다(Q1 FY26 −$3.1B, Q1 FY27 +$0.2B). 비GAAP에서는 제외되지만 투자 손상은 자본을 직접 줄인다",
+       "설비투자 과잉: CY2026 약 $170B 투자 후 수요가 꺾이면 감가상각이 고정비로 남아 마진이 기준 가정보다 더 내려간다(하방 시나리오)",
+       "GPU·전력 공급 제약으로 용량 인도가 지연되면 RPO 인식이 미뤄진다(3자 GPU 용량을 하반기로 이연했다는 언급, 2차)",
+       "Windows OEM·디바이스 30%대 중반 감소 가이던스: 소비자 부문 약세",
+       "규제·반독점(클라우드 라이선스, AI 제휴 조사)과 AI 안전 입법 관련 정책 변화",
+       "신뢰성 사건: SEC 8-K Item 4.02나 내부통제 중대한 취약점이 공시되면 AVOID_RELIABILITY 검토(현재 그런 보도는 찾지 못함)"
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.025,
+      "ticker": "MSFT",
+      "validUntil": "2027-01-31",
+      "weight": 0.015896
      }
     ],
-    "namesHeld": 2,
+    "namesHeld": 5,
     "notBought": [],
-    "notes": [],
+    "notes": [
+     "MSFT: more than half of the base case is multiple expansion (19.7 -> 23.0); size x0.5"
+    ],
     "region": "US",
     "state": {
-     "cash": 40.9719,
-     "costsPaid": 23.9481,
+     "cash": 250.1091,
+     "costsPaid": 23.7809,
      "dividends": 0.0,
      "positions": {
+      "BKNG": {
+       "avgCost": 151.441056,
+       "qty": 10
+      },
+      "GOOGL": {
+       "avgCost": 284.77764,
+       "qty": 5
+      },
+      "MSFT": {
+       "avgCost": 477.261504,
+       "qty": 1
+      },
       "SPMO": {
        "avgCost": 125.75052,
        "qty": 48
       },
       "SPY": {
        "avgCost": 724.939488,
-       "qty": 33
+       "qty": 28
       }
      },
      "region": "US",
      "taxesPaid": 0.0
     },
-    "targetDeviationOneWay": 0.000884,
+    "targetDeviationOneWay": 0.008457,
     "targetsSummary": {
      "coreEtf": "SPY",
-     "coreWeight": 0.798,
-     "directWeights": {},
+     "coreWeight": 0.673,
+     "directWeights": {
+      "BKNG": 0.05,
+      "GOOGL": 0.05,
+      "MSFT": 0.025
+     },
      "strategySleeveIntegerDeviation": 0.0,
      "strategyWeight": 0.2
     },
     "watchList": [
      {
       "conditions": [
-       "2026-12-17 FQ1'27 실적: 매출 600억달러 이상, 그리고 FQ2 가이던스 QoQ 증가(MU-F1, F2)",
-       "SCA 하한 가격 밴드와 고객 예치금 수치를 1차 원천(10-K 또는 prepared remarks 원문)으로 확인",
-       "HBM 수치 공개 또는 HBM4/4E 출하 비중 확인(HBM 가이던스 조건 승계)",
-       "AI 메모리 군집(그룹 장부 + NDX 모멘텀 + 한국 메모리)의 합산 노출 한도 안에서만 직접 장부 추가"
+       "[FUTURE_EVENT] FQ1'27 실적: 매출 600억달러 이상, FQ2 가이던스 QoQ 증가(MU-F1, F2). 매수를 막는 조건이 아니라 하방·비중 판단 재료 (by 2026-12-17)",
+       "[FUTURE_EVENT] 자사주 351.6억달러 승인의 실제 집행 규모(블랙아웃 이후)와 희석주식 수 감소(MU-F10) (by 2027-03 FQ2'27 실적)",
+       "[FUTURE_EVENT] HBM 매출 또는 HBM4/4E 출하 비중의 회사 수치 공개 (by 2027-03)",
+       "[FACT_VERIFICATION] 잔여이행의무 약 1,340억달러(최소 물량·최소 가격 기준)와 12개월 인식 비율을 10-K 수익 주석 원문에서 직접 대조(이번에는 2차 요약으로만 확인) (by 2026-12-17)",
+       "[FUTURE_EVENT] AI 메모리 군집(그룹 장부 + NDX 모멘텀 + 한국 메모리)의 합산 노출 한도 안에서만 직접 장부 추가. 하방 −38%를 고려해 축소 비중 (by 상시)"
       ],
       "name": "Micron Technology",
       "nextEvent": {
        "date": "2026-12-17",
-       "event": "FQ1'27 실적 발표 및 FQ2 가이던스(14:30 MT)"
+       "event": "FQ1'27 실적 발표 및 FQ2 가이던스, 자사주 집행 언급"
       },
       "ticker": "MU",
       "validUntil": "2027-01-31"
-     },
-     {
-      "conditions": [
-       "FY2026 운전자본 제외 정상 FCF(OCF − 운전자본 변동 − capex) $80억 이상이 10-K로 확인될 것(현재 TTM 추정 약 $80~82억으로 경계선, 9M 기준으로는 전년보다 감소)",
-       "2027 가이던스에서 4Q26 둔화가 일시적임이 확인될 것(room nights 성장 회복, 조정 EPS 성장 10% 이상)",
-       "AI 예약 채널 참여: ChatGPT 앱, OpenTable–OpenAI 연동, Agoda–Muse로 참여는 확인됨. 승격하려면 AI 경유 예약의 규모나 경제성 공시, 또는 직접 유입 60% 이상 유지가 필요",
-       "FTC 합의 총액이 $20억 이하이고 영업 관행 제한이 없을 것"
-      ],
-      "name": "Booking",
-      "nextEvent": {
-       "date": "2027-02",
-       "event": "4Q26·FY26 실적, 10-K(운전자본 제외 FCF 확인), 2027 가이던스, FTC 진행 상황"
-      },
-      "ticker": "BKNG",
-      "validUntil": "2027-03-31"
      },
      {
       "conditions": [
@@ -5960,24 +7785,56 @@
       },
       "ticker": "AMD",
       "validUntil": "2027-02-28"
+     },
+     {
+      "conditions": [
+       "[FACT_VERIFICATION] 2026년 1분기 Anthropic 관련 비영업 평가이익 금액. 2차 출처마다 $16.8B, $15.6B, $12.3B로 다르다. 1분기 보도자료·10-Q 원문으로 확인해 정상 EPS 산정을 확정한다. 이번 분석에서는 원문을 열람하지 못했다. (by 2027-01-15)",
+       "[FACT_VERIFICATION] Anthropic 지분(우선주·전환사채)의 2026-09-30 장부가치. 10-Q 주석으로 확인해 비영업 자산 가치(시나리오에 미반영된 상방 요소)를 정량화한다. (by 2027-01-15)",
+       "[FACT_VERIFICATION] FY2027 정상 EPS 컨센서스(약 $10.45~10.68, 2차 집계)가 비영업 평가이익을 제외한 값인지 확인한다. (by 2027-01-15)",
+       "[FUTURE_EVENT] 2027년 현금 설비투자 가이던스 규모와 2028년 설비투자 증가 둔화 신호. 매수를 막는 조건이 아니며 하방·비중 판단의 재료다. (by 2027-02 (Q4 2026 실적))",
+       "[FUTURE_EVENT] 2027년 감가상각 증가를 흡수한 AWS 마진 유지(33% 이상) 여부. (by 2027-10 (Q3 2027 실적))"
+      ],
+      "name": "Amazon.com, Inc.",
+      "nextEvent": {
+       "date": "2027-02 초(정확한 날짜 미공시)",
+       "event": "2026년 4분기·연간 실적 발표 및 2027년 설비투자 가이던스"
+      },
+      "ticker": "AMZN",
+      "validUntil": "2027-02-05"
+     },
+     {
+      "conditions": [
+       "[FACT_VERIFICATION] SEC 원문 확인: 2026년 3분기 10-Q Item 4(공시 통제·내부통제) 결론에 중대한 취약점이 없는지, 2026년 중 8-K Item 4.02 공시가 없는지(이번 분석에서 시도했으나 해당 부분을 읽지 못함). 2026-10-21과 2026-11-18 8-K의 항목은 각각 1.01/2.02/8.01/9.01과 8.01로, Item 4.02는 없었다. (by 2026-12-31)",
+       "[FACT_VERIFICATION] FY2027·FY2028 EPS 컨센서스를 일관된 데이터원으로 재확인(현재 2차 출처 간 편차가 큼: FY2027 33.78~35.56달러, FY2028 39.35~42.40달러) (by 2027-01-31)",
+       "[FUTURE_EVENT] 2027년 설비투자·총비용 가이던스 발표(4분기 실적). 2,300억 달러를 넘으면 하방 시나리오에 무게를 더 둔다. (by 2027-01-31)",
+       "[FUTURE_EVENT] Class C 재분류 소송 결과와 주식배당 지급 여부·시점. 지급 시 주당 지표와 가격 기준을 분할 후(÷2) 기준으로 바꾸고, ATM 발행 규모를 희석에 반영한다. (by 2027-06-30)",
+       "[FUTURE_EVENT] 주 법무장관 합의의 법원 승인, 그리고 청소년 사용시간 제한 시행이 Instagram·Facebook 사용시간·노출에 미치는 영향 (by 2027-12-31)"
+      ],
+      "name": "Meta Platforms, Inc.",
+      "nextEvent": {
+       "date": "2027-01 하순(정확한 날짜 미확인)",
+       "event": "4분기 2026 실적 및 2027년 설비투자·비용 가이던스 발표. 그 전에 2026-12-14 배당락(0.525달러)이 있다. Class C 주식배당은 소송(재판 2027-04-19)이 끝날 때까지 발행이 보류됐다."
+      },
+      "ticker": "META",
+      "validUntil": "2027-01-31"
      }
     ]
    },
    {
     "asOf": "2026-12-09",
-    "buyCost": 79.72,
+    "buyCost": 79.87,
     "capital": 100000,
-    "cashAfter": 262.32,
-    "cashAfterPct": 0.2625,
+    "cashAfter": 76.44,
+    "cashAfterPct": 0.0765,
     "lines": [
      {
-      "amount": 79679.6,
+      "amount": 67365.48,
       "price": 724.36,
-      "qty": 110,
+      "qty": 93,
       "role": "CORE_ETF",
-      "targetWeight": 0.798,
+      "targetWeight": 0.673,
       "ticker": "SPY",
-      "weight": 0.796796
+      "weight": 0.673655
      },
      {
       "amount": 19978.35,
@@ -5987,67 +7844,381 @@
       "targetWeight": 0.2,
       "ticker": "SPMO",
       "weight": 0.199784
+     },
+     {
+      "amount": 5121.9,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/GOOGL.json",
+      "etfComparison": {
+       "baseAnnualised": 0.1354,
+       "bearAnnualised": -0.0735,
+       "bullAnnualised": 0.3775,
+       "etfReference": 0.10634533487514641,
+       "etfReferenceSource": "SPY agent analysis base case",
+       "excessOverHurdle": 0.0283,
+       "horizonMonths": 24,
+       "hurdle": 0.1072,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "knownBeforeRule": true,
+        "observed": 103,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "knownBeforeRule": true,
+        "observed": 36.2,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "knownBeforeRule": true,
+        "observed": 561,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 40.7,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "knownBeforeRule": true,
+        "observed": 12,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F6",
+        "knownBeforeRule": true,
+        "observed": 19.747,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F7",
+        "knownBeforeRule": true,
+        "observed": 12368,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "24M",
+      "level": 1,
+      "mechanism": "주주 몫 현금은 Google Services(검색·YouTube 광고, 구독)의 높은 마진(3분기 2026 부문 영업이익률 40.7%)에서 나온다. 이 현금이 지금은 AI 인프라(자체 TPU, 데이터센터)에 거의 전부 재투자된다. 재투자 수익은 Google Cloud(3분기 매출 +103%, $30.7B, 영업이익률 36.2%)와 Gemini 기반 검색·구독 유지로 회수된다. 회수 속도가 감가상각 증가 속도를 앞서면 주당이익이 늘고, 뒤처지면 이익률이 압축된다.",
+      "name": "Alphabet Inc. (Class A)",
+      "nextEvent": {
+       "date": "2027-02 (미발표, 예년 기준 2월 초 추정)",
+       "event": "Q4 2026 실적 발표 및 2027년 설비투자 가이던스"
+      },
+      "price": 284.55,
+      "qty": 18,
+      "risks": [
+       "설비투자 과잉: 2027년 설비투자가 $300B를 넘고 Cloud 가격이 공급 증가로 정상화되면 감가상각이 이익을 압도한다(하방 시나리오).",
+       "검색 잠식: AI 챗봇·AI Mode가 쿼리당 광고 수익을 낮춘다(3분기 콜에서 둔화 요인으로 언급).",
+       "외부 자본 의존: 2026년 약 $90B 지분 조달, 장기부채 $46.5B → $125.1B. FCF 음수가 길어지면 추가 희석이나 차입이 이어진다.",
+       "규제: 검색 독점 판결의 항소·구제, 광고기술 행위 규제(6년 모니터, UPR 폐지)에 따른 AdX 수수료 압박. 유럽 DMA 제재 가능성도 있다.",
+       "투자 평가손익 변동: SpaceX·Anthropic 지분 평가로 회계상 EPS가 크게 흔들린다(3분기 −$8.2B). 현금 이익은 아니지만 헤드라인 EPS 미스와 주가 변동을 유발한다.",
+       "내부통제·재무제표 신뢰성: 8-K Item 4.02나 중대한 취약점 보도는 확인되지 않았지만 10-Q Item 4 원문은 이번에 읽지 못했다.",
+       "제3자 컴퓨트 임차 원가: 4분기부터 늘어나 Cloud 마진이 하락한다."
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.05,
+      "ticker": "GOOGL",
+      "validUntil": "2027-02-28",
+      "weight": 0.051219
+     },
+     {
+      "amount": 4993.56,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/BKNG.json",
+      "etfComparison": {
+       "baseAnnualised": 0.1766,
+       "bearAnnualised": -0.111,
+       "bullAnnualised": 0.4088,
+       "etfReference": 0.10634533487514641,
+       "etfReferenceSource": "SPY agent analysis base case",
+       "excessOverHurdle": 0.0695,
+       "horizonMonths": 24,
+       "hurdle": 0.1072,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "F1",
+        "knownBeforeRule": true,
+        "observed": 9.03,
+        "observedDisclosedOn": "2026-11-03",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F2",
+        "knownBeforeRule": true,
+        "observed": 7,
+        "observedDisclosedOn": "2026-11-03",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F3",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F4",
+        "knownBeforeRule": true,
+        "observed": 1.0,
+        "observedDisclosedOn": "2026-11-03",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F5",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "F7",
+        "onCross": "REVIEW",
+        "state": "UNKNOWN",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "24-36개월",
+      "level": 1,
+      "mechanism": "수익은 두 방식으로 번다. agency는 숙박사업자에게 수수료를 받고, merchant는 판매가와 원가의 차이를 가진다. 투숙객이 늘면 공급자가 몰리고 공급자가 늘면 투숙객이 다시 느는 양면 네트워크다. B2C 트래픽의 약 2/3가 직접 유입이어서 유료 획득비 부담이 작다. 고정비 증가는 매출 증가보다 느려 영업 레버리지가 난다(3Q26 조정매출 +9%, 조정 EBITDA 마진 47.0%). merchant 결제는 선수금(deferred merchant bookings, 9월 말 $64.5억)으로 들어와 성장기에는 운전자본이 현금을 보탠다. 주주현금은 대부분 자사주 매입으로 돌아간다. 9M26 매입은 $99억, 배당은 $9.78억이다. 발행주식은 2026-02-10 약 7.92억 주(분할 전 3,167만 주)에서 2026-10-26 7.437억 주로 약 8.5개월 만에 6.1% 줄었다.",
+      "name": "Booking",
+      "nextEvent": {
+       "date": "2027-02",
+       "event": "4Q26·FY26 실적(2027-02-16~25 사이로 예상, 미확정), 10-K, FY27 가이던스, FTC 진행 상황"
+      },
+      "price": 151.32,
+      "qty": 33,
+      "risks": [
+       "AI 에이전트가 수요 관문이 되어 take rate가 떨어지고 유료 채널 비용이 늘 위험(구조적, 단일 요인 집중)",
+       "4Q26 급둔화(room nights +1~3%, EBITDA 보합)가 순환이 아니라 추세일 위험. 둔화 원인은 primary로 확인하지 못했다",
+       "FTC가 $10억을 넘는 배상·벌금과 영업 관행 변경을 요구할 위험(10-Q에 명시). 다른 브랜드와 샌프란시스코 시 소송으로 번질 수 있다",
+       "신뢰성 사건: SEC 8-K Item 4.02 재작성 또는 10-K Item 9A 중대한 취약점이 공시되면 논거를 철회(WITHDRAW)하고 AVOID_RELIABILITY를 검토한다. 사건형이라 falsifier에서 옮겨 왔다",
+       "차입 기반 자사주 매입: 9M 매입 $99억이 FCF $78억을 웃돌고, 12월 EUR 35.5억 채권을 발행했다. 주주자본은 −$104억이다",
+       "현금 $158억 안에 고객 선수금 성격의 자금(DMB $64.5억)이 섞여 있어, 실질 순부채가 표면 수치보다 클 수 있다",
+       "EU DMA 규제와 각국 세무 분쟁",
+       "여행 수요의 경기 순환과 환율"
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.05,
+      "ticker": "BKNG",
+      "validUntil": "2027-03-31",
+      "weight": 0.049936
+     },
+     {
+      "amount": 2384.4,
+      "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/MSFT.json",
+      "etfComparison": {
+       "baseAnnualised": 0.1628,
+       "bearAnnualised": -0.0791,
+       "bullAnnualised": 0.3711,
+       "etfReference": 0.10634533487514641,
+       "etfReferenceSource": "SPY agent analysis base case",
+       "excessOverHurdle": 0.0556,
+       "horizonMonths": 24,
+       "hurdle": 0.1072,
+       "passes": true,
+       "reason": "base case clears ETF reference + margin + amortised round trip"
+      },
+      "falsifiers": [
+       {
+        "id": "MSFT-F1",
+        "knownBeforeRule": true,
+        "observed": 48,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "MSFT-F2",
+        "knownBeforeRule": true,
+        "observed": 73,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "MSFT-F3",
+        "knownBeforeRule": true,
+        "observed": 66,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "MSFT-F4",
+        "knownBeforeRule": true,
+        "observed": 18.6,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       },
+       {
+        "id": "MSFT-F5",
+        "knownBeforeRule": true,
+        "observed": 49.8,
+        "observedDisclosedOn": "2026-10-28",
+        "observedPeriodEnd": "2026-09-30",
+        "onCross": "REVIEW",
+        "ruleEffectiveFrom": "2026-12-09",
+        "state": "NOT_TRIGGERED",
+        "thresholdBasis": "ANALYST_HYPOTHESIS"
+       }
+      ],
+      "horizon": "24M (2026-12 → 2028-12)",
+      "level": 1,
+      "mechanism": "기업 고객의 IT 지출을 구독(M365·Dynamics·보안)과 사용량 기반 클라우드(Azure)로 장기 계약화한다. AI 추론·학습 수요는 Azure 소비 매출로, Copilot·에이전트는 좌석당 과금 ARPU 상승으로 이익에 들어온다. 비용은 데이터센터·GPU 감가상각과 전력이 주이고, 소프트웨어 부문은 높은 한계이익을 낸다.",
+      "name": "Microsoft Corporation",
+      "nextEvent": {
+       "date": "2027-01-27 (예상, 회사 공식 일정 미확인)",
+       "event": "FY27 Q2(2026-12 분기) 실적 발표"
+      },
+      "price": 476.88,
+      "qty": 5,
+      "risks": [
+       "OpenAI 신용·이행 위험: 연환산 매출 약 $50B으로 내부 목표 대비 약 20% 미달(WSJ 2026-12-03 보도, 2차 인용), 2026년 현금 소진 전망 $45B(The Information, 2차 인용). OpenAI는 2025년 말 MSFT 상업 RPO의 약 45%였다(2차). 약정이 축소·연기되면 RPO와 Azure 성장이 함께 둔화한다",
+       "OpenAI 지분법 투자 손실이 GAAP 이익을 흔든다(Q1 FY26 −$3.1B, Q1 FY27 +$0.2B). 비GAAP에서는 제외되지만 투자 손상은 자본을 직접 줄인다",
+       "설비투자 과잉: CY2026 약 $170B 투자 후 수요가 꺾이면 감가상각이 고정비로 남아 마진이 기준 가정보다 더 내려간다(하방 시나리오)",
+       "GPU·전력 공급 제약으로 용량 인도가 지연되면 RPO 인식이 미뤄진다(3자 GPU 용량을 하반기로 이연했다는 언급, 2차)",
+       "Windows OEM·디바이스 30%대 중반 감소 가이던스: 소비자 부문 약세",
+       "규제·반독점(클라우드 라이선스, AI 제휴 조사)과 AI 안전 입법 관련 정책 변화",
+       "신뢰성 사건: SEC 8-K Item 4.02나 내부통제 중대한 취약점이 공시되면 AVOID_RELIABILITY 검토(현재 그런 보도는 찾지 못함)"
+      ],
+      "role": "DIRECT",
+      "targetWeight": 0.025,
+      "ticker": "MSFT",
+      "validUntil": "2027-01-31",
+      "weight": 0.023844
      }
     ],
-    "namesHeld": 2,
+    "namesHeld": 5,
     "notBought": [],
-    "notes": [],
+    "notes": [
+     "MSFT: more than half of the base case is multiple expansion (19.7 -> 23.0); size x0.5"
+    ],
     "region": "US",
     "state": {
-     "cash": 262.3236,
-     "costsPaid": 79.7264,
+     "cash": 76.435,
+     "costsPaid": 79.875,
      "dividends": 0.0,
      "positions": {
+      "BKNG": {
+       "avgCost": 151.441056,
+       "qty": 33
+      },
+      "GOOGL": {
+       "avgCost": 284.77764,
+       "qty": 18
+      },
+      "MSFT": {
+       "avgCost": 477.261504,
+       "qty": 5
+      },
       "SPMO": {
        "avgCost": 125.75052,
        "qty": 159
       },
       "SPY": {
        "avgCost": 724.939488,
-       "qty": 110
+       "qty": 93
       }
      },
      "region": "US",
      "taxesPaid": 0.0
     },
-    "targetDeviationOneWay": 0.000313,
+    "targetDeviationOneWay": 0.001836,
     "targetsSummary": {
      "coreEtf": "SPY",
-     "coreWeight": 0.798,
-     "directWeights": {},
+     "coreWeight": 0.673,
+     "directWeights": {
+      "BKNG": 0.05,
+      "GOOGL": 0.05,
+      "MSFT": 0.025
+     },
      "strategySleeveIntegerDeviation": 0.0011,
      "strategyWeight": 0.2
     },
     "watchList": [
      {
       "conditions": [
-       "2026-12-17 FQ1'27 실적: 매출 600억달러 이상, 그리고 FQ2 가이던스 QoQ 증가(MU-F1, F2)",
-       "SCA 하한 가격 밴드와 고객 예치금 수치를 1차 원천(10-K 또는 prepared remarks 원문)으로 확인",
-       "HBM 수치 공개 또는 HBM4/4E 출하 비중 확인(HBM 가이던스 조건 승계)",
-       "AI 메모리 군집(그룹 장부 + NDX 모멘텀 + 한국 메모리)의 합산 노출 한도 안에서만 직접 장부 추가"
+       "[FUTURE_EVENT] FQ1'27 실적: 매출 600억달러 이상, FQ2 가이던스 QoQ 증가(MU-F1, F2). 매수를 막는 조건이 아니라 하방·비중 판단 재료 (by 2026-12-17)",
+       "[FUTURE_EVENT] 자사주 351.6억달러 승인의 실제 집행 규모(블랙아웃 이후)와 희석주식 수 감소(MU-F10) (by 2027-03 FQ2'27 실적)",
+       "[FUTURE_EVENT] HBM 매출 또는 HBM4/4E 출하 비중의 회사 수치 공개 (by 2027-03)",
+       "[FACT_VERIFICATION] 잔여이행의무 약 1,340억달러(최소 물량·최소 가격 기준)와 12개월 인식 비율을 10-K 수익 주석 원문에서 직접 대조(이번에는 2차 요약으로만 확인) (by 2026-12-17)",
+       "[FUTURE_EVENT] AI 메모리 군집(그룹 장부 + NDX 모멘텀 + 한국 메모리)의 합산 노출 한도 안에서만 직접 장부 추가. 하방 −38%를 고려해 축소 비중 (by 상시)"
       ],
       "name": "Micron Technology",
       "nextEvent": {
        "date": "2026-12-17",
-       "event": "FQ1'27 실적 발표 및 FQ2 가이던스(14:30 MT)"
+       "event": "FQ1'27 실적 발표 및 FQ2 가이던스, 자사주 집행 언급"
       },
       "ticker": "MU",
       "validUntil": "2027-01-31"
-     },
-     {
-      "conditions": [
-       "FY2026 운전자본 제외 정상 FCF(OCF − 운전자본 변동 − capex) $80억 이상이 10-K로 확인될 것(현재 TTM 추정 약 $80~82억으로 경계선, 9M 기준으로는 전년보다 감소)",
-       "2027 가이던스에서 4Q26 둔화가 일시적임이 확인될 것(room nights 성장 회복, 조정 EPS 성장 10% 이상)",
-       "AI 예약 채널 참여: ChatGPT 앱, OpenTable–OpenAI 연동, Agoda–Muse로 참여는 확인됨. 승격하려면 AI 경유 예약의 규모나 경제성 공시, 또는 직접 유입 60% 이상 유지가 필요",
-       "FTC 합의 총액이 $20억 이하이고 영업 관행 제한이 없을 것"
-      ],
-      "name": "Booking",
-      "nextEvent": {
-       "date": "2027-02",
-       "event": "4Q26·FY26 실적, 10-K(운전자본 제외 FCF 확인), 2027 가이던스, FTC 진행 상황"
-      },
-      "ticker": "BKNG",
-      "validUntil": "2027-03-31"
      },
      {
       "conditions": [
@@ -6092,6 +8263,38 @@
       },
       "ticker": "AMD",
       "validUntil": "2027-02-28"
+     },
+     {
+      "conditions": [
+       "[FACT_VERIFICATION] 2026년 1분기 Anthropic 관련 비영업 평가이익 금액. 2차 출처마다 $16.8B, $15.6B, $12.3B로 다르다. 1분기 보도자료·10-Q 원문으로 확인해 정상 EPS 산정을 확정한다. 이번 분석에서는 원문을 열람하지 못했다. (by 2027-01-15)",
+       "[FACT_VERIFICATION] Anthropic 지분(우선주·전환사채)의 2026-09-30 장부가치. 10-Q 주석으로 확인해 비영업 자산 가치(시나리오에 미반영된 상방 요소)를 정량화한다. (by 2027-01-15)",
+       "[FACT_VERIFICATION] FY2027 정상 EPS 컨센서스(약 $10.45~10.68, 2차 집계)가 비영업 평가이익을 제외한 값인지 확인한다. (by 2027-01-15)",
+       "[FUTURE_EVENT] 2027년 현금 설비투자 가이던스 규모와 2028년 설비투자 증가 둔화 신호. 매수를 막는 조건이 아니며 하방·비중 판단의 재료다. (by 2027-02 (Q4 2026 실적))",
+       "[FUTURE_EVENT] 2027년 감가상각 증가를 흡수한 AWS 마진 유지(33% 이상) 여부. (by 2027-10 (Q3 2027 실적))"
+      ],
+      "name": "Amazon.com, Inc.",
+      "nextEvent": {
+       "date": "2027-02 초(정확한 날짜 미공시)",
+       "event": "2026년 4분기·연간 실적 발표 및 2027년 설비투자 가이던스"
+      },
+      "ticker": "AMZN",
+      "validUntil": "2027-02-05"
+     },
+     {
+      "conditions": [
+       "[FACT_VERIFICATION] SEC 원문 확인: 2026년 3분기 10-Q Item 4(공시 통제·내부통제) 결론에 중대한 취약점이 없는지, 2026년 중 8-K Item 4.02 공시가 없는지(이번 분석에서 시도했으나 해당 부분을 읽지 못함). 2026-10-21과 2026-11-18 8-K의 항목은 각각 1.01/2.02/8.01/9.01과 8.01로, Item 4.02는 없었다. (by 2026-12-31)",
+       "[FACT_VERIFICATION] FY2027·FY2028 EPS 컨센서스를 일관된 데이터원으로 재확인(현재 2차 출처 간 편차가 큼: FY2027 33.78~35.56달러, FY2028 39.35~42.40달러) (by 2027-01-31)",
+       "[FUTURE_EVENT] 2027년 설비투자·총비용 가이던스 발표(4분기 실적). 2,300억 달러를 넘으면 하방 시나리오에 무게를 더 둔다. (by 2027-01-31)",
+       "[FUTURE_EVENT] Class C 재분류 소송 결과와 주식배당 지급 여부·시점. 지급 시 주당 지표와 가격 기준을 분할 후(÷2) 기준으로 바꾸고, ATM 발행 규모를 희석에 반영한다. (by 2027-06-30)",
+       "[FUTURE_EVENT] 주 법무장관 합의의 법원 승인, 그리고 청소년 사용시간 제한 시행이 Instagram·Facebook 사용시간·노출에 미치는 영향 (by 2027-12-31)"
+      ],
+      "name": "Meta Platforms, Inc.",
+      "nextEvent": {
+       "date": "2027-01 하순(정확한 날짜 미확인)",
+       "event": "4분기 2026 실적 및 2027년 설비투자·비용 가이던스 발표. 그 전에 2026-12-14 배당락(0.525달러)이 있다. Class C 주식배당은 소송(재판 2027-04-19)이 끝날 때까지 발행이 보류됐다."
+      },
+      "ticker": "META",
+      "validUntil": "2027-01-31"
      }
     ]
    }
@@ -6099,22 +8302,12 @@
  },
  "rebalanceFromPrevious": {
   "KR": {
-   "cashAfterPct": 0.4093,
+   "cashAfterPct": 0.4365,
    "notes": [
-    "K4 sleeve not implementable in full at 99,484,000 (deviation 17.8%); 29 held K4 members kept at current weight (x0.30), no switch to 069500.KS for an implementation limit"
+    "K4 sleeve not implementable in full at 99,484,000 (deviation 17.8%); 29 held K4 members kept at current weight (x0.30), no switch to 069500.KS for an implementation limit",
+    "005930.KS: more than half of the base case is multiple expansion (2.16 -> 4.0); size x0.5"
    ],
    "orders": [
-    {
-     "cost": 12535.8,
-     "gross": 4916000.0,
-     "price": 1229000.0,
-     "qty": 4,
-     "realisedGain": -164000.0,
-     "reason": "reduce to target",
-     "side": "SELL",
-     "taxEstimate": 0.0,
-     "ticker": "000660.KS"
-    },
     {
      "cost": 7103.03,
      "gross": 2785500.0,
@@ -6138,11 +8331,11 @@
      "ticker": "005830.KS"
     },
     {
-     "cost": 17181.14,
-     "gross": 6737700.0,
+     "cost": 13930.65,
+     "gross": 5463000.0,
      "price": 182100.0,
-     "qty": 37,
-     "realisedGain": -181300.0,
+     "qty": 30,
+     "realisedGain": -147000.0,
      "reason": "reduce to target",
      "side": "SELL",
      "taxEstimate": 0.0,
@@ -6402,24 +8595,33 @@
      "ticker": "489790.KS"
     },
     {
-     "cost": 38121.12,
-     "gross": 69311125.0,
+     "cost": 31985.65,
+     "gross": 58155725.0,
      "price": 82025.0,
-     "qty": 845,
+     "qty": 709,
      "reason": "to target",
      "side": "BUY",
      "ticker": "069500.KS"
+    },
+    {
+     "cost": 2726.24,
+     "gross": 4956800.0,
+     "price": 154900.0,
+     "qty": 32,
+     "reason": "to target",
+     "side": "BUY",
+     "ticker": "105560.KS"
     }
    ],
    "region": "KR",
    "stateAfter": {
-    "cash": 406336.8523,
-    "costsPaid": 216268.1477,
+    "cash": 433432.3673,
+    "costsPaid": 197072.6327,
     "dividends": 0.0,
     "positions": {
      "000660.KS": {
       "avgCost": 1270000.0,
-      "qty": 1
+      "qty": 5
      },
      "003490.KS": {
       "avgCost": 31400.0,
@@ -6431,7 +8633,7 @@
      },
      "005930.KS": {
       "avgCost": 187000.0,
-      "qty": 16
+      "qty": 23
      },
      "005940.KS": {
       "avgCost": 25100.0,
@@ -6495,11 +8697,15 @@
      },
      "069500.KS": {
       "avgCost": 82070.11375,
-      "qty": 845
+      "qty": 709
      },
      "078930.KS": {
       "avgCost": 91400.0,
       "qty": 8
+     },
+     "105560.KS": {
+      "avgCost": 154985.195,
+      "qty": 32
      },
      "161890.KS": {
       "avgCost": 127500.0,
@@ -6666,12 +8872,12 @@
     "region": "KR",
     "taxesPaid": 0.0
    },
-   "targetDeviationOneWay": 0.01143,
+   "targetDeviationOneWay": 0.011885,
    "targets": {
-    "000660.KS": 0.018544066929646715,
+    "000660.KS": 0.06854406692964672,
     "003490.KS": 0.011955114003008693,
     "005830.KS": 0.011109238989114475,
-    "005930.KS": 0.029125199862994198,
+    "005930.KS": 0.0416251998629942,
     "005940.KS": 0.009689991686101806,
     "006360.KS": 0.0026032610800422683,
     "006800.KS": 0.014552188697826263,
@@ -6687,8 +8893,9 @@
     "047050.KS": 0.00889270242933815,
     "064400.KS": 0.007981342264528825,
     "066570.KS": 0.025526534311553398,
-    "069500.KS": 0.6980000000000001,
+    "069500.KS": 0.5855,
     "078930.KS": 0.0074472007109816375,
+    "105560.KS": 0.05,
     "161890.KS": 0.003612245421446235,
     "192820.KS": 0.004001535028268762,
     "282330.KS": 0.0036258252914516727,
@@ -6700,32 +8907,85 @@
     "489790.KS": 0.0020550869941561288
    },
    "taxEstimate": 0.0,
-   "tradingCost": 216268.18,
-   "turnoverOneWay": 0.699473,
-   "valueAfter": 99267731.85,
+   "tradingCost": 197072.66,
+   "turnoverOneWay": 0.637205,
+   "valueAfter": 99286927.37,
    "valueBefore": 99484000.0
   },
   "US": {
-   "cashAfterPct": 0.5718,
-   "notes": [],
-   "orders": [],
+   "cashAfterPct": 1.2354,
+   "notes": [
+    "MSFT: more than half of the base case is multiple expansion (19.7 -> 23.0); size x0.5"
+   ],
+   "orders": [
+    {
+     "cost": 3.01,
+     "gross": 3621.8,
+     "price": 724.36,
+     "qty": 5,
+     "realisedGain": 16.1,
+     "reason": "reduce to target",
+     "side": "SELL",
+     "taxEstimate": 3.54,
+     "ticker": "SPY"
+    },
+    {
+     "cost": 1.21,
+     "gross": 1513.2,
+     "price": 151.32,
+     "qty": 10,
+     "reason": "to target",
+     "side": "BUY",
+     "ticker": "BKNG"
+    },
+    {
+     "cost": 1.14,
+     "gross": 1422.75,
+     "price": 284.55,
+     "qty": 5,
+     "reason": "to target",
+     "side": "BUY",
+     "ticker": "GOOGL"
+    },
+    {
+     "cost": 0.38,
+     "gross": 476.88,
+     "price": 476.88,
+     "qty": 1,
+     "reason": "to target",
+     "side": "BUY",
+     "ticker": "MSFT"
+    }
+   ],
    "region": "US",
    "stateAfter": {
-    "cash": 172.1396,
-    "costsPaid": 0.0,
+    "cash": 371.8313,
+    "costsPaid": 5.7364,
     "dividends": 0.0,
     "positions": {
+     "BKNG": {
+      "avgCost": 151.441056,
+      "qty": 10
+     },
+     "GOOGL": {
+      "avgCost": 284.77764,
+      "qty": 5
+     },
+     "MSFT": {
+      "avgCost": 477.261504,
+      "qty": 1
+     },
      "SPMO": {
       "avgCost": 125.629997,
       "qty": 48
      },
      "SPY": {
       "avgCost": 721.140015,
-      "qty": 33
+      "qty": 28
      }
     },
     "region": "US",
-    "taxesPaid": 0.0
+    "taxesPaid": 3.542
    },
    "stateBefore": {
     "cash": 172.1396,
@@ -6744,15 +9004,18 @@
     "region": "US",
     "taxesPaid": 0.0
    },
-   "targetDeviationOneWay": 0.002183,
+   "targetDeviationOneWay": 0.006708,
    "targets": {
+    "BKNG": 0.05,
+    "GOOGL": 0.05,
+    "MSFT": 0.025,
     "SPMO": 0.2,
-    "SPY": 0.798
+    "SPY": 0.673
    },
-   "taxEstimate": 0.0,
-   "tradingCost": 0,
-   "turnoverOneWay": 0.0,
-   "valueAfter": 30107.22,
+   "taxEstimate": 3.54,
+   "tradingCost": 5.74,
+   "turnoverOneWay": 0.116826,
+   "valueAfter": 30097.94,
    "valueBefore": 30107.22
   },
   "note": "#419 research plan (KR 1억 primary book priced 2026-12-08; US 30k SPY80/SPMO20 priced 2026-12-07) treated as the held state; cost basis = those prices. Every #419 KR line was a research-route group-book line (no direct thesis), so none is a direct holding",
@@ -6763,33 +9026,25 @@
   "KR": {
    "capital": 100000000,
    "direct": {
-    "000270.KS": 0.025,
-    "005930.KS": 0.025,
+    "000270.KS": 0.0125,
+    "000660.KS": 0.05,
+    "005930.KS": 0.0125,
     "055550.KS": 0.025,
-    "105560.KS": 0.025,
+    "105560.KS": 0.05,
     "267260.KS": 0.025,
     "271560.KS": 0.025
    },
    "orders": [
     {
-     "cost": 8255.82,
-     "gross": 15010575.0,
+     "cost": 4782.06,
+     "gross": 8694650.0,
      "price": 82025.0,
-     "qty": 183,
-     "realisedGain": -8255.82,
+     "qty": 106,
+     "realisedGain": -4782.06,
      "reason": "reduce to target",
      "side": "SELL",
      "taxEstimate": 0.0,
      "ticker": "069500.KS"
-    },
-    {
-     "cost": 1402.17,
-     "gross": 2549400.0,
-     "price": 182100.0,
-     "qty": 14,
-     "reason": "to target",
-     "side": "BUY",
-     "ticker": "005930.KS"
     },
     {
      "cost": 1396.39,
@@ -6819,19 +9074,10 @@
      "ticker": "055550.KS"
     },
     {
-     "cost": 1363.12,
-     "gross": 2478400.0,
-     "price": 154900.0,
-     "qty": 16,
-     "reason": "to target",
-     "side": "BUY",
-     "ticker": "105560.KS"
-    },
-    {
-     "cost": 1351.62,
-     "gross": 2457500.0,
+     "cost": 648.78,
+     "gross": 1179600.0,
      "price": 98300.0,
-     "qty": 25,
+     "qty": 12,
      "reason": "to target",
      "side": "BUY",
      "ticker": "000270.KS"
@@ -6844,22 +9090,21 @@
     "055550.KS",
     "066570.KS",
     "069500.KS",
-    "105560.KS",
     "267260.KS",
     "271560.KS"
    ],
    "stateAfter": {
-    "cash": 1178980.7602,
-    "costsPaid": 70824.2398,
+    "cash": 35996.1627,
+    "costsPaid": 64508.8373,
     "dividends": 0.0,
     "positions": {
      "000270.KS": {
       "avgCost": 98354.065,
-      "qty": 32
+      "qty": 19
      },
      "000660.KS": {
       "avgCost": 1229675.95,
-      "qty": 1
+      "qty": 6
      },
      "000720.KS": {
       "avgCost": 79143.505,
@@ -6887,7 +9132,7 @@
      },
      "005930.KS": {
       "avgCost": 182200.155,
-      "qty": 24
+      "qty": 17
      },
      "005940.KS": {
       "avgCost": 24713.585,
@@ -7019,7 +9264,7 @@
      },
      "069500.KS": {
       "avgCost": 82070.11375,
-      "qty": 666
+      "qty": 606
      },
      "071050.KS": {
       "avgCost": 151283.16,
@@ -7051,7 +9296,7 @@
      },
      "105560.KS": {
       "avgCost": 154985.195,
-      "qty": 23
+      "qty": 39
      },
      "161390.KS": {
       "avgCost": 62034.1,
@@ -7125,50 +9370,82 @@
     "region": "KR",
     "taxesPaid": 0.0
    },
-   "tradingCost": 16545.91,
-   "turnoverOneWay": 0.150499
+   "tradingCost": 9604.02,
+   "turnoverOneWay": 0.087357
   },
   "US": {
    "capital": 30000,
    "direct": {
-    "MU": 0.025
+    "AMZN": 0.025,
+    "BKNG": 0.05,
+    "GOOGL": 0.05,
+    "META": 0.025,
+    "MSFT": 0.025
    },
    "orders": [
     {
-     "cost": 0.6,
-     "gross": 724.36,
+     "cost": 1.2,
+     "gross": 1448.72,
      "price": 724.36,
-     "qty": 1,
-     "realisedGain": -0.58,
+     "qty": 2,
+     "realisedGain": -1.16,
      "reason": "reduce to target",
      "side": "SELL",
      "taxEstimate": 0.0,
      "ticker": "SPY"
     },
     {
+     "cost": 0.62,
+     "gross": 778.29,
+     "price": 259.43,
+     "qty": 3,
+     "reason": "to target",
+     "side": "BUY",
+     "ticker": "AMZN"
+    },
+    {
      "cost": 0.53,
-     "gross": 665.15,
-     "price": 665.15,
+     "gross": 660.62,
+     "price": 660.62,
      "qty": 1,
      "reason": "to target",
      "side": "BUY",
-     "ticker": "MU"
+     "ticker": "META"
     }
    ],
    "promoted": [
     "ABBV",
+    "AMZN",
     "EOG",
+    "META",
     "MU",
+    "QQQ",
     "SPMO",
     "SPY"
    ],
    "stateAfter": {
-    "cash": 99.0486,
-    "costsPaid": 25.0814,
+    "cash": 257.5655,
+    "costsPaid": 26.1345,
     "dividends": 0.0,
     "positions": {
-     "MU": {
-      "avgCost": 665.68212,
+     "AMZN": {
+      "avgCost": 259.637544,
+      "qty": 3
+     },
+     "BKNG": {
+      "avgCost": 151.441056,
+      "qty": 10
+     },
+     "GOOGL": {
+      "avgCost": 284.77764,
+      "qty": 5
+     },
+     "META": {
+      "avgCost": 661.148496,
+      "qty": 1
+     },
+     "MSFT": {
+      "avgCost": 477.261504,
       "qty": 1
      },
      "SPMO": {
@@ -7177,14 +9454,14 @@
      },
      "SPY": {
       "avgCost": 724.939488,
-      "qty": 32
+      "qty": 26
      }
     },
     "region": "US",
     "taxesPaid": 0.0
    },
-   "tradingCost": 1.13,
-   "turnoverOneWay": 0.023177
+   "tradingCost": 2.35,
+   "turnoverOneWay": 0.048165
   }
  }
 }

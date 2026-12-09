@@ -135,6 +135,24 @@ def open_conditions(th: dict) -> list[tuple[str | None, str, dict | None]]:
     return out
 
 
+def rerating(th: dict | None) -> dict | None:
+    """Split the base case into earnings path and multiple change: the base recomputed at TODAY's implied multiple.
+    None when the analysis values on a different metric than it states for today (e.g. P/B scenarios vs P/E now)."""
+    th = th or {}
+    ci, grid = th.get("currentImplied") or {}, {s["name"]: s for s in th.get("scenarioGrid") or []}
+    b, m0, px = grid.get("base"), ci.get("impliedMultiple"), (th.get("referencePrice") or {}).get("value")
+    if not b or not isinstance(m0, (int, float)) or not px or not b.get("multiple") or m0 <= 0:
+        return None
+    if not 1 / 3 <= b["multiple"] / m0 <= 3:
+        return None
+    h = b["horizonMonths"]
+    const = (b["metricValue"] * m0 + (b.get("netCashPerShare") or 0) + (b.get("cumulativeDistributionsPerShare") or 0)) / px - 1
+    base_a, const_a = annualised(b["impliedTotalReturn"], h), annualised(const, h)
+    return {"baseAnnualised": round(base_a, 4), "atTodaysMultipleAnnualised": round(const_a, 4),
+            "multipleNow": m0, "multipleBase": b["multiple"],
+            "dependent": base_a > 0 and const_a < 0.5 * base_a}
+
+
 def sizing_tier(th: dict | None, row: dict | None) -> str:
     """Evidence tier that sets a direct position's size (v2). Uncertainty about FUTURE events does not block a buy;
     unverified PUBLIC facts do (they are a research task, not a risk) until a sourced check closes them."""
@@ -231,6 +249,11 @@ def build_targets_v2(region: str, capital: float, ctx: dict, held_direct: dict, 
             cluster_w[cl] = cluster_w.get(cl, 0.0) + w
     for t, r, th, tier, cmp in cands:
         w = alloc["activeNameMax"] * alloc["sizing"][tier]
+        rr = rerating(th)
+        if alloc.get("reratingDependentFactor") is not None and rr and rr["dependent"]:
+            w *= alloc["reratingDependentFactor"]
+            notes.append(f"{t}: more than half of the base case is multiple expansion ({rr['multipleNow']} -> "
+                         f"{rr['multipleBase']}); size x{alloc['reratingDependentFactor']}")
         cl = r.get("cluster") or th.get("cluster")
         if cl:
             w = min(w, alloc["activeClusterMax"] - cluster_w.get(cl, 0.0))
@@ -238,6 +261,11 @@ def build_targets_v2(region: str, capital: float, ctx: dict, held_direct: dict, 
         if w <= 1e-9:
             rejected.append({"ticker": t, "action": "NOT_BOUGHT", "why": "active budget or cluster cap exhausted",
                              "tier": tier, "etfComparison": cmp})
+            continue
+        if price_of(prices, t) > 1.5 * w * capital:  # one share overshoots the target by more than half
+            rejected.append({"ticker": t, "action": "NOT_BOUGHT", "tier": tier, "etfComparison": cmp,
+                             "why": f"one share ({price_of(prices, t):,.0f}) exceeds 1.5x the {w:.2%} target at this "
+                                    f"capital; the weight stays in {core}"})
             continue
         direct[t] = w
         budget -= w

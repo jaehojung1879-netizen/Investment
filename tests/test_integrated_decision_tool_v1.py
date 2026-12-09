@@ -478,7 +478,9 @@ def test_v2_direct_names_are_capped_overweights_and_untyped_or_fact_conditions_a
         assert all(w <= a["activeNameMax"] + 1e-12 for w in tg["direct"].values())
         for t in tg["direct"]:
             tier = ALLOC.sizing_tier(ctx["theses"][t], ctx["rows"].get(t))
-            assert tier != "OTHER" and "FACT_VERIFICATION" not in (ctx["theses"][t].get("conditionTypes") or [])
+            assert tier != "OTHER"
+            if ctx["theses"][t]["status"] != "SUPPORT":  # a SUPPORT verdict lists remaining facts as follow-ups
+                assert all(ty != "FACT_VERIFICATION" for ty, _, _ in ALLOC.open_conditions(ctx["theses"][t]))
 
 
 def test_v2_sizing_tier_separates_unverified_facts_from_future_events():
@@ -517,3 +519,32 @@ def test_no_knowledge_packet_carries_no_research():
     for k in ("researchKnowledge", "researchNotes", "priorThesis", "priorDecision", "quant", "industryMethodGuide"):
         assert k not in pkt
     assert pkt["priceRef"] == ANALYZE.packet(ctx, "000270.KS")["priceRef"]
+
+
+def test_rerating_split_and_fact_checks_close_only_verified_public_facts():
+    th = {"ticker": "SYN", "referencePrice": {"value": 100.0}, "currentImplied": {"impliedMultiple": 10.0},
+          "scenarioGrid": [{"name": "base", "horizonMonths": 12, "metricValue": 10.0, "multiple": 15.0,
+                            "netCashPerShare": 0.0, "cumulativeDistributionsPerShare": 0.0, "impliedTotalReturn": 0.5}]}
+    rr = ALLOC.rerating(th)
+    assert rr["atTodaysMultipleAnnualised"] == pytest.approx(0.0) and rr["dependent"]
+    th["scenarioGrid"][0]["multiple"] = 100.0  # a different metric family (P/B vs P/E): no split is claimed
+    assert ALLOC.rerating(th) is None
+    base = {"ticker": "SYN", "status": "CONDITIONAL", "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+            "conditions": ["[FACT_VERIFICATION] net cash in the 10-Q", "[FUTURE_EVENT] 2027 guidance"],
+            "conditionTypes": ["FACT_VERIFICATION", "FUTURE_EVENT"]}
+    ALLOC.FACT_CHECKS.clear()
+    assert ALLOC.sizing_tier(base, None) == "OTHER"
+    ALLOC.FACT_CHECKS["SYN"] = [{"conditionPrefix": "net cash", "status": "UNRESOLVED"}]
+    assert ALLOC.sizing_tier(base, None) == "OTHER"
+    ALLOC.FACT_CHECKS["SYN"] = [{"conditionPrefix": "net cash", "status": "VERIFIED"}]
+    assert ALLOC.sizing_tier(base, None) == "CONDITIONAL_FUTURE_EVENTS_ONLY"
+    ALLOC.FACT_CHECKS["SYN"] = [{"conditionPrefix": "2027 guidance", "status": "CONTRADICTED"}]
+    assert ALLOC.sizing_tier(base, None) == "OTHER"
+    ALLOC.FACT_CHECKS.clear()
+
+
+def test_v2_a_share_larger_than_its_target_stays_in_the_core_etf():
+    ctx = _ctx_v2()
+    tg = ALLOC.build_targets("KR", 10_000_000, ctx, held_direct={})
+    assert "000660.KS" not in tg["direct"]
+    assert any(r["ticker"] == "000660.KS" and "one share" in r["why"] for r in tg["rejected"])

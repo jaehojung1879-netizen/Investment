@@ -279,7 +279,8 @@
    "evidenceMargin": "2pp/yr buffer for scenario error, a stated assumption",
    "qqq": "QQQ is compared, not held by default: IAR ranked it above SPMO without confirmation, and it adds AI-compute concentration (NVDA 8.1%, reliability event) that SPY+SPMO already carry",
    "compactMaxActiveShare": "a compact top-N K4 (largest N within the integer-share limit) replaces the full K4 only while its holdings-based active share vs K4 is <= 25%; exposure rule fixed before any return was read; the compact book is a different portfolio and inherits no K4 evidence (hypothesis)",
-   "heldGroupMembers": "members already held are not sold because the full K4 cannot be BUILT at this capital (#355: information validity is not replacement validity; Codex 7550900870)"
+   "heldGroupMembers": "members already held are not sold because the full K4 cannot be BUILT at this capital (#355: information validity is not replacement validity; Codex 7550900870)",
+   "reratingDependentFactor": "a direct position whose base case earns more than half of its return from a higher valuation multiple is sized at half its tier: the multiple is the least observable part of a scenario (#410 normal-earnings failure; no study here establishes multiple reversion). Hypothesis, fixed before any return was read"
   },
   "changedFromV1": {
    "etfReferenceReturn": "v1 fixed 7% for every ETF and horizon; v2 values the ETF with the same scenario method as a stock, so a name competes with the ETF priced today",
@@ -288,6 +289,7 @@
    "onePerCluster": "v1 allowed one name per cluster; v2 caps the cluster's active weight (10pp), so two banks can be held at half size each",
    "conditionalNames": "v1 never bought a CONDITIONAL name; v2 buys at half size when the only open conditions are FUTURE_EVENT (facts verified) and no REVIEW falsifier is crossed"
   },
-  "compactMaxActiveShare": 0.25
+  "compactMaxActiveShare": 0.25,
+  "reratingDependentFactor": 0.5
  }
 }

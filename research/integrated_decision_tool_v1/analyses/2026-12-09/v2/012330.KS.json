@@ -1,0 +1,538 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "현대차그룹 판매·믹스(전기차, 유럽) → 모듈·핵심부품 가동률과 전동화 믹스 → 제조 부문 손익분기 돌파 여부. 이와 별개로 누적 운행 대수 → A/S 매출(경상적, 환율 민감) → 연결 영업이익의 대부분. 현대차 실적(관세·원화)은 지분법 이익과 세전이익으로 이어진다. 원화 강세는 외화자산 평가손실로 이어진다(3Q26 기타·금융손익 -1,948억원). 로보틱스 경로는 보스턴다이내믹스 아틀라스 액추에이터 시제품(2026년 11월~)과 2027년 소량 공급(언론상 로봇 90대분)을 거쳐 2028년 공급 개시로 이어지고, 기업가치로는 BD 상장 시 지분가치가 드러나는 경로다.",
+  "changesVsPrior": "이전 판단(priorThesis) 없음, 최초 분석. 연구 지식은 다음처럼 적용했다. #400/#403에 따라 팩터 구성 여부로 알파를 주장하지 않았다. #408과 within_industry에 따라 산업(자동차·부품)과 시장(KOSPI 급락) 국면을 먼저 판단했다. event_as_trigger에 따라 12/9 급등과 자사주 소각을 매수 근거로 쓰지 않았다. #413/#420에 따라 OCF가 아닌 실제 배당과 매입액을 주주현금으로 썼다. m3_backlog에 따라 수주 규모만으로 로보틱스 이익을 가정하지 않았다. #415에 따라 시장 타이밍 논거를 배제했다. hold_on_missing에 따라, 보유 종목이라면 OBSERVE 판정은 매도 신호가 아니라 비중 유지와 재분석 표시로 해석한다.",
+  "cluster": "KR_AUTO_PARTS_HMG",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "3Q26 분기보고서(DART)로 확인할 것: 부문별 영업이익(모듈·핵심부품 흑자 규모), 지분법 이익 2,007억원, 기타·금융손익 -1,948억원, 2026-09-30 순현금과 총차입금(한신평 3.8조원 대 블로터 2.9조원 불일치 해소). 이번 분석에서 DART/IR 원문 확인을 시도했으나 PDF를 해독하지 못해 미확인이다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "보스턴다이내믹스 지분율 원천 확인(11.3% 대 12.5%). 현재 발행주식 수와 2026년 8월 소각 후 주식 수를 확인한다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "FY2026 연간 실적과 지배주주순이익 확정치, 2027 주주가치 제고 정책(DPS, 매입 규모)을 확인한다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2028-06-30",
+    "text": "아틀라스 액추에이터 양산 공급 계약(수량·단가)과 BD 상장 일정. bull 시나리오의 재료이며 매수 차단 조건이 아니다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-12-31",
+    "text": "램프 사업 매각 종결(기업결합 승인)과 대금 유입.",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 8.1,
+   "metric": "지배주주 EPS (분석가 추정, 컨센서스 원문 미확인)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 46600,
+   "requiredToMatchEtf": "현재가 376,500원은 FY2027 지배주주순이익 약 4.1조원(희석 후 약 88.0백만주, EPS 약 46,600원)의 약 8.1배다. 순현금 약 8.8조원(주당 약 99,700원, 2026-03 기준)과 세후 이자수익을 빼면 핵심 이익 기준 약 6.3배다. KODEX 200의 기준선은 KOSPI 12개월 선행 PER 약 3.3~3.4배이며, 반도체 이익에 집중되어 있다. 예를 들어 KODEX 200이 24개월에 총수익 +20%를 낸다면, 모비스는 분배금 약 13,000원을 받고 2028년 말 주가가 약 438,800원이어야 같아진다. 그러려면 8배 유지 시 FY2029 EPS 약 54,900원(FY2027 추정 대비 +18%, 연 약 8.5%)이 필요하다. 또는 기준 EPS 50,000원에 8.8배 이상의 배수가 유지되어야 한다. ETF 수익이 +40%라면 EPS 50,000원 기준 10.3배가 필요하다. 이는 로보틱스 재평가가 일부 재현되어야 가능한 수준이다."
+  },
+  "currentState": "3Q26(2026-10-30 발표) 실적은 매출 15.72조원(+4.6%), 영업이익 9,141억원(+17.2%, 마진 5.8%), 순이익 5,984억원(-35.7%)이다. 순이익 감소는 지분법 이익 축소와 외환손실 때문이다. 1~3분기 누적은 영업이익 2.69조원(+10.9%), 순이익 2.54조원(-12.3%)이다. 증권가의 4Q 영업이익 전망은 1.067조원(NH)이다. 주가는 2026년 5~6월 로보틱스 기대로 급등했다(5/21 장중 64만원, 52주 최고 822,000원으로 보도됐으나 미확인). 이후 KOSPI 급락(6월 고점 대비 약 -43%)과 함께 11월 말 33만원 근처까지 하락했고, 12/9에는 BD 임원의 미 하원 청문회 증언과 전기차 국내생산세액공제 기대로 +9.13% 오른 376,500원에 마감했다. 보도상 시가총액은 약 31~34조원이다.",
+  "cyclePosition": "MID",
+  "dilutionAndReinvestment": "주식보상·전환증권으로 인한 희석은 미미하다(보통주 89,820,585주 발행, 자사주 1,552,000주, 2026-08-31 기준). 자사주를 연 약 5,000억원 매입·소각하면 주가 40만원 가정 시 연 약 1.25백만주(약 1.4%)가 줄어든다. 2028년 말 주식 수는 약 85.8백만주로 가정했다. 재투자 부담은 연 R&D 2조원 이상(2026년 처음 2조원 돌파)과 로보틱스 액추에이터 전용 공장 같은 신사업 설비투자다. 전동화 증설과 운전자본 증가(한신평이 지적)도 있다. 2027년 하반기 램프 매각으로 약 0.6조원이 유입되지만, 램프 사업 이익(매출 약 2.5조원)은 빠진다. 계열 BD 지분 정리(소프트뱅크 잔여 지분 인수 논의)에 현금 부담이 생길 가능성이 있다. 설비투자와 리스 원금 차감 후 FCF는 이번에 primary 원천으로 확인하지 못했다.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장과 이 분석의 차이는 두 가지다. 첫째, 2026년 실제 순이익(누적 2.54조원, 연간 약 3.5조원 추정)은 2026년 상반기 증권사 추정(키움 2026E 지배순이익 4.32조원)을 크게 밑돌았다. 그런데 2027E EPS 공개 추정치는 52,000~55,000원(4~5월 작성)으로 남아 있어 하향 여지가 있다. 이 분석은 약 46,600원을 쓴다. 둘째, 로보틱스 기대는 5월 이후 주가에서 상당 부분 빠졌다. 목표가는 75만원에서 53만~55만원으로 내려갔고, 대신증권은 액추에이터 대량양산 지연 가능성을 반영했다. 반면 12/9 급등처럼 이벤트마다 옵션이 재가격되는 국면이다. 본업만 보면 기대는 이미 낮다. 반면 옵션 가치는 근거 사건(BD 상장, 대량 수주)이 아직 없다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-01-28 (4Q26 실적)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "A/S 부품 부문 분기 영업이익률",
+    "observed": 25.5,
+    "observedDisclosedOn": "2026-10-30",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "현대모비스 분기 실적 IR / DART 분기보고서",
+    "threshold": 22,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-01-28 (4Q26 실적)",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "모듈·핵심부품 부문 분기 영업이익",
+    "observed": null,
+    "observedDisclosedOn": "2026-10-30",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "현대모비스 분기 실적 IR / DART 분기보고서",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "억원"
+   },
+   {
+    "checkAt": "2027-01-28 (4Q26 실적)",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "분기 지분법 이익(관계기업 투자손익)",
+    "observed": 2007,
+    "observedDisclosedOn": "2026-10-30",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "현대모비스 분기 실적 IR / DART",
+    "threshold": 1500,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "억원"
+   },
+   {
+    "checkAt": "2027-01-28 (4Q26 실적)",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "연결 분기 영업이익률",
+    "observed": 5.8,
+    "observedDisclosedOn": "2026-10-30",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "현대모비스 분기 실적 공시",
+    "threshold": 4.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-01-28",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "연간 보통주 DPS (FY2026)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "현대모비스 결산배당 공시(DART) / 주주가치 제고 정책",
+    "threshold": 6500,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "원"
+   },
+   {
+    "checkAt": "2027-03 (FY2026 사업보고서)",
+    "comparator": "<",
+    "id": "F6",
+    "metric": "순현금(현금및장단기금융상품 - 총차입금)",
+    "observed": 8.79,
+    "observedDisclosedOn": "2026-06-24",
+    "observedPeriodEnd": "2026-03-31",
+    "onCross": "REVIEW",
+    "source": "DART 분기보고서 연결재무상태표",
+    "threshold": 6.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "조원"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "FY2028 EPS가 기준이다. 제조 부문 흑자가 지속되는지, 지분법 이익이 회복되는지가 핵심이다. 2027년 하반기 램프 매각 종결로 순현금이 늘어난다. 기대수익은 배당 약 1.7%/년에 이익 성장을 더한 정도이고, 배수 변동이 지배적이다.",
+   "24": "최적 기간이다. 액추에이터 공급 개시(2028년)와 BD 상장 여부가 배수 재평가를 결정한다. 기준 시나리오는 총수익 약 +10%(연 약 5%)이고, bear -38%, bull +82%로 비대칭은 크지만 상방은 사건 의존적이다.",
+   "36": "로보틱스 매출이 실제 이익으로 바뀌는지가 핵심이다. 실패하면 본업 5~7배로 회귀하고 수익은 환원(연 약 3%)과 이익 성장(연 약 5%) 정도로 제한된다.",
+   "6": "2027-06까지의 재료는 CES 2027(1월), 4Q26 실적과 2027 주주환원 정책(1월 말), 램프 분할(4/1)이다. 가격은 로보틱스 뉴스와 KOSPI 수급에 크게 흔들린다(12/9 하루 +9%). 시장 타이밍 근거는 쓰지 않는다(#415).",
+   "60": "A/S의 운행 대수 기반 현금 창출과 순현금은 하방을 지지한다. 장기 가치는 전동화 부품의 마진 구조와 로보틱스 사업 규모에 달려 있으며, 둘 다 현재 증거로는 수치화할 수 없다."
+  },
+  "industryMethod": "GENERIC (자동차부품 + 지분법 지주 성격). 세 축으로 본다: ① 모듈·핵심부품(저마진, 볼륨·전동화 믹스 의존) ② A/S 부품(고마진·경상적 현금원) ③ 지분법 이익(현대차 약 22%)과 순현금 약 8.8조원. 가치평가는 지배주주 EPS에 전체 기준 forward P/E를 곱해 한다. 순현금 이자수익과 지분법 이익이 이미 EPS에 들어 있으므로 순현금을 따로 더하지 않는다. 로보틱스(보스턴다이내믹스 지분 약 11%, 액추에이터)는 옵션으로 보고 배수 범위(bull)에서만 반영한다.",
+  "industryStructure": "계열 완성차(현대차·기아)에 대한 의존이 높은 캡티브 구조다. 모듈 사업은 완성차와 가격을 협상하는 구조라 마진이 낮게 묶인다. A/S는 계열 차량 순정부품의 독점적 유통이라 마진이 높고 안정적이다. 글로벌 경쟁사(Magna, Denso, Bosch 등)는 2026년 하반기에 밸류에이션이 하락했다(NH투자증권은 이를 이유로 목표가를 57만원에서 53만원으로 낮췄다). 램프 사업은 OP모빌리티에 약 6,000억원에 매각한다(분할기일 2027-04-01, 종결 목표 2027년 하반기).",
+  "mechanism": "현대차·기아의 글로벌 생산·판매가 모듈·핵심부품 매출을 만든다. 저마진이고 2026년 2·3분기에 연속 흑자를 냈다. 누적 차량 운행 대수(car parc)는 A/S 부품 매출을 만든다. 3Q26 A/S 매출은 3조4,494억원, 영업이익은 8,807억원으로 이익률 약 25.5%다. 현대차·기아의 이익은 지분법 이익(3Q26 2,007억원, 전년 대비 -39.6%)으로 들어온다. 순현금에서는 이자·외화 평가손익이 생긴다. 주주에게 가는 현금은 배당(2025년 DPS 6,500원)과 자사주 매입·소각(2026년 계획 약 5,000억원)이다.",
+  "name": "현대모비스 (Hyundai Mobis)",
+  "nextEvent": {
+   "date": "2027-01-28",
+   "event": "4Q26·FY2026 실적 발표와 2027 주주환원 정책(전년 1/28 발표를 근거로 추정한 날짜). 그에 앞서 2027-01 CES 2027 로보틱스 발표"
+  },
+  "priceRef": {
+   "close": 376500,
+   "currency": "KRW",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "현재가는 다음을 요구한다: ① 모듈·핵심부품 흑자가 유지되고, 연결 영업이익이 2026년 약 3.7조원에서 연 5% 안팎으로 성장한다(하나증권 2027년 영업이익 +5% 전망과 일치). ② 현대차 지분법 이익이 3Q26의 바닥 수준(분기 2,000억원)에서 회복한다. ③ 연 1조원 내외의 현금 환원이 계속된다. ④ 로보틱스에 일정한 옵션 가치(본업 역사 배수 5~7배 대비 1~2배 프리미엄)가 부여된다.",
+  "risks": [
+   "현대차·기아 미국 관세 부담과 원화 강세로 지분법 이익과 외화 평가손익이 계속 악화된다(3Q26 지분법 -39.6%, 기타·금융손익 -1,948억원).",
+   "전기차 품질 비용과 인도 공장 화재 같은 일회성 비용이 반복되어 제조 부문이 다시 적자로 돌아간다.",
+   "액추에이터 대량 양산 일정이 지연된다(대신증권 목표가 하향 사유). 2027년 공급은 로봇 90대분 수준이라 이익 기여가 작다.",
+   "로보틱스 기대가 꺼지면 배수가 5~6배로 회귀한다. 주가는 52주 최고 대비 이미 50% 이상 하락했지만 변동성이 매우 크다.",
+   "램프 매각은 기업결합 심사가 지연되거나 무산될 수 있다(종결 목표 2027년 하반기).",
+   "계열 지배구조 재편(순환출자 해소, BD 지분 정리)에서 모비스 주주에게 불리한 거래가 이루어질 수 있다.",
+   "KOSPI 급락 국면의 수급 충격."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "모듈·핵심부품이 다시 적자 또는 손익분기로 돌아간다(전기차 수요 둔화, 품질 비용). A/S 마진은 원화 강세로 약 22%까지 하락한다. 현대차 관세·환율 부담으로 지분법 이익은 분기 1,500억원 안팎에 머문다. 램프 이익이 빠진다. 액추에이터 양산은 2029년 이후로 밀린다. 지배순이익은 약 3.45조원, 주식은 약 86백만주다. DPS는 6,500원을 유지한다(순현금 덕분에 정책 유지 가능). 순현금은 EPS 안 이자수익으로 반영해 따로 더하지 않았다.",
+    "cumulativeDistributionsPerShare": 13000,
+    "horizonMonths": 24,
+    "impliedPrice": 220000,
+    "impliedTotalReturn": -0.381,
+    "metric": "지배주주 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 40000,
+    "multiple": 5.5,
+    "multipleBasis": "모비스의 로보틱스 재평가 전(2015~2024) forward P/E 하단 5~6배 영역(증권사 자료 기준 2024~25년 PER 5.4~7.9배, 키움 표). 글로벌 부품사 디레이팅을 반영했다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "영업이익은 2026년 약 3.7조원에서 2028년 약 4.1~4.3조원으로 오른다(연 약 5%, 하나증권 2027년 +5%). 제조 부문은 낮은 흑자를 유지한다. A/S 마진은 24~26%다. 지분법 이익은 분기 2,500~3,000억원으로 회복한다. 외환 손익은 중립이다. 지배순이익은 약 4.3조원이고, 자사주 소각 후 약 85.8백만주다. DPS는 6,500원에서 소폭 오른다. 램프 매각 대금은 순현금에 더해지지만 EPS 기여는 이자수익 수준이다. 로보틱스는 2028년 공급을 시작하지만 FY2029 이익 기여는 작다.",
+    "cumulativeDistributionsPerShare": 13500,
+    "horizonMonths": 24,
+    "impliedPrice": 400000,
+    "impliedTotalReturn": 0.098,
+    "metric": "지배주주 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 50000,
+    "multiple": 8.0,
+    "multipleBasis": "현재 NTM 약 8.1배를 유지한다. 본업 역사 범위(5~8배) 상단에 로보틱스 옵션 프리미엄이 일부 남는 수준이다. 2026년 7월 키움이 적용한 목표 PER 15배의 약 절반이다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "BD가 미국에 상장하고 아틀라스 대량 생산이 확정되어 액추에이터 수주와 전용 공장 가동이 2028년에 시작된다. 제조 부문 마진은 2% 이상으로 개선된다(전동화 믹스, 해외 OEM 수주). 현대차 지분법 이익이 정상화된다. 지배순이익은 약 4.8조원이다. 배당과 소각이 확대된다. 확률은 부여하지 않았다.",
+    "cumulativeDistributionsPerShare": 14000,
+    "horizonMonths": 24,
+    "impliedPrice": 672000,
+    "impliedTotalReturn": 0.822,
+    "metric": "지배주주 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 56000,
+    "multiple": 12.0,
+    "multipleBasis": "2026년 상반기 로보틱스 재평가 국면의 forward P/E(5/21 장중 64만원은 당시 NTM EPS 약 52,000원의 12배 안팎이고, 키움 목표 15배)의 하단이다. BD 상장으로 지분가치가 드러나는 것을 전제한다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 1.07,
+   "basis": "IR: 2026 주주가치 제고 정책(2026-01-28)은 TSR 30% 이상과 분기배당 지속을 내걸었다. 2025년 실적은 배당 5,798억원과 자사주 취득 4,145억원이다(소각한 2,072억원은 기보유분이라 현금 지출이 아니다). 2026년은 언론 보도(Korea Herald, 1Q 실적) 기준 DPS 6,500원 유지(약 0.57조원)와 자사주 5,000억원 매입·소각이다. 자사주는 주식 수 감소로 주당 지표에 반영했고 분배금에는 넣지 않았다. OCF가 아니라 실제로 주주에게 지급한 현금이다.",
+   "metric": "현금 주주환원(배당 + 자사주 매입액)",
+   "unit": "조원/년 (2026 계획 기준, 주당 약 12,100원, 현재가 대비 약 3.2%)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-30",
+    "publisher": "한국경제",
+    "title": "현대모비스, 3분기 영업익 9141억원…전년비 17.2%↑",
+    "url": "https://www.hankyung.com/article/202610305405g"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-30",
+    "publisher": "대한경제",
+    "title": "현대모비스 3분기 영업익 17%↑…“11월부터 아틀라스 관절 시생산”",
+    "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202610301009552230888"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-30",
+    "publisher": "디지털투데이",
+    "title": "현대모비스, 2026년 3분기 당기순이익 5984억…전년 동기 대비 35.69% 감소",
+    "url": "https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=711261"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-08-31",
+    "publisher": "Hyundai Mobis",
+    "title": "Hyundai Mobis IR – Shareholder Value Enhancement Policy / Stock Information",
+    "url": "https://www.mobis.com/en/ir/irinfo.do"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-04-24",
+    "publisher": "The Korea Herald",
+    "title": "Hyundai Mobis posts upbeat Q1 on global orders, FX gains",
+    "url": "https://www.koreaherald.com/article/10725138"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-07-24",
+    "publisher": "Herald Corp",
+    "title": "Hyundai Mobis declares 1,500-won cash dividend per share",
+    "url": "https://mbiz.heraldcorp.com/article/10818725"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "한국경제",
+    "title": "美로보틱스 청문회 유일 등장…현대모비스·그룹주 주가 불기둥",
+    "url": "https://www.hankyung.com/article/202612099759i"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "아주경제",
+    "title": "[특징주] 전기차 세액공제·CES2027 기대…현대모비스, 10%대 강세",
+    "url": "https://ajunews.com/view/20261209105120190"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-05",
+    "publisher": "중앙이코노미뉴스",
+    "title": "12월 1주차 현대모비스 주가 변동 현황",
+    "url": "https://www.joongangenews.com/news/articleView.html?idxno=569110"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-26",
+    "publisher": "비즈니스포스트",
+    "title": "[오늘의 주목주] 현대모비스 주가 5%대 내려",
+    "url": "https://www.businesspost.co.kr/BP?command=article_view&num=453054"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-02",
+    "publisher": "한국경제",
+    "title": "현대모비스, 글로벌 부품주 가치 하락 반영…목표가↓-NH",
+    "url": "https://www.hankyung.com/article/2026110290346"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-23",
+    "publisher": "뉴스핌/네이트",
+    "title": "[리포트 브리핑]현대모비스, '2027년 전망' 목표가 550,000원 - 하나증권",
+    "url": "https://m.news.nate.com/view/20261123n05250"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-24",
+    "publisher": "파이낸셜뉴스",
+    "title": "현대모비스, 램프 사업 분할안 가결…OP모빌리티에 6000억원 매각 추진",
+    "url": "https://www.fnnews.com/news/202611241725029506"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-09-30",
+    "publisher": "뉴스1",
+    "title": "현대모비스, 램프사업 6000억에 매각…佛 OP모빌리티와 본계약(종합)",
+    "url": "https://www.news1.kr/industry/auto-industry/6306518"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-03",
+    "publisher": "블로터",
+    "title": "[주총 포커스] '순현금 9조' 현대모비스, 주주환원·신사업 실탄 쏜다",
+    "url": "https://www.bloter.net/news/articleView.html?idxno=656879"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-06-24",
+    "publisher": "한국신용평가",
+    "title": "현대모비스㈜ 신용평가 보고서",
+    "url": "https://kisrating.com/fileDown.do?menuCd=R8&gubun=2&fileName=rs20260624-13.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-06-19",
+    "publisher": "더팩트/네이트",
+    "title": "현대차그룹, 보스턴다이내믹스 지분 100% 확보 추진하나",
+    "url": "https://news.nate.com/view/20260619n32516"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-05-21",
+    "publisher": "한국경제",
+    "title": "현대모비스, 보스턴다이내믹스 수혜 기대에 17% 급등",
+    "url": "https://www.hankyung.com/article/2026052107986"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-05-20",
+    "publisher": "삼성증권",
+    "title": "현대모비스 (012330) 10년간 눌린 주가, 한꺼번에 폭발한다",
+    "url": "https://samsungpop.com/common.do?cmd=down&contentType=application%2Fpdf&fileName=2010%2F2026052016234105K_02_03.pdf&inlineYn=Y&saveKey=research.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-04-09",
+    "publisher": "키움증권",
+    "title": "2026.04.09 Earnings Update 현대모비스",
+    "url": "https://bbn.kiwoom.com/rfCR11990"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-01-28",
+    "publisher": "Seoul Economic Daily",
+    "title": "Hyundai Mobis Posts Record Revenue of 61 Trillion Won",
+    "url": "https://en.sedaily.com/finance/2026/01/28/hyundai-mobis-posts-record-revenue-of-61-trillion-won"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11",
+    "publisher": "더페어",
+    "title": "[심층분석] 극단적 저평가 구간 통과속 상반된 시각 교차…2027년 국내 증시 전망",
+    "url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=96951"
+   }
+  ],
+  "status": "OBSERVE",
+  "strengtheners": [
+   "모듈·핵심부품 흑자가 4Q26·1Q27에도 이어지고 분기 영업이익 1조원을 돌파한다(NH 4Q 전망 1.067조원).",
+   "보스턴다이내믹스 아틀라스 액추에이터에 대해 수량·단가가 명시된 양산 공급 계약을 맺는다(#410/#411: 계약·수주가 과거 마진보다 정보량이 크다. 단 m3_backlog에 따라 단가·원가·인식 시점이 함께 공개되어야 한다).",
+   "BD 미국 상장이나 잔여 지분 거래로 모비스 보유 지분(11.3~12.5%)의 시장가치가 드러난다.",
+   "2027 주주환원 정책에서 매입·소각 규모나 DPS가 늘어난다(사건 단독은 매수 근거가 아니다, event_as_trigger).",
+   "전기차 국내생산세액공제가 도입되어 전동화 부품 수익성이 개선된다."
+  ],
+  "structuralVsCyclical": "A/S는 구조적·경상적이다. 운행 대수가 누적되어 경기 민감도가 낮다. 모듈·핵심부품은 완성차 생산 사이클과 전기차 수요에 민감하다. 장기간 0%대 마진이었다가 2026년에 흑자로 돌아섰으며, 구조적 개선인지 아직 확인되지 않았다(3분기는 인도 공장 화재·반도체 가격·전기차 품질 비용을 소화하고도 흑자). 지분법 이익은 현대차의 관세·환율 사이클을 그대로 따른다. 로보틱스는 아직 매출이 없는 옵션이다.",
+  "ticker": "012330.KS",
+  "uncertainty": "(1) 핵심 실적 수치(3Q26 매출·영업이익·순이익·지분법·A/S 부문)는 여러 언론에서 일치하지만, DART/IR 원문을 직접 읽지 못해 primary로 확인하지 못했다. IR 페이지에는 1Q26까지만 게시되어 있었다. 모듈·핵심부품 부문 영업이익의 절대값은 미확인이다(F2 observed=null). (2) 순현금 8.8조원은 2026-03 기준이고, 9월 말 값은 미확인이다. 총차입금은 한신평 약 3.8조원, 블로터 약 2.9조원으로 불일치한다. (3) FY2027·FY2029 EPS는 분석가 추정이다. 공개된 증권사 2027E EPS(52,206~55,068원)는 2026년 4~5월 작성이라 3Q26 순이익 부진이 반영되지 않았다. 12월 컨센서스는 확인하지 못했다. (4) 52주 최고 822,000원은 중앙이코노미뉴스 보도뿐이며, 5/21 장중 64만원 보도와 차이가 있어 미확인이다. (5) 보스턴다이내믹스 지분율은 11.3%와 12.5%로 보도가 엇갈리고, 기업가치 추정도 약 30조~128조원으로 격차가 극단적이라 SOTP를 쓰지 않았다. (6) FY2025 지배주주순이익 확정치와 설비투자·리스 차감 FCF는 미확인이다. (7) 이 분석의 KOSPI 선행 PER 3.3~3.4배는 증권사 집계 보도값이다. (8) 순현금을 시나리오 가격에 따로 더하지 않았다(이자수익이 EPS에 포함되어 이중계산 방지). 그래서 bear 가격이 순현금 하한을 명시적으로 반영하지 않으며, 순현금 주당 약 10만원이 실질 하방 완충 역할을 한다는 점을 해석에 고려해야 한다.",
+  "validUntil": "2027-01-31",
+  "versusAlternatives": "KODEX 200 대비: KOSPI 12개월 선행 PER은 약 3.3~3.4배로, 반도체 이익 급증에 따른 극단적 저배수다. 모비스는 약 8.1배라 배수 측면에서 ETF보다 싸지 않다. 기준 시나리오 24개월 총수익 약 +10%가 ETF보다 낫다는 근거는 없다. 모비스는 KOSPI200 구성종목이라 KODEX 200을 보유하면 이미 소량의 간접 노출이 있다(lookThrough 미제공). 집중 연구(#203/#206)에 따르면 KODEX 200은 삼성전자·SK하이닉스 군집 비중이 크므로, 모비스는 반도체 이외 노출로 분산하는 성격이 있다. 다만 분산 가치는 종목 선택 우위가 아니다(#348/#351). 같은 노출의 대안인 자동차 업종 ETF나 현대차 직접 보유와 비교해 모비스가 낫다는 증거 차이는 확인되지 않았다. 산업 내 경쟁사 대비: HL만도·현대위아 같은 국내 부품사와 비교하면 A/S 고마진, 순현금 8.8조원, 로보틱스 옵션이 우위다. 반면 현대차 지분법 경로에 노출되어 있어 순수 부품주보다 완성차 사이클에 더 민감하다. 글로벌 부품사 디레이팅이 진행 중이다(NH)."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "industryMethod": "GENERIC",
+  "industryMethodGuide": "revenue drivers, margin structure, capital intensity, FCF to shareholders, balance sheet",
+  "lookThrough": {},
+  "name": "012330.KS",
+  "priceRef": null,
+  "priorDecision": null,
+  "priorThesis": null,
+  "quant": {
+   "cluster": null,
+   "groupBook": null,
+   "invalidLegs": null,
+   "legs": null,
+   "mom121": null,
+   "validLegs": null
+  },
+  "region": "KR",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "researchNotes": {
+   "concentration": {
+    "scope": "KR",
+    "source": "kr-integrated-alpha-portfolio-v1 post-outcome audit (#203, #206)",
+    "text": "통합 KR 포트폴리오의 초과성과는 2025-26년과 전기전자 산업에 집중됐다. KODEX 200은 삼성전자·SK하이닉스 비중이 크므로 같은 군집 종목의 직접 보유는 간접 노출과 합산해 판단"
+   },
+   "etf_same_exposure": {
+    "scope": "all",
+    "source": "followup_round8_v1 (#348), kr_us_exposure_preserving_v1 (#351)",
+    "text": "개별 종목·전략은 같은 노출의 ETF 혼합과 비교해야 한다. 산업 노출로 설명되는 수익은 종목 선택 우위가 아니다"
+   },
+   "event_as_trigger": {
+    "scope": "KR",
+    "source": "broad_alpha_screen_v1 (#327), corporate_event_outcome_v1, alpha_mechanism_sprint_v1 (#308)",
+    "text": "자사주·배당·잠정실적 등 기업 사건 단독으로는 지지된 초과수익이 없었다. 사건은 재분석 계기이며 매수 근거가 아니다"
+   },
+   "hold_on_missing": {
+    "scope": "held names",
+    "source": "kr-integrated-alpha-portfolio-v1 prelock availability (#202)",
+    "text": "정보 부재는 매도 근거가 아니다. 분석이 갱신되지 않은 보유 종목은 유지하고 재분석 대상으로 표시"
+   },
+   "industry_first_release": {
+    "scope": "MEMORY, semiconductors",
+    "source": "research/industry_first_release_v1 (#356)",
+    "text": "한국 반도체 수출액 최초 공표값은 사실상 최종값(개정 최대 0.2%). 수출 속보치를 그 시점 정보로 써도 개정 누출이 거의 없다. 단가·물량 구분 없이 금액만으로 이익을 추정하지 말 것"
+   },
+   "m3_backlog": {
+    "scope": "POWER_EQUIPMENT, SHIPBUILDING, 수주산업",
+    "source": "research/m3_backlog_v1 (#302)",
+    "text": "실제 수주잔고 예측이 이익 지속성 예측을 개선하지 못했다. 수주잔고 규모만으로 이익 지속을 주장하지 말고 수주 선가·원가·인식 시점·수금 조건을 함께 제시할 것"
+   },
+   "nonreliance": {
+    "scope": "US",
+    "source": "research/us_nonreliance_source_pilot_v1 (#375)",
+    "text": "SEC 8-K Item 4.02(과거 재무제표 비신뢰)·내부통제 중대한 취약점은 정보 신뢰성 문제다. 확인되면 AVOID_RELIABILITY 후보. 보도만 있고 원문이 없으면 원문 확인 전 판정 보류"
+   },
+   "within_industry": {
+    "scope": "KR",
+    "source": "kr-stock-within-industry-anatomy-v1 (#195)",
+    "text": "산업 수준 관계가 산업 내 종목 선택보다 뚜렷했다. 기업 우위를 주장하기 전에 산업의 수급·가격 국면을 먼저 판단"
+   }
+  },
+  "schema": "analysis-packet-v1",
+  "ticker": "012330.KS",
+  "trigger": ""
+ },
+ "packetSha256": "ebe1d0d8e3b01709521eaae37c89c54ff709d04e9d415404f1f2c5bd03122146",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\"ticker\":\"012330.KS\",\"name\":\"현대모비스 (Hyundai Mobis)\",\"asOf\":\"2026-12-09\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":376500,\"currency\":\"KRW\"},\"industryMethod\":\"GENERIC (자동차부품 + 지분법 지주 성격). 세 축으로 본다: ① 모듈·핵심부품(저마진, 볼륨·전동화 믹스 의존) ② A/S 부품(고마진·경상적 현금원) ③ 지분법 이익(현대차 약 22%)과 순현금 약 8.8조원. 가치평가는 지배주주 EPS에 전체 기준 forward P/E를 곱해 한다. 순현금 이자수익과 지분법 이익이 이미 EPS에 들어 있으므로 순현금을 따로 더하지 않는다. 로보틱스(보스턴다이내믹스 지분 약 11%, 액추에이터)는 옵션으로 보고 배수 범위(bull)에서만 반영한다.\",\"mechanism\":\"현대차·기아의 글로벌 생산·판매가 모듈·핵심부품 매출을 만든다. 저마진이고 2026년 2·3분기에 연속 흑자를 냈다. 누적 차량 운행 대수(car parc)는 A/S 부품 매출을 만든다. 3Q26 A/S 매출은 3조4,494억원, 영업이익은 8,807억원으로 이익률 약 25.5%다. 현대차·기아의 이익은 지분법 이익(3Q26 2,007억원, 전년 대비 -39.6%)으로 들어온다. 순현금에서는 이자·외화 평가손익이 생긴다. 주주에게 가는 현금은 배당(2025년 DPS 6,500원)과 자사주 매입·소각(2026년 계획 약 5,000억원)이다.\",\"chain\":\"현대차그룹 판매·믹스(전기차, 유럽) → 모듈·핵심부품 가동률과 전동화 믹스 → 제조 부문 손익분기 돌파 여부. 이와 별개로 누적 운행 대수 → A/S 매출(경상적, 환율 민감) → 연결 영업이익의 대부분. 현대차 실적(관세·원화)은 지분법 이익과 세전이익으로 이어진다. 원화 강세는 외화자산 평가손실로 이어진다(3Q26 기타·금융손익 -1,948억원). 로보틱스 경로는 보스턴다이내믹스 아틀라스 액추에이터 시제품(2026년 11월~)과 2027년 소량 공급(언론상 로봇 90대분)을 거쳐 2028년 공급 개시로 이어지고, 기업가치로는 BD 상장 시 지분가치가 드러나는 경로다.\",\"industryStructure\":\"계열 완성차(현대차·기아)에 대한 의존이 높은 캡티브 구조다. 모듈 사업은 완성차와 가격을 협상하는 구조라 마진이 낮게 묶인다. A/S는 계열 차량 순정부품의 독점적 유통이라 마진이 높고 안정적이다. 글로벌 경쟁사(Magna, Denso, Bosch 등)는 2026년 하반기에 밸류에이션이 하락했다(NH투자증권은 이를 이유로 목표가를 57만원에서 53만원으로 낮췄다). 램프 사업은 OP모빌리티에 약 6,000억원에 매각한다(분할기일 2027-04-01, 종결 목표 2027년 하반기).\",\"structuralVsCyclical\":\"A/S는 구조적·경상적이다. 운행 대수가 누적되어 경기 민감도가 낮다. 모듈·핵심부품은 완성차 생산 사이클과 전기차 수요에 민감하다. 장기간 0%대 마진이었다가 2026년에 흑자로 돌아섰으며, 구조적 개선인지 아직 확인되지 않았다(3분기는 인도 공장 화재·반도체 가격·전기차 품질 비용을 소화하고도 흑자). 지분법 이익은 현대차의 관세·환율 사이클을 그대로 따른다. 로보틱스는 아직 매출이 없는 옵션이다.\",\"currentState\":\"3Q26(2026-10-30 발표) 실적은 매출 15.72조원(+4.6%), 영업이익 9,141억원(+17.2%, 마진 5.8%), 순이익 5,984억원(-35.7%)이다. 순이익 감소는 지분법 이익 축소와 외환손실 때문이다. 1~3분기 누적은 영업이익 2.69조원(+10.9%), 순이익 2.54조원(-12.3%)이다. 증권가의 4Q 영업이익 전망은 1.067조원(NH)이다. 주가는 2026년 5~6월 로보틱스 기대로 급등했다(5/21 장중 64만원, 52주 최고 822,000원으로 보도됐으나 미확인). 이후 KOSPI 급락(6월 고점 대비 약 -43%)과 함께 11월 말 33만원 근처까지 하락했고, 12/9에는 BD 임원의 미 하원 청문회 증언과 전기차 국내생산세액공제 기대로 +9.13% 오른 376,500원에 마감했다. 보도상 시가총액은 약 31~34조원이다.\",\"shareholderCash\":{\"metric\":\"현금 주주환원(배당 + 자사주 매입액)\",\"annualValue\":1.07,\"unit\":\"조원/년 (2026 계획 기준, 주당 약 12,100원, 현재가 대비 약 3.2%)\",\"basis\":\"IR: 2026 주주가치 제고 정책(2026-01-28)은 TSR 30% 이상과 분기배당 지속을 내걸었다. 2025년 실적은 배당 5,798억원과 자사주 취득 4,145억원이다(소각한 2,072억원은 기보유분이라 현금 지출이 아니다). 2026년은 언론 보도(Korea Herald, 1Q 실적) 기준 DPS 6,500원 유지(약 0.57조원)와 자사주 5,000억원 매입·소각이다. 자사주는 주식 수 감소로 주당 지표에 반영했고 분배금에는 넣지 않았다. OCF가 아니라 실제로 주주에게 지급한 현금이다.\"},\"currentImplied\":{\"metric\":\"지배주주 EPS (분석가 추정, 컨센서스 원문 미확인)\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":46600,\"impliedMultiple\":8.1,\"requiredToMatchEtf\":\"현재가 376,500원은 FY2027 지배주주순이익 약 4.1조원(희석 후 약 88.0백만주, EPS 약 46,600원)의 약 8.1배다. 순현금 약 8.8조원(주당 약 99,700원, 2026-03 기준)과 세후 이자수익을 빼면 핵심 이익 기준 약 6.3배다. KODEX 200의 기준선은 KOSPI 12개월 선행 PER 약 3.3~3.4배이며, 반도체 이익에 집중되어 있다. 예를 들어 KODEX 200이 24개월에 총수익 +20%를 낸다면, 모비스는 분배금 약 13,000원을 받고 2028년 말 주가가 약 438,800원이어야 같아진다. 그러려면 8배 유지 시 FY2029 EPS 약 54,900원(FY2027 추정 대비 +18%, 연 약 8.5%)이 필요하다. 또는 기준 EPS 50,000원에 8.8배 이상의 배수가 유지되어야 한다. ETF 수익이 +40%라면 EPS 50,000원 기준 10.3배가 필요하다. 이는 로보틱스 재평가가 일부 재현되어야 가능한 수준이다.\"},\"priceRequires\":\"현재가는 다음을 요구한다: ① 모듈·핵심부품 흑자가 유지되고, 연결 영업이익이 2026년 약 3.7조원에서 연 5% 안팎으로 성장한다(하나증권 2027년 영업이익 +5% 전망과 일치). ② 현대차 지분법 이익이 3Q26의 바닥 수준(분기 2,000억원)에서 회복한다. ③ 연 1조원 내외의 현금 환원이 계속된다. ④ 로보틱스에 일정한 옵션 가치(본업 역사 배수 5~7배 대비 1~2배 프리미엄)가 부여된다.\",\"expectationGap\":\"시장과 이 분석의 차이는 두 가지다. 첫째, 2026년 실제 순이익(누적 2.54조원, 연간 약 3.5조원 추정)은 2026년 상반기 증권사 추정(키움 2026E 지배순이익 4.32조원)을 크게 밑돌았다. 그런데 2027E EPS 공개 추정치는 52,000~55,000원(4~5월 작성)으로 남아 있어 하향 여지가 있다. 이 분석은 약 46,600원을 쓴다. 둘째, 로보틱스 기대는 5월 이후 주가에서 상당 부분 빠졌다. 목표가는 75만원에서 53만~55만원으로 내려갔고, 대신증권은 액추에이터 대량양산 지연 가능성을 반영했다. 반면 12/9 급등처럼 이벤트마다 옵션이 재가격되는 국면이다. 본업만 보면 기대는 이미 낮다. 반면 옵션 가치는 근거 사건(BD 상장, 대량 수주)이 아직 없다.\",\"cyclePosition\":\"MID\",\"dilutionAndReinvestment\":\"주식보상·전환증권으로 인한 희석은 미미하다(보통주 89,820,585주 발행, 자사주 1,552,000주, 2026-08-31 기준). 자사주를 연 약 5,000억원 매입·소각하면 주가 40만원 가정 시 연 약 1.25백만주(약 1.4%)가 줄어든다. 2028년 말 주식 수는 약 85.8백만주로 가정했다. 재투자 부담은 연 R&D 2조원 이상(2026년 처음 2조원 돌파)과 로보틱스 액추에이터 전용 공장 같은 신사업 설비투자다. 전동화 증설과 운전자본 증가(한신평이 지적)도 있다. 2027년 하반기 램프 매각으로 약 0.6조원이 유입되지만, 램프 사업 이익(매출 약 2.5조원)은 빠진다. 계열 BD 지분 정리(소프트뱅크 잔여 지분 인수 논의)에 현금 부담이 생길 가능성이 있다. 설비투자와 리스 원금 차감 후 FCF는 이번에 primary 원천으로 확인하지 못했다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":40000,\"multiple\":5.5,\"multipleBasis\":\"모비스의 로보틱스 재평가 전(2015~2024) forward P/E 하단 5~6배 영역(증권사 자료 기준 2024~25년 PER 5.4~7.9배, 키움 표). 글로벌 부품사 디레이팅을 반영했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":13000,\"impliedPrice\":220000,\"impliedTotalReturn\":-0.381,\"assumptions\":\"모듈·핵심부품이 다시 적자 또는 손익분기로 돌아간다(전기차 수요 둔화, 품질 비용). A/S 마진은 원화 강세로 약 22%까지 하락한다. 현대차 관세·환율 부담으로 지분법 이익은 분기 1,500억원 안팎에 머문다. 램프 이익이 빠진다. 액추에이터 양산은 2029년 이후로 밀린다. 지배순이익은 약 3.45조원, 주식은 약 86백만주다. DPS는 6,500원을 유지한다(순현금 덕분에 정책 유지 가능). 순현금은 EPS 안 이자수익으로 반영해 따로 더하지 않았다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":50000,\"multiple\":8.0,\"multipleBasis\":\"현재 NTM 약 8.1배를 유지한다. 본업 역사 범위(5~8배) 상단에 로보틱스 옵션 프리미엄이 일부 남는 수준이다. 2026년 7월 키움이 적용한 목표 PER 15배의 약 절반이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":13500,\"impliedPrice\":400000,\"impliedTotalReturn\":0.098,\"assumptions\":\"영업이익은 2026년 약 3.7조원에서 2028년 약 4.1~4.3조원으로 오른다(연 약 5%, 하나증권 2027년 +5%). 제조 부문은 낮은 흑자를 유지한다. A/S 마진은 24~26%다. 지분법 이익은 분기 2,500~3,000억원으로 회복한다. 외환 손익은 중립이다. 지배순이익은 약 4.3조원이고, 자사주 소각 후 약 85.8백만주다. DPS는 6,500원에서 소폭 오른다. 램프 매각 대금은 순현금에 더해지지만 EPS 기여는 이자수익 수준이다. 로보틱스는 2028년 공급을 시작하지만 FY2029 이익 기여는 작다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":56000,\"multiple\":12.0,\"multipleBasis\":\"2026년 상반기 로보틱스 재평가 국면의 forward P/E(5/21 장중 64만원은 당시 NTM EPS 약 52,000원의 12배 안팎이고, 키움 목표 15배)의 하단이다. BD 상장으로 지분가치가 드러나는 것을 전제한다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":14000,\"impliedPrice\":672000,\"impliedTotalReturn\":0.822,\"assumptions\":\"BD가 미국에 상장하고 아틀라스 대량 생산이 확정되어 액추에이터 수주와 전용 공장 가동이 2028년에 시작된다. 제조 부문 마진은 2% 이상으로 개선된다(전동화 믹스, 해외 OEM 수주). 현대차 지분법 이익이 정상화된다. 지배순이익은 약 4.8조원이다. 배당과 소각이 확대된다. 확률은 부여하지 않았다.\"}],\"horizonView\":{\"6\":\"2027-06까지의 재료는 CES 2027(1월), 4Q26 실적과 2027 주주환원 정책(1월 말), 램프 분할(4/1)이다. 가격은 로보틱스 뉴스와 KOSPI 수급에 크게 흔들린다(12/9 하루 +9%). 시장 타이밍 근거는 쓰지 않는다(#415).\",\"12\":\"FY2028 EPS가 기준이다. 제조 부문 흑자가 지속되는지, 지분법 이익이 회복되는지가 핵심이다. 2027년 하반기 램프 매각 종결로 순현금이 늘어난다. 기대수익은 배당 약 1.7%/년에 이익 성장을 더한 정도이고, 배수 변동이 지배적이다.\",\"24\":\"최적 기간이다. 액추에이터 공급 개시(2028년)와 BD 상장 여부가 배수 재평가를 결정한다. 기준 시나리오는 총수익 약 +10%(연 약 5%)이고, bear -38%, bull +82%로 비대칭은 크지만 상방은 사건 의존적이다.\",\"36\":\"로보틱스 매출이 실제 이익으로 바뀌는지가 핵심이다. 실패하면 본업 5~7배로 회귀하고 수익은 환원(연 약 3%)과 이익 성장(연 약 5%) 정도로 제한된다.\",\"60\":\"A/S의 운행 대수 기반 현금 창출과 순현금은 하방을 지지한다. 장기 가치는 전동화 부품의 마진 구조와 로보틱스 사업 규모에 달려 있으며, 둘 다 현재 증거로는 수치화할 수 없다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"A/S 부품 부문 분기 영업이익률\",\"comparator\":\"<\",\"threshold\":22,\"unit\":\"%\",\"source\":\"현대모비스 분기 실적 IR / DART 분기보고서\",\"checkAt\":\"2027-01-28 (4Q26 실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":25.5,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-30\"},{\"id\":\"F2\",\"metric\":\"모듈·핵심부품 부문 분기 영업이익\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"억원\",\"source\":\"현대모비스 분기 실적 IR / DART 분기보고서\",\"checkAt\":\"2027-01-28 (4Q26 실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-30\"},{\"id\":\"F3\",\"metric\":\"분기 지분법 이익(관계기업 투자손익)\",\"comparator\":\"<\",\"threshold\":1500,\"unit\":\"억원\",\"source\":\"현대모비스 분기 실적 IR / DART\",\"checkAt\":\"2027-01-28 (4Q26 실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":2007,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-30\"},{\"id\":\"F4\",\"metric\":\"연결 분기 영업이익률\",\"comparator\":\"<\",\"threshold\":4.5,\"unit\":\"%\",\"source\":\"현대모비스 분기 실적 공시\",\"checkAt\":\"2027-01-28 (4Q26 실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":5.8,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-30\"},{\"id\":\"F5\",\"metric\":\"연간 보통주 DPS (FY2026)\",\"comparator\":\"<\",\"threshold\":6500,\"unit\":\"원\",\"source\":\"현대모비스 결산배당 공시(DART) / 주주가치 제고 정책\",\"checkAt\":\"2027-01-28\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F6\",\"metric\":\"순현금(현금및장단기금융상품 - 총차입금)\",\"comparator\":\"<\",\"threshold\":6.0,\"unit\":\"조원\",\"source\":\"DART 분기보고서 연결재무상태표\",\"checkAt\":\"2027-03 (FY2026 사업보고서)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":8.79,\"observedPeriodEnd\":\"2026-03-31\",\"observedDisclosedOn\":\"2026-06-24\"}],\"strengtheners\":[\"모듈·핵심부품 흑자가 4Q26·1Q27에도 이어지고 분기 영업이익 1조원을 돌파한다(NH 4Q 전망 1.067조원).\",\"보스턴다이내믹스 아틀라스 액추에이터에 대해 수량·단가가 명시된 양산 공급 계약을 맺는다(#410/#411: 계약·수주가 과거 마진보다 정보량이 크다. 단 m3_backlog에 따라 단가·원가·인식 시점이 함께 공개되어야 한다).\",\"BD 미국 상장이나 잔여 지분 거래로 모비스 보유 지분(11.3~12.5%)의 시장가치가 드러난다.\",\"2027 주주환원 정책에서 매입·소각 규모나 DPS가 늘어난다(사건 단독은 매수 근거가 아니다, event_as_trigger).\",\"전기차 국내생산세액공제가 도입되어 전동화 부품 수익성이 개선된다.\"],\"risks\":[\"현대차·기아 미국 관세 부담과 원화 강세로 지분법 이익과 외화 평가손익이 계속 악화된다(3Q26 지분법 -39.6%, 기타·금융손익 -1,948억원).\",\"전기차 품질 비용과 인도 공장 화재 같은 일회성 비용이 반복되어 제조 부문이 다시 적자로 돌아간다.\",\"액추에이터 대량 양산 일정이 지연된다(대신증권 목표가 하향 사유). 2027년 공급은 로봇 90대분 수준이라 이익 기여가 작다.\",\"로보틱스 기대가 꺼지면 배수가 5~6배로 회귀한다. 주가는 52주 최고 대비 이미 50% 이상 하락했지만 변동성이 매우 크다.\",\"램프 매각은 기업결합 심사가 지연되거나 무산될 수 있다(종결 목표 2027년 하반기).\",\"계열 지배구조 재편(순환출자 해소, BD 지분 정리)에서 모비스 주주에게 불리한 거래가 이루어질 수 있다.\",\"KOSPI 급락 국면의 수급 충격.\"],\"versusAlternatives\":\"KODEX 200 대비: KOSPI 12개월 선행 PER은 약 3.3~3.4배로, 반도체 이익 급증에 따른 극단적 저배수다. 모비스는 약 8.1배라 배수 측면에서 ETF보다 싸지 않다. 기준 시나리오 24개월 총수익 약 +10%가 ETF보다 낫다는 근거는 없다. 모비스는 KOSPI200 구성종목이라 KODEX 200을 보유하면 이미 소량의 간접 노출이 있다(lookThrough 미제공). 집중 연구(#203/#206)에 따르면 KODEX 200은 삼성전자·SK하이닉스 군집 비중이 크므로, 모비스는 반도체 이외 노출로 분산하는 성격이 있다. 다만 분산 가치는 종목 선택 우위가 아니다(#348/#351). 같은 노출의 대안인 자동차 업종 ETF나 현대차 직접 보유와 비교해 모비스가 낫다는 증거 차이는 확인되지 않았다. 산업 내 경쟁사 대비: HL만도·현대위아 같은 국내 부품사와 비교하면 A/S 고마진, 순현금 8.8조원, 로보틱스 옵션이 우위다. 반면 현대차 지분법 경로에 노출되어 있어 순수 부품주보다 완성차 사이클에 더 민감하다. 글로벌 부품사 디레이팅이 진행 중이다(NH).\",\"status\":\"OBSERVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"3Q26 분기보고서(DART)로 확인할 것: 부문별 영업이익(모듈·핵심부품 흑자 규모), 지분법 이익 2,007억원, 기타·금융손익 -1,948억원, 2026-09-30 순현금과 총차입금(한신평 3.8조원 대 블로터 2.9조원 불일치 해소). 이번 분석에서 DART/IR 원문 확인을 시도했으나 PDF를 해독하지 못해 미확인이다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"보스턴다이내믹스 지분율 원천 확인(11.3% 대 12.5%). 현재 발행주식 수와 2026년 8월 소각 후 주식 수를 확인한다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"FY2026 연간 실적과 지배주주순이익 확정치, 2027 주주가치 제고 정책(DPS, 매입 규모)을 확인한다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-01-31\"},{\"text\":\"아틀라스 액추에이터 양산 공급 계약(수량·단가)과 BD 상장 일정. bull 시나리오의 재료이며 매수 차단 조건이 아니다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2028-06-30\"},{\"text\":\"램프 사업 매각 종결(기업결합 승인)과 대금 유입.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-12-31\"}],\"cluster\":\"KR_AUTO_PARTS_HMG\",\"horizon\":\"24M\",\"validUntil\":\"2027-01-31\",\"nextEvent\":{\"date\":\"2027-01-28\",\"event\":\"4Q26·FY2026 실적 발표와 2027 주주환원 정책(전년 1/28 발표를 근거로 추정한 날짜). 그에 앞서 2027-01 CES 2027 로보틱스 발표\"},\"sources\":[{\"title\":\"현대모비스, 3분기 영업익 9141억원…전년비 17.2%↑\",\"url\":\"https://www.hankyung.com/article/202610305405g\",\"publisher\":\"한국경제\",\"published\":\"2026-10-30\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"현대모비스 3분기 영업익 17%↑…“11월부터 아틀라스 관절 시생산”\",\"url\":\"https://www.dnews.co.kr/uhtml/view.jsp?idxno=202610301009552230888\",\"publisher\":\"대한경제\",\"published\":\"2026-10-30\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"현대모비스, 2026년 3분기 당기순이익 5984억…전년 동기 대비 35.69% 감소\",\"url\":\"https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=711261\",\"publisher\":\"디지털투데이\",\"published\":\"2026-10-30\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Hyundai Mobis IR – Shareholder Value Enhancement Policy / Stock Information\",\"url\":\"https://www.mobis.com/en/ir/irinfo.do\",\"publisher\":\"Hyundai Mobis\",\"published\":\"2026-08-31\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Hyundai Mobis posts upbeat Q1 on global orders, FX gains\",\"url\":\"https://www.koreaherald.com/article/10725138\",\"publisher\":\"The Korea Herald\",\"published\":\"2026-04-24\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Hyundai Mobis declares 1,500-won cash dividend per share\",\"url\":\"https://mbiz.heraldcorp.com/article/10818725\",\"publisher\":\"Herald Corp\",\"published\":\"2026-07-24\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"美로보틱스 청문회 유일 등장…현대모비스·그룹주 주가 불기둥\",\"url\":\"https://www.hankyung.com/article/202612099759i\",\"publisher\":\"한국경제\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[특징주] 전기차 세액공제·CES2027 기대…현대모비스, 10%대 강세\",\"url\":\"https://ajunews.com/view/20261209105120190\",\"publisher\":\"아주경제\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"12월 1주차 현대모비스 주가 변동 현황\",\"url\":\"https://www.joongangenews.com/news/articleView.html?idxno=569110\",\"publisher\":\"중앙이코노미뉴스\",\"published\":\"2026-12-05\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[오늘의 주목주] 현대모비스 주가 5%대 내려\",\"url\":\"https://www.businesspost.co.kr/BP?command=article_view&num=453054\",\"publisher\":\"비즈니스포스트\",\"published\":\"2026-11-26\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"현대모비스, 글로벌 부품주 가치 하락 반영…목표가↓-NH\",\"url\":\"https://www.hankyung.com/article/2026110290346\",\"publisher\":\"한국경제\",\"published\":\"2026-11-02\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[리포트 브리핑]현대모비스, '2027년 전망' 목표가 550,000원 - 하나증권\",\"url\":\"https://m.news.nate.com/view/20261123n05250\",\"publisher\":\"뉴스핌/네이트\",\"published\":\"2026-11-23\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"현대모비스, 램프 사업 분할안 가결…OP모빌리티에 6000억원 매각 추진\",\"url\":\"https://www.fnnews.com/news/202611241725029506\",\"publisher\":\"파이낸셜뉴스\",\"published\":\"2026-11-24\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"현대모비스, 램프사업 6000억에 매각…佛 OP모빌리티와 본계약(종합)\",\"url\":\"https://www.news1.kr/industry/auto-industry/6306518\",\"publisher\":\"뉴스1\",\"published\":\"2026-09-30\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[주총 포커스] '순현금 9조' 현대모비스, 주주환원·신사업 실탄 쏜다\",\"url\":\"https://www.bloter.net/news/articleView.html?idxno=656879\",\"publisher\":\"블로터\",\"published\":\"2026-03\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"현대모비스㈜ 신용평가 보고서\",\"url\":\"https://kisrating.com/fileDown.do?menuCd=R8&gubun=2&fileName=rs20260624-13.pdf\",\"publisher\":\"한국신용평가\",\"published\":\"2026-06-24\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"현대차그룹, 보스턴다이내믹스 지분 100% 확보 추진하나\",\"url\":\"https://news.nate.com/view/20260619n32516\",\"publisher\":\"더팩트/네이트\",\"published\":\"2026-06-19\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"현대모비스, 보스턴다이내믹스 수혜 기대에 17% 급등\",\"url\":\"https://www.hankyung.com/article/2026052107986\",\"publisher\":\"한국경제\",\"published\":\"2026-05-21\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"현대모비스 (012330) 10년간 눌린 주가, 한꺼번에 폭발한다\",\"url\":\"https://samsungpop.com/common.do?cmd=down&contentType=application%2Fpdf&fileName=2010%2F2026052016234105K_02_03.pdf&inlineYn=Y&saveKey=research.pdf\",\"publisher\":\"삼성증권\",\"published\":\"2026-05-20\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"2026.04.09 Earnings Update 현대모비스\",\"url\":\"https://bbn.kiwoom.com/rfCR11990\",\"publisher\":\"키움증권\",\"published\":\"2026-04-09\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Hyundai Mobis Posts Record Revenue of 61 Trillion Won\",\"url\":\"https://en.sedaily.com/finance/2026/01/28/hyundai-mobis-posts-record-revenue-of-61-trillion-won\",\"publisher\":\"Seoul Economic Daily\",\"published\":\"2026-01-28\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[심층분석] 극단적 저평가 구간 통과속 상반된 시각 교차…2027년 국내 증시 전망\",\"url\":\"https://www.thefairnews.co.kr/news/articleView.html?idxno=96951\",\"publisher\":\"더페어\",\"published\":\"2026-11\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"(1) 핵심 실적 수치(3Q26 매출·영업이익·순이익·지분법·A/S 부문)는 여러 언론에서 일치하지만, DART/IR 원문을 직접 읽지 못해 primary로 확인하지 못했다. IR 페이지에는 1Q26까지만 게시되어 있었다. 모듈·핵심부품 부문 영업이익의 절대값은 미확인이다(F2 observed=null). (2) 순현금 8.8조원은 2026-03 기준이고, 9월 말 값은 미확인이다. 총차입금은 한신평 약 3.8조원, 블로터 약 2.9조원으로 불일치한다. (3) FY2027·FY2029 EPS는 분석가 추정이다. 공개된 증권사 2027E EPS(52,206~55,068원)는 2026년 4~5월 작성이라 3Q26 순이익 부진이 반영되지 않았다. 12월 컨센서스는 확인하지 못했다. (4) 52주 최고 822,000원은 중앙이코노미뉴스 보도뿐이며, 5/21 장중 64만원 보도와 차이가 있어 미확인이다. (5) 보스턴다이내믹스 지분율은 11.3%와 12.5%로 보도가 엇갈리고, 기업가치 추정도 약 30조~128조원으로 격차가 극단적이라 SOTP를 쓰지 않았다. (6) FY2025 지배주주순이익 확정치와 설비투자·리스 차감 FCF는 미확인이다. (7) 이 분석의 KOSPI 선행 PER 3.3~3.4배는 증권사 집계 보도값이다. (8) 순현금을 시나리오 가격에 따로 더하지 않았다(이자수익이 EPS에 포함되어 이중계산 방지). 그래서 bear 가격이 순현금 하한을 명시적으로 반영하지 않으며, 순현금 주당 약 10만원이 실질 하방 완충 역할을 한다는 점을 해석에 고려해야 한다.\",\"changesVsPrior\":\"이전 판단(priorThesis) 없음, 최초 분석. 연구 지식은 다음처럼 적용했다. #400/#403에 따라 팩터 구성 여부로 알파를 주장하지 않았다. #408과 within_industry에 따라 산업(자동차·부품)과 시장(KOSPI 급락) 국면을 먼저 판단했다. event_as_trigger에 따라 12/9 급등과 자사주 소각을 매수 근거로 쓰지 않았다. #413/#420에 따라 OCF가 아닌 실제 배당과 매입액을 주주현금으로 썼다. m3_backlog에 따라 수주 규모만으로 로보틱스 이익을 가정하지 않았다. #415에 따라 시장 타이밍 논거를 배제했다. hold_on_missing에 따라, 보유 종목이라면 OBSERVE 판정은 매도 신호가 아니라 비중 유지와 재분석 표시로 해석한다.\"}",
+ "rawResponseSha256": "b69ed8406e3c7928226a5084d55fc5ad8aae9d74a89333bb38d32172a6bff03d",
+ "runner": "claude-cli headless, web tools only, turns=26, reportedCostUsd=1.0697440999999999",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T15:21:54+00:00",
+ "ticker": "012330.KS",
+ "valid": true
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "fact-checks-v1",
+ "asOf": "2026-12-09",
+ "rule": "A FACT_VERIFICATION condition of an agent analysis closes only when a dated, sourced check here VERIFIED it. A check never closes a FUTURE_EVENT condition. CONTRADICTED keeps the name out until re-analysis.",
+ "checks": [
+  {"ticker": "005930.KS", "conditionPrefix": "3Q26 지배주주 귀속 순이익과 3Q 말 유통주식 수", "status": "VERIFIED",
+   "value": "3Q26 weighted average shares: common 5,757M, preferred 802M (company 3Q26 consolidated statements); the analysis's 6,550M total is consistent",
+   "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_con_quarter03_all.pdf",
+   "checkedBy": "Codex (#292 7550900870), reconciled by Claude", "checkedOn": "2026-12-09",
+   "note": "weighted average, not quarter-end count; per-share effect within the 2-5% the condition names"},
+  {"ticker": "005930.KS", "conditionPrefix": "KODEX 200 내 삼성전자", "status": "VERIFIED",
+   "value": "KODEX 200 PCF 2026-12-09: Samsung Electronics 31.62%, SK hynix 25.29%",
+   "source": "https://m.samsungfund.com/api/v1/kodex/product/2ETF01.do",
+   "checkedBy": "Codex (#292 7550900870)", "checkedOn": "2026-12-09",
+   "note": "pre-12/11 index rebalance; re-read the PCF after the rebalance for the exposure total"},
+  {"ticker": "055550.KS", "conditionPrefix": "2026-09-30 CET1 13.62%", "status": "VERIFIED",
+   "value": "Group CET1 13.62% (preliminary), BIS 15.99%, 9M26 net income 5.0274 trn KRW, ROE 11.94%",
+   "source": "https://byline.network/2026/10/1027-6 ; https://www.sec.gov/Archives/edgar/data/1263043/000119312526461797/6k_261116_summary_of_3q2.htm",
+   "checkedBy": "Claude (press, two outlets) + Codex (6-K)", "checkedOn": "2026-12-09",
+   "note": "company-reported preliminary ratio; the common-equity amount (BPS base) is not re-derived here"},
+  {"ticker": "000270.KS", "conditionPrefix": "3Q26 말 연결 순현금 19.796조", "status": "UNRESOLVED",
+   "value": "3Q26 revenue 31.5974 trn, OP 1.8183 trn, NI 1.2855 trn confirmed (company release); net cash not found in any reachable primary or secondary source this session",
+   "source": "https://www.hyundaimotorgroup.com/ko/news/kia-2026-q3-earnings ; https://zdnet.co.kr/view?no=20261030141506",
+   "checkedBy": "Claude + Codex", "checkedOn": "2026-12-09",
+   "note": "decisive: Codex sensitivity shows usable cash of 5 trn instead of 19.8 trn turns the 12m case to about -2%"}
+ ]
+}
