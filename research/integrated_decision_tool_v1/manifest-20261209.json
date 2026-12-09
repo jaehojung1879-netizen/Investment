@@ -1,0 +1,16 @@
+{
+ "schema": "decision-tool-manifest-v1",
+ "asOf": "2026-12-09",
+ "inputs": {
+  "krGroupBook": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json",
+  "usGroupBook": "research/active_alpha_portfolio_v1/us-book-20261207.json",
+  "economicNotes": "research/investment_opportunities_v1/integration-inputs-20261209.json",
+  "carryover": "research/integrated_decision_tool_v1/carryover-corrections-20261209.json",
+  "theses": "research/integrated_decision_tool_v1/theses-20261209.json",
+  "policy": "research/integrated_decision_tool_v1/policy-v1.json",
+  "currentDirectBook": null,
+  "previousDecisions": "research/investment_opportunities_v1/research-decisions-20261209.json"
+ },
+ "reviewQueueSize": {"KR": 15, "US": 15},
+ "output": "research/integrated_decision_tool_v1/out-20261209"
+}

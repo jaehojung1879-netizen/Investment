@@ -1,0 +1,1260 @@
+{
+ "schema": "role-map-manual-v1",
+ "roles": [
+  "DISCOVERY",
+  "ECONOMIC_ANALYSIS",
+  "RISK_ENTRY",
+  "ALLOCATION_REPLACEMENT",
+  "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+  "PRESERVE_ONLY"
+ ],
+ "entries": [
+  {
+   "unitId": "pr22-longterm-engine",
+   "prs": [
+    22
+   ],
+   "sourcePath": "pipeline/longterm.py",
+   "role": "PRESERVE_ONLY",
+   "family": "FOUR_FACTOR_SLEEVES",
+   "originalVerdict": "production engine adopted; later four-factor IC not significant (#145)",
+   "market": "KR/US",
+   "period": "2013-2026",
+   "appliedAt": null,
+   "unusedReason": "production scoring engine stays production; not an alpha input to this tool because #145 found no sleeve clearing Holm",
+   "constraints": "Yahoo current-snapshot fundamentals in live build (v2.23)",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "pr35-historical-replay",
+   "prs": [
+    35
+   ],
+   "sourcePath": "pipeline/historical_replay.py",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "DATA_FOUNDATION",
+   "originalVerdict": "PIT replay ledger established (replay-v16 current)",
+   "market": "KR/US",
+   "period": "2013-2026",
+   "appliedAt": "backtest_runner.py:READINESS_CHECKS.replay_v16_ledger",
+   "unusedReason": null,
+   "constraints": "US departed names unpriced 212/324 (v2.27); KR 22 terminations unresolved (v2.28)",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "pr44-universe-carry",
+   "prs": [
+    44
+   ],
+   "sourcePath": "pipeline/historical_calibration.py",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "ATTRIBUTION_RULE",
+   "originalVerdict": "excess = universe carry + selection spread; HAC bandwidth by grid",
+   "market": "KR/US",
+   "period": "2013-2026",
+   "appliedAt": "backtest-protocol-v1.json#metrics.attribution",
+   "unusedReason": null,
+   "constraints": "measurement rule, not a signal",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "pr55-close-gates",
+   "prs": [
+    55
+   ],
+   "sourcePath": "pipeline/validate.py",
+   "role": "PRESERVE_ONLY",
+   "family": "GOVERNANCE",
+   "originalVerdict": "gates closed; evidence retained",
+   "market": "KR/US",
+   "period": "-",
+   "appliedAt": null,
+   "unusedReason": "governance change only",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "benchmark-alpha",
+   "prs": [
+    131
+   ],
+   "sourcePath": "docs/results/benchmark-alpha",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "SELECTION_EDGE_SPLIT",
+   "originalVerdict": "88% of positive edge was low-vol compounding, not selection (v2.11)",
+   "market": "KR/US",
+   "period": "replay-v16",
+   "appliedAt": "backtest-protocol-v1.json#metrics.edgeSplit",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "selection-value",
+   "prs": [
+    134
+   ],
+   "sourcePath": "docs/results/selection-value",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "SELECTION_EDGE_SPLIT",
+   "originalVerdict": "null and benchmark are different bars; book trails benchmark 1.378pp",
+   "market": "KR/US",
+   "period": "replay-v16",
+   "appliedAt": "backtest-protocol-v1.json#metrics.edgeSplit",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "switch-hurdle",
+   "prs": [
+    135
+   ],
+   "sourcePath": "docs/results/switch-hurdle",
+   "role": "ALLOCATION_REPLACEMENT",
+   "family": "TURNOVER_HURDLE",
+   "originalVerdict": "cost hurdle lower bound clears 0 by 0.122pp, one sample, no multiplicity correction; gain mostly from holding longer",
+   "market": "KR/US",
+   "period": "replay-v16",
+   "appliedAt": "policy-v1.json#replacement.costHurdle",
+   "unusedReason": null,
+   "constraints": "HYPOTHESIS strength; regional dated costs",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "signal-persistence",
+   "prs": [
+    136
+   ],
+   "sourcePath": "docs/results/signal-persistence",
+   "role": "ALLOCATION_REPLACEMENT",
+   "family": "TURNOVER_HURDLE",
+   "originalVerdict": "smoothing raises arithmetic selection; no interval clears zero",
+   "market": "KR/US",
+   "period": "replay-v16",
+   "appliedAt": "policy-v1.json#replacement.noSwapWithoutDistinguishableEvidence",
+   "unusedReason": null,
+   "constraints": "corroboration only",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "alpha-reliability",
+   "prs": [
+    138
+   ],
+   "sourcePath": "docs/results/alpha-reliability",
+   "role": "ALLOCATION_REPLACEMENT",
+   "family": "TURNOVER_HURDLE",
+   "originalVerdict": "swaps tied on expected alpha lose -2.601%/block (CI contains 0); 86.71% of cuts tied",
+   "market": "KR/US",
+   "period": "replay-v16",
+   "appliedAt": "policy-v1.json#replacement.noSwapWithoutDistinguishableEvidence",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "alpha-risk-separation",
+   "prs": [
+    139,
+    142
+   ],
+   "sourcePath": "docs/results/alpha-risk-separation",
+   "role": "RISK_ENTRY",
+   "family": "RISK_AWARE_RANKING",
+   "originalVerdict": "removing risk denominator: -0.902pp, CI contains 0; same alpha bought more riskily",
+   "market": "KR/US",
+   "period": "replay-v16",
+   "appliedAt": "policy-v1.json#sizing.deferredToAllocationCycle",
+   "unusedReason": null,
+   "constraints": "sizing designed next cycle",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "dynamic-breadth",
+   "prs": [
+    140
+   ],
+   "sourcePath": "docs/results/dynamic-breadth",
+   "role": "ALLOCATION_REPLACEMENT",
+   "family": "BREADTH",
+   "originalVerdict": "3-10 dynamic vs fixed 5: -0.317pp, CI contains 0",
+   "market": "KR/US",
+   "period": "replay-v16",
+   "appliedAt": "policy-v1.json#forbidden.fixedNameCount",
+   "unusedReason": null,
+   "constraints": "no evidence for any fixed count; count is endogenous",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "region-quota-removal",
+   "prs": [
+    140
+   ],
+   "sourcePath": "docs/results/region-quota-removal",
+   "role": "ALLOCATION_REPLACEMENT",
+   "family": "REGION_SEPARATION",
+   "originalVerdict": "opening region cap -1.630pp (CI contains 0); loss is selection",
+   "market": "KR/US",
+   "period": "replay-v16",
+   "appliedAt": "policy-v1.json#markets.separateBooks",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "entry-selection-separation",
+   "prs": [
+    141
+   ],
+   "sourcePath": "docs/results/entry-selection-separation",
+   "role": "RISK_ENTRY",
+   "family": "ENTRY_STATE",
+   "originalVerdict": "entry state as weight not selection: +2.069pp, CI contains 0",
+   "market": "KR/US",
+   "period": "replay-v16",
+   "appliedAt": "decide.py:counter_evidence",
+   "unusedReason": null,
+   "constraints": "supports treating price/entry state as attribute, not a selection gate; not a result",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "lowvol-alpha-separation",
+   "prs": [
+    143
+   ],
+   "sourcePath": "docs/results/lowvol-alpha-separation",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "FOUR_FACTOR_SLEEVES",
+   "originalVerdict": "removing lowvol sleeve worse (Case D)",
+   "market": "KR/US",
+   "period": "replay-v16",
+   "appliedAt": null,
+   "unusedReason": "production sleeve composition; tool does not re-weight sleeves",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "alpha-calibration-resolution",
+   "prs": [
+    144
+   ],
+   "sourcePath": "docs/results/alpha-calibration-resolution",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "FOUR_FACTOR_SLEEVES",
+   "originalVerdict": "within-bucket ordinal info at chance (49.06%)",
+   "market": "KR/US",
+   "period": "replay-v16",
+   "appliedAt": null,
+   "unusedReason": "no finer score is built; tool uses no composite score",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "four-factor-attribution",
+   "prs": [
+    145
+   ],
+   "sourcePath": "docs/results/four-factor-signal-attribution-audit",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "FOUR_FACTOR_SLEEVES",
+   "originalVerdict": "no sleeve clears Holm; all region-sign-unstable",
+   "market": "KR/US",
+   "period": "2013-2026",
+   "appliedAt": "policy-v1.json#forbidden.compositeScore",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "fundamental-acceleration",
+   "prs": [
+    147
+   ],
+   "sourcePath": "docs/results/fundamental-acceleration-discovery",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "EARNINGS_CHANGE",
+   "originalVerdict": "Case D no discovery evidence; KR coverage 13.76%",
+   "market": "KR/US",
+   "period": "2013-2026",
+   "appliedAt": null,
+   "unusedReason": "closed; KR coverage gap",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "B"
+  },
+  {
+   "unitId": "alpha-information-inventory",
+   "prs": [
+    150,
+    151
+   ],
+   "sourcePath": "docs/results/alpha-information-inventory-v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "DATA_FOUNDATION",
+   "originalVerdict": "Case B data build required; investor flow/short/estimates blocked",
+   "market": "KR/US",
+   "period": "-",
+   "appliedAt": "backtest_runner.py:READINESS_CHECKS",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "C"
+  },
+  {
+   "unitId": "alpha-opportunity-model-v1-v5",
+   "prs": [
+    154,
+    155,
+    156,
+    159,
+    160,
+    174,
+    177
+   ],
+   "sourcePath": "docs/results/alpha-opportunity-model-v5",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "ML_MODEL",
+   "originalVerdict": "v3 blocked by data integrity; v4 gate stop; ML on same information below baseline",
+   "market": "KR/US",
+   "period": "2013-2026",
+   "appliedAt": null,
+   "unusedReason": "ML on the same information set closed (registry A); not rerun",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "kr-terminations",
+   "prs": [
+    157,
+    158
+   ],
+   "sourcePath": "docs/results/kr-terminal-action-reconstruction-v2",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "DELISTING",
+   "originalVerdict": "22 KR terminations TERMINATION_TYPE_UNRESOLVED",
+   "market": "KR",
+   "period": "2013-2026",
+   "appliedAt": "backtest_runner.py:READINESS_CHECKS.kr_terminal_consideration",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "C"
+  },
+  {
+   "unitId": "kr-accounting-coverage",
+   "prs": [
+    161,
+    169,
+    170,
+    171,
+    172
+   ],
+   "sourcePath": "docs/results/kr-accounting-coverage-audit",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "DATA_FOUNDATION",
+   "originalVerdict": "KR DART coverage 126/260; 2016 dark; repaired store kr-candidate-merged",
+   "market": "KR",
+   "period": "2015-2026",
+   "appliedAt": "backtest_runner.py:READINESS_CHECKS.kr_fundamentals",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "kr-factor-anatomy",
+   "prs": [
+    183,
+    186
+   ],
+   "sourcePath": "docs/results/kr-factor-anatomy-v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "KR_FACTOR_MAP",
+   "originalVerdict": "exploratory map on exposed history; hypotheses only",
+   "market": "KR",
+   "period": "2013-2026",
+   "appliedAt": null,
+   "unusedReason": "exploratory only; no rerun",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "kr-industry-stock-anatomy",
+   "prs": [
+    192,
+    193,
+    194,
+    195
+   ],
+   "sourcePath": "docs/results/kr-industry-opportunity-anatomy-v1",
+   "role": "ECONOMIC_ANALYSIS",
+   "family": "INDUSTRY_ALLOCATION",
+   "originalVerdict": "industry state associations descriptive",
+   "market": "KR",
+   "period": "2013-2026",
+   "appliedAt": null,
+   "unusedReason": "superseded by #405-#408 investable tests",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "kr-market-risk-model",
+   "prs": [
+    196,
+    197,
+    198,
+    200
+   ],
+   "sourcePath": "docs/results/kr-market-risk-model-v1",
+   "role": "RISK_ENTRY",
+   "family": "MARKET_RISK_TIMING",
+   "originalVerdict": "C0/C1 Pareto trade-off; drawdown down, return down; no nomination",
+   "market": "KR",
+   "period": "2007-2026",
+   "appliedAt": "policy-v1.json#forbidden.marketDirectionAsBasis",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "kr-integrated-alpha-portfolio",
+   "prs": [
+    201,
+    202,
+    203
+   ],
+   "sourcePath": "docs/results/kr-integrated-alpha-portfolio-v1-postoutcome-completed-audit",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "INDUSTRY_ALLOCATION",
+   "originalVerdict": "D beat A only after 2024; industry-concentrated; did not beat passive (+15.01 vs +20.24%/yr)",
+   "market": "KR",
+   "period": "2017-2026",
+   "appliedAt": "policy-v1.json#counterEvidence.#406",
+   "unusedReason": null,
+   "constraints": "development evidence concentrated in regime",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "kr-alpha-discovery-tournament",
+   "prs": [
+    206,
+    207,
+    208,
+    209,
+    210,
+    211
+   ],
+   "sourcePath": "docs/results/kr-alpha-discovery-tournament-v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "ML_MODEL",
+   "originalVerdict": "BLOCKED_BY_DATA_INTEGRITY: held terminated names without consideration",
+   "market": "KR",
+   "period": "2018-2026",
+   "appliedAt": "backtest_runner.py:READINESS_CHECKS.kr_terminal_consideration",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "kr-alpha-atlas",
+   "prs": [
+    212,
+    213,
+    217
+   ],
+   "sourcePath": "docs/results/kr-alpha-atlas-phase-b-readiness",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "KR_FACTOR_MAP",
+   "originalVerdict": "106 registered, 38 candidates, 0 nominated; Phase D closes KR history on this information set",
+   "market": "KR",
+   "period": "2013-2026",
+   "appliedAt": "policy-v1.json#forbidden.perNameQuantScoreWithinGroup",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "research-program-abcd",
+   "prs": [],
+   "sourcePath": "docs/research-program/README.md",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "DATA_FOUNDATION",
+   "originalVerdict": "methodology, data matrix, studies A-D, stop list",
+   "market": "KR/US",
+   "period": "-",
+   "appliedAt": "backtest-protocol-v1.json#dataEligibility",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "industry-information-transfer",
+   "prs": [
+    310
+   ],
+   "sourcePath": "research/industry_information_transfer_v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "EARLY_EARNINGS_TRANSFER",
+   "originalVerdict": "H1 KEEP (financials 89%); H2 return test governance-blocked",
+   "market": "KR",
+   "period": "2016-2026",
+   "appliedAt": null,
+   "unusedReason": "return test not executed (owner approval); fundamental forecast only",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "B"
+  },
+  {
+   "unitId": "ml-tournament-cocktail",
+   "prs": [
+    329,
+    330,
+    332
+   ],
+   "sourcePath": "research/ml_strategy_tournament_v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "MACRO_STRATEGY_SWITCH",
+   "originalVerdict": "0/141; state-based strategy choice no predictive power",
+   "market": "KR",
+   "period": "2013-2026",
+   "appliedAt": "policy-v1.json#forbidden.marketDirectionAsBasis",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "us-macro-cocktail",
+   "prs": [
+    331
+   ],
+   "sourcePath": "research/us_macro_cocktail_v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "MACRO_STRATEGY_SWITCH",
+   "originalVerdict": "dynamic 6 all below static",
+   "market": "US",
+   "period": "1993-2026",
+   "appliedAt": "policy-v1.json#forbidden.marketDirectionAsBasis",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "alpha-mechanism-decomposition",
+   "prs": [
+    343,
+    345,
+    346,
+    376
+   ],
+   "sourcePath": "research/alpha_mechanism_decomposition_v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "WITHIN_INDUSTRY_SELECTION",
+   "originalVerdict": "KR within-industry favourable, allocation loss, ETF-relative contains 0",
+   "market": "KR/US",
+   "period": "2013-2026",
+   "appliedAt": null,
+   "unusedReason": "PRESERVE: US results pre-#353 cap correction",
+   "constraints": "",
+   "corrections": "#353 caps/CTVA not back-applied (registry)",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "us-topk",
+   "prs": [
+    343,
+    344
+   ],
+   "sourcePath": "research/us_topk_market_cap_v1",
+   "role": "PRESERVE_ONLY",
+   "family": "US_PRICE_TOPK",
+   "originalVerdict": "US price top-5 consistently below SPY",
+   "market": "US",
+   "period": "2013-2026",
+   "appliedAt": null,
+   "unusedReason": "registry A; preserve-only after #353",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "selection-effect-holding",
+   "prs": [
+    345
+   ],
+   "sourcePath": "research/selection_effect_followup_v1",
+   "role": "ALLOCATION_REPLACEMENT",
+   "family": "HOLDING_PERIOD",
+   "originalVerdict": "KR SG1 favourable at 4 weeks only; fades at 6-12m",
+   "market": "KR/US",
+   "period": "2013-2026",
+   "appliedAt": "policy-v1.json#horizon.notes",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "s2-decomposition",
+   "prs": [
+    346,
+    349
+   ],
+   "sourcePath": "research/kr_s2_single_slot_matched_v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "WITHIN_INDUSTRY_SELECTION",
+   "originalVerdict": "single-slot rank selection all intervals contain 0",
+   "market": "KR",
+   "period": "2013-2026",
+   "appliedAt": "policy-v1.json#counterEvidence.#406",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "active-fund-disclosure",
+   "prs": [
+    347,
+    348
+   ],
+   "sourcePath": "research/active_fund_disclosure_v1",
+   "role": "PRESERVE_ONLY",
+   "family": "FUND_HOLDINGS",
+   "originalVerdict": "US B support mostly market cap; KR source blocked",
+   "market": "KR/US",
+   "period": "-",
+   "appliedAt": null,
+   "unusedReason": "preserve-only; KR source blocked",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "B"
+  },
+  {
+   "unitId": "strategy-batch",
+   "prs": [
+    350,
+    351,
+    352
+   ],
+   "sourcePath": "research/kr_us_strategy_batch_v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "SELECTION_VS_ETF",
+   "originalVerdict": "Holm 0/41 core; SPY difference mostly replication concentration",
+   "market": "KR/US",
+   "period": "2013-2026",
+   "appliedAt": "policy-v1.json#alternatives.etfFirst",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "CTVA split 329 rows (#350)",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "public-buys-cap-correction",
+   "prs": [
+    353
+   ],
+   "sourcePath": "research/kr_us_public_buys_v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "INSIDER_BUYS",
+   "originalVerdict": "US net ~0 and MDD worse; KR partial",
+   "market": "KR/US",
+   "period": "-",
+   "appliedAt": null,
+   "unusedReason": "registry A",
+   "constraints": "",
+   "corrections": "WAT shares, 943 cap rows; 29 flags unresolved",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "earnings-expectations",
+   "prs": [
+    354
+   ],
+   "sourcePath": "research/kr_us_earnings_expectations_v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "EARNINGS_SURPRISE",
+   "originalVerdict": "next-earnings forecast supported; large-cap 6m drift not",
+   "market": "KR/US",
+   "period": "2013-2026",
+   "appliedAt": null,
+   "unusedReason": "PEAD registry A; US ANNOUNCE quarantined",
+   "constraints": "",
+   "corrections": "#355 v3 reread",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "investment-decision-alpha",
+   "prs": [
+    355
+   ],
+   "sourcePath": "research/investment_decision_alpha_v1",
+   "role": "ALLOCATION_REPLACEMENT",
+   "family": "REPLACEMENT_RULES",
+   "originalVerdict": "S1 BOOM no Holm support; S2 v2 +0.02pp not supported; S3 peak-reduce -0.09pp not supported",
+   "market": "KR/US",
+   "period": "2013-2026",
+   "appliedAt": "policy-v1.json#replacement.noPeakReduceRule",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "S2 v1 look-ahead void (2026-11-22)",
+   "registryCategory": null
+  },
+  {
+   "unitId": "next-alpha-design",
+   "prs": [
+    356
+   ],
+   "sourcePath": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "DATA_FOUNDATION",
+   "originalVerdict": "evidence registry and priorities",
+   "market": "KR/US",
+   "period": "-",
+   "appliedAt": "build_role_map.py:build",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "mvma",
+   "prs": [
+    357,
+    358,
+    359,
+    364
+   ],
+   "sourcePath": "research/market_valuation_macro_overlay_v1",
+   "role": "RISK_ENTRY",
+   "family": "MARKET_RISK_TIMING",
+   "originalVerdict": "H1/H2 NOT_SUPPORTED; underperformance from average exposure",
+   "market": "US",
+   "period": "2013-2026",
+   "appliedAt": "policy-v1.json#forbidden.marketDirectionAsBasis",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "industry-real-info",
+   "prs": [
+    360
+   ],
+   "sourcePath": "research/industry_alpha_discovery_v1",
+   "role": "ECONOMIC_ANALYSIS",
+   "family": "INDUSTRY_REAL_DATA",
+   "originalVerdict": "4 primary hypotheses not supported; H3 unmeasured",
+   "market": "KR",
+   "period": "2015-2026",
+   "appliedAt": null,
+   "unusedReason": "4 primary hypotheses unsupported; industry export data is context in theses, never a signal",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "P"
+  },
+  {
+   "unitId": "market-causal-transmission",
+   "prs": [
+    361
+   ],
+   "sourcePath": "research/market_causal_transmission_v1",
+   "role": "RISK_ENTRY",
+   "family": "MARKET_RISK_TIMING",
+   "originalVerdict": "3 primary claims Holm 1.0",
+   "market": "US",
+   "period": "-",
+   "appliedAt": "policy-v1.json#forbidden.marketDirectionAsBasis",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "market-risk-discovery",
+   "prs": [
+    362,
+    363,
+    365,
+    366,
+    367
+   ],
+   "sourcePath": "research/market_risk_discovery_v1",
+   "role": "RISK_ENTRY",
+   "family": "MARKET_RISK_TIMING",
+   "originalVerdict": "no model beats base rate",
+   "market": "US",
+   "period": "1996-2026",
+   "appliedAt": "policy-v1.json#dailyRiskObservation.descriptiveOnly",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": "A"
+  },
+  {
+   "unitId": "track-b",
+   "prs": [
+    368,
+    369
+   ],
+   "sourcePath": "research/track_b_pilot",
+   "role": "RISK_ENTRY",
+   "family": "DRAWDOWN_RESPONSE",
+   "originalVerdict": "descriptive; regime-dependent; no rule nominated",
+   "market": "US",
+   "period": "1993-2026",
+   "appliedAt": "policy-v1.json#dailyRiskObservation.descriptiveOnly",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "corporate-receipts-prospective-ops",
+   "prs": [
+    374,
+    382
+   ],
+   "sourcePath": "research/prospective_ops",
+   "role": "PRESERVE_ONLY",
+   "family": "PROSPECTIVE_LEDGER",
+   "originalVerdict": "unattended recorder default OFF",
+   "market": "KR/US",
+   "period": "-",
+   "appliedAt": null,
+   "unusedReason": "ledger writes need separate approval",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "source-admission",
+   "prs": [
+    383
+   ],
+   "sourcePath": "research/next_alpha_source_admission_v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "SOURCE_ADMISSION",
+   "originalVerdict": "guidance/semis/KR 5%/Item 4.02 admission measured, no outcomes",
+   "market": "KR/US",
+   "period": "-",
+   "appliedAt": "policy-v1.json#thesisSources.admission",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "narrative-intelligence",
+   "prs": [
+    390,
+    391,
+    392
+   ],
+   "sourcePath": "research/narrative_intelligence",
+   "role": "PRESERVE_ONLY",
+   "family": "NARRATIVE",
+   "originalVerdict": "STOP (#391)",
+   "market": "US",
+   "period": "-",
+   "appliedAt": null,
+   "unusedReason": "stopped program",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "reasoning-primitives",
+   "prs": [
+    394,
+    395,
+    399
+   ],
+   "sourcePath": "research/reasoning_primitives_v1",
+   "role": "ECONOMIC_ANALYSIS",
+   "family": "FILING_FACTS",
+   "originalVerdict": "RP-025 corrected: SK hynix product revenue located in SEC filings",
+   "market": "KR/US",
+   "period": "-",
+   "appliedAt": "carryover-corrections-20261209.json#overrides.000660.KS",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "global-alpha-buffett",
+   "prs": [
+    400,
+    401,
+    402
+   ],
+   "sourcePath": "research/global_alpha_buffett_v1/REPORT-ko.md",
+   "role": "DISCOVERY",
+   "family": "ACADEMIC_FACTOR_PREMIA",
+   "originalVerdict": "French/AQR/JKP long-run value, profitability, momentum premia; era structure",
+   "market": "KR/US",
+   "period": "1926-2026",
+   "appliedAt": "policy-v1.json#routes.KR_K4_GROUP.evidence",
+   "unusedReason": null,
+   "constraints": "academic gross USD; not an implementation result",
+   "corrections": "",
+   "registryCategory": "D"
+  },
+  {
+   "unitId": "gab-investability-iar",
+   "prs": [
+    403
+   ],
+   "sourcePath": "research/iar_etf_v1",
+   "role": "DISCOVERY",
+   "family": "ETF_ALTERNATIVES",
+   "originalVerdict": "SPMO live vs SPY favourable, vs QQQ unfavourable/unconfirmed; SPY80/SPMO20 +0.88pp/yr unconfirmed",
+   "market": "US",
+   "period": "2015-10..2026-09",
+   "appliedAt": "policy-v1.json#routes.US_MOMENTUM_ETF.evidence",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "regime-conditional-alpha",
+   "prs": [
+    404
+   ],
+   "sourcePath": "research/regime_conditional_alpha_v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "REGIME_CONDITIONING",
+   "originalVerdict": "exploratory; K4 1995+ +5.34pp, 2013+ +2.60pp academic",
+   "market": "KR/US",
+   "period": "1995-2026",
+   "appliedAt": "policy-v1.json#routes.KR_K4_GROUP.evidence",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "kr-investable-construction",
+   "prs": [
+    405
+   ],
+   "sourcePath": "research/kr_investable_alpha_construction_v1/REPORT-ko.md",
+   "role": "ALLOCATION_REPLACEMENT",
+   "family": "CONSTRUCTION",
+   "originalVerdict": "in-industry top selection -0.9..-5.0; value 6m hold -4.4; momentum survives 6m hold",
+   "market": "KR",
+   "period": "2017-04..2026-09",
+   "appliedAt": "policy-v1.json#routes.KR_K4_GROUP.rebalance",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "kr-alpha-attribution",
+   "prs": [
+    406
+   ],
+   "sourcePath": "research/kr_alpha_attribution_v1/REPORT-ko.md",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "WITHIN_INDUSTRY_SELECTION",
+   "originalVerdict": "industry +3.35 [0.2,6.7]; within-industry -0.20 [-4.0,2.3]",
+   "market": "KR",
+   "period": "2017-04..2026-09",
+   "appliedAt": "policy-v1.json#counterEvidence.#406",
+   "unusedReason": null,
+   "constraints": "does not prove current attractiveness of any industry",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "kr-industry-economic-alpha",
+   "prs": [
+    407
+   ],
+   "sourcePath": "research/kr_industry_economic_alpha_v1/REPORT-ko.md",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "INDUSTRY_ALLOCATION",
+   "originalVerdict": "independent industry rules 0/7; 2025+ -8.79pp",
+   "market": "KR",
+   "period": "2017-2026",
+   "appliedAt": "policy-v1.json#counterEvidence.#407",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "kr-industry-inflection",
+   "prs": [
+    408
+   ],
+   "sourcePath": "research/kr_industry_inflection_v1/REPORT-ko.md",
+   "role": "ECONOMIC_ANALYSIS",
+   "family": "PRICE_LEADS_EARNINGS",
+   "originalVerdict": "industry price leads public earnings 3-7m; unreflected turn -15.3% [-26.0,-4.2] n=30 (industry level)",
+   "market": "KR",
+   "period": "2013-2026",
+   "appliedAt": "decide.py:counter_evidence",
+   "unusedReason": null,
+   "constraints": "industry-level; not an individual negative-momentum ban (GPT 7538529263)",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "expectation-gap",
+   "prs": [
+    409
+   ],
+   "sourcePath": "research/expectation_gap_alpha_v1/REPORT-ko.md",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "EXPECTATION_FILTER",
+   "originalVerdict": "expectation filter -7.04pp [-26.1,+2.2]; CHEAP -24.7% vs RICH -13.3%",
+   "market": "KR",
+   "period": "2013-2026",
+   "appliedAt": "policy-v1.json#groupBook.noEconomicExclusion",
+   "unusedReason": null,
+   "constraints": "applies to removing group members by past-normal-earnings expectation; not a refutation of independent theses",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "industry-supply-demand",
+   "prs": [
+    410,
+    411
+   ],
+   "sourcePath": "research/industry_supply_demand_v1/phase6b/REPORT-ko.md",
+   "role": "ECONOMIC_ANALYSIS",
+   "family": "CONTRACT_TO_EARNINGS",
+   "originalVerdict": "real contract/guidance info improves profit judgment; past-margin cap missed structural change; no return test",
+   "market": "KR/US",
+   "period": "2013-2026",
+   "appliedAt": "policy-v1.json#thesisTemplate.chain",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "fundamental-expectation-gap",
+   "prs": [
+    413
+   ],
+   "sourcePath": "research/fundamental_expectation_gap_v1/REPORT-ko.md",
+   "role": "ECONOMIC_ANALYSIS",
+   "family": "COMPANY_EXPECTATIONS",
+   "originalVerdict": "8-company price-implied requirements; bearish calls on memory wrong (24m +35.5%)",
+   "market": "KR",
+   "period": "2026-12-07",
+   "appliedAt": "carryover-corrections-20261209.json#overrides",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "integration-414",
+   "prs": [
+    414
+   ],
+   "sourcePath": "docs/research-memory",
+   "role": "PRESERVE_ONLY",
+   "family": "GOVERNANCE",
+   "originalVerdict": "approved heads integrated",
+   "market": "-",
+   "period": "-",
+   "appliedAt": null,
+   "unusedReason": "merge bookkeeping",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "regime-policy",
+   "prs": [
+    415
+   ],
+   "sourcePath": "research/grand_synthesis_v1/INTEGRATED-POLICY-ko.md",
+   "role": "RISK_ENTRY",
+   "family": "MARKET_RISK_TIMING",
+   "originalVerdict": "risk reduction did not convert to excess return; KR date gap not filled; policy candidate KODEX200+K4 satellite, SPY80/SPMO20",
+   "market": "KR/US",
+   "period": "2017-2026",
+   "appliedAt": "backtest-protocol-v1.json#controls",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "kr-vmp-model-portfolio",
+   "prs": [
+    416
+   ],
+   "sourcePath": "research/kr_vmp_model_portfolio_v1/build.py",
+   "role": "DISCOVERY",
+   "family": "KR_K4_GROUP",
+   "originalVerdict": "JKP K4 (OCF/P, 12-1, OP/BE top terciles), capped VW, 165 names, signal 2026-12-01",
+   "market": "KR",
+   "period": "2026-12-01",
+   "appliedAt": "manifest-20261209.json#inputs.krGroupBook",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "active-alpha-us-book",
+   "prs": [
+    416,
+    418
+   ],
+   "sourcePath": "research/active_alpha_portfolio_v1/us_book.py",
+   "role": "DISCOVERY",
+   "family": "US_MOMENTUM_GROUP",
+   "originalVerdict": "risk-adjusted momentum replica 100 names; 2-of-3 value/profit book development only",
+   "market": "US",
+   "period": "2026-12-07",
+   "appliedAt": "manifest-20261209.json#inputs.usGroupBook",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "research-memory",
+   "prs": [
+    412,
+    417,
+    418
+   ],
+   "sourcePath": "docs/research-memory/WORKING-PRINCIPLES.md",
+   "role": "PRESERVE_ONLY",
+   "family": "GOVERNANCE",
+   "originalVerdict": "working principles",
+   "market": "-",
+   "period": "-",
+   "appliedAt": null,
+   "unusedReason": "process documents",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "active-alpha-policy",
+   "prs": [
+    419
+   ],
+   "sourcePath": "research/active_alpha_policy_v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "POLICY_PRECEDENT",
+   "originalVerdict": "preserved comparison; unverified normalization rule over-claimed academic K4 excess",
+   "market": "KR/US",
+   "period": "2026-12",
+   "appliedAt": "policy-v1.json#corrections",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "GPT review of #419",
+   "registryCategory": null
+  },
+  {
+   "unitId": "opportunity-round1-2",
+   "prs": [
+    420,
+    422
+   ],
+   "sourcePath": "research/investment_opportunities_v1/REPORT-round2-ko.md",
+   "role": "ECONOMIC_ANALYSIS",
+   "family": "COMPANY_EXPECTATIONS",
+   "originalVerdict": "38 prior economic reviews",
+   "market": "KR/US",
+   "period": "2026-12-01..08",
+   "appliedAt": "carryover-corrections-20261209.json#overrides",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "technical-sar",
+   "prs": [
+    421
+   ],
+   "sourcePath": "research/technical_analysis_v1",
+   "role": "COUNTER_EVIDENCE_DATA_CONSTRAINT",
+   "family": "TECHNICAL",
+   "originalVerdict": "readiness only; no performance",
+   "market": "KR/US",
+   "period": "-",
+   "appliedAt": null,
+   "unusedReason": "readiness only (GPT: not performance)",
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "evidence-linked",
+   "prs": [
+    423
+   ],
+   "sourcePath": "research/investment_opportunities_v1/integrate-existing-evidence.cjs",
+   "role": "DISCOVERY",
+   "family": "JOIN",
+   "originalVerdict": "group-book members joined with economic notes",
+   "market": "KR/US",
+   "period": "2026-12-09",
+   "appliedAt": "decide.py:join_candidates",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "",
+   "registryCategory": null
+  },
+  {
+   "unitId": "research-driven-selection",
+   "prs": [
+    424
+   ],
+   "sourcePath": "research/investment_opportunities_v1/apply_research_routes.py",
+   "role": "ALLOCATION_REPLACEMENT",
+   "family": "ROUTE_RULES",
+   "originalVerdict": "route rules; corrected by GPT 7538529263 (price cap, blanket #409, independent theses capped)",
+   "market": "KR/US",
+   "period": "2026-12-09",
+   "appliedAt": "decide.py:direct_level",
+   "unusedReason": null,
+   "constraints": "",
+   "corrections": "price direction attribute not cap; #409 scope; independent theses can reach buy",
+   "registryCategory": null
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "studyId": "integrated-decision-backtest-v1",
+ "status": "PREREGISTRATION_DRAFT_NOT_APPROVED",
+ "evidenceClass": "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_HISTORY",
+ "question": "Does the integrated repeatable policy beat the investable ETFs and the quant-only control on net-of-cost, net-of-tax performance, and does the economic (AI) layer add an increment?",
+ "frozenBeforeOutcomes": "2026-12-09; no historical return of any cell below has been computed or viewed for this study",
+ "phaseDException": {
+  "fact": "KR Alpha Atlas Phase D (#217) closed Korean historical discovery on the price/financial/volume information set; K4 uses the same information",
+  "scope": "cells KR_A and KR_B only, as development evidence on exposed history; no claim of independent out-of-sample evidence",
+  "requires": "explicit owner approval naming this protocol SHA-256 and runner SHA-256"
+ },
+ "noRerun": [
+  "Top120 K4-family books already measured in INTEGRATED-POLICY §4.2 (#405/#406/#415)",
+  "IAR SPY/QQQ/SPMO common-life comparison (#403)",
+  "every sealed study in docs/results"
+ ],
+ "controls": {
+  "KR": ["KODEX 200 official total return (Samsung AM closes and distributions; replay-v16 KODEX is NOT used: +2.22pp/yr distribution double count)", "QUANT_ONLY_K4 (#416 construction without the accounting leg block) on the same candidate set", "same-population cap-weighted (KOSPI200 proxy)"],
+  "US": ["SPY (official)", "QQQ (competitor)", "SPMO over its common life (from 2015-10)", "all from IAR #403; not recomputed"],
+  "commonAssumptions": "same starting capital, monthly execution at next session close, KRW base for KR, USD for US with USDKRW stated separately; KR sell tax and commission from build.py; half-spread 10bp stated as an assumption; ETF expense ratios inside ETF returns only; no double counting of tax, spread, fees or US deferral"
+ },
+ "cells": {
+  "KR_A_PRIMARY": {"policy": "INTEGRATED_K4_LEG_BLOCK", "vs": "KODEX 200 official TR", "status": "NOT_READY", "why": ["return basis decision", "22 terminated names without consideration", "historical NYSE breakpoints and USDKRW vintages for build.py"]},
+  "KR_B_ABLATION_ECONOMIC_LAYER": {"policy": "INTEGRATED_K4_LEG_BLOCK", "vs": "QUANT_ONLY_K4", "status": "NOT_READY", "why": ["same as KR_A"]},
+  "KR_C_SAME_EXPOSURE": {"status": "NOT_APPLICABLE", "why": "the policy has no market timing; both paths are fully invested every month"},
+  "KR_D_ATTRIBUTION": {"status": "DESCRIPTIVE_IF_KR_A_RUNS", "what": "industry allocation vs within-industry selection (#406 method), Samsung+Hynix weight, cost x2"},
+  "US_ETF": {"status": "NO_NEW_RUN", "cite": "research/iar_etf_v1 (#403)"},
+  "US_DIRECT_STOCKS": {"status": "NOT_READY", "why": ["no US daily price ledger on signal-history", "212 of 324 departed S&P identities unpriced (v2.27)"]},
+  "AI_LAYER_HISTORICAL": {"status": "NOT_TESTED", "why": "no rights-cleared point-in-time document corpus; a current model can know later history and a past-dated prompt does not establish PIT; current judgments are never projected backward"},
+  "AI_LAYER_PROSPECTIVE": {"status": "SHADOW_SNAPSHOT_PREPARED", "paths": ["QUANT_ONLY", "INTEGRATED", "AI_ONLY"], "recording": "automatic ledger recording requires separate owner approval"}
+ },
+ "metrics": {
+  "primary": "annualised net-of-cost return difference vs the cell's control, monthly paired, circular block bootstrap (block 6, 2000 draws, seed 20261209)",
+  "reported": ["CAGR before cost, after cost, after tax (KR 0 capital-gains tax on listed large caps for individuals below threshold; US 22% realised for direct US stocks vs deferred inside ETFs)", "annual and cumulative excess", "MDD", "Sharpe and Sortino (rf = KRW cash proxy stated)", "turnover one-way", "effective N and max weight", "rolling 6/12/24/36/60m win rate with overlap dependence stated", "up/down/sideways months of the control", "event-exclusion robustness: drop the single best and worst 12 months", "feasibility by capital 10m/30m/100m/300m/1bn KRW using build.share_plan"],
+  "edgeSplit": "arithmetic selection vs compounding term reported separately (v2.11 selection-value)",
+  "attribution": "universe carry vs selection spread kept separate (v2.7)"
+ },
+ "passCriteria": {
+  "SUPPORTED_DEVELOPMENT": "point estimate > 0 and 95% interval excludes 0",
+  "DIRECTIONAL": "point estimate > 0 and interval contains 0",
+  "NOT_SUPPORTED": "point estimate <= 0",
+  "riskReadingSeparate": "MDD difference vs control is reported beside, never combined into one score",
+  "neverIndependentOOS": true
+ },
+ "power": {"formula": "MDE ~= 2.8 x TE / sqrt(years)", "illustration": "TE 8-12%/yr over 9.6 years gives MDE about 7-11pp/yr; the historical KR cells are underpowered for effects below that"},
+ "multipleComparisons": "one primary cell per market; KR_B ablation reported with Holm over {KR_A, KR_B}",
+ "dataEligibility": {
+  "returnBasis": {"decision": "OWNER", "options": ["A: price return both sides (KRX bars vs KOSPI200 price index)", "B: replay-v16 partial-distribution closes vs official KODEX TR (bias against the portfolio, 0~0.6pp/yr per INTEGRATED-POLICY)", "C: build a KR dividend history first (data build)"]},
+  "blockers": [
+   "KR 22 terminated securities: TERMINATION_TYPE_UNRESOLVED (a path holding one is BLOCKED, never zero-filled)",
+   "KODEX distribution double count in replay-v16: use the official series",
+   "#415 KR date gap: not filled, not retried; affected months are reported as gaps",
+   "build.py uses NYSE breakpoints of 2026-09 and USDKRW of 2026-11-23: historical vintages needed",
+   "#424 missing 12-1 for non-members: now UNKNOWN unless a price directory is supplied (never 0)",
+   "#424 US review queue absent: fixed (decide.py builds a US queue)",
+   "Codex #423: US financial period mismatch 95/100, 9 missing, 58 price blanks: US_VALUE_PROFIT book quarantined (development only, not used for decisions)"
+  ],
+  "pit": ["PIT KOSPI universe monthly (ledger/universe/kr)", "DART receipt-date availableFrom", "corporate actions by listed-share change (Phase B rule)", "tradability: ADV60 from KRX bars"]
+ },
+ "paidDataWorthCost": ["KR dividend history for total return (only if option C)", "US PIT prices with delisting returns (only if a US direct-stock history is wanted)", "memory contract-price history (TrendForce) for AI-memory theses"],
+ "execution": {"runner": "research/integrated_decision_tool_v1/backtest_runner.py", "authorization": "docs/research-program/authorizations/integrated-decision-backtest-v1.json (absent)", "oneShot": true}
+}

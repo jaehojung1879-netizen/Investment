@@ -1,0 +1,1966 @@
+{
+ "schema": "theses-v1",
+ "asOf": "2026-12-09",
+ "analyst": {
+  "role": "Claude (Claude Code session)",
+  "session": "https://claude.ai/code/session_01UtFTvfS7788qdEsBWNfXvc",
+  "instruction": "GitHub #292 comment 7538529263",
+  "modelIdentifier": "withheld from repository artifacts by repository rule; recorded in session metadata",
+  "responseText": "this file (thesis fields are the response text)"
+ },
+ "theses": [
+  {
+   "ticker": "017670.KS",
+   "name": "SK텔레콤",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "DEEP",
+   "status": "CONDITIONAL",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "규제 과점 통신의 안정 현금흐름과 해킹 사고(2025) 이후 이익·배당 정상화. 수익원은 배당(분기 830원)과 낮은 배수의 정상화.",
+   "chain": "가입자 ARPU·해지율 → 이동통신 매출 → 감가상각·마케팅비 후 영업이익(3개 분기 연속 5,000억원대) → 설비투자·리스 후 FCF → 분기 배당 830원(연 3,320원, 시가 4.9%)",
+   "currentState": "3Q26 연결 매출 4.50조, 영업이익 5,523억(+1,040% YoY, 기저효과), 순이익 4,118억; 3Q 배당 830원 재개",
+   "priceRequires": "시총 14.41조, 순이익 연 1.5~1.6조 가정 시 PER 약 9배. 이익 정체와 배당 유지면 현재 가격이 설명된다; 추가 성장 가정 불필요",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "순이익 1.2조 × PER 7 = 8.4조 (−42%): 추가 보안사고·과징금·요금 규제",
+    "base": "1.55조 × 9 = 14.0조 (−3%) + 배당 연 4.9%",
+    "bull": "1.7조 × 11 = 18.7조 (+30%): AI 데이터센터 매출 기여"
+   },
+   "alternatives": "KT·LG유플러스(같은 규제 위험), KODEX 200 고배당. 은행지주(CET1 기반 환원) 대비 배당 수준은 비슷하고 성장 낮음",
+   "risks": [
+    "2025 해킹 관련 과징금·소송 잔여 부채",
+    "5G 포화와 요금 인하 정책",
+    "AI DC 투자 확대 시 FCF 감소"
+   ],
+   "falsifiers": [
+    {
+     "id": "SKT-F1",
+     "metric": "quarterly DPS (KRW)",
+     "comparator": "<",
+     "threshold": 830,
+     "unit": "KRW",
+     "source": "DART 배당결정 공시",
+     "checkAt": "each quarterly dividend decision",
+     "observed": null
+    },
+    {
+     "id": "SKT-F2",
+     "metric": "consolidated operating profit, two consecutive quarters (KRW bn)",
+     "comparator": "<",
+     "threshold": 400,
+     "unit": "KRW bn",
+     "source": "분기 실적 공시",
+     "checkAt": "4Q26 results (2027-02)",
+     "observed": null
+    },
+    {
+     "id": "SKT-F3",
+     "metric": "new personal-data breach or penalty disclosure (KRW bn)",
+     "comparator": ">",
+     "threshold": 100,
+     "unit": "KRW bn",
+     "source": "DART 수시공시·PIPC",
+     "checkAt": "event-driven",
+     "observed": null
+    }
+   ],
+   "conditions": [
+    "2026년 FCF(설비투자·리스원금 차감)가 배당총액 약 7,130억원 이상",
+    "해킹 관련 추가 충당금 1,000억원 미만"
+   ],
+   "horizon": "24~60개월(배당 복리)",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적·2027 배당정책"
+   },
+   "referencePrice": {
+    "value": 67100,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [
+    {
+     "title": "SKT 3분기 영업익 5523억원",
+     "url": "https://www.ddaily.co.kr/page/view/2026110410485744121",
+     "published": "2026-11-04",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    },
+    {
+     "title": "SK텔레콤 3분기 실적 발표",
+     "url": "https://news.sktelecom.com/232790",
+     "published": "2026-11-04",
+     "accessed": "2026-12-09",
+     "tier": "COMPANY_RELEASE"
+    }
+   ],
+   "uncertainty": "순이익 연환산과 주식수(시총/가격)는 추정. FCF·리스 원금 미확인",
+   "aiChange": "K4 다리(ocf·mom)만으로는 '선정 이유'였다. AI 분석은 배당 재개·이익 회복의 사슬과 철회 조건을 추가했고 직접 보유 후보(조건부)로 올렸다. 해킹 잔여 부채 확인 전에는 충분 판정을 하지 않는다.",
+   "cluster": "KR_TELECOM",
+   "priorReview": null
+  },
+  {
+   "ticker": "066570.KS",
+   "name": "LG전자",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "DEEP",
+   "status": "CONDITIONAL",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "가전·TV 순환 사업 위에 전장(VS)과 HVAC·AI 데이터센터 냉각(AIDC)의 B2B 수주가 이익 구성을 바꾸는 중. 수익원은 낮은 배수에서 B2B 비중 상승에 따른 재평가.",
+   "chain": "AIDC 냉각 수주(3Q 누적 3조원+) → 2027년 매출 인식 → ES본부 마진(3Q 4.0%: 872억/2.17조) → 연결 영업이익 → 지배주주 순이익(이노텍 소수지분 차감)",
+   "currentState": "3Q26 매출 23.83조(+8.9%), 영업이익 7,818억(+13.5%); 1~3Q 영업이익 4.03조(+55.9%); TV 흑자전환; VS 7개 분기 연속 한 자릿수 중반 이익률",
+   "priceRequires": "시총(보통주) 24.87조. 지배순이익 연 2.0~2.5조 가정 시 PER 10~12배. 현재 가격은 이익 정체 수준을 반영; AIDC 성장은 일부만 반영된 것으로 판단(미검증)",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "지배순이익 1.6조 × PER 9 = 14.4조 (−42%): 관세·중국 가전 경쟁·이노텍 부진",
+    "base": "2.2조 × 11 = 24.2조 (−3%)",
+    "bull": "2.8조 × 13 = 36.4조 (+46%): AIDC·HVAC 매출 확대와 마진 유지"
+   },
+   "alternatives": "HD현대일렉트릭·LS ELECTRIC(같은 AI 인프라 수요, 더 높은 배수), 삼성전자 가전. KODEX 200 대비 AI 메모리 비노출 AI 인프라 경로",
+   "risks": [
+    "관세와 북미 가전 가격 경쟁",
+    "AIDC 수주의 매출·마진 전환 지연(신사업 비용 3Q에 이미 부담)",
+    "LG이노텍 실적 변동",
+    "우선주·보통주 구분"
+   ],
+   "falsifiers": [
+    {
+     "id": "LGE-F1",
+     "metric": "ES division operating margin (%)",
+     "comparator": "<",
+     "threshold": 3.0,
+     "unit": "%",
+     "source": "분기 실적 IR",
+     "checkAt": "each quarter",
+     "observed": null
+    },
+    {
+     "id": "LGE-F2",
+     "metric": "AIDC cumulative orders (KRW tn) by 2Q27",
+     "comparator": "<",
+     "threshold": 3.0,
+     "unit": "KRW tn",
+     "source": "IR·보도",
+     "checkAt": "2Q27 results",
+     "observed": null
+    },
+    {
+     "id": "LGE-F3",
+     "metric": "consolidated operating profit FY2026 (KRW tn)",
+     "comparator": "<",
+     "threshold": 4.3,
+     "unit": "KRW tn",
+     "source": "4Q26 잠정실적",
+     "checkAt": "2027-01",
+     "observed": null
+    }
+   ],
+   "conditions": [
+    "2026 지배주주 순이익 2.0조원 이상 확인(사업보고서)",
+    "AIDC 수주의 2027 매출 인식 일정 공시"
+   ],
+   "horizon": "12~36개월",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-01",
+    "event": "4Q26 잠정실적"
+   },
+   "referencePrice": {
+    "value": 152700,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [
+    {
+     "title": "LG전자 3분기 누적 영업이익 4조 첫 돌파",
+     "url": "https://www.etnews.com/20261007000259",
+     "published": "2026-10-07",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    },
+    {
+     "title": "LG Electronics Q3 2026 results",
+     "url": "https://www.lg.com/global/newsroom/news/corporate/lg-electronics-releases-third-quarter-2026-financial-results/",
+     "published": "2026-10-28",
+     "accessed": "2026-12-09",
+     "tier": "COMPANY_RELEASE"
+    }
+   ],
+   "uncertainty": "지배주주 순이익·순현금·인도법인 지분가치 미확인. 시나리오는 가정 격자",
+   "aiChange": "K4는 가치·모멘텀 다리로 선정했다. AI 분석은 이익 구성 변화(AIDC 수주)를 명시하고 AI 인프라 군집(HD현대일렉트릭 등)과의 경제적 중복을 기록했다.",
+   "cluster": "AI_INFRA_POWER_COOLING",
+   "priorReview": null
+  },
+  {
+   "ticker": "011200.KS",
+   "name": "HMM",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "DEEP",
+   "status": "OBSERVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "운임 급등(중동 공급 차질) 시기의 현금 축적과 배당성향 30% 이상 환원. 이익이 순환적이라 정상 운임으로의 회귀가 가격의 핵심 변수.",
+   "chain": "SCFI(3Q 평균 3,388, YoY 2배) → 컨테이너 운임(평균 $1,953, +54.9%) → 영업이익 1.39조(이익률 34%) → 현금 축적 → 배당성향 30%+",
+   "currentState": "3Q26 매출 4.13조(+52%), 영업이익 1.39조(+370%), 순이익 1.54조(국내 보도; 한 영문 보도는 순손실로 상충)",
+   "priceRequires": "시총 21.65조. 연환산 이익으로는 PER 약 5배지만 순환 고점 이익. 순현금 규모가 가격의 하방을 결정(미확인)",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "SCFI 1,500 회귀, 영업이익 연 0.3조, P/B 0.6 → −30% 내외",
+    "base": "운임 점진 하락, 현금 유지 → 0~−10% + 배당",
+    "bull": "차질 장기화 → +25%"
+   },
+   "alternatives": "팬오션·해외 선사(머스크 등). 순환 이익이라 KODEX 200 대비 독립 매력 불명확",
+   "risks": [
+    "신조선 인도로 인한 공급 과잉(운임 정상화)",
+    "산업은행·해진공 지분 매각 물량",
+    "순이익 수치 상충(국내 이익 vs 영문 손실)"
+   ],
+   "falsifiers": [
+    {
+     "id": "HMM-F1",
+     "metric": "SCFI quarterly average",
+     "comparator": "<",
+     "threshold": 2000,
+     "unit": "index",
+     "source": "SSE",
+     "checkAt": "each quarter",
+     "observed": null
+    },
+    {
+     "id": "HMM-F2",
+     "metric": "shareholder return policy payout (%)",
+     "comparator": "<",
+     "threshold": 30,
+     "unit": "%",
+     "source": "DART",
+     "checkAt": "2027-02",
+     "observed": null
+    }
+   ],
+   "conditions": [
+    "순현금·자기자본 공시 확인",
+    "순이익 상충 해소(분기보고서 원문)"
+   ],
+   "horizon": "6~12개월(순환)",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적·배당"
+   },
+   "referencePrice": {
+    "value": 22950,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [
+    {
+     "title": "HMM 3분기 영업이익 370% 급증",
+     "url": "https://news.mtn.co.kr/article/2026111217440690939",
+     "published": "2026-11-12",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    },
+    {
+     "title": "HMM Co. Slips To Loss In Q3 (상충)",
+     "url": "https://www.nasdaq.com/articles/hmm-co-slips-loss-q3",
+     "published": "2026-11",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "순이익 부호 상충, 순현금 미확인",
+   "aiChange": "K4(ocf·mom)는 운임 고점의 현금흐름을 가치로 읽는다. AI 분석은 이익이 비반복적임을 표시해 직접 보유 근거에서 제외했다. 그룹 장부 편입은 유지(#409).",
+   "cluster": "KR_SHIPPING",
+   "priorReview": null
+  },
+  {
+   "ticker": "042700.KS",
+   "name": "한미반도체",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "DEEP",
+   "status": "PRICE_UNATTRACTIVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "HBM 적층용 TC 본더 점유율과 50% 영업이익률. 수익원은 HBM 세대 전환마다 장비 교체 수요.",
+   "chain": "메모리 3사 HBM 증설 → TC 본더 주문 → 매출(3Q 1,810억, +8.9%) → 영업이익률 50.2% → 순이익",
+   "currentState": "3Q26 매출 1,810억, 영업이익 908억(+33.9%); 일부 매출 인식 4Q로 이연",
+   "priceRequires": "시총 16.53조. 연 영업이익 3,500~4,000억 가정 시 PER 약 45~50배. 현재 가격은 수년간 연 30% 내외 이익 성장과 점유율 유지를 요구",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "하이브리드 본딩 전환·경쟁(한화·ASMPT)으로 이익 정체, PER 25 → −50%",
+    "base": "이익 연 25% 성장, 배수 하락 → −10~+10%",
+    "bull": "HBM4E 본더 독점 유지 → +30%"
+   },
+   "alternatives": "SK하이닉스·삼성전자(같은 AI 메모리 수요의 원천 노출, 낮은 배수)",
+   "risks": [
+    "고객 집중(하이닉스·마이크론)",
+    "하이브리드 본딩 기술 전환",
+    "경쟁사 진입"
+   ],
+   "falsifiers": [
+    {
+     "id": "HMS-F1",
+     "metric": "quarterly operating margin (%)",
+     "comparator": "<",
+     "threshold": 35,
+     "unit": "%",
+     "source": "분기 실적",
+     "checkAt": "each quarter",
+     "observed": null
+    }
+   ],
+   "conditions": [],
+   "horizon": "12~24개월",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적(이연 매출 반영)"
+   },
+   "referencePrice": {
+    "value": 173400,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [
+    {
+     "title": "한미반도체 3분기 영업익 34%↑",
+     "url": "https://biz.sbs.co.kr/amp/article/20000343257",
+     "published": "2026-10-30",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "2026 HBM4 신규 수주 규모·고객 미확인",
+   "aiChange": "K4(mom·opbe)가 선정. AI 분석은 가격 요구 성장률이 메모리 기업보다 높다는 점에서 직접 보유 매력이 낮다고 판단했다. 그룹 장부 편입은 유지.",
+   "cluster": "AI_MEMORY",
+   "priorReview": null
+  },
+  {
+   "ticker": "028050.KS",
+   "name": "삼성E&A",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "DEEP",
+   "status": "OBSERVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "화공 플랜트 수주잔고(27.2조)와 자사주 6,900억 매입·소각. 3Q 이익률 17.2%가 정상 수준인지가 핵심.",
+   "chain": "중동·미국 가스 프로젝트 수주 → 진행률 매출 → 원가 정산 → 영업이익 → 자사주 소각",
+   "currentState": "3Q26 매출 2.91조(+45.8%), 영업이익 5,006억(+183.6%), 영업외 순손실 2,019억; 수주잔고 27.2조",
+   "priceRequires": "시총 11.92조. 2026 영업이익 1.4조 목표 기준 약 PER 11배, 정상 EPC 이익률(7~9%) 기준 PER 16~20배",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "이익률 정상화(8%)·영업외손실 반복 → −35%",
+    "base": "이익률 10~12% 유지 → −10~0% + 소각",
+    "bull": "이익률 15% 지속·대형 수주 → +25%"
+   },
+   "alternatives": "현대건설·GS건설, 미국 EPC(Fluor). 12-1 수익률 +141%로 가격이 이미 이익 급증을 반영",
+   "risks": [
+    "일회성 정산 이익 가능성",
+    "영업외 손실 원인 미상",
+    "수주 마진 품질"
+   ],
+   "falsifiers": [
+    {
+     "id": "SEA-F1",
+     "metric": "quarterly operating margin (%)",
+     "comparator": "<",
+     "threshold": 8,
+     "unit": "%",
+     "source": "분기 실적",
+     "checkAt": "each quarter",
+     "observed": null
+    }
+   ],
+   "conditions": [
+    "3Q 이익률의 일회성 여부(분기보고서 원문)",
+    "영업외 손실 원인 확인"
+   ],
+   "horizon": "12~24개월",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-01",
+    "event": "4Q26 실적·2027 가이던스"
+   },
+   "referencePrice": {
+    "value": 60800,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [
+    {
+     "title": "삼성E&A 3분기 영업이익률 17.2%",
+     "url": "https://sateconomy.co.kr/news/view/1065587484141309",
+     "published": "2026-10-22",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    },
+    {
+     "title": "SAMSUNG E&A Q3 OP +183.6%",
+     "url": "https://view.asiae.co.kr/en/article/2026102208481466652",
+     "published": "2026-10-22",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "신규수주 집계 기사별 상충(12조 vs 17조)",
+   "aiChange": "AI 분석은 정상 이익률 문제를 명시해 관찰로 분류. 그룹 편입 유지.",
+   "cluster": "KR_EPC",
+   "priorReview": null
+  },
+  {
+   "ticker": "010950.KS",
+   "name": "S-Oil",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "DEEP",
+   "status": "PRICE_UNATTRACTIVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "중동 공급 차질에 따른 정제마진 급등과 윤활유 호조. 샤힌(석유화학) 2027 가동은 공급 과잉 산업으로의 투자.",
+   "chain": "정제마진 → 정유 영업이익(6,904억) + 윤활(이익의 절반 이상) → 연결 영업이익 1.41조 → 샤힌 투자(올해 1.56조) → 순차입 7.59조",
+   "currentState": "3Q26 매출 11.97조(+42%), 영업이익 1.41조(+514%), 순이익 1.44조(외환·파생 이익 6,097억 포함)",
+   "priceRequires": "시총 11.62조 + 순차입 7.59조 = EV 약 19.2조. 고점 마진 기준 낮아 보이나 정상 정제마진·석화 적자 시 배수 높음",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "정제마진 정상화 + 샤힌 초기 적자 → −35%",
+    "base": "−10%",
+    "bull": "공급 차질 장기화 → +20%"
+   },
+   "alternatives": "MPC·VLO(미국 정제, 같은 마진 군집), SK이노베이션",
+   "risks": [
+    "정제마진 정상화",
+    "석유화학 공급과잉 속 샤힌 가동",
+    "순차입 증가"
+   ],
+   "falsifiers": [
+    {
+     "id": "SOIL-F1",
+     "metric": "net debt (KRW tn)",
+     "comparator": ">",
+     "threshold": 9.0,
+     "unit": "KRW tn",
+     "source": "분기보고서",
+     "checkAt": "each quarter",
+     "observed": null
+    }
+   ],
+   "conditions": [],
+   "horizon": "6~12개월(순환)",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적·샤힌 가동"
+   },
+   "referencePrice": {
+    "value": 103200,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [
+    {
+     "title": "에쓰오일 3분기 영업익 1.4조",
+     "url": "https://zdnet.co.kr/view?no=20261102173253",
+     "published": "2026-11-02",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    },
+    {
+     "title": "S-Oil 3분기 1조4067억",
+     "url": "https://www.ceoscoredaily.com/page/view/2026110217081881050",
+     "published": "2026-11-02",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "정상 정제마진 수준 미확정",
+   "aiChange": "그룹(mom·opbe) 편입 유지, 직접 보유는 순환 고점과 석화 투자로 매력 부족.",
+   "cluster": "REFINING",
+   "priorReview": null
+  },
+  {
+   "ticker": "003490.KS",
+   "name": "대한항공",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "DEEP",
+   "status": "OBSERVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "아시아나 합병(2026-12) 후 노선·정비·조달 시너지. 높은 부채비율로 주주 귀속 현금 경로는 약함.",
+   "chain": "여객·화물 단가 → 별도 영업이익 → 아시아나 연결 적자 차감 → 차입 상환 → 주주 환원 여력",
+   "currentState": "3Q26 매출 5.04조(분기 최대), 영업이익 4,212억(+12%); 누적 영업이익 −31.2%(아시아나); 총차입 24.9조, 부채비율 358.8%(1개 보도)",
+   "priceRequires": "시총 11.49조. 합병 시너지가 가격에 일부 반영된 것으로 보이나 부채 축소 경로가 주주 수익을 좌우",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "유가 상승·통합 비용 → −30%",
+    "base": "0~+10%",
+    "bull": "시너지 조기 실현·부채비율 250% 이하 → +30%"
+   },
+   "alternatives": "아시아나 합병 이후 단일 국적사. 해외 항공사 대비 비교 미실시",
+   "risks": [
+    "부채비율",
+    "유가·환율",
+    "통합 비용"
+   ],
+   "falsifiers": [
+    {
+     "id": "KAL-F1",
+     "metric": "debt ratio (%)",
+     "comparator": ">",
+     "threshold": 400,
+     "unit": "%",
+     "source": "분기보고서",
+     "checkAt": "each quarter",
+     "observed": null
+    }
+   ],
+   "conditions": [
+    "2027 통합 후 영업이익 가이던스",
+    "부채비율 공시 확인"
+   ],
+   "horizon": "24~36개월",
+   "validUntil": "2027-03-31",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적·합병 완료"
+   },
+   "referencePrice": {
+    "value": 31200,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [
+    {
+     "title": "대한항공 3분기 영업이익 4212억",
+     "url": "https://news.mtn.co.kr/article/2026101516173926933",
+     "published": "2026-10-15",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    },
+    {
+     "title": "IB토마토 부채비율 358.8%",
+     "url": "https://www.ibtomato.com/View.aspx?no=20328&type=1",
+     "published": "2026-10",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "부채비율 1개 출처",
+   "aiChange": "K4 ocf 다리는 리스 회계로 OCF가 커지는 구조. AI 분석은 주주 현금 경로를 따로 보고 관찰로 둔다.",
+   "cluster": "KR_AIRLINE",
+   "priorReview": null
+  },
+  {
+   "ticker": "282330.KS",
+   "name": "BGF리테일",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "DEEP",
+   "status": "OBSERVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "편의점 CU의 안정 이익과 낮은 배수. 그러나 리스(IFRS16)로 OCF가 부풀려져 K4 가치 다리 판독이 과대.",
+   "chain": "점포수·점당 매출 → 가맹 수익 → 영업이익(3Q 1,008억) → 리스원금·설비투자 차감 → FCF → 배당",
+   "currentState": "3Q26 매출 2.52조(+2.1%), 영업이익 1,008억(+3.2%), 순이익 742억(−6.4%); 외국인 매출 +66.8%",
+   "priceRequires": "시총 2.28조. 지배순이익 연 2,000~2,500억 가정 시 PER 9~11배. 성장 정체가 반영된 가격",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "최저임금·점포 포화 → −25%",
+    "base": "0~+10% + 배당",
+    "bull": "관광 수요·중대형 점포 → +30%"
+   },
+   "alternatives": "GS리테일. K4 그룹 장부가 이미 세 다리로 보유",
+   "risks": [
+    "점포 포화",
+    "인건비",
+    "리스 부채"
+   ],
+   "falsifiers": [
+    {
+     "id": "BGF-F1",
+     "metric": "operating profit YoY, two consecutive quarters (%)",
+     "comparator": "<",
+     "threshold": -5,
+     "unit": "%",
+     "source": "분기 실적",
+     "checkAt": "each quarter",
+     "observed": null
+    }
+   ],
+   "conditions": [
+    "리스원금 차감 FCF/시총 5% 이상 확인"
+   ],
+   "horizon": "24~60개월",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적"
+   },
+   "referencePrice": {
+    "value": 131800,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [
+    {
+     "title": "BGF리테일 3분기 영업익 1008억",
+     "url": "https://biz.sbs.co.kr/amp/article/20000344505",
+     "published": "2026-11-05",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "점포수·FCF 미확인",
+   "aiChange": "세 다리 모두 해당하는 그룹 종목. 직접 보유는 그룹 보유 이상의 독립 논거가 없어 관찰. 리스 회계 OCF 과대는 해당 다리의 경고로 기록.",
+   "cluster": "KR_RETAIL",
+   "priorReview": null
+  },
+  {
+   "ticker": "021240.KS",
+   "name": "코웨이",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "DEEP",
+   "status": "OBSERVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "렌탈 구독 매출과 해외(말레이시아·미국) 성장. 이익은 늘지만 영업현금흐름이 음(−2,158억 누적)이라 이익과 현금이 괴리.",
+   "chain": "렌탈 계정 순증(국내 21.4만) → 렌탈 매출 → 영업이익(이익률 18.3%) → 금융리스 채권 증가 → OCF 음수 → 배당·자사주",
+   "currentState": "3Q26 매출 1.43조(+13.7%), 영업이익 2,608억(+7.3%), 순이익 1,115억(−36.6%), 해외법인 매출 5,918억(+26.2%)",
+   "priceRequires": "시총 6.94조. 영업이익 연 1.0조 가정 시 EV/영업이익 약 8배(순차입 미확인). 현금 전환이 정상이면 저평가 후보",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "말레이시아 둔화·채권 부실 → −30%",
+    "base": "+0~15%",
+    "bull": "해외 성장 지속·현금 전환 개선 → +35%"
+   },
+   "alternatives": "SK매직(비상장), 청호. KODEX 200 비편입 성격",
+   "risks": [
+    "현금 전환(OCF 음수)",
+    "순이익 급감 원인 미상",
+    "말레이시아 집중",
+    "대주주(넷마블) 재무"
+   ],
+   "falsifiers": [
+    {
+     "id": "CWY-F1",
+     "metric": "cumulative operating cash flow FY2026 (KRW bn)",
+     "comparator": "<",
+     "threshold": 0,
+     "unit": "KRW bn",
+     "source": "사업보고서",
+     "checkAt": "2027-03",
+     "observed": null
+    }
+   ],
+   "conditions": [
+    "순이익 −36.6% 원인 확인",
+    "OCF 음수의 구성(금융리스 채권) 확인"
+   ],
+   "horizon": "24~36개월",
+   "validUntil": "2027-03-31",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적"
+   },
+   "referencePrice": {
+    "value": 98100,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [
+    {
+     "title": "코웨이 해외 매출 26% 급증",
+     "url": "https://biz.sbs.co.kr/amp/article/20000344736",
+     "published": "2026-11-06",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    },
+    {
+     "title": "코웨이 3분기 누적 영업현금흐름",
+     "url": "https://ceoscoredaily.com/page/view/2026112610561078850",
+     "published": "2026-11-26",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "순이익 하락과 OCF 음수 원인 미확인",
+   "aiChange": "그룹(mom·opbe) 종목. AI 분석은 '매출·이익 증가 ≠ 현금 증가'를 확인해 조건부가 아닌 관찰로 둔다.",
+   "cluster": "KR_CONSUMER_RENTAL",
+   "priorReview": null
+  },
+  {
+   "ticker": "353200.KS",
+   "name": "대덕전자",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "DEEP",
+   "status": "OBSERVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "AI 가속기·네트워크용 FC-BGA·MLB 기판 가격·믹스 상승. 1.4조원 증설이 2027 2~3Q부터 반영.",
+   "chain": "AI 서버 수요 → FC-BGA/MLB 주문·가격 → 매출(3Q 4,181억) → 영업이익(약 879억) → 증설 1.4조(시총의 34%)",
+   "currentState": "3Q26 영업이익 약 879억(+259%, 증권사 요약; 확정치 미확인)",
+   "priceRequires": "시총 4.1조. 영업이익 연 3,500억 가정 시 PER 약 15배. 대규모 증설의 수익성 유지가 전제",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "증설 후 가격 하락 → −40%",
+    "base": "0~+15%",
+    "bull": "LTA·선급금 확보 → +40%"
+   },
+   "alternatives": "삼성전기·이비덴·유니마이크론",
+   "risks": [
+    "증설 자금·감가상각",
+    "고객 집중",
+    "가격 사이클"
+   ],
+   "falsifiers": [
+    {
+     "id": "DDE-F1",
+     "metric": "quarterly operating margin (%)",
+     "comparator": "<",
+     "threshold": 12,
+     "unit": "%",
+     "source": "분기 실적",
+     "checkAt": "each quarter",
+     "observed": null
+    }
+   ],
+   "conditions": [
+    "연말 LTA 체결 공시(선급금 포함)"
+   ],
+   "horizon": "12~24개월",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-01",
+    "event": "LTA 체결·4Q26 실적"
+   },
+   "referencePrice": {
+    "value": 83000,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [
+    {
+     "title": "대덕전자 3Q26 실적",
+     "url": "https://biz.heraldcorp.com/article/10917700",
+     "published": "2026-11",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    },
+    {
+     "title": "대덕전자 증설",
+     "url": "https://www.mt.co.kr/en/industry/2026/11/15/2026111316220422794",
+     "published": "2026-11-15",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "영업이익 확정치 출처 불명확",
+   "aiChange": "그룹(mom·opbe) 편입 유지; 직접 보유는 증설 경제성 확인 후.",
+   "cluster": "AI_INFRA_SUBSTRATE",
+   "priorReview": null
+  },
+  {
+   "ticker": "064400.KS",
+   "name": "LG씨엔에스",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "LIGHT",
+   "status": "OBSERVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "AI·클라우드·금융 차세대 IT 서비스 성장",
+   "chain": "(경량 점검: 사슬 미작성)",
+   "currentState": "3Q26 매출 1.66조(+9.3%), 영업이익 1,382억(+15%); 시총 7.37조, 순이익 연 3,800억 가정 시 PER 약 19배",
+   "priceRequires": "(미산정)",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "미산정",
+    "base": "미산정",
+    "bull": "미산정"
+   },
+   "alternatives": "미비교",
+   "risks": [],
+   "falsifiers": [],
+   "conditions": [],
+   "horizon": "미정",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적"
+   },
+   "referencePrice": {
+    "value": 76100,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [
+    {
+     "title": "LG CNS 3Q",
+     "url": "https://www.ceoscoredaily.com/page/view/2026103010273141840",
+     "published": "2026-10-30",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "경량 점검. 원문 미확인",
+   "aiChange": "그룹 편입 유지; 경량 점검만 수행.",
+   "cluster": null,
+   "priorReview": null
+  },
+  {
+   "ticker": "192820.KS",
+   "name": "코스맥스",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "LIGHT",
+   "status": "DATA_BLOCKED",
+   "evidenceSufficiency": "INSUFFICIENT",
+   "mechanism": "화장품 ODM; 정보 부족은 UNKNOWN",
+   "chain": "(경량 점검: 사슬 미작성)",
+   "currentState": "2026년 3분기 실적 자료 미확보(검색 결과는 2025년)",
+   "priceRequires": "(미산정)",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "미산정",
+    "base": "미산정",
+    "bull": "미산정"
+   },
+   "alternatives": "미비교",
+   "risks": [],
+   "falsifiers": [],
+   "conditions": [],
+   "horizon": "미정",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적"
+   },
+   "referencePrice": {
+    "value": 327000,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [],
+   "uncertainty": "3Q26 자료 미확보",
+   "aiChange": "그룹 편입 유지; 경량 점검만 수행.",
+   "cluster": null,
+   "priorReview": null
+  },
+  {
+   "ticker": "036460.KS",
+   "name": "한국가스공사",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "LIGHT",
+   "status": "PRICE_UNATTRACTIVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "규제 요금·미수금 구조로 주주 현금 경로 제한(한국전력과 같은 원리)",
+   "chain": "(경량 점검: 사슬 미작성)",
+   "currentState": "3Q26 연결 영업이익 5,877억(+51%); 별도 감소. OCF/시총 1.09는 미수금 회수로 부풀려진 값",
+   "priceRequires": "(미산정)",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "미산정",
+    "base": "미산정",
+    "bull": "미산정"
+   },
+   "alternatives": "미비교",
+   "risks": [],
+   "falsifiers": [],
+   "conditions": [],
+   "horizon": "미정",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적"
+   },
+   "referencePrice": {
+    "value": 36450,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [
+    {
+     "title": "가스공사 3Q",
+     "url": "https://stockhub.kr/insights/view_1794464677004_b39hysvgs",
+     "published": "2026-11-12",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "경량 점검. 원문 미확인",
+   "aiChange": "그룹 편입 유지; 경량 점검만 수행.",
+   "cluster": "KR_REGULATED_UTILITY",
+   "priorReview": null
+  },
+  {
+   "ticker": "047050.KS",
+   "name": "포스코인터내셔널",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "LIGHT",
+   "status": "OBSERVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "LNG 밸류체인 통합과 저배수",
+   "chain": "(경량 점검: 사슬 미작성)",
+   "currentState": "3Q26 영업이익 4,007억(+24%); 시총 8.5조, 영업이익 연 1.5조 가정 시 PER 약 9배; 미국 셰일가스 자산 인수",
+   "priceRequires": "(미산정)",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "미산정",
+    "base": "미산정",
+    "bull": "미산정"
+   },
+   "alternatives": "미비교",
+   "risks": [],
+   "falsifiers": [],
+   "conditions": [],
+   "horizon": "미정",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적"
+   },
+   "referencePrice": {
+    "value": 48300,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [
+    {
+     "title": "포스코인터내셔널 3Q",
+     "url": "https://biz.sbs.co.kr/amp/article/20000343567",
+     "published": "2026-11-02",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "경량 점검. 원문 미확인",
+   "aiChange": "그룹 편입 유지; 경량 점검만 수행.",
+   "cluster": null,
+   "priorReview": null
+  },
+  {
+   "ticker": "298020.KS",
+   "name": "효성티앤씨",
+   "market": "KR",
+   "route": "GROUP_MEMBER_K4",
+   "reviewDepth": "LIGHT",
+   "status": "DATA_BLOCKED",
+   "evidenceSufficiency": "INSUFFICIENT",
+   "mechanism": "스판덱스; 세 다리 모두 해당. 정보 부족은 UNKNOWN",
+   "chain": "(경량 점검: 사슬 미작성)",
+   "currentState": "2026년 3분기 실적 자료 미확보",
+   "priceRequires": "(미산정)",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "미산정",
+    "base": "미산정",
+    "bull": "미산정"
+   },
+   "alternatives": "미비교",
+   "risks": [],
+   "falsifiers": [],
+   "conditions": [],
+   "horizon": "미정",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적"
+   },
+   "referencePrice": {
+    "value": 270000,
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)"
+   },
+   "sources": [],
+   "uncertainty": "3Q26 자료 미확보",
+   "aiChange": "그룹 편입 유지; 경량 점검만 수행.",
+   "cluster": null,
+   "priorReview": null
+  },
+  {
+   "ticker": "EOG",
+   "name": "EOG Resources",
+   "market": "US",
+   "route": "GROUP_MEMBER_US_MOMENTUM",
+   "reviewDepth": "DEEP",
+   "status": "CONDITIONAL",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "저원가 셰일·가스 자산의 높은 FCF와 FCF 70% 이상 환원. 수익원은 현금 수익률(약 9% 주주환원)이며 유가 정상화가 핵심 위험.",
+   "chain": "생산량(3Q 1,433 MBoe/d, 기록) × 실현가격 → 영업현금 → 설비투자 → FCF(3Q $2.18bn; 2026 계획 >$9.7bn) → 배당 $4.40/yr + 자사주(3Q $1.0bn)",
+   "currentState": "3Q26 조정 EPS $4.87(컨센서스 상회), FCF $2.18bn(2Q $2.8bn에서 감소), 배당 8% 인상",
+   "priceRequires": "시총 $77.6bn. 2026 FCF $9.7bn 기준 FCF 수익률 12.5%. 유가가 25% 낮아져 FCF가 $6bn이 돼도 약 7.7%",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "유가 급락, FCF $4bn → 주가 −30%, 주주환원 5%",
+    "base": "FCF $7bn, 배수 유지 → 0~+10% + 환원 8%",
+    "bull": "가스 가격 상승·생산 증가 → +25%"
+   },
+   "alternatives": "XOM·CVX(SPMO가 9.4% 보유, 같은 에너지 군집), XLE",
+   "risks": [
+    "유가·가스 가격 정상화(중동 차질 해소)",
+    "2027 비용 가이던스",
+    "에너지 군집 중복(SPMO 경유 XOM·CVX)"
+   ],
+   "falsifiers": [
+    {
+     "id": "EOG-F1",
+     "metric": "annual free cash flow plan at strip (USD bn)",
+     "comparator": "<",
+     "threshold": 5.0,
+     "unit": "USD bn",
+     "source": "2027 guidance",
+     "checkAt": "2027-02",
+     "observed": null
+    },
+    {
+     "id": "EOG-F2",
+     "metric": "share of FCF returned (%)",
+     "comparator": "<",
+     "threshold": 70,
+     "unit": "%",
+     "source": "10-K",
+     "checkAt": "2027-02",
+     "observed": null
+    }
+   ],
+   "conditions": [
+    "2027 계획 FCF가 WTI $60 가정에서 $5bn 이상",
+    "4Q 자사주 매입 $1bn 이상"
+   ],
+   "horizon": "12~36개월",
+   "validUntil": "2027-03-31",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적·2027 계획"
+   },
+   "referencePrice": {
+    "value": 149.61,
+    "currency": "USD",
+    "date": "2026-12-07",
+    "source": "signal-history 1a750693 ledger/signals.jsonl refClose"
+   },
+   "sources": [
+    {
+     "title": "EOG Q3 2026 FCF and buyback",
+     "url": "https://finviz.com/news/418518/eog-resources-beats-handily-but-sequential-cooling-and-creeping-costs-temper-a-record-volume-quarter",
+     "published": "2026-11-05",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    },
+    {
+     "title": "EOG lifts dividend 8%",
+     "url": "https://oilprice.com/Company-News/EOG-Resources-Lifts-Dividend-8-as-Q3-Profit-Surges-89.html",
+     "published": "2026-11-05",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "유가 경로 민감도는 가정. SEC 원문 미확인(www.sec.gov 차단)",
+   "aiChange": "가치·수익성·모멘텀 3가족 장부(개발 전용)와 SPMO 복제(0.48%)에 소속. AI 분석은 FCF 수익률과 환원 사슬로 독립 논거를 세웠고, 에너지 군집 중복을 기록했다.",
+   "cluster": "US_ENERGY",
+   "priorReview": null
+  },
+  {
+   "ticker": "ABBV",
+   "name": "AbbVie",
+   "market": "US",
+   "route": "GROUP_MEMBER_US_MOMENTUM",
+   "reviewDepth": "DEEP",
+   "status": "CONDITIONAL",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "Humira 이후 Skyrizi·Rinvoq(합산 분기 $8.5bn, +23%)의 성장이 매출 10% 성장을 이끈다. 수익원은 PER 약 21배에서의 이익 성장.",
+   "chain": "적응증 확대(크론병 피하 유도 승인 등) → 처방 → 면역 매출 → 조정 EPS($13.95~13.99, IPR&D −$0.69 포함) → 배당 인상",
+   "currentState": "3Q26 매출 $17.4bn(+10.3%), Skyrizi $5.78bn(+22.7%), Rinvoq $2.71bn(+23.9%), 조정 EPS $3.82; 가이던스 상향",
+   "priceRequires": "시총 $511.5bn. PER 20.7배(IPR&D 제외 시 약 19.7배). 2030년대 초 특허 만료 전까지 고성장 지속을 일부 반영",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "약가 협상(IRA)·경쟁 → PER 15 → −25%",
+    "base": "EPS 연 8~10% 성장, 배수 유지 → +8~10%/yr + 배당 2%",
+    "bull": "신규 적응증 → +15%/yr"
+   },
+   "alternatives": "JNJ(PER 24배, 성장 6%), MRK(특허 절벽 2028), XLV",
+   "risks": [
+    "IRA 약가 협상 대상 선정",
+    "부채",
+    "Skyrizi·Rinvoq 특허 만료 시점"
+   ],
+   "falsifiers": [
+    {
+     "id": "ABBV-F1",
+     "metric": "Skyrizi+Rinvoq quarterly growth YoY (%)",
+     "comparator": "<",
+     "threshold": 12,
+     "unit": "%",
+     "source": "분기 실적",
+     "checkAt": "each quarter",
+     "observed": null
+    },
+    {
+     "id": "ABBV-F2",
+     "metric": "2027 revenue growth guidance (%)",
+     "comparator": "<",
+     "threshold": 5,
+     "unit": "%",
+     "source": "4Q26 실적",
+     "checkAt": "2027-02",
+     "observed": null
+    }
+   ],
+   "conditions": [
+    "2027 가이던스 매출 성장 고한 자릿수 이상"
+   ],
+   "horizon": "24~60개월",
+   "validUntil": "2027-03-31",
+   "nextEvent": {
+    "date": "2027-01-30",
+    "event": "4Q26 실적·2027 가이던스"
+   },
+   "referencePrice": {
+    "value": 289.37,
+    "currency": "USD",
+    "date": "2026-12-07",
+    "source": "signal-history 1a750693 ledger/signals.jsonl refClose"
+   },
+   "sources": [
+    {
+     "title": "AbbVie Q3 2026 results (press release)",
+     "url": "https://www.morningstar.com/news/pr-newswire/20261030cg85147/abbvie-reports-third-quarter-2026-financial-results",
+     "published": "2026-10-30",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "IRA 선정 영향 미확인",
+   "aiChange": "SPMO 복제 3.4% 소속(모멘텀). AI 분석은 제약 3사 중 가격 대비 성장이 가장 유리하다고 판단했다.",
+   "cluster": "US_PHARMA",
+   "priorReview": null
+  },
+  {
+   "ticker": "JNJ",
+   "name": "Johnson & Johnson",
+   "market": "US",
+   "route": "GROUP_MEMBER_US_MOMENTUM",
+   "reviewDepth": "DEEP",
+   "status": "PRICE_UNATTRACTIVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "다각화 제약·의료기기, 성장 6.6%. 탈크 합의안 약 $70억 비용.",
+   "chain": "종양 신약 → Innovative Medicine +7.7% → 조정 EPS $11.10 → 배당",
+   "currentState": "3Q26 매출 $25.4bn(+5.9%), 가이던스 상향, GAAP EPS $0.09(탈크 비용)",
+   "priceRequires": "시총 $644.9bn, PER 24.1배. 성장 6% 대비 ABBV(20.7배, 10%)보다 비싸다",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "PER 18 → −25%",
+    "base": "+5%/yr",
+    "bull": "+12%/yr"
+   },
+   "alternatives": "ABBV, XLV",
+   "risks": [
+    "탈크 합의 확정 여부",
+    "Stelara 잠식"
+   ],
+   "falsifiers": [
+    {
+     "id": "JNJ-F1",
+     "metric": "talc resolution court approval",
+     "comparator": "==",
+     "threshold": "REJECTED",
+     "unit": "event",
+     "source": "8-K",
+     "checkAt": "event-driven",
+     "observed": null
+    }
+   ],
+   "conditions": [],
+   "horizon": "24~60개월",
+   "validUntil": "2027-03-31",
+   "nextEvent": {
+    "date": "2027-01",
+    "event": "4Q26 실적"
+   },
+   "referencePrice": {
+    "value": 267.91,
+    "currency": "USD",
+    "date": "2026-12-07",
+    "source": "signal-history 1a750693 ledger/signals.jsonl refClose"
+   },
+   "sources": [
+    {
+     "title": "JNJ Q3 2026 press release",
+     "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-q3-2026-results-raises-2026-guidance",
+     "published": "2026-10-20",
+     "accessed": "2026-12-09",
+     "tier": "COMPANY_RELEASE"
+    }
+   ],
+   "uncertainty": "",
+   "aiChange": "SPMO 복제 5.8%(모멘텀). 직접 보유는 ABBV 대비 가격 매력 부족.",
+   "cluster": "US_PHARMA",
+   "priorReview": null
+  },
+  {
+   "ticker": "XOM",
+   "name": "Exxon Mobil",
+   "market": "US",
+   "route": "GROUP_MEMBER_US_MOMENTUM",
+   "reviewDepth": "DEEP",
+   "status": "OBSERVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "가이아나·퍼미안 성장과 정제마진 급등. 2027 자사주 $20bn(시총 3%) + 배당 2.6%.",
+   "chain": "생산·정제마진 → 조정이익(3Q $17.5bn, 전분기 대비 2배) → FCF → 자사주·배당",
+   "currentState": "3Q26 조정 EPS $4.23; 업스트림 이익은 유가 하락으로 전분기 대비 감소",
+   "priceRequires": "시총 $661bn. 고점 정제마진 기준 PER 약 10배; 정상 마진에서는 15배 내외(가정)",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "−25%",
+    "base": "0% + 환원 5.7%",
+    "bull": "+20%"
+   },
+   "alternatives": "CVX, EOG, XLE",
+   "risks": [
+    "정제마진 정상화",
+    "유가"
+   ],
+   "falsifiers": [
+    {
+     "id": "XOM-F1",
+     "metric": "2027 buyback plan (USD bn)",
+     "comparator": "<",
+     "threshold": 15,
+     "unit": "USD bn",
+     "source": "4Q26 release",
+     "checkAt": "2027-01-30",
+     "observed": null
+    }
+   ],
+   "conditions": [],
+   "horizon": "12~36개월",
+   "validUntil": "2027-03-31",
+   "nextEvent": {
+    "date": "2027-01-30",
+    "event": "4Q26 실적"
+   },
+   "referencePrice": {
+    "value": 162.15,
+    "currency": "USD",
+    "date": "2026-12-07",
+    "source": "signal-history 1a750693 ledger/signals.jsonl refClose"
+   },
+   "sources": [
+    {
+     "title": "ExxonMobil Q3 2026",
+     "url": "https://www.ogj.com/general-interest/companies/news/55415606/exxonmobil-third-quarter-profit-doubles-as-refining-margins-surge",
+     "published": "2026-10-30",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "정상 정제마진 미산정",
+   "aiChange": "SPMO 복제 5.6%로 이미 노출. 직접 추가는 순환 고점 이익이라 관찰.",
+   "cluster": "US_ENERGY",
+   "priorReview": null
+  },
+  {
+   "ticker": "V",
+   "name": "Visa",
+   "market": "US",
+   "route": "GROUP_MEMBER_US_MOMENTUM",
+   "reviewDepth": "DEEP",
+   "status": "OBSERVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "결제 네트워크의 규모 경제와 국경간 수수료. FY26 순매출 $45.9bn(+15%), FY27 EPS 성장 저~중 10%대 가이던스.",
+   "chain": "결제액(+9%)·국경간(+14%) → 순매출 → 영업이익률 → 자사주",
+   "currentState": "FY4Q26 순매출 $12.1bn(+13%)",
+   "priceRequires": "시총 $808.9bn, PER 약 33배(추정 EPS). 10년 가까운 두 자릿수 성장 지속을 요구",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "규제·스테이블코인 → PER 24 → −27%",
+    "base": "+10%/yr",
+    "bull": "+15%/yr"
+   },
+   "alternatives": "MA, SPY",
+   "risks": [
+    "카드 수수료 규제(CCCA)",
+    "DOJ 소송",
+    "결제 우회"
+   ],
+   "falsifiers": [
+    {
+     "id": "V-F1",
+     "metric": "net revenue growth YoY, two consecutive quarters (%)",
+     "comparator": "<",
+     "threshold": 8,
+     "unit": "%",
+     "source": "quarterly 8-K",
+     "checkAt": "each quarter",
+     "observed": null
+    }
+   ],
+   "conditions": [],
+   "horizon": "36~60개월",
+   "validUntil": "2027-03-31",
+   "nextEvent": {
+    "date": "2027-01",
+    "event": "FY1Q27 실적"
+   },
+   "referencePrice": {
+    "value": 433.56,
+    "currency": "USD",
+    "date": "2026-12-07",
+    "source": "signal-history 1a750693 ledger/signals.jsonl refClose"
+   },
+   "sources": [
+    {
+     "title": "Visa FY Q4 2026",
+     "url": "https://www.zacks.com/stock/news/3017346/visa-q4-earnings-beat-estimates-on-strong-payment-volumes",
+     "published": "2026-10-27",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "FY26 EPS 미확인(추정)",
+   "aiChange": "SPMO 복제 5.6%. 직접은 가격이 성장 지속을 이미 요구해 관찰.",
+   "cluster": "US_PAYMENTS",
+   "priorReview": null
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices",
+   "market": "US",
+   "route": "GROUP_MEMBER_US_MOMENTUM",
+   "reviewDepth": "DEEP",
+   "status": "OBSERVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "MI450 랙 스케일 GPU와 EPYC로 데이터센터 매출 +97%. 4Q 매출 가이던스 $17bn(+66%).",
+   "chain": "하이퍼스케일러 AI 투자 → MI450 출하 → 데이터센터 매출($8.5bn) → 영업이익률 34% → EPS",
+   "currentState": "3Q26 매출 $13.4bn(+45%), 비GAAP EPS $2.09; 재고 +35% QoQ",
+   "priceRequires": "시총 $709.5bn. 2027 EPS $12~14 가정 시 PER 31~36배",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "AI 투자 조정 → −40%",
+    "base": "0~+15%",
+    "bull": "MI450 점유율 확대 → +40%"
+   },
+   "alternatives": "NVDA(공시 신뢰성 문제), MU, QQQ",
+   "risks": [
+    "재고 증가와 현금흐름",
+    "AI 투자 사이클",
+    "경쟁"
+   ],
+   "falsifiers": [
+    {
+     "id": "AMD-F1",
+     "metric": "inventory QoQ growth (%)",
+     "comparator": ">",
+     "threshold": 25,
+     "unit": "%",
+     "source": "10-Q",
+     "checkAt": "each quarter",
+     "observed": null
+    }
+   ],
+   "conditions": [],
+   "horizon": "12~24개월",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적"
+   },
+   "referencePrice": {
+    "value": 428.69,
+    "currency": "USD",
+    "date": "2026-12-07",
+    "source": "signal-history 1a750693 ledger/signals.jsonl refClose"
+   },
+   "sources": [
+    {
+     "title": "AMD Q3 2026",
+     "url": "https://www.constellationr.com/insights/news/amd-q3-shines-data-center-revenue-nearly-doubles",
+     "published": "2026-11-03",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "2027 EPS 미확인",
+   "aiChange": "SPMO 복제 4.9%. AI 반도체 군집(MU·하이닉스) 중복.",
+   "cluster": "AI_COMPUTE",
+   "priorReview": null
+  },
+  {
+   "ticker": "KO",
+   "name": "Coca-Cola",
+   "market": "US",
+   "route": "GROUP_MEMBER_US_MOMENTUM",
+   "reviewDepth": "DEEP",
+   "status": "PRICE_UNATTRACTIVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "브랜드 가격 결정력. 유기적 매출 +7%, 비교 EPS +11%(통화 효과 2%p).",
+   "chain": "물량(+5%)·가격 → 농축액 매출 → 영업이익률 32.9% → FCF ≥$13bn → 배당",
+   "currentState": "3Q26 비교 EPS $0.91(+11%), 2026 가이던스 상향",
+   "priceRequires": "시총 $414bn, 2026 EPS 약 $3.33 가정 시 PER 약 29배, FCF 수익률 3.1%",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "PER 22 → −24%",
+    "base": "+6~8%/yr",
+    "bull": "+10%/yr"
+   },
+   "alternatives": "PEP, SPY",
+   "risks": [
+    "통화",
+    "2027 아프리카 보틀러 매각 영향"
+   ],
+   "falsifiers": [
+    {
+     "id": "KO-F1",
+     "metric": "organic revenue growth FY (%)",
+     "comparator": "<",
+     "threshold": 3,
+     "unit": "%",
+     "source": "4Q release",
+     "checkAt": "2027-02",
+     "observed": null
+    }
+   ],
+   "conditions": [],
+   "horizon": "36~60개월",
+   "validUntil": "2027-03-31",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26·2027 가이던스"
+   },
+   "referencePrice": {
+    "value": 96.34,
+    "currency": "USD",
+    "date": "2026-12-07",
+    "source": "signal-history 1a750693 ledger/signals.jsonl refClose"
+   },
+   "sources": [
+    {
+     "title": "Coca-Cola Q3 2026 results",
+     "url": "https://www.coca-colacompany.com/media-center/coca-cola-reports-third-quarter-2026-results",
+     "published": "2026-10",
+     "accessed": "2026-12-09",
+     "tier": "COMPANY_RELEASE"
+    }
+   ],
+   "uncertainty": "2025 EPS 기준값 가정",
+   "aiChange": "SPMO 복제 4.3%. 직접 보유는 가격 매력 부족.",
+   "cluster": "US_STAPLES",
+   "priorReview": null
+  },
+  {
+   "ticker": "MRK",
+   "name": "Merck",
+   "market": "US",
+   "route": "GROUP_MEMBER_US_MOMENTUM",
+   "reviewDepth": "DEEP",
+   "status": "OBSERVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "Keytruda(+6%, QLEX 피하제형 전환)와 Winrevair(+93%). 2028 Keytruda 미국 특허 만료가 핵심.",
+   "chain": "Keytruda 매출 $8.6bn/q → 피하제형 전환 → 특허 만료 후 잔존 매출",
+   "currentState": "3Q26 가이던스 상향, 매출 약 $5.5억 구매 시점 효과(4Q·2027 반납)",
+   "priceRequires": "시총 $352.7bn. 2026 비GAAP EPS 가이던스 $2.77~2.82는 인수 IPR&D 비용 반영으로 정상 EPS 판단 불가 → DATA",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "특허 만료 후 매출 공백 → −25%",
+    "base": "미산정",
+    "bull": "파이프라인 상쇄 → +20%"
+   },
+   "alternatives": "ABBV, JNJ",
+   "risks": [
+    "Keytruda 특허 절벽",
+    "QLEX 특허 분쟁",
+    "2027 제네릭 $2bn+ 역풍"
+   ],
+   "falsifiers": [
+    {
+     "id": "MRK-F1",
+     "metric": "2027 revenue growth guidance (%)",
+     "comparator": "<",
+     "threshold": 0,
+     "unit": "%",
+     "source": "4Q26 release",
+     "checkAt": "2027-02",
+     "observed": null
+    }
+   ],
+   "conditions": [
+    "정상 EPS(IPR&D 제외) 확인"
+   ],
+   "horizon": "36~60개월",
+   "validUntil": "2027-03-31",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26·2027 가이던스"
+   },
+   "referencePrice": {
+    "value": 143.05,
+    "currency": "USD",
+    "date": "2026-12-07",
+    "source": "signal-history 1a750693 ledger/signals.jsonl refClose"
+   },
+   "sources": [
+    {
+     "title": "Merck Q3 2026",
+     "url": "https://www.marketbeat.com/instant-alerts/transcript-merck-co-inc-q3-earnings-call-highlights-2026-10-30/",
+     "published": "2026-10-30",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "정상 EPS 미확인",
+   "aiChange": "SPMO 복제 3.1%.",
+   "cluster": "US_PHARMA",
+   "priorReview": null
+  },
+  {
+   "ticker": "PANW",
+   "name": "Palo Alto Networks",
+   "market": "US",
+   "route": "GROUP_MEMBER_US_MOMENTUM",
+   "reviewDepth": "DEEP",
+   "status": "PRICE_UNATTRACTIVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "보안 플랫폼 통합(CyberArk 인수 포함 NGS ARR +66%, $9.73bn).",
+   "chain": "ARR → 매출(+39%) → 비GAAP EPS FY27 $4.26~4.30 → FCF",
+   "currentState": "FY1Q27 매출 $3.44bn, 인수 효과 제외 성장률 미공개",
+   "priceRequires": "시총 $373.7bn, 비GAAP PER 약 106배",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "−45%",
+    "base": "0%",
+    "bull": "+25%"
+   },
+   "alternatives": "CRWD, QQQ",
+   "risks": [
+    "인수 효과 제외 성장 둔화",
+    "희석(주식수 709→838m)"
+   ],
+   "falsifiers": [
+    {
+     "id": "PANW-F1",
+     "metric": "FY NGS ARR growth guidance (%)",
+     "comparator": "<",
+     "threshold": 20,
+     "unit": "%",
+     "source": "quarterly release",
+     "checkAt": "each quarter",
+     "observed": null
+    }
+   ],
+   "conditions": [],
+   "horizon": "36~60개월",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "FY2Q27"
+   },
+   "referencePrice": {
+    "value": 455.14,
+    "currency": "USD",
+    "date": "2026-12-07",
+    "source": "signal-history 1a750693 ledger/signals.jsonl refClose"
+   },
+   "sources": [
+    {
+     "title": "PANW FY1Q27",
+     "url": "https://www.benzinga.com/node/63413814",
+     "published": "2026-11-18",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "",
+   "aiChange": "SPMO 복제 2.5%. 직접은 가격 매력 부족.",
+   "cluster": "US_SOFTWARE_SECURITY",
+   "priorReview": null
+  },
+  {
+   "ticker": "LIN",
+   "name": "Linde",
+   "market": "US",
+   "route": "GROUP_MEMBER_US_MOMENTUM",
+   "reviewDepth": "DEEP",
+   "status": "OBSERVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "산업가스 장기계약(sale-of-gas 수주잔고 $7.9bn)과 가격 결정력. EPS +8~9%.",
+   "chain": "장기 공급계약 → 안정 매출 → 조정 EPS $17.82~17.92 → 배당·자사주",
+   "currentState": "3Q26 조정 EPS $4.59(+9%), 4Q 가이던스 컨센서스 하회",
+   "priceRequires": "시총 $239.7bn, PER 29.2배. 9% 성장 지속을 요구",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "PER 22 → −25%",
+    "base": "+8~9%/yr",
+    "bull": "+12%/yr"
+   },
+   "alternatives": "APD, SPY",
+   "risks": [
+    "산업 경기",
+    "가격 전가"
+   ],
+   "falsifiers": [
+    {
+     "id": "LIN-F1",
+     "metric": "adjusted EPS growth guidance (%)",
+     "comparator": "<",
+     "threshold": 5,
+     "unit": "%",
+     "source": "4Q26 release",
+     "checkAt": "2027-02",
+     "observed": null
+    }
+   ],
+   "conditions": [],
+   "horizon": "36~60개월",
+   "validUntil": "2027-03-31",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26"
+   },
+   "referencePrice": {
+    "value": 522.16,
+    "currency": "USD",
+    "date": "2026-12-07",
+    "source": "signal-history 1a750693 ledger/signals.jsonl refClose"
+   },
+   "sources": [
+    {
+     "title": "Linde Q3 2026",
+     "url": "https://finviz.com/news/411123/linde-reports-third-quarter-2026-results",
+     "published": "2026-10-29",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "",
+   "aiChange": "SPMO 복제 2.0%.",
+   "cluster": "US_INDUSTRIAL_GAS",
+   "priorReview": null
+  },
+  {
+   "ticker": "CVX",
+   "name": "Chevron",
+   "market": "US",
+   "route": "GROUP_MEMBER_US_MOMENTUM",
+   "reviewDepth": "LIGHT",
+   "status": "OBSERVE",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "mechanism": "Hess 통합 후 FCF 확대, 자사주 분기 $2.5bn",
+   "chain": "(경량)",
+   "currentState": "3Q26 이익 $9.9bn, 조정 FCF $14.2bn(TCO 대여금 상환·자산매각 포함)",
+   "priceRequires": "(미산정)",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "미산정",
+    "base": "미산정",
+    "bull": "미산정"
+   },
+   "alternatives": "XOM, EOG",
+   "risks": [
+    "유가"
+   ],
+   "falsifiers": [],
+   "conditions": [],
+   "horizon": "미정",
+   "validUntil": "2027-03-31",
+   "nextEvent": {
+    "date": "2027-01-30",
+    "event": "4Q26"
+   },
+   "referencePrice": {
+    "value": 212.02,
+    "currency": "USD",
+    "date": "2026-12-07",
+    "source": "signal-history 1a750693 ledger/signals.jsonl refClose"
+   },
+   "sources": [
+    {
+     "title": "Chevron Q3 2026",
+     "url": "https://boereport.com/2026/10/30/chevron-reports-third-quarter-2026-results/",
+     "published": "2026-10-30",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "경량",
+   "aiChange": "SPMO 복제 3.8%.",
+   "cluster": "US_ENERGY",
+   "priorReview": null
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA",
+   "market": "US",
+   "route": "INDEPENDENT",
+   "reviewDepth": "LIGHT",
+   "status": "AVOID_RELIABILITY",
+   "evidenceSufficiency": "SUFFICIENT_FOR_AVOID",
+   "mechanism": "AI 가속기 지배력. 그러나 12-04 NT 10-Q 제출, 내부통제 중대 취약점, CEO 관련 이사회 독립조사(수출통제 위반 여부 포함).",
+   "chain": "(정보 신뢰성 사건으로 사슬 평가 보류)",
+   "currentState": "FY2026 10-K의 통제 유효성 결론을 '더 이상 신뢰하지 말 것'으로 공시",
+   "priceRequires": "(정보 신뢰성 회복 전 산정 보류)",
+   "scenarios": {
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ],
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "미산정",
+    "base": "미산정",
+    "bull": "미산정"
+   },
+   "alternatives": "AMD, QQQ(NVDA 보유)",
+   "risks": [
+    "조사 결과",
+    "수출통제 위반 시 제재"
+   ],
+   "falsifiers": [
+    {
+     "id": "NVDA-F1",
+     "metric": "10-Q filed within extension",
+     "comparator": "==",
+     "threshold": "NOT_FILED",
+     "unit": "event",
+     "source": "EDGAR",
+     "checkAt": "2026-12-09",
+     "observed": null
+    }
+   ],
+   "conditions": [
+    "10-Q 제출과 독립조사 결론"
+   ],
+   "horizon": "-",
+   "validUntil": "2027-01-31",
+   "nextEvent": {
+    "date": "2026-12-09",
+    "event": "10-Q 연장 기한"
+   },
+   "referencePrice": {
+    "value": 130.87,
+    "currency": "USD",
+    "date": "2026-12-07",
+    "source": "signal-history 1a750693 ledger/signals.jsonl refClose"
+   },
+   "sources": [
+    {
+     "title": "Nvidia delays its 10-Q, material weaknesses",
+     "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses",
+     "published": "2026-12-05",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    },
+    {
+     "title": "SCMP: material weaknesses emerge",
+     "url": "https://scmp.com/tech/big-tech/article/3376975/nvidia-crisis-deepens-material-weaknesses-financial-controls-emerge-delays-filing",
+     "published": "2026-12",
+     "accessed": "2026-12-09",
+     "tier": "SECONDARY_PRESS"
+    }
+   ],
+   "uncertainty": "10-Q 제출 여부 2026-12-09 미확인",
+   "aiChange": "#424는 원문 재확인 전 회피로 두었다. 이번에 사건 자체를 2차 출처 다수로 확인해 회피(정보 신뢰성) 판정을 유지. SPY·QQQ는 NVDA를 보유하므로 ETF 비교표에 기록.",
+   "cluster": "AI_COMPUTE",
+   "priorReview": null
+  }
+ ]
+}
