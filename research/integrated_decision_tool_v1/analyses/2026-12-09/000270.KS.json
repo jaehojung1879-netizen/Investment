@@ -1,0 +1,422 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "chain": "美 관세 25%→15% 인하(3Q 전년 대비 +5,300억) 및 HEV 믹스 확대(미국 HEV +118%) → 판매와 단가 방어 ↔ 유럽 EV 비중 확대에 따른 인센티브·가격 인하(-7,270억)와 원자재(-3,680억)·중동 분쟁(-2,090억) 부담 → 3Q 영업이익률 5.8%. 여기에는 보증비 평가·환율 효과에 따른 비용 감소 +9,254억이 들어 있다 → 순현금은 19.8조원을 유지하고 배당 우선 환원(TSR 35%)으로 이어진다.",
+  "changesVsPrior": "상태는 CONDITIONAL로 유지하고 조건을 구체화했다. 이전 조건 ‘관세 후 영업이익률 8% 이상’은 3Q26 5.8%(누적 7.1%)로 미충족이다. 게다가 3Q 이익에 보증비 평가 환입 약 0.93조가 섞여 있어 경상 이익률은 더 낮다는 새 사실이 있다. 이는 강등 쪽 근거다. 반대 근거도 새로 확인했다. 순현금 19.8조가 유지되고(사업가치 약 18.5조, EV/NOPAT 약 3배), 회사가 배당 우선과 최저 DPS 6,000원을 재확인해 bear에서도 원금 근처가 유지된다. 그래서 OBSERVE로 내리지 않았다. 이전 교정(#424)을 따라 음의 12-1 모멘텀(-16.2%)은 상한이 아니라 반대 근거 속성으로만 다뤘고(#408, 업종 수준 맥락), #409는 그룹 북 제외에만 적용해 그룹 북은 FOLLOW_GROUP_REBALANCE를 유지한다. #400/#403에 따라 가치 다리 소속만으로 알파를 상속하지 않는다. #406에 따라 업종 이유(관세 15% 정착, HEV 믹스, 순현금·배당 경로)를 명시했다. 관측 가능한 반증 조건 F1~F6을 새로 추가했고, 그중 최저 DPS 미이행만 신뢰성 사건으로 보아 WITHDRAW로 지정했다. 8% 이익률 조건은 1년 내 bull 가정으로 옮기고, 승급 조건은 경상 이익률 5% 이상과 2027 가이던스 7조 이상으로 현실화했다.",
+  "cluster": null,
+  "conditions": [
+   "4Q26 실적: 보증비 평가·환율 환입 등 일회성을 뺀 경상 영업이익률 5% 이상(이전 조건 ‘관세 후 8% 이상’은 3Q 5.8%, 9M 7.1%로 미충족이며, 1년 내 8%는 bull 가정으로 하향 조정)",
+   "4Q26말 연결 순현금 18조원 이상 유지(IR 원문으로 확인)",
+   "FY2026 DPS 6,800원 이상 및 2027 자사주 매입·소각 계획 공시",
+   "2027 영업이익 가이던스 7조원 이상"
+  ],
+  "currentState": "3Q26(2026-10-30 발표): 매출 31.60조(+10.1%), 영업이익 1.818조(+24.3%, 이익률 5.8%), 순이익 1.286조(-9.6%)였다. 컨센서스 약 2.36~2.41조를 약 23% 밑돌았다. 1~9월 누적 영업이익은 6.65조, 이익률 7.1%다. 3Q 판관비에는 보증비 평가·환율 효과로 9,254억 감소분이 포함되어 있고 이는 경상이익으로 보기 어렵다. 이를 빼면 3Q 경상 이익률은 약 3%로 추정된다(분석자 계산). 회사는 4Q 이익이 3Q와 비슷하고 연간 OP 목표(10.2조, 8.3%)에는 미달한다고 시사했다. 판매 가이던스 335만대는 유지했다. 3Q말 순현금은 19.796조로 2025년 말보다 1,580억 늘었다. 11월 도매는 278,180대(+6.0%), 1~11월 누적은 304.9만대(+5.2%)다. 증권사는 3Q 후 목표가를 내렸다(미래에셋 24만→18만원, 2026E OP 8.38조·2027E 7.72조; NH 19만→15만원, 2027 EPS 약 -18%). 주가는 98,300원이고 12-1 모멘텀은 -16.2%다.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장은 3Q 실적 미스와 보스턴다이내믹스 상장 지연(2028 언급)에 따른 그룹 로봇 프리미엄 소멸을 함께 반영해 주가를 2026년 6월 약 169,200원에서 9.5~10만원대로 끌어내렸다. 기대가 어긋날 수 있는 지점은 세 가지다. (a) 2027 경상 이익률이 6% 이상으로 회복하면 EV/NOPAT 3배는 과도하게 낮다. (b) 반대로 3Q의 보증비 일회성 이익을 걷어내면 경상 이익률은 약 3%이고, 원화 강세와 EV 인센티브가 이어지면 컨센서스 2027E(7.7조)도 더 내려갈 수 있다. 핵심 미확인 변수는 4Q26의 일회성을 뺀 경상 이익률과 2027 가이던스다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-01-31",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "4Q26 영업이익률(보고 기준)",
+    "observed": 5.8,
+    "observedDisclosedOn": "2026-10-30",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "기아 4Q26 경영실적 발표(IR)",
+    "threshold": 5.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-01-31",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "분기 경상 영업이익률(보증비 평가·환율 환입 등 일회성 제외)",
+    "observed": "약 2.9% 추정 (1.818조 - 0.925조 보증비 감소)/31.6조, 분석자 계산",
+    "observedDisclosedOn": "2026-10-30",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "기아 IR 컨퍼런스콜 판관비·보증비 설명",
+    "threshold": 4.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-01-31",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "연결 순현금",
+    "observed": 19.796,
+    "observedDisclosedOn": "2026-10-30",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "기아 분기 IR 재무현황",
+    "threshold": 18.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "조원"
+   },
+   {
+    "checkAt": "2027-01-31",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "FY2026 결산 DPS(회사가 재확인한 최저 DPS 6,000원 대비)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "WITHDRAW",
+    "source": "DART 현금·현물배당 결정 공시",
+    "threshold": 6000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW/주"
+   },
+   {
+    "checkAt": "2027-01-31",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "2027 연간 영업이익 가이던스",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "기아 4Q26 실적 발표 2027 가이던스",
+    "threshold": 7.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "조원"
+   },
+   {
+    "checkAt": "2027-04-30",
+    "comparator": ">",
+    "id": "F6",
+    "metric": "미국 자동차 관세율(한국산 완성차)",
+    "observed": 15,
+    "observedDisclosedOn": "2026-10-30",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "미국 정부 관세 고시 / 기아 IR",
+    "threshold": 15,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "12개월(주 판단) / 4Q26 실적까지 조건 확인",
+  "horizonView": {
+   "12": "base 기준 총수익 약 +38%다. bear에서도 순현금과 배당 덕에 원금 근처(-0.5%)에 머무른다. 비대칭은 유리하지만, 핵심인 경상 이익률이 아직 확인되지 않았다.",
+   "24": "EV 수익성 정상화 목표(2~3년)와 원가 연 10% 절감이 실제 마진에 나타나는지가 관건이다. 실패하면 구조적 저마진(5% 안팎) 기업으로 재평가해야 한다.",
+   "36": "2026~2028 TSR 35% 이상 정책이 끝나는 시점이다. 누적 배당과 소각 실적이 순현금 대비 적정했는지 평가한다.",
+   "6": "4Q26 실적(2027년 1월 말)이 첫 확인 지점이다. 일회성을 뺀 이익률과 FY2026 DPS·2027 자사주 규모를 보고 CONDITIONAL에서 승급할지 강등할지 정한다. 가격 방향(#408)은 타이밍 맥락일 뿐 선행 조건이 아니다.",
+   "60": "EV·SDV 전환 이후 점유율(현재 4%)과 관세 체제가 유지되는지가 장기 가치를 결정한다. 지금 확정적으로 말할 근거는 없다."
+  },
+  "industryMethod": "GENERIC (완성차: 판매대수×믹스×환율 → 영업이익률, 관세·인센티브·원자재 차감, 순현금 가산형 세후영업이익(NOPAT)/주 × 배수 + 순현금/주)",
+  "industryStructure": "세계 완성차 과점 구조다. 기아의 글로벌 점유율은 4.0%(1~9월, 중국 제외 5%), 미국 5.8%(분기 최고), 국내 36.8%다. 현대차그룹과 플랫폼·부품(모비스)·자금 구조를 함께 쓴다. 미국은 15% 관세가 산업 전체에 적용되고, 유럽은 EV 의무화와 현지조달 규제(EU 산업가속법)가 걸려 있다. EV 가격 경쟁으로 산업 인센티브가 오르는 국면이다.",
+  "mechanism": "기아는 완성차를 도매로 판매해 매출을 만든다. 3Q26 도매는 847,355대(+7.9%)였다. 이익은 대당 가격과 믹스(SUV·HEV)에서 나오고, 미국 관세, 인센티브, 원자재와 환율이 이를 깎거나 보탠다. 기아는 금융 자회사 비중이 작아 연결 순현금이 대체로 제조 현금이다. 그래서 이익이 배당(최저 DPS 보장)과 자사주로 주주에게 가는 경로가 비교적 직접적이다.",
+  "name": "기아",
+  "nextEvent": {
+   "date": "2027-01 하순(전년 1/28 전례, 확정일 미공시)",
+   "event": "4Q26·FY2026 실적, 연말 순현금, FY2026 결산배당, 2027 가이던스·주주환원 계획"
+  },
+  "priceRef": {
+   "close": 98300,
+   "currency": "KRW",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "시가총액은 약 38.3조원(발행주식 약 3.9억주 가정, 미확인)이다. 순현금 19.8조를 빼면 사업가치는 약 18.5조원이다. 이는 2026E 영업이익 8.38조(미래에셋)의 세후 NOPAT 약 6.4조 대비 약 2.9배다. 현재 가격은 영업이익이 4~5조 수준(이익률 3~4%)으로 영구히 떨어지거나, 순현금이 주주에게 돌아가지 않는다는 가정과 맞는다.",
+  "risks": [
+   "3Q 이익에 보증비 평가 환입 9,254억이 섞여 있어 경상 수익력이 보고치보다 크게 낮을 수 있음(일회성 대 경상 구분)",
+   "원화 강세 지속 시 매출 환산과 이익 동반 하락(3Q QoQ 환율 역풍 5,330억, 영업외 환손실 3,718억)",
+   "유럽 EV 믹스 확대에 따른 인센티브·가격 인하(3Q -7,270억)가 구조화",
+   "원자재·중동 분쟁 장기화(3Q 합계 약 -5,770억)",
+   "순현금 일부가 해외 법인·운전자본·증설에 묶여 있어 주주 접근성이 제한됨(#413)",
+   "그룹 차원 자본 배분(보스턴다이내믹스 등 HMG 지분 투자)이 주주 환원과 경쟁",
+   "관세 재인상 등 미국 통상정책 변화"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "2027 OP 6.0조(이익률 약 4.8%). 원화 강세, EV 인센티브, 원자재·중동 부담이 지속되고 보증비 환입은 반복되지 않는다. 순현금은 투자와 운전자본으로 일부 소진되거나 할인되어 주당 45,000원. FY2026 DPS는 최저 보장치 6,000원.",
+    "cumulativeDistributionsPerShare": 6000,
+    "horizonMonths": 12,
+    "impliedPrice": 91760,
+    "impliedTotalReturn": -0.0055,
+    "metric": "2027E 세후영업이익(NOPAT)/주 (OP×0.76, 3.9억주)",
+    "metricValue": 11690,
+    "multiple": 4,
+    "name": "bear",
+    "netCashPerShare": 45000
+   },
+   {
+    "assumptions": "2027 OP 8.0조(이익률 약 6.3%). HEV 믹스와 원가 절감이 EV 인센티브를 일부 상쇄한다(증권사 7.7~8.4조 범위 상단). 순현금 19.8조/3.9억주. FY2026 DPS는 전년과 같은 6,800원.",
+    "cumulativeDistributionsPerShare": 6800,
+    "horizonMonths": 12,
+    "impliedPrice": 128750,
+    "impliedTotalReturn": 0.3789,
+    "metric": "2027E 세후영업이익(NOPAT)/주 (OP×0.76, 3.9억주)",
+    "metricValue": 15590,
+    "multiple": 5,
+    "name": "base",
+    "netCashPerShare": 50800
+   },
+   {
+    "assumptions": "2027 OP 10.0조(이익률 약 8%). 회사가 말한 관세 제외 시 3Q 이익률 약 8%가 관세를 흡수한 경상 수준으로 실현되고, 중동 리스크 완화와 EV 원가 패리티(2027~28)가 동반된다. 4Q로 순현금이 소폭 늘어난다. FY2026 DPS 7,000원.",
+    "cumulativeDistributionsPerShare": 7000,
+    "horizonMonths": 12,
+    "impliedPrice": 168940,
+    "impliedTotalReturn": 0.7898,
+    "metric": "2027E 세후영업이익(NOPAT)/주 (OP×0.76, 3.9억주)",
+    "metricValue": 19490,
+    "multiple": 6,
+    "name": "bull",
+    "netCashPerShare": 52000
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 6800,
+   "basis": "FY2025 확정 DPS 6,800원(기아 2025 연간 실적 발표). 이 금액과 자사주로 TSR 35%를 달성했다. 3Q26 콜에서 최저 DPS 6,000원과 배당 우선(자사주보다 먼저)을 재확인했다. FY2026 DPS는 아직 공시되지 않았다. 9개월간 순현금이 0.16조 늘어난 동안 배당 약 2.7조를 지급했으므로, 9개월 잉여현금은 약 3조 수준으로 추정된다(분석자 역산, 1차 수치 아님). 영업현금흐름(OCF)은 그대로 주주 현금이 아니다(#413). 설비투자, 미국·인도 증설, EV 투자, 해외 법인 보유 현금은 빼고 봐야 한다.",
+   "metric": "연간 주당 배당금(DPS)",
+   "unit": "KRW/주"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-29",
+    "publisher": "현대자동차그룹 뉴스룸",
+    "title": "기아, 2026년 3분기 경영실적 발표",
+    "url": "https://www.hyundaimotorgroup.com/ko/news/kia-2026-q3-earnings"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-30",
+    "publisher": "Kia Worldwide Newsroom",
+    "title": "Kia Announces 2026 Third Quarter Business Results",
+    "url": "https://worldwide.kia.com/en/newsroom/view/?id=161963"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-01 (일자 미확인)",
+    "publisher": "Hyundai Motor Group Newsroom",
+    "title": "Kia Announces 2025 Annual and Fourth Quarter Business Results",
+    "url": "https://www.hyundaimotorgroup.com/en/news/kia-announces-2025-annual-and-fourth-quarter-business-results"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-18",
+    "publisher": "GuruFocus",
+    "title": "Kia Corp (XKRX:000270) (Q3 2026) Earnings Call Highlights",
+    "url": "https://www.gurufocus.com/news/9208115/kia-corp-xkrx000270-q3-2026-earnings-call-highlights-record-market-share-and-surging-electrified-vehicle-sales-offset-by-external-cost-pressures"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-30",
+    "publisher": "헤럴드경제",
+    "title": "Kia maintains sales target of 3.35 million vehicles but warns profitability will fall short",
+    "url": "https://biz.heraldcorp.com/article/10920849"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-30",
+    "publisher": "The Korea Times",
+    "title": "Kia Q3 2026 results (Korea Times)",
+    "url": "https://www.koreatimes.co.kr/business/companies/20261030/kias-q3-profit-jumps-243-on-hybrid-suv-sales-growth"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-02",
+    "publisher": "더파워뉴스",
+    "title": "미래에셋증권 \"기아, 3분기 영업익 1.82조…목표가 18만원으로 하향\"",
+    "url": "https://www.thepowernews.co.kr/view.php?ud=202611021326257096de3f0aa1be_7"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-02",
+    "publisher": "글로벌이코노믹",
+    "title": "NH투자증권 \"기아, EV 수익성 회복 늦어져.. 목표가 하향\"",
+    "url": "https://www.g-enews.com/article/Securities/2026/11/20261102083130417344093b5d4e_1"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-05-20",
+    "publisher": "한국경제",
+    "title": "[한경ESG] 밸류업 리포트 - 기아 (TSR 35% 이상 2026~2028)",
+    "url": "https://www.hankyung.com/article/202605209987G"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-01",
+    "publisher": "스페셜타임스",
+    "title": "기아 2026년 11월 글로벌 판매 278,180대",
+    "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=492622"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "뉴스핌",
+    "title": "[마감시황] FOMC 경계감에 외국인 1.1조 '팔자'…코스피 5300선 반납",
+    "url": "https://www.newspim.com/news/view/20261209000862"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12 (일자 미확인)",
+    "publisher": "재경일보",
+    "title": "현대차 주가 고점 대비 60% 급락…본업 부진 (보스턴다이내믹스 상장 지연)",
+    "url": "https://news.jkn.co.kr/post/1020281"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "4Q26 일회성 제외 경상 이익률 6% 이상, 2027 OP 가이던스 9조 이상",
+   "FY2026 DPS 6,800원 이상과 2027 자사주 매입·소각 금액 명시(TSR 35% 초과 집행)",
+   "미국 HEV 비중 확대(3Q 미국 HEV 점유 10.6%) 지속과 유럽 EV 인센티브 축소",
+   "순현금 20조 이상 유지 속에서 미국·인도 증설 투자를 소화"
+  ],
+  "structuralVsCyclical": "구조적 요인은 두 가지다. 미국 관세 15%가 상시 비용이 되었고, 유럽 EV 전환으로 믹스가 희석된다. 회사는 2~3년 내 EV 수익성 정상화와 핵심부품 원가 연 10% 절감을 목표로 제시했다. 경기 요인은 원자재, 중동 분쟁 물류·판매 차질, 원화 강세(QoQ 환율 역풍 5,330억), 미국 금리발 인센티브다. #410/#411에 따르면 과거 정상 마진으로 이익에 상한을 두면 구조 변화를 놓친다. 다만 지금은 구조 변화가 마진을 내리는 쪽이고 계약·가이던스 신호도 하향(2026 OP 10.2조 목표 미달 시사)이어서, 과거 8~11% 마진을 정상치로 쓰면 안 된다.",
+  "ticker": "000270.KS",
+  "uncertainty": "(1) 순현금 19.796조는 GuruFocus의 콜 요약(2차)에서 확인했다. 기아 IR 프레젠테이션과 DART 분기보고서 원문은 열람하지 못했다. (2) 발행주식수 약 3.9억주는 분석자 가정이고 1차 확인을 하지 못했다. 주당 지표는 이 값에 비례해 달라진다. (3) 환율 정보가 출처마다 엇갈린다. 3Q 평균 1,423원(전년 대비 원화 약세, +5,290억)이라는 보도와 QoQ 원화 강세 역풍(-5,330억, 1Q 1,505원 대 3Q 1,331원)이라는 보도가 함께 있어 경상 환율 효과를 확정할 수 없다. (4) 보증비 감소 9,254억 가운데 환율과 IFRS 평가 비중, 반복 가능성은 미확인이다. 경상 이익률 약 3%는 분석자 계산이다. (5) 최저 DPS가 5,000원(2026년 4월 보도)인지 6,000원(3Q26 콜)인지 출처가 엇갈리며, FY2026 DPS는 미공시다. (6) 2026년 자사주 매입·소각 실적 금액을 확인하지 못했다. (7) 1~9월 누적 순이익(지배주주 귀속)과 OCF·설비투자 1차 수치를 확보하지 못해 FCF를 계산하지 않았다. (8) 보스턴다이내믹스 지분가치(미래에셋 15.8조, 비율 해석 불명확)는 시나리오에 넣지 않았다. (9) 4Q26 실적 발표일은 미공시다.",
+  "validUntil": "2027-02-15",
+  "versusAlternatives": "동종 대비: 현대차는 현대캐피탈 등 금융 자회사 부채가 연결 재무에 섞여 있어 제조 순현금과 주주 현금 경로를 분리하기 어렵다. 기아는 연결 순현금 19.8조가 대부분 제조 현금이라 주주 현금 경로가 더 단순하고, 배당 우선 정책이 명시되어 있다. 반대로 기아는 유럽 EV 노출이 커서 인센티브 부담이 더 직접적이다. 3Q 실적 미스는 현대차·기아가 공통으로 겪었다. 업종 내에서 기아를 고를 근거를 #406 기준(업종 내 선택은 -0.20pp로 미지지)으로 보면 약하다. 따라서 이 판단은 ‘자동차 업종 + 순현금·배당 경로’라는 업종 이유 위에 서야 한다. KODEX 200 대비: 지수는 반도체 비중이 높아 기아와는 다른 위험을 진다. 기아는 지수 안에 이미 소비중으로 담겨 있고, 그룹 북 비중도 약 1.9%(lookThrough)다. 직접 북에 추가할 근거는 현재 ‘저평가(EV/NOPAT 약 3배) + 배당 6~7% 수익률’이지만, 경상 이익률이 확인되지 않아 ETF 대비 우위 증거가 결정적이지 않다. 교체 허들(매도세 0.20% 포함)을 넘는 증거 차이가 4Q26 실적 전에는 없다. 그룹 북은 #409에 따라 FOLLOW_GROUP_REBALANCE를 유지하고, 이 회사 판단은 직접 북에만 적용한다."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "priorStatus": "CONDITIONAL",
+  "priorSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "status": "CONDITIONAL",
+  "statusChanged": false,
+  "sufficiency": "PARTIAL_SECONDARY_SOURCES"
+ },
+ "errors": [],
+ "knowledgePackSha256": "5ea2240d466d75229078845d7c376b784ec1f14a88df1de075df03cb2f2094d1",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "asOf": "2026-12-09",
+  "industryMethod": "GENERIC",
+  "industryMethodGuide": "revenue drivers, margin structure, capital intensity, FCF to shareholders, balance sheet",
+  "lookThrough": {
+   "groupWeight": 0.019211948830899713
+  },
+  "name": "기아",
+  "priceRef": {
+   "close": 98300.0,
+   "currency": "KRW",
+   "date": "2026-12-09",
+   "source": "naver fchart daily"
+  },
+  "priorDecision": {
+   "action": "OBSERVE_UNTIL_CONDITIONS",
+   "conditions": [
+    "4Q26 자동차 부문 순현금과 2027 주주환원 계획; 관세 후 영업이익률 8% 이상"
+   ],
+   "falsifiers": [],
+   "level": 2,
+   "status": "CONDITIONAL"
+  },
+  "priorThesis": {
+   "cluster": null,
+   "conditions": [
+    "4Q26 자동차 부문 순현금과 2027 주주환원 계획; 관세 후 영업이익률 8% 이상"
+   ],
+   "correction": "#424는 12-1 음수(#408)와 #409를 일괄 적용해 관찰로 낮췄다. GPT 교정: 가격 방향은 상한이 아니라 반대 근거 속성, #409는 그룹 제외 규칙의 반증",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "falsifiers": [],
+   "name": "기아",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적·자동차 부문 순현금·2027 환원"
+   },
+   "priorImplication": "가치 다리 단독, 음의 중기 모멘텀. #406 업종 내 선택 미지지, #409 과거 정상 이익 기반 기대 필터 실패. 관세·정상 현금·환원 논거는 독립 가설; 현금 확인 전 확정 편입 아님.",
+   "priorStatus": "THESIS_ONLY",
+   "reviewDepth": "CARRYOVER",
+   "status": "CONDITIONAL",
+   "ticker": "000270.KS",
+   "validUntil": "2027-02-28"
+  },
+  "quant": {
+   "cluster": null,
+   "groupBook": {
+    "action": "FOLLOW_GROUP_REBALANCE",
+    "member": true,
+    "researchSetOnly": null,
+    "route": "KR_K4_GROUP"
+   },
+   "invalidLegs": [],
+   "legs": [
+    "ocf_me"
+   ],
+   "mom121": -0.1621384750219106,
+   "validLegs": [
+    "ocf_me"
+   ]
+  },
+  "region": "KR",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "schema": "analysis-packet-v1",
+  "ticker": "000270.KS",
+  "trigger": "conditional: verify conditions for promotion or demotion"
+ },
+ "packetSha256": "3502ad996e9c7fe40858f79dcc9aefe403827be84dba783a5c7f1d2890f37a9f",
+ "promptSha256": "e275171bd1cd79883a52719a8d41dea3d949c8572357646ed3b2794e4552e45d",
+ "rawResponse": "{\"ticker\":\"000270.KS\",\"name\":\"기아\",\"asOf\":\"2026-12-09\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":98300,\"currency\":\"KRW\"},\"industryMethod\":\"GENERIC (완성차: 판매대수×믹스×환율 → 영업이익률, 관세·인센티브·원자재 차감, 순현금 가산형 세후영업이익(NOPAT)/주 × 배수 + 순현금/주)\",\"mechanism\":\"기아는 완성차를 도매로 판매해 매출을 만든다. 3Q26 도매는 847,355대(+7.9%)였다. 이익은 대당 가격과 믹스(SUV·HEV)에서 나오고, 미국 관세, 인센티브, 원자재와 환율이 이를 깎거나 보탠다. 기아는 금융 자회사 비중이 작아 연결 순현금이 대체로 제조 현금이다. 그래서 이익이 배당(최저 DPS 보장)과 자사주로 주주에게 가는 경로가 비교적 직접적이다.\",\"chain\":\"美 관세 25%→15% 인하(3Q 전년 대비 +5,300억) 및 HEV 믹스 확대(미국 HEV +118%) → 판매와 단가 방어 ↔ 유럽 EV 비중 확대에 따른 인센티브·가격 인하(-7,270억)와 원자재(-3,680억)·중동 분쟁(-2,090억) 부담 → 3Q 영업이익률 5.8%. 여기에는 보증비 평가·환율 효과에 따른 비용 감소 +9,254억이 들어 있다 → 순현금은 19.8조원을 유지하고 배당 우선 환원(TSR 35%)으로 이어진다.\",\"industryStructure\":\"세계 완성차 과점 구조다. 기아의 글로벌 점유율은 4.0%(1~9월, 중국 제외 5%), 미국 5.8%(분기 최고), 국내 36.8%다. 현대차그룹과 플랫폼·부품(모비스)·자금 구조를 함께 쓴다. 미국은 15% 관세가 산업 전체에 적용되고, 유럽은 EV 의무화와 현지조달 규제(EU 산업가속법)가 걸려 있다. EV 가격 경쟁으로 산업 인센티브가 오르는 국면이다.\",\"structuralVsCyclical\":\"구조적 요인은 두 가지다. 미국 관세 15%가 상시 비용이 되었고, 유럽 EV 전환으로 믹스가 희석된다. 회사는 2~3년 내 EV 수익성 정상화와 핵심부품 원가 연 10% 절감을 목표로 제시했다. 경기 요인은 원자재, 중동 분쟁 물류·판매 차질, 원화 강세(QoQ 환율 역풍 5,330억), 미국 금리발 인센티브다. #410/#411에 따르면 과거 정상 마진으로 이익에 상한을 두면 구조 변화를 놓친다. 다만 지금은 구조 변화가 마진을 내리는 쪽이고 계약·가이던스 신호도 하향(2026 OP 10.2조 목표 미달 시사)이어서, 과거 8~11% 마진을 정상치로 쓰면 안 된다.\",\"currentState\":\"3Q26(2026-10-30 발표): 매출 31.60조(+10.1%), 영업이익 1.818조(+24.3%, 이익률 5.8%), 순이익 1.286조(-9.6%)였다. 컨센서스 약 2.36~2.41조를 약 23% 밑돌았다. 1~9월 누적 영업이익은 6.65조, 이익률 7.1%다. 3Q 판관비에는 보증비 평가·환율 효과로 9,254억 감소분이 포함되어 있고 이는 경상이익으로 보기 어렵다. 이를 빼면 3Q 경상 이익률은 약 3%로 추정된다(분석자 계산). 회사는 4Q 이익이 3Q와 비슷하고 연간 OP 목표(10.2조, 8.3%)에는 미달한다고 시사했다. 판매 가이던스 335만대는 유지했다. 3Q말 순현금은 19.796조로 2025년 말보다 1,580억 늘었다. 11월 도매는 278,180대(+6.0%), 1~11월 누적은 304.9만대(+5.2%)다. 증권사는 3Q 후 목표가를 내렸다(미래에셋 24만→18만원, 2026E OP 8.38조·2027E 7.72조; NH 19만→15만원, 2027 EPS 약 -18%). 주가는 98,300원이고 12-1 모멘텀은 -16.2%다.\",\"shareholderCash\":{\"metric\":\"연간 주당 배당금(DPS)\",\"annualValue\":6800,\"unit\":\"KRW/주\",\"basis\":\"FY2025 확정 DPS 6,800원(기아 2025 연간 실적 발표). 이 금액과 자사주로 TSR 35%를 달성했다. 3Q26 콜에서 최저 DPS 6,000원과 배당 우선(자사주보다 먼저)을 재확인했다. FY2026 DPS는 아직 공시되지 않았다. 9개월간 순현금이 0.16조 늘어난 동안 배당 약 2.7조를 지급했으므로, 9개월 잉여현금은 약 3조 수준으로 추정된다(분석자 역산, 1차 수치 아님). 영업현금흐름(OCF)은 그대로 주주 현금이 아니다(#413). 설비투자, 미국·인도 증설, EV 투자, 해외 법인 보유 현금은 빼고 봐야 한다.\"},\"priceRequires\":\"시가총액은 약 38.3조원(발행주식 약 3.9억주 가정, 미확인)이다. 순현금 19.8조를 빼면 사업가치는 약 18.5조원이다. 이는 2026E 영업이익 8.38조(미래에셋)의 세후 NOPAT 약 6.4조 대비 약 2.9배다. 현재 가격은 영업이익이 4~5조 수준(이익률 3~4%)으로 영구히 떨어지거나, 순현금이 주주에게 돌아가지 않는다는 가정과 맞는다.\",\"expectationGap\":\"시장은 3Q 실적 미스와 보스턴다이내믹스 상장 지연(2028 언급)에 따른 그룹 로봇 프리미엄 소멸을 함께 반영해 주가를 2026년 6월 약 169,200원에서 9.5~10만원대로 끌어내렸다. 기대가 어긋날 수 있는 지점은 세 가지다. (a) 2027 경상 이익률이 6% 이상으로 회복하면 EV/NOPAT 3배는 과도하게 낮다. (b) 반대로 3Q의 보증비 일회성 이익을 걷어내면 경상 이익률은 약 3%이고, 원화 강세와 EV 인센티브가 이어지면 컨센서스 2027E(7.7조)도 더 내려갈 수 있다. 핵심 미확인 변수는 4Q26의 일회성을 뺀 경상 이익률과 2027 가이던스다.\",\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":12,\"metric\":\"2027E 세후영업이익(NOPAT)/주 (OP×0.76, 3.9억주)\",\"metricValue\":11690,\"multiple\":4,\"netCashPerShare\":45000,\"cumulativeDistributionsPerShare\":6000,\"impliedPrice\":91760,\"impliedTotalReturn\":-0.0055,\"assumptions\":\"2027 OP 6.0조(이익률 약 4.8%). 원화 강세, EV 인센티브, 원자재·중동 부담이 지속되고 보증비 환입은 반복되지 않는다. 순현금은 투자와 운전자본으로 일부 소진되거나 할인되어 주당 45,000원. FY2026 DPS는 최저 보장치 6,000원.\"},{\"name\":\"base\",\"horizonMonths\":12,\"metric\":\"2027E 세후영업이익(NOPAT)/주 (OP×0.76, 3.9억주)\",\"metricValue\":15590,\"multiple\":5,\"netCashPerShare\":50800,\"cumulativeDistributionsPerShare\":6800,\"impliedPrice\":128750,\"impliedTotalReturn\":0.3789,\"assumptions\":\"2027 OP 8.0조(이익률 약 6.3%). HEV 믹스와 원가 절감이 EV 인센티브를 일부 상쇄한다(증권사 7.7~8.4조 범위 상단). 순현금 19.8조/3.9억주. FY2026 DPS는 전년과 같은 6,800원.\"},{\"name\":\"bull\",\"horizonMonths\":12,\"metric\":\"2027E 세후영업이익(NOPAT)/주 (OP×0.76, 3.9억주)\",\"metricValue\":19490,\"multiple\":6,\"netCashPerShare\":52000,\"cumulativeDistributionsPerShare\":7000,\"impliedPrice\":168940,\"impliedTotalReturn\":0.7898,\"assumptions\":\"2027 OP 10.0조(이익률 약 8%). 회사가 말한 관세 제외 시 3Q 이익률 약 8%가 관세를 흡수한 경상 수준으로 실현되고, 중동 리스크 완화와 EV 원가 패리티(2027~28)가 동반된다. 4Q로 순현금이 소폭 늘어난다. FY2026 DPS 7,000원.\"}],\"horizonView\":{\"6\":\"4Q26 실적(2027년 1월 말)이 첫 확인 지점이다. 일회성을 뺀 이익률과 FY2026 DPS·2027 자사주 규모를 보고 CONDITIONAL에서 승급할지 강등할지 정한다. 가격 방향(#408)은 타이밍 맥락일 뿐 선행 조건이 아니다.\",\"12\":\"base 기준 총수익 약 +38%다. bear에서도 순현금과 배당 덕에 원금 근처(-0.5%)에 머무른다. 비대칭은 유리하지만, 핵심인 경상 이익률이 아직 확인되지 않았다.\",\"24\":\"EV 수익성 정상화 목표(2~3년)와 원가 연 10% 절감이 실제 마진에 나타나는지가 관건이다. 실패하면 구조적 저마진(5% 안팎) 기업으로 재평가해야 한다.\",\"36\":\"2026~2028 TSR 35% 이상 정책이 끝나는 시점이다. 누적 배당과 소각 실적이 순현금 대비 적정했는지 평가한다.\",\"60\":\"EV·SDV 전환 이후 점유율(현재 4%)과 관세 체제가 유지되는지가 장기 가치를 결정한다. 지금 확정적으로 말할 근거는 없다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"4Q26 영업이익률(보고 기준)\",\"comparator\":\"<\",\"threshold\":5.0,\"unit\":\"%\",\"source\":\"기아 4Q26 경영실적 발표(IR)\",\"checkAt\":\"2027-01-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":5.8,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-30\"},{\"id\":\"F2\",\"metric\":\"분기 경상 영업이익률(보증비 평가·환율 환입 등 일회성 제외)\",\"comparator\":\"<\",\"threshold\":4.0,\"unit\":\"%\",\"source\":\"기아 IR 컨퍼런스콜 판관비·보증비 설명\",\"checkAt\":\"2027-01-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":\"약 2.9% 추정 (1.818조 - 0.925조 보증비 감소)/31.6조, 분석자 계산\",\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-30\"},{\"id\":\"F3\",\"metric\":\"연결 순현금\",\"comparator\":\"<\",\"threshold\":18.0,\"unit\":\"조원\",\"source\":\"기아 분기 IR 재무현황\",\"checkAt\":\"2027-01-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":19.796,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-30\"},{\"id\":\"F4\",\"metric\":\"FY2026 결산 DPS(회사가 재확인한 최저 DPS 6,000원 대비)\",\"comparator\":\"<\",\"threshold\":6000,\"unit\":\"KRW/주\",\"source\":\"DART 현금·현물배당 결정 공시\",\"checkAt\":\"2027-01-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"WITHDRAW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F5\",\"metric\":\"2027 연간 영업이익 가이던스\",\"comparator\":\"<\",\"threshold\":7.0,\"unit\":\"조원\",\"source\":\"기아 4Q26 실적 발표 2027 가이던스\",\"checkAt\":\"2027-01-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F6\",\"metric\":\"미국 자동차 관세율(한국산 완성차)\",\"comparator\":\">\",\"threshold\":15,\"unit\":\"%\",\"source\":\"미국 정부 관세 고시 / 기아 IR\",\"checkAt\":\"2027-04-30\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":15,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-30\"}],\"strengtheners\":[\"4Q26 일회성 제외 경상 이익률 6% 이상, 2027 OP 가이던스 9조 이상\",\"FY2026 DPS 6,800원 이상과 2027 자사주 매입·소각 금액 명시(TSR 35% 초과 집행)\",\"미국 HEV 비중 확대(3Q 미국 HEV 점유 10.6%) 지속과 유럽 EV 인센티브 축소\",\"순현금 20조 이상 유지 속에서 미국·인도 증설 투자를 소화\"],\"risks\":[\"3Q 이익에 보증비 평가 환입 9,254억이 섞여 있어 경상 수익력이 보고치보다 크게 낮을 수 있음(일회성 대 경상 구분)\",\"원화 강세 지속 시 매출 환산과 이익 동반 하락(3Q QoQ 환율 역풍 5,330억, 영업외 환손실 3,718억)\",\"유럽 EV 믹스 확대에 따른 인센티브·가격 인하(3Q -7,270억)가 구조화\",\"원자재·중동 분쟁 장기화(3Q 합계 약 -5,770억)\",\"순현금 일부가 해외 법인·운전자본·증설에 묶여 있어 주주 접근성이 제한됨(#413)\",\"그룹 차원 자본 배분(보스턴다이내믹스 등 HMG 지분 투자)이 주주 환원과 경쟁\",\"관세 재인상 등 미국 통상정책 변화\"],\"versusAlternatives\":\"동종 대비: 현대차는 현대캐피탈 등 금융 자회사 부채가 연결 재무에 섞여 있어 제조 순현금과 주주 현금 경로를 분리하기 어렵다. 기아는 연결 순현금 19.8조가 대부분 제조 현금이라 주주 현금 경로가 더 단순하고, 배당 우선 정책이 명시되어 있다. 반대로 기아는 유럽 EV 노출이 커서 인센티브 부담이 더 직접적이다. 3Q 실적 미스는 현대차·기아가 공통으로 겪었다. 업종 내에서 기아를 고를 근거를 #406 기준(업종 내 선택은 -0.20pp로 미지지)으로 보면 약하다. 따라서 이 판단은 ‘자동차 업종 + 순현금·배당 경로’라는 업종 이유 위에 서야 한다. KODEX 200 대비: 지수는 반도체 비중이 높아 기아와는 다른 위험을 진다. 기아는 지수 안에 이미 소비중으로 담겨 있고, 그룹 북 비중도 약 1.9%(lookThrough)다. 직접 북에 추가할 근거는 현재 ‘저평가(EV/NOPAT 약 3배) + 배당 6~7% 수익률’이지만, 경상 이익률이 확인되지 않아 ETF 대비 우위 증거가 결정적이지 않다. 교체 허들(매도세 0.20% 포함)을 넘는 증거 차이가 4Q26 실적 전에는 없다. 그룹 북은 #409에 따라 FOLLOW_GROUP_REBALANCE를 유지하고, 이 회사 판단은 직접 북에만 적용한다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[\"4Q26 실적: 보증비 평가·환율 환입 등 일회성을 뺀 경상 영업이익률 5% 이상(이전 조건 ‘관세 후 8% 이상’은 3Q 5.8%, 9M 7.1%로 미충족이며, 1년 내 8%는 bull 가정으로 하향 조정)\",\"4Q26말 연결 순현금 18조원 이상 유지(IR 원문으로 확인)\",\"FY2026 DPS 6,800원 이상 및 2027 자사주 매입·소각 계획 공시\",\"2027 영업이익 가이던스 7조원 이상\"],\"cluster\":null,\"horizon\":\"12개월(주 판단) / 4Q26 실적까지 조건 확인\",\"validUntil\":\"2027-02-15\",\"nextEvent\":{\"date\":\"2027-01 하순(전년 1/28 전례, 확정일 미공시)\",\"event\":\"4Q26·FY2026 실적, 연말 순현금, FY2026 결산배당, 2027 가이던스·주주환원 계획\"},\"sources\":[{\"title\":\"기아, 2026년 3분기 경영실적 발표\",\"url\":\"https://www.hyundaimotorgroup.com/ko/news/kia-2026-q3-earnings\",\"publisher\":\"현대자동차그룹 뉴스룸\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Kia Announces 2026 Third Quarter Business Results\",\"url\":\"https://worldwide.kia.com/en/newsroom/view/?id=161963\",\"publisher\":\"Kia Worldwide Newsroom\",\"published\":\"2026-10-30\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Kia Announces 2025 Annual and Fourth Quarter Business Results\",\"url\":\"https://www.hyundaimotorgroup.com/en/news/kia-announces-2025-annual-and-fourth-quarter-business-results\",\"publisher\":\"Hyundai Motor Group Newsroom\",\"published\":\"2026-01 (일자 미확인)\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Kia Corp (XKRX:000270) (Q3 2026) Earnings Call Highlights\",\"url\":\"https://www.gurufocus.com/news/9208115/kia-corp-xkrx000270-q3-2026-earnings-call-highlights-record-market-share-and-surging-electrified-vehicle-sales-offset-by-external-cost-pressures\",\"publisher\":\"GuruFocus\",\"published\":\"2026-11-18\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Kia maintains sales target of 3.35 million vehicles but warns profitability will fall short\",\"url\":\"https://biz.heraldcorp.com/article/10920849\",\"publisher\":\"헤럴드경제\",\"published\":\"2026-10-30\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Kia Q3 2026 results (Korea Times)\",\"url\":\"https://www.koreatimes.co.kr/business/companies/20261030/kias-q3-profit-jumps-243-on-hybrid-suv-sales-growth\",\"publisher\":\"The Korea Times\",\"published\":\"2026-10-30\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"미래에셋증권 \\\"기아, 3분기 영업익 1.82조…목표가 18만원으로 하향\\\"\",\"url\":\"https://www.thepowernews.co.kr/view.php?ud=202611021326257096de3f0aa1be_7\",\"publisher\":\"더파워뉴스\",\"published\":\"2026-11-02\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"NH투자증권 \\\"기아, EV 수익성 회복 늦어져.. 목표가 하향\\\"\",\"url\":\"https://www.g-enews.com/article/Securities/2026/11/20261102083130417344093b5d4e_1\",\"publisher\":\"글로벌이코노믹\",\"published\":\"2026-11-02\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[한경ESG] 밸류업 리포트 - 기아 (TSR 35% 이상 2026~2028)\",\"url\":\"https://www.hankyung.com/article/202605209987G\",\"publisher\":\"한국경제\",\"published\":\"2026-05-20\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"기아 2026년 11월 글로벌 판매 278,180대\",\"url\":\"https://www.specialtimes.co.kr/news/articleView.html?idxno=492622\",\"publisher\":\"스페셜타임스\",\"published\":\"2026-12-01\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[마감시황] FOMC 경계감에 외국인 1.1조 '팔자'…코스피 5300선 반납\",\"url\":\"https://www.newspim.com/news/view/20261209000862\",\"publisher\":\"뉴스핌\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"현대차 주가 고점 대비 60% 급락…본업 부진 (보스턴다이내믹스 상장 지연)\",\"url\":\"https://news.jkn.co.kr/post/1020281\",\"publisher\":\"재경일보\",\"published\":\"2026-12 (일자 미확인)\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"(1) 순현금 19.796조는 GuruFocus의 콜 요약(2차)에서 확인했다. 기아 IR 프레젠테이션과 DART 분기보고서 원문은 열람하지 못했다. (2) 발행주식수 약 3.9억주는 분석자 가정이고 1차 확인을 하지 못했다. 주당 지표는 이 값에 비례해 달라진다. (3) 환율 정보가 출처마다 엇갈린다. 3Q 평균 1,423원(전년 대비 원화 약세, +5,290억)이라는 보도와 QoQ 원화 강세 역풍(-5,330억, 1Q 1,505원 대 3Q 1,331원)이라는 보도가 함께 있어 경상 환율 효과를 확정할 수 없다. (4) 보증비 감소 9,254억 가운데 환율과 IFRS 평가 비중, 반복 가능성은 미확인이다. 경상 이익률 약 3%는 분석자 계산이다. (5) 최저 DPS가 5,000원(2026년 4월 보도)인지 6,000원(3Q26 콜)인지 출처가 엇갈리며, FY2026 DPS는 미공시다. (6) 2026년 자사주 매입·소각 실적 금액을 확인하지 못했다. (7) 1~9월 누적 순이익(지배주주 귀속)과 OCF·설비투자 1차 수치를 확보하지 못해 FCF를 계산하지 않았다. (8) 보스턴다이내믹스 지분가치(미래에셋 15.8조, 비율 해석 불명확)는 시나리오에 넣지 않았다. (9) 4Q26 실적 발표일은 미공시다.\",\"changesVsPrior\":\"상태는 CONDITIONAL로 유지하고 조건을 구체화했다. 이전 조건 ‘관세 후 영업이익률 8% 이상’은 3Q26 5.8%(누적 7.1%)로 미충족이다. 게다가 3Q 이익에 보증비 평가 환입 약 0.93조가 섞여 있어 경상 이익률은 더 낮다는 새 사실이 있다. 이는 강등 쪽 근거다. 반대 근거도 새로 확인했다. 순현금 19.8조가 유지되고(사업가치 약 18.5조, EV/NOPAT 약 3배), 회사가 배당 우선과 최저 DPS 6,000원을 재확인해 bear에서도 원금 근처가 유지된다. 그래서 OBSERVE로 내리지 않았다. 이전 교정(#424)을 따라 음의 12-1 모멘텀(-16.2%)은 상한이 아니라 반대 근거 속성으로만 다뤘고(#408, 업종 수준 맥락), #409는 그룹 북 제외에만 적용해 그룹 북은 FOLLOW_GROUP_REBALANCE를 유지한다. #400/#403에 따라 가치 다리 소속만으로 알파를 상속하지 않는다. #406에 따라 업종 이유(관세 15% 정착, HEV 믹스, 순현금·배당 경로)를 명시했다. 관측 가능한 반증 조건 F1~F6을 새로 추가했고, 그중 최저 DPS 미이행만 신뢰성 사건으로 보아 WITHDRAW로 지정했다. 8% 이익률 조건은 1년 내 bull 가정으로 옮기고, 승급 조건은 경상 이익률 5% 이상과 2027 가이던스 7조 이상으로 현실화했다.\"}",
+ "rawResponseSha256": "299c203a3c537face38b9b66a41e377bb1ce9ea9c2d78db9f884c1eb48e98c4c",
+ "runner": "claude-cli headless, web tools only, turns=16, reportedCostUsd=0.6941857",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T10:15:26+00:00",
+ "ticker": "000270.KS",
+ "valid": true
+}

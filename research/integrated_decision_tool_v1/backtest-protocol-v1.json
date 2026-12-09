@@ -15,23 +15,85 @@
   "every sealed study in docs/results"
  ],
  "controls": {
-  "KR": ["KODEX 200 official total return (Samsung AM closes and distributions; replay-v16 KODEX is NOT used: +2.22pp/yr distribution double count)", "QUANT_ONLY_K4 (#416 construction without the accounting leg block) on the same candidate set", "same-population cap-weighted (KOSPI200 proxy)"],
-  "US": ["SPY (official)", "QQQ (competitor)", "SPMO over its common life (from 2015-10)", "all from IAR #403; not recomputed"],
+  "KR": [
+   "KODEX 200 official total return (Samsung AM closes and distributions; replay-v16 KODEX is NOT used: +2.22pp/yr distribution double count)",
+   "QUANT_ONLY_K4 (#416 construction without the accounting leg block) on the same candidate set",
+   "same-population cap-weighted (KOSPI200 proxy)"
+  ],
+  "US": [
+   "SPY (official)",
+   "QQQ (competitor)",
+   "SPMO over its common life (from 2015-10)",
+   "all from IAR #403; not recomputed"
+  ],
   "commonAssumptions": "same starting capital, monthly execution at next session close, KRW base for KR, USD for US with USDKRW stated separately; KR sell tax and commission from build.py; half-spread 10bp stated as an assumption; ETF expense ratios inside ETF returns only; no double counting of tax, spread, fees or US deferral"
  },
  "cells": {
-  "KR_A_PRIMARY": {"policy": "INTEGRATED_K4_LEG_BLOCK", "vs": "KODEX 200 official TR", "status": "NOT_READY", "why": ["return basis decision", "22 terminated names without consideration", "historical NYSE breakpoints and USDKRW vintages for build.py"]},
-  "KR_B_ABLATION_ECONOMIC_LAYER": {"policy": "INTEGRATED_K4_LEG_BLOCK", "vs": "QUANT_ONLY_K4", "status": "NOT_READY", "why": ["same as KR_A"]},
-  "KR_C_SAME_EXPOSURE": {"status": "NOT_APPLICABLE", "why": "the policy has no market timing; both paths are fully invested every month"},
-  "KR_D_ATTRIBUTION": {"status": "DESCRIPTIVE_IF_KR_A_RUNS", "what": "industry allocation vs within-industry selection (#406 method), Samsung+Hynix weight, cost x2"},
-  "US_ETF": {"status": "NO_NEW_RUN", "cite": "research/iar_etf_v1 (#403)"},
-  "US_DIRECT_STOCKS": {"status": "NOT_READY", "why": ["no US daily price ledger on signal-history", "212 of 324 departed S&P identities unpriced (v2.27)"]},
-  "AI_LAYER_HISTORICAL": {"status": "NOT_TESTED", "why": "no rights-cleared point-in-time document corpus; a current model can know later history and a past-dated prompt does not establish PIT; current judgments are never projected backward"},
-  "AI_LAYER_PROSPECTIVE": {"status": "SHADOW_SNAPSHOT_PREPARED", "paths": ["QUANT_ONLY", "INTEGRATED", "AI_ONLY"], "recording": "automatic ledger recording requires separate owner approval"}
+  "KR_A_PRIMARY": {
+   "policy": "INTEGRATED_K4_LEG_BLOCK",
+   "vs": "KODEX 200 official TR",
+   "status": "RUNNER_READY_PENDING_OWNER_AUTHORIZATION (basis A diagnostic); TR basis still NOT_READY",
+   "why": [
+    "return basis decision",
+    "22 terminated names without consideration",
+    "historical NYSE breakpoints and USDKRW vintages for build.py"
+   ]
+  },
+  "KR_B_ABLATION_ECONOMIC_LAYER": {
+   "policy": "INTEGRATED_K4_LEG_BLOCK",
+   "vs": "QUANT_ONLY_K4",
+   "status": "NOT_READY",
+   "why": [
+    "same as KR_A"
+   ]
+  },
+  "KR_C_SAME_EXPOSURE": {
+   "status": "NOT_APPLICABLE",
+   "why": "the policy has no market timing; both paths are fully invested every month"
+  },
+  "KR_D_ATTRIBUTION": {
+   "status": "DESCRIPTIVE_IF_KR_A_RUNS",
+   "what": "industry allocation vs within-industry selection (#406 method), Samsung+Hynix weight, cost x2"
+  },
+  "US_ETF": {
+   "status": "NO_NEW_RUN",
+   "cite": "research/iar_etf_v1 (#403)"
+  },
+  "US_DIRECT_STOCKS": {
+   "status": "NOT_READY",
+   "why": [
+    "no US daily price ledger on signal-history",
+    "212 of 324 departed S&P identities unpriced (v2.27)"
+   ]
+  },
+  "AI_LAYER_HISTORICAL": {
+   "status": "NOT_TESTED",
+   "why": "no rights-cleared point-in-time document corpus; a current model can know later history and a past-dated prompt does not establish PIT; current judgments are never projected backward"
+  },
+  "AI_LAYER_PROSPECTIVE": {
+   "status": "SHADOW_SNAPSHOT_PREPARED",
+   "paths": [
+    "QUANT_ONLY",
+    "INTEGRATED",
+    "AI_ONLY"
+   ],
+   "recording": "automatic ledger recording requires separate owner approval"
+  }
  },
  "metrics": {
   "primary": "annualised net-of-cost return difference vs the cell's control, monthly paired, circular block bootstrap (block 6, 2000 draws, seed 20261209)",
-  "reported": ["CAGR before cost, after cost, after tax (KR 0 capital-gains tax on listed large caps for individuals below threshold; US 22% realised for direct US stocks vs deferred inside ETFs)", "annual and cumulative excess", "MDD", "Sharpe and Sortino (rf = KRW cash proxy stated)", "turnover one-way", "effective N and max weight", "rolling 6/12/24/36/60m win rate with overlap dependence stated", "up/down/sideways months of the control", "event-exclusion robustness: drop the single best and worst 12 months", "feasibility by capital 10m/30m/100m/300m/1bn KRW using build.share_plan"],
+  "reported": [
+   "CAGR before cost, after cost, after tax (KR 0 capital-gains tax on listed large caps for individuals below threshold; US 22% realised for direct US stocks vs deferred inside ETFs)",
+   "annual and cumulative excess",
+   "MDD",
+   "Sharpe and Sortino (rf = KRW cash proxy stated)",
+   "turnover one-way",
+   "effective N and max weight",
+   "rolling 6/12/24/36/60m win rate with overlap dependence stated",
+   "up/down/sideways months of the control",
+   "event-exclusion robustness: drop the single best and worst 12 months",
+   "feasibility by capital 10m/30m/100m/300m/1bn KRW using build.share_plan"
+  ],
   "edgeSplit": "arithmetic selection vs compounding term reported separately (v2.11 selection-value)",
   "attribution": "universe carry vs selection spread kept separate (v2.7)"
  },
@@ -42,10 +104,20 @@
   "riskReadingSeparate": "MDD difference vs control is reported beside, never combined into one score",
   "neverIndependentOOS": true
  },
- "power": {"formula": "MDE ~= 2.8 x TE / sqrt(years)", "illustration": "TE 8-12%/yr over 9.6 years gives MDE about 7-11pp/yr; the historical KR cells are underpowered for effects below that"},
+ "power": {
+  "formula": "MDE ~= 2.8 x TE / sqrt(years)",
+  "illustration": "TE 8-12%/yr over 9.6 years gives MDE about 7-11pp/yr; the historical KR cells are underpowered for effects below that"
+ },
  "multipleComparisons": "one primary cell per market; KR_B ablation reported with Holm over {KR_A, KR_B}",
  "dataEligibility": {
-  "returnBasis": {"decision": "OWNER", "options": ["A: price return both sides (KRX bars vs KOSPI200 price index)", "B: replay-v16 partial-distribution closes vs official KODEX TR (bias against the portfolio, 0~0.6pp/yr per INTEGRATED-POLICY)", "C: build a KR dividend history first (data build)"]},
+  "returnBasis": {
+   "decision": "OWNER",
+   "options": [
+    "A: price return both sides (KRX bars vs KOSPI200 price index)",
+    "B: replay-v16 partial-distribution closes vs official KODEX TR (bias against the portfolio, 0~0.6pp/yr per INTEGRATED-POLICY)",
+    "C: build a KR dividend history first (data build)"
+   ]
+  },
   "blockers": [
    "KR 22 terminated securities: TERMINATION_TYPE_UNRESOLVED (a path holding one is BLOCKED, never zero-filled)",
    "KODEX distribution double count in replay-v16: use the official series",
@@ -55,8 +127,52 @@
    "#424 US review queue absent: fixed (decide.py builds a US queue)",
    "Codex #423: US financial period mismatch 95/100, 9 missing, 58 price blanks: US_VALUE_PROFIT book quarantined (development only, not used for decisions)"
   ],
-  "pit": ["PIT KOSPI universe monthly (ledger/universe/kr)", "DART receipt-date availableFrom", "corporate actions by listed-share change (Phase B rule)", "tradability: ADV60 from KRX bars"]
+  "pit": [
+   "PIT KOSPI universe monthly (ledger/universe/kr)",
+   "DART receipt-date availableFrom",
+   "corporate actions by listed-share change (Phase B rule)",
+   "tradability: ADV60 from KRX bars"
+  ]
  },
- "paidDataWorthCost": ["KR dividend history for total return (only if option C)", "US PIT prices with delisting returns (only if a US direct-stock history is wanted)", "memory contract-price history (TrendForce) for AI-memory theses"],
- "execution": {"runner": "research/integrated_decision_tool_v1/backtest_runner.py", "authorization": "docs/research-program/authorizations/integrated-decision-backtest-v1.json (absent)", "oneShot": true}
+ "paidDataWorthCost": [
+  "KR dividend history for total return (only if option C)",
+  "US PIT prices with delisting returns (only if a US direct-stock history is wanted)",
+  "memory contract-price history (TrendForce) for AI-memory theses"
+ ],
+ "execution": {
+  "runner": "research/integrated_decision_tool_v1/backtest_runner.py",
+  "authorization": "docs/research-program/authorizations/integrated-decision-backtest-v1.json (absent): owner file with protocolSha256, runnerSha256 and returnBasis A_PRICE_BOTH_SIDES; execute refuses otherwise",
+  "oneShot": true
+ },
+ "primaryComparisonFrozen20261209": {
+  "frozenBeforeOutcomes": true,
+  "policy": "INTEGRATED_POLICY_MACHINE_READABLE (core KOSPI200 proxy 70% + leg-blocked K4 30%, monthly)",
+  "vs": "BENCHMARK_KOSPI200_PROXY (same provider, same return basis)",
+  "secondary": [
+   "QUANT_ONLY_K4 vs BENCHMARK (path C)",
+   "INTEGRATED_K4_LEG_BLOCK vs QUANT_ONLY_K4 (leg-block increment)"
+  ],
+  "returnBasis": "A_PRICE_BOTH_SIDES: diagnostic only, never reported as economic (total-return) performance",
+  "period": "2016-01 to latest month with a matured next bar; last 60 months reported on the same path",
+  "aiLayer": "ABSENT historically; reported as NOT_TESTED, never proxied by a quant variant",
+  "blockRule": "a held name without a next-date bar blocks the path (no zero fill); blocked paths are reported as blocked",
+  "inference": "circular 6-month block bootstrap of the paired monthly difference (95%); no promotion from this run",
+  "metrics": [
+   "cagr",
+   "cagrBeforeCost",
+   "excessCagr",
+   "mdd (initial NAV included)",
+   "sharpe",
+   "sortino (downside deviation)",
+   "turnoverOneWayPerYear",
+   "costDragPerYear",
+   "effectiveNMean",
+   "rollingWinRate 6/12/24/36/60",
+   "yearly"
+  ],
+  "notAvailable": [
+   "after-tax CAGR: KR listed stocks carry no capital-gains tax for the assumed investor; sell tax is in costs",
+   "industry vs selection attribution: needs PIT industry map (not in this runner)"
+  ]
+ }
 }

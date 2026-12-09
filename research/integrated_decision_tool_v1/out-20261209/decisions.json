@@ -3,6 +3,7 @@
  "clusterOverlapAmongLevel1And2": {
   "AI_MEMORY": [
    "000660.KS",
+   "005930.KS",
    "MU"
   ],
   "KR_BANKS": [
@@ -12,11 +13,11 @@
  },
  "counts": {
   "byLevel": {
-   "1": 0,
-   "2": 12,
-   "3": 30,
+   "1": 1,
+   "2": 13,
+   "3": 29,
    "4": 16,
-   "5": 6
+   "5": 5
   },
   "groupOnly": 218,
   "independentOnly": 0,
@@ -29,8 +30,15 @@
    "level": 2,
    "name": "기아",
    "previousLevel": 3,
-   "reason": "#424는 12-1 음수(#408)와 #409를 일괄 적용해 관찰로 낮췄다. GPT 교정: 가격 방향은 상한이 아니라 반대 근거 속성, #409는 그룹 제외 규칙의 반증",
+   "reason": "조건부: 4Q26 실적: 보증비 평가·환율 환입 등 일회성을 뺀 경상 영업이익률 5% 이상(이전 조건 ‘관세 후 8% 이상’은 3Q 5.8%, 9M 7.1%로 미충족이며, 1년 내 8%는 bull 가정으로 하향 조정); 4Q26말 연결 순현금 18조원 이상 유지(IR 원문으로 확인); FY2026 DPS 6,800원 이상 및 2027 자사주 매입·소각 계획 공시; 2027 영업이익 가이던스 7조원 이상",
    "ticker": "000270.KS"
+  },
+  {
+   "level": 1,
+   "name": "SK하이닉스",
+   "previousLevel": 2,
+   "reason": "논거·증거 충분",
+   "ticker": "000660.KS"
   },
   {
    "level": 3,
@@ -38,6 +46,13 @@
    "previousLevel": null,
    "reason": "관찰",
    "ticker": "003490.KS"
+  },
+  {
+   "level": 2,
+   "name": "삼성전자",
+   "previousLevel": 3,
+   "reason": "조건부: 2027년 1월 이사회의 잔여 2026 환원이 55조원 이상이고, 보통주 기준 현금배당 또는 보통주 소각 규모가 확인될 것(F3); 4Q26 확정실적에서 DS 영업이익이 90조원 이상이고, 2027년 HBM 완판·합의가격이 유지될 것(F2, F5); 2027년 시설투자 계획이 FCF 환원 기준액을 크게 깎지 않는 수준일 것(F4); 직접 장부 비중은 그룹 장부(5.46%)와 KODEX 200 내 삼성 비중을 합산한 총 노출로 관리하고, 시장 타이밍 판단으로 정당화하지 않을 것(#415)",
+   "ticker": "005930.KS"
   },
   {
    "level": 4,
@@ -57,7 +72,7 @@
    "level": 2,
    "name": "SK텔레콤",
    "previousLevel": null,
-   "reason": "조건부: 2026년 FCF(설비투자·리스원금 차감)가 배당총액 약 7,130억원 이상; 해킹 관련 추가 충당금 1,000억원 미만",
+   "reason": "조건부: 2026년 FCF(설비투자·리스 원금·SK하이퍼 출자 차감)가 배당총액 약 7,130억원 이상(4Q26 실적·사업보고서로 확인); 해킹 관련 소송 충당금·우발부채 1,000억원 미만(2026 사업보고서 주석으로 확인); 1Q27 주주환원 정책이 연 DPS 3,320원 이상을 유지하고, 앤트로픽 매각 대금의 환원 원칙을 제시; 직접 장부 편입은 위 세 조건 충족 후에만 판단. 그룹 장부는 FOLLOW_GROUP_REBALANCE 유지(#409)",
    "ticker": "017670.KS"
   },
   {
@@ -99,7 +114,7 @@
    "level": 2,
    "name": "신한지주",
    "previousLevel": 3,
-   "reason": "#424는 가치 다리의 금융 회계 부적합을 종목 전체 제약처럼 적용해 관찰로 내렸다. GPT 교정: 회계 부적합은 해당 다리만 차단, 은행 독립 논거는 경쟁 가능",
+   "reason": "조건부: 2026년말 CET1 13.1% 이상(롯데손보 인수 반영 후) — 2027-02 공시로 확인; 2027년 총주주환원율 50% 이상과 DPS +10% 이상 계획 확인(결산배당 증액 여부 포함); 4Q26·FY26 이익을 일회성(사옥 매각익, 채권 평가) 제외 기준으로 확인해 경상 ROE 9% 이상; 핵심 수치(CET1, 이익, 환원액)를 신한지주 IR·DART 원문으로 재확인(이번에는 IR 페이지 접속 실패로 보도·트랜스크립트에 의존)",
    "ticker": "055550.KS"
   },
   {
@@ -113,7 +128,7 @@
    "level": 2,
    "name": "LG전자",
    "previousLevel": null,
-   "reason": "조건부: 2026 지배주주 순이익 2.0조원 이상 확인(사업보고서); AIDC 수주의 2027 매출 인식 일정 공시",
+   "reason": "조건부: 2026 지배주주 순이익 2.0조원 이상 확인(2026 사업보고서, 2027-03). 1Q 약 0.82조, 2Q 0.668조(증권사 인용)에 3Q 순이익 0.708조(지배 구분 미확인)를 더하면 누적 2조 부근이며, 4Q 손익에 따라 결정됨; AIDC 수주의 2027 매출 인식 확인: 회사가 리드타임 6~9개월과 2027 매출 1조원 조기 달성을 언급했다(컨콜, 2차 출처). 이제 1Q27 ES 매출에서 실제 인식을 확인해야 함; 4Q26 잠정실적이 LGE-F3를 넘는 경우 원인 분해: 계절성·이노텍·일회성 비용이면 유지, HS·VS 본업 마진 훼손이면 하향",
    "ticker": "066570.KS"
   },
   {
@@ -127,14 +142,14 @@
    "level": 2,
    "name": "HD현대일렉트릭",
    "previousLevel": 3,
-   "reason": "#424 관찰(12-1 −45%) → 가격 방향 상한 제거",
+   "reason": "조건부: 4Q26 신규 수주 0.8억달러가 아니라 8억달러 이상, 수주잔고 85억달러 이상 유지(F1/F2); 울산 증설 가동 후 4Q26·1Q27 영업이익률 22% 이상(F3); LTA B·C·D 체결 공시 또는 회사 IR에서 진척 확인(F4); DART 원문으로 3Q26 실적, 배당 총액, 순현금을 primary로 확인",
    "ticker": "267260.KS"
   },
   {
    "level": 2,
    "name": "오리온",
    "previousLevel": 3,
-   "reason": "#424 독립 가설 상한(관찰) 제거. 증거 충분성으로만 판정",
+   "reason": "조건부: Confirm 2026-09 consolidated cash, short-term financial assets, borrowings and lease liabilities from the DART 3Q26 report (the secondary aggregator shows ₩1.0661tn and zero borrowings).; Confirm 3Q26 and 9M26 regional sales and OP and controlling-shareholder net income from Orion's own earnings release.; Confirm from filings whether the extra LigaChem Bio investment (reported ₩125bn) was made, its amount, and the equity-method loss.",
    "ticker": "271560.KS"
   },
   {
@@ -169,21 +184,21 @@
    "level": 2,
    "name": "AbbVie",
    "previousLevel": null,
-   "reason": "조건부: 2027 가이던스 매출 성장 고한 자릿수 이상",
+   "reason": "조건부: 4Q26 실적에서 2027 매출 성장 가이던스가 고한 자릿수 이상이고(F2 미달 아님), 조정 EPS 중간값(IPR&D 제외)이 $15.5 이상일 것(F3).; 2027-02-01 CMS IPAY 2029 목록에서 Rinvoq 선정 여부를 확인할 것. 선정되면 2029년 이후 Rinvoq 미국 순가격 가정을 다시 계산한다(F4).; 순부채가 $75bn을 넘지 않을 것. 추가 대형 인수를 부채로 조달하는지 점검한다(F5).; 직접 북 편입 여부는 그룹 북 3.4% 노출과 겹친다는 점을 고려해 판단한다. 그룹 북 비중은 이 판단과 무관하게 리밸런스 규칙을 따른다.",
    "ticker": "ABBV"
   },
   {
-   "level": 5,
+   "level": 2,
    "name": "Advanced Micro Devices",
    "previousLevel": null,
-   "reason": "2026-12-09 Codex 검토: 공개된 3Q 재고 증가율 35.37%가 AMD-F1(>25%)을 이미 충족. 작성 시 서술에 약 35%를 적고도 관측값을 비워 둔 작성 오류. 임계값을 고치지 않고 반증을 적용(수준 5, 직접 장부만; SPMO 그룹 구성은 불변). 재고 증가 원인(MI450 출하 대비 여부)과 완제품·재공품 구성은 미확인",
+   "reason": "재분석 필요(분석자 임계 초과): 조건부: 4Q26 실적(2027년 2월)에서 매출이 $16.49bn(가이던스 하단) 이상이고 재고일수가 3Q보다 낮을 것(AMD-F2, AMD-F3 미발동); 2027 매출 성장 가이던스 60% 이상 유지(AMD-F4 미발동)와 워런트 반영 희석 주식 수 1.76bn주 이하(AMD-F6 미발동); 핵심 고객의 배치 지연·축소를 AMD가 공시하지 않을 것(AMD-F5 미발동); 위 조건을 확인하기 전에는 직접 장부에 매수하지 않는다. 그룹 장부는 그룹 리밸런싱을 따른다(#409)",
    "ticker": "AMD"
   },
   {
    "level": 2,
    "name": "Booking",
    "previousLevel": 3,
-   "reason": "#424 관찰(독립 가설 상한) → 조건부",
+   "reason": "재분석 필요(분석자 임계 초과): 조건부: FY2026 운전자본 제외 정상 FCF(OCF − 운전자본 변동 − capex) $80억 이상이 10-K로 확인될 것(현재 TTM 추정 약 $80~82억으로 경계선, 9M 기준으로는 전년보다 감소); 2027 가이던스에서 4Q26 둔화가 일시적임이 확인될 것(room nights 성장 회복, 조정 EPS 성장 10% 이상); AI 예약 채널 참여: ChatGPT 앱, OpenTable–OpenAI 연동, Agoda–Muse로 참여는 확인됨. 승격하려면 AI 경유 예약의 규모나 경제성 공시, 또는 직접 유입 60% 이상 유지가 필요; FTC 합의 총액이 $20억 이하이고 영업 관행 제한이 없을 것",
    "ticker": "BKNG"
   },
   {
@@ -204,7 +219,7 @@
    "level": 2,
    "name": "EOG Resources",
    "previousLevel": null,
-   "reason": "조건부: 2027 계획 FCF가 WTI $60 가정에서 $5bn 이상; 4Q 자사주 매입 $1bn 이상",
+   "reason": "조건부: 2027 계획 FCF가 WTI $60 가정(또는 회사 민감도로 환산한 값)에서 $5bn 이상; 4Q26 자사주 매입 $1bn 이상, 2026 연간 환원이 FCF의 70% 이상; 2027 설비투자 가이던스 중간값 $7.2bn 이하(Janus 포함)",
    "ticker": "EOG"
   },
   {
@@ -294,15 +309,23 @@
   },
   "policy": {
    "path": "research/integrated_decision_tool_v1/policy-v1.json",
-   "sha256": "35b14a6862b6879de7f51231a6ce80d0e8f4dbd63a9427ea47b53e74bfe0f148"
+   "sha256": "1df97c806d649b8c3abf5e5a580fd3d21788e5627ff9f864de810c8e96bc14a4"
   },
   "previousDecisions": {
    "path": "research/investment_opportunities_v1/research-decisions-20261209.json",
    "sha256": "b7edc02989ef93d8a62bec616a944916d4e46cba8708f870e89b144ae7722943"
   },
+  "prices": {
+   "path": "research/integrated_decision_tool_v1/prices-20261209.json",
+   "sha256": "b00c88bfb3127d373c6f428863d3f31e44a26c6e7e828b85f1f522d748e53eae"
+  },
   "theses": {
    "path": "research/integrated_decision_tool_v1/theses-20261209.json",
-   "sha256": "1b563219e4885f806f131a99a7fa5ee72d86fd2d7cec942ac61b61e335ec3ee5"
+   "sha256": "1de0670557e832dcb13505ed050f11aa4b55c4014e0a8978743be6baa568cef6"
+  },
+  "thesisOverlay0": {
+   "path": "research/integrated_decision_tool_v1/theses-overlay-20261209.json",
+   "sha256": "c26b4f68d10117ee83d0d692d668a9b2969beaa212b90943e4416627d49cdc09"
   },
   "usGroupBook": {
    "path": "research/active_alpha_portfolio_v1/us-book-20261207.json",
@@ -745,22 +768,81 @@
    "directBook": {
     "action": "OBSERVE_UNTIL_CONDITIONS",
     "conditions": [
-     "4Q26 자동차 부문 순현금과 2027 주주환원 계획; 관세 후 영업이익률 8% 이상"
+     "4Q26 실적: 보증비 평가·환율 환입 등 일회성을 뺀 경상 영업이익률 5% 이상(이전 조건 ‘관세 후 8% 이상’은 3Q 5.8%, 9M 7.1%로 미충족이며, 1년 내 8%는 bull 가정으로 하향 조정)",
+     "4Q26말 연결 순현금 18조원 이상 유지(IR 원문으로 확인)",
+     "FY2026 DPS 6,800원 이상 및 2027 자사주 매입·소각 계획 공시",
+     "2027 영업이익 가이던스 7조원 이상"
     ],
-    "correction": "#424는 12-1 음수(#408)와 #409를 일괄 적용해 관찰로 낮췄다. GPT 교정: 가격 방향은 상한이 아니라 반대 근거 속성, #409는 그룹 제외 규칙의 반증",
+    "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
-    "falsifiers": [],
+    "falsifiers": [
+     {
+      "id": "F1",
+      "knownBeforeRule": true,
+      "observed": 5.8,
+      "observedDisclosedOn": "2026-10-30",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F2",
+      "kind": "UNPARSED_OBSERVATION",
+      "observedDisclosedOn": "2026-10-30",
+      "observedText": "약 2.9% 추정 (1.818조 - 0.925조 보증비 감소)/31.6조, 분석자 계산",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F3",
+      "knownBeforeRule": true,
+      "observed": 19.796,
+      "observedDisclosedOn": "2026-10-30",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F4",
+      "onCross": "WITHDRAW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F5",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F6",
+      "knownBeforeRule": true,
+      "observed": 15,
+      "observedDisclosedOn": "2026-10-30",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     }
+    ],
     "independentThesis": false,
     "level": 2,
     "nextEvent": {
-     "date": "2027-02",
-     "event": "4Q26 실적·자동차 부문 순현금·2027 환원"
+     "date": "2027-01 하순(전년 1/28 전례, 확정일 미공시)",
+     "event": "4Q26·FY2026 실적, 연말 순현금, FY2026 결산배당, 2027 가이던스·주주환원 계획"
     },
-    "priorStatus": "THESIS_ONLY",
-    "reason": "조건부: 4Q26 자동차 부문 순현금과 2027 주주환원 계획; 관세 후 영업이익률 8% 이상",
-    "reviewDepth": "CARRYOVER",
+    "priorStatus": "CONDITIONAL",
+    "reason": "조건부: 4Q26 실적: 보증비 평가·환율 환입 등 일회성을 뺀 경상 영업이익률 5% 이상(이전 조건 ‘관세 후 8% 이상’은 3Q 5.8%, 9M 7.1%로 미충족이며, 1년 내 8%는 bull 가정으로 하향 조정); 4Q26말 연결 순현금 18조원 이상 유지(IR 원문으로 확인); FY2026 DPS 6,800원 이상 및 2027 자사주 매입·소각 계획 공시; 2027 영업이익 가이던스 7조원 이상",
+    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reviewRequired": false,
     "status": "CONDITIONAL",
-    "validUntil": "2027-02-28",
+    "validUntil": "2027-02-15",
     "verdict": "조건 확인 후 투자 가능"
    },
    "economicStatus": "THESIS_ONLY",
@@ -913,25 +995,90 @@
    ],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "OBSERVE_UNTIL_CONDITIONS",
+    "action": "BUY_ADD",
     "conditions": [
-     "HBM 장기계약의 가격 조건(고정/연동·최소구매) 공시 또는 확인; 2027 1Q DRAM 계약가 방향"
+     "LTA 가격 범위의 하한·상한 값은 영업비밀이라 공개되지 않을 가능성이 높다. 그래서 이를 승격 조건에서 빼고 F3(커버리지)과 F1(실측 계약가)로 대신 점검한다.",
+     "1Q27 실제 계약가가 0% 이상인지 확인한다(현재 TrendForce 전망은 +3~8%).",
+     "2027년 주주환원 정책이 공시되면 shareholderCash를 다시 계산한다.",
+     "그룹 장부는 #409에 따라 이 판단과 무관하게 FOLLOW_GROUP_REBALANCE를 유지한다. 이 판단은 직접 장부(direct book)에만 적용한다."
     ],
-    "correction": "#420~#424 조건부 유지. 가격 방향은 속성으로만 기록",
-    "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
-    "falsifiers": [],
+    "correction": null,
+    "evidenceSufficiency": "SUFFICIENT",
+    "falsifiers": [
+     {
+      "id": "F1",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F2",
+      "knownBeforeRule": true,
+      "observed": 0.797,
+      "observedDisclosedOn": "2026-10-28",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F3",
+      "kind": "UNPARSED_OBSERVATION",
+      "observedDisclosedOn": "2026-10-28",
+      "observedText": ">50",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F4",
+      "knownBeforeRule": true,
+      "observed": 98.7,
+      "observedDisclosedOn": "2026-10-28",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F5",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F6",
+      "knownBeforeRule": true,
+      "observed": 19.4,
+      "observedDisclosedOn": "2026-11",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F7",
+      "onCross": "WITHDRAW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     }
+    ],
     "independentThesis": false,
-    "level": 2,
+    "level": 1,
     "nextEvent": {
-     "date": "2027-02",
-     "event": "4Q26 실적·2027 1분기 DRAM 계약가"
+     "date": "2027-01",
+     "event": "4Q26 실적 발표(1월 하순 예상, 날짜 미공시), 2026년 결산배당과 2027년 주주환원 정책, 1Q27 DRAM 계약가"
     },
     "priorStatus": "CONDITIONAL",
-    "reason": "조건부: HBM 장기계약의 가격 조건(고정/연동·최소구매) 공시 또는 확인; 2027 1Q DRAM 계약가 방향",
-    "reviewDepth": "CARRYOVER",
-    "status": "CONDITIONAL",
-    "validUntil": "2027-02-28",
-    "verdict": "조건 확인 후 투자 가능"
+    "reason": "논거·증거 충분",
+    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reviewRequired": false,
+    "status": "SUPPORT",
+    "validUntil": "2027-03-31",
+    "verdict": "현재 투자 논거 충분"
    },
    "economicStatus": "CONDITIONAL",
    "groupBook": {
@@ -1743,7 +1890,9 @@
     "falsifiers": [
      {
       "id": "KAL-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -1755,6 +1904,7 @@
     "priorStatus": null,
     "reason": "관찰",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": "2027-03-31",
     "verdict": "관찰"
@@ -2177,6 +2327,7 @@
     "priorStatus": "OBSERVE",
     "reason": "관찰",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": null,
     "verdict": "관찰"
@@ -2421,20 +2572,76 @@
    ],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "OBSERVE",
-    "conditions": [],
+    "action": "OBSERVE_UNTIL_CONDITIONS",
+    "conditions": [
+     "2027년 1월 이사회의 잔여 2026 환원이 55조원 이상이고, 보통주 기준 현금배당 또는 보통주 소각 규모가 확인될 것(F3)",
+     "4Q26 확정실적에서 DS 영업이익이 90조원 이상이고, 2027년 HBM 완판·합의가격이 유지될 것(F2, F5)",
+     "2027년 시설투자 계획이 FCF 환원 기준액을 크게 깎지 않는 수준일 것(F4)",
+     "직접 장부 비중은 그룹 장부(5.46%)와 KODEX 200 내 삼성 비중을 합산한 총 노출로 관리하고, 시장 타이밍 판단으로 정당화하지 않을 것(#415)"
+    ],
     "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
-    "falsifiers": [],
+    "falsifiers": [
+     {
+      "id": "F1",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F2",
+      "knownBeforeRule": true,
+      "observed": 106.5,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F3",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F4",
+      "knownBeforeRule": true,
+      "observed": 84.4,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-12-31(계획)",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F5",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F6",
+      "onCross": "WITHDRAW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     }
+    ],
     "independentThesis": false,
-    "level": 3,
-    "nextEvent": null,
+    "level": 2,
+    "nextEvent": {
+     "date": "2027-01-29",
+     "event": "4Q26 확정실적 컨퍼런스콜 및 이사회(새 주주환원 정책, 잔여 2026 환원 결의). 4Q26 잠정실적은 1월 초 예정이나 정확한 날짜 미확인"
+    },
     "priorStatus": "OBSERVE",
-    "reason": "관찰",
-    "reviewDepth": "CARRYOVER",
-    "status": "OBSERVE",
-    "validUntil": null,
-    "verdict": "관찰"
+    "reason": "조건부: 2027년 1월 이사회의 잔여 2026 환원이 55조원 이상이고, 보통주 기준 현금배당 또는 보통주 소각 규모가 확인될 것(F3); 4Q26 확정실적에서 DS 영업이익이 90조원 이상이고, 2027년 HBM 완판·합의가격이 유지될 것(F2, F5); 2027년 시설투자 계획이 FCF 환원 기준액을 크게 깎지 않는 수준일 것(F4); 직접 장부 비중은 그룹 장부(5.46%)와 KODEX 200 내 삼성 비중을 합산한 총 노출로 관리하고, 시장 타이밍 판단으로 정당화하지 않을 것(#415)",
+    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reviewRequired": false,
+    "status": "CONDITIONAL",
+    "validUntil": "2027-01-31",
+    "verdict": "조건 확인 후 투자 가능"
    },
    "economicStatus": "OBSERVE",
    "groupBook": {
@@ -3243,6 +3450,7 @@
     "priorStatus": "CAUTION",
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": null,
     "verdict": "현재 가격 매력 부족"
@@ -3308,6 +3516,7 @@
     "priorStatus": "CONDITIONAL",
     "reason": "관찰",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": null,
     "verdict": "관찰"
@@ -3352,7 +3561,9 @@
     "falsifiers": [
      {
       "id": "SOIL-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -3364,6 +3575,7 @@
     "priorStatus": null,
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": "2027-02-28",
     "verdict": "현재 가격 매력 부족"
@@ -3451,11 +3663,15 @@
     "falsifiers": [
      {
       "id": "HMM-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      },
      {
       "id": "HMM-F2",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -3467,6 +3683,7 @@
     "priorStatus": null,
     "reason": "관찰",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": "2027-02-28",
     "verdict": "관찰"
@@ -3608,6 +3825,7 @@
     "priorStatus": "CAUTION",
     "reason": "회피",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "AVOID_ECONOMIC",
     "validUntil": null,
     "verdict": "정보 신뢰성·경제적 위험 회피"
@@ -3785,6 +4003,7 @@
     "priorStatus": "CAUTION",
     "reason": "회피",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "AVOID_ECONOMIC",
     "validUntil": null,
     "verdict": "정보 신뢰성·경제적 위험 회피"
@@ -3859,39 +4078,71 @@
    "directBook": {
     "action": "OBSERVE_UNTIL_CONDITIONS",
     "conditions": [
-     "2026년 FCF(설비투자·리스원금 차감)가 배당총액 약 7,130억원 이상",
-     "해킹 관련 추가 충당금 1,000억원 미만"
+     "2026년 FCF(설비투자·리스 원금·SK하이퍼 출자 차감)가 배당총액 약 7,130억원 이상(4Q26 실적·사업보고서로 확인)",
+     "해킹 관련 소송 충당금·우발부채 1,000억원 미만(2026 사업보고서 주석으로 확인)",
+     "1Q27 주주환원 정책이 연 DPS 3,320원 이상을 유지하고, 앤트로픽 매각 대금의 환원 원칙을 제시",
+     "직접 장부 편입은 위 세 조건 충족 후에만 판단. 그룹 장부는 FOLLOW_GROUP_REBALANCE 유지(#409)"
     ],
     "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
     "falsifiers": [
      {
       "id": "SKT-F1",
-      "knownBeforeRule": false,
+      "knownBeforeRule": true,
       "observed": 830,
-      "observedDisclosedOn": "2026-12-09",
+      "observedDisclosedOn": "2026-11-04",
       "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
       "ruleEffectiveFrom": "2026-12-09",
-      "state": "NOT_TRIGGERED"
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      },
      {
       "id": "SKT-F2",
-      "state": "UNKNOWN"
+      "knownBeforeRule": true,
+      "observed": 552.3,
+      "observedDisclosedOn": "2026-11-04",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      },
      {
       "id": "SKT-F3",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "SKT-F4",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "SKT-F5",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "SKT-F6",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
     "level": 2,
     "nextEvent": {
      "date": "2027-02",
-     "event": "4Q26 실적·2027 배당정책"
+     "event": "4Q26 실적, 2026 사업보고서 주석(소송 충당금), 1Q27 배당 전 차기 주주환원 정책 발표"
     },
-    "priorStatus": null,
-    "reason": "조건부: 2026년 FCF(설비투자·리스원금 차감)가 배당총액 약 7,130억원 이상; 해킹 관련 추가 충당금 1,000억원 미만",
-    "reviewDepth": "DEEP",
+    "priorStatus": "CONDITIONAL",
+    "reason": "조건부: 2026년 FCF(설비투자·리스 원금·SK하이퍼 출자 차감)가 배당총액 약 7,130억원 이상(4Q26 실적·사업보고서로 확인); 해킹 관련 소송 충당금·우발부채 1,000억원 미만(2026 사업보고서 주석으로 확인); 1Q27 주주환원 정책이 연 DPS 3,320원 이상을 유지하고, 앤트로픽 매각 대금의 환원 원칙을 제시; 직접 장부 편입은 위 세 조건 충족 후에만 판단. 그룹 장부는 FOLLOW_GROUP_REBALANCE 유지(#409)",
+    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reviewRequired": false,
     "status": "CONDITIONAL",
     "validUntil": "2027-02-28",
     "verdict": "조건 확인 후 투자 가능"
@@ -4067,7 +4318,9 @@
     "falsifiers": [
      {
       "id": "CWY-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -4079,6 +4332,7 @@
     "priorStatus": null,
     "reason": "관찰",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": "2027-03-31",
     "verdict": "관찰"
@@ -4170,8 +4424,10 @@
       "observed": 17.2,
       "observedDisclosedOn": "2026-12-09",
       "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
       "ruleEffectiveFrom": "2026-12-09",
-      "state": "NOT_TRIGGERED"
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -4183,6 +4439,7 @@
     "priorStatus": null,
     "reason": "관찰",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": "2027-02-28",
     "verdict": "관찰"
@@ -4517,6 +4774,7 @@
     "priorStatus": "OBSERVE",
     "reason": "관찰",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": null,
     "verdict": "관찰"
@@ -4577,6 +4835,7 @@
     "priorStatus": "OBSERVE",
     "reason": "관찰",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": null,
     "verdict": "관찰"
@@ -4665,6 +4924,7 @@
     "priorStatus": "OBSERVE",
     "reason": "관찰",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": null,
     "verdict": "관찰"
@@ -4717,6 +4977,7 @@
     "priorStatus": null,
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "LIGHT",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": "2027-02-28",
     "verdict": "현재 가격 매력 부족"
@@ -4824,6 +5085,7 @@
     "priorStatus": "CAUTION",
     "reason": "회피",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "AVOID_ECONOMIC",
     "validUntil": null,
     "verdict": "정보 신뢰성·경제적 위험 회피"
@@ -4874,7 +5136,9 @@
     "falsifiers": [
      {
       "id": "HMS-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -4886,6 +5150,7 @@
     "priorStatus": null,
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": "2027-02-28",
     "verdict": "현재 가격 매력 부족"
@@ -4984,6 +5249,7 @@
     "priorStatus": null,
     "reason": "관찰",
     "reviewDepth": "LIGHT",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": "2027-02-28",
     "verdict": "관찰"
@@ -5049,6 +5315,7 @@
     "priorStatus": "CAUTION",
     "reason": "회피",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "AVOID_ECONOMIC",
     "validUntil": null,
     "verdict": "정보 신뢰성·경제적 위험 회피"
@@ -5088,20 +5355,87 @@
    "directBook": {
     "action": "OBSERVE_UNTIL_CONDITIONS",
     "conditions": [
-     "CET1 13.1% 이상 유지와 2027 환원 계획"
+     "2026년말 CET1 13.1% 이상(롯데손보 인수 반영 후) — 2027-02 공시로 확인",
+     "2027년 총주주환원율 50% 이상과 DPS +10% 이상 계획 확인(결산배당 증액 여부 포함)",
+     "4Q26·FY26 이익을 일회성(사옥 매각익, 채권 평가) 제외 기준으로 확인해 경상 ROE 9% 이상",
+     "핵심 수치(CET1, 이익, 환원액)를 신한지주 IR·DART 원문으로 재확인(이번에는 IR 페이지 접속 실패로 보도·트랜스크립트에 의존)"
     ],
-    "correction": "#424는 가치 다리의 금융 회계 부적합을 종목 전체 제약처럼 적용해 관찰로 내렸다. GPT 교정: 회계 부적합은 해당 다리만 차단, 은행 독립 논거는 경쟁 가능",
+    "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
-    "falsifiers": [],
+    "falsifiers": [
+     {
+      "id": "F1_CET1",
+      "knownBeforeRule": true,
+      "observed": 13.62,
+      "observedDisclosedOn": "2026-10-27",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F2_PAYOUT",
+      "knownBeforeRule": true,
+      "observed": 50.2,
+      "observedDisclosedOn": "2026-02",
+      "observedPeriodEnd": "2025-12-31",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F3_DPS",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F4_CCR",
+      "knownBeforeRule": true,
+      "observed": 0.42,
+      "observedDisclosedOn": "2026-10-27",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F5_ROE",
+      "knownBeforeRule": true,
+      "observed": 11.94,
+      "observedDisclosedOn": "2026-10-27",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F6_PRIVACY",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F7_RELIABILITY",
+      "onCross": "WITHDRAW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     }
+    ],
     "independentThesis": true,
     "level": 2,
     "nextEvent": {
      "date": "2027-02",
-     "event": "2026 연말 CET1·2027 환원"
+     "event": "4Q26 실적, 2026년말 CET1, 2027 주주환원 계획과 결산배당 이사회"
     },
-    "priorStatus": "THESIS_ONLY",
-    "reason": "조건부: CET1 13.1% 이상 유지와 2027 환원 계획",
-    "reviewDepth": "CARRYOVER",
+    "priorStatus": "CONDITIONAL",
+    "reason": "조건부: 2026년말 CET1 13.1% 이상(롯데손보 인수 반영 후) — 2027-02 공시로 확인; 2027년 총주주환원율 50% 이상과 DPS +10% 이상 계획 확인(결산배당 증액 여부 포함); 4Q26·FY26 이익을 일회성(사옥 매각익, 채권 평가) 제외 기준으로 확인해 경상 ROE 9% 이상; 핵심 수치(CET1, 이익, 환원액)를 신한지주 IR·DART 원문으로 재확인(이번에는 IR 페이지 접속 실패로 보도·트랜스크립트에 의존)",
+    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reviewRequired": false,
     "status": "CONDITIONAL",
     "validUntil": "2027-02-28",
     "verdict": "조건 확인 후 투자 가능"
@@ -5185,6 +5519,7 @@
     "priorStatus": "OBSERVE",
     "reason": "관찰",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": null,
     "verdict": "관찰"
@@ -5230,6 +5565,7 @@
     "priorStatus": null,
     "reason": "관찰",
     "reviewDepth": "LIGHT",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": "2027-02-28",
     "verdict": "관찰"
@@ -5278,41 +5614,64 @@
    "directBook": {
     "action": "OBSERVE_UNTIL_CONDITIONS",
     "conditions": [
-     "2026 지배주주 순이익 2.0조원 이상 확인(사업보고서)",
-     "AIDC 수주의 2027 매출 인식 일정 공시"
+     "2026 지배주주 순이익 2.0조원 이상 확인(2026 사업보고서, 2027-03). 1Q 약 0.82조, 2Q 0.668조(증권사 인용)에 3Q 순이익 0.708조(지배 구분 미확인)를 더하면 누적 2조 부근이며, 4Q 손익에 따라 결정됨",
+     "AIDC 수주의 2027 매출 인식 확인: 회사가 리드타임 6~9개월과 2027 매출 1조원 조기 달성을 언급했다(컨콜, 2차 출처). 이제 1Q27 ES 매출에서 실제 인식을 확인해야 함",
+     "4Q26 잠정실적이 LGE-F3를 넘는 경우 원인 분해: 계절성·이노텍·일회성 비용이면 유지, HS·VS 본업 마진 훼손이면 하향"
     ],
     "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
     "falsifiers": [
      {
       "id": "LGE-F1",
-      "knownBeforeRule": false,
+      "knownBeforeRule": true,
       "observed": 4.02,
-      "observedDisclosedOn": "2026-12-09",
+      "observedDisclosedOn": "2026-10-28",
       "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
       "ruleEffectiveFrom": "2026-12-09",
-      "state": "NOT_TRIGGERED"
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      },
      {
       "id": "LGE-F2",
-      "state": "UNKNOWN"
+      "kind": "UNPARSED_OBSERVATION",
+      "observedDisclosedOn": "2026-10-28",
+      "observedText": "3조원 초과(3Q26 누적, 정확한 값 미공개)",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      },
      {
       "id": "LGE-F3",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "LGE-F4",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "LGE-F5",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
     "level": 2,
     "nextEvent": {
      "date": "2027-01",
-     "event": "4Q26 잠정실적"
+     "event": "4Q26 잠정실적(통상 1월 첫째 주), 이후 1월 말 확정실적·사업본부별 실적"
     },
-    "priorStatus": null,
-    "reason": "조건부: 2026 지배주주 순이익 2.0조원 이상 확인(사업보고서); AIDC 수주의 2027 매출 인식 일정 공시",
-    "reviewDepth": "DEEP",
+    "priorStatus": "CONDITIONAL",
+    "reason": "조건부: 2026 지배주주 순이익 2.0조원 이상 확인(2026 사업보고서, 2027-03). 1Q 약 0.82조, 2Q 0.668조(증권사 인용)에 3Q 순이익 0.708조(지배 구분 미확인)를 더하면 누적 2조 부근이며, 4Q 손익에 따라 결정됨; AIDC 수주의 2027 매출 인식 확인: 회사가 리드타임 6~9개월과 2027 매출 1조원 조기 달성을 언급했다(컨콜, 2차 출처). 이제 1Q27 ES 매출에서 실제 인식을 확인해야 함; 4Q26 잠정실적이 LGE-F3를 넘는 경우 원인 분해: 계절성·이노텍·일회성 비용이면 유지, HS·VS 본업 마진 훼손이면 하향",
+    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reviewRequired": false,
     "status": "CONDITIONAL",
-    "validUntil": "2027-02-28",
+    "validUntil": "2027-03-31",
     "verdict": "조건 확인 후 투자 가능"
    },
    "economicStatus": null,
@@ -5877,6 +6236,7 @@
     "priorStatus": "OBSERVE",
     "reason": "관찰",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": null,
     "verdict": "관찰"
@@ -6232,20 +6592,94 @@
    "directBook": {
     "action": "OBSERVE_UNTIL_CONDITIONS",
     "conditions": [
-     "연말 CET1 확정치 13% 이상과 2027 1차 환원 규모"
+     "2026년 연말 CET1 확정치 13% 이상(가능하면 13.5% 이상). 9월 말 잠정치 13.80%이고, 과징금과 예보료 영향은 약 −15~20bp로 추정",
+     "2027년 1차 환원 규모 2조원 이상, 공식 기반 환원 프레임 유지(신임 회장 체제에서 재확인)",
+     "2026 결산 보통주 ROE(신종자본 배당 차감) 11% 이상. 3분기 일회성(이연법인세 환급)을 제외한 기준"
     ],
-    "correction": "#424 조건부 유지",
+    "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
-    "falsifiers": [],
+    "falsifiers": [
+     {
+      "id": "F1",
+      "knownBeforeRule": true,
+      "observed": 13.8,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F2",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F3",
+      "knownBeforeRule": true,
+      "observed": 0.4,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-09-30 (9개월 누적)",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F4",
+      "knownBeforeRule": true,
+      "observed": 1.92,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F5",
+      "knownBeforeRule": true,
+      "observed": 1.71,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-09-30 (보고치 1.907조에서 이연법인세 환급 약 0.2조 차감, 분석자 추정)",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F6",
+      "kind": "EVENT_CONDITION",
+      "observedDisclosedOn": "2026-11-16",
+      "observedText": "false — 2026년 11월 ELS 과징금 1,736억원과 국고채 담합 과징금 예정액 3,361억원은 금전 제재이며 재작성이나 영업정지가 아님",
+      "onCross": "WITHDRAW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F7",
+      "knownBeforeRule": true,
+      "observed": 0.96,
+      "observedDisclosedOn": "2026-11-16",
+      "observedPeriodEnd": "2026-09-30 BPS, 2026-12-09 가격",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     }
+    ],
     "independentThesis": false,
     "level": 2,
     "nextEvent": {
      "date": "2027-02",
-     "event": "2026 연말 CET1·2027 1차 환원"
+     "event": "2026년 4분기 실적발표: 연말 CET1 확정치, 2027년 1차 주주환원(배당·매입소각) 결의, 감액배당 시행 여부"
     },
-    "priorStatus": "THESIS_ONLY",
-    "reason": "조건부: 연말 CET1 확정치 13% 이상과 2027 1차 환원 규모",
-    "reviewDepth": "CARRYOVER",
+    "priorStatus": "CONDITIONAL",
+    "reason": "조건부: 2026년 연말 CET1 확정치 13% 이상(가능하면 13.5% 이상). 9월 말 잠정치 13.80%이고, 과징금과 예보료 영향은 약 −15~20bp로 추정; 2027년 1차 환원 규모 2조원 이상, 공식 기반 환원 프레임 유지(신임 회장 체제에서 재확인); 2026 결산 보통주 ROE(신종자본 배당 차감) 11% 이상. 3분기 일회성(이연법인세 환급)을 제외한 기준",
+    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reviewRequired": false,
     "status": "CONDITIONAL",
     "validUntil": "2027-02-28",
     "verdict": "조건 확인 후 투자 가능"
@@ -6713,6 +7147,7 @@
     "priorStatus": null,
     "reason": "자료 부족(UNKNOWN): 판정 보류",
     "reviewDepth": "LIGHT",
+    "reviewRequired": false,
     "status": "DATA_BLOCKED",
     "validUntil": "2027-02-28",
     "verdict": "관찰"
@@ -6852,6 +7287,7 @@
     "priorStatus": "OBSERVE",
     "reason": "관찰",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": null,
     "verdict": "관찰"
@@ -7022,20 +7458,70 @@
    "directBook": {
     "action": "OBSERVE_UNTIL_CONDITIONS",
     "conditions": [
-     "4Q26 수주와 증설 후 마진"
+     "4Q26 신규 수주 0.8억달러가 아니라 8억달러 이상, 수주잔고 85억달러 이상 유지(F1/F2)",
+     "울산 증설 가동 후 4Q26·1Q27 영업이익률 22% 이상(F3)",
+     "LTA B·C·D 체결 공시 또는 회사 IR에서 진척 확인(F4)",
+     "DART 원문으로 3Q26 실적, 배당 총액, 순현금을 primary로 확인"
     ],
-    "correction": "#424 관찰(12-1 −45%) → 가격 방향 상한 제거",
+    "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
-    "falsifiers": [],
+    "falsifiers": [
+     {
+      "id": "F1",
+      "knownBeforeRule": true,
+      "observed": 0.98,
+      "observedDisclosedOn": "2026-10-27",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F2",
+      "knownBeforeRule": true,
+      "observed": 8.843,
+      "observedDisclosedOn": "2026-10-27",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F3",
+      "knownBeforeRule": true,
+      "observed": 24.1,
+      "observedDisclosedOn": "2026-10-27",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F4",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F5",
+      "onCross": "WITHDRAW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     }
+    ],
     "independentThesis": false,
     "level": 2,
     "nextEvent": {
-     "date": "2027-02",
-     "event": "4Q26 수주·증설 후 마진"
+     "date": "2027-01말~02초(미확정)",
+     "event": "4Q26 잠정실적: 신규 수주, 수주잔고, 울산 증설 가동 후 마진, 기말 배당, LTA 진척"
     },
     "priorStatus": "CONDITIONAL",
-    "reason": "조건부: 4Q26 수주와 증설 후 마진",
-    "reviewDepth": "CARRYOVER",
+    "reason": "조건부: 4Q26 신규 수주 0.8억달러가 아니라 8억달러 이상, 수주잔고 85억달러 이상 유지(F1/F2); 울산 증설 가동 후 4Q26·1Q27 영업이익률 22% 이상(F3); LTA B·C·D 체결 공시 또는 회사 IR에서 진척 확인(F4); DART 원문으로 3Q26 실적, 배당 총액, 순현금을 primary로 확인",
+    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reviewRequired": false,
     "status": "CONDITIONAL",
     "validUntil": "2027-02-28",
     "verdict": "조건 확인 후 투자 가능"
@@ -7075,20 +7561,90 @@
    "directBook": {
     "action": "OBSERVE_UNTIL_CONDITIONS",
     "conditions": [
-     "순현금·해외 성장의 공시 원문 확인"
+     "Confirm 2026-09 consolidated cash, short-term financial assets, borrowings and lease liabilities from the DART 3Q26 report (the secondary aggregator shows ₩1.0661tn and zero borrowings).",
+     "Confirm 3Q26 and 9M26 regional sales and OP and controlling-shareholder net income from Orion's own earnings release.",
+     "Confirm from filings whether the extra LigaChem Bio investment (reported ₩125bn) was made, its amount, and the equity-method loss."
     ],
-    "correction": "#424 독립 가설 상한(관찰) 제거. 증거 충분성으로만 판정",
+    "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
-    "falsifiers": [],
+    "falsifiers": [
+     {
+      "id": "F1",
+      "knownBeforeRule": true,
+      "observed": 1066110000000,
+      "observedDisclosedOn": "2026-11-16",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F2",
+      "knownBeforeRule": true,
+      "observed": 9.4,
+      "observedDisclosedOn": "2026-11-16",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F3",
+      "kind": "UNPARSED_OBSERVATION",
+      "observedDisclosedOn": "2026-11-16",
+      "observedText": "China +13.8%, Russia +22.0% (combined about +15.6%, our calculation)",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F4",
+      "knownBeforeRule": true,
+      "observed": 16.35,
+      "observedDisclosedOn": "2026-11-16",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F5",
+      "kind": "UNPARSED_OBSERVATION",
+      "observedDisclosedOn": "2026-06-29",
+      "observedText": "Media reported a planned additional ₩125bn investment in LigaChem Bio in 2026; the company is also quoted as having no further plan. Not confirmed from filings.",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F6",
+      "kind": "UNPARSED_OBSERVATION",
+      "observedDisclosedOn": "2026-07-06",
+      "observedText": "Interim ₩1,750 paid; year-end not yet announced",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F7",
+      "onCross": "WITHDRAW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     }
+    ],
     "independentThesis": true,
     "level": 2,
     "nextEvent": {
      "date": "2027-02",
-     "event": "4Q26 실적·순현금"
+     "event": "4Q26/FY2026 results, year-end dividend decision, year-end net cash"
     },
-    "priorStatus": "THESIS_ONLY",
-    "reason": "조건부: 순현금·해외 성장의 공시 원문 확인",
-    "reviewDepth": "CARRYOVER",
+    "priorStatus": "CONDITIONAL",
+    "reason": "조건부: Confirm 2026-09 consolidated cash, short-term financial assets, borrowings and lease liabilities from the DART 3Q26 report (the secondary aggregator shows ₩1.0661tn and zero borrowings).; Confirm 3Q26 and 9M26 regional sales and OP and controlling-shareholder net income from Orion's own earnings release.; Confirm from filings whether the extra LigaChem Bio investment (reported ₩125bn) was made, its amount, and the equity-method loss.",
+    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reviewRequired": false,
     "status": "CONDITIONAL",
     "validUntil": "2027-02-28",
     "verdict": "조건 확인 후 투자 가능"
@@ -7240,7 +7796,9 @@
     "falsifiers": [
      {
       "id": "BGF-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -7252,6 +7810,7 @@
     "priorStatus": null,
     "reason": "관찰",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": "2027-02-28",
     "verdict": "관찰"
@@ -7349,6 +7908,7 @@
     "priorStatus": null,
     "reason": "자료 부족(UNKNOWN): 판정 보류",
     "reviewDepth": "LIGHT",
+    "reviewRequired": false,
     "status": "DATA_BLOCKED",
     "validUntil": "2027-02-28",
     "verdict": "관찰"
@@ -7415,6 +7975,7 @@
     "priorStatus": "CAUTION",
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": null,
     "verdict": "현재 가격 매력 부족"
@@ -7721,6 +8282,7 @@
     "priorStatus": "CONDITIONAL",
     "reason": "관찰",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": null,
     "verdict": "관찰"
@@ -7767,7 +8329,9 @@
     "falsifiers": [
      {
       "id": "DDE-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -7779,6 +8343,7 @@
     "priorStatus": null,
     "reason": "관찰",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": "2027-02-28",
     "verdict": "관찰"
@@ -7920,6 +8485,7 @@
     "priorStatus": "CAUTION",
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": null,
     "verdict": "현재 가격 매력 부족"
@@ -8237,29 +8803,65 @@
    "directBook": {
     "action": "OBSERVE_UNTIL_CONDITIONS",
     "conditions": [
-     "2027 가이던스 매출 성장 고한 자릿수 이상"
+     "4Q26 실적에서 2027 매출 성장 가이던스가 고한 자릿수 이상이고(F2 미달 아님), 조정 EPS 중간값(IPR&D 제외)이 $15.5 이상일 것(F3).",
+     "2027-02-01 CMS IPAY 2029 목록에서 Rinvoq 선정 여부를 확인할 것. 선정되면 2029년 이후 Rinvoq 미국 순가격 가정을 다시 계산한다(F4).",
+     "순부채가 $75bn을 넘지 않을 것. 추가 대형 인수를 부채로 조달하는지 점검한다(F5).",
+     "직접 북 편입 여부는 그룹 북 3.4% 노출과 겹친다는 점을 고려해 판단한다. 그룹 북 비중은 이 판단과 무관하게 리밸런스 규칙을 따른다."
     ],
     "correction": null,
-    "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+    "evidenceSufficiency": "SUFFICIENT",
     "falsifiers": [
      {
       "id": "ABBV-F1",
-      "state": "UNKNOWN"
+      "knownBeforeRule": true,
+      "observed": 23.1,
+      "observedDisclosedOn": "2026-10-30",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      },
      {
       "id": "ABBV-F2",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "ABBV-F3",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "ABBV-F4",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "ABBV-F5",
+      "knownBeforeRule": true,
+      "observed": 70.1,
+      "observedDisclosedOn": "2026-10-30",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
     "level": 2,
     "nextEvent": {
-     "date": "2027-01-30",
-     "event": "4Q26 실적·2027 가이던스"
+     "date": "2027-02-01",
+     "event": "CMS IPAY 2029 협상 대상 목록 공표(법정 기한). 이어 2월 초 4Q26 실적·2027 가이던스(날짜 미확정, 전년 패턴상 2월 첫째 주)"
     },
-    "priorStatus": null,
-    "reason": "조건부: 2027 가이던스 매출 성장 고한 자릿수 이상",
-    "reviewDepth": "DEEP",
+    "priorStatus": "CONDITIONAL",
+    "reason": "조건부: 4Q26 실적에서 2027 매출 성장 가이던스가 고한 자릿수 이상이고(F2 미달 아님), 조정 EPS 중간값(IPR&D 제외)이 $15.5 이상일 것(F3).; 2027-02-01 CMS IPAY 2029 목록에서 Rinvoq 선정 여부를 확인할 것. 선정되면 2029년 이후 Rinvoq 미국 순가격 가정을 다시 계산한다(F4).; 순부채가 $75bn을 넘지 않을 것. 추가 대형 인수를 부채로 조달하는지 점검한다(F5).; 직접 북 편입 여부는 그룹 북 3.4% 노출과 겹친다는 점을 고려해 판단한다. 그룹 북 비중은 이 판단과 무관하게 리밸런스 규칙을 따른다.",
+    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reviewRequired": false,
     "status": "CONDITIONAL",
     "validUntil": "2027-03-31",
     "verdict": "조건 확인 후 투자 가능"
@@ -8349,6 +8951,7 @@
     "priorStatus": "OBSERVE",
     "reason": "관찰",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": null,
     "verdict": "관찰"
@@ -8516,9 +9119,14 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "AVOID",
-    "conditions": [],
-    "correction": "2026-12-09 Codex 검토: 공개된 3Q 재고 증가율 35.37%가 AMD-F1(>25%)을 이미 충족. 작성 시 서술에 약 35%를 적고도 관측값을 비워 둔 작성 오류. 임계값을 고치지 않고 반증을 적용(수준 5, 직접 장부만; SPMO 그룹 구성은 불변). 재고 증가 원인(MI450 출하 대비 여부)과 완제품·재공품 구성은 미확인",
+    "action": "REVIEW_BEFORE_BUY",
+    "conditions": [
+     "4Q26 실적(2027년 2월)에서 매출이 $16.49bn(가이던스 하단) 이상이고 재고일수가 3Q보다 낮을 것(AMD-F2, AMD-F3 미발동)",
+     "2027 매출 성장 가이던스 60% 이상 유지(AMD-F4 미발동)와 워런트 반영 희석 주식 수 1.76bn주 이하(AMD-F6 미발동)",
+     "핵심 고객의 배치 지연·축소를 AMD가 공시하지 않을 것(AMD-F5 미발동)",
+     "위 조건을 확인하기 전에는 직접 장부에 매수하지 않는다. 그룹 장부는 그룹 리밸런싱을 따른다(#409)"
+    ],
+    "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
     "falsifiers": [
      {
@@ -8527,22 +9135,72 @@
       "observed": 35.37,
       "observedDisclosedOn": "2026-11-04",
       "observedPeriodEnd": "2026-09-26",
+      "onCross": "REVIEW",
       "ruleEffectiveFrom": "2026-12-09",
-      "state": "TRIGGERED"
+      "state": "TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "AMD-F2",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "AMD-F3",
+      "kind": "UNPARSED_OBSERVATION",
+      "observedDisclosedOn": "2026-11-03",
+      "observedText": "약 170 (3Q26: 재고 11,463 / 매출원가 약 6,150 × 91, 매출원가는 반올림된 GAAP 매출총이익률 54%로 추정)",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "AMD-F4",
+      "kind": "UNPARSED_OBSERVATION",
+      "observedDisclosedOn": "2026-11-03",
+      "observedText": "80% 이상 (3Q26 콜)",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "AMD-F5",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "AMD-F6",
+      "knownBeforeRule": true,
+      "observed": 1661,
+      "observedDisclosedOn": "2026-11-03",
+      "observedPeriodEnd": "2026-09-26",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "AMD-F7",
+      "onCross": "WITHDRAW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
-    "level": 5,
+    "level": 2,
     "nextEvent": {
      "date": "2027-02",
-     "event": "4Q26 실적"
+     "event": "4Q26·FY2026 실적 발표와 2027 가이던스(워런트 희석 안내 포함). 정확한 날짜 미정"
     },
-    "priorStatus": null,
-    "reason": "철회 조건 충족",
-    "reviewDepth": "DEEP",
-    "status": "OBSERVE",
+    "priorStatus": "OBSERVE",
+    "reason": "재분석 필요(분석자 임계 초과): 조건부: 4Q26 실적(2027년 2월)에서 매출이 $16.49bn(가이던스 하단) 이상이고 재고일수가 3Q보다 낮을 것(AMD-F2, AMD-F3 미발동); 2027 매출 성장 가이던스 60% 이상 유지(AMD-F4 미발동)와 워런트 반영 희석 주식 수 1.76bn주 이하(AMD-F6 미발동); 핵심 고객의 배치 지연·축소를 AMD가 공시하지 않을 것(AMD-F5 미발동); 위 조건을 확인하기 전에는 직접 장부에 매수하지 않는다. 그룹 장부는 그룹 리밸런싱을 따른다(#409)",
+    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reviewRequired": true,
+    "status": "CONDITIONAL",
     "validUntil": "2027-02-28",
-    "verdict": "정보 신뢰성·경제적 위험 회피"
+    "verdict": "조건 확인 후 투자 가능"
    },
    "economicStatus": null,
    "groupBook": {
@@ -8881,24 +9539,83 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "OBSERVE_UNTIL_CONDITIONS",
+    "action": "REVIEW_BEFORE_BUY",
     "conditions": [
-     "운전자본 제외 정상 FCF $80억 이상, AI 예약 채널 참여"
+     "FY2026 운전자본 제외 정상 FCF(OCF − 운전자본 변동 − capex) $80억 이상이 10-K로 확인될 것(현재 TTM 추정 약 $80~82억으로 경계선, 9M 기준으로는 전년보다 감소)",
+     "2027 가이던스에서 4Q26 둔화가 일시적임이 확인될 것(room nights 성장 회복, 조정 EPS 성장 10% 이상)",
+     "AI 예약 채널 참여: ChatGPT 앱, OpenTable–OpenAI 연동, Agoda–Muse로 참여는 확인됨. 승격하려면 AI 경유 예약의 규모나 경제성 공시, 또는 직접 유입 60% 이상 유지가 필요",
+     "FTC 합의 총액이 $20억 이하이고 영업 관행 제한이 없을 것"
     ],
-    "correction": "#424 관찰(독립 가설 상한) → 조건부",
-    "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
-    "falsifiers": [],
+    "correction": null,
+    "evidenceSufficiency": "SUFFICIENT",
+    "falsifiers": [
+     {
+      "id": "F1",
+      "knownBeforeRule": true,
+      "observed": 6.17,
+      "observedDisclosedOn": "2026-11-03",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F2",
+      "knownBeforeRule": true,
+      "observed": 7,
+      "observedDisclosedOn": "2026-11-03",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F3",
+      "kind": "UNPARSED_OBSERVATION",
+      "observedDisclosedOn": "2026-11-03",
+      "observedText": "mid-60s (정확한 값 미공개)",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F4",
+      "knownBeforeRule": true,
+      "observed": 1.0,
+      "observedDisclosedOn": "2026-11-03",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F5",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F6",
+      "onCross": "WITHDRAW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     }
+    ],
     "independentThesis": true,
     "level": 2,
     "nextEvent": {
      "date": "2027-02",
-     "event": "4Q26 실적·정상 FCF"
+     "event": "4Q26·FY26 실적, 10-K(운전자본 제외 FCF 확인), 2027 가이던스, FTC 진행 상황"
     },
     "priorStatus": "CONDITIONAL",
-    "reason": "조건부: 운전자본 제외 정상 FCF $80억 이상, AI 예약 채널 참여",
-    "reviewDepth": "CARRYOVER",
+    "reason": "재분석 필요(분석자 임계 초과): 조건부: FY2026 운전자본 제외 정상 FCF(OCF − 운전자본 변동 − capex) $80억 이상이 10-K로 확인될 것(현재 TTM 추정 약 $80~82억으로 경계선, 9M 기준으로는 전년보다 감소); 2027 가이던스에서 4Q26 둔화가 일시적임이 확인될 것(room nights 성장 회복, 조정 EPS 성장 10% 이상); AI 예약 채널 참여: ChatGPT 앱, OpenTable–OpenAI 연동, Agoda–Muse로 참여는 확인됨. 승격하려면 AI 경유 예약의 규모나 경제성 공시, 또는 직접 유입 60% 이상 유지가 필요; FTC 합의 총액이 $20억 이하이고 영업 관행 제한이 없을 것",
+    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reviewRequired": true,
     "status": "CONDITIONAL",
-    "validUntil": "2027-02-28",
+    "validUntil": "2027-03-31",
     "verdict": "조건 확인 후 투자 가능"
    },
    "economicStatus": "CONDITIONAL",
@@ -9253,6 +9970,7 @@
     "priorStatus": "OBSERVE",
     "reason": "관찰",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": null,
     "verdict": "관찰"
@@ -9330,6 +10048,7 @@
     "priorStatus": "CAUTION",
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": null,
     "verdict": "현재 가격 매력 부족"
@@ -9654,6 +10373,7 @@
     "priorStatus": null,
     "reason": "관찰",
     "reviewDepth": "LIGHT",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": "2027-03-31",
     "verdict": "관찰"
@@ -10244,30 +10964,57 @@
    "directBook": {
     "action": "OBSERVE_UNTIL_CONDITIONS",
     "conditions": [
-     "2027 계획 FCF가 WTI $60 가정에서 $5bn 이상",
-     "4Q 자사주 매입 $1bn 이상"
+     "2027 계획 FCF가 WTI $60 가정(또는 회사 민감도로 환산한 값)에서 $5bn 이상",
+     "4Q26 자사주 매입 $1bn 이상, 2026 연간 환원이 FCF의 70% 이상",
+     "2027 설비투자 가이던스 중간값 $7.2bn 이하(Janus 포함)"
     ],
     "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
     "falsifiers": [
      {
       "id": "EOG-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      },
      {
       "id": "EOG-F2",
-      "state": "UNKNOWN"
+      "kind": "UNPARSED_OBSERVATION",
+      "observedDisclosedOn": "2026-11-05",
+      "observedText": "71 (3Q26 분기만: $1,544m / $2,176m)",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "EOG-F3",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "EOG-F4",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "EOG-F5",
+      "onCross": "WITHDRAW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
     "level": 2,
     "nextEvent": {
-     "date": "2027-02",
-     "event": "4Q26 실적·2027 계획"
+     "date": "2027-02 (하순 예상, 날짜 미공지)",
+     "event": "4Q26 실적·2027 계획 발표"
     },
-    "priorStatus": null,
-    "reason": "조건부: 2027 계획 FCF가 WTI $60 가정에서 $5bn 이상; 4Q 자사주 매입 $1bn 이상",
-    "reviewDepth": "DEEP",
+    "priorStatus": "CONDITIONAL",
+    "reason": "조건부: 2027 계획 FCF가 WTI $60 가정(또는 회사 민감도로 환산한 값)에서 $5bn 이상; 4Q26 자사주 매입 $1bn 이상, 2026 연간 환원이 FCF의 70% 이상; 2027 설비투자 가이던스 중간값 $7.2bn 이하(Janus 포함)",
+    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reviewRequired": false,
     "status": "CONDITIONAL",
     "validUntil": "2027-03-31",
     "verdict": "조건 확인 후 투자 가능"
@@ -10591,6 +11338,7 @@
     "priorStatus": "CAUTION",
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": null,
     "verdict": "현재 가격 매력 부족"
@@ -11190,6 +11938,7 @@
     "priorStatus": "THESIS_ONLY",
     "reason": "관찰",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": null,
     "verdict": "관찰"
@@ -11300,7 +12049,9 @@
     "falsifiers": [
      {
       "id": "JNJ-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -11312,6 +12063,7 @@
     "priorStatus": null,
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": "2027-03-31",
     "verdict": "현재 가격 매력 부족"
@@ -11422,7 +12174,9 @@
     "falsifiers": [
      {
       "id": "KO-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -11434,6 +12188,7 @@
     "priorStatus": null,
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": "2027-03-31",
     "verdict": "현재 가격 매력 부족"
@@ -11584,7 +12339,9 @@
     "falsifiers": [
      {
       "id": "LIN-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -11596,6 +12353,7 @@
     "priorStatus": null,
     "reason": "관찰",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": "2027-03-31",
     "verdict": "관찰"
@@ -12130,6 +12888,7 @@
     "priorStatus": "CAUTION",
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": null,
     "verdict": "현재 가격 매력 부족"
@@ -12176,7 +12935,9 @@
     "falsifiers": [
      {
       "id": "MRK-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -12188,6 +12949,7 @@
     "priorStatus": null,
     "reason": "관찰",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": "2027-03-31",
     "verdict": "관찰"
@@ -12301,20 +13063,95 @@
    "directBook": {
     "action": "OBSERVE_UNTIL_CONDITIONS",
     "conditions": [
-     "SEC 자본 분모 정정 확인과 HBM 가이던스; AI 메모리 군집 중복"
+     "2026-12-17 FQ1'27 실적: 매출 600억달러 이상, 그리고 FQ2 가이던스 QoQ 증가(MU-F1, F2)",
+     "SCA 하한 가격 밴드와 고객 예치금 수치를 1차 원천(10-K 또는 prepared remarks 원문)으로 확인",
+     "HBM 수치 공개 또는 HBM4/4E 출하 비중 확인(HBM 가이던스 조건 승계)",
+     "AI 메모리 군집(그룹 장부 + NDX 모멘텀 + 한국 메모리)의 합산 노출 한도 안에서만 직접 장부 추가"
     ],
-    "correction": "#424 조건부 유지",
+    "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
-    "falsifiers": [],
+    "falsifiers": [
+     {
+      "id": "MU-F1",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "MU-F2",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "MU-F3",
+      "knownBeforeRule": true,
+      "observed": 87.0,
+      "observedDisclosedOn": "2026-09-30",
+      "observedPeriodEnd": "2026-09-03",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "MU-F4",
+      "kind": "UNPARSED_OBSERVATION",
+      "observedDisclosedOn": "2026-11",
+      "observedText": "4Q26 +10~15%(2차 출처 전언)",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "MU-F5",
+      "knownBeforeRule": true,
+      "observed": 129,
+      "observedDisclosedOn": "2026-09-30",
+      "observedPeriodEnd": "2026-09-03",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "MU-F6",
+      "kind": "UNPARSED_OBSERVATION",
+      "observedDisclosedOn": "2026-09-30",
+      "observedText": "35% 초과",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "MU-F7",
+      "kind": "EVENT_CONDITION",
+      "observedDisclosedOn": "2026-09-30",
+      "observedText": "FQ4'26 HBM 증가율 > 전사 증가율",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "MU-F8",
+      "kind": "EVENT_CONDITION",
+      "observedDisclosedOn": "2026-09-30",
+      "observedText": "미발생",
+      "onCross": "WITHDRAW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     }
+    ],
     "independentThesis": false,
     "level": 2,
     "nextEvent": {
-     "date": "2027-01",
-     "event": "FQ1'27 실적(12월)"
+     "date": "2026-12-17",
+     "event": "FQ1'27 실적 발표 및 FQ2 가이던스(14:30 MT)"
     },
     "priorStatus": "CONDITIONAL",
-    "reason": "조건부: SEC 자본 분모 정정 확인과 HBM 가이던스; AI 메모리 군집 중복",
-    "reviewDepth": "CARRYOVER",
+    "reason": "조건부: 2026-12-17 FQ1'27 실적: 매출 600억달러 이상, 그리고 FQ2 가이던스 QoQ 증가(MU-F1, F2); SCA 하한 가격 밴드와 고객 예치금 수치를 1차 원천(10-K 또는 prepared remarks 원문)으로 확인; HBM 수치 공개 또는 HBM4/4E 출하 비중 확인(HBM 가이던스 조건 승계); AI 메모리 군집(그룹 장부 + NDX 모멘텀 + 한국 메모리)의 합산 노출 한도 안에서만 직접 장부 추가",
+    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reviewRequired": false,
     "status": "CONDITIONAL",
     "validUntil": "2027-01-31",
     "verdict": "조건 확인 후 투자 가능"
@@ -12610,7 +13447,9 @@
     "falsifiers": [
      {
       "id": "NVDA-F1",
-      "state": "UNKNOWN"
+      "onCross": "WITHDRAW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": true,
@@ -12622,6 +13461,7 @@
     "priorStatus": "DATA_REVIEW",
     "reason": "회피",
     "reviewDepth": "LIGHT",
+    "reviewRequired": false,
     "status": "AVOID_RELIABILITY",
     "validUntil": "2027-01-31",
     "verdict": "정보 신뢰성·경제적 위험 회피"
@@ -12797,7 +13637,9 @@
     "falsifiers": [
      {
       "id": "PANW-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -12809,6 +13651,7 @@
     "priorStatus": null,
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": "2027-02-28",
     "verdict": "현재 가격 매력 부족"
@@ -12925,6 +13768,7 @@
     "priorStatus": "OBSERVE",
     "reason": "관찰",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": null,
     "verdict": "관찰"
@@ -13140,6 +13984,7 @@
     "priorStatus": "CAUTION",
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": null,
     "verdict": "현재 가격 매력 부족"
@@ -13458,6 +14303,7 @@
     "priorStatus": "CAUTION",
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": null,
     "verdict": "현재 가격 매력 부족"
@@ -13931,6 +14777,7 @@
     "priorStatus": "OBSERVE",
     "reason": "관찰",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": null,
     "verdict": "관찰"
@@ -14004,7 +14851,9 @@
     "falsifiers": [
      {
       "id": "V-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -14016,6 +14865,7 @@
     "priorStatus": null,
     "reason": "관찰",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": "2027-03-31",
     "verdict": "관찰"
@@ -14063,6 +14913,7 @@
     "priorStatus": "CAUTION",
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": null,
     "verdict": "현재 가격 매력 부족"
@@ -14227,6 +15078,7 @@
     "priorStatus": "CAUTION",
     "reason": "현재 가격 매력 부족",
     "reviewDepth": "CARRYOVER",
+    "reviewRequired": false,
     "status": "PRICE_UNATTRACTIVE",
     "validUntil": null,
     "verdict": "현재 가격 매력 부족"
@@ -14338,7 +15190,9 @@
     "falsifiers": [
      {
       "id": "XOM-F1",
-      "state": "UNKNOWN"
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
@@ -14350,6 +15204,7 @@
     "priorStatus": null,
     "reason": "관찰",
     "reviewDepth": "DEEP",
+    "reviewRequired": false,
     "status": "OBSERVE",
     "validUntil": "2027-03-31",
     "verdict": "관찰"

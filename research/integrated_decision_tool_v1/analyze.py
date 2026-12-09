@@ -1,0 +1,360 @@
+"""AI economic-analysis execution path for the Integrated Investment Decision Tool.
+
+    queue   which names need (re)analysis now, and why        (no network, deterministic)
+    packet  the exact input an agent receives for one name     (no network, deterministic)
+    run     hand packets to a headless agent and ingest output (network; uses the agent's own subscription)
+    ingest  validate an agent's JSON, diff it against the prior thesis, store a reproducible run record
+
+The agent is whatever reads the packet and writes the analysis: the interactive Claude Code session, a
+headless `claude -p` run (runner "claude-cli"), or Codex. Every stored record pins the prompt, knowledge
+pack and packet by SHA-256, keeps the raw response, and states which runner produced it. A model identifier is
+kept in session metadata, not in the repository (repository rule).
+
+Nothing here sets a weight. Analyses become thesis overlays that decide.py reads; allocate.py sizes.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import datetime as dt
+import hashlib
+import json
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+PROMPT = HERE / "prompts/company-analysis-v1.md"
+KNOWLEDGE = HERE / "prompts/knowledge-pack-v2.json"  # v1 records keep their own hash
+STATUSES = {"SUPPORT", "CONDITIONAL", "OBSERVE", "PRICE_UNATTRACTIVE", "AVOID_ECONOMIC", "AVOID_RELIABILITY",
+            "DATA_BLOCKED"}
+REQUIRED = ("ticker", "name", "asOf", "priceRef", "industryMethod", "mechanism", "chain", "currentState",
+            "shareholderCash", "priceRequires", "expectationGap", "scenarioGrid", "horizonView", "falsifiers",
+            "risks", "versusAlternatives", "status", "evidenceSufficiency", "conditions", "validUntil", "nextEvent",
+            "sources", "uncertainty", "changesVsPrior")
+PRICE_MOVE_REVIEW = 0.20          # |price / thesis reference - 1| that sends a thesis back for review (hypothesis)
+ARITH_TOL = 0.02                  # tolerance on the agent's own scenario arithmetic
+CLUSTER_METHOD = {"AI_MEMORY": "MEMORY", "BANK": "BANK", "BANKS": "BANK", "SHIPBUILDING": "SHIPBUILDING",
+                  "AUTO": "AUTO", "AUTOS": "AUTO", "ENERGY": "ENERGY_E&P", "POWER_EQUIPMENT": "POWER_EQUIPMENT",
+                  "AI_INFRA_POWER_COOLING": "POWER_EQUIPMENT", "AI_COMPUTE": "PLATFORM_SOFTWARE"}
+
+
+def sha256_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def sha256(p: Path) -> str:
+    return sha256_bytes(p.read_bytes())
+
+
+def load_json(p: Path):
+    return json.loads(p.read_text())
+
+
+# ------------------------------------------------------------------------------------------ context
+def context(manifest_path: Path) -> dict:
+    m = load_json(manifest_path)
+    out_dir = ROOT / m["output"]
+    dec = load_json(out_dir / "decisions.json")
+    prices = load_json(ROOT / m["inputs"]["prices"]) if m["inputs"].get("prices") else {"closes": {}}
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("idt_decide_for_analyze", HERE / "decide.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    theses = mod.load_theses(m)
+    return {"manifest": m, "decisions": dec, "rows": {r["ticker"]: r for r in dec["rows"]}, "prices": prices,
+            "theses": theses, "asOf": m["asOf"]}
+
+
+def industry_method(row: dict, thesis: dict | None) -> str:
+    if thesis and thesis.get("industryMethod"):
+        return thesis["industryMethod"]
+    cl = (thesis or {}).get("cluster") or row.get("cluster")
+    if cl in CLUSTER_METHOD:
+        return CLUSTER_METHOD[cl]
+    ind = (row.get("industry") or row.get("sector") or "").upper()
+    for key, meth in (("BANK", "BANK"), ("FINANC", "BANK"), ("INSUR", "INSURANCE"), ("ENERGY", "ENERGY_E&P"),
+                      ("HEALTH", "PHARMA"), ("PHARMA", "PHARMA"), ("TRANSPORT", "SHIPBUILDING"),
+                      ("COMMUNICATION", "TELECOM_UTILITY"), ("UTIL", "TELECOM_UTILITY"),
+                      ("CONSUMER", "CONSUMER"), ("FOOD", "CONSUMER"), ("TECH", "PLATFORM_SOFTWARE")):
+        if key in ind:
+            return meth
+    return "GENERIC"
+
+
+# ------------------------------------------------------------------------------------------ queue
+def queue(ctx: dict, limit: int | None = None) -> list[dict]:
+    """Names to analyse now, most decision-relevant first. Never 'everything from scratch'."""
+    as_of, rows, theses, closes = ctx["asOf"], ctx["rows"], ctx["theses"], ctx["prices"].get("closes", {})
+    tasks: dict[str, dict] = {}
+
+    def add(t, reason, prio):
+        cur = tasks.get(t)
+        if cur is None or prio < cur["priority"]:
+            tasks[t] = {"ticker": t, "name": (rows.get(t) or {}).get("name", t), "reason": reason, "priority": prio}
+        elif reason not in cur["reason"]:
+            cur["reason"] += "; " + reason
+
+    for t, r in rows.items():
+        d = r["directBook"]
+        for f in d.get("falsifiers") or []:
+            if f.get("state") == "TRIGGERED" and f.get("onCross", "REVIEW") == "REVIEW":
+                add(t, f"falsifier {f['id']} crossed (review)", 0)
+        if d.get("level") == 2:
+            add(t, "conditional: verify conditions for promotion or demotion", 1)
+        if d.get("validUntil") and d["validUntil"] < as_of:
+            add(t, f"thesis expired {d['validUntil']}", 2)
+        th = theses.get(t)
+        ref = ((th or {}).get("referencePrice") or {}).get("value")
+        px = (closes.get(t) or {}).get("close")
+        if ref and px and abs(px / ref - 1) >= PRICE_MOVE_REVIEW:
+            add(t, f"price moved {px / ref - 1:+.0%} since thesis reference", 2)
+    for region in ("KR", "US"):
+        for q in ctx["decisions"]["reviewQueue"].get(region, []):
+            add(q["ticker"], "new research-selected candidate without analysis", 3)
+    out = sorted(tasks.values(), key=lambda x: (x["priority"], x["ticker"]))
+    return out[:limit] if limit else out
+
+
+# ------------------------------------------------------------------------------------------ packet
+def packet(ctx: dict, ticker: str, reason: str = "") -> dict:
+    r = ctx["rows"].get(ticker) or {"ticker": ticker, "name": ticker, "region": "KR" if ticker.endswith(".KS") else "US"}
+    th = ctx["theses"].get(ticker)
+    kp = load_json(KNOWLEDGE)
+    meth = industry_method(r, th)
+    px = ctx["prices"].get("closes", {}).get(ticker)
+    region = r.get("region")
+    alts = ["KODEX 200 (069500)"] if region == "KR" else ["SPY", "QQQ", "SPMO"]
+    look = {k: r.get(k) for k in ("groupWeight", "spyWeight", "qqqWeight", "ndxMomentumWeight", "kospi200ProxyWeight")
+            if r.get(k) is not None}
+    return {
+        "schema": "analysis-packet-v1", "asOf": ctx["asOf"], "ticker": ticker, "name": r.get("name"), "region": region,
+        "trigger": reason, "priceRef": px,
+        "quant": {k: r.get(k) for k in ("validLegs", "invalidLegs", "legs", "mom121", "groupBook", "cluster")},
+        "lookThrough": look, "alternatives": alts, "industryMethod": meth,
+        "industryMethodGuide": kp["industryMethods"].get(meth, kp["industryMethods"]["GENERIC"]),
+        "researchKnowledge": kp["general"],
+        "priorThesis": th,
+        "priorDecision": {k: r["directBook"].get(k) for k in ("level", "status", "action", "conditions", "falsifiers")}
+        if r.get("directBook") else None,
+    }
+
+
+# ------------------------------------------------------------------------------------------ validate / ingest
+def _num(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def validate(a: dict, as_of: str) -> list[str]:
+    errs = [f"missing {k}" for k in REQUIRED if k not in a]
+    if errs:
+        return errs
+    if a["status"] not in STATUSES:
+        errs.append(f"status {a['status']}")
+    if a["evidenceSufficiency"] not in ("SUFFICIENT", "PARTIAL_SECONDARY_SOURCES"):
+        errs.append("evidenceSufficiency")
+    close = (a.get("priceRef") or {}).get("close")
+    if not _num(close) or close <= 0:
+        errs.append("priceRef.close")
+    names = sorted(s.get("name") for s in a["scenarioGrid"])
+    if names != ["base", "bear", "bull"]:
+        errs.append(f"scenario names {names}")
+    for s in a["scenarioGrid"]:
+        need = ("horizonMonths", "metricValue", "multiple", "cumulativeDistributionsPerShare", "impliedPrice",
+                "impliedTotalReturn")
+        if not all(_num(s.get(k)) for k in need):
+            errs.append(f"scenario {s.get('name')} non-numeric field")
+            continue
+        price = s["metricValue"] * s["multiple"] + (s.get("netCashPerShare") or 0)
+        if abs(price - s["impliedPrice"]) > ARITH_TOL * max(abs(price), 1e-9):
+            errs.append(f"scenario {s['name']} impliedPrice {s['impliedPrice']} != metric x multiple {price:.4g}")
+        if _num(close) and close > 0:
+            ret = (s["impliedPrice"] + s["cumulativeDistributionsPerShare"]) / close - 1
+            if abs(ret - s["impliedTotalReturn"]) > ARITH_TOL:
+                errs.append(f"scenario {s['name']} impliedTotalReturn {s['impliedTotalReturn']} != {ret:.4f}")
+    grid = {s.get("name"): s.get("impliedTotalReturn") for s in a["scenarioGrid"]}
+    if all(_num(grid.get(k)) for k in ("bear", "base", "bull")) and not grid["bear"] <= grid["base"] <= grid["bull"]:
+        errs.append("scenario order bear <= base <= bull violated")
+    for f in a["falsifiers"]:
+        for k in ("id", "metric", "comparator", "threshold", "thresholdBasis", "onCross"):
+            if k not in f:
+                errs.append(f"falsifier missing {k}")
+        if f.get("onCross") not in ("REVIEW", "WITHDRAW"):
+            errs.append(f"falsifier {f.get('id')} onCross")
+        if f.get("observed") is not None and not f.get("observedDisclosedOn"):
+            errs.append(f"falsifier {f.get('id')} observed without disclosure date")
+        if f.get("observedDisclosedOn") and f["observedDisclosedOn"] > as_of:
+            errs.append(f"falsifier {f.get('id')} disclosed after asOf")
+    if not a["sources"]:
+        errs.append("no sources")
+    for s in a["sources"]:
+        if not s.get("url") or not s.get("published"):
+            errs.append(f"source without url/published: {s.get('title')}")
+        elif s["published"][:10] > as_of:
+            errs.append(f"source published after asOf: {s.get('url')}")
+    if a["evidenceSufficiency"] == "SUFFICIENT" and not any(s.get("primary") for s in a["sources"]):
+        errs.append("SUFFICIENT without a primary source")
+    return errs
+
+
+def to_thesis(a: dict, record_path: str) -> dict:
+    th = {k: a[k] for k in REQUIRED if k in a}
+    th.update({"market": "KR" if a["ticker"].endswith(".KS") else "US", "reviewDepth": "AGENT_ANALYSIS_V1",
+               "cluster": a.get("cluster"), "horizon": a.get("horizon"), "strengtheners": a.get("strengtheners", []),
+               "referencePrice": {"value": a["priceRef"]["close"], "currency": a["priceRef"].get("currency"),
+                                  "date": a["priceRef"].get("date"), "source": "agent priceRef"},
+               "aiChange": a["changesVsPrior"], "analysisRecord": record_path})
+    for f in th["falsifiers"]:
+        f.setdefault("ruleEffectiveFrom", a["asOf"])
+    return th
+
+
+def diff_vs_prior(a: dict, prior: dict | None) -> dict:
+    if not prior:
+        return {"prior": None}
+    return {"priorStatus": prior.get("status"), "status": a["status"],
+            "priorSufficiency": prior.get("evidenceSufficiency"), "sufficiency": a["evidenceSufficiency"],
+            "statusChanged": prior.get("status") != a["status"]}
+
+
+def extract_json(text: str) -> dict:
+    text = text.strip()
+    m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, re.S)
+    if m:
+        text = m.group(1)
+    start, end = text.find("{"), text.rfind("}")
+    return json.loads(text[start:end + 1])
+
+
+def ingest(ctx: dict, analysis: dict, *, raw: str, pkt: dict, runner: str, started: str) -> dict:
+    as_of = ctx["asOf"]
+    errs = validate(analysis, as_of)
+    rec_dir = HERE / "analyses" / as_of
+    rec_dir.mkdir(parents=True, exist_ok=True)
+    rel = f"research/integrated_decision_tool_v1/analyses/{as_of}/{analysis.get('ticker', pkt['ticker'])}.json"
+    record = {"schema": "analysis-run-record-v1", "asOf": as_of, "ticker": pkt["ticker"], "runner": runner,
+              "startedAt": started, "promptSha256": sha256(PROMPT), "knowledgePackSha256": sha256(KNOWLEDGE),
+              "packetSha256": sha256_bytes(json.dumps(pkt, sort_keys=True, ensure_ascii=False).encode()),
+              "packet": pkt, "rawResponseSha256": sha256_bytes(raw.encode()), "rawResponse": raw,
+              "valid": not errs, "errors": errs, "analysis": analysis,
+              "diffVsPrior": diff_vs_prior(analysis, ctx["theses"].get(pkt["ticker"]))}
+    (ROOT / rel).write_text(json.dumps(record, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    return {"ticker": pkt["ticker"], "valid": not errs, "errors": errs, "record": rel}
+
+
+def build_overlay(as_of: str) -> Path:
+    """All valid run records of one date -> a deterministic thesis overlay decide.py reads."""
+    theses = []
+    for p in sorted((HERE / "analyses" / as_of).glob("*.json")):
+        rec = load_json(p)
+        if rec["valid"]:
+            theses.append(to_thesis(rec["analysis"], str(p.relative_to(ROOT))))
+    out = HERE / f"theses-overlay-{as_of.replace('-', '')}.json"
+    out.write_text(json.dumps({"schema": "thesis-overlay-v1", "asOf": as_of, "theses": theses},
+                              ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    return out
+
+
+# ------------------------------------------------------------------------------------------ runner
+def run_claude_cli(prompt_text: str, timeout: int = 1800) -> dict:
+    """Headless Claude Code in an empty directory: web tools only, no repository, no MCP servers."""
+    with tempfile.TemporaryDirectory() as tmp:
+        cmd = ["claude", "-p", prompt_text, "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch",
+               "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}', "--setting-sources", "",
+               "--output-format", "json", "--max-turns", "60"]
+        res = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=timeout)
+    if res.returncode != 0:
+        raise RuntimeError(f"claude-cli exit {res.returncode}: {res.stderr[-500:]}")
+    out = json.loads(res.stdout)
+    return {"text": out.get("result", ""), "turns": out.get("num_turns"), "costUsd": out.get("total_cost_usd"),
+            "isError": out.get("is_error")}
+
+
+def run(ctx: dict, tickers: list[str], reasons: dict, runner: str, workers: int, repair: bool = True) -> list[dict]:
+    if runner != "claude-cli":
+        raise SystemExit("only runner claude-cli is automated; an interactive agent writes JSON and calls ingest")
+    prompt = PROMPT.read_text()
+
+    def one(t):
+        pkt = packet(ctx, t, reasons.get(t, ""))
+        prior = HERE / "analyses" / ctx["asOf"] / f"{t}.json"
+        if repair and prior.exists() and not load_json(prior)["valid"]:
+            rec = load_json(prior)  # repair an invalid stored run instead of starting over
+            raw, errs = rec["rawResponse"], rec["errors"]
+            fix = (prompt + "\n\n## 패킷\n" + json.dumps(pkt, ensure_ascii=False, indent=1)
+                   + "\n\n## 이전 출력의 검증 오류 (수정한 JSON 전체를 다시 출력)\n" + json.dumps(errs, ensure_ascii=False)
+                   + "\n\n## 이전 출력\n" + raw)
+            res2 = run_claude_cli(fix)
+            try:
+                analysis = extract_json(res2["text"])
+            except (ValueError, json.JSONDecodeError) as e:
+                analysis = {"ticker": t, "parseError": str(e)}
+            return ingest(ctx, analysis, raw=raw + "\n\n=== REPAIR ROUND ===\n" + res2["text"], pkt=pkt,
+                          started=rec["startedAt"], runner=rec["runner"] + f"; repair round turns={res2['turns']}, "
+                          f"reportedCostUsd={res2['costUsd']}, prior errors={errs}")
+        started = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+        text = prompt + "\n\n## 패킷\n" + json.dumps(pkt, ensure_ascii=False, indent=1)
+        res = run_claude_cli(text)
+        raw = res["text"]
+        try:
+            analysis = extract_json(raw)
+        except (ValueError, json.JSONDecodeError) as e:
+            analysis = {"ticker": t, "parseError": str(e)}
+        runner = f"claude-cli headless, web tools only, turns={res['turns']}, reportedCostUsd={res['costUsd']}"
+        errs = validate(analysis, ctx["asOf"]) if "parseError" not in analysis else [analysis["parseError"]]
+        if errs and repair:
+            # one repair round: the agent gets its own JSON and the validator's errors, nothing else
+            fix = (prompt + "\n\n## 패킷\n" + json.dumps(pkt, ensure_ascii=False, indent=1)
+                   + "\n\n## 이전 출력의 검증 오류 (수정한 JSON 전체를 다시 출력)\n" + json.dumps(errs, ensure_ascii=False)
+                   + "\n\n## 이전 출력\n" + raw)
+            res2 = run_claude_cli(fix)
+            raw = raw + "\n\n=== REPAIR ROUND ===\n" + res2["text"]
+            try:
+                analysis = extract_json(res2["text"])
+            except (ValueError, json.JSONDecodeError) as e:
+                analysis = {"ticker": t, "parseError": str(e)}
+            runner += f"; repair round turns={res2['turns']}, reportedCostUsd={res2['costUsd']}, prior errors={errs}"
+        return ingest(ctx, analysis, raw=raw, pkt=pkt, started=started, runner=runner)
+
+    with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+        return list(ex.map(one, tickers))
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("mode", choices=["queue", "packet", "run", "ingest", "overlay"])
+    ap.add_argument("--manifest", default=str(HERE / "manifest-20261209.json"))
+    ap.add_argument("--tickers", default="")
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--runner", default="claude-cli")
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--file", default=None, help="agent JSON for ingest")
+    a = ap.parse_args(argv)
+    ctx = context(Path(a.manifest))
+    if a.mode == "overlay":
+        print(build_overlay(ctx["asOf"]))
+        return
+    q = queue(ctx, a.limit)
+    if a.mode == "queue":
+        print(json.dumps(q, ensure_ascii=False, indent=1))
+        return
+    reasons = {x["ticker"]: x["reason"] for x in q}
+    tickers = [t for t in a.tickers.split(",") if t] or [x["ticker"] for x in q]
+    if a.mode == "packet":
+        for t in tickers:
+            print(json.dumps(packet(ctx, t, reasons.get(t, "")), ensure_ascii=False, indent=1))
+        return
+    if a.mode == "ingest":
+        raw = Path(a.file).read_text()
+        pkt = packet(ctx, tickers[0], reasons.get(tickers[0], ""))
+        print(json.dumps(ingest(ctx, extract_json(raw), raw=raw, pkt=pkt, runner=a.runner,
+                                started=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")),
+                         ensure_ascii=False))
+        return
+    print(json.dumps(run(ctx, tickers, reasons, a.runner, a.workers), ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

@@ -89,8 +89,12 @@ def test_support_without_primary_source_sufficiency_stays_conditional():
 def test_triggered_falsifier_exits_a_held_name_and_unknown_never_triggers():
     f = {"id": "F", "metric": "m", "comparator": "<", "threshold": 5, "unit": "", "source": "", "checkAt": ""}
     held = {"SYN_A"}
-    hit = DECIDE.decide_row(_rec(), _th("CONDITIONAL", falsifiers=[{**f, "observed": 3, "observedDisclosedOn": "2026-11-01"}]), POLICY, held, set(), AS_OF)
+    obs = {"observed": 3, "observedDisclosedOn": "2026-11-01"}
+    hit = DECIDE.decide_row(_rec(), _th("CONDITIONAL", falsifiers=[{**f, **obs, "onCross": "WITHDRAW"}]), POLICY, held, set(), AS_OF)
     assert hit["directBook"]["level"] == 5 and hit["directBook"]["action"] == "EXIT"
+    # a REVIEW falsifier crossing sends the name back for re-analysis; it is not a withdrawal
+    rev = DECIDE.decide_row(_rec(), _th("CONDITIONAL", falsifiers=[{**f, **obs, "onCross": "REVIEW"}]), POLICY, held, set(), AS_OF)
+    assert rev["directBook"]["level"] != 5 and rev["directBook"]["reviewRequired"] is True
     unknown = DECIDE.decide_row(_rec(), _th("CONDITIONAL", falsifiers=[{**f, "observed": None}]), POLICY, held, set(), AS_OF)
     assert unknown["directBook"]["action"] == "HOLD"
     assert unknown["directBook"]["falsifiers"][0]["state"] == "UNKNOWN"
@@ -128,14 +132,16 @@ def test_us_group_comparator_is_exactly_the_100_replica_rows_and_nasdaq_only_nam
 
 
 def test_amd_disclosed_inventory_falsifier_applies_with_its_dates():
-    out = DECIDE.run(MANIFEST)
-    amd = next(r for r in out["rows"] if r["ticker"] == "AMD")
-    f = amd["directBook"]["falsifiers"][0]
-    assert f["id"] == "AMD-F1" and f["state"] == "TRIGGERED" and f["observed"] == 35.37
+    th = json.loads((TOOL / "theses-20261209.json").read_text())
+    amd = th["theses"]["AMD"] if isinstance(th["theses"], dict) else next(x for x in th["theses"] if x["ticker"] == "AMD")
+    f = DECIDE.falsifier_state(next(x for x in amd["falsifiers"] if x["id"] == "AMD-F1"), AS_OF)
+    assert f["state"] == "TRIGGERED" and f["observed"] == 35.37
     assert (f["observedPeriodEnd"], f["observedDisclosedOn"], f["ruleEffectiveFrom"]) == ("2026-09-26", "2026-11-04", "2026-12-09")
     assert f["knownBeforeRule"] is True
-    assert amd["directBook"]["level"] == 5
-    assert amd["groupBook"]["member"] is True  # the group book is untouched by a direct-book falsifier
+    out = DECIDE.run(MANIFEST)
+    row = next(r for r in out["rows"] if r["ticker"] == "AMD")
+    assert row["directBook"]["level"] != 1  # REVIEW: re-analysis before any buy
+    assert row["groupBook"]["member"] is True  # the group book is untouched by a direct-book falsifier
 
 
 def test_observation_not_yet_public_is_not_used_and_undated_value_is_refused():
@@ -198,10 +204,13 @@ def test_theses_carry_required_fields_and_dated_sources():
 def test_role_map_reproduces_and_covers_required_scope():
     index = json.loads((TOOL / "pr-index.json").read_text())
     manual = json.loads((TOOL / "roles-manual.json").read_text())
-    out = ROLEMAP.build(index, manual)
+    triage = json.loads((TOOL / "roles-triage-106.json").read_text())
+    out = ROLEMAP.build(index, manual, triage)
     assert json.dumps(out, ensure_ascii=False, indent=1) + "\n" == (TOOL / "research-role-map.json").read_text()
     s = out["summary"]
     assert s["missingRequiredPrs"] == [] and s["missingRequiredFamilies"] == [] and s["unresolvedAppliedAt"] == []
+    assert s["keywordUnreviewed"] == 0 and s["triageReviewed"] == len(triage["entries"])
+    assert sum(s["byCategory"].values()) == s["manualUnits"] + s["triageReviewed"]
     assert index["count"] == len(index["prs"]) and index["prs"][-1]["n"] >= 424
 
 
@@ -223,7 +232,7 @@ def test_role_map_rejects_refuted_study_as_discovery_and_bad_reference():
 def test_execute_refuses_without_owner_authorization():
     assert not RUNNER.AUTH_PATH.exists()
     with pytest.raises(SystemExit, match="REFUSED"):
-        RUNNER.execute()
+        RUNNER.execute("HEAD", "2016-01-01", None)
 
 
 def test_synthetic_engine_is_point_in_time_and_deterministic():
@@ -260,3 +269,135 @@ def test_readiness_reads_no_values(monkeypatch):
     out = RUNNER.readiness("HEAD")
     assert out["readValues"].startswith("NONE")
     assert all(("ledger/" not in f) for f in opened)
+
+
+# ---------------------------------------------------------------- portfolio state, allocation, agent analyses
+PF = _load("idt_portfolio_t", TOOL / "portfolio.py")
+ALLOC = _load("idt_allocate_t", TOOL / "allocate.py")
+ANALYZE = _load("idt_analyze_t", TOOL / "analyze.py")
+
+
+def test_rebalance_conserves_value_net_of_costs_and_taxes():
+    st = PF.State(region="US", cash=0.0)
+    st.positions["AAA"] = PF.Position(100, 10.0)  # cost basis 10, price 20 -> taxable gain on sale
+    prices = {"AAA": 20.0, "BBB": 50.0}
+    res = PF.rebalance(st, {"BBB": 0.99}, prices, AS_OF, band=0.0, cash_reserve=0.01)
+    new = res["state"]
+    assert new.positions.get("AAA") is None or new.positions["AAA"].qty == 0
+    assert res["taxEstimate"] > 0  # US realised gain is taxed (research assumption 22%)
+    assert abs(new.value(prices) - (2000 - res["tradingCost"] - res["taxEstimate"])) < 1e-6
+    assert new.cash >= 0
+
+
+def test_korean_sell_tax_applies_to_stocks_not_etfs_and_unpriced_holding_raises():
+    stock, etf = PF.cost_rates("KR", AS_OF, False), PF.cost_rates("KR", AS_OF, True)
+    assert stock["sellTax"] > 0 and etf["sellTax"] == 0
+    st = PF.State(region="KR", cash=0.0, positions={"X": PF.Position(1, 1.0)})
+    with pytest.raises(KeyError):
+        st.value({})  # a held name without a price is never valued at zero
+
+
+def test_no_trade_band_skips_small_trades_but_never_a_full_exit():
+    st = PF.State(region="KR", cash=10_000.0, positions={"069500.KS": PF.Position(100, 900.0),
+                                                         "OLD": PF.Position(1, 100.0)})
+    prices = {"069500.KS": 900.0, "OLD": 100.0}
+    v = st.value(prices)
+    res = PF.rebalance(st, {"069500.KS": 90_000 / v + 0.001}, prices, AS_OF, band=0.005, cash_reserve=0.0)
+    tickers = {o["ticker"]: o for o in res["orders"]}
+    assert "069500.KS" not in tickers  # inside the band
+    assert tickers["OLD"]["side"] == "SELL"  # full exit is executed even though it is tiny
+
+
+def test_etf_gate_uses_the_theses_own_arithmetic_and_refuses_text_scenarios():
+    alloc = POLICY["allocation"]
+    th = {"scenarioGrid": [{"name": "bear", "horizonMonths": 12, "impliedTotalReturn": -0.2},
+                           {"name": "base", "horizonMonths": 12, "impliedTotalReturn": 0.30},
+                           {"name": "bull", "horizonMonths": 12, "impliedTotalReturn": 0.6}]}
+    ok = ALLOC.etf_comparison(th, "KR", AS_OF, alloc)
+    assert ok["passes"] and ok["hurdle"] > alloc["etfReferenceReturn"]["KR"] + alloc["evidenceMargin"]
+    th["scenarioGrid"][1]["impliedTotalReturn"] = 0.05
+    assert not ALLOC.etf_comparison(th, "KR", AS_OF, alloc)["passes"]
+    assert not ALLOC.etf_comparison({"scenarios": {"base": "text"}}, "KR", AS_OF, alloc)["passes"]
+
+
+def test_model_portfolio_targets_sum_to_one_and_conditional_names_are_not_bought():
+    ctx = ALLOC.context(MANIFEST)
+    for region, cap in (("KR", 100_000_000), ("US", 30_000)):
+        tg = ALLOC.build_targets(region, cap, ctx, held_direct={})
+        assert abs(sum(tg["targets"].values()) + ctx["alloc"]["cashReserve"] - 1) < 1e-9
+        lvl2 = {t for t, r in ctx["rows"].items() if r["region"] == region and r["directBook"]["level"] == 2}
+        assert not lvl2 & set(tg["direct"])
+        assert all(w <= ctx["alloc"]["directNameMax"] + 1e-12 for w in tg["direct"].values())
+    # a held direct name without a fresh thesis is kept, not sold for missing information (#202)
+    held = next(t for t, r in ctx["rows"].items() if r["region"] == "KR" and r["directBook"]["level"] == 3)
+    tg = ALLOC.build_targets("KR", 100_000_000, ctx, held_direct={held: 0.03})
+    assert tg["direct"].get(held) == 0.03
+
+
+def test_k4_sleeve_capacity_rule_is_measured_not_assumed():
+    ctx = ALLOC.context(MANIFEST)
+    small = ALLOC.build_targets("KR", 10_000_000, ctx, held_direct={})
+    big = ALLOC.build_targets("KR", 300_000_000, ctx, held_direct={})
+    assert small["strategyWeight"] == 0.0 and small["strategySleeveDeviation"] > POLICY["allocation"]["sleeveMaxDeviation"]
+    assert big["strategySleeveDeviation"] < small["strategySleeveDeviation"]
+
+
+def _analysis(**kw):
+    a = {k: None for k in ANALYZE.REQUIRED}
+    a.update({"ticker": "SYN", "name": "syn", "asOf": AS_OF, "status": "CONDITIONAL",
+              "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+              "priceRef": {"close": 100.0, "date": AS_OF},
+              "scenarioGrid": [{"name": n, "horizonMonths": 12, "metric": "eps", "metricValue": 10.0, "multiple": m,
+                                "netCashPerShare": 0.0, "cumulativeDistributionsPerShare": 0.0, "impliedPrice": 10.0 * m,
+                                "impliedTotalReturn": 10.0 * m / 100 - 1} for n, m in (("bear", 8), ("base", 11), ("bull", 14))],
+              "falsifiers": [{"id": "F1", "metric": "m", "comparator": "<", "threshold": 1, "thresholdBasis": "ANALYST_HYPOTHESIS",
+                              "onCross": "REVIEW", "observed": None}],
+              "sources": [{"url": "https://example.invalid/a", "published": "2026-12-01", "primary": False}]})
+    a.update(kw)
+    return a
+
+
+def test_agent_analysis_validation_checks_arithmetic_dates_and_sufficiency():
+    good = _analysis()
+    errs = ANALYZE.validate(good, AS_OF)
+    assert not [e for e in errs if "scenario" in e or "source" in e or "falsifier" in e], errs
+    bad = copy.deepcopy(good)
+    bad["scenarioGrid"][1]["impliedTotalReturn"] = 0.9  # does not follow from its own inputs
+    assert any("scenario" in e for e in ANALYZE.validate(bad, AS_OF))
+    late = _analysis(sources=[{"url": "https://example.invalid/b", "published": "2026-12-10", "primary": True}])
+    assert any("after asOf" in e for e in ANALYZE.validate(late, AS_OF))
+    undated = _analysis()
+    undated["falsifiers"][0]["observed"] = 0.5
+    assert any("without disclosure date" in e for e in ANALYZE.validate(undated, AS_OF))
+    suff = _analysis(evidenceSufficiency="SUFFICIENT")
+    assert any("primary" in e for e in ANALYZE.validate(suff, AS_OF))
+
+
+def test_metrics_mdd_counts_initial_capital_and_sortino_uses_downside_deviation():
+    run = {"path": [{"month": f"2020-{m:02d}", "ret": r} for m, r in zip(range(1, 5), (-0.10, 0.05, 0.05, 0.02))],
+           "turnover": [1, 0, 0, 0], "cost": [0, 0, 0, 0], "effectiveN": [5] * 4, "maxWeight": [0.2] * 4}
+    m = RUNNER.metrics(run)
+    assert abs(m["mdd"] - (-0.10)) < 1e-12  # the first-period loss from the initial NAV of 1.0
+    r = np.array([-0.10, 0.05, 0.05, 0.02])
+    dd = np.sqrt(np.mean(np.minimum(r, 0) ** 2))
+    assert abs(m["sortino"] - r.mean() / dd * np.sqrt(12)) < 1e-9
+
+
+def test_a_held_name_without_a_return_blocks_the_path_instead_of_zero():
+    p = RUNNER.SyntheticProvider(n_names=30, n_months=6, seed=2)
+    w = RUNNER.target_weights(p.chars(p.months[2]), "QUANT_ONLY_K4", p.classes)
+    gone = next(iter(w))
+    del p._rets[p.months[2]][gone]
+    run = RUNNER.replay(p, p.months, "QUANT_ONLY_K4", p.classes)
+    assert run["blocked"] and gone in run["firstFailure"]["names"] and len(run["path"]) == 2
+    assert RUNNER.metrics(run)["blocked"] is True
+
+
+def test_triage_rejects_an_entry_with_both_or_neither_reference():
+    index = json.loads((TOOL / "pr-index.json").read_text())
+    manual = json.loads((TOOL / "roles-manual.json").read_text())
+    triage = json.loads((TOOL / "roles-triage-106.json").read_text())
+    bad = copy.deepcopy(triage)
+    bad["entries"][0]["appliedAt"], bad["entries"][0]["unusedReason"] = None, None
+    with pytest.raises(ValueError):
+        ROLEMAP.build(index, manual, bad)

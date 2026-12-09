@@ -115,6 +115,13 @@ def falsifier_state(f: dict, as_of: str) -> dict:
     if disclosed > as_of:
         return {**out, "pendingObservationDisclosedOn": disclosed}
     thr, op = f["threshold"], f["comparator"]
+    num = (int, float)
+    if not isinstance(thr, num) or isinstance(thr, bool):
+        # an event condition ("발생", "true") is not machine-evaluable: it stays with the agent's next review
+        return {**out, "kind": "EVENT_CONDITION", "observedText": obs, "observedDisclosedOn": disclosed}
+    if not isinstance(obs, num) or isinstance(obs, bool):
+        # a prose observation ("약 170", "3조원 초과") is never parsed into a number by this tool
+        return {**out, "kind": "UNPARSED_OBSERVATION", "observedText": obs, "observedDisclosedOn": disclosed}
     hit = {"<": lambda a, b: a < b, ">": lambda a, b: a > b, "==": lambda a, b: a == b}[op](obs, thr)
     eff = f.get("ruleEffectiveFrom")
     return {**out, "state": "TRIGGERED" if hit else "NOT_TRIGGERED", "observed": obs,
@@ -140,12 +147,33 @@ def thesis_index(theses: dict, carry: dict, notes: dict) -> dict:
     return out
 
 
+def load_theses(m: dict) -> dict:
+    """Thesis index for one manifest: prior reviews + corrections, then dated theses, then agent overlays
+    (later overlays replace earlier entries for the same ticker)."""
+    inp = {k: (ROOT / v if v else None) for k, v in m["inputs"].items()}
+    notes = json.loads(inp["economicNotes"].read_text())["notes"]
+    idx = thesis_index(json.loads(inp["theses"].read_text()), json.loads(inp["carryover"].read_text()), notes)
+    for rel in m.get("thesisOverlays", []):
+        for th in json.loads((ROOT / rel).read_text())["theses"]:
+            prior = idx.get(th["ticker"])
+            idx[th["ticker"]] = {**th, "priorStatus": (prior or {}).get("status")}
+    return idx
+
+
 # ---------------------------------------------------------------- decisions
 def direct_level(th: dict, policy: dict, as_of: str) -> tuple[int, str, list]:
+    """A crossed falsifier withdraws the thesis only when it was declared WITHDRAW (a reliability event).
+    An analyst-set threshold (onCross REVIEW, the default) sends the name back to the agent: the level stands,
+    buying is blocked until the re-analysis is ingested."""
     dp = policy["directBook"]
-    fstates = [falsifier_state(f, as_of) for f in th.get("falsifiers") or []]
-    if any(s["state"] == "TRIGGERED" for s in fstates):
-        return dp["falsifierTriggeredLevel"], "철회 조건 충족", fstates
+    fstates = []
+    for f in th.get("falsifiers") or []:
+        st = falsifier_state(f, as_of)
+        st["onCross"] = f.get("onCross", "REVIEW")
+        st["thresholdBasis"] = f.get("thresholdBasis", "ANALYST_HYPOTHESIS")
+        fstates.append(st)
+    if any(s["state"] == "TRIGGERED" and s["onCross"] == "WITHDRAW" for s in fstates):
+        return dp["falsifierTriggeredLevel"], "철회 조건 충족(WITHDRAW)", fstates
     status = th["status"]
     level = dp["statusToLevel"][status]
     if status == "SUPPORT" and th.get("evidenceSufficiency") != dp["supportRequiresSufficiency"]:
@@ -187,8 +215,14 @@ def decide_row(rec: dict, th: dict | None, policy: dict, held: set, exited: set,
     else:
         level, why, fstates = direct_level(th, policy, as_of)
         table = ("held" if t in held else "previouslyExited" if t in exited else "notHeld")
+        review = any(f["state"] == "TRIGGERED" and f["onCross"] == "REVIEW" for f in fstates)
+        action = policy["directBook"]["actions"][table][str(level)]
+        if review and level < 5:
+            action = {"held": "HOLD_PENDING_REVIEW", "previouslyExited": "REVIEW_BEFORE_REENTRY"}.get(
+                table, "REVIEW_BEFORE_BUY")
+            why = "재분석 필요(분석자 임계 초과): " + why
         direct = {"level": level, "verdict": policy["directBook"]["levels"][str(level)],
-                  "action": policy["directBook"]["actions"][table][str(level)], "reason": why,
+                  "action": action, "reason": why, "reviewRequired": review,
                   "status": th["status"], "evidenceSufficiency": th.get("evidenceSufficiency"),
                   "reviewDepth": th.get("reviewDepth"), "conditions": th.get("conditions") or [],
                   "falsifiers": fstates, "validUntil": th.get("validUntil"), "nextEvent": th.get("nextEvent"),
@@ -220,14 +254,12 @@ def run(manifest_path: Path) -> dict:
     policy = json.loads(inp["policy"].read_text())
     k, u = parse(inp["krGroupBook"]), parse(inp["usGroupBook"])
     notes = json.loads(inp["economicNotes"].read_text())["notes"]
-    theses = json.loads(inp["theses"].read_text())
-    carry = json.loads(inp["carryover"].read_text())
     book = json.loads(inp["currentDirectBook"].read_text()) if inp.get("currentDirectBook") else {"held": [], "exited": []}
     held, exited = set(book.get("held", [])), set(book.get("exited", []))
 
     cand = join_candidates(k, u, notes)
     bp = k["legBreakpoints"]["ret_12_1"]["top_tercile_breakpoint"]
-    idx = thesis_index(theses, carry, notes)
+    idx = load_theses(m)
     kr = [ROUTES.kr_record(r, {}, bp) for r in cand["kr"]]
     us = [ROUTES.us_record(r) for r in cand["us"]]
     seen = {r["ticker"] for r in kr + us}
@@ -265,7 +297,9 @@ def run(manifest_path: Path) -> dict:
     return {
         "schema": "integrated-decisions-v1", "asOf": m["asOf"],
         "evidenceClass": "RESEARCH_DECISIONS_NOT_TARGET_WEIGHTS_NOT_A_BACKTEST",
-        "inputs": {key: {"path": str(p.relative_to(ROOT)), "sha256": sha256(p)} for key, p in inp.items() if p},
+        "inputs": {**{key: {"path": str(p.relative_to(ROOT)), "sha256": sha256(p)} for key, p in inp.items() if p},
+                   **{f"thesisOverlay{i}": {"path": rel, "sha256": sha256(ROOT / rel)}
+                      for i, rel in enumerate(m.get("thesisOverlays", []))}},
         "signalDates": {"kr": k["signalDate"], "us": u["asOf"]},
         "counts": {"rows": len(rows), "kr": sum(r["region"] == "KR" for r in rows),
                    "us": sum(r["region"] == "US" for r in rows), "independentOnly": len(extra),

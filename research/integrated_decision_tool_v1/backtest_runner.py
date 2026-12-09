@@ -43,9 +43,10 @@ def _load(name, rel):
 
 
 BUILD = _load("kr_vmp_build", "research/kr_vmp_model_portfolio_v1/build.py")
+from pipeline import benchmark_alpha as BA  # noqa: E402  (path set by build.py)
+from pipeline import portfolio_validation as PV  # noqa: E402
 ROUTES = _load("apply_research_routes", "research/investment_opportunities_v1/apply_research_routes.py")
 BLOCKED_CLASSES = ("BANK", "INSURANCE", "SECURITIES", "HOLDCO")
-SPREAD_ONE_WAY = 0.0010  # assumption, stated as one (half-spread, KR large caps)
 
 
 def sha256(path: Path) -> str:
@@ -63,6 +64,9 @@ def block_invalid_legs(chars: pd.DataFrame, classes: dict) -> pd.DataFrame:
     return out
 
 
+CORE_WEIGHT_E = 0.70  # policy-v1 allocation: core 70% / strategy sleeve 30% (KR); the direct AI layer has no PIT history
+
+
 def target_weights(chars: pd.DataFrame, variant: str, classes: dict) -> dict:
     if variant == "BENCHMARK_KOSPI200_PROXY":
         return BUILD.kospi200_proxy(chars)
@@ -70,50 +74,92 @@ def target_weights(chars: pd.DataFrame, variant: str, classes: dict) -> dict:
         return BUILD.jkp_k4(chars)[0]
     if variant == "INTEGRATED_K4_LEG_BLOCK":
         return BUILD.jkp_k4(block_invalid_legs(chars, classes))[0]
+    if variant == "INTEGRATED_POLICY_MACHINE_READABLE":
+        # policy-v1 allocation replayed with what is machine-readable at each date: market core (KOSPI200 proxy) +
+        # leg-blocked K4 sleeve. The direct AI layer is ABSENT (no point-in-time analysis exists), never proxied.
+        core, sleeve = BUILD.kospi200_proxy(chars), BUILD.jkp_k4(block_invalid_legs(chars, classes))[0]
+        out = {t: CORE_WEIGHT_E * w for t, w in core.items()}
+        for t, w in sleeve.items():
+            out[t] = out.get(t, 0.0) + (1 - CORE_WEIGHT_E) * w
+        return out
     raise ValueError(variant)
 
 
-def trade_cost(prev: dict, cur: dict) -> float:
+def dated_rates(as_of: str | None) -> tuple[float, float]:
+    """(one-way cost, sell tax) from the repository's dated KR schedule; synthetic months use the 2026 rate."""
+    date = as_of if as_of and as_of[:2] == "20" else "2026-12-01"
+    pol = PV._dated_cost_policy(dict(BA.REALISTIC_COSTS["KR"]), date)
+    return (pol["commissionBps"] + pol["spreadBps"] / 2) / 1e4, pol["sellTaxBps"] / 1e4
+
+
+def trade_cost(prev: dict, cur: dict, as_of: str | None = None) -> float:
+    """Cost as a fraction of pre-trade NAV. prev are drifted weights summing to 1 (or {} at the first build)."""
+    one_way, tax = dated_rates(as_of)
     names = set(prev) | set(cur)
     buys = sum(max(cur.get(t, 0) - prev.get(t, 0), 0) for t in names)
     sells = sum(max(prev.get(t, 0) - cur.get(t, 0), 0) for t in names)
-    return (buys + sells) * (BUILD.COMMISSION + SPREAD_ONE_WAY) + sells * BUILD.SELL_TAX
+    return (buys + sells) * one_way + sells * tax
+
+
+class MissingReturn(Exception):
+    pass
 
 
 def replay(provider, months: list, variant: str, classes: dict) -> dict:
-    """Weights at month t use only provider.chars(t); return realised t -> t+1. Drift between rebalances."""
+    """Weights at month t use only provider.chars(t); return realised t -> t+1; weights drift between rebalances.
+
+    A held name without a realised return is NEVER treated as 0%: the path stops there and is reported BLOCKED
+    with the first failure (month, names), the rule of the KR terminal-consideration foundation."""
     nav, held, path, turns, costs, eff_n, wmax = 1.0, {}, [], [], [], [], []
     for t, t_next in zip(months[:-1], months[1:]):
         w = target_weights(provider.chars(t), variant, classes)
-        c = trade_cost(held, w)
+        c = trade_cost(held, w, t)
+        r = provider.returns(t, t_next)
+        missing = sorted(tk for tk, wt in w.items() if wt > 0 and (tk not in r or r[tk] is None))
+        if missing:
+            return {"variant": variant, "blocked": True, "firstFailure": {"month": t, "next": t_next, "names": missing},
+                    "path": path, "turnover": turns, "cost": costs, "effectiveN": eff_n, "maxWeight": wmax}
         turns.append(BUILD.turnover(held, w))
         costs.append(c)
         eff_n.append(1 / sum(x * x for x in w.values()))
         wmax.append(max(w.values()))
-        r = provider.returns(t, t_next)
-        gross = sum(wt * r.get(tk, 0.0) for tk, wt in w.items())
+        gross = sum(wt * r[tk] for tk, wt in w.items())
         nav *= (1 - c) * (1 + gross)
-        path.append({"month": t_next, "nav": nav, "ret": (1 - c) * (1 + gross) - 1})
-        held = {tk: wt * (1 + r.get(tk, 0.0)) / (1 + gross) for tk, wt in w.items()}
-    return {"variant": variant, "path": path, "turnover": turns, "cost": costs, "effectiveN": eff_n, "maxWeight": wmax}
+        path.append({"month": t_next, "nav": nav, "ret": (1 - c) * (1 + gross) - 1, "grossRet": gross, "cost": c})
+        held = {tk: wt * (1 + r[tk]) / (1 + gross) for tk, wt in w.items()}
+    return {"variant": variant, "blocked": False, "path": path, "turnover": turns, "cost": costs, "effectiveN": eff_n,
+            "maxWeight": wmax}
 
 
-def metrics(run: dict, bench: dict | None = None, periods_per_year: int = 12) -> dict:
+def metrics(run: dict, bench: dict | None = None, periods_per_year: int = 12, rf_per_period: float = 0.0) -> dict:
+    """MDD includes the initial capital (NAV 1.0 before the first period); Sortino uses the downside deviation
+    sqrt(mean(min(r - rf, 0)^2)) over ALL periods, not the standard deviation of the negative periods."""
+    if run.get("blocked"):
+        return {"blocked": True, "firstFailure": run["firstFailure"], "monthsBeforeBlock": len(run["path"])}
     r = np.array([p["ret"] for p in run["path"]])
-    nav = np.cumprod(1 + r)
+    g = np.array([p.get("grossRet", p["ret"]) for p in run["path"]])
+    nav = np.concatenate([[1.0], np.cumprod(1 + r)])
     yrs = len(r) / periods_per_year
     peak = np.maximum.accumulate(nav)
-    down = r[r < 0]
-    out = {"months": int(len(r)), "cagr": float(nav[-1] ** (1 / yrs) - 1), "mdd": float((nav / peak - 1).min()),
+    ex = r - rf_per_period
+    dd = math.sqrt(float(np.mean(np.minimum(ex, 0.0) ** 2)))
+    out = {"months": int(len(r)), "cagr": float(nav[-1] ** (1 / yrs) - 1),
+           "cagrBeforeCost": float(np.prod(1 + g) ** (1 / yrs) - 1), "mdd": float((nav / peak - 1).min()),
            "vol": float(r.std(ddof=1) * math.sqrt(periods_per_year)),
-           "sharpeRf0": float(r.mean() / r.std(ddof=1) * math.sqrt(periods_per_year)),
-           "sortinoRf0": float(r.mean() / down.std(ddof=1) * math.sqrt(periods_per_year)) if len(down) > 1 else None,
+           "sharpe": float(ex.mean() / r.std(ddof=1) * math.sqrt(periods_per_year)),
+           "sortino": float(ex.mean() / dd * math.sqrt(periods_per_year)) if dd > 0 else None,
+           "rfPerPeriod": rf_per_period,
            "turnoverOneWayPerYear": float(np.sum(run["turnover"][1:]) / yrs),
            "costDragPerYear": float(np.sum(run["cost"]) / yrs),
            "effectiveNMean": float(np.mean(run["effectiveN"])), "maxWeightMean": float(np.mean(run["maxWeight"]))}
     if bench is not None:
+        if bench.get("blocked"):
+            return {**out, "benchmarkBlocked": bench["firstFailure"]}
         b = np.array([p["ret"] for p in bench["path"]])
         d = r - b
+        out["rollingWinRate"] = {str(h): (float(np.mean([np.prod(1 + r[i:i + h]) > np.prod(1 + b[i:i + h])
+                                                         for i in range(len(r) - h + 1)])) if len(r) >= h else None)
+                                 for h in (6, 12, 24, 36, 60)}
         out["excessCagr"] = out["cagr"] - float(np.prod(1 + b) ** (1 / yrs) - 1)
         roll = [np.prod(1 + r[i:i + 12]) - np.prod(1 + b[i:i + 12]) for i in range(len(r) - 11)]
         out["rolling12mWinRate"] = float(np.mean(np.array(roll) > 0)) if roll else None
@@ -162,11 +208,121 @@ class SyntheticProvider:
 def synthetic() -> dict:
     p = SyntheticProvider()
     runs = {v: replay(p, p.months, v, p.classes) for v in
-            ("BENCHMARK_KOSPI200_PROXY", "QUANT_ONLY_K4", "INTEGRATED_K4_LEG_BLOCK")}
+            ("BENCHMARK_KOSPI200_PROXY", "QUANT_ONLY_K4", "INTEGRATED_K4_LEG_BLOCK", "INTEGRATED_POLICY_MACHINE_READABLE")}
     bench = runs["BENCHMARK_KOSPI200_PROXY"]
     return {"evidenceClass": "SYNTHETIC_MECHANICS_CHECK_NOT_EVIDENCE",
             "metrics": {v: metrics(r, None if v.startswith("BENCH") else bench) for v, r in runs.items()},
             "ablationAccountingLegBlock": metrics(runs["INTEGRATED_K4_LEG_BLOCK"], runs["QUANT_ONLY_K4"])["pairedMonthlyDiff"]}
+
+
+# ------------------------------------------------------------------ real KR provider (signal-history)
+class RealKRProvider:
+    """Point-in-time KR panel from the signal-history ledger.
+
+    Universe: monthly KRX top-300 snapshots (ledger/universe/kr). Characteristics: #416 build.characteristics at
+    each snapshot (DART filings visible on that date, 12-1 momentum from KRX bars). NYSE breakpoints and USDKRW are
+    the values of the month before / the day of each snapshot (bt-inputs/, current vintage of both series), not the
+    2026 constants build.py uses for its single current date. Returns: split-adjusted KRX as-traded closes between
+    consecutive snapshots -- PRICE RETURN ONLY (return basis A); a name without a bar on either date has no return
+    and blocks a path that holds it."""
+
+    def __init__(self, ref: str = "origin/signal-history", start: str = "2016-01-01", tmp: Path | None = None):
+        import gzip
+        from collections import defaultdict
+        self.ref = ref
+        self.commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", ref], capture_output=True, text=True,
+                                     check=True).stdout.strip()
+        files = (_ls(ref, "ledger/prices/kr") + _ls(ref, "ledger/universe/kr")
+                 + _ls(ref, "ledger/fundamentals/kr-candidate-merged"))
+        files = [f for f in files if f.endswith(".jsonl.gz")]
+        self.inputs = {}
+        prices, universe, filings = defaultdict(list), defaultdict(list), defaultdict(list)
+        for f in files:
+            blob = subprocess.run(["git", "-C", str(ROOT), "show", f"{self.commit}:{f}"], capture_output=True,
+                                  check=True).stdout
+            self.inputs[f] = hashlib.sha256(blob).hexdigest()
+            for line in gzip.decompress(blob).decode("utf-8").splitlines():
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                if "/prices/" in f:
+                    prices[r["ticker"]].append(r)
+                elif "/universe/" in f:
+                    universe[r["date"]].append(r)
+                else:
+                    filings[r["ticker"]].append(r)
+        self.frames = {t: BUILD.KP.frame_from_rows(rows) for t, rows in prices.items()}
+        self.universe, self.filings = universe, filings
+        self.calendar = pd.DatetimeIndex(sorted({d for f in self.frames.values() for d in f.index}))
+        self.months = sorted(d for d in universe if d >= start)
+        self.bp = json.loads((HERE / "bt-inputs/nyse-me-breakpoints.json").read_text())["months"]
+        self.fx = json.loads((HERE / "bt-inputs/usdkrw-dexkous.json").read_text())["daily"]
+        self.classes = {}
+        self._chars = {}
+
+    def pit_constants(self, date: str) -> dict:
+        prev_month = (pd.Timestamp(date) - pd.DateOffset(months=1)).strftime("%Y-%m")
+        bp = self.bp.get(prev_month)
+        fx_days = [d for d in self.fx if d <= date]
+        if not bp or not fx_days:
+            raise KeyError(f"no PIT breakpoint/FX for {date}")
+        return {"p20": bp["p20"], "p80": bp["p80"], "breakpointMonth": prev_month, "usdkrw": self.fx[max(fx_days)],
+                "fxDate": max(fx_days)}
+
+    def chars(self, month: str) -> pd.DataFrame:
+        if month not in self._chars:
+            c = self.pit_constants(month)
+            BUILD.NYSE_P20_USD_M, BUILD.NYSE_P80_USD_M, BUILD.USDKRW = c["p20"], c["p80"], c["usdkrw"]
+            frame, _ = BUILD.characteristics(month, self.universe, self.frames, self.filings, self.calendar)
+            self._chars[month] = frame
+        else:  # constants must match the month whose weights are being built
+            c = self.pit_constants(month)
+            BUILD.NYSE_P20_USD_M, BUILD.NYSE_P80_USD_M, BUILD.USDKRW = c["p20"], c["p80"], c["usdkrw"]
+        return self._chars[month]
+
+    def has_bar(self, ticker: str, date: str) -> bool:
+        f = self.frames.get(ticker)
+        return f is not None and pd.Timestamp(date) in f.index
+
+    def returns(self, month: str, month_next: str) -> dict:
+        out = {}
+        for t in {r["ticker"] for r in self.universe[month]}:
+            f = self.frames.get(t)
+            out[t] = (BUILD.split_adjusted_return(f, pd.Timestamp(month), pd.Timestamp(month_next))
+                      if f is not None and not f.empty else None)
+        return out
+
+
+VARIANTS = ("BENCHMARK_KOSPI200_PROXY", "QUANT_ONLY_K4", "INTEGRATED_K4_LEG_BLOCK", "INTEGRATED_POLICY_MACHINE_READABLE")
+
+
+def dryrun(ref: str, start: str) -> dict:
+    """Builds every month's weights on real data and checks that each held name has a bar on the next snapshot
+    date (presence only). Reads NO return, NAV or performance value."""
+    p = RealKRProvider(ref, start)
+    classes = ROUTES.KR_ACCOUNTING_CLASS  # today's explicit FINANCIALS map (a name financial only in the past is missed)
+    out = {"evidenceClass": "OUTCOME_FREE_DRY_RUN", "refCommit": p.commit, "inputs": len(p.inputs),
+           "months": [p.months[0], p.months[-1], len(p.months)], "returnBasis": "A: price return (KRX bars, no distributions)",
+           "readValues": "characteristics and weights only; next-date bar PRESENCE, no return", "variants": {}}
+    for v in VARIANTS:
+        first_block, names_per_month, fails = None, [], []
+        for t, t_next in zip(p.months[:-1], p.months[1:]):
+            try:
+                w = target_weights(p.chars(t), v, classes)
+            except Exception as e:  # noqa: BLE001 - a month the construction cannot build is reported
+                fails.append({"month": t, "error": f"{type(e).__name__}: {e}"[:160]})
+                continue
+            names_per_month.append(len(w))
+            missing = sorted(tk for tk in w if not (p.has_bar(tk, t) and p.has_bar(tk, t_next)))
+            if missing and first_block is None:
+                first_block = {"month": t, "next": t_next, "names": missing[:10], "count": len(missing)}
+        out["variants"][v] = {"monthsBuilt": len(names_per_month), "constructionFailures": fails[:5],
+                              "constructionFailureCount": len(fails),
+                              "namesPerMonth": [min(names_per_month), int(np.median(names_per_month)), max(names_per_month)]
+                              if names_per_month else None,
+                              "firstMonthWithAnUnpricedHolding": first_block}
+    out["pitConstants"] = {m: p.pit_constants(m) for m in (p.months[0], p.months[-1])}
+    return out
 
 
 # ------------------------------------------------------------------ readiness (no values read)
@@ -216,26 +372,65 @@ def shadow(decisions_path: Path) -> dict:
 
 
 # ------------------------------------------------------------------ execute (gated)
-def execute() -> None:
+def _slice(run: dict, months: int) -> dict:
+    """The last `months` periods of a completed run, for the recent-window reading (same path, not a new run)."""
+    k = len(run["path"]) - months
+    if k <= 0:
+        return run
+    return {**run, "path": run["path"][k:], "turnover": run["turnover"][k:], "cost": run["cost"][k:],
+            "effectiveN": run["effectiveN"][k:], "maxWeight": run["maxWeight"][k:]}
+
+
+def yearly(run: dict) -> dict:
+    if run.get("blocked"):
+        return {}
+    out = {}
+    for pt in run["path"]:
+        y = pt["month"][:4]
+        out[y] = out.get(y, 1.0) * (1 + pt["ret"])
+    return {y: round(v - 1, 6) for y, v in out.items()}
+
+
+def execute(ref: str, start: str, out_path: Path | None) -> dict:
+    """One authorised run of the frozen protocol. Refuses without an owner file pinning protocol and runner."""
     if not AUTH_PATH.exists():
         raise SystemExit("REFUSED: no owner authorization file " + str(AUTH_PATH.relative_to(ROOT)))
     auth = json.loads(AUTH_PATH.read_text())
     if auth.get("protocolSha256") != sha256(PROTOCOL_PATH) or auth.get("runnerSha256") != sha256(Path(__file__)):
         raise SystemExit("REFUSED: authorization does not pin this protocol and runner")
-    raise SystemExit("REFUSED: REAL_PROVIDER_NOT_BUILT (return basis decision pending; BACKTEST-PREREG-ko.md §4)")
+    if auth.get("returnBasis") not in ("A_PRICE_BOTH_SIDES",):
+        raise SystemExit("REFUSED: only return basis A (price return on both sides, diagnostic) is implemented")
+    p = RealKRProvider(ref, start)
+    classes = ROUTES.KR_ACCOUNTING_CLASS
+    runs = {v: replay(p, p.months, v, classes) for v in VARIANTS}
+    bench = runs["BENCHMARK_KOSPI200_PROXY"]
+    res = {"evidenceClass": "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_KR_HISTORY",
+           "returnBasis": "A: price return on both sides (no distributions) - diagnostic, not economic performance",
+           "refCommit": p.commit, "inputsSha256": p.inputs, "authorization": auth,
+           "primaryComparison": "INTEGRATED_POLICY_MACHINE_READABLE vs BENCHMARK_KOSPI200_PROXY (frozen before run)",
+           "aiLayer": "ABSENT in history (no point-in-time analysis); never proxied", "variants": {}}
+    for v, run in runs.items():
+        b = None if v == "BENCHMARK_KOSPI200_PROXY" else bench
+        res["variants"][v] = {"full": metrics(run, b), "last60m": metrics(_slice(run, 60), _slice(bench, 60) if b else None)
+                              if not run.get("blocked") and not bench.get("blocked") else None,
+                              "yearly": yearly(run)}
+    if out_path:
+        out_path.write_text(json.dumps(res, ensure_ascii=False, indent=1, sort_keys=True, default=str) + "\n")
+    return res
 
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["readiness", "synthetic", "shadow", "execute"])
+    ap.add_argument("mode", choices=["readiness", "synthetic", "shadow", "dryrun", "execute"])
+    ap.add_argument("--start", default="2016-01-01")
     ap.add_argument("--ref", default="origin/signal-history")
     ap.add_argument("--decisions", default=str(HERE / "out-20261209/decisions.json"))
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
     if a.mode == "execute":
-        execute()
+        execute(a.ref, a.start, Path(a.out) if a.out else None)
         return
-    out = {"readiness": lambda: readiness(a.ref), "synthetic": synthetic,
+    out = {"readiness": lambda: readiness(a.ref), "synthetic": synthetic, "dryrun": lambda: dryrun(a.ref, a.start),
            "shadow": lambda: shadow(Path(a.decisions))}[a.mode]()
     text = json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
     if a.out:

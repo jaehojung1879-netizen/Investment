@@ -1,0 +1,463 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "chain": "기준금리(2026년 7·8월 인상)→대출 재가격→NIM(3분기 그룹 1.92%)→순이자이익 / 증권·자산관리 수수료(9개월 수수료이익 +38.5%, 시장 거래대금에 민감)→경상 이익 → 대손비용(9개월 40bp, 연간 가이던스 40bp 중반) → 지배주주 순이익 → 신종자본증권 배당 차감 → 보통주 순이익(9개월 5.64조) → CET1(13.80%) − RWA 성장(연초 대비 +3.1%) → 13% 초과 자본 → 다음 해 1차 환원(연말 CET1 기준), 13.5% 초과분 → 하반기 2차 환원 → 주식 수 감소(9월 말 유통 348.3백만주, 전년 대비 −3.8%) → 주당 BPS·EPS 증가",
+  "changesVsPrior": "상태는 CONDITIONAL로 유지한다. 이전 조건(연말 CET1 13% 이상, 2027 1차 환원 규모)이 아직 공시되지 않았기 때문이다(2027년 2월 예정). 이전 대비 바뀐 점: ① 9월 말 CET1 13.80%와 보통주 P/B 약 0.96배를 1차 원천(6-K)으로 계산해 넣었다. ② 이전에 없던 반증 조건 7개(F1~F7)를 관측값과 함께 추가했다. ③ 11월에 새로 생긴 사건을 반영했다. ELS·담합 과징금은 약 0.51조원(CET1 약 −14bp)이고, CEO 교체로 환원 정책의 연속성을 확인할 필요가 생겨 조건에 '프레임 유지 재확인'을 넣었다. 과징금은 금전 제재로 신뢰성 사건(WITHDRAW)에 해당하지 않는다. ④ 3분기의 이연법인세 환급 약 0.2조원과 증권 수수료 호황을 비경상으로 분리해 'ROE 11% 이상(일회성 제외)' 조건을 추가했다. ⑤ 연구 적용 범위는 이전 판단과 같다. 모멘텀(+24.6%)은 그룹 장부의 근거일 뿐 개별 알파가 아니고(#400/#403), 그룹 장부는 #409에 따라 FOLLOW_GROUP_REBALANCE를 유지한다. OCF/P 다리는 무효로 둔다(#413). 가격 방향으로 판단을 바꾸지 않는다(#408/#415).",
+  "cluster": "KR_BANKS",
+  "conditions": [
+   "2026년 연말 CET1 확정치 13% 이상(가능하면 13.5% 이상). 9월 말 잠정치 13.80%이고, 과징금과 예보료 영향은 약 −15~20bp로 추정",
+   "2027년 1차 환원 규모 2조원 이상, 공식 기반 환원 프레임 유지(신임 회장 체제에서 재확인)",
+   "2026 결산 보통주 ROE(신종자본 배당 차감) 11% 이상. 3분기 일회성(이연법인세 환급)을 제외한 기준"
+  ],
+  "currentState": "6-K(2026-10-29) 기준 3분기 지배주주 순이익은 1조9,075억원(전년 대비 +13.1%, 전분기 대비 −4.3%), 9개월 5조7,921억원이다. 9개월 보통주 귀속 순이익은 5조6,435억원(신종자본 배당 약 0.15조 차감), EPS 15,563원(6-K 분기보고서)이다. 3분기에는 지주사 이연법인세 환급 약 2,000억원의 일회성 이익이 있었고, 일부는 채권 조정과 추가 충당금으로 상쇄됐다. 9월 말 지배주주지분 60.72조원 중 신종자본증권이 4.61조원이라 보통주 자본은 약 56.11조원이다. 보통주 BPS는 유통주식 348.35백만주로 약 161,100원이 되고, 현재 P/B는 약 0.96배다. CET1은 13.80%(잠정, 전분기 대비 +5bp)다. BIS 비율은 보도자료 16.02%, 분기보고서 15.93%(잠정)로 차이가 있다. RWA는 약 369조원이다. 3분기 배당은 주당 1,167원(4,049억원)이다. 하반기 7,000억원 매입·소각 신탁이 진행 중이며 12월 16일 소각 예정이다. 이와 별도로 보유 자사주 358만주를 12월 23일 소각한다. 회사가 7월에 제시한 2026년 총환원 예상액은 약 3.7조원이다. 11월에 일어난 일: 국민은행 홍콩H지수 ELS 과징금 1,736억원(11월 6일), 공정위 국고채 담합 과징금 예정액 KB증권 3,322억원·국민은행 39억원(11월 11일), 회장 교체(양종희→이재근, 11월 21일 취임, 임시주총 찬성 97.7%). 12개월 모멘텀은 +24.6%다.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장이 이미 기대하는 것: 2027 총환원 약 4조원(증권사 2곳), 2027 지배주주 순이익 약 6.85조원(+3.4%, SK증권), 증권사 평균 목표가 약 21.9만원(19개사, 11월 13일 기준). 분석자가 다르게 보는 점: ① 증권 수수료가 정상화되면 순이익 증가율은 0~3%에 그칠 수 있다. 다만 주식 수 감소로 주당 지표는 5~6% 증가한다. 핵심은 이익 성장이 아니라 환원의 지속성이다. ② ELS·담합 과징금(약 0.51조원, CET1 약 14bp)과 보험의 예보료 인상(CSM 약 −0.5조원, K-ICS 약 −5%p)이 연말 CET1을 깎는다. 다만 9월 말 13.80%에서 13%까지는 약 80bp, 약 3조원의 여유가 있어 1차 환원 규모는 2026년 1차(2.82조원, 보도)보다 줄어들 수 있다. 이 차이는 2027년 2월에 확인된다. ③ 감액배당(비과세)은 같은 현금이라도 세후 가치를 높인다. 시장이 아직 충분히 반영하지 않았을 수 있지만, 세제 적용 범위는 검토 단계라는 보도가 있다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "그룹 CET1 비율(연말 확정)",
+    "observed": 13.8,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "KB금융 4Q26 실적발표 IR 자료 / SEC 6-K",
+    "threshold": 13.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "2027년 1차 주주환원 규모(배당+매입·소각, 연말 CET1 13% 초과분 기준)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "KB금융 4Q26 실적발표 및 이사회 결의 공시(DART/6-K)",
+    "threshold": 2.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "조원"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": ">",
+    "id": "F3",
+    "metric": "그룹 연간 대손비용률(credit cost)",
+    "observed": 0.4,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30 (9개월 누적)",
+    "onCross": "REVIEW",
+    "source": "KB금융 분기 실적발표 IR 자료",
+    "threshold": 0.55,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "그룹 NIM(분기)",
+    "observed": 1.92,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "KB금융 분기 실적발표 IR 자료",
+    "threshold": 1.8,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-04",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "분기 지배주주 순이익(일회성 제외), 2개 분기 연속",
+    "observed": 1.71,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30 (보고치 1.907조에서 이연법인세 환급 약 0.2조 차감, 분석자 추정)",
+    "onCross": "REVIEW",
+    "source": "SEC 6-K 잠정실적 / DART",
+    "threshold": 1.3,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "조원"
+   },
+   {
+    "checkAt": "상시(분기 공시마다)",
+    "comparator": "==",
+    "id": "F6",
+    "metric": "신뢰성 사건: 재무제표 재작성, 감사의견 비적정, 영업정지급 제재, 환원 정책의 일방적 폐기",
+    "observed": "false — 2026년 11월 ELS 과징금 1,736억원과 국고채 담합 과징금 예정액 3,361억원은 금전 제재이며 재작성이나 영업정지가 아님",
+    "observedDisclosedOn": "2026-11-16",
+    "observedPeriodEnd": "2026-11-11",
+    "onCross": "WITHDRAW",
+    "source": "DART 공시 / SEC 6-K / 금융위·공정위 보도자료",
+    "threshold": "true",
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "사건 발생 여부"
+   },
+   {
+    "checkAt": "분기마다",
+    "comparator": ">",
+    "id": "F7",
+    "metric": "보통주 P/B(현재가 / 최근 보통주 BPS)",
+    "observed": 0.96,
+    "observedDisclosedOn": "2026-11-16",
+    "observedPeriodEnd": "2026-09-30 BPS, 2026-12-09 가격",
+    "onCross": "REVIEW",
+    "source": "KRX 종가, 분기보고서 자본(지배지분−신종자본)/유통주식",
+    "threshold": 1.2,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "배"
+   }
+  ],
+  "horizon": "12-36개월",
+  "horizonView": {
+   "12": "기본 시나리오 기준 총수익 약 18%다. 수익의 대부분은 환원(배당 약 3.7%, 매입·소각으로 주식 수 3~4% 감소)과 P/B 1배로의 수렴에서 나온다. 이익 성장 기여는 작다.",
+   "24": "감액배당 시행과 ROE 연동 환원 정책 도입 여부, 그리고 신임 회장(이재근)이 공식 환원 프레임을 이어가는지가 관건이다. 프레임이 유지되면 주식 수 누적 감소율은 약 7%다.",
+   "36": "보통주 ROE가 11% 이상으로 유지되고 CET1 13% 초과분이 계속 환원되면 P/B 1배 이상을 정당화할 수 있다. 금리 하락기로 돌아서면 NIM 하락이 주요 압력이다.",
+   "6": "2027년 2월 연말 CET1과 1차 환원 규모가 주가의 1차 결정 요인이다. 12월 소각 2건(16일, 23일)은 이미 공시된 사항이다. 시장 방향으로 타이밍을 잡지 않는다(#415).",
+   "60": "구조적 가치는 '정책 기반 환원 + 주식 수 감소'에 있다. 다만 은행 이익은 금리·신용 사이클과 정책(상생금융, 제재)에 종속된다. 5년 시계의 초과수익을 이 종목 하나의 특성에서 검증할 근거는 없다(#400/#403은 그룹 수준 증거일 뿐이다)."
+  },
+  "industryMethod": "BANK — 보통주 기준 정상화 ROE 대 자기자본비용, P/B, CET1과 RWA 증가, 대손비용률, 비이자이익의 일회성, CET1 목표(13%/13.5%)가 상한을 정하는 환원 여력(배당+매입·소각). OCF/P는 쓰지 않는다(예대 흐름이 섞임, §3.3·#413).",
+  "industryStructure": "4대 금융지주 과점이다. 9월 말 CET1은 KB 13.80%, 우리 13.80%, 신한 13.62%, 하나 13.45%로 모두 13%대다. 가계대출은 총량 규제로 묶여 있고(KB 가계대출 연초 대비 +1.5%), 성장은 기업대출(+5.5%)과 비은행(증권 9개월 1.07조, 그룹 이익의 약 18~21%)에서 나온다. 규제자본, 정부 밸류업 정책, 고배당기업 분리과세 요건이 환원 경쟁을 만든다. 반대로 금융당국 제재(ELS, 국고채 담합)와 상생금융 요구는 산업 공통의 정책 리스크다.",
+  "mechanism": "주주 몫의 가치 = 보통주 자본 × (정상화 보통주 ROE − 자기자본비용)/(COE − g). 주주가 받는 현금은 회계이익이 아니라 'CET1 13% 초과 자본'에서 나온다. 이익이 CET1을 쌓고, 그중 RWA 성장에 쓰고 남은 몫이 배당과 매입·소각으로 나간다. P/B가 1배 근처이거나 아래일 때 매입·소각은 BPS를 줄이지 않으면서 주당이익을 높인다.",
+  "name": "KB금융",
+  "nextEvent": {
+   "date": "2027-02",
+   "event": "2026년 4분기 실적발표: 연말 CET1 확정치, 2027년 1차 주주환원(배당·매입소각) 결의, 감액배당 시행 여부"
+  },
+  "priceRef": {
+   "close": 154900,
+   "currency": "KRW",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "154,900원은 9월 말 보통주 BPS(약 161,100원)의 약 0.96배다. 성장률 3%, COE 10.5~11%를 가정하면 이 가격이 요구하는 지속 보통주 ROE는 약 10.5~11%다. 2026년 보통주 ROE는 4분기 계절성 비용과 과징금(합계 약 5,100억원, 일부는 충당금으로 반영됐을 가능성)을 넣어도 대략 11.5~12.5%(분석자 추정)로 보이고, 회사의 중장기 목표는 11% 이상(7월 발언)이다. 따라서 현재 가격은 수수료 호황이 꺾이고 ROE가 COE 근처로 돌아가는 경우를 대체로 반영한 가격이다. 연 6~7%의 환원 수익률이 유지된다는 전제가 필요하다.",
+  "risks": [
+   "증권 수수료 정상화: 3분기 수수료 전분기 대비 −29.7%, 증권 순이익 −39%로 2027 이익 성장이 둔화",
+   "제재 누적: ELS 과징금 1,736억원, 공정위 담합 예정 과징금 KB증권 3,322억원. 최종 금액은 미확정이며 추가 제재 가능성",
+   "KB손보 예보료 인상으로 CSM 약 −0.5조원, K-ICS 약 −5%p. 보험 자회사의 지주사 배당 여력 감소",
+   "금리 상승기 가계 차주 부실, 부동산 PF 등으로 대손비용 상승",
+   "CEO 교체(2026-11-21) 후 자본배분 우선순위 변화(인수합병, 해외 확장, 증권 증자) 가능성. 2026년 KB증권에 1.7조원을 증자한 선례",
+   "원화 약세 시 외화 RWA 증가로 CET1 하락",
+   "정부의 상생금융·횡재세 성격의 요구"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "수수료 급감, 대손비용 60bp대, 추가 제재로 2027 보통주 순이익 약 5.6조원(ROE 약 9.5%). 연말 CET1이 13%대 초반이라 2027 매입·소각은 약 1조원에 그침. 보통주 자본은 56.7조원+5.6조원−2.8조원(환원)≈59.5조원, 주식 수 약 339.8백만주. 배당은 동결 수준(12개월 주당 약 5,000원). ROE가 COE를 밑돌아 P/B 0.8배.",
+    "cumulativeDistributionsPerShare": 5000,
+    "horizonMonths": 12,
+    "impliedPrice": 140000,
+    "impliedTotalReturn": -0.064,
+    "metric": "2027년 말 보통주 BPS(원)",
+    "metricValue": 175000,
+    "multiple": 0.8,
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "2027 지배주주 순이익 약 6.8조원(신종자본 배당 차감 후 보통주 약 6.6조원, ROE 약 11.5%). NIM 소폭 개선(7·8월 금리 인상분 재가격)이 수수료 감소(−10%대)를 상쇄한다. 연말 CET1 13.6~13.9%. 2027 총환원 약 4조원(매입·소각 약 2조원, 평균 약 17만원에 약 11.8백만주). 보통주 자본 약 59.3조원 / 334.7백만주. 12개월 배당 주당 약 5,800원. ROE가 COE를 약간 웃돌아 P/B 1.0배.",
+    "cumulativeDistributionsPerShare": 5800,
+    "horizonMonths": 12,
+    "impliedPrice": 177000,
+    "impliedTotalReturn": 0.18,
+    "metric": "2027년 말 보통주 BPS(원)",
+    "metricValue": 177000,
+    "multiple": 1.0,
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "금리 상승기 NIM 개선과 기업대출 성장, 증권 이익 방어로 보통주 순이익 약 7.0조원(ROE 약 12%대 중반). 연말 CET1 14% 이상(메리츠 2027 추정 14.3%). 환원 약 4.5조원(매입·소각 2.5조원). 환원 정책에 ROE를 연동하고 감액배당을 시행해 은행 P/B가 재평가된다. 보통주 자본 약 59.2조원 / 333.3백만주. P/B 1.2배(증권사 목표가 산식과 같은 수준).",
+    "cumulativeDistributionsPerShare": 6000,
+    "horizonMonths": 12,
+    "impliedPrice": 213600,
+    "impliedTotalReturn": 0.418,
+    "metric": "2027년 말 보통주 BPS(원)",
+    "metricValue": 178000,
+    "multiple": 1.2,
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 3.7,
+   "basis": "회사가 2026년 7월 23일 실적발표에서 밝힌 연간 총환원 예상치(언론 보도, 2차 출처)다. 1차 원천으로 확인한 부분은 9개월 현금배당 1조2,152억원(6-K 분기보고서), 3분기 배당 4,049억원(6-K), 하반기 7,000억원 매입신탁(6-K 분기보고서)이다. 환원 재원은 OCF가 아니라 CET1 13% 초과 자본이며, 신종자본 배당과 비지배지분은 차감했다. 2027년 환원은 증권사 추정 약 4조원(한화·SK, 2차 출처)이다. 연말 CET1 확정 전이라 이 수치는 회사 가설이지 확정치가 아니다.",
+   "metric": "연간 총주주환원(현금배당 + 자사주 매입·소각)",
+   "unit": "조원(2026년 회사 예상치) / 시가총액 약 53.7조원 대비 약 6.9%"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-29",
+    "publisher": "SEC EDGAR / KB Financial Group",
+    "title": "KB Financial Group Form 6-K: Preliminary Operating Results for the Third Quarter of 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445930/000119312526436880/d182035d6k.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-29",
+    "publisher": "SEC EDGAR / KB Financial Group",
+    "title": "KB Financial Group Form 6-K: Declaration of Quarterly Cash Dividends",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445930/000119312526436887/0001193125-26-436887.txt"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-16",
+    "publisher": "SEC EDGAR / KB Financial Group",
+    "title": "KB Financial Group Form 6-K: Summary of the 2026 Third Quarter Business Report",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445930/000119312526461801/0001193125-26-461801.txt"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-12",
+    "publisher": "SEC EDGAR / KB Financial Group",
+    "title": "KB Financial Group Form 6-K: Imposition of Penalty on KB Securities by the KFTC",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445930/000119312526456642/d186566d6k.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-19",
+    "publisher": "SEC EDGAR / KB Financial Group",
+    "title": "KB Financial Group Form 6-K: Changes in the Number of Shares Owned by the Largest Shareholder",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445930/000119312526467680/0001193125-26-467680.txt"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-20",
+    "publisher": "SEC EDGAR / KB Financial Group",
+    "title": "KB Financial Group Form 6-K: Change in Chief Executive Officer",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445930/000119312526469233/d196668d6k.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-20",
+    "publisher": "SEC EDGAR / KB Financial Group",
+    "title": "KB Financial Group Form 6-K: Results of the Extraordinary General Meeting of Shareholders",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445930/000119312526469223/0001193125-26-469223.txt"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-29",
+    "publisher": "Investing.com",
+    "title": "Earnings call transcript: KB Financial Group posts strong Q3 2026 profit growth",
+    "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-kb-financial-group-posts-strong-q3-2026-profit-growth-93CH-4981699"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-30",
+    "publisher": "GuruFocus",
+    "title": "KB Financial Group Inc (KB) Q3 2026 Earnings Call Highlights",
+    "url": "https://www.gurufocus.com/news/9160557/kb-financial-group-inc-kb-q3-2026-earnings-call-highlights-profit-jumps-131-yoy-as-roe-climbs-to-1389"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-07-23",
+    "publisher": "더팩트",
+    "title": "[컨콜] KB금융 \"내년 감액배당 시행…주주환원 정책에 ROE 반영 검토\"",
+    "url": "https://news.tf.co.kr/read/economy/2346497.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-07-23",
+    "publisher": "뉴시스",
+    "title": "KB금융, 상반기 순익 3.8조 '역대 최대'…올해 주주환원 3.7조(종합)",
+    "url": "https://www.newsis.com/view/NISX20260723_0003720909"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-03",
+    "publisher": "이코노미사이언스",
+    "title": "KB·신한·하나·우리금융, 주주 몫 늘리고 자본도 지켰다…CET1 모두 13%대",
+    "url": "https://www.e-science.co.kr/news/articleView.html?idxno=138768"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-05",
+    "publisher": "글로벌이코노믹",
+    "title": "iM증권 \"KB금융, 업종 내 가장 높은 수준의 자본적정성\"",
+    "url": "https://www.g-enews.com/article/Securities/2026/11/20261105090347916444093b5d4e_1"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-15",
+    "publisher": "서울경제",
+    "title": "KB금융 내년 주주환원 4조 기대…자사주 소각에 주당순익도 '껑충'",
+    "url": "https://m.sedaily.com/article/20114500"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-23",
+    "publisher": "파이낸셜뉴스",
+    "title": "\"하락장엔 금융\"…KB금융, 증시 변동성 속 '방어주' 매력 부각",
+    "url": "https://www.fnnews.com/news/202611230850320896"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "연말 CET1 13.8% 이상 확정, 2027년 1차 환원 2.5조원 이상",
+   "감액배당(비과세 배당)을 2026 결산배당부터 시행, 세제 적용 확정",
+   "신임 회장 체제에서 공식 기반 환원 프레임 유지와 ROE 연동 환원 정책 공식화",
+   "7·8월 금리 인상분 재가격으로 4분기와 2027년 1분기 NIM 반등 확인",
+   "기업대출 성장(+5.5% YTD)이 RWA 증가를 억제하며 유지(위험가중치 관리)"
+  ],
+  "structuralVsCyclical": "구조적 부분: ① 공식 기반 환원 프레임(CET1 13%/13.5% 초과분)이 2024년 10월 도입 후 3년째 실행됐다. 2026년 1월 861만주, 5월 1,816만주를 소각했고 12월 16일·23일 추가 소각이 예정돼 있다. ② 2026 주총에서 자본준비금 감액을 승인해 약 7.5조원의 비과세 배당 재원을 만들었고, 배당가능이익 제약이 풀린다. ③ 주식 수가 해마다 3~4% 줄어 EPS 성장률이 순이익 성장률보다 높다. 경기적 부분: 증권 수수료(3분기 수수료 전분기 대비 −29.7%, 증권 순이익 전분기 대비 −39%), 금리 경로에 따른 NIM, 대손비용, 이연법인세 환급 같은 일회성 이익. 2026년 이익 증가분의 상당 부분은 수수료 호황이라는 경기 요인에서 왔다. 증권사들도 2027년 수수료 감소(SK증권 −12.9%)를 가정한다.",
+  "ticker": "105560.KS",
+  "uncertainty": "① CET1 13.80%, NIM, 대손비용, 환원 총액 3.7조원은 회사 컨퍼런스콜과 IR 자료 수치이지만, IR 원문(kbfg.com)에 접근하지 못해 전사본과 언론(2차 출처)으로만 확인했다. 그래서 evidenceSufficiency를 PARTIAL로 두었다. BIS 비율도 보도 16.02%, 분기보고서 15.93%(잠정)로 차이가 있다. ② 보통주 BPS 약 161,100원은 분기보고서의 지배지분 60.72조원에서 신종자본증권 4.61조원을 빼고 유통주식 348.35백만주로 나눈 분석자 계산이다. 연말 추정치(약 16.3만원)와 2027년 BPS는 분석자 가설이다. ③ 2026 4분기 순이익, 과징금 중 이미 충당 반영된 비율, 연말 CET1 확정치, 2027년 1차 환원 규모는 확인되지 않았다(null 또는 추정). ④ 하반기 7,000억원 신탁의 9월 말 매입 진행률은 추정이다(10월 29일 유통주식 346.97백만주로 추정). iM증권의 '3분기까지 1.8조, 4분기 약 1조' 수치는 회사 발표와 맞지 않아 쓰지 않았다. ⑤ 중장기 ROE 목표가 출처마다 다르다(7월 '11% 이상', 10월 전사본 '13% 근처'). ⑥ 3분기 실적의 '1조9,075억원'은 지배주주 귀속이며 신종자본 배당이 포함되어 있다. 보통주 기준 EPS는 6-K의 15,563원을 썼고, 언론의 15,983원과 다르다. ⑦ 2026년 5월 1,816만주 소각의 재원 구성(과거 보유 자사주 포함 여부)은 확인하지 못했다.",
+  "validUntil": "2027-02-28",
+  "versusAlternatives": "[KODEX 200 대비] 그룹 장부(KR_K4_GROUP)에 이미 3.36%(lookThrough groupWeight)로 들어 있고 KOSPI200 안에도 비중이 있다. 따라서 직접 장부로 추가하면 은행 클러스터(KR_BANKS)에 집중이 생긴다. KODEX 200은 반도체 비중이 높아 이익 변동성이 크다. KB는 연 6~7% 환원 수익률과 P/B 1배 미만의 하방 완충을 갖췄지만, 지수 대비 초과수익이 검증된 근거는 없다(#400/#403은 그룹 수준 증거이고 개별 종목에 상속되지 않는다). [같은 업종 대비] 9월 말 CET1은 KB 13.80%로 우리(13.80%)와 같고 신한(13.62%), 하나(13.45%)보다 높다. KB는 비은행 다각화(증권·보험)와 4대 지주 중 최고의 자사주 소각률(보도)이 장점이다. 다만 비은행 비중이 커서 수수료와 보험 규제 변수에 더 노출된다. 우리금융은 P/B가 더 낮지만 비은행이 얇고, 신한은 비슷한 환원 프레임을 갖고 있다. 4사 간 증거 차이가 뚜렷하지 않으므로 교체 근거는 없다(switch-hurdle, 매도세 0.20%). [#409] 이 판단은 직접 장부에만 적용한다. 그룹 장부는 FOLLOW_GROUP_REBALANCE를 그대로 따르고, 판단에 따라 제외하지 않는다."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "priorStatus": "CONDITIONAL",
+  "priorSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "status": "CONDITIONAL",
+  "statusChanged": false,
+  "sufficiency": "PARTIAL_SECONDARY_SOURCES"
+ },
+ "errors": [],
+ "knowledgePackSha256": "5ea2240d466d75229078845d7c376b784ec1f14a88df1de075df03cb2f2094d1",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "asOf": "2026-12-09",
+  "industryMethod": "BANK",
+  "industryMethodGuide": "normalised ROE vs cost of equity, P/B, CET1 and RWA growth, credit cost ratio, non-interest income one-offs, payout (dividend + buyback/cancellation) capacity bounded by CET1 target",
+  "lookThrough": {
+   "groupWeight": 0.03359253391138272
+  },
+  "name": "KB금융",
+  "priceRef": {
+   "close": 154900.0,
+   "currency": "KRW",
+   "date": "2026-12-09",
+   "source": "naver fchart daily"
+  },
+  "priorDecision": {
+   "action": "OBSERVE_UNTIL_CONDITIONS",
+   "conditions": [
+    "연말 CET1 확정치 13% 이상과 2027 1차 환원 규모"
+   ],
+   "falsifiers": [],
+   "level": 2,
+   "status": "CONDITIONAL"
+  },
+  "priorThesis": {
+   "cluster": null,
+   "conditions": [
+    "연말 CET1 확정치 13% 이상과 2027 1차 환원 규모"
+   ],
+   "correction": "#424 조건부 유지",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "falsifiers": [],
+   "name": "KB금융",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "2026 연말 CET1·2027 1차 환원"
+   },
+   "priorImplication": "은행 OCF/P는 대출·예금 흐름 혼재. 기존 모멘텀은 별도 유지. CET1·보통주 ROE·실제 환원은 경제적 가설이지 검증된 은행 알파가 아님.",
+   "priorStatus": "THESIS_ONLY",
+   "reviewDepth": "CARRYOVER",
+   "status": "CONDITIONAL",
+   "ticker": "105560.KS",
+   "validUntil": "2027-02-28"
+  },
+  "quant": {
+   "cluster": "KR_BANKS",
+   "groupBook": {
+    "action": "FOLLOW_GROUP_REBALANCE",
+    "member": true,
+    "researchSetOnly": null,
+    "route": "KR_K4_GROUP"
+   },
+   "invalidLegs": [
+    "ocf_me: 예대·투자영업 흐름이 OCF에 섞임(§3.3)"
+   ],
+   "legs": [
+    "ocf_me",
+    "ret_12_1"
+   ],
+   "mom121": 0.24599358974358965,
+   "validLegs": [
+    "ret_12_1"
+   ]
+  },
+  "region": "KR",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "schema": "analysis-packet-v1",
+  "ticker": "105560.KS",
+  "trigger": "conditional: verify conditions for promotion or demotion"
+ },
+ "packetSha256": "5f08c1707fd1e18612f8d8de995e7705e8b26dacbcbd13f95f1ce9f73b40c4af",
+ "promptSha256": "e275171bd1cd79883a52719a8d41dea3d949c8572357646ed3b2794e4552e45d",
+ "rawResponse": "{\"ticker\":\"105560.KS\",\"name\":\"KB금융\",\"asOf\":\"2026-12-09\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":154900,\"currency\":\"KRW\"},\"industryMethod\":\"BANK — 보통주 기준 정상화 ROE 대 자기자본비용, P/B, CET1과 RWA 증가, 대손비용률, 비이자이익의 일회성, CET1 목표(13%/13.5%)가 상한을 정하는 환원 여력(배당+매입·소각). OCF/P는 쓰지 않는다(예대 흐름이 섞임, §3.3·#413).\",\"mechanism\":\"주주 몫의 가치 = 보통주 자본 × (정상화 보통주 ROE − 자기자본비용)/(COE − g). 주주가 받는 현금은 회계이익이 아니라 'CET1 13% 초과 자본'에서 나온다. 이익이 CET1을 쌓고, 그중 RWA 성장에 쓰고 남은 몫이 배당과 매입·소각으로 나간다. P/B가 1배 근처이거나 아래일 때 매입·소각은 BPS를 줄이지 않으면서 주당이익을 높인다.\",\"chain\":\"기준금리(2026년 7·8월 인상)→대출 재가격→NIM(3분기 그룹 1.92%)→순이자이익 / 증권·자산관리 수수료(9개월 수수료이익 +38.5%, 시장 거래대금에 민감)→경상 이익 → 대손비용(9개월 40bp, 연간 가이던스 40bp 중반) → 지배주주 순이익 → 신종자본증권 배당 차감 → 보통주 순이익(9개월 5.64조) → CET1(13.80%) − RWA 성장(연초 대비 +3.1%) → 13% 초과 자본 → 다음 해 1차 환원(연말 CET1 기준), 13.5% 초과분 → 하반기 2차 환원 → 주식 수 감소(9월 말 유통 348.3백만주, 전년 대비 −3.8%) → 주당 BPS·EPS 증가\",\"industryStructure\":\"4대 금융지주 과점이다. 9월 말 CET1은 KB 13.80%, 우리 13.80%, 신한 13.62%, 하나 13.45%로 모두 13%대다. 가계대출은 총량 규제로 묶여 있고(KB 가계대출 연초 대비 +1.5%), 성장은 기업대출(+5.5%)과 비은행(증권 9개월 1.07조, 그룹 이익의 약 18~21%)에서 나온다. 규제자본, 정부 밸류업 정책, 고배당기업 분리과세 요건이 환원 경쟁을 만든다. 반대로 금융당국 제재(ELS, 국고채 담합)와 상생금융 요구는 산업 공통의 정책 리스크다.\",\"structuralVsCyclical\":\"구조적 부분: ① 공식 기반 환원 프레임(CET1 13%/13.5% 초과분)이 2024년 10월 도입 후 3년째 실행됐다. 2026년 1월 861만주, 5월 1,816만주를 소각했고 12월 16일·23일 추가 소각이 예정돼 있다. ② 2026 주총에서 자본준비금 감액을 승인해 약 7.5조원의 비과세 배당 재원을 만들었고, 배당가능이익 제약이 풀린다. ③ 주식 수가 해마다 3~4% 줄어 EPS 성장률이 순이익 성장률보다 높다. 경기적 부분: 증권 수수료(3분기 수수료 전분기 대비 −29.7%, 증권 순이익 전분기 대비 −39%), 금리 경로에 따른 NIM, 대손비용, 이연법인세 환급 같은 일회성 이익. 2026년 이익 증가분의 상당 부분은 수수료 호황이라는 경기 요인에서 왔다. 증권사들도 2027년 수수료 감소(SK증권 −12.9%)를 가정한다.\",\"currentState\":\"6-K(2026-10-29) 기준 3분기 지배주주 순이익은 1조9,075억원(전년 대비 +13.1%, 전분기 대비 −4.3%), 9개월 5조7,921억원이다. 9개월 보통주 귀속 순이익은 5조6,435억원(신종자본 배당 약 0.15조 차감), EPS 15,563원(6-K 분기보고서)이다. 3분기에는 지주사 이연법인세 환급 약 2,000억원의 일회성 이익이 있었고, 일부는 채권 조정과 추가 충당금으로 상쇄됐다. 9월 말 지배주주지분 60.72조원 중 신종자본증권이 4.61조원이라 보통주 자본은 약 56.11조원이다. 보통주 BPS는 유통주식 348.35백만주로 약 161,100원이 되고, 현재 P/B는 약 0.96배다. CET1은 13.80%(잠정, 전분기 대비 +5bp)다. BIS 비율은 보도자료 16.02%, 분기보고서 15.93%(잠정)로 차이가 있다. RWA는 약 369조원이다. 3분기 배당은 주당 1,167원(4,049억원)이다. 하반기 7,000억원 매입·소각 신탁이 진행 중이며 12월 16일 소각 예정이다. 이와 별도로 보유 자사주 358만주를 12월 23일 소각한다. 회사가 7월에 제시한 2026년 총환원 예상액은 약 3.7조원이다. 11월에 일어난 일: 국민은행 홍콩H지수 ELS 과징금 1,736억원(11월 6일), 공정위 국고채 담합 과징금 예정액 KB증권 3,322억원·국민은행 39억원(11월 11일), 회장 교체(양종희→이재근, 11월 21일 취임, 임시주총 찬성 97.7%). 12개월 모멘텀은 +24.6%다.\",\"shareholderCash\":{\"metric\":\"연간 총주주환원(현금배당 + 자사주 매입·소각)\",\"annualValue\":3.7,\"unit\":\"조원(2026년 회사 예상치) / 시가총액 약 53.7조원 대비 약 6.9%\",\"basis\":\"회사가 2026년 7월 23일 실적발표에서 밝힌 연간 총환원 예상치(언론 보도, 2차 출처)다. 1차 원천으로 확인한 부분은 9개월 현금배당 1조2,152억원(6-K 분기보고서), 3분기 배당 4,049억원(6-K), 하반기 7,000억원 매입신탁(6-K 분기보고서)이다. 환원 재원은 OCF가 아니라 CET1 13% 초과 자본이며, 신종자본 배당과 비지배지분은 차감했다. 2027년 환원은 증권사 추정 약 4조원(한화·SK, 2차 출처)이다. 연말 CET1 확정 전이라 이 수치는 회사 가설이지 확정치가 아니다.\"},\"priceRequires\":\"154,900원은 9월 말 보통주 BPS(약 161,100원)의 약 0.96배다. 성장률 3%, COE 10.5~11%를 가정하면 이 가격이 요구하는 지속 보통주 ROE는 약 10.5~11%다. 2026년 보통주 ROE는 4분기 계절성 비용과 과징금(합계 약 5,100억원, 일부는 충당금으로 반영됐을 가능성)을 넣어도 대략 11.5~12.5%(분석자 추정)로 보이고, 회사의 중장기 목표는 11% 이상(7월 발언)이다. 따라서 현재 가격은 수수료 호황이 꺾이고 ROE가 COE 근처로 돌아가는 경우를 대체로 반영한 가격이다. 연 6~7%의 환원 수익률이 유지된다는 전제가 필요하다.\",\"expectationGap\":\"시장이 이미 기대하는 것: 2027 총환원 약 4조원(증권사 2곳), 2027 지배주주 순이익 약 6.85조원(+3.4%, SK증권), 증권사 평균 목표가 약 21.9만원(19개사, 11월 13일 기준). 분석자가 다르게 보는 점: ① 증권 수수료가 정상화되면 순이익 증가율은 0~3%에 그칠 수 있다. 다만 주식 수 감소로 주당 지표는 5~6% 증가한다. 핵심은 이익 성장이 아니라 환원의 지속성이다. ② ELS·담합 과징금(약 0.51조원, CET1 약 14bp)과 보험의 예보료 인상(CSM 약 −0.5조원, K-ICS 약 −5%p)이 연말 CET1을 깎는다. 다만 9월 말 13.80%에서 13%까지는 약 80bp, 약 3조원의 여유가 있어 1차 환원 규모는 2026년 1차(2.82조원, 보도)보다 줄어들 수 있다. 이 차이는 2027년 2월에 확인된다. ③ 감액배당(비과세)은 같은 현금이라도 세후 가치를 높인다. 시장이 아직 충분히 반영하지 않았을 수 있지만, 세제 적용 범위는 검토 단계라는 보도가 있다.\",\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":12,\"metric\":\"2027년 말 보통주 BPS(원)\",\"metricValue\":175000,\"multiple\":0.8,\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5000,\"impliedPrice\":140000,\"impliedTotalReturn\":-0.064,\"assumptions\":\"수수료 급감, 대손비용 60bp대, 추가 제재로 2027 보통주 순이익 약 5.6조원(ROE 약 9.5%). 연말 CET1이 13%대 초반이라 2027 매입·소각은 약 1조원에 그침. 보통주 자본은 56.7조원+5.6조원−2.8조원(환원)≈59.5조원, 주식 수 약 339.8백만주. 배당은 동결 수준(12개월 주당 약 5,000원). ROE가 COE를 밑돌아 P/B 0.8배.\"},{\"name\":\"base\",\"horizonMonths\":12,\"metric\":\"2027년 말 보통주 BPS(원)\",\"metricValue\":177000,\"multiple\":1.0,\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5800,\"impliedPrice\":177000,\"impliedTotalReturn\":0.18,\"assumptions\":\"2027 지배주주 순이익 약 6.8조원(신종자본 배당 차감 후 보통주 약 6.6조원, ROE 약 11.5%). NIM 소폭 개선(7·8월 금리 인상분 재가격)이 수수료 감소(−10%대)를 상쇄한다. 연말 CET1 13.6~13.9%. 2027 총환원 약 4조원(매입·소각 약 2조원, 평균 약 17만원에 약 11.8백만주). 보통주 자본 약 59.3조원 / 334.7백만주. 12개월 배당 주당 약 5,800원. ROE가 COE를 약간 웃돌아 P/B 1.0배.\"},{\"name\":\"bull\",\"horizonMonths\":12,\"metric\":\"2027년 말 보통주 BPS(원)\",\"metricValue\":178000,\"multiple\":1.2,\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":6000,\"impliedPrice\":213600,\"impliedTotalReturn\":0.418,\"assumptions\":\"금리 상승기 NIM 개선과 기업대출 성장, 증권 이익 방어로 보통주 순이익 약 7.0조원(ROE 약 12%대 중반). 연말 CET1 14% 이상(메리츠 2027 추정 14.3%). 환원 약 4.5조원(매입·소각 2.5조원). 환원 정책에 ROE를 연동하고 감액배당을 시행해 은행 P/B가 재평가된다. 보통주 자본 약 59.2조원 / 333.3백만주. P/B 1.2배(증권사 목표가 산식과 같은 수준).\"}],\"horizonView\":{\"6\":\"2027년 2월 연말 CET1과 1차 환원 규모가 주가의 1차 결정 요인이다. 12월 소각 2건(16일, 23일)은 이미 공시된 사항이다. 시장 방향으로 타이밍을 잡지 않는다(#415).\",\"12\":\"기본 시나리오 기준 총수익 약 18%다. 수익의 대부분은 환원(배당 약 3.7%, 매입·소각으로 주식 수 3~4% 감소)과 P/B 1배로의 수렴에서 나온다. 이익 성장 기여는 작다.\",\"24\":\"감액배당 시행과 ROE 연동 환원 정책 도입 여부, 그리고 신임 회장(이재근)이 공식 환원 프레임을 이어가는지가 관건이다. 프레임이 유지되면 주식 수 누적 감소율은 약 7%다.\",\"36\":\"보통주 ROE가 11% 이상으로 유지되고 CET1 13% 초과분이 계속 환원되면 P/B 1배 이상을 정당화할 수 있다. 금리 하락기로 돌아서면 NIM 하락이 주요 압력이다.\",\"60\":\"구조적 가치는 '정책 기반 환원 + 주식 수 감소'에 있다. 다만 은행 이익은 금리·신용 사이클과 정책(상생금융, 제재)에 종속된다. 5년 시계의 초과수익을 이 종목 하나의 특성에서 검증할 근거는 없다(#400/#403은 그룹 수준 증거일 뿐이다).\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"그룹 CET1 비율(연말 확정)\",\"comparator\":\"<\",\"threshold\":13.0,\"unit\":\"%\",\"source\":\"KB금융 4Q26 실적발표 IR 자료 / SEC 6-K\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":13.8,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"F2\",\"metric\":\"2027년 1차 주주환원 규모(배당+매입·소각, 연말 CET1 13% 초과분 기준)\",\"comparator\":\"<\",\"threshold\":2.0,\"unit\":\"조원\",\"source\":\"KB금융 4Q26 실적발표 및 이사회 결의 공시(DART/6-K)\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F3\",\"metric\":\"그룹 연간 대손비용률(credit cost)\",\"comparator\":\">\",\"threshold\":0.55,\"unit\":\"%\",\"source\":\"KB금융 분기 실적발표 IR 자료\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":0.4,\"observedPeriodEnd\":\"2026-09-30 (9개월 누적)\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"F4\",\"metric\":\"그룹 NIM(분기)\",\"comparator\":\"<\",\"threshold\":1.8,\"unit\":\"%\",\"source\":\"KB금융 분기 실적발표 IR 자료\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1.92,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"F5\",\"metric\":\"분기 지배주주 순이익(일회성 제외), 2개 분기 연속\",\"comparator\":\"<\",\"threshold\":1.3,\"unit\":\"조원\",\"source\":\"SEC 6-K 잠정실적 / DART\",\"checkAt\":\"2027-04\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1.71,\"observedPeriodEnd\":\"2026-09-30 (보고치 1.907조에서 이연법인세 환급 약 0.2조 차감, 분석자 추정)\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"F6\",\"metric\":\"신뢰성 사건: 재무제표 재작성, 감사의견 비적정, 영업정지급 제재, 환원 정책의 일방적 폐기\",\"comparator\":\"==\",\"threshold\":\"true\",\"unit\":\"사건 발생 여부\",\"source\":\"DART 공시 / SEC 6-K / 금융위·공정위 보도자료\",\"checkAt\":\"상시(분기 공시마다)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"WITHDRAW\",\"observed\":\"false — 2026년 11월 ELS 과징금 1,736억원과 국고채 담합 과징금 예정액 3,361억원은 금전 제재이며 재작성이나 영업정지가 아님\",\"observedPeriodEnd\":\"2026-11-11\",\"observedDisclosedOn\":\"2026-11-16\"},{\"id\":\"F7\",\"metric\":\"보통주 P/B(현재가 / 최근 보통주 BPS)\",\"comparator\":\">\",\"threshold\":1.2,\"unit\":\"배\",\"source\":\"KRX 종가, 분기보고서 자본(지배지분−신종자본)/유통주식\",\"checkAt\":\"분기마다\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":0.96,\"observedPeriodEnd\":\"2026-09-30 BPS, 2026-12-09 가격\",\"observedDisclosedOn\":\"2026-11-16\"}],\"strengtheners\":[\"연말 CET1 13.8% 이상 확정, 2027년 1차 환원 2.5조원 이상\",\"감액배당(비과세 배당)을 2026 결산배당부터 시행, 세제 적용 확정\",\"신임 회장 체제에서 공식 기반 환원 프레임 유지와 ROE 연동 환원 정책 공식화\",\"7·8월 금리 인상분 재가격으로 4분기와 2027년 1분기 NIM 반등 확인\",\"기업대출 성장(+5.5% YTD)이 RWA 증가를 억제하며 유지(위험가중치 관리)\"],\"risks\":[\"증권 수수료 정상화: 3분기 수수료 전분기 대비 −29.7%, 증권 순이익 −39%로 2027 이익 성장이 둔화\",\"제재 누적: ELS 과징금 1,736억원, 공정위 담합 예정 과징금 KB증권 3,322억원. 최종 금액은 미확정이며 추가 제재 가능성\",\"KB손보 예보료 인상으로 CSM 약 −0.5조원, K-ICS 약 −5%p. 보험 자회사의 지주사 배당 여력 감소\",\"금리 상승기 가계 차주 부실, 부동산 PF 등으로 대손비용 상승\",\"CEO 교체(2026-11-21) 후 자본배분 우선순위 변화(인수합병, 해외 확장, 증권 증자) 가능성. 2026년 KB증권에 1.7조원을 증자한 선례\",\"원화 약세 시 외화 RWA 증가로 CET1 하락\",\"정부의 상생금융·횡재세 성격의 요구\"],\"versusAlternatives\":\"[KODEX 200 대비] 그룹 장부(KR_K4_GROUP)에 이미 3.36%(lookThrough groupWeight)로 들어 있고 KOSPI200 안에도 비중이 있다. 따라서 직접 장부로 추가하면 은행 클러스터(KR_BANKS)에 집중이 생긴다. KODEX 200은 반도체 비중이 높아 이익 변동성이 크다. KB는 연 6~7% 환원 수익률과 P/B 1배 미만의 하방 완충을 갖췄지만, 지수 대비 초과수익이 검증된 근거는 없다(#400/#403은 그룹 수준 증거이고 개별 종목에 상속되지 않는다). [같은 업종 대비] 9월 말 CET1은 KB 13.80%로 우리(13.80%)와 같고 신한(13.62%), 하나(13.45%)보다 높다. KB는 비은행 다각화(증권·보험)와 4대 지주 중 최고의 자사주 소각률(보도)이 장점이다. 다만 비은행 비중이 커서 수수료와 보험 규제 변수에 더 노출된다. 우리금융은 P/B가 더 낮지만 비은행이 얇고, 신한은 비슷한 환원 프레임을 갖고 있다. 4사 간 증거 차이가 뚜렷하지 않으므로 교체 근거는 없다(switch-hurdle, 매도세 0.20%). [#409] 이 판단은 직접 장부에만 적용한다. 그룹 장부는 FOLLOW_GROUP_REBALANCE를 그대로 따르고, 판단에 따라 제외하지 않는다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[\"2026년 연말 CET1 확정치 13% 이상(가능하면 13.5% 이상). 9월 말 잠정치 13.80%이고, 과징금과 예보료 영향은 약 −15~20bp로 추정\",\"2027년 1차 환원 규모 2조원 이상, 공식 기반 환원 프레임 유지(신임 회장 체제에서 재확인)\",\"2026 결산 보통주 ROE(신종자본 배당 차감) 11% 이상. 3분기 일회성(이연법인세 환급)을 제외한 기준\"],\"cluster\":\"KR_BANKS\",\"horizon\":\"12-36개월\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02\",\"event\":\"2026년 4분기 실적발표: 연말 CET1 확정치, 2027년 1차 주주환원(배당·매입소각) 결의, 감액배당 시행 여부\"},\"sources\":[{\"title\":\"KB Financial Group Form 6-K: Preliminary Operating Results for the Third Quarter of 2026\",\"url\":\"https://www.sec.gov/Archives/edgar/data/1445930/000119312526436880/d182035d6k.htm\",\"publisher\":\"SEC EDGAR / KB Financial Group\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"KB Financial Group Form 6-K: Declaration of Quarterly Cash Dividends\",\"url\":\"https://www.sec.gov/Archives/edgar/data/1445930/000119312526436887/0001193125-26-436887.txt\",\"publisher\":\"SEC EDGAR / KB Financial Group\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"KB Financial Group Form 6-K: Summary of the 2026 Third Quarter Business Report\",\"url\":\"https://www.sec.gov/Archives/edgar/data/1445930/000119312526461801/0001193125-26-461801.txt\",\"publisher\":\"SEC EDGAR / KB Financial Group\",\"published\":\"2026-11-16\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"KB Financial Group Form 6-K: Imposition of Penalty on KB Securities by the KFTC\",\"url\":\"https://www.sec.gov/Archives/edgar/data/1445930/000119312526456642/d186566d6k.htm\",\"publisher\":\"SEC EDGAR / KB Financial Group\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"KB Financial Group Form 6-K: Changes in the Number of Shares Owned by the Largest Shareholder\",\"url\":\"https://www.sec.gov/Archives/edgar/data/1445930/000119312526467680/0001193125-26-467680.txt\",\"publisher\":\"SEC EDGAR / KB Financial Group\",\"published\":\"2026-11-19\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"KB Financial Group Form 6-K: Change in Chief Executive Officer\",\"url\":\"https://www.sec.gov/Archives/edgar/data/1445930/000119312526469233/d196668d6k.htm\",\"publisher\":\"SEC EDGAR / KB Financial Group\",\"published\":\"2026-11-20\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"KB Financial Group Form 6-K: Results of the Extraordinary General Meeting of Shareholders\",\"url\":\"https://www.sec.gov/Archives/edgar/data/1445930/000119312526469223/0001193125-26-469223.txt\",\"publisher\":\"SEC EDGAR / KB Financial Group\",\"published\":\"2026-11-20\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Earnings call transcript: KB Financial Group posts strong Q3 2026 profit growth\",\"url\":\"https://www.investing.com/news/transcripts/earnings-call-transcript-kb-financial-group-posts-strong-q3-2026-profit-growth-93CH-4981699\",\"publisher\":\"Investing.com\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"KB Financial Group Inc (KB) Q3 2026 Earnings Call Highlights\",\"url\":\"https://www.gurufocus.com/news/9160557/kb-financial-group-inc-kb-q3-2026-earnings-call-highlights-profit-jumps-131-yoy-as-roe-climbs-to-1389\",\"publisher\":\"GuruFocus\",\"published\":\"2026-10-30\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[컨콜] KB금융 \\\"내년 감액배당 시행…주주환원 정책에 ROE 반영 검토\\\"\",\"url\":\"https://news.tf.co.kr/read/economy/2346497.htm\",\"publisher\":\"더팩트\",\"published\":\"2026-07-23\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"KB금융, 상반기 순익 3.8조 '역대 최대'…올해 주주환원 3.7조(종합)\",\"url\":\"https://www.newsis.com/view/NISX20260723_0003720909\",\"publisher\":\"뉴시스\",\"published\":\"2026-07-23\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"KB·신한·하나·우리금융, 주주 몫 늘리고 자본도 지켰다…CET1 모두 13%대\",\"url\":\"https://www.e-science.co.kr/news/articleView.html?idxno=138768\",\"publisher\":\"이코노미사이언스\",\"published\":\"2026-11-03\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"iM증권 \\\"KB금융, 업종 내 가장 높은 수준의 자본적정성\\\"\",\"url\":\"https://www.g-enews.com/article/Securities/2026/11/20261105090347916444093b5d4e_1\",\"publisher\":\"글로벌이코노믹\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"KB금융 내년 주주환원 4조 기대…자사주 소각에 주당순익도 '껑충'\",\"url\":\"https://m.sedaily.com/article/20114500\",\"publisher\":\"서울경제\",\"published\":\"2026-11-15\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"\\\"하락장엔 금융\\\"…KB금융, 증시 변동성 속 '방어주' 매력 부각\",\"url\":\"https://www.fnnews.com/news/202611230850320896\",\"publisher\":\"파이낸셜뉴스\",\"published\":\"2026-11-23\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"① CET1 13.80%, NIM, 대손비용, 환원 총액 3.7조원은 회사 컨퍼런스콜과 IR 자료 수치이지만, IR 원문(kbfg.com)에 접근하지 못해 전사본과 언론(2차 출처)으로만 확인했다. 그래서 evidenceSufficiency를 PARTIAL로 두었다. BIS 비율도 보도 16.02%, 분기보고서 15.93%(잠정)로 차이가 있다. ② 보통주 BPS 약 161,100원은 분기보고서의 지배지분 60.72조원에서 신종자본증권 4.61조원을 빼고 유통주식 348.35백만주로 나눈 분석자 계산이다. 연말 추정치(약 16.3만원)와 2027년 BPS는 분석자 가설이다. ③ 2026 4분기 순이익, 과징금 중 이미 충당 반영된 비율, 연말 CET1 확정치, 2027년 1차 환원 규모는 확인되지 않았다(null 또는 추정). ④ 하반기 7,000억원 신탁의 9월 말 매입 진행률은 추정이다(10월 29일 유통주식 346.97백만주로 추정). iM증권의 '3분기까지 1.8조, 4분기 약 1조' 수치는 회사 발표와 맞지 않아 쓰지 않았다. ⑤ 중장기 ROE 목표가 출처마다 다르다(7월 '11% 이상', 10월 전사본 '13% 근처'). ⑥ 3분기 실적의 '1조9,075억원'은 지배주주 귀속이며 신종자본 배당이 포함되어 있다. 보통주 기준 EPS는 6-K의 15,563원을 썼고, 언론의 15,983원과 다르다. ⑦ 2026년 5월 1,816만주 소각의 재원 구성(과거 보유 자사주 포함 여부)은 확인하지 못했다.\",\"changesVsPrior\":\"상태는 CONDITIONAL로 유지한다. 이전 조건(연말 CET1 13% 이상, 2027 1차 환원 규모)이 아직 공시되지 않았기 때문이다(2027년 2월 예정). 이전 대비 바뀐 점: ① 9월 말 CET1 13.80%와 보통주 P/B 약 0.96배를 1차 원천(6-K)으로 계산해 넣었다. ② 이전에 없던 반증 조건 7개(F1~F7)를 관측값과 함께 추가했다. ③ 11월에 새로 생긴 사건을 반영했다. ELS·담합 과징금은 약 0.51조원(CET1 약 −14bp)이고, CEO 교체로 환원 정책의 연속성을 확인할 필요가 생겨 조건에 '프레임 유지 재확인'을 넣었다. 과징금은 금전 제재로 신뢰성 사건(WITHDRAW)에 해당하지 않는다. ④ 3분기의 이연법인세 환급 약 0.2조원과 증권 수수료 호황을 비경상으로 분리해 'ROE 11% 이상(일회성 제외)' 조건을 추가했다. ⑤ 연구 적용 범위는 이전 판단과 같다. 모멘텀(+24.6%)은 그룹 장부의 근거일 뿐 개별 알파가 아니고(#400/#403), 그룹 장부는 #409에 따라 FOLLOW_GROUP_REBALANCE를 유지한다. OCF/P 다리는 무효로 둔다(#413). 가격 방향으로 판단을 바꾸지 않는다(#408/#415).\"}",
+ "rawResponseSha256": "8a07ad075e33841fdb4e0ea6da1bcef326c303cbb36736b929e7a4d80a86f5b0",
+ "runner": "claude-cli headless, web tools only, turns=31, reportedCostUsd=0.9027468000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T10:18:39+00:00",
+ "ticker": "105560.KS",
+ "valid": true
+}

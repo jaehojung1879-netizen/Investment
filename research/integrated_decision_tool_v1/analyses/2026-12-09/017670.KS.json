@@ -1,0 +1,532 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "chain": "ARPU 29,297원(3Q26, YoY +22.1%, 해킹 기저)과 월 해지율 0.9%(전년 1.2%) → 이동통신 매출 회복 → EBITDA 1.437조(마진 32%) → 통신 설비투자 4,614억(SKT+SKB, 3Q26)과 SK하이퍼 AIDC 1,486억, 리스 원금(미확인) 차감 → FCF(미확인) → 배당 연 3,320원 × 약 2.148억주 ≈ 7,130억원. 별도 경로: 앤트로픽 지분(평가 4조원 이상, 보호예수 2027년 5월 중순 해제 예상) → 매각 시 법인세 차감 → 특별환원 또는 AIDC 재원.",
+  "changesVsPrior": "상태(CONDITIONAL)와 증거 수준(PARTIAL)은 유지한다. 변경점은 다섯 가지다. (a) SKT-F1의 공개일을 검토일(12-09) 상한에서 실제 3Q 실적·배당 발표일 2026-11-04로 고쳤다. SKT-F2 관측값 552.3bn을 채웠다(미발동). (b) 이전 판단에 없던 앤트로픽 지분(2026-11-19 상장, 평가 4조원 이상)을 비영업 가치로 분리했다. 통신 이익 배수와 합치지 않고 시나리오별로 따로 할인했다. 이전 판단의 '순이익 × PER = 시총' 방식은 이 자산을 빠뜨려, 통신 사업에 실제보다 높은 배수를 암묵적으로 매기고 있었다. (c) 해킹 잔여 부채가 '과징금' 수준이 아니라는 점을 반영했다. 집단소송이 본안으로 진행 중이고 조정안 확장 시 2.3조원 규모라 bear의 근거로 삼고 SKT-F5를 추가했다. (d) 1Q27 주주환원 정책 발표와 AIDC 출자 증가를 새 반증 조건(F4, F6)으로 추가했다. (e) 가격 기준이 67,100원에서 71,300원으로 바뀌어 배당수익률이 4.9%에서 4.66%로 내려갔다. base 총수익은 약 +2%로 배당이 거의 전부다. 조건 1(FCF)과 2(충당금)는 여전히 미확인이라 승격(SUPPORT) 근거가 없다. 강등할 사건(배당 삭감, 이익 급감, 신규 사고)도 관측되지 않았다.",
+  "cluster": "KR_TELECOM",
+  "conditions": [
+   "2026년 FCF(설비투자·리스 원금·SK하이퍼 출자 차감)가 배당총액 약 7,130억원 이상(4Q26 실적·사업보고서로 확인)",
+   "해킹 관련 소송 충당금·우발부채 1,000억원 미만(2026 사업보고서 주석으로 확인)",
+   "1Q27 주주환원 정책이 연 DPS 3,320원 이상을 유지하고, 앤트로픽 매각 대금의 환원 원칙을 제시",
+   "직접 장부 편입은 위 세 조건 충족 후에만 판단. 그룹 장부는 FOLLOW_GROUP_REBALANCE 유지(#409)"
+  ],
+  "currentState": "3Q26 연결 매출은 4조4,973억원(YoY +13.1%), 영업이익 5,523억원, 순이익 4,118억원이다. 별도 기준은 매출 3조1,563억원, 영업이익 4,135억원, 순이익 2,989억원이다. 9개월 누적 영업이익은 1조6,559억원이다. 배당은 1~3Q 각 830원으로 누적 2,490원이다. 회사(CFO)는 '현재 수준 이상 배당 유지'를 기본 방향으로 제시했고, 차기 주주환원 정책은 늦어도 1Q27 배당 결정 전에 발표한다. 해킹 관련 상황: 개인정보위 과징금 1,347.9억원에 대해 2026-01-19 취소소송을 냈다(판결 미확인). 소비자원 집단분쟁조정안(1인당 약 10만원, 전체 확장 시 약 2.3조원 추정)은 2026-01-30 거부했다. 다수 집단소송이 본안으로 진행 중이며 충당금 규모는 확인하지 못했다. 앤트로픽 지분은 2026-06 말 장부가 3.505조원이고, 2026-11-19 상장(공모가 $83) 후 평가액 4조원 이상(증권사 추정)이다. SK하이퍼 출자 약정은 7,500억원(9월 말까지 3,300억원 납입)이다. 주가는 11-19 시총 17.2조원(약 80,000원)에서 71,300원(시총 약 15.3조원, 주식수 추정치 적용)으로 내려왔다.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "기대와의 차이는 작다. 시장은 앤트로픽 가치를 일부(약 44~55%) 이미 반영했다는 증권사 해석이 있다. 남은 차이는 두 가지다. (1) 1Q27 환원 정책에서 앤트로픽 매각 대금을 주주에게 배분하는지 여부(상방), (2) 집단소송 1심 배상액(하방). 둘 다 공시 전이라 방향을 판단할 근거가 아직 없다.",
+  "falsifiers": [
+   {
+    "checkAt": "each quarterly dividend decision",
+    "comparator": "<",
+    "id": "SKT-F1",
+    "metric": "quarterly DPS (KRW)",
+    "observed": 830,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 배당결정 공시",
+    "threshold": 830,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "4Q26 results (2027-02)",
+    "comparator": "<",
+    "id": "SKT-F2",
+    "metric": "consolidated operating profit, two consecutive quarters (KRW bn)",
+    "observed": 552.3,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "분기 실적 공시(DART·SKT IR)",
+    "threshold": 400,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW bn"
+   },
+   {
+    "checkAt": "event-driven",
+    "comparator": ">",
+    "id": "SKT-F3",
+    "metric": "new personal-data breach or penalty disclosure (KRW bn)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 수시공시·PIPC",
+    "threshold": 100,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW bn"
+   },
+   {
+    "checkAt": "1Q27 shareholder-return policy announcement (by 1Q27 dividend decision)",
+    "comparator": "<",
+    "id": "SKT-F4",
+    "metric": "2027 annual DPS stated in new shareholder-return policy (KRW)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 주주환원정책 공시·SKT IR",
+    "threshold": 3320,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "event-driven (first-instance ruling)",
+    "comparator": ">",
+    "id": "SKT-F5",
+    "metric": "USIM breach class action first-instance damages per plaintiff (KRW)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "서울중앙지방법원 판결 보도·DART 소송 공시",
+    "threshold": 50000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "event-driven",
+    "comparator": ">",
+    "id": "SKT-F6",
+    "metric": "additional equity commitment to SK Hyper / AIDC beyond existing KRW 750bn (KRW bn)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 타법인출자 공시",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW bn"
+   }
+  ],
+  "horizon": "24~60개월(배당 복리). 단 6~12개월은 환원 정책과 소송 이벤트에 좌우",
+  "horizonView": {
+   "12": "base 기준 총수익 약 +2%로 배당이 거의 전부다. 환원 정책과 1심 판결 결과에 따라 -38%~+36% 범위.",
+   "24": "경상 이익 1.5조원 유지와 배당 복리가 핵심이다. AIDC 출자(잔여 4,200억원, 2030년까지)와 외부 조달이 FCF를 얼마나 잠식하는지 점검.",
+   "36": "울산 AIDC 개방(2029년 하반기 목표) 전이라 AIDC는 비용 단계다. 해킹 소송 확정 판결 시점이 될 가능성이 크다.",
+   "6": "1Q27 주주환원 정책과 2027-05 보호예수 해제 전후 앤트로픽 처분 결정이 주가를 좌우한다. 통신 이익만으로 6개월 방향을 판단할 근거는 없다.",
+   "60": "AIDC가 계약 매출로 전환됐는지가 재평가 조건이다. 계약 증거가 없으면 규제 통신 배당주로 본다."
+  },
+  "industryMethod": "TELECOM_UTILITY",
+  "industryStructure": "이동통신은 3사 과점 구조이고 요금·마케팅은 정부 규제를 받는다. 5G 가입자는 포화 단계(SKT 5G 1,809만)라 성장 여지가 낮다. 성장 옵션은 AIDC다(울산 2029년 하반기 단계 개방 목표, 2035년 최대 15GW 구상). 규제 위험(과징금, 요금 인하 압력)은 3사 공통이다.",
+  "mechanism": "규제 과점 통신(이동통신 MNO 3,094만 회선, 유선 SK브로드밴드)의 현금흐름은 2025년 유심 해킹 이후 정상화됐다. 2026년 1~3분기 영업이익은 각각 5,376억·5,660억·5,523억원이다. 주주 수익은 분기 배당 830원(연 3,320원, 현재가 기준 4.66%)과 PER 정상화에서 나온다. 2026-11-19 나스닥에 상장한 앤트로픽 지분은 통신 이익과 별개인 비영업 자산이다. 이 지분을 현금화해 주주에게 넘길지, AIDC(AI 데이터센터) 투자로 흡수할지는 아직 정해지지 않았다.",
+  "name": "SK텔레콤",
+  "nextEvent": {
+   "date": "2027-02",
+   "event": "4Q26 실적, 2026 사업보고서 주석(소송 충당금), 1Q27 배당 전 차기 주주환원 정책 발표"
+  },
+  "priceRef": {
+   "close": 71300,
+   "currency": "KRW",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "현재 시총 약 15.3조원은 통신 사업 약 12.8조원(경상 순이익 1.5조원 × PER 약 8.5)과 앤트로픽 지분 약 2.1~2.5조원(평가액 4조원 이상에서 세금과 지주식 할인 적용)으로 나뉜다. 즉 이익 정체, 배당 유지, 앤트로픽 가치 일부 인정이면 지금 가격이 설명되고 추가 성장 가정은 필요 없다. 반대로 해킹 소송에서 대규모 배상이 확정되거나 앤트로픽 가치가 AIDC 투자로 전부 흡수되면 현재 가격을 정당화하기 어렵다.",
+  "risks": [
+   "집단소송 배상: 소비자원 조정안(1인당 약 10만원) 수준이 판결로 인정되고 전체 피해자로 확장되면 약 2.3조원 규모(연 순이익보다 큼)",
+   "앤트로픽 지분가치 변동: 상장 직후 하락 이력이 있고, 보호예수 해제(2027-05 예상) 전까지 현금화할 수 없음",
+   "AIDC 투자 확대: 15GW 구상과 금리 상승으로 자체 출자 증가 시 FCF와 배당 여력 잠식",
+   "해킹 기저효과 소멸 후 ARPU·매출 성장 둔화, 5G 포화와 요금 인하 정책",
+   "통신 3사 공통 규제(과징금, 과장광고 소송 대법원 계류 등)"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "순이익 1.1조원: 집단소송 배상 충당금·추가 과징금·요금 규제 반영. PER 7. 앤트로픽 지분은 대부분 AIDC 재원으로 묶여 주주 귀속 가치를 주당 5,000원만 인정. 배당은 연 3,320원 유지 가정(회사 방향 제시 기준).",
+    "cumulativeDistributionsPerShare": 3320,
+    "horizonMonths": 12,
+    "impliedPrice": 40700,
+    "impliedTotalReturn": -0.383,
+    "metric": "지배주주 경상 EPS(원, 추정 주식수 2.148억주 기준) + 앤트로픽 주당 가치(netCashPerShare 필드에 기입, 순현금이 아님)",
+    "metricValue": 5100,
+    "multiple": 7,
+    "name": "bear",
+    "netCashPerShare": 5000
+   },
+   {
+    "assumptions": "순이익 1.5조원(분기 영업이익 5,000억원대 유지, 4Q 계절 비용 반영). PER 8.5. 앤트로픽 세후 가치 약 14,400원(평가 4조원, 취득원가 2,720억원, 법인세 약 24% 가정)에서 약 30% 할인. 배당 연 3,320원.",
+    "cumulativeDistributionsPerShare": 3320,
+    "horizonMonths": 12,
+    "impliedPrice": 69500,
+    "impliedTotalReturn": 0.021,
+    "metric": "지배주주 경상 EPS(원, 추정 주식수 2.148억주 기준) + 앤트로픽 주당 가치(netCashPerShare 필드에 기입, 순현금이 아님)",
+    "metricValue": 7000,
+    "multiple": 8.5,
+    "name": "base",
+    "netCashPerShare": 10000
+   },
+   {
+    "assumptions": "순이익 1.7조원(ARPU 유지, 해지율 0.9% 이하, 소송 비용 제한적). PER 10. 1Q27 정책에서 앤트로픽 매각 대금 환원을 명시해 세후 가치를 전액 인정. 특별배당은 이 칸에 넣지 않음(지분가치 항목과 이중 계산 방지).",
+    "cumulativeDistributionsPerShare": 3320,
+    "horizonMonths": 12,
+    "impliedPrice": 93400,
+    "impliedTotalReturn": 0.357,
+    "metric": "지배주주 경상 EPS(원, 추정 주식수 2.148억주 기준) + 앤트로픽 주당 가치(netCashPerShare 필드에 기입, 순현금이 아님)",
+    "metricValue": 7900,
+    "multiple": 10,
+    "name": "bull",
+    "netCashPerShare": 14400
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 713000000000,
+   "basis": "2026년 1~3Q 실제 배당 830원 × 4분기 가정이다. 주식수 약 2.148억주는 이전 판단의 시총/가격으로 역산한 값이고 자기주식 제외 여부는 확인하지 못했다. FCF(설비투자·리스 원금·AIDC 출자 차감 후)는 확인하지 못해 배당의 현금 뒷받침은 아직 검증되지 않았다. 앤트로픽 매각 대금은 환원 정책이 미정이라 포함하지 않았다.",
+   "metric": "연간 보통주 현금배당(DPS 3,320원 × 추정 주식수)",
+   "unit": "KRW"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-04",
+    "publisher": "SK텔레콤 뉴스룸",
+    "title": "SK Telecom 3Q 2026 Earnings Release",
+    "url": "https://news.sktelecom.com/en/3336"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-04",
+    "publisher": "SK텔레콤 뉴스룸",
+    "title": "SK텔레콤 3분기 실적 발표",
+    "url": "https://news.sktelecom.com/232790"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "디지털데일리",
+    "title": "SKT, 3분기 영업익 5523억원…전년比 1041%↑",
+    "url": "https://www.ddaily.co.kr/page/view/2026110410485744121"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "TelecomLead",
+    "title": "SK Telecom Q3 2026 Revenue Jumps 13% to KRW 4.5 Trillion; 5G Subscribers Reach 18.09 Million, Capex at KRW 461 Billion",
+    "url": "https://telecomlead.com/5g/sk-telecom-q3-2026-revenue-jumps-13-to-krw-4-5-trillion-5g-subscribers-reach-18-09-million-capex-at-krw-461-billion-128524"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "SBS Biz",
+    "title": "[컨콜] SKT \"내년 1분기 주주환원책 발표…현 수준 배당 유지 기본 방향\"",
+    "url": "https://biz.sbs.co.kr/amp/article/20000344269"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "아이뉴스24",
+    "title": "[컨콜 종합] SKT \"AIDC 2029년 가동 목표⋯5G SA는 12월 상용화\"",
+    "url": "https://inews24.com/view/2022719"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-19",
+    "publisher": "다음뉴스(원 매체 미확인)",
+    "title": "앤트로픽 상장 초읽기…투자 결실 앞둔 SKT, AI 포트폴리오 재편하나",
+    "url": "https://v.daum.net/v/Pr1oGGsAvv"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-30",
+    "publisher": "딜사이트",
+    "title": "SKT 앤트로픽 지분가치·주주환원 관련 기사",
+    "url": "https://dealsite.co.kr/articles/173616"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-01-30",
+    "publisher": "뉴시스",
+    "title": "SKT, 해킹 피해 '1인 10만원' 조정안 불수용…소비자원 \"집단분쟁조정 소송 지원 검토\"(종합)",
+    "url": "https://www.newsis.com/view/NISX20260130_0003497306"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-01-27",
+    "publisher": "한국경제(다음 전재)",
+    "title": "[단독] SKT 유심해킹 집단소송, 조정 또 불발...법정 다툼 본격화",
+    "url": "https://v.daum.net/v/zcodwM9Uvj"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-01-19",
+    "publisher": "보안뉴스",
+    "title": "SKT, 개인정보 유출 과징금 1347억원 취소 소송 제기",
+    "url": "https://m.boannews.com/html/detail.html?idx=141569"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "1Q27 정책에서 연 3,320원 이상 배당과 앤트로픽 매각 대금의 주주 배분(특별배당·자사주 소각)을 명시",
+   "4Q26 실적에서 연간 FCF(설비투자·리스 원금·AIDC 출자 차감 후)가 배당총액 약 7,130억원 이상으로 확인",
+   "사업보고서 주석에서 해킹 관련 소송 충당금·우발부채가 1,000억원 미만으로 확인",
+   "개인정보위 과징금 1,347.9억원 취소소송에서 일부라도 승소"
+  ],
+  "structuralVsCyclical": "2026년 이익 급증은 구조 변화가 아니다. 2025년 해킹 비용·요금 감면에서 회복한 기저효과다(3Q25 영업이익 484억원 → 3Q26 5,523억원). 경상 수준은 분기 영업이익 5,000억원대, 연 순이익 1.4~1.6조원 범위로 본다. 앤트로픽 평가이익은 일회성 비영업 가치이며 경상 이익에 넣지 않는다. 연구 #410/#411(계약·수주가 과거 마진보다 정보가 많음)은 AIDC에만 해당할 수 있다. 그런데 AIDC 고객 계약은 2027년 상반기 확보 목표 단계라 아직 적용할 수 없다.",
+  "ticker": "017670.KS",
+  "uncertainty": "(1) FCF, 리스 원금, 연간 설비투자, 순차입금, 지배주주 귀속 순이익을 primary로 확인하지 못했다. 시나리오 EPS는 연결 순이익을 연환산한 추정치다. (2) 주식수 2.148억주는 역산값이며 자기주식 제외 여부를 확인하지 못했다. (3) 해킹 소송 충당금은 공시에서 확인하지 못했다. 2.3조원은 조정안을 전체로 확장한 언론 추정이고 판결 예측이 아니다. 과징금 1,347.9억원의 회계 처리(기납부·비용 인식) 여부도 미확인이다. (4) 앤트로픽 지분가치는 증권사 추정(4~5조원)이고 세율 24%와 할인율은 분석자 가정이다. 이 지분이 FVOCI라 손익계산서를 거치지 않는다는 판단도 추정이다. (5) 3Q26 설비투자 4,614억원이 SKT+SKB 합산인지 SKT 단독인지 2차 출처끼리 엇갈린다. (6) 12월 9일 기준 신규 유출 사고 여부는 별도로 검색하지 않았다. (7) 이해상충 고지: 이 분석을 작성한 모델(Claude)은 앤트로픽이 만들었고, SKT의 주요 비영업 자산이 앤트로픽 지분이다. 지분가치 시나리오는 할인·0에 가까운 값을 포함해 기계적으로 처리했으니 독립 검토를 권한다.",
+  "validUntil": "2027-02-28",
+  "versusAlternatives": "KT·LG유플러스와는 규제·포화 위험을 공유한다. SKT만의 차이는 두 가지다. 상방에는 앤트로픽 지분이라는 비영업 자산과 매각 대금 환원 가능성이 있다. 하방에는 2,300만 명 규모 유출 소송이라는 고유 부채가 있다. 경쟁사 수치는 이번 분석에서 primary로 확인하지 않아 우열은 판단하지 않는다. KODEX 200(069500) 대비: SKT는 그룹 장부 비중 1.47%로 이미 보유 중이다(#409에 따라 회사 판단과 무관하게 그룹 리밸런싱을 따름). KODEX 200 안의 SKT 비중은 확인하지 못했지만 소폭으로 추정한다. 직접 장부에 추가하면 통신 클러스터 노출과 소송·앤트로픽이라는 고유 위험이 겹친다. 지금 증거는 KODEX 200 대비 뚜렷한 우위를 보여주지 않으므로 대체 허들(왕복 비용과 매도세 0.20% 포함)을 넘지 못한다. ocf_me 다리 선정은 그룹 수준 증거일 뿐이다(#400/#403, #406). 개별 선정 근거는 산업 회복이라는 통신 산업 사유에 한정된다. mom121 +40.9%는 타이밍 근거로 쓰지 않는다(#408, #415)."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "priorStatus": "CONDITIONAL",
+  "priorSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "status": "CONDITIONAL",
+  "statusChanged": false,
+  "sufficiency": "PARTIAL_SECONDARY_SOURCES"
+ },
+ "errors": [],
+ "knowledgePackSha256": "5ea2240d466d75229078845d7c376b784ec1f14a88df1de075df03cb2f2094d1",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "asOf": "2026-12-09",
+  "industryMethod": "TELECOM_UTILITY",
+  "industryMethodGuide": "regulated tariffs, capex and leases, FCF after dividends, regulatory penalties",
+  "lookThrough": {
+   "groupWeight": 0.01472214490190802
+  },
+  "name": "SK텔레콤",
+  "priceRef": {
+   "close": 71300.0,
+   "currency": "KRW",
+   "date": "2026-12-09",
+   "source": "naver fchart daily"
+  },
+  "priorDecision": {
+   "action": "OBSERVE_UNTIL_CONDITIONS",
+   "conditions": [
+    "2026년 FCF(설비투자·리스원금 차감)가 배당총액 약 7,130억원 이상",
+    "해킹 관련 추가 충당금 1,000억원 미만"
+   ],
+   "falsifiers": [
+    {
+     "id": "SKT-F1",
+     "knownBeforeRule": false,
+     "observed": 830,
+     "observedDisclosedOn": "2026-12-09",
+     "observedPeriodEnd": "2026-09-30",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "state": "NOT_TRIGGERED",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    },
+    {
+     "id": "SKT-F2",
+     "onCross": "REVIEW",
+     "state": "UNKNOWN",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    },
+    {
+     "id": "SKT-F3",
+     "onCross": "REVIEW",
+     "state": "UNKNOWN",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    }
+   ],
+   "level": 2,
+   "status": "CONDITIONAL"
+  },
+  "priorThesis": {
+   "aiChange": "K4 다리(ocf·mom)만으로는 '선정 이유'였다. AI 분석은 배당 재개·이익 회복의 사슬과 철회 조건을 추가했고 직접 보유 후보(조건부)로 올렸다. 해킹 잔여 부채 확인 전에는 충분 판정을 하지 않는다.",
+   "alternatives": "KT·LG유플러스(같은 규제 위험), KODEX 200 고배당. 은행지주(CET1 기반 환원) 대비 배당 수준은 비슷하고 성장 낮음",
+   "chain": "가입자 ARPU·해지율 → 이동통신 매출 → 감가상각·마케팅비 후 영업이익(3개 분기 연속 5,000억원대) → 설비투자·리스 후 FCF → 분기 배당 830원(연 3,320원, 시가 4.9%)",
+   "cluster": "KR_TELECOM",
+   "conditions": [
+    "2026년 FCF(설비투자·리스원금 차감)가 배당총액 약 7,130억원 이상",
+    "해킹 관련 추가 충당금 1,000억원 미만"
+   ],
+   "currentState": "3Q26 연결 매출 4.50조, 영업이익 5,523억(+1,040% YoY, 기저효과), 순이익 4,118억; 3Q 배당 830원 재개",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "falsifiers": [
+    {
+     "checkAt": "each quarterly dividend decision",
+     "comparator": "<",
+     "id": "SKT-F1",
+     "metric": "quarterly DPS (KRW)",
+     "observed": 830,
+     "observedDisclosedOn": "2026-12-09",
+     "observedPeriodEnd": "2026-09-30",
+     "observedSource": "SK텔레콤 3Q26 분기 배당 830원(3개 분기 연속); 공개일 미기록, 검토일을 상한으로 사용; Codex 독립 검토 research/integrated_decision_tool_v1/audit-20261209-ko.md (commit c077cf91)",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "DART 배당결정 공시",
+     "threshold": 830,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "4Q26 results (2027-02)",
+     "comparator": "<",
+     "id": "SKT-F2",
+     "metric": "consolidated operating profit, two consecutive quarters (KRW bn)",
+     "observed": null,
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "분기 실적 공시",
+     "threshold": 400,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "event-driven",
+     "comparator": ">",
+     "id": "SKT-F3",
+     "metric": "new personal-data breach or penalty disclosure (KRW bn)",
+     "observed": null,
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "DART 수시공시·PIPC",
+     "threshold": 100,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    }
+   ],
+   "horizon": "24~60개월(배당 복리)",
+   "market": "KR",
+   "mechanism": "규제 과점 통신의 안정 현금흐름과 해킹 사고(2025) 이후 이익·배당 정상화. 수익원은 배당(분기 830원)과 낮은 배수의 정상화.",
+   "name": "SK텔레콤",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적·2027 배당정책"
+   },
+   "priceRequires": "시총 14.41조, 순이익 연 1.5~1.6조 가정 시 PER 약 9배. 이익 정체와 배당 유지면 현재 가격이 설명된다; 추가 성장 가정 불필요",
+   "priorReview": null,
+   "priorStatus": null,
+   "referencePrice": {
+    "currency": "KRW",
+    "date": "2026-12-01",
+    "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json (KRX close)",
+    "value": 67100
+   },
+   "reviewDepth": "DEEP",
+   "risks": [
+    "2025 해킹 관련 과징금·소송 잔여 부채",
+    "5G 포화와 요금 인하 정책",
+    "AI DC 투자 확대 시 FCF 감소"
+   ],
+   "route": "GROUP_MEMBER_K4",
+   "scenarios": {
+    "base": "1.55조 × 9 = 14.0조 (−3%) + 배당 연 4.9%",
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "순이익 1.2조 × PER 7 = 8.4조 (−42%): 추가 보안사고·과징금·요금 규제",
+    "bull": "1.7조 × 11 = 18.7조 (+30%): AI 데이터센터 매출 기여",
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ]
+   },
+   "sources": [
+    {
+     "accessed": "2026-12-09",
+     "published": "2026-11-04",
+     "tier": "SECONDARY_PRESS",
+     "title": "SKT 3분기 영업익 5523억원",
+     "url": "https://www.ddaily.co.kr/page/view/2026110410485744121"
+    },
+    {
+     "accessed": "2026-12-09",
+     "published": "2026-11-04",
+     "tier": "COMPANY_RELEASE",
+     "title": "SK텔레콤 3분기 실적 발표",
+     "url": "https://news.sktelecom.com/232790"
+    }
+   ],
+   "status": "CONDITIONAL",
+   "ticker": "017670.KS",
+   "uncertainty": "순이익 연환산과 주식수(시총/가격)는 추정. FCF·리스 원금 미확인",
+   "validUntil": "2027-02-28"
+  },
+  "quant": {
+   "cluster": "KR_TELECOM",
+   "groupBook": {
+    "action": "FOLLOW_GROUP_REBALANCE",
+    "member": true,
+    "researchSetOnly": null,
+    "route": "KR_K4_GROUP"
+   },
+   "invalidLegs": [],
+   "legs": [
+    "ocf_me",
+    "ret_12_1"
+   ],
+   "mom121": 0.4093457943925234,
+   "validLegs": [
+    "ocf_me",
+    "ret_12_1"
+   ]
+  },
+  "region": "KR",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "schema": "analysis-packet-v1",
+  "ticker": "017670.KS",
+  "trigger": "conditional: verify conditions for promotion or demotion"
+ },
+ "packetSha256": "3b25703b4a14835716272ada4028ac97b26ae1faae9d8647d523ab594ff92823",
+ "promptSha256": "e275171bd1cd79883a52719a8d41dea3d949c8572357646ed3b2794e4552e45d",
+ "rawResponse": "{\"ticker\":\"017670.KS\",\"name\":\"SK텔레콤\",\"asOf\":\"2026-12-09\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":71300,\"currency\":\"KRW\"},\"industryMethod\":\"TELECOM_UTILITY\",\"mechanism\":\"규제 과점 통신(이동통신 MNO 3,094만 회선, 유선 SK브로드밴드)의 현금흐름은 2025년 유심 해킹 이후 정상화됐다. 2026년 1~3분기 영업이익은 각각 5,376억·5,660억·5,523억원이다. 주주 수익은 분기 배당 830원(연 3,320원, 현재가 기준 4.66%)과 PER 정상화에서 나온다. 2026-11-19 나스닥에 상장한 앤트로픽 지분은 통신 이익과 별개인 비영업 자산이다. 이 지분을 현금화해 주주에게 넘길지, AIDC(AI 데이터센터) 투자로 흡수할지는 아직 정해지지 않았다.\",\"chain\":\"ARPU 29,297원(3Q26, YoY +22.1%, 해킹 기저)과 월 해지율 0.9%(전년 1.2%) → 이동통신 매출 회복 → EBITDA 1.437조(마진 32%) → 통신 설비투자 4,614억(SKT+SKB, 3Q26)과 SK하이퍼 AIDC 1,486억, 리스 원금(미확인) 차감 → FCF(미확인) → 배당 연 3,320원 × 약 2.148억주 ≈ 7,130억원. 별도 경로: 앤트로픽 지분(평가 4조원 이상, 보호예수 2027년 5월 중순 해제 예상) → 매각 시 법인세 차감 → 특별환원 또는 AIDC 재원.\",\"industryStructure\":\"이동통신은 3사 과점 구조이고 요금·마케팅은 정부 규제를 받는다. 5G 가입자는 포화 단계(SKT 5G 1,809만)라 성장 여지가 낮다. 성장 옵션은 AIDC다(울산 2029년 하반기 단계 개방 목표, 2035년 최대 15GW 구상). 규제 위험(과징금, 요금 인하 압력)은 3사 공통이다.\",\"structuralVsCyclical\":\"2026년 이익 급증은 구조 변화가 아니다. 2025년 해킹 비용·요금 감면에서 회복한 기저효과다(3Q25 영업이익 484억원 → 3Q26 5,523억원). 경상 수준은 분기 영업이익 5,000억원대, 연 순이익 1.4~1.6조원 범위로 본다. 앤트로픽 평가이익은 일회성 비영업 가치이며 경상 이익에 넣지 않는다. 연구 #410/#411(계약·수주가 과거 마진보다 정보가 많음)은 AIDC에만 해당할 수 있다. 그런데 AIDC 고객 계약은 2027년 상반기 확보 목표 단계라 아직 적용할 수 없다.\",\"currentState\":\"3Q26 연결 매출은 4조4,973억원(YoY +13.1%), 영업이익 5,523억원, 순이익 4,118억원이다. 별도 기준은 매출 3조1,563억원, 영업이익 4,135억원, 순이익 2,989억원이다. 9개월 누적 영업이익은 1조6,559억원이다. 배당은 1~3Q 각 830원으로 누적 2,490원이다. 회사(CFO)는 '현재 수준 이상 배당 유지'를 기본 방향으로 제시했고, 차기 주주환원 정책은 늦어도 1Q27 배당 결정 전에 발표한다. 해킹 관련 상황: 개인정보위 과징금 1,347.9억원에 대해 2026-01-19 취소소송을 냈다(판결 미확인). 소비자원 집단분쟁조정안(1인당 약 10만원, 전체 확장 시 약 2.3조원 추정)은 2026-01-30 거부했다. 다수 집단소송이 본안으로 진행 중이며 충당금 규모는 확인하지 못했다. 앤트로픽 지분은 2026-06 말 장부가 3.505조원이고, 2026-11-19 상장(공모가 $83) 후 평가액 4조원 이상(증권사 추정)이다. SK하이퍼 출자 약정은 7,500억원(9월 말까지 3,300억원 납입)이다. 주가는 11-19 시총 17.2조원(약 80,000원)에서 71,300원(시총 약 15.3조원, 주식수 추정치 적용)으로 내려왔다.\",\"shareholderCash\":{\"metric\":\"연간 보통주 현금배당(DPS 3,320원 × 추정 주식수)\",\"annualValue\":713000000000,\"unit\":\"KRW\",\"basis\":\"2026년 1~3Q 실제 배당 830원 × 4분기 가정이다. 주식수 약 2.148억주는 이전 판단의 시총/가격으로 역산한 값이고 자기주식 제외 여부는 확인하지 못했다. FCF(설비투자·리스 원금·AIDC 출자 차감 후)는 확인하지 못해 배당의 현금 뒷받침은 아직 검증되지 않았다. 앤트로픽 매각 대금은 환원 정책이 미정이라 포함하지 않았다.\"},\"priceRequires\":\"현재 시총 약 15.3조원은 통신 사업 약 12.8조원(경상 순이익 1.5조원 × PER 약 8.5)과 앤트로픽 지분 약 2.1~2.5조원(평가액 4조원 이상에서 세금과 지주식 할인 적용)으로 나뉜다. 즉 이익 정체, 배당 유지, 앤트로픽 가치 일부 인정이면 지금 가격이 설명되고 추가 성장 가정은 필요 없다. 반대로 해킹 소송에서 대규모 배상이 확정되거나 앤트로픽 가치가 AIDC 투자로 전부 흡수되면 현재 가격을 정당화하기 어렵다.\",\"expectationGap\":\"기대와의 차이는 작다. 시장은 앤트로픽 가치를 일부(약 44~55%) 이미 반영했다는 증권사 해석이 있다. 남은 차이는 두 가지다. (1) 1Q27 환원 정책에서 앤트로픽 매각 대금을 주주에게 배분하는지 여부(상방), (2) 집단소송 1심 배상액(하방). 둘 다 공시 전이라 방향을 판단할 근거가 아직 없다.\",\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":12,\"metric\":\"지배주주 경상 EPS(원, 추정 주식수 2.148억주 기준) + 앤트로픽 주당 가치(netCashPerShare 필드에 기입, 순현금이 아님)\",\"metricValue\":5100,\"multiple\":7,\"netCashPerShare\":5000,\"cumulativeDistributionsPerShare\":3320,\"impliedPrice\":40700,\"impliedTotalReturn\":-0.383,\"assumptions\":\"순이익 1.1조원: 집단소송 배상 충당금·추가 과징금·요금 규제 반영. PER 7. 앤트로픽 지분은 대부분 AIDC 재원으로 묶여 주주 귀속 가치를 주당 5,000원만 인정. 배당은 연 3,320원 유지 가정(회사 방향 제시 기준).\"},{\"name\":\"base\",\"horizonMonths\":12,\"metric\":\"지배주주 경상 EPS(원, 추정 주식수 2.148억주 기준) + 앤트로픽 주당 가치(netCashPerShare 필드에 기입, 순현금이 아님)\",\"metricValue\":7000,\"multiple\":8.5,\"netCashPerShare\":10000,\"cumulativeDistributionsPerShare\":3320,\"impliedPrice\":69500,\"impliedTotalReturn\":0.021,\"assumptions\":\"순이익 1.5조원(분기 영업이익 5,000억원대 유지, 4Q 계절 비용 반영). PER 8.5. 앤트로픽 세후 가치 약 14,400원(평가 4조원, 취득원가 2,720억원, 법인세 약 24% 가정)에서 약 30% 할인. 배당 연 3,320원.\"},{\"name\":\"bull\",\"horizonMonths\":12,\"metric\":\"지배주주 경상 EPS(원, 추정 주식수 2.148억주 기준) + 앤트로픽 주당 가치(netCashPerShare 필드에 기입, 순현금이 아님)\",\"metricValue\":7900,\"multiple\":10,\"netCashPerShare\":14400,\"cumulativeDistributionsPerShare\":3320,\"impliedPrice\":93400,\"impliedTotalReturn\":0.357,\"assumptions\":\"순이익 1.7조원(ARPU 유지, 해지율 0.9% 이하, 소송 비용 제한적). PER 10. 1Q27 정책에서 앤트로픽 매각 대금 환원을 명시해 세후 가치를 전액 인정. 특별배당은 이 칸에 넣지 않음(지분가치 항목과 이중 계산 방지).\"}],\"horizonView\":{\"6\":\"1Q27 주주환원 정책과 2027-05 보호예수 해제 전후 앤트로픽 처분 결정이 주가를 좌우한다. 통신 이익만으로 6개월 방향을 판단할 근거는 없다.\",\"12\":\"base 기준 총수익 약 +2%로 배당이 거의 전부다. 환원 정책과 1심 판결 결과에 따라 -38%~+36% 범위.\",\"24\":\"경상 이익 1.5조원 유지와 배당 복리가 핵심이다. AIDC 출자(잔여 4,200억원, 2030년까지)와 외부 조달이 FCF를 얼마나 잠식하는지 점검.\",\"36\":\"울산 AIDC 개방(2029년 하반기 목표) 전이라 AIDC는 비용 단계다. 해킹 소송 확정 판결 시점이 될 가능성이 크다.\",\"60\":\"AIDC가 계약 매출로 전환됐는지가 재평가 조건이다. 계약 증거가 없으면 규제 통신 배당주로 본다.\"},\"falsifiers\":[{\"id\":\"SKT-F1\",\"metric\":\"quarterly DPS (KRW)\",\"comparator\":\"<\",\"threshold\":830,\"unit\":\"KRW\",\"source\":\"DART 배당결정 공시\",\"checkAt\":\"each quarterly dividend decision\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":830,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"SKT-F2\",\"metric\":\"consolidated operating profit, two consecutive quarters (KRW bn)\",\"comparator\":\"<\",\"threshold\":400,\"unit\":\"KRW bn\",\"source\":\"분기 실적 공시(DART·SKT IR)\",\"checkAt\":\"4Q26 results (2027-02)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":552.3,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"SKT-F3\",\"metric\":\"new personal-data breach or penalty disclosure (KRW bn)\",\"comparator\":\">\",\"threshold\":100,\"unit\":\"KRW bn\",\"source\":\"DART 수시공시·PIPC\",\"checkAt\":\"event-driven\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"SKT-F4\",\"metric\":\"2027 annual DPS stated in new shareholder-return policy (KRW)\",\"comparator\":\"<\",\"threshold\":3320,\"unit\":\"KRW\",\"source\":\"DART 주주환원정책 공시·SKT IR\",\"checkAt\":\"1Q27 shareholder-return policy announcement (by 1Q27 dividend decision)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"SKT-F5\",\"metric\":\"USIM breach class action first-instance damages per plaintiff (KRW)\",\"comparator\":\">\",\"threshold\":50000,\"unit\":\"KRW\",\"source\":\"서울중앙지방법원 판결 보도·DART 소송 공시\",\"checkAt\":\"event-driven (first-instance ruling)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"SKT-F6\",\"metric\":\"additional equity commitment to SK Hyper / AIDC beyond existing KRW 750bn (KRW bn)\",\"comparator\":\">\",\"threshold\":0,\"unit\":\"KRW bn\",\"source\":\"DART 타법인출자 공시\",\"checkAt\":\"event-driven\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"1Q27 정책에서 연 3,320원 이상 배당과 앤트로픽 매각 대금의 주주 배분(특별배당·자사주 소각)을 명시\",\"4Q26 실적에서 연간 FCF(설비투자·리스 원금·AIDC 출자 차감 후)가 배당총액 약 7,130억원 이상으로 확인\",\"사업보고서 주석에서 해킹 관련 소송 충당금·우발부채가 1,000억원 미만으로 확인\",\"개인정보위 과징금 1,347.9억원 취소소송에서 일부라도 승소\"],\"risks\":[\"집단소송 배상: 소비자원 조정안(1인당 약 10만원) 수준이 판결로 인정되고 전체 피해자로 확장되면 약 2.3조원 규모(연 순이익보다 큼)\",\"앤트로픽 지분가치 변동: 상장 직후 하락 이력이 있고, 보호예수 해제(2027-05 예상) 전까지 현금화할 수 없음\",\"AIDC 투자 확대: 15GW 구상과 금리 상승으로 자체 출자 증가 시 FCF와 배당 여력 잠식\",\"해킹 기저효과 소멸 후 ARPU·매출 성장 둔화, 5G 포화와 요금 인하 정책\",\"통신 3사 공통 규제(과징금, 과장광고 소송 대법원 계류 등)\"],\"versusAlternatives\":\"KT·LG유플러스와는 규제·포화 위험을 공유한다. SKT만의 차이는 두 가지다. 상방에는 앤트로픽 지분이라는 비영업 자산과 매각 대금 환원 가능성이 있다. 하방에는 2,300만 명 규모 유출 소송이라는 고유 부채가 있다. 경쟁사 수치는 이번 분석에서 primary로 확인하지 않아 우열은 판단하지 않는다. KODEX 200(069500) 대비: SKT는 그룹 장부 비중 1.47%로 이미 보유 중이다(#409에 따라 회사 판단과 무관하게 그룹 리밸런싱을 따름). KODEX 200 안의 SKT 비중은 확인하지 못했지만 소폭으로 추정한다. 직접 장부에 추가하면 통신 클러스터 노출과 소송·앤트로픽이라는 고유 위험이 겹친다. 지금 증거는 KODEX 200 대비 뚜렷한 우위를 보여주지 않으므로 대체 허들(왕복 비용과 매도세 0.20% 포함)을 넘지 못한다. ocf_me 다리 선정은 그룹 수준 증거일 뿐이다(#400/#403, #406). 개별 선정 근거는 산업 회복이라는 통신 산업 사유에 한정된다. mom121 +40.9%는 타이밍 근거로 쓰지 않는다(#408, #415).\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[\"2026년 FCF(설비투자·리스 원금·SK하이퍼 출자 차감)가 배당총액 약 7,130억원 이상(4Q26 실적·사업보고서로 확인)\",\"해킹 관련 소송 충당금·우발부채 1,000억원 미만(2026 사업보고서 주석으로 확인)\",\"1Q27 주주환원 정책이 연 DPS 3,320원 이상을 유지하고, 앤트로픽 매각 대금의 환원 원칙을 제시\",\"직접 장부 편입은 위 세 조건 충족 후에만 판단. 그룹 장부는 FOLLOW_GROUP_REBALANCE 유지(#409)\"],\"cluster\":\"KR_TELECOM\",\"horizon\":\"24~60개월(배당 복리). 단 6~12개월은 환원 정책과 소송 이벤트에 좌우\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02\",\"event\":\"4Q26 실적, 2026 사업보고서 주석(소송 충당금), 1Q27 배당 전 차기 주주환원 정책 발표\"},\"sources\":[{\"title\":\"SK Telecom 3Q 2026 Earnings Release\",\"url\":\"https://news.sktelecom.com/en/3336\",\"publisher\":\"SK텔레콤 뉴스룸\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"SK텔레콤 3분기 실적 발표\",\"url\":\"https://news.sktelecom.com/232790\",\"publisher\":\"SK텔레콤 뉴스룸\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"SKT, 3분기 영업익 5523억원…전년比 1041%↑\",\"url\":\"https://www.ddaily.co.kr/page/view/2026110410485744121\",\"publisher\":\"디지털데일리\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SK Telecom Q3 2026 Revenue Jumps 13% to KRW 4.5 Trillion; 5G Subscribers Reach 18.09 Million, Capex at KRW 461 Billion\",\"url\":\"https://telecomlead.com/5g/sk-telecom-q3-2026-revenue-jumps-13-to-krw-4-5-trillion-5g-subscribers-reach-18-09-million-capex-at-krw-461-billion-128524\",\"publisher\":\"TelecomLead\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[컨콜] SKT \\\"내년 1분기 주주환원책 발표…현 수준 배당 유지 기본 방향\\\"\",\"url\":\"https://biz.sbs.co.kr/amp/article/20000344269\",\"publisher\":\"SBS Biz\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[컨콜 종합] SKT \\\"AIDC 2029년 가동 목표⋯5G SA는 12월 상용화\\\"\",\"url\":\"https://inews24.com/view/2022719\",\"publisher\":\"아이뉴스24\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"앤트로픽 상장 초읽기…투자 결실 앞둔 SKT, AI 포트폴리오 재편하나\",\"url\":\"https://v.daum.net/v/Pr1oGGsAvv\",\"publisher\":\"다음뉴스(원 매체 미확인)\",\"published\":\"2026-11-19\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SKT 앤트로픽 지분가치·주주환원 관련 기사\",\"url\":\"https://dealsite.co.kr/articles/173616\",\"publisher\":\"딜사이트\",\"published\":\"2026-11-30\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SKT, 해킹 피해 '1인 10만원' 조정안 불수용…소비자원 \\\"집단분쟁조정 소송 지원 검토\\\"(종합)\",\"url\":\"https://www.newsis.com/view/NISX20260130_0003497306\",\"publisher\":\"뉴시스\",\"published\":\"2026-01-30\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[단독] SKT 유심해킹 집단소송, 조정 또 불발...법정 다툼 본격화\",\"url\":\"https://v.daum.net/v/zcodwM9Uvj\",\"publisher\":\"한국경제(다음 전재)\",\"published\":\"2026-01-27\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SKT, 개인정보 유출 과징금 1347억원 취소 소송 제기\",\"url\":\"https://m.boannews.com/html/detail.html?idx=141569\",\"publisher\":\"보안뉴스\",\"published\":\"2026-01-19\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"(1) FCF, 리스 원금, 연간 설비투자, 순차입금, 지배주주 귀속 순이익을 primary로 확인하지 못했다. 시나리오 EPS는 연결 순이익을 연환산한 추정치다. (2) 주식수 2.148억주는 역산값이며 자기주식 제외 여부를 확인하지 못했다. (3) 해킹 소송 충당금은 공시에서 확인하지 못했다. 2.3조원은 조정안을 전체로 확장한 언론 추정이고 판결 예측이 아니다. 과징금 1,347.9억원의 회계 처리(기납부·비용 인식) 여부도 미확인이다. (4) 앤트로픽 지분가치는 증권사 추정(4~5조원)이고 세율 24%와 할인율은 분석자 가정이다. 이 지분이 FVOCI라 손익계산서를 거치지 않는다는 판단도 추정이다. (5) 3Q26 설비투자 4,614억원이 SKT+SKB 합산인지 SKT 단독인지 2차 출처끼리 엇갈린다. (6) 12월 9일 기준 신규 유출 사고 여부는 별도로 검색하지 않았다. (7) 이해상충 고지: 이 분석을 작성한 모델(Claude)은 앤트로픽이 만들었고, SKT의 주요 비영업 자산이 앤트로픽 지분이다. 지분가치 시나리오는 할인·0에 가까운 값을 포함해 기계적으로 처리했으니 독립 검토를 권한다.\",\"changesVsPrior\":\"상태(CONDITIONAL)와 증거 수준(PARTIAL)은 유지한다. 변경점은 다섯 가지다. (a) SKT-F1의 공개일을 검토일(12-09) 상한에서 실제 3Q 실적·배당 발표일 2026-11-04로 고쳤다. SKT-F2 관측값 552.3bn을 채웠다(미발동). (b) 이전 판단에 없던 앤트로픽 지분(2026-11-19 상장, 평가 4조원 이상)을 비영업 가치로 분리했다. 통신 이익 배수와 합치지 않고 시나리오별로 따로 할인했다. 이전 판단의 '순이익 × PER = 시총' 방식은 이 자산을 빠뜨려, 통신 사업에 실제보다 높은 배수를 암묵적으로 매기고 있었다. (c) 해킹 잔여 부채가 '과징금' 수준이 아니라는 점을 반영했다. 집단소송이 본안으로 진행 중이고 조정안 확장 시 2.3조원 규모라 bear의 근거로 삼고 SKT-F5를 추가했다. (d) 1Q27 주주환원 정책 발표와 AIDC 출자 증가를 새 반증 조건(F4, F6)으로 추가했다. (e) 가격 기준이 67,100원에서 71,300원으로 바뀌어 배당수익률이 4.9%에서 4.66%로 내려갔다. base 총수익은 약 +2%로 배당이 거의 전부다. 조건 1(FCF)과 2(충당금)는 여전히 미확인이라 승격(SUPPORT) 근거가 없다. 강등할 사건(배당 삭감, 이익 급감, 신규 사고)도 관측되지 않았다.\"}",
+ "rawResponseSha256": "918a11c2419950362ac2005d88cc8a87357a0e44e12a8862ab2989dfff05927d",
+ "runner": "claude-cli headless, web tools only, turns=15, reportedCostUsd=0.6104442999999999",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T10:15:26+00:00",
+ "ticker": "017670.KS",
+ "valid": true
+}

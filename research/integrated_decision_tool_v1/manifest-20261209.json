@@ -9,8 +9,25 @@
   "theses": "research/integrated_decision_tool_v1/theses-20261209.json",
   "policy": "research/integrated_decision_tool_v1/policy-v1.json",
   "currentDirectBook": null,
-  "previousDecisions": "research/investment_opportunities_v1/research-decisions-20261209.json"
+  "previousDecisions": "research/investment_opportunities_v1/research-decisions-20261209.json",
+  "prices": "research/integrated_decision_tool_v1/prices-20261209.json"
  },
- "reviewQueueSize": {"KR": 15, "US": 15},
- "output": "research/integrated_decision_tool_v1/out-20261209"
+ "reviewQueueSize": {
+  "KR": 15,
+  "US": 15
+ },
+ "output": "research/integrated_decision_tool_v1/out-20261209",
+ "thesisOverlays": [
+  "research/integrated_decision_tool_v1/theses-overlay-20261209.json"
+ ],
+ "previousPortfolio": {
+  "path": "research/active_alpha_portfolio_v1/orders-20261208.json",
+  "krCapital": 100000000,
+  "usCapital": 30000,
+  "note": "#419 research plan (KR 1억 primary book priced 2026-12-08; US 30k SPY80/SPMO20 priced 2026-12-07) treated as the held state; cost basis = those prices. Every #419 KR line was a research-route group-book line (no direct thesis), so none is a direct holding",
+  "directHoldings": {
+   "KR": [],
+   "US": []
+  }
+ }
 }

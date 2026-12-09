@@ -1,16 +1,31 @@
 {
  "schema": "integrated-decision-policy-v1",
  "status": "RESEARCH_POLICY_NOT_A_TARGET_WEIGHT",
- "chain": ["QUANT_DISCOVERY", "AI_ECONOMIC_ANALYSIS", "ALTERNATIVE_COMPARISON", "CAPITAL_ALLOCATION_HOLD_REPLACE_EXIT_REENTER", "PERFORMANCE_VERIFICATION"],
+ "chain": [
+  "QUANT_DISCOVERY",
+  "AI_ECONOMIC_ANALYSIS",
+  "ALTERNATIVE_COMPARISON",
+  "CAPITAL_ALLOCATION_HOLD_REPLACE_EXIT_REENTER",
+  "PERFORMANCE_VERIFICATION"
+ ],
  "markets": {
-  "separateBooks": {"rule": "KR and US are decided as separate books; no cross-region quota is opened", "evidence": ["region-quota-removal (-1.630pp, CI contains 0; loss in selection)"]}
+  "separateBooks": {
+   "rule": "KR and US are decided as separate books; no cross-region quota is opened",
+   "evidence": [
+    "region-quota-removal (-1.630pp, CI contains 0; loss in selection)"
+   ]
+  }
  },
  "routes": {
   "KR_K4_GROUP": {
    "kind": "GROUP",
    "producer": "research/kr_vmp_model_portfolio_v1/build.py",
    "rule": "JKP K4 union of OCF/P, 12-1 momentum and OP/BE top terciles; capped value weight; held as a group in its original construction",
-   "evidence": ["global-alpha-buffett (#400) academic premia", "regime-conditional-alpha (#404): K4 1995+ +5.34pp, 2013+ +2.60pp gross USD academic", "#405 momentum survives a 6-month hold"],
+   "evidence": [
+    "global-alpha-buffett (#400) academic premia",
+    "regime-conditional-alpha (#404): K4 1995+ +5.34pp, 2013+ +2.60pp gross USD academic",
+    "#405 momentum survives a 6-month hold"
+   ],
    "rebalance": "monthly signal (first business day); value leg turnover cost noted by #405 (value 6m hold -4.4)",
    "evidenceStatus": "ACADEMIC_AND_DEVELOPMENT_GROUP_EVIDENCE; implementation not yet prospectively recorded",
    "accountingRule": "an accounting-unsuitable leg (bank/insurer/securities OCF/P; holdco) is blocked for that leg only; the company may still enter through another valid leg"
@@ -18,30 +33,94 @@
   "US_MOMENTUM_ETF": {
    "kind": "GROUP",
    "producer": "SPMO (Invesco S&P 500 Momentum) as the implementation; research/active_alpha_portfolio_v1/us_book.py replica for membership",
-   "evidence": ["French D10 VW +6.38pp/yr (1963+), +4.29pp (2013+) academic", "IAR (#403): SPMO live vs SPY favourable, vs QQQ unfavourable/unconfirmed; SPY80/SPMO20 +0.88pp/yr unconfirmed", "60m win rate 65% belongs to French D10 VW, not SPMO"],
+   "evidence": [
+    "French D10 VW +6.38pp/yr (1963+), +4.29pp (2013+) academic",
+    "IAR (#403): SPMO live vs SPY favourable, vs QQQ unfavourable/unconfirmed; SPY80/SPMO20 +0.88pp/yr unconfirmed",
+    "60m win rate 65% belongs to French D10 VW, not SPMO"
+   ],
    "evidenceStatus": "ACADEMIC_AND_LIVE_PRODUCT_EVIDENCE"
   },
-  "US_VALUE_PROFIT_BOOK": {"kind": "GROUP", "evidenceStatus": "DEVELOPMENT_ONLY", "rule": "2-of-3 book is not an independent alpha book; membership is recorded as corroboration only"},
-  "INDEPENDENT_ECONOMIC_THESIS": {"kind": "DIRECT", "evidenceStatus": "HYPOTHESIS_UNTIL_PROSPECTIVELY_RECORDED", "rule": "may compete for capital when its evidence is SUFFICIENT; never labelled a validated signal"}
+  "US_VALUE_PROFIT_BOOK": {
+   "kind": "GROUP",
+   "evidenceStatus": "DEVELOPMENT_ONLY",
+   "rule": "2-of-3 book is not an independent alpha book; membership is recorded as corroboration only"
+  },
+  "INDEPENDENT_ECONOMIC_THESIS": {
+   "kind": "DIRECT",
+   "evidenceStatus": "HYPOTHESIS_UNTIL_PROSPECTIVELY_RECORDED",
+   "rule": "may compete for capital when its evidence is SUFFICIENT; never labelled a validated signal"
+  }
  },
  "groupBook": {
-  "noEconomicExclusion": {"rule": "a negative economic review does not remove a member from the group book", "evidence": "#409 expectation filter -7.04pp [-26.1, +2.2] vs B0; scope: removing group members by past-normal-earnings expectation only"},
+  "noEconomicExclusion": {
+   "rule": "a negative economic review does not remove a member from the group book",
+   "evidence": "#409 expectation filter -7.04pp [-26.1, +2.2] vs B0; scope: removing group members by past-normal-earnings expectation only"
+  },
   "action": "FOLLOW_GROUP_REBALANCE",
-  "memberRule": {"rule": "a group member is a name the group book holds at weight > 0; names listed only by the unvalidated Nasdaq momentum replica (group weight 0) are researchSetOnly and never a rebalance or shadow comparator", "correction": "2026-12-09 Codex review c077cf91: 13 zero-weight Nasdaq-only names were marked FOLLOW_GROUP_REBALANCE"}
+  "memberRule": {
+   "rule": "a group member is a name the group book holds at weight > 0; names listed only by the unvalidated Nasdaq momentum replica (group weight 0) are researchSetOnly and never a rebalance or shadow comparator",
+   "correction": "2026-12-09 Codex review c077cf91: 13 zero-weight Nasdaq-only names were marked FOLLOW_GROUP_REBALANCE"
+  }
  },
  "directBook": {
-  "statusToLevel": {"SUPPORT": 1, "CONDITIONAL": 2, "OBSERVE": 3, "DATA_BLOCKED": 3, "PRICE_UNATTRACTIVE": 4, "AVOID_ECONOMIC": 5, "AVOID_RELIABILITY": 5},
+  "statusToLevel": {
+   "SUPPORT": 1,
+   "CONDITIONAL": 2,
+   "OBSERVE": 3,
+   "DATA_BLOCKED": 3,
+   "PRICE_UNATTRACTIVE": 4,
+   "AVOID_ECONOMIC": 5,
+   "AVOID_RELIABILITY": 5
+  },
   "supportRequiresSufficiency": "SUFFICIENT",
   "supportWithoutSufficiencyLevel": 2,
   "falsifierTriggeredLevel": 5,
-  "falsifierObservationRule": {"rule": "an observation counts only when observedDisclosedOn <= asOf; a value without a disclosure date is an error; an observation public before ruleEffectiveFrom is still applied and flagged knownBeforeRule (a threshold already crossed when written is withdrawn, not re-specified); a missing disclosure date may be replaced only by the later bound of the date the observation was read", "correction": "2026-12-09 Codex review c077cf91: AMD-F1 inventory +35.37% (disclosed 2026-11-04) was left unobserved"},
-  "levels": {"1": "현재 투자 논거 충분", "2": "조건 확인 후 투자 가능", "3": "관찰", "4": "현재 가격 매력 부족", "5": "정보 신뢰성·경제적 위험 회피"},
-  "actions": {
-   "notHeld": {"1": "BUY_ADD", "2": "OBSERVE_UNTIL_CONDITIONS", "3": "OBSERVE", "4": "AVOID", "5": "AVOID"},
-   "held": {"1": "HOLD", "2": "HOLD", "3": "HOLD_REVIEW", "4": "REDUCE", "5": "EXIT"},
-   "previouslyExited": {"1": "REENTER", "2": "OBSERVE_UNTIL_CONDITIONS", "3": "OBSERVE", "4": "AVOID", "5": "AVOID"}
+  "falsifierObservationRule": {
+   "rule": "an observation counts only when observedDisclosedOn <= asOf; a value without a disclosure date is an error; an observation public before ruleEffectiveFrom is still applied and flagged knownBeforeRule (the threshold is not re-specified); a missing disclosure date may be replaced only by the later bound of the date the observation was read",
+   "correction": "2026-12-09 Codex review c077cf91: AMD-F1 inventory +35.37% (disclosed 2026-11-04) was left unobserved"
   },
-  "priceDirection": {"rule": "12-1 return and entry state are recorded as counter-evidence attributes; they never cap a level", "evidence": ["#408 is industry-level (n=30), not an individual negative-momentum ban", "entry-selection-separation (+2.069pp, CI contains 0)"]}
+  "falsifierResponse": {
+   "rule": "every falsifier states thresholdBasis (RESEARCH_VALIDATED | ANALYST_HYPOTHESIS) and onCross (REVIEW | WITHDRAW). A crossed REVIEW threshold keeps the level, blocks buying (REVIEW_BEFORE_BUY / HOLD_PENDING_REVIEW) and queues an agent re-analysis that decides the meaning of the number; only WITHDRAW (reliability events such as a missed filing) moves the name to level 5 mechanically",
+   "why": "the same number can mean different things by business cause (GPT instruction 2026-12-09 §5, AMD inventory)",
+   "strength": "HYPOTHESIS"
+  },
+  "levels": {
+   "1": "현재 투자 논거 충분",
+   "2": "조건 확인 후 투자 가능",
+   "3": "관찰",
+   "4": "현재 가격 매력 부족",
+   "5": "정보 신뢰성·경제적 위험 회피"
+  },
+  "actions": {
+   "notHeld": {
+    "1": "BUY_ADD",
+    "2": "OBSERVE_UNTIL_CONDITIONS",
+    "3": "OBSERVE",
+    "4": "AVOID",
+    "5": "AVOID"
+   },
+   "held": {
+    "1": "HOLD",
+    "2": "HOLD",
+    "3": "HOLD_REVIEW",
+    "4": "REDUCE",
+    "5": "EXIT"
+   },
+   "previouslyExited": {
+    "1": "REENTER",
+    "2": "OBSERVE_UNTIL_CONDITIONS",
+    "3": "OBSERVE",
+    "4": "AVOID",
+    "5": "AVOID"
+   }
+  },
+  "priceDirection": {
+   "rule": "12-1 return and entry state are recorded as counter-evidence attributes; they never cap a level",
+   "evidence": [
+    "#408 is industry-level (n=30), not an individual negative-momentum ban",
+    "entry-selection-separation (+2.069pp, CI contains 0)"
+   ]
+  }
  },
  "counterEvidence": {
   "#406": "within-industry selection -0.20 [-4.0, 2.3]: attaches when a direct thesis rests only on a value rank inside its industry",
@@ -51,15 +130,47 @@
   "#410": "past-margin caps missed structural change: attaches to AI_MEMORY / AI_INFRA / SHIPBUILDING theses that normalise to past medians"
  },
  "replacement": {
-  "noSwapWithoutDistinguishableEvidence": {"rule": "a held direct name is not replaced by a candidate with an equal or indistinguishable evidence level", "evidence": ["alpha-reliability: tied swaps -2.601%/block (CI contains 0)", "signal-persistence (corroboration)"], "strength": "HYPOTHESIS"},
-  "costHurdle": {"rule": "a switch must clear the dated regional round-trip cost (KR sell tax) before it is proposed", "evidence": ["switch-hurdle (lower bound +0.122pp, thin)"], "strength": "HYPOTHESIS"},
-  "noPeakReduceRule": {"rule": "no price-peak reduction rule", "evidence": ["#355 S3 -0.09pp not supported"]},
-  "exitTriggers": ["falsifier triggered", "evidence route lost and no independent thesis", "status moves to level 4/5"]
+  "noSwapWithoutDistinguishableEvidence": {
+   "rule": "a held direct name is not replaced by a candidate with an equal or indistinguishable evidence level",
+   "evidence": [
+    "alpha-reliability: tied swaps -2.601%/block (CI contains 0)",
+    "signal-persistence (corroboration)"
+   ],
+   "strength": "HYPOTHESIS"
+  },
+  "costHurdle": {
+   "rule": "a switch must clear the dated regional round-trip cost (KR sell tax) before it is proposed",
+   "evidence": [
+    "switch-hurdle (lower bound +0.122pp, thin)"
+   ],
+   "strength": "HYPOTHESIS"
+  },
+  "noPeakReduceRule": {
+   "rule": "no price-peak reduction rule",
+   "evidence": [
+    "#355 S3 -0.09pp not supported"
+   ]
+  },
+  "exitTriggers": [
+   "falsifier triggered",
+   "evidence route lost and no independent thesis",
+   "status moves to level 4/5"
+  ]
  },
  "hypothesisChoices": {
-  "onePerCluster": {"rule": "at most one direct holding per economic cluster", "strength": "HYPOTHESIS", "note": "not established research; declared before any test"},
-  "targetWeights": {"rule": "not set in this cycle", "strength": "DEFERRED_TO_ALLOCATION_CYCLE"},
-  "sellThresholds": {"rule": "falsifier thresholds in theses are analyst-declared", "strength": "HYPOTHESIS"}
+  "onePerCluster": {
+   "rule": "at most one direct holding per economic cluster",
+   "strength": "HYPOTHESIS",
+   "note": "not established research; declared before any test"
+  },
+  "targetWeights": {
+   "rule": "not set in this cycle",
+   "strength": "DEFERRED_TO_ALLOCATION_CYCLE"
+  },
+  "sellThresholds": {
+   "rule": "falsifier thresholds in theses are analyst-declared",
+   "strength": "HYPOTHESIS"
+  }
  },
  "forbidden": {
   "compositeScore": "no new arbitrary composite score (#145, #144, Atlas)",
@@ -75,14 +186,89 @@
   "eventDriven": "each new filing or disclosure that maps to a falsifier metric re-evaluates that thesis",
   "dailyRiskObservation": "descriptive only; produces no action (#367, #368, #369)"
  },
- "dailyRiskObservation": {"descriptiveOnly": true},
+ "dailyRiskObservation": {
+  "descriptiveOnly": true
+ },
  "thesisTemplate": {
   "chain": "contract/volume -> revenue -> margin -> cash -> shareholder; contract and guidance facts preferred over past-margin caps (#410/#411)",
-  "required": ["mechanism", "chain", "currentState", "priceRequires", "scenarios", "falsifiers", "validUntil", "nextEvent", "referencePrice", "sources", "aiChange"]
+  "required": [
+   "mechanism",
+   "chain",
+   "currentState",
+   "priceRequires",
+   "scenarios",
+   "falsifiers",
+   "validUntil",
+   "nextEvent",
+   "referencePrice",
+   "sources",
+   "aiChange"
+  ]
  },
- "thesisSources": {"admission": "primary filings (DART/SEC/IR) preferred; secondary press marks evidenceSufficiency PARTIAL_SECONDARY_SOURCES (#383 source admission)"},
- "sizing": {"deferredToAllocationCycle": "risk-aware sizing (alpha-risk-separation) is designed in the next cycle"},
- "horizon": {"notes": "selection effects faded beyond weeks in #345; momentum survives 6m (#405); each thesis carries its own horizon"},
- "alternatives": {"etfFirst": "KODEX 200, SPY, QQQ, SPMO and cash are compared before any direct name (#350-#352)"},
- "corrections": ["#419: unverified normalisation rule must not borrow academic K4 excess", "#424: price cap, blanket #409 and independent-thesis cap removed (GPT 7538529263)"]
+ "thesisSources": {
+  "admission": "primary filings (DART/SEC/IR) preferred; secondary press marks evidenceSufficiency PARTIAL_SECONDARY_SOURCES (#383 source admission)"
+ },
+ "sizing": {
+  "deferredToAllocationCycle": "risk-aware sizing (alpha-risk-separation) is designed in the next cycle"
+ },
+ "horizon": {
+  "notes": "selection effects faded beyond weeks in #345; momentum survives 6m (#405); each thesis carries its own horizon"
+ },
+ "alternatives": {
+  "etfFirst": "KODEX 200, SPY, QQQ, SPMO and cash are compared before any direct name (#350-#352)"
+ },
+ "corrections": [
+  "#419: unverified normalisation rule must not borrow academic K4 excess",
+  "#424: price cap, blanket #409 and independent-thesis cap removed (GPT 7538529263)"
+ ],
+ "allocation": {
+  "strength": "HYPOTHESIS: one method declared 2026-12-09 before any outcome; not selected among alternatives",
+  "core": {
+   "KR": "069500.KS",
+   "US": "SPY"
+  },
+  "strategySleeve": {
+   "KR": {
+    "instrument": "K4_GROUP_BOOK (#416, 165 names)",
+    "weight": 0.3
+   },
+   "US": {
+    "instrument": "SPMO",
+    "weight": 0.2
+   }
+  },
+  "directSleeveMax": 0.2,
+  "directNameMax": 0.05,
+  "lookThroughNameMax": 0.15,
+  "reduceFraction": 0.5,
+  "etfReferenceReturn": {
+   "KR": 0.07,
+   "US": 0.07
+  },
+  "evidenceMargin": 0.02,
+  "sleeveMaxDeviation": 0.1,
+  "noTradeBand": 0.005,
+  "cashReserve": 0.002,
+  "capitals": {
+   "KR": [
+    10000000,
+    50000000,
+    100000000,
+    300000000
+   ],
+   "US": [
+    10000,
+    30000,
+    100000
+   ]
+  },
+  "why": {
+   "core": "capital without an established edge stays in the market ETF (#350-#352 ETF-first); cash is not a market-timing tool (#415)",
+   "strategySleeve": "group premia are portfolio-level evidence (GAB/IAR): implemented as the original group book (K4) or the ETF IAR tested (SPMO 20%, the IAR 80/20 design); 30% KR is a research risk budget, owner to set",
+   "direct": "equal weight because calibrated alphas do not separate names (alpha-reliability); 5% per name and 20% sleeve are research risk-budget assumptions; one per cluster and look-through 15% limit single-economy concentration",
+   "etfReferenceReturn": "assumed long-run equity ETF return (cash ~3% + equity premium ~4%); a reference for the gate, not a forecast",
+   "evidenceMargin": "2pp/yr buffer for scenario error, a stated assumption",
+   "qqq": "QQQ is compared, not held by default: IAR ranked it above SPMO without confirmation, and it adds AI-compute concentration (NVDA 8.1%, reliability event) that SPY+SPMO already carry"
+  }
+ }
 }

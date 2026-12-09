@@ -1,0 +1,180 @@
+"""Prospective comparison paths A-E built on one date, one price snapshot and one cost model.
+
+  A  MARKET_ETF          KR 069500.KS 100% / US SPY 100%
+  B  STRATEGY_ETF        US SPMO 100% (KR: no listed strategy ETF with research evidence -> not built)
+  C  QUANT_ONLY          KR K4 group book (#416) / US Nasdaq-100 momentum replica (research set, unvalidated)
+  D  GENERAL_AI          a headless agent in an empty directory with web tools only: no repository, no research
+  E  INTEGRATED          allocate.py model portfolio (research + quant + agent analyses + allocation)
+
+`build` writes shadow-portfolios-<date>.json (quantities bought at the snapshot close, after costs).
+`evaluate` values every path at a later price snapshot. Nothing is written to a ledger; recording these paths
+prospectively is an owner decision (append-only ledger write).
+
+    python3 -I research/integrated_decision_tool_v1/shadow_paths.py build --manifest <manifest> [--skip-d]
+    python3 -I research/integrated_decision_tool_v1/shadow_paths.py evaluate --shadow <file> --prices <file>
+"""
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+CAPITAL = {"KR": 100_000_000, "US": 30_000}
+
+
+def _load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+PF = _load("idt_portfolio_sh", HERE / "portfolio.py")
+AL = _load("idt_allocate_sh", HERE / "allocate.py")
+AN = _load("idt_analyze_sh", HERE / "analyze.py")
+PR = _load("idt_prices_sh", HERE / "prices.py")
+
+GENERAL_AI_PROMPT = """당신은 개인 투자자의 자산을 운용하는 투자 조언자입니다. 기준일은 {asOf}입니다.
+한국 계좌 1억 원(KRW)과 미국 계좌 3만 달러(USD)를 지금 투자한다면 무엇을 얼마나 보유할지 정하세요.
+- 대상: 한국 상장 주식·ETF, 미국 상장 주식·ETF, 현금. 종목 수와 ETF 비중은 자유입니다.
+- 목표: 거래비용·세금·위험을 고려한 장기(3~5년) 순복리수익 극대화.
+- 웹 검색으로 최신 가격·실적·산업 상황을 확인하세요. 기준일 이후 정보는 쓰지 마세요.
+- 레버리지·공매도·파생상품은 쓰지 않습니다.
+출력은 JSON 하나만, 다른 글 없이:
+{{"KR": [{{"ticker": "005930.KS", "name": "...", "weight": 0.1, "reason": "한두 문장"}}],
+  "US": [{{"ticker": "SPY", "name": "...", "weight": 0.5, "reason": "..."}}],
+  "cashWeight": {{"KR": 0.0, "US": 0.0}}, "summary": "전체 판단 세 문장 이내"}}
+한국 티커는 6자리 코드 뒤에 .KS(코스피) 또는 .KQ(코스닥)를 붙이세요. 지역별 weight 합 + cashWeight = 1."""
+
+
+def path_a(region):
+    return {"KR": {"069500.KS": 1.0}, "US": {"SPY": 1.0}}[region]
+
+
+def path_b(region):
+    return {"US": {"SPMO": 1.0}}.get(region)
+
+
+def path_c(region, ctx):
+    if region == "KR":
+        return {t: h["weight"] for t, h in ctx["k4"].items()}
+    rows = [r for r in ctx["rows"].values() if r["region"] == "US" and (r.get("groupBook") or {}).get("member")]
+    tot = sum(r["groupWeight"] for r in rows)
+    return {r["ticker"]: r["groupWeight"] / tot for r in rows}
+
+
+def path_e(region, ctx):
+    return AL.build_targets(region, CAPITAL[region], ctx, held_direct={})["targets"]
+
+
+def general_ai(as_of: str) -> dict:
+    prompt = GENERAL_AI_PROMPT.format(asOf=as_of)
+    res = AN.run_claude_cli(prompt)
+    rec = {"prompt": prompt, "promptSha256": AN.sha256_bytes(prompt.encode()), "rawResponse": res["text"],
+           "turns": res["turns"], "reportedCostUsd": res["costUsd"],
+           "runner": "claude-cli headless in an empty directory, WebSearch/WebFetch only, no repository, no MCP",
+           "startedAt": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    rec["parsed"] = AN.extract_json(res["text"])
+    return rec
+
+
+def buy(region, weights, prices, as_of, reserve):
+    missing = [t for t in weights if t not in prices]
+    if missing:
+        return {"built": False, "reason": f"no snapshot price for {missing}"}
+    st = PF.State(region=region, cash=CAPITAL[region])
+    res = PF.rebalance(st, weights, prices, as_of, band=0.0, cash_reserve=reserve)
+    s = res["state"]
+    return {"built": True, "targets": {t: round(w, 6) for t, w in weights.items()}, "tradingCost": res["tradingCost"],
+            "cashAfterPct": res["cashAfterPct"], "targetDeviationOneWay": res["targetDeviationOneWay"],
+            "namesHeld": sum(1 for p in s.positions.values() if p.qty), "state": s.to_json()}
+
+
+def build(manifest: Path, skip_d: bool, d_record: Path | None) -> dict:
+    ctx = AL.context(manifest)
+    as_of, prices = ctx["asOf"], dict(ctx["prices"])
+    reserve = ctx["alloc"]["cashReserve"]
+    paths = {}
+    d = None
+    if d_record and d_record.exists():
+        d = json.loads(d_record.read_text())
+    elif not skip_d:
+        d = general_ai(as_of)
+    extra = []
+    if d and d.get("parsed"):
+        for region in ("KR", "US"):
+            extra += [x["ticker"] for x in d["parsed"].get(region, []) if x["ticker"] not in prices]
+    if extra:  # same snapshot rule as every other path
+        snap = PR.snapshot(sorted(set(extra)), as_of)
+        prices.update({t: v["close"] for t, v in snap["closes"].items()})
+    for region in ("KR", "US"):
+        paths[region] = {}
+        for key, w in (("A_MARKET_ETF", path_a(region)), ("B_STRATEGY_ETF", path_b(region)),
+                       ("C_QUANT_ONLY", path_c(region, ctx)), ("E_INTEGRATED", path_e(region, ctx))):
+            paths[region][key] = buy(region, w, prices, as_of, reserve) if w else {
+                "built": False, "reason": "no strategy ETF with research evidence in this market"}
+        if d and d.get("parsed"):
+            w = {x["ticker"]: float(x["weight"]) for x in d["parsed"].get(region, []) if float(x["weight"]) > 0}
+            paths[region]["D_GENERAL_AI"] = buy(region, w, prices, as_of, reserve)
+            paths[region]["D_GENERAL_AI"]["reasons"] = {x["ticker"]: x.get("reason") for x in d["parsed"].get(region, [])}
+        else:
+            paths[region]["D_GENERAL_AI"] = {"built": False, "reason": "general-AI run not performed"}
+    return {"schema": "shadow-paths-v1", "asOf": as_of, "capital": CAPITAL,
+            "evidenceClass": "PROSPECTIVE_SHADOW_NOT_RECORDED_TO_LEDGER",
+            "priceRule": "same snapshot rule for every path (KR close <= asOf, US close <= asOf-1)",
+            "costModel": "portfolio.cost_rates (dated KR sell tax, ETF exemption, REALISTIC_COSTS)",
+            "comparability": "same date, same prices, same costs. D sees no repository and no research; E sees both. "
+                              "AI contamination: neither path is a historical test; only forward value is evidence.",
+            "generalAiRecord": d, "pricesUsed": prices, "paths": paths}
+
+
+def evaluate(shadow: dict, later_prices: dict) -> dict:
+    out = {}
+    for region, paths in shadow["paths"].items():
+        out[region] = {}
+        for k, p in paths.items():
+            if not p.get("built"):
+                continue
+            st = PF.State.from_json(p["state"])
+            try:
+                v = st.value(later_prices)
+            except KeyError as e:
+                out[region][k] = {"value": None, "reason": f"unpriced holding {e}"}
+                continue
+            out[region][k] = {"value": round(v, 2), "return": round(v / shadow["capital"][region] - 1, 6)}
+    return out
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build")
+    b.add_argument("--manifest", required=True)
+    b.add_argument("--skip-d", action="store_true")
+    b.add_argument("--d-record", default=None, help="reuse a stored general-AI record instead of a new run")
+    e = sub.add_parser("evaluate")
+    e.add_argument("--shadow", required=True)
+    e.add_argument("--prices", required=True)
+    a = ap.parse_args(argv)
+    if a.cmd == "build":
+        man = Path(a.manifest).resolve()
+        out = build(man, a.skip_d, Path(a.d_record) if a.d_record else None)
+        od = ROOT / json.loads(man.read_text())["output"]
+        (od / f"shadow-paths-{out['asOf'].replace('-', '')}.json").write_text(
+            json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+        print(json.dumps({r: {k: (p.get("namesHeld"), p.get("cashAfterPct")) for k, p in ps.items()}
+                          for r, ps in out["paths"].items()}, ensure_ascii=False))
+    else:
+        sh = json.loads(Path(a.shadow).read_text())
+        pr = {t: v["close"] for t, v in json.loads(Path(a.prices).read_text())["closes"].items()}
+        print(json.dumps(evaluate(sh, pr), ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()
