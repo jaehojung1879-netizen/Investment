@@ -1,6 +1,6 @@
 {
   "contract": "DART_RAW_STATEMENT_ROWS_V1",
-  "updatedAt": "2026-11-25T23:48:02Z",
+  "updatedAt": "2026-12-09T04:16:07Z",
   "pitUniverseTickers": 260,
   "resolvedIssuers": 254,
   "unresolvedIssuers": [
@@ -16,11 +16,12 @@
     "UNRESOLVED": 6
   },
   "years": [
-    2026
+    2026,
+    2025
   ],
   "storedFilings": 9067,
-  "recordedAbsences": 2362,
-  "unresolvedFilings": 1,
+  "recordedAbsences": 2363,
+  "unresolvedFilings": 0,
   "sourceAbsenceStatuses": [
     "013"
   ],
@@ -893,14 +894,7 @@
       "reportCode": "11011",
       "result": "ABSENT",
       "detail": "CFS=013/OFS=013",
-      "filings": 253
-    },
-    {
-      "fiscalYear": 2026,
-      "reportCode": "11011",
-      "result": "UNRESOLVED",
-      "detail": "CFS=013",
-      "filings": 1
+      "filings": 254
     },
     {
       "fiscalYear": 2026,
@@ -967,15 +961,13 @@
     }
   ],
   "thisRun": {
-    "calls": 600,
-    "written": 241,
-    "stopReason": "CALL_BUDGET_SPENT",
-    "outcome": "SERVED",
+    "calls": 534,
+    "written": 0,
+    "stopReason": "WORK_LIST_EXHAUSTED",
+    "outcome": "EMPTY_BUT_VALID",
     "attemptStatuses": {
-      "CFS=000": 235,
-      "CFS=013": 183,
-      "OFS=013": 176,
-      "OFS=000": 6
+      "CFS=013": 267,
+      "OFS=013": 267
     },
     "invalidActiveRows": {
       "absent": 0,
