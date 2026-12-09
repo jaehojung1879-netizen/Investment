@@ -1,0 +1,70 @@
+{
+ "studyId": "technical-sar-v1",
+ "title": "Economic value of Wilder's Parabolic SAR (and representative technical comparators) for a long-only investor",
+ "status": "PREREGISTERED_NOT_AUTHORIZED",
+ "historicalExecutionAuthorized": false,
+ "scientificStatus": "OUTCOME_EXPOSED_DEVELOPMENT_IF_EVER_EXECUTED",
+ "evidenceStatement": "Designed after the sealed regime-policy-v1 (SPY C0/C1, 20-day breakout re-entry), the market-risk ledger and the KR Phase C atlas were read. SPY 1993-2026 and KOSPI 200 1995-2026 are outcome-exposed. No forward or conditional return of any SAR signal was computed to write this file.",
+ "separateFrom": "Active Alpha Portfolio research; no sealed study, ledger, production selector, weight or open PR is changed.",
+ "sar": {
+  "definition": "Wilder (1978) original Parabolic SAR on daily High/Low: acceleration start 0.02, step 0.02, maximum 0.20; SAR for bar t built from bars <= t-1 and clamped to the lows (long) / highs (short) of bars t-1 and t-2; reversal on bar t when low_t < SAR_t (long) or high_t > SAR_t (short); after a reversal SAR = prior extreme point, EP = bar extreme, AF = 0.02.",
+  "implementation": "pipeline/technical_sar_v1.py::wilder_sar",
+  "warmup": "states before the first reversal carry no signal (the initial direction is a convention)",
+  "gaps": "a missing High/Low stops the series; never bridged",
+  "noParameterSearch": true
+ },
+ "timing": {
+  "signal": "reversal confirmed at the close of bar t",
+  "primaryExecution": "next session close (t+1); the first return earned is session t+2 (research contract section 2)",
+  "secondaryExecution": "next session open (t+1 open), descriptive only",
+  "excluded": "the return of the reversal session itself is never attributed to the signal",
+  "intradayStop": "not tested: daily OHLC cannot order the path inside a session; a fill at the same-day SAR level is never assumed"
+ },
+ "tracks": {
+  "ETF": {
+   "US": {"signal": "SPY OHLC (committed Yahoo chart snapshot 2026-11-10)", "window": "1993-01-29..2026-11-09", "asset": "SPY total return (close + SSGA distributions)", "cash": "FRED DTB3, previous session, /360"},
+   "KR": {"signal": "KOSPI 200 index OHLC (committed FDR snapshot)", "window": "1995-02-01..2026-09-17 for events; policy 2012-01-02..2026-09-14", "asset": "official KODEX 200 corrected total return", "cash": "BOK policy-rate proxy"},
+   "notAvailableHere": ["QQQ OHLC (only close is committed)", "SPMO OHLC (Yahoo 429 and stooq empty from this sandbox)"]
+  },
+  "STOCK": {
+   "KR": "PIT Top120 KRX as-traded OHLC on signal-history: KR price-feature history is closed by Phase D (registry class A); 22 terminated securities' consideration unresolved",
+   "US": "replay-v16: 212 of 324 departed identities unpriced (survivor-conditioned); OHLC presence in the price objects to be verified",
+   "status": "NOT_PROPOSED_FOR_HISTORICAL_EXECUTION"
+  }
+ },
+ "hypotheses": {
+  "H1_STATE_SPREAD": "Annualised mean daily log return of the asset in sessions held after a SAR long state minus sessions after a SAR short state (state at close t, first earned return t+2). One per market.",
+  "H2_INCREMENT_OVER_SMA200": "H1 estimated within strata of (close above/below SMA200) x (63-session realised volatility tercile known at t): SAR information beyond the slow trend state already used by C0/C1.",
+  "H3_POLICY_ECONOMICS": "SAR long/cash net of sealed costs against buy-and-hold and against the ex-post exposure-matched static mix (not tradable), regime-policy-v1 metrics and classes."
+ },
+ "descriptiveOnly": [
+  "event forward returns at 1, 3, 5, 10, 20, 60 sessions after up and down reversals, rise/fall probability, mean and median, MFE/MAE, spell length",
+  "next-open execution",
+  "bear/sideways/bull and volatility splits using states observable at t (ex-post regimes labelled as explanation only)"
+ ],
+ "controls": {
+  "unconditional": "all sessions of the same instrument and window",
+  "matched": "non-reversal sessions in the same SMA200 side x volatility tercile x 20-session return tercile cell",
+  "comparators": ["SMA200 close cross (daily, long/cash)", "SMA50/200 golden/dead cross", "12-month time-series momentum (monthly, long/cash)"],
+  "comparatorRule": "original published settings only; no grid"
+ },
+ "costsAndTaxes": {
+  "oneWayCosts": {"SPY": [0.0008, 0.00083], "KODEX200": [0.0015, 0.0045]},
+  "costSource": "sealed regime-policy-v1 config (KODEX sell side is conservative; a 3 bp each-way assumption is reported beside it)",
+  "stress": [1.0, 2.0],
+  "taxScenarios": "regime-policy-v1 scenarios unchanged (USD flat 22/15/15.4 for SPY; KR domestic equity ETF: gains 0, distributions and cash 15.4)"
+ },
+ "inference": {
+  "primary": "moving-block bootstrap of the daily state-return series (block 63 sessions) for H1/H2; path metrics only on the realised NAV",
+  "multiplicity": "Holm alpha 0.05 over {H1, H2, H3} per market; a claim needs the same sign in US and KR",
+  "powerRule": "research contract section 5: if the MDE exceeds the prior expected effect, historical inference is not run",
+  "powerResult": "docs/research-program/results/technical-sar-v1-readiness.json (MDE80 of H1: SPY 17.8 pp/yr full window, 26.7 since 2013; KOSPI 200 22.9 and 37.0; iid lower bounds)",
+  "priorExpectedEffect": "post-1987 literature (STW 1999, Bajgrowicz-Scaillet 2012, Zakamulin 2014/2015, Barbara 2021 abstract): near zero net of costs for index timing rules"
+ },
+ "decision": {
+  "ETF_H1_H2": "NOT_RUN_UNDERPOWERED: MDE exceeds the prior expected effect",
+  "ETF_H3": "optional descriptive policy table only with an owner authorization; registry class R for market-level price exits (same information as the C0/C1 exposure reduction already measured as RISK_ONLY_TRADEOFF)",
+  "STOCK": "no historical execution; any stock-level use of SAR is evaluated prospectively or inside a separately registered stock policy"
+ },
+ "outOfScope": ["parameter optimisation of SAR", "SAR+ADX or fuzzy SAR combinations before an original-rule result exists", "short selling", "intraday data", "production or weight change"]
+}
