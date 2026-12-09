@@ -14,9 +14,9 @@
  "counts": {
   "byLevel": {
    "1": 5,
-   "2": 17,
-   "3": 33,
-   "4": 17,
+   "2": 13,
+   "3": 34,
+   "4": 20,
    "5": 5
   },
   "groupOnly": 216,
@@ -72,7 +72,7 @@
    "level": 2,
    "name": "SK텔레콤",
    "previousLevel": null,
-   "reason": "조건부: 2026년 FCF(설비투자·리스 원금·SK하이퍼 출자 차감)가 배당총액 약 7,130억원 이상(4Q26 실적·사업보고서로 확인); 해킹 관련 소송 충당금·우발부채 1,000억원 미만(2026 사업보고서 주석으로 확인); 1Q27 주주환원 정책이 연 DPS 3,320원 이상을 유지하고, 앤트로픽 매각 대금의 환원 원칙을 제시; 직접 장부 편입은 위 세 조건 충족 후에만 판단. 그룹 장부는 FOLLOW_GROUP_REBALANCE 유지(#409)",
+   "reason": "조건부: [FACT_VERIFICATION] 3Q26 분기보고서(이미 공시됨) 현금흐름표로 9개월 FCF(영업현금흐름 − 설비투자 − 리스 원금 − SK하이퍼 출자)가 같은 기간 배당 약 5,350억원 이상인지 확인. 이번 분석에서는 DART 원문에 접근하지 못해 미확인이다. 연간 값은 2026 사업보고서로 갱신 (by 2027-02-28); [FACT_VERIFICATION] 3Q26 분기보고서 우발부채·충당부채 주석에서 해킹 관련 소송 충당금과 과징금 1,347.9억원의 회계 처리(납부·비용 인식 여부) 확인. 기준선은 충당금 1,000억원 미만 (by 2027-02-28); [FACT_VERIFICATION] 발행주식 214,790,053주 중 자기주식 수와 연결 순차입금(리스 포함 여부)을 primary로 확인 (by 2027-02-28); [FUTURE_EVENT] 1Q27 주주환원 정책: 연 DPS 3,320원 이상 유지 여부와 앤트로픽·호라이즌 대금의 배분 원칙. 매수를 막는 조건이 아니며, bear·bull 분기와 비중 판단의 재료다 (by 2027-05-31); [FUTURE_EVENT] SK호라이즌 구주 매각 종결(1.8811조원, 예정 2027-03-04)과 대금 사용처 (by 2027-03-31); [FUTURE_EVENT] 집단소송 1심 판결의 1인당 배상액(SKT-F5) (by 2027-12-31); [FUTURE_EVENT] 직접 장부 편입은 FACT_VERIFICATION 세 건 확인 후 재판단. 그룹 장부는 FOLLOW_GROUP_REBALANCE 유지(#409) (by 2027-02-28)",
    "ticker": "017670.KS"
   },
   {
@@ -132,10 +132,10 @@
    "ticker": "064400.KS"
   },
   {
-   "level": 2,
+   "level": 4,
    "name": "LG전자",
    "previousLevel": null,
-   "reason": "조건부: 2026 지배주주 순이익 2.0조원 이상 확인(2026 사업보고서, 2027-03). 1Q 약 0.82조, 2Q 0.668조(증권사 인용)에 3Q 순이익 0.708조(지배 구분 미확인)를 더하면 누적 2조 부근이며, 4Q 손익에 따라 결정됨; AIDC 수주의 2027 매출 인식 확인: 회사가 리드타임 6~9개월과 2027 매출 1조원 조기 달성을 언급했다(컨콜, 2차 출처). 이제 1Q27 ES 매출에서 실제 인식을 확인해야 함; 4Q26 잠정실적이 LGE-F3를 넘는 경우 원인 분해: 계절성·이노텍·일회성 비용이면 유지, HS·VS 본업 마진 훼손이면 하향",
+   "reason": "현재 가격 매력 부족",
    "ticker": "066570.KS"
   },
   {
@@ -202,17 +202,17 @@
    "ticker": "353200.KS"
   },
   {
-   "level": 2,
+   "level": 4,
    "name": "AbbVie",
    "previousLevel": null,
-   "reason": "조건부: 4Q26 실적에서 2027 매출 성장 가이던스가 고한 자릿수 이상이고(F2 미달 아님), 조정 EPS 중간값(IPR&D 제외)이 $15.5 이상일 것(F3).; 2027-02-01 CMS IPAY 2029 목록에서 Rinvoq 선정 여부를 확인할 것. 선정되면 2029년 이후 Rinvoq 미국 순가격 가정을 다시 계산한다(F4).; 순부채가 $75bn을 넘지 않을 것. 추가 대형 인수를 부채로 조달하는지 점검한다(F5).; 직접 북 편입 여부는 그룹 북 3.4% 노출과 겹친다는 점을 고려해 판단한다. 그룹 북 비중은 이 판단과 무관하게 리밸런스 규칙을 따른다.",
+   "reason": "현재 가격 매력 부족",
    "ticker": "ABBV"
   },
   {
-   "level": 2,
+   "level": 4,
    "name": "Advanced Micro Devices",
    "previousLevel": null,
-   "reason": "재분석 필요(분석자 임계 초과): 조건부: 4Q26 실적(2027년 2월)에서 매출이 $16.49bn(가이던스 하단) 이상이고 재고일수가 3Q보다 낮을 것(AMD-F2, AMD-F3 미발동); 2027 매출 성장 가이던스 60% 이상 유지(AMD-F4 미발동)와 워런트 반영 희석 주식 수 1.76bn주 이하(AMD-F6 미발동); 핵심 고객의 배치 지연·축소를 AMD가 공시하지 않을 것(AMD-F5 미발동); 위 조건을 확인하기 전에는 직접 장부에 매수하지 않는다. 그룹 장부는 그룹 리밸런싱을 따른다(#409)",
+   "reason": "재분석 필요(분석자 임계 초과): 현재 가격 매력 부족",
    "ticker": "AMD"
   },
   {
@@ -237,10 +237,10 @@
    "ticker": "CVX"
   },
   {
-   "level": 2,
+   "level": 3,
    "name": "EOG Resources",
    "previousLevel": null,
-   "reason": "조건부: 2027 계획 FCF가 WTI $60 가정(또는 회사 민감도로 환산한 값)에서 $5bn 이상; 4Q26 자사주 매입 $1bn 이상, 2026 연간 환원이 FCF의 70% 이상; 2027 설비투자 가이던스 중간값 $7.2bn 이하(Janus 포함)",
+   "reason": "관찰",
    "ticker": "EOG"
   },
   {
@@ -431,7 +431,7 @@
   },
   "thesisOverlay1": {
    "path": "research/integrated_decision_tool_v1/theses-overlay-20261209-v2.json",
-   "sha256": "a84cd5e740061fa732d87803426736b95232bdf4ae3e19c3bb851e24b5698c25"
+   "sha256": "5578997af2f197819228cc6a586ee9d32db0ff3382b47a38c8f2c1d7df2d5eb4"
   },
   "usGroupBook": {
    "path": "research/active_alpha_portfolio_v1/us-book-20261207.json",
@@ -4193,10 +4193,13 @@
    "directBook": {
     "action": "OBSERVE_UNTIL_CONDITIONS",
     "conditions": [
-     "2026년 FCF(설비투자·리스 원금·SK하이퍼 출자 차감)가 배당총액 약 7,130억원 이상(4Q26 실적·사업보고서로 확인)",
-     "해킹 관련 소송 충당금·우발부채 1,000억원 미만(2026 사업보고서 주석으로 확인)",
-     "1Q27 주주환원 정책이 연 DPS 3,320원 이상을 유지하고, 앤트로픽 매각 대금의 환원 원칙을 제시",
-     "직접 장부 편입은 위 세 조건 충족 후에만 판단. 그룹 장부는 FOLLOW_GROUP_REBALANCE 유지(#409)"
+     "[FACT_VERIFICATION] 3Q26 분기보고서(이미 공시됨) 현금흐름표로 9개월 FCF(영업현금흐름 − 설비투자 − 리스 원금 − SK하이퍼 출자)가 같은 기간 배당 약 5,350억원 이상인지 확인. 이번 분석에서는 DART 원문에 접근하지 못해 미확인이다. 연간 값은 2026 사업보고서로 갱신 (by 2027-02-28)",
+     "[FACT_VERIFICATION] 3Q26 분기보고서 우발부채·충당부채 주석에서 해킹 관련 소송 충당금과 과징금 1,347.9억원의 회계 처리(납부·비용 인식 여부) 확인. 기준선은 충당금 1,000억원 미만 (by 2027-02-28)",
+     "[FACT_VERIFICATION] 발행주식 214,790,053주 중 자기주식 수와 연결 순차입금(리스 포함 여부)을 primary로 확인 (by 2027-02-28)",
+     "[FUTURE_EVENT] 1Q27 주주환원 정책: 연 DPS 3,320원 이상 유지 여부와 앤트로픽·호라이즌 대금의 배분 원칙. 매수를 막는 조건이 아니며, bear·bull 분기와 비중 판단의 재료다 (by 2027-05-31)",
+     "[FUTURE_EVENT] SK호라이즌 구주 매각 종결(1.8811조원, 예정 2027-03-04)과 대금 사용처 (by 2027-03-31)",
+     "[FUTURE_EVENT] 집단소송 1심 판결의 1인당 배상액(SKT-F5) (by 2027-12-31)",
+     "[FUTURE_EVENT] 직접 장부 편입은 FACT_VERIFICATION 세 건 확인 후 재판단. 그룹 장부는 FOLLOW_GROUP_REBALANCE 유지(#409) (by 2027-02-28)"
     ],
     "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
@@ -4243,6 +4246,17 @@
      },
      {
       "id": "SKT-F6",
+      "knownBeforeRule": true,
+      "observed": 750,
+      "observedDisclosedOn": "2026-11-04",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "SKT-F7",
       "onCross": "REVIEW",
       "state": "UNKNOWN",
       "thresholdBasis": "ANALYST_HYPOTHESIS"
@@ -4252,11 +4266,11 @@
     "level": 2,
     "nextEvent": {
      "date": "2027-02",
-     "event": "4Q26 실적, 2026 사업보고서 주석(소송 충당금), 1Q27 배당 전 차기 주주환원 정책 발표"
+     "event": "4Q26 실적과 기말(비과세 감액) 배당 결정, 2026 사업보고서(FCF·소송 충당금), 1Q27 배당 전 차기 주주환원 정책 발표. 이어서 2027-03-04 SK호라이즌 구주 대금 유입, 2027-05 중순 앤트로픽 보호예수 해제 예상"
     },
     "priorStatus": "CONDITIONAL",
-    "reason": "조건부: 2026년 FCF(설비투자·리스 원금·SK하이퍼 출자 차감)가 배당총액 약 7,130억원 이상(4Q26 실적·사업보고서로 확인); 해킹 관련 소송 충당금·우발부채 1,000억원 미만(2026 사업보고서 주석으로 확인); 1Q27 주주환원 정책이 연 DPS 3,320원 이상을 유지하고, 앤트로픽 매각 대금의 환원 원칙을 제시; 직접 장부 편입은 위 세 조건 충족 후에만 판단. 그룹 장부는 FOLLOW_GROUP_REBALANCE 유지(#409)",
-    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reason": "조건부: [FACT_VERIFICATION] 3Q26 분기보고서(이미 공시됨) 현금흐름표로 9개월 FCF(영업현금흐름 − 설비투자 − 리스 원금 − SK하이퍼 출자)가 같은 기간 배당 약 5,350억원 이상인지 확인. 이번 분석에서는 DART 원문에 접근하지 못해 미확인이다. 연간 값은 2026 사업보고서로 갱신 (by 2027-02-28); [FACT_VERIFICATION] 3Q26 분기보고서 우발부채·충당부채 주석에서 해킹 관련 소송 충당금과 과징금 1,347.9억원의 회계 처리(납부·비용 인식 여부) 확인. 기준선은 충당금 1,000억원 미만 (by 2027-02-28); [FACT_VERIFICATION] 발행주식 214,790,053주 중 자기주식 수와 연결 순차입금(리스 포함 여부)을 primary로 확인 (by 2027-02-28); [FUTURE_EVENT] 1Q27 주주환원 정책: 연 DPS 3,320원 이상 유지 여부와 앤트로픽·호라이즌 대금의 배분 원칙. 매수를 막는 조건이 아니며, bear·bull 분기와 비중 판단의 재료다 (by 2027-05-31); [FUTURE_EVENT] SK호라이즌 구주 매각 종결(1.8811조원, 예정 2027-03-04)과 대금 사용처 (by 2027-03-31); [FUTURE_EVENT] 집단소송 1심 판결의 1인당 배상액(SKT-F5) (by 2027-12-31); [FUTURE_EVENT] 직접 장부 편입은 FACT_VERIFICATION 세 건 확인 후 재판단. 그룹 장부는 FOLLOW_GROUP_REBALANCE 유지(#409) (by 2027-02-28)",
+    "reviewDepth": "AGENT_ANALYSIS_V2",
     "reviewRequired": false,
     "status": "CONDITIONAL",
     "validUntil": "2027-02-28",
@@ -5801,11 +5815,14 @@
    ],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "OBSERVE_UNTIL_CONDITIONS",
+    "action": "AVOID",
     "conditions": [
-     "2026 지배주주 순이익 2.0조원 이상 확인(2026 사업보고서, 2027-03). 1Q 약 0.82조, 2Q 0.668조(증권사 인용)에 3Q 순이익 0.708조(지배 구분 미확인)를 더하면 누적 2조 부근이며, 4Q 손익에 따라 결정됨",
-     "AIDC 수주의 2027 매출 인식 확인: 회사가 리드타임 6~9개월과 2027 매출 1조원 조기 달성을 언급했다(컨콜, 2차 출처). 이제 1Q27 ES 매출에서 실제 인식을 확인해야 함",
-     "4Q26 잠정실적이 LGE-F3를 넘는 경우 원인 분해: 계절성·이노텍·일회성 비용이면 유지, HS·VS 본업 마진 훼손이면 하향"
+     "[FACT_VERIFICATION] 1~3Q26 지배주주 순이익(1Q 약 0.816조, 2Q 0.668조, 3Q 0.663조, 합계 약 2.15조)을 DART 3분기보고서(2026-11 공시) 연결손익계산서의 '지배기업 소유주지분'으로 확인한다. 이번 분석에서 시도했으나 1Q·2Q는 증권사 인용, 3Q는 RTTNews 2차 출처만 확인했고, 회사 3Q 실적 PDF는 파싱에 실패했다. (by 2026-12-31)",
+     "[FACT_VERIFICATION] 2Q26 미국 관세 환급 등 2026년 일회성 이익의 규모를 확인한다(정상화 이익과 배당 산정 기준에 필요). (by 2027-01-31)",
+     "[FUTURE_EVENT] FY2026 지배주주 순이익 2.0조원 이상(4Q 지배순이익 약 -0.15조 이상이면 충족). 2026 사업보고서로 확인한다. 하방 판단의 재료이며 매수를 막는 조건이 아니다. (by 2027-03-31)",
+     "[FUTURE_EVENT] 4Q26 잠정실적이 LGE-F3를 넘는 경우 원인을 분해한다. 계절성·이노텍·일회성 비용이면 유지, HS·VS 본업 마진 훼손이면 bear 쪽으로 이동한다. (by 2027-01-31)",
+     "[FUTURE_EVENT] AIDC 수주의 2027 매출 인식: 1Q27·2Q27 ES 매출에서 실제 인식을 확인한다(LGE-F4와 연동). (by 2027-07-31)",
+     "[FUTURE_EVENT] FY2026 결산배당 결정: 일회성 제외 지배순이익의 25% 이상 정책이 주당 약 2,800원(중간배당 포함) 수준으로 이행되는지 확인한다(이사회, 통상 1~2월). (by 2027-02-28)"
     ],
     "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
@@ -5823,11 +5840,13 @@
      },
      {
       "id": "LGE-F2",
-      "kind": "UNPARSED_OBSERVATION",
+      "knownBeforeRule": true,
+      "observed": 3.0,
       "observedDisclosedOn": "2026-10-28",
-      "observedText": "3조원 초과(3Q26 누적, 정확한 값 미공개)",
+      "observedPeriodEnd": "2026-09-30",
       "onCross": "REVIEW",
-      "state": "UNKNOWN",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
       "thresholdBasis": "ANALYST_HYPOTHESIS"
      },
      {
@@ -5843,25 +5862,25 @@
       "thresholdBasis": "ANALYST_HYPOTHESIS"
      },
      {
-      "id": "LGE-F5",
+      "id": "LGE-F6",
       "onCross": "REVIEW",
       "state": "UNKNOWN",
       "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
-    "level": 2,
+    "level": 4,
     "nextEvent": {
      "date": "2027-01",
-     "event": "4Q26 잠정실적(통상 1월 첫째 주), 이후 1월 말 확정실적·사업본부별 실적"
+     "event": "4Q26 잠정실적(통상 1월 첫째 주), 1월 말 확정실적·사업본부별 실적·FY2026 배당 결정"
     },
     "priorStatus": "CONDITIONAL",
-    "reason": "조건부: 2026 지배주주 순이익 2.0조원 이상 확인(2026 사업보고서, 2027-03). 1Q 약 0.82조, 2Q 0.668조(증권사 인용)에 3Q 순이익 0.708조(지배 구분 미확인)를 더하면 누적 2조 부근이며, 4Q 손익에 따라 결정됨; AIDC 수주의 2027 매출 인식 확인: 회사가 리드타임 6~9개월과 2027 매출 1조원 조기 달성을 언급했다(컨콜, 2차 출처). 이제 1Q27 ES 매출에서 실제 인식을 확인해야 함; 4Q26 잠정실적이 LGE-F3를 넘는 경우 원인 분해: 계절성·이노텍·일회성 비용이면 유지, HS·VS 본업 마진 훼손이면 하향",
-    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reason": "현재 가격 매력 부족",
+    "reviewDepth": "AGENT_ANALYSIS_V2",
     "reviewRequired": false,
-    "status": "CONDITIONAL",
+    "status": "PRICE_UNATTRACTIVE",
     "validUntil": "2027-03-31",
-    "verdict": "조건 확인 후 투자 가능"
+    "verdict": "현재 가격 매력 부족"
    },
    "economicStatus": null,
    "groupBook": {
@@ -9050,12 +9069,13 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "OBSERVE_UNTIL_CONDITIONS",
+    "action": "AVOID",
     "conditions": [
-     "4Q26 실적에서 2027 매출 성장 가이던스가 고한 자릿수 이상이고(F2 미달 아님), 조정 EPS 중간값(IPR&D 제외)이 $15.5 이상일 것(F3).",
-     "2027-02-01 CMS IPAY 2029 목록에서 Rinvoq 선정 여부를 확인할 것. 선정되면 2029년 이후 Rinvoq 미국 순가격 가정을 다시 계산한다(F4).",
-     "순부채가 $75bn을 넘지 않을 것. 추가 대형 인수를 부채로 조달하는지 점검한다(F5).",
-     "직접 북 편입 여부는 그룹 북 3.4% 노출과 겹친다는 점을 고려해 판단한다. 그룹 북 비중은 이 판단과 무관하게 리밸런스 규칙을 따른다."
+     "[FACT_VERIFICATION] Botox 판결(2026-10-29, D.D.C. 1:26-cv-00431)에 정부가 항소했는지 D.C. Circuit 사건기록으로 확인한다. 이번 분석에서는 원고 대리 로펌과 언론(2차)으로만 판결을 확인했고, 항소 여부는 확인하지 못했다. (by 2027-01-15)",
+     "[FACT_VERIFICATION] Skyrizi의 미국·EU 특허 및 독점 만료 연도를 FY2026 10-K(Item 1, 특허 항목)로 확인한다. 기본 배수 16.5배의 근거다. (by 2027-02-28)",
+     "[FUTURE_EVENT] 2027-02-01 CMS IPAY 2029 목록에서 Rinvoq 선정 여부를 확인한다. 선정되면 2029년 이후 Rinvoq Medicare 순가격 가정을 다시 계산한다. 이 조건은 하방 시나리오와 비중 판단의 재료이며, 매수를 막는 조건은 아니다. (by 2027-02-01)",
+     "[FUTURE_EVENT] 2027 가이던스(F2, F3)를 확인한다. (by 2027-02-15)",
+     "[FUTURE_EVENT] 순부채가 $75bn 이하로 유지되는지 본다(F5). (by 2027-02-28)"
     ],
     "correction": null,
     "evidenceSufficiency": "SUFFICIENT",
@@ -9084,12 +9104,6 @@
       "thresholdBasis": "ANALYST_HYPOTHESIS"
      },
      {
-      "id": "ABBV-F4",
-      "onCross": "REVIEW",
-      "state": "UNKNOWN",
-      "thresholdBasis": "ANALYST_HYPOTHESIS"
-     },
-     {
       "id": "ABBV-F5",
       "knownBeforeRule": true,
       "observed": 70.1,
@@ -9102,18 +9116,18 @@
      }
     ],
     "independentThesis": false,
-    "level": 2,
+    "level": 4,
     "nextEvent": {
      "date": "2027-02-01",
-     "event": "CMS IPAY 2029 협상 대상 목록 공표(법정 기한). 이어 2월 초 4Q26 실적·2027 가이던스(날짜 미확정, 전년 패턴상 2월 첫째 주)"
+     "event": "CMS IPAY 2029 협상 대상 목록과 상위 30개 적격 목록 공표(법정 기한). 이어 2월 초 4Q26 실적과 2027 가이던스(날짜 미확정)."
     },
     "priorStatus": "CONDITIONAL",
-    "reason": "조건부: 4Q26 실적에서 2027 매출 성장 가이던스가 고한 자릿수 이상이고(F2 미달 아님), 조정 EPS 중간값(IPR&D 제외)이 $15.5 이상일 것(F3).; 2027-02-01 CMS IPAY 2029 목록에서 Rinvoq 선정 여부를 확인할 것. 선정되면 2029년 이후 Rinvoq 미국 순가격 가정을 다시 계산한다(F4).; 순부채가 $75bn을 넘지 않을 것. 추가 대형 인수를 부채로 조달하는지 점검한다(F5).; 직접 북 편입 여부는 그룹 북 3.4% 노출과 겹친다는 점을 고려해 판단한다. 그룹 북 비중은 이 판단과 무관하게 리밸런스 규칙을 따른다.",
-    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reason": "현재 가격 매력 부족",
+    "reviewDepth": "AGENT_ANALYSIS_V2",
     "reviewRequired": false,
-    "status": "CONDITIONAL",
+    "status": "PRICE_UNATTRACTIVE",
     "validUntil": "2027-03-31",
-    "verdict": "조건 확인 후 투자 가능"
+    "verdict": "현재 가격 매력 부족"
    },
    "economicStatus": null,
    "groupBook": {
@@ -9370,10 +9384,12 @@
    "directBook": {
     "action": "REVIEW_BEFORE_BUY",
     "conditions": [
-     "4Q26 실적(2027년 2월)에서 매출이 $16.49bn(가이던스 하단) 이상이고 재고일수가 3Q보다 낮을 것(AMD-F2, AMD-F3 미발동)",
-     "2027 매출 성장 가이던스 60% 이상 유지(AMD-F4 미발동)와 워런트 반영 희석 주식 수 1.76bn주 이하(AMD-F6 미발동)",
-     "핵심 고객의 배치 지연·축소를 AMD가 공시하지 않을 것(AMD-F5 미발동)",
-     "위 조건을 확인하기 전에는 직접 장부에 매수하지 않는다. 그룹 장부는 그룹 리밸런싱을 따른다(#409)"
+     "[FACT_VERIFICATION] 3Q26 10-Q Item 4(통제 및 절차)의 결론 문구를 원문에서 확인한다. IR 페이지 변환본이 Item 4 전에서 잘려 이번에는 확인하지 못했다. SEC EDGAR 원문 또는 전체 PDF로 확인한다 (by 2026-12-31)",
+     "[FACT_VERIFICATION] 2027 가이던스 원문을 확인한다(매출 +80% 이상, 데이터센터 비중 80% 이상, OpEx 증가율 < 매출 증가율, 2027 주식 수는 추후 안내). AMD IR 웹캐스트나 공식 전사본으로 확인한다. 현재는 자동 전사본(2차)으로만 확인했다 (by 2026-12-31)",
+     "[FACT_VERIFICATION] OpenAI 워런트의 트랜치별 주식 수와 주가 목표, 첫 트랜치(1GW) 베스팅 여부를 2025-10 8-K 원문으로 확인한다 (by 2026-12-31)",
+     "[FUTURE_EVENT] 4Q26 실적: 매출 $16.49bn 이상, 데이터센터 $12bn 이상, 재고일수 150일 이하(AMD-F2/F8/F3) (by 2027-02)",
+     "[FUTURE_EVENT] 2027 가이던스 유지(+60% 이상)와 워런트 반영 주식 수 1.76bn주 이하(AMD-F4/F6) (by 2027-02)",
+     "[FUTURE_EVENT] OpenAI 배치 일정 변경 여부와 OpenAI 외 고객의 배치 규모 공개 (by 2027-02)"
     ],
     "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
@@ -9397,26 +9413,24 @@
      },
      {
       "id": "AMD-F3",
-      "kind": "UNPARSED_OBSERVATION",
-      "observedDisclosedOn": "2026-11-03",
-      "observedText": "약 170 (3Q26: 재고 11,463 / 매출원가 약 6,150 × 91, 매출원가는 반올림된 GAAP 매출총이익률 54%로 추정)",
+      "knownBeforeRule": true,
+      "observed": 176.5,
+      "observedDisclosedOn": "2026-11-04",
+      "observedPeriodEnd": "2026-09-26",
       "onCross": "REVIEW",
-      "state": "UNKNOWN",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "TRIGGERED",
       "thresholdBasis": "ANALYST_HYPOTHESIS"
      },
      {
       "id": "AMD-F4",
-      "kind": "UNPARSED_OBSERVATION",
+      "knownBeforeRule": true,
+      "observed": 80,
       "observedDisclosedOn": "2026-11-03",
-      "observedText": "80% 이상 (3Q26 콜)",
+      "observedPeriodEnd": "2026-09-26",
       "onCross": "REVIEW",
-      "state": "UNKNOWN",
-      "thresholdBasis": "ANALYST_HYPOTHESIS"
-     },
-     {
-      "id": "AMD-F5",
-      "onCross": "REVIEW",
-      "state": "UNKNOWN",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
       "thresholdBasis": "ANALYST_HYPOTHESIS"
      },
      {
@@ -9431,25 +9445,36 @@
       "thresholdBasis": "ANALYST_HYPOTHESIS"
      },
      {
-      "id": "AMD-F7",
-      "onCross": "WITHDRAW",
+      "id": "AMD-F8",
+      "onCross": "REVIEW",
       "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "AMD-F9",
+      "knownBeforeRule": true,
+      "observed": 56,
+      "observedDisclosedOn": "2026-11-03",
+      "observedPeriodEnd": "2026-09-26",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
       "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
-    "level": 2,
+    "level": 4,
     "nextEvent": {
      "date": "2027-02",
-     "event": "4Q26·FY2026 실적 발표와 2027 가이던스(워런트 희석 안내 포함). 정확한 날짜 미정"
+     "event": "4Q26·FY2026 실적 발표, 2027 가이던스, 워런트 반영 2027 주식 수 안내, FY2026 10-K(Item 9A 내부통제). 정확한 날짜 미정"
     },
-    "priorStatus": "OBSERVE",
-    "reason": "재분석 필요(분석자 임계 초과): 조건부: 4Q26 실적(2027년 2월)에서 매출이 $16.49bn(가이던스 하단) 이상이고 재고일수가 3Q보다 낮을 것(AMD-F2, AMD-F3 미발동); 2027 매출 성장 가이던스 60% 이상 유지(AMD-F4 미발동)와 워런트 반영 희석 주식 수 1.76bn주 이하(AMD-F6 미발동); 핵심 고객의 배치 지연·축소를 AMD가 공시하지 않을 것(AMD-F5 미발동); 위 조건을 확인하기 전에는 직접 장부에 매수하지 않는다. 그룹 장부는 그룹 리밸런싱을 따른다(#409)",
-    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "priorStatus": "CONDITIONAL",
+    "reason": "재분석 필요(분석자 임계 초과): 현재 가격 매력 부족",
+    "reviewDepth": "AGENT_ANALYSIS_V2",
     "reviewRequired": true,
-    "status": "CONDITIONAL",
+    "status": "PRICE_UNATTRACTIVE",
     "validUntil": "2027-02-28",
-    "verdict": "조건 확인 후 투자 가능"
+    "verdict": "현재 가격 매력 부족"
    },
    "economicStatus": null,
    "groupBook": {
@@ -11208,11 +11233,12 @@
    "counterEvidence": [],
    "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT",
    "directBook": {
-    "action": "OBSERVE_UNTIL_CONDITIONS",
+    "action": "OBSERVE",
     "conditions": [
-     "2027 계획 FCF가 WTI $60 가정(또는 회사 민감도로 환산한 값)에서 $5bn 이상",
-     "4Q26 자사주 매입 $1bn 이상, 2026 연간 환원이 FCF의 70% 이상",
-     "2027 설비투자 가이던스 중간값 $7.2bn 이하(Janus 포함)"
+     "[FACT_VERIFICATION] 9/30 기준 보통주 발행주식 수를 3Q26 10-Q 표지에서 확인한다. 현재는 6/30 10-Q 값에서 3Q 매입분을 빼 약 5.19억 주로 추정했다. (by 2026-12-31)",
+     "[FACT_VERIFICATION] 2026년 FCF $9.7bn과 9개월 누계 $6.47bn의 차이(4Q에 약 $3.2bn 필요)가 FCF 정의 차이인지 확인한다(회사 비GAAP 조정표·IR 자료). (by 2027-02)",
+     "[FUTURE_EVENT] 2027 계획: 설비투자 중간값, 원유 성장률, 비용 인플레이션 폭, 유가 민감도 (by 2027-02)",
+     "[FUTURE_EVENT] 4Q26 자사주 매입액과 2026년 연간 환원 비율 (by 2027-02)"
     ],
     "correction": null,
     "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
@@ -11225,9 +11251,6 @@
      },
      {
       "id": "EOG-F2",
-      "kind": "UNPARSED_OBSERVATION",
-      "observedDisclosedOn": "2026-11-05",
-      "observedText": "71 (3Q26 분기만: $1,544m / $2,176m)",
       "onCross": "REVIEW",
       "state": "UNKNOWN",
       "thresholdBasis": "ANALYST_HYPOTHESIS"
@@ -11245,25 +11268,36 @@
       "thresholdBasis": "ANALYST_HYPOTHESIS"
      },
      {
-      "id": "EOG-F5",
-      "onCross": "WITHDRAW",
+      "id": "EOG-F6",
+      "knownBeforeRule": true,
+      "observed": 10.49,
+      "observedDisclosedOn": "2026-11-05",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "EOG-F7",
+      "onCross": "REVIEW",
       "state": "UNKNOWN",
       "thresholdBasis": "ANALYST_HYPOTHESIS"
      }
     ],
     "independentThesis": false,
-    "level": 2,
+    "level": 3,
     "nextEvent": {
-     "date": "2027-02 (하순 예상, 날짜 미공지)",
-     "event": "4Q26 실적·2027 계획 발표"
+     "date": "2027-02 하순(예상, 미공지. 전년 4Q 발표는 2026-02-24)",
+     "event": "4Q26 실적과 2027 계획 발표"
     },
     "priorStatus": "CONDITIONAL",
-    "reason": "조건부: 2027 계획 FCF가 WTI $60 가정(또는 회사 민감도로 환산한 값)에서 $5bn 이상; 4Q26 자사주 매입 $1bn 이상, 2026 연간 환원이 FCF의 70% 이상; 2027 설비투자 가이던스 중간값 $7.2bn 이하(Janus 포함)",
-    "reviewDepth": "AGENT_ANALYSIS_V1",
+    "reason": "관찰",
+    "reviewDepth": "AGENT_ANALYSIS_V2",
     "reviewRequired": false,
-    "status": "CONDITIONAL",
+    "status": "OBSERVE",
     "validUntil": "2027-03-31",
-    "verdict": "조건 확인 후 투자 가능"
+    "verdict": "관찰"
    },
    "economicStatus": null,
    "groupBook": {
