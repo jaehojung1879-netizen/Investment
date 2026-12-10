@@ -107,6 +107,9 @@ def context(manifest_path: Path) -> dict:
     ctx = {"manifest": m, "decisions": dec, "rows": {r["ticker"]: r for r in dec["rows"]}, "prices": prices,
            "theses": theses, "asOf": m["asOf"], "discovery": mod.DISCOVERY, "verified": facts,
            "scan": None, "routesOf": {}, "factChecks": {}}
+    if m.get("sharedReview"):
+        ctx["referenceHoldings"] = load_json(ROOT / m["inputs"]["referenceHoldings"])["portfolios"]
+        ctx["referenceFunds"] = load_json(ROOT / m["inputs"]["referenceFunds"])
     if m["inputs"].get("discoveryScan"):
         disc = _mod("idt_discovery_for_analyze", HERE / "discovery_scan.py")
         import pandas as pd
@@ -221,6 +224,8 @@ def packet(ctx: dict, ticker: str, reason: str = "") -> dict:
         alts = [a for a in alts if ticker not in a] + (["cash (KRW deposit)"] if region == "KR" else ["cash (USD T-bill)"])
     look = {k: r.get(k) for k in ("groupWeight", "spyWeight", "qqqWeight", "ndxMomentumWeight", "kospi200ProxyWeight")
             if r.get(k) is not None}
+    if ctx.get("manifest", {}).get("sharedReview"):
+        return shared_packet(ctx, r, th, px, meth, alts, etf, reason)
     if ctx.get("manifest", {}).get("inputs", {}).get("discoverySnapshot"):
         return discovery_packet(ctx, r, px, meth, alts, etf, reason)
     if PROMPT_VERSION == "v3":
@@ -286,12 +291,65 @@ def validate_full(a: dict, as_of: str, pkt: dict) -> list[str]:
     if "parseError" in a:
         return [a["parseError"]]
     errs = validate(a, as_of)
-    if PROMPT_VERSION == "v3" and not any(e.startswith("missing ") for e in errs):
+    if (PROMPT_VERSION == "v3" or pkt.get("schema") == "analysis-packet-v5") and not any(
+            e.startswith("missing ") for e in errs):
         errs += validate_v3(a, pkt)
     return errs
 
 
-def discovery_packet(ctx, r, price, method, alternatives, etf, reason):
+def shared_packet(ctx, row, thesis, price, method, alternatives, etf, reason):
+    """V5 uses the common discovery facts and the existing v3 company-knowledge validator."""
+    # Build only the shared portion of the v4 snapshot packet.
+    packet = discovery_packet(ctx, row, price, method, alternatives, etf, reason, include_research=False)
+    reference = ctx["referenceHoldings"].get(row["region"], [])
+    settings = ctx["manifest"]["sharedReview"]
+    capital = settings["referenceCapital"][row["region"]]
+    book = next(b for b in reference if b["capital"] == capital)
+    issuer = row["ticker"]
+    fund_source = ctx["referenceFunds"]
+    aliases = fund_source.get("issuerAliases", {})
+    parent = aliases.get(issuer, issuer)
+    fund_exposures = {}
+    exposures = {}
+    for t, fund in fund_source["funds"].items():
+        weights = fund.get("issuerWeights", {})
+        weight = sum(w for name, w in weights.items() if aliases.get(name, name) == parent)
+        if weight > 0:
+            fund_exposures[t] = weight
+    for line in book["lines"]:
+        t = line["ticker"]
+        if t in fund_exposures:
+            exposures[t] = fund_exposures[t] * line["weight"]
+    snapshot = row.get("discoveryFacts", {})
+    routes = []
+    for key, val in snapshot.get("discovery", {}).items():
+        route = {"VALUE": "VALUE", "MOMENTUM": "MOMENTUM", "PROFITABILITY": "PROFITABILITY",
+                 "RECOVERY": "CONTRARIAN"}.get(key, "EARNINGS_CHANGE")
+        routes.append({"route": row["region"] + "_" + route, "discoveryKey": key, **val})
+    method = packet["industryMethod"]
+    prior = row.get("directBook") or {}
+    facts = {**packet["commonFacts"], "referenceHoldings": {"capital": capital, "bookAsOf": book["asOf"],
+                            "direct": [{"ticker": v["ticker"], "qty": v["qty"], "weight": v["weight"], "price": v["price"]}
+                                       for v in book["lines"] if v["ticker"] == issuer],
+                            "funds": [{"ticker": v["ticker"], "weight": v["weight"]}
+                                      for v in book["lines"] if v["ticker"] in fund_source["funds"]]},
+             "indirectWeights": exposures, "fundConstituentWeights": fund_exposures,
+             "fundSnapshotAsOf": fund_source["asOf"], "indirectCoverage": "known holdings only",
+             "priorThesis": thesis, "priorDecision": {k: prior.get(k) for k in ("level", "status", "conditions", "falsifiers")},
+             "comparativeBudget": settings["budget"], "discoveryRoutes": routes, "comparisonMonths": settings["comparisonMonths"]}
+    packet["schema"] = "analysis-packet-v5"
+    packet["commonFacts"] = facts
+    packet["commonFactsSha256"] = ctx["discovery"].stamp(facts)
+    del packet["instructions"]
+    packet["inputUse"] = ("Use the common facts under the frozen budget. This budget takes precedence over any general "
+                          "instruction to search. Keep the alternative, costs, and comparison horizon identical.")
+    know = _mod("idt_shared_knowledge", HERE / "knowledge.py")
+    packet["applicableKnowledge"] = know.packet_items(row, method, routes,
+        max(fund_exposures.values(), default=0) or None, packet["assetType"]) if ARM["knowledge"] else []
+    return packet
+
+
+def discovery_packet(ctx, r, price, method, alternatives, etf, reason, *, include_research=True):
     d = ctx["discovery"]
     snapshot = r.get("discoveryFacts", {})
     universe = [v["discoveryFacts"] for v in ctx["rows"].values() if "discoveryFacts" in v]
@@ -301,7 +359,7 @@ def discovery_packet(ctx, r, price, method, alternatives, etf, reason):
     updates = verified.get("companies", {}).get(ticker, {})
     additions = [a for a in updates.get("observations", []) if a["availableOn"] <= ctx["asOf"]]
     quote = updates.get("priceRef")
-    if quote and quote["date"] <= ctx["asOf"]:
+    if quote and quote["date"] <= ctx["asOf"] and (not price or quote["date"] >= price["date"]):
         price = quote
     fact_path = ctx["manifest"]["inputs"].get("factChecks")
     checks = load_json(ROOT / fact_path)["checks"] if fact_path else []
@@ -322,7 +380,7 @@ def discovery_packet(ctx, r, price, method, alternatives, etf, reason):
               "instructions": "Compare both to cash and the same-horizon ETF. State required earnings, adverse evidence, "
                               "no-rerating case and falsifiers. Identify facts versus future assumptions. "
                               "List researchApplied entries with evidenceId and changedDecision when the research arm supplies evidence."}
-    if ARM["knowledge"]:
+    if ARM["knowledge"] and include_research:
         kp = load_json(KNOWLEDGE)
         packet["research"] = {**d.economic_context(snapshot or {"discovery": {}}, method),
                               "routeReason": reason,
@@ -489,6 +547,8 @@ def ingest(ctx: dict, analysis: dict, *, raw: str, pkt: dict, runner: str, start
               "packet": pkt, "rawResponseSha256": sha256_bytes(raw.encode()), "rawResponse": raw,
               "valid": not errs, "errors": errs, "analysis": analysis,
               "diffVsPrior": diff_vs_prior(analysis, ctx["theses"].get(pkt["ticker"]))}
+    if pkt.get("schema") == "analysis-packet-v5":
+        record["commonFactsSha256"] = pkt["commonFactsSha256"]
     if pkt.get("schema") == "analysis-packet-discovery-v4":
         record["commonFactsSha256"] = pkt["commonFactsSha256"]
         record["researchApplied"] = analysis.get("researchApplied", [])

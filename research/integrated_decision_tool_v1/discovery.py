@@ -92,7 +92,7 @@ def qualifying_rank(metric):
     return None
 
 
-def routes(row):
+def routes(row, top_share=0.20):
     if not row["eligible"]:
         return {}
     signals = {}
@@ -104,7 +104,7 @@ def routes(row):
             if not ranked:
                 continue
             pct, scope, n = ranked
-            if pct >= 80 and metric["value"] > 0:
+            if pct >= 100 * (1 - top_share) and metric["value"] > 0:
                 hits.append({"metric": field, "percentile": pct, "scope": scope, "n": n})
         if route == "RECOVERY":
             mom = (row["metrics"].get("momentum121") or {}).get("value")

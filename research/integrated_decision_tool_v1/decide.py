@@ -315,8 +315,10 @@ def discovery_queue(scan_path: Path, idx: dict, rows: list, sizes: dict) -> tupl
     return q, ledger
 
 
-def merge_opportunity_snapshot(records, snapshot, as_of):
-    if snapshot.get("schema") != "independent-opportunity-snapshot-v4" or snapshot["asOf"] != as_of:
+def merge_opportunity_snapshot(records, snapshot, as_of, *, retain_earlier=False):
+    day = snapshot.get("asOf")
+    dated = isinstance(day, str) and (day <= as_of if retain_earlier else day == as_of)
+    if snapshot.get("schema") != "independent-opportunity-snapshot-v4" or not dated:
         raise ValueError("Discovery snapshot schema and decision date must match the manifest")
     by_id = {r["ticker"]: r for r in records}
     seen = set()
@@ -357,8 +359,19 @@ def run(manifest_path: Path) -> dict:
     extra = independent_rows(idx, seen)
     records = kr + us + extra
     source = inp.get("discoverySnapshot")
+    shared = m.get("sharedReview")
     if source:
-        records = merge_opportunity_snapshot(records, parse(source), m["asOf"])
+        snapshot = parse(source)
+        if shared:
+            top_share = shared.get("topShare", 0.20)
+            if not 0 < top_share <= 1 or inp.get("discoveryScan"):
+                raise ValueError("Shared review takes a single ranked snapshot and a valid review fraction")
+            events = DISCOVERY.admissible_events(shared.get("events", []), m["asOf"],
+                                                  {r["ticker"] for r in snapshot["rows"]})
+            for r in snapshot["rows"]:
+                r["events"] = list(r.get("events", [])) + events.get(r["ticker"], [])
+                r["discovery"] = DISCOVERY.routes(r, top_share)
+        records = merge_opportunity_snapshot(records, snapshot, m["asOf"], retain_earlier=bool(shared))
     rows = [decide_row(r, idx.get(r["ticker"]), policy, held, exited, m["asOf"]) for r in records]
 
     # Review queue. inputs.discoveryScan (Claude v4, in-repo scan): discovery_scan.review_queue over the scanned
@@ -369,10 +382,28 @@ def run(manifest_path: Path) -> dict:
     scan = inp.get("discoveryScan")
     if scan:
         q, ledger = discovery_queue(scan, idx, rows, m["reviewQueueSize"])
+    if shared:
+        if not source:
+            raise ValueError("Shared review requires a ranked discovery snapshot")
+        ledger = {}
     for region in (() if scan else ("KR", "US")):
         if source:
             pool = [r["discoveryFacts"] for r in rows if r["region"] == region and "discoveryFacts" in r]
             q[region] = DISCOVERY.review_order(pool, idx, min(m["reviewQueueSize"][region], DISCOVERY.REVIEW_LIMIT))
+            if shared:
+                regional = [r for r in rows if r["region"] == region and "discoveryFacts" in r]
+                ledger[region] = {
+                    "scope": "KOSPI_TOP300" if region == "KR" else "SP500_UNION_NASDAQ100",
+                    "population": len(pool), "eligible": sum(f["eligible"] for f in pool),
+                    "sourceAsOf": snapshot["asOf"], "topShare": top_share,
+                    "found": sum(bool(f["discovery"]) for f in pool),
+                    "withThesis": sum(r["ticker"] in idx for r in regional),
+                    "rows": [{"ticker": r["ticker"], "name": r["name"], "industry": r.get("industry"),
+                              "routes": [{"route": k, **v} for k, v in r["discoveryFacts"]["discovery"].items()],
+                              "eligible": r["discoveryFacts"]["eligible"],
+                              "thesis": (idx.get(r["ticker"]) or {}).get("status"),
+                              "level": r["directBook"]["level"], "action": r["directBook"]["action"],
+                              "thesisSummary": thesis_summary(idx.get(r["ticker"]))} for r in regional]}
         else:
             pend = [r for r in rows if r["region"] == region and r["groupBook"]["member"]
                     and r["directBook"]["level"] is None and r["validLegs"]]
@@ -439,7 +470,10 @@ def report(out: dict) -> str:
         for e in led["rows"]:
             if e["thesis"] is None and len(e["routes"]) < 2:
                 continue
-            rt = "; ".join(f"{x['route'][3:]} {x['value']:.3g}/{x['mktPct']:.2f}/"
+            if "sourceAsOf" in led:
+                rt = ", ".join(x["route"] for x in e["routes"]) or "독립"
+            else:
+                rt = "; ".join(f"{x['route'][3:]} {x['value']:.3g}/{x['mktPct']:.2f}/"
                            f"{'' if x['indPct'] is None else format(x['indPct'], '.2f')}" for x in e["routes"]) or "독립"
             ts = e["thesisSummary"]
             sc = ("" if not ts else " / ".join(
