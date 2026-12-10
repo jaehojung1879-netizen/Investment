@@ -1,6 +1,6 @@
 {
  "studyId": "integrated-decision-backtest-v1",
- "status": "PREREGISTRATION_DRAFT_NOT_APPROVED",
+ "status": "APPROVED_FOR_ONE_EXECUTION_20261210",
  "evidenceClass": "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_HISTORY",
  "question": "Does the integrated repeatable policy beat the investable ETFs and the quant-only control on net-of-cost, net-of-tax performance, and does the economic (AI) layer add an increment?",
  "frozenBeforeOutcomes": "2026-12-09; no historical return of any cell below has been computed or viewed for this study",
@@ -182,5 +182,10 @@
    "R4 2026-12-09: dry run #3 under R2 still blocked every path (benchmark 2016-10 003450.KS; K4 2016-05 008020.KS): genuine terminations with no sealed terminal consideration. Primary stays BLOCK; LAST_TRADE and ZERO bounds added and declared before any return was read (the promotion-gate 'bound the bias' rule)."
   ],
   "executionTiming": "R3: weights from the snapshot of date t trade at the next KRX session close; the holding period runs to the execution close after the next snapshot."
+ },
+ "ownerApproval": {
+  "date": "2026-12-10",
+  "channel": "owner message in the Claude Code session driving PR #425: 'Approve KR history run' (answer to: approve one KR history run, price-return basis, diagnostic)",
+  "scope": "one execution of this frozen protocol, primary comparison and bounds unchanged; returnBasis A_PRICE_BOTH_SIDES (diagnostic, not economic performance)"
  }
 }
