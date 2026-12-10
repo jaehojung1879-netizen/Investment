@@ -1,6 +1,6 @@
 {
  "studyId": "integrated-decision-backtest-v1",
- "status": "ATTEMPT_1_CONSUMED_NO_OUTCOME_READ; ATTEMPT_2_APPROVED_20261210",
+ "status": "ATTEMPT_2_EXECUTED_20261210; PRIMARY NOT_SUPPORTED (price-return diagnostic)",
  "evidenceClass": "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_HISTORY",
  "question": "Does the integrated repeatable policy beat the investable ETFs and the quant-only control on net-of-cost, net-of-tax performance, and does the economic (AI) layer add an increment?",
  "frozenBeforeOutcomes": "2026-12-09; no historical return of any cell below has been computed or viewed for this study",
@@ -202,6 +202,59 @@
     "LAST_TRADE/ZERO": "benchmark and 70/30 policy 2017-01 037620.KS+068870.KS; K4 and leg-block K4 2019-02 000030.KS"
    },
    "defect": "the monthly target was rebuilt from a snapshot that still listed a name after its last trade (068870.KS last traded 2016-12-27 and was re-selected for 2017-01); the bound had settled it in the period of its last trade, but the next period re-bought it and found no return. Independently identified by Codex (codex-execution-readiness-20261210-ko.md: terminated securities re-appearing in stale targets)."
+  },
+  {
+   "attempt": 2,
+   "date": "2026-12-10",
+   "authorization": "docs/research-program/authorizations/integrated-decision-backtest-v1-attempt2.json",
+   "lock": "docs/research-program/authorizations/integrated-decision-backtest-v1-attempt2.lock",
+   "result": "out-20261210/backtest-result-v1-attempt2.json",
+   "resultSha256": "4572abbcb9e21d78bf03c67e2d2b42dc12018cab3936e470f39a723d772b73bf",
+   "period": "2016-04-01 to 2026-11 (127 monthly periods; K4 first constructible 2016-04)",
+   "primary": {
+    "comparison": "INTEGRATED_POLICY_MACHINE_READABLE vs BENCHMARK_KOSPI200_PROXY",
+    "annualisedPairedDiffPct": {
+     "LAST_TRADE": -1.54,
+     "ZERO": -1.58
+    },
+    "ci95AnnualisedPct": {
+     "LAST_TRADE": [
+      -3.66,
+      0.36
+     ],
+     "ZERO": [
+      -3.68,
+      0.34
+     ]
+    },
+    "verdict": "NOT_SUPPORTED (point estimate <= 0 under both bounds; interval contains 0)"
+   },
+   "secondary": {
+    "QUANT_ONLY_K4_vs_BENCHMARK_annualisedPct": {
+     "LAST_TRADE": [
+      -5.11,
+      [
+       -11.63,
+       1.1
+      ]
+     ],
+     "ZERO": [
+      -5.21,
+      [
+       -11.77,
+       0.95
+      ]
+     ]
+    },
+    "LEG_BLOCK_increment": "leg-block K4 CAGR 4.75% vs quant-only K4 4.73% (LAST_TRADE): no measurable difference"
+   },
+   "BLOCK": "primary terminal rule still stops at genuine delistings (008020.KS 2016-05, 003450.KS 2016-10), as designed",
+   "readingCaveats": [
+    "price return on both sides: distributions excluded; a value-tilted K4 likely carries a higher dividend yield than the cap-weighted proxy, so the basis biases against K4",
+    "LAST_TRADE and ZERO are sensitivity bounds for unconfirmed terminal consideration, not validated values",
+    "outcome-exposed KR history; development evidence, not independent out-of-sample",
+    "the AI layer is absent historically and was not proxied"
+   ]
   }
  ],
  "revisionR5": {

@@ -1,0 +1,2601 @@
+{
+ "aiLayer": "ABSENT in history (no point-in-time analysis); never proxied",
+ "authorization": {
+  "acknowledgments": {
+   "aiLayerNotTestedHistorically": true,
+   "anyFailureAfterTheLockConsumesTheAttempt": true,
+   "boundsAreSensitivityNotValidatedConsideration": true,
+   "developmentEvidenceOnOutcomeExposedHistory": true,
+   "noProductionLedgerOrWeightChange": true,
+   "oneExecution": true,
+   "priceReturnDiagnosticNotEconomicPerformance": true
+  },
+  "approval": {
+   "channel": "owner message in the Claude Code session driving PR #425: 'Approve attempt 2' (answer to: approve attempt 2 of the KR history run with R5)",
+   "date": "2026-12-10",
+   "scope": "one execution of this protocol with R5; primary comparison, bounds, reading rule and return basis unchanged"
+  },
+  "attempt": 2,
+  "dependencySha256": {
+   "pipeline/benchmark_alpha.py": "9a2aeaeaf9fb92831a44df499e0a2dc420bd3dde45943a93e83281a7ac3445cf",
+   "pipeline/portfolio_validation.py": "a22c18fc31f47b1701ea4c426ff31dec48f3f367163bd1eb3e8cf75c1fadf2a5",
+   "research/integrated_decision_tool_v1/bt-inputs/nyse-me-breakpoints.json": "f953bdbcc0d45ab11bbb8b1bcaa3609681e1c4f6e2c6021b0f5ea44f67def993",
+   "research/integrated_decision_tool_v1/bt-inputs/usdkrw-dexkous.json": "06732f8f58919b52bdf088efc81810136e76a4434b475beef4663baf59388122",
+   "research/investment_opportunities_v1/apply_research_routes.py": "48381e0d8269ef016a5055ee762609a122d4fc2d7aec472f15eac08fbed4a9d2",
+   "research/kr_vmp_model_portfolio_v1/build.py": "18ec934a085feabafda7ce8b1fe3df578995d4816de5ae358a29fa7cf4031388"
+  },
+  "ownerLogin": "jaehojung1879-netizen",
+  "protocolSha256": "5af3906a8bd95b7a4930ecc96ee1848540d3ce149dbb9d3572c79965e03383da",
+  "refCommit": "1ca604a8b7c95dd5185a26ef652c61e3c0d9ff76",
+  "returnBasis": "A_PRICE_BOTH_SIDES",
+  "runnerSha256": "b515ec9c5d628bb882de3b7d30b62d0a705b68937fd30b925480bf14dbb321d6",
+  "start": "2016-01-01",
+  "studyId": "integrated-decision-backtest-v1",
+  "supersedes": "nothing: attempt 1 files are kept; attempt 1 was consumed with no outcome read"
+ },
+ "bounds": {
+  "BLOCK": {
+   "inputsSha256": {
+    "ledger/fundamentals/kr-candidate-merged/coverage-audit/kr-accounting-coverage-filings.jsonl.gz": "0446c30d1596b1f387f8b5a03a9f081c1dec65e312ee93370f74c119e1954f4a",
+    "ledger/fundamentals/kr-candidate-merged/dart-2015.jsonl.gz": "a7eeaf2d25dde7e7574f6991f4075962cc3fbeaaeec09fa0b86f7399571f6168",
+    "ledger/fundamentals/kr-candidate-merged/dart-2016.jsonl.gz": "a1032ae814df1a0fb10f7edc92881e2c2b44d3064e089d0210cfdbdf1ee3d0c6",
+    "ledger/fundamentals/kr-candidate-merged/dart-2017.jsonl.gz": "06a9acd533536e3aeddbbf31c9429c5aaf22db2e52d9eb515aa7fab3a1a3749a",
+    "ledger/fundamentals/kr-candidate-merged/dart-2018.jsonl.gz": "98278a45385b4b895055f3f5b35fa6c87d4f64ed8da97f69e1822f908ada89d3",
+    "ledger/fundamentals/kr-candidate-merged/dart-2019.jsonl.gz": "7d1f9decc7d8d683cde70db6a01578ae1bc68532a42535657e6575a2eb05e206",
+    "ledger/fundamentals/kr-candidate-merged/dart-2020.jsonl.gz": "073c38aae8c455c40b74cf962d89dac5dea5ae49131d1ccdac37f2fefe5527fe",
+    "ledger/fundamentals/kr-candidate-merged/dart-2021.jsonl.gz": "aca2af6575e8fa2a0f04c2213856e3746f999334ad50b6c480dece23dbaf81cb",
+    "ledger/fundamentals/kr-candidate-merged/dart-2022.jsonl.gz": "05d8e984985a5b2d2ad6a55782885f73aebef953e4d49f70a3ceef9c525c1080",
+    "ledger/fundamentals/kr-candidate-merged/dart-2023.jsonl.gz": "8c4752b966d7dd5ae6d4b594236bb924068c13446c85069c170eb159b23dcd78",
+    "ledger/fundamentals/kr-candidate-merged/dart-2024.jsonl.gz": "0e3f4ea1ad049861e98fcbf5d95e28eb91388b7b2205992dd6a03748ebd540c4",
+    "ledger/fundamentals/kr-candidate-merged/dart-2025.jsonl.gz": "312b0a559e60c554fe9a823207d8c1e986b7cccd8675e0ce11aff0c85483f215",
+    "ledger/fundamentals/kr-candidate-merged/dart-2026.jsonl.gz": "7d7c487dc85f95e8420aab452562468cee4c68000fdfc37257ef156044372c8e",
+    "ledger/prices/kr/krx-prices-2013.jsonl.gz": "2bce090e2005b0bfcbf8f89738bfc5047f4e025f866d09ec571902cde7fc189a",
+    "ledger/prices/kr/krx-prices-2014.jsonl.gz": "41e5057ad9648139c73728133d4e33fa5a41fed5a03e7b8862bcd425f8312217",
+    "ledger/prices/kr/krx-prices-2015.jsonl.gz": "12f38a419c642ff369d5b5c3219930bb308dd06784ba3ee8b0428e5ca4893f1b",
+    "ledger/prices/kr/krx-prices-2016.jsonl.gz": "3a5869f1c08f46eb81080da949040dc67cb56c2792b3e5645182a90ae7201e93",
+    "ledger/prices/kr/krx-prices-2017.jsonl.gz": "0116c32a63e2043d37ff05cb9e382570dc1c4d1bdbd40f252ef912725e4e8593",
+    "ledger/prices/kr/krx-prices-2018.jsonl.gz": "138e0a6d733ea94ce1334ec55dc040307f6b998f2e4c99b3b4b06e298c5f4717",
+    "ledger/prices/kr/krx-prices-2019.jsonl.gz": "8a9da28c176559f56645437b66b8fe1da78ed46b371cfc4f3b42a3e1743c09e6",
+    "ledger/prices/kr/krx-prices-2020.jsonl.gz": "e0c375dd826dc017ecef45bc88162e152bf68de8a194e0e0b67893bad1713164",
+    "ledger/prices/kr/krx-prices-2021.jsonl.gz": "29279d2360f230dcc6fe63b463a97281144061f7d0cee883759c82fadd2fbee1",
+    "ledger/prices/kr/krx-prices-2022.jsonl.gz": "986bc9255a1eb35584bd3dfd306d5489fdab2a6b73c96e99652f9f458c281684",
+    "ledger/prices/kr/krx-prices-2023.jsonl.gz": "c0291e6ae19e7cbfe5855f864f04618b46e933f9383e489b0a7753fdb66fe416",
+    "ledger/prices/kr/krx-prices-2024.jsonl.gz": "fb3ee2c5435130ff8fceca0ba66f32ce8a815a6ce3bb855b9c08cbfe34fc2808",
+    "ledger/prices/kr/krx-prices-2025.jsonl.gz": "d0bef0689a9181276eef7335d8323cfeaf1a166dc545a4b523f1f45508885773",
+    "ledger/prices/kr/krx-prices-2026.jsonl.gz": "78b112e14715e15542502d25e9cb225fb4b93485458ad0d7a1dc3b93ae0dc7c9",
+    "ledger/universe/kr/krx-universe-2013.jsonl.gz": "f7e7ecee7541480d3b8ee620c0fd6210a91d6e00b112fd2c41d0e9a8c816fdd2",
+    "ledger/universe/kr/krx-universe-2014.jsonl.gz": "03323a8b8b332823000bc881a0972ae2e9727681eab00a518c9ccdb80e65853a",
+    "ledger/universe/kr/krx-universe-2015.jsonl.gz": "b656c614a6ebe6ef4b32b26192f306ad6e15102697ae4167ae8534b640a882f2",
+    "ledger/universe/kr/krx-universe-2016.jsonl.gz": "bd80f18a025e7b50ee16373ac878e336b50b5a2f5ddd7ca9534527897a8d3e00",
+    "ledger/universe/kr/krx-universe-2017.jsonl.gz": "66dc58623f541f06d5e9bed7e90dfe54b080258048e1cd71262f90a8bd010679",
+    "ledger/universe/kr/krx-universe-2018.jsonl.gz": "d3def14c97af01bc0aa8292946525e65cc84f95af476f9f842105b3e855f0df1",
+    "ledger/universe/kr/krx-universe-2019.jsonl.gz": "b21f475aa8a8f93a7ef7129ac6acd6716e5496d6444372a1edc092849ebf387b",
+    "ledger/universe/kr/krx-universe-2020.jsonl.gz": "203e93b8341dd103edb1fc4e14788c9d6653b22370bbf86579b45bd9a11c0ecc",
+    "ledger/universe/kr/krx-universe-2021.jsonl.gz": "1a4d9840f2720f9a535e357674ac400296bfe4b1809589a80150a0a4c2b65d2f",
+    "ledger/universe/kr/krx-universe-2022.jsonl.gz": "10b50960277a30a7abff18ce49bb8dcef55d81eb2cfe11cdb29d6c998a48a3e2",
+    "ledger/universe/kr/krx-universe-2023.jsonl.gz": "0b32a51e604a8b3bead773ff643dd1b1fed27b324c5b0ce777fcd9aaa2ea0c7d",
+    "ledger/universe/kr/krx-universe-2024.jsonl.gz": "d80c25e887badc8ab92ebe314f54900c11862aeda75d742935ec33340133cd32",
+    "ledger/universe/kr/krx-universe-2025.jsonl.gz": "014672bd80e9cc9f7ce56983ca7ccf42d61ff2e5cbe861c5f28a8aa83d7039f5",
+    "ledger/universe/kr/krx-universe-2026.jsonl.gz": "f38c34a146b616c85f4cc4245a9d8e370ea383d35a5b0f04080e1343296dc0f8"
+   },
+   "terminalEvents": [],
+   "variants": {
+    "BENCHMARK_KOSPI200_PROXY": {
+     "full": {
+      "blocked": true,
+      "firstFailure": {
+       "month": "2016-10-04",
+       "names": [
+        "003450.KS"
+       ],
+       "next": "2016-11-01"
+      },
+      "monthsBeforeBlock": 6
+     },
+     "last60m": null,
+     "yearly": {}
+    },
+    "INTEGRATED_K4_LEG_BLOCK": {
+     "full": {
+      "blocked": true,
+      "firstFailure": {
+       "month": "2016-05-02",
+       "names": [
+        "008020.KS"
+       ],
+       "next": "2016-06-01"
+      },
+      "monthsBeforeBlock": 1
+     },
+     "last60m": null,
+     "yearly": {}
+    },
+    "INTEGRATED_POLICY_MACHINE_READABLE": {
+     "full": {
+      "blocked": true,
+      "firstFailure": {
+       "month": "2016-05-02",
+       "names": [
+        "008020.KS"
+       ],
+       "next": "2016-06-01"
+      },
+      "monthsBeforeBlock": 1
+     },
+     "last60m": null,
+     "yearly": {}
+    },
+    "QUANT_ONLY_K4": {
+     "full": {
+      "blocked": true,
+      "firstFailure": {
+       "month": "2016-05-02",
+       "names": [
+        "008020.KS"
+       ],
+       "next": "2016-06-01"
+      },
+      "monthsBeforeBlock": 1
+     },
+     "last60m": null,
+     "yearly": {}
+    }
+   }
+  },
+  "LAST_TRADE": {
+   "inputsSha256": {
+    "ledger/fundamentals/kr-candidate-merged/coverage-audit/kr-accounting-coverage-filings.jsonl.gz": "0446c30d1596b1f387f8b5a03a9f081c1dec65e312ee93370f74c119e1954f4a",
+    "ledger/fundamentals/kr-candidate-merged/dart-2015.jsonl.gz": "a7eeaf2d25dde7e7574f6991f4075962cc3fbeaaeec09fa0b86f7399571f6168",
+    "ledger/fundamentals/kr-candidate-merged/dart-2016.jsonl.gz": "a1032ae814df1a0fb10f7edc92881e2c2b44d3064e089d0210cfdbdf1ee3d0c6",
+    "ledger/fundamentals/kr-candidate-merged/dart-2017.jsonl.gz": "06a9acd533536e3aeddbbf31c9429c5aaf22db2e52d9eb515aa7fab3a1a3749a",
+    "ledger/fundamentals/kr-candidate-merged/dart-2018.jsonl.gz": "98278a45385b4b895055f3f5b35fa6c87d4f64ed8da97f69e1822f908ada89d3",
+    "ledger/fundamentals/kr-candidate-merged/dart-2019.jsonl.gz": "7d1f9decc7d8d683cde70db6a01578ae1bc68532a42535657e6575a2eb05e206",
+    "ledger/fundamentals/kr-candidate-merged/dart-2020.jsonl.gz": "073c38aae8c455c40b74cf962d89dac5dea5ae49131d1ccdac37f2fefe5527fe",
+    "ledger/fundamentals/kr-candidate-merged/dart-2021.jsonl.gz": "aca2af6575e8fa2a0f04c2213856e3746f999334ad50b6c480dece23dbaf81cb",
+    "ledger/fundamentals/kr-candidate-merged/dart-2022.jsonl.gz": "05d8e984985a5b2d2ad6a55782885f73aebef953e4d49f70a3ceef9c525c1080",
+    "ledger/fundamentals/kr-candidate-merged/dart-2023.jsonl.gz": "8c4752b966d7dd5ae6d4b594236bb924068c13446c85069c170eb159b23dcd78",
+    "ledger/fundamentals/kr-candidate-merged/dart-2024.jsonl.gz": "0e3f4ea1ad049861e98fcbf5d95e28eb91388b7b2205992dd6a03748ebd540c4",
+    "ledger/fundamentals/kr-candidate-merged/dart-2025.jsonl.gz": "312b0a559e60c554fe9a823207d8c1e986b7cccd8675e0ce11aff0c85483f215",
+    "ledger/fundamentals/kr-candidate-merged/dart-2026.jsonl.gz": "7d7c487dc85f95e8420aab452562468cee4c68000fdfc37257ef156044372c8e",
+    "ledger/prices/kr/krx-prices-2013.jsonl.gz": "2bce090e2005b0bfcbf8f89738bfc5047f4e025f866d09ec571902cde7fc189a",
+    "ledger/prices/kr/krx-prices-2014.jsonl.gz": "41e5057ad9648139c73728133d4e33fa5a41fed5a03e7b8862bcd425f8312217",
+    "ledger/prices/kr/krx-prices-2015.jsonl.gz": "12f38a419c642ff369d5b5c3219930bb308dd06784ba3ee8b0428e5ca4893f1b",
+    "ledger/prices/kr/krx-prices-2016.jsonl.gz": "3a5869f1c08f46eb81080da949040dc67cb56c2792b3e5645182a90ae7201e93",
+    "ledger/prices/kr/krx-prices-2017.jsonl.gz": "0116c32a63e2043d37ff05cb9e382570dc1c4d1bdbd40f252ef912725e4e8593",
+    "ledger/prices/kr/krx-prices-2018.jsonl.gz": "138e0a6d733ea94ce1334ec55dc040307f6b998f2e4c99b3b4b06e298c5f4717",
+    "ledger/prices/kr/krx-prices-2019.jsonl.gz": "8a9da28c176559f56645437b66b8fe1da78ed46b371cfc4f3b42a3e1743c09e6",
+    "ledger/prices/kr/krx-prices-2020.jsonl.gz": "e0c375dd826dc017ecef45bc88162e152bf68de8a194e0e0b67893bad1713164",
+    "ledger/prices/kr/krx-prices-2021.jsonl.gz": "29279d2360f230dcc6fe63b463a97281144061f7d0cee883759c82fadd2fbee1",
+    "ledger/prices/kr/krx-prices-2022.jsonl.gz": "986bc9255a1eb35584bd3dfd306d5489fdab2a6b73c96e99652f9f458c281684",
+    "ledger/prices/kr/krx-prices-2023.jsonl.gz": "c0291e6ae19e7cbfe5855f864f04618b46e933f9383e489b0a7753fdb66fe416",
+    "ledger/prices/kr/krx-prices-2024.jsonl.gz": "fb3ee2c5435130ff8fceca0ba66f32ce8a815a6ce3bb855b9c08cbfe34fc2808",
+    "ledger/prices/kr/krx-prices-2025.jsonl.gz": "d0bef0689a9181276eef7335d8323cfeaf1a166dc545a4b523f1f45508885773",
+    "ledger/prices/kr/krx-prices-2026.jsonl.gz": "78b112e14715e15542502d25e9cb225fb4b93485458ad0d7a1dc3b93ae0dc7c9",
+    "ledger/universe/kr/krx-universe-2013.jsonl.gz": "f7e7ecee7541480d3b8ee620c0fd6210a91d6e00b112fd2c41d0e9a8c816fdd2",
+    "ledger/universe/kr/krx-universe-2014.jsonl.gz": "03323a8b8b332823000bc881a0972ae2e9727681eab00a518c9ccdb80e65853a",
+    "ledger/universe/kr/krx-universe-2015.jsonl.gz": "b656c614a6ebe6ef4b32b26192f306ad6e15102697ae4167ae8534b640a882f2",
+    "ledger/universe/kr/krx-universe-2016.jsonl.gz": "bd80f18a025e7b50ee16373ac878e336b50b5a2f5ddd7ca9534527897a8d3e00",
+    "ledger/universe/kr/krx-universe-2017.jsonl.gz": "66dc58623f541f06d5e9bed7e90dfe54b080258048e1cd71262f90a8bd010679",
+    "ledger/universe/kr/krx-universe-2018.jsonl.gz": "d3def14c97af01bc0aa8292946525e65cc84f95af476f9f842105b3e855f0df1",
+    "ledger/universe/kr/krx-universe-2019.jsonl.gz": "b21f475aa8a8f93a7ef7129ac6acd6716e5496d6444372a1edc092849ebf387b",
+    "ledger/universe/kr/krx-universe-2020.jsonl.gz": "203e93b8341dd103edb1fc4e14788c9d6653b22370bbf86579b45bd9a11c0ecc",
+    "ledger/universe/kr/krx-universe-2021.jsonl.gz": "1a4d9840f2720f9a535e357674ac400296bfe4b1809589a80150a0a4c2b65d2f",
+    "ledger/universe/kr/krx-universe-2022.jsonl.gz": "10b50960277a30a7abff18ce49bb8dcef55d81eb2cfe11cdb29d6c998a48a3e2",
+    "ledger/universe/kr/krx-universe-2023.jsonl.gz": "0b32a51e604a8b3bead773ff643dd1b1fed27b324c5b0ce777fcd9aaa2ea0c7d",
+    "ledger/universe/kr/krx-universe-2024.jsonl.gz": "d80c25e887badc8ab92ebe314f54900c11862aeda75d742935ec33340133cd32",
+    "ledger/universe/kr/krx-universe-2025.jsonl.gz": "014672bd80e9cc9f7ce56983ca7ccf42d61ff2e5cbe861c5f28a8aa83d7039f5",
+    "ledger/universe/kr/krx-universe-2026.jsonl.gz": "f38c34a146b616c85f4cc4245a9d8e370ea383d35a5b0f04080e1343296dc0f8"
+   },
+   "terminalEvents": [
+    {
+     "lastTrade": "2016-05-18",
+     "period": [
+      "2016-05-03",
+      "2016-06-02"
+     ],
+     "ticker": "008020.KS"
+    },
+    {
+     "lastTrade": "2016-10-14",
+     "period": [
+      "2016-10-05",
+      "2016-11-02"
+     ],
+     "ticker": "003450.KS"
+    },
+    {
+     "lastTrade": "2016-12-27",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "068870.KS"
+    },
+    {
+     "lastTrade": "2016-12-20",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "037620.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "002550.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "021960.KS"
+    },
+    {
+     "lastTrade": "2018-02-21",
+     "period": [
+      "2018-02-02",
+      "2018-03-05"
+     ],
+     "ticker": "008000.KS"
+    },
+    {
+     "lastTrade": "2018-10-04",
+     "period": [
+      "2018-10-02",
+      "2018-11-02"
+     ],
+     "ticker": "192530.KS"
+    },
+    {
+     "lastTrade": "2018-12-12",
+     "period": [
+      "2018-12-04",
+      "2019-01-03"
+     ],
+     "ticker": "002000.KS"
+    },
+    {
+     "lastTrade": "2019-01-08",
+     "period": [
+      "2019-01-03",
+      "2019-02-07"
+     ],
+     "ticker": "000030.KS"
+    },
+    {
+     "lastTrade": "2020-01-21",
+     "period": [
+      "2020-01-03",
+      "2020-02-04"
+     ],
+     "ticker": "079440.KS"
+    },
+    {
+     "lastTrade": "2020-03-05",
+     "period": [
+      "2020-03-03",
+      "2020-04-02"
+     ],
+     "ticker": "011160.KS"
+    },
+    {
+     "lastTrade": "2021-08-05",
+     "period": [
+      "2021-08-03",
+      "2021-09-02"
+     ],
+     "ticker": "033660.KS"
+    },
+    {
+     "lastTrade": "2021-12-23",
+     "period": [
+      "2021-12-02",
+      "2022-01-04"
+     ],
+     "ticker": "015350.KS"
+    },
+    {
+     "lastTrade": "2023-01-27",
+     "period": [
+      "2023-01-03",
+      "2023-02-02"
+     ],
+     "ticker": "000060.KS"
+    },
+    {
+     "lastTrade": "2023-03-31",
+     "period": [
+      "2023-03-03",
+      "2023-04-04"
+     ],
+     "ticker": "008560.KS"
+    },
+    {
+     "lastTrade": "2023-08-03",
+     "period": [
+      "2023-08-02",
+      "2023-09-04"
+     ],
+     "ticker": "010050.KS"
+    },
+    {
+     "lastTrade": "2024-06-20",
+     "period": [
+      "2024-06-04",
+      "2024-07-02"
+     ],
+     "ticker": "003410.KS"
+    },
+    {
+     "lastTrade": "2025-03-21",
+     "period": [
+      "2025-03-05",
+      "2025-04-02"
+     ],
+     "ticker": "001570.KS"
+    },
+    {
+     "lastTrade": "2025-07-09",
+     "period": [
+      "2025-07-02",
+      "2025-08-04"
+     ],
+     "ticker": "049770.KS"
+    },
+    {
+     "lastTrade": "2025-09-29",
+     "period": [
+      "2025-09-02",
+      "2025-10-02"
+     ],
+     "ticker": "005390.KS"
+    },
+    {
+     "lastTrade": "2025-11-26",
+     "period": [
+      "2025-11-04",
+      "2025-12-02"
+     ],
+     "ticker": "010620.KS"
+    },
+    {
+     "lastTrade": "2025-12-26",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "042670.KS"
+    },
+    {
+     "lastTrade": "2025-12-12",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "450140.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "012510.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "057050.KS"
+    },
+    {
+     "lastTrade": "2026-08-06",
+     "period": [
+      "2026-08-04",
+      "2026-09-02"
+     ],
+     "ticker": "082640.KS"
+    },
+    {
+     "lastTrade": "2026-09-16",
+     "period": [
+      "2026-09-02",
+      "2026-10-02"
+     ],
+     "ticker": "006380.KS"
+    },
+    {
+     "lastTrade": "2016-05-18",
+     "period": [
+      "2016-05-03",
+      "2016-06-02"
+     ],
+     "ticker": "008020.KS"
+    },
+    {
+     "lastTrade": "2016-10-14",
+     "period": [
+      "2016-10-05",
+      "2016-11-02"
+     ],
+     "ticker": "003450.KS"
+    },
+    {
+     "lastTrade": "2016-12-27",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "068870.KS"
+    },
+    {
+     "lastTrade": "2016-12-20",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "037620.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "002550.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "021960.KS"
+    },
+    {
+     "lastTrade": "2018-02-21",
+     "period": [
+      "2018-02-02",
+      "2018-03-05"
+     ],
+     "ticker": "008000.KS"
+    },
+    {
+     "lastTrade": "2018-10-04",
+     "period": [
+      "2018-10-02",
+      "2018-11-02"
+     ],
+     "ticker": "192530.KS"
+    },
+    {
+     "lastTrade": "2018-12-12",
+     "period": [
+      "2018-12-04",
+      "2019-01-03"
+     ],
+     "ticker": "002000.KS"
+    },
+    {
+     "lastTrade": "2019-01-08",
+     "period": [
+      "2019-01-03",
+      "2019-02-07"
+     ],
+     "ticker": "000030.KS"
+    },
+    {
+     "lastTrade": "2020-01-21",
+     "period": [
+      "2020-01-03",
+      "2020-02-04"
+     ],
+     "ticker": "079440.KS"
+    },
+    {
+     "lastTrade": "2020-03-05",
+     "period": [
+      "2020-03-03",
+      "2020-04-02"
+     ],
+     "ticker": "011160.KS"
+    },
+    {
+     "lastTrade": "2021-08-05",
+     "period": [
+      "2021-08-03",
+      "2021-09-02"
+     ],
+     "ticker": "033660.KS"
+    },
+    {
+     "lastTrade": "2021-12-23",
+     "period": [
+      "2021-12-02",
+      "2022-01-04"
+     ],
+     "ticker": "015350.KS"
+    },
+    {
+     "lastTrade": "2023-01-27",
+     "period": [
+      "2023-01-03",
+      "2023-02-02"
+     ],
+     "ticker": "000060.KS"
+    },
+    {
+     "lastTrade": "2023-03-31",
+     "period": [
+      "2023-03-03",
+      "2023-04-04"
+     ],
+     "ticker": "008560.KS"
+    },
+    {
+     "lastTrade": "2023-08-03",
+     "period": [
+      "2023-08-02",
+      "2023-09-04"
+     ],
+     "ticker": "010050.KS"
+    },
+    {
+     "lastTrade": "2024-06-20",
+     "period": [
+      "2024-06-04",
+      "2024-07-02"
+     ],
+     "ticker": "003410.KS"
+    },
+    {
+     "lastTrade": "2025-03-21",
+     "period": [
+      "2025-03-05",
+      "2025-04-02"
+     ],
+     "ticker": "001570.KS"
+    },
+    {
+     "lastTrade": "2025-07-09",
+     "period": [
+      "2025-07-02",
+      "2025-08-04"
+     ],
+     "ticker": "049770.KS"
+    },
+    {
+     "lastTrade": "2025-09-29",
+     "period": [
+      "2025-09-02",
+      "2025-10-02"
+     ],
+     "ticker": "005390.KS"
+    },
+    {
+     "lastTrade": "2025-11-26",
+     "period": [
+      "2025-11-04",
+      "2025-12-02"
+     ],
+     "ticker": "010620.KS"
+    },
+    {
+     "lastTrade": "2025-12-26",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "042670.KS"
+    },
+    {
+     "lastTrade": "2025-12-12",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "450140.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "012510.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "057050.KS"
+    },
+    {
+     "lastTrade": "2026-08-06",
+     "period": [
+      "2026-08-04",
+      "2026-09-02"
+     ],
+     "ticker": "082640.KS"
+    },
+    {
+     "lastTrade": "2026-09-16",
+     "period": [
+      "2026-09-02",
+      "2026-10-02"
+     ],
+     "ticker": "006380.KS"
+    },
+    {
+     "lastTrade": "2016-05-18",
+     "period": [
+      "2016-05-03",
+      "2016-06-02"
+     ],
+     "ticker": "008020.KS"
+    },
+    {
+     "lastTrade": "2016-10-14",
+     "period": [
+      "2016-10-05",
+      "2016-11-02"
+     ],
+     "ticker": "003450.KS"
+    },
+    {
+     "lastTrade": "2016-12-27",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "068870.KS"
+    },
+    {
+     "lastTrade": "2016-12-20",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "037620.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "002550.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "021960.KS"
+    },
+    {
+     "lastTrade": "2018-02-21",
+     "period": [
+      "2018-02-02",
+      "2018-03-05"
+     ],
+     "ticker": "008000.KS"
+    },
+    {
+     "lastTrade": "2018-10-04",
+     "period": [
+      "2018-10-02",
+      "2018-11-02"
+     ],
+     "ticker": "192530.KS"
+    },
+    {
+     "lastTrade": "2018-12-12",
+     "period": [
+      "2018-12-04",
+      "2019-01-03"
+     ],
+     "ticker": "002000.KS"
+    },
+    {
+     "lastTrade": "2019-01-08",
+     "period": [
+      "2019-01-03",
+      "2019-02-07"
+     ],
+     "ticker": "000030.KS"
+    },
+    {
+     "lastTrade": "2020-01-21",
+     "period": [
+      "2020-01-03",
+      "2020-02-04"
+     ],
+     "ticker": "079440.KS"
+    },
+    {
+     "lastTrade": "2020-03-05",
+     "period": [
+      "2020-03-03",
+      "2020-04-02"
+     ],
+     "ticker": "011160.KS"
+    },
+    {
+     "lastTrade": "2021-08-05",
+     "period": [
+      "2021-08-03",
+      "2021-09-02"
+     ],
+     "ticker": "033660.KS"
+    },
+    {
+     "lastTrade": "2021-12-23",
+     "period": [
+      "2021-12-02",
+      "2022-01-04"
+     ],
+     "ticker": "015350.KS"
+    },
+    {
+     "lastTrade": "2023-01-27",
+     "period": [
+      "2023-01-03",
+      "2023-02-02"
+     ],
+     "ticker": "000060.KS"
+    },
+    {
+     "lastTrade": "2023-03-31",
+     "period": [
+      "2023-03-03",
+      "2023-04-04"
+     ],
+     "ticker": "008560.KS"
+    },
+    {
+     "lastTrade": "2023-08-03",
+     "period": [
+      "2023-08-02",
+      "2023-09-04"
+     ],
+     "ticker": "010050.KS"
+    },
+    {
+     "lastTrade": "2024-06-20",
+     "period": [
+      "2024-06-04",
+      "2024-07-02"
+     ],
+     "ticker": "003410.KS"
+    },
+    {
+     "lastTrade": "2025-03-21",
+     "period": [
+      "2025-03-05",
+      "2025-04-02"
+     ],
+     "ticker": "001570.KS"
+    },
+    {
+     "lastTrade": "2025-07-09",
+     "period": [
+      "2025-07-02",
+      "2025-08-04"
+     ],
+     "ticker": "049770.KS"
+    },
+    {
+     "lastTrade": "2025-09-29",
+     "period": [
+      "2025-09-02",
+      "2025-10-02"
+     ],
+     "ticker": "005390.KS"
+    },
+    {
+     "lastTrade": "2025-11-26",
+     "period": [
+      "2025-11-04",
+      "2025-12-02"
+     ],
+     "ticker": "010620.KS"
+    },
+    {
+     "lastTrade": "2025-12-26",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "042670.KS"
+    },
+    {
+     "lastTrade": "2025-12-12",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "450140.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "012510.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "057050.KS"
+    },
+    {
+     "lastTrade": "2026-08-06",
+     "period": [
+      "2026-08-04",
+      "2026-09-02"
+     ],
+     "ticker": "082640.KS"
+    },
+    {
+     "lastTrade": "2026-09-16",
+     "period": [
+      "2026-09-02",
+      "2026-10-02"
+     ],
+     "ticker": "006380.KS"
+    },
+    {
+     "lastTrade": "2016-05-18",
+     "period": [
+      "2016-05-03",
+      "2016-06-02"
+     ],
+     "ticker": "008020.KS"
+    },
+    {
+     "lastTrade": "2016-10-14",
+     "period": [
+      "2016-10-05",
+      "2016-11-02"
+     ],
+     "ticker": "003450.KS"
+    },
+    {
+     "lastTrade": "2016-12-27",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "068870.KS"
+    },
+    {
+     "lastTrade": "2016-12-20",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "037620.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "002550.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "021960.KS"
+    },
+    {
+     "lastTrade": "2018-02-21",
+     "period": [
+      "2018-02-02",
+      "2018-03-05"
+     ],
+     "ticker": "008000.KS"
+    },
+    {
+     "lastTrade": "2018-10-04",
+     "period": [
+      "2018-10-02",
+      "2018-11-02"
+     ],
+     "ticker": "192530.KS"
+    },
+    {
+     "lastTrade": "2018-12-12",
+     "period": [
+      "2018-12-04",
+      "2019-01-03"
+     ],
+     "ticker": "002000.KS"
+    },
+    {
+     "lastTrade": "2019-01-08",
+     "period": [
+      "2019-01-03",
+      "2019-02-07"
+     ],
+     "ticker": "000030.KS"
+    },
+    {
+     "lastTrade": "2020-01-21",
+     "period": [
+      "2020-01-03",
+      "2020-02-04"
+     ],
+     "ticker": "079440.KS"
+    },
+    {
+     "lastTrade": "2020-03-05",
+     "period": [
+      "2020-03-03",
+      "2020-04-02"
+     ],
+     "ticker": "011160.KS"
+    },
+    {
+     "lastTrade": "2021-08-05",
+     "period": [
+      "2021-08-03",
+      "2021-09-02"
+     ],
+     "ticker": "033660.KS"
+    },
+    {
+     "lastTrade": "2021-12-23",
+     "period": [
+      "2021-12-02",
+      "2022-01-04"
+     ],
+     "ticker": "015350.KS"
+    },
+    {
+     "lastTrade": "2023-01-27",
+     "period": [
+      "2023-01-03",
+      "2023-02-02"
+     ],
+     "ticker": "000060.KS"
+    },
+    {
+     "lastTrade": "2023-03-31",
+     "period": [
+      "2023-03-03",
+      "2023-04-04"
+     ],
+     "ticker": "008560.KS"
+    },
+    {
+     "lastTrade": "2023-08-03",
+     "period": [
+      "2023-08-02",
+      "2023-09-04"
+     ],
+     "ticker": "010050.KS"
+    },
+    {
+     "lastTrade": "2024-06-20",
+     "period": [
+      "2024-06-04",
+      "2024-07-02"
+     ],
+     "ticker": "003410.KS"
+    },
+    {
+     "lastTrade": "2025-03-21",
+     "period": [
+      "2025-03-05",
+      "2025-04-02"
+     ],
+     "ticker": "001570.KS"
+    },
+    {
+     "lastTrade": "2025-07-09",
+     "period": [
+      "2025-07-02",
+      "2025-08-04"
+     ],
+     "ticker": "049770.KS"
+    },
+    {
+     "lastTrade": "2025-09-29",
+     "period": [
+      "2025-09-02",
+      "2025-10-02"
+     ],
+     "ticker": "005390.KS"
+    },
+    {
+     "lastTrade": "2025-11-26",
+     "period": [
+      "2025-11-04",
+      "2025-12-02"
+     ],
+     "ticker": "010620.KS"
+    },
+    {
+     "lastTrade": "2025-12-26",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "042670.KS"
+    },
+    {
+     "lastTrade": "2025-12-12",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "450140.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "012510.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "057050.KS"
+    },
+    {
+     "lastTrade": "2026-08-06",
+     "period": [
+      "2026-08-04",
+      "2026-09-02"
+     ],
+     "ticker": "082640.KS"
+    },
+    {
+     "lastTrade": "2026-09-16",
+     "period": [
+      "2026-09-02",
+      "2026-10-02"
+     ],
+     "ticker": "006380.KS"
+    }
+   ],
+   "variants": {
+    "BENCHMARK_KOSPI200_PROXY": {
+     "full": {
+      "cagr": 0.0938517243468715,
+      "cagrBeforeCost": 0.09460829401361881,
+      "costDragPerYear": 0.0006913822007041819,
+      "effectiveNMean": 15.77063594538738,
+      "maxWeightMean": 0.229139790339322,
+      "mdd": -0.41277826365606407,
+      "months": 127,
+      "rfPerPeriod": 0.0,
+      "sharpe": 0.4722441122730942,
+      "sortino": 0.8525140121912759,
+      "turnoverOneWayPerYear": 0.18856340699784624,
+      "vol": 0.255518879156765
+     },
+     "last60m": {
+      "cagr": 0.12939440021652016,
+      "cagrBeforeCost": 0.13011092570076022,
+      "costDragPerYear": 0.0006342104833139441,
+      "effectiveNMean": 15.234787947809064,
+      "maxWeightMean": 0.22686519684678458,
+      "mdd": -0.41277826365606407,
+      "months": 60,
+      "rfPerPeriod": 0.0,
+      "sharpe": 0.5253269304062872,
+      "sortino": 0.9910987589723685,
+      "turnoverOneWayPerYear": 0.2040145360437819,
+      "vol": 0.3250516991749473
+     },
+     "yearly": {
+      "2016": -0.002524,
+      "2017": 0.278507,
+      "2018": -0.175774,
+      "2019": -0.009354,
+      "2020": 0.286899,
+      "2021": 0.049463,
+      "2022": -0.185288,
+      "2023": 0.038295,
+      "2024": -0.006648,
+      "2025": 0.646688,
+      "2026": 0.327972
+     }
+    },
+    "INTEGRATED_K4_LEG_BLOCK": {
+     "full": {
+      "cagr": 0.04749657318507805,
+      "cagrBeforeCost": 0.0531644929082542,
+      "costDragPerYear": 0.0053944061811598745,
+      "effectiveNMean": 39.923379313303954,
+      "excessCagr": -0.04635515116179345,
+      "maxWeightMean": 0.11534088499749795,
+      "mdd": -0.3837914640798429,
+      "months": 127,
+      "pairedMonthlyDiff": {
+       "block": 6,
+       "ci95": [
+        -0.010386194045489258,
+        0.0009548537900373956
+       ],
+       "draws": 2000,
+       "mean": -0.004354808439138852
+      },
+      "rfPerPeriod": 0.0,
+      "rolling12mWinRate": 0.4827586206896552,
+      "rollingWinRate": {
+       "12": 0.4827586206896552,
+       "24": 0.4326923076923077,
+       "36": 0.4782608695652174,
+       "6": 0.4098360655737705,
+       "60": 0.4117647058823529
+      },
+      "sharpe": 0.3208915161338202,
+      "sortino": 0.5224039312993197,
+      "turnoverOneWayPerYear": 1.5386429011068037,
+      "vol": 0.21318601940915036
+     },
+     "last60m": {
+      "cagr": 0.10002310835410122,
+      "cagrBeforeCost": 0.1052881725706718,
+      "costDragPerYear": 0.004773793297788007,
+      "effectiveNMean": 44.08048200135724,
+      "excessCagr": -0.029371291862418936,
+      "maxWeightMean": 0.07049840276712384,
+      "mdd": -0.34580703113358047,
+      "months": 60,
+      "pairedMonthlyDiff": {
+       "block": 6,
+       "ci95": [
+        -0.015442702458761694,
+        0.006699747919383005
+       ],
+       "draws": 2000,
+       "mean": -0.0037013618561242247
+      },
+      "rfPerPeriod": 0.0,
+      "rolling12mWinRate": 0.4897959183673469,
+      "rollingWinRate": {
+       "12": 0.4897959183673469,
+       "24": 0.5405405405405406,
+       "36": 0.52,
+       "6": 0.4909090909090909,
+       "60": 0.0
+      },
+      "sharpe": 0.4966325924824011,
+      "sortino": 0.849480186305715,
+      "turnoverOneWayPerYear": 1.5391024897125438,
+      "vol": 0.25439745797978286
+     },
+     "yearly": {
+      "2016": -0.138872,
+      "2017": 0.137905,
+      "2018": -0.149518,
+      "2019": -0.057804,
+      "2020": 0.183801,
+      "2021": 0.091476,
+      "2022": -0.151434,
+      "2023": 0.04869,
+      "2024": 0.088205,
+      "2025": 0.597881,
+      "2026": 0.04093
+     }
+    },
+    "INTEGRATED_POLICY_MACHINE_READABLE": {
+     "full": {
+      "cagr": 0.08093027699477662,
+      "cagrBeforeCost": 0.08306606966193342,
+      "costDragPerYear": 0.0019737013931795935,
+      "effectiveNMean": 23.27523637646955,
+      "excessCagr": -0.012921447352094884,
+      "maxWeightMean": 0.1740484767082141,
+      "mdd": -0.392703146908553,
+      "months": 127,
+      "pairedMonthlyDiff": {
+       "block": 6,
+       "ci95": [
+        -0.003101271183481757,
+        0.00029836173473255027
+       ],
+       "draws": 2000,
+       "mean": -0.0012943070515043858
+      },
+      "rfPerPeriod": 0.0,
+      "rolling12mWinRate": 0.49137931034482757,
+      "rollingWinRate": {
+       "12": 0.49137931034482757,
+       "24": 0.4807692307692308,
+       "36": 0.5108695652173914,
+       "6": 0.4098360655737705,
+       "60": 0.45588235294117646
+      },
+      "sharpe": 0.4397289489670413,
+      "sortino": 0.7686867698481261,
+      "turnoverOneWayPerYear": 0.5551126318950383,
+      "vol": 0.23909183574409165
+     },
+     "last60m": {
+      "cagr": 0.12228507580151615,
+      "cagrBeforeCost": 0.12424456166319198,
+      "costDragPerYear": 0.0017443132536138623,
+      "effectiveNMean": 23.842404744285204,
+      "excessCagr": -0.007109324415004004,
+      "maxWeightMean": 0.1676880030546718,
+      "mdd": -0.392703146908553,
+      "months": 60,
+      "pairedMonthlyDiff": {
+       "block": 6,
+       "ci95": [
+        -0.004614929350309872,
+        0.0020199517013773953
+       ],
+       "draws": 2000,
+       "mean": -0.0010979890028504932
+      },
+      "rfPerPeriod": 0.0,
+      "rolling12mWinRate": 0.5102040816326531,
+      "rollingWinRate": {
+       "12": 0.5102040816326531,
+       "24": 0.5945945945945946,
+       "36": 0.52,
+       "6": 0.4909090909090909,
+       "60": 0.0
+      },
+      "sharpe": 0.5254371451903384,
+      "sortino": 0.9607978072320519,
+      "turnoverOneWayPerYear": 0.5606358810330009,
+      "vol": 0.29990750513010106
+     },
+     "yearly": {
+      "2016": -0.044982,
+      "2017": 0.235827,
+      "2018": -0.167716,
+      "2019": -0.023862,
+      "2020": 0.255914,
+      "2021": 0.062831,
+      "2022": -0.17481,
+      "2023": 0.041896,
+      "2024": 0.021499,
+      "2025": 0.633207,
+      "2026": 0.241247
+     }
+    },
+    "QUANT_ONLY_K4": {
+     "full": {
+      "cagr": 0.047287030251375484,
+      "cagrBeforeCost": 0.05290590178452104,
+      "costDragPerYear": 0.005348937517846569,
+      "effectiveNMean": 43.7051127019747,
+      "excessCagr": -0.04656469409549602,
+      "maxWeightMean": 0.10997440353738075,
+      "mdd": -0.3997351344624096,
+      "months": 127,
+      "pairedMonthlyDiff": {
+       "block": 6,
+       "ci95": [
+        -0.010249473739415487,
+        0.0009134873147301929
+       ],
+       "draws": 2000,
+       "mean": -0.004359589213678255
+      },
+      "rfPerPeriod": 0.0,
+      "rolling12mWinRate": 0.3879310344827586,
+      "rollingWinRate": {
+       "12": 0.3879310344827586,
+       "24": 0.38461538461538464,
+       "36": 0.42391304347826086,
+       "6": 0.39344262295081966,
+       "60": 0.3235294117647059
+      },
+      "sharpe": 0.31855094870226375,
+      "sortino": 0.5284777285299066,
+      "turnoverOneWayPerYear": 1.5296261879866384,
+      "vol": 0.21457231871611668
+     },
+     "last60m": {
+      "cagr": 0.11052018977362432,
+      "cagrBeforeCost": 0.11589275647374842,
+      "costDragPerYear": 0.004825095466688661,
+      "effectiveNMean": 48.59594742771824,
+      "excessCagr": -0.018874210442895833,
+      "maxWeightMean": 0.0637826879338603,
+      "mdd": -0.3360246795989734,
+      "months": 60,
+      "pairedMonthlyDiff": {
+       "block": 6,
+       "ci95": [
+        -0.014509277595673345,
+        0.007593882947903292
+       ],
+       "draws": 2000,
+       "mean": -0.002893636593019396
+      },
+      "rfPerPeriod": 0.0,
+      "rolling12mWinRate": 0.46938775510204084,
+      "rollingWinRate": {
+       "12": 0.46938775510204084,
+       "24": 0.5945945945945946,
+       "36": 0.6,
+       "6": 0.5272727272727272,
+       "60": 0.0
+      },
+      "sharpe": 0.5312254060883663,
+      "sortino": 0.940425842872681,
+      "turnoverOneWayPerYear": 1.5533606261292099,
+      "vol": 0.25607730856920197
+     },
+     "yearly": {
+      "2016": -0.141155,
+      "2017": 0.129988,
+      "2018": -0.159444,
+      "2019": -0.058229,
+      "2020": 0.167104,
+      "2021": 0.076763,
+      "2022": -0.147127,
+      "2023": 0.037686,
+      "2024": 0.104563,
+      "2025": 0.612481,
+      "2026": 0.071511
+     }
+    }
+   }
+  },
+  "ZERO": {
+   "inputsSha256": {
+    "ledger/fundamentals/kr-candidate-merged/coverage-audit/kr-accounting-coverage-filings.jsonl.gz": "0446c30d1596b1f387f8b5a03a9f081c1dec65e312ee93370f74c119e1954f4a",
+    "ledger/fundamentals/kr-candidate-merged/dart-2015.jsonl.gz": "a7eeaf2d25dde7e7574f6991f4075962cc3fbeaaeec09fa0b86f7399571f6168",
+    "ledger/fundamentals/kr-candidate-merged/dart-2016.jsonl.gz": "a1032ae814df1a0fb10f7edc92881e2c2b44d3064e089d0210cfdbdf1ee3d0c6",
+    "ledger/fundamentals/kr-candidate-merged/dart-2017.jsonl.gz": "06a9acd533536e3aeddbbf31c9429c5aaf22db2e52d9eb515aa7fab3a1a3749a",
+    "ledger/fundamentals/kr-candidate-merged/dart-2018.jsonl.gz": "98278a45385b4b895055f3f5b35fa6c87d4f64ed8da97f69e1822f908ada89d3",
+    "ledger/fundamentals/kr-candidate-merged/dart-2019.jsonl.gz": "7d1f9decc7d8d683cde70db6a01578ae1bc68532a42535657e6575a2eb05e206",
+    "ledger/fundamentals/kr-candidate-merged/dart-2020.jsonl.gz": "073c38aae8c455c40b74cf962d89dac5dea5ae49131d1ccdac37f2fefe5527fe",
+    "ledger/fundamentals/kr-candidate-merged/dart-2021.jsonl.gz": "aca2af6575e8fa2a0f04c2213856e3746f999334ad50b6c480dece23dbaf81cb",
+    "ledger/fundamentals/kr-candidate-merged/dart-2022.jsonl.gz": "05d8e984985a5b2d2ad6a55782885f73aebef953e4d49f70a3ceef9c525c1080",
+    "ledger/fundamentals/kr-candidate-merged/dart-2023.jsonl.gz": "8c4752b966d7dd5ae6d4b594236bb924068c13446c85069c170eb159b23dcd78",
+    "ledger/fundamentals/kr-candidate-merged/dart-2024.jsonl.gz": "0e3f4ea1ad049861e98fcbf5d95e28eb91388b7b2205992dd6a03748ebd540c4",
+    "ledger/fundamentals/kr-candidate-merged/dart-2025.jsonl.gz": "312b0a559e60c554fe9a823207d8c1e986b7cccd8675e0ce11aff0c85483f215",
+    "ledger/fundamentals/kr-candidate-merged/dart-2026.jsonl.gz": "7d7c487dc85f95e8420aab452562468cee4c68000fdfc37257ef156044372c8e",
+    "ledger/prices/kr/krx-prices-2013.jsonl.gz": "2bce090e2005b0bfcbf8f89738bfc5047f4e025f866d09ec571902cde7fc189a",
+    "ledger/prices/kr/krx-prices-2014.jsonl.gz": "41e5057ad9648139c73728133d4e33fa5a41fed5a03e7b8862bcd425f8312217",
+    "ledger/prices/kr/krx-prices-2015.jsonl.gz": "12f38a419c642ff369d5b5c3219930bb308dd06784ba3ee8b0428e5ca4893f1b",
+    "ledger/prices/kr/krx-prices-2016.jsonl.gz": "3a5869f1c08f46eb81080da949040dc67cb56c2792b3e5645182a90ae7201e93",
+    "ledger/prices/kr/krx-prices-2017.jsonl.gz": "0116c32a63e2043d37ff05cb9e382570dc1c4d1bdbd40f252ef912725e4e8593",
+    "ledger/prices/kr/krx-prices-2018.jsonl.gz": "138e0a6d733ea94ce1334ec55dc040307f6b998f2e4c99b3b4b06e298c5f4717",
+    "ledger/prices/kr/krx-prices-2019.jsonl.gz": "8a9da28c176559f56645437b66b8fe1da78ed46b371cfc4f3b42a3e1743c09e6",
+    "ledger/prices/kr/krx-prices-2020.jsonl.gz": "e0c375dd826dc017ecef45bc88162e152bf68de8a194e0e0b67893bad1713164",
+    "ledger/prices/kr/krx-prices-2021.jsonl.gz": "29279d2360f230dcc6fe63b463a97281144061f7d0cee883759c82fadd2fbee1",
+    "ledger/prices/kr/krx-prices-2022.jsonl.gz": "986bc9255a1eb35584bd3dfd306d5489fdab2a6b73c96e99652f9f458c281684",
+    "ledger/prices/kr/krx-prices-2023.jsonl.gz": "c0291e6ae19e7cbfe5855f864f04618b46e933f9383e489b0a7753fdb66fe416",
+    "ledger/prices/kr/krx-prices-2024.jsonl.gz": "fb3ee2c5435130ff8fceca0ba66f32ce8a815a6ce3bb855b9c08cbfe34fc2808",
+    "ledger/prices/kr/krx-prices-2025.jsonl.gz": "d0bef0689a9181276eef7335d8323cfeaf1a166dc545a4b523f1f45508885773",
+    "ledger/prices/kr/krx-prices-2026.jsonl.gz": "78b112e14715e15542502d25e9cb225fb4b93485458ad0d7a1dc3b93ae0dc7c9",
+    "ledger/universe/kr/krx-universe-2013.jsonl.gz": "f7e7ecee7541480d3b8ee620c0fd6210a91d6e00b112fd2c41d0e9a8c816fdd2",
+    "ledger/universe/kr/krx-universe-2014.jsonl.gz": "03323a8b8b332823000bc881a0972ae2e9727681eab00a518c9ccdb80e65853a",
+    "ledger/universe/kr/krx-universe-2015.jsonl.gz": "b656c614a6ebe6ef4b32b26192f306ad6e15102697ae4167ae8534b640a882f2",
+    "ledger/universe/kr/krx-universe-2016.jsonl.gz": "bd80f18a025e7b50ee16373ac878e336b50b5a2f5ddd7ca9534527897a8d3e00",
+    "ledger/universe/kr/krx-universe-2017.jsonl.gz": "66dc58623f541f06d5e9bed7e90dfe54b080258048e1cd71262f90a8bd010679",
+    "ledger/universe/kr/krx-universe-2018.jsonl.gz": "d3def14c97af01bc0aa8292946525e65cc84f95af476f9f842105b3e855f0df1",
+    "ledger/universe/kr/krx-universe-2019.jsonl.gz": "b21f475aa8a8f93a7ef7129ac6acd6716e5496d6444372a1edc092849ebf387b",
+    "ledger/universe/kr/krx-universe-2020.jsonl.gz": "203e93b8341dd103edb1fc4e14788c9d6653b22370bbf86579b45bd9a11c0ecc",
+    "ledger/universe/kr/krx-universe-2021.jsonl.gz": "1a4d9840f2720f9a535e357674ac400296bfe4b1809589a80150a0a4c2b65d2f",
+    "ledger/universe/kr/krx-universe-2022.jsonl.gz": "10b50960277a30a7abff18ce49bb8dcef55d81eb2cfe11cdb29d6c998a48a3e2",
+    "ledger/universe/kr/krx-universe-2023.jsonl.gz": "0b32a51e604a8b3bead773ff643dd1b1fed27b324c5b0ce777fcd9aaa2ea0c7d",
+    "ledger/universe/kr/krx-universe-2024.jsonl.gz": "d80c25e887badc8ab92ebe314f54900c11862aeda75d742935ec33340133cd32",
+    "ledger/universe/kr/krx-universe-2025.jsonl.gz": "014672bd80e9cc9f7ce56983ca7ccf42d61ff2e5cbe861c5f28a8aa83d7039f5",
+    "ledger/universe/kr/krx-universe-2026.jsonl.gz": "f38c34a146b616c85f4cc4245a9d8e370ea383d35a5b0f04080e1343296dc0f8"
+   },
+   "terminalEvents": [
+    {
+     "lastTrade": "2016-05-18",
+     "period": [
+      "2016-05-03",
+      "2016-06-02"
+     ],
+     "ticker": "008020.KS"
+    },
+    {
+     "lastTrade": "2016-10-14",
+     "period": [
+      "2016-10-05",
+      "2016-11-02"
+     ],
+     "ticker": "003450.KS"
+    },
+    {
+     "lastTrade": "2016-12-27",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "068870.KS"
+    },
+    {
+     "lastTrade": "2016-12-20",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "037620.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "002550.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "021960.KS"
+    },
+    {
+     "lastTrade": "2018-02-21",
+     "period": [
+      "2018-02-02",
+      "2018-03-05"
+     ],
+     "ticker": "008000.KS"
+    },
+    {
+     "lastTrade": "2018-10-04",
+     "period": [
+      "2018-10-02",
+      "2018-11-02"
+     ],
+     "ticker": "192530.KS"
+    },
+    {
+     "lastTrade": "2018-12-12",
+     "period": [
+      "2018-12-04",
+      "2019-01-03"
+     ],
+     "ticker": "002000.KS"
+    },
+    {
+     "lastTrade": "2019-01-08",
+     "period": [
+      "2019-01-03",
+      "2019-02-07"
+     ],
+     "ticker": "000030.KS"
+    },
+    {
+     "lastTrade": "2020-01-21",
+     "period": [
+      "2020-01-03",
+      "2020-02-04"
+     ],
+     "ticker": "079440.KS"
+    },
+    {
+     "lastTrade": "2020-03-05",
+     "period": [
+      "2020-03-03",
+      "2020-04-02"
+     ],
+     "ticker": "011160.KS"
+    },
+    {
+     "lastTrade": "2021-08-05",
+     "period": [
+      "2021-08-03",
+      "2021-09-02"
+     ],
+     "ticker": "033660.KS"
+    },
+    {
+     "lastTrade": "2021-12-23",
+     "period": [
+      "2021-12-02",
+      "2022-01-04"
+     ],
+     "ticker": "015350.KS"
+    },
+    {
+     "lastTrade": "2023-01-27",
+     "period": [
+      "2023-01-03",
+      "2023-02-02"
+     ],
+     "ticker": "000060.KS"
+    },
+    {
+     "lastTrade": "2023-03-31",
+     "period": [
+      "2023-03-03",
+      "2023-04-04"
+     ],
+     "ticker": "008560.KS"
+    },
+    {
+     "lastTrade": "2023-08-03",
+     "period": [
+      "2023-08-02",
+      "2023-09-04"
+     ],
+     "ticker": "010050.KS"
+    },
+    {
+     "lastTrade": "2024-06-20",
+     "period": [
+      "2024-06-04",
+      "2024-07-02"
+     ],
+     "ticker": "003410.KS"
+    },
+    {
+     "lastTrade": "2025-03-21",
+     "period": [
+      "2025-03-05",
+      "2025-04-02"
+     ],
+     "ticker": "001570.KS"
+    },
+    {
+     "lastTrade": "2025-07-09",
+     "period": [
+      "2025-07-02",
+      "2025-08-04"
+     ],
+     "ticker": "049770.KS"
+    },
+    {
+     "lastTrade": "2025-09-29",
+     "period": [
+      "2025-09-02",
+      "2025-10-02"
+     ],
+     "ticker": "005390.KS"
+    },
+    {
+     "lastTrade": "2025-11-26",
+     "period": [
+      "2025-11-04",
+      "2025-12-02"
+     ],
+     "ticker": "010620.KS"
+    },
+    {
+     "lastTrade": "2025-12-26",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "042670.KS"
+    },
+    {
+     "lastTrade": "2025-12-12",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "450140.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "012510.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "057050.KS"
+    },
+    {
+     "lastTrade": "2026-08-06",
+     "period": [
+      "2026-08-04",
+      "2026-09-02"
+     ],
+     "ticker": "082640.KS"
+    },
+    {
+     "lastTrade": "2026-09-16",
+     "period": [
+      "2026-09-02",
+      "2026-10-02"
+     ],
+     "ticker": "006380.KS"
+    },
+    {
+     "lastTrade": "2016-05-18",
+     "period": [
+      "2016-05-03",
+      "2016-06-02"
+     ],
+     "ticker": "008020.KS"
+    },
+    {
+     "lastTrade": "2016-10-14",
+     "period": [
+      "2016-10-05",
+      "2016-11-02"
+     ],
+     "ticker": "003450.KS"
+    },
+    {
+     "lastTrade": "2016-12-27",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "068870.KS"
+    },
+    {
+     "lastTrade": "2016-12-20",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "037620.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "002550.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "021960.KS"
+    },
+    {
+     "lastTrade": "2018-02-21",
+     "period": [
+      "2018-02-02",
+      "2018-03-05"
+     ],
+     "ticker": "008000.KS"
+    },
+    {
+     "lastTrade": "2018-10-04",
+     "period": [
+      "2018-10-02",
+      "2018-11-02"
+     ],
+     "ticker": "192530.KS"
+    },
+    {
+     "lastTrade": "2018-12-12",
+     "period": [
+      "2018-12-04",
+      "2019-01-03"
+     ],
+     "ticker": "002000.KS"
+    },
+    {
+     "lastTrade": "2019-01-08",
+     "period": [
+      "2019-01-03",
+      "2019-02-07"
+     ],
+     "ticker": "000030.KS"
+    },
+    {
+     "lastTrade": "2020-01-21",
+     "period": [
+      "2020-01-03",
+      "2020-02-04"
+     ],
+     "ticker": "079440.KS"
+    },
+    {
+     "lastTrade": "2020-03-05",
+     "period": [
+      "2020-03-03",
+      "2020-04-02"
+     ],
+     "ticker": "011160.KS"
+    },
+    {
+     "lastTrade": "2021-08-05",
+     "period": [
+      "2021-08-03",
+      "2021-09-02"
+     ],
+     "ticker": "033660.KS"
+    },
+    {
+     "lastTrade": "2021-12-23",
+     "period": [
+      "2021-12-02",
+      "2022-01-04"
+     ],
+     "ticker": "015350.KS"
+    },
+    {
+     "lastTrade": "2023-01-27",
+     "period": [
+      "2023-01-03",
+      "2023-02-02"
+     ],
+     "ticker": "000060.KS"
+    },
+    {
+     "lastTrade": "2023-03-31",
+     "period": [
+      "2023-03-03",
+      "2023-04-04"
+     ],
+     "ticker": "008560.KS"
+    },
+    {
+     "lastTrade": "2023-08-03",
+     "period": [
+      "2023-08-02",
+      "2023-09-04"
+     ],
+     "ticker": "010050.KS"
+    },
+    {
+     "lastTrade": "2024-06-20",
+     "period": [
+      "2024-06-04",
+      "2024-07-02"
+     ],
+     "ticker": "003410.KS"
+    },
+    {
+     "lastTrade": "2025-03-21",
+     "period": [
+      "2025-03-05",
+      "2025-04-02"
+     ],
+     "ticker": "001570.KS"
+    },
+    {
+     "lastTrade": "2025-07-09",
+     "period": [
+      "2025-07-02",
+      "2025-08-04"
+     ],
+     "ticker": "049770.KS"
+    },
+    {
+     "lastTrade": "2025-09-29",
+     "period": [
+      "2025-09-02",
+      "2025-10-02"
+     ],
+     "ticker": "005390.KS"
+    },
+    {
+     "lastTrade": "2025-11-26",
+     "period": [
+      "2025-11-04",
+      "2025-12-02"
+     ],
+     "ticker": "010620.KS"
+    },
+    {
+     "lastTrade": "2025-12-26",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "042670.KS"
+    },
+    {
+     "lastTrade": "2025-12-12",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "450140.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "012510.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "057050.KS"
+    },
+    {
+     "lastTrade": "2026-08-06",
+     "period": [
+      "2026-08-04",
+      "2026-09-02"
+     ],
+     "ticker": "082640.KS"
+    },
+    {
+     "lastTrade": "2026-09-16",
+     "period": [
+      "2026-09-02",
+      "2026-10-02"
+     ],
+     "ticker": "006380.KS"
+    },
+    {
+     "lastTrade": "2016-05-18",
+     "period": [
+      "2016-05-03",
+      "2016-06-02"
+     ],
+     "ticker": "008020.KS"
+    },
+    {
+     "lastTrade": "2016-10-14",
+     "period": [
+      "2016-10-05",
+      "2016-11-02"
+     ],
+     "ticker": "003450.KS"
+    },
+    {
+     "lastTrade": "2016-12-27",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "068870.KS"
+    },
+    {
+     "lastTrade": "2016-12-20",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "037620.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "002550.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "021960.KS"
+    },
+    {
+     "lastTrade": "2018-02-21",
+     "period": [
+      "2018-02-02",
+      "2018-03-05"
+     ],
+     "ticker": "008000.KS"
+    },
+    {
+     "lastTrade": "2018-10-04",
+     "period": [
+      "2018-10-02",
+      "2018-11-02"
+     ],
+     "ticker": "192530.KS"
+    },
+    {
+     "lastTrade": "2018-12-12",
+     "period": [
+      "2018-12-04",
+      "2019-01-03"
+     ],
+     "ticker": "002000.KS"
+    },
+    {
+     "lastTrade": "2019-01-08",
+     "period": [
+      "2019-01-03",
+      "2019-02-07"
+     ],
+     "ticker": "000030.KS"
+    },
+    {
+     "lastTrade": "2020-01-21",
+     "period": [
+      "2020-01-03",
+      "2020-02-04"
+     ],
+     "ticker": "079440.KS"
+    },
+    {
+     "lastTrade": "2020-03-05",
+     "period": [
+      "2020-03-03",
+      "2020-04-02"
+     ],
+     "ticker": "011160.KS"
+    },
+    {
+     "lastTrade": "2021-08-05",
+     "period": [
+      "2021-08-03",
+      "2021-09-02"
+     ],
+     "ticker": "033660.KS"
+    },
+    {
+     "lastTrade": "2021-12-23",
+     "period": [
+      "2021-12-02",
+      "2022-01-04"
+     ],
+     "ticker": "015350.KS"
+    },
+    {
+     "lastTrade": "2023-01-27",
+     "period": [
+      "2023-01-03",
+      "2023-02-02"
+     ],
+     "ticker": "000060.KS"
+    },
+    {
+     "lastTrade": "2023-03-31",
+     "period": [
+      "2023-03-03",
+      "2023-04-04"
+     ],
+     "ticker": "008560.KS"
+    },
+    {
+     "lastTrade": "2023-08-03",
+     "period": [
+      "2023-08-02",
+      "2023-09-04"
+     ],
+     "ticker": "010050.KS"
+    },
+    {
+     "lastTrade": "2024-06-20",
+     "period": [
+      "2024-06-04",
+      "2024-07-02"
+     ],
+     "ticker": "003410.KS"
+    },
+    {
+     "lastTrade": "2025-03-21",
+     "period": [
+      "2025-03-05",
+      "2025-04-02"
+     ],
+     "ticker": "001570.KS"
+    },
+    {
+     "lastTrade": "2025-07-09",
+     "period": [
+      "2025-07-02",
+      "2025-08-04"
+     ],
+     "ticker": "049770.KS"
+    },
+    {
+     "lastTrade": "2025-09-29",
+     "period": [
+      "2025-09-02",
+      "2025-10-02"
+     ],
+     "ticker": "005390.KS"
+    },
+    {
+     "lastTrade": "2025-11-26",
+     "period": [
+      "2025-11-04",
+      "2025-12-02"
+     ],
+     "ticker": "010620.KS"
+    },
+    {
+     "lastTrade": "2025-12-26",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "042670.KS"
+    },
+    {
+     "lastTrade": "2025-12-12",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "450140.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "012510.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "057050.KS"
+    },
+    {
+     "lastTrade": "2026-08-06",
+     "period": [
+      "2026-08-04",
+      "2026-09-02"
+     ],
+     "ticker": "082640.KS"
+    },
+    {
+     "lastTrade": "2026-09-16",
+     "period": [
+      "2026-09-02",
+      "2026-10-02"
+     ],
+     "ticker": "006380.KS"
+    },
+    {
+     "lastTrade": "2016-05-18",
+     "period": [
+      "2016-05-03",
+      "2016-06-02"
+     ],
+     "ticker": "008020.KS"
+    },
+    {
+     "lastTrade": "2016-10-14",
+     "period": [
+      "2016-10-05",
+      "2016-11-02"
+     ],
+     "ticker": "003450.KS"
+    },
+    {
+     "lastTrade": "2016-12-27",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "068870.KS"
+    },
+    {
+     "lastTrade": "2016-12-20",
+     "period": [
+      "2016-12-02",
+      "2017-01-03"
+     ],
+     "ticker": "037620.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "002550.KS"
+    },
+    {
+     "lastTrade": "2017-07-04",
+     "period": [
+      "2017-07-04",
+      "2017-08-02"
+     ],
+     "ticker": "021960.KS"
+    },
+    {
+     "lastTrade": "2018-02-21",
+     "period": [
+      "2018-02-02",
+      "2018-03-05"
+     ],
+     "ticker": "008000.KS"
+    },
+    {
+     "lastTrade": "2018-10-04",
+     "period": [
+      "2018-10-02",
+      "2018-11-02"
+     ],
+     "ticker": "192530.KS"
+    },
+    {
+     "lastTrade": "2018-12-12",
+     "period": [
+      "2018-12-04",
+      "2019-01-03"
+     ],
+     "ticker": "002000.KS"
+    },
+    {
+     "lastTrade": "2019-01-08",
+     "period": [
+      "2019-01-03",
+      "2019-02-07"
+     ],
+     "ticker": "000030.KS"
+    },
+    {
+     "lastTrade": "2020-01-21",
+     "period": [
+      "2020-01-03",
+      "2020-02-04"
+     ],
+     "ticker": "079440.KS"
+    },
+    {
+     "lastTrade": "2020-03-05",
+     "period": [
+      "2020-03-03",
+      "2020-04-02"
+     ],
+     "ticker": "011160.KS"
+    },
+    {
+     "lastTrade": "2021-08-05",
+     "period": [
+      "2021-08-03",
+      "2021-09-02"
+     ],
+     "ticker": "033660.KS"
+    },
+    {
+     "lastTrade": "2021-12-23",
+     "period": [
+      "2021-12-02",
+      "2022-01-04"
+     ],
+     "ticker": "015350.KS"
+    },
+    {
+     "lastTrade": "2023-01-27",
+     "period": [
+      "2023-01-03",
+      "2023-02-02"
+     ],
+     "ticker": "000060.KS"
+    },
+    {
+     "lastTrade": "2023-03-31",
+     "period": [
+      "2023-03-03",
+      "2023-04-04"
+     ],
+     "ticker": "008560.KS"
+    },
+    {
+     "lastTrade": "2023-08-03",
+     "period": [
+      "2023-08-02",
+      "2023-09-04"
+     ],
+     "ticker": "010050.KS"
+    },
+    {
+     "lastTrade": "2024-06-20",
+     "period": [
+      "2024-06-04",
+      "2024-07-02"
+     ],
+     "ticker": "003410.KS"
+    },
+    {
+     "lastTrade": "2025-03-21",
+     "period": [
+      "2025-03-05",
+      "2025-04-02"
+     ],
+     "ticker": "001570.KS"
+    },
+    {
+     "lastTrade": "2025-07-09",
+     "period": [
+      "2025-07-02",
+      "2025-08-04"
+     ],
+     "ticker": "049770.KS"
+    },
+    {
+     "lastTrade": "2025-09-29",
+     "period": [
+      "2025-09-02",
+      "2025-10-02"
+     ],
+     "ticker": "005390.KS"
+    },
+    {
+     "lastTrade": "2025-11-26",
+     "period": [
+      "2025-11-04",
+      "2025-12-02"
+     ],
+     "ticker": "010620.KS"
+    },
+    {
+     "lastTrade": "2025-12-26",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "042670.KS"
+    },
+    {
+     "lastTrade": "2025-12-12",
+     "period": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "ticker": "450140.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "012510.KS"
+    },
+    {
+     "lastTrade": "2026-06-25",
+     "period": [
+      "2026-06-02",
+      "2026-07-02"
+     ],
+     "ticker": "057050.KS"
+    },
+    {
+     "lastTrade": "2026-08-06",
+     "period": [
+      "2026-08-04",
+      "2026-09-02"
+     ],
+     "ticker": "082640.KS"
+    },
+    {
+     "lastTrade": "2026-09-16",
+     "period": [
+      "2026-09-02",
+      "2026-10-02"
+     ],
+     "ticker": "006380.KS"
+    }
+   ],
+   "variants": {
+    "BENCHMARK_KOSPI200_PROXY": {
+     "full": {
+      "cagr": 0.09150202567140298,
+      "cagrBeforeCost": 0.09226059774556261,
+      "costDragPerYear": 0.0006947031797552272,
+      "effectiveNMean": 15.77064801539111,
+      "maxWeightMean": 0.22913970324820687,
+      "mdd": -0.4132806717151478,
+      "months": 127,
+      "rfPerPeriod": 0.0,
+      "sharpe": 0.4639551504924647,
+      "sortino": 0.8357682364139198,
+      "turnoverOneWayPerYear": 0.18869488708367807,
+      "vol": 0.2553074349178747
+     },
+     "last60m": {
+      "cagr": 0.12807893922591496,
+      "cagrBeforeCost": 0.12879578977642292,
+      "costDragPerYear": 0.0006352377442340833,
+      "effectiveNMean": 15.234788383202037,
+      "maxWeightMean": 0.22686519298763547,
+      "mdd": -0.4132806717151477,
+      "months": 60,
+      "rfPerPeriod": 0.0,
+      "sharpe": 0.5216470282286152,
+      "sortino": 0.9834542943489928,
+      "turnoverOneWayPerYear": 0.20403829899458667,
+      "vol": 0.3251394058139393
+     },
+     "yearly": {
+      "2016": -0.004116,
+      "2017": 0.272638,
+      "2018": -0.176335,
+      "2019": -0.017525,
+      "2020": 0.284625,
+      "2021": 0.049463,
+      "2022": -0.185288,
+      "2023": 0.038295,
+      "2024": -0.008173,
+      "2025": 0.641046,
+      "2026": 0.326833
+     }
+    },
+    "INTEGRATED_K4_LEG_BLOCK": {
+     "full": {
+      "cagr": 0.043975928166259726,
+      "cagrBeforeCost": 0.04962922182989882,
+      "costDragPerYear": 0.0053986184791770956,
+      "effectiveNMean": 39.92338238738319,
+      "excessCagr": -0.04752609750514325,
+      "maxWeightMean": 0.11534088234619073,
+      "mdd": -0.3956871167675481,
+      "months": 127,
+      "pairedMonthlyDiff": {
+       "block": 6,
+       "ci95": [
+        -0.010435828461294393,
+        0.0008992384537636316
+       ],
+       "draws": 2000,
+       "mean": -0.0044546738238069195
+      },
+      "rfPerPeriod": 0.0,
+      "rolling12mWinRate": 0.4482758620689655,
+      "rollingWinRate": {
+       "12": 0.4482758620689655,
+       "24": 0.38461538461538464,
+       "36": 0.4673913043478261,
+       "6": 0.4016393442622951,
+       "60": 0.38235294117647056
+      },
+      "sharpe": 0.30516857260025565,
+      "sortino": 0.49435428254925873,
+      "turnoverOneWayPerYear": 1.5387023965813391,
+      "vol": 0.21298101881750006
+     },
+     "last60m": {
+      "cagr": 0.0964786760611871,
+      "cagrBeforeCost": 0.10173069117097966,
+      "costDragPerYear": 0.004777346148331486,
+      "effectiveNMean": 44.080488508158304,
+      "excessCagr": -0.03160026316472786,
+      "maxWeightMean": 0.07049839715519018,
+      "mdd": -0.3487472985347654,
+      "months": 60,
+      "pairedMonthlyDiff": {
+       "block": 6,
+       "ci95": [
+        -0.015604976977837469,
+        0.0065708981929817585
+       ],
+       "draws": 2000,
+       "mean": -0.0038693858520813065
+      },
+      "rfPerPeriod": 0.0,
+      "rolling12mWinRate": 0.4897959183673469,
+      "rollingWinRate": {
+       "12": 0.4897959183673469,
+       "24": 0.5135135135135135,
+       "36": 0.52,
+       "6": 0.4909090909090909,
+       "60": 0.0
+      },
+      "sharpe": 0.4835760301821412,
+      "sortino": 0.8239940025334584,
+      "turnoverOneWayPerYear": 1.5393165811121243,
+      "vol": 0.2547177008163306
+     },
+     "yearly": {
+      "2016": -0.139408,
+      "2017": 0.134066,
+      "2018": -0.149518,
+      "2019": -0.069754,
+      "2020": 0.180576,
+      "2021": 0.091476,
+      "2022": -0.152185,
+      "2023": 0.048691,
+      "2024": 0.081572,
+      "2025": 0.590777,
+      "2026": 0.036066
+     }
+    },
+    "INTEGRATED_POLICY_MACHINE_READABLE": {
+     "full": {
+      "cagr": 0.07821454172225462,
+      "cagrBeforeCost": 0.08034864296304356,
+      "costDragPerYear": 0.0019771020848899355,
+      "effectiveNMean": 23.275246493908803,
+      "excessCagr": -0.01328748394914836,
+      "maxWeightMean": 0.17404843058850203,
+      "mdd": -0.3939037451847921,
+      "months": 127,
+      "pairedMonthlyDiff": {
+       "block": 6,
+       "ci95": [
+        -0.0031179227301080686,
+        0.00028149235935263515
+       ],
+       "draws": 2000,
+       "mean": -0.0013242542847502043
+      },
+      "rfPerPeriod": 0.0,
+      "rolling12mWinRate": 0.46551724137931033,
+      "rollingWinRate": {
+       "12": 0.46551724137931033,
+       "24": 0.4519230769230769,
+       "36": 0.5,
+       "6": 0.4016393442622951,
+       "60": 0.4411764705882353
+      },
+      "sharpe": 0.4293345549307727,
+      "sortino": 0.7482101608296646,
+      "turnoverOneWayPerYear": 0.5551644086572737,
+      "vol": 0.23888165253482188
+     },
+     "last60m": {
+      "cagr": 0.12028049698722754,
+      "cagrBeforeCost": 0.12223816608239102,
+      "costDragPerYear": 0.0017458129207837754,
+      "effectiveNMean": 23.84240613673453,
+      "excessCagr": -0.00779844223868742,
+      "maxWeightMean": 0.16768799811747762,
+      "mdd": -0.3939037451847921,
+      "months": 60,
+      "pairedMonthlyDiff": {
+       "block": 6,
+       "ci95": [
+        -0.004661440724077995,
+        0.001981524796494472
+       ],
+       "draws": 2000,
+       "mean": -0.0011483654645490578
+      },
+      "rfPerPeriod": 0.0,
+      "rolling12mWinRate": 0.5102040816326531,
+      "rollingWinRate": {
+       "12": 0.5102040816326531,
+       "24": 0.5675675675675675,
+       "36": 0.52,
+       "6": 0.4909090909090909,
+       "60": 0.0
+      },
+      "sharpe": 0.519303927679804,
+      "sortino": 0.9480319956165288,
+      "turnoverOneWayPerYear": 0.5606205408850727,
+      "vol": 0.3000701726337639
+     },
+     "yearly": {
+      "2016": -0.046234,
+      "2017": 0.230604,
+      "2018": -0.168111,
+      "2019": -0.033196,
+      "2020": 0.253337,
+      "2021": 0.062831,
+      "2022": -0.175033,
+      "2023": 0.041897,
+      "2024": 0.018537,
+      "2025": 0.627121,
+      "2026": 0.238729
+     }
+    },
+    "QUANT_ONLY_K4": {
+     "full": {
+      "cagr": 0.04389317857812314,
+      "cagrBeforeCost": 0.04949817816617119,
+      "costDragPerYear": 0.005353067245251211,
+      "effectiveNMean": 43.705121149891745,
+      "excessCagr": -0.04760884709327984,
+      "maxWeightMean": 0.10997439671879017,
+      "mdd": -0.4113334797542474,
+      "months": 127,
+      "pairedMonthlyDiff": {
+       "block": 6,
+       "ci95": [
+        -0.010380784956313217,
+        0.0007850931434085321
+       ],
+       "draws": 2000,
+       "mean": -0.004449939600735775
+      },
+      "rfPerPeriod": 0.0,
+      "rolling12mWinRate": 0.3879310344827586,
+      "rollingWinRate": {
+       "12": 0.3879310344827586,
+       "24": 0.375,
+       "36": 0.41304347826086957,
+       "6": 0.38524590163934425,
+       "60": 0.29411764705882354
+      },
+      "sharpe": 0.30349658795194207,
+      "sortino": 0.5011478808542251,
+      "turnoverOneWayPerYear": 1.529670550009814,
+      "vol": 0.21434153385157398
+     },
+     "last60m": {
+      "cagr": 0.10722893554164581,
+      "cagrBeforeCost": 0.11258875064116358,
+      "costDragPerYear": 0.004827944475508557,
+      "effectiveNMean": 48.59596530914266,
+      "excessCagr": -0.020850003684269147,
+      "maxWeightMean": 0.06378267350117688,
+      "mdd": -0.33851321140005586,
+      "months": 60,
+      "pairedMonthlyDiff": {
+       "block": 6,
+       "ci95": [
+        -0.014661264348560344,
+        0.007456452581072969
+       ],
+       "draws": 2000,
+       "mean": -0.003041544910960827
+      },
+      "rfPerPeriod": 0.0,
+      "rolling12mWinRate": 0.46938775510204084,
+      "rollingWinRate": {
+       "12": 0.46938775510204084,
+       "24": 0.5675675675675675,
+       "36": 0.6,
+       "6": 0.5272727272727272,
+       "60": 0.0
+      },
+      "sharpe": 0.5192752493061754,
+      "sortino": 0.9161483295449212,
+      "turnoverOneWayPerYear": 1.553419360078807,
+      "vol": 0.25633701211290577
+     },
+     "yearly": {
+      "2016": -0.14169,
+      "2017": 0.126178,
+      "2018": -0.159444,
+      "2019": -0.07018,
+      "2020": 0.163911,
+      "2021": 0.076763,
+      "2022": -0.147884,
+      "2023": 0.037687,
+      "2024": 0.098424,
+      "2025": 0.605324,
+      "2026": 0.067306
+     }
+    }
+   }
+  }
+ },
+ "evidenceClass": "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_KR_HISTORY",
+ "primaryComparison": "INTEGRATED_POLICY_MACHINE_READABLE vs BENCHMARK_KOSPI200_PROXY (frozen before run)",
+ "readingRule": "a difference is read only where its sign is the same under LAST_TRADE and ZERO",
+ "refCommit": "1ca604a8b7c95dd5185a26ef652c61e3c0d9ff76",
+ "returnBasis": "A: price return on both sides (no distributions) - diagnostic, not economic performance"
+}
