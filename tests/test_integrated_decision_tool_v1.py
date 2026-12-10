@@ -618,7 +618,7 @@ def test_v3_k4_runoff_keeps_held_members_up_to_cap_and_buys_none():
 
 
 # ---------------------------------------------------------------- v4: discovery routes, knowledge packets
-DISC = _load("idt_discovery", TOOL / "discovery.py")
+DISC = _load("idt_discovery_scan", TOOL / "discovery_scan.py")
 KNOW = _load("idt_knowledge", TOOL / "knowledge.py")
 
 

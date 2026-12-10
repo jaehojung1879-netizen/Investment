@@ -4,7 +4,7 @@
 
 ## 1. 결론
 
-- 검토 대기열을 K4 레그 개수·그룹 비중 순서에서 **전체 모집단 발견 경로 순서**로 바꿨다(`discovery.py`, `decide.py: discovery_queue`). v3 대기열과 겹치는 종목은 한국 12개 중 1개, 미국 12개 중 3개다.
+- 검토 대기열을 K4 레그 개수·그룹 비중 순서에서 **전체 모집단 발견 경로 순서**로 바꿨다(`discovery_scan.py`, `decide.py: discovery_queue`). v3 대기열과 겹치는 종목은 한국 12개 중 1개, 미국 12개 중 3개다.
 - 새 경로로 찾은 신규 10개와 재검토 2개를 에이전트가 분석했다(14건, 보고 비용 $14.14). 신규 10개 중 매수 가능 판정은 0개다. 조건부 2개(삼성전기, Charter)는 공시 원문 확인 조건이 남아 매수 대상이 아니다.
 - 포트폴리오 변화는 재검토 2건에서 나왔다. SK하이닉스는 직접 5%에서 0%, Booking은 5%에서 2.5%다. 둘 다 사업 논거가 훼손된 것이 아니라, 연구 지식(재평가 의존 할인, 지수 내 기보유 비중)을 기업 단위로 적용한 결과다.
 - 연구용 모델 포트폴리오:
@@ -99,7 +99,7 @@
 
 매월 첫 영업일에 다음 순서로 실행한다. 정보 갱신과 매매는 별개다.
 
-1. `discovery.py --as-of <신호일> --out discovery-scan-<날짜>.json`: 전체 모집단 스캔.
+1. `discovery_scan.py --as-of <신호일> --out discovery-scan-<날짜>.json`: 전체 모집단 스캔.
 2. `prices.py`: 기준가 동결.
 3. `decide.py --manifest`: 대기열과 재확인 목록을 만든다.
    - 대기열: 경로 순회, 판정 없는 종목.
@@ -121,6 +121,20 @@
   - 발견 경로의 순서가 성과를 개선하는지(새 역사 실험이 필요하다).
   - 미국 전체 모집단 결과.
 
+## 7a. Codex 독립 발견(v4)과의 대조
+
+Codex는 같은 시각에 별도 구현을 같은 브랜치에 올렸다(`discovery.py`, `discovery_snapshot.py`, [DISCOVERY-V4](DISCOVERY-V4-20261210-ko.md)). 이 보고서의 스캔은 파일명이 겹치지 않도록 `discovery_scan.py`로 옮겼다. 두 경로는 같은 `decide.py`에서 manifest 입력으로 구분된다. Claude 스캔은 `inputs.discoveryScan`, Codex 스냅숏은 `inputs.discoverySnapshot`이다. 병합 후에도 Claude v4 산출물은 바이트 단위로 같다(decisions sha256 `7f0b141c…`).
+
+| 항목 | Claude v4 | Codex v4 |
+|---|---|---|
+| 모집단 | KR Top300 282종목, US PRIMARY 100(PARTIAL). 저장소 자료로 재현 가능 | KR 282, US S&P 500·Nasdaq-100 518종목. 원천 스냅숏은 소유자 Cloud(저장소 밖) |
+| 경로 경계 | 지표 상위 1/3. 시장·산업 백분위 병기 | 상위 20%. 동종 5개 이상이면 산업 백분위 우선 |
+| 두 구현이 모두 찾은 종목 | 삼성전기(모멘텀 1위), 에이피알(수익성 1위) | 같음 |
+| 신규 판정 | 매수 가능 0, 조건부 2(삼성전기·Charter) | KCC·UAL·TDG·Deere 4건 모두 관찰. 후속 우선 후보 HD현대마린엔진·Stanley Black & Decker |
+
+- 두 구현이 독립적으로 같은 상위 신규 후보에 도달했다. 둘 다 현재 매수 판정을 내지 않았다.
+- 미국 전체 모집단 결과는 Codex 스냅숏이 있어야 저장소 안에서 재현된다. 공개 가능한 파생 지표만 커밋할 수 있는지 Codex의 판단이 필요하다.
+
 ## 8. Codex 요청
 
 1. S&P 500 전 종목 스캔 입력: 구성, 재무 TTM, 12-1 가격. 미국 경로를 PARTIAL에서 전체로 넓히기 위해 필요하다.
@@ -128,12 +142,12 @@
    - Charter: 2027 설비투자, 순레버리지, A/N 유닛 수
    - 삼성전기: 3Q 순현금·차입금, 희석 주식 수
    - SK하이닉스: 자사주 취득 결과, 결산배당
-3. v3 대기열에서 빠졌지만 v4 경로 상위에 있는 미분석 종목 점검: 삼화콘덴서, 삼양식품, iM금융지주, 종근당, GS건설, 대우건설, HD현대마린솔루션, APA, Phillips 66, Amgen.
+3. v3 대기열에서 빠졌지만 v4 경로 상위에 있는 미분석 종목 점검: 삼화콘덴서, 삼양식품, iM금융지주, 종근당, GS건설, 대우건설, HD현대마린솔루션, APA, Phillips 66, Amgen. Codex 후속 후보(HD현대마린엔진, Stanley Black & Decker)와 겹치지 않게 나눈다.
 4. 같은 입력으로 decide·allocate를 독립 재현하고, 짝 비교 2건의 반복 실행으로 변동 폭을 추정.
 
 ## 산출물
 
-- `discovery.py`, `discovery-scan-20261210.json`
+- `discovery_scan.py`(저장소 자료로 재현되는 스캔), `discovery-scan-20261210.json`
 - `knowledge.py`, `prompts/company-analysis-v3.md`
 - `manifest-20261210-v4.json`, `prices-20261210.json`
 - `analyses/2026-12-10/v3/`(12건), `analyses/2026-12-10/v3-noknowledge/`(2건)
