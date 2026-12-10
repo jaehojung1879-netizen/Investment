@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import sys
 from dataclasses import dataclass, field
+from math import isfinite
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -50,6 +51,9 @@ class State:
         missing = [t for t, p in self.positions.items() if p.qty and t not in prices]
         if missing:  # a held name without a price is never valued at zero
             raise KeyError(f"no price for held {missing}")
+        invalid = [t for t, p in self.positions.items() if p.qty and (not isfinite(prices[t]) or prices[t] <= 0)]
+        if invalid:
+            raise ValueError(f"invalid price for held {invalid}")
         return self.cash + sum(p.qty * prices[t] for t, p in self.positions.items())
 
     def weights(self, prices: dict) -> dict:
@@ -70,25 +74,41 @@ class State:
 
 
 def rebalance(state: State, targets: dict, prices: dict, as_of: str, *, band: float, reasons: dict | None = None,
-              cash_reserve: float = 0.002) -> dict:
+              cash_reserve: float = 0.002, tradable: set[str] | None = None,
+              etfs: set[str] | None = None) -> dict:
     """Move `state` toward target weights. Sells first, then buys within available cash.
 
     A trade smaller than `band` x portfolio value (or one share) is skipped: information is updated monthly,
     trades are not (no-trade band, a stated hypothesis). Names absent from `targets` are sold in full.
-    Returns the order list and the new state; the input state is not modified."""
+    Returns the order list and the new state; the input state is not modified.
+    When tradable is supplied, marks are still required for holdings, while pending trades remain documented."""
     reasons = reasons or {}
+    etfs = ETFS if etfs is None else etfs
     v = state.value(prices)
     new = State.from_json(state.to_json())
     orders, est_tax = [], 0.0
     tickers = sorted(set(targets) | {t for t, p in state.positions.items() if p.qty})
-    want = {}
+    want, deferred = {}, []
     for t in tickers:
         w = targets.get(t, 0.0)
-        if w > 0 and t not in prices:
-            raise KeyError(f"target {t} has no price")
+        if tradable is not None and t not in tradable:
+            have = state.positions.get(t, Position(0, 0.0)).qty
+            mark = prices.get(t)
+            desired = 0
+            if w > 0:
+                desired = round(w * v * (1 - cash_reserve) / mark) if mark and isfinite(mark) and mark > 0 else None
+            if desired != have:
+                deferred.append({"ticker": t, "currentQty": have, "targetQtyAtMark": desired,
+                                 "targetWeight": w, "reason": "NOT_TRADABLE"})
+            continue
+        if w > 0:
+            if t not in prices:
+                raise KeyError(f"target {t} has no price")
+            if not isfinite(prices[t]) or prices[t] <= 0:
+                raise ValueError(f"invalid price for target {t}")
         want[t] = round(w * v * (1 - cash_reserve) / prices[t]) if w > 0 else 0  # nearest share; buys stop at cash
     # sells
-    for t in tickers:
+    for t in want:
         have = new.positions.get(t, Position(0, 0.0)).qty
         dq = want[t] - have
         if dq >= 0:
@@ -97,7 +117,7 @@ def rebalance(state: State, targets: dict, prices: dict, as_of: str, *, band: fl
         if not full_exit and abs(dq) * prices[t] < band * v:
             continue
         q = -dq
-        r = cost_rates(state.region, as_of, t in ETFS)
+        r = cost_rates(state.region, as_of, t in etfs)
         gross = q * prices[t]
         cost = gross * r["sell"]
         gain = (prices[t] - new.positions[t].avg_cost) * q
@@ -111,13 +131,16 @@ def rebalance(state: State, targets: dict, prices: dict, as_of: str, *, band: fl
                        "cost": round(cost, 2), "realisedGain": round(gain, 2), "taxEstimate": round(tax, 2),
                        "reason": reasons.get(t, "exit" if full_exit else "reduce to target")})
     # buys, largest shortfall first
-    buys = sorted(((t, want[t] - new.positions.get(t, Position(0, 0.0)).qty) for t in tickers),
+    buys = sorted(((t, want[t] - new.positions.get(t, Position(0, 0.0)).qty) for t in want),
                   key=lambda x: -x[1] * prices[x[0]])
     for t, dq in buys:
         if dq <= 0 or dq * prices[t] < band * v:
             continue
-        r = cost_rates(state.region, as_of, t in ETFS)
+        r = cost_rates(state.region, as_of, t in etfs)
         q = min(dq, int(new.cash / (prices[t] * (1 + r["buy"]))))
+        if tradable is not None and q < dq:
+            deferred.append({"ticker": t, "remainingQty": dq - q, "targetWeight": targets[t],
+                             "reason": "INSUFFICIENT_CASH"})
         if q <= 0:
             continue
         gross = q * prices[t]
@@ -132,7 +155,25 @@ def rebalance(state: State, targets: dict, prices: dict, as_of: str, *, band: fl
     v_after = new.value(prices)
     realised = new.weights(prices)
     deviation = 0.5 * sum(abs(realised.get(t, 0) - targets.get(t, 0)) for t in set(realised) | set(targets))
-    return {"orders": orders, "state": new, "valueBefore": round(v, 2), "valueAfter": round(v_after, 2),
+    return {**({"deferred": deferred} if tradable is not None else {}),
+            "orders": orders, "state": new, "valueBefore": round(v, 2), "valueAfter": round(v_after, 2),
             "tradingCost": round(sum(o["cost"] for o in orders), 2), "taxEstimate": round(est_tax, 2),
             "turnoverOneWay": round(sum(o["gross"] for o in orders) / (2 * v), 6) if v else 0.0,
             "cashAfterPct": round(100 * new.cash / v_after, 4), "targetDeviationOneWay": round(deviation, 6)}
+
+
+def settle_cash_action(state: State, ticker: str, *, confirmed: bool, cash_per_share: float | None) -> State:
+    """Remove a held security only against confirmed cash consideration; do not invent a terminal mark."""
+    if not confirmed or cash_per_share is None or not isfinite(cash_per_share) or cash_per_share < 0:
+        raise ValueError(f"Unresolved terminal consideration for {ticker}")
+    updated = State.from_json(state.to_json())
+    holding = updated.positions.get(ticker)
+    if holding is None:
+        return updated
+    gross = cash_per_share * holding.qty
+    gain = gross - holding.avg_cost * holding.qty
+    tax = US_CAPITAL_GAINS_TAX * max(gain, 0) if state.region == "US" else 0
+    updated.cash += gross - tax
+    updated.taxes_paid += tax
+    del updated.positions[ticker]
+    return updated
