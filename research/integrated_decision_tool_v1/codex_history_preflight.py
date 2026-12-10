@@ -119,6 +119,30 @@ def audit(provider, calendar, has_mark, terminal):
     return status
 
 
+def assess_mark_retention(saved):
+    """Coverage sensitivity from the saved diagnostics; it is not a stateful fill simulation."""
+    def known_marks(window):
+        return bool(window["entry"] and window["exit"]) and all(
+            "formationBlock" not in variant and not variant["unresolvedTerminal"]
+            and all(not variant[side]["missingMark"] for side in ("entry", "exit"))
+            for variant in window["variants"].values()
+        )
+    windows = saved["windows"]
+    possible = [{"signal": row["signal"], "exit": row["exit"], "mechanicallyEligible": known_marks(row)}
+                for row in windows]
+    missing_marks = {t for row in windows for var in row["variants"].values()
+                     for side in ("entry", "exit") for t in var.get(side, {}).get("missingMark", [])
+                     if row["entry"] and row["exit"]}
+    unresolved = {t for row in windows for var in row["variants"].values() for t in var.get("unresolvedTerminal", [])}
+    return {
+        "windows": len(windows), "strict": saved["mechanicalCommonIntervals"],
+        "conditionalMarkCoverage": sum(row["mechanicallyEligible"] for row in possible),
+        "longestConditionalMarkCoverage": longest_run(possible), "codesWithRealSessionMarkGap": sorted(missing_marks),
+        "unresolvedTerminalCodes": sorted(unresolved),
+        "status": "METADATA_ONLY_BACKTEST_NOT_READY",
+    }
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--ref", required=True)
