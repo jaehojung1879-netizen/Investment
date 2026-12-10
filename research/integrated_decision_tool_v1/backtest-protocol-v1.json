@@ -1,6 +1,6 @@
 {
  "studyId": "integrated-decision-backtest-v1",
- "status": "ATTEMPT_1_CONSUMED_NO_OUTCOME_READ; ATTEMPT_2_NOT_AUTHORIZED",
+ "status": "ATTEMPT_1_CONSUMED_NO_OUTCOME_READ; ATTEMPT_2_APPROVED_20261210",
  "evidenceClass": "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_HISTORY",
  "question": "Does the integrated repeatable policy beat the investable ETFs and the quant-only control on net-of-cost, net-of-tax performance, and does the economic (AI) layer add an increment?",
  "frozenBeforeOutcomes": "2026-12-09; no historical return of any cell below has been computed or viewed for this study",
@@ -209,5 +209,10 @@
   "preOutcome": true,
   "rule": "a target name can be bought only if it has a bar on the execution date; a held name halted that day keeps its drifted weight (frozen); a held name with no trade on or after the execution date is cash (its value was settled by the R4 bound in the period of its last trade). Untradable target weight is redistributed pro rata over the tradable target names.",
   "lookAheadNote": "TERMINATED reads whether the name trades again (the same R2 dating the bounds already use). Codex's stateful engine instead dates termination from the disclosed effective date; that engine, not R5, is the candidate for an economic total-return run once terminal considerations are confirmed."
+ },
+ "attempt2Approval": {
+  "date": "2026-12-10",
+  "channel": "owner message in the Claude Code session driving PR #425: 'Approve attempt 2' (answer to: approve attempt 2 of the KR history run with R5)",
+  "scope": "one execution of this protocol with R5; primary comparison, bounds, reading rule and return basis unchanged"
  }
 }
