@@ -23,6 +23,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import re
 from pathlib import Path
 
@@ -33,6 +34,10 @@ _spec = importlib.util.spec_from_file_location(
     "apply_research_routes", ROOT / "research/investment_opportunities_v1/apply_research_routes.py")
 ROUTES = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ROUTES)
+
+_discovery_spec = importlib.util.spec_from_file_location("decision_discovery", HERE / "discovery.py")
+DISCOVERY = importlib.util.module_from_spec(_discovery_spec)
+_discovery_spec.loader.exec_module(DISCOVERY)
 
 FIN_TICKERS = ["105560.KS", "055550.KS", "086790.KS", "402340.KS", "034730.KS"]  # as in #423 join
 LEGACY_DECISION_KEYS = ("researchSupport", "counterEvidence", "againstNormalizationBearCase", "level", "verdict", "reason")
@@ -251,6 +256,30 @@ def independent_rows(theses_idx: dict, seen: set) -> list:
     return rows
 
 
+def merge_opportunity_snapshot(records, snapshot, as_of):
+    if snapshot.get("schema") != "independent-opportunity-snapshot-v4" or snapshot["asOf"] != as_of:
+        raise ValueError("Discovery snapshot schema and decision date must match the manifest")
+    by_id = {r["ticker"]: r for r in records}
+    seen = set()
+    for fact in snapshot["rows"]:
+        ticker = fact["ticker"]
+        if ticker in seen or fact["snapshot"] > as_of:
+            raise ValueError(f"Duplicate or future discovery entry: {ticker}")
+        seen.add(ticker)
+        r = by_id.get(ticker)
+        if r is None:
+            r = {"ticker": ticker, "name": fact["name"], "region": fact["region"],
+                 "groupMember": False, "groupWeight": 0.0, "legs": [], "validLegs": [], "invalidLegs": [],
+                 "mom121": None, "cluster": None}
+            records.append(r)
+        r["industry"] = fact["industry"] or r.get("industry")
+        mom = fact["metrics"].get("momentum121")
+        if mom and mom["value"] is not None:
+            r["mom121"] = mom["value"]
+        r["discoveryFacts"] = fact
+    return records
+
+
 def run(manifest_path: Path) -> dict:
     m = json.loads(manifest_path.read_text())
     inp = {k: (ROOT / v if v else None) for k, v in m["inputs"].items()}
@@ -267,16 +296,25 @@ def run(manifest_path: Path) -> dict:
     us = [ROUTES.us_record(r) for r in cand["us"]]
     seen = {r["ticker"] for r in kr + us}
     extra = independent_rows(idx, seen)
-    rows = [decide_row(r, idx.get(r["ticker"]), policy, held, exited, m["asOf"]) for r in kr + us + extra]
+    records = kr + us + extra
+    source = inp.get("discoverySnapshot")
+    if source:
+        records = merge_opportunity_snapshot(records, parse(source), m["asOf"])
+    rows = [decide_row(r, idx.get(r["ticker"]), policy, held, exited, m["asOf"]) for r in records]
 
     # Review queue: research-selected names with no thesis (more valid legs first, then weight) + expired theses.
     q = {}
     for region in ("KR", "US"):
-        pend = [r for r in rows if r["region"] == region and r["groupBook"]["member"] and r["directBook"]["level"] is None
-                and r["validLegs"]]
-        pend.sort(key=lambda r: (-len(r["validLegs"]), -(r["groupWeight"] or 0), r["ticker"]))
-        q[region] = [{"ticker": r["ticker"], "name": r["name"], "validLegs": r["validLegs"],
-                      "groupWeight": r["groupWeight"], "mom121": r["mom121"]} for r in pend[:m["reviewQueueSize"][region]]]
+        if source:
+            pool = [r["discoveryFacts"] for r in rows if r["region"] == region and "discoveryFacts" in r]
+            q[region] = DISCOVERY.review_order(pool, idx, min(m["reviewQueueSize"][region], DISCOVERY.REVIEW_LIMIT))
+        else:
+            pend = [r for r in rows if r["region"] == region and r["groupBook"]["member"]
+                    and r["directBook"]["level"] is None and r["validLegs"]]
+            pend.sort(key=lambda r: (-len(r["validLegs"]), -(r["groupWeight"] or 0), r["ticker"]))
+            q[region] = [{"ticker": r["ticker"], "name": r["name"], "validLegs": r["validLegs"],
+                          "groupWeight": r["groupWeight"], "mom121": r["mom121"]}
+                         for r in pend[:m["reviewQueueSize"][region]]]
     recheck = [{"ticker": r["ticker"], "validUntil": r["directBook"]["validUntil"]} for r in rows
                if r["directBook"].get("validUntil") and r["directBook"]["validUntil"] < m["asOf"]]
 
@@ -300,7 +338,7 @@ def run(manifest_path: Path) -> dict:
     return {
         "schema": "integrated-decisions-v1", "asOf": m["asOf"],
         "evidenceClass": "RESEARCH_DECISIONS_NOT_TARGET_WEIGHTS_NOT_A_BACKTEST",
-        "inputs": {**{key: {"path": str(p.relative_to(ROOT)), "sha256": sha256(p)} for key, p in inp.items() if p},
+        "inputs": {**{key: {"path": os.path.relpath(p, ROOT), "sha256": sha256(p)} for key, p in inp.items() if p},
                    **{f"thesisOverlay{i}": {"path": rel, "sha256": sha256(ROOT / rel)}
                       for i, rel in enumerate(m.get("thesisOverlays", []))}},
         "signalDates": {"kr": k["signalDate"], "us": u["asOf"]},

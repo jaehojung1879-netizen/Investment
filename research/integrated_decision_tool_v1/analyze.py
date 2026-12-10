@@ -19,6 +19,7 @@ import concurrent.futures as cf
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -82,8 +83,12 @@ def context(manifest_path: Path) -> dict:
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     theses = mod.load_theses(m)
+    observed = m["inputs"].get("discoveryFactOverlay")
+    facts = load_json(ROOT / observed) if observed else {}
+    if facts and facts["asOf"] != m["asOf"]:
+        raise ValueError("Company fact overlay and discovery dates must match")
     return {"manifest": m, "decisions": dec, "rows": {r["ticker"]: r for r in dec["rows"]}, "prices": prices,
-            "theses": theses, "asOf": m["asOf"]}
+            "theses": theses, "asOf": m["asOf"], "discovery": mod.DISCOVERY, "verified": facts}
 
 
 def industry_method(row: dict, thesis: dict | None) -> str:
@@ -107,6 +112,15 @@ def queue(ctx: dict, limit: int | None = None) -> list[dict]:
     """Names to analyse now, most decision-relevant first. Never 'everything from scratch'."""
     as_of, rows, theses, closes = ctx["asOf"], ctx["rows"], ctx["theses"], ctx["prices"].get("closes", {})
     tasks: dict[str, dict] = {}
+    inputs = ctx.get("manifest", {}).get("inputs", {})
+    v4 = bool(inputs.get("discoverySnapshot"))
+    new_checks = {}
+    if v4 and inputs.get("factChecks"):
+        for check in load_json(ROOT / inputs["factChecks"])["checks"]:
+            day = check["checkedOn"]
+            if day <= as_of:
+                t = check["ticker"]
+                new_checks[t] = max(day, new_checks.get(t, ""))
 
     def add(t, reason, prio):
         cur = tasks.get(t)
@@ -120,15 +134,31 @@ def queue(ctx: dict, limit: int | None = None) -> list[dict]:
         for f in d.get("falsifiers") or []:
             if f.get("state") == "TRIGGERED" and f.get("onCross", "REVIEW") == "REVIEW":
                 add(t, f"falsifier {f['id']} crossed (review)", 0)
-        if d.get("level") == 2:
+        th = theses.get(t) or {}
+        prior_date = th.get("asOf") or ""
+        event = (th.get("nextEvent") or {}).get("date") or ""
+        day_changed = new_checks.get(t, "") > prior_date or bool(prior_date < event <= as_of)
+        if d.get("level") == 2 and (not v4 or day_changed):
             add(t, "conditional: verify conditions for promotion or demotion", 1)
         if d.get("validUntil") and d["validUntil"] < as_of:
             add(t, f"thesis expired {d['validUntil']}", 2)
-        th = theses.get(t)
         ref = ((th or {}).get("referencePrice") or {}).get("value")
         px = (closes.get(t) or {}).get("close")
         if ref and px and abs(px / ref - 1) >= PRICE_MOVE_REVIEW:
             add(t, f"price moved {px / ref - 1:+.0%} since thesis reference", 2)
+    if v4:
+        selected = []
+        for region in ("KR", "US"):
+            discoveries = ctx["decisions"]["reviewQueue"].get(region, [])
+            existing = sorted((x for t, x in tasks.items() if rows[t]["region"] == region),
+                              key=lambda x: (x["priority"], x["ticker"]))
+            cap = min(ctx["manifest"]["reviewQueueSize"][region], ctx["discovery"].REVIEW_LIMIT)
+            new = [{"ticker": q["ticker"], "name": q["name"], "reason": q["route"], "priority": 3}
+                   for q in discoveries]
+            if cap > 0:
+                followup = existing[:min(2, cap)]
+                selected.extend((followup + new + existing[len(followup):])[:cap])
+        return selected[:limit] if limit is not None else selected
     for region in ("KR", "US"):
         for q in ctx["decisions"]["reviewQueue"].get(region, []):
             add(q["ticker"], "new research-selected candidate without analysis", 3)
@@ -151,6 +181,8 @@ def packet(ctx: dict, ticker: str, reason: str = "") -> dict:
         alts = [a for a in alts if ticker not in a] + (["cash (KRW deposit)"] if region == "KR" else ["cash (USD T-bill)"])
     look = {k: r.get(k) for k in ("groupWeight", "spyWeight", "qqqWeight", "ndxMomentumWeight", "kospi200ProxyWeight")
             if r.get(k) is not None}
+    if ctx.get("manifest", {}).get("inputs", {}).get("discoverySnapshot"):
+        return discovery_packet(ctx, r, px, meth, alts, etf, reason)
     if not ARM["knowledge"]:
         # paired control: the same asset, price, alternatives and output discipline, none of the repository's research
         return {"schema": "analysis-packet-v1-noknowledge", "asOf": ctx["asOf"], "ticker": ticker, "name": r.get("name"),
@@ -168,6 +200,51 @@ def packet(ctx: dict, ticker: str, reason: str = "") -> dict:
         "priorDecision": {k: r["directBook"].get(k) for k in ("level", "status", "action", "conditions", "falsifiers")}
         if r.get("directBook") else None,
     }
+
+
+def discovery_packet(ctx, r, price, method, alternatives, etf, reason):
+    d = ctx["discovery"]
+    snapshot = r.get("discoveryFacts", {})
+    universe = [v["discoveryFacts"] for v in ctx["rows"].values() if "discoveryFacts" in v]
+    method = d.analysis_method(snapshot, method) if snapshot else method
+    ticker = r["ticker"]
+    verified = ctx.get("verified", {})
+    updates = verified.get("companies", {}).get(ticker, {})
+    additions = [a for a in updates.get("observations", []) if a["availableOn"] <= ctx["asOf"]]
+    quote = updates.get("priceRef")
+    if quote and quote["date"] <= ctx["asOf"]:
+        price = quote
+    fact_path = ctx["manifest"]["inputs"].get("factChecks")
+    checks = load_json(ROOT / fact_path)["checks"] if fact_path else []
+    facts = {"data": {k: v for k, v in snapshot.items() if k not in {"discovery"}},
+             "priceRef": price or snapshot.get("snapshotPrice"),
+             "factChecks": [c for c in checks if c["ticker"] == ticker and c["checkedOn"] <= ctx["asOf"]],
+             "verifiedAdditions": additions, "businessPeerIdeas": updates.get("businessPeerIdeas", []),
+             "comparatorScenarios": verified.get("comparators", {}).get(r["region"], []),
+             "peers": d.peer_facts(snapshot, universe, ctx["theses"]) if snapshot else [],
+             "alternatives": alternatives, "comparisonMonths": 24,
+             "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+             "industryMethod": method}
+    packet = {"schema": "analysis-packet-discovery-v4", "asOf": ctx["asOf"], "ticker": ticker,
+              "name": r["name"], "region": r["region"], "assetType": "ETF" if etf else "STOCK",
+              "commonFacts": facts, "commonFactsSha256": d.stamp(facts), "priceRef": facts["priceRef"],
+              "industryMethod": method, "alternatives": alternatives,
+              "inputUse": "Use the frozen commonFacts first. In a paired comparison set the same no-new-source budget.",
+              "instructions": "Compare both to cash and the same-horizon ETF. State required earnings, adverse evidence, "
+                              "no-rerating case and falsifiers. Identify facts versus future assumptions. "
+                              "List researchApplied entries with evidenceId and changedDecision when the research arm supplies evidence."}
+    if ARM["knowledge"]:
+        kp = load_json(KNOWLEDGE)
+        packet["research"] = {**d.economic_context(snapshot or {"discovery": {}}, method),
+                              "routeReason": reason,
+                              "industryMethodGuide": kp["industryMethods"].get(method, kp["industryMethods"]["GENERIC"])}
+    return packet
+
+
+def run_record_dir(ctx):
+    if ctx.get("manifest", {}).get("inputs", {}).get("discoverySnapshot"):
+        return ROOT / ctx["manifest"]["output"] / ("analysis-records" + arm_suffix())
+    return record_dir(ctx["asOf"])
 
 
 # ------------------------------------------------------------------------------------------ validate / ingest
@@ -303,28 +380,44 @@ def extract_json(text: str) -> dict:
 def ingest(ctx: dict, analysis: dict, *, raw: str, pkt: dict, runner: str, started: str) -> dict:
     as_of = ctx["asOf"]
     errs = validate(analysis, as_of)
-    rec_dir = record_dir(as_of)
+    if pkt.get("schema") == "analysis-packet-discovery-v4":
+        if analysis.get("ticker") != pkt["ticker"]:
+            errs.append("agent ticker does not match discovery packet")
+        allowed = {e["id"] for e in (pkt.get("research") or {}).get("evidence", [])}
+        applied = analysis.get("researchApplied", [])
+        if not isinstance(applied, list) or any(
+                not isinstance(x, dict) or x.get("evidenceId") not in allowed or not x.get("changedDecision")
+                for x in applied):
+            errs.append("researchApplied must cite an evidenceId from the packet and explain its effect")
+    rec_dir = run_record_dir(ctx)
     rec_dir.mkdir(parents=True, exist_ok=True)
-    rel = str((rec_dir / f"{pkt['ticker']}.json").relative_to(ROOT))
+    destination = rec_dir / f"{pkt['ticker']}.json"
+    rel = os.path.relpath(destination, ROOT)
     record = {"schema": "analysis-run-record-v1", "promptVersion": PROMPT_VERSION, "asOf": as_of, "ticker": pkt["ticker"], "runner": runner,
               "startedAt": started, "promptSha256": sha256(PROMPT), "knowledgePackSha256": sha256(KNOWLEDGE),
               "packetSha256": sha256_bytes(json.dumps(pkt, sort_keys=True, ensure_ascii=False).encode()),
               "packet": pkt, "rawResponseSha256": sha256_bytes(raw.encode()), "rawResponse": raw,
               "valid": not errs, "errors": errs, "analysis": analysis,
               "diffVsPrior": diff_vs_prior(analysis, ctx["theses"].get(pkt["ticker"]))}
-    (ROOT / rel).write_text(json.dumps(record, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    if pkt.get("schema") == "analysis-packet-discovery-v4":
+        record["commonFactsSha256"] = pkt["commonFactsSha256"]
+        record["researchApplied"] = analysis.get("researchApplied", [])
+    destination.write_text(json.dumps(record, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     return {"ticker": pkt["ticker"], "valid": not errs, "errors": errs, "record": rel}
 
 
-def build_overlay(as_of: str) -> Path:
+def build_overlay(as_of: str, ctx=None) -> Path:
     """All valid run records of one date -> a deterministic thesis overlay decide.py reads."""
     theses = []
-    for p in sorted(record_dir(as_of).glob("*.json")):
+    directory = run_record_dir(ctx) if ctx else record_dir(as_of)
+    for p in sorted(directory.glob("*.json")):
         rec = load_json(p)
         if rec["valid"]:
-            theses.append(to_thesis(rec["analysis"], str(p.relative_to(ROOT))))
+            theses.append(to_thesis(rec["analysis"], os.path.relpath(p, ROOT)))
     tag = "" if PROMPT_VERSION == "v1" else f"-{PROMPT_VERSION}{arm_suffix()}"
     out = HERE / f"theses-overlay-{as_of.replace('-', '')}{tag}.json"
+    if ctx and ctx["manifest"]["inputs"].get("discoverySnapshot"):
+        out = directory.parent / f"theses-overlay-discovery-v4{arm_suffix()}.json"
     out.write_text(json.dumps({"schema": "thesis-overlay-v1", "asOf": as_of, "theses": theses},
                               ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     return out
@@ -346,13 +439,15 @@ def run_claude_cli(prompt_text: str, timeout: int = 1800, max_turns: int = 60) -
 
 
 def run(ctx: dict, tickers: list[str], reasons: dict, runner: str, workers: int, repair: bool = True) -> list[dict]:
+    if ctx.get("manifest", {}).get("inputs", {}).get("discoverySnapshot"):
+        raise SystemExit("Use the v4 packet/ingest path in the approved private workspace")
     if runner != "claude-cli":
         raise SystemExit("only runner claude-cli is automated; an interactive agent writes JSON and calls ingest")
     prompt = PROMPT.read_text()
 
     def one(t):
         pkt = packet(ctx, t, reasons.get(t, ""))
-        prior = record_dir(ctx["asOf"]) / f"{t}.json"
+        prior = run_record_dir(ctx) / f"{t}.json"
         if prior.exists() and load_json(prior)["valid"]:
             return {"ticker": t, "skipped": "valid record already stored"}
         if repair and prior.exists() and not load_json(prior)["valid"]:
@@ -419,7 +514,7 @@ def main(argv=None) -> None:
     ARM["knowledge"] = not a.no_knowledge
     ctx = context(Path(a.manifest))
     if a.mode == "overlay":
-        print(build_overlay(ctx["asOf"]))
+        print(build_overlay(ctx["asOf"], ctx))
         return
     q = queue(ctx, a.limit)
     if a.mode == "queue":
