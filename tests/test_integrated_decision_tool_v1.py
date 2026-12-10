@@ -229,8 +229,11 @@ def test_role_map_rejects_refuted_study_as_discovery_and_bad_reference():
 
 
 # ---------------------------------------------------------------- backtest runner gates
-def test_execute_refuses_without_owner_authorization():
-    assert not RUNNER.AUTH_PATH.exists()
+def test_execute_refuses_a_second_run_or_a_run_without_matching_authorization():
+    # Before approval there is no authorization file; after the one approved run the lock exists and the protocol
+    # records the result, so the pinned hashes no longer match. Either way a further execute must refuse.
+    if RUNNER.AUTH_PATH.exists():
+        assert RUNNER.LOCK_PATH.exists()
     with pytest.raises(SystemExit, match="REFUSED"):
         RUNNER.execute("HEAD", "2016-01-01", None)
 
