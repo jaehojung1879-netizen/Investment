@@ -615,3 +615,84 @@ def test_v3_k4_runoff_keeps_held_members_up_to_cap_and_buys_none():
     assert "999999.KS" not in tg["targets"]
     small = alloc.build_targets("KR", 1e8, ctx, held_direct={}, held_group={k4[2]: 0.04})
     assert small["strategyWeight"] == pytest.approx(0.04)  # below the cap: kept as is, nothing added
+
+
+# ---------------------------------------------------------------- v4: discovery routes, knowledge packets
+DISC = _load("idt_discovery", TOOL / "discovery.py")
+KNOW = _load("idt_knowledge", TOOL / "knowledge.py")
+
+
+def _kr_frame():
+    import pandas as pd
+    base = {"industry": "IND", "ocf_me": 0.1, "ope_be": 0.2, "ret_12_1": 0.1, "opChangeToPrice": 0.01,
+            "financial": False, "accountingClass": None}
+    rows = []
+    for i in range(12):
+        r = {**base, "ticker": f"{i:06d}.KS", "name": f"N{i}", "ocf_me": 0.01 * i, "ret_12_1": 0.1 * i - 0.5,
+             "ope_be": 0.05 * i, "opChangeToPrice": 0.002 * i}
+        r["valueMetric"], r["profitMetric"] = r["ocf_me"], r["ope_be"]
+        rows.append(r)
+    rows[11].update(accountingClass="HOLDCO", valueMetric=None, profitMetric=None, opChangeToPrice=None)
+    return pd.DataFrame(rows)
+
+
+def test_discovery_route_keeps_strength_and_skips_unmeasured_holdco():
+    df = _kr_frame()
+    v = DISC.route_members(df, "KR_VALUE")
+    assert "000011.KS" not in set(v.ticker)  # holdco: no value metric, not a zero
+    assert list(v.value) == sorted(v.value, reverse=True) and v.mktPct.iloc[0] == 1.0
+    assert set(v.columns) >= {"value", "mktPct", "indPct", "evidenceLevel"}
+
+
+def test_review_queue_is_route_round_robin_and_skips_names_with_a_thesis():
+    df = _kr_frame()
+    q = DISC.review_queue(df, "KR", analysed={"000010.KS"}, size=4)
+    assert "000010.KS" not in [x["ticker"] for x in q]
+    order = sorted((r for r, v in DISC.ROUTES.items() if v[0] == "KR"),
+                   key=lambda r: (DISC.EVIDENCE_ORDER[DISC.ROUTES[r][3]], r))
+    assert [x["foundBy"] for x in q][:2] == order[:2]
+    assert len({x["ticker"] for x in q}) == len(q)
+
+
+def test_accounting_class_uses_424_list_and_group_parents():
+    assert DISC.accounting_class("105560.KS", "KB금융") == "BANK"
+    assert DISC.accounting_class("000210.KS", "DL") == "HOLDCO"
+    assert DISC.accounting_class("999999.KS", "어떤홀딩스") == "HOLDCO"
+    assert DISC.accounting_class("005930.KS", "삼성전자") is None
+
+
+def test_knowledge_applied_must_cover_exactly_the_packet_items():
+    pkt = {"applicableKnowledge": [{"id": "A"}, {"id": "B"}]}
+    ok = {"knowledgeApplied": [{"id": "A", "effect": "CONFIRMED", "how": "x"},
+                               {"id": "B", "effect": "NOT_DECISIVE", "how": "y"}]}
+    assert KNOW.validate_knowledge_applied(ok, pkt) == []
+    bad = {"knowledgeApplied": [{"id": "A", "effect": "MAYBE", "how": ""}, {"id": "C", "effect": "CONFIRMED", "how": "z"}]}
+    errs = KNOW.validate_knowledge_applied(bad, pkt)
+    assert any("misses B" in e for e in errs) and any("cites C" in e for e in errs)
+    assert any("effect MAYBE" in e for e in errs) and any("without how" in e for e in errs)
+
+
+def test_knowledge_items_carry_evidence_and_failure_conditions_not_weights():
+    items = KNOW.packet_items({"ret_12_1": -0.2}, "MEMORY", [{"route": "KR_VALUE"}], 0.3, "STOCK")
+    ids = {i["id"] for i in items}
+    assert {"VALUE_PRICE_VS_CASH_EARNINGS_BOOK", "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"} <= ids
+    for i in items:
+        assert i["failureConditions"] and i["basis"]
+        assert not ({"weight", "score"} & set(i))
+
+
+def test_v3_packets_give_both_arms_the_same_facts():
+    an = _load("idt_analyze_v3", TOOL / "analyze.py")
+    ctx = an.context(TOOL / "manifest-20261210-v4.json")
+    an.set_prompt_version("v3")
+    try:
+        an.ARM["knowledge"] = True
+        k = an.packet(ctx, "009150.KS", "q")
+        an.ARM["knowledge"] = False
+        n = an.packet(ctx, "009150.KS", "q")
+    finally:
+        an.ARM["knowledge"] = True
+        an.set_prompt_version("v2")
+    assert k["facts"] == n["facts"] and k["priceRef"] == n["priceRef"] and k["alternatives"] == n["alternatives"]
+    assert k["facts"]["discovery"][0]["route"] == "KR_MOMENTUM"
+    assert "applicableKnowledge" in k and "applicableKnowledge" not in n and "priorThesis" not in n

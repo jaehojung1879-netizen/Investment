@@ -251,6 +251,65 @@ def independent_rows(theses_idx: dict, seen: set) -> list:
     return rows
 
 
+def thesis_summary(th: dict | None) -> dict | None:
+    """The comparable part of a thesis: scenario returns with their horizon, best horizon, and (v3 prompt) why the
+    name was found, what it is worth without re-rating and how the applied research moved the judgment."""
+    if not th or not th.get("scenarioGrid"):
+        return None
+    grid = {g["name"]: {"months": g.get("horizonMonths"), "totalReturn": g.get("impliedTotalReturn")}
+            for g in th["scenarioGrid"]}
+    ka = th.get("knowledgeApplied") or []
+    return {"scenarios": grid, "bestHorizonMonths": th.get("bestHorizonMonths"),
+            "whyDiscovered": (th.get("discovery") or {}).get("whyDiscovered"),
+            "valueWithoutRerating": th.get("valueWithoutRerating"),
+            "knowledgeEffects": {e: sorted(k["id"] for k in ka if k.get("effect") == e)
+                                 for e in sorted({k.get("effect") for k in ka})} or None,
+            "referencePrice": (th.get("referencePrice") or {}).get("value"),
+            "referenceDate": (th.get("referencePrice") or {}).get("date")}
+
+
+def discovery_queue(scan_path: Path, idx: dict, rows: list, sizes: dict) -> tuple[dict, dict]:
+    """Queue and selection ledger from the discovery scan. The ledger keeps each route's own metric value and
+    market / industry percentile (no combined score) beside the name's current thesis state."""
+    import pandas as pd
+    spec = importlib.util.spec_from_file_location("discovery_for_decide", HERE / "discovery.py")
+    disc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(disc)
+    scan = json.loads(scan_path.read_text())
+    by_row = {r["ticker"]: r for r in rows}
+    analysed = set(idx)
+    q, ledger = {}, {}
+    for region in ("KR", "US"):
+        df = pd.DataFrame(scan["rows"][region])
+        q[region] = disc.review_queue(df, region, analysed, sizes[region])
+        found = {}
+        for route, v in disc.ROUTES.items():
+            if v[0] != region:
+                continue
+            for x in disc.route_members(df, route).itertuples():
+                found.setdefault(x.ticker, {"name": x.name, "industry": x.industry, "routes": []})["routes"].append(
+                    {"route": route, "evidenceLevel": v[3], "metric": v[1], "value": round(float(x.value), 6),
+                     "mktPct": round(float(x.mktPct), 4),
+                     "indPct": round(float(x.indPct), 4) if pd.notna(x.indPct) else None})
+        for r in rows:  # independent theses the routes did not find still compete for the same capital
+            if r["region"] == region and r["directBook"]["level"] in (1, 2) and r["ticker"] not in found:
+                found[r["ticker"]] = {"name": r["name"], "industry": r.get("industry"), "routes": []}
+        out = []
+        for t, f in found.items():
+            r = by_row.get(t)
+            th = idx.get(t)
+            out.append({"ticker": t, "name": f["name"], "industry": f["industry"], "routes": f["routes"],
+                        "thesis": (th or {}).get("status"), "reviewDepth": (th or {}).get("reviewDepth"),
+                        "level": r["directBook"]["level"] if r else None,
+                        "action": r["directBook"]["action"] if r else "NOT_A_CANDIDATE_ROW",
+                        "groupMember": bool(r and r["groupBook"]["member"]),
+                        "thesisSummary": thesis_summary(th)})
+        out.sort(key=lambda e: (e["level"] or 9, -len(e["routes"]), e["ticker"]))
+        ledger[region] = {"scope": scan["coverage"][region]["scope"], "found": len(out),
+                          "withThesis": sum(e["thesis"] is not None for e in out), "rows": out}
+    return q, ledger
+
+
 def run(manifest_path: Path) -> dict:
     m = json.loads(manifest_path.read_text())
     inp = {k: (ROOT / v if v else None) for k, v in m["inputs"].items()}
@@ -269,9 +328,14 @@ def run(manifest_path: Path) -> dict:
     extra = independent_rows(idx, seen)
     rows = [decide_row(r, idx.get(r["ticker"]), policy, held, exited, m["asOf"]) for r in kr + us + extra]
 
-    # Review queue: research-selected names with no thesis (more valid legs first, then weight) + expired theses.
+    # Review queue. v4 (manifest inputs.discoveryScan): independent discovery routes over the whole scanned
+    # population, round robin by route evidence level, names without a thesis only (discovery.review_queue).
+    # Earlier manifests: research-selected names with no thesis ordered by valid legs, then group weight.
     q = {}
-    for region in ("KR", "US"):
+    ledger = None
+    if inp.get("discoveryScan"):
+        q, ledger = discovery_queue(inp["discoveryScan"], idx, rows, m["reviewQueueSize"])
+    for region in (() if inp.get("discoveryScan") else ("KR", "US")):
         pend = [r for r in rows if r["region"] == region and r["groupBook"]["member"] and r["directBook"]["level"] is None
                 and r["validLegs"]]
         pend.sort(key=lambda r: (-len(r["validLegs"]), -(r["groupWeight"] or 0), r["ticker"]))
@@ -310,6 +374,7 @@ def run(manifest_path: Path) -> dict:
                    "groupOnly": sum(r["directBook"]["action"] == "GROUP_ONLY" for r in rows)},
         "clusterOverlapAmongLevel1And2": {c: ts for c, ts in sorted(clusters.items()) if len(ts) > 1},
         "reviewQueue": q, "recheck": recheck, "diffVsPrevious": diff, "rows": rows,
+        **({"selectionLedger": ledger} if ledger is not None else {}),
     }
 
 
@@ -328,6 +393,21 @@ def report(out: dict) -> str:
     L += ["", "## 검토 대기열", ""]
     for reg, items in out["reviewQueue"].items():
         L.append(f"- {reg}: " + ", ".join(f"{x['name']}({x['ticker']})" for x in items))
+    for reg, led in (out.get("selectionLedger") or {}).items():
+        L += ["", f"## 선택 장부 {reg} ({led['scope']}; 경로 발견 {led['found']}, 그중 판정 {led['withThesis']})", "",
+              "경로별 값은 지표 원값 / 시장 백분위 / 산업 백분위. 합산 점수 없음.", "",
+              "| 종목 | 경로 | 판정 | 수준 | 행동 | 약세/기준/강세 (개월) |", "|---|---|---|---:|---|---|"]
+        for e in led["rows"]:
+            if e["thesis"] is None and len(e["routes"]) < 2:
+                continue
+            rt = "; ".join(f"{x['route'][3:]} {x['value']:.3g}/{x['mktPct']:.2f}/"
+                           f"{'' if x['indPct'] is None else format(x['indPct'], '.2f')}" for x in e["routes"]) or "독립"
+            ts = e["thesisSummary"]
+            sc = ("" if not ts else " / ".join(
+                f"{(ts['scenarios'].get(k) or {}).get('totalReturn', 0):+.0%}" for k in ("bear", "base", "bull"))
+                + f" ({(ts['scenarios'].get('base') or {}).get('months')})")
+            L.append(f"| {e['name']} ({e['ticker']}) | {rt} | {e['thesis'] or ''} | {e['level'] or ''} | "
+                     f"{e['action']} | {sc} |")
     L += ["", "## 이전 판정 대비 변경", "", "| 종목 | 이전 | 현재 | 사유 |", "|---|---:|---:|---|"]
     L += [f"| {x['name']} ({x['ticker']}) | {x['previousLevel']} | {x['level']} | {x['reason']} |" for x in out["diffVsPrevious"]]
     return "\n".join(L) + "\n"

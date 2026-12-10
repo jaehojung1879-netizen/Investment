@@ -21,6 +21,7 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -47,6 +48,22 @@ CLUSTER_METHOD = {"AI_MEMORY": "MEMORY", "BANK": "BANK", "BANKS": "BANK", "SHIPB
 
 
 ARM = {"knowledge": True}  # False: the paired no-research-knowledge arm (same prompt, budget, tickers, validator)
+
+
+def set_prompt_version(v: str) -> None:
+    """v3 (policy v4): discovery facts for both arms, company-specific applicable knowledge for the knowledge arm."""
+    global PROMPT_VERSION, PROMPT
+    PROMPT_VERSION = v
+    PROMPT = HERE / f"prompts/company-analysis-{v}.md"
+
+
+def _mod(name, path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def arm_suffix() -> str:
@@ -82,8 +99,28 @@ def context(manifest_path: Path) -> dict:
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     theses = mod.load_theses(m)
-    return {"manifest": m, "decisions": dec, "rows": {r["ticker"]: r for r in dec["rows"]}, "prices": prices,
-            "theses": theses, "asOf": m["asOf"]}
+    ctx = {"manifest": m, "decisions": dec, "rows": {r["ticker"]: r for r in dec["rows"]}, "prices": prices,
+           "theses": theses, "asOf": m["asOf"], "scan": None, "routesOf": {}, "factChecks": {}}
+    if m["inputs"].get("discoveryScan"):
+        disc = _mod("idt_discovery_for_analyze", HERE / "discovery.py")
+        import pandas as pd
+        scan = load_json(ROOT / m["inputs"]["discoveryScan"])
+        ctx["scan"] = {r["ticker"]: r for mk in ("KR", "US") for r in scan["rows"][mk]}
+        for mk in ("KR", "US"):
+            df = pd.DataFrame(scan["rows"][mk])
+            for route, v in disc.ROUTES.items():
+                if v[0] != mk:
+                    continue
+                for x in disc.route_members(df, route).itertuples():
+                    ctx["routesOf"].setdefault(x.ticker, []).append(
+                        {"route": route, "metric": v[1], "value": x.value, "mktPct": round(x.mktPct, 4),
+                         "indPct": round(x.indPct, 4) if x.indPct == x.indPct else None, "evidenceLevel": v[3],
+                         "meaning": v[4]})
+    if m["inputs"].get("factChecks"):
+        for c in load_json(ROOT / m["inputs"]["factChecks"])["checks"]:
+            ctx["factChecks"].setdefault(c["ticker"], []).append(
+                {k: c.get(k) for k in ("conditionPrefix", "status", "value", "source", "checkedOn")})
+    return ctx
 
 
 def industry_method(row: dict, thesis: dict | None) -> str:
@@ -92,6 +129,8 @@ def industry_method(row: dict, thesis: dict | None) -> str:
     cl = (thesis or {}).get("cluster") or row.get("cluster")
     if cl in CLUSTER_METHOD:
         return CLUSTER_METHOD[cl]
+    if row.get("accountingClass") == "INSURANCE":  # #424 accounting class (scan row): an insurer is not a bank
+        return "INSURANCE"
     ind = (row.get("industry") or row.get("sector") or "").upper()
     for key, meth in (("BANK", "BANK"), ("FINANC", "BANK"), ("INSUR", "INSURANCE"), ("ENERGY", "ENERGY_E&P"),
                       ("HEALTH", "PHARMA"), ("PHARMA", "PHARMA"), ("TRANSPORT", "SHIPBUILDING"),
@@ -143,7 +182,7 @@ def packet(ctx: dict, ticker: str, reason: str = "") -> dict:
                                     "region": etf[1] if etf else ("KR" if ticker.endswith(".KS") else "US")}
     th = ctx["theses"].get(ticker)
     kp = load_json(KNOWLEDGE)
-    meth = "INDEX" if etf else industry_method(r, th)
+    meth = "INDEX" if etf else industry_method({**((ctx.get("scan") or {}).get(ticker) or {}), **r}, th)
     px = ctx["prices"].get("closes", {}).get(ticker)
     region = r.get("region")
     alts = ["KODEX 200 (069500)"] if region == "KR" else ["SPY", "QQQ", "SPMO"]
@@ -151,6 +190,8 @@ def packet(ctx: dict, ticker: str, reason: str = "") -> dict:
         alts = [a for a in alts if ticker not in a] + (["cash (KRW deposit)"] if region == "KR" else ["cash (USD T-bill)"])
     look = {k: r.get(k) for k in ("groupWeight", "spyWeight", "qqqWeight", "ndxMomentumWeight", "kospi200ProxyWeight")
             if r.get(k) is not None}
+    if PROMPT_VERSION == "v3":
+        return packet_v3(ctx, ticker, reason, r, th, kp, meth, px, region, alts, look, etf)
     if not ARM["knowledge"]:
         # paired control: the same asset, price, alternatives and output discipline, none of the repository's research
         return {"schema": "analysis-packet-v1-noknowledge", "asOf": ctx["asOf"], "ticker": ticker, "name": r.get("name"),
@@ -168,6 +209,53 @@ def packet(ctx: dict, ticker: str, reason: str = "") -> dict:
         "priorDecision": {k: r["directBook"].get(k) for k in ("level", "status", "action", "conditions", "falsifiers")}
         if r.get("directBook") else None,
     }
+
+
+def packet_v3(ctx, ticker, reason, r, th, kp, meth, px, region, alts, look, etf) -> dict:
+    """FACTS go to both arms (discovery routes with values and percentiles, the scan row, sourced fact checks); the
+    knowledge arm adds only the research that applies to this company, the industry method guide and the prior view."""
+    know = _mod("idt_knowledge", HERE / "knowledge.py")
+    scan_row = (ctx.get("scan") or {}).get(ticker) or {}
+    routes = ctx.get("routesOf", {}).get(ticker, [])
+    facts = {"discovery": routes or [{"route": "INDEPENDENT_OR_PRIOR_THESIS", "note": "no scan route; queued by " + (reason or "prior thesis")}],
+             "quantPosition": scan_row or None,
+             "verifiedFacts": ctx.get("factChecks", {}).get(ticker, [])}
+    base = {"asOf": ctx["asOf"], "ticker": ticker, "name": r.get("name"), "region": region,
+            "assetType": "ETF" if etf else "STOCK", "priceRef": px, "alternatives": alts, "industryMethod": meth,
+            "facts": facts}
+    if not ARM["knowledge"]:
+        return {"schema": "analysis-packet-v3-noknowledge", **base}
+    lt = max([v for v in look.values() if isinstance(v, (int, float))] or [0.0]) or None
+    items = know.packet_items({**r, **scan_row}, meth, routes, lt, base["assetType"])
+    return {"schema": "analysis-packet-v3", **base, "trigger": reason, "lookThrough": look,
+            "industryMethodGuide": kp["industryMethods"].get(meth, kp["industryMethods"]["GENERIC"]),
+            "applicableKnowledge": items, "priorThesis": th,
+            "priorDecision": {k: r["directBook"].get(k) for k in ("level", "status", "action", "conditions", "falsifiers")}
+            if r.get("directBook") else None}
+
+
+def validate_v3(a: dict, pkt: dict) -> list[str]:
+    know = _mod("idt_knowledge", HERE / "knowledge.py")
+    errs = [f"missing {k}" for k in ("discovery", "knowledgeApplied", "valueWithoutRerating", "peerComparison")
+            if k not in a]
+    if errs:
+        return errs
+    if not isinstance(a["discovery"], dict) or not (a["discovery"].get("whyDiscovered") or "").strip():
+        errs.append("discovery.whyDiscovered empty")
+    if pkt.get("applicableKnowledge"):
+        errs += know.validate_knowledge_applied(a, pkt)
+    elif a["knowledgeApplied"]:
+        errs.append("knowledgeApplied must be empty when the packet carries no knowledge")
+    return errs
+
+
+def validate_full(a: dict, as_of: str, pkt: dict) -> list[str]:
+    if "parseError" in a:
+        return [a["parseError"]]
+    errs = validate(a, as_of)
+    if PROMPT_VERSION == "v3" and not any(e.startswith("missing ") for e in errs):
+        errs += validate_v3(a, pkt)
+    return errs
 
 
 # ------------------------------------------------------------------------------------------ validate / ingest
@@ -275,7 +363,8 @@ def to_thesis(a: dict, record_path: str) -> dict:
         th["conditionTypes"] = [c.get("type") for c in typed]
         th["conditions"] = [f"[{c.get('type')}] {c.get('text')}" + (f" (by {c['by']})" if c.get("by") else "")
                             for c in typed]
-    for k in ("assetType", "currentImplied", "cyclePosition", "dilutionAndReinvestment", "bestHorizonMonths"):
+    for k in ("assetType", "currentImplied", "cyclePosition", "dilutionAndReinvestment", "bestHorizonMonths",
+              "discovery", "knowledgeApplied", "valueWithoutRerating", "peerComparison"):
         if k in a:
             th[k] = a[k]
     if PROMPT_VERSION != "v1":
@@ -302,7 +391,7 @@ def extract_json(text: str) -> dict:
 
 def ingest(ctx: dict, analysis: dict, *, raw: str, pkt: dict, runner: str, started: str) -> dict:
     as_of = ctx["asOf"]
-    errs = validate(analysis, as_of)
+    errs = validate_full(analysis, as_of, pkt)
     rec_dir = record_dir(as_of)
     rec_dir.mkdir(parents=True, exist_ok=True)
     rel = str((rec_dir / f"{pkt['ticker']}.json").relative_to(ROOT))
@@ -378,7 +467,7 @@ def run(ctx: dict, tickers: list[str], reasons: dict, runner: str, workers: int,
         except (ValueError, json.JSONDecodeError) as e:
             analysis = {"ticker": t, "parseError": str(e)}
         runner = f"claude-cli headless, web tools only, turns={res['turns']}, reportedCostUsd={res['costUsd']}"
-        errs = validate(analysis, ctx["asOf"]) if "parseError" not in analysis else [analysis["parseError"]]
+        errs = validate_full(analysis, ctx["asOf"], pkt)
         if errs and repair:
             # one repair round: the agent gets its own JSON and the validator's errors, nothing else
             fix = (prompt + "\n\n## 패킷\n" + json.dumps(pkt, ensure_ascii=False, indent=1)
@@ -413,10 +502,12 @@ def main(argv=None) -> None:
     ap.add_argument("--runner", default="claude-cli")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--file", default=None, help="agent JSON for ingest")
+    ap.add_argument("--prompt-version", default="v2", choices=["v2", "v3"])
     ap.add_argument("--no-knowledge", action="store_true",
                     help="paired control arm: strip research knowledge, routes and prior theses from the packet")
     a = ap.parse_args(argv)
     ARM["knowledge"] = not a.no_knowledge
+    set_prompt_version(a.prompt_version)
     ctx = context(Path(a.manifest))
     if a.mode == "overlay":
         print(build_overlay(ctx["asOf"]))

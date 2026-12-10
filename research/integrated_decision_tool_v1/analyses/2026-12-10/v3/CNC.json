@@ -1,0 +1,576 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "State Medicaid rates (2026 composite about 5%; just over 40% of revenue reprices on 1/1) and Marketplace/MA pricing → HBR (2026 consolidated guide 90.4–91.1%; Medicaid about 93.5%) → adjusted pre-tax margin → subsidiary statutory surplus → dividends up to the parent (parent cash was only $175M at Q3) → deleveraging first (debt $18.5B at end-2024 → $15.0B at 10/27/2026, debt-to-cap 41.1%) → share buybacks after that ($57M YTD 2026 vs $473M in 2025). The chain is verified only up to adjusted EPS. The step from parent cash to shareholders is not yet verified for 2027.",
+  "changesVsPrior": "No prior thesis (priorThesis=null; priorDecision GROUP_ONLY). This is a first analysis. CNC is held only indirectly through the momentum group (SPMO replica), and that is kept as is.",
+  "cluster": "US managed care / Medicaid",
+  "conditions": [
+   {
+    "by": "2027-02-09",
+    "text": "Whether FY2027 adjusted EPS guidance is above the $4.70 jump-off, and its Medicaid HBR target",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02-09",
+    "text": "Composite 1/1/2027 Medicaid rate increase and Marketplace open-enrollment membership",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-01-15",
+    "text": "Verify CNC's historical forward P/E range (2015–2024) and peer forward P/Es (ELV, UNH, MOH) from primary data or a consistent dataset",
+    "type": "FACT_VERIFICATION"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 12.05,
+   "metric": "Adjusted diluted EPS (NTM ≈ FY2027)",
+   "metricPeriod": "FY2027",
+   "metricValue": 5.34,
+   "requiredToMatchEtf": "Assume SPY returns about +20% over 24 months (analyst assumption: flat forward P/E, roughly 9–10% annual EPS growth, about 1.2% dividend; not verified). CNC would then need to be at about $77.2 at end-2028. At a 10.5x historical-normal multiple that requires FY2029 adjusted EPS of about $7.36 (about +57% vs the $4.70 jump-off, about 16% a year). Even holding today's 12x, it needs about $6.43. That means Medicaid HBR falling from 93.5% to about 92% or lower, MA reaching target margins, and buybacks resuming must all happen together. On the $4.70 jump-off the current price is 13.7x; on Jefferies' $6.07 it is 10.6x."
+  },
+  "currentState": "Q3 2026 (10-Q and 8-K, 2026-10-27): revenue $50.6B, HBR 92.7%, adjusted EPS $0.58, GAAP EPS −$0.14 (enterprise optimization costs of $276M+). 2026 guidance raised: adjusted EPS >$5.20 (from >$4.80), GAAP >$3.46. Membership: Medicaid 11.9M (−0.8M YoY), Marketplace 3.4M (−2.4M), MA 0.95M, PDP 8.9M. Total debt $15.0B (10/27), parent cash $175M, days in claims payable 48. Nine-month favorable prior-year development was $1.56B. Management gives a 2027 jump-off of about $4.70 after removing $0.50 of nonrecurring 2026 items and expects 2027 to grow above both $4.70 and $5.20. Formal guidance comes in February 2027. The stock is up about 55% YTD and 91% on 12-1, but sits about 18% below its 52-week high of $78.08.",
+  "cyclePosition": "BELOW_MID",
+  "dilutionAndReinvestment": "Share-based dilution is small (2026 diluted share guide 497–500M). Capex is about $0.75B a year (YTD $568M), and enterprise optimization costs of about $480M are excluded from adjusted EPS as one-time. These have repeated in past years, so the quality of adjusted EPS should be discounted. Statutory capital needs fall as membership shrinks, which could free cash for the parent. For now that cash goes to deleveraging, so the per-share benefit of buybacks is modest before 2027. The base case assumes diluted shares fall about 1–2% a year from 2027.",
+  "discovery": {
+   "routes": [
+    "US_VALUE (OCF/P 15.2%, market 84th percentile, industry 92nd)",
+    "US_MOMENTUM (12-1 +90.9%, market 95th percentile, industry 100th)"
+   ],
+   "whyDiscovered": "OCF/P 15.2% is TTM consolidated operating cash flow (about $4.7B) divided by market cap (about $31.0B). For a managed-care insurer this cash is driven by Medicaid pass-through timing (Q3 alone was −$3.7B including more than $3B of pass-through), claims float (claims liability $20.5B → $21.5B) and premium-receipt timing, and most of it sits in regulated subsidiaries (parent cash $175M). It does not mean cash that shareholders can take out. Comparable value metrics are GAAP E/P of 4.7% (TTM, including one-time costs) and an adjusted E/P of about 8.1% on 2026 adjusted EPS (>$5.20) and about 7.3% on the $4.70 jump-off. The 12-1 return of +91% is a recovery from the trough after Centene withdrew guidance in July 2025 (about $25–35), following 2026 EPS of >$5.20 versus 2025 adjusted EPS of about $2.08. That recovery is a one-time event and does not mean the trend will continue."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "Small. The jump from 2025 adjusted EPS of about $2.08 to 2026's >$5.20 (the 'easy MLR recovery', per Jefferies) is already priced in through the +91% 12-1 return. What remains is the step from $4.70 to roughly $6–7, and management has not yet guided to it (February 2027). Where analysts see upside, it is mostly the debate over the multiple (targets: Jefferies $69 at 10.4x FY2028 EPS, Cantor $79, BofA $82).",
+  "falsifiers": [
+   {
+    "checkAt": "2027-04 (Q1 2027 results)",
+    "comparator": ">",
+    "id": "F1_MEDICAID_HBR",
+    "metric": "Medicaid HBR (quarterly)",
+    "observed": 93.6,
+    "observedDisclosedOn": "2026-10-27",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Centene quarterly 8-K/10-Q",
+    "threshold": 94.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02-09",
+    "comparator": "<",
+    "id": "F2_FY27_GUIDE",
+    "metric": "Floor of FY2027 adjusted diluted EPS guidance",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Centene Q4 2026 8-K",
+    "threshold": 4.7,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD/share"
+   },
+   {
+    "checkAt": "every quarter",
+    "comparator": "<",
+    "id": "F3_DCP",
+    "metric": "Days in claims payable",
+    "observed": 48,
+    "observedDisclosedOn": "2026-10-27",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Centene quarterly 8-K",
+    "threshold": 44,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "days"
+   },
+   {
+    "checkAt": "every quarter",
+    "comparator": ">",
+    "id": "F4_LEVERAGE",
+    "metric": "Debt-to-capital",
+    "observed": 41.1,
+    "observedDisclosedOn": "2026-10-27",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Centene quarterly 8-K",
+    "threshold": 45.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02-09",
+    "comparator": ">",
+    "id": "F5_CONSOL_HBR",
+    "metric": "Consolidated HBR (FY2026)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Centene Q4 2026 8-K",
+    "threshold": 91.1,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "Whether the FY2027 recovery is confirmed quarter by quarter in Medicaid HBR. The 2026 price has already priced it in, so excess return over SPY is limited.",
+   "24": "Base +12.6% (about 6% a year), below the SPY assumption of about +20%. Bear −40%, so the downside is asymmetrically large.",
+   "36": "Work requirements will be fully applied across several states by end-2028, and FY2030 EPS will depend on how the pool's acuity settles. Low visibility.",
+   "6": "Q4 results and FY2027 guidance (around 2027-02-09), 1/1 Medicaid rates (just over 40% of revenue) and Marketplace open-enrollment membership all land within 6 months. Guidance at or above about $5.5 would add a little; below $5 would mean a sharp drop. Direction cannot be predicted.",
+   "60": "Medicaid managed care penetration is a structural tailwind, but total Medicaid enrollment is shrinking and MA scale is weak. Hard to argue it will beat SPMO/QQQ."
+  },
+  "industryMethod": "MANAGED_CARE (the packet's PHARMA guide does not fit; Centene is a health insurer and has no drugs or patents). Method used: premium rate adequacy versus medical cost trend (HBR) by segment (Medicaid, Marketplace, Medicare Advantage, PDP), membership, reserve adequacy (days in claims payable, prior-year development), statutory capital versus parent cash, and P/E on adjusted EPS after nonrecurring items are removed. OCF and consolidated cash are not used as a cash-flow yield or as net cash, because they include state pass-through payments, claims float and regulated subsidiary capital.",
+  "industryStructure": "Medicaid managed care is an oligopoly of a few national carriers per state (Centene, Elevance, UnitedHealth, Molina, CVS/Aetna) that win state contracts by procurement. Customers are concentrated: one state's rate decision or a lost contract moves EPS directly. Marketplace is shrinking after enhanced subsidies expired, and Centene holds the largest share. Medicare Advantage is dominated by UNH/HUM, and Centene is a small player narrowing its footprint. Centene is the largest carrier in PDP.",
+  "knowledgeApplied": [
+   {
+    "effect": "CONTRADICTED_BY_COMPANY_FACTS",
+    "how": "The scope says OCF/P is not for banks or insurers. Centene's OCF includes Medicaid pass-through payments, claims float and statutory capital, so the 15.2% OCF/P that triggered discovery was not used in the valuation. Following the codex PRICE_REQUIRED_OPERATING_CASH rule, regulated capital was netted out and the measure was replaced with normalized earnings (the $4.70 jump-off, after removing $0.50 of nonrecurring items). On that basis the price is 13.7x, not cheap, and implies an E/P of 7.3%. Consolidated cash ($20.7B) was not treated as net cash, so netCashPerShare=null. The value rank was not used as a reason to buy.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "The current level is not the future level: the $0.50 of nonrecurring items (Marketplace $180M, Medicare/PDP $160M) and the $1.56B of nine-month favorable prior-year development were excluded from 2026 EPS, and $4.70 was used as the starting point. Medicaid HBR is 93.5%, worse than the pre-redetermination level, so the margin was read as recovering (BELOW_MID). The bear case was built on the risk that work requirements structurally worsen the remaining pool. The chain contract → HBR → EPS → parent cash → shareholders is verified only up to EPS (parent cash $175M; 2026 buybacks $57M), so the sizing case was set low.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "NOT_DECISIVE",
+    "how": "The +91% 12-1 return is a single re-pricing after guidance was restored from the 2025 crash. The evidence for momentum comes from cap-weighted ETF implementations (SPMO), so it was not applied as a reason to hold a single stock. The judgment that the price already reflects the recovery (PRICE_LEADS_DISCLOSURE) did go into expectationGap, and the stock's 18% pullback from its 52-week high of $78.08 was noted. Momentum exposure is kept only through the SPMO group (0.32% weight).",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "The base case was set as a scenario, not an expected return, and its multiple (10.5x) is slightly below today's 12x on FY2027, so the return is all earnings growth with no multiple expansion. Because the base return of +12.6% over 24 months fell short of the SPY assumption of about +20%, status was set to PRICE_UNATTRACTIVE and no direct holding was proposed. The unverified historical and peer multiples were kept as a FACT_VERIFICATION condition.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "Centene collects capitated premiums from states (Medicaid, about 60%+ of premium), from members and federal subsidies (ACA Marketplace), and from CMS (Medicare Advantage and PDP), and pays medical claims out of them. Profit = premium × (1 − HBR − SG&A ratio). Under a 2026 revenue guide of $196.5–200.5B, a 1pp change in HBR is about $1.7B pre-tax, or roughly $2.6 per share after tax. The business earns its money by repricing: when cost trend and acuity rise, the company waits for the next state rate cycle or annual bid to get paid for it.",
+  "name": "Centene Corporation",
+  "nextEvent": {
+   "date": "2027-02-09",
+   "event": "Q4 2026 results and formal FY2027 guidance (date from Yahoo listing; not confirmed by the company)"
+  },
+  "peerComparison": "Molina (MOH, also Medicaid-focused): price about $210 (2026-12-08) against a 2027 EPS framework of >$9.50 is about 22x (including about $4 of embedded earnings not yet realized; formal guidance in February), and about 40x on its 2026 floor of $5.25. CNC is about 12x consensus FY2027 EPS and 13.7x the $4.70 jump-off, much cheaper. CNC also has more Medicaid rate-cycle recovery behind it, having raised guidance from >$4.80 to >$5.20, while MOH cut its 2027 premium outlook from $46.5B to $45B over contract delays. Elevance (ELV) at about 14.3x (2026-10-12, secondary) is more diversified, with a large commercial book, so a premium over CNC is justified. Conclusion: CNC is the cheapest and furthest along in recovery among Medicaid peers. But it has more debt (debt-to-cap 41%), little parent cash, weak MA stars, and the largest Marketplace exposure, so a discount to ELV is reasonable, and in the base case the cheapness is not enough to beat the ETF hurdle.",
+  "priceRef": {
+   "close": 64.36,
+   "currency": "USD",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "The price already reflects 2027 EPS of $5.3–6.1 (consensus to Jefferies) at about 11–12x. It requires Medicaid rate adequacy to hold through the work-requirement transition, Marketplace margin to stay around 5% while the market contracts, and MA to move above breakeven, all with no new reserve shock.",
+  "risks": [
+   "OBBBA Medicaid work requirements (taking effect from 2027): membership loss plus a sicker remaining pool that rates catch up with late",
+   "Single-state exposure: rate decisions, contract re-procurement or loss in large states such as California, Texas and Florida",
+   "Marketplace market contraction after enhanced subsidies expired, program-integrity rules, and volatility in risk-adjustment transfers (a repeat of the 2025 shock)",
+   "Adjusted EPS quality: one-time costs repeat almost every year (2026: about $480M), and the $1.56B of prior-year favorable development is not recurring",
+   "PDP 2027 margin starts lower at about 2–3%; IRA Part D redesign increases risk sharing",
+   "Policy: federal Medicaid budget cuts, MA rate notices, and a regulatory or political shift under a new administration"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "Work requirements make the remaining Medicaid population sicker faster than rates catch up, so Medicaid HBR stays at 94% or higher. Marketplace membership falls below 2.5M and margin shrinks to about 2–3%. MA stays around breakeven. Earnings stall near the $4.70 jump-off and slip slightly lower.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 38.4,
+    "impliedTotalReturn": -0.4034,
+    "metric": "Adjusted diluted EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 4.8,
+    "multiple": 8.0,
+    "multipleBasis": "Lower part of CNC's historical forward P/E (about 6–8x during the 2025 shock, when the price was in the high $20s–$30s); Cigna trades at about 8.5x (secondary source, 2026-10-12)",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "FY2027 about $5.6 and FY2028 about $6.3 (Jefferies $6.60). Medicaid HBR improves to about 92.5–93% as rates gradually catch up with acuity. MA earns a 1–2% margin. SG&A ratio improves by about 0.3pp. Buybacks resume in 2027–28 and diluted shares fall 1–2% a year. The multiple contracts slightly from today's 12x on FY2027 EPS.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 72.45,
+    "impliedTotalReturn": 0.1257,
+    "metric": "Adjusted diluted EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 6.9,
+    "multiple": 10.5,
+    "multipleBasis": "CNC's forward P/E was roughly 10–12x through 2015–2024 (secondary). Jefferies values FY2028 EPS at 10.4x. Below peers ELV at 14.3x and UNH at 16.7x (2026-10-12, secondary) because of Medicaid concentration and a single-payer state mix",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "Medicaid HBR returns to the pre-redetermination level of about 91.5–92%. MA reaches its long-term target margin (3%+). Marketplace earns 5%+ in a smaller market. Parent cash is released and buybacks run at $1–2B a year.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 106.25,
+    "impliedTotalReturn": 0.6509,
+    "metric": "Adjusted diluted EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 8.5,
+    "multiple": 12.5,
+    "multipleBasis": "Upper part of CNC's historical range (12–14x in 2018–2021) and below ELV's 14.3x",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 2.6,
+   "basis": "Consolidated OCF (YTD $4.3B; Q3 −$3.7B including more than $3B of Medicaid pass-through) is distorted by pass-throughs and claims float, and most of it sits in regulated subsidiaries. What shareholders can actually receive is the dividend from subsidiaries to the parent, and that amount is not disclosed. In 2026 the cash that did reach shareholders went mostly to deleveraging (about $3.5B of debt retired) and only $57M to buybacks. No dividend is paid.",
+   "metric": "2026 adjusted net income (guide >$5.20 × about 499M diluted shares)",
+   "unit": "USD bn"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-10",
+    "primary": true,
+    "published": "2026-10-27",
+    "publisher": "Centene / SEC EDGAR",
+    "title": "Centene Q3 2026 earnings press release (8-K Ex.99.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001071739/000107173926000194/a20261027ex991pressrelease.htm"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": true,
+    "published": "2026-10-27",
+    "publisher": "Centene / SEC EDGAR",
+    "title": "Centene Form 10-Q for period ended 2026-09-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001071739/000107173926000192/cnc-20260930.htm"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-27",
+    "publisher": "The Motley Fool",
+    "title": "Centene (CNC) Q3 2026 Earnings Call Transcript",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/10/27/centene-cnc-q3-2026-earnings-call-transcript/"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-29",
+    "publisher": "Investing.com",
+    "title": "Jefferies raises Centene stock price target to $69 on earnings power",
+    "url": "https://in.investing.com/news/stock-market-news/jefferies-raises-centene-stock-price-target-to-69-on-earnings-power-93CH-5662990"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10",
+    "publisher": "HealthWorksAI",
+    "title": "Centene Q3 2026 Earnings: Big Beat, Raised Outlook, 2027 MA",
+    "url": "https://healthworksai.com/insights/centene-q3-2026-earnings/"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12-01",
+    "publisher": "GuruFocus",
+    "title": "Centene Corp (CNC) Stock Down 4.1% -- Now Undervalued?",
+    "url": "https://www.gurufocus.com/news/9233680/centene-corp-cnc-stock-down-41-now-undervalued-gf-score-76100"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "Kalkine",
+    "title": "Centene (NYSE:CNC) Stock: Medicare Progress Returns to the Spotlight",
+    "url": "https://kalkine.com/news/healthcare/centene-nysecnc-stock-medicare-progress-returns-to-the-spotlight"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12",
+    "publisher": "Barchart via Yahoo Finance",
+    "title": "Centene Stock Outlook: Is Wall Street Bullish or Bearish?",
+    "url": "https://finance.yahoo.com/healthcare/articles/centene-stock-outlook-wall-street-115637344.html"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-22",
+    "publisher": "BigGo Finance",
+    "title": "Molina Guides 2027 EPS Above $9.50 but Premium Outlook Cut to $45B",
+    "url": "https://finance.biggo.com/news/US_MOH_2026-10-22"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "Benzinga",
+    "title": "MOH quote",
+    "url": "https://www.benzinga.com/quote/MOH"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-12",
+    "publisher": "The Closing Print",
+    "title": "Managed Care Deep Dive: The 2027 Rate Rescue (peer forward P/E table)",
+    "url": "https://www.theclosingprint.net/2026/10/managed-care-health-insurers-deep-dive-2026-10-12/"
+   }
+  ],
+  "status": "PRICE_UNATTRACTIVE",
+  "strengtheners": [
+   "FY2027 guidance at or above $5.6 with a Medicaid HBR target below 93%",
+   "Composite 1/1/2027 Medicaid rates of 4% or more that explicitly reflect acuity",
+   "Parent cash rising and buybacks resuming at $0.5B or more a year",
+   "MA HBR confirmed above breakeven in 2027 and the share of members in 4-star plans rising",
+   "Price falling below $55 without any change in earnings (base return would rise to about +32%)"
+  ],
+  "structuralVsCyclical": "Cyclical: the 2024–2025 Medicaid redetermination left a sicker remaining population (rates lagged), and Marketplace risk-adjustment shocks were a repricing gap that is reversing in 2026 as the rate cycle catches up. Structural: OBBBA Medicaid work requirements and immigration-status exclusions (e.g., California) keep shrinking membership and may leave the remaining pool sicker. Enhanced Marketplace subsidies have ended. MA star ratings are weak: in the 2028 plan year only 10% of members are in 4-star plans. Today's margins are a recovery toward normal; membership is shrinking for structural reasons.",
+  "ticker": "CNC",
+  "uncertainty": "(1) The packet's industryMethod=PHARMA is a misclassification, so the managed-care method was used instead. (2) FY2027 consensus EPS of $5.34 is from a secondary source (Reuters/LSEG via an aggregator) and may be stale. (3) CNC's historical forward P/E range and the peer P/Es (ELV 14.3x, UNH 16.7x, CI 8.5x, as of 2026-10-12) are secondary and were not verified. (4) SPY's 24-month return of about +20% is an analyst assumption; SPY's forward P/E and EPS growth were not verified. (5) Subsidiary-to-parent dividends and statutory surplus figures for 2026 are not disclosed, so cash that can reach shareholders is unknown. (6) The transcript has internal inconsistencies, e.g. medical claims liability given as $21.5B vs $21.1B. (7) The timing and scope of state-level work requirements is still moving. (8) The next earnings date (2027-02-09) comes from a Yahoo listing; the company has not announced it. (9) FY2029 EPS is an extrapolation with no management guidance behind it.",
+  "validUntil": "2027-02-09",
+  "valueWithoutRerating": "If the price keeps today's multiple of about 12x consensus FY2027 EPS and that multiple is applied to base FY2029 EPS of $6.90, the price would be about $83.2, a +29% total return over 24 months (about 13.6% a year, no dividend). That beats the SPY assumption of about +20%. But it is ambiguous whether 12x is truly 'today's multiple': on Jefferies' $6.07 it is 10.6x, which gives +13.8% on the same EPS. It also needs EPS growth of about 47% from the $4.70 jump-off. Without multiple expansion the advantage over ETFs therefore depends entirely on the EPS path, and on the base case (10.5x) it falls short.",
+  "versusAlternatives": "CNC's SPY weight is 0.045% and its SPMO-replica weight is 0.32%, so ETF holdings barely include it. Holding it directly would be a concentrated bet on a single policy-sensitive insurer. On the base case (+12.6% over 24 months) it trails the SPY assumption of about +20%, and the −40% bear case is much larger than SPY's. SPMO is likely to hold CNC only during the momentum window and drop it automatically when momentum fades, so taking momentum exposure through SPMO is enough. Among managed-care peers, CNC is the cheapest on P/E (about 12x vs MOH at about 22x its 2027 framework and ELV at about 14x), but the cheapness reflects Medicaid concentration and weak MA scale."
+ },
+ "asOf": "2026-12-10",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires; found by the value route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "found by the momentum route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "facts": {
+   "discovery": [
+    {
+     "evidenceLevel": "ACADEMIC",
+     "indPct": 0.9167,
+     "meaning": "OCF/P (non-financial)",
+     "metric": "ocfMe",
+     "mktPct": 0.8421,
+     "route": "US_VALUE",
+     "value": 0.1523084359
+    },
+    {
+     "evidenceLevel": "ACADEMIC_AND_LIVE_PRODUCT",
+     "indPct": 1.0,
+     "meaning": "12-1 price return (SPMO evidence)",
+     "metric": "mom121",
+     "mktPct": 0.95,
+     "route": "US_MOMENTUM",
+     "value": 0.909137737
+    }
+   ],
+   "quantPosition": {
+    "close": 62.6500015259,
+    "epTtm": 0.0470724632,
+    "families": [
+     "VALUE",
+     "MOMENTUM"
+    ],
+    "fcfMe": 0.1271278922,
+    "filing": {
+     "availableFrom": "2026-10-27",
+     "equityFrom": "2026-Q1",
+     "filing": "2026-Q3",
+     "form": "10-Q",
+     "ocfBasis": "TTM_ROLLFORWARD",
+     "opBasis": "TTM_ROLLFORWARD",
+     "periodEnd": "2026-09-30"
+    },
+    "financial": false,
+    "industry": "Health Care",
+    "marketCap": 31016.0102,
+    "mom121": 0.909137737,
+    "name": "Centene Corporation",
+    "ocfMe": 0.1523084359,
+    "opBe": 0.0469967798,
+    "opBeMeaningful": 0.0469967798,
+    "spmoReplicaWeight": 0.0031540552,
+    "spyWeight": 0.0004460565,
+    "ticker": "CNC"
+   },
+   "verifiedFacts": []
+  },
+  "industryMethod": "PHARMA",
+  "industryMethodGuide": "product revenue by drug and patent expiry, pipeline readouts, pricing (IRA), guidance, acquired IPR&D effects on GAAP EPS",
+  "lookThrough": {
+   "groupWeight": 0.003154055225008964,
+   "ndxMomentumWeight": 0.0,
+   "spyWeight": 0.00044605654153332834
+  },
+  "name": "Centene Corporation",
+  "priceRef": {
+   "close": 64.36,
+   "currency": "USD",
+   "date": "2026-12-09",
+   "source": "yahoo chart daily"
+  },
+  "priorDecision": {
+   "action": "GROUP_ONLY",
+   "conditions": null,
+   "falsifiers": null,
+   "level": null,
+   "status": null
+  },
+  "priorThesis": null,
+  "region": "US",
+  "schema": "analysis-packet-v3",
+  "ticker": "CNC",
+  "trigger": "new research-selected candidate without analysis"
+ },
+ "packetSha256": "b7a581766b60c9c9c3c8440b84c37dfa9831e1087c1f4168169948e906b03622",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\n \"ticker\": \"CNC\",\n \"name\": \"Centene Corporation\",\n \"asOf\": \"2026-12-10\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-09\", \"close\": 64.36, \"currency\": \"USD\"},\n \"industryMethod\": \"MANAGED_CARE (the packet's PHARMA guide does not fit; Centene is a health insurer and has no drugs or patents). Method used: premium rate adequacy versus medical cost trend (HBR) by segment (Medicaid, Marketplace, Medicare Advantage, PDP), membership, reserve adequacy (days in claims payable, prior-year development), statutory capital versus parent cash, and P/E on adjusted EPS after nonrecurring items are removed. OCF and consolidated cash are not used as a cash-flow yield or as net cash, because they include state pass-through payments, claims float and regulated subsidiary capital.\",\n \"mechanism\": \"Centene collects capitated premiums from states (Medicaid, about 60%+ of premium), from members and federal subsidies (ACA Marketplace), and from CMS (Medicare Advantage and PDP), and pays medical claims out of them. Profit = premium × (1 − HBR − SG&A ratio). Under a 2026 revenue guide of $196.5–200.5B, a 1pp change in HBR is about $1.7B pre-tax, or roughly $2.6 per share after tax. The business earns its money by repricing: when cost trend and acuity rise, the company waits for the next state rate cycle or annual bid to get paid for it.\",\n \"chain\": \"State Medicaid rates (2026 composite about 5%; just over 40% of revenue reprices on 1/1) and Marketplace/MA pricing → HBR (2026 consolidated guide 90.4–91.1%; Medicaid about 93.5%) → adjusted pre-tax margin → subsidiary statutory surplus → dividends up to the parent (parent cash was only $175M at Q3) → deleveraging first (debt $18.5B at end-2024 → $15.0B at 10/27/2026, debt-to-cap 41.1%) → share buybacks after that ($57M YTD 2026 vs $473M in 2025). The chain is verified only up to adjusted EPS. The step from parent cash to shareholders is not yet verified for 2027.\",\n \"industryStructure\": \"Medicaid managed care is an oligopoly of a few national carriers per state (Centene, Elevance, UnitedHealth, Molina, CVS/Aetna) that win state contracts by procurement. Customers are concentrated: one state's rate decision or a lost contract moves EPS directly. Marketplace is shrinking after enhanced subsidies expired, and Centene holds the largest share. Medicare Advantage is dominated by UNH/HUM, and Centene is a small player narrowing its footprint. Centene is the largest carrier in PDP.\",\n \"structuralVsCyclical\": \"Cyclical: the 2024–2025 Medicaid redetermination left a sicker remaining population (rates lagged), and Marketplace risk-adjustment shocks were a repricing gap that is reversing in 2026 as the rate cycle catches up. Structural: OBBBA Medicaid work requirements and immigration-status exclusions (e.g., California) keep shrinking membership and may leave the remaining pool sicker. Enhanced Marketplace subsidies have ended. MA star ratings are weak: in the 2028 plan year only 10% of members are in 4-star plans. Today's margins are a recovery toward normal; membership is shrinking for structural reasons.\",\n \"currentState\": \"Q3 2026 (10-Q and 8-K, 2026-10-27): revenue $50.6B, HBR 92.7%, adjusted EPS $0.58, GAAP EPS −$0.14 (enterprise optimization costs of $276M+). 2026 guidance raised: adjusted EPS >$5.20 (from >$4.80), GAAP >$3.46. Membership: Medicaid 11.9M (−0.8M YoY), Marketplace 3.4M (−2.4M), MA 0.95M, PDP 8.9M. Total debt $15.0B (10/27), parent cash $175M, days in claims payable 48. Nine-month favorable prior-year development was $1.56B. Management gives a 2027 jump-off of about $4.70 after removing $0.50 of nonrecurring 2026 items and expects 2027 to grow above both $4.70 and $5.20. Formal guidance comes in February 2027. The stock is up about 55% YTD and 91% on 12-1, but sits about 18% below its 52-week high of $78.08.\",\n \"shareholderCash\": {\"metric\": \"2026 adjusted net income (guide >$5.20 × about 499M diluted shares)\", \"annualValue\": 2.6, \"unit\": \"USD bn\", \"basis\": \"Consolidated OCF (YTD $4.3B; Q3 −$3.7B including more than $3B of Medicaid pass-through) is distorted by pass-throughs and claims float, and most of it sits in regulated subsidiaries. What shareholders can actually receive is the dividend from subsidiaries to the parent, and that amount is not disclosed. In 2026 the cash that did reach shareholders went mostly to deleveraging (about $3.5B of debt retired) and only $57M to buybacks. No dividend is paid.\"},\n \"currentImplied\": {\"metric\": \"Adjusted diluted EPS (NTM ≈ FY2027)\", \"metricPeriod\": \"FY2027\", \"metricValue\": 5.34, \"impliedMultiple\": 12.05,\n   \"requiredToMatchEtf\": \"Assume SPY returns about +20% over 24 months (analyst assumption: flat forward P/E, roughly 9–10% annual EPS growth, about 1.2% dividend; not verified). CNC would then need to be at about $77.2 at end-2028. At a 10.5x historical-normal multiple that requires FY2029 adjusted EPS of about $7.36 (about +57% vs the $4.70 jump-off, about 16% a year). Even holding today's 12x, it needs about $6.43. That means Medicaid HBR falling from 93.5% to about 92% or lower, MA reaching target margins, and buybacks resuming must all happen together. On the $4.70 jump-off the current price is 13.7x; on Jefferies' $6.07 it is 10.6x.\"},\n \"priceRequires\": \"The price already reflects 2027 EPS of $5.3–6.1 (consensus to Jefferies) at about 11–12x. It requires Medicaid rate adequacy to hold through the work-requirement transition, Marketplace margin to stay around 5% while the market contracts, and MA to move above breakeven, all with no new reserve shock.\",\n \"expectationGap\": \"Small. The jump from 2025 adjusted EPS of about $2.08 to 2026's >$5.20 (the 'easy MLR recovery', per Jefferies) is already priced in through the +91% 12-1 return. What remains is the step from $4.70 to roughly $6–7, and management has not yet guided to it (February 2027). Where analysts see upside, it is mostly the debate over the multiple (targets: Jefferies $69 at 10.4x FY2028 EPS, Cantor $79, BofA $82).\",\n \"cyclePosition\": \"BELOW_MID\",\n \"dilutionAndReinvestment\": \"Share-based dilution is small (2026 diluted share guide 497–500M). Capex is about $0.75B a year (YTD $568M), and enterprise optimization costs of about $480M are excluded from adjusted EPS as one-time. These have repeated in past years, so the quality of adjusted EPS should be discounted. Statutory capital needs fall as membership shrinks, which could free cash for the parent. For now that cash goes to deleveraging, so the per-share benefit of buybacks is modest before 2027. The base case assumes diluted shares fall about 1–2% a year from 2027.\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 24, \"metric\": \"Adjusted diluted EPS\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 4.80, \"multiple\": 8.0, \"multipleBasis\": \"Lower part of CNC's historical forward P/E (about 6–8x during the 2025 shock, when the price was in the high $20s–$30s); Cigna trades at about 8.5x (secondary source, 2026-10-12)\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 38.40, \"impliedTotalReturn\": -0.4034, \"assumptions\": \"Work requirements make the remaining Medicaid population sicker faster than rates catch up, so Medicaid HBR stays at 94% or higher. Marketplace membership falls below 2.5M and margin shrinks to about 2–3%. MA stays around breakeven. Earnings stall near the $4.70 jump-off and slip slightly lower.\"},\n  {\"name\": \"base\", \"horizonMonths\": 24, \"metric\": \"Adjusted diluted EPS\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 6.90, \"multiple\": 10.5, \"multipleBasis\": \"CNC's forward P/E was roughly 10–12x through 2015–2024 (secondary). Jefferies values FY2028 EPS at 10.4x. Below peers ELV at 14.3x and UNH at 16.7x (2026-10-12, secondary) because of Medicaid concentration and a single-payer state mix\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 72.45, \"impliedTotalReturn\": 0.1257, \"assumptions\": \"FY2027 about $5.6 and FY2028 about $6.3 (Jefferies $6.60). Medicaid HBR improves to about 92.5–93% as rates gradually catch up with acuity. MA earns a 1–2% margin. SG&A ratio improves by about 0.3pp. Buybacks resume in 2027–28 and diluted shares fall 1–2% a year. The multiple contracts slightly from today's 12x on FY2027 EPS.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 24, \"metric\": \"Adjusted diluted EPS\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 8.50, \"multiple\": 12.5, \"multipleBasis\": \"Upper part of CNC's historical range (12–14x in 2018–2021) and below ELV's 14.3x\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 106.25, \"impliedTotalReturn\": 0.6509, \"assumptions\": \"Medicaid HBR returns to the pre-redetermination level of about 91.5–92%. MA reaches its long-term target margin (3%+). Marketplace earns 5%+ in a smaller market. Parent cash is released and buybacks run at $1–2B a year.\"}\n ],\n \"horizonView\": {\"6\": \"Q4 results and FY2027 guidance (around 2027-02-09), 1/1 Medicaid rates (just over 40% of revenue) and Marketplace open-enrollment membership all land within 6 months. Guidance at or above about $5.5 would add a little; below $5 would mean a sharp drop. Direction cannot be predicted.\", \"12\": \"Whether the FY2027 recovery is confirmed quarter by quarter in Medicaid HBR. The 2026 price has already priced it in, so excess return over SPY is limited.\", \"24\": \"Base +12.6% (about 6% a year), below the SPY assumption of about +20%. Bear −40%, so the downside is asymmetrically large.\", \"36\": \"Work requirements will be fully applied across several states by end-2028, and FY2030 EPS will depend on how the pool's acuity settles. Low visibility.\", \"60\": \"Medicaid managed care penetration is a structural tailwind, but total Medicaid enrollment is shrinking and MA scale is weak. Hard to argue it will beat SPMO/QQQ.\"},\n \"falsifiers\": [\n  {\"id\": \"F1_MEDICAID_HBR\", \"metric\": \"Medicaid HBR (quarterly)\", \"comparator\": \">\", \"threshold\": 94.0, \"unit\": \"%\", \"source\": \"Centene quarterly 8-K/10-Q\", \"checkAt\": \"2027-04 (Q1 2027 results)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 93.6, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-27\"},\n  {\"id\": \"F2_FY27_GUIDE\", \"metric\": \"Floor of FY2027 adjusted diluted EPS guidance\", \"comparator\": \"<\", \"threshold\": 4.70, \"unit\": \"USD/share\", \"source\": \"Centene Q4 2026 8-K\", \"checkAt\": \"2027-02-09\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F3_DCP\", \"metric\": \"Days in claims payable\", \"comparator\": \"<\", \"threshold\": 44, \"unit\": \"days\", \"source\": \"Centene quarterly 8-K\", \"checkAt\": \"every quarter\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 48, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-27\"},\n  {\"id\": \"F4_LEVERAGE\", \"metric\": \"Debt-to-capital\", \"comparator\": \">\", \"threshold\": 45.0, \"unit\": \"%\", \"source\": \"Centene quarterly 8-K\", \"checkAt\": \"every quarter\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 41.1, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-27\"},\n  {\"id\": \"F5_CONSOL_HBR\", \"metric\": \"Consolidated HBR (FY2026)\", \"comparator\": \">\", \"threshold\": 91.1, \"unit\": \"%\", \"source\": \"Centene Q4 2026 8-K\", \"checkAt\": \"2027-02-09\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null}\n ],\n \"strengtheners\": [\n  \"FY2027 guidance at or above $5.6 with a Medicaid HBR target below 93%\",\n  \"Composite 1/1/2027 Medicaid rates of 4% or more that explicitly reflect acuity\",\n  \"Parent cash rising and buybacks resuming at $0.5B or more a year\",\n  \"MA HBR confirmed above breakeven in 2027 and the share of members in 4-star plans rising\",\n  \"Price falling below $55 without any change in earnings (base return would rise to about +32%)\"\n ],\n \"risks\": [\n  \"OBBBA Medicaid work requirements (taking effect from 2027): membership loss plus a sicker remaining pool that rates catch up with late\",\n  \"Single-state exposure: rate decisions, contract re-procurement or loss in large states such as California, Texas and Florida\",\n  \"Marketplace market contraction after enhanced subsidies expired, program-integrity rules, and volatility in risk-adjustment transfers (a repeat of the 2025 shock)\",\n  \"Adjusted EPS quality: one-time costs repeat almost every year (2026: about $480M), and the $1.56B of prior-year favorable development is not recurring\",\n  \"PDP 2027 margin starts lower at about 2–3%; IRA Part D redesign increases risk sharing\",\n  \"Policy: federal Medicaid budget cuts, MA rate notices, and a regulatory or political shift under a new administration\"\n ],\n \"versusAlternatives\": \"CNC's SPY weight is 0.045% and its SPMO-replica weight is 0.32%, so ETF holdings barely include it. Holding it directly would be a concentrated bet on a single policy-sensitive insurer. On the base case (+12.6% over 24 months) it trails the SPY assumption of about +20%, and the −40% bear case is much larger than SPY's. SPMO is likely to hold CNC only during the momentum window and drop it automatically when momentum fades, so taking momentum exposure through SPMO is enough. Among managed-care peers, CNC is the cheapest on P/E (about 12x vs MOH at about 22x its 2027 framework and ELV at about 14x), but the cheapness reflects Medicaid concentration and weak MA scale.\",\n \"status\": \"PRICE_UNATTRACTIVE\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\"text\": \"Whether FY2027 adjusted EPS guidance is above the $4.70 jump-off, and its Medicaid HBR target\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-02-09\"},\n  {\"text\": \"Composite 1/1/2027 Medicaid rate increase and Marketplace open-enrollment membership\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-02-09\"},\n  {\"text\": \"Verify CNC's historical forward P/E range (2015–2024) and peer forward P/Es (ELV, UNH, MOH) from primary data or a consistent dataset\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2027-01-15\"}\n ],\n \"cluster\": \"US managed care / Medicaid\",\n \"horizon\": \"24M\",\n \"validUntil\": \"2027-02-09\",\n \"nextEvent\": {\"date\": \"2027-02-09\", \"event\": \"Q4 2026 results and formal FY2027 guidance (date from Yahoo listing; not confirmed by the company)\"},\n \"sources\": [\n  {\"title\": \"Centene Q3 2026 earnings press release (8-K Ex.99.1)\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001071739/000107173926000194/a20261027ex991pressrelease.htm\", \"publisher\": \"Centene / SEC EDGAR\", \"published\": \"2026-10-27\", \"accessed\": \"2026-12-10\", \"primary\": true},\n  {\"title\": \"Centene Form 10-Q for period ended 2026-09-30\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001071739/000107173926000192/cnc-20260930.htm\", \"publisher\": \"Centene / SEC EDGAR\", \"published\": \"2026-10-27\", \"accessed\": \"2026-12-10\", \"primary\": true},\n  {\"title\": \"Centene (CNC) Q3 2026 Earnings Call Transcript\", \"url\": \"https://www.fool.com/earnings/call-transcripts/2026/10/27/centene-cnc-q3-2026-earnings-call-transcript/\", \"publisher\": \"The Motley Fool\", \"published\": \"2026-10-27\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"Jefferies raises Centene stock price target to $69 on earnings power\", \"url\": \"https://in.investing.com/news/stock-market-news/jefferies-raises-centene-stock-price-target-to-69-on-earnings-power-93CH-5662990\", \"publisher\": \"Investing.com\", \"published\": \"2026-10-29\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"Centene Q3 2026 Earnings: Big Beat, Raised Outlook, 2027 MA\", \"url\": \"https://healthworksai.com/insights/centene-q3-2026-earnings/\", \"publisher\": \"HealthWorksAI\", \"published\": \"2026-10\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"Centene Corp (CNC) Stock Down 4.1% -- Now Undervalued?\", \"url\": \"https://www.gurufocus.com/news/9233680/centene-corp-cnc-stock-down-41-now-undervalued-gf-score-76100\", \"publisher\": \"GuruFocus\", \"published\": \"2026-12-01\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"Centene (NYSE:CNC) Stock: Medicare Progress Returns to the Spotlight\", \"url\": \"https://kalkine.com/news/healthcare/centene-nysecnc-stock-medicare-progress-returns-to-the-spotlight\", \"publisher\": \"Kalkine\", \"published\": \"2026-12-09\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"Centene Stock Outlook: Is Wall Street Bullish or Bearish?\", \"url\": \"https://finance.yahoo.com/healthcare/articles/centene-stock-outlook-wall-street-115637344.html\", \"publisher\": \"Barchart via Yahoo Finance\", \"published\": \"2026-12\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"Molina Guides 2027 EPS Above $9.50 but Premium Outlook Cut to $45B\", \"url\": \"https://finance.biggo.com/news/US_MOH_2026-10-22\", \"publisher\": \"BigGo Finance\", \"published\": \"2026-10-22\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"MOH quote\", \"url\": \"https://www.benzinga.com/quote/MOH\", \"publisher\": \"Benzinga\", \"published\": \"2026-12-08\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"Managed Care Deep Dive: The 2027 Rate Rescue (peer forward P/E table)\", \"url\": \"https://www.theclosingprint.net/2026/10/managed-care-health-insurers-deep-dive-2026-10-12/\", \"publisher\": \"The Closing Print\", \"published\": \"2026-10-12\", \"accessed\": \"2026-12-10\", \"primary\": false}\n ],\n \"uncertainty\": \"(1) The packet's industryMethod=PHARMA is a misclassification, so the managed-care method was used instead. (2) FY2027 consensus EPS of $5.34 is from a secondary source (Reuters/LSEG via an aggregator) and may be stale. (3) CNC's historical forward P/E range and the peer P/Es (ELV 14.3x, UNH 16.7x, CI 8.5x, as of 2026-10-12) are secondary and were not verified. (4) SPY's 24-month return of about +20% is an analyst assumption; SPY's forward P/E and EPS growth were not verified. (5) Subsidiary-to-parent dividends and statutory surplus figures for 2026 are not disclosed, so cash that can reach shareholders is unknown. (6) The transcript has internal inconsistencies, e.g. medical claims liability given as $21.5B vs $21.1B. (7) The timing and scope of state-level work requirements is still moving. (8) The next earnings date (2027-02-09) comes from a Yahoo listing; the company has not announced it. (9) FY2029 EPS is an extrapolation with no management guidance behind it.\",\n \"changesVsPrior\": \"No prior thesis (priorThesis=null; priorDecision GROUP_ONLY). This is a first analysis. CNC is held only indirectly through the momentum group (SPMO replica), and that is kept as is.\",\n \"discovery\": {\"routes\": [\"US_VALUE (OCF/P 15.2%, market 84th percentile, industry 92nd)\", \"US_MOMENTUM (12-1 +90.9%, market 95th percentile, industry 100th)\"], \"whyDiscovered\": \"OCF/P 15.2% is TTM consolidated operating cash flow (about $4.7B) divided by market cap (about $31.0B). For a managed-care insurer this cash is driven by Medicaid pass-through timing (Q3 alone was −$3.7B including more than $3B of pass-through), claims float (claims liability $20.5B → $21.5B) and premium-receipt timing, and most of it sits in regulated subsidiaries (parent cash $175M). It does not mean cash that shareholders can take out. Comparable value metrics are GAAP E/P of 4.7% (TTM, including one-time costs) and an adjusted E/P of about 8.1% on 2026 adjusted EPS (>$5.20) and about 7.3% on the $4.70 jump-off. The 12-1 return of +91% is a recovery from the trough after Centene withdrew guidance in July 2025 (about $25–35), following 2026 EPS of >$5.20 versus 2025 adjusted EPS of about $2.08. That recovery is a one-time event and does not mean the trend will continue.\"},\n \"knowledgeApplied\": [\n  {\"id\": \"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\", \"effect\": \"CONTRADICTED_BY_COMPANY_FACTS\", \"how\": \"The scope says OCF/P is not for banks or insurers. Centene's OCF includes Medicaid pass-through payments, claims float and statutory capital, so the 15.2% OCF/P that triggered discovery was not used in the valuation. Following the codex PRICE_REQUIRED_OPERATING_CASH rule, regulated capital was netted out and the measure was replaced with normalized earnings (the $4.70 jump-off, after removing $0.50 of nonrecurring items). On that basis the price is 13.7x, not cheap, and implies an E/P of 7.3%. Consolidated cash ($20.7B) was not treated as net cash, so netCashPerShare=null. The value rank was not used as a reason to buy.\"},\n  {\"id\": \"PROFITABILITY_LEVEL_AND_PERSISTENCE\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"The current level is not the future level: the $0.50 of nonrecurring items (Marketplace $180M, Medicare/PDP $160M) and the $1.56B of nine-month favorable prior-year development were excluded from 2026 EPS, and $4.70 was used as the starting point. Medicaid HBR is 93.5%, worse than the pre-redetermination level, so the margin was read as recovering (BELOW_MID). The bear case was built on the risk that work requirements structurally worsen the remaining pool. The chain contract → HBR → EPS → parent cash → shareholders is verified only up to EPS (parent cash $175M; 2026 buybacks $57M), so the sizing case was set low.\"},\n  {\"id\": \"PRICE_MOMENTUM_12_1\", \"effect\": \"NOT_DECISIVE\", \"how\": \"The +91% 12-1 return is a single re-pricing after guidance was restored from the 2025 crash. The evidence for momentum comes from cap-weighted ETF implementations (SPMO), so it was not applied as a reason to hold a single stock. The judgment that the price already reflects the recovery (PRICE_LEADS_DISCLOSURE) did go into expectationGap, and the stock's 18% pullback from its 52-week high of $78.08 was noted. Momentum exposure is kept only through the SPMO group (0.32% weight).\"},\n  {\"id\": \"SCENARIO_VALUATION_BY_AGENT\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"The base case was set as a scenario, not an expected return, and its multiple (10.5x) is slightly below today's 12x on FY2027, so the return is all earnings growth with no multiple expansion. Because the base return of +12.6% over 24 months fell short of the SPY assumption of about +20%, status was set to PRICE_UNATTRACTIVE and no direct holding was proposed. The unverified historical and peer multiples were kept as a FACT_VERIFICATION condition.\"}\n ],\n \"valueWithoutRerating\": \"If the price keeps today's multiple of about 12x consensus FY2027 EPS and that multiple is applied to base FY2029 EPS of $6.90, the price would be about $83.2, a +29% total return over 24 months (about 13.6% a year, no dividend). That beats the SPY assumption of about +20%. But it is ambiguous whether 12x is truly 'today's multiple': on Jefferies' $6.07 it is 10.6x, which gives +13.8% on the same EPS. It also needs EPS growth of about 47% from the $4.70 jump-off. Without multiple expansion the advantage over ETFs therefore depends entirely on the EPS path, and on the base case (10.5x) it falls short.\",\n \"peerComparison\": \"Molina (MOH, also Medicaid-focused): price about $210 (2026-12-08) against a 2027 EPS framework of >$9.50 is about 22x (including about $4 of embedded earnings not yet realized; formal guidance in February), and about 40x on its 2026 floor of $5.25. CNC is about 12x consensus FY2027 EPS and 13.7x the $4.70 jump-off, much cheaper. CNC also has more Medicaid rate-cycle recovery behind it, having raised guidance from >$4.80 to >$5.20, while MOH cut its 2027 premium outlook from $46.5B to $45B over contract delays. Elevance (ELV) at about 14.3x (2026-10-12, secondary) is more diversified, with a large commercial book, so a premium over CNC is justified. Conclusion: CNC is the cheapest and furthest along in recovery among Medicaid peers. But it has more debt (debt-to-cap 41%), little parent cash, weak MA stars, and the largest Marketplace exposure, so a discount to ELV is reasonable, and in the base case the cheapness is not enough to beat the ETF hurdle.\"\n}",
+ "rawResponseSha256": "6fef12d17f9eecef5f0446cedb619b0190445d3dc2c65338940640035bc09258",
+ "runner": "claude-cli headless, web tools only, turns=9, reportedCostUsd=0.6170244",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-10T22:40:02+00:00",
+ "ticker": "CNC",
+ "valid": true
+}
