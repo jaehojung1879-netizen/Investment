@@ -1,6 +1,6 @@
 {
  "studyId": "integrated-decision-backtest-v1",
- "status": "APPROVED_FOR_ONE_EXECUTION_20261210",
+ "status": "ATTEMPT_1_CONSUMED_NO_OUTCOME_READ; ATTEMPT_2_NOT_AUTHORIZED",
  "evidenceClass": "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_HISTORY",
  "question": "Does the integrated repeatable policy beat the investable ETFs and the quant-only control on net-of-cost, net-of-tax performance, and does the economic (AI) layer add an increment?",
  "frozenBeforeOutcomes": "2026-12-09; no historical return of any cell below has been computed or viewed for this study",
@@ -187,5 +187,27 @@
   "date": "2026-12-10",
   "channel": "owner message in the Claude Code session driving PR #425: 'Approve KR history run' (answer to: approve one KR history run, price-return basis, diagnostic)",
   "scope": "one execution of this frozen protocol, primary comparison and bounds unchanged; returnBasis A_PRICE_BOTH_SIDES (diagnostic, not economic performance)"
+ },
+ "attempts": [
+  {
+   "attempt": 1,
+   "date": "2026-12-10",
+   "authorization": "docs/research-program/authorizations/integrated-decision-backtest-v1.json",
+   "lock": "docs/research-program/authorizations/integrated-decision-backtest-v1.lock",
+   "result": "out-20261210/backtest-result-v1.json",
+   "resultSha256": "95a261677dbd7cd2eeebe5b9ade8ba68130c9ef11832c83e00b2e6b2c8225ab5",
+   "outcome": "BLOCKED_BY_RUNNER_DEFECT on every variant under BLOCK, LAST_TRADE and ZERO; no return, NAV or metric value was computed or written",
+   "firstBlocks": {
+    "BLOCK": "benchmark 2016-10 003450.KS, K4 variants 2016-05 008020.KS",
+    "LAST_TRADE/ZERO": "benchmark and 70/30 policy 2017-01 037620.KS+068870.KS; K4 and leg-block K4 2019-02 000030.KS"
+   },
+   "defect": "the monthly target was rebuilt from a snapshot that still listed a name after its last trade (068870.KS last traded 2016-12-27 and was re-selected for 2017-01); the bound had settled it in the period of its last trade, but the next period re-bought it and found no return. Independently identified by Codex (codex-execution-readiness-20261210-ko.md: terminated securities re-appearing in stale targets)."
+  }
+ ],
+ "revisionR5": {
+  "date": "2026-12-10",
+  "preOutcome": true,
+  "rule": "a target name can be bought only if it has a bar on the execution date; a held name halted that day keeps its drifted weight (frozen); a held name with no trade on or after the execution date is cash (its value was settled by the R4 bound in the period of its last trade). Untradable target weight is redistributed pro rata over the tradable target names.",
+  "lookAheadNote": "TERMINATED reads whether the name trades again (the same R2 dating the bounds already use). Codex's stateful engine instead dates termination from the disclosed effective date; that engine, not R5, is the candidate for an economic total-return run once terminal considerations are confirmed."
  }
 }

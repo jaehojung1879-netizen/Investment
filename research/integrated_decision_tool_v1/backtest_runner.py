@@ -31,8 +31,11 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PROTOCOL_PATH = HERE / "backtest-protocol-v1.json"
-AUTH_PATH = ROOT / "docs/research-program/authorizations/integrated-decision-backtest-v1.json"
-LOCK_PATH = ROOT / "docs/research-program/authorizations/integrated-decision-backtest-v1.lock"
+# Attempt 1 (authorization integrated-decision-backtest-v1.json, lock .lock, result out-20261210/backtest-result-v1.json)
+# was consumed on 2026-12-10: every path stopped on a delisted name re-selected after its last trade, before any
+# return was computed. Attempt 2 needs its own owner authorization and lock; attempt 1's files are kept unchanged.
+AUTH_PATH = ROOT / "docs/research-program/authorizations/integrated-decision-backtest-v1-attempt2.json"
+LOCK_PATH = ROOT / "docs/research-program/authorizations/integrated-decision-backtest-v1-attempt2.lock"
 
 
 def _load(name, rel):
@@ -110,6 +113,30 @@ class MissingReturn(Exception):
     pass
 
 
+
+def exec_status(provider, ticker: str, month: str) -> str:
+    """R5 (pre-outcome, after attempt 1 blocked on it): what can be done with `ticker` at the execution close after
+    `month`. TRADES: it has a bar that day. HALTED: no bar that day but it trades again later (cannot be bought or
+    sold; a held position stays frozen at its drifted weight). TERMINATED: it never trades on or after that day; under
+    the R4 bounds its value was already settled in the period that contained its last trade, so the position is cash.
+    A provider without dated bars (synthetic) treats every name as TRADES."""
+    status = getattr(provider, "exec_status", None)
+    return status(ticker, month) if status else "TRADES"
+
+
+def executable_weights(provider, month: str, target: dict, held: dict) -> dict:
+    """R5: the target can only be traded where the name trades on the execution date. Untradable target names are
+    dropped and the tradable ones scaled to the capital not frozen in halted holdings; halted holdings keep their
+    drifted weight. The signal is unchanged; only what can be executed is."""
+    frozen = {t: wt for t, wt in held.items() if wt > 0 and exec_status(provider, t, month) == "HALTED"}
+    keep = {t: wt for t, wt in target.items() if wt > 0 and t not in frozen
+            and exec_status(provider, t, month) == "TRADES"}
+    total = sum(keep.values())
+    room = max(1.0 - sum(frozen.values()), 0.0)
+    out = {t: wt * room / total for t, wt in keep.items()} if total > 0 else {}
+    out.update(frozen)
+    return out
+
 def replay(provider, months: list, variant: str, classes: dict) -> dict:
     """Weights at month t use only provider.chars(t); return realised t -> t+1; weights drift between rebalances.
 
@@ -117,9 +144,10 @@ def replay(provider, months: list, variant: str, classes: dict) -> dict:
     with the first failure (month, names), the rule of the KR terminal-consideration foundation."""
     nav, held, path, turns, costs, eff_n, wmax = 1.0, {}, [], [], [], [], []
     for t, t_next in zip(months[:-1], months[1:]):
-        w = target_weights(provider.chars(t), variant, classes)
+        held = {tk: wt for tk, wt in held.items() if exec_status(provider, tk, t) != "TERMINATED"}
+        w = executable_weights(provider, t, target_weights(provider.chars(t), variant, classes), held)
         c = trade_cost(held, w, t)
-        r = provider.returns(t, t_next)
+        r = provider.returns(t, t_next, names=set(w))
         missing = sorted(tk for tk, wt in w.items() if wt > 0 and (tk not in r or r[tk] is None))
         if missing:
             return {"variant": variant, "blocked": True, "firstFailure": {"month": t, "next": t_next, "names": missing},
@@ -206,7 +234,7 @@ class SyntheticProvider:
     def chars(self, month):
         return self._chars[month]
 
-    def returns(self, month, month_next):
+    def returns(self, month, month_next, names=None):
         return self._rets[month]
 
 
@@ -316,13 +344,20 @@ class RealKRProvider:
         later = self.calendar[self.calendar > pd.Timestamp(signal_date)]
         return later[0].strftime("%Y-%m-%d") if len(later) else signal_date
 
-    def returns(self, month: str, month_next: str) -> dict:
+    def exec_status(self, ticker: str, month: str) -> str:
+        f = self.frames.get(ticker)
+        e0 = pd.Timestamp(self.exec_date(month))
+        if f is None or f.empty or f.index[-1] < e0:
+            return "TERMINATED"
+        return "TRADES" if e0 in f.index else "HALTED"
+
+    def returns(self, month: str, month_next: str, names=None) -> dict:
         """Holding-period return from the execution close after `month` to the execution close after `month_next`.
         A name that never trades again inside the period follows the pre-declared terminal rule (R4): BLOCK (primary,
         None), LAST_TRADE (upper bound: exits at its last traded close) or ZERO (lower bound: total loss)."""
         out = {}
         e0, e1 = self.exec_date(month), self.exec_date(month_next)
-        for t in {r["ticker"] for r in self.universe[month]}:
+        for t in {r["ticker"] for r in self.universe[month]} | set(names or ()):
             a, b = self.mark_date(t, e0), self.mark_date(t, e1)
             if a is None:
                 out[t] = None
@@ -376,7 +411,37 @@ def dryrun(ref: str, start: str) -> dict:
                               "firstMonthWithAnUnpricedHolding": first_block,
                               "heldNameMonthsMarkedAtAnEarlierTrade": stale,
                               "heldNamePeriodsWithoutALaterTrade": terminal}
+    out["pathCompletionR5"] = path_completion(p, classes)
     out["pitConstants"] = {m: p.pit_constants(m) for m in (p.months[0], p.months[-2])}  # last month is only a t+1 mark
+    return out
+
+
+def path_completion(p, classes) -> dict:
+    """Presence-only replay of the execute loop (R5 executable weights, terminated holdings to cash, frozen halted
+    holdings) for each terminal rule: where would a path stop? Reads bar DATES only, never a price or a return.
+    Holdings are carried at target weights (no drift), which is enough to know WHICH names are held."""
+    out = {}
+    start = first_constructible(p, classes)
+    for rule in RealKRProvider.TERMINAL_RULES:
+        res = {}
+        for v in VARIANTS:
+            held, block, frozen_months, dropped = {}, None, 0, 0
+            for t, t_next in zip(p.months[start:-1], p.months[start + 1:]):
+                held = {tk: wt for tk, wt in held.items() if exec_status(p, tk, t) != "TERMINATED"}
+                target = target_weights(p.chars(t), v, classes)
+                w = executable_weights(p, t, target, held)
+                dropped += sum(1 for tk in target if tk not in w)
+                frozen_months += sum(1 for tk in w if exec_status(p, tk, t) == "HALTED")
+                e0, e1 = p.exec_date(t), p.exec_date(t_next)
+                bad = sorted(tk for tk in w if p.mark_date(tk, e0) is None
+                             or (p.mark_date(tk, e1) is None and rule == "BLOCK"))
+                if bad:
+                    block = {"month": t, "next": t_next, "names": bad[:10]}
+                    break
+                held = w
+            res[v] = {"completes": block is None, "firstBlock": block, "targetNamesNotExecutable": dropped,
+                      "frozenHaltedHoldingMonths": frozen_months}
+        out[rule] = res
     return out
 
 

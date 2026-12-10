@@ -548,3 +548,22 @@ def test_v2_a_share_larger_than_its_target_stays_in_the_core_etf():
     tg = ALLOC.build_targets("KR", 10_000_000, ctx, held_direct={})
     assert "000660.KS" not in tg["direct"]
     assert any(r["ticker"] == "000660.KS" and "one share" in r["why"] for r in tg["rejected"])
+
+
+class _DatedProvider:
+    """Three names: A trades on the execution date, H is halted that day but trades later, T never trades again."""
+    def exec_status(self, ticker, month):
+        return {"A": "TRADES", "B": "TRADES", "H": "HALTED", "T": "TERMINATED"}[ticker]
+
+
+def test_r5_untradable_targets_are_dropped_and_halted_holdings_frozen():
+    p = _DatedProvider()
+    w = RUNNER.executable_weights(p, "2017-01-02", {"A": 0.5, "T": 0.3, "H": 0.2}, {"H": 0.1, "B": 0.4})
+    assert w["H"] == 0.1  # frozen at its drifted weight, not re-targeted to 0.2
+    assert "T" not in w  # a name that never trades again cannot be bought
+    assert abs(w["A"] - 0.9) < 1e-12 and abs(sum(w.values()) - 1.0) < 1e-12
+    assert RUNNER.exec_status(object(), "X", "2017-01-02") == "TRADES"  # synthetic providers are unaffected
+
+
+def test_r5_attempt_one_files_are_not_the_attempt_two_gate():
+    assert RUNNER.AUTH_PATH.name.endswith("-attempt2.json") and RUNNER.LOCK_PATH.name.endswith("-attempt2.lock")
