@@ -1,0 +1,4196 @@
+{
+ "schema": "k4-gap-exposure-v1",
+ "evidenceClass": "OUTCOME_FREE_WEIGHTS_PLUS_DESCRIPTIVE_REAGGREGATION",
+ "note": "Merge the outcome-free exposure rows and attach a descriptive yearly reading.\n\nInputs: exposure-*.json (weights only, from the same provider and K4 code the runner used), megacap.json (calendar-year\nprice returns of Samsung Electronics and SK hynix from the same ledger), the committed attempt-2 result (yearly path\nreturns, already read). Nothing here builds or values a policy path.\n\nYearly two-name underweight reading (approximate, descriptive): with w = the two names' combined proxy weight at the\nfirst snapshot of the year, d = w - (their K4 weight), r2 = the two names' return (each weighted by its proxy weight)\nand r_rest = (bench - w*r2)/(1-w), the part of the K4 - proxy gap that the underweight alone would produce is\n-d * (r2 - r_rest). Drift within the year, other names and costs are ignored, and the price bases differ slightly\n(the runner's monthly execution-close chain vs calendar year-end closes).",
+ "summary": {
+  "months": 127,
+  "first": "2016-04-01",
+  "last": "2026-11-02",
+  "twoNameWeight": {
+   "k4Mean": 0.06179518295159823,
+   "proxyMean": 0.29218457814976845,
+   "cappedProxyMean": 0.03853022277338894,
+   "k4Last": 0.06415352717314138,
+   "proxyLast": 0.5373107789668048
+  },
+  "activeShareVsProxyMean": 0.5579000338265111,
+  "industryActiveShareVsProxyMean": 0.30629455008463446,
+  "cappedProxyActiveShareVsProxyMean": 0.2936982119090636,
+  "shareOfProxyAboveCapMean": 0.37095630973386595,
+  "k4NamesMean": 142.9291338582677,
+  "monthsSamsungInAnyK4Leg": 108,
+  "monthsHynixInAnyK4Leg": 107,
+  "yearlySumOfGaps": -0.554095,
+  "yearlySumOfTwoNameContribution": -0.6850912851251065,
+  "yearlySumOfRemainder": 0.13099628512510653,
+  "industryTiltMeanTop": [
+   [
+    "ELECTRONICS_ELECTRICAL",
+    -0.2025324813064061
+   ],
+   [
+    "FOOD_BEVERAGE_TOBACCO",
+    0.06218478853524984
+   ],
+   [
+    "ENERGY_UTILITIES",
+    0.027815989052138997
+   ],
+   [
+    "CHEMICALS",
+    0.027580504192681026
+   ],
+   [
+    "TRANSPORT_LOGISTICS",
+    0.0263915825705066
+   ],
+   [
+    "HEALTHCARE",
+    -0.024242010785497623
+   ],
+   [
+    "BASIC_MATERIALS",
+    0.022119378434079878
+   ],
+   [
+    "CAPITAL_GOODS_DEFENSE",
+    0.02205928457606135
+   ]
+  ]
+ },
+ "years": {
+  "2016": {
+   "k4": -0.141155,
+   "proxy": -0.002524,
+   "gap": -0.138631,
+   "twoNameProxyWeight": 0.18912891910219548,
+   "twoNameK4Weight": 0.027236533177000366,
+   "twoNameReturn": 0.4264661239363678,
+   "restOfProxyReturn": -0.10258236976670725,
+   "twoNameUnderweightContribution": -0.08564892291572139,
+   "remainderOfGap": -0.052982077084278614
+  },
+  "2017": {
+   "k4": 0.129988,
+   "proxy": 0.278507,
+   "gap": -0.148519,
+   "twoNameProxyWeight": 0.2519402514183566,
+   "twoNameK4Weight": 0.03366883935884327,
+   "twoNameReturn": 0.44850577553094884,
+   "restOfProxyReturn": 0.22125283770977278,
+   "twoNameUnderweightContribution": -0.04960281963290088,
+   "remainderOfGap": -0.09891618036709914
+  },
+  "2018": {
+   "k4": -0.159444,
+   "proxy": -0.175774,
+   "gap": 0.01633000000000001,
+   "twoNameProxyWeight": 0.2713764949868906,
+   "twoNameK4Weight": 0.11109746682178395,
+   "twoNameReturn": -0.23602944789279942,
+   "restOfProxyReturn": -0.1533318029798546,
+   "twoNameUnderweightContribution": 0.01325469815818987,
+   "remainderOfGap": 0.0030753018418101415
+  },
+  "2019": {
+   "k4": -0.058229,
+   "proxy": -0.009354,
+   "gap": -0.048875,
+   "twoNameProxyWeight": 0.23788575108762305,
+   "twoNameK4Weight": 0.08459082305281918,
+   "twoNameReturn": 0.46004107860793464,
+   "restOfProxyReturn": -0.15587061609901307,
+   "twoNameUnderweightContribution": -0.09441613891589565,
+   "remainderOfGap": 0.045541138915895646
+  },
+  "2020": {
+   "k4": 0.167104,
+   "proxy": 0.286899,
+   "gap": -0.11979500000000001,
+   "twoNameProxyWeight": 0.3118371733376074,
+   "twoNameK4Weight": 0.06666705697853323,
+   "twoNameReturn": 0.4183397071596242,
+   "restOfProxyReturn": 0.22733737156832962,
+   "twoNameUnderweightContribution": -0.04682806484177263,
+   "remainderOfGap": -0.07296693515822739
+  },
+  "2021": {
+   "k4": 0.076763,
+   "proxy": 0.049463,
+   "gap": 0.027299999999999998,
+   "twoNameProxyWeight": 0.32815214656574543,
+   "twoNameK4Weight": 0.0,
+   "twoNameReturn": -0.011648810802921024,
+   "restOfProxyReturn": 0.07931197814734282,
+   "twoNameUnderweightContribution": 0.02984897814734282,
+   "remainderOfGap": -0.0025489781473428223
+  },
+  "2022": {
+   "k4": -0.147127,
+   "proxy": -0.185288,
+   "gap": 0.038161,
+   "twoNameProxyWeight": 0.2917914757967203,
+   "twoNameK4Weight": 0.0777921706042376,
+   "twoNameReturn": -0.3159730815013365,
+   "restOfProxyReturn": -0.1314439816174364,
+   "twoNameUnderweightContribution": 0.03948909916294887,
+   "remainderOfGap": -0.001328099162948869
+  },
+  "2023": {
+   "k4": 0.037686,
+   "proxy": 0.038295,
+   "gap": -0.0006090000000000054,
+   "twoNameProxyWeight": 0.25129313451004676,
+   "twoNameK4Weight": 0.11251780166013936,
+   "twoNameReturn": 0.48614895810445186,
+   "restOfProxyReturn": -0.11202100499769833,
+   "twoNameUnderweightContribution": -0.08301123573031773,
+   "remainderOfGap": 0.08240223573031771
+  },
+  "2024": {
+   "k4": 0.104563,
+   "proxy": -0.006648,
+   "gap": 0.111211,
+   "twoNameProxyWeight": 0.3045849265172525,
+   "twoNameK4Weight": 0.03705316370477779,
+   "twoNameReturn": -0.22356721789910325,
+   "restOfProxyReturn": 0.0883604727285069,
+   "twoNameUnderweightContribution": 0.08345056494362879,
+   "remainderOfGap": 0.027760435056371213
+  },
+  "2025": {
+   "k4": 0.612481,
+   "proxy": 0.646688,
+   "gap": -0.03420699999999999,
+   "twoNameProxyWeight": 0.25605778064027507,
+   "twoNameK4Weight": 0.06378178504746812,
+   "twoNameReturn": 1.672495601561524,
+   "restOfProxyReturn": 0.29361485670423265,
+   "twoNameUnderweightContribution": -0.2651256680211869,
+   "remainderOfGap": 0.23091866802118693
+  },
+  "2026": {
+   "k4": 0.071511,
+   "proxy": 0.327972,
+   "gap": -0.256461,
+   "twoNameProxyWeight": 0.38622480199937426,
+   "twoNameK4Weight": 0.04782152779562909,
+   "twoNameReturn": 0.7387870916077537,
+   "restOfProxyReturn": 0.06946207986732351,
+   "twoNameUnderweightContribution": -0.22650177547942174,
+   "remainderOfGap": -0.029959224520578254
+  }
+ },
+ "rows": [
+  {
+   "month": "2016-04-01",
+   "capKrwTn": 12.00974278,
+   "namesAboveCap": 21,
+   "shareOfProxyAboveCap": 0.30971025869504654,
+   "k4": {
+    "samsung": 0.027236533177000376,
+    "hynix": 0,
+    "names": 123
+   },
+   "proxy": {
+    "samsung": 0.1702873090863052,
+    "hynix": 0.01884161001589027
+   },
+   "cappedProxy": {
+    "samsung": 0.015967554192007103,
+    "hynix": 0.015967554192007103
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5644355563541715,
+   "industryActiveShareVsProxy": 0.24431768895224093,
+   "activeShareCappedProxyVsProxy": 0.22498216125686715
+  },
+  {
+   "month": "2016-05-02",
+   "capKrwTn": 12.2315864915,
+   "namesAboveCap": 22,
+   "shareOfProxyAboveCap": 0.3028293448625218,
+   "k4": {
+    "samsung": 0.027496886876332737,
+    "hynix": 0,
+    "names": 121
+   },
+   "proxy": {
+    "samsung": 0.16418332507835384,
+    "hynix": 0.0186266228164679
+   },
+   "cappedProxy": {
+    "samsung": 0.016118321812668136,
+    "hynix": 0.016118321812668136
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5378125938215494,
+   "industryActiveShareVsProxy": 0.2288676365156268,
+   "activeShareCappedProxyVsProxy": 0.2180621754410857
+  },
+  {
+   "month": "2016-06-01",
+   "capKrwTn": 13.0003970995,
+   "namesAboveCap": 22,
+   "shareOfProxyAboveCap": 0.29198436766380736,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0,
+    "names": 88
+   },
+   "proxy": {
+    "samsung": 0.17502533815971558,
+    "hynix": 0.01905484950078695
+   },
+   "cappedProxy": {
+    "samsung": 0.016863264201770676,
+    "hynix": 0.016863264201770676
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.7264381504991033,
+   "industryActiveShareVsProxy": 0.6582915531967397,
+   "activeShareCappedProxyVsProxy": 0.21225544217033948
+  },
+  {
+   "month": "2016-07-01",
+   "capKrwTn": 12.397111019,
+   "namesAboveCap": 21,
+   "shareOfProxyAboveCap": 0.3183638893626381,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0,
+    "names": 89
+   },
+   "proxy": {
+    "samsung": 0.19152503467294418,
+    "hynix": 0.021387619226698032
+   },
+   "cappedProxy": {
+    "samsung": 0.016619447304940624,
+    "hynix": 0.016619447304940624
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.7435134409730421,
+   "industryActiveShareVsProxy": 0.6578363997120605,
+   "activeShareCappedProxyVsProxy": 0.23356020594374308
+  },
+  {
+   "month": "2016-08-01",
+   "capKrwTn": 12.770534934500002,
+   "namesAboveCap": 20,
+   "shareOfProxyAboveCap": 0.3181459906068688,
+   "k4": {
+    "samsung": 0.012978524565034491,
+    "hynix": 0,
+    "names": 83
+   },
+   "proxy": {
+    "samsung": 0.19838506941296427,
+    "hynix": 0.022658055517067538
+   },
+   "cappedProxy": {
+    "samsung": 0.01672648767533626,
+    "hynix": 0.01672648767533626
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.7025604921591535,
+   "industryActiveShareVsProxy": 0.6542865691699284,
+   "activeShareCappedProxyVsProxy": 0.23750975349796782
+  },
+  {
+   "month": "2016-09-01",
+   "capKrwTn": 13.040919329000001,
+   "namesAboveCap": 20,
+   "shareOfProxyAboveCap": 0.32163001862568685,
+   "k4": {
+    "samsung": 0.01429375621250538,
+    "hynix": 0,
+    "names": 82
+   },
+   "proxy": {
+    "samsung": 0.19944534497974611,
+    "hynix": 0.023313694878550385
+   },
+   "cappedProxy": {
+    "samsung": 0.01705346769806597,
+    "hynix": 0.01705346769806597
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.7167941381798763,
+   "industryActiveShareVsProxy": 0.6536958175588687,
+   "activeShareCappedProxyVsProxy": 0.2409089220906068
+  },
+  {
+   "month": "2016-10-04",
+   "capKrwTn": 12.6989335635,
+   "namesAboveCap": 21,
+   "shareOfProxyAboveCap": 0.33354876126360794,
+   "k4": {
+    "samsung": 0.015756152820298117,
+    "hynix": 0,
+    "names": 78
+   },
+   "proxy": {
+    "samsung": 0.2007827373861269,
+    "hynix": 0.026721205748210058
+   },
+   "cappedProxy": {
+    "samsung": 0.016731922745141962,
+    "hynix": 0.016731922745141962
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.7413235856497009,
+   "industryActiveShareVsProxy": 0.644713424712002,
+   "activeShareCappedProxyVsProxy": 0.24826017525595107
+  },
+  {
+   "month": "2016-11-01",
+   "capKrwTn": 12.7364369748,
+   "namesAboveCap": 20,
+   "shareOfProxyAboveCap": 0.340309445206644,
+   "k4": {
+    "samsung": 0.015457286277487466,
+    "hynix": 0.015457286277487466,
+    "names": 81
+   },
+   "proxy": {
+    "samsung": 0.20815607004947198,
+    "hynix": 0.027386138777664958
+   },
+   "cappedProxy": {
+    "samsung": 0.017292445230532034,
+    "hynix": 0.017292445230532034
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.7349291119880069,
+   "industryActiveShareVsProxy": 0.6554042036251204,
+   "activeShareCappedProxyVsProxy": 0.2523737095822983
+  },
+  {
+   "month": "2016-12-01",
+   "capKrwTn": 13.4987378207,
+   "namesAboveCap": 19,
+   "shareOfProxyAboveCap": 0.32467695270794306,
+   "k4": {
+    "samsung": 0.01617878949423943,
+    "hynix": 0.01617878949423943,
+    "names": 77
+   },
+   "proxy": {
+    "samsung": 0.22052178873652442,
+    "hynix": 0.02883941480863686
+   },
+   "cappedProxy": {
+    "samsung": 0.017914841701937252,
+    "hynix": 0.017914841701937252
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.7264809284196607,
+   "industryActiveShareVsProxy": 0.6407638692820556,
+   "activeShareCappedProxyVsProxy": 0.24743306375484392
+  },
+  {
+   "month": "2017-01-02",
+   "capKrwTn": 14.0897439111,
+   "namesAboveCap": 16,
+   "shareOfProxyAboveCap": 0.322687878238708,
+   "k4": {
+    "samsung": 0.016834419679421633,
+    "hynix": 0.016834419679421633,
+    "names": 78
+   },
+   "proxy": {
+    "samsung": 0.2226982226521262,
+    "hynix": 0.029242028766230388
+   },
+   "cappedProxy": {
+    "samsung": 0.018244143657120928,
+    "hynix": 0.018244143657120928
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.7351419938177873,
+   "industryActiveShareVsProxy": 0.6416114602327843,
+   "activeShareCappedProxyVsProxy": 0.2477653582700638
+  },
+  {
+   "month": "2017-02-01",
+   "capKrwTn": 13.8086419735,
+   "namesAboveCap": 17,
+   "shareOfProxyAboveCap": 0.34014469411658627,
+   "k4": {
+    "samsung": 0.015714517663164822,
+    "hynix": 0.015714517663164822,
+    "names": 89
+   },
+   "proxy": {
+    "samsung": 0.23440785668406774,
+    "hynix": 0.033488797282762175
+   },
+   "cappedProxy": {
+    "samsung": 0.017826876543066333,
+    "hynix": 0.017826876543066333
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.7297400996361211,
+   "industryActiveShareVsProxy": 0.6426646576585284,
+   "activeShareCappedProxyVsProxy": 0.25934803056750794
+  },
+  {
+   "month": "2017-03-02",
+   "capKrwTn": 14.285453799000003,
+   "namesAboveCap": 17,
+   "shareOfProxyAboveCap": 0.3337202290656448,
+   "k4": {
+    "samsung": 0.016109448564990542,
+    "hynix": 0.016109448564990542,
+    "names": 80
+   },
+   "proxy": {
+    "samsung": 0.23538110328491618,
+    "hynix": 0.029255882718115585
+   },
+   "cappedProxy": {
+    "samsung": 0.018063397968609982,
+    "hynix": 0.018063397968609982
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.7321624985186337,
+   "industryActiveShareVsProxy": 0.6428569800297852,
+   "activeShareCappedProxyVsProxy": 0.25615163571769195
+  },
+  {
+   "month": "2017-04-03",
+   "capKrwTn": 13.901800113000002,
+   "namesAboveCap": 17,
+   "shareOfProxyAboveCap": 0.34830959830248304,
+   "k4": {
+    "samsung": 0.016070813530281895,
+    "hynix": 0.016070813530281895,
+    "names": 130
+   },
+   "proxy": {
+    "samsung": 0.2373611959990684,
+    "hynix": 0.030708047772245034
+   },
+   "cappedProxy": {
+    "samsung": 0.017370782109499966,
+    "hynix": 0.017370782109499966
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5453405228974086,
+   "industryActiveShareVsProxy": 0.30122649889401704,
+   "activeShareCappedProxyVsProxy": 0.2648384541304507
+  },
+  {
+   "month": "2017-05-02",
+   "capKrwTn": 14.125091520800002,
+   "namesAboveCap": 18,
+   "shareOfProxyAboveCap": 0.3508118412562656,
+   "k4": {
+    "samsung": 0.013074638916875846,
+    "hynix": 0.013074638916875846,
+    "names": 126
+   },
+   "proxy": {
+    "samsung": 0.24910876749884886,
+    "hynix": 0.03204389105797945
+   },
+   "cappedProxy": {
+    "samsung": 0.017287148888188972,
+    "hynix": 0.017287148888188972
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5636253298629512,
+   "industryActiveShareVsProxy": 0.2902798567921041,
+   "activeShareCappedProxyVsProxy": 0.2695106932944029
+  },
+  {
+   "month": "2017-06-01",
+   "capKrwTn": 14.403550175999998,
+   "namesAboveCap": 20,
+   "shareOfProxyAboveCap": 0.3334948196227062,
+   "k4": {
+    "samsung": 0.0562661927480862,
+    "hynix": 0.0562661927480862,
+    "names": 124
+   },
+   "proxy": {
+    "samsung": 0.2199672177649414,
+    "hynix": 0.030939678841966006
+   },
+   "cappedProxy": {
+    "samsung": 0.016284331238886313,
+    "hynix": 0.016284331238886313
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5032317767715809,
+   "industryActiveShareVsProxy": 0.19940096103942317,
+   "activeShareCappedProxyVsProxy": 0.2517150456028194
+  },
+  {
+   "month": "2017-07-03",
+   "capKrwTn": 14.490042469,
+   "namesAboveCap": 20,
+   "shareOfProxyAboveCap": 0.34513872458110306,
+   "k4": {
+    "samsung": 0.056362966702406384,
+    "hynix": 0.056362966702406384,
+    "names": 117
+   },
+   "proxy": {
+    "samsung": 0.22740185410428534,
+    "hynix": 0.035577337781416384
+   },
+   "cappedProxy": {
+    "samsung": 0.016309756503293162,
+    "hynix": 0.016309756503293162
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5057626475608654,
+   "industryActiveShareVsProxy": 0.20643184230210979,
+   "activeShareCappedProxyVsProxy": 0.26000338945930596
+  },
+  {
+   "month": "2017-08-01",
+   "capKrwTn": 14.580223885999999,
+   "namesAboveCap": 21,
+   "shareOfProxyAboveCap": 0.3478618849234455,
+   "k4": {
+    "samsung": 0.05650798918769796,
+    "hynix": 0.05650798918769796,
+    "names": 125
+   },
+   "proxy": {
+    "samsung": 0.23029583594684705,
+    "hynix": 0.0345846206399612
+   },
+   "cappedProxy": {
+    "samsung": 0.016215619125534875,
+    "hynix": 0.016215619125534875
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.48423868906388595,
+   "industryActiveShareVsProxy": 0.19260974720427484,
+   "activeShareCappedProxyVsProxy": 0.2634757568480209
+  },
+  {
+   "month": "2017-09-01",
+   "capKrwTn": 13.976208458399999,
+   "namesAboveCap": 22,
+   "shareOfProxyAboveCap": 0.34878996108648647,
+   "k4": {
+    "samsung": 0.057687778462144415,
+    "hynix": 0.057687778462144415,
+    "names": 130
+   },
+   "proxy": {
+    "samsung": 0.22466308158105802,
+    "hynix": 0.037257683622617256
+   },
+   "cappedProxy": {
+    "samsung": 0.0159880171704146,
+    "hynix": 0.0159880171704146
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5021553283648483,
+   "industryActiveShareVsProxy": 0.1825179857679883,
+   "activeShareCappedProxyVsProxy": 0.2625171617388524
+  },
+  {
+   "month": "2017-11-01",
+   "capKrwTn": 14.485225482,
+   "namesAboveCap": 24,
+   "shareOfProxyAboveCap": 0.39314856834665785,
+   "k4": {
+    "samsung": 0.057773733097658445,
+    "hynix": 0.057773733097658445,
+    "names": 137
+   },
+   "proxy": {
+    "samsung": 0.2529869898826462,
+    "hynix": 0.042314857890623725
+   },
+   "cappedProxy": {
+    "samsung": 0.016264995388102808,
+    "hynix": 0.016264995388102808
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.4943280278429525,
+   "industryActiveShareVsProxy": 0.1912152950005162,
+   "activeShareCappedProxyVsProxy": 0.2903354996630439
+  },
+  {
+   "month": "2017-12-01",
+   "capKrwTn": 14.609673632799998,
+   "namesAboveCap": 24,
+   "shareOfProxyAboveCap": 0.36593770424916516,
+   "k4": {
+    "samsung": 0.055145930250629346,
+    "hynix": 0.055145930250629346,
+    "names": 136
+   },
+   "proxy": {
+    "samsung": 0.23255464520862326,
+    "hynix": 0.0399302516694757
+   },
+   "cappedProxy": {
+    "samsung": 0.016328146264735388,
+    "hynix": 0.016328146264735388
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.47504893377724733,
+   "industryActiveShareVsProxy": 0.2109530317181062,
+   "activeShareCappedProxyVsProxy": 0.2679486002947341
+  },
+  {
+   "month": "2018-01-02",
+   "capKrwTn": 14.756984883000001,
+   "namesAboveCap": 24,
+   "shareOfProxyAboveCap": 0.36550804452427915,
+   "k4": {
+    "samsung": 0.055548733410891976,
+    "hynix": 0.055548733410891976,
+    "names": 137
+   },
+   "proxy": {
+    "samsung": 0.23207893016795142,
+    "hynix": 0.03929756481893917
+   },
+   "cappedProxy": {
+    "samsung": 0.016389873113072346,
+    "hynix": 0.016389873113072346
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.4656853357205165,
+   "industryActiveShareVsProxy": 0.20129266872874896,
+   "activeShareCappedProxyVsProxy": 0.2656235038681509
+  },
+  {
+   "month": "2018-02-01",
+   "capKrwTn": 15.252174588999997,
+   "namesAboveCap": 21,
+   "shareOfProxyAboveCap": 0.3547221446596205,
+   "k4": {
+    "samsung": 0.054715674036270846,
+    "hynix": 0.054715674036270846,
+    "names": 141
+   },
+   "proxy": {
+    "samsung": 0.22022882743356162,
+    "hynix": 0.03709240462189364
+   },
+   "cappedProxy": {
+    "samsung": 0.016186921836658458,
+    "hynix": 0.016186921836658458
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.46773925585341,
+   "industryActiveShareVsProxy": 0.19845767877917572,
+   "activeShareCappedProxyVsProxy": 0.26042581669418163
+  },
+  {
+   "month": "2018-03-02",
+   "capKrwTn": 14.7780900625,
+   "namesAboveCap": 22,
+   "shareOfProxyAboveCap": 0.3594007251865076,
+   "k4": {
+    "samsung": 0.042934987353179785,
+    "hynix": 0.05771133985216746,
+    "names": 147
+   },
+   "proxy": {
+    "samsung": 0.21131039552113595,
+    "hynix": 0.04030497497745278
+   },
+   "cappedProxy": {
+    "samsung": 0.016501247234767542,
+    "hynix": 0.016501247234767542
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.4785806457600907,
+   "industryActiveShareVsProxy": 0.20008862620023546,
+   "activeShareCappedProxyVsProxy": 0.2625092257901639
+  },
+  {
+   "month": "2018-04-02",
+   "capKrwTn": 14.7261799455,
+   "namesAboveCap": 22,
+   "shareOfProxyAboveCap": 0.36714279104785535,
+   "k4": {
+    "samsung": 0.042658350228826636,
+    "hynix": 0.056380346819787576,
+    "names": 155
+   },
+   "proxy": {
+    "samsung": 0.2184888168131766,
+    "hynix": 0.041501465523410976
+   },
+   "cappedProxy": {
+    "samsung": 0.016316404700462743,
+    "hynix": 0.016316404700462743
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.47637755989751085,
+   "industryActiveShareVsProxy": 0.23502666780296882,
+   "activeShareCappedProxyVsProxy": 0.2626822828244709
+  },
+  {
+   "month": "2018-05-02",
+   "capKrwTn": 14.7964229136,
+   "namesAboveCap": 21,
+   "shareOfProxyAboveCap": 0.3729216413904403,
+   "k4": {
+    "samsung": 0.03949343169712162,
+    "hynix": 0.05407956263956174,
+    "names": 146
+   },
+   "proxy": {
+    "samsung": 0.23280849028798592,
+    "hynix": 0.04139686140123071
+   },
+   "cappedProxy": {
+    "samsung": 0.016146132955624375,
+    "hynix": 0.016146132955624375
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5010328989407683,
+   "industryActiveShareVsProxy": 0.2149739089917275,
+   "activeShareCappedProxyVsProxy": 0.2675804390803068
+  },
+  {
+   "month": "2018-06-01",
+   "capKrwTn": 15.0298002603,
+   "namesAboveCap": 20,
+   "shareOfProxyAboveCap": 0.3595771445484976,
+   "k4": {
+    "samsung": 0.04900851021707775,
+    "hynix": 0.016343782392764423,
+    "names": 140
+   },
+   "proxy": {
+    "samsung": 0.23156246274667944,
+    "hynix": 0.04678864164050258
+   },
+   "cappedProxy": {
+    "samsung": 0.01650242765379371,
+    "hynix": 0.01650242765379371
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS"
+    ],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5309096360435258,
+   "industryActiveShareVsProxy": 0.2663308289966227,
+   "activeShareCappedProxyVsProxy": 0.2673537320222609
+  },
+  {
+   "month": "2018-07-02",
+   "capKrwTn": 15.6326416392,
+   "namesAboveCap": 19,
+   "shareOfProxyAboveCap": 0.3320125289136231,
+   "k4": {
+    "samsung": 0.046850601377711514,
+    "hynix": 0.0658687127996547,
+    "names": 134
+   },
+   "proxy": {
+    "samsung": 0.2197989663416563,
+    "hynix": 0.04580429140857706
+   },
+   "cappedProxy": {
+    "samsung": 0.017591868755065174,
+    "hynix": 0.017591868755065174
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5242097944297073,
+   "industryActiveShareVsProxy": 0.260511071496012,
+   "activeShareCappedProxyVsProxy": 0.2513868764606843
+  },
+  {
+   "month": "2018-08-01",
+   "capKrwTn": 16.052698112,
+   "namesAboveCap": 20,
+   "shareOfProxyAboveCap": 0.3305364306980466,
+   "k4": {
+    "samsung": 0.046013100633689505,
+    "hynix": 0.06568952767052252,
+    "names": 147
+   },
+   "proxy": {
+    "samsung": 0.22137608046971843,
+    "hynix": 0.04616663489755234
+   },
+   "cappedProxy": {
+    "samsung": 0.017764081406136382,
+    "hynix": 0.017764081406136382
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.4871021570867194,
+   "industryActiveShareVsProxy": 0.2555485415420816,
+   "activeShareCappedProxyVsProxy": 0.250200012785676
+  },
+  {
+   "month": "2018-09-03",
+   "capKrwTn": 16.080938335,
+   "namesAboveCap": 20,
+   "shareOfProxyAboveCap": 0.33345373768158554,
+   "k4": {
+    "samsung": 0.04493630045823987,
+    "hynix": 0.06577929354915432,
+    "names": 155
+   },
+   "proxy": {
+    "samsung": 0.2260471516350399,
+    "hynix": 0.043545302375715224
+   },
+   "cappedProxy": {
+    "samsung": 0.017904185456716508,
+    "hynix": 0.017904185456716508
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5083501075698877,
+   "industryActiveShareVsProxy": 0.25098785520497136,
+   "activeShareCappedProxyVsProxy": 0.25259869408317726
+  },
+  {
+   "month": "2018-10-01",
+   "capKrwTn": 16.1123047274,
+   "namesAboveCap": 20,
+   "shareOfProxyAboveCap": 0.32996968210476435,
+   "k4": {
+    "samsung": 0.044587293884153924,
+    "hynix": 0.044587293884153924,
+    "names": 157
+   },
+   "proxy": {
+    "samsung": 0.21771565294269116,
+    "hynix": 0.039260050174679706
+   },
+   "cappedProxy": {
+    "samsung": 0.017595993176969804,
+    "hynix": 0.017595993176969804
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5122971118618871,
+   "industryActiveShareVsProxy": 0.25518763096019875,
+   "activeShareCappedProxyVsProxy": 0.24486986798651622
+  },
+  {
+   "month": "2018-11-01",
+   "capKrwTn": 14.6878037657,
+   "namesAboveCap": 19,
+   "shareOfProxyAboveCap": 0.32686700654121514,
+   "k4": {
+    "samsung": 0.04568816033292381,
+    "hynix": 0.04568816033292381,
+    "names": 155
+   },
+   "proxy": {
+    "samsung": 0.22745369184973144,
+    "hynix": 0.04179839075367156
+   },
+   "cappedProxy": {
+    "samsung": 0.01834264882541306,
+    "hynix": 0.01834264882541306
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.4979626508758567,
+   "industryActiveShareVsProxy": 0.2840238645889728,
+   "activeShareCappedProxyVsProxy": 0.24507808891097171
+  },
+  {
+   "month": "2018-12-03",
+   "capKrwTn": 14.561016834,
+   "namesAboveCap": 20,
+   "shareOfProxyAboveCap": 0.32566333571488587,
+   "k4": {
+    "samsung": 0.044017089720958746,
+    "hynix": 0.044017089720958746,
+    "names": 146
+   },
+   "proxy": {
+    "samsung": 0.22226987376924137,
+    "hynix": 0.04108914029555533
+   },
+   "cappedProxy": {
+    "samsung": 0.017287017759132862,
+    "hynix": 0.017287017759132862
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.48740122035168404,
+   "industryActiveShareVsProxy": 0.27017949147599135,
+   "activeShareCappedProxyVsProxy": 0.24246713558961466
+  },
+  {
+   "month": "2019-01-02",
+   "capKrwTn": 12.922105774699999,
+   "namesAboveCap": 22,
+   "shareOfProxyAboveCap": 0.32298358118560344,
+   "k4": {
+    "samsung": 0.042295411526409595,
+    "hynix": 0.042295411526409595,
+    "names": 147
+   },
+   "proxy": {
+    "samsung": 0.19978466577724763,
+    "hynix": 0.03810108531037541
+   },
+   "cappedProxy": {
+    "samsung": 0.01648412969597735,
+    "hynix": 0.01648412969597735
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.4907129751866133,
+   "industryActiveShareVsProxy": 0.24939615767265355,
+   "activeShareCappedProxyVsProxy": 0.23242329559251426
+  },
+  {
+   "month": "2019-02-01",
+   "capKrwTn": 14.3217041136,
+   "namesAboveCap": 21,
+   "shareOfProxyAboveCap": 0.33909959399484324,
+   "k4": {
+    "samsung": 0.043658666925962805,
+    "hynix": 0.043658666925962805,
+    "names": 144
+   },
+   "proxy": {
+    "samsung": 0.21780996386052484,
+    "hynix": 0.043495473033115024
+   },
+   "cappedProxy": {
+    "samsung": 0.017058002376584173,
+    "hynix": 0.017058002376584173
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.479976844128647,
+   "industryActiveShareVsProxy": 0.26844743600448384,
+   "activeShareCappedProxyVsProxy": 0.24503963346085814
+  },
+  {
+   "month": "2019-03-04",
+   "capKrwTn": 14.9481804351,
+   "namesAboveCap": 20,
+   "shareOfProxyAboveCap": 0.3181938273438019,
+   "k4": {
+    "samsung": 0.044089638463181716,
+    "hynix": 0.044089638463181716,
+    "names": 139
+   },
+   "proxy": {
+    "samsung": 0.21221443967388604,
+    "hynix": 0.04044871970695951
+   },
+   "cappedProxy": {
+    "samsung": 0.017377263009650232,
+    "hynix": 0.017377263009650232
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.4939785648142678,
+   "industryActiveShareVsProxy": 0.27179865851316465,
+   "activeShareCappedProxyVsProxy": 0.23341246529790552
+  },
+  {
+   "month": "2019-04-01",
+   "capKrwTn": 15.43257034,
+   "namesAboveCap": 19,
+   "shareOfProxyAboveCap": 0.30698736690059913,
+   "k4": {
+    "samsung": 0.046568068738137014,
+    "hynix": 0.046568068738137014,
+    "names": 135
+   },
+   "proxy": {
+    "samsung": 0.21471807357864162,
+    "hynix": 0.04452222441387126
+   },
+   "cappedProxy": {
+    "samsung": 0.01777920789074164,
+    "hynix": 0.01777920789074164
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5073342606385025,
+   "industryActiveShareVsProxy": 0.2755058796765027,
+   "activeShareCappedProxyVsProxy": 0.23078395710344676
+  },
+  {
+   "month": "2019-05-02",
+   "capKrwTn": 16.2967131054,
+   "namesAboveCap": 21,
+   "shareOfProxyAboveCap": 0.30041597575461865,
+   "k4": {
+    "samsung": 0.04911060529187821,
+    "hynix": 0.04911060529187821,
+    "names": 144
+   },
+   "proxy": {
+    "samsung": 0.2144926198206102,
+    "hynix": 0.04598831325032643
+   },
+   "cappedProxy": {
+    "samsung": 0.018234812111536342,
+    "hynix": 0.018234812111536342
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.4946217519200821,
+   "industryActiveShareVsProxy": 0.24412759879792592,
+   "activeShareCappedProxyVsProxy": 0.2330426489320825
+  },
+  {
+   "month": "2019-06-03",
+   "capKrwTn": 15.5319166751,
+   "namesAboveCap": 19,
+   "shareOfProxyAboveCap": 0.2959552391730456,
+   "k4": {
+    "samsung": 0.05184415647742249,
+    "hynix": 0.05184415647742249,
+    "names": 136
+   },
+   "proxy": {
+    "samsung": 0.21820750684563875,
+    "hynix": 0.040461696103395346
+   },
+   "cappedProxy": {
+    "samsung": 0.018410341545283367,
+    "hynix": 0.018410341545283367
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.4934223406429758,
+   "industryActiveShareVsProxy": 0.25619855323736007,
+   "activeShareCappedProxyVsProxy": 0.2318354257580568
+  },
+  {
+   "month": "2019-07-01",
+   "capKrwTn": 16.65580084,
+   "namesAboveCap": 16,
+   "shareOfProxyAboveCap": 0.294750869138387,
+   "k4": {
+    "samsung": 0.05230337228842205,
+    "hynix": 0.05230337228842205,
+    "names": 144
+   },
+   "proxy": {
+    "samsung": 0.22551498350488017,
+    "hynix": 0.04131062861171646
+   },
+   "cappedProxy": {
+    "samsung": 0.01914493661961531,
+    "hynix": 0.01914493661961531
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.45281022186568826,
+   "industryActiveShareVsProxy": 0.2315952481852853,
+   "activeShareCappedProxyVsProxy": 0.2374765356671888
+  },
+  {
+   "month": "2019-08-01",
+   "capKrwTn": 16.8400877,
+   "namesAboveCap": 17,
+   "shareOfProxyAboveCap": 0.29261880838930915,
+   "k4": {
+    "samsung": 0.05402109250717165,
+    "hynix": 0.05402109250717165,
+    "names": 145
+   },
+   "proxy": {
+    "samsung": 0.22962281439649437,
+    "hynix": 0.04813621049171757
+   },
+   "cappedProxy": {
+    "samsung": 0.020258576663242316,
+    "hynix": 0.020258576663242316
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.4730596408681143,
+   "industryActiveShareVsProxy": 0.24178424374202734,
+   "activeShareCappedProxyVsProxy": 0.23980256134725517
+  },
+  {
+   "month": "2019-09-02",
+   "capKrwTn": 16.5143616352,
+   "namesAboveCap": 15,
+   "shareOfProxyAboveCap": 0.29150454896876116,
+   "k4": {
+    "samsung": 0.07308341737844554,
+    "hynix": 0.05627977997162098,
+    "names": 141
+   },
+   "proxy": {
+    "samsung": 0.22812645293870296,
+    "hynix": 0.04928758471769315
+   },
+   "cappedProxy": {
+    "samsung": 0.02033610378447594,
+    "hynix": 0.02033610378447594
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "005930.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.453399118494262,
+   "industryActiveShareVsProxy": 0.21895057532700107,
+   "activeShareCappedProxyVsProxy": 0.24271841511484477
+  },
+  {
+   "month": "2019-10-01",
+   "capKrwTn": 16.6475955688,
+   "namesAboveCap": 16,
+   "shareOfProxyAboveCap": 0.3118106681538666,
+   "k4": {
+    "samsung": 0.07253800050387232,
+    "hynix": 0.07253800050387232,
+    "names": 146
+   },
+   "proxy": {
+    "samsung": 0.24071975903389906,
+    "hynix": 0.04927598363321391
+   },
+   "cappedProxy": {
+    "samsung": 0.01996789298486222,
+    "hynix": 0.01996789298486222
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.45028949656602174,
+   "industryActiveShareVsProxy": 0.22870612313684535,
+   "activeShareCappedProxyVsProxy": 0.25526052957532686
+  },
+  {
+   "month": "2019-11-01",
+   "capKrwTn": 16.2628174995,
+   "namesAboveCap": 17,
+   "shareOfProxyAboveCap": 0.33046976021606206,
+   "k4": {
+    "samsung": 0.04904276611545991,
+    "hynix": 0.0783321875926328,
+    "names": 136
+   },
+   "proxy": {
+    "samsung": 0.24829688912175768,
+    "hynix": 0.04914469217658239
+   },
+   "cappedProxy": {
+    "samsung": 0.01973187686428972,
+    "hynix": 0.01973187686428972
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5416989172857977,
+   "industryActiveShareVsProxy": 0.2648596239833991,
+   "activeShareCappedProxyVsProxy": 0.26496353733224354
+  },
+  {
+   "month": "2019-12-02",
+   "capKrwTn": 17.6303011704,
+   "namesAboveCap": 16,
+   "shareOfProxyAboveCap": 0.30929476811988044,
+   "k4": {
+    "samsung": 0.017793068574276684,
+    "hynix": 0.08212891882053601,
+    "names": 138
+   },
+   "proxy": {
+    "samsung": 0.24504175192348,
+    "hynix": 0.047728711557937516
+   },
+   "cappedProxy": {
+    "samsung": 0.020788254532451932,
+    "hynix": 0.020788254532451932
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.525370037465504,
+   "industryActiveShareVsProxy": 0.2522754453745457,
+   "activeShareCappedProxyVsProxy": 0.25400804835407836
+  },
+  {
+   "month": "2020-01-02",
+   "capKrwTn": 17.2624754305,
+   "namesAboveCap": 16,
+   "shareOfProxyAboveCap": 0.3368321169196381,
+   "k4": {
+    "samsung": 0.016911150296505008,
+    "hynix": 0.04975590668202822,
+    "names": 143
+   },
+   "proxy": {
+    "samsung": 0.25788476193201504,
+    "hynix": 0.05395241140559239
+   },
+   "cappedProxy": {
+    "samsung": 0.020370780969515827,
+    "hynix": 0.020370780969515827
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5071475240510762,
+   "industryActiveShareVsProxy": 0.24658195005366113,
+   "activeShareCappedProxyVsProxy": 0.27608024515363583
+  },
+  {
+   "month": "2020-02-03",
+   "capKrwTn": 17.5698327,
+   "namesAboveCap": 15,
+   "shareOfProxyAboveCap": 0.3481623070538116,
+   "k4": {
+    "samsung": 0.01903058557016667,
+    "hynix": 0.054383472413263106,
+    "names": 143
+   },
+   "proxy": {
+    "samsung": 0.2730892242124169,
+    "hynix": 0.05513568720034848
+   },
+   "cappedProxy": {
+    "samsung": 0.021556496536934838,
+    "hynix": 0.021556496536934838
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5213100484049112,
+   "industryActiveShareVsProxy": 0.2555121158417082,
+   "activeShareCappedProxyVsProxy": 0.29076760167149446
+  },
+  {
+   "month": "2020-03-02",
+   "capKrwTn": 15.684676289500002,
+   "namesAboveCap": 14,
+   "shareOfProxyAboveCap": 0.3703237513134386,
+   "k4": {
+    "samsung": 0.01544384138979281,
+    "hynix": 0.049770348660893284,
+    "names": 150
+   },
+   "proxy": {
+    "samsung": 0.27757965858057654,
+    "hynix": 0.05668378680550118
+   },
+   "cappedProxy": {
+    "samsung": 0.0210583666689756,
+    "hynix": 0.0210583666689756
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5062519965880363,
+   "industryActiveShareVsProxy": 0.2763116857077554,
+   "activeShareCappedProxyVsProxy": 0.3019765906192454
+  },
+  {
+   "month": "2020-04-01",
+   "capKrwTn": 13.337730730500002,
+   "namesAboveCap": 14,
+   "shareOfProxyAboveCap": 0.372337659692212,
+   "k4": {
+    "samsung": 0.014889501785540398,
+    "hynix": 0.014889501785540398,
+    "names": 158
+   },
+   "proxy": {
+    "samsung": 0.2747679563933026,
+    "hynix": 0.057357596744514065
+   },
+   "cappedProxy": {
+    "samsung": 0.021354920897175052,
+    "hynix": 0.021354920897175052
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.51573512490085,
+   "industryActiveShareVsProxy": 0.28247117625289575,
+   "activeShareCappedProxyVsProxy": 0.3078842561707354
+  },
+  {
+   "month": "2020-05-04",
+   "capKrwTn": 15.2418520375,
+   "namesAboveCap": 14,
+   "shareOfProxyAboveCap": 0.3599648319602235,
+   "k4": {
+    "samsung": 0.015550195366581566,
+    "hynix": 0.015550195366581566,
+    "names": 161
+   },
+   "proxy": {
+    "samsung": 0.2599271625386701,
+    "hynix": 0.05293820655531416
+   },
+   "cappedProxy": {
+    "samsung": 0.02137889816543412,
+    "hynix": 0.02137889816543412
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.528729539836042,
+   "industryActiveShareVsProxy": 0.3111731586246493,
+   "activeShareCappedProxyVsProxy": 0.2943878228572429
+  },
+  {
+   "month": "2020-06-01",
+   "capKrwTn": 16.1297249302,
+   "namesAboveCap": 15,
+   "shareOfProxyAboveCap": 0.36702520033406855,
+   "k4": {
+    "samsung": 0.017062457167549356,
+    "hynix": 0.017062457167549356,
+    "names": 151
+   },
+   "proxy": {
+    "samsung": 0.25131297145095155,
+    "hynix": 0.05004094466090163
+   },
+   "cappedProxy": {
+    "samsung": 0.020952071774894616,
+    "hynix": 0.020952071774894616
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5587744809293611,
+   "industryActiveShareVsProxy": 0.3074996815804452,
+   "activeShareCappedProxyVsProxy": 0.29009530968276415
+  },
+  {
+   "month": "2020-07-01",
+   "capKrwTn": 16.028387233599997,
+   "namesAboveCap": 15,
+   "shareOfProxyAboveCap": 0.39570969643395715,
+   "k4": {
+    "samsung": 0.017256092766469323,
+    "hynix": 0.017256092766469323,
+    "names": 148
+   },
+   "proxy": {
+    "samsung": 0.25189725710407296,
+    "hynix": 0.049815099660382806
+   },
+   "cappedProxy": {
+    "samsung": 0.021277636371702154,
+    "hynix": 0.021277636371702154
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5638117974814745,
+   "industryActiveShareVsProxy": 0.2979179108625021,
+   "activeShareCappedProxyVsProxy": 0.30944360828643425
+  },
+  {
+   "month": "2020-08-03",
+   "capKrwTn": 17.5558195605,
+   "namesAboveCap": 14,
+   "shareOfProxyAboveCap": 0.38912384245664816,
+   "k4": {
+    "samsung": 0.016615586124565155,
+    "hynix": 0.016615586124565155,
+    "names": 159
+   },
+   "proxy": {
+    "samsung": 0.25253259989937693,
+    "hynix": 0.044350313684229245
+   },
+   "cappedProxy": {
+    "samsung": 0.021403191417014966,
+    "hynix": 0.021403191417014966
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5742207323512677,
+   "industryActiveShareVsProxy": 0.29713644186292065,
+   "activeShareCappedProxyVsProxy": 0.3091800107533875
+  },
+  {
+   "month": "2020-09-01",
+   "capKrwTn": 17.587597038,
+   "namesAboveCap": 14,
+   "shareOfProxyAboveCap": 0.38428287020946633,
+   "k4": {
+    "samsung": 0.01627208195518637,
+    "hynix": 0.030576007577681388,
+    "names": 159
+   },
+   "proxy": {
+    "samsung": 0.23048871932763224,
+    "hynix": 0.038998015437584424
+   },
+   "cappedProxy": {
+    "samsung": 0.020347785299918285,
+    "hynix": 0.020347785299918285
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "005930.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5535612667852651,
+   "industryActiveShareVsProxy": 0.26118677705808235,
+   "activeShareCappedProxyVsProxy": 0.3019899065183507
+  },
+  {
+   "month": "2020-10-05",
+   "capKrwTn": 16.9275815045,
+   "namesAboveCap": 16,
+   "shareOfProxyAboveCap": 0.39685268175966426,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0,
+    "names": 159
+   },
+   "proxy": {
+    "samsung": 0.24898389051675537,
+    "hynix": 0.043035886333185794
+   },
+   "cappedProxy": {
+    "samsung": 0.019940963919876365,
+    "hynix": 0.019940963919876365
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5778484488838062,
+   "industryActiveShareVsProxy": 0.2857997457686405,
+   "activeShareCappedProxyVsProxy": 0.3099561345551291
+  },
+  {
+   "month": "2020-11-02",
+   "capKrwTn": 16.4356855106,
+   "namesAboveCap": 17,
+   "shareOfProxyAboveCap": 0.39520802850640124,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0,
+    "names": 157
+   },
+   "proxy": {
+    "samsung": 0.24827301435109866,
+    "hynix": 0.041986045344901475
+   },
+   "cappedProxy": {
+    "samsung": 0.019689782457296637,
+    "hynix": 0.019689782457296637
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5961991061889874,
+   "industryActiveShareVsProxy": 0.2889291986907879,
+   "activeShareCappedProxyVsProxy": 0.3059736220686517
+  },
+  {
+   "month": "2020-12-01",
+   "capKrwTn": 17.7370458405,
+   "namesAboveCap": 17,
+   "shareOfProxyAboveCap": 0.41685175177752254,
+   "k4": {
+    "samsung": 0.014711665469713156,
+    "hynix": 0,
+    "names": 160
+   },
+   "proxy": {
+    "samsung": 0.25506114335425223,
+    "hynix": 0.04610573481433894
+   },
+   "cappedProxy": {
+    "samsung": 0.01916718828992578,
+    "hynix": 0.01916718828992578
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5772252085579641,
+   "industryActiveShareVsProxy": 0.31289132533184016,
+   "activeShareCappedProxyVsProxy": 0.3257770556313166
+  },
+  {
+   "month": "2021-01-04",
+   "capKrwTn": 18.539096594399997,
+   "namesAboveCap": 18,
+   "shareOfProxyAboveCap": 0.4504014311586679,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0,
+    "names": 154
+   },
+   "proxy": {
+    "samsung": 0.27689226936516453,
+    "hynix": 0.05125987720058088
+   },
+   "cappedProxy": {
+    "samsung": 0.01885025372803933,
+    "hynix": 0.01885025372803933
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5862885813760267,
+   "industryActiveShareVsProxy": 0.33366412594096334,
+   "activeShareCappedProxyVsProxy": 0.3474637807718864
+  },
+  {
+   "month": "2021-02-01",
+   "capKrwTn": 19.2112825248,
+   "namesAboveCap": 19,
+   "shareOfProxyAboveCap": 0.45649198591182166,
+   "k4": {
+    "samsung": 0.01486345846888297,
+    "hynix": 0,
+    "names": 156
+   },
+   "proxy": {
+    "samsung": 0.26638997703387374,
+    "hynix": 0.0489242389929735
+   },
+   "cappedProxy": {
+    "samsung": 0.019003416306387157,
+    "hynix": 0.019003416306387157
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5604123757040338,
+   "industryActiveShareVsProxy": 0.3050905339263083,
+   "activeShareCappedProxyVsProxy": 0.34348924879206333
+  },
+  {
+   "month": "2021-03-02",
+   "capKrwTn": 21.3202127783,
+   "namesAboveCap": 16,
+   "shareOfProxyAboveCap": 0.43210525828263463,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0,
+    "names": 150
+   },
+   "proxy": {
+    "samsung": 0.2693059223144329,
+    "hynix": 0.05676514502420778
+   },
+   "cappedProxy": {
+    "samsung": 0.020258384126878817,
+    "hynix": 0.020258384126878817
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5767089231045165,
+   "industryActiveShareVsProxy": 0.28387081318830154,
+   "activeShareCappedProxyVsProxy": 0.33572690850817527
+  },
+  {
+   "month": "2021-04-01",
+   "capKrwTn": 21.978427329600002,
+   "namesAboveCap": 18,
+   "shareOfProxyAboveCap": 0.4142200528891301,
+   "k4": {
+    "samsung": 0.027789310889295617,
+    "hynix": 0,
+    "names": 151
+   },
+   "proxy": {
+    "samsung": 0.26188298558274026,
+    "hynix": 0.054125678692433433
+   },
+   "cappedProxy": {
+    "samsung": 0.01985438108085719,
+    "hynix": 0.01985438108085719
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.570586099682667,
+   "industryActiveShareVsProxy": 0.26846666382784795,
+   "activeShareCappedProxyVsProxy": 0.32262063858725665
+  },
+  {
+   "month": "2021-05-03",
+   "capKrwTn": 23.405692499200004,
+   "namesAboveCap": 17,
+   "shareOfProxyAboveCap": 0.3915369165737675,
+   "k4": {
+    "samsung": 0.026470841828066527,
+    "hynix": 0,
+    "names": 152
+   },
+   "proxy": {
+    "samsung": 0.25492743782791893,
+    "hynix": 0.05003737928167147
+   },
+   "cappedProxy": {
+    "samsung": 0.020105888670357158,
+    "hynix": 0.020105888670357158
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.543940357288244,
+   "industryActiveShareVsProxy": 0.2839226652805411,
+   "activeShareCappedProxyVsProxy": 0.30935612796292505
+  },
+  {
+   "month": "2021-06-01",
+   "capKrwTn": 22.8970930851,
+   "namesAboveCap": 18,
+   "shareOfProxyAboveCap": 0.3872284331250483,
+   "k4": {
+    "samsung": 0.026836680026157092,
+    "hynix": 0,
+    "names": 147
+   },
+   "proxy": {
+    "samsung": 0.24420025025401482,
+    "hynix": 0.04747756844189537
+   },
+   "cappedProxy": {
+    "samsung": 0.018964189873859894,
+    "hynix": 0.018964189873859894
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.577826174492067,
+   "industryActiveShareVsProxy": 0.2892258624853948,
+   "activeShareCappedProxyVsProxy": 0.30397251419141313
+  },
+  {
+   "month": "2021-07-01",
+   "capKrwTn": 23.224524194999997,
+   "namesAboveCap": 16,
+   "shareOfProxyAboveCap": 0.3926562059922563,
+   "k4": {
+    "samsung": 0.02708356901035189,
+    "hynix": 0,
+    "names": 150
+   },
+   "proxy": {
+    "samsung": 0.23803616693771998,
+    "hynix": 0.04511843858491237
+   },
+   "cappedProxy": {
+    "samsung": 0.01903549379241765,
+    "hynix": 0.01903549379241765
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5799293508980732,
+   "industryActiveShareVsProxy": 0.30201265052303944,
+   "activeShareCappedProxyVsProxy": 0.3083771255575958
+  },
+  {
+   "month": "2021-08-02",
+   "capKrwTn": 23.5882295424,
+   "namesAboveCap": 15,
+   "shareOfProxyAboveCap": 0.38497781947794135,
+   "k4": {
+    "samsung": 0.027058968128138645,
+    "hynix": 0,
+    "names": 145
+   },
+   "proxy": {
+    "samsung": 0.2386237802008755,
+    "hynix": 0.04256697626475844
+   },
+   "cappedProxy": {
+    "samsung": 0.019332436328539322,
+    "hynix": 0.019332436328539322
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5805965942022653,
+   "industryActiveShareVsProxy": 0.30449969876077326,
+   "activeShareCappedProxyVsProxy": 0.3059129806971651
+  },
+  {
+   "month": "2021-09-01",
+   "capKrwTn": 23.9514040801,
+   "namesAboveCap": 15,
+   "shareOfProxyAboveCap": 0.3725223644623984,
+   "k4": {
+    "samsung": 0.027478585883880205,
+    "hynix": 0.025839015444345966,
+    "names": 147
+   },
+   "proxy": {
+    "samsung": 0.2257589556156414,
+    "hynix": 0.03871522617459735
+   },
+   "cappedProxy": {
+    "samsung": 0.01879567735933495,
+    "hynix": 0.01879567735933495
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5982726862760387,
+   "industryActiveShareVsProxy": 0.3309880729642512,
+   "activeShareCappedProxyVsProxy": 0.29244526996667264
+  },
+  {
+   "month": "2021-10-01",
+   "capKrwTn": 24.0706855076,
+   "namesAboveCap": 14,
+   "shareOfProxyAboveCap": 0.34659080984463075,
+   "k4": {
+    "samsung": 0.030576987774950437,
+    "hynix": 0.027802611330023402,
+    "names": 150
+   },
+   "proxy": {
+    "samsung": 0.2282138107991591,
+    "hynix": 0.038019387846033384
+   },
+   "cappedProxy": {
+    "samsung": 0.019238692358468062,
+    "hynix": 0.019238692358468062
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.572480263571775,
+   "industryActiveShareVsProxy": 0.3009484349000074,
+   "activeShareCappedProxyVsProxy": 0.27777117421356134
+  },
+  {
+   "month": "2021-11-01",
+   "capKrwTn": 24.704653345,
+   "namesAboveCap": 12,
+   "shareOfProxyAboveCap": 0.34477765877055894,
+   "k4": {
+    "samsung": 0.030810640014527005,
+    "hynix": 0,
+    "names": 156
+   },
+   "proxy": {
+    "samsung": 0.2210663411799699,
+    "hynix": 0.04107422080116951
+   },
+   "cappedProxy": {
+    "samsung": 0.01997454992979473,
+    "hynix": 0.01997454992979473
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5961000562851907,
+   "industryActiveShareVsProxy": 0.3234901238012412,
+   "activeShareCappedProxyVsProxy": 0.2791363012864084
+  },
+  {
+   "month": "2021-12-01",
+   "capKrwTn": 23.585535633,
+   "namesAboveCap": 14,
+   "shareOfProxyAboveCap": 0.3651492487300067,
+   "k4": {
+    "samsung": 0.026456871848886034,
+    "hynix": 0.05714228910850111,
+    "names": 149
+   },
+   "proxy": {
+    "samsung": 0.23645777708527196,
+    "hynix": 0.0451524032073804
+   },
+   "cappedProxy": {
+    "samsung": 0.0197786324760129,
+    "hynix": 0.0197786324760129
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.560921671229721,
+   "industryActiveShareVsProxy": 0.30089134180630817,
+   "activeShareCappedProxyVsProxy": 0.2931573749822592
+  },
+  {
+   "month": "2022-01-03",
+   "capKrwTn": 24.389302107000002,
+   "namesAboveCap": 12,
+   "shareOfProxyAboveCap": 0.3576340390992416,
+   "k4": {
+    "samsung": 0.024122078007497424,
+    "hynix": 0.05367009259674016,
+    "names": 152
+   },
+   "proxy": {
+    "samsung": 0.243287749862688,
+    "hynix": 0.048503725934032335
+   },
+   "cappedProxy": {
+    "samsung": 0.01968593456501542,
+    "hynix": 0.01968593456501542
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.570536972681475,
+   "industryActiveShareVsProxy": 0.27998869460488224,
+   "activeShareCappedProxyVsProxy": 0.2931177237543875
+  },
+  {
+   "month": "2022-02-03",
+   "capKrwTn": 22.8455305855,
+   "namesAboveCap": 12,
+   "shareOfProxyAboveCap": 0.3850234340610187,
+   "k4": {
+    "samsung": 0.024474108548252563,
+    "hynix": 0.0525053154234381,
+    "names": 158
+   },
+   "proxy": {
+    "samsung": 0.2350119570729617,
+    "hynix": 0.04848215856395041
+   },
+   "cappedProxy": {
+    "samsung": 0.019951252003385715,
+    "hynix": 0.019951252003385715
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5834415975358572,
+   "industryActiveShareVsProxy": 0.2815120635214698,
+   "activeShareCappedProxyVsProxy": 0.3091395933922959
+  },
+  {
+   "month": "2022-03-02",
+   "capKrwTn": 22.3611942864,
+   "namesAboveCap": 13,
+   "shareOfProxyAboveCap": 0.3716082009477389,
+   "k4": {
+    "samsung": 0.023756450386016714,
+    "hynix": 0.05052643991946358,
+    "names": 150
+   },
+   "proxy": {
+    "samsung": 0.23086872402011055,
+    "hynix": 0.049082902649067
+   },
+   "cappedProxy": {
+    "samsung": 0.019193400307094873,
+    "hynix": 0.019193400307094873
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.6028860741639029,
+   "industryActiveShareVsProxy": 0.29156265007448023,
+   "activeShareCappedProxyVsProxy": 0.3014372842036241
+  },
+  {
+   "month": "2022-04-01",
+   "capKrwTn": 23.2554734646,
+   "namesAboveCap": 14,
+   "shareOfProxyAboveCap": 0.3579134328113333,
+   "k4": {
+    "samsung": 0.04841702870709169,
+    "hynix": 0.04841702870709169,
+    "names": 151
+   },
+   "proxy": {
+    "samsung": 0.21997127061101399,
+    "hynix": 0.0450318908760834
+   },
+   "cappedProxy": {
+    "samsung": 0.019313500953991546,
+    "hynix": 0.019313500953991546
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5708406683735383,
+   "industryActiveShareVsProxy": 0.26743342456034863,
+   "activeShareCappedProxyVsProxy": 0.2895778784011736
+  },
+  {
+   "month": "2022-05-02",
+   "capKrwTn": 22.5212593476,
+   "namesAboveCap": 13,
+   "shareOfProxyAboveCap": 0.35747539481675,
+   "k4": {
+    "samsung": 0.046819654496164514,
+    "hynix": 0.046819654496164514,
+    "names": 150
+   },
+   "proxy": {
+    "samsung": 0.21861392733181587,
+    "hynix": 0.04377229506079933
+   },
+   "cappedProxy": {
+    "samsung": 0.019072479564980788,
+    "hynix": 0.019072479564980788
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5566463382098449,
+   "industryActiveShareVsProxy": 0.2743477669246033,
+   "activeShareCappedProxyVsProxy": 0.28629094676115646
+  },
+  {
+   "month": "2022-06-02",
+   "capKrwTn": 22.3999560473,
+   "namesAboveCap": 12,
+   "shareOfProxyAboveCap": 0.36030525436142835,
+   "k4": {
+    "samsung": 0.059424681041833946,
+    "hynix": 0.059424681041833946,
+    "names": 138
+   },
+   "proxy": {
+    "samsung": 0.21800514097036233,
+    "hynix": 0.04264802822632554
+   },
+   "cappedProxy": {
+    "samsung": 0.019171529923738256,
+    "hynix": 0.019171529923738256
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5545317507609486,
+   "industryActiveShareVsProxy": 0.21020134945649033,
+   "activeShareCappedProxyVsProxy": 0.28917716831095214
+  },
+  {
+   "month": "2022-07-01",
+   "capKrwTn": 21.0793306616,
+   "namesAboveCap": 12,
+   "shareOfProxyAboveCap": 0.34219308244074514,
+   "k4": {
+    "samsung": 0.06455023906350875,
+    "hynix": 0.06455023906350875,
+    "names": 131
+   },
+   "proxy": {
+    "samsung": 0.21128087711242724,
+    "hynix": 0.040114945505437954
+   },
+   "cappedProxy": {
+    "samsung": 0.020180119961832485,
+    "hynix": 0.020180119961832485
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5770223525951116,
+   "industryActiveShareVsProxy": 0.21388635483727308,
+   "activeShareCappedProxyVsProxy": 0.27099846660172344
+  },
+  {
+   "month": "2022-08-01",
+   "capKrwTn": 22.6088471424,
+   "namesAboveCap": 11,
+   "shareOfProxyAboveCap": 0.3595006837594665,
+   "k4": {
+    "samsung": 0.06655392706205557,
+    "hynix": 0.06655392706205557,
+    "names": 130
+   },
+   "proxy": {
+    "samsung": 0.21629540230519725,
+    "hynix": 0.04178114343974699
+   },
+   "cappedProxy": {
+    "samsung": 0.020863542380898308,
+    "hynix": 0.020863542380898308
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5686751951019678,
+   "industryActiveShareVsProxy": 0.2233462689304004,
+   "activeShareCappedProxyVsProxy": 0.28526155678004717
+  },
+  {
+   "month": "2022-09-01",
+   "capKrwTn": 22.7396530114,
+   "namesAboveCap": 11,
+   "shareOfProxyAboveCap": 0.3528029437989532,
+   "k4": {
+    "samsung": 0.05865349043617043,
+    "hynix": 0.07962325512737137,
+    "names": 134
+   },
+   "proxy": {
+    "samsung": 0.20937659359251828,
+    "hynix": 0.04039815507371122
+   },
+   "cappedProxy": {
+    "samsung": 0.021101050204417996,
+    "hynix": 0.021101050204417996
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5586038353672709,
+   "industryActiveShareVsProxy": 0.21040545038544875,
+   "activeShareCappedProxyVsProxy": 0.2798347965614145
+  },
+  {
+   "month": "2022-10-04",
+   "capKrwTn": 21.6550466475,
+   "namesAboveCap": 11,
+   "shareOfProxyAboveCap": 0.3529922587958719,
+   "k4": {
+    "samsung": 0.059733861315916195,
+    "hynix": 0.059733861315916195,
+    "names": 140
+   },
+   "proxy": {
+    "samsung": 0.21569289291444307,
+    "hynix": 0.04107506897563589
+   },
+   "cappedProxy": {
+    "samsung": 0.02190725140170003,
+    "hynix": 0.02190725140170003
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.532359024511957,
+   "industryActiveShareVsProxy": 0.23796714703561128,
+   "activeShareCappedProxyVsProxy": 0.2850531612531292
+  },
+  {
+   "month": "2022-11-01",
+   "capKrwTn": 23.61031992,
+   "namesAboveCap": 10,
+   "shareOfProxyAboveCap": 0.36592382370944904,
+   "k4": {
+    "samsung": 0.06129670688866143,
+    "hynix": 0.06129670688866143,
+    "names": 137
+   },
+   "proxy": {
+    "samsung": 0.2202157959825774,
+    "hynix": 0.03755203317516714
+   },
+   "cappedProxy": {
+    "samsung": 0.022892811942810315,
+    "hynix": 0.022892811942810315
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5542736478634042,
+   "industryActiveShareVsProxy": 0.21073661012761807,
+   "activeShareCappedProxyVsProxy": 0.3022955353710628
+  },
+  {
+   "month": "2022-12-01",
+   "capKrwTn": 22.7983022387,
+   "namesAboveCap": 12,
+   "shareOfProxyAboveCap": 0.3686165045654038,
+   "k4": {
+    "samsung": 0.02871422471983441,
+    "hynix": 0.05993613732777485,
+    "names": 131
+   },
+   "proxy": {
+    "samsung": 0.21725362397813855,
+    "hynix": 0.03584679933066426
+   },
+   "cappedProxy": {
+    "samsung": 0.020991499643441183,
+    "hynix": 0.020991499643441183
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5629436527459231,
+   "industryActiveShareVsProxy": 0.24931127002510745,
+   "activeShareCappedProxyVsProxy": 0.30227248689136693
+  },
+  {
+   "month": "2023-01-02",
+   "capKrwTn": 21.2945468436,
+   "namesAboveCap": 12,
+   "shareOfProxyAboveCap": 0.34796013563739936,
+   "k4": {
+    "samsung": 0.05625890083006969,
+    "hynix": 0.05625890083006969,
+    "names": 140
+   },
+   "proxy": {
+    "samsung": 0.21545582380510472,
+    "hynix": 0.035837310704942046
+   },
+   "cappedProxy": {
+    "samsung": 0.021237382861686742,
+    "hynix": 0.021237382861686742
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.48802204946821653,
+   "industryActiveShareVsProxy": 0.22178238377794768,
+   "activeShareCappedProxyVsProxy": 0.2852358843849952
+  },
+  {
+   "month": "2023-02-01",
+   "capKrwTn": 21.7468254438,
+   "namesAboveCap": 14,
+   "shareOfProxyAboveCap": 0.37070194812930507,
+   "k4": {
+    "samsung": 0.024692410279894206,
+    "hynix": 0.054783932129621196,
+    "names": 132
+   },
+   "proxy": {
+    "samsung": 0.2172136369326566,
+    "hynix": 0.03917590933534493
+   },
+   "cappedProxy": {
+    "samsung": 0.02034602534862546,
+    "hynix": 0.02034602534862546
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5921713990370133,
+   "industryActiveShareVsProxy": 0.26932550027826374,
+   "activeShareCappedProxyVsProxy": 0.29870541083870045
+  },
+  {
+   "month": "2023-03-02",
+   "capKrwTn": 22.38954991,
+   "namesAboveCap": 11,
+   "shareOfProxyAboveCap": 0.3666081106281416,
+   "k4": {
+    "samsung": 0.05565820759960184,
+    "hynix": 0.05565820759960184,
+    "names": 139
+   },
+   "proxy": {
+    "samsung": 0.2158426500247838,
+    "hynix": 0.03814027952106641
+   },
+   "cappedProxy": {
+    "samsung": 0.02102074182429588,
+    "hynix": 0.02102074182429588
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.498896906531208,
+   "industryActiveShareVsProxy": 0.19779170620160685,
+   "activeShareCappedProxyVsProxy": 0.293908137006904
+  },
+  {
+   "month": "2023-04-03",
+   "capKrwTn": 22.4659466148,
+   "namesAboveCap": 11,
+   "shareOfProxyAboveCap": 0.3789551672680062,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0.02984837424415092,
+    "names": 149
+   },
+   "proxy": {
+    "samsung": 0.21918290369424112,
+    "hynix": 0.03693754946001378
+   },
+   "cappedProxy": {
+    "samsung": 0.02104847202532302,
+    "hynix": 0.02104847202532302
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5596923890319717,
+   "industryActiveShareVsProxy": 0.2838265941414746,
+   "activeShareCappedProxyVsProxy": 0.3024393499416409
+  },
+  {
+   "month": "2023-05-02",
+   "capKrwTn": 22.523663969999998,
+   "namesAboveCap": 13,
+   "shareOfProxyAboveCap": 0.38529601105731526,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0.029863930202284793,
+    "names": 140
+   },
+   "proxy": {
+    "samsung": 0.22306906539558172,
+    "hynix": 0.03734692019679982
+   },
+   "cappedProxy": {
+    "samsung": 0.020839556588690786,
+    "hynix": 0.020839556588690786
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5783354761359168,
+   "industryActiveShareVsProxy": 0.2587422797649424,
+   "activeShareCappedProxyVsProxy": 0.30581000608208114
+  },
+  {
+   "month": "2023-06-01",
+   "capKrwTn": 21.9906334425,
+   "namesAboveCap": 13,
+   "shareOfProxyAboveCap": 0.40522611718447055,
+   "k4": {
+    "samsung": 0.016696042268448077,
+    "hynix": 0,
+    "names": 134
+   },
+   "proxy": {
+    "samsung": 0.2363581326416784,
+    "hynix": 0.04484087776773803
+   },
+   "cappedProxy": {
+    "samsung": 0.020646747771589587,
+    "hynix": 0.020646747771589587
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.6245480910647274,
+   "industryActiveShareVsProxy": 0.2600781436582327,
+   "activeShareCappedProxyVsProxy": 0.32190220670881076
+  },
+  {
+   "month": "2023-07-03",
+   "capKrwTn": 22.844794385,
+   "namesAboveCap": 11,
+   "shareOfProxyAboveCap": 0.4004929341965729,
+   "k4": {
+    "samsung": 0.01725848074099443,
+    "hynix": 0.01725848074099443,
+    "names": 141
+   },
+   "proxy": {
+    "samsung": 0.239583279211737,
+    "hynix": 0.04706686201020185
+   },
+   "cappedProxy": {
+    "samsung": 0.020949230730808354,
+    "hynix": 0.020949230730808354
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.6015498756774676,
+   "industryActiveShareVsProxy": 0.25460818065263086,
+   "activeShareCappedProxyVsProxy": 0.3209610036594682
+  },
+  {
+   "month": "2023-08-01",
+   "capKrwTn": 23.2662876928,
+   "namesAboveCap": 12,
+   "shareOfProxyAboveCap": 0.39877040333439373,
+   "k4": {
+    "samsung": 0.018354596139243822,
+    "hynix": 0.018354596139243822,
+    "names": 150
+   },
+   "proxy": {
+    "samsung": 0.2268003026658015,
+    "hynix": 0.04866375497170081
+   },
+   "cappedProxy": {
+    "samsung": 0.02067770139361687,
+    "hynix": 0.02067770139361687
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.6052945552106416,
+   "industryActiveShareVsProxy": 0.2244098252743396,
+   "activeShareCappedProxyVsProxy": 0.31050380976457975
+  },
+  {
+   "month": "2023-09-01",
+   "capKrwTn": 23.0530073926,
+   "namesAboveCap": 11,
+   "shareOfProxyAboveCap": 0.39088116903291453,
+   "k4": {
+    "samsung": 0.018458898028208156,
+    "hynix": 0.018458898028208156,
+    "names": 153
+   },
+   "proxy": {
+    "samsung": 0.23641408412897,
+    "hynix": 0.04872709505038814
+   },
+   "cappedProxy": {
+    "samsung": 0.0211096993639835,
+    "hynix": 0.0211096993639835
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.584266390475364,
+   "industryActiveShareVsProxy": 0.2516257948096994,
+   "activeShareCappedProxyVsProxy": 0.3073231138787235
+  },
+  {
+   "month": "2023-10-04",
+   "capKrwTn": 22.5476070784,
+   "namesAboveCap": 11,
+   "shareOfProxyAboveCap": 0.3783975510891487,
+   "k4": {
+    "samsung": 0.02134482167327774,
+    "hynix": 0.02134482167327774,
+    "names": 145
+   },
+   "proxy": {
+    "samsung": 0.23961342122161813,
+    "hynix": 0.049955976663686605
+   },
+   "cappedProxy": {
+    "samsung": 0.021569327088199915,
+    "hynix": 0.021569327088199915
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.6206352745257484,
+   "industryActiveShareVsProxy": 0.24301439080102064,
+   "activeShareCappedProxyVsProxy": 0.3025450027282602
+  },
+  {
+   "month": "2023-11-01",
+   "capKrwTn": 22.2628260816,
+   "namesAboveCap": 10,
+   "shareOfProxyAboveCap": 0.37500611197439454,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0.0218455146559625,
+    "names": 148
+   },
+   "proxy": {
+    "samsung": 0.2540505072765109,
+    "hynix": 0.05432951849499792
+   },
+   "cappedProxy": {
+    "samsung": 0.022097439922307442,
+    "hynix": 0.022097439922307442
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.6570939441035372,
+   "industryActiveShareVsProxy": 0.29707407775287886,
+   "activeShareCappedProxyVsProxy": 0.3060783917488862
+  },
+  {
+   "month": "2023-12-01",
+   "capKrwTn": 22.669217577,
+   "namesAboveCap": 12,
+   "shareOfProxyAboveCap": 0.3763548661768414,
+   "k4": {
+    "samsung": 0.021136290037400796,
+    "hynix": 0.021136290037400796,
+    "names": 162
+   },
+   "proxy": {
+    "samsung": 0.2431885670417071,
+    "hynix": 0.05461707769176976
+   },
+   "cappedProxy": {
+    "samsung": 0.020566061866824525,
+    "hynix": 0.020566061866824525
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.625659241504875,
+   "industryActiveShareVsProxy": 0.2825498918318007,
+   "activeShareCappedProxyVsProxy": 0.304329812495485
+  },
+  {
+   "month": "2024-01-02",
+   "capKrwTn": 23.7172060892,
+   "namesAboveCap": 14,
+   "shareOfProxyAboveCap": 0.3900080929155022,
+   "k4": {
+    "samsung": 0.018526581852388892,
+    "hynix": 0.018526581852388892,
+    "names": 160
+   },
+   "proxy": {
+    "samsung": 0.25003728537378483,
+    "hynix": 0.054547641143467655
+   },
+   "cappedProxy": {
+    "samsung": 0.02045844634590167,
+    "hynix": 0.02045844634590167
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5822178320036875,
+   "industryActiveShareVsProxy": 0.31101226393196896,
+   "activeShareCappedProxyVsProxy": 0.30848567618305134
+  },
+  {
+   "month": "2024-02-01",
+   "capKrwTn": 24.3623580824,
+   "namesAboveCap": 13,
+   "shareOfProxyAboveCap": 0.3687589297960134,
+   "k4": {
+    "samsung": 0.019211398685764384,
+    "hynix": 0.019211398685764384,
+    "names": 153
+   },
+   "proxy": {
+    "samsung": 0.24120526228514907,
+    "hynix": 0.0530339732122261
+   },
+   "cappedProxy": {
+    "samsung": 0.02118724685664423,
+    "hynix": 0.02118724685664423
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5934959057644335,
+   "industryActiveShareVsProxy": 0.3046379109060455,
+   "activeShareCappedProxyVsProxy": 0.2963267502614569
+  },
+  {
+   "month": "2024-03-04",
+   "capKrwTn": 25.7130542631,
+   "namesAboveCap": 14,
+   "shareOfProxyAboveCap": 0.3704263512079087,
+   "k4": {
+    "samsung": 0.019846639399298722,
+    "hynix": 0.019846639399298722,
+    "names": 155
+   },
+   "proxy": {
+    "samsung": 0.23265006328557045,
+    "hynix": 0.06306811823452965
+   },
+   "cappedProxy": {
+    "samsung": 0.02125053994863386,
+    "hynix": 0.02125053994863386
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.6129243483718816,
+   "industryActiveShareVsProxy": 0.2820791814730782,
+   "activeShareCappedProxyVsProxy": 0.2997915169306515
+  },
+  {
+   "month": "2024-04-01",
+   "capKrwTn": 27.3880007375,
+   "namesAboveCap": 13,
+   "shareOfProxyAboveCap": 0.3726704740985673,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0.018740834156265474,
+    "names": 164
+   },
+   "proxy": {
+    "samsung": 0.2474124361852579,
+    "hynix": 0.06825364750144329
+   },
+   "cappedProxy": {
+    "samsung": 0.02206549951796854,
+    "hynix": 0.02206549951796854
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5848218252306278,
+   "industryActiveShareVsProxy": 0.37216694573851417,
+   "activeShareCappedProxyVsProxy": 0.3058115516179031
+  },
+  {
+   "month": "2024-05-02",
+   "capKrwTn": 27.077536746300005,
+   "namesAboveCap": 13,
+   "shareOfProxyAboveCap": 0.36663264817043073,
+   "k4": {
+    "samsung": 0.017844431181550605,
+    "hynix": 0.017844431181550605,
+    "names": 158
+   },
+   "proxy": {
+    "samsung": 0.2414374550965648,
+    "hynix": 0.06552907549670932
+   },
+   "cappedProxy": {
+    "samsung": 0.022166902479861725,
+    "hynix": 0.022166902479861725
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5569907629808459,
+   "industryActiveShareVsProxy": 0.32220148005752297,
+   "activeShareCappedProxyVsProxy": 0.3017320913991241
+  },
+  {
+   "month": "2024-06-03",
+   "capKrwTn": 27.083137258,
+   "namesAboveCap": 10,
+   "shareOfProxyAboveCap": 0.35658737160131987,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0.01905340603726725,
+    "names": 161
+   },
+   "proxy": {
+    "samsung": 0.2342426329567743,
+    "hynix": 0.07328136749532413
+   },
+   "cappedProxy": {
+    "samsung": 0.02181830152985618,
+    "hynix": 0.02181830152985618
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5636544498607463,
+   "industryActiveShareVsProxy": 0.34077060860765607,
+   "activeShareCappedProxyVsProxy": 0.2984071579977768
+  },
+  {
+   "month": "2024-07-01",
+   "capKrwTn": 26.35739379,
+   "namesAboveCap": 10,
+   "shareOfProxyAboveCap": 0.38115030558039514,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0.019562329029773125,
+    "names": 153
+   },
+   "proxy": {
+    "samsung": 0.2409121133326126,
+    "hynix": 0.08458055355217173
+   },
+   "cappedProxy": {
+    "samsung": 0.021011841002958692,
+    "hynix": 0.021011841002958692
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5787453265006162,
+   "industryActiveShareVsProxy": 0.3476314677618685,
+   "activeShareCappedProxyVsProxy": 0.3210467874832802
+  },
+  {
+   "month": "2024-08-01",
+   "capKrwTn": 27.299015905,
+   "namesAboveCap": 11,
+   "shareOfProxyAboveCap": 0.3725002955370057,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0.018806621236466533,
+    "names": 153
+   },
+   "proxy": {
+    "samsung": 0.24726929485935423,
+    "hynix": 0.07014154027958312
+   },
+   "cappedProxy": {
+    "samsung": 0.02168423575306232,
+    "hynix": 0.02168423575306232
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.582932283358143,
+   "industryActiveShareVsProxy": 0.3446013091549842,
+   "activeShareCappedProxyVsProxy": 0.3078206561707943
+  },
+  {
+   "month": "2024-09-02",
+   "capKrwTn": 27.38491384,
+   "namesAboveCap": 10,
+   "shareOfProxyAboveCap": 0.35725916345067804,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0.017496001530705543,
+    "names": 150
+   },
+   "proxy": {
+    "samsung": 0.22910588215098057,
+    "hynix": 0.06534115850477384
+   },
+   "cappedProxy": {
+    "samsung": 0.02197760061723274,
+    "hynix": 0.02197760061723274
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5533359719472538,
+   "industryActiveShareVsProxy": 0.33150569990474626,
+   "activeShareCappedProxyVsProxy": 0.296377985473585
+  },
+  {
+   "month": "2024-10-02",
+   "capKrwTn": 28.4556729261,
+   "namesAboveCap": 10,
+   "shareOfProxyAboveCap": 0.32059037065969326,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0.018170849027868582,
+    "names": 157
+   },
+   "proxy": {
+    "samsung": 0.19828661628733774,
+    "hynix": 0.06670383642229163
+   },
+   "cappedProxy": {
+    "samsung": 0.022694027535725622,
+    "hynix": 0.022694027535725622
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5114839960625072,
+   "industryActiveShareVsProxy": 0.28753128075989265,
+   "activeShareCappedProxyVsProxy": 0.26788549036415377
+  },
+  {
+   "month": "2024-11-01",
+   "capKrwTn": 29.217254199,
+   "namesAboveCap": 8,
+   "shareOfProxyAboveCap": 0.31255280377342537,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0.021555579014879162,
+    "names": 149
+   },
+   "proxy": {
+    "samsung": 0.19006099992705186,
+    "hynix": 0.07243477336846249
+   },
+   "cappedProxy": {
+    "samsung": 0.02320951134534353,
+    "hynix": 0.02320951134534353
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": []
+   },
+   "activeShareVsProxy": 0.5464087707195316,
+   "industryActiveShareVsProxy": 0.2953773583853767,
+   "activeShareCappedProxyVsProxy": 0.2623655662188188
+  },
+  {
+   "month": "2024-12-02",
+   "capKrwTn": 31.798350371700003,
+   "namesAboveCap": 9,
+   "shareOfProxyAboveCap": 0.2830593563157327,
+   "k4": {
+    "samsung": 0.02854099027819562,
+    "hynix": 0.08545177631994669,
+    "names": 153
+   },
+   "proxy": {
+    "samsung": 0.1800419962650923,
+    "hynix": 0.0650479787274694
+   },
+   "cappedProxy": {
+    "samsung": 0.02495582357138681,
+    "hynix": 0.02495582357138681
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.47532742320345334,
+   "industryActiveShareVsProxy": 0.19988624214176892,
+   "activeShareCappedProxyVsProxy": 0.2361946080506821
+  },
+  {
+   "month": "2025-01-02",
+   "capKrwTn": 31.6596806568,
+   "namesAboveCap": 8,
+   "shareOfProxyAboveCap": 0.28540297894522054,
+   "k4": {
+    "samsung": 0.03006163219635413,
+    "hynix": 0.033720152851113974,
+    "names": 151
+   },
+   "proxy": {
+    "samsung": 0.18408656058915726,
+    "hynix": 0.07197122005111782
+   },
+   "cappedProxy": {
+    "samsung": 0.025583952664679627,
+    "hynix": 0.025583952664679627
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.47903662542733844,
+   "industryActiveShareVsProxy": 0.257802042171065,
+   "activeShareCappedProxyVsProxy": 0.23886305030728436
+  },
+  {
+   "month": "2025-02-03",
+   "capKrwTn": 32.7278308896,
+   "namesAboveCap": 9,
+   "shareOfProxyAboveCap": 0.27772422575536226,
+   "k4": {
+    "samsung": 0.029833524613548292,
+    "hynix": 0.05669479884169828,
+    "names": 154
+   },
+   "proxy": {
+    "samsung": 0.17148426086281862,
+    "hynix": 0.07827702223530067
+   },
+   "cappedProxy": {
+    "samsung": 0.02552170894121751,
+    "hynix": 0.02552170894121751
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS"
+    ],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.4857036362213153,
+   "industryActiveShareVsProxy": 0.24299324335565173,
+   "activeShareCappedProxyVsProxy": 0.2359213603146722
+  },
+  {
+   "month": "2025-03-04",
+   "capKrwTn": 31.5964858088,
+   "namesAboveCap": 9,
+   "shareOfProxyAboveCap": 0.281165324988737,
+   "k4": {
+    "samsung": 0.03015793818731409,
+    "hynix": 0.05155191493699239,
+    "names": 154
+   },
+   "proxy": {
+    "samsung": 0.17775711659801818,
+    "hynix": 0.07402035195872922
+   },
+   "cappedProxy": {
+    "samsung": 0.024014953319318758,
+    "hynix": 0.024014953319318758
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS"
+    ],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.47252180763055335,
+   "industryActiveShareVsProxy": 0.22930242027356865,
+   "activeShareCappedProxyVsProxy": 0.24171492372814443
+  },
+  {
+   "month": "2025-04-01",
+   "capKrwTn": 30.48344474,
+   "namesAboveCap": 10,
+   "shareOfProxyAboveCap": 0.29997016465223547,
+   "k4": {
+    "samsung": 0.025162078082739608,
+    "hynix": 0.05615324184808741,
+    "names": 165
+   },
+   "proxy": {
+    "samsung": 0.19054833376271857,
+    "hynix": 0.0785112156725491
+   },
+   "cappedProxy": {
+    "samsung": 0.023838568793779012,
+    "hynix": 0.023838568793779012
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.48915969866829045,
+   "industryActiveShareVsProxy": 0.2572799528650527,
+   "activeShareCappedProxyVsProxy": 0.2569450301387646
+  },
+  {
+   "month": "2025-05-02",
+   "capKrwTn": 28.760730755200004,
+   "namesAboveCap": 11,
+   "shareOfProxyAboveCap": 0.2947019537328124,
+   "k4": {
+    "samsung": 0.025410114078169135,
+    "hynix": 0.05272603892499579,
+    "names": 157
+   },
+   "proxy": {
+    "samsung": 0.17361264818845065,
+    "hynix": 0.07313615472807923
+   },
+   "cappedProxy": {
+    "samsung": 0.022024883707141073,
+    "hynix": 0.022024883707141073
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.47422583040899097,
+   "industryActiveShareVsProxy": 0.2474895736520461,
+   "activeShareCappedProxyVsProxy": 0.2408660284266439
+  },
+  {
+   "month": "2025-06-02",
+   "capKrwTn": 28.619969881,
+   "namesAboveCap": 11,
+   "shareOfProxyAboveCap": 0.2898487477677021,
+   "k4": {
+    "samsung": 0.026111805341248347,
+    "hynix": 0.05159543513745596,
+    "names": 145
+   },
+   "proxy": {
+    "samsung": 0.17174369954609076,
+    "hynix": 0.07715929052513802
+   },
+   "cappedProxy": {
+    "samsung": 0.02058522648744804,
+    "hynix": 0.02058522648744804
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.47708092360349597,
+   "industryActiveShareVsProxy": 0.2657129276658636,
+   "activeShareCappedProxyVsProxy": 0.2380480466977808
+  },
+  {
+   "month": "2025-07-01",
+   "capKrwTn": 28.9392128938,
+   "namesAboveCap": 13,
+   "shareOfProxyAboveCap": 0.3011738528999253,
+   "k4": {
+    "samsung": 0.02613044675980919,
+    "hynix": 0.022578051168633966,
+    "names": 146
+   },
+   "proxy": {
+    "samsung": 0.15816180691767634,
+    "hynix": 0.09224628515907594
+   },
+   "cappedProxy": {
+    "samsung": 0.018379240117025047,
+    "hynix": 0.018379240117025047
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS"
+    ],
+    "ret_12_1": [],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.49945313277879083,
+   "industryActiveShareVsProxy": 0.2782088948432983,
+   "activeShareCappedProxyVsProxy": 0.24059956190682621
+  },
+  {
+   "month": "2025-08-01",
+   "capKrwTn": 30.9306741426,
+   "namesAboveCap": 14,
+   "shareOfProxyAboveCap": 0.3141989063754639,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0.04011341289373718,
+    "names": 146
+   },
+   "proxy": {
+    "samsung": 0.17801442905861645,
+    "hynix": 0.08197724827222874
+   },
+   "cappedProxy": {
+    "samsung": 0.01968484740273333,
+    "hynix": 0.01968484740273333
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5215359095874857,
+   "industryActiveShareVsProxy": 0.29974901704739654,
+   "activeShareCappedProxyVsProxy": 0.2529151185990864
+  },
+  {
+   "month": "2025-09-01",
+   "capKrwTn": 31.8294092256,
+   "namesAboveCap": 13,
+   "shareOfProxyAboveCap": 0.2999502924046444,
+   "k4": {
+    "samsung": 0.02258838996310408,
+    "hynix": 0.06209425257585204,
+    "names": 152
+   },
+   "proxy": {
+    "samsung": 0.17329979627735492,
+    "hynix": 0.08071030120226991
+   },
+   "cappedProxy": {
+    "samsung": 0.01969046226165504,
+    "hynix": 0.01969046226165504
+   },
+   "legsHolding": {
+    "ocf_me": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.4831361613016328,
+   "industryActiveShareVsProxy": 0.252105785056388,
+   "activeShareCappedProxyVsProxy": 0.2420793305212525
+  },
+  {
+   "month": "2025-10-01",
+   "capKrwTn": 31.0523887485,
+   "namesAboveCap": 15,
+   "shareOfProxyAboveCap": 0.3560689602889079,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0.03525519414265685,
+    "names": 155
+   },
+   "proxy": {
+    "samsung": 0.19882579064185557,
+    "hynix": 0.10235626126144534
+   },
+   "cappedProxy": {
+    "samsung": 0.01883366224177477,
+    "hynix": 0.01883366224177477
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5446855554207868,
+   "industryActiveShareVsProxy": 0.3163232518244216,
+   "activeShareCappedProxyVsProxy": 0.2888395289326917
+  },
+  {
+   "month": "2025-11-03",
+   "capKrwTn": 31.067508979000003,
+   "namesAboveCap": 18,
+   "shareOfProxyAboveCap": 0.4319812123316696,
+   "k4": {
+    "samsung": 0,
+    "hynix": 0.030840151496370156,
+    "names": 156
+   },
+   "proxy": {
+    "samsung": 0.20738090731361727,
+    "hynix": 0.14232593556755635
+   },
+   "cappedProxy": {
+    "samsung": 0.017246592401834588,
+    "hynix": 0.017246592401834588
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5575833764850869,
+   "industryActiveShareVsProxy": 0.3477995729725214,
+   "activeShareCappedProxyVsProxy": 0.3456140737141173
+  },
+  {
+   "month": "2025-12-01",
+   "capKrwTn": 32.4224976807,
+   "namesAboveCap": 15,
+   "shareOfProxyAboveCap": 0.39299986795486463,
+   "k4": {
+    "samsung": 0.015076506304146621,
+    "hynix": 0.03438439275880947,
+    "names": 166
+   },
+   "proxy": {
+    "samsung": 0.20338459186657695,
+    "hynix": 0.13349882349577558
+   },
+   "cappedProxy": {
+    "samsung": 0.018206231254712265,
+    "hynix": 0.018206231254712265
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5400347189207925,
+   "industryActiveShareVsProxy": 0.30902493715785456,
+   "activeShareCappedProxyVsProxy": 0.3230171586550969
+  },
+  {
+   "month": "2026-01-02",
+   "capKrwTn": 31.1501853635,
+   "namesAboveCap": 18,
+   "shareOfProxyAboveCap": 0.4548641050315978,
+   "k4": {
+    "samsung": 0.014549616300162257,
+    "hynix": 0.03327191149546683,
+    "names": 162
+   },
+   "proxy": {
+    "samsung": 0.2343707049319623,
+    "hynix": 0.15185409706741196
+   },
+   "cappedProxy": {
+    "samsung": 0.017606008646011743,
+    "hynix": 0.017606008646011743
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5770969392941475,
+   "industryActiveShareVsProxy": 0.33862423350453985,
+   "activeShareCappedProxyVsProxy": 0.3670578008052382
+  },
+  {
+   "month": "2026-02-02",
+   "capKrwTn": 33.9321115422,
+   "namesAboveCap": 20,
+   "shareOfProxyAboveCap": 0.4791850929851306,
+   "k4": {
+    "samsung": 0.014026077412152184,
+    "hynix": 0.03259501223438588,
+    "names": 162
+   },
+   "proxy": {
+    "samsung": 0.23689487977012333,
+    "hynix": 0.16077687261433848
+   },
+   "cappedProxy": {
+    "samsung": 0.017335651738507228,
+    "hynix": 0.017335651738507228
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5705213397498167,
+   "industryActiveShareVsProxy": 0.33818491874408146,
+   "activeShareCappedProxyVsProxy": 0.3821832902857638
+  },
+  {
+   "month": "2026-03-03",
+   "capKrwTn": 35.70104784,
+   "namesAboveCap": 20,
+   "shareOfProxyAboveCap": 0.49996189052639456,
+   "k4": {
+    "samsung": 0.011243132849671655,
+    "hynix": 0.02893046294784175,
+    "names": 164
+   },
+   "proxy": {
+    "samsung": 0.2623476494151138,
+    "hynix": 0.15201923982448853
+   },
+   "cappedProxy": {
+    "samsung": 0.016218198917320317,
+    "hynix": 0.016218198917320317
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5647581840110563,
+   "industryActiveShareVsProxy": 0.3432134019987922,
+   "activeShareCappedProxyVsProxy": 0.401285591467922
+  },
+  {
+   "month": "2026-04-01",
+   "capKrwTn": 33.5492533149,
+   "namesAboveCap": 19,
+   "shareOfProxyAboveCap": 0.5008900871447904,
+   "k4": {
+    "samsung": 0.013010813065183353,
+    "hynix": 0.02878673316699537,
+    "names": 172
+   },
+   "proxy": {
+    "samsung": 0.2701883995227537,
+    "hynix": 0.15321203496249616
+   },
+   "cappedProxy": {
+    "samsung": 0.016181541275791304,
+    "hynix": 0.016181541275791304
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5498394080848545,
+   "industryActiveShareVsProxy": 0.3349315528452466,
+   "activeShareCappedProxyVsProxy": 0.40735667475179355
+  },
+  {
+   "month": "2026-05-04",
+   "capKrwTn": 34.214649805,
+   "namesAboveCap": 27,
+   "shareOfProxyAboveCap": 0.559294947061205,
+   "k4": {
+    "samsung": 0.011995831854873672,
+    "hynix": 0.026192245393530808,
+    "names": 171
+   },
+   "proxy": {
+    "samsung": 0.25772838716807317,
+    "hynix": 0.1955404101333346
+   },
+   "cappedProxy": {
+    "samsung": 0.014720544008349216,
+    "hynix": 0.014720544008349216
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5745088378256453,
+   "industryActiveShareVsProxy": 0.3544113712486527,
+   "activeShareCappedProxyVsProxy": 0.4470582542522147
+  },
+  {
+   "month": "2026-06-01",
+   "capKrwTn": 35.7488727287,
+   "namesAboveCap": 25,
+   "shareOfProxyAboveCap": 0.6581408295151797,
+   "k4": {
+    "samsung": 0.028291091909777067,
+    "hynix": 0.028291091909777067,
+    "names": 173
+   },
+   "proxy": {
+    "samsung": 0.3010114636772739,
+    "hynix": 0.24845630492462367
+   },
+   "cappedProxy": {
+    "samsung": 0.015427416969222158,
+    "hynix": 0.015427416969222158
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.6343470469864182,
+   "industryActiveShareVsProxy": 0.4252192563899466,
+   "activeShareCappedProxyVsProxy": 0.5418120850065876
+  },
+  {
+   "month": "2026-07-01",
+   "capKrwTn": 37.8963730823,
+   "namesAboveCap": 20,
+   "shareOfProxyAboveCap": 0.6641057170465031,
+   "k4": {
+    "samsung": 0.03126421826536404,
+    "hynix": 0.03126421826536404,
+    "names": 167
+   },
+   "proxy": {
+    "samsung": 0.2873098880412732,
+    "hynix": 0.2851008947548627
+   },
+   "cappedProxy": {
+    "samsung": 0.017629721441125616,
+    "hynix": 0.017629721441125616
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.6191654928313766,
+   "industryActiveShareVsProxy": 0.4086239815818939,
+   "activeShareCappedProxyVsProxy": 0.5638572459069622
+  },
+  {
+   "month": "2026-08-03",
+   "capKrwTn": 34.1196898575,
+   "namesAboveCap": 19,
+   "shareOfProxyAboveCap": 0.6043385681462369,
+   "k4": {
+    "samsung": 0.03190315769635951,
+    "hynix": 0.03190315769635951,
+    "names": 161
+   },
+   "proxy": {
+    "samsung": 0.29077010934724956,
+    "hynix": 0.2377110725189095
+   },
+   "cappedProxy": {
+    "samsung": 0.017907958961321514,
+    "hynix": 0.017907958961321514
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.5825070272047995,
+   "industryActiveShareVsProxy": 0.38876152972330136,
+   "activeShareCappedProxyVsProxy": 0.5032565208399657
+  },
+  {
+   "month": "2026-09-01",
+   "capKrwTn": 32.9407724776,
+   "namesAboveCap": 21,
+   "shareOfProxyAboveCap": 0.616644173984429,
+   "k4": {
+    "samsung": 0.027508309869039148,
+    "hynix": 0.027508309869039148,
+    "names": 153
+   },
+   "proxy": {
+    "samsung": 0.2900973046742594,
+    "hynix": 0.23512365137859134
+   },
+   "cappedProxy": {
+    "samsung": 0.016336363559340848,
+    "hynix": 0.016336363559340848
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.6005495588170275,
+   "industryActiveShareVsProxy": 0.4074000157102088,
+   "activeShareCappedProxyVsProxy": 0.5069439928043181
+  },
+  {
+   "month": "2026-10-01",
+   "capKrwTn": 29.9483691519,
+   "namesAboveCap": 22,
+   "shareOfProxyAboveCap": 0.6445853747388242,
+   "k4": {
+    "samsung": 0.02812781831678415,
+    "hynix": 0.02812781831678415,
+    "names": 156
+   },
+   "proxy": {
+    "samsung": 0.30045905278415025,
+    "hynix": 0.24933017950170663
+   },
+   "cappedProxy": {
+    "samsung": 0.01569042063029429,
+    "hynix": 0.01569042063029429
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.6275805212097149,
+   "industryActiveShareVsProxy": 0.4043462642121763,
+   "activeShareCappedProxyVsProxy": 0.5371290240893802
+  },
+  {
+   "month": "2026-11-02",
+   "capKrwTn": 31.1654997882,
+   "namesAboveCap": 19,
+   "shareOfProxyAboveCap": 0.6109802431701339,
+   "k4": {
+    "samsung": 0.03207676358657069,
+    "hynix": 0.03207676358657069,
+    "names": 159
+   },
+   "proxy": {
+    "samsung": 0.2979808978490294,
+    "hynix": 0.2393298811177754
+   },
+   "cappedProxy": {
+    "samsung": 0.017831007053771268,
+    "hynix": 0.017831007053771268
+   },
+   "legsHolding": {
+    "ocf_me": [],
+    "ret_12_1": [
+     "005930.KS",
+     "000660.KS"
+    ],
+    "ope_be": [
+     "005930.KS",
+     "000660.KS"
+    ]
+   },
+   "activeShareVsProxy": 0.6127421653196308,
+   "industryActiveShareVsProxy": 0.43028813482856665,
+   "activeShareCappedProxyVsProxy": 0.5144250809280801
+  }
+ ]
+}
