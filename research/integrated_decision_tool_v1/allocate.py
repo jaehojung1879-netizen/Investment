@@ -183,7 +183,21 @@ def build_targets_v2(region: str, capital: float, ctx: dict, held_direct: dict, 
     core, reserve = alloc["core"][region], alloc["cashReserve"]
     notes, direct, watch, rejected = [], {}, [], []
     s_w = alloc["strategySleeve"][region]["weight"]
-    if region == "KR":
+    if region == "KR" and s_w == 0 and alloc["strategySleeve"][region].get("heldMemberRule") == "RUN_OFF":
+        # policy v3: no capital is ASSIGNED to the K4 book. Members already held stay at their drifted weight while
+        # the current K4 signal still holds them and leave when it drops them: the evidence that K4 trails the core
+        # is not distinguishable from zero (attempt 2, CI contains 0), so it does not clear the switch rule, and
+        # the book's own turnover (1.53x/yr) empties it without an extra sale.
+        kept = {t: w for t, w in (held_group or {}).items() if t in k4 and w > 0}
+        cap = alloc["strategySleeve"][region]["runOffCap"]  # the last policy weight that ASSIGNED capital to K4
+        k = min(1.0, cap / sum(kept.values())) if kept else 1.0
+        strat, dev = {t: w * k for t, w in kept.items()}, 0.0
+        s_w = sum(strat.values())
+        if kept:
+            notes.append(f"K4 run-off: {len(kept)} held K4 members kept at {s_w:.1%} (current weight x{k:.2f}; run-off "
+                         f"is limited to the {cap:.0%} the previous policy assigned to K4, the excess moves now); no "
+                         f"new K4 purchases; each leaves when the monthly K4 signal drops it")
+    elif region == "KR":
         sleeve = {t: h["weight"] for t, h in k4.items()}
         dev = integer_deviation(sleeve, prices, s_w * capital)
         kept = {t: w for t, w in (held_group or {}).items() if t in k4 and w > 0}
@@ -301,7 +315,21 @@ def build_targets(region: str, capital: float, ctx: dict, held_direct: dict, pro
 
     # strategy sleeve, implementable or not at this capital
     s_w = alloc["strategySleeve"][region]["weight"]
-    if region == "KR":
+    if region == "KR" and s_w == 0 and alloc["strategySleeve"][region].get("heldMemberRule") == "RUN_OFF":
+        # policy v3: no capital is ASSIGNED to the K4 book. Members already held stay at their drifted weight while
+        # the current K4 signal still holds them and leave when it drops them: the evidence that K4 trails the core
+        # is not distinguishable from zero (attempt 2, CI contains 0), so it does not clear the switch rule, and
+        # the book's own turnover (1.53x/yr) empties it without an extra sale.
+        kept = {t: w for t, w in (held_group or {}).items() if t in k4 and w > 0}
+        cap = alloc["strategySleeve"][region]["runOffCap"]  # the last policy weight that ASSIGNED capital to K4
+        k = min(1.0, cap / sum(kept.values())) if kept else 1.0
+        strat, dev = {t: w * k for t, w in kept.items()}, 0.0
+        s_w = sum(strat.values())
+        if kept:
+            notes.append(f"K4 run-off: {len(kept)} held K4 members kept at {s_w:.1%} (current weight x{k:.2f}; run-off "
+                         f"is limited to the {cap:.0%} the previous policy assigned to K4, the excess moves now); no "
+                         f"new K4 purchases; each leaves when the monthly K4 signal drops it")
+    elif region == "KR":
         sleeve = {t: h["weight"] for t, h in k4.items()}
         dev = integer_deviation(sleeve, prices, s_w * capital)
         kept = {t: w for t, w in (held_group or {}).items() if t in k4 and w > 0}
@@ -496,8 +524,12 @@ def etf_alternatives(region: str, ctx: dict) -> list[dict]:
                         "basis": "AGENT_ANALYSIS_V2_SCENARIOS (no probability)" if sa else "NOT_ANALYSED",
                         "analysisRecord": th.get("analysisRecord")})
         if region == "KR":
-            out.append({"ticker": "K4_GROUP_BOOK", "role": "STRATEGY_SLEEVE", "annualised": None,
-                        "basis": "academic K4 (#416); no scenario valuation; historical replay NOT_READY"})
+            sleeve_w = a["strategySleeve"]["KR"]["weight"]
+            out.append({"ticker": "K4_GROUP_BOOK", "role": "STRATEGY_SLEEVE" if sleeve_w else "COMPARISON_PATH_C",
+                        "annualised": None,
+                        "basis": ("academic K4 (#416); no scenario valuation" if sleeve_w else
+                                  "attempt 2 (2016-04~2026-11, price return, after cost): K4 4.73% vs KOSPI200 proxy "
+                                  "9.39% CAGR; academic premium measured against a CAPPED market, not this ETF")})
         return out
     rows = [{"ticker": a["core"][region], "role": "CORE", "referenceReturn": a["etfReferenceReturn"][region],
              "basis": "ASSUMPTION_NOT_ESTIMATE", "why": a["why"]["core"]}]

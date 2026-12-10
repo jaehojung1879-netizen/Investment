@@ -1,0 +1,196 @@
+{
+ "schema": "information-ledger-v1",
+ "asOf": "2026-12-10",
+ "rule": "One entry per piece of INFORMATION, not per study. Each says what supports it, what our own data showed, whether a net-of-cost investable result exists, where it holds, where it failed, and the exact decision step that reads it (decisionHooks: file:symbol or policy path; tests check that each hook exists). An entry whose hooks are empty is not used, and says why. No entry carries a weight or a score.",
+ "evidenceLevels": {
+  "ACADEMIC": "published long-run premia, other data, gross of cost",
+  "LIVE_PRODUCT": "an investable fund's own record",
+  "OWN_HISTORICAL": "this repository's replay or study on exposed history",
+  "OWN_EXPLORATORY": "descriptive map on exposed history; hypotheses only",
+  "ECONOMIC_REASONING": "mechanism without a return test",
+  "NONE": "no evidence"
+ },
+ "entries": [
+  {
+   "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+   "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+   "basis": {"level": "ACADEMIC", "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"},
+   "ownEvidence": [
+    {"level": "OWN_EXPLORATORY", "text": "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns"},
+    {"level": "OWN_HISTORICAL", "text": "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])"},
+    {"level": "OWN_HISTORICAL", "text": "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"}
+   ],
+   "netInvestableValidated": false,
+   "conditions": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)",
+   "failureConditions": ["ranking cheap names inside one industry (#406)", "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)", "value trap: low price with declining cash (LG Chem class)"],
+   "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+   "decisionHooks": ["allocate.py:rerating", "policy-v3.json#thesisTemplate.required", "decide.py:join_candidates", "policy-v3.json#counterEvidence.#406"]
+  },
+  {
+   "id": "PRICE_MOMENTUM_12_1",
+   "information": "12-month return skipping the last month; trend persistence",
+   "basis": {"level": "ACADEMIC", "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"},
+   "ownEvidence": [
+    {"level": "LIVE_PRODUCT", "text": "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr"},
+    {"level": "OWN_HISTORICAL", "text": "#405: momentum survives a 6-month hold in KR"},
+    {"level": "OWN_EXPLORATORY", "text": "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata"},
+    {"level": "OWN_HISTORICAL", "text": "#408: industry price led public earnings by 3-7 months (industry level, n=30)"}
+   ],
+   "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+   "conditions": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon",
+   "failureConditions": ["equal-weight or small-cap momentum recently weak", "momentum crashes at sharp reversals", "a negative 12-1 is information the thesis must explain, not a ban"],
+   "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+   "decisionHooks": ["policy-v3.json#routes.US_MOMENTUM_ETF", "policy-v3.json#allocation.strategySleeve.US", "policy-v3.json#directBook.priceDirection", "decide.py:counter_evidence"]
+  },
+  {
+   "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+   "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+   "basis": {"level": "ACADEMIC", "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"},
+   "ownEvidence": [
+    {"level": "OWN_EXPLORATORY", "text": "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)"},
+    {"level": "OWN_HISTORICAL", "text": "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"}
+   ],
+   "netInvestableValidated": false,
+   "conditions": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder",
+   "failureConditions": ["peak-cycle margins read as normal", "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"],
+   "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+   "decisionHooks": ["policy-v3.json#thesisTemplate.chain", "allocate.py:sizing_tier", "decide.py:join_candidates"]
+  },
+  {
+   "id": "FACTOR_MIX_NOT_INTERSECTION",
+   "information": "value, momentum and profitability are weakly or negatively correlated (KR: B/M-momentum -0.39, B/M-profit -0.30)",
+   "basis": {"level": "ACADEMIC", "text": "GS-B1: intersections (corners) lost to 50/50 mixes in 4 of 4 tests"},
+   "ownEvidence": [],
+   "netInvestableValidated": false,
+   "conditions": "routes are a union: a name found by one route is a candidate without the others",
+   "failureConditions": ["requiring all factors at once leaves thin, volatile books (A1 corner MDD -91.5%)"],
+   "decisionUse": "DISCOVERY: routes are independent; no required leg count, no positive-momentum requirement.",
+   "decisionHooks": ["policy-v3.json#forbidden.requiredLegCount", "policy-v3.json#forbidden.positiveMomentumRequirement"]
+  },
+  {
+   "id": "CAP_WEIGHT_CONCENTRATION_AND_BENCHMARK",
+   "information": "how much of the market sits in a few names, and which benchmark a premium was measured against",
+   "basis": {"level": "ECONOMIC_REASONING", "text": "a capped or equal-weight book is short the largest names relative to an uncapped index; in a period the largest names lead, that alone costs return"},
+   "ownEvidence": [
+    {"level": "OWN_HISTORICAL", "text": "attempt 2 (2016-04~2026-11, price return, after cost): capped K4 4.73% vs uncapped KOSPI200 proxy 9.39% CAGR; gap largest in 2017, 2020, 2025-26"},
+    {"level": "OWN_HISTORICAL", "text": "kr-integrated-alpha audit: Samsung + SK hynix ~65% of the 2025-26 Top120 cap-weighted gain; Top120 without them +56.4% (2025) and +26.6% (2026) vs +86.9% and +65.1%"},
+    {"level": "OWN_HISTORICAL", "text": "strategy batch (#350-352): differences to SPY were mostly replication concentration"},
+    {"level": "OWN_EXPLORATORY", "text": "K4 vs proxy exposure (this round, weights only): see k4-gap-exposure-20261210.json"}
+   ],
+   "netInvestableValidated": true,
+   "conditions": "the investable core is the uncapped ETF; any capped or diversified alternative is an ACTIVE bet against the largest names",
+   "failureConditions": ["borrowing a premium measured against a capped market as if it were against the uncapped ETF (#419/#425 K4)"],
+   "decisionUse": "CAPITAL: the core ETF is the neutral holding; K4 no longer receives capital (v3); concentration is reported, and cutting it is an owner risk preference, not a return claim.",
+   "decisionHooks": ["policy-v3.json#allocation.core", "policy-v3.json#allocation.strategySleeve.KR", "policy-v3.json#allocation.why.industryExposure", "allocate.py:etf_alternatives"]
+  },
+  {
+   "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION",
+   "information": "which industry a name is in explains more of a long-only book's excess than which name inside the industry",
+   "basis": {"level": "ECONOMIC_REASONING", "text": "industry demand, supply and price cycles move all members together"},
+   "ownEvidence": [
+    {"level": "OWN_HISTORICAL", "text": "#406 (above); #407: independent industry rules 0/7, 2025+ -8.79pp; alpha-mechanism decomposition: KR allocation loss, ETF-relative contains 0"}
+   ],
+   "netInvestableValidated": false,
+   "conditions": "an industry over- or underweight needs an industry thesis (supply, demand, price, capacity), not a factor rank",
+   "failureConditions": ["mechanical industry rules (#407)", "ranking value inside an industry (#406)"],
+   "decisionUse": "ANALYSIS: #406/#407 attach as counter-evidence when a thesis rests only on an industry rank or rule; the cluster cap limits active weight per economic cluster.",
+   "decisionHooks": ["policy-v3.json#counterEvidence.#406", "policy-v3.json#counterEvidence.#407", "policy-v3.json#allocation.activeClusterMax"]
+  },
+  {
+   "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS",
+   "information": "whether today's earnings are a cycle peak or a new level",
+   "basis": {"level": "ECONOMIC_REASONING", "text": "contracts, capacity additions and pricing terms decide the next earnings path"},
+   "ownEvidence": [
+    {"level": "OWN_HISTORICAL", "text": "#409: excluding group members by past-normal expectation -7.04pp [-26.1, +2.2]"},
+    {"level": "OWN_HISTORICAL", "text": "#413: price-implied requirements for 8 companies; bearish memory calls were wrong (24m +35.5%)"},
+    {"level": "OWN_HISTORICAL", "text": "#354: next earnings are forecastable, but large-cap 6-month drift after surprises is not"}
+   ],
+   "netInvestableValidated": false,
+   "conditions": "the thesis states which observable (contract price floor, capacity, inventory) separates peak from new level",
+   "failureConditions": ["capping margins at a past median", "assuming a forecastable earnings beat is not already in the price (#354)"],
+   "decisionUse": "ANALYSIS: #410 note attaches to AI memory / AI infra / shipbuilding theses; a group member is never removed on a normal-earnings view; rerating-dependent bases sized at half.",
+   "decisionHooks": ["policy-v3.json#counterEvidence.#410", "policy-v3.json#groupBook.noEconomicExclusion", "allocate.py:rerating"]
+  },
+  {
+   "id": "SCENARIO_VALUATION_BY_AGENT",
+   "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+   "basis": {"level": "NONE", "text": "no return test; the AI layer has no point-in-time history"},
+   "ownEvidence": [
+    {"level": "OWN_EXPLORATORY", "text": "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"}
+   ],
+   "netInvestableValidated": false,
+   "conditions": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them",
+   "failureConditions": ["a base case that is mostly multiple expansion", "an input fact read from secondary press that the filing contradicts"],
+   "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+   "decisionHooks": ["allocate.py:sizing_tier", "allocate.py:etf_comparison", "allocate.py:open_conditions"]
+  },
+  {
+   "id": "HOLDING_PERIOD_TURNOVER_REPLACEMENT",
+   "information": "how long a signal's information lasts and when a switch pays for its cost",
+   "basis": {"level": "OWN_HISTORICAL", "text": "selection effects fade beyond weeks (#345); momentum survives 6m (#405)"},
+   "ownEvidence": [
+    {"level": "OWN_HISTORICAL", "text": "alpha-reliability: tied swaps -2.601%/block (CI contains 0); switch hurdle lower bound +0.122pp (thin); #355 peak-reduce -0.09pp not supported"}
+   ],
+   "netInvestableValidated": false,
+   "conditions": "a switch needs distinguishable evidence and must clear the dated round-trip cost",
+   "failureConditions": ["replacing a holding because a new name appeared"],
+   "decisionUse": "REPLACEMENT: no swap without distinguishable evidence, cost hurdle, no peak-reduce rule; v3 K4 run-off follows the same rule.",
+   "decisionHooks": ["policy-v3.json#replacement.noSwapWithoutDistinguishableEvidence", "policy-v3.json#replacement.costHurdle", "policy-v3.json#allocation.strategySleeve.KR.heldMemberRule"]
+  },
+  {
+   "id": "MARKET_RISK_AND_TIMING",
+   "information": "market valuation, macro and early-warning states",
+   "basis": {"level": "OWN_HISTORICAL", "text": "kr-market-risk-model C0/C1: drawdown down and return down; #415 risk reduction did not convert to excess return; ML/macro cocktails 0/141"},
+   "ownEvidence": [],
+   "netInvestableValidated": false,
+   "conditions": "descriptive only",
+   "failureConditions": ["using market direction as a reason to buy or sell"],
+   "decisionUse": "NOT USED for capital: cash is not a timing tool; daily risk observation is descriptive.",
+   "decisionHooks": ["policy-v3.json#forbidden.marketDirectionAsBasis", "policy-v3.json#dailyRiskObservation.descriptiveOnly"]
+  },
+  {
+   "id": "ETF_PRODUCT_RECORDS",
+   "information": "SPY, QQQ, SPMO and KODEX 200 as investable products with their own records and current valuations",
+   "basis": {"level": "LIVE_PRODUCT", "text": "IAR #403 same-period comparison; ETF scenario valuations v2 (KODEX 7.2%, SPY 10.6%, QQQ 11.8%, SPMO 8.9% annualised base; ranges overlap)"},
+   "ownEvidence": [],
+   "netInvestableValidated": true,
+   "conditions": "ETFs compete for the same capital as names; no rank among SPY/QQQ/SPMO is established",
+   "failureConditions": ["treating an ETF's base case as an expected return"],
+   "decisionUse": "CAPITAL: core ETF base case is the hurdle a name must clear; ETF alternatives table.",
+   "decisionHooks": ["allocate.py:etf_reference", "allocate.py:etf_alternatives"]
+  },
+  {
+   "id": "DATA_RELIABILITY_AND_SOURCES",
+   "information": "filing timeliness, restatements, source admission, terminal consideration",
+   "basis": {"level": "OWN_HISTORICAL", "text": "#383 source admission; 22 KR terminations unresolved; vendor refusal invariants"},
+   "ownEvidence": [],
+   "netInvestableValidated": false,
+   "conditions": "primary filings preferred; secondary press marks evidence PARTIAL",
+   "failureConditions": ["a WITHDRAW falsifier (missed filing) or contradicted fact"],
+   "decisionUse": "ANALYSIS/CAPITAL: level 5 on reliability events; contradicted fact check blocks sizing.",
+   "decisionHooks": ["policy-v3.json#directBook.falsifierResponse", "policy-v3.json#thesisSources.admission", "allocate.py:sizing_tier"]
+  },
+  {
+   "id": "REGION_ALLOCATION",
+   "information": "whether to move capital between Korea and the US",
+   "basis": {"level": "OWN_HISTORICAL", "text": "region-quota-removal -1.630pp (CI contains 0; loss in selection)"},
+   "ownEvidence": [],
+   "netInvestableValidated": false,
+   "conditions": "separate books; the split between them is the owner's",
+   "failureConditions": [],
+   "decisionUse": "CAPITAL: KR and US decided as separate books.",
+   "decisionHooks": ["policy-v3.json#markets.separateBooks"]
+  },
+  {
+   "id": "NOT_USED_EXHAUSTED_INFORMATION_SETS",
+   "information": "the 31-feature price/fundamental matrix, four-factor sleeves, Atlas 106 features, ML tournaments",
+   "basis": {"level": "OWN_HISTORICAL", "text": "regional-alpha-model NO_MODEL_EVIDENCE; #145 no sleeve clears Holm; Atlas 0 nominated; tournament blocked"},
+   "ownEvidence": [],
+   "netInvestableValidated": false,
+   "conditions": "-",
+   "failureConditions": ["re-running a closed information set"],
+   "decisionUse": "NOT USED: no composite score, no per-name quant ranking inside a group.",
+   "decisionHooks": ["policy-v3.json#forbidden.compositeScore", "policy-v3.json#forbidden.perNameQuantScoreWithinGroup"]
+  }
+ ]
+}

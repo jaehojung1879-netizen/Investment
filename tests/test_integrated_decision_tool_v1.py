@@ -570,3 +570,48 @@ def test_r5_untradable_targets_are_dropped_and_halted_holdings_frozen():
 
 def test_r5_attempt_one_files_are_not_the_attempt_two_gate():
     assert RUNNER.AUTH_PATH.name.endswith("-attempt2.json") and RUNNER.LOCK_PATH.name.endswith("-attempt2.lock")
+
+
+# ---------------------------------------------------------------- policy v3 / information ledger
+def _resolve_hook(hook: str) -> bool:
+    if ":" in hook and "#" not in hook:
+        f, sym = hook.split(":", 1)
+        return f"def {sym}(" in (TOOL / f).read_text()
+    f, path = hook.split("#", 1)
+    node = json.loads((TOOL / f).read_text())
+    head, _, rest = path.partition(".")
+    keys = [head] + (rest.split(".") if rest else [])
+    if head == "counterEvidence" and rest:  # keys such as "#406" contain no dot
+        keys = [head, rest]
+    for k in keys:
+        if not isinstance(node, dict) or k not in node:
+            return False
+        node = node[k]
+    return True
+
+
+def test_information_ledger_hooks_resolve_and_carry_no_weight():
+    led = json.loads((TOOL / "information-ledger-v1.json").read_text())
+    for e in led["entries"]:
+        assert e["decisionHooks"], e["id"]
+        for h in e["decisionHooks"]:
+            assert _resolve_hook(h), (e["id"], h)
+        assert not {"weight", "score", "targetWeight"} & set(e), e["id"]
+        assert e["basis"]["level"] in led["evidenceLevels"]
+        for oe in e["ownEvidence"]:
+            assert oe["level"] in led["evidenceLevels"]
+
+
+def test_v3_k4_runoff_keeps_held_members_up_to_cap_and_buys_none():
+    alloc = _load("idt_allocate_v3", TOOL / "allocate.py")
+    ctx = alloc.context(TOOL / "manifest-20261210-v3.json")
+    k4 = list(ctx["k4"])[:3]
+    fresh = alloc.build_targets("KR", 1e8, ctx, held_direct={})
+    assert fresh["strategyWeight"] == 0 and not any(t in fresh["targets"] for t in ctx["k4"] if t not in fresh["direct"])
+    held = {k4[0]: 0.5, k4[1]: 0.3, "999999.KS": 0.1}  # one non-member: never kept by the run-off
+    tg = alloc.build_targets("KR", 1e8, ctx, held_direct={}, held_group={t: w for t, w in held.items() if t in ctx["k4"]})
+    cap = ctx["alloc"]["strategySleeve"]["KR"]["runOffCap"]
+    assert tg["strategyWeight"] == pytest.approx(cap)
+    assert "999999.KS" not in tg["targets"]
+    small = alloc.build_targets("KR", 1e8, ctx, held_direct={}, held_group={k4[2]: 0.04})
+    assert small["strategyWeight"] == pytest.approx(0.04)  # below the cap: kept as is, nothing added

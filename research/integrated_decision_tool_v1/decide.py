@@ -206,8 +206,11 @@ def decide_row(rec: dict, th: dict | None, policy: dict, held: set, exited: set,
     # Nasdaq research replica's names; those with zero group weight are a research set, never a rebalance.
     member = bool(rec["groupMember"]) and (rec.get("groupWeight") or 0) > 0
     research_only = bool(rec["groupMember"]) and not member
-    group = {"member": member, "action": policy["groupBook"]["action"] if member else None,
-             "route": ("KR_K4_GROUP" if rec["region"] == "KR" else "US_MOMENTUM_ETF") if member else None,
+    route = ("KR_K4_GROUP" if rec["region"] == "KR" else "US_MOMENTUM_ETF") if member else None
+    # policy v3: a route may be a discovery source and comparison path without being a capital sleeve
+    action = (policy["groupBook"].get("actionByRoute", {}).get(route, policy["groupBook"]["action"])
+              if member else None)
+    group = {"member": member, "action": action, "route": route,
              "researchSetOnly": "US_NDX_MOMENTUM_REPLICA_UNVALIDATED" if research_only else None}
     if th is None:
         direct = {"level": None, "action": "GROUP_ONLY" if member else "NOT_REVIEWED",
