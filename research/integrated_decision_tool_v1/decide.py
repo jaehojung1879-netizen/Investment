@@ -25,6 +25,8 @@ import importlib.util
 import json
 import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -162,7 +164,78 @@ def load_theses(m: dict) -> dict:
         for th in json.loads((ROOT / rel).read_text())["theses"]:
             prior = idx.get(th["ticker"])
             idx[th["ticker"]] = {**th, "priorStatus": (prior or {}).get("status")}
+    reconciliation = m["inputs"].get("factReconciliation")
+    if reconciliation:
+        apply_fact_reconciliation(idx, parse(ROOT / reconciliation), m["asOf"])
+        if m.get("integratedReview"):
+            for th in idx.values():
+                if "factReconciliation" not in th and th.get("scenarioGrid"):
+                    conditions = th.get("conditions") or []
+                    types = th.get("conditionTypes") or [None] * len(conditions)
+                    if len(types) != len(conditions):
+                        raise ValueError(f"Mismatched conditions for {th['ticker']}")
+                    th["factReconciliation"] = {"facts": [], "conditions": [
+                        {"kind": kind, "text": value, "factIds": [],
+                         "state": "PROSPECTIVE" if kind == "FUTURE_EVENT" else "OPEN"}
+                        for kind, value in zip(types, conditions, strict=True)],
+                        "originalStatus": th["status"], "note": "Unmapped prior conditions kept at their stated status."}
     return idx
+
+
+def condition_digest(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def apply_fact_reconciliation(idx: dict, bundle: dict, as_of: str) -> None:
+    """Join economic facts by ID. A digest pins the legacy condition being replaced, not the fact match."""
+    if bundle["schema"] != "decision-fact-reconciliation-v1" or bundle["asOf"] > as_of:
+        raise ValueError("Ineligible fact reconciliation")
+    for ticker, review in bundle["companies"].items():
+        old = idx.get(ticker) or {}
+        if not old and not review.get("revisedThesis"):
+            raise ValueError(f"No economic review for {ticker}")
+        original = old.get("conditions") or []
+        types = old.get("conditionTypes") or [None] * len(original)
+        if len(types) != len(original):
+            raise ValueError(f"Mismatched conditions for {ticker}")
+        facts = {f["id"]: f for f in review["facts"]}
+        if len(facts) != len(review["facts"]):
+            raise ValueError(f"Duplicate fact IDs for {ticker}")
+        for fact in facts.values():
+            if fact["state"] not in {"VERIFIED", "UNVERIFIED", "CONTRADICTED"}:
+                raise ValueError(f"Invalid fact state: {fact['id']}")
+            if fact["state"] != "UNVERIFIED" and (not fact.get("source") or not fact.get("period")
+                    or not fact.get("unit") or not fact.get("availableOn") or fact["availableOn"] > as_of
+                    or fact.get("value") is None):
+                raise ValueError(f"Unusable primary fact: {fact['id']}")
+        conditions = []
+        for i, (kind, label) in enumerate(zip(types, original, strict=True)):
+            binding = review["bindings"].get(str(i))
+            if not binding:
+                conditions.append({"kind": kind, "text": label, "factIds": [],
+                                   "state": "OPEN" if kind != "FUTURE_EVENT" else "PROSPECTIVE"})
+                continue
+            if binding["conditionSha256"] != condition_digest(label):
+                raise ValueError(f"Stale legacy condition binding: {ticker} {i}")
+            for item in binding["replaces"]:
+                refs = [facts[key]["state"] for key in item["factIds"]]
+                state = ("PROSPECTIVE" if item["kind"] == "FUTURE_EVENT" else
+                         "CONTRADICTED" if "CONTRADICTED" in refs else
+                         "VERIFIED" if refs and all(ref == "VERIFIED" for ref in refs) else "OPEN")
+                conditions.append({**item, "state": state})
+        if any(int(i) not in range(len(original)) for i in review["bindings"]):
+            raise ValueError(f"Unknown legacy condition: {ticker}")
+        updated = old
+        if review.get("revisedThesis"):
+            path = ROOT / review["revisedThesis"]
+            revised = next(th for th in parse(path)["theses"] if th["ticker"] == ticker)
+            updated = {**old, **revised, "priorStatus": old.get("status"),
+                       "revisedInputSha256": sha256(path)}
+        idx[ticker] = {**updated, "conditions": [c["text"] for c in conditions if c["state"] != "VERIFIED"],
+                       "conditionTypes": [c["kind"] for c in conditions if c["state"] != "VERIFIED"],
+                       "factReconciliation": {"facts": list(facts.values()), "conditions": conditions,
+                                              "originalStatus": old.get("status"), "note": review["note"],
+                                              "originalScenario": thesis_summary(old)}}
 
 
 # ---------------------------------------------------------------- decisions
@@ -181,6 +254,9 @@ def direct_level(th: dict, policy: dict, as_of: str) -> tuple[int, str, list]:
         return dp["falsifierTriggeredLevel"], "철회 조건 충족(WITHDRAW)", fstates
     status = th["status"]
     level = dp["statusToLevel"][status]
+    if status == "SUPPORT" and any(c["kind"] == "FACT_VERIFICATION" and c["state"] != "VERIFIED"
+                                  for c in th.get("factReconciliation", {}).get("conditions", [])):
+        return 2, "중요한 현재 사실 미확인", fstates
     if status == "SUPPORT" and th.get("evidenceSufficiency") != dp["supportRequiresSufficiency"]:
         return dp["supportWithoutSufficiencyLevel"], "논거는 지지하나 원문 확인 전(증거 충분성 미달)", fstates
     why = {1: "논거·증거 충분", 2: "조건부: " + "; ".join(th.get("conditions") or []), 3: "관찰",
@@ -236,6 +312,8 @@ def decide_row(rec: dict, th: dict | None, policy: dict, held: set, exited: set,
                   "falsifiers": fstates, "validUntil": th.get("validUntil"), "nextEvent": th.get("nextEvent"),
                   "independentThesis": not rec["validLegs"], "correction": th.get("correction"),
                   "priorStatus": th.get("priorStatus")}
+        if "factReconciliation" in th:
+            direct["factReconciliation"] = th["factReconciliation"]
     cluster = (th or {}).get("cluster") or rec.get("cluster")
     if th is not None and th.get("name") and rec["name"] == t:
         rec["name"] = th["name"]
@@ -341,6 +419,43 @@ def merge_opportunity_snapshot(records, snapshot, as_of, *, retain_earlier=False
     return records
 
 
+def economic_triage(fact: dict, thesis: dict | None) -> dict:
+    """Point reviewers to the economic question raised by each observation."""
+    metrics = fact["metrics"]
+    questions = []
+    for route, evidence in fact["discovery"].items():
+        if route in {"VALUE", "RECOVERY"}:
+            ocf = metrics.get("operatingCashYield", {}).get("value")
+            fcf = metrics.get("freeCashYield", {}).get("value")
+            question = ("운전자본·투자 지출을 차감하면 현금수익이 남는가?"
+                        if ocf is not None and fcf is not None and ocf > 0 >= fcf else
+                        "가격 대비 이익이 보통주에 귀속되며 경기 정상화 이후에도 지속되는가?")
+        elif route == "PROFITABILITY":
+            question = "동일한 수익률로 재투자할 기회와 필요한 자본이 얼마나 남는가?"
+        elif route == "MOMENTUM":
+            question = "가격 변화가 이익 전망 상향인지 배수 확대인지 확인한다."
+        else:
+            question = "물량·단가·제품 믹스와 추가 자본이 주주 현금흐름으로 언제 전환되는가?"
+        questions.append({"route": route, "question": question, **evidence})
+    if thesis:
+        state = "ANALYSIS_REUSED" if thesis.get("scenarioGrid") else "PRIOR_REVIEW_ONLY"
+    elif not fact["eligible"]:
+        state = "SOURCE_INELIGIBLE"
+    elif any(q["events"] for q in questions):
+        state = "DATED_ECONOMIC_EVENT"
+    else:
+        state = "QUANT_ROUTE_ONLY" if questions else "NO_ACTIVE_ROUTE"
+    ocf = metrics.get("operatingCashYield", {}).get("value")
+    fcf = metrics.get("freeCashYield", {}).get("value")
+    recon = (thesis or {}).get("factReconciliation") or {}
+    return {"state": state, "questions": questions, "accountingClass": fact.get("accountingClass"),
+            "operatingVsFreeCashYieldSpread": ocf - fcf if ocf is not None and fcf is not None else None,
+            "cashConversionConcern": ocf is not None and fcf is not None and ocf > 0 >= fcf,
+            "knownCurrentExpectations": (thesis or {}).get("currentImplied"),
+            "factIds": [f["id"] for f in recon.get("facts", []) if f["state"] == "VERIFIED"],
+            "missingMetrics": [name for name, v in metrics.items() if v.get("value") is None]}
+
+
 def run(manifest_path: Path) -> dict:
     m = json.loads(manifest_path.read_text())
     inp = {k: (ROOT / v if v else None) for k, v in m["inputs"].items()}
@@ -360,8 +475,17 @@ def run(manifest_path: Path) -> dict:
     records = kr + us + extra
     source = inp.get("discoverySnapshot")
     shared = m.get("sharedReview")
+    if m.get("integratedReview") and not (source and shared):
+        raise ValueError("Integrated review requires the full discovery snapshot and shared review")
     if source:
         snapshot = parse(source)
+        target = m.get("integratedReview", {}).get("universe")
+        if target:
+            observed = {r: [sum(f["region"] == r for f in snapshot["rows"]),
+                            sum(f["region"] == r and f["eligible"] for f in snapshot["rows"])]
+                        for r in ("KR", "US")}
+            if observed != target:
+                raise ValueError(f"Full discovery snapshot coverage differs: {observed}")
         if shared:
             top_share = shared.get("topShare", 0.20)
             if not 0 < top_share <= 1 or inp.get("discoveryScan"):
@@ -373,6 +497,10 @@ def run(manifest_path: Path) -> dict:
                 r["discovery"] = DISCOVERY.routes(r, top_share)
         records = merge_opportunity_snapshot(records, snapshot, m["asOf"], retain_earlier=bool(shared))
     rows = [decide_row(r, idx.get(r["ticker"]), policy, held, exited, m["asOf"]) for r in records]
+    if m.get("integratedReview"):
+        for row in rows:
+            if "discoveryFacts" in row:
+                row["economicTriage"] = economic_triage(row["discoveryFacts"], idx.get(row["ticker"]))
 
     # Review queue. inputs.discoveryScan (Claude v4, in-repo scan): discovery_scan.review_queue over the scanned
     # population, route round robin by evidence level, names without a thesis. inputs.discoverySnapshot (Codex v4,
@@ -403,6 +531,7 @@ def run(manifest_path: Path) -> dict:
                               "eligible": r["discoveryFacts"]["eligible"],
                               "thesis": (idx.get(r["ticker"]) or {}).get("status"),
                               "level": r["directBook"]["level"], "action": r["directBook"]["action"],
+                              **({"economicTriage": r["economicTriage"]} if "economicTriage" in r else {}),
                               "thesisSummary": thesis_summary(idx.get(r["ticker"]))} for r in regional]}
         else:
             pend = [r for r in rows if r["region"] == region and r["groupBook"]["member"]
@@ -489,14 +618,21 @@ def report(out: dict) -> str:
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
+    ap.add_argument("--complete", action="store_true", help="run the integrated research comparison, allocation and shadow build")
     a = ap.parse_args(argv)
     mp = Path(a.manifest).resolve()
+    m = parse(mp)
+    if a.complete and not m.get("integratedReview"):
+        ap.error("--complete needs an integrated research manifest")
     out = run(mp)
-    od = ROOT / json.loads(mp.read_text())["output"]
+    od = ROOT / m["output"]
     od.mkdir(parents=True, exist_ok=True)
     (od / "decisions.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     (od / "DECISIONS-ko.md").write_text(report(out))
     print(json.dumps(out["counts"], ensure_ascii=False))
+    if a.complete:
+        for file, args in (("compare.py", []), ("allocate.py", []), ("shadow_paths.py", ["build", "--skip-d"])):
+            subprocess.run([sys.executable, "-I", str(HERE / file), *args, "--manifest", str(mp)], check=True)
 
 
 if __name__ == "__main__":

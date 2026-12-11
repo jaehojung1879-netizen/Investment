@@ -108,11 +108,14 @@ def build(manifest: Path, skip_d: bool, d_record: Path | None, d_budget_record: 
     ctx = AL.context(manifest)
     as_of, prices = ctx["asOf"], dict(ctx["prices"])
     reserve = ctx["alloc"]["cashReserve"]
+    integrated = ctx["manifest"].get("integratedReview")
     paths = {}
     d = None
+    if integrated and not d_record and ctx["manifest"]["inputs"].get("archivedGeneralAI"):
+        d_record = ROOT / ctx["manifest"]["inputs"]["archivedGeneralAI"]
     if d_record and d_record.exists():
         d = json.loads(d_record.read_text())
-    elif not skip_d:
+    elif not skip_d and not integrated:
         d = general_ai(as_of)
     d2 = json.loads(d_budget_record.read_text()) if d_budget_record and d_budget_record.exists() else None
     ctx_nk = AL.context(noknowledge_manifest) if noknowledge_manifest else None
@@ -121,7 +124,7 @@ def build(manifest: Path, skip_d: bool, d_record: Path | None, d_budget_record: 
         if rec and rec.get("parsed"):
             for region in ("KR", "US"):
                 extra += [x["ticker"] for x in rec["parsed"].get(region, []) if x["ticker"] not in prices]
-    if extra:  # same snapshot rule as every other path
+    if extra and not integrated:  # same snapshot rule as every other path
         snap = PR.snapshot(sorted(set(extra)), as_of)
         prices.update({t: v["close"] for t, v in snap["closes"].items()})
     for region in ("KR", "US"):
@@ -143,6 +146,17 @@ def build(manifest: Path, skip_d: bool, d_record: Path | None, d_budget_record: 
                                                                  for x in d2["parsed"].get(region, [])}
         if ctx_nk:  # research-knowledge increment: same pipeline, prompt, tickers, policy; packets without research
             paths[region]["E_MINUS_KNOWLEDGE"] = buy(region, path_e(region, ctx_nk), prices, as_of, reserve)
+        if integrated:
+            m = ctx["manifest"]
+            model = json.loads((ROOT / m["output"] / "model-portfolios.json").read_text())
+            wide = model["sizingSensitivity"]["portfolios"][region]
+            adopted = next(b for b in wide if b["capital"] == CAPITAL[region])
+            paths[region]["E_INTEGRATED_WIDE"] = buy(
+                region, AL.build_targets(region, CAPITAL[region], {
+                    **ctx, "alloc": model["sizingSensitivity"]["allocationPolicy"]}, held_direct={})["targets"],
+                prices, as_of, reserve)
+            if paths[region]["E_INTEGRATED_WIDE"]["state"] != adopted["state"]:
+                raise ValueError(f"Shadow state differs from the integrated allocation for {region}")
     return {"schema": "shadow-paths-v1", "asOf": as_of, "capital": CAPITAL,
             "evidenceClass": "PROSPECTIVE_SHADOW_NOT_RECORDED_TO_LEDGER",
             "priceRule": "same snapshot rule for every path (KR close <= asOf, US close <= asOf-1)",
@@ -153,7 +167,18 @@ def build(manifest: Path, skip_d: bool, d_record: Path | None, d_budget_record: 
                                            "knowledge, budget, universe and risk conventions",
                             "knowledgeIncrement": "E vs E_MINUS_KNOWLEDGE: same tickers, prompt, validator, allocation "
                                                   "policy and budget per asset; only the research packet differs"},
-            "generalAiRecord": d, "generalAiBudgetedRecord": d2, "pricesUsed": prices, "paths": paths}
+            "generalAiRecord": d, "generalAiBudgetedRecord": d2, "pricesUsed": prices, "paths": paths,
+            **({"monitoring": {"horizonsMonths": [6, 12, 24, 36, 60],
+                              "start": "PENDING_OWNER_PROSPECTIVE_ACTIVATION",
+                              "priceDates": integrated["quoteDates"],
+                              "valuation": "Future after-tax total return requires distribution, action and FX records. "
+                                           "Use net balance, relative drawdown, turnover and attribution; "
+                                           "the legacy mark-only evaluator is a price diagnostic.",
+                              "generalAi": "Archived autonomous comparison; missing quotes stop that arm. "
+                                           "Only paired same-fact runs isolate the supplied research packet.",
+                              "reviewTriggers": ["new primary disclosure", "price threshold", "thesis falsifier",
+                                                 "industry economics changed", "monthly check of changed inputs"]}}
+               if integrated else {})}
 
 
 def evaluate(shadow: dict, later_prices: dict) -> dict:
