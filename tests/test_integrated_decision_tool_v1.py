@@ -695,4 +695,6 @@ def test_v3_packets_give_both_arms_the_same_facts():
         an.set_prompt_version("v2")
     assert k["facts"] == n["facts"] and k["priceRef"] == n["priceRef"] and k["alternatives"] == n["alternatives"]
     assert k["facts"]["discovery"][0]["route"] == "KR_MOMENTUM"
-    assert "applicableKnowledge" in k and "applicableKnowledge" not in n and "priorThesis" not in n
+    assert "applicableKnowledge" in k and "applicableKnowledge" not in n and "industryMethodGuide" not in n
+    for key in ("priorThesis", "lookThrough", "trigger", "priorDecision"):
+        assert k[key] == n[key]

@@ -1,0 +1,613 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "생산능력(라면 19.4억식 → 밀양2공장으로 26.3억식, 2027-01 중국 자싱공장 연 11.3억식 추가, 2029-01 베트남공장) → 해외 판매량(미국 월마트·멕시코, 중국 간식 채널, 유럽 유통 확대) → 매출(3Q26 7,918억원, +25.3%) → 영업이익률(3Q26 24.8%, 관세환급 200억원 제외 시 약 22.3%) → 현금(영업현금흐름 TTM 약 5,740억원. 다만 2025년 설비투자 확대로 FCF는 -2,115억원) → 주주(배당성향 9~11%, 자사주 소각 없음). 주주에게 돌아가는 고리가 가장 약하다. 이익의 대부분이 증설에 재투자된다.",
+  "changesVsPrior": "이전 판단이 없다(priorThesis null, priorDecision GROUP_ONLY). 새로 분석한 종목이다.",
+  "cluster": "KR_CONSUMER_EXPORT_GROWTH",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "3Q26 분기보고서(DART, 2026-11-16 제출)에서 순현금(현금성자산 8,230억원, 총차입금 7,007억원), 외화 관련 손실 681억원의 구성(평가손실과 실현손실), 관세환급 200억원의 영업이익 반영 여부를 원문으로 확인한다. 이번 분석에서는 DART 원문 접근에 실패해 언론 보도로만 확인했다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-03-31",
+    "text": "FY2026 실제 순이익과 2026 결산 DPS를 확인한다(현재는 TTM E/P에서 역산한 약 4,700억원과 배당성향 10% 가정). 2027 컨센서스 EPS 약 89,000원도 FnGuide 원천으로 확인한다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-09-30",
+    "text": "중국 자싱공장 2027-01 가동과 2027 3분기 완전 가동",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "원/달러 환율 추가 하락(원화 강세) 폭",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 14.0,
+   "metric": "지배주주 EPS (forward NTM)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 89000,
+   "requiredToMatchEtf": "현재가 124.4만원은 FY2027 EPS 약 89,000원(순이익 약 6,700억원)에 14.0배를 적용한 값이다. 이 EPS는 보도된 컨센서스 가정(2027 매출 +21%, 영업이익률 23.6%)에 법인세 약 23%를 적용해 분석자가 역산한 것이다. 증권사들이 제시한 2027E PER 13.0~14배와 일치한다. KODEX 200 대안의 24개월 총수익을 h라고 하자. 배수를 14배로 유지하고 기말 순현금 약 6만원/주, 누적배당 약 1.7만원/주를 더하면, 같은 수익을 내기 위한 FY2029 EPS는 ((1+h)×1,244,000 − 77,000)/14다. h=+20%이면 약 101,100원, h=+40%이면 약 118,900원, h=+60%이면 약 136,700원이 필요하다. 따라서 KOSPI가 메모리 이익을 바탕으로 +40% 이상 오르는 경로라면, 삼양은 2027~2029 EPS를 연 15% 이상 늘리거나 배수가 다시 올라야 한다."
+  },
+  "currentState": "3Q26 실적: 매출 7,918억원(+25.3%), 영업이익 1,962억원(+49.9%, 분기 최대), 영업이익률 24.8%, 순이익 892억원(-18.9%). 순이익 감소는 원화 강세에 따른 외화 관련 손실 약 681억원 때문이며, 그중 약 400억원이 평가손실이다. 해외 매출은 6,608억원(+29.4%)이다. 법인별로 미국 2,125억원(+36.6%), 중국 2,089억원(+13.2%), 유럽 869억원(+65.5%)이다. 관세환급 200억원을 빼면 영업이익은 컨센서스를 약 4% 밑돌았다. 매출 성장률은 2Q26 +39%에서 3Q26 +25%로 둔화됐다. 4Q26 영업이익은 원화 강세와 운임·원재료 부담으로 전분기보다 줄 것으로 예상된다(현대차증권, 한국투자증권). 3Q26 말 순현금은 약 1,223억원으로 보도됐다. 주가는 2026-08 고점 대비 약 28% 이상 하락했다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "주식보상이나 전환증권 희석은 확인되지 않았다. 2025-11 자사주 매각으로 유통주식이 약 1% 늘었고 이미 주식 수에 반영했다. 재투자 부담이 크다. 2025년 설비투자 3Q 누적 4,199억원 이상으로 FCF는 -2,115억원이었다. 자싱공장 약 2,072억원, 베트남공장 약 2,186억원(2029-01 완공 목표), 2025~2026 추가 설비투자 3,517억원이 예정돼 있다. 시나리오에서는 2027~2028년 연간 설비투자를 약 3,000~4,000억원, 운전자본 증가를 연 수백억원으로 차감했다. 기말 순현금은 그 차감 후의 값이다. 2026-06 2,000억원 회사채 등으로 총차입금은 7,007억원이다.",
+  "discovery": {
+   "routes": [
+    "KR_PROFITABILITY"
+   ],
+   "whyDiscovered": "OP/BE 0.435는 시장 상위 2.5%이고 산업 내 1위다. 이는 TTM 연결 영업이익 약 6,900억원(4Q25부터 3Q26까지)을 장부 자기자본 약 1.58조원으로 나눈 값이다. 자본 대비 이익이 큰 이유는 다음과 같다. 이익이 최근 2년간 급증한 데 비해 자본은 배당 후 이익 누적으로만 늘었다. 또 브랜드 자산이 장부에 없다. 일회성 요소는 3Q26 관세환급 200억원(TTM 영업이익의 약 3%)뿐이다. 반면 순이익 기준 ROE는 29.5%로 영업 기준보다 크게 낮다. 원화 강세에 따른 외화손실(3Q 약 681억원)이 영업이익과 순이익 사이를 벌렸다. 이 순위는 분석할 이유일 뿐이고, 매수 이유는 아래 시나리오에 있다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "한국투자증권은 2027 매출 컨센서스 +21%가 자싱공장 효과(현재 생산능력의 약 40%)를 덜 반영했다고 본다. 반대 근거도 있다. 3Q26 매출이 컨센서스를 하회했고, 관세환급을 빼면 영업이익도 하회했다. 매출 성장률이 둔화되고 있고, 4Q26 영업이익은 전분기보다 감소할 것으로 보인다. 12-1 수익률 -21%는 성장 둔화와 환율을 이미 가격에 반영한 것으로 해석된다. 결론적으로 기대 갭은 '생산능력이 판매량으로 전환되는 속도'에 있다. 상방(자싱 효과 과소평가)과 하방(수요 둔화로 가동률 저하)이 모두 열려 있다.",
+  "falsifiers": [
+   {
+    "checkAt": "1Q27 실적 발표(2027-05)",
+    "comparator": "<",
+    "id": "F1_OVERSEAS_GROWTH",
+    "metric": "분기 해외 매출 전년 대비 증가율",
+    "observed": 29.4,
+    "observedDisclosedOn": "2026-11-06",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "삼양식품 분기 실적 잠정공시(DART)",
+    "threshold": 15,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기(다음: 4Q26 잠정실적, 2027-02)",
+    "comparator": "<",
+    "id": "F2_OP_MARGIN",
+    "metric": "분기 연결 영업이익률(일회성 관세환급 제외)",
+    "observed": 22.3,
+    "observedDisclosedOn": "2026-11-06",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기보고서·잠정공시",
+    "threshold": 18,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2Q27 실적 발표(2027-08). 자싱 가동 후 첫 비교",
+    "comparator": "<",
+    "id": "F3_CHINA_GROWTH",
+    "metric": "중국 법인 매출 전년 대비 증가율",
+    "observed": 13.2,
+    "observedDisclosedOn": "2026-11-06",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "삼양식품 실적 발표 자료",
+    "threshold": 5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "FY2026 사업보고서(2027-03)",
+    "comparator": "<",
+    "id": "F4_NET_CASH",
+    "metric": "연결 순현금(현금성자산+단기금융자산 − 총차입금)",
+    "observed": 1223,
+    "observedDisclosedOn": "2026-11-16",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기보고서 재무상태표",
+    "threshold": -3000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "억원"
+   },
+   {
+    "checkAt": "1Q27 실적 발표(2027-05)",
+    "comparator": "<",
+    "id": "F5_US_GROWTH",
+    "metric": "미국 법인 매출 전년 대비 증가율",
+    "observed": 36.6,
+    "observedDisclosedOn": "2026-11-06",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "삼양식품 실적 발표 자료",
+    "threshold": 10,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "24M (2026-12 ~ 2028-12, 기말 NTM = FY2029)",
+  "horizonView": {
+   "12": "중립. FY2027 실적에서 자싱공장 가동과 해외 매출 +20% 유지가 확인되면 14배가 유지되고 EPS 성장만큼 수익이 난다. 확인되지 않으면 배수가 11~12배로 내려갈 위험이 있다.",
+   "24": "기준 기간이다. 기준 시나리오에서 배수 확대 없이 총수익 +24%(연 약 11%)다. 하방 -36%, 상방 +103%로 비대칭이 크지 않다.",
+   "36": "베트남공장 가동(2029)까지 포함하면 성장 여력은 남는다. 다만 단일 브랜드(불닭)의 수명 위험이 시간이 갈수록 커진다.",
+   "6": "불리하다. 4Q26 영업이익이 전분기보다 줄 것으로 예상되고 원화 강세가 이어진다. 자싱공장 초기 가동 비용도 들어간다. 12-1 모멘텀 -21%를 고려하면 6개월 안에 재평가 계기가 약하다.",
+   "60": "글로벌 라면 기업으로 정착하면 일본 동종사 수준의 배수에서 이익 복리가 가능하다. 브랜드 유행으로 끝나면 영업이익률이 10%대로 회귀한다. 불확실성이 매우 크다."
+  },
+  "industryMethod": "CONSUMER: 판매량과 가격의 성장을 나누어 보고, 해외 성장, 영업이익률, 순현금, 배당성향을 본다. 지표는 지배주주 귀속 순이익 EPS의 forward NTM과 forward P/E다. 희석 주식 수는 7,533,015주다. 2025-11에 자사주 74,887주를 전량 매각해 자사주가 0주이므로 발행주식 전체를 쓴다.",
+  "industryStructure": "글로벌 인스턴트 라면은 국가별 과점 구조다(일본 Nissin·Toyo Suisan, 한국 농심·오뚜기, 중국 Master Kong 등). 삼양은 '매운 프리미엄' 틈새에서 사실상 카테고리 브랜드다. 하지만 진입장벽은 브랜드뿐이고 기술 장벽은 낮다. 경쟁사 미투 제품과 PB 제품이 위협이다. 미국에서는 관세와 유통 입점이, 유럽에서는 규제 리콜 이력이 변수다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "OCF/P 5.9%, E/P 4.8%, B/M 0.16 자체를 매수 근거로 쓰지 않았다(#406: 산업 안 종목 선택에는 효과 없음). 대신 currentImplied에서 가격이 요구하는 이익을 역산했다(FY2027 순이익 약 6,700억원, 14.0배). 기준 시나리오 배수를 현재 14배로 고정해 리레이팅 비중을 0으로 만들었다. OCF/P는 설비투자를 차감하지 않은 값이다. 2025 FCF가 -2,115억원이었으므로 순현금 경로에서 설비투자를 빼서 반영했다. 가치 함정 실패조건(현금 감소 + 저가)은 해당하지 않는다고 판단했다. 영업현금이 늘고 있기 때문이다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "현재 수준이 미래 수준이라는 보장은 없다는 원칙에 따라 OP/BE 43%와 영업이익률 24.8%를 그대로 연장하지 않았다. 관세환급을 빼서 22.3%로 낮췄다. 기준 시나리오는 증설 희석을 반영해 22%로, 하방은 17%로 정상화했다. 주주에게 이익이 도달하지 않는 실패조건(설비투자가 현금을 흡수)이 부분적으로 해당한다. 그래서 cumulativeDistributions를 배당성향 10%로 작게 잡았고, 사이징을 CONDITIONAL(축소)로 낮추는 근거로 썼다. 계약→판매량→매출→마진→현금→주주의 고리 중 앞 4단계는 실적으로 확인됐고, 마지막 주주 단계는 약하다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "12-1 수익률 -21.2%를 반대 증거로 붙였다. 가격 하락의 진단 이유는 다음과 같다. 원화 강세(해외 매출 83%), 고점 배수 압축(2027E 16.6배에서 12~14배), 3Q26 매출 컨센서스 하회와 일회성을 뺀 영업이익 4% 하회, 매출 성장률 둔화(2Q +39%에서 3Q +25%), 4Q 전분기 대비 감소 전망. 가격이 성장 둔화를 공시보다 먼저 반영하고 있을 수 있다. 그래서 6개월 관점을 '불리'로 두고, 성장 둔화를 잡는 falsifier F1·F3·F5를 추가했다. 이 연구의 적용 범위는 대형주 6~12개월이며 삼양(시총 약 9.4조원)은 범위 안이다. 다만 KR 개별주 모멘텀은 순투자 검증이 안 됐으므로 매수 금지 규칙으로 쓰지 않았다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "기준 시나리오 +23.8%는 전부 EPS 성장과 현금에서 나오고, 배수 확대분은 0이다. 상방 +103% 중 약 44%p는 배수 확대(14배에서 18배)다. 주요 입력값을 2차 언론으로만 확인했다(순현금, 외화손실 구성, 관세환급, 컨센서스 EPS). 이 범위의 규칙(검증되지 않은 공개 사실은 확인될 때까지 사이징을 막음)에 따라 status를 SUPPORT가 아닌 CONDITIONAL로 두고, FACT_VERIFICATION 조건 2개를 남겼다. 기준 시나리오는 기대수익이 아니라 하나의 경로로만 서술했다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "불닭 브랜드의 가격 프리미엄 덕분에 매출원가율이 낮다. 수출 판매량이 늘면서 국내 공장(밀양 1·2공장)의 가동률이 오르고 고정비가 분산된다. 그 결과 영업이익률이 20%를 넘는다. 해외 매출이 83%이므로 원화로 환산한 이익은 환율에 민감하다.",
+  "name": "삼양식품",
+  "nextEvent": {
+   "date": "2027-02-10",
+   "event": "4Q26·FY2026 잠정실적 공시(날짜는 추정). 자싱공장 가동 여부, 4Q 영업이익률, 결산배당 확인"
+  },
+  "peerComparison": "농심(004370)과 비교한다. 3Q26 매출 9,296억원(+6.7%), 영업이익 497억원(-8.6%), 영업이익률 약 5.3%다. 2027E EPS는 약 31,200원(현대차증권)이고 목표 PER 15배, 시장 PER는 약 12.8배(하나증권, 2026-05, 3Q 이전)다. 삼양은 3Q26 매출 7,918억원(+25.3%), 영업이익 1,962억원(+49.9%), 영업이익률 24.8%이며 2027E PER 약 14배다. 비슷한 배수에서 삼양은 성장률이 약 4배, 마진이 약 4.7배다. 삼양이 나은 이유는 해외 가격 프리미엄 브랜드와 국내 수출공장의 높은 가동률이다. 농심은 국내 비중이 높고 녹산 수출공장·영국 채널이 지연되고 있다. 삼양이 못한 점은 단일 브랜드 집중, 환율 민감도(해외 83%), 낮은 배당성향이다. 일본 동종사(Nissin, Toyo Suisan)는 약 14배로 보도됐다(한국투자증권). 이 수치는 원천으로 확인하지 못했다.",
+  "priceRef": {
+   "close": 1244000,
+   "currency": "KRW",
+   "date": "2026-12-10"
+  },
+  "priceRequires": "현재가는 2027년 매출 +21%와 영업이익률 약 23.5% 유지를 반영한다. 순이익은 2026년 약 4,700~5,000억원(외화손실로 낮아짐)에서 2027년 약 6,700억원으로 늘어야 한다. 이는 자싱공장이 2027년 안에 정상 가동되고, 원화 강세가 마진을 2%p 이상 깎지 않는다는 뜻이다. 이 경로라면 14배는 지난 3년 평균 20.9배보다 낮고, 일본 라면 업체(약 14배)와 비슷하다.",
+  "risks": [
+   "단일 브랜드(불닭) 의존과 유행 수명. 미투·PB 제품 경쟁",
+   "원화 강세. 해외 매출이 83%이고 3Q26 외화 관련 손실이 약 681억원이었다",
+   "증설 3곳(밀양2, 자싱, 베트남)이 겹치면서 가동률이 떨어지고 감가상각이 늘어 마진이 희석될 위험",
+   "해상운임·원재료(팜유, 밀가루) 상승. 4Q26에도 부담이 예상된다",
+   "해외 식품 규제나 리콜(과거 덴마크 리콜 사례) 사건",
+   "낮은 주주환원. 배당성향 9~11%, 자사주 매각 이력이 있다",
+   "12-1 수익률 -21%. 가격이 매출 둔화를 먼저 반영하고 있을 가능성"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "매출 성장률을 2027 +12%, 2028 +8%, 2029 +6%로 둔다(2029 약 3.95조원). 미국·중국 성장이 한 자릿수로 둔화되고, 원화 강세와 미투·PB 경쟁, 자싱·베트남 증설에 따른 가동률 저하가 겹친다고 본다. 영업이익률은 17%로 정상화된다(2024년 약 20%, 2023년 약 15%의 중간). 영업이익 약 6,710억원, 순이익 약 5,100억원으로 가정한다. 순현금은 설비투자 지속으로 2,600억원 수준이다.",
+    "cumulativeDistributionsPerShare": 14000,
+    "horizonMonths": 24,
+    "impliedPrice": 779700,
+    "impliedTotalReturn": -0.362,
+    "metric": "지배주주 EPS (forward NTM)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 67700,
+    "multiple": 11,
+    "multipleBasis": "성장 둔화가 확인된 국내 라면 동종사 수준이다. 농심의 2027E 목표 PER는 15배, 시장 PER는 약 12.8배다. 3년 평균(20.9배)의 약 절반으로, 브랜드 유행이 꺾였다고 시장이 판단할 때의 배수다.",
+    "name": "bear",
+    "netCashPerShare": 35000
+   },
+   {
+    "assumptions": "매출 성장률을 2027 +22%(자싱 가동, 컨센서스 수준), 2028 +14%, 2029 +10%로 둔다(2029 약 4.71조원). 영업이익률은 23.5%에서 22%로 소폭 희석된다(해외 공장 초기 원가, 운임, 원화 강세). 영업이익 약 1.04조원, 세후 순이익 약 7,870억원이다. 외화 평가손익은 0으로 가정한다. 순현금은 OCF 연 7,000~8,000억원에서 설비투자 3,500억원, 배당 약 700억원, 운전자본을 빼고 약 4,500억원 수준이다. 누적배당은 2026 결산, 2027 중간·결산, 2028 중간을 합해 배당성향 약 10%로 계산했다.",
+    "cumulativeDistributionsPerShare": 17000,
+    "horizonMonths": 24,
+    "impliedPrice": 1523000,
+    "impliedTotalReturn": 0.238,
+    "metric": "지배주주 EPS (forward NTM)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 104500,
+    "multiple": 14,
+    "multipleBasis": "현재 FY2027 forward P/E 14.0배를 그대로 유지한다(리레이팅 0). 증권사들이 제시한 2027E 13.0~14배, 일본 라면 업체 약 14배(한국투자증권)와 같다. 3년 평균 20.9배(NH투자증권)보다 낮다.",
+    "name": "base",
+    "netCashPerShare": 60000
+   },
+   {
+    "assumptions": "자싱공장이 2027년 3분기 완전 가동되고 미국 대형 유통과 유럽 확장이 이어진다고 본다. 매출 성장률은 2027 +30%, 2028 +20%, 2029 +14%다(2029 약 5.47조원). 영업이익률 24%를 유지해 영업이익 약 1.31조원, 순이익 약 1.01조원이다. 총수익 중 배수 확대(14배에서 18배)에 따른 부분이 약 44%p다.",
+    "cumulativeDistributionsPerShare": 20000,
+    "horizonMonths": 24,
+    "impliedPrice": 2505600,
+    "impliedTotalReturn": 1.03,
+    "metric": "지배주주 EPS (forward NTM)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 134200,
+    "multiple": 18,
+    "multipleBasis": "3년 평균 20.9배와 2026-08 고점 직전 2027E 16.6배 사이의 배수다. 성장 지속이 확인될 때만 적용한다.",
+    "name": "bull",
+    "netCashPerShare": 90000
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 4800,
+   "basis": "2025 사업연도 기준이다(중간 2,200원 + 결산 2,600원, 총액 약 360억원, 배당성향 약 9.2%). 회사는 안정적인 FCF를 확보할 때까지 연결 배당성향 9~11%를 유지한다는 방침이다. 2026 중간배당 금액은 확인하지 못했다. 자사주 매입·소각은 없다. 2025-11에 자사주를 매각해 오히려 현금화했다. 현재가 기준 배당수익률은 약 0.4%다.",
+   "metric": "주당 배당금(DPS, 연간)",
+   "unit": "KRW/주"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-06",
+    "publisher": "비즈니스포스트",
+    "title": "삼양식품 3분기 영업이익 1962억 49.9% 늘어, 미국·중국·유럽 모두 고성장",
+    "url": "https://www.businesspost.co.kr/BP?command=article_view&num=451418"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-06",
+    "publisher": "비즈트리뷴",
+    "title": "삼양식품, 3분기 영업이익 1962억원… 분기 최대 실적 경신",
+    "url": "https://www.biztribune.co.kr/news/articleView.html?idxno=362171"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-06",
+    "publisher": "The Korea Herald",
+    "title": "Overseas sales make up 83.5% of revenue, led by 36.6% jump in the US",
+    "url": "https://www.koreaherald.com/article/10928875"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-21",
+    "publisher": "이투데이",
+    "title": "한국투자證, 삼양식품 환율 도움 없어도 성장⋯목표가 185만원 유지",
+    "url": "https://www.etoday.co.kr/news/view/2638102"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-12",
+    "publisher": "파이낸셜뉴스",
+    "title": "삼양식품, 불닭 인기에 사상 최대 영업익…목표가 185만원 유지",
+    "url": "https://www.fnnews.com/news/202611120806320365"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-09",
+    "publisher": "이투데이",
+    "title": "NH證, 삼양식품 없어서 못 파는 불닭볶음면⋯中 신공장 기대감↑",
+    "url": "https://www.etoday.co.kr/news/view/2645530"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-08-18",
+    "publisher": "뷰어스",
+    "title": "[애널픽] 삼양식품, 사상최대 실적에도 PER 12배",
+    "url": "https://theviewers.co.kr/View.aspx?No=4189173"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-09",
+    "publisher": "브릿지경제",
+    "title": "[특징주] 삼양식품, 원화 강세에 3분기 순이익 감소…7%대 하락",
+    "url": "https://www.viva100.com/article/20261109500227"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-18",
+    "publisher": "딜사이트",
+    "title": "삼양식품, 해외수익 변동 리스크 잡기…생산거점·거래선 재편 박차",
+    "url": "https://dealsite.co.kr/articles/172875"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026",
+    "publisher": "뉴스톱",
+    "title": "삼양식품 순현금·자싱공장 투자(검색 결과 요약)",
+    "url": "https://www.newstopkorea.com/news/articleView.html?idxno=44625"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-12",
+    "publisher": "비즈니스포스트",
+    "title": "삼양식품 베트남 생산법인 설립, 2186억 들여 현지 생산공장 건설",
+    "url": "https://www.businesspost.co.kr/BP?command=article_view&num=451772"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-02-11",
+    "publisher": "블로터",
+    "title": "삼양식품, 배당보다 투자에 쏠린 현금...역대급 실적에도 재무부담 확대",
+    "url": "https://www.bloter.net/news/articleView.html?idxno=654159"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-02-11",
+    "publisher": "CEO스코어데일리",
+    "title": "배당성향 9~11% 유지…주주환원보다 설비 투자에 방점",
+    "url": "https://ceoscoredaily.com/page/view/2026021116384147842"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2025-11-20",
+    "publisher": "지이코노미",
+    "title": "삼양식품, 자사주 소각 의무화 앞두고 전량 매각",
+    "url": "https://www.geconomy.co.kr/mobile/article.html?no=311067"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10",
+    "publisher": "알파경제",
+    "title": "삼양식품, 환율 하락에 주가도 급락...펀더멘털 견조",
+    "url": "https://www.alphabiz.co.kr/news/articleView.html?idxno=194694"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11",
+    "publisher": "supple.kr",
+    "title": "농심 목표가 하향(현대차증권)",
+    "url": "https://supple.kr/news/cmx6r0l3d2uf4qv7iz67dutmt"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12",
+    "publisher": "더페어",
+    "title": "[심층분석] 극단적 저평가 구간 통과속 상반된 시각 교차…2027년 국내 증시 전망",
+    "url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=96951"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "자싱공장이 2027-01에 예정대로 가동되고 1H27 중국 법인 매출 성장률이 20% 이상으로 다시 높아지는 경우",
+   "관세환급을 뺀 분기 영업이익률이 23% 이상으로 유지되는 경우(증설 희석 극복)",
+   "FCF가 흑자로 돌아선 뒤 배당성향 상향이나 자사주 소각 정책이 발표되는 경우(주주 귀속 고리 보강)",
+   "미국 관세 구조 변화 또는 해외 가격 인상 효과(한국투자증권 추정치에 미반영)"
+  ],
+  "structuralVsCyclical": "비경기 소비재지만 성장 국면에 있다. 문제는 경기 순환이 아니라 브랜드 수명과 침투율의 S-커브다. 영업이익률은 2023년 약 15%에서 2025~2026년 20%대로 올랐다. 이것은 원자재 사이클이 아니라 해외 가격 프리미엄과 가동률에서 나온 구조적 변화로 본다. 다만 증설이 공장 3곳(자싱·베트남·밀양)으로 이어지면서 가동률이 일시적으로 낮아지고 마진이 희석될 위험이 있다.",
+  "ticker": "003230.KS",
+  "uncertainty": "1) 모든 숫자가 언론 보도(2차 출처)에서 나왔다. DART 원문과 FnGuide 컨센서스는 직접 확인하지 못했다. 2) FY2027 EPS 89,000원은 보도된 컨센서스 가정(매출 +21%, 영업이익률 23.6%)과 증권사 PER(13~14배)로 분석자가 역산한 값이다. 3) 2026 순이익(TTM 약 4,700억원)과 2026 DPS는 추정치다. 2026 중간배당 금액을 확인하지 못했다. 4) 순현금 1,223억원(3Q26)은 기사 1건 기준이며 6월 말 1,475억원 보도와 차이가 있다. 5) 순현금·배당 경로와 설비투자(연 3,000~4,000억원)는 분석자 가정이다. 6) KOSPI 선행 PER 3.4배와 KODEX 200의 기대 경로는 증권사 사이에 편차가 커서 ETF 허들을 숫자로 확정하지 못했다. 7) 외화 손실 681억원의 정확한 구성은 분기보고서 주석으로 확인해야 한다.",
+  "validUntil": "2027-03-31",
+  "valueWithoutRerating": "오늘의 배수 14.0배를 유지하면 기준 시나리오 24개월 총수익은 +23.8%(연 약 11.3%)다. 구성은 EPS가 89,000원(FY2027)에서 104,500원(FY2029)으로 늘고, 순현금 약 6만원/주와 누적배당 약 1.7만원/주가 더해진 것이다. 이 수치가 KODEX 200보다 나은지는 KOSPI 경로에 달려 있다. KODEX 200의 24개월 수익이 +20% 이하면 삼양이 앞선다. 증권사 KOSPI 목표 범위 중간 이상(+40% 이상)이면 배수 확대 없이는 뒤진다. 같은 수익에 필요한 FY2029 EPS는 약 118,900원(연 15.6% 성장)이다. 따라서 배수 확대 없이도 '확실히 우월하다'고 말할 수 없다.",
+  "versusAlternatives": "KODEX 200과 비교하면, KOSPI는 12개월 선행 PER 약 3.4배로 보도된다(삼성증권 인용, 2026-12). 메모리 정점 이익에 기댄 극단적 저배수이고 이익 하향 위험이 있다. 반면 삼양은 경기 비민감 성장주이며 14배다. 두 자산은 서로 다른 위험(반도체 사이클 대 브랜드·환율)에 노출되어 분산 효과는 있다. 하지만 기준 시나리오 24개월 +24%(연 약 11%)가 KOSPI 대안의 기대 경로(증권사 목표 7,300~9,300)를 넘는다고 확신할 근거는 없다. KODEX 200에는 이미 약 0.6%(lookThrough groupWeight 0.0063)가 담겨 있으므로, 개별 보유는 그 이상의 초과 비중 결정이다. 동종사와 비교하면 농심보다 성장·마진·배수 모두 우위다. 일본 동종사와는 배수가 비슷하고 성장률은 높지만 브랜드 다변화는 약하다."
+ },
+ "asOf": "2026-12-10",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level; found by the profitability route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "12-1 return -21.2%: the price may know something the filings do not",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "facts": {
+   "discovery": [
+    {
+     "evidenceLevel": "ACADEMIC",
+     "indPct": 1.0,
+     "meaning": "operating profit on book equity (ROE for financials)",
+     "metric": "profitMetric",
+     "mktPct": 0.9747,
+     "route": "KR_PROFITABILITY",
+     "value": 0.4346945436
+    }
+   ],
+   "quantPosition": {
+    "accountingClass": null,
+    "adv60": 56860132516.666664,
+    "bm": 0.161659542,
+    "close": 1301000.0,
+    "ep": 0.0476424168,
+    "filing": {
+     "availableFrom": "2026-11-16",
+     "basis": "CFS",
+     "period": "2026-11014"
+    },
+    "financial": false,
+    "industry": "FOOD_BEVERAGE_TOBACCO",
+    "marketCap": 9800452515000.0,
+    "name": "삼양식품",
+    "ocf_me": 0.0585656803,
+    "opChangeToPrice": 0.0123840702,
+    "opGrowth6m": 0.2139298954,
+    "ope_be": 0.4346945436,
+    "profitMetric": 0.4346945436,
+    "profitMetricName": "OP/BE",
+    "ret_12_1": -0.2124567474,
+    "roe": 0.2947083496,
+    "ticker": "003230.KS",
+    "valueMetric": 0.0585656803,
+    "valueMetricName": "OCF/P"
+   },
+   "verifiedFacts": []
+  },
+  "industryMethod": "CONSUMER",
+  "industryMethodGuide": "volume vs price growth, overseas growth, margin, net cash, payout",
+  "lookThrough": {
+   "groupWeight": 0.006264481725751132
+  },
+  "name": "삼양식품",
+  "priceRef": {
+   "close": 1244000.0,
+   "currency": "KRW",
+   "date": "2026-12-10",
+   "source": "naver fchart daily"
+  },
+  "priorDecision": {
+   "action": "GROUP_ONLY",
+   "conditions": null,
+   "falsifiers": null,
+   "level": null,
+   "status": null
+  },
+  "priorThesis": null,
+  "region": "KR",
+  "schema": "analysis-packet-v3",
+  "ticker": "003230.KS",
+  "trigger": "new research-selected candidate without analysis"
+ },
+ "packetSha256": "c8c04f2f298033f54a841cff52d73eb051eefd9869e9e010373bdef46a2b8292",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"003230.KS\",\"name\":\"삼양식품\",\"asOf\":\"2026-12-10\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-10\",\"close\":1244000,\"currency\":\"KRW\"},\"industryMethod\":\"CONSUMER: 판매량과 가격의 성장을 나누어 보고, 해외 성장, 영업이익률, 순현금, 배당성향을 본다. 지표는 지배주주 귀속 순이익 EPS의 forward NTM과 forward P/E다. 희석 주식 수는 7,533,015주다. 2025-11에 자사주 74,887주를 전량 매각해 자사주가 0주이므로 발행주식 전체를 쓴다.\",\"mechanism\":\"불닭 브랜드의 가격 프리미엄 덕분에 매출원가율이 낮다. 수출 판매량이 늘면서 국내 공장(밀양 1·2공장)의 가동률이 오르고 고정비가 분산된다. 그 결과 영업이익률이 20%를 넘는다. 해외 매출이 83%이므로 원화로 환산한 이익은 환율에 민감하다.\",\"chain\":\"생산능력(라면 19.4억식 → 밀양2공장으로 26.3억식, 2027-01 중국 자싱공장 연 11.3억식 추가, 2029-01 베트남공장) → 해외 판매량(미국 월마트·멕시코, 중국 간식 채널, 유럽 유통 확대) → 매출(3Q26 7,918억원, +25.3%) → 영업이익률(3Q26 24.8%, 관세환급 200억원 제외 시 약 22.3%) → 현금(영업현금흐름 TTM 약 5,740억원. 다만 2025년 설비투자 확대로 FCF는 -2,115억원) → 주주(배당성향 9~11%, 자사주 소각 없음). 주주에게 돌아가는 고리가 가장 약하다. 이익의 대부분이 증설에 재투자된다.\",\"industryStructure\":\"글로벌 인스턴트 라면은 국가별 과점 구조다(일본 Nissin·Toyo Suisan, 한국 농심·오뚜기, 중국 Master Kong 등). 삼양은 '매운 프리미엄' 틈새에서 사실상 카테고리 브랜드다. 하지만 진입장벽은 브랜드뿐이고 기술 장벽은 낮다. 경쟁사 미투 제품과 PB 제품이 위협이다. 미국에서는 관세와 유통 입점이, 유럽에서는 규제 리콜 이력이 변수다.\",\"structuralVsCyclical\":\"비경기 소비재지만 성장 국면에 있다. 문제는 경기 순환이 아니라 브랜드 수명과 침투율의 S-커브다. 영업이익률은 2023년 약 15%에서 2025~2026년 20%대로 올랐다. 이것은 원자재 사이클이 아니라 해외 가격 프리미엄과 가동률에서 나온 구조적 변화로 본다. 다만 증설이 공장 3곳(자싱·베트남·밀양)으로 이어지면서 가동률이 일시적으로 낮아지고 마진이 희석될 위험이 있다.\",\"currentState\":\"3Q26 실적: 매출 7,918억원(+25.3%), 영업이익 1,962억원(+49.9%, 분기 최대), 영업이익률 24.8%, 순이익 892억원(-18.9%). 순이익 감소는 원화 강세에 따른 외화 관련 손실 약 681억원 때문이며, 그중 약 400억원이 평가손실이다. 해외 매출은 6,608억원(+29.4%)이다. 법인별로 미국 2,125억원(+36.6%), 중국 2,089억원(+13.2%), 유럽 869억원(+65.5%)이다. 관세환급 200억원을 빼면 영업이익은 컨센서스를 약 4% 밑돌았다. 매출 성장률은 2Q26 +39%에서 3Q26 +25%로 둔화됐다. 4Q26 영업이익은 원화 강세와 운임·원재료 부담으로 전분기보다 줄 것으로 예상된다(현대차증권, 한국투자증권). 3Q26 말 순현금은 약 1,223억원으로 보도됐다. 주가는 2026-08 고점 대비 약 28% 이상 하락했다.\",\"shareholderCash\":{\"metric\":\"주당 배당금(DPS, 연간)\",\"annualValue\":4800,\"unit\":\"KRW/주\",\"basis\":\"2025 사업연도 기준이다(중간 2,200원 + 결산 2,600원, 총액 약 360억원, 배당성향 약 9.2%). 회사는 안정적인 FCF를 확보할 때까지 연결 배당성향 9~11%를 유지한다는 방침이다. 2026 중간배당 금액은 확인하지 못했다. 자사주 매입·소각은 없다. 2025-11에 자사주를 매각해 오히려 현금화했다. 현재가 기준 배당수익률은 약 0.4%다.\"},\"currentImplied\":{\"metric\":\"지배주주 EPS (forward NTM)\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":89000,\"impliedMultiple\":14.0,\"requiredToMatchEtf\":\"현재가 124.4만원은 FY2027 EPS 약 89,000원(순이익 약 6,700억원)에 14.0배를 적용한 값이다. 이 EPS는 보도된 컨센서스 가정(2027 매출 +21%, 영업이익률 23.6%)에 법인세 약 23%를 적용해 분석자가 역산한 것이다. 증권사들이 제시한 2027E PER 13.0~14배와 일치한다. KODEX 200 대안의 24개월 총수익을 h라고 하자. 배수를 14배로 유지하고 기말 순현금 약 6만원/주, 누적배당 약 1.7만원/주를 더하면, 같은 수익을 내기 위한 FY2029 EPS는 ((1+h)×1,244,000 − 77,000)/14다. h=+20%이면 약 101,100원, h=+40%이면 약 118,900원, h=+60%이면 약 136,700원이 필요하다. 따라서 KOSPI가 메모리 이익을 바탕으로 +40% 이상 오르는 경로라면, 삼양은 2027~2029 EPS를 연 15% 이상 늘리거나 배수가 다시 올라야 한다.\"},\"priceRequires\":\"현재가는 2027년 매출 +21%와 영업이익률 약 23.5% 유지를 반영한다. 순이익은 2026년 약 4,700~5,000억원(외화손실로 낮아짐)에서 2027년 약 6,700억원으로 늘어야 한다. 이는 자싱공장이 2027년 안에 정상 가동되고, 원화 강세가 마진을 2%p 이상 깎지 않는다는 뜻이다. 이 경로라면 14배는 지난 3년 평균 20.9배보다 낮고, 일본 라면 업체(약 14배)와 비슷하다.\",\"expectationGap\":\"한국투자증권은 2027 매출 컨센서스 +21%가 자싱공장 효과(현재 생산능력의 약 40%)를 덜 반영했다고 본다. 반대 근거도 있다. 3Q26 매출이 컨센서스를 하회했고, 관세환급을 빼면 영업이익도 하회했다. 매출 성장률이 둔화되고 있고, 4Q26 영업이익은 전분기보다 감소할 것으로 보인다. 12-1 수익률 -21%는 성장 둔화와 환율을 이미 가격에 반영한 것으로 해석된다. 결론적으로 기대 갭은 '생산능력이 판매량으로 전환되는 속도'에 있다. 상방(자싱 효과 과소평가)과 하방(수요 둔화로 가동률 저하)이 모두 열려 있다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"주식보상이나 전환증권 희석은 확인되지 않았다. 2025-11 자사주 매각으로 유통주식이 약 1% 늘었고 이미 주식 수에 반영했다. 재투자 부담이 크다. 2025년 설비투자 3Q 누적 4,199억원 이상으로 FCF는 -2,115억원이었다. 자싱공장 약 2,072억원, 베트남공장 약 2,186억원(2029-01 완공 목표), 2025~2026 추가 설비투자 3,517억원이 예정돼 있다. 시나리오에서는 2027~2028년 연간 설비투자를 약 3,000~4,000억원, 운전자본 증가를 연 수백억원으로 차감했다. 기말 순현금은 그 차감 후의 값이다. 2026-06 2,000억원 회사채 등으로 총차입금은 7,007억원이다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS (forward NTM)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":67700,\"multiple\":11,\"multipleBasis\":\"성장 둔화가 확인된 국내 라면 동종사 수준이다. 농심의 2027E 목표 PER는 15배, 시장 PER는 약 12.8배다. 3년 평균(20.9배)의 약 절반으로, 브랜드 유행이 꺾였다고 시장이 판단할 때의 배수다.\",\"netCashPerShare\":35000,\"cumulativeDistributionsPerShare\":14000,\"impliedPrice\":779700,\"impliedTotalReturn\":-0.362,\"assumptions\":\"매출 성장률을 2027 +12%, 2028 +8%, 2029 +6%로 둔다(2029 약 3.95조원). 미국·중국 성장이 한 자릿수로 둔화되고, 원화 강세와 미투·PB 경쟁, 자싱·베트남 증설에 따른 가동률 저하가 겹친다고 본다. 영업이익률은 17%로 정상화된다(2024년 약 20%, 2023년 약 15%의 중간). 영업이익 약 6,710억원, 순이익 약 5,100억원으로 가정한다. 순현금은 설비투자 지속으로 2,600억원 수준이다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS (forward NTM)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":104500,\"multiple\":14,\"multipleBasis\":\"현재 FY2027 forward P/E 14.0배를 그대로 유지한다(리레이팅 0). 증권사들이 제시한 2027E 13.0~14배, 일본 라면 업체 약 14배(한국투자증권)와 같다. 3년 평균 20.9배(NH투자증권)보다 낮다.\",\"netCashPerShare\":60000,\"cumulativeDistributionsPerShare\":17000,\"impliedPrice\":1523000,\"impliedTotalReturn\":0.238,\"assumptions\":\"매출 성장률을 2027 +22%(자싱 가동, 컨센서스 수준), 2028 +14%, 2029 +10%로 둔다(2029 약 4.71조원). 영업이익률은 23.5%에서 22%로 소폭 희석된다(해외 공장 초기 원가, 운임, 원화 강세). 영업이익 약 1.04조원, 세후 순이익 약 7,870억원이다. 외화 평가손익은 0으로 가정한다. 순현금은 OCF 연 7,000~8,000억원에서 설비투자 3,500억원, 배당 약 700억원, 운전자본을 빼고 약 4,500억원 수준이다. 누적배당은 2026 결산, 2027 중간·결산, 2028 중간을 합해 배당성향 약 10%로 계산했다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS (forward NTM)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":134200,\"multiple\":18,\"multipleBasis\":\"3년 평균 20.9배와 2026-08 고점 직전 2027E 16.6배 사이의 배수다. 성장 지속이 확인될 때만 적용한다.\",\"netCashPerShare\":90000,\"cumulativeDistributionsPerShare\":20000,\"impliedPrice\":2505600,\"impliedTotalReturn\":1.03,\"assumptions\":\"자싱공장이 2027년 3분기 완전 가동되고 미국 대형 유통과 유럽 확장이 이어진다고 본다. 매출 성장률은 2027 +30%, 2028 +20%, 2029 +14%다(2029 약 5.47조원). 영업이익률 24%를 유지해 영업이익 약 1.31조원, 순이익 약 1.01조원이다. 총수익 중 배수 확대(14배에서 18배)에 따른 부분이 약 44%p다.\"}],\"horizonView\":{\"6\":\"불리하다. 4Q26 영업이익이 전분기보다 줄 것으로 예상되고 원화 강세가 이어진다. 자싱공장 초기 가동 비용도 들어간다. 12-1 모멘텀 -21%를 고려하면 6개월 안에 재평가 계기가 약하다.\",\"12\":\"중립. FY2027 실적에서 자싱공장 가동과 해외 매출 +20% 유지가 확인되면 14배가 유지되고 EPS 성장만큼 수익이 난다. 확인되지 않으면 배수가 11~12배로 내려갈 위험이 있다.\",\"24\":\"기준 기간이다. 기준 시나리오에서 배수 확대 없이 총수익 +24%(연 약 11%)다. 하방 -36%, 상방 +103%로 비대칭이 크지 않다.\",\"36\":\"베트남공장 가동(2029)까지 포함하면 성장 여력은 남는다. 다만 단일 브랜드(불닭)의 수명 위험이 시간이 갈수록 커진다.\",\"60\":\"글로벌 라면 기업으로 정착하면 일본 동종사 수준의 배수에서 이익 복리가 가능하다. 브랜드 유행으로 끝나면 영업이익률이 10%대로 회귀한다. 불확실성이 매우 크다.\"},\"falsifiers\":[{\"id\":\"F1_OVERSEAS_GROWTH\",\"metric\":\"분기 해외 매출 전년 대비 증가율\",\"comparator\":\"<\",\"threshold\":15,\"unit\":\"%\",\"source\":\"삼양식품 분기 실적 잠정공시(DART)\",\"checkAt\":\"1Q27 실적 발표(2027-05)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":29.4,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-06\"},{\"id\":\"F2_OP_MARGIN\",\"metric\":\"분기 연결 영업이익률(일회성 관세환급 제외)\",\"comparator\":\"<\",\"threshold\":18,\"unit\":\"%\",\"source\":\"DART 분기보고서·잠정공시\",\"checkAt\":\"매 분기(다음: 4Q26 잠정실적, 2027-02)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":22.3,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-06\"},{\"id\":\"F3_CHINA_GROWTH\",\"metric\":\"중국 법인 매출 전년 대비 증가율\",\"comparator\":\"<\",\"threshold\":5,\"unit\":\"%\",\"source\":\"삼양식품 실적 발표 자료\",\"checkAt\":\"2Q27 실적 발표(2027-08). 자싱 가동 후 첫 비교\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":13.2,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-06\"},{\"id\":\"F4_NET_CASH\",\"metric\":\"연결 순현금(현금성자산+단기금융자산 − 총차입금)\",\"comparator\":\"<\",\"threshold\":-3000,\"unit\":\"억원\",\"source\":\"DART 분기보고서 재무상태표\",\"checkAt\":\"FY2026 사업보고서(2027-03)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1223,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-16\"},{\"id\":\"F5_US_GROWTH\",\"metric\":\"미국 법인 매출 전년 대비 증가율\",\"comparator\":\"<\",\"threshold\":10,\"unit\":\"%\",\"source\":\"삼양식품 실적 발표 자료\",\"checkAt\":\"1Q27 실적 발표(2027-05)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":36.6,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-06\"}],\"strengtheners\":[\"자싱공장이 2027-01에 예정대로 가동되고 1H27 중국 법인 매출 성장률이 20% 이상으로 다시 높아지는 경우\",\"관세환급을 뺀 분기 영업이익률이 23% 이상으로 유지되는 경우(증설 희석 극복)\",\"FCF가 흑자로 돌아선 뒤 배당성향 상향이나 자사주 소각 정책이 발표되는 경우(주주 귀속 고리 보강)\",\"미국 관세 구조 변화 또는 해외 가격 인상 효과(한국투자증권 추정치에 미반영)\"],\"risks\":[\"단일 브랜드(불닭) 의존과 유행 수명. 미투·PB 제품 경쟁\",\"원화 강세. 해외 매출이 83%이고 3Q26 외화 관련 손실이 약 681억원이었다\",\"증설 3곳(밀양2, 자싱, 베트남)이 겹치면서 가동률이 떨어지고 감가상각이 늘어 마진이 희석될 위험\",\"해상운임·원재료(팜유, 밀가루) 상승. 4Q26에도 부담이 예상된다\",\"해외 식품 규제나 리콜(과거 덴마크 리콜 사례) 사건\",\"낮은 주주환원. 배당성향 9~11%, 자사주 매각 이력이 있다\",\"12-1 수익률 -21%. 가격이 매출 둔화를 먼저 반영하고 있을 가능성\"],\"versusAlternatives\":\"KODEX 200과 비교하면, KOSPI는 12개월 선행 PER 약 3.4배로 보도된다(삼성증권 인용, 2026-12). 메모리 정점 이익에 기댄 극단적 저배수이고 이익 하향 위험이 있다. 반면 삼양은 경기 비민감 성장주이며 14배다. 두 자산은 서로 다른 위험(반도체 사이클 대 브랜드·환율)에 노출되어 분산 효과는 있다. 하지만 기준 시나리오 24개월 +24%(연 약 11%)가 KOSPI 대안의 기대 경로(증권사 목표 7,300~9,300)를 넘는다고 확신할 근거는 없다. KODEX 200에는 이미 약 0.6%(lookThrough groupWeight 0.0063)가 담겨 있으므로, 개별 보유는 그 이상의 초과 비중 결정이다. 동종사와 비교하면 농심보다 성장·마진·배수 모두 우위다. 일본 동종사와는 배수가 비슷하고 성장률은 높지만 브랜드 다변화는 약하다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"3Q26 분기보고서(DART, 2026-11-16 제출)에서 순현금(현금성자산 8,230억원, 총차입금 7,007억원), 외화 관련 손실 681억원의 구성(평가손실과 실현손실), 관세환급 200억원의 영업이익 반영 여부를 원문으로 확인한다. 이번 분석에서는 DART 원문 접근에 실패해 언론 보도로만 확인했다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"FY2026 실제 순이익과 2026 결산 DPS를 확인한다(현재는 TTM E/P에서 역산한 약 4,700억원과 배당성향 10% 가정). 2027 컨센서스 EPS 약 89,000원도 FnGuide 원천으로 확인한다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-03-31\"},{\"text\":\"중국 자싱공장 2027-01 가동과 2027 3분기 완전 가동\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-09-30\"},{\"text\":\"원/달러 환율 추가 하락(원화 강세) 폭\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"}],\"cluster\":\"KR_CONSUMER_EXPORT_GROWTH\",\"horizon\":\"24M (2026-12 ~ 2028-12, 기말 NTM = FY2029)\",\"validUntil\":\"2027-03-31\",\"nextEvent\":{\"date\":\"2027-02-10\",\"event\":\"4Q26·FY2026 잠정실적 공시(날짜는 추정). 자싱공장 가동 여부, 4Q 영업이익률, 결산배당 확인\"},\"sources\":[{\"title\":\"삼양식품 3분기 영업이익 1962억 49.9% 늘어, 미국·중국·유럽 모두 고성장\",\"url\":\"https://www.businesspost.co.kr/BP?command=article_view&num=451418\",\"publisher\":\"비즈니스포스트\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"삼양식품, 3분기 영업이익 1962억원… 분기 최대 실적 경신\",\"url\":\"https://www.biztribune.co.kr/news/articleView.html?idxno=362171\",\"publisher\":\"비즈트리뷴\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Overseas sales make up 83.5% of revenue, led by 36.6% jump in the US\",\"url\":\"https://www.koreaherald.com/article/10928875\",\"publisher\":\"The Korea Herald\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"한국투자證, 삼양식품 환율 도움 없어도 성장⋯목표가 185만원 유지\",\"url\":\"https://www.etoday.co.kr/news/view/2638102\",\"publisher\":\"이투데이\",\"published\":\"2026-10-21\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"삼양식품, 불닭 인기에 사상 최대 영업익…목표가 185만원 유지\",\"url\":\"https://www.fnnews.com/news/202611120806320365\",\"publisher\":\"파이낸셜뉴스\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"NH證, 삼양식품 없어서 못 파는 불닭볶음면⋯中 신공장 기대감↑\",\"url\":\"https://www.etoday.co.kr/news/view/2645530\",\"publisher\":\"이투데이\",\"published\":\"2026-11-09\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"[애널픽] 삼양식품, 사상최대 실적에도 PER 12배\",\"url\":\"https://theviewers.co.kr/View.aspx?No=4189173\",\"publisher\":\"뷰어스\",\"published\":\"2026-08-18\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"[특징주] 삼양식품, 원화 강세에 3분기 순이익 감소…7%대 하락\",\"url\":\"https://www.viva100.com/article/20261109500227\",\"publisher\":\"브릿지경제\",\"published\":\"2026-11-09\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"삼양식품, 해외수익 변동 리스크 잡기…생산거점·거래선 재편 박차\",\"url\":\"https://dealsite.co.kr/articles/172875\",\"publisher\":\"딜사이트\",\"published\":\"2026-11-18\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"삼양식품 순현금·자싱공장 투자(검색 결과 요약)\",\"url\":\"https://www.newstopkorea.com/news/articleView.html?idxno=44625\",\"publisher\":\"뉴스톱\",\"published\":\"2026\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"삼양식품 베트남 생산법인 설립, 2186억 들여 현지 생산공장 건설\",\"url\":\"https://www.businesspost.co.kr/BP?command=article_view&num=451772\",\"publisher\":\"비즈니스포스트\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"삼양식품, 배당보다 투자에 쏠린 현금...역대급 실적에도 재무부담 확대\",\"url\":\"https://www.bloter.net/news/articleView.html?idxno=654159\",\"publisher\":\"블로터\",\"published\":\"2026-02-11\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"배당성향 9~11% 유지…주주환원보다 설비 투자에 방점\",\"url\":\"https://ceoscoredaily.com/page/view/2026021116384147842\",\"publisher\":\"CEO스코어데일리\",\"published\":\"2026-02-11\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"삼양식품, 자사주 소각 의무화 앞두고 전량 매각\",\"url\":\"https://www.geconomy.co.kr/mobile/article.html?no=311067\",\"publisher\":\"지이코노미\",\"published\":\"2025-11-20\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"삼양식품, 환율 하락에 주가도 급락...펀더멘털 견조\",\"url\":\"https://www.alphabiz.co.kr/news/articleView.html?idxno=194694\",\"publisher\":\"알파경제\",\"published\":\"2026-10\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"농심 목표가 하향(현대차증권)\",\"url\":\"https://supple.kr/news/cmx6r0l3d2uf4qv7iz67dutmt\",\"publisher\":\"supple.kr\",\"published\":\"2026-11\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"[심층분석] 극단적 저평가 구간 통과속 상반된 시각 교차…2027년 국내 증시 전망\",\"url\":\"https://www.thefairnews.co.kr/news/articleView.html?idxno=96951\",\"publisher\":\"더페어\",\"published\":\"2026-12\",\"accessed\":\"2026-12-10\",\"primary\":false}],\"uncertainty\":\"1) 모든 숫자가 언론 보도(2차 출처)에서 나왔다. DART 원문과 FnGuide 컨센서스는 직접 확인하지 못했다. 2) FY2027 EPS 89,000원은 보도된 컨센서스 가정(매출 +21%, 영업이익률 23.6%)과 증권사 PER(13~14배)로 분석자가 역산한 값이다. 3) 2026 순이익(TTM 약 4,700억원)과 2026 DPS는 추정치다. 2026 중간배당 금액을 확인하지 못했다. 4) 순현금 1,223억원(3Q26)은 기사 1건 기준이며 6월 말 1,475억원 보도와 차이가 있다. 5) 순현금·배당 경로와 설비투자(연 3,000~4,000억원)는 분석자 가정이다. 6) KOSPI 선행 PER 3.4배와 KODEX 200의 기대 경로는 증권사 사이에 편차가 커서 ETF 허들을 숫자로 확정하지 못했다. 7) 외화 손실 681억원의 정확한 구성은 분기보고서 주석으로 확인해야 한다.\",\"changesVsPrior\":\"이전 판단이 없다(priorThesis null, priorDecision GROUP_ONLY). 새로 분석한 종목이다.\",\"discovery\":{\"routes\":[\"KR_PROFITABILITY\"],\"whyDiscovered\":\"OP/BE 0.435는 시장 상위 2.5%이고 산업 내 1위다. 이는 TTM 연결 영업이익 약 6,900억원(4Q25부터 3Q26까지)을 장부 자기자본 약 1.58조원으로 나눈 값이다. 자본 대비 이익이 큰 이유는 다음과 같다. 이익이 최근 2년간 급증한 데 비해 자본은 배당 후 이익 누적으로만 늘었다. 또 브랜드 자산이 장부에 없다. 일회성 요소는 3Q26 관세환급 200억원(TTM 영업이익의 약 3%)뿐이다. 반면 순이익 기준 ROE는 29.5%로 영업 기준보다 크게 낮다. 원화 강세에 따른 외화손실(3Q 약 681억원)이 영업이익과 순이익 사이를 벌렸다. 이 순위는 분석할 이유일 뿐이고, 매수 이유는 아래 시나리오에 있다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"OCF/P 5.9%, E/P 4.8%, B/M 0.16 자체를 매수 근거로 쓰지 않았다(#406: 산업 안 종목 선택에는 효과 없음). 대신 currentImplied에서 가격이 요구하는 이익을 역산했다(FY2027 순이익 약 6,700억원, 14.0배). 기준 시나리오 배수를 현재 14배로 고정해 리레이팅 비중을 0으로 만들었다. OCF/P는 설비투자를 차감하지 않은 값이다. 2025 FCF가 -2,115억원이었으므로 순현금 경로에서 설비투자를 빼서 반영했다. 가치 함정 실패조건(현금 감소 + 저가)은 해당하지 않는다고 판단했다. 영업현금이 늘고 있기 때문이다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"현재 수준이 미래 수준이라는 보장은 없다는 원칙에 따라 OP/BE 43%와 영업이익률 24.8%를 그대로 연장하지 않았다. 관세환급을 빼서 22.3%로 낮췄다. 기준 시나리오는 증설 희석을 반영해 22%로, 하방은 17%로 정상화했다. 주주에게 이익이 도달하지 않는 실패조건(설비투자가 현금을 흡수)이 부분적으로 해당한다. 그래서 cumulativeDistributions를 배당성향 10%로 작게 잡았고, 사이징을 CONDITIONAL(축소)로 낮추는 근거로 썼다. 계약→판매량→매출→마진→현금→주주의 고리 중 앞 4단계는 실적으로 확인됐고, 마지막 주주 단계는 약하다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"12-1 수익률 -21.2%를 반대 증거로 붙였다. 가격 하락의 진단 이유는 다음과 같다. 원화 강세(해외 매출 83%), 고점 배수 압축(2027E 16.6배에서 12~14배), 3Q26 매출 컨센서스 하회와 일회성을 뺀 영업이익 4% 하회, 매출 성장률 둔화(2Q +39%에서 3Q +25%), 4Q 전분기 대비 감소 전망. 가격이 성장 둔화를 공시보다 먼저 반영하고 있을 수 있다. 그래서 6개월 관점을 '불리'로 두고, 성장 둔화를 잡는 falsifier F1·F3·F5를 추가했다. 이 연구의 적용 범위는 대형주 6~12개월이며 삼양(시총 약 9.4조원)은 범위 안이다. 다만 KR 개별주 모멘텀은 순투자 검증이 안 됐으므로 매수 금지 규칙으로 쓰지 않았다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"기준 시나리오 +23.8%는 전부 EPS 성장과 현금에서 나오고, 배수 확대분은 0이다. 상방 +103% 중 약 44%p는 배수 확대(14배에서 18배)다. 주요 입력값을 2차 언론으로만 확인했다(순현금, 외화손실 구성, 관세환급, 컨센서스 EPS). 이 범위의 규칙(검증되지 않은 공개 사실은 확인될 때까지 사이징을 막음)에 따라 status를 SUPPORT가 아닌 CONDITIONAL로 두고, FACT_VERIFICATION 조건 2개를 남겼다. 기준 시나리오는 기대수익이 아니라 하나의 경로로만 서술했다.\"}],\"valueWithoutRerating\":\"오늘의 배수 14.0배를 유지하면 기준 시나리오 24개월 총수익은 +23.8%(연 약 11.3%)다. 구성은 EPS가 89,000원(FY2027)에서 104,500원(FY2029)으로 늘고, 순현금 약 6만원/주와 누적배당 약 1.7만원/주가 더해진 것이다. 이 수치가 KODEX 200보다 나은지는 KOSPI 경로에 달려 있다. KODEX 200의 24개월 수익이 +20% 이하면 삼양이 앞선다. 증권사 KOSPI 목표 범위 중간 이상(+40% 이상)이면 배수 확대 없이는 뒤진다. 같은 수익에 필요한 FY2029 EPS는 약 118,900원(연 15.6% 성장)이다. 따라서 배수 확대 없이도 '확실히 우월하다'고 말할 수 없다.\",\"peerComparison\":\"농심(004370)과 비교한다. 3Q26 매출 9,296억원(+6.7%), 영업이익 497억원(-8.6%), 영업이익률 약 5.3%다. 2027E EPS는 약 31,200원(현대차증권)이고 목표 PER 15배, 시장 PER는 약 12.8배(하나증권, 2026-05, 3Q 이전)다. 삼양은 3Q26 매출 7,918억원(+25.3%), 영업이익 1,962억원(+49.9%), 영업이익률 24.8%이며 2027E PER 약 14배다. 비슷한 배수에서 삼양은 성장률이 약 4배, 마진이 약 4.7배다. 삼양이 나은 이유는 해외 가격 프리미엄 브랜드와 국내 수출공장의 높은 가동률이다. 농심은 국내 비중이 높고 녹산 수출공장·영국 채널이 지연되고 있다. 삼양이 못한 점은 단일 브랜드 집중, 환율 민감도(해외 83%), 낮은 배당성향이다. 일본 동종사(Nissin, Toyo Suisan)는 약 14배로 보도됐다(한국투자증권). 이 수치는 원천으로 확인하지 못했다.\"}",
+ "rawResponseSha256": "abf94e01cdb993d5376f182923eb8a22e3254b4ed9aae52e1c00dab8a91756ed",
+ "runner": "claude-cli headless, web tools only, turns=21, reportedCostUsd=0.8925679",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-10T23:07:23+00:00",
+ "ticker": "003230.KS",
+ "valid": true
+}

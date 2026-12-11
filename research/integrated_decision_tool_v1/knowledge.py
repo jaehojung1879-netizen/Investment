@@ -30,7 +30,14 @@ def _load(p: Path) -> dict:
 def applicable(row: dict, method: str, routes: list[dict], look_through: float | None, asset_type: str) -> list[dict]:
     """(ledger id, reason) pairs that apply to this asset, in ledger order. ETFs get the product/benchmark entries."""
     rids = {r["route"] for r in routes}
+    # Codex snapshot routes (CODEX_<ROUTE>) mean the same information as the in-repo scan's routes
+    codex = {r[len("CODEX_"):] for r in rids if r.startswith("CODEX_")}
+    rids |= {f"{m}_{c}" for c in codex & {"VALUE", "MOMENTUM", "PROFITABILITY"} for m in ("KR", "US")}
+    if codex & {"EARNINGS_CHANGE", "RECOVERY", "INDUSTRY_SUPPLY", "ECONOMIC_LINK"}:
+        rids.add("KR_EARNINGS_CHANGE")
     mom = row.get("mom121") if row.get("mom121") is not None else row.get("ret_12_1")
+    if mom is None:
+        mom = ((row.get("metrics") or {}).get("momentum121") or {}).get("value")
     out = []
     if asset_type == "ETF":
         return [("ETF_PRODUCT_RECORDS", "the asset is an ETF competing for the same capital"),

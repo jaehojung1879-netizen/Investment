@@ -1,0 +1,1981 @@
+{
+ "schema": "peer-comparison-v1",
+ "asOf": "2026-12-10",
+ "unit": "ANNUAL_RATE",
+ "evidenceClass": "ANALYST_SCENARIOS_RESTATED_NOT_EXPECTED_RETURNS",
+ "groups": {
+  "KR_BANKS": {
+   "driver": "common-equity ROE vs cost of equity, CET1 surplus that can be returned, credit cost",
+   "members": [
+    {
+     "ticker": "105560.KS",
+     "name": "KB금융",
+     "price": 153600.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "SUPPORT",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 1,
+     "action": "BUY_ADD",
+     "bear": {
+      "native": -0.067,
+      "months": 12,
+      "annual": -0.067
+     },
+     "base": {
+      "native": 0.1836,
+      "months": 12,
+      "annual": 0.1836
+     },
+     "bull": {
+      "native": 0.4203,
+      "months": 12,
+      "annual": 0.4203
+     },
+     "priceImplies": {
+      "metric": "보통주 EPS(신종자본 배당 차감, 희석 효과 미미)",
+      "metricPeriod": "NTM 2027-01~12(FY2027)",
+      "metricValue": 19400,
+      "impliedMultiple": 7.98
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "SUFFICIENT",
+     "openFactChecks": 0,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-09",
+     "repriced": 0.0085
+    },
+    {
+     "ticker": "055550.KS",
+     "name": "신한지주",
+     "price": 92000.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.153,
+      "months": 24,
+      "annual": -0.0797
+     },
+     "base": {
+      "native": 0.2756,
+      "months": 24,
+      "annual": 0.1294
+     },
+     "bull": {
+      "native": 0.6627,
+      "months": 24,
+      "annual": 0.2895
+     },
+     "priceImplies": {
+      "metric": "12개월 선행 BPS(원, 지배주주 보통주 기준, 신종자본증권 제외)",
+      "metricPeriod": "FY2027E 기말 BPS(2027-12-31)",
+      "metricValue": 137000,
+      "impliedMultiple": 0.68
+     },
+     "cyclePosition": "MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-09",
+     "repriced": 0.012
+    },
+    {
+     "ticker": "086790.KS",
+     "name": "하나금융지주",
+     "price": 125700.0,
+     "priceDate": "2026-12-10",
+     "analysed": false,
+     "status": "OBSERVE",
+     "reviewDepth": "CARRYOVER",
+     "level": 3,
+     "action": "OBSERVE"
+    },
+    {
+     "ticker": "139130.KS",
+     "name": "iM금융지주",
+     "price": 16630.0,
+     "priceDate": "2026-12-10",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": "GROUP_ONLY"
+    },
+    {
+     "ticker": "316140.KS",
+     "name": "우리금융지주",
+     "price": 32800.0,
+     "priceDate": "2026-12-10",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": "GROUP_ONLY"
+    }
+   ],
+   "etf": [
+    {
+     "ticker": "069500.KS",
+     "name": "KODEX 200",
+     "price": 83695.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "SUPPORT",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2091,
+      "months": 24,
+      "annual": -0.1107
+     },
+     "base": {
+      "native": 0.1261,
+      "months": 24,
+      "annual": 0.0612
+     },
+     "bull": {
+      "native": 0.4093,
+      "months": 24,
+      "annual": 0.1871
+     },
+     "priceImplies": {
+      "metric": "KOSPI200 합산 forward EPS (KODEX 200 좌당 환산, ≈지수포인트×100)",
+      "metricPeriod": "NTM 2026-12~2027-11 (사실상 FY2027)",
+      "metricValue": 22000,
+      "impliedMultiple": 3.7
+     },
+     "cyclePosition": "PEAK",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 0,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-09",
+     "repriced": -0.02
+    }
+   ]
+  },
+  "MEMORY": {
+   "driver": "DRAM/HBM/NAND price x volume, capacity additions, duration of excess margin",
+   "members": [
+    {
+     "ticker": "000660.KS",
+     "name": "SK하이닉스",
+     "price": 1253000.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.321,
+      "months": 12,
+      "annual": -0.321
+     },
+     "base": {
+      "native": 0.1,
+      "months": 12,
+      "annual": 0.1
+     },
+     "bull": {
+      "native": 0.967,
+      "months": 12,
+      "annual": 0.967
+     },
+     "priceImplies": {
+      "metric": "지배주주 EPS(KRW), 순현금 제외 P/E",
+      "metricPeriod": "NTM 2027-01~12 (FY2027)",
+      "metricValue": 507000,
+      "impliedMultiple": 2.2
+     },
+     "cyclePosition": "PEAK",
+     "evidence": "SUFFICIENT",
+     "openFactChecks": 1,
+     "noRerating": "오늘 배수(순현금 제외 2.20배)를 기간 말 NTM(FY2028) EPS에 그대로 적용하면 기준 시나리오와 같다. EPS 40만원 × 2.2 + 순현금 44.6만원 + 분배 5.2만원 = 137.8만원, 총수익 +10.0%다. 비관은 18만원 × 2.2 + 35.5만원 + 4.6만원으로 −36.7%다. 낙관은 75만원 × 2.2 + 52.2만원 + 6.7만원으로 +78.7%다. 기준 수익 중 약 +7.8%p는 2027년 순현금 축적에서 나온다. 순현금/주가 13.96만원에서 44.6만원으로 늘어나는 반면, 순현금 제외 가치는 111.3만원에서 88만원으로 줄어든다. KODEX 200 기대수익은 계산하지 않았다. 따라서 배수 확대 없이 +10% 기준선을 넘는지는 판단할 수 없다. 넘지 못한다고 보고 축소 비중으로 둔다.",
+     "referencePriceDate": "2026-12-10",
+     "repriced": 0.0
+    },
+    {
+     "ticker": "005930.KS",
+     "name": "삼성전자",
+     "price": 186700.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2657,
+      "months": 12,
+      "annual": -0.2657
+     },
+     "base": {
+      "native": 0.3782,
+      "months": 12,
+      "annual": 0.3782
+     },
+     "bull": {
+      "native": 1.3379,
+      "months": 12,
+      "annual": 1.3379
+     },
+     "priceImplies": {
+      "metric": "지배주주 순이익/주(연결 순이익×0.98 근사, 가중주식 약 65.5억주)를 순현금 차감 가격으로 나눈 ex-cash 선행 P/E",
+      "metricPeriod": "FY2027 (NTM 2027-01~12 근사)",
+      "metricValue": 72300,
+      "impliedMultiple": 2.16
+     },
+     "cyclePosition": "PEAK",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-09",
+     "repriced": -0.0246
+    },
+    {
+     "ticker": "MU",
+     "name": "Micron Technology",
+     "price": 739.08,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.4381,
+      "months": 12,
+      "annual": -0.4381
+     },
+     "base": {
+      "native": -0.0066,
+      "months": 12,
+      "annual": -0.0066
+     },
+     "bull": {
+      "native": 0.7132,
+      "months": 12,
+      "annual": 0.7132
+     },
+     "priceImplies": {
+      "metric": "NTM 비GAAP EPS(분석자 기본 경로, FQ2'27~FQ1'28: 40+43+43+42달러)",
+      "metricPeriod": "NTM 2026-12~2027-11",
+      "metricValue": 168,
+      "impliedMultiple": 3.67
+     },
+     "cyclePosition": "PEAK",
+     "evidence": "SUFFICIENT",
+     "openFactChecks": 1,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.1
+    },
+    {
+     "ticker": "SNDK",
+     "name": "Sandisk",
+     "price": 93.42,
+     "priceDate": "2026-12-09",
+     "analysed": false,
+     "status": "PRICE_UNATTRACTIVE",
+     "reviewDepth": "CARRYOVER",
+     "level": 4,
+     "action": "AVOID"
+    }
+   ],
+   "etf": [
+    {
+     "ticker": "069500.KS",
+     "name": "KODEX 200",
+     "price": 83695.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "SUPPORT",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2091,
+      "months": 24,
+      "annual": -0.1107
+     },
+     "base": {
+      "native": 0.1261,
+      "months": 24,
+      "annual": 0.0612
+     },
+     "bull": {
+      "native": 0.4093,
+      "months": 24,
+      "annual": 0.1871
+     },
+     "priceImplies": {
+      "metric": "KOSPI200 합산 forward EPS (KODEX 200 좌당 환산, ≈지수포인트×100)",
+      "metricPeriod": "NTM 2026-12~2027-11 (사실상 FY2027)",
+      "metricValue": 22000,
+      "impliedMultiple": 3.7
+     },
+     "cyclePosition": "PEAK",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 0,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-09",
+     "repriced": -0.02
+    },
+    {
+     "ticker": "SPY",
+     "name": "SPDR S&P 500 ETF Trust",
+     "price": 724.75,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "SUPPORT",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.1644,
+      "months": 24,
+      "annual": -0.0859
+     },
+     "base": {
+      "native": 0.2233,
+      "months": 24,
+      "annual": 0.106
+     },
+     "bull": {
+      "native": 0.5262,
+      "months": 24,
+      "annual": 0.2354
+     },
+     "priceImplies": {
+      "metric": "S&P 500 바텀업 forward 12개월 EPS (SPY 1주 환산)",
+      "metricPeriod": "NTM 2026-12~2027-11 (CY2027 대부분)",
+      "metricValue": 42.17,
+      "impliedMultiple": 17.2
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 1,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.0005
+    },
+    {
+     "ticker": "QQQ",
+     "name": "Invesco QQQ Trust, Series 1",
+     "price": 653.69,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2108,
+      "months": 24,
+      "annual": -0.1116
+     },
+     "base": {
+      "native": 0.2424,
+      "months": 24,
+      "annual": 0.1146
+     },
+     "bull": {
+      "native": 0.7126,
+      "months": 24,
+      "annual": 0.3086
+     },
+     "priceImplies": {
+      "metric": "QQQ 1주로 환산한 Nasdaq-100 합산 forward 12개월 EPS",
+      "metricPeriod": "NTM 2026-12~2027-11(대략 CY2027)",
+      "metricValue": 35.7,
+      "impliedMultiple": 18.2
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.0061
+    },
+    {
+     "ticker": "SPMO",
+     "name": "Invesco S&P 500 Momentum ETF",
+     "price": 127.56,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.211,
+      "months": 36,
+      "annual": -0.076
+     },
+     "base": {
+      "native": 0.2736,
+      "months": 36,
+      "annual": 0.084
+     },
+     "bull": {
+      "native": 0.6519,
+      "months": 36,
+      "annual": 0.1821
+     },
+     "priceImplies": {
+      "metric": "SPMO 1주당 구성종목 합산 forward 12개월 EPS(look-through)",
+      "metricPeriod": "NTM 2026-12~2027-11(사실상 CY2027)",
+      "metricValue": 7.02,
+      "impliedMultiple": 17.91
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 3,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.015
+    }
+   ]
+  },
+  "AI_COMPONENTS_KR": {
+   "driver": "AI server demand reaching component makers: MLCC, substrates, equipment",
+   "members": [
+    {
+     "ticker": "009150.KS",
+     "name": "삼성전기",
+     "price": 965000.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.546,
+      "months": 12,
+      "annual": -0.546
+     },
+     "base": {
+      "native": 0.131,
+      "months": 12,
+      "annual": 0.131
+     },
+     "bull": {
+      "native": 0.826,
+      "months": 12,
+      "annual": 0.826
+     },
+     "priceImplies": {
+      "metric": "지배주주 EPS(희석, 보통주+우선주 약 7,670만 주 가정)",
+      "metricPeriod": "FY2027 (NTM 2027-01~12)",
+      "metricValue": 45060,
+      "impliedMultiple": 21.4
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": "오늘의 배수 21.4배(FY2027 기준)를 2027년 말 FY2028 기준 이익에 그대로 적용하면, 기준 시나리오 EPS 54,446원 × 21.4배 ≈ 116.5만 원이다. 배당을 더하면 총수익은 약 +21%로, 가정한 ETF 기준선(약 10%)을 넘는다. 기준 시나리오의 20배를 적용해도 +13%다. 그러나 FY2028 영업이익이 약 5.4조에 못 미치면 21배를 유지하더라도 ETF 기준선에 미달한다. 2028년이 이익 정점으로 인식돼 배수가 15배로 내려가면 영업이익 7.5조가 필요하다. 결국 배수 확대 없이 이기는 길은 있지만, 공급 부족이 2028년까지 이어진다는 전제에 달려 있다.",
+     "referencePriceDate": "2026-12-10",
+     "repriced": 0.0
+    },
+    {
+     "ticker": "042700.KS",
+     "name": "한미반도체",
+     "price": 169300.0,
+     "priceDate": "2026-12-10",
+     "analysed": false,
+     "status": "PRICE_UNATTRACTIVE",
+     "reviewDepth": "DEEP",
+     "level": 4,
+     "action": "AVOID"
+    },
+    {
+     "ticker": "066570.KS",
+     "name": "LG전자",
+     "price": 153100.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "PRICE_UNATTRACTIVE",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 4,
+     "action": "AVOID",
+     "bear": {
+      "native": -0.4608,
+      "months": 12,
+      "annual": -0.4608
+     },
+     "base": {
+      "native": -0.0167,
+      "months": 12,
+      "annual": -0.0167
+     },
+     "bull": {
+      "native": 0.5403,
+      "months": 12,
+      "annual": 0.5403
+     },
+     "priceImplies": {
+      "metric": "지배주주 EPS(원, 지배순이익 / 보통+우선 1.793억주)",
+      "metricPeriod": "FY2027 (NTM 2027-01~12)",
+      "metricValue": 13430,
+      "impliedMultiple": 11.05
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-09",
+     "repriced": -0.0307
+    }
+   ],
+   "etf": [
+    {
+     "ticker": "069500.KS",
+     "name": "KODEX 200",
+     "price": 83695.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "SUPPORT",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2091,
+      "months": 24,
+      "annual": -0.1107
+     },
+     "base": {
+      "native": 0.1261,
+      "months": 24,
+      "annual": 0.0612
+     },
+     "bull": {
+      "native": 0.4093,
+      "months": 24,
+      "annual": 0.1871
+     },
+     "priceImplies": {
+      "metric": "KOSPI200 합산 forward EPS (KODEX 200 좌당 환산, ≈지수포인트×100)",
+      "metricPeriod": "NTM 2026-12~2027-11 (사실상 FY2027)",
+      "metricValue": 22000,
+      "impliedMultiple": 3.7
+     },
+     "cyclePosition": "PEAK",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 0,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-09",
+     "repriced": -0.02
+    }
+   ]
+  },
+  "SHIPBUILDING_MARINE": {
+   "driver": "backlog to revenue, margin and cash; ship cycle; power equipment as the other order book",
+   "members": [
+    {
+     "ticker": "071970.KS",
+     "name": "HD현대마린엔진",
+     "price": 38750.0,
+     "priceDate": "2026-12-10",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": "GROUP_ONLY"
+    },
+    {
+     "ticker": "443060.KS",
+     "name": "HD현대마린솔루션",
+     "price": 192700.0,
+     "priceDate": "2026-12-10",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": "GROUP_ONLY"
+    },
+    {
+     "ticker": "042660.KS",
+     "name": "한화오션",
+     "price": 52200.0,
+     "priceDate": "2026-12-10",
+     "analysed": false,
+     "status": "AVOID_ECONOMIC",
+     "reviewDepth": "CARRYOVER",
+     "level": 5,
+     "action": "AVOID"
+    },
+    {
+     "ticker": "267260.KS",
+     "name": "HD현대일렉트릭",
+     "price": 531000.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.3895,
+      "months": 12,
+      "annual": -0.3895
+     },
+     "base": {
+      "native": 0.1247,
+      "months": 12,
+      "annual": 0.1247
+     },
+     "bull": {
+      "native": 0.7103,
+      "months": 12,
+      "annual": 0.7103
+     },
+     "priceImplies": {
+      "metric": "지배주주 EPS(KRW), forward",
+      "metricPeriod": "FY2027(NTM 2027-01~12)",
+      "metricValue": 33507,
+      "impliedMultiple": 15.13
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 1,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-09",
+     "repriced": -0.0452
+    },
+    {
+     "ticker": "028670.KS",
+     "name": "팬오션",
+     "price": 5750.0,
+     "priceDate": "2026-12-10",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": "GROUP_ONLY"
+    }
+   ],
+   "etf": [
+    {
+     "ticker": "069500.KS",
+     "name": "KODEX 200",
+     "price": 83695.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "SUPPORT",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2091,
+      "months": 24,
+      "annual": -0.1107
+     },
+     "base": {
+      "native": 0.1261,
+      "months": 24,
+      "annual": 0.0612
+     },
+     "bull": {
+      "native": 0.4093,
+      "months": 24,
+      "annual": 0.1871
+     },
+     "priceImplies": {
+      "metric": "KOSPI200 합산 forward EPS (KODEX 200 좌당 환산, ≈지수포인트×100)",
+      "metricPeriod": "NTM 2026-12~2027-11 (사실상 FY2027)",
+      "metricValue": 22000,
+      "impliedMultiple": 3.7
+     },
+     "cyclePosition": "PEAK",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 0,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-09",
+     "repriced": -0.02
+    }
+   ]
+  },
+  "KR_CONSUMER": {
+   "driver": "volume, price and brand; export growth; reinvestment and cash conversion",
+   "members": [
+    {
+     "ticker": "278470.KS",
+     "name": "에이피알",
+     "price": 302500.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "OBSERVE",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 3,
+     "action": "REVIEW_BEFORE_BUY",
+     "bear": {
+      "native": -0.4744,
+      "months": 12,
+      "annual": -0.4744
+     },
+     "base": {
+      "native": 0.1587,
+      "months": 12,
+      "annual": 0.1587
+     },
+     "bull": {
+      "native": 0.8777,
+      "months": 12,
+      "annual": 0.8777
+     },
+     "priceImplies": {
+      "metric": "지배주주 EPS(희석 주식 수 약 3,744만 주)",
+      "metricPeriod": "NTM ≈ FY2027",
+      "metricValue": 19500,
+      "impliedMultiple": 15.5
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 1,
+     "noRerating": "오늘 배수(선행 PER 약 15.5배)를 유지해 15배를 적용하면, FY2028 EPS 22,400원 기준 12개월 총수익은 약 +15.9%(가격 346,000원, 분배금 4,500원)다. KODEX 200의 배수 유지 기준선 약 +15~20%(2차 추정)와 비슷하거나 낮아, 배수 확대 없이 ETF보다 분명히 낫다고 할 수 없다. ETF보다 나으려면 2028년 영업이익이 약 1.1조원을 넘고 현금 전환이 회복돼야 한다.",
+     "referencePriceDate": "2026-12-10",
+     "repriced": 0.0
+    },
+    {
+     "ticker": "003230.KS",
+     "name": "삼양식품",
+     "price": 1244000.0,
+     "priceDate": "2026-12-10",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": "GROUP_ONLY"
+    },
+    {
+     "ticker": "271560.KS",
+     "name": "오리온",
+     "price": 120000.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.1987,
+      "months": 24,
+      "annual": -0.1049
+     },
+     "base": {
+      "native": 0.2626,
+      "months": 24,
+      "annual": 0.1237
+     },
+     "bull": {
+      "native": 0.7017,
+      "months": 24,
+      "annual": 0.3045
+     },
+     "priceImplies": {
+      "metric": "NTM 연결 NOPAT/주(영업이익 × 0.75 ÷ 3,953만 주; 리가켐·외환 영업외손익 제외)",
+      "metricPeriod": "FY2027 (NTM 2027-01~12), 신한 2027E 영업이익 ₩6,940억 기준",
+      "metricValue": 13167,
+      "impliedMultiple": 7.4
+     },
+     "cyclePosition": "NON_CYCLICAL",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-09",
+     "repriced": 0.0075
+    },
+    {
+     "ticker": "017670.KS",
+     "name": "SK텔레콤",
+     "price": 73600.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.3674,
+      "months": 12,
+      "annual": -0.3674
+     },
+     "base": {
+      "native": 0.0249,
+      "months": 12,
+      "annual": 0.0249
+     },
+     "bull": {
+      "native": 0.3776,
+      "months": 12,
+      "annual": 0.3776
+     },
+     "priceImplies": {
+      "metric": "지배주주 경상 EPS(원, 비영업 자산 제외). 가격에서 앤트로픽 세후가치(주당 약 14,400원, 할인 없음)를 빼고, SK호라이즌 매각대금은 인정하지 않은 통신 사업 가치 기준",
+      "metricPeriod": "NTM 2026-12~2027-11 ≈ FY2027",
+      "metricValue": 6400,
+      "impliedMultiple": 8.9
+     },
+     "cyclePosition": "NON_CYCLICAL",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 3,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-09",
+     "repriced": -0.0312
+    }
+   ],
+   "etf": [
+    {
+     "ticker": "069500.KS",
+     "name": "KODEX 200",
+     "price": 83695.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "SUPPORT",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2091,
+      "months": 24,
+      "annual": -0.1107
+     },
+     "base": {
+      "native": 0.1261,
+      "months": 24,
+      "annual": 0.0612
+     },
+     "bull": {
+      "native": 0.4093,
+      "months": 24,
+      "annual": 0.1871
+     },
+     "priceImplies": {
+      "metric": "KOSPI200 합산 forward EPS (KODEX 200 좌당 환산, ≈지수포인트×100)",
+      "metricPeriod": "NTM 2026-12~2027-11 (사실상 FY2027)",
+      "metricValue": 22000,
+      "impliedMultiple": 3.7
+     },
+     "cyclePosition": "PEAK",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 0,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-09",
+     "repriced": -0.02
+    }
+   ]
+  },
+  "KR_AUTO_CONSTRUCTION": {
+   "driver": "unit margins, tariffs, order intake; net cash and return policy",
+   "members": [
+    {
+     "ticker": "000270.KS",
+     "name": "기아",
+     "price": 98100.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.1625,
+      "months": 12,
+      "annual": -0.1625
+     },
+     "base": {
+      "native": 0.2383,
+      "months": 12,
+      "annual": 0.2383
+     },
+     "bull": {
+      "native": 0.8084,
+      "months": 12,
+      "annual": 0.8084
+     },
+     "priceImplies": {
+      "metric": "NTM 세후영업이익(NOPAT)/주 (OP×0.76, 3.90억주) 대비 비현금 EV 배수",
+      "metricPeriod": "FY2027 (NTM 2027-01~12, 미래에셋 2027E OP 7.72조 기준)",
+      "metricValue": 15040,
+      "impliedMultiple": 3.16
+     },
+     "cyclePosition": "BELOW_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 4,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-09",
+     "repriced": 0.002
+    },
+    {
+     "ticker": "005380.KS",
+     "name": "현대차",
+     "price": 276500.0,
+     "priceDate": "2026-12-10",
+     "analysed": false,
+     "status": "OBSERVE",
+     "reviewDepth": "CARRYOVER",
+     "level": 3,
+     "action": "OBSERVE"
+    },
+    {
+     "ticker": "000720.KS",
+     "name": "현대건설",
+     "price": 80300.0,
+     "priceDate": "2026-12-10",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": "GROUP_ONLY"
+    }
+   ],
+   "etf": [
+    {
+     "ticker": "069500.KS",
+     "name": "KODEX 200",
+     "price": 83695.0,
+     "priceDate": "2026-12-10",
+     "analysed": true,
+     "status": "SUPPORT",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2091,
+      "months": 24,
+      "annual": -0.1107
+     },
+     "base": {
+      "native": 0.1261,
+      "months": 24,
+      "annual": 0.0612
+     },
+     "bull": {
+      "native": 0.4093,
+      "months": 24,
+      "annual": 0.1871
+     },
+     "priceImplies": {
+      "metric": "KOSPI200 합산 forward EPS (KODEX 200 좌당 환산, ≈지수포인트×100)",
+      "metricPeriod": "NTM 2026-12~2027-11 (사실상 FY2027)",
+      "metricValue": 22000,
+      "impliedMultiple": 3.7
+     },
+     "cyclePosition": "PEAK",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 0,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-09",
+     "repriced": -0.02
+    }
+   ]
+  },
+  "US_PLATFORMS": {
+   "driver": "recurring revenue, AI capex against free cash flow, pricing power, disruption risk",
+   "members": [
+    {
+     "ticker": "GOOGL",
+     "name": "Alphabet Inc. (Class A)",
+     "price": 282.54,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "SUPPORT",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 1,
+     "action": "BUY_ADD",
+     "bear": {
+      "native": -0.1355,
+      "months": 24,
+      "annual": -0.0702
+     },
+     "base": {
+      "native": 0.2984,
+      "months": 24,
+      "annual": 0.1395
+     },
+     "bull": {
+      "native": 0.9109,
+      "months": 24,
+      "annual": 0.3824
+     },
+     "priceImplies": {
+      "metric": "정상화(조정) EPS 컨센서스",
+      "metricPeriod": "NTM ≈ FY2027 (2027-01~12)",
+      "metricValue": 15.41,
+      "impliedMultiple": 18.5
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "SUFFICIENT",
+     "openFactChecks": 2,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": 0.0071
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corporation",
+     "price": 457.89,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "SUPPORT",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 1,
+     "action": "BUY_ADD",
+     "bear": {
+      "native": -0.1168,
+      "months": 24,
+      "annual": -0.0602
+     },
+     "base": {
+      "native": 0.4081,
+      "months": 24,
+      "annual": 0.1866
+     },
+     "bull": {
+      "native": 0.958,
+      "months": 24,
+      "annual": 0.3993
+     },
+     "priceImplies": {
+      "metric": "비GAAP 희석 EPS(OpenAI 손익 제외) 컨센서스",
+      "metricPeriod": "FY2028 (2027-07~2028-06)",
+      "metricValue": 24.26,
+      "impliedMultiple": 19.7
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "SUFFICIENT",
+     "openFactChecks": 0,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": 0.0415
+    },
+    {
+     "ticker": "AMZN",
+     "name": "Amazon.com, Inc.",
+     "price": 257.55,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.3442,
+      "months": 24,
+      "annual": -0.1902
+     },
+     "base": {
+      "native": 0.3508,
+      "months": 24,
+      "annual": 0.1622
+     },
+     "bull": {
+      "native": 1.0458,
+      "months": 24,
+      "annual": 0.4303
+     },
+     "priceImplies": {
+      "metric": "희석 EPS(정상, Anthropic 등 비영업 평가손익 제외 컨센서스 기준)",
+      "metricPeriod": "FY2027 (NTM 2027-01~12)",
+      "metricValue": 10.6,
+      "impliedMultiple": 24.5
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 3,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": 0.0073
+    },
+    {
+     "ticker": "META",
+     "name": "Meta Platforms, Inc.",
+     "price": 651.17,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2672,
+      "months": 24,
+      "annual": -0.144
+     },
+     "base": {
+      "native": 0.3087,
+      "months": 24,
+      "annual": 0.144
+     },
+     "bull": {
+      "native": 0.8754,
+      "months": 24,
+      "annual": 0.3695
+     },
+     "priceImplies": {
+      "metric": "희석 EPS(컨센서스 normalized, 법무 합의 비용 같은 일회성 제외)",
+      "metricPeriod": "FY2027 (≈NTM 2026-12~2027-11)",
+      "metricValue": 35.56,
+      "impliedMultiple": 18.7
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": 0.0145
+    },
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc.",
+     "price": 352.27,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "PRICE_UNATTRACTIVE",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 4,
+     "action": "AVOID",
+     "bear": {
+      "native": -0.3095,
+      "months": 24,
+      "annual": -0.169
+     },
+     "base": {
+      "native": -0.0043,
+      "months": 24,
+      "annual": -0.0022
+     },
+     "bull": {
+      "native": 0.323,
+      "months": 24,
+      "annual": 0.1502
+     },
+     "priceImplies": {
+      "metric": "희석 GAAP EPS (forward)",
+      "metricPeriod": "FY2027 (2026-10~2027-09), NTM 2027-01~12의 근사",
+      "metricValue": 9.43,
+      "impliedMultiple": 37.4
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "SUFFICIENT",
+     "openFactChecks": 0,
+     "noRerating": "오늘의 배수 37.4배를 2028-12까지 유지하고 기준 이익 경로(FY2029 EPS 11.55달러)가 실현되면, 11.55 × 37.4 = 432.0 + 순현금 2.0 + 누적배당 2.24 = 436.2달러다. 24개월 총수익 약 +23.8%(연 약 11.3%)다. 같은 조건, 즉 S&P 500 forward 17.7배 유지와 CY2027 성장 15.8%, 이후 약 9%, 배당 약 1.2%/년을 SPY에 적용하면 약 +28%(연 약 13%)다. 배수 확대가 없으면 AAPL은 SPY보다 약 4%p 낮다. 지금 가격에서 배수 정상화 없이도 ETF를 이기지 못한다.",
+     "referencePriceDate": "2026-12-09",
+     "repriced": 0.0
+    },
+    {
+     "ticker": "BKNG",
+     "name": "Booking Holdings",
+     "price": 155.42,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2307,
+      "months": 24,
+      "annual": -0.1229
+     },
+     "base": {
+      "native": 0.3476,
+      "months": 24,
+      "annual": 0.1609
+     },
+     "bull": {
+      "native": 0.9326,
+      "months": 24,
+      "annual": 0.3902
+     },
+     "priceImplies": {
+      "metric": "조정 EPS (분할 후, 희석)",
+      "metricPeriod": "FY2027 (NTM 2027-01~12)",
+      "metricValue": 11.43,
+      "impliedMultiple": 13.6
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "SUFFICIENT",
+     "openFactChecks": 0,
+     "noRerating": "오늘의 배수 13.6배(분석자 FY27 EPS 기준)를 유지하면 이렇다. FY29 EPS $14.21 × 13.6 = $193.3에서 순부채 $7.5를 빼면 $185.8이고, 배당 $3.8을 더하면 $189.6이다. $155.42 대비 24개월 +22.0%(연 약 10.4%)다. SPY 기준선 +20%보다 약 2%p 높고, QQQ 기준선 +25~30%보다 3~8%p 낮다. 즉 배수 확대 없이 ETF를 이기려면 EPS가 분석자 기본 경로(FY26→29 연 약 11%)보다 빨라야 한다. QQQ를 이기려면 연 약 13%가 필요하다. 회사 '8/15'(EPS 연 15% 이상)가 맞으면 이긴다. 그러나 이 프레임은 회사 목표이지 검증된 사실이 아니다.",
+     "referencePriceDate": "2026-12-09",
+     "repriced": 0.0
+    },
+    {
+     "ticker": "CHTR",
+     "name": "Charter Communications",
+     "price": 182.07,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 2,
+     "action": "REVIEW_BEFORE_BUY",
+     "bear": {
+      "native": -0.466,
+      "months": 24,
+      "annual": -0.2692
+     },
+     "base": {
+      "native": 0.784,
+      "months": 24,
+      "annual": 0.3357
+     },
+     "bull": {
+      "native": 1.933,
+      "months": 24,
+      "annual": 0.7126
+     },
+     "priceImplies": {
+      "metric": "EV/pro forma 조정 EBITDA",
+      "metricPeriod": "LTM 2025-10~2026-09 pro forma. 2027 EBITDA 가이던스가 없어 NTM 대용으로 씀",
+      "metricValue": 27299,
+      "impliedMultiple": 5.26
+     },
+     "cyclePosition": "NON_CYCLICAL",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": "오늘의 EV/EBITDA 5.26배를 유지하면 다음과 같다. (a) 기준 경로(EBITDA 280억 달러, 누적 FCF 165억 달러, 자사주 25M주)는 325달러로 +78%다. (b) EBITDA가 273억 달러로 정체하고 같은 FCF를 내면 약 298달러로 +64%다. (c) EBITDA 정체에 FCF 110억 달러, 자사주 매입 없음이면 약 249달러로 +37%다. 모두 SPY 가정 약 +18%를 넘는다. 손익분기는 FY2029 EBITDA 약 262억 달러(LTM 대비 -4%)다. 즉 배수 확대 없이도 ETF를 이길 수 있고, 그 수익의 원천은 재평가가 아니라 FCF가 부채를 갚아 EV가 지분으로 이전되는 것이다. 다만 같은 레버리지 때문에 EBITDA가 연 -4%로 줄고 배수가 4.75배로 내려가면 -47%가 된다. 배수 유지 자체도 가입자 추세에 달려 있다.",
+     "referencePriceDate": "2026-12-09",
+     "repriced": 0.0
+    }
+   ],
+   "etf": [
+    {
+     "ticker": "SPY",
+     "name": "SPDR S&P 500 ETF Trust",
+     "price": 724.75,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "SUPPORT",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.1644,
+      "months": 24,
+      "annual": -0.0859
+     },
+     "base": {
+      "native": 0.2233,
+      "months": 24,
+      "annual": 0.106
+     },
+     "bull": {
+      "native": 0.5262,
+      "months": 24,
+      "annual": 0.2354
+     },
+     "priceImplies": {
+      "metric": "S&P 500 바텀업 forward 12개월 EPS (SPY 1주 환산)",
+      "metricPeriod": "NTM 2026-12~2027-11 (CY2027 대부분)",
+      "metricValue": 42.17,
+      "impliedMultiple": 17.2
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 1,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.0005
+    },
+    {
+     "ticker": "QQQ",
+     "name": "Invesco QQQ Trust, Series 1",
+     "price": 653.69,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2108,
+      "months": 24,
+      "annual": -0.1116
+     },
+     "base": {
+      "native": 0.2424,
+      "months": 24,
+      "annual": 0.1146
+     },
+     "bull": {
+      "native": 0.7126,
+      "months": 24,
+      "annual": 0.3086
+     },
+     "priceImplies": {
+      "metric": "QQQ 1주로 환산한 Nasdaq-100 합산 forward 12개월 EPS",
+      "metricPeriod": "NTM 2026-12~2027-11(대략 CY2027)",
+      "metricValue": 35.7,
+      "impliedMultiple": 18.2
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.0061
+    },
+    {
+     "ticker": "SPMO",
+     "name": "Invesco S&P 500 Momentum ETF",
+     "price": 127.56,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.211,
+      "months": 36,
+      "annual": -0.076
+     },
+     "base": {
+      "native": 0.2736,
+      "months": 36,
+      "annual": 0.084
+     },
+     "bull": {
+      "native": 0.6519,
+      "months": 36,
+      "annual": 0.1821
+     },
+     "priceImplies": {
+      "metric": "SPMO 1주당 구성종목 합산 forward 12개월 EPS(look-through)",
+      "metricPeriod": "NTM 2026-12~2027-11(사실상 CY2027)",
+      "metricValue": 7.02,
+      "impliedMultiple": 17.91
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 3,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.015
+    }
+   ]
+  },
+  "US_HEALTH_INSURERS": {
+   "driver": "medical cost ratio reset, membership mix, statutory capital",
+   "members": [
+    {
+     "ticker": "CNC",
+     "name": "Centene Corporation",
+     "price": 64.36,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "PRICE_UNATTRACTIVE",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 4,
+     "action": "AVOID",
+     "bear": {
+      "native": -0.4034,
+      "months": 24,
+      "annual": -0.2276
+     },
+     "base": {
+      "native": 0.1257,
+      "months": 24,
+      "annual": 0.061
+     },
+     "bull": {
+      "native": 0.6509,
+      "months": 24,
+      "annual": 0.2849
+     },
+     "priceImplies": {
+      "metric": "Adjusted diluted EPS (NTM ≈ FY2027)",
+      "metricPeriod": "FY2027",
+      "metricValue": 5.34,
+      "impliedMultiple": 12.05
+     },
+     "cyclePosition": "BELOW_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 1,
+     "noRerating": "If the price keeps today's multiple of about 12x consensus FY2027 EPS and that multiple is applied to base FY2029 EPS of $6.90, the price would be about $83.2, a +29% total return over 24 months (about 13.6% a year, no dividend). That beats the SPY assumption of about +20%. But it is ambiguous whether 12x is truly 'today's multiple': on Jefferies' $6.07 it is 10.6x, which gives +13.8% on the same EPS. It also needs EPS growth of about 47% from the $4.70 jump-off. Without multiple expansion the advantage over ETFs therefore depends entirely on the EPS path, and on the base case (10.5x) it falls short.",
+     "referencePriceDate": "2026-12-09",
+     "repriced": 0.0
+    },
+    {
+     "ticker": "CVS",
+     "name": "CVS",
+     "price": 83.76,
+     "priceDate": "2026-12-09",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": null
+    },
+    {
+     "ticker": "UNH",
+     "name": "UNH",
+     "price": 359.68,
+     "priceDate": "2026-12-09",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": null
+    },
+    {
+     "ticker": "ELV",
+     "name": "Elevance Health",
+     "price": 387.73,
+     "priceDate": "2026-12-09",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": "NOT_REVIEWED"
+    }
+   ],
+   "etf": [
+    {
+     "ticker": "SPY",
+     "name": "SPDR S&P 500 ETF Trust",
+     "price": 724.75,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "SUPPORT",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.1644,
+      "months": 24,
+      "annual": -0.0859
+     },
+     "base": {
+      "native": 0.2233,
+      "months": 24,
+      "annual": 0.106
+     },
+     "bull": {
+      "native": 0.5262,
+      "months": 24,
+      "annual": 0.2354
+     },
+     "priceImplies": {
+      "metric": "S&P 500 바텀업 forward 12개월 EPS (SPY 1주 환산)",
+      "metricPeriod": "NTM 2026-12~2027-11 (CY2027 대부분)",
+      "metricValue": 42.17,
+      "impliedMultiple": 17.2
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 1,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.0005
+    },
+    {
+     "ticker": "QQQ",
+     "name": "Invesco QQQ Trust, Series 1",
+     "price": 653.69,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2108,
+      "months": 24,
+      "annual": -0.1116
+     },
+     "base": {
+      "native": 0.2424,
+      "months": 24,
+      "annual": 0.1146
+     },
+     "bull": {
+      "native": 0.7126,
+      "months": 24,
+      "annual": 0.3086
+     },
+     "priceImplies": {
+      "metric": "QQQ 1주로 환산한 Nasdaq-100 합산 forward 12개월 EPS",
+      "metricPeriod": "NTM 2026-12~2027-11(대략 CY2027)",
+      "metricValue": 35.7,
+      "impliedMultiple": 18.2
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.0061
+    },
+    {
+     "ticker": "SPMO",
+     "name": "Invesco S&P 500 Momentum ETF",
+     "price": 127.56,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.211,
+      "months": 36,
+      "annual": -0.076
+     },
+     "base": {
+      "native": 0.2736,
+      "months": 36,
+      "annual": 0.084
+     },
+     "bull": {
+      "native": 0.6519,
+      "months": 36,
+      "annual": 0.1821
+     },
+     "priceImplies": {
+      "metric": "SPMO 1주당 구성종목 합산 forward 12개월 EPS(look-through)",
+      "metricPeriod": "NTM 2026-12~2027-11(사실상 CY2027)",
+      "metricValue": 7.02,
+      "impliedMultiple": 17.91
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 3,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.015
+    }
+   ]
+  },
+  "US_ENERGY_POWER": {
+   "driver": "commodity price deck, data-center power demand vs supply additions",
+   "members": [
+    {
+     "ticker": "EOG",
+     "name": "EOG Resources",
+     "price": 150.11,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "OBSERVE",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 3,
+     "action": "OBSERVE",
+     "bear": {
+      "native": -0.3179,
+      "months": 24,
+      "annual": -0.1741
+     },
+     "base": {
+      "native": 0.1257,
+      "months": 24,
+      "annual": 0.061
+     },
+     "bull": {
+      "native": 0.3314,
+      "months": 24,
+      "annual": 0.1539
+     },
+     "priceImplies": {
+      "metric": "NTM FCF/주(USD), EV 기준 배수",
+      "metricPeriod": "NTM 2027-01~12(FY2027)",
+      "metricValue": 12.9,
+      "impliedMultiple": 11.9
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.0026
+    },
+    {
+     "ticker": "VST",
+     "name": "Vistra Corp.",
+     "price": 137.04,
+     "priceDate": "2026-12-09",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": "NOT_REVIEWED"
+    },
+    {
+     "ticker": "APA",
+     "name": "APA Corporation",
+     "price": 44.89,
+     "priceDate": "2026-12-09",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": "GROUP_ONLY"
+    },
+    {
+     "ticker": "PSX",
+     "name": "Phillips 66",
+     "price": 249.67,
+     "priceDate": "2026-12-09",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": "GROUP_ONLY"
+    }
+   ],
+   "etf": [
+    {
+     "ticker": "SPY",
+     "name": "SPDR S&P 500 ETF Trust",
+     "price": 724.75,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "SUPPORT",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.1644,
+      "months": 24,
+      "annual": -0.0859
+     },
+     "base": {
+      "native": 0.2233,
+      "months": 24,
+      "annual": 0.106
+     },
+     "bull": {
+      "native": 0.5262,
+      "months": 24,
+      "annual": 0.2354
+     },
+     "priceImplies": {
+      "metric": "S&P 500 바텀업 forward 12개월 EPS (SPY 1주 환산)",
+      "metricPeriod": "NTM 2026-12~2027-11 (CY2027 대부분)",
+      "metricValue": 42.17,
+      "impliedMultiple": 17.2
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 1,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.0005
+    },
+    {
+     "ticker": "QQQ",
+     "name": "Invesco QQQ Trust, Series 1",
+     "price": 653.69,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2108,
+      "months": 24,
+      "annual": -0.1116
+     },
+     "base": {
+      "native": 0.2424,
+      "months": 24,
+      "annual": 0.1146
+     },
+     "bull": {
+      "native": 0.7126,
+      "months": 24,
+      "annual": 0.3086
+     },
+     "priceImplies": {
+      "metric": "QQQ 1주로 환산한 Nasdaq-100 합산 forward 12개월 EPS",
+      "metricPeriod": "NTM 2026-12~2027-11(대략 CY2027)",
+      "metricValue": 35.7,
+      "impliedMultiple": 18.2
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.0061
+    },
+    {
+     "ticker": "SPMO",
+     "name": "Invesco S&P 500 Momentum ETF",
+     "price": 127.56,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.211,
+      "months": 36,
+      "annual": -0.076
+     },
+     "base": {
+      "native": 0.2736,
+      "months": 36,
+      "annual": 0.084
+     },
+     "bull": {
+      "native": 0.6519,
+      "months": 36,
+      "annual": 0.1821
+     },
+     "priceImplies": {
+      "metric": "SPMO 1주당 구성종목 합산 forward 12개월 EPS(look-through)",
+      "metricPeriod": "NTM 2026-12~2027-11(사실상 CY2027)",
+      "metricValue": 7.02,
+      "impliedMultiple": 17.91
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 3,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.015
+    }
+   ]
+  },
+  "US_INDUSTRIAL_HW": {
+   "driver": "margin repair and cash normalisation; product cycles",
+   "members": [
+    {
+     "ticker": "SWK",
+     "name": "Stanley Black & Decker",
+     "price": 106.98,
+     "priceDate": "2026-12-09",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": "GROUP_ONLY"
+    },
+    {
+     "ticker": "HPE",
+     "name": "Hewlett Packard Enterprise",
+     "price": 47.15,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "OBSERVE",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 3,
+     "action": "OBSERVE",
+     "bear": {
+      "native": -0.362,
+      "months": 12,
+      "annual": -0.362
+     },
+     "base": {
+      "native": 0.083,
+      "months": 12,
+      "annual": 0.083
+     },
+     "bull": {
+      "native": 0.531,
+      "months": 12,
+      "annual": 0.531
+     },
+     "priceImplies": {
+      "metric": "non-GAAP 희석 EPS(SBC 제외 정의)",
+      "metricPeriod": "FY2027(2026-11~2027-10, 기준일 NTM과 1개월 차이)",
+      "metricValue": 5.2,
+      "impliedMultiple": 9.07
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "SUFFICIENT",
+     "openFactChecks": 2,
+     "noRerating": "현재 9.07배를 유지하면 12개월 수익은 FY28 EPS 성장 + 배당 1.4%다. base(FY28 EPS 5.60달러, +7.7%)에서는 약 +9.1%(9.07배 적용, 51.79달러 + 0.68달러)로 SPY 가정치 +8~10%와 비슷하고 우위는 없다. 자사주 순감소 약 3%는 이미 이 EPS에 들어 있다. SBC 차감 FCF 수익률 7.0%는 S&P 500의 이익 수익률(1/17.5 ≈ 5.7%, 현금흐름 기준 아님)보다 높지만, 그 현금 일부는 경기적 메모리 전가 이익이다. 따라서 배수 확대 없이 ETF를 확실히 앞선다고 말할 수 없다.",
+     "referencePriceDate": "2026-12-09",
+     "repriced": 0.0
+    },
+    {
+     "ticker": "HAS",
+     "name": "Hasbro",
+     "price": 120.2,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "PRICE_UNATTRACTIVE",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 4,
+     "action": "AVOID",
+     "bear": {
+      "native": -0.354,
+      "months": 24,
+      "annual": -0.1963
+     },
+     "base": {
+      "native": 0.138,
+      "months": 24,
+      "annual": 0.0668
+     },
+     "bull": {
+      "native": 0.469,
+      "months": 24,
+      "annual": 0.212
+     },
+     "priceImplies": {
+      "metric": "조정 희석 EPS (forward NTM)",
+      "metricPeriod": "FY2027 (NTM 2027-01~12)",
+      "metricValue": 7.0,
+      "impliedMultiple": 17.2
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "SUFFICIENT",
+     "openFactChecks": 2,
+     "noRerating": "오늘의 forward 17.2배를 유지하면 FY2029 EPS $8.2 × 17.2 = $141.0에 배당 $5.60을 더해 24개월 누적 약 +22.0%(연 약 10.5%)다. SPY 가정치(연 약 8%)를 조금 넘는다. 다만 이 경로는 2026년 정점 마진 국면의 배수가 유지된다는 전제가 필요하고, 하방(-35%)이 ETF보다 훨씬 크다. 그래서 배수 확대 없이 ETF보다 확실히 낫다고 보지 않는다.",
+     "referencePriceDate": "2026-12-09",
+     "repriced": 0.0
+    },
+    {
+     "ticker": "QCOM",
+     "name": "QCOM",
+     "price": 160.97,
+     "priceDate": "2026-12-09",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": null
+    },
+    {
+     "ticker": "TTWO",
+     "name": "TTWO",
+     "price": 240.51,
+     "priceDate": "2026-12-09",
+     "analysed": false,
+     "status": null,
+     "reviewDepth": null,
+     "level": null,
+     "action": null
+    }
+   ],
+   "etf": [
+    {
+     "ticker": "SPY",
+     "name": "SPDR S&P 500 ETF Trust",
+     "price": 724.75,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "SUPPORT",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.1644,
+      "months": 24,
+      "annual": -0.0859
+     },
+     "base": {
+      "native": 0.2233,
+      "months": 24,
+      "annual": 0.106
+     },
+     "bull": {
+      "native": 0.5262,
+      "months": 24,
+      "annual": 0.2354
+     },
+     "priceImplies": {
+      "metric": "S&P 500 바텀업 forward 12개월 EPS (SPY 1주 환산)",
+      "metricPeriod": "NTM 2026-12~2027-11 (CY2027 대부분)",
+      "metricValue": 42.17,
+      "impliedMultiple": 17.2
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 1,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.0005
+    },
+    {
+     "ticker": "QQQ",
+     "name": "Invesco QQQ Trust, Series 1",
+     "price": 653.69,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2108,
+      "months": 24,
+      "annual": -0.1116
+     },
+     "base": {
+      "native": 0.2424,
+      "months": 24,
+      "annual": 0.1146
+     },
+     "bull": {
+      "native": 0.7126,
+      "months": 24,
+      "annual": 0.3086
+     },
+     "priceImplies": {
+      "metric": "QQQ 1주로 환산한 Nasdaq-100 합산 forward 12개월 EPS",
+      "metricPeriod": "NTM 2026-12~2027-11(대략 CY2027)",
+      "metricValue": 35.7,
+      "impliedMultiple": 18.2
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.0061
+    },
+    {
+     "ticker": "SPMO",
+     "name": "Invesco S&P 500 Momentum ETF",
+     "price": 127.56,
+     "priceDate": "2026-12-09",
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V2",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.211,
+      "months": 36,
+      "annual": -0.076
+     },
+     "base": {
+      "native": 0.2736,
+      "months": 36,
+      "annual": 0.084
+     },
+     "bull": {
+      "native": 0.6519,
+      "months": 36,
+      "annual": 0.1821
+     },
+     "priceImplies": {
+      "metric": "SPMO 1주당 구성종목 합산 forward 12개월 EPS(look-through)",
+      "metricPeriod": "NTM 2026-12~2027-11(사실상 CY2027)",
+      "metricValue": 7.02,
+      "impliedMultiple": 17.91
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 3,
+     "noRerating": null,
+     "referencePriceDate": "2026-12-08",
+     "repriced": -0.015
+    }
+   ]
+  }
+ }
+}

@@ -48,7 +48,7 @@ CLUSTER_METHOD = {"AI_MEMORY": "MEMORY", "BANK": "BANK", "BANKS": "BANK", "SHIPB
                   "AI_INFRA_POWER_COOLING": "POWER_EQUIPMENT", "AI_COMPUTE": "PLATFORM_SOFTWARE"}
 
 
-ARM = {"knowledge": True}  # False: the paired no-research-knowledge arm (same prompt, budget, tickers, validator)
+ARM = {"knowledge": True, "web": True, "repeat": None}  # False: the paired no-research-knowledge arm (same prompt, budget, tickers, validator)
 
 
 def set_prompt_version(v: str) -> None:
@@ -68,7 +68,8 @@ def _mod(name, path):
 
 
 def arm_suffix() -> str:
-    return "" if ARM["knowledge"] else "-noknowledge"
+    return (("" if ARM["knowledge"] else "-noknowledge") + ("" if ARM.get("web", True) else "-noweb")
+            + (f"-r{ARM['repeat']}" if ARM.get("repeat") else ""))
 
 
 def record_dir(as_of: str) -> Path:
@@ -122,6 +123,23 @@ def context(manifest_path: Path) -> dict:
                         {"route": route, "metric": v[1], "value": x.value, "mktPct": round(x.mktPct, 4),
                          "indPct": round(x.indPct, 4) if x.indPct == x.indPct else None, "evidenceLevel": v[3],
                          "meaning": v[4]})
+    private = (m.get("privateInputs") or {}).get("discoverySnapshot")
+    if private and (ROOT / private).exists():
+        # Codex v4 full-roster snapshot (vendor-derived, kept outside git): quant facts for names the in-repo scan
+        # does not cover (US beyond PRIMARY 100). The in-repo scan row wins where both exist.
+        ctx["scan"] = ctx["scan"] or {}
+        for row in load_json(ROOT / private)["rows"]:
+            t = row["ticker"]
+            if t in ctx["scan"] or not row.get("eligible"):
+                continue
+            ctx["scan"][t] = {"ticker": t, "name": row.get("name"), "industry": row.get("industry"),
+                              "marketCap": row.get("marketCap"), "source": "codex discovery snapshot v4 (private input)",
+                              "filing": row.get("filing"),
+                              "metrics": {k: {f: v.get(f) for f in ("value", "basis", "asOf", "market", "industry",
+                                                                     "prior", "change", "qualification")}
+                                          for k, v in row["metrics"].items() if v.get("value") is not None}}
+            ctx["routesOf"][t] = [{"route": "CODEX_" + rt, "status": x["status"], "triggers": x["triggers"],
+                                   "events": x["events"]} for rt, x in row.get("discovery", {}).items()]
     if m["inputs"].get("factChecks"):
         for c in load_json(ROOT / m["inputs"]["factChecks"])["checks"]:
             ctx["factChecks"].setdefault(c["ticker"], []).append(
@@ -137,6 +155,8 @@ def industry_method(row: dict, thesis: dict | None) -> str:
         return CLUSTER_METHOD[cl]
     if row.get("accountingClass") == "INSURANCE":  # #424 accounting class (scan row): an insurer is not a bank
         return "INSURANCE"
+    if re.search(r"조선|마린|중공업|미포|Ocean", row.get("name") or ""):  # shipbuilding and marine engines/equipment
+        return "SHIPBUILDING"
     ind = (row.get("industry") or row.get("sector") or "").upper()
     for key, meth in (("BANK", "BANK"), ("FINANC", "BANK"), ("INSUR", "INSURANCE"), ("ENERGY", "ENERGY_E&P"),
                       ("HEALTH", "PHARMA"), ("PHARMA", "PHARMA"), ("TRANSPORT", "SHIPBUILDING"),
@@ -253,18 +273,23 @@ def packet_v3(ctx, ticker, reason, r, th, kp, meth, px, region, alts, look, etf)
     facts = {"discovery": routes or [{"route": "INDEPENDENT_OR_PRIOR_THESIS", "note": "no scan route; queued by " + (reason or "prior thesis")}],
              "quantPosition": scan_row or None,
              "verifiedFacts": ctx.get("factChecks", {}).get(ticker, [])}
+    # v5 fairness: holdings, look-through, the prior thesis and the trigger are FACTS and go to both arms; only the
+    # Investment Lab research knowledge (applicable ledger entries and the industry method guide) differs.
     base = {"asOf": ctx["asOf"], "ticker": ticker, "name": r.get("name"), "region": region,
             "assetType": "ETF" if etf else "STOCK", "priceRef": px, "alternatives": alts, "industryMethod": meth,
-            "facts": facts}
+            "facts": facts, "trigger": reason, "lookThrough": look, "priorThesis": th,
+            "priorDecision": {k: r["directBook"].get(k) for k in ("level", "status", "action", "conditions", "falsifiers")}
+            if r.get("directBook") else None}
+    if not ARM.get("web", True):
+        base["sourcePolicy"] = ("NO_NEW_SOURCES: no web tools in this run. Use only the facts in this packet and the "
+                                "sources already cited in priorThesis; cite those sources, add none.")
     if not ARM["knowledge"]:
         return {"schema": "analysis-packet-v3-noknowledge", **base}
     lt = max([v for v in look.values() if isinstance(v, (int, float))] or [0.0]) or None
     items = know.packet_items({**r, **scan_row}, meth, routes, lt, base["assetType"])
-    return {"schema": "analysis-packet-v3", **base, "trigger": reason, "lookThrough": look,
+    return {"schema": "analysis-packet-v3", **base,
             "industryMethodGuide": kp["industryMethods"].get(meth, kp["industryMethods"]["GENERIC"]),
-            "applicableKnowledge": items, "priorThesis": th,
-            "priorDecision": {k: r["directBook"].get(k) for k in ("level", "status", "action", "conditions", "falsifiers")}
-            if r.get("directBook") else None}
+            "applicableKnowledge": items}
 
 
 def validate_v3(a: dict, pkt: dict) -> list[str]:
@@ -515,9 +540,10 @@ def build_overlay(as_of: str, ctx=None) -> Path:
 
 # ------------------------------------------------------------------------------------------ runner
 def run_claude_cli(prompt_text: str, timeout: int = 1800, max_turns: int = 60) -> dict:
-    """Headless Claude Code in an empty directory: web tools only, no repository, no MCP servers."""
+    """Headless Claude Code in an empty directory: web tools only (none in the no-web arm), no repository, no MCP."""
+    tools = "WebSearch,WebFetch" if ARM.get("web", True) else ""
     with tempfile.TemporaryDirectory() as tmp:
-        cmd = ["claude", "-p", prompt_text, "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch",
+        cmd = ["claude", "-p", prompt_text, "--tools", tools, "--allowedTools", tools,
                "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}', "--setting-sources", "",
                "--output-format", "json", "--max-turns", str(max_turns)]
         res = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=timeout)
@@ -601,8 +627,13 @@ def main(argv=None) -> None:
     ap.add_argument("--prompt-version", default="v2", choices=["v2", "v3"])
     ap.add_argument("--no-knowledge", action="store_true",
                     help="paired control arm: strip research knowledge, routes and prior theses from the packet")
+    ap.add_argument("--no-web", action="store_true",
+                    help="no web tools: the agent works from the packet and the prior thesis's sources only")
+    ap.add_argument("--repeat", type=int, default=None, help="repeat index for a paired run (own record folder)")
     a = ap.parse_args(argv)
     ARM["knowledge"] = not a.no_knowledge
+    ARM["web"] = not a.no_web
+    ARM["repeat"] = a.repeat
     set_prompt_version(a.prompt_version)
     ctx = context(Path(a.manifest))
     if a.mode == "overlay":
