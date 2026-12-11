@@ -162,7 +162,7 @@ def industry_method(row: dict, thesis: dict | None) -> str:
         return "SHIPBUILDING"
     ind = (row.get("industry") or row.get("sector") or "").upper()
     for key, meth in (("BANK", "BANK"), ("FINANC", "BANK"), ("INSUR", "INSURANCE"), ("ENERGY", "ENERGY_E&P"),
-                      ("HEALTH", "PHARMA"), ("PHARMA", "PHARMA"), ("TRANSPORT", "SHIPBUILDING"),
+                      ("HEALTH", "PHARMA"), ("PHARMA", "PHARMA"), ("TRANSPORT", "GENERIC"),  # shipping and logistics are not shipbuilding (v5: 팬오션)
                       ("COMMUNICATION", "TELECOM_UTILITY"), ("UTIL", "TELECOM_UTILITY"),
                       ("CONSUMER", "CONSUMER"), ("FOOD", "CONSUMER"), ("TECH", "PLATFORM_SOFTWARE")):
         if key in ind:

@@ -22,7 +22,7 @@
  "thesisOverlays": [
   "research/integrated_decision_tool_v1/theses-overlay-20261209.json",
   "research/integrated_decision_tool_v1/theses-overlay-20261209-v2.json",
-  "research/integrated_decision_tool_v1/theses-overlay-20261210-v3.json"
+  "research/integrated_decision_tool_v1/theses-overlay-20261210-v5.json"
  ],
  "previousPortfolio": {
   "path": "research/active_alpha_portfolio_v1/orders-20261208.json",
@@ -34,7 +34,7 @@
    "US": []
   }
  },
- "note": "v5: same as v4 plus the private full-roster snapshot for analysis packets, a superset price file (same closes), and the v5 analysis overlay once written.",
+ "note": "v5: same as v4 plus the private full-roster snapshot for analysis packets, a superset price file (same closes), and the v5 analysis overlay once written. | v5 overlay = all 2026-12-10 v3 knowledge-arm records (v4 12 + v5 8); the v4 overlay file is left as v4 produced it.",
  "privateInputs": {
   "discoverySnapshot": "../outputs/codex-discovery-v4/snapshot-claude-rebuild.json",
   "note": "Codex v4 snapshot rebuilt by Claude from discovery_snapshot.py (Finnhub PIT shards on signal-history 2023-2026, caps from us-book-20261207, Yahoo windows fetched 2026-12-10). Vendor-derived; kept outside git. analyze.py reads it for quant facts of names outside the in-repo scan; decide.py does not read it."

@@ -99,11 +99,38 @@
      "name": "iM금융지주",
      "price": 16630.0,
      "priceDate": "2026-12-10",
-     "analysed": false,
-     "status": null,
-     "reviewDepth": null,
-     "level": null,
-     "action": "GROUP_ONLY"
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.197,
+      "months": 24,
+      "annual": -0.1039
+     },
+     "base": {
+      "native": 0.282,
+      "months": 24,
+      "annual": 0.1323
+     },
+     "bull": {
+      "native": 0.712,
+      "months": 24,
+      "annual": 0.3084
+     },
+     "priceImplies": {
+      "metric": "보통주 귀속 EPS (지배순이익 − 신종자본증권 이자 추정 250억원, 희석 주식 수)",
+      "metricPeriod": "FY2027 (NTM 2027-01~12)",
+      "metricValue": 3105,
+      "impliedMultiple": 5.36
+     },
+     "cyclePosition": "MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": "오늘의 FY2027 forward P/E 5.36배를 FY2029 EPS 3,570원에 그대로 적용하면 주가는 약 19,135원이다. 누적배당 1,680원을 더한 24개월 총수익은 약 +25%(연 약 12%)다. 가정한 KODEX 200 장애물 연 8~9%(24개월 약 18%)보다 높다. 이 우위는 연 4~5% 이익 증가와 연 3% 자사주 소각이 실현될 때만 성립한다. 이익이 2026년 수준(약 4,650억원)에 정체하고 소각이 연 2%에 그치면 EPS 약 2,930원, 주가 약 15,700원, 총수익 약 +4%로 ETF에 못 미친다.",
+     "referencePriceDate": "2026-12-10",
+     "repriced": 0.0
     },
     {
      "ticker": "316140.KS",
@@ -653,11 +680,38 @@
      "name": "팬오션",
      "price": 5750.0,
      "priceDate": "2026-12-10",
-     "analysed": false,
-     "status": null,
-     "reviewDepth": null,
-     "level": null,
-     "action": "GROUP_ONLY"
+     "analysed": true,
+     "status": "OBSERVE",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 3,
+     "action": "OBSERVE",
+     "bear": {
+      "native": -0.292,
+      "months": 12,
+      "annual": -0.292
+     },
+     "base": {
+      "native": 0.094,
+      "months": 12,
+      "annual": 0.094
+     },
+     "bull": {
+      "native": 0.496,
+      "months": 12,
+      "annual": 0.496
+     },
+     "priceImplies": {
+      "metric": "지배주주 EPS(분석가 추정)",
+      "metricPeriod": "FY2027 (NTM 2027-01~12)",
+      "metricValue": 1050,
+      "impliedMultiple": 5.5
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": "오늘의 배수(PBR 약 0.53배, TTM P/E 약 6.6배)를 그대로 두면 기간 말 BPS 약 11,700원 × 0.53 ≈ 6,200원에 배당 약 180원이 더해져 총수익 약 +11%다. FY2028 EPS 940원 × 6.5배 기준으로는 +9.4%다. KODEX 200 가정치 약 10%와 사실상 같아 ETF보다 낫다고 말할 수 없다. 게다가 이 수익도 FY2028 이익이 2026E의 약 90%를 지킨다는 전제가 있어야 나온다.",
+     "referencePriceDate": "2026-12-10",
+     "repriced": 0.0
     }
    ],
    "etf": [
@@ -747,11 +801,38 @@
      "name": "삼양식품",
      "price": 1244000.0,
      "priceDate": "2026-12-10",
-     "analysed": false,
-     "status": null,
-     "reviewDepth": null,
-     "level": null,
-     "action": "GROUP_ONLY"
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.362,
+      "months": 24,
+      "annual": -0.2013
+     },
+     "base": {
+      "native": 0.238,
+      "months": 24,
+      "annual": 0.1127
+     },
+     "bull": {
+      "native": 1.03,
+      "months": 24,
+      "annual": 0.4248
+     },
+     "priceImplies": {
+      "metric": "지배주주 EPS (forward NTM)",
+      "metricPeriod": "FY2027 (NTM 2027-01~12)",
+      "metricValue": 89000,
+      "impliedMultiple": 14.0
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": "오늘의 배수 14.0배를 유지하면 기준 시나리오 24개월 총수익은 +23.8%(연 약 11.3%)다. 구성은 EPS가 89,000원(FY2027)에서 104,500원(FY2029)으로 늘고, 순현금 약 6만원/주와 누적배당 약 1.7만원/주가 더해진 것이다. 이 수치가 KODEX 200보다 나은지는 KOSPI 경로에 달려 있다. KODEX 200의 24개월 수익이 +20% 이하면 삼양이 앞선다. 증권사 KOSPI 목표 범위 중간 이상(+40% 이상)이면 배수 확대 없이는 뒤진다. 같은 수익에 필요한 FY2029 EPS는 약 118,900원(연 15.6% 성장)이다. 따라서 배수 확대 없이도 '확실히 우월하다'고 말할 수 없다.",
+     "referencePriceDate": "2026-12-10",
+     "repriced": 0.0
     },
     {
      "ticker": "271560.KS",
@@ -928,11 +1009,38 @@
      "name": "현대건설",
      "price": 80300.0,
      "priceDate": "2026-12-10",
-     "analysed": false,
-     "status": null,
-     "reviewDepth": null,
-     "level": null,
-     "action": "GROUP_ONLY"
+     "analysed": true,
+     "status": "OBSERVE",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 3,
+     "action": "OBSERVE",
+     "bear": {
+      "native": -0.362,
+      "months": 24,
+      "annual": -0.2013
+     },
+     "base": {
+      "native": 0.118,
+      "months": 24,
+      "annual": 0.0574
+     },
+     "bull": {
+      "native": 0.746,
+      "months": 24,
+      "annual": 0.3214
+     },
+     "priceImplies": {
+      "metric": "12개월 선행 지배주주 BPS 대비 P/B (교차 점검: 2027E 지배주주 EPS 대비 P/E)",
+      "metricPeriod": "NTM 2026-11~2027-10 (대신증권이 목표가 산정에 쓴 12개월 선행 BPS)",
+      "metricValue": 80000,
+      "impliedMultiple": 1.0
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": "오늘의 P/B 약 1.0배를 유지하면 24개월 뒤 가치는 선행 BPS 88,100원 + 누적 배당 1,700원이고, 수익률은 +11.8%(연 약 5.7%)다. ETF 기준선 +15%(가정)에 약 3%p 못 미친다. 기준선을 맞추려면 2027~2029년 지배주주 EPS가 연평균 약 5,500원(ROE 약 7%) 이상이어야 한다. 게다가 1.0배 자체가 정당 P/B 약 0.6배 위에 원전 옵션을 얹은 값이다. 옵션이 사라지면 '배수 유지'가 아니라 축소가 된다. 따라서 배수 확대 없이 ETF보다 낫다고 볼 근거는 없다.",
+     "referencePriceDate": "2026-12-10",
+     "repriced": 0.0
     }
    ],
    "etf": [
@@ -1406,14 +1514,41 @@
     },
     {
      "ticker": "CVS",
-     "name": "CVS",
+     "name": "CVS Health Corporation",
      "price": 83.76,
      "priceDate": "2026-12-09",
-     "analysed": false,
-     "status": null,
-     "reviewDepth": null,
-     "level": null,
-     "action": null
+     "analysed": true,
+     "status": "OBSERVE",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 3,
+     "action": "REVIEW_BEFORE_BUY",
+     "bear": {
+      "native": -0.2381,
+      "months": 24,
+      "annual": -0.1271
+     },
+     "base": {
+      "native": 0.1637,
+      "months": 24,
+      "annual": 0.0787
+     },
+     "bull": {
+      "native": 0.5081,
+      "months": 24,
+      "annual": 0.228
+     },
+     "priceImplies": {
+      "metric": "조정 희석 EPS (회사 정의)",
+      "metricPeriod": "FY2027 (NTM 2027-01~12, 회사 하한)",
+      "metricValue": 8.65,
+      "impliedMultiple": 9.68
+     },
+     "cyclePosition": "BELOW_MID",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": "오늘의 배수(2027 하한 기준 약 9.7배)를 FY2029 기준 시나리오 EPS $9.7에 적용하면 주가는 약 $94이다. 배당 $5.32를 더한 2년 총수익은 약 +18.6%(연 약 8.9%)다. 기준 시나리오 배수 9.5배로는 +16.4%다. SPY 가정(2년 약 +23%, forward P/E 17.7배 유지에 EPS 연 약 10%)보다 4~7%p 낮다. 배수 확대 없이 ETF를 이기려면 FY2029 EPS가 약 $10.1 이상이어야 하고, 그러려면 2028 Star 역풍을 대부분 상쇄해야 한다. 현재 근거로는 기준 경로가 아니다.",
+     "referencePriceDate": "2026-12-09",
+     "repriced": 0.0
     },
     {
      "ticker": "UNH",
@@ -1601,11 +1736,38 @@
      "name": "Vistra Corp.",
      "price": 137.04,
      "priceDate": "2026-12-09",
-     "analysed": false,
-     "status": null,
-     "reviewDepth": null,
-     "level": null,
-     "action": "NOT_REVIEWED"
+     "analysed": true,
+     "status": "CONDITIONAL",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 2,
+     "action": "OBSERVE_UNTIL_CONDITIONS",
+     "bear": {
+      "native": -0.2711,
+      "months": 24,
+      "annual": -0.1462
+     },
+     "base": {
+      "native": 0.2616,
+      "months": 24,
+      "annual": 0.1232
+     },
+     "bull": {
+      "native": 0.8527,
+      "months": 24,
+      "annual": 0.3611
+     },
+     "priceImplies": {
+      "metric": "조정 FCFbG/희석주식 (보통주 기준, 우선주 배당 미차감)",
+      "metricPeriod": "FY2027 (NTM 2027-01~12)",
+      "metricValue": 14.2,
+      "impliedMultiple": 9.65
+     },
+     "cyclePosition": "ABOVE_MID",
+     "evidence": "SUFFICIENT",
+     "openFactChecks": 2,
+     "noRerating": "현재 NTM 배수 9.65배를 그대로 쓰면 기준 FY2029 주당 FCFbG 18달러에서 주가 173.7달러다. 배당 1.89달러를 더하면 24개월 총수익 약 +28%로, SPY 가정 +20%보다 약 8%p 높다. 반대로 주당 FCF가 16.8달러에 못 미치면(연 9% 미만 성장) 배수 확대 없이는 SPY에 뒤진다. 2027년 지표는 헤지로 거의 확정돼 있다. 그래서 배수 확대 없는 초과수익은 2028~29년 성장분(Cogentrix, PPA, 매입)에 달려 있다.",
+     "referencePriceDate": "2026-12-09",
+     "repriced": 0.0
     },
     {
      "ticker": "APA",
@@ -1839,25 +2001,79 @@
     },
     {
      "ticker": "QCOM",
-     "name": "QCOM",
+     "name": "QUALCOMM Incorporated",
      "price": 160.97,
      "priceDate": "2026-12-09",
-     "analysed": false,
-     "status": null,
-     "reviewDepth": null,
-     "level": null,
-     "action": null
+     "analysed": true,
+     "status": "PRICE_UNATTRACTIVE",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 4,
+     "action": "AVOID",
+     "bear": {
+      "native": -0.3576,
+      "months": 24,
+      "annual": -0.1985
+     },
+     "base": {
+      "native": 0.1779,
+      "months": 24,
+      "annual": 0.0853
+     },
+     "bull": {
+      "native": 0.6823,
+      "months": 24,
+      "annual": 0.297
+     },
+     "priceImplies": {
+      "metric": "non-GAAP 희석 EPS (SBC 제외, 희석 주식 수 반영)",
+      "metricPeriod": "NTM 2026-12~2027-11 ≈ FY2027(2026-10~2027-09) 컨센서스",
+      "metricValue": 9.7,
+      "impliedMultiple": 16.6
+     },
+     "cyclePosition": "BELOW_MID",
+     "evidence": "SUFFICIENT",
+     "openFactChecks": 1,
+     "noRerating": "오늘 배수(FY27 non-GAAP EPS 기준 16.6x)를 기준 시나리오 FY29 EPS $12.8에 그대로 적용하면 기간 말 주가는 $212.5 − $10 = $202.5이고, 배당 $7.6를 더해 +30.5%(24개월, 연 약 14%)로 SPY 추정 +22%보다 높다. 그러나 16.6x는 일시적으로 감소한 이익에 붙은 배수다. 지금 가격을 FY28 컨센서스로 보면 약 13.3x에 불과하다. 회복한 이익에 같은 배수가 유지된다고 가정하는 것은 사실상 재평가에 해당한다. 회복 국면의 이익에 역사 중간값 15x를 적용하면 +17.8%로 ETF에 못 미친다. 배수 확대 없이 ETF를 넘으려면 FY29 EPS가 $13.25 이상(15x 기준)이어야 하고, 이는 데이터센터 $10B 이상이 실현돼야 가능하다.",
+     "referencePriceDate": "2026-12-09",
+     "repriced": 0.0
     },
     {
      "ticker": "TTWO",
-     "name": "TTWO",
+     "name": "Take-Two Interactive Software, Inc.",
      "price": 240.51,
      "priceDate": "2026-12-09",
-     "analysed": false,
-     "status": null,
-     "reviewDepth": null,
-     "level": null,
-     "action": null
+     "analysed": true,
+     "status": "PRICE_UNATTRACTIVE",
+     "reviewDepth": "AGENT_ANALYSIS_V3",
+     "level": 4,
+     "action": "AVOID",
+     "bear": {
+      "native": -0.4927,
+      "months": 24,
+      "annual": -0.2878
+     },
+     "base": {
+      "native": 0.0353,
+      "months": 24,
+      "annual": 0.0175
+     },
+     "bull": {
+      "native": 0.501,
+      "months": 24,
+      "annual": 0.2252
+     },
+     "priceImplies": {
+      "metric": "주주 EPS (애널리스트 조정 EPS − 세후 SBC/주)",
+      "metricPeriod": "NTM 2026-12~2027-11 (대체로 FY28 = 2027-04~2028-03)",
+      "metricValue": 9.6,
+      "impliedMultiple": 25.1
+     },
+     "cyclePosition": "PEAK",
+     "evidence": "PARTIAL_SECONDARY_SOURCES",
+     "openFactChecks": 2,
+     "noRerating": "오늘 NTM 주주 EPS 배수 약 25.1x를 2028-12까지 유지하고 기준 이익(CY2029 주주 EPS $10.5)과 순현금 $18/주를 적용하면 주가는 $280.5다. 24개월 총수익 +16.6%, 연 약 8%다. 대형주 ETF 기준 수익률(연 7~9%, 내 가정)과 비슷한 수준이다. 배수가 유지돼도 ETF보다 낫다고 보기 어렵다. 단일 IP 집중으로 하방이 깊다는 점(bear −49%)을 고려하면 위험 대비 열위다.",
+     "referencePriceDate": "2026-12-09",
+     "repriced": 0.0
     }
    ],
    "etf": [

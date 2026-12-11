@@ -11,7 +11,7 @@
 | KB금융 (105560.KS) | SUPPORT | 1 | -7% | +18% | +42% | 12M +18% | 보통주 EPS(신종자본 배당 차감, 희석 효과 미미) 19400 x7.98 | ABOVE_MID | 0 |
 | 신한지주 (055550.KS) | CONDITIONAL | 2 | -8% | +13% | +29% | 24M +28% | 12개월 선행 BPS(원, 지배주주 보통주 기준, 신종자본증권 제외) 137000 x0.68 | MID | 2 |
 | 하나금융지주 (086790.KS) | 미분석 | 3 |  |  |  |  |  |  |  |
-| iM금융지주 (139130.KS) | 미분석 |  |  |  |  |  |  |  |  |
+| iM금융지주 (139130.KS) | CONDITIONAL | 2 | -10% | +13% | +31% | 24M +28% | 보통주 귀속 EPS (지배순이익 − 신종자본증권 이자 추정 250억원, 희석 주식 수) 3105 x5.36 | MID | 2 |
 | 우리금융지주 (316140.KS) | 미분석 |  |  |  |  |  |  |  |  |
 | KODEX 200 (069500.KS) | SUPPORT | 2 | -11% | +6% | +19% | 24M +13% | KOSPI200 합산 forward EPS (KODEX 200 좌당 환산, ≈지수포인트×100) 22000  | PEAK | 0 |
 
@@ -51,7 +51,7 @@
 | HD현대마린솔루션 (443060.KS) | 미분석 |  |  |  |  |  |  |  |  |
 | 한화오션 (042660.KS) | 미분석 | 5 |  |  |  |  |  |  |  |
 | HD현대일렉트릭 (267260.KS) | CONDITIONAL | 2 | -39% | +12% | +71% | 12M +12% | 지배주주 EPS(KRW), forward 33507 x15.13 | ABOVE_MID | 1 |
-| 팬오션 (028670.KS) | 미분석 |  |  |  |  |  |  |  |  |
+| 팬오션 (028670.KS) | OBSERVE | 3 | -29% | +9% | +50% | 12M +9% | 지배주주 EPS(분석가 추정) 1050 x5.5 | ABOVE_MID | 2 |
 | KODEX 200 (069500.KS) | SUPPORT | 2 | -11% | +6% | +19% | 24M +13% | KOSPI200 합산 forward EPS (KODEX 200 좌당 환산, ≈지수포인트×100) 22000  | PEAK | 0 |
 
 ## KR_CONSUMER
@@ -61,7 +61,7 @@
 | 종목 | 판정 | 수준 | 약세 연 | 기준 연 | 강세 연 | 원 기간·기준 | 가격이 요구하는 것 | 사이클 | 원문 확인 미결 |
 |---|---|---:|---:|---:|---:|---:|---|---|---:|
 | 에이피알 (278470.KS) | OBSERVE | 3 | -47% | +16% | +88% | 12M +16% | 지배주주 EPS(희석 주식 수 약 3,744만 주) 19500 x15.5 | ABOVE_MID | 1 |
-| 삼양식품 (003230.KS) | 미분석 |  |  |  |  |  |  |  |  |
+| 삼양식품 (003230.KS) | CONDITIONAL | 2 | -20% | +11% | +42% | 24M +24% | 지배주주 EPS (forward NTM) 89000 x14.0 | ABOVE_MID | 2 |
 | 오리온 (271560.KS) | CONDITIONAL | 2 | -10% | +12% | +30% | 24M +26% | NTM 연결 NOPAT/주(영업이익 × 0.75 ÷ 3,953만 주; 리가켐·외환 영업외손익 제외) 1316 | NON_CYCLICAL | 2 |
 | SK텔레콤 (017670.KS) | CONDITIONAL | 2 | -37% | +2% | +38% | 12M +2% | 지배주주 경상 EPS(원, 비영업 자산 제외). 가격에서 앤트로픽 세후가치(주당 약 14,400원, 할인 없 | NON_CYCLICAL | 3 |
 | KODEX 200 (069500.KS) | SUPPORT | 2 | -11% | +6% | +19% | 24M +13% | KOSPI200 합산 forward EPS (KODEX 200 좌당 환산, ≈지수포인트×100) 22000  | PEAK | 0 |
@@ -74,7 +74,7 @@
 |---|---|---:|---:|---:|---:|---:|---|---|---:|
 | 기아 (000270.KS) | CONDITIONAL | 2 | -16% | +24% | +81% | 12M +24% | NTM 세후영업이익(NOPAT)/주 (OP×0.76, 3.90억주) 대비 비현금 EV 배수 15040 x3. | BELOW_MID | 4 |
 | 현대차 (005380.KS) | 미분석 | 3 |  |  |  |  |  |  |  |
-| 현대건설 (000720.KS) | 미분석 |  |  |  |  |  |  |  |  |
+| 현대건설 (000720.KS) | OBSERVE | 3 | -20% | +6% | +32% | 24M +12% | 12개월 선행 지배주주 BPS 대비 P/B (교차 점검: 2027E 지배주주 EPS 대비 P/E) 80000 | ABOVE_MID | 2 |
 | KODEX 200 (069500.KS) | SUPPORT | 2 | -11% | +6% | +19% | 24M +13% | KOSPI200 합산 forward EPS (KODEX 200 좌당 환산, ≈지수포인트×100) 22000  | PEAK | 0 |
 
 ## US_PLATFORMS
@@ -101,7 +101,7 @@
 | 종목 | 판정 | 수준 | 약세 연 | 기준 연 | 강세 연 | 원 기간·기준 | 가격이 요구하는 것 | 사이클 | 원문 확인 미결 |
 |---|---|---:|---:|---:|---:|---:|---|---|---:|
 | Centene Corporation (CNC) | PRICE_UNATTRACTIVE | 4 | -23% | +6% | +28% | 24M +13% | Adjusted diluted EPS (NTM ≈ FY2027) 5.34 x12.05 | BELOW_MID | 1 |
-| CVS (CVS) | 미분석 |  |  |  |  |  |  |  |  |
+| CVS Health Corporation (CVS) | OBSERVE | 3 | -13% | +8% | +23% | 24M +16% | 조정 희석 EPS (회사 정의) 8.65 x9.68 | BELOW_MID | 2 |
 | UNH (UNH) | 미분석 |  |  |  |  |  |  |  |  |
 | Elevance Health (ELV) | 미분석 |  |  |  |  |  |  |  |  |
 | SPDR S&P 500 ETF Trust (SPY) | SUPPORT | 2 | -9% | +11% | +24% | 24M +22% | S&P 500 바텀업 forward 12개월 EPS (SPY 1주 환산) 42.17 x17.2 | ABOVE_MID | 1 |
@@ -115,7 +115,7 @@
 | 종목 | 판정 | 수준 | 약세 연 | 기준 연 | 강세 연 | 원 기간·기준 | 가격이 요구하는 것 | 사이클 | 원문 확인 미결 |
 |---|---|---:|---:|---:|---:|---:|---|---|---:|
 | EOG Resources (EOG) | OBSERVE | 3 | -17% | +6% | +15% | 24M +13% | NTM FCF/주(USD), EV 기준 배수 12.9 x11.9 | ABOVE_MID | 2 |
-| Vistra Corp. (VST) | 미분석 |  |  |  |  |  |  |  |  |
+| Vistra Corp. (VST) | CONDITIONAL | 2 | -15% | +12% | +36% | 24M +26% | 조정 FCFbG/희석주식 (보통주 기준, 우선주 배당 미차감) 14.2 x9.65 | ABOVE_MID | 2 |
 | APA Corporation (APA) | 미분석 |  |  |  |  |  |  |  |  |
 | Phillips 66 (PSX) | 미분석 |  |  |  |  |  |  |  |  |
 | SPDR S&P 500 ETF Trust (SPY) | SUPPORT | 2 | -9% | +11% | +24% | 24M +22% | S&P 500 바텀업 forward 12개월 EPS (SPY 1주 환산) 42.17 x17.2 | ABOVE_MID | 1 |
@@ -131,8 +131,8 @@
 | Stanley Black & Decker (SWK) | 미분석 |  |  |  |  |  |  |  |  |
 | Hewlett Packard Enterprise (HPE) | OBSERVE | 3 | -36% | +8% | +53% | 12M +8% | non-GAAP 희석 EPS(SBC 제외 정의) 5.2 x9.07 | ABOVE_MID | 2 |
 | Hasbro (HAS) | PRICE_UNATTRACTIVE | 4 | -20% | +7% | +21% | 24M +14% | 조정 희석 EPS (forward NTM) 7.0 x17.2 | ABOVE_MID | 2 |
-| QCOM (QCOM) | 미분석 |  |  |  |  |  |  |  |  |
-| TTWO (TTWO) | 미분석 |  |  |  |  |  |  |  |  |
+| QUALCOMM Incorporated (QCOM) | PRICE_UNATTRACTIVE | 4 | -20% | +9% | +30% | 24M +18% | non-GAAP 희석 EPS (SBC 제외, 희석 주식 수 반영) 9.7 x16.6 | BELOW_MID | 1 |
+| Take-Two Interactive Software, Inc. (TTWO) | PRICE_UNATTRACTIVE | 4 | -29% | +2% | +23% | 24M +4% | 주주 EPS (애널리스트 조정 EPS − 세후 SBC/주) 9.6 x25.1 | PEAK | 2 |
 | SPDR S&P 500 ETF Trust (SPY) | SUPPORT | 2 | -9% | +11% | +24% | 24M +22% | S&P 500 바텀업 forward 12개월 EPS (SPY 1주 환산) 42.17 x17.2 | ABOVE_MID | 1 |
 | Invesco QQQ Trust, Series 1 (QQQ) | CONDITIONAL | 2 | -11% | +11% | +31% | 24M +24% | QQQ 1주로 환산한 Nasdaq-100 합산 forward 12개월 EPS 35.7 x18.2 | ABOVE_MID | 2 |
 | Invesco S&P 500 Momentum ETF (SPMO) | CONDITIONAL | 2 | -8% | +8% | +18% | 36M +27% | SPMO 1주당 구성종목 합산 forward 12개월 EPS(look-through) 7.02 x17.91 | ABOVE_MID | 3 |
