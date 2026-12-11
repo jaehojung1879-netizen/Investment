@@ -1,0 +1,2559 @@
+{
+ "schema": "low-cost-review-v1",
+ "asOf": "2026-12-10",
+ "manifestOutput": "../outputs/integrated-20261211",
+ "evidenceClass": "TRIAGE_PRIORITY_NOT_A_JUDGMENT_NOT_AN_EXPECTED_RETURN",
+ "method": "one headless CLI call per batch, no web, snapshot facts + model knowledge (may be months old)",
+ "promptSha256": "83df3bd4efe00bdeb623f751e74d15e14d37f5f16ca4864eb4a0f686bca69aae",
+ "batchSize": 30,
+ "population": 341,
+ "classified": 340,
+ "invalidBatches": [],
+ "unclassified": [
+  "066970.KS"
+ ],
+ "costUsd": 3.1432,
+ "counts": {
+  "DEEP_REVIEW": 74,
+  "LOWER_PRIORITY": 146,
+  "LIKELY_ACCOUNTING_ARTIFACT": 46,
+  "DATA_INSUFFICIENT": 34,
+  "METHOD_MISMATCH": 40
+ },
+ "entries": [
+  {
+   "ticker": "000100.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "레이저티닙(렉라즈) 글로벌 로열티 성장 속도",
+   "reason": "순이익이 영업이익을 크게 웃돌아 마일스톤·지분법 등 영업외 요인 영향이 크다. 다만 J&J 병용요법 로열티는 구조적 현금흐름이 될 수 있고 주가 급락으로 기대가 낮아졌다. 처방 추이는 내 지식 시점 이후 바뀌었을 수 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "000120.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "리스 원금상환 차감 후 실질 FCF",
+   "reason": "영업현금흐름 수익률은 IFRS16 리스상환이 재무활동으로 빠져 부풀려졌을 가능성이 크다. 쿠팡 자체물류와 경쟁하며 택배 단가 인상 여력이 제한적이고, 이익도 감소 중이라 저평가 해소 촉매가 약하다.",
+   "flags": []
+  },
+  {
+   "ticker": "000400.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "지급여력비율(K-ICS)과 자본확충 여부",
+   "reason": "재무 데이터가 없고 보험사라 이익수익률 지표 자체도 부적합하다. 내가 아는 범위에선 자본적정성 문제와 대주주 매각 이슈로 규제 리스크가 커서, 모멘텀은 이벤트 기대일 가능성이 높다. 최신 상황 확인이 필요하다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "000500.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "미국·국내 전력망 수주의 마진과 지속기간",
+   "reason": "전력망 투자 사이클 수혜는 실제지만 주가가 이미 몇 배 올라 장부가·이익 대비 과도한 배수를 반영한다. 영업현금흐름이 마이너스로 운전자본 부담이 크고, 구리 가격 전가형 사업이라 마진 확장 여력이 제한적이다.",
+   "flags": []
+  },
+  {
+   "ticker": "000670.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "고려아연 지분 관련 지분법·평가손익 제외 이익",
+   "reason": "본업은 영업적자인데 순이익이 흑자전환해 이익변화가 수준을 넘는다. 고려아연 지분 관련 영업외 이익이 주도한 것으로 보이며, 석포제련소 조업정지·환경 리스크가 본업을 누르고 있다.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "000810.KS",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "CSM 성장률과 자사주 소각 등 주주환원율",
+   "reason": "보험사는 영업이익률·현금흐름 수익률로 평가할 수 없다. 보험계약마진, 해약환급금 준비금, 삼성생명 지분 관련 지배구조 이슈 등 보험 고유 지표로 별도 분석해야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "000880.KS",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "상장 자회사 지분가치 대비 지주사 할인율",
+   "reason": "연결 실적에 한화에어로스페이스·한화생명 등 자회사 이익이 모두 합산돼 지주사 시총 대비 수익률이 비정상적으로 높게 나온다. 지주사는 NAV 할인과 배당 정책으로 봐야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "000990.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "8인치 파운드리 가동률과 중국 레거시 업체의 단가 압박",
+   "reason": "전력반도체·DDI 중심 8인치 파운드리로 높은 마진과 순현금을 유지하고 있다. GaN·SiC 전환과 주주환원 여력이 있어 가격 대비 이익 지속성을 검증할 가치가 있다. 다만 최근 주가 상승분은 감안해야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "001120.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "석탄·니켈 등 자원 가격",
+   "reason": "이익의 상당 부분이 인니 석탄 등 자원 가격에 좌우되는 상사 구조라, 저평가는 원자재 사이클 할인을 반영한 것이다. 영업마진이 얇고 대형 M&A 시도 이력이 있어 자본배분 불확실성도 크다.",
+   "flags": []
+  },
+  {
+   "ticker": "001450.KS",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "장기보험 손해율과 K-ICS 비율",
+   "reason": "보험사의 영업현금흐름은 보험료 유입 구조라 현금흐름 수익률이 무의미하다. 이익 감소는 실손·자동차 손해율과 IFRS17 가정 변경 영향이 커서 보험 전용 지표로 봐야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "001570.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "감사의견 정상화 및 상장유지 여부",
+   "reason": "이익변화 신호는 적자 폭 축소에 따른 기저효과일 뿐이고 여전히 큰 적자다. 내가 아는 시점 기준 감사의견 거절로 거래정지 상태였고 배터리·광산 사업의 실체도 불확실하다.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "001680.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "대규모 순손실의 일회성 손상 여부",
+   "reason": "영업이익과 영업현금은 양호한데 순손실이 커서 일회성 손상인지 확인이 필요하다. 매출·투자 데이터도 빠져 있어 판단이 어렵다. 일회성이 확인되면 정상 이익 대비 저평가 여부를 다시 볼 만하다.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "001740.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "SK렌터카 매각차익 제외 지속 영업이익",
+   "reason": "직전 적자에서 흑자로 바뀐 이익변화는 렌터카 사업 매각 차익 등 일회성 이익으로 보인다. 본업 마진이 매우 얇고 영업현금흐름도 마이너스라 지속 이익 근거가 약하다.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "001820.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "전장·전력용 콘덴서 수주 마진",
+   "reason": "재무 데이터가 없어 급등 모멘텀이 이익에서 나온 것인지 판단할 수 없다. AI 서버·전력망 테마성 수급일 가능성도 있어 실적 확인이 먼저 필요하다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "002350.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "미국 관세 부담과 체코 공장 수익성",
+   "reason": "현금흐름 수익률은 높지만 순이익이 급감했다. 미국 수입 타이어 관세와 운임·원재료 부담이 마진을 누르고 있고, 체코 증설 투자 회수도 불확실하다. 마진 회복 증거가 아직 부족하다.",
+   "flags": []
+  },
+  {
+   "ticker": "002380.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "투자주식 평가·처분손익을 제외한 이익",
+   "reason": "순이익이 영업이익의 몇 배로, 삼성물산 등 보유지분과 모멘티브 관련 영업외 손익이 이익수익률을 부풀렸다. 보유지분 가치는 실재하지만 지주형 할인이 붙는 자산이라 본업 수익성 신호로 보기 어렵다.",
+   "flags": []
+  },
+  {
+   "ticker": "003090.KS",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "대웅제약 지분가치 대비 지주사 할인율",
+   "reason": "대웅은 대웅제약의 지주사여서 연결 이익이 자회사 실적을 그대로 담는다. 나보타 성장은 대웅제약에서 직접 보는 편이 맞고, 지주사는 NAV 할인 관점에서 봐야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "003160.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "HBM용 번인·테스트 장비 수주 지속성",
+   "reason": "재무 데이터가 없다. 자회사를 통한 메모리 테스트 장비 수혜로 주가가 올랐을 수 있지만, 고객사 투자가 이 회사 이익으로 얼마나 이어지는지 확인할 수 없다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "004000.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "지분법(롯데에너지머티리얼즈 등) 손익 제외 이익",
+   "reason": "이익 회복이 직전 연도의 손상·지분법 손실 기저효과로 보이며, 순이익이 영업이익을 웃돈다. 염소·셀룰로스 계열 본업 스프레드는 아직 뚜렷한 개선 증거가 없다.",
+   "flags": []
+  },
+  {
+   "ticker": "004170.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "면세점 적자 축소 속도",
+   "reason": "이익 증가는 직전 연도 손상 기저효과가 섞였고, 영업현금 수익률은 리스·연결 효과로 부풀었다. 백화점 본업은 견조하지만 소비 둔화와 면세 업황 부진으로 지수 대비 초과수익 근거가 약하다.",
+   "flags": []
+  },
+  {
+   "ticker": "004370.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "해외 라면 매출 비중과 해외 마진",
+   "reason": "해외 라면 성장은 실재하지만 경쟁사에 비해 마진 개선이 더디고, 이익 변화도 작다. 밸류에이션이 무난한 수준이라 지수 대비 확실한 초과수익 근거가 부족하다.",
+   "flags": []
+  },
+  {
+   "ticker": "005300.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "차입금 감축과 필리핀 법인 마진",
+   "reason": "현금흐름 수익률은 감가상각이 큰 연결 구조와 필리핀 보틀러 편입 영향이다. 부채가 많아 이 현금이 주주에게 돌아가기 어렵고, 순이익은 감소 추세다.",
+   "flags": []
+  },
+  {
+   "ticker": "005690.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "AI 서버용 저유전 소재 매출 지속성",
+   "reason": "업종 분류와 달리 줄기세포·바이오 소재 회사지만, AI 서버 기판용 저유전 소재 수요가 이익을 끌어올린 것으로 보인다. 고객 투자가 공급사로 이어지는 구조여서 검증할 가치가 있다. 장부 데이터가 빠져 있고 내 정보는 오래됐을 수 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "005830.KS",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "CSM 성장과 미국 포르테그라 인수 효과",
+   "reason": "보험사는 현금흐름·영업이익 수익률 지표가 맞지 않는다. 손해율, 보험계약마진, 자본비율, 해외 인수 통합 효과 등 보험 고유 지표로 따로 분석해야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "006040.KS",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "지배주주 귀속 이익과 자회사 지분가치 할인",
+   "reason": "동원F&B·스타키스트 등을 연결하는 지주사라 연결 이익 대비 시총 수익률이 과대 계산된다. 소수주주 지분을 빼고 NAV 할인과 배당으로 평가해야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "006110.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "2차전지용 알루미늄박 가동률",
+   "reason": "재무 데이터가 없다. 배터리 소재 테마로 주가가 올랐지만 전기차 수요 둔화 속에서 실제 이익이 뒷받침되는지 판단할 수 없다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "006280.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "영업외 일회성 이익 제외 시 알리글로 미국 매출 기여",
+   "reason": "순이익이 영업이익을 크게 웃돌고 영업현금흐름은 마이너스여서, 이익 급증은 영업외 요인으로 보인다. 알리글로 미국 확장이 본업 마진을 개선하는지 확인되면 재분류할 수 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "006340.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "전선 수주 마진",
+   "reason": "재무 데이터가 없다. 전력망 테마로 급등한 소형 전선주로, 구리 가격 전가 구조상 마진 레버리지가 실제로 있는지 확인할 수 없다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "006360.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "주택 원가율 정상화",
+   "reason": "이익 증가는 검단 사고 비용 이후 기저효과가 크다. 영업마진은 여전히 낮고 PF·미분양 리스크가 남아 있다. 주가가 이미 회복분을 상당 부분 반영했다.",
+   "flags": []
+  },
+  {
+   "ticker": "006400.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "삼성디스플레이 지분법 이익을 뺀 배터리 영업이익",
+   "reason": "적자에서 흑자로 바뀐 이익변화는 삼성디스플레이 지분법 이익 등 영업외 요인 영향이 크다고 본다. 배터리 본업은 전기차 둔화·유상증자 부담이 있다. ESS 회복 기대로 오른 주가에는 아직 이익 근거가 약하다.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "006650.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "국내 NCC 설비 감축 실행과 에틸렌 스프레드",
+   "reason": "장부가 대비 깊은 할인과 높은 이익수익률은 실재하지만 중국 증설로 공급과잉 국면이고 투자로 잉여현금이 마이너스다. 정부 주도 NCC 구조조정이 실제 감축으로 이어지는지 확인 전에는 주가 하락이 업황을 반영한 수준으로 본다(구조조정 진척은 내 정보가 수개월 늦을 수 있음).",
+   "flags": []
+  },
+  {
+   "ticker": "007070.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "리스 원금상환 차감 후 잉여현금흐름",
+   "reason": "편의점·슈퍼는 점포 임차료가 IFRS16상 재무활동으로 빠져 영업현금이 크게 부풀려진다. 리스 상환을 빼면 현금수익률이 크게 낮아지고 영업이익률도 얇아, 가치 신호는 회계 분류 효과일 가능성이 높다.",
+   "flags": []
+  },
+  {
+   "ticker": "007340.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "재무 데이터 확보(이익·현금흐름)",
+   "reason": "주가 모멘텀 외에 이익·현금·장부 데이터가 전혀 없어 가격이 무엇을 반영하는지 판단할 수 없다. 재무제표를 확보한 뒤 다시 분류해야 한다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "007660.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "증설 물량 가동 후 운전자본 회수와 현금전환",
+   "reason": "AI 서버·ASIC용 고다층 MLB 수요라는 구조적 수요 변화가 이 공급사에 도달해 자본수익성이 높다. 다만 이익 대비 영업현금이 매우 약해 증설·재고 부담이 원인인지 검증이 필요하고, 주가 급락이 기회인지 볼 가치가 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "007810.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "재무 데이터 확보(이익·현금흐름)",
+   "reason": "주가가 크게 올랐다는 사실 외 재무 데이터가 없다. 기판 사업 업황 기대가 반영된 것으로 보이나 이익 뒷받침 여부를 판단할 근거가 없어 데이터 보강이 먼저다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "008770.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "면세 사업 경상 영업이익률(공항 임차료 제외)",
+   "reason": "이익 변화 신호는 전년 대규모 적자에서 소폭 흑자로 돌아선 기저효과가 대부분이고 이익수익률 자체는 낮다. 손실 공항점 정리 등 체질 개선 여지는 있으나 현 신호만으로는 회복 지속성을 말하기 어렵다.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "010060.KS",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "미국 태양광 자회사 가치(관세·FEOC 규제 영향)",
+   "reason": "지주회사라 연결 이익·장부 지표가 자회사 가치와 이중계상되고, 이익 개선도 적자 기저효과다. 주가는 미국 태양광 셀·모듈 사업 기대에 반응한 것으로 보여 합산가치(SOTP)로 별도 평가해야 한다.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "010130.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "미국 제련소 투자 수익성과 신주발행 희석",
+   "reason": "귀금속·전략광물 가격으로 이익은 늘었지만 영업현금이 마이너스이고 대규모 투자가 진행 중이다. 경영권 분쟁 프리미엄이 주가에 섞여 있어 ETF 대비 위험만 크다. 미국 투자 구조는 내 정보 이후 바뀌었을 수 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "011070.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "애플 카메라모듈 물량·단가와 FC-BGA 증설 수익성",
+   "reason": "이익이 크게 개선됐고 현금흐름도 뒷받침되며 밸류에이션이 과하지 않다. 단일 고객 의존과 얇은 마진이 리스크지만 기판 사업 비중 확대가 이익 체질을 바꿀 수 있는지 검토할 가치가 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "011170.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "NCC 구조조정 후 스프레드와 차입 부담",
+   "reason": "이익 변화 신호는 대규모 적자가 다소 줄어든 결과일 뿐 여전히 대형 적자이고 현금도 유출 중이다. 시총이 장부의 극히 일부지만 이는 손상 위험 반영으로 봐야 하며 개선 증거가 아니다.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "011210.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "열관리·방산 신사업의 실제 마진",
+   "reason": "영업현금 기준으로는 싸 보이나 이익이 줄고 있고 마진이 매우 얇다. 완성차 그룹 내 부품사라 가격 협상력이 제한적이며 신사업이 이익을 바꿀 증거가 아직 부족하다.",
+   "flags": []
+  },
+  {
+   "ticker": "011780.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "자사주 소각·배당 등 주주환원 확대 지속 여부",
+   "reason": "이익과 잉여현금이 안정적이고 투자 부담이 작아 높은 수익률이 실제 현금으로 뒷받침된다. 장부 대비 할인이 크고 행동주의 압력 이후 환원 확대 여지가 있어 환원 정책과 합성고무 업황을 함께 볼 가치가 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "011810.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "일회성 이익 제외 경상 영업이익",
+   "reason": "작은 장부에 적자에서 흑자로 급반전해 수익성 지표가 과장됐고 영업현금은 마이너스다. 저마진 트레이딩 사업 특성상 이익 급증은 자산처분·평가이익 등 일회성일 가능성이 높다.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "012750.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "배당성향 및 주주환원 확대",
+   "reason": "안정적인 보안 서비스 사업이지만 이익은 소폭 감소했고 주가 상승으로 수익률이 평범하다. 성장 동력이 뚜렷하지 않아 ETF 대비 초과수익 근거가 약하다.",
+   "flags": []
+  },
+  {
+   "ticker": "014680.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "삼성전자 메모리 웨이퍼 투입량과 프리커서 점유율",
+   "reason": "과산화수소·프리커서는 웨이퍼 투입량에 연동돼 메모리 증설이 이 공급사로 전달될 수 있다. 이익은 아직 정체지만 자산수익성이 높고 주가는 약해 고객 증설 반영 시차를 확인할 가치가 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "018880.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "영업이익률 회복과 이자비용 부담",
+   "reason": "영업현금은 크지만 고부채로 이자 부담이 커 순손실이 이어진다. 인수 후 유상증자 등 희석이 있었고 마진 회복 증거는 아직 약해, 현금흐름 신호가 주주 몫으로 이어지는지 불확실하다.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "020150.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "동박 가동률과 고부가 회로박 매출 비중",
+   "reason": "이익 변화는 적자에서 미미한 흑자로의 기저효과이며 영업현금은 크게 유출 중이다. 전지용 동박 업황 부진이 지속되고 있어 개선이 경상 이익으로 굳었다는 근거가 없다.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "023530.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "손상차손 제외 경상이익과 리스 차감 잉여현금",
+   "reason": "이익 변화는 전년 대규모 손상 적자의 기저효과이고, 현금수익률은 점포 리스가 재무활동으로 분류된 효과가 크다. 두 요인을 걷어내면 가치 신호가 크게 약해질 가능성이 높다.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "028260.KS",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "보유 지분가치 대비 할인율과 자사주 소각",
+   "reason": "삼성전자·삼성바이오로직스 지분이 가치의 핵심인 사실상 지주회사라 연결 이익·장부 지표가 맞지 않는다. 주가 상승도 계열사 지분가치 반영으로 보여 합산가치와 할인율로 평가해야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "029460.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "재무 데이터 확보(이익·현금흐름)",
+   "reason": "모멘텀 외 재무 데이터가 없고 업종 분류도 없다. 상승이 실적 개선인지 테마인지 구분할 근거가 없어 데이터 확보가 먼저다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "030000.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "순현금 활용(배당성향·자사주) 확대",
+   "reason": "순현금과 잉여현금이 탄탄하지만 성장은 정체되고 계열사 광고 예산 의존도가 높다. 이익 변화 데이터가 없고 주가 약세가 성장 둔화를 반영한 것으로 보여 고배당 ETF와 비슷한 성격이다.",
+   "flags": []
+  },
+  {
+   "ticker": "030200.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "부동산 일회성 제외 이익과 해킹 사고 보상·과징금",
+   "reason": "이익 증가에 부동산 분양 등 일회성이 섞였고 설비투자 데이터가 없어 잉여현금 판단이 어렵다. 주주환원 계획은 이미 주가에 상당 부분 반영됐고 해킹 사고 비용은 내 정보 이후 확정됐을 수 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "032640.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "감가상각·설비투자 감소분의 주주환원 전환",
+   "reason": "5G 투자 사이클이 끝나며 감가상각과 설비투자 부담이 줄어 이익이 회복되고 있다. 리스 효과를 감안해도 현금 창출이 탄탄하고 주가는 정체돼 있어 환원 확대 여력을 검증할 가치가 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "032830.KS",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "삼성전자 지분가치와 유배당 계약자 몫 회계 처리",
+   "reason": "보험사는 이익수익률·현금흐름 지표가 맞지 않고 가치는 자본·계약서비스마진과 보유 지분에서 나온다. 주가 급등도 삼성전자 지분가치 반영으로 보여 별도 틀로 평가해야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "036570.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "신작 매출 지속성과 비용 구조조정 효과",
+   "reason": "마진이 높아 보이지만 이익은 줄었고 금융·투자 수익이 순이익에 섞였을 수 있다. 게임 흥행에 좌우되는 사업이라 신작 성과가 확인되기 전에는 ETF 대비 위험만 큰 구조다.",
+   "flags": []
+  },
+  {
+   "ticker": "047040.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "원전 등 해외 수주의 실제 마진",
+   "reason": "모멘텀은 강하지만 영업적자와 현금 유출이 이어지며 이익 근거가 없다. 원전·해외 수주 기대가 주가를 끌어올린 것으로 보여 기대가 이미 반영됐고, 주택 손실 정리 여부가 먼저 확인돼야 한다.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "051900.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "중국 외 지역 화장품 성장과 브랜드 마진 회복",
+   "reason": "순손실은 손상 등 일회성 영향이 크지만 핵심 문제는 중국 수요 약화에 따른 구조적 이익 하락이다. 잉여현금은 남아 있으나 마진 회복 증거가 없어 싼 이유가 있는 상태로 본다.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "062040.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "미국 변압기 수급 지속성과 증설 후 마진",
+   "reason": "미국 전력망·데이터센터 투자로 변압기 공급 부족이 이어지며 이 회사로 수요가 도달해 마진과 자본수익성이 매우 높다. 밸류에이션 부담은 있으나 최근 주가가 쉬어 수급 지속성을 따져볼 가치가 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "068270.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "미국 신제품 매출 성장과 원가율 정상화",
+   "reason": "합병 관련 원가 부담이 줄며 이익이 개선됐지만 이익·현금수익률이 낮아 개선은 이미 주가에 반영됐다. 미국 관세 대응과 신제품 성과가 기대를 넘어야 초과수익이 가능하다.",
+   "flags": []
+  },
+  {
+   "ticker": "069620.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "나보타·펙수클루 해외매출 성장이 설비투자 부담을 넘는 현금흐름으로 전환되는지",
+   "reason": "이익 증가는 영업이익으로 뒷받침되고 고마진 보톡스 수출이라는 구조적 성장 동력이 있다. 다만 영업현금이 순이익에 못 미치고 투자로 잉여현금이 음수다. 큰 주가 하락의 원인(소송·규제 등)은 내 지식이 오래됐을 수 있어 확인이 필요하다.",
+   "flags": []
+  },
+  {
+   "ticker": "069960.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "리스료 차감 후 실질 잉여현금과 면세점 적자 축소",
+   "reason": "현금흐름 지표는 IFRS16 리스 회계로 부풀려져 있다. 순이익은 감소했고 자산 대비 수익성이 낮다. 저PBR 밸류업 기대는 있으나 백화점 업황은 정체여서, 상승 여력이 ETF 대비 뚜렷하지 않다.",
+   "flags": []
+  },
+  {
+   "ticker": "071970.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "순이익 중 영업외 일회성(이연법인세·파생평가) 비중",
+   "reason": "선박엔진 수요는 조선 호황으로 구조적이다. 하지만 순이익이 영업이익을 웃돌아 영업외 일회성 이익이 섞였을 가능성이 크다. 매출 규모·마진·주가 급락도 내가 아는 사업 규모와 맞지 않아 데이터 정합성 확인이 먼저다.",
+   "flags": []
+  },
+  {
+   "ticker": "073240.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "광주공장 화재 후 생산 정상화와 보험금 일회성 제외 이익",
+   "reason": "고인치 타이어 믹스 개선과 원가 안정으로 마진이 회복됐고 현금흐름도 강하다. 다만 화재 보험금, 미국 관세, 높은 부채, 더블스타 지배로 인한 주주환원 한계가 실제 주주 몫을 줄일 수 있다. 화재 이후 상황은 내 지식이 오래됐을 수 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "078930.KS",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "자회사 지분가치 대비 지주사 할인율과 배당정책",
+   "reason": "지주회사여서 연결 이익에 GS칼텍스 등 자회사 실적이 이중으로 반영된다. 이익수익률이나 순자산 대비 지표로는 판단할 수 없다. 순자산가치(NAV) 할인과 배당 기준으로 봐야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "079160.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "리스 원금 상환 차감 후 잉여현금과 관객 수 회복",
+   "reason": "이익 변화는 큰 적자가 줄어든 기저효과일 뿐 여전히 적자다. 현금흐름 지표도 극장 리스 회계로 부풀려져 있다. 과거 현물출자로 편입한 자회사 효과도 섞여 있어 개선 신호를 그대로 믿기 어렵다.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "079550.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "중동 천궁 수출 선수금 유입과 수주잔고 마진",
+   "reason": "방산 수출 확대는 실질적인 성장 동력이다. 그러나 이익은 줄었고 영업현금은 운전자본 탓에 크게 음수다. 밸류에이션이 높아 수주 기대가 이미 가격에 반영된 것으로 보인다.",
+   "flags": []
+  },
+  {
+   "ticker": "085620.KS",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "CSM 성장과 지급여력비율 기반 주주환원",
+   "reason": "생명보험사라 이익수익률 같은 일반 지표가 맞지 않는다. 급등은 지배구조·자사주 이벤트 영향일 수 있다. CSM, 킥스비율, P/EV로 따로 평가해야 한다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "086280.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "PCTC 운임과 비계열 화주 물량 확대",
+   "reason": "이익 성장과 현금 창출은 견조하다. 다만 계열 자동차 물량에 의존하고 관세·해운 사이클 위험이 있다. 현재 가격은 적정 수준으로 보여 기대수익이 ETF와 비슷하다. 지배구조 개편은 옵션 정도로만 봐야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "089860.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "사모펀드 인수거래 성사 여부와 공개매수 가격",
+   "reason": "재무 데이터가 없다. 급등은 사모펀드 인수 소식 때문일 가능성이 크다. 공정위 심사 등 거래 진행 상황은 내 지식이 오래됐을 수 있어 확인이 필요하다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "090430.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "서구권(COSRX) 성장률과 중국 사업 적자 축소",
+   "reason": "중국 구조조정과 서구권 확장으로 이익이 회복 중이다. 그러나 수익률 지표가 낮고 회복 기대가 이미 높은 주가배수에 반영돼 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "093050.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "패션 본업 대비 부동산금융 자회사 이익 비중",
+   "reason": "재무 데이터가 없어 모멘텀만으로는 판단할 수 없다. 부동산금융 자회사가 있어 연결이익의 성격부터 확인해야 한다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "094800.KS",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "FFO 기반 배당수익률과 자산 NAV",
+   "reason": "리츠는 이익수익률이나 이익 변화 지표가 맞지 않는다. 배당가능이익, 차입 금리, 자산가치로 평가해야 한다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "096770.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "SK온 배터리 적자 축소 속도",
+   "reason": "이익 변화는 대규모 적자가 줄어든 기저효과이고 아직 적자다. SK E&S 합병에 따른 연결 효과와 정제마진 변동도 섞여 있어 구조적 개선으로 보기 어렵다.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "097950.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "순차입금 감축(바이오 사업 매각 여부 포함)",
+   "reason": "적자는 손상 같은 일회성 영향으로 보인다. 하지만 영업현금 대비 시총 신호는 높은 부채 때문에 커진 것이고 마진도 얇다. 바이오 매각 진행 상황은 내 지식이 오래됐을 수 있다.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "103140.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "운전자본 회수와 탄약 수출 마진",
+   "reason": "유럽·미국의 탄약 수요는 구조적이고, 주가 급락 뒤 이익 대비 가격이 낮아졌다. 다만 영업현금이 음수이고 구리 가격에 따른 재고 이익이 섞여 있어 현금전환 검증이 핵심이다.",
+   "flags": []
+  },
+  {
+   "ticker": "103590.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "북미 변압기·초고압 수주 마진과 증설 후 현금전환",
+   "reason": "미국 전력망·데이터센터 설비투자가 직접 수주로 이어지고 자본 대비 수익성이 높다. 다만 영업현금이 이익보다 적고 매출·투자 데이터가 빠져 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "111770.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "아웃도어 OEM 주문 회복과 Scott 자전거 정상화",
+   "reason": "고객사 재고조정이 끝나며 이익이 회복 중이다. 주가 하락으로 가격도 낮아졌다. 다만 방글라데시·베트남 생산에 대한 미국 관세와 지주사 지배에 따른 주주환원 한계는 점검해야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "120110.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "아라미드·타이어코드 스프레드 회복",
+   "reason": "저PBR과 현금흐름 신호는 있으나 자산 대비 수익성이 낮다. 아라미드는 중국 증설로 공급과잉이다. 이익 개선 근거가 약해 가치함정에 가깝다.",
+   "flags": []
+  },
+  {
+   "ticker": "128940.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "비만·MASH 파이프라인 기술수출 성사",
+   "reason": "고마진 본업은 견조하다. 하지만 높은 주가배수에 신약 기대가 이미 반영돼 있어, 대형 기술수출이 없으면 ETF를 넘는 초과수익 근거가 약하다.",
+   "flags": []
+  },
+  {
+   "ticker": "139480.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "리스 차감 후 FCF와 할인점 영업마진 회복",
+   "reason": "현금흐름 지표가 리스 회계로 크게 부풀려져 있다. 영업마진은 매우 얇고 순이익은 적자다. 구조조정 효과는 있지만 실제 주주 몫 현금은 아직 불확실하다.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "161890.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "미국향 인디브랜드 ODM 수주 지속성",
+   "reason": "K뷰티 인디브랜드 수출 붐이 ODM 수주로 이어지는 구조적 수요 변화가 있다. 다만 급등으로 상당 부분이 가격에 반영됐고 현금전환이 이익보다 약하다.",
+   "flags": []
+  },
+  {
+   "ticker": "181710.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "지분·자산 처분이익을 제외한 본업 이익",
+   "reason": "전년 적자에서 흑자로 돌아선 기저효과가 이익 변화보다 크다. 영업현금이 거의 없어 처분이익 같은 일회성 비중이 클 가능성이 높다.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "185750.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "케이캡 판권 이탈 후 매출 공백 대체",
+   "reason": "영업마진이 낮다. 주요 도입품목 판권 이탈로 외형이 줄 위험도 있다. 저평가는 실적 둔화를 반영한 것으로 보이고, 신약 기술수출 외에는 재평가 근거가 약하다.",
+   "flags": []
+  },
+  {
+   "ticker": "204320.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "비현대차 고객 수주 마진",
+   "reason": "현금흐름은 양호하다. 하지만 마진이 얇고 이익은 감소했으며 전기차 수요 둔화와 관세 영향을 받는다. 위험 대비 기대수익이 ETF보다 낫다고 보기 어렵다.",
+   "flags": []
+  },
+  {
+   "ticker": "229640.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "베트남 전력케이블 수출과 희토류 신사업 수익화",
+   "reason": "재무 데이터가 없어 모멘텀이 테마 때문인지 이익 때문인지 구분할 수 없다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "251270.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "지분법(코웨이)·지분 처분이익을 제외한 게임 영업이익",
+   "reason": "순이익 급증에 비해 영업현금이 크게 부족하다. 코웨이 지분법 이익과 하이브 지분 처분 같은 영업외 항목이 주도했을 가능성이 크다.",
+   "flags": []
+  },
+  {
+   "ticker": "259960.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "PUBG IP 매출 지속성과 신작 성과",
+   "reason": "순이익 급감은 일회성 비용이나 평가손실 영향으로 보이고 영업마진은 여전히 매우 높다. 대규모 순현금과 자사주 정책을 고려하면 실질 가치가 가격보다 높을 수 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "267270.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "합병 전후 동일 기준 비교 이익",
+   "reason": "HD현대건설기계와 인프라코어 합병으로 연결 범위가 바뀌어 이익 변화가 과장됐을 가능성이 크다. 이익 변화가 이익 수준보다 큰 기저효과다. 합병 세부는 내 지식이 오래됐을 수 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "281820.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "HBM·첨단공정향 CMP 장비·슬러리 수주",
+   "reason": "재무 데이터가 없다. 급등이 반도체 설비투자 수혜인지 테마 때문인지 판단할 수 없다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "294870.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "주택 분양 마진 회복과 운전자본 회수의 지속성",
+   "reason": "사고 이후 마진 정상화로 이익이 개선됐고 장부가 대비 시총이 크게 낮다. 다만 영업현금이 이익보다 훨씬 커서 분양대금 회수 시점 효과일 수 있으니, 반복 가능한 현금인지 확인해야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "307950.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "그룹사 차량SW(SDV) 매출의 마진 확대",
+   "reason": "모멘텀만으로 선정됐고 이익은 정체 상태다. 수익률 지표가 낮아 그룹 IT 수요와 SDV 기대가 이미 가격에 반영된 것으로 보인다.",
+   "flags": []
+  },
+  {
+   "ticker": "322000.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "미국 관세·IRA 하에서 태양광 모듈 수요와 판가",
+   "reason": "재무 데이터가 없어 모멘텀 외에는 판단할 근거가 없다. 미국 통상정책 수혜 기대일 가능성이 있지만 이익으로 이어지는지 확인할 수 없다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "326030.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "세노바메이트 미국 처방 성장과 후속 제품 확보",
+   "reason": "업종 분류가 지주사로 되어 있지만 실제로는 신약 회사다. 단일 신약의 미국 매출로 높은 마진이 실현되고 있는데 주가는 급락했다. 순이익이 영업이익을 웃돌아 이연법인세 영향이 있는지 점검이 필요하다. 급락 원인은 내 지식 이후의 일일 수 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "375500.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "영업외이익의 일회성 여부와 이익의 현금 전환",
+   "reason": "원가율 정상화로 주택 마진이 회복되고 있고, 순현금이 많아 주주환원 여력이 있다. 다만 순이익이 영업이익과 거의 같고 영업현금이 이익에 크게 못 미쳐, 일회성 이익이 섞였는지 검증해야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "383220.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "중국 MLB 리테일 판매율과 재고",
+   "reason": "높은 마진, 낮은 설비투자, 강한 현금창출에 비해 밸류에이션이 낮다. 순이익이 영업이익을 웃돌아 영업외 이익의 성격을 확인해야 하고, 중국 소비 둔화 우려가 할인 요인이다.",
+   "flags": []
+  },
+  {
+   "ticker": "439260.KS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "신규 탱커 수주 선가와 수주잔고 마진",
+   "reason": "고선가 수주잔고 덕분에 수년간 이익 가시성이 있는데, 상장 이후 주가가 크게 빠졌다. 사이클 고점 마진일 위험이 있어 신규 수주 단가 추이가 핵심이다.",
+   "flags": []
+  },
+  {
+   "ticker": "443060.KS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "친환경 개조·AS 매출 성장률",
+   "reason": "자본이 가벼운 AS 사업이라 수익성은 우수하다. 그러나 이익과 현금 수익률이 낮아 성장 기대가 이미 주가에 반영돼 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "457190.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "황화물계 고체전해질 상업화 시점",
+   "reason": "재무 데이터가 없고 주가 상승은 전고체 테마 기대가 주도한 것으로 보인다. 이익 근거를 확인할 수 없다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "475150.KS",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "재생에너지·ESS 프로젝트 개발 매각이익",
+   "reason": "재무 데이터가 없다. 개발사업 특성상 이익이 프로젝트 매각 시점에 몰려 있어, 큰 모멘텀만으로는 평가할 수 없다.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "489790.KS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "한화세미텍 TC본더의 HBM 고객 수주 규모",
+   "reason": "전년 적자 기저 때문에 이익 변화가 이익 수준을 넘는 구조이고, 영업현금은 마이너스다. HBM 장비 수주가 실제 이익으로 이어지면 재검토할 가치가 있다.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "ABNB",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "숙박 예약 성장과 신규 서비스 수익성",
+   "reason": "모멘텀으로 선정됐지만 이익 수익률이 낮고, 순이익이 영업이익을 웃도는 것은 이자수익 영향이다. 견조한 플랫폼이지만 ETF 대비 추가 우위는 불분명하다.",
+   "flags": []
+  },
+  {
+   "ticker": "ACGL",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "재보험 가격 사이클과 합산비율",
+   "reason": "보험사는 이익수익률과 현금흐름 지표가 맞지 않는다. 장부가 성장률과 언더라이팅 마진으로 평가해야 하며, 연성시장 전환 여부가 관건이다.",
+   "flags": []
+  },
+  {
+   "ticker": "ACN",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "생성형 AI가 컨설팅 수요를 잠식하는지 여부(수주 추이)",
+   "reason": "AI 대체 우려와 정부 지출 삭감으로 밸류에이션이 하락했지만, 현금창출과 자사주 매입 여력은 견고하다. 시장의 비관이 과도한지 검증할 가치가 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "ADI",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "산업용 아날로그 재고 사이클 회복 강도",
+   "reason": "이익 증가는 사이클 회복과 전년 저점 효과에서 나온다. 수익률이 낮아 회복 기대가 이미 가격에 상당히 반영돼 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "ADM",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "미국 바이오연료 정책에 따른 크러시 마진",
+   "reason": "전년 손상차손 등 일회성 기저 효과일 가능성이 크고, 잉여현금이 이익을 따라오지 못한다. 마진도 얇아 정책 수혜가 실제로 확인되기 전까지는 신뢰하기 어렵다.",
+   "flags": []
+  },
+  {
+   "ticker": "ADP",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "고객예치금 이자수익(금리)과 고용 증가",
+   "reason": "높은 자본수익성은 자사주 매입과 고객자금 구조가 만든 측면이 있다. 우량하지만 가격에 이미 반영됐다.",
+   "flags": []
+  },
+  {
+   "ticker": "ADSK",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "거래모델 전환 이후 FCF 마진 확대",
+   "reason": "자기자본이 작아 자본수익성이 부풀려져 있다. 이익 성장은 정체됐고 현금 수익률은 평범해서 ETF 대비 우위가 불분명하다.",
+   "flags": []
+  },
+  {
+   "ticker": "AEP",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "허용 ROE와 데이터센터 부하에 따른 요금기반 성장",
+   "reason": "규제 유틸리티는 요금기반과 허용수익률로 평가해야 한다. 제시된 설비투자가 실제 투자 규모보다 작아 보여 FCF 지표를 신뢰하기 어렵다.",
+   "flags": []
+  },
+  {
+   "ticker": "AIZ",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "보증 상품 성장과 재해 손실",
+   "reason": "보험사라 이익수익률과 현금흐름 지표가 맞지 않는다. 장부가 대비 수익성과 준비금 적정성으로 평가해야 한다.",
+   "flags": []
+  },
+  {
+   "ticker": "AKAM",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "클라우드·보안 성장이 CDN 감소를 상쇄하는지",
+   "reason": "영업현금은 양호하지만 클라우드 설비투자가 크고 이익은 감소 중이다. ETF 대비 위험은 더 크고 기대수익은 비슷하다.",
+   "flags": []
+  },
+  {
+   "ticker": "ALB",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "리튬 가격",
+   "reason": "전년 적자 기저 때문에 이익 변화가 수준을 넘는다. 자산 매각 이익과 운전자본 회수, 설비투자 축소가 현금을 부풀렸을 가능성이 있다. 최근 리튬가 동향은 내 지식이 낡았을 수 있다.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "ALGN",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "투명교정 케이스 물량 성장",
+   "reason": "이익 증가는 구조조정 비용 기저 효과가 크다. 경쟁 심화로 성장이 둔화돼 수익률이 ETF 수준에 머문다.",
+   "flags": []
+  },
+  {
+   "ticker": "ALL",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "자동차보험 손해율과 재해 손실",
+   "reason": "손보사의 이익수익률은 요율 인상 사이클과 재해 손실에 좌우된다. 장부가와 합산비율 기준으로 봐야 하며 고점 이익일 수 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "AME",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "유기 성장률과 인수 수익률",
+   "reason": "고마진 우량 산업재이지만 수익률 지표가 낮아 품질 프리미엄이 이미 반영돼 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "AMGN",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "MariTide 비만 치료제 3상 결과",
+   "reason": "자본 대비 이익률은 차입과 자사주 매입으로 부풀려져 있다. 주가 상승으로 파이프라인 기대가 상당 부분 반영됐다.",
+   "flags": []
+  },
+  {
+   "ticker": "ANET",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "하이퍼스케일러 AI 네트워크 투자 지속",
+   "reason": "수익성은 최상위지만 현금 수익률이 매우 낮다. AI 수요 기대가 이미 가격에 반영돼 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "AOS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "중국 사업 부진과 북미 교체 수요",
+   "reason": "안정적인 교체 수요와 주주환원은 있지만 이익이 감소 중이다. 저평가는 중국 부진을 반영한 것으로 ETF 대비 우위가 약하다.",
+   "flags": []
+  },
+  {
+   "ticker": "APA",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "유가와 이집트 가스 가격·원가 절감",
+   "reason": "전년 손상 기저가 일부 있지만 현금창출이 강하고 주주환원 여력이 크다. 수리남 개발이 옵션이다. 유가 의존도가 높고 최근 유가는 내 지식이 낡았을 수 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "APP",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "이커머스 광고 확장과 규제·데이터 관행 리스크",
+   "reason": "이익이 빠르게 늘고 마진도 압도적인데 주가는 급락했다. 하락 원인이 일시적 우려인지 사업 훼손인지 가려야 한다. 원인 사건은 내 지식 이후의 일일 수 있다.",
+   "flags": []
+  },
+  {
+   "ticker": "APTV",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "EDS 분사 후 존속법인 기준 주당 이익과 FCF",
+   "reason": "전기배선(EDS) 분사가 진행돼 시가총액·주가 모멘텀은 분사 후인데 재무는 분사 전 기준이 섞였을 가능성이 큼. 전년 이익 저점 효과도 있음. 존속법인 기준으로 다시 계산한 뒤 판단 필요(내 정보는 수개월 지났을 수 있음).",
+   "flags": []
+  },
+  {
+   "ticker": "ATO",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "요율기반 성장률과 허용 ROE",
+   "reason": "높은 영업이익률은 규제 가스유틸리티의 구조적 특성일 뿐 초과수익 신호가 아님. 대규모 설비투자로 FCF는 음수라 증자·차입 의존. 요율기반 성장은 이미 가격에 반영돼 있어 ETF 대비 우위가 불분명.",
+   "flags": []
+  },
+  {
+   "ticker": "AVGO",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "하이퍼스케일러 맞춤형 AI 가속기(XPU) 출하량과 마진",
+   "reason": "하이퍼스케일러 AI 설비투자가 맞춤형 칩·네트워킹으로 직접 유입되고 VMware 통합으로 이익 체력이 커짐. 주가 조정으로 기대치는 다소 낮아졌으나 밸류는 여전히 높음. 고객 집중도와 저마진 랙 매출 비중 확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "AWK",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "요율 인상 승인 결과와 Essential Utilities 합병 조건",
+   "reason": "수도 유틸리티의 높은 마진은 규제 구조 때문이고 설비투자로 FCF는 음수. 모멘텀은 방어주 선호 성격이 강함. 이익 증가는 완만하며 합병 진행 상황(내 정보는 오래됐을 수 있음)이 변수.",
+   "flags": []
+  },
+  {
+   "ticker": "BA",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "737 월 생산률과 정상화 FCF",
+   "reason": "전년 대규모 손실에서 흑자 전환해 변화폭이 수준을 넘음. 흑자에는 Jeppesen 등 자산매각 이익이 포함됐을 가능성이 크고 FCF는 거의 없음. 자본잠식에 가까운 장부로 자본 대비 지표도 왜곡.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "BAC",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "유형자본이익률(ROTCE)과 순이자이익 전망",
+   "reason": "은행은 영업현금흐름·영업이익률 지표가 의미 없고 이익수익률도 장부가·ROTCE·자본비율로 봐야 함. 대형은행 밸류는 금리·규제자본 완화 기대에 좌우되므로 별도 프레임 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "BALL",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "음료캔 물량 성장과 정상화 FCF",
+   "reason": "재무 데이터가 비어 있어 모멘텀 외 판단 근거가 없음. 사업 매각·구조조정이 잦았던 회사라 데이터 보강 후 재분류 필요.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "BAX",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "Vantive(신장사업) 매각 후 존속사업 FCF",
+   "reason": "순손실은 손상차손·중단사업 영향이 크고, TTM 영업현금흐름에는 매각된 신장사업 현금이 섞였을 가능성. 가치 신호가 존속사업 실체를 반영하는지 불분명. 수액펌프 재출시 등 마진 회복 증거는 아직 약함.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "BBY",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "가전 교체 사이클(AI PC 등) 강도와 관세 비용 전가",
+   "reason": "주가 반등은 교체 수요 기대를 반영했으나 영업마진이 매우 얇고 관세 리스크가 있음. 자본환원은 양호하지만 구조적 성장 근거가 약해 위험 대비 ETF와 차별성이 낮음.",
+   "flags": []
+  },
+  {
+   "ticker": "BDX",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "Waters와 RMT 분할 후 존속 BD의 마진",
+   "reason": "이익은 감소했는데 주가가 크게 올라 분할 재편 기대가 이미 반영됨. 이익수익률이 낮아 상승 여지가 제한적. 분할 완료 시점과 회계 재작성(내 정보는 오래됐을 수 있음) 확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "BE",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "데이터센터 연료전지 수주 잔고와 흑자 지속성",
+   "reason": "재무 데이터가 없어 모멘텀만 있음. AI 데이터센터 전력 수요 기대로 급등한 종목이며 과거 적자·현금흐름 변동이 커서 실적 데이터 확보 전에는 판단 불가.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "BEN",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "Western Asset 자금유출 규모와 순유입 전환 여부",
+   "reason": "이익 증가는 전년 일회성 비용·충당의 기저효과 성격이 큼. 액티브 운용사는 구조적 자금유출 압력이 있어 주가 반등이 회복 기대를 이미 반영했을 가능성.",
+   "flags": []
+  },
+  {
+   "ticker": "BG",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "대두 압착마진(미 바이오연료 RVO 의무량)",
+   "reason": "미국 재생연료 의무량 상향이 대두유 수요를 구조적으로 늘리고 Viterra 통합 시너지가 더해질 여지. 음의 영업현금흐름은 재고 운전자본 변동 영향일 가능성이 커 조정 FFO로 확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "BMY",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "Cobenfy 등 신제품 매출이 특허만료 공백을 메우는 속도",
+   "reason": "이익 증가는 전년 인수 관련 대규모 일회성 비용의 기저효과 영향이 큼. 저평가는 Eliquis·Opdivo 특허만료 위험을 반영한 것이라 신약 성과 확인 전엔 우위가 불분명.",
+   "flags": []
+  },
+  {
+   "ticker": "BNY",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "수수료 수익 성장과 영업레버리지",
+   "reason": "자기자본 외 재무 데이터가 없어 모멘텀만 확인 가능. 수탁은행이라 일반 지표도 맞지 않을 수 있어 수수료·자본수익률 데이터 확보 후 판단 필요.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "BR",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "반복 수수료 매출 성장률과 고객 이탈률",
+   "reason": "주가 하락은 금융 소프트웨어의 AI 대체 우려 등 심리 요인일 가능성이 있으나, 반복 매출 기반·높은 현금전환·낮은 설비투자로 자사주 여력 큼. 이익 증가가 일회성 이벤트 매출 덕인지 확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "BSX",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "주가 급락 원인(Farapulse·Watchman 성장 둔화 또는 규제 이슈) 해소 여부",
+   "reason": "내 정보 이후 주가가 반토막 난 것으로 보여 원인을 모름. 고성장 의료기기 업체가 평균적 밸류로 내려와 검토 가치는 있으나, 향후 이익 하향이 원인이면 가치함정. 원인 확인이 최우선.",
+   "flags": []
+  },
+  {
+   "ticker": "BXP",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "오피스 점유율과 FFO",
+   "reason": "REIT는 감가상각·매각손익 때문에 순이익이 왜곡되어 FFO·NAV로 봐야 함. 이익 변화도 전년 손상차손 기저효과가 커서 순이익 기반 신호는 부적합.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "C",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "ROTCE 목표 달성과 자사주 매입 규모",
+   "reason": "은행은 현금흐름·영업마진 지표가 무의미하고 장부가 대비 할인·ROTCE 개선으로 봐야 함. 구조조정 진척이 핵심이지만 이 지표 체계로는 판단 불가.",
+   "flags": []
+  },
+  {
+   "ticker": "CAH",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "전문의약품(스페셜티) 유통 성장과 제네릭 가격",
+   "reason": "의약품 유통은 박마진 구조로 현금흐름 수익률은 운전자본 효과가 큼. 자본잠식 상태로 자본 지표 무의미. 주가 상승과 낮은 이익수익률로 성장 기대가 이미 반영됨.",
+   "flags": []
+  },
+  {
+   "ticker": "CASY",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "조리식품 마진과 연료 마진",
+   "reason": "매장 확장과 조리식품 마진은 견조하나 이익수익률이 낮아 성장이 가격에 반영됨. 설비투자 부담도 있어 ETF 대비 초과 기대가 제한적.",
+   "flags": []
+  },
+  {
+   "ticker": "CB",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "합산비율과 투자수익",
+   "reason": "보험사는 영업현금흐름이 보험료 유입에 좌우되고 장부가·합산비율·준비금 적정성으로 평가해야 함. 손보 가격 사이클 둔화가 핵심 변수이며 현 지표로는 판단 불가.",
+   "flags": []
+  },
+  {
+   "ticker": "CBOE",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "0DTE 등 지수옵션 거래량 추세",
+   "reason": "변동성 확대로 독점적 지수옵션 거래가 늘며 이익 개선, 전년 손상 기저효과도 일부. 이익수익률이 낮아 거래량 호조가 이미 반영됨.",
+   "flags": []
+  },
+  {
+   "ticker": "CCL",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "순수익률(net yield) 상승과 부채 감축 속도",
+   "reason": "수요 회복·신조선 축소로 설비투자가 줄며 현금흐름이 부채 상환으로 이어지는 구조. 레버리지 축소 시 주주 몫 가치 이전이 커질 수 있음. 경기 민감도와 연료비가 리스크.",
+   "flags": []
+  },
+  {
+   "ticker": "CEG",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "데이터센터 장기 전력계약(PPA) 단가와 물량",
+   "reason": "원전 전력의 데이터센터 장기계약 수요는 구조적이며 주가 급락으로 기대치가 낮아짐. 다만 이익에 파생상품 평가손익·세액공제가 섞이고 Calpine 인수 반영(내 정보는 오래됐을 수 있음) 확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "CF",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "미국-유럽 가스 가격 차이와 질소비료 가격",
+   "reason": "미국 저가 가스 원가우위와 높은 현금창출로 대규모 자사주 매입 여력. 저탄소 암모니아 프로젝트도 옵션. 다만 비료 사이클 고점 가능성이 있어 정상화 이익 기준 검증 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "CHD",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "유기적 성장률과 브랜드 포트폴리오 정리 효과",
+   "reason": "재무 데이터가 없어 모멘텀만 있음. 필수소비재 특성상 밸류에이션 확인이 필수이므로 데이터 보강 후 재분류 필요.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "CMI",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "데이터센터 발전기 수요(파워시스템) 대 북미 트럭 사이클",
+   "reason": "데이터센터 비상발전기 수요가 파워시스템 부문의 구조적 성장을 이끄는 반면 트럭 엔진은 사이클 저점. 주가 약세로 기대가 낮아졌고 현금흐름도 양호. 이익 증가에 전년 일회성 비용 영향 확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "COF",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "Discover 통합 후 카드 대손율과 ROTCE",
+   "reason": "카드은행이라 현금흐름 지표가 무의미. 이익 변화는 Discover 인수 시 초기 대손충당금 기저효과가 커서 왜곡됨. 신용손실·자본비율 중심의 별도 분석 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "COHR",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "AI 데이터센터용 고속 광트랜시버 점유율과 현금전환율",
+   "reason": "AI 광통신 수요는 실재하나 이익수익률이 낮아 이미 반영됨. 이익 증가는 낮은 기저와 사업매각 이익 영향 가능성이 있고 영업현금흐름이 거의 없어 이익의 질이 약함.",
+   "flags": []
+  },
+  {
+   "ticker": "COO",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "콘택트렌즈 유기적 성장률(일일렌즈 점유율)",
+   "reason": "이익과 현금창출은 개선되는데 주가는 약세라 기대가 낮음. 행동주의 압력과 전략 검토로 자본배분이 바뀔 여지가 있음. 렌즈 성장 둔화가 일시적인지 확인이 핵심(정보가 수개월 지났을 수 있음).",
+   "flags": []
+  },
+  {
+   "ticker": "CPAY",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "기업결제 부문 유기적 매출 성장률",
+   "reason": "고마진 결제 사업으로 질은 좋으나 강한 상승으로 성장이 이미 가격에 반영됨. 금융 업종으로 분류됐지만 실질은 결제 플랫폼이라 지표 자체는 적용 가능함. ETF 대비 초과 근거가 약함.",
+   "flags": []
+  },
+  {
+   "ticker": "CPT",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "주당 FFO 및 임대료 성장",
+   "reason": "리츠라서 순이익에 부동산 매각차익과 감가상각이 섞여 이익수익률이 왜곡됨. 이익 급증은 자산매각 영향일 가능성이 큼. FFO와 NAV 기준으로 봐야 함.",
+   "flags": []
+  },
+  {
+   "ticker": "CRL",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "바이오텍 자금조달 회복에 따른 전임상 수주",
+   "reason": "직전 손실 기저효과라 이익 개선 폭이 실제 수익력보다 커 보임. 바이오 투자 회복 기대로 급등했지만 현재 이익과 현금수익률이 낮아 회복이 이미 가격에 반영된 상태.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "CRM",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "AI 에이전트 확산 시 좌석 기반 매출의 내구성",
+   "reason": "현금창출력이 높고 자사주 매입 여력도 크지만 AI가 SaaS를 잠식한다는 우려로 주가가 부진함. 이 우려가 과도하다면 현금흐름 대비 저평가임. 매출 성장 둔화 추세를 검증해야 함.",
+   "flags": []
+  },
+  {
+   "ticker": "CRWD",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "ARR 성장 재가속과 주식보상비용 축소",
+   "reason": "주식보상 때문에 GAAP 기준 적자이고 현금수익률도 매우 낮음. 보안 수요는 구조적이지만 초고평가에 이미 반영돼 있어, ETF 대비 위험만 크고 기대 초과수익 근거는 약함.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "CSX",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "영업비율 개선 및 철도 합병 구도",
+   "reason": "서부 철도 합병 이후 업계 재편 기대와 경영진 교체로 주가가 크게 오름. 마진은 높지만 물동량 성장이 정체돼 있고 재편 기대가 가격에 상당 부분 선반영됨.",
+   "flags": []
+  },
+  {
+   "ticker": "CTAS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "고용 성장과 마진 확장 지속성",
+   "reason": "수익성과 실행력은 최상급이지만 이익수익률이 낮아 품질 프리미엄이 이미 가격에 반영됨. 비용과 세금을 감안하면 ETF 대비 기대 초과수익이 제한적임.",
+   "flags": []
+  },
+  {
+   "ticker": "CTSH",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "생성형 AI로 인한 IT서비스 단가·물량 디플레이션",
+   "reason": "이익과 현금수익률이 높고 이익도 늘었으며 자사주 매입 여력이 충분함. 주가 약세는 AI 대체 우려 때문인데, 대형 계약 수주가 이를 상쇄하는지 검증할 가치가 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "CVNA",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "소매 판매대수 성장과 대당 총이익",
+   "reason": "이익 개선은 실재하지만 이자비용 감소와 일회성 평가이익도 섞여 있음. 이익과 현금수익률 모두 낮아 고성장이 이미 가격에 반영됨. 레버리지 위험도 남아 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "D",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "버지니아 데이터센터 부하와 규제 허용 ROE",
+   "reason": "재무 지표가 비어 있어 평가 불가. 데이터센터 수요는 긍정적이나 해상풍력 비용 위험이 있음. 규제 유틸리티라 요금기반 성장으로 판단해야 함.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "DAL",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "프리미엄 좌석 수요와 연료비",
+   "reason": "영업현금은 크지만 이익이 줄고 있고 항공기 투자로 잉여현금이 불확실함. 경기민감 업종이라 상승분은 ETF와 비슷한 수준에 위험만 더 큼.",
+   "flags": []
+  },
+  {
+   "ticker": "DD",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "분할 후 존속사업의 정상화 영업이익",
+   "reason": "직전 적자 기저효과로 이익 변화가 수준보다 큼. 전자소재 분사(Qnity) 이후 계속·중단사업 회계가 섞여 매출과 이익이 왜곡된 것으로 보임(정보가 수개월 지났을 수 있음).",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "DE",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "북미 대형 농기계 교체 사이클 저점 통과 여부",
+   "reason": "재무 데이터가 없어 가치 판단이 불가함. 농기계 사이클 반등 기대가 모멘텀에 반영된 듯하나 관세와 농가소득 불확실성이 있어 숫자 확인이 먼저임.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "DECK",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "HOKA 성장률과 관세 영향 후 총마진",
+   "reason": "수익성과 현금수익률이 최상위인데 성장 둔화와 관세 우려로 주가가 하락함. 무차입 상태라 자사주 매입 여력도 큼. HOKA 둔화가 일시적이면 저평가임.",
+   "flags": []
+  },
+  {
+   "ticker": "DELL",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "AI 서버 마진과 PC 교체 수요",
+   "reason": "AI 서버 수요가 실재하지만 주가가 급등해 이미 반영됨. 서버 마진이 얇고 자사주 매입으로 자본이 음수라 장부 기반 지표는 쓸 수 없음.",
+   "flags": []
+  },
+  {
+   "ticker": "DGX",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "검사 물량 성장과 보험수가 개정",
+   "reason": "안정적 성장과 인수 효과로 주가가 재평가됨. 현재 수익률은 시장 평균 수준이라 ETF 대비 뚜렷한 초과 근거가 없음.",
+   "flags": []
+  },
+  {
+   "ticker": "DHI",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "모기지 금리와 판매 인센티브 규모",
+   "reason": "자사주 매입과 현금창출은 양호하지만 이익이 감소 중이고 인센티브로 마진이 압박받고 있음. 낮은 밸류에이션은 주택 사이클 둔화를 반영한 것으로 보임.",
+   "flags": []
+  },
+  {
+   "ticker": "DIS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "스트리밍 마진과 테마파크 수요",
+   "reason": "이익 감소는 직전 연도의 일회성 세금 혜택 기저효과일 가능성이 큼. 스트리밍 흑자화는 긍정적이지만 밸류에이션이 평균 수준이라 ETF와 비슷한 기대수익임.",
+   "flags": []
+  },
+  {
+   "ticker": "DLTR",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "패밀리달러 매각 후 달러트리 단독 동일점 성장",
+   "reason": "직전 연도의 패밀리달러 손상차손이 큰 적자를 만들어 이익 변화가 과장됨. 매각 후 존속사업 기준으로 다시 봐야 하며, 가치 측면은 별도 검토가 필요함.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "DOW",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "폴리에틸렌 스프레드와 공급과잉 해소",
+   "reason": "순손실 상태이고 배당도 삭감됨. 영업현금은 운전자본 등 일회성 요인일 수 있음. 중국발 공급과잉 사이클 반등에 대한 베팅이라 ETF 대비 위험만 큼.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "DRI",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "올리브가든 동일점 매출 성장",
+   "reason": "실행력이 안정적이고 주가가 꾸준히 올라 이미 반영됨. 자본이 얇은 것은 자사주 매입 때문이라 장부 기반 지표가 과장돼 있음. 뚜렷한 초과 근거는 없음.",
+   "flags": []
+  },
+  {
+   "ticker": "DUK",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "요금기반 성장과 허용 ROE",
+   "reason": "설비투자가 많아 잉여현금이 음수인 것은 규제 유틸리티의 정상 구조임. 데이터센터 수요는 긍정적이지만 이미 반영됐고, 채권형 수익에 증자 위험이 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "DVA",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "투석 환자 수 추세(GLP-1·사망률 영향)",
+   "reason": "현금수익률이 매우 높고 공격적인 자사주 매입으로 주당 가치가 늘고 있음. 자본 음수는 매입 때문임. 환자 수 정체와 최대주주 지분 매도가 검증할 위험임.",
+   "flags": []
+  },
+  {
+   "ticker": "DXCM",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "비인슐린 2형 당뇨 보험 커버리지 확대",
+   "reason": "수익성은 좋지만 제품 품질 이슈와 경쟁 우려 이후 반등이 이미 진행됨. 밸류에이션이 평균 수준이라 초과 근거가 약함(최근 이슈 정보가 수개월 지났을 수 있음).",
+   "flags": []
+  },
+  {
+   "ticker": "EBAY",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "GMV 성장 전환 여부",
+   "reason": "이익이 정체인데 주가가 크게 올라 재평가가 이미 끝남. 자사주 매입은 꾸준하지만 성장 근거가 약해 ETF 대비 매력이 제한적임.",
+   "flags": []
+  },
+  {
+   "ticker": "ECHO",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "주파수 매각대금과 잔여 사업 가치",
+   "reason": "재무 데이터가 비어 있음. 주파수 대규모 매각으로 사업 구조가 급변해 과거 이익은 의미가 없음. 매각 후 순자산 기준 재평가가 필요함(정보가 수개월 지났을 수 있음).",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "ED",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "뉴욕 요금 결정과 허용 ROE",
+   "reason": "규제 유틸리티로 성장이 느리고 수익이 채권과 비슷함. 주가 상승은 방어주 선호 때문으로 보이며 ETF 대비 초과수익 근거가 없음.",
+   "flags": []
+  },
+  {
+   "ticker": "EFX",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "미국 모기지 조회 물량 회복",
+   "reason": "클라우드 전환 투자가 끝나 잉여현금이 늘어나는 단계임. 모기지 시장 저점에 주가가 눌려 있음. 다만 FICO 가격 정책과 신용점수 경쟁 변화는 검증해야 할 위험임.",
+   "flags": []
+  },
+  {
+   "ticker": "EG",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "준비금 적정성과 합산비율",
+   "reason": "재보험사라 이익수익률과 영업이익 지표가 맞지 않음. 직전 연도 이익은 준비금 추가 적립으로 눌려 있었음. 장부가 대비 가치와 언더라이팅 이익으로 판단해야 함.",
+   "flags": []
+  },
+  {
+   "ticker": "EIX",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "이튼 산불 배상책임 규모와 캘리포니아 산불기금 적용 범위",
+   "reason": "이익 급증은 울시 산불 비용회수 합의에 따른 일회성 규제자산 인식일 가능성이 큼(내 정보는 수개월 전 기준). 저PER은 이튼 산불 책임을 할인한 결과이며, 자유현금은 대규모 설비투자로 음수임.",
+   "flags": []
+  },
+  {
+   "ticker": "EL",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "구조조정 이후 영업이익률 회복 폭(중국·면세 채널)",
+   "reason": "전년 대규모 손상차손 적자 대비 기저효과로 변화량이 수준을 넘음. 현재 이익수익률과 마진 모두 낮아 개선 신호가 회계 기저에서 나옴. 마진 회복이 확인되기 전까지는 판단 유보.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "ELV",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "메디케이드·ACA 의료비율(MLR) 정상화 및 차년도 요율 반영",
+   "reason": "의료비 급증으로 마진이 역사적 저점이라 정상화 시 이익 레버리지가 큼. 현금흐름 수익률이 양호하고 자사주 여력도 있음. 다만 주가 반등으로 일부 선반영됐을 수 있고, 최신 요율 결정은 내 정보 이후일 수 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "EME",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "데이터센터·제조업 전기/기계 공사 수주잔고의 마진 지속성",
+   "reason": "하이퍼스케일러 데이터센터 투자가 전기·기계 시공사로 직접 흘러드는 구조. 이익 증가가 현금으로 뒷받침되고 자본 경량형이라 환원 여력 큼. 주가 조정으로 기대치가 낮아진 점도 검토 가치.",
+   "flags": []
+  },
+  {
+   "ticker": "EQIX",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "주당 AFFO 성장률과 신규 xScale 개발 수익률",
+   "reason": "데이터센터 리츠로 감가상각이 큰 자산 구조라 순이익·이익수익률이 경제성을 반영 못함. AFFO·개발수익률로 평가해야 하며, 모멘텀은 AI 수요 기대를 이미 반영.",
+   "flags": []
+  },
+  {
+   "ticker": "EQT",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "헨리허브 가스가격과 애팔래치아 베이시스(LNG 수출·발전 수요)",
+   "reason": "미국 LNG 수출 증설과 데이터센터 가스발전으로 구조적 수요 증가 가능. 저원가 수직통합 생산자로 현금 창출과 마진이 상위권인데 주가는 약세. 가스가격 민감도가 커 시나리오 분석 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "ES",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "코네티컷 규제기관의 허용 ROE 및 요금 결정",
+   "reason": "영업현금 수익률은 설비집약 유틸리티의 특성일 뿐이며 자유현금은 음수, 이익은 정체. 해상풍력 정리 이후 남은 규제 리스크를 감안하면 ETF 대비 초과 기대가 약함.",
+   "flags": []
+  },
+  {
+   "ticker": "ETR",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "데이터센터 부하 증가에 따른 요율기반 성장 대비 증자 희석",
+   "reason": "루이지애나 대형 데이터센터 부하 증가는 실질적이나 주가 모멘텀에 상당 부분 반영. 대규모 설비투자로 자유현금이 크게 음수라 증자·부채 부담이 주주 수익을 희석할 수 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "EVRG",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "캔자스·미주리 대형 부하 계약과 규제 승인 속도",
+   "reason": "데이터센터 부하 기대로 이익과 주가가 개선됐으나 자유현금 음수로 외부 조달 의존. 규제 유틸리티의 상한된 수익률 구조상 상승 여지는 ETF 대비 제한적.",
+   "flags": []
+  },
+  {
+   "ticker": "EXC",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "송배전 요율기반 성장률과 규제 ROE",
+   "reason": "순수 송배전 유틸리티로 이익은 정체, 대규모 투자로 자유현금 음수. 영업현금 수익률이 높은 것은 업종 특성이며 저평가 근거로 보기 어려움.",
+   "flags": []
+  },
+  {
+   "ticker": "EXPD",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "포워딩 운임·물량 정상화 수준과 수익성",
+   "reason": "재무 데이터가 비어 있어 모멘텀 외에 판단 근거가 없음. 관세·무역 흐름 변화에 민감한 포워더라 실적 데이터 확보 후 재평가 필요.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "EXPE",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "AI 에이전트·검색 변화에 따른 직접 트래픽 및 마케팅 효율",
+   "reason": "B2B 성장과 비용 절감으로 이익이 늘고 자사주 매입 여력이 큼. 다만 영업현금에는 선수금 성격의 운전자본이 섞여 있어 정상 현금창출력 분리가 필요하며, AI 중개 위협이 핵심 리스크.",
+   "flags": []
+  },
+  {
+   "ticker": "F",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "포드크레딧 제외 자동차 부문 잉여현금흐름",
+   "reason": "적자는 EV 프로그램 관련 대규모 일회성 상각 영향으로 보이며, 연결 영업현금에는 캡티브 금융사 흐름이 섞여 현금수익률이 과장됨. 자동차 부문만 분리해야 평가 가능.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "FANG",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "WTI 유가 수준",
+   "reason": "유가 하락으로 이익이 줄었고 설비투자 데이터가 없어 자유현금 확인 불가. 저원가 퍼미안 생산자이나 상승 여지가 유가 베타에 좌우되어 위험 대비 ETF 대비 매력 제한적.",
+   "flags": []
+  },
+  {
+   "ticker": "FAST",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "산업재 물량 회복과 판가 인상의 이익 레버리지",
+   "reason": "자본수익률이 뛰어난 우량 유통업체지만 이익수익률이 낮아 품질이 가격에 충분히 반영됨. 모멘텀도 강해 추가 초과수익은 물량 사이클 반등에 의존.",
+   "flags": []
+  },
+  {
+   "ticker": "FCX",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "구리 가격과 그라스베르그 생산 정상화 시점",
+   "reason": "수익성은 구리 강세 덕이며 소수주주 지분으로 주주귀속 이익은 영업이익보다 훨씬 작음. 그라스베르그 사고 후 회복 일정은 내 정보 이후 바뀌었을 수 있고, 주가 모멘텀이 구리 기대를 반영.",
+   "flags": []
+  },
+  {
+   "ticker": "FDX",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "프레이트 분할 이후 익스프레스 부문 영업마진",
+   "reason": "DRIVE·네트워크 통합 비용절감으로 낮은 마진의 회복 근거가 있고 현금흐름 수익률도 양호. 다만 프레이트 분할로 과거 수치가 왜곡될 수 있고 내 정보가 분할 완료 이전일 수 있음. 주가 급등분 반영 여부 점검 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "FERG",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "미국 주거 리모델링 물량과 비주거 대형 프로젝트 수요",
+   "reason": "비주거·데이터센터 수요로 이익은 개선됐으나 운전자본 증가로 현금전환이 약함. 밸류에이션이 시장 수준이라 우량 유통사이지만 ETF 대비 뚜렷한 우위가 보이지 않음.",
+   "flags": []
+  },
+  {
+   "ticker": "FICO",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "모기지 신용점수 가격결정력(FHFA·VantageScore 경쟁)",
+   "reason": "규제·경쟁 우려로 주가가 폭락해 고마진 독점 사업이 시장 수준 배수로 거래됨. 자본잠식은 자사주 매입 결과일 뿐. 가격결정력 훼손 정도가 핵심이며 최근 정책 변화는 내 정보 이후일 수 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "FIS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "이슈어 솔루션 인수 후 정상화 주당이익",
+   "reason": "순이익 급증은 월드페이 지분 매각 차익 등 일회성 이익으로 보여 이익수익률이 과장됨. 사업 재편으로 연속성이 끊겨 정상 이익 기준 재산정이 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "FSLR",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "45X 제조세액공제 지속성과 미국 모듈 판가",
+   "reason": "중국산 배제 정책으로 미국 내 공급 우위가 구조적이며 마진·이익수익률이 높음. 다만 이익 중 세액공제 비중이 크고 현금전환이 약해 공제 일몰·정책 변화 민감도 검증이 필수.",
+   "flags": []
+  },
+  {
+   "ticker": "FTNT",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "방화벽 교체 사이클 이후 매출 성장 지속성",
+   "reason": "고마진·자사주로 질은 높지만 이익수익률이 낮고 모멘텀도 강해 교체 사이클 기대가 이미 반영됨. ETF 대비 우위는 성장 서프라이즈에 의존.",
+   "flags": []
+  },
+  {
+   "ticker": "GDDY",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "AI 웹빌더 확산 속 도메인·호스팅 고객 유지율과 ARPU",
+   "reason": "높은 자유현금 수익률과 꾸준한 자사주 매입으로 주주환원 여력이 큼. 자본잠식은 환원 결과. 주가 약세는 AI 대체 우려로 보여 해지율 데이터로 검증할 가치가 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "GEHC",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "관세·중국 수요가 영상장비 마진에 미치는 영향",
+   "reason": "이익 정체에 밸류에이션은 시장 근처로 특별한 괴리가 보이지 않음. 마진 개선 여지는 있으나 관세·중국 리스크로 ETF 대비 위험만 더 큼.",
+   "flags": []
+  },
+  {
+   "ticker": "GEV",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "가스터빈·전력망 수주 가격 상승의 영업마진 반영",
+   "reason": "순이익이 영업이익을 크게 웃돌아 세무 평가충당금 환입 등 일회성 항목이 지배적. 사업 자체는 전력 수요로 강하지만 이번 신호는 회계 요인이며 시가총액이 기대를 상당 반영.",
+   "flags": []
+  },
+  {
+   "ticker": "GILD",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "레나카파비르 PrEP 처방 확대 속도",
+   "reason": "적자는 인수 관련 연구개발 일회성 비용으로 추정되며 영업현금은 견조. 모멘텀은 HIV 예방 신약 기대를 반영해 상승 여지가 이미 가격에 상당 부분 포함됨. 적자 원인은 내 정보 이후 사건일 수 있음.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "GIS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "포장식품 물량 추세(가격 탄력성·GLP-1 영향)",
+   "reason": "적자는 브랜드 손상 등 일회성으로 보이고 자유현금 수익률은 높으나, 물량 감소와 가격 투자로 이익 기반이 약해지는 가치함정 위험. 배당 외 초과수익 근거가 약함.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "GL",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "보험 계약 지속률과 내재가치·장부가 대비 ROE",
+   "reason": "생명보험사로 이익수익률·현금수익률이 준비금 회계를 반영하지 못함. 내재가치·장부가 기반 평가가 필요하며 과거 영업관행 조사 리스크도 별도 점검 대상.",
+   "flags": []
+  },
+  {
+   "ticker": "GM",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "관세 부담 후 자동차 부문 잉여현금흐름과 자사주 매입 속도",
+   "reason": "연결 현금에 GM파이낸셜이 섞여 과장되지만 자동차 부문만으로도 현금창출이 커 공격적 자사주 매입이 가능. 순이익은 EV 관련 상각으로 눌려 있음. 관세·EV 정책 변화는 내 정보 이후일 수 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "GRMN",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "피트니스·아웃도어 부문 성장과 마진 지속성",
+   "reason": "재무 데이터가 없어 강한 모멘텀이 이익 개선에 근거한 것인지 판단 불가. 실적 데이터 확보 후 밸류에이션 대비 재평가 필요.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "GWW",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "MRO 수요 물량 성장과 Endless Assortment 마진 개선 속도",
+   "reason": "고품질 유통 해자와 꾸준한 자본환원은 분명하나 이익 증가는 완만하고 강한 주가 상승으로 이미 프리미엄 밸류가 반영됨. 현금수익률이 낮아 ETF 대비 초과수익 여지가 제한적.",
+   "flags": []
+  },
+  {
+   "ticker": "HIG",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "P&C 합산비율과 상업보험 가격 사이클",
+   "reason": "보험사는 이익수익률이나 영업현금흐름보다 장부가 대비 ROE·준비금 적정성·언더라이팅 사이클로 봐야 함. 높은 이익수익률은 하드마켓 정점 이익일 수 있어 이 지표로는 판단 불가.",
+   "flags": []
+  },
+  {
+   "ticker": "HII",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "조선소 인력 생산성 회복에 따른 선박 부문 마진 개선",
+   "reason": "해군 함정 예산 확대·AUKUS·잠수함 수요로 수주잔고는 구조적이며, 마진이 역사적 저점이라 인력·처리량 개선 시 이익 회복 여지 큼. 주가 부진으로 회복이 덜 반영됨. 최근 분기 진척은 지식 시점 이후 확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "HLT",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "순객실 증가율과 RevPAR 추세",
+   "reason": "자산경량 수수료 모델로 수익성은 우수하나 이익이 거의 정체인데 주가가 크게 올라 밸류 부담. 음(-)의 자본은 자사주 매입 결과로 문제는 아니지만 초과수익 근거는 약함.",
+   "flags": []
+  },
+  {
+   "ticker": "HON",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "분할 후 계속사업 기준 정상화 이익과 FCF",
+   "reason": "매출 대비 순이익이 과도하고 영업현금흐름이 이익에 크게 못 미쳐 Solstice 분사 등 중단사업·분할 관련 일회성이 이익수익률을 부풀린 것으로 보임. 항공우주 분리 일정은 지식 시점 이후 변동 가능.",
+   "flags": []
+  },
+  {
+   "ticker": "HPQ",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "메모리 원가 상승의 가격 전가력과 프린팅 소모품 감소 속도",
+   "reason": "현금수익률과 자사주·배당 여력은 높지만 이익이 감소 중이고 프린팅의 구조적 축소, 2026년 메모리 가격 급등에 따른 PC 마진 압박이 있음. 싸 보이는 이유가 존재하는 가치함정 성격.",
+   "flags": []
+  },
+  {
+   "ticker": "HRL",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "전환 프로그램 기반 영업마진 회복 여부",
+   "reason": "현금흐름 대비 주가는 저렴하나 이익은 정체이고 원가·경영진 교체 등 마진 회복 증거가 아직 약함. 저성장 필수소비재로 ETF 대비 위험 대비 매력이 크지 않음.",
+   "flags": []
+  },
+  {
+   "ticker": "HST",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "호텔 RevPAR와 주당 FFO",
+   "reason": "호텔 REIT는 순이익보다 FFO·NAV로 봐야 하며, 순이익 증가에는 호텔 매각 차익이 섞였을 가능성이 큼. 이익수익률 기반 가치 신호는 이 업종에 부적합.",
+   "flags": []
+  },
+  {
+   "ticker": "HSY",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "코코아 원가 하락의 마진 반영 정도와 가격 인상 후 물량 탄력성",
+   "reason": "코코아 가격 급락이 마진 회복으로 이어지는 원가 정상화 국면으로, 이익 반등이 실제 원가 근거를 가짐. 주가는 정체라 미반영 가능. 코코아 시세·헤지 효과는 지식 시점 이후 재확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "HUM",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "메디케어 어드밴티지 의료비율과 스타 등급 회복",
+   "reason": "MA 가격 재조정에 따른 마진 회복 논리는 있으나 이익은 아직 감소이고 급등한 주가가 회복을 상당 부분 선반영. 스타 등급·수가 결정 리스크가 커 ETF 대비 위험 높음.",
+   "flags": []
+  },
+  {
+   "ticker": "HWM",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "엔진 부품 애프터마켓 수요와 가격결정력 지속성",
+   "reason": "항공 엔진 부품의 독과점적 지위와 마진 확대는 실재하지만 이미 높은 밸류에이션에 반영됨. 현금수익률이 낮아 추가 초과수익은 성장 지속에 전적으로 의존.",
+   "flags": []
+  },
+  {
+   "ticker": "IDXX",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "미국 동물병원 방문 수 회복",
+   "reason": "진단 소모품 반복매출과 높은 마진은 우수하나 이익 증가가 완만하고 밸류가 이를 반영. 동물병원 방문 감소 추세가 반전되지 않으면 ETF 대비 우위 근거 부족.",
+   "flags": []
+  },
+  {
+   "ticker": "IEX",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "유기적 매출 성장 재가속",
+   "reason": "틈새 유체·계측 사업으로 마진은 견조하나 이익 성장은 평범하고 주가 상승으로 밸류 부담. 구조적 수요 변화 근거가 약해 ETF와 유사한 수익에 위험만 큼.",
+   "flags": []
+  },
+  {
+   "ticker": "IFF",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "손상차손·매각손익 제외 정상화 EBITDA 성장",
+   "reason": "전년 손실에서 소폭 흑자로 바뀐 기저효과로 이익 변화가 이익 수준을 초과. 전년 손상차손·사업 매각 손익이 신호를 만든 것으로 보이며 실제 이익률은 아직 낮음.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "ILMN",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "임상 시퀀싱 물량 성장과 중국 규제 영향",
+   "reason": "비용 절감으로 마진은 개선됐으나 매출 성장은 정체이고 중국 수출 제한 리스크가 남음. 주가 급등으로 회복이 반영됐고 전년 이익 자료가 없어 개선 폭 검증도 어려움.",
+   "flags": []
+  },
+  {
+   "ticker": "IR",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "손상차손 제외 조정 EPS 성장률",
+   "reason": "전년 순이익이 영업이익 대비 비정상적으로 낮아 영업권 손상 등 일회성 비용의 기저효과로 이익 변화가 부풀려진 것으로 보임. 영업이익 기준 성장은 완만할 가능성이 높음.",
+   "flags": []
+  },
+  {
+   "ticker": "IRM",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "데이터센터 임대 증가에 따른 AFFO 성장",
+   "reason": "REIT로 순이익·장부가보다 AFFO와 배당 커버리지로 봐야 하며 대규모 데이터센터 투자로 FCF가 음수인 것도 구조적임. 이 지표 체계로는 평가가 맞지 않음.",
+   "flags": []
+  },
+  {
+   "ticker": "ISRG",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "글로벌 수술 건수 성장률과 da Vinci 5 설치 속도",
+   "reason": "독보적 해자와 높은 수익성은 확실하나 이익 성장이 둔화됐고 밸류가 여전히 높음. 주가 하락에도 현금수익률이 낮아 ETF 대비 기대 초과수익이 크지 않음.",
+   "flags": []
+  },
+  {
+   "ticker": "IT",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "AI 대체 우려 속 연간 계약가치(CV) 성장률",
+   "reason": "AI 대체 우려로 주가가 급락했지만 이익은 증가 중이고 현금창출력과 자사주 매입 여력이 시가총액 대비 큼. 계약 갱신율이 버틴다면 비관이 과도할 수 있음. 장부가가 작아 자본수익 지표는 무의미.",
+   "flags": []
+  },
+  {
+   "ticker": "ITW",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "유기적 매출 성장 회복",
+   "reason": "80/20 운영으로 마진은 업계 최상위이나 이익 성장은 완만하고 밸류에 반영됨. 자사주 매입으로 자본이 축소돼 자본 대비 수익성은 과장되어 보임.",
+   "flags": []
+  },
+  {
+   "ticker": "JBL",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "AI 데이터센터 관련 매출의 지속성과 마진 믹스",
+   "reason": "하이퍼스케일러 AI 인프라 투자가 클라우드·데이터센터 인프라 제조로 이어져 이익이 실질 증가. 현금흐름과 자사주 매입도 뒷받침됨. 저마진 EMS 특성상 고객 집중·사이클 위험 확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "KDP",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "JDE Peet's 인수 후 분할 실행과 레버리지 축소",
+   "reason": "음료 사업은 안정적이나 이익 성장이 미미하고, 대형 인수와 회사 분할로 부채·실행 리스크가 커짐. 주가 상승은 사업 개선보다 이벤트 기대 성격. 분할 진행은 지식 시점 이후 확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "KEY",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "순이자마진과 신용손실",
+   "reason": "은행은 이익수익률보다 유형자본 대비 ROTCE·NIM·신용으로 봐야 함. 전년에는 증권 포트폴리오 재편 손실이 있어 이익 증가도 기저효과가 섞여 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "KHC",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "핵심 브랜드 물량 감소 추세의 반전",
+   "reason": "손실은 비현금성 영업권 손상 탓이고 현금흐름 가치는 실재하나, 물량 감소와 브랜드 재투자 부담으로 현금흐름 자체가 줄어드는 가치함정 위험이 큼. 분할 계획 변동은 지식 시점 이후 재확인 필요.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "KIM",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "주당 FFO와 리스 스프레드",
+   "reason": "재무 데이터가 사실상 없어 모멘텀 외 판단 근거가 없음. 또한 리테일 REIT라 이익수익률 지표 자체도 맞지 않음.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "KLAC",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "선단공정·첨단 패키징 공정제어 장비 투자 강도",
+   "reason": "AI 반도체 투자로 공정제어 수요가 구조적으로 강하고 마진도 최상위이나 대형 프리미엄 밸류에 상당 부분 반영됨. 중국 매출 규제와 WFE 사이클이 하방 위험.",
+   "flags": []
+  },
+  {
+   "ticker": "LDOS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "연방 IT·국방 서비스 계약 재수주와 예산 집행",
+   "reason": "정부 지출 축소 우려로 주가가 크게 빠졌지만 이익은 유지되고 현금수익률이 높아 자사주 매입 여력 큼. 국방·국토안보 비중이 커 우려가 과도할 수 있음. 최근 수주 흐름은 지식 시점 이후 확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "LHX",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "미사일·고체로켓모터 생산 증가와 마진 확대",
+   "reason": "국방 예산 확대와 미사일 재고 보충 수요가 Aerojet 등 사업으로 직접 연결되고, 현금흐름이 이익보다 강해 자본환원 여력 있음. 주가 부진으로 성장이 덜 반영됐을 가능성.",
+   "flags": []
+  },
+  {
+   "ticker": "LII",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "주거용 HVAC 물량 정상화와 냉매 전환 후 가격 유지",
+   "reason": "주가 급락으로 싸졌지만 이익이 감소 중이고 냉매 전환 선수요 후 재고 조정·주택 경기 둔화가 지속. 회복 시점 불확실성이 커 지금은 ETF 대비 우선순위 낮음.",
+   "flags": []
+  },
+  {
+   "ticker": "LITE",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "AI 광트랜시버·레이저 공급 점유율과 증설 속도",
+   "reason": "대규모 순손실은 영업현금흐름이 양수인 점으로 보아 전환사채 평가손실 등 비현금 항목으로 보이며, AI 광통신 수요는 실재. 다만 급등한 주가가 이를 이미 크게 반영함.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "LLY",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "GLP-1(티르제파타이드·오르포글리프론) 순가격 하락 대비 처방량 증가 속도",
+   "reason": "비만·당뇨 수요의 구조적 성장과 높은 마진은 실재하지만, 이익·현금 수익률이 시장 하위권이라 가격이 고성장 지속을 이미 반영. 미국 약가 인하 압력과 경쟁 진입이 변수. 가격 협상 관련 정보는 수개월 전 기준일 수 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "LMT",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "고정가 기밀·항공 프로그램 추가 손실충당 여부와 미사일·탄약 증산 물량",
+   "reason": "전년 이익은 대형 프로그램 손실충당으로 눌려 있었고, 국방예산 확대·탄약 재고 보충이라는 구조적 수요가 있음. 현금흐름 수익률이 양호해 자본환원 여력도 충분. 다만 이익 개선 중 충당금 기저효과 비중을 분리해 봐야 함.",
+   "flags": []
+  },
+  {
+   "ticker": "LULU",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "미국 동일점 매출 회복과 관세 반영 후 총마진",
+   "reason": "주가 급락으로 이익·현금 수익률이 시장 최상위권이고 순현금과 자사주 매입 여력이 큼. 미국 수요 둔화·경쟁 브랜드 잠식·관세·경영진 교체가 할인 원인. 이익 감소가 진행 중이라 가치함정 여부 검증이 핵심.",
+   "flags": []
+  },
+  {
+   "ticker": "LUV",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "지정좌석·수하물 유료화 등 수익화 조치의 단위수익 기여 대비 인건비 상승",
+   "reason": "사업모델 변경으로 이익 회복 근거는 있으나 주가 모멘텀이 이미 이를 반영. 기재 투자로 잉여현금이 음수이고 영업마진이 낮아 항공업 경기·유가 민감도가 큼. 위험 대비 기대수익이 ETF 대비 뚜렷하지 않음.",
+   "flags": []
+  },
+  {
+   "ticker": "LVS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "마카오 시장점유율 회복과 마리나베이샌즈 EBITDA 지속성",
+   "reason": "주가 하락으로 잉여현금 수익률이 상위권이며 자사주·배당 여력이 큼. 자본총계가 자사주 매입으로 작아 장부 대비 지표는 무의미. 마카오 점유율 하락이 할인 요인이며 최근 동향은 내 지식이 수개월 늦을 수 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "LYB",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "손상차손 제외 경상 이익과 폴리올레핀 스프레드",
+   "reason": "전년 적자는 유럽 자산 손상 등 일회성 비용 영향이 커서 이익 변화가 이익 수준을 넘는 기저효과. 영업마진은 여전히 낮고 석유화학 공급과잉이 지속돼 경상 이익 회복의 근거가 약함.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "LYV",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "미 법무부 반독점 소송 결과(티켓마스터 분리 여부)",
+   "reason": "공연 수요는 견조하나 이익 수익률이 극히 낮고 순이익이 소송·충당금으로 감소. 자본잠식 상태라 장부 지표 해석 불가. 반독점 판결이 가치를 좌우하며 소송 진행 상황은 내 지식 이후 바뀌었을 수 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "MAR",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "글로벌 RevPAR 성장률과 순객실 증가율",
+   "reason": "자산경량 수수료 모델로 질은 높지만 이익이 정체인데 주가만 상승해 밸류에이션 부담. 음의 자본은 자사주 매입 결과로 문제는 아님. 기대수익이 ETF와 유사하고 여행 경기 민감도가 더 큼.",
+   "flags": []
+  },
+  {
+   "ticker": "MAS",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "기존주택 거래량에 따른 리모델링 수요 회복",
+   "reason": "배관·도료 브랜드로 마진과 현금창출은 안정적이고 자사주 매입 여력도 있음. 다만 이익 성장이 완만하고 주택 거래 회복·관세 원가가 변수라 상방이 시장 수준과 크게 다르지 않음.",
+   "flags": []
+  },
+  {
+   "ticker": "MCD",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "미국 저소득층 고객 방문 수(트래픽) 회복",
+   "reason": "프랜차이즈 구조로 마진은 최상위지만 이익 성장이 느리고 수익률이 시장 중간 수준. 저소득층 소비 둔화로 동일점 매출이 약함. 방어적 성격으로 ETF 대비 초과수익 근거가 부족.",
+   "flags": []
+  },
+  {
+   "ticker": "MCK",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "전문의약품·항암 플랫폼 이익 성장과 의료용품 부문 분리 가치",
+   "reason": "전년 이익은 캐나다 사업 매각 손실 등으로 눌려 있어 개선 일부는 기저효과. GLP-1 유통·항암 부문 성장은 실재하나 주가 상승으로 반영된 편. 유통 마진 구조상 레버리지 제한.",
+   "flags": []
+  },
+  {
+   "ticker": "MET",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "자본 대비 경상 영업이익률과 금리 변화에 따른 투자 스프레드",
+   "reason": "보험사라 영업현금·이익 수익률이 준비금 적립과 투자수익 변동에 좌우돼 일반 기업 지표로 평가 불가. 장부가 대비 자기자본이익률과 자본환원 여력으로 따로 봐야 함.",
+   "flags": []
+  },
+  {
+   "ticker": "MRNA",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "주가·시가총액 데이터 정확성과 개인맞춤형 암백신 3상 결과",
+   "reason": "적자 지속에 매출이 작은데 시가총액과 모멘텀이 내 지식 대비 비정상적으로 큼. 데이터 오류이거나 내 지식 이후 파이프라인 이벤트일 수 있어 확인이 먼저. 사실이라도 이분법적 임상 베팅.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "MRVL",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "맞춤형 AI 가속기(ASIC) 매출 성장의 지속성",
+   "reason": "순이익이 영업이익을 크게 웃돌아 차량용 이더넷 사업 매각 차익이 반영된 것으로 보임. 전년 적자는 구조조정 비용 영향. 이익 변화가 수준을 넘는 기저효과로, 경상 이익 기준 밸류에이션은 높음.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "MSI",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "공공안전 소프트웨어·영상보안 부문 성장률",
+   "reason": "무전·관제 소프트웨어로 해자와 마진은 좋으나 이익이 정체인데 수익률은 하위권. 모멘텀은 실재해도 가격이 질을 이미 반영해 ETF 대비 초과수익 근거가 약함.",
+   "flags": []
+  },
+  {
+   "ticker": "MTB",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "상업용 부동산 대출 신용손실과 순이자마진",
+   "reason": "은행은 이익 수익률·영업현금이 예대 흐름에 왜곡돼 일반 지표가 맞지 않음. 유형자기자본 대비 주가와 지속가능한 ROTCE, 자사주 매입 여력으로 따로 평가해야 함.",
+   "flags": []
+  },
+  {
+   "ticker": "NDSN",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "첨단패키징·전자 디스펜싱 장비 수요 회복",
+   "reason": "정밀 디스펜싱 틈새 장비로 마진과 현금전환이 좋고 이익도 개선 중. 다만 수익률이 낮은 편이라 반도체 패키징 투자 수혜가 상당 부분 가격에 반영. 소형 산업재로 ETF 대비 위험이 더 큼.",
+   "flags": []
+  },
+  {
+   "ticker": "NEE",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "파생상품 평가손익 제외 조정 주당이익 성장률",
+   "reason": "순이익이 영업이익을 넘어 헤지 평가이익·자산 매각익이 반영된 것으로 보임. 이익 변화도 이 영향이 큼. 유틸리티라 자본지출 대비 잉여현금이 없고 데이터센터 전력계약 성장성은 별도로 봐야 함.",
+   "flags": []
+  },
+  {
+   "ticker": "NEM",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "금 가격과 총유지원가(AISC)",
+   "reason": "금값 강세로 현금흐름 수익률이 높고 비핵심 광산 매각 후 자본환원 여력도 큼. 그러나 성과가 거의 금값 전망에 달려 있어 기업 분석으로 우위를 얻기 어렵고, 매각 차익이 이익에 일부 섞였을 수 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "NFLX",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "워너브러더스 인수 조건·자금조달 및 규제 승인 결과",
+   "reason": "광고·가격 인상으로 마진과 이익이 계속 개선 중인데 주가는 대형 인수에 따른 희석·부채 우려로 크게 하락. 본업 현금창출 대비 할인이 과도한지 검토 가치. 인수 진행 상황은 내 지식이 수개월 늦을 수 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "NOC",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "B-21 고정가 초기생산 손실과 증산 속도",
+   "reason": "B-21·센티넬 등 장기 프로그램과 국방예산 확대 수혜는 있으나 이익 성장이 완만하고 수익률이 시장 중간. 고정가 계약 손실 위험이 남아 있어 ETF 대비 뚜렷한 우위가 보이지 않음.",
+   "flags": []
+  },
+  {
+   "ticker": "NRG",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "ERCOT·PJM 용량가격과 인수 발전자산 통합 후 주당 현금흐름",
+   "reason": "주가 급락에도 데이터센터발 전력수요라는 구조적 동인이 있어 할인 원인 검증 가치. 다만 대형 발전자산 인수로 부채·주식수가 바뀌어 과거 실적 기반 지표가 현 사업을 대표하지 못할 수 있음. 최근 하락 원인은 내 지식 밖일 수 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "NSC",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "유니온퍼시픽 합병의 STB 승인 여부",
+   "reason": "유니온퍼시픽의 인수 합의로 주가가 합병 대가에 연동돼 독립적 펀더멘털 분석의 의미가 작음. 이익은 소폭 감소. 사실상 합병 차익거래 판단이며 승인 진행은 내 지식 이후 바뀌었을 수 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "NTAP",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "올플래시·AI 데이터 스토리지 매출 성장과 밸류에이션",
+   "reason": "모멘텀 외 재무·가치 지표가 전혀 없어 가격이 무엇을 반영하는지 판단 불가. AI 데이터 인프라 수요가 상승 배경으로 추정되나 실적 자료 확보 후 재분류 필요.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "NTRS",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "수탁자산 수수료 성장과 순이자수익 민감도",
+   "reason": "수탁은행이라 영업현금·마진 지표가 예금·대차대조표 흐름에 좌우돼 일반 기업 지표가 부적합. 수수료 기반 ROE와 비용효율 개선, 자본환원으로 따로 봐야 함.",
+   "flags": []
+  },
+  {
+   "ticker": "NUE",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "미국 철강 스프레드와 관세 보호 지속성",
+   "reason": "모멘텀만 있고 재무 지표가 없어 판단 불가. 관세에 따른 국내 철강가격 상승이 배경으로 보이나 경기순환 업종이라 정점 이익 여부를 실적으로 확인해야 함.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "NXPI",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "차량용·산업용 반도체 재고조정 종료와 출하 회복",
+   "reason": "고마진 차량용 반도체로 이익이 재고조정 저점에서 회복 중인데 주가 모멘텀은 중립이라 사이클 회복이 덜 반영됐을 수 있음. 현금흐름 수익률도 무난. 중국 경쟁·자동차 생산이 위험.",
+   "flags": []
+  },
+  {
+   "ticker": "MGM",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "라스베이거스 스트립 RevPAR와 리스 포함 레버리지",
+   "reason": "전년 이익이 손상차손으로 눌려 개선은 일부 기저효과지만 현금흐름 수익률이 최상위이고 자사주 매입이 공격적. 다만 부동산 임차료 부담이 커 주식 기준 수익률이 과대평가됐을 수 있음. 라스베이거스 방문객 둔화가 위험.",
+   "flags": []
+  },
+  {
+   "ticker": "MKC",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "멕시코 합작사 재평가이익 제외 경상 이익과 관세 원가",
+   "reason": "순이익이 영업이익을 크게 웃돌아 멕시코 합작법인 지배력 취득에 따른 재평가이익이 반영된 것으로 보임. 이 일회성이 이익 변화와 이익 수익률을 부풀림. 영업현금 기준으로는 평범.",
+   "flags": []
+  },
+  {
+   "ticker": "MO",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "궐련 판매량 감소율 대비 가격 인상력",
+   "reason": "높은 마진과 배당은 확실하지만 이익이 감소하고 판매량 하락이 구조적. 주가 상승으로 수익률 매력이 줄었고 무연 제품 전환 성과가 미흡. 소득형 대안이나 ETF 대비 성장 근거 부족.",
+   "flags": []
+  },
+  {
+   "ticker": "OKTA",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "순신규 ARR 성장률과 GAAP 이익 전환 여부",
+   "reason": "재무 데이터가 전혀 없고 업종도 비어 있어 모멘텀 외 판단 근거가 없음. 제시된 시총도 내가 아는 수준(지식이 수개월 이전일 수 있음)과 크게 달라 티커 매핑부터 확인 필요.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "OMC",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "IPG 합병 비용 시너지 실현과 유기적 매출 성장",
+   "reason": "순이익 급감은 IPG 인수 관련 통합·구조조정 비용 영향으로 보이며, 영업현금은 시총 대비 매우 높음. 시너지가 마진 회복으로 이어지면 저평가 해소 가능. AI로 인한 대행사 수수료 잠식이 핵심 리스크.",
+   "flags": []
+  },
+  {
+   "ticker": "OXY",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "유가 정상화 수준에서의 반복 가능한 순이익",
+   "reason": "순이익이 영업이익을 크게 넘고 전년 대비 급증. OxyChem의 버크셔 매각 차익 등 일회성 이익이 지배적일 가능성이 높음. 이익변화·밸류 신호 모두 매각 효과를 걷어낸 뒤 재평가해야 함.",
+   "flags": []
+  },
+  {
+   "ticker": "PCG",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "캘리포니아 산불 책임 제도(기금 보강) 및 신규 산불 배상 노출",
+   "reason": "규제 요금기반 성장은 견조한데 산불 책임 리스크로 할인 거래 중. 음의 FCF는 공익사 설비투자 구조상 자연스러움. 입법으로 책임 상한이 명확해지면 재평가 여지. 최신 입법 동향은 내 지식 이후 변했을 수 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "PFE",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "2026~28년 특허 만료 매출을 대체할 파이프라인(비만 신약 포함) 성과",
+   "reason": "현금흐름 기준으로는 싸 보이나 주요 품목 특허 절벽이 가격에 반영된 상태. 이익 감소도 구조적. 배당 외 ETF 대비 우위 근거가 약하고 파이프라인 불확실성이 큼.",
+   "flags": []
+  },
+  {
+   "ticker": "PFG",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "자산운용·퇴직연금 부문 수수료 성장과 자본 환원 여력",
+   "reason": "재무 데이터가 전무해 모멘텀만으로는 판단 불가. 보험·운용 겸업사라 일반 이익수익률 지표 적용도 부적합하므로 장부가·ROE 기반 자료 확보 후 재검토 필요.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "PG",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "가격 인상 없이 물량 성장을 회복하는지 여부",
+   "reason": "높은 수익성은 실재하나 이익이 정체되어 있고 밸류에이션은 시장 수준. 방어적 성격 외에 ETF 대비 초과수익을 기대할 경제적 변화가 보이지 않음.",
+   "flags": []
+  },
+  {
+   "ticker": "PHM",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "모기지 금리와 금리 인하 인센티브에 따른 총마진 방향",
+   "reason": "이익수익률은 높지만 이익이 하락 중이며 주택 사이클 정점 이후 마진 축소가 진행. 저PBR은 사이클 리스크를 반영한 것으로 보이며, 금리 하락 전환 증거 없이는 우선순위 낮음.",
+   "flags": []
+  },
+  {
+   "ticker": "PLTR",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "상업 부문 매출 성장의 지속 기간",
+   "reason": "마진은 최상위권이나 이익·현금 수익률이 극히 낮아 수년간의 고성장이 이미 가격에 반영. 순이익이 영업이익을 웃도는 점(이자·세금 효과)도 확인 필요. 성장 둔화 시 하방 큼.",
+   "flags": []
+  },
+  {
+   "ticker": "PM",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "ZYN 등 비연소 제품 성장률과 마진",
+   "reason": "비연소 제품 전환으로 이익 성장은 실재하나 강한 상승으로 프리미엄 배수가 붙음. 음의 자본은 자사주·부채 구조 탓이라 장부 지표 무의미. 추가 초과수익 여지는 제한적.",
+   "flags": []
+  },
+  {
+   "ticker": "PNR",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "수영장·주거용 수처리 수요 회복과 마진 개선 지속",
+   "reason": "이익은 안정적인데 주가는 크게 하락해 현금수익률이 개선됨. 하락 원인이 일시적 수요 부진이면 기회. 낙폭의 구체적 원인은 내 지식 이후일 수 있어 최근 실적·가이던스 확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "PNW",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "애리조나 요금 결정의 허용 ROE와 규제 지연",
+   "reason": "데이터센터 수요로 요금기반 성장은 가능하나 대규모 설비투자로 FCF 음수, 증자 희석 위험. 규제형 공익사 특성상 상승 여력이 ETF와 유사한 수준에 위험은 더 큼.",
+   "flags": []
+  },
+  {
+   "ticker": "PODD",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "신규 환자 유입과 2형 당뇨 시장 경쟁 점유율",
+   "reason": "이익은 성장 중인데 주가가 반토막 수준으로 하락해 기대가 크게 낮아짐. 경쟁 패치펌프 진입 등 원인 파악이 핵심이며, 하락 배경은 내 지식 이후 사건일 수 있음. 일시적 우려면 재평가 여지.",
+   "flags": []
+  },
+  {
+   "ticker": "PSA",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "동일점포 임대료와 FFO 성장",
+   "reason": "리츠는 감가상각 때문에 순이익·이익수익률이 실질 현금창출을 왜곡함. FFO·NAV 기준으로 봐야 하며 현 지표로는 판단 부적합.",
+   "flags": []
+  },
+  {
+   "ticker": "PSX",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "자산 매각 차익을 제외한 정제마진 기반 정상 이익",
+   "reason": "이익 증가 폭이 전년 이익 수준을 몇 배 초과하는 기저효과. 자산·지분 매각 차익 등 일회성이 섞였을 가능성이 높음. 정제마진 개선분과 분리 필요하며 최근 거래는 내 지식 이후일 수 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "RCL",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "순수익률(yield) 성장과 신조선 투자 후 FCF 전환",
+   "reason": "크루즈 수요 회복과 높은 마진은 실재하나 강한 주가 상승으로 상당 부분 반영. 대규모 선박 투자로 FCF가 얇고 경기 민감도가 높아 ETF 대비 위험 조정 매력 제한적.",
+   "flags": []
+  },
+  {
+   "ticker": "RDDT",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "구글·AI 검색 유입 트래픽 변화와 광고 단가",
+   "reason": "이익과 현금은 빠르게 늘었는데 주가는 급락해 기대치가 낮아짐. AI 검색 유입 감소 우려가 원인으로 보임. 순이익이 영업이익을 웃돌아 세금 효과 확인 필요. 데이터 라이선스는 상방 요인.",
+   "flags": []
+  },
+  {
+   "ticker": "REGN",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "Eylea 바이오시밀러 잠식 대비 Dupixent 성장",
+   "reason": "수익성은 높지만 이익 정체, 주력 안과 제품 매출 잠식이 진행. 파이프라인 의존도가 높아 시장 평균 수준 밸류에이션에서 ETF 대비 우위 근거 약함.",
+   "flags": []
+  },
+  {
+   "ticker": "RF",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "순이자마진과 대손비용 추이",
+   "reason": "은행은 영업현금·이익수익률로 평가하기 부적합. 장부가 대비 가격, ROTCE, 예금 비용 등 은행 고유 지표로 재평가 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "RMD",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "GLP-1 확산이 수면무호흡 기기 신규 처방에 미치는 영향",
+   "reason": "최상위권 마진과 꾸준한 이익 성장에도 GLP-1 우려로 주가 약세. 실제 데이터가 처방 감소가 아닌 유입 증가를 보이면 기대 대비 상방. 시장 공포와 실적 간 괴리 검증 가치 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "ROK",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "이산 자동화 수주 회복 강도",
+   "reason": "이익 반등은 경기 저점 탈출에 따른 것이며 배수는 여전히 높아 회복이 상당 부분 반영. 순이익 증가에 일회성 요인 여부도 확인 필요. ETF 대비 위험 조정 매력 제한적.",
+   "flags": []
+  },
+  {
+   "ticker": "ROP",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "지분·사업 매각 차익 제외 시 유기적 이익 성장",
+   "reason": "순이익이 영업이익을 초과하며 급증해 Indicor 지분 처분 차익 등 일회성 이익이 섞인 것으로 보임. 소프트웨어 인수형 모델의 정상 이익 성장은 완만해 신호 신뢰도 낮음.",
+   "flags": []
+  },
+  {
+   "ticker": "ROST",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "관세 환경 속 오프프라이스 재고 조달 마진",
+   "reason": "오프프라이스 업태 호조로 이익 성장은 실재하나 모멘텀과 함께 배수가 이미 확대. 우량 사업이지만 추가 초과수익 근거는 약함.",
+   "flags": []
+  },
+  {
+   "ticker": "RVTY",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "진단·생명과학 장비 수요 회복과 마진 확대",
+   "reason": "주가 상승에 비해 이익수익률이 매우 낮고 이익 개선은 미미. 업황 회복 기대가 가격에 선반영된 상태로 판단. 시총이 내 기억과 달라 최신 정보 확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "SJM",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "Hostess 손상차손 제외 시 정상 영업이익과 커피 원가",
+   "reason": "이익변화 신호는 전년의 대규모 Hostess 영업권 손상 기저효과에서 비롯. 여전히 적자이고 영업마진 낮음. 현금흐름은 양호하나 이익 개선 신호 자체는 회계적.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "SMCI",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "재고·매출채권의 현금 전환",
+   "reason": "AI 서버 수요로 이익은 늘었지만 영업현금이 대규모 음수로 운전자본에 묶임. 과거 회계·감사 이슈와 낮은 마진을 고려하면 이익수익률은 질이 낮음. 현금 전환 확인 전 우선순위 낮음.",
+   "flags": []
+  },
+  {
+   "ticker": "SN",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "관세 영향 하 신제품 매출 성장과 마진",
+   "reason": "재무 데이터와 업종이 없어 모멘텀 외 판단 불가. 제시 시총이 내가 알던 SharkNinja 규모와 크게 달라(지식이 오래됐을 수 있음) 티커 매핑 확인 필요.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "SNA",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "정비기술자 대상 할부금융 신용 품질과 공구 수요",
+   "reason": "마진과 현금창출은 우수하나 이익이 정체되어 있고 밸류에이션은 합리적 수준. 안정적이지만 ETF 대비 초과수익을 낼 구조적 변화는 보이지 않음.",
+   "flags": []
+  },
+  {
+   "ticker": "SPG",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "임대율·임대료 상승에 따른 FFO 성장",
+   "reason": "리츠라 이익·현금수익률 지표 적합성이 낮고 데이터도 비어 있음. FFO·NAV 기반으로 별도 평가 필요.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "SRE",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "Oncor 설비투자의 텍사스 요금 회수 속도",
+   "reason": "텍사스 전력 수요 급증으로 Oncor 요금기반 성장 잠재력이 크고, 인프라 지분 매각으로 단순화 진행 중. 주가는 약세. 다만 이익 증가에 매각 관련 일회성이 섞였는지 확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "STT",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "순이자수익과 수탁자산 기반 수수료 성장",
+   "reason": "수탁은행이라 영업현금흐름과 잉여현금이 예금·결제 흐름에 좌우되어 이익·현금 수익률 지표가 맞지 않음. 장부가 대비 ROE와 수수료 성장으로 따로 평가해야 하며, 모멘텀만으로는 판단 불가.",
+   "flags": []
+  },
+  {
+   "ticker": "STX",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "HAMR 전환 속도와 엑사바이트당 가격 유지",
+   "reason": "AI·클라우드 저장 수요와 업계 공급 규율로 마진 개선은 실제이나, 이익수익률이 낮고 주가가 급등해 상당 부분 반영됨. 자사주로 장부가가 작아 수익성 지표가 부풀려짐. 하드디스크 사이클 리스크 상존.",
+   "flags": []
+  },
+  {
+   "ticker": "STZ",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "맥주 출하량(depletion) 회복 여부",
+   "reason": "전년 이익이 와인사업 영업권 손상으로 적자여서 이익변화 신호는 기저효과임. 현금흐름 수익률은 실재하나 히스패닉 소비 약화·알루미늄 관세로 맥주 물량이 둔화 중. 최신 실적은 확인 필요.",
+   "flags": [
+    "EARNINGS_CHANGE_EXCEEDS_LEVEL"
+   ]
+  },
+  {
+   "ticker": "SWK",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "총이익률 회복(원가절감 프로그램 대비 관세 부담)",
+   "reason": "영업이익률이 낮은 수준에서 원가절감·재고 축소로 이익과 잉여현금이 회복되는 마진 복구 사례. 현금수익률이 높아 부채 감축 여력도 있음. 다만 관세와 주택·DIY 수요가 변수이며 주가 급등분 점검 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "SYF",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "카드 대손율과 대손충당금 추이",
+   "reason": "신용카드 대출사로 영업현금흐름·이익수익률이 대출 성장과 충당금에 좌우되어 지표가 맞지 않음. 장부가 대비 수익성, 순상각률, 자본환원 한도로 따로 봐야 함. 저평가는 신용 사이클 우려 반영.",
+   "flags": []
+  },
+  {
+   "ticker": "T",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "주파수·광섬유 인수 후 순부채와 무선 ARPU",
+   "reason": "이익 감소는 전년 일회성 이익 탓일 가능성이 크고 잉여현금 수익률은 실재. 그러나 대규모 주파수 매입과 광섬유 인수로 레버리지가 높아지고 무선 경쟁이 치열해 ETF 대비 위험만 큰 배당형 수익 가능성.",
+   "flags": []
+  },
+  {
+   "ticker": "TDG",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "애프터마켓 가격결정력과 차입 금리",
+   "reason": "독점적 항공부품 애프터마켓으로 마진은 최상위지만 차입 배당으로 자본이 음수라 장부 기반 지표는 무의미. 이익수익률이 낮아 품질이 이미 가격에 반영. 국방 조달 가격 감사 리스크도 존재.",
+   "flags": []
+  },
+  {
+   "ticker": "TGT",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "동일점포 매출 회복과 영업이익률 정상화",
+   "reason": "영업이익률이 역사적 수준보다 낮아 신임 CEO 하의 재고·가격 개선이 이어지면 이익 복원 여지. 이익 증가가 증거. 다만 주가 급반등 원인은 내 지식 이후 사건일 수 있어 최근 실적 확인 필수.",
+   "flags": []
+  },
+  {
+   "ticker": "TJX",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "오프프라이스 재고 조달 환경과 해외 마진",
+   "reason": "높은 자산수익률과 꾸준한 성장으로 우량하나 이익·현금수익률이 시장 중간 이하로 품질 프리미엄이 이미 반영. 시장 대비 초과수익보다 ETF와 비슷한 결과 가능성이 높음.",
+   "flags": []
+  },
+  {
+   "ticker": "TPL",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "퍼미안 시추 활동과 수자원 사업 물량",
+   "reason": "토지 로열티·수자원 사업으로 마진은 최상위이나 밸류에이션이 높아 이익수익률이 낮음. 유가·퍼미안 활동에 의존하며 가격이 장기 성장을 이미 상당히 반영. 품질은 높지만 기대수익 우위 불분명.",
+   "flags": []
+  },
+  {
+   "ticker": "TPR",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "코치 브랜드 유기적 성장 지속성",
+   "reason": "전년 순이익이 케이트스페이드 손상차손으로 눌려 이익변화 신호는 주로 기저효과. 코치의 젊은층 성장과 가격 인상은 실재하나 이미 재평가됨. 자사주로 자본이 작아 수익성 비율도 과장됨.",
+   "flags": []
+  },
+  {
+   "ticker": "TRGP",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "퍼미안 가스 처리 물량과 수수료 계약 비중",
+   "reason": "재무 데이터가 비어 모멘텀만 존재. 미드스트림 성장 스토리는 알려져 있으나 제공된 사실로 이익·현금 대비 가격을 판단할 수 없음. 재무 자료 보완 후 재분류 필요.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "TROW",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "액티브 펀드 순유출 추세",
+   "reason": "자산운용사라 이익수익률 지표 자체는 적용 가능하고 저평가도 실재. 다만 액티브에서 패시브로의 구조적 자금 유출이 계속돼 싸게 보이는 이유가 뚜렷함. 시장 수익률에 베타 노출된 ETF 유사 수익.",
+   "flags": []
+  },
+  {
+   "ticker": "TRV",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "합산비율과 재해손실 정상화",
+   "reason": "손해보험사로 영업현금흐름과 이익수익률이 준비금·재해손실 변동에 좌우돼 지표가 맞지 않음. 이익 급증은 재해가 적은 해의 영향일 수 있어 장부가 대비 ROE와 합산비율로 따로 평가해야 함.",
+   "flags": []
+  },
+  {
+   "ticker": "TSN",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "소고기 부문 마진(소 사육두수 사이클)",
+   "reason": "설비투자 축소로 현금수익률은 높지만 이익률은 최하위권. 소 사육두수 재건이 수년 걸려 소고기 적자가 이어지고 닭고기 호황은 정점 가능성. 회복 시점이 불확실해 위험 대비 매력 제한적.",
+   "flags": []
+  },
+  {
+   "ticker": "TWLO",
+   "triage": "DATA_INSUFFICIENT",
+   "keyVariable": "GAAP 흑자 전환과 주식보상 차감 후 현금",
+   "reason": "재무 데이터가 비어 모멘텀만 존재. 수익성 개선 흐름은 알려져 있으나 주식보상비용 반영 후 현금창출을 판단할 근거가 없음. 재무 자료 보완 후 재분류 필요.",
+   "flags": [
+    "THIN_VALUE_DATA"
+   ]
+  },
+  {
+   "ticker": "TXN",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "팹 가동률과 설비투자 축소 후 잉여현금",
+   "reason": "대규모 설비투자 사이클이 끝나며 잉여현금 반등과 아날로그 회복은 실재. 그러나 주가 급등으로 이익·현금수익률이 낮아 회복 기대가 상당히 반영됨. 중국 경쟁 아날로그 가격 압력도 변수.",
+   "flags": []
+  },
+  {
+   "ticker": "TXT",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "벨 MV-75 양산 수익성",
+   "reason": "비즈니스 제트 수요와 국방 헬기 프로그램으로 현금은 견조하나 이익률이 낮고 개발 단계 프로그램 비용 리스크가 큼. 저평가는 복합기업 할인 수준으로 ETF 대비 뚜렷한 초과수익 근거 부족.",
+   "flags": []
+  },
+  {
+   "ticker": "UAL",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "프리미엄 좌석 수요와 연료비",
+   "reason": "이익수익률은 높으나 항공기 투자로 잉여현금이 적고 이익률이 낮은 경기민감 업종. 프리미엄 전환은 실재하나 경기·유가 충격에 취약해 ETF 대비 위험만 큰 수익 구조.",
+   "flags": []
+  },
+  {
+   "ticker": "UBER",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "자율주행 확산이 플랫폼 수수료율에 미치는 영향",
+   "reason": "이익 감소는 전년 세금 충당금 환입 등 일회성 기저 탓이고 잉여현금 수익률은 실재하며 자사주 매입 여력 큼. 주가 약세는 로보택시 위협 반영. 자율주행 영향이 과대평가됐는지 검토 가치.",
+   "flags": []
+  },
+  {
+   "ticker": "UNH",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "의료비율(MLR) 정상화와 메디케어 어드밴티지 수가",
+   "reason": "의료비 급증으로 마진이 역사적 저점이고, 가격 재설정·회원 정리로 복구 시 이익 회복 폭이 큼. 현금수익률 양호. 규제·DOJ 조사 리스크가 있으며 최근 지침은 내 지식 이후 변동 가능.",
+   "flags": []
+  },
+  {
+   "ticker": "UNP",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "노퍽서던 합병의 STB 승인과 시너지",
+   "reason": "철도 독과점으로 마진은 최상위이나 밸류에이션은 시장 수준. 대형 합병 승인 여부와 통합 비용이 결과를 좌우하며 현 신호는 품질 프리미엄 반영. 합병 진행 상황은 내 지식 이후 변했을 수 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "URI",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "메가프로젝트 장비 수요와 대여 단가",
+   "reason": "데이터센터·제조 대형 프로젝트 수요로 견조하나 이익수익률이 시장 중간 수준으로 우량함이 반영됨. 장비 투자로 잉여현금이 변동적이며 경기민감. ETF 대비 우위 근거가 약함.",
+   "flags": []
+  },
+  {
+   "ticker": "VEEV",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "Vault CRM 전환율과 세일즈포스 경쟁",
+   "reason": "제약 클라우드 독점력과 현금 순자산은 우수하나 이익수익률이 최하위권으로 성장이 이미 반영됨. CRM 플랫폼 이전 과정에서 세일즈포스와의 고객 쟁탈 결과가 핵심 리스크.",
+   "flags": []
+  },
+  {
+   "ticker": "VICI",
+   "triage": "METHOD_MISMATCH",
+   "keyVariable": "AFFO 성장과 임대료 인상 조항",
+   "reason": "리츠라 순이익은 감가상각 영향이 커서 이익수익률 지표가 맞지 않음. AFFO, 임차인 신용, 금리 대비 스프레드로 평가해야 함. 장기 임대 구조상 성장은 물가연동 수준.",
+   "flags": []
+  },
+  {
+   "ticker": "VLTO",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "수질·제품식별 부문 가격 인상 지속력",
+   "reason": "반복 매출 비중이 높은 안정적 사업이나 이익·현금수익률이 시장 중간 이하로 품질이 반영됨. 인수합병 실행이 상향 여지지만 현 정보로는 ETF 대비 우위 근거 부족.",
+   "flags": []
+  },
+  {
+   "ticker": "VMC",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "골재 단가 인상 대비 물량 회복",
+   "reason": "골재 지역 독점으로 가격결정력은 강하나 물량이 약하고 밸류에이션이 높아 이익수익률이 낮음. 인프라 지출 기대는 이미 가격에 반영된 편이며 주택 경기 회복이 변수.",
+   "flags": []
+  },
+  {
+   "ticker": "VRSK",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "보험 데이터 계약 갱신 가격과 인수합병 방향",
+   "reason": "보험 데이터 독점력으로 마진은 최상위이나 자사주로 자본이 음수라 장부 지표 무의미. 이익수익률이 낮고 주가 약세는 성장 둔화·인수 관련 불확실성 반영. 최신 인수 진행은 확인 필요.",
+   "flags": []
+  },
+  {
+   "ticker": "VRSN",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": ".com 가격 상한 계약과 도메인 등록 수",
+   "reason": "레지스트리 독점으로 마진은 최고 수준이나 등록 수 정체와 가격 인상 상한으로 성장 제한. 자사주로 자본이 음수이며 이익수익률이 낮아 안정성이 이미 반영됨.",
+   "flags": []
+  },
+  {
+   "ticker": "VRT",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "하이퍼스케일러 데이터센터 투자와 수주잔고 전환",
+   "reason": "AI 데이터센터 전력·냉각 투자가 직접 이 공급사로 유입되어 이익이 크게 증가한 구조적 수요 사례. 최근 주가 조정으로 기대가 일부 낮아짐. 고객 투자 둔화와 경쟁 심화 여부가 핵심 검증 포인트.",
+   "flags": []
+  },
+  {
+   "ticker": "VRTX",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "CF 외 신규 제품(Journavx 통증·신장 파이프라인)의 상업적 매출 기여 속도",
+   "reason": "CF 독점에서 나오는 높은 마진은 실재하지만 이익·현금 수익률이 시장 하위권이라 이미 프리미엄에 반영됨. 초과수익은 비CF 파이프라인 성공에 달려 있어 ETF 대비 위험만 큼. 파이프라인 정보는 수개월 전 기준임.",
+   "flags": []
+  },
+  {
+   "ticker": "VTRS",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "인도르 공장 FDA 이슈 해소 후 정상화된 FCF와 부채 상환 속도",
+   "reason": "이익변화 신호는 전년도 대규모 손상차손 기저효과이며 여전히 적자. 현금흐름 가치는 실재하나 순부채를 감안하면 EV 기준 수익률은 낮고, 급등한 주가가 재평가를 이미 상당 부분 반영함.",
+   "flags": [
+    "LOSS_MAKING"
+   ]
+  },
+  {
+   "ticker": "VZ",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "후불 무선 가입자 이탈률과 Frontier 통합 후 설비투자 차감 FCF",
+   "reason": "영업현금 수익률은 높지만 통신 설비투자와 Frontier 인수 부채가 이를 상당 부분 흡수하고 이익은 감소 중. 배당 중심의 성숙 사업으로, 기대수익이 ETF와 비슷하면서 레버리지 위험이 더 큼.",
+   "flags": []
+  },
+  {
+   "ticker": "WAB",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "기관차·국제 수주잔고의 마진 전환율",
+   "reason": "수주잔고와 마진 개선은 실재하나 이익·현금 수익률이 낮아 질 좋은 성장이 이미 가격에 반영됨. 모멘텀 외 추가 초과수익의 근거가 약함.",
+   "flags": []
+  },
+  {
+   "ticker": "WDAY",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "주식보상(SBC) 차감 FCF와 AI 시대 좌석 기반 과금 유지력",
+   "reason": "가치 신호는 영업현금흐름 기준이나 대규모 주식보상이 포함돼 있어, 이를 차감하면 수익률이 크게 낮아짐. AI의 좌석 잠식 우려로 주가가 하락했고, 자사주 매입이 희석을 상쇄하는지 확인 전에는 우선순위가 낮음.",
+   "flags": []
+  },
+  {
+   "ticker": "WMB",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "데이터센터 전력용 가스 프로젝트의 계약 수익률(투자 대비 EBITDA)",
+   "reason": "높은 마진은 파이프라인 자산 특성상 당연하며, 대규모 설비투자로 FCF가 마이너스. 가스 수요 구조 변화는 실재하나 이미 가격에 반영된 듯함. 시가총액이 제가 아는 수준보다 커 보여 데이터 확인이 필요함.",
+   "flags": []
+  },
+  {
+   "ticker": "WSM",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "가구 관세 부과 후 총마진 유지 여부",
+   "reason": "현금 수익률이 적정하고 자사주 매입 여력이 크며, 금리 하락 시 주택 경기 회복의 수혜를 받을 수 있음. 높은 자본수익률은 자사주 매입으로 자본이 줄어든 영향이 크므로, 관세 비용 전가력을 검증할 가치가 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "XEL",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "허용 ROE 대비 신주 발행 희석 및 산불 책임 비용",
+   "reason": "규제 유틸리티로 이익 증가는 요금기반 확대에서 나오지만, 막대한 설비투자를 신주와 부채로 조달함. 데이터센터 부하 증가 기대는 이미 반영됐고 산불 소송 위험이 남아 있음.",
+   "flags": []
+  },
+  {
+   "ticker": "XYZ",
+   "triage": "LOWER_PRIORITY",
+   "keyVariable": "Cash App 활성 사용자당 매출총이익과 대출(Borrow) 신용손실",
+   "reason": "순이익이 비트코인 평가손익과 주식보상에 왜곡되고 시장 백분위 데이터도 비어 있음. 모멘텀은 Cash App 성장 재가속 기대를 반영하나, 신용 위험을 검증하기 전에는 ETF 대비 우위가 불분명함.",
+   "flags": []
+  },
+  {
+   "ticker": "YUM",
+   "triage": "LIKELY_ACCOUNTING_ARTIFACT",
+   "keyVariable": "일회성 세금효과·자산매각 이익을 제외한 정상 순이익",
+   "reason": "순이익 급증 폭이 영업이익 증가를 크게 웃돌아 세금 이연자산 인식이나 Pizza Hut 관련 일회성 항목 가능성이 높음(최신 공시 확인 필요). 자본이 마이너스라 자본 기반 지표도 무의미함.",
+   "flags": []
+  },
+  {
+   "ticker": "ZTS",
+   "triage": "DEEP_REVIEW",
+   "keyVariable": "피부질환 제품(Apoquel·Cytopoint) 점유율 방어와 Librela 매출 추세",
+   "reason": "고마진 동물의약품 프랜차이즈가 가이던스 하향과 경쟁 우려로 급락해, 이익·현금 수익률이 시장 상위권에 이름. 경쟁 잠식이 일시적이라면 자사주 매입 여력과 함께 내재가치 대비 할인 가능성이 큼.",
+   "flags": []
+  }
+ ]
+}

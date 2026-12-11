@@ -360,14 +360,18 @@ def shared_packet(ctx, row, thesis, price, method, alternatives, etf, reason):
                                       for v in book["lines"] if v["ticker"] in fund_source["funds"]]},
              "indirectWeights": exposures, "fundConstituentWeights": fund_exposures,
              "fundSnapshotAsOf": fund_source["asOf"], "indirectCoverage": "known holdings only",
-             "priorThesis": thesis, "priorDecision": {k: prior.get(k) for k in ("level", "status", "conditions", "falsifiers")},
+             "priorThesis": thesis, "priorDecision": {k: prior.get(k) for k in ("level", "status", "conditions", "falsifiers", "conditionStates", "factsAfterThesis", "otherViews")},
              "comparativeBudget": settings["budget"], "discoveryRoutes": routes, "comparisonMonths": settings["comparisonMonths"]}
     packet["schema"] = "analysis-packet-v5"
     packet["commonFacts"] = facts
     packet["commonFactsSha256"] = ctx["discovery"].stamp(facts)
     del packet["instructions"]
     packet["inputUse"] = ("Use the common facts under the frozen budget. This budget takes precedence over any general "
-                          "instruction to search. Keep the alternative, costs, and comparison horizon identical.")
+                          "instruction to search. Keep the alternative, costs, and comparison horizon identical. "
+                          "commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public "
+                          "fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a "
+                          "FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance "
+                          "to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.")
     know = _mod("idt_shared_knowledge", HERE / "knowledge.py")
     packet["applicableKnowledge"] = know.packet_items(row, method, routes,
         max(fund_exposures.values(), default=0) or None, packet["assetType"]) if ARM["knowledge"] else []
@@ -387,8 +391,12 @@ def discovery_packet(ctx, r, price, method, alternatives, etf, reason, *, includ
     if quote and quote["date"] <= ctx["asOf"] and (not price or quote["date"] >= price["date"]):
         price = quote
     fact_path = ctx["manifest"]["inputs"].get("factChecks")
-    checks = load_json(ROOT / fact_path)["checks"] if fact_path else []
+    fact_doc = load_json(ROOT / fact_path) if fact_path else {}
+    checks = fact_doc.get("checks", [])
+    units = [f for f in fact_doc.get("facts", [])
+             if f["ticker"] == ticker and (f["status"] != "VERIFIED" or (f.get("availableOn") or "") <= ctx["asOf"])]
     facts = {"data": {k: v for k, v in snapshot.items() if k not in {"discovery"}},
+             "commonFactUnits": units,
              "priceRef": price or snapshot.get("snapshotPrice"),
              "factChecks": [c for c in checks if c["ticker"] == ticker and c["checkedOn"] <= ctx["asOf"]],
              "verifiedAdditions": additions, "businessPeerIdeas": updates.get("businessPeerIdeas", []),
@@ -588,7 +596,10 @@ def build_overlay(as_of: str, ctx=None) -> Path:
     for p in sorted(directory.glob("*.json")):
         rec = load_json(p)
         if rec["valid"]:
-            theses.append(to_thesis(rec["analysis"], os.path.relpath(p, ROOT)))
+            th = to_thesis(rec["analysis"], os.path.relpath(p, ROOT))
+            if rec.get("startedAt"):
+                th["analysedOn"] = rec["startedAt"][:10]  # facts checked after this date send the name back
+            theses.append(th)
     tag = "" if PROMPT_VERSION == "v1" else f"-{PROMPT_VERSION}{arm_suffix()}"
     out = HERE / f"theses-overlay-{as_of.replace('-', '')}{tag}.json"
     if ctx and ctx["manifest"]["inputs"].get("discoverySnapshot"):
@@ -616,7 +627,12 @@ def run_claude_cli(prompt_text: str, timeout: int = 1800, max_turns: int = 60) -
 
 def run(ctx: dict, tickers: list[str], reasons: dict, runner: str, workers: int, repair: bool = True) -> list[dict]:
     if ctx.get("manifest", {}).get("inputs", {}).get("discoverySnapshot"):
-        raise SystemExit("Use the v4 packet/ingest path in the approved private workspace")
+        # packets carry vendor-derived per-name values: an automated run is allowed only when its records land in
+        # the private output (outside the repository), never in a directory that could be committed
+        rec = run_record_dir(ctx).resolve()
+        if ROOT.resolve() in rec.parents:
+            raise SystemExit("Use the v4 packet/ingest path in the approved private workspace "
+                             "(snapshot packets may not be written inside the repository)")
     if runner != "claude-cli":
         raise SystemExit("only runner claude-cli is automated; an interactive agent writes JSON and calls ingest")
     prompt = PROMPT.read_text()
@@ -675,9 +691,131 @@ def run(ctx: dict, tickers: list[str], reasons: dict, runner: str, workers: int,
         return list(ex.map(guarded, tickers))
 
 
+# ------------------------------------------------------------------------------------------ tier 2: low-cost triage
+TRIAGE_CLASSES = ("DEEP_REVIEW", "LOWER_PRIORITY", "LIKELY_ACCOUNTING_ARTIFACT", "DATA_INSUFFICIENT", "METHOD_MISMATCH")
+TRIAGE_PROMPT = """You triage stocks for a long-only investor who compares every name with a cheap market ETF
+(KODEX 200 in Korea, SPY in the US) after costs and tax. The quantitative routes below only say a name is worth
+reading; they are not buy signals. For EACH name decide where deep analysis time should go, using the facts given
+and your own knowledge of the company and its industry. Your knowledge may be months old: say so when it matters.
+
+Classes:
+- DEEP_REVIEW: a plausible economic reason that future shareholder earnings/cash could beat what the price implies
+  (structural demand/supply change, margin repair with evidence, customer capex reaching this supplier, capital
+  return capacity) AND no obvious reason the signal is an artefact.
+- LOWER_PRIORITY: the signal is real but the price already reflects it, or the upside is ETF-like with more risk.
+- LIKELY_ACCOUNTING_ARTIFACT: the route is driven by a one-off (impairment reversal, tax valuation allowance, asset
+  sale, base effect where the change exceeds the level, holding-company double counting).
+- DATA_INSUFFICIENT: the facts given are too thin to say anything.
+- METHOD_MISMATCH: the metric does not fit the business (banks/insurers on earnings yield vs book, REITs, holdcos).
+
+Rules: one entry per name, same order. keyVariable = the one economic variable that would change the verdict.
+reason <= 240 characters, in Korean, no repetition of the input numbers (refer to them in words).
+Return ONLY a JSON array: [{"ticker": "...", "triage": "<class>", "keyVariable": "...", "reason": "..."}]
+
+Names:
+"""
+
+
+def triage_flags(df: dict) -> list[str]:
+    """Deterministic pre-screen on the snapshot facts (no AI): arithmetic warnings, never a verdict."""
+    m = {k: (v or {}).get("value") for k, v in (df.get("metrics") or {}).items()}
+    a = df.get("accountingFacts") or {}
+    out = []
+    ey, dc = m.get("earningsYield"), m.get("earningsChangeToCap")
+    if isinstance(ey, (int, float)) and isinstance(dc, (int, float)) and ey > 0 and dc > ey:
+        out.append("EARNINGS_CHANGE_EXCEEDS_LEVEL")
+    if isinstance(a.get("ni"), (int, float)) and a["ni"] <= 0:
+        out.append("LOSS_MAKING")
+    if sum(isinstance(m.get(k), (int, float)) for k in ("earningsYield", "operatingCashYield", "freeCashYield")) < 2:
+        out.append("THIN_VALUE_DATA")
+    return out
+
+
+def triage_item(r: dict) -> dict:
+    df = r["discoveryFacts"]
+    sig = lambda x: None if not isinstance(x, (int, float)) else float(f"{x:.3g}")  # noqa: E731
+    met = {k: [sig(v.get("value")), None if not v.get("market") else round(v["market"]["percentile"])]
+           for k, v in (df.get("metrics") or {}).items() if v}
+    acc = {k: sig(v / 1e9) for k, v in (df.get("accountingFacts") or {}).items()
+           if k in ("ni", "priorNi", "ocfTtm", "capex", "sales", "bookEquity", "opIncomeTtm") and isinstance(v, (int, float))}
+    return {"ticker": r["ticker"], "name": r["name"], "region": r["region"], "industry": df.get("industry"),
+            "routes": sorted(df.get("discovery") or {}), "marketCapBn": sig((df.get("marketCap") or 0) / 1e9),
+            "metrics[value, marketPct]": met, "accountingBn": acc, "flags": triage_flags(df)}
+
+
+def triage(ctx: dict, batch_size: int, limit: int | None, workers: int) -> dict:
+    """Tier 2: every route-qualified name without a judgment, in batches, one CLI call per batch, no web. Output is
+    a review priority, never a level, weight or expected return; records stay in the private output."""
+    m = ctx["manifest"]
+    dec = load_json(ROOT / m["output"] / "decisions.json")
+    rows = [r for r in dec["rows"] if (r.get("discoveryFacts") or {}).get("discovery")
+            and r["directBook"].get("level") is None]
+    rows.sort(key=lambda r: (r["region"], r["ticker"]))
+    rows = rows[:limit] if limit else rows
+    items = [triage_item(r) for r in rows]
+    out_dir = ROOT / m["output"] / "triage"
+    if ROOT.resolve() in out_dir.resolve().parents:
+        raise SystemExit("triage records hold snapshot values and must be written outside the repository")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    batches = [items[i:i + batch_size] for i in range(0, len(items), batch_size)]
+    ARM["web"] = False
+
+    def one(i_b):
+        i, b = i_b
+        dest = out_dir / f"batch-{i:03d}.json"
+        if dest.exists():
+            prev = load_json(dest)
+            if prev.get("valid") and "missing" in prev:
+                return prev
+            if prev.get("raw") and prev.get("inputSha256") == sha256_bytes((TRIAGE_PROMPT + json.dumps(b, ensure_ascii=False)).encode()):
+                res = {"text": prev["raw"], "costUsd": prev.get("costUsd")}  # re-parse a stored answer, no new call
+                return finish(i, b, res, dest)
+        res = run_claude_cli(TRIAGE_PROMPT + json.dumps(b, ensure_ascii=False), timeout=1200, max_turns=2)
+        return finish(i, b, res, dest)
+
+    def finish(i, b, res, dest):
+        text = TRIAGE_PROMPT + json.dumps(b, ensure_ascii=False)
+        txt = res["text"]
+        try:
+            ans = json.loads(txt[txt.index("["):txt.rindex("]") + 1])
+        except Exception as e:  # noqa: BLE001
+            ans = {"parseError": str(e)}
+        want = [x["ticker"] for x in b]
+        if isinstance(ans, list):  # keep every well-formed entry for a name in this batch; list the rest as missing
+            ans = [x for x in ans if isinstance(x, dict) and x.get("ticker") in want and x.get("triage") in TRIAGE_CLASSES]
+        ok = isinstance(ans, list) and bool(ans)
+        missing = [t for t in want if not isinstance(ans, list) or t not in {x["ticker"] for x in ans}]
+        rec = {"batch": i, "promptSha256": sha256_bytes(TRIAGE_PROMPT.encode()), "inputSha256": sha256_bytes(text.encode()),
+               "costUsd": res.get("costUsd"), "valid": ok, "answer": ans, "missing": missing, "flags": {x["ticker"]: x["flags"] for x in b},
+               "raw": res["text"]}
+        dest.write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n")
+        return rec
+    with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+        recs = list(ex.map(one, enumerate(batches)))
+    entries = []
+    for rec in recs:
+        if not rec["valid"]:
+            continue
+        for x in rec["answer"]:
+            entries.append({"ticker": x["ticker"], "triage": x["triage"], "keyVariable": x.get("keyVariable"),
+                            "reason": x.get("reason"), "flags": rec["flags"].get(x["ticker"], [])})
+    summary = {"schema": "low-cost-review-v1", "asOf": ctx["asOf"], "manifestOutput": m["output"],
+               "evidenceClass": "TRIAGE_PRIORITY_NOT_A_JUDGMENT_NOT_AN_EXPECTED_RETURN",
+               "method": "one headless CLI call per batch, no web, snapshot facts + model knowledge (may be months old)",
+               "promptSha256": sha256_bytes(TRIAGE_PROMPT.encode()), "batchSize": batch_size,
+               "population": len(items), "classified": len(entries),
+               "invalidBatches": [r["batch"] for r in recs if not r["valid"]],
+               "unclassified": sorted(t for r in recs for t in r.get("missing", [])),
+               "costUsd": round(sum(r.get("costUsd") or 0 for r in recs), 4),
+               "counts": {c: sum(e["triage"] == c for e in entries) for c in TRIAGE_CLASSES}, "entries": entries}
+    return summary
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["queue", "packet", "run", "ingest", "overlay"])
+    ap.add_argument("mode", choices=["queue", "packet", "run", "ingest", "overlay", "triage"])
+    ap.add_argument("--batch-size", type=int, default=30)
+    ap.add_argument("--out", default=None, help="triage: where to write the public summary (no snapshot values)")
     ap.add_argument("--manifest", default=str(HERE / "manifest-20261209.json"))
     ap.add_argument("--tickers", default="")
     ap.add_argument("--limit", type=int, default=None)
@@ -698,6 +836,12 @@ def main(argv=None) -> None:
     ctx = context(Path(a.manifest))
     if a.mode == "overlay":
         print(build_overlay(ctx["asOf"], ctx))
+        return
+    if a.mode == "triage":
+        res = triage(ctx, a.batch_size, a.limit, a.workers)
+        if a.out:
+            Path(a.out).write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n")
+        print(json.dumps({k: res[k] for k in ("population", "classified", "invalidBatches", "costUsd", "counts")}))
         return
     q = queue(ctx, a.limit)
     if a.mode == "queue":

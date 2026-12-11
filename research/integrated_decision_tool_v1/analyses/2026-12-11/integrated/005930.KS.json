@@ -1,0 +1,1224 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "하이퍼스케일러 AI capex → GPU·ASIC 출하 → HBM4/4E, 고용량 DDR5, eSSD 수요 → 3사 공급 제약(P5 1기 2028년 목표, HBM 다이 페널티, 장비 리드타임) → 2027년 HBM 완판과 목표 수준 가격 합의, LTA(10개 고객 체결, 10개 협상 중, 2030년까지 생산능력의 60~70% 목표) → DS 영업이익(3Q26 106.5조원, 4Q26 컨센서스 132.9조원) → 순이익(3Q26 75.1조원, 보통주 EPS 11,462원 × 가중 5,757M주와 우선주 11,492원 × 802M주를 합하면 지배 순이익 약 75.2조원) → FCF 50% 환원(배당, 보통·우선 매입·소각)과 순현금 누적 → 주당 분배금, 주식 수 감소, 순현금/주 → 2028년 신규 공급 유입과 범용 가격 하락 → FY2029 이익과 그 시점의 배수",
+  "changesVsPrior": "status는 CONDITIONAL로 유지한다. 다만 근거를 '공개 사실 확인 + 하방'에서 '하방 + 배수 회복 의존'으로 좁혔다. (a) 투자기간을 12개월에서 24개월로 바꿨다. 패킷 comparisonMonths(24)와 ETF 비교 시나리오에 맞추기 위해서다. 또한 12개월 규약에서는 기간 말 지표가 FY2028, 즉 하락 첫해였지만 24개월에서는 FY2029가 되어 하락이 더 반영된다(규칙 8). ETF 기준도 분석자 가정 연 10%에서 패킷의 24개월 비용·세후 base +5.87%로 바꿨다. (b) FACT_VERIFICATION 2건을 종결했다. 3Q26 가중주식은 보통 5,757M, 우선 802M, 합계 6,559M주다. KODEX 200 비중은 삼성 31.62%, 하이닉스 25.29%로 이전의 2차 출처 약 28%를 대체한다. 따라서 남은 FACT_VERIFICATION은 없다. (c) currentImplied를 정정했다. 이전에는 지배 순이익 474조원에 0.98을 빠뜨려 EPS를 72,300원으로 잡았다. 올바른 값은 464조원, EPS 70,800원이다. 가격도 182,100원에서 186,700원으로 바뀌어 ex-cash 배수는 2.16배에서 2.28배가 됐다. 분석자 base 기준으로는 2.92배다. (d) 이전 bear의 2027년 말 순현금 계산 오류를 정정했다. 240+200−135는 290조원이 아니라 305조원이다. (e) EPS와 확인된 주식 수로 계산하면 지배 비율은 약 1.00이다. 0.98 근사가 약 2% 보수적이라는 점을 기록했고, 근사값은 유지했다. (f) 새 결과: 오늘의 배수를 유지하면 base 24개월 수익은 -5.6%~+6.1%로 ETF(+5.9%)와 비슷하거나 낮다. base +35.0%의 대부분은 배수 회복에서 나온다. 이것은 SCENARIO_VALUATION_BY_AGENT의 실패 조건에 해당하므로, 증액하지 않는다는 판단을 강화했다. (g) bear는 12개월 -24.7%에서 24개월 -31.9%가 됐다. 저점 이익인 FY2029 영업이익 120조원을 포함했기 때문이다. (h) 총 노출을 확인된 숫자로 다시 계산했다. 직접 1.31%와 간접 29.53%를 합쳐 30.84%로, 전액 ETF 보유자 수준(31.62%)과 비슷하다. 이전에는 '군집 집중'이 축소 비중의 이유였지만, 이제는 증액이 곧 능동적 초과 노출이 된다는 점으로 표현을 바꿨다. (i) 24개월 기간에 맞춰 수치형 F7(2028년 DS 분기 영업이익 <70조원)을 추가했다. (j) 12-1 모멘텀이 +149.8%에서 +123.9%로 둔화한 것을 PEAK 판단의 보조 근거로 기록했다. 매수·매도 근거로는 쓰지 않는다. 그룹 장부 처리(FOLLOW_GROUP_REBALANCE)는 #409에 따라 그대로 둔다.",
+  "cluster": "AI_MEMORY",
+  "conditions": [
+   {
+    "by": "상시(매 리밸런스)",
+    "text": "직접 장부는 현 수준(참조 장부 1.31%) 이하의 축소 비중만 타당하며 증액하지 않는다. 이유는 세 가지다. bear가 -31.9%(ETF -11.4%)이고, base 초과수익이 배수 회복에 의존하며(무재평가 시 ETF와 비슷하거나 못함), 직접 보유와 KODEX 200 간접 보유의 합(30.84%)으로 이미 벤치마크 수준의 노출이 있다. 그룹 장부 5.46%를 포함한 총 노출로 상한을 관리한다. 시장 타이밍(#415)이나 과거 상승폭(#355)은 근거로 쓰지 않는다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-01-29",
+    "text": "4Q26 잠정·확정실적: DS 영업이익(F2), 2027년 시설투자 계획(F4), HBM 2027 완판·가격 유지 여부. 하방과 비중 판단의 재료이며 보유를 막는 조건이 아니다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "1월 말 이사회: 잔여 환원 55~75조원의 배당·소각 배분과 차기 정책(F3). 정책이 FCF 50% 미만이면 base의 순현금 가산 가치와 분배금을 낮춘다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "12/11 KOSPI200 정기변경 이후 KODEX 200 PCF의 삼성전자 비중으로 간접 노출을 다시 계산한다(기준일에는 공개되지 않은 값).",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 2.28,
+   "metric": "지배주주 순이익/주(연결 영업이익×0.74×0.98, 3Q26 가중주식 6,559M주)를 순현금 차감 가격으로 나눈 ex-cash 선행 P/E",
+   "metricPeriod": "FY2027 (NTM 2027-01~12 근사)",
+   "metricValue": 70800,
+   "requiredToMatchEtf": "기준은 패킷의 KODEX 200(069500) 24개월 base +5.87%(비용·세후)다. 순현금(3Q 말 197.6조원에서 11월 배당 30조원을 뺀 167.6조원, 주당 25,550원)을 빼면 영업가치는 주당 161,150원이다. 이는 컨센서스 수준 2027 지배 순이익(영업이익 약 640조원 기준 464조원, EPS 70,800원)의 2.28배, 분석자 base 2027(영업이익 500조원, EPS 55,300원)의 2.92배다. ETF와 같은 수익을 내려면 2028년 말 가격과 24개월 분배금의 합이 약 197,700원이어야 한다. 배당소득세 15.4%를 반영하면 약 201,000원이다. base의 분배금 22,000원과 기간 말 순현금 76,500원/주를 적용할 때 필요한 FY2029 지배 EPS는 배수에 따라 달라진다. (a) ex-cash 4.5배(base 배수)면 약 22,000원이다. 지배 순이익 약 131조원, 영업이익 약 181조원으로 2027 base의 36% 수준이다. (b) 오늘의 분석자 기준 배수 2.92배를 유지하면 약 34,000원이다. 영업이익 약 279조원으로 base 2029의 280조원과 거의 같다. (c) 컨센서스 기준 배수 2.28배를 유지하면 약 43,500원이다. 영업이익 약 357조원으로 base보다 높다. 정리하면 배수가 회복되지 않을 때 이 주식은 base 경로에서 ETF와 비슷하거나 못하다. ETF 대비 우위는 하락기 이익에 대한 배수 회복과 순현금이 가치로 인정되는 데서 나온다. KODEX 200 자체에 삼성전자 31.62%, SK하이닉스 25.29%가 들어 있어 이 비교의 절반 이상은 같은 군집끼리의 비교다."
+  },
+  "currentState": "주가는 12/1 193,200원에서 12/10 186,700원이다. 12-1개월 모멘텀은 9월 말 +149.8%에서 10월 말 +123.9%로 둔화했다(산업 내 28개 중 5위, 시장 277개 중 11위). 3Q26(10/29 발표, 회사 자료): 매출 195.3조원, 영업이익 107.4조원, 순이익 75.1조원, 순현금 197.6조원. DS는 영업이익 106.5조원, DX는 영업손실 0.8조원이다. 3Q26 가중주식은 보통 5,757M주, 우선 802M주로 합계 6,559M주다(회사 3Q26 연결재무제표, 확인 완료). 2026년 시설투자 계획은 84.4조원이고 2027년은 '크게 증가'로만 언급됐다. 3Q 배당 4,601원(보통·우선 동일, 약 30조원)은 11/27 지급됐고, 잔여 환원 55~75조원은 2027년 1월 말 이사회에서 차기 정책과 함께 확정된다. 12월 초 컨센서스는 DS 영업이익 4Q26 132.9조원, 2027년 628.9조원이다(2차). 주요 IB는 메모리 가격 정점 우려로 목표가를 내렸다(2차). KODEX 200 PCF(12/9)에서 삼성전자 비중은 31.62%, SK하이닉스는 25.29%이며 12/11 정기변경 전 값이다.",
+  "cyclePosition": "PEAK",
+  "dilutionAndReinvestment": "재투자: 2026년 시설투자 계획은 84.4조원이다. 2027~2028년은 P5(팹 하나에 60조원 이상, 1기 2028년 가동 목표, 2차 보도)와 Taylor 투자가 겹친다고 보고 base 115조원/120조원, bear 120조원/110조원, bull 130조원/140조원을 가정했다. 이 값은 FCF와 50% 환원 기준액에서 그대로 차감했다. 리스 원금은 미확인이라 차감하지 않았다. 희석: 임직원 보상용 자사주 약 15조원은 주식보상 희석을 상쇄하는 비용으로 처리했고, 전환증권은 없다. 주식 수: 3Q26 가중 6,559M주(확인)에서 출발해 2027~2028년 매입·소각을 반영했다. 2027년 말은 base·bear 약 6.20B주, bull 6.05B주로 보수적으로 두었다(매입 가격과 보상용 재발행 불확실성 때문). 2028년 말은 base 5.95B주, bear 6.05B주, bull 5.85B주다. 보통·우선을 같은 주당 경제적 지분으로 합산했다.",
+  "discovery": {
+   "routes": [
+    "KR_MOMENTUM"
+   ],
+   "whyDiscovered": "KR_MOMENTUM 경로에서 REVIEW_SIGNAL로 올라왔다. 10월 말 12-1 분할조정 가격 변화는 +123.9%로 산업 내 28개 중 5위(85.2백분위), 시장 277개 중 11위(96.4백분위)다. 다만 9월 말 +149.8%에서 25.9%p 둔화했고, 이후 주가도 12/1 193,200원에서 12/10 186,700원으로 내렸다. 이 모멘텀은 회계상 일회성이 아니라 경상 영업이익의 급증에서 나왔다. TTM 순이익은 213.6조원으로 직전 TTM 33.3조원보다 크게 늘었고(시가총액 대비 이익 변화 16.0%), 영업이익률은 46.1%다. 그러나 이익은 경기 정점의 범용 메모리 가격을 포함한다. 패킷의 이익수익률 18.9%와 FCF 수익률 18.0%는 보통주 시가총액만 분모로 쓰고 연결 이익을 쓴 비교 불가 지표이며, 정점 이익 기준이다. 순위는 분석할 이유일 뿐이고 매수 이유가 아니다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장(ex-cash 2.3~2.9배, IB 목표가 하향, 모멘텀 둔화)은 범용 DRAM 정점과 2028년 공급 증가로 이익이 급락하고 쌓이는 현금이 충분히 환원되지 않는다고 본다. 회사는 2027년 HBM 완판과 목표 가격 합의, 2028년까지 공급 부족, LTA 확대를 말한다. TrendForce 기준 경로(2H27 평탄, 1Q28부터 하락)는 2027년 이익 대부분을 보존하므로 시장보다 회사 쪽에 가깝다. 그러나 24개월 시계에서는 2028~2029년 하락 폭이 가격을 정한다. 괴리의 핵심은 세 가지다. (1) 2028~2029년 하락 폭과 LTA 가격 하한(비공개). (2) 2028년 말까지 쌓일 순현금(base 455조원, 주당 76,500원)이 주주에게 얼마나 넘어가는지(1월 말 차기 정책). (3) 하락기 이익에 시장이 오늘보다 높은 배수를 줄지. #408에 따르면 업종 가격은 공개 실적보다 3~7개월 먼저 움직이므로 최근 모멘텀 둔화는 정점 신호일 수 있다. 다만 단일 종목 판단의 전제로 쓰지는 않는다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-03-31 (1Q27 확정·2Q27 전망 발표 시)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "TrendForce 범용(conventional) DRAM 분기 계약가 전분기 대비 변화율(실적치 또는 해당 분기 최종 발표치)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "TrendForce 분기 DRAM 가격 보도자료",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "% QoQ"
+   },
+   {
+    "checkAt": "2027-01-29 (4Q26 확정실적)",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "삼성전자 DS 부문 분기 영업이익",
+    "observed": 106.5,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "삼성전자 분기 실적 발표(IR)",
+    "threshold": 90,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "조원"
+   },
+   {
+    "checkAt": "2027-01-31",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "2026년 잔여 주주환원 이사회 결의 규모(현금배당+자사주 매입·소각, 임직원 보상용 제외)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "삼성전자 이사회 결의 공시(DART)",
+    "threshold": 55,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "조원"
+   },
+   {
+    "checkAt": "2027-01-29",
+    "comparator": ">",
+    "id": "F4",
+    "metric": "삼성전자 2027년 연간 시설투자 계획",
+    "observed": 84.4,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-12-31(2026년 계획)",
+    "onCross": "REVIEW",
+    "source": "삼성전자 4Q26 실적 컨퍼런스콜",
+    "threshold": 127,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "조원(2026년 84.4조원 대비 +50% 초과)"
+   },
+   {
+    "checkAt": "2027-01-29 이후 분기마다",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "삼성전자 분기 순현금(연결)",
+    "observed": 197.6,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "삼성전자 분기 실적 발표 자료",
+    "threshold": 150,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "조원"
+   },
+   {
+    "checkAt": "매월 1일(다음: 2027-01-01, 12월분)",
+    "comparator": "<",
+    "id": "F6",
+    "metric": "한국 반도체 수출액 전년 동월 대비 증가율(산업통상자원부 최초 공표값)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "산업통상자원부 월간 수출입 동향",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "% YoY"
+   },
+   {
+    "checkAt": "2028-04-30부터 분기마다",
+    "comparator": "<",
+    "id": "F7",
+    "metric": "삼성전자 DS 부문 분기 영업이익(2028년 각 분기, base 2028 연 400조원 경로의 하단 점검)",
+    "observed": 106.5,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "삼성전자 분기 실적 발표(IR)",
+    "threshold": 70,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "조원"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "2027년 이익은 HBM 완판과 LTA로 대부분 확정될 가능성이 높다. 2027년 말 가격은 시장이 보는 2028년 하락 폭과 쌓인 순현금(base 약 360조원), 환원 정책이 정한다. 이 시점은 아직 정점 이익 구간이라 배수가 낮게 유지될 수 있다. 그래서 이번 분석은 12개월이 아니라 24개월을 기준으로 삼았다.",
+   "24": "기준 기간이다. TrendForce 기준 경로에서는 범용 가격이 하락하는 해이고, P5 1기와 경쟁사 신규 팹이 가동된다. LTA 가격 조항이 하방을 얼마나 막는지가 실제 숫자로 드러난다. 2028년 말 순현금(base 주당 약 7.65만원)이 주가의 40% 안팎을 차지할 수 있어 하방 완충이 되지만, 그 가치는 환원 정책에 달렸다. 배수가 오늘 수준에 머물면 ETF 대비 우위가 없다.",
+   "36": "사이클 저점 또는 회복 초기일 가능성이 있다. 2026~2028년 정점 이익 중 얼마가 배당·소각과 순현금으로 주주에게 남았는지가 총수익을 좌우한다. 파운드리(Taylor) 손실 축소와 DX 흑자 전환이 영향을 준다.",
+   "6": "1월 초 4Q26 잠정실적(DS 컨센서스 132.9조원)과 1월 말 이사회(잔여 55~75조원, 차기 환원 정책, 보통·우선 배분)가 핵심이다. 1Q27 범용 DRAM 계약가가 TrendForce +3~8% 범위에 드는지, 중국 CSP 구매 축소가 확산되는지를 본다. 모멘텀 둔화와 IB 목표가 하향은 #408에 따라 정점 가능성을 알리는 타이밍 맥락이지 판단의 전제가 아니다.",
+   "60": "AI 메모리 수요가 구조적인지, 다음 저점 이익이 2023년보다 얼마나 높은지에 달렸다. 가격이 요구하는 2029년 이후 연 50~75조원 FCF가 지속되는지가 장기 판단 기준이다. 현재 정보로는 판단할 수 없다."
+  },
+  "industryMethod": "MEMORY: 기간 말(2028-12) 시점의 forward NTM(FY2029) 지배주주 순이익/주에 ex-cash P/E를 곱하고 기간 말 순현금/주를 더한다. 이익은 3사 공급(P5·M15X·용인·마이크론 신규 팹 가동 시점), 범용 DRAM 계약가 경로(TrendForce), HBM 물량·가격 합의, LTA 비중으로 추정한다. 구조적 AI 수요(HBM·서버)와 경기적 범용 가격 상승을 나눠 본다. 정점 이익(FY2027)에는 배수를 곱하지 않고, 하락기 이후 이익(FY2029)에 하단 배수를 적용한다.",
+  "industryStructure": "DRAM은 삼성·SK하이닉스·마이크론 3사 과점이다. HBM 점유율은 2Q26 기준 SK하이닉스 약 50%, 삼성 약 33%(2차 출처)다. 공급 증가는 팹 건설(2~3년)과 장비 리드타임에 묶여 있고, 2028년에 P5 1기, M15X, 용인, 마이크론 신규 팹이 동시에 들어온다. LTA 확대(2030년 생산능력의 60~70% 목표)는 가격 변동성을 줄이는 쪽이지만 가격 상한은 보도됐고 하한은 공개되지 않았다. 삼성은 메모리 외에 파운드리(Taylor), 시스템LSI, 디스플레이(소수주주 존재), 완제품(DX)을 가진 복합기업이다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "이익수익률 18.9%와 FCF 수익률 18.0%(정점, 비교 불가 기준)를 싸다는 신호로 쓰지 않았다. 대신 PRICE_REQUIRED_OPERATING_CASH 방식으로 현재 가격이 요구하는 현금을 계산해 priceRequires를 새로 썼다. 순현금을 뺀 영업가치 약 1,057조원은 2027~2028 base FCF를 빼면 2029년 이후 연 50~75조원의 FCF를 요구한다. 이는 TTM FCF 약 203조원의 1/4~1/3이다. 범위 조건(#410: 경기 정점은 계약·공급 사실로만 정상화)에 따라 정상화 수준을 과거 중위 마진이 아니라 TrendForce 경로와 LTA로 추정했다. 또 #406(OCF/P의 효과는 산업 배분에서 나오고 산업 내 선택에서는 나오지 않음)에 따라 삼성과 하이닉스 사이 교체의 근거로 쓰지 않았다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "TTM 영업이익률 46.1%와 ROA 27%를 미래 수준으로 읽지 않았다. 실패 조건(정점 마진을 정상으로 읽음)을 피하려고 기간을 24개월로 늘려 기간 말 지표를 FY2029로 옮겼다. base FY2029 영업이익은 280조원으로 2027년 500조원보다 44% 낮다. 시설투자가 현금을 흡수하는 실패 조건에 대해서는 2027~2028년 시설투자 115~140조원을 FCF와 환원 기준액에서 차감했다. 이익이 주주에게 도달하는 경로(LTA·HBM 계약 → DS 이익 → FCF 50% 환원)는 HBM 완판과 LTA 수가 2차 출처라서 PARTIAL로 남겼다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "이 기업은 모멘텀 경로로 발견됐다. 그러나 한국에서는 순투자 가능성이 검증되지 않았고(netInvestableValidated: KR no), 대형주 6~12개월 범위의 근거다. 그래서 모멘텀 순위를 매수 근거로 쓰지 않았다. 12-1이 +149.8%에서 +123.9%로 둔화했고 12월 들어 주가가 하락했으며 IB 목표가도 하향됐다. 이 흐름은 #408(업종 가격이 공개 실적보다 3~7개월 선행)의 맥락에서 cyclePosition PEAK 판단을 지지한다. 숫자나 status를 바꾸지는 않았다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "벤치마크 KODEX 200이 삼성 31.62%를 이미 담고 있으므로 직접 보유를 그 위의 능동 초과 노출로 계산했다. 참조 장부의 총 노출은 직접 1.31%와 간접 29.53%(0.934×31.62%)를 합쳐 30.84%로, 전액 ETF 보유자(31.62%)와 비슷하다. 주식 투자분 기준으로는 +1.0%p 초과다. 삼성과 하이닉스를 합친 군집 노출은 약 54.5%다. 그래서 conditions의 비중 상한 문구를 '벤치마크 수준 노출이 이미 있으므로 증액은 능동 베팅'으로 바꿨다. 범위 조건(집중을 줄이는 것은 소유자의 위험 선호이지 수익 주장이 아님)에 따라 직접 보유를 줄이라는 수익 근거로는 쓰지 않았다.",
+    "id": "CAP_WEIGHT_CONCENTRATION_AND_BENCHMARK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "실패 조건 '대부분이 배수 확대인 base'에 해당하는지 점검했고 해당한다. base +35.0% 중 오늘의 배수(분석자 기준 2.92배)를 유지할 때의 수익은 +6.1%, 컨센서스 기준 2.28배에서는 -5.6%다. 배수 확대를 절반만 인정하면(재평가×0.5, 배수 3.71배) +20.5%다. 이 결과는 증액하지 않는 축소 비중 판단(CONDITIONAL)을 직접 뒷받침한다. base를 기대수익으로 쓰지 않았다. 범위 조건(미확인 공개 사실은 비중을 막음)에 따라 확인한 결과, 남은 FACT_VERIFICATION은 없다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "AI 가속기용 HBM과 서버 DRAM·eSSD 수요가 3사 공급 증가보다 빠르게 늘었다. HBM은 다이가 커서 웨이퍼당 bit가 적고, 신규 팹은 2027~2028년에야 가동된다. 그래서 계약가와 출하 bit가 함께 올랐고 DS 영업이익이 3Q26 106.5조원으로 전사 107.4조원의 99%를 차지했다. TTM(4Q25~3Q26, DART 연결) 기준 매출 594.5조원, 영업이익 274.2조원(마진 46.1%), 순이익 213.6조원, OCF 272.7조원, 시설투자 69.7조원이다. FCF 약 203조원의 50%(약 101조원)는 회사가 발표한 2026년 환원 90~110조원과 맞는다. 이 이익은 FCF 50% 정책을 거쳐 배당과 자사주 매입·소각으로 주주에게 가고, 나머지는 순현금으로 쌓인다(3Q26 말 197.6조원).",
+  "name": "삼성전자",
+  "nextEvent": {
+   "date": "2027-01-29",
+   "event": "4Q26 확정실적 컨퍼런스콜과 1월 말 이사회(차기 주주환원 정책, 2026년 잔여 55~75조원 확정, 2027년 시설투자). 4Q26 잠정실적은 1월 초 예정이나 정확한 날짜는 확인하지 못했다. 1/29도 추정 날짜다."
+  },
+  "peerComparison": "같은 지표(패킷 earningsYield, 연결 순이익을 보통주 시가총액으로 나눔, 비교 불가 표시)로 보면 SK하이닉스는 21.3%, 삼성전자는 18.9%다. 12-1 모멘텀은 하이닉스 +167.5%, 삼성 +123.9%다. 2차 출처 기준 하이닉스는 HBM 점유율 약 50%(삼성 33%), 4Q26 영업이익 컨센서스 102.6조원, 2027년 460.9조원이고, 환원 기준은 이미 'FCF 50% 이상'이다. 순수 메모리 노출이라 사이클 상승을 담는 수단으로는 더 깨끗하고, 이익 대비 가격도 조금 더 싸다. 삼성의 장점은 순현금 197.6조원(하락기 하방 완충이자 이번 시나리오의 주당 5.6만~8.8만원 가산분), NAND·디스플레이·완제품 분산, 할인된 우선주 매입의 주당 증가 효과다. 단점은 DX·파운드리 부담과 HBM 점유율 열위다. 하이닉스의 순현금은 패킷에 없어 같은 ex-cash 기준으로는 비교하지 못했다. 마이크론(MU)은 패킷에 지표가 없어 비교하지 못했다. 삼성전기(009150)는 이익수익률 1.8%, 모멘텀 +376%이지만 MLCC·기판 사업이라 같은 메모리 지표 비교 대상이 아니다. #406에 따라 산업 내 선택 우위는 입증되지 않았으므로 교체는 정당화되지 않는다.",
+  "priceRef": {
+   "close": 186700,
+   "currency": "KRW",
+   "date": "2026-12-10"
+  },
+  "priceRequires": "순현금을 뺀 시장 영업가치는 주당 161,150원 × 6,559M주 = 약 1,057조원이다. 분석자 base의 2027~2028년 FCF 505조원(285+220)을 10%로 할인하면 약 441조원이다. 나머지 약 616조원은 2028년 말 가치로 약 745조원이 되고, 이를 정당화하려면 2029년 이후 연 약 50~75조원의 FCF가 영구히 나와야 한다(할인율 10%, 성장률 0~3%, 분석자 가정). 이는 TTM FCF 약 203조원의 1/4~1/3 수준이다. AI 메모리 수요가 구조적이고 LTA가 하방을 막으면 낮은 요구치다. 반대로 2019~2023년형 하락(2023년 영업이익 약 6.6조원, 이번 회차 원천 미재확인)과 대규모 시설투자가 반복되면 맞지 않을 수 있는 요구치다. 이 계산은 순현금을 전액 가치로 인정한다는 전제를 둔다.",
+  "risks": [
+   "TrendForce 약세 경로: 범용 DRAM이 4Q27부터 하락한다. 중국 CSP가 4Q26부터 서버 DRAM 구매를 줄였고 1Q27 상승률 전망이 +3~8%로 하향됐다",
+   "NAND 계약가가 1Q27에 0~5% 하락할 것이라는 전망",
+   "2028년 3사 신규 공급(P5, M15X, 용인, 마이크론 신규 팹) 유입과 HBM 가격 재협상. 24개월 기간 말 지표(FY2029)가 이 하락의 중심에 놓인다",
+   "LTA 가격 상한이 상승기 이익을 제한하고, 하한 조항은 공개되지 않았다",
+   "2027~2028년 시설투자 급증(P5, Taylor)으로 FCF 50% 환원 기준액이 이익보다 덜 늘어나는 것",
+   "순현금이 base에서 2028년 말 455조원(가격의 약 1/3)까지 쌓여도 환원되지 않으면 시장이 할인한다. 순현금을 50%만 인정하면 base 총수익은 약 20%p 낮아진다",
+   "배수 의존: base 수익의 대부분이 ex-cash 배수가 2.3~2.9배에서 4.5배로 회복되는 데서 나온다",
+   "사건형: 감사의견 비적정, 재무제표 재작성, 발표한 2026년 환원 범위(90~110조원)의 공식 번복 → 신뢰성 사건으로 WITHDRAW 검토",
+   "사건형: 2027년 HBM 완판·합의가격 철회, 주요 고객 HBM4/4E 인증 실패",
+   "AI capex 하향, 미국 수출통제, 원화 강세(3Q26 환율 영향 약 -10조원)",
+   "HBM 점유율 열위(SK하이닉스 50% 대 삼성 33%, 2Q26)",
+   "DX 원가 압박이 2027년까지 지속(회사 언급)",
+   "직접 장부, 그룹 장부(5.46%), KODEX 200(삼성 31.62%, 하이닉스 25.29%)을 합친 AI 메모리 군집 집중"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "TrendForce 약세 경로를 따른다. 범용 DRAM은 4Q27부터 하락하고, NAND는 1Q27부터 하락한다. 2028년 신규 공급으로 HBM 가격도 재협상된다. 영업이익은 2027년 380조원, 2028년 200조원, 2029년 120조원이다(2023년 저점보다는 높은데, HBM·LTA 때문이다). 2029 지배 순이익은 약 87조원, 2028년 말 주식은 6.05B주다. 현금 흐름: 2026년 말 순현금 약 240조원(추정)에 2027 FCF 200조원(OCF 320 − 시설투자 120)과 2028 FCF 90조원(OCF 200 − 110)을 더한다. 환원은 2027년 135조원(잔여 하단 55 + 2027년분 80)과 2028년 55조원을 뺀다. 기간 말 순현금은 약 340조원(주당 56,200원)이며 배당 지급 후 값이다. 배당은 2027년 8,400원, 2028년 4,900원이다. 순현금 이자수익에 따른 순이익 전환율 상승은 반영하지 않았다.",
+    "cumulativeDistributionsPerShare": 13300,
+    "horizonMonths": 24,
+    "impliedPrice": 113800,
+    "impliedTotalReturn": -0.3192,
+    "metric": "지배주주 순이익/주(원), 연결 영업이익×0.74×0.98 근사",
+    "metricPeriod": "FY2029 (2028년 말 시점의 NTM 2029-01~12)",
+    "metricValue": 14400,
+    "multiple": 4.0,
+    "multipleBasis": "ex-cash 선행 P/E, ANALYST_HYPOTHESIS. 저점 이익에는 보통 정점보다 높은 배수가 붙지만, bear는 회복 기대가 약하고 현금 할인이 지속된다고 보고 오늘의 분석자 기준 배수(2.92배)보다 약간 높은 4.0배를 썼다. 역사적 12개월 선행 P/E 하단(약 6배, 2018년 정점기, 2차·미재확인)보다 낮다. 동일 정의의 역사 시계열은 primary로 확인하지 못했다.",
+    "name": "bear",
+    "netCashPerShare": 56200
+   },
+   {
+    "assumptions": "TrendForce 기준 경로를 따른다. 범용 DRAM은 2H27 평탄 후 1Q28부터 하락하고, HBM 2027 완판·합의가격과 LTA가 하락을 일부 완충한다. 영업이익은 2027년 500조원(DS 컨센서스 628.9조원을 약 20% 할인), 2028년 400조원, 2029년 280조원이다. 2029 지배 순이익은 약 203조원, 2028년 말 주식은 5.95B주다. 현금 흐름: 2026년 말 순현금 240조원(추정)에 2027 FCF 285조원(OCF 400 − 115)과 2028 FCF 220조원(OCF 340 − 120)을 더한다. 환원은 2027년 165조원(잔여 중간값 65 + 2027년분 100)과 2028년 125조원(2027년 잔여분과 2028년 분기분, FCF 50% 정책 유지)을 뺀다. 기간 말 순현금은 약 455조원(주당 76,500원)이며 배당·매입 지급 후 값이다. 배당은 2027년 12,000원, 2028년 10,000원이고 나머지 환원은 매입·소각으로 주식 수에 반영했다. 배당소득세 15.4%를 반영하면 총수익은 약 +33.2%다.",
+    "cumulativeDistributionsPerShare": 22000,
+    "horizonMonths": 24,
+    "impliedPrice": 229950,
+    "impliedTotalReturn": 0.3495,
+    "metric": "지배주주 순이익/주(원), 연결 영업이익×0.74×0.98 근사",
+    "metricPeriod": "FY2029 (2028년 말 시점의 NTM 2029-01~12)",
+    "metricValue": 34100,
+    "multiple": 4.5,
+    "multipleBasis": "ex-cash 선행 P/E, ANALYST_HYPOTHESIS. FY2029는 하락이 진행 중이거나 저점에 가까운 이익이다. 그래서 오늘의 정점 이익 배수(2.28~2.92배)보다 높고, 역사적 하단(약 6배, 미재확인)과 정상 배수(8~12배)보다 낮은 4.5배를 골랐다. 배수 회복이 이 시나리오 수익의 대부분을 만든다(valueWithoutRerating 참조).",
+    "name": "base",
+    "netCashPerShare": 76500
+   },
+   {
+    "assumptions": "AI 수요가 2028년 신규 공급을 흡수하고, LTA 비중 확대와 HBM4E(1H27 양산)로 가격 하락이 완만하다. 영업이익은 2027년 620조원, 2028년 550조원, 2029년 480조원이다. 2029 지배 순이익은 약 348조원, 2028년 말 주식은 5.85B주다. 현금 흐름: 2026년 말 순현금 250조원에 2027 FCF 359조원(시설투자 130)과 2028 FCF 320조원(시설투자 140)을 더한다. 환원은 2027년 255조원(잔여 상단 75 + 2027년분, 'FCF 50% 이상' 정책)과 2028년 160조원을 뺀다. 기간 말 순현금은 약 514조원(주당 87,900원)이다. 배당은 2027년 15,000원, 2028년 13,500원이다.",
+    "cumulativeDistributionsPerShare": 28500,
+    "horizonMonths": 24,
+    "impliedPrice": 415150,
+    "impliedTotalReturn": 1.3763,
+    "metric": "지배주주 순이익/주(원), 연결 영업이익×0.74×0.98 근사",
+    "metricPeriod": "FY2029 (2028년 말 시점의 NTM 2029-01~12)",
+    "metricValue": 59500,
+    "multiple": 5.5,
+    "multipleBasis": "ex-cash 선행 P/E, ANALYST_HYPOTHESIS. 2028~2029년 하락이 완만하다는 것이 확인되면 역사적 하단(약 6배, 미재확인) 근처로 회복한다고 가정했다. 정상 배수(8~12배)보다는 낮다.",
+    "name": "bull",
+    "netCashPerShare": 87900
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 90,
+   "basis": "기준은 OCF가 아니라 시설투자를 뺀 FCF의 50%다. TTM FCF(OCF 272.7조원 − 시설투자 69.7조원 = 약 203조원)의 50%인 약 101조원은 발표 범위 90~110조원 안에 든다. 리스 원금은 차감하지 않았고 규모는 미확인이다. 3Q 배당 30조원은 지급 완료됐고, 잔여 55~75조원은 2027년 1월에 확정된다. 임직원 보상용 매입 15조원은 주식보상 희석을 상쇄하는 비용이라 환원에서 뺐다. 우선주 매입·소각은 같은 EPS·배당을 할인된 가격에 사는 것이므로 보통주 주당 지표도 개선된다. 금산법 10% 제약은 지배구조 문제이며 경제적 손실은 아니다.",
+   "metric": "회사가 발표한 2026년 주주환원 총액(FCF 50% 정책, 임직원 보상용 자사주 약 15조원 제외)",
+   "unit": "조원(2026년 하단값). 주당 약 13,700원(3Q26 가중주식 6,559M주 기준)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-10 (패킷 commonFacts 경유, 이번 회차 직접 열람 안 함)",
+    "primary": true,
+    "published": "2026-11-16",
+    "publisher": "DART(금융감독원)",
+    "title": "삼성전자 2026년 3분기 분기보고서(연결, 접수번호 20261116001482)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001482"
+   },
+   {
+    "accessed": "2026-12-09 (Codex 확인, 패킷 경유)",
+    "primary": true,
+    "published": "2026-11",
+    "publisher": "삼성전자 IR",
+    "title": "삼성전자 2026년 3분기 연결재무제표(가중평균 주식 수)",
+    "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_con_quarter03_all.pdf"
+   },
+   {
+    "accessed": "2026-12-09 (Codex 확인, 패킷 경유)",
+    "primary": true,
+    "published": "2026-12-09",
+    "publisher": "삼성자산운용",
+    "title": "KODEX 200 PCF(구성종목 비중)",
+    "url": "https://m.samsungfund.com/api/v1/kodex/product/2ETF01.do"
+   },
+   {
+    "accessed": "2026-12-09 (이전 분석)",
+    "primary": true,
+    "published": "2026-10-29",
+    "publisher": "삼성전자 IR",
+    "title": "삼성전자 2026년 3분기 실적발표 (컨퍼런스 자료)",
+    "url": "https://images.samsung.com/kdp/ir/events/2026/2026_3Q_conference_kor.pdf"
+   },
+   {
+    "accessed": "2026-12-09 (이전 분석)",
+    "primary": true,
+    "published": "2026-08-21",
+    "publisher": "삼성전자 뉴스룸",
+    "title": "삼성전자 사상 최대 주주환원 실시 2026년 약 90조~110조원",
+    "url": "https://news.samsung.com/kr/삼성전자-사상-최대-주주환원-실시-2026년-약-90조~110조원"
+   },
+   {
+    "accessed": "2026-12-09 (이전 분석)",
+    "primary": true,
+    "published": "2026",
+    "publisher": "삼성전자 IR",
+    "title": "삼성전자 IR 주주환원",
+    "url": "https://www.samsung.com/sec/ir/stock-information/shareholder-return"
+   },
+   {
+    "accessed": "2026-12-09 (이전 분석)",
+    "primary": false,
+    "published": "2026-10-29",
+    "publisher": "디일렉",
+    "title": "삼성전자 2026년 3분기 실적발표 컨퍼런스콜 전문",
+    "url": "https://www.thelec.kr/news/articleView.html?idxno=64531"
+   },
+   {
+    "accessed": "2026-12-09 (이전 분석)",
+    "primary": false,
+    "published": "2026-12-07",
+    "publisher": "CEO스코어데일리",
+    "title": "[2027 전망] ① 삼성·SK, 차세대 HBM4도 이미 '완판'",
+    "url": "https://www.ceoscoredaily.com/page/view/2026120412380411909"
+   },
+   {
+    "accessed": "2026-12-09 (이전 분석)",
+    "primary": false,
+    "published": "2026-11-28",
+    "publisher": "Hardware Busters (TrendForce 11/27 보고 인용)",
+    "title": "TrendForce Sees DRAM Contract Prices Peaking in 2027 and Falling From Early 2028, or Sooner if Servers Stall",
+    "url": "https://hwbusters.com/news/trendforce-sees-dram-contract-prices-peaking-in-2027-and-falling-from-early-2028-or-sooner-if-servers-stall/"
+   },
+   {
+    "accessed": "2026-12-09 (이전 분석)",
+    "primary": false,
+    "published": "2026-11",
+    "publisher": "VoltGrid News",
+    "title": "TrendForce Sees NAND Falling in 1Q27, DRAM in 2028; KB Sees 40% Rise",
+    "url": "https://voltgridnews.com/story/trendforce-sees-nand-falling-in-1q27-dram-in-2028-kb-sees-40-rise"
+   },
+   {
+    "accessed": "2026-12-09 (이전 분석)",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "한국경제",
+    "title": "월가 삼전닉스 목표가 '반토막'에 개미들 '비상'",
+    "url": "https://www.hankyung.com/article/2026120869486"
+   },
+   {
+    "accessed": "2026-12-09 (이전 분석)",
+    "primary": false,
+    "published": "2026-05-07",
+    "publisher": "한국경제",
+    "title": "삼성, 메모리 증설 총력…슈퍼사이클 이어간다(P5 투자 규모)",
+    "url": "https://www.hankyung.com/article/2026050723751"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "1월 말 차기 환원 정책이 'FCF 50% 이상'으로 높아지거나, 누적 순현금 일부를 특별 환원하는 경우(순현금 가산 가치의 실현 위험이 줄어든다)",
+   "LTA에 가격 하한(floor)이 있다는 회사 측 정량 공개, 또는 LTA 비중이 2030년 목표(60~70%)보다 빨리 오르는 경우",
+   "HBM4E 1H27 양산과 주요 GPU·ASIC 고객 인증 확인, HBM 점유율이 2Q26 33%에서 상승",
+   "3사 2027년 시설투자가 2028년 bit 증가를 제한하는 수준으로 공시되는 경우",
+   "TrendForce가 1Q28 하락 전망을 늦추거나 2028년 하락 폭을 줄이는 경우",
+   "파운드리 손실 축소와 DX 흑자 전환"
+  ],
+  "structuralVsCyclical": "구조적 부분: HBM과 서버용 고용량 메모리 수요, LTA 비중 확대, HBM 다이 페널티에 따른 bit 공급 제약. 경기적 부분: 범용 DRAM·NAND 계약가의 급등. TrendForce(11/27, 2차 보도)는 범용 DRAM 1Q27 +3~8%(하향), 2H27 평탄, 1Q28부터 하락을 기준 경로로, 4Q27 하락을 약세 경로로 제시했다. NAND는 1Q27 0~5% 하락 전망이다. TTM 영업이익률 46%는 AI 이전 사이클 정점(2018년 영업이익 약 58.9조원, 이번 회차 원천 미재확인)과 비교해 명백한 경기 정점 수준이다. 그래서 FY2027 이익에 배수를 곱하지 않고, 하락이 반영된 FY2029 이익을 기간 말 지표로 쓴다.",
+  "ticker": "005930.KS",
+  "uncertainty": "(1) 이번 회차는 패킷 예산(webFetchLimit 0, externalCalls 0)에 따라 새 웹 검색을 하지 않았다. 모든 사실은 패킷 commonFacts, 확인된 fact unit, 이전 분석의 출처에 근거한다. 12/10 이후 정보는 없다. (2) 지배주주 귀속 순이익: 회사 EPS(보통 11,462원, 우선 11,492원)에 확인된 가중주식을 곱하면 3Q26 지배 순이익은 약 75.2조원으로 연결 순이익 75.1조원과 같다. 따라서 0.98 근사는 주당 이익을 약 2% 보수적으로 잡은 것이다. (3) 2027~2029년 이익, 시설투자, 환원 배분, 2026년 말 순현금(240~250조원), 순이익 전환율 0.74는 분석자 가정이다. 컨센서스(DS 2027 628.9조원)와 TrendForce 경로는 2차 출처다. (4) LTA 가격·기간 조항은 공개되지 않았다. (5) ex-cash 배수 4.0~5.5배와 역사적 하단 약 6배는 동일 정의의 역사 시계열을 primary로 확인하지 못한 가설이다. 2018년 영업이익 약 58.9조원과 2023년 약 6.6조원은 기억에 기반한 값이며 이번 회차에 원천을 다시 확인하지 않았다. (6) 순현금 전액 가산은 규약을 따른 것이다. 해외 현금, 운영 필요 현금, 삼성디스플레이 소수주주 몫 때문에 실현 가치는 더 낮을 수 있다. (7) 주가 수익은 세전(배당세 15.4% 별도 표기)이고 ETF 비교값은 패킷의 비용·세후 값이라 완전히 같은 기준은 아니다. 매도 거래세는 반영하지 않았다. (8) 패킷의 ETF base +5.9%는 ETF의 57%를 차지하는 삼성·하이닉스에 이 분석보다 훨씬 낮은 수익을 가정해야 성립한다. 같은 기간 Codex의 삼성 base는 24개월 약 +43%다. 따라서 ETF 비교 시나리오와 종목 시나리오의 가정이 서로 맞지 않을 가능성이 있다. (9) 우선주 가격이 패킷에 없어 보통·우선을 같은 주당 가치로 합산했다. 우선주 할인만큼 실제 시가총액 기준 배수는 더 낮다. (10) 패킷의 earningsYield 18.9%와 freeCashYield 18.0%는 보통주 시가총액만 분모로 쓴 값이고 연결 기준이라 비교 불가(comparable=false)로 표시돼 있다. (11) priceRequires의 할인율 10%와 성장률 0~3%는 가정이다.",
+  "validUntil": "2027-01-31",
+  "valueWithoutRerating": "오늘의 배수를 그대로 기간 말 지표에 적용해 계산했다. (a) 분석자 base 2027 기준 ex-cash 2.92배를 FY2029 EPS 34,100원에 곱하면 99,600원이다. 여기에 순현금 76,500원과 분배금 22,000원을 더하면 198,100원으로 +6.1%(배당세 후 약 +4.3%)다. (b) 컨센서스 기준 2.28배면 77,700원 + 98,500원 = 176,200원으로 -5.6%다. ETF 24개월 base는 +5.9%(비용·세후)다. 따라서 배수 확대가 없으면 base 경로에서 ETF보다 낫다고 할 수 없다. 수익의 대부분은 배수 회복(4.5배)과 순현금의 전액 인정에서 나온다. 같은 2.92배라도 저점 이익에는 시장이 더 높은 배수를 주는 것이 일반적이라 (a)는 보수적인 하한에 가깝다. 하지만 그 회복 자체가 분석자 가설이다.",
+  "versusAlternatives": "KODEX 200(069500): 패킷의 24개월 비용·세후 시나리오는 base +5.9%, bear -11.4%, bull +18.5%다. 삼성전자 직접 보유는 base +35.0%(배당세 후 약 +33%), bear -31.9%, bull +137.6%이고, 배수 회복이 없으면 -5.6%~+6.1%다. 따라서 ETF 대비 우위는 배수 회복 가정에 달렸고, 하방은 ETF의 약 3배다. KODEX 200 안에 삼성전자 31.62%와 SK하이닉스 25.29%가 이미 들어 있다(PCF 12/9 확인). 그래서 ETF 대비 차이의 상당 부분은 같은 산업 노출이지 종목 선택 우위가 아니다(#406). 참조 장부(자본 1억원) 기준 삼성 총 노출은 직접 1.31%와 ETF 간접 29.53%를 합쳐 30.84%다. 이는 전액 ETF 보유자의 31.62%보다 낮고, 주식 투자분(94.7%) 대비로는 약 32.6%로 +1.0%p 초과다. 즉 지금 직접 보유는 벤치마크 대비 작은 능동 베팅이며, 이를 늘리면 군집 집중이 커진다. 참고로 Codex(같은 레벨, 12/10)는 24개월 연환산 base +19.6%, bear -12.9%, 무재평가 -2.2%로 '증액 유보' 판단을 냈고, 이번 결과와 방향이 같다. SK하이닉스 대비 판단은 peerComparison에 적었다. 둘 사이 근거 차이가 뚜렷하지 않아 교체는 정당화되지 않는다. 그룹 장부(FOLLOW_GROUP_REBALANCE)는 #409에 따라 바꾸지 않는다."
+ },
+ "asOf": "2026-12-10",
+ "commonFactsSha256": "7d58fb5b0f45fee927071df25ef250302c647b079f3c3fadcd1aa2e935302f8e",
+ "diffVsPrior": {
+  "priorStatus": "CONDITIONAL",
+  "priorSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "status": "CONDITIONAL",
+  "statusChanged": false,
+  "sufficiency": "PARTIAL_SECONDARY_SOURCES"
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "found by the momentum route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "benchmark already holds 31.6%: a direct position is an overweight on top of it",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "a capped or equal-weight book is short the largest names relative to an uncapped index; in a period the largest names lead, that alone costs return"
+    },
+    "codex": [
+     {
+      "failed": "No arbitrary K4, ETF or semiconductor quota, no fully invested target after unusable quotes, no proof by concentrated realized top winners.",
+      "id": "WRAPPER_AND_LOOK_THROUGH",
+      "liveInputs": [
+       "indirect holdings",
+       "scenario common shocks",
+       "time horizon",
+       "tax lots",
+       "currency",
+       "minimum lot and liquidity"
+      ],
+      "localEvidence": "405–406: equal/cap weighting and sector attribution substantially change answers. 425 K4 cap changes the same-name semiconductor exposure. Execution research shows turnover control alone need not add value.",
+      "netEvidence": "KR active candidate policy is a prospective experiment. IAR actual products retain their own evidence only.",
+      "use": "Compare ETFs, direct holdings, current baskets and cash at the same horizon/tax/cost. Disclose look-through sectors, issuer siblings and linked earnings drivers. Use the incremental return after sale taxes and executable costs versus continuing the prior holding."
+     }
+    ],
+    "decisionUse": "CAPITAL: the core ETF is the neutral holding; K4 no longer receives capital (v3); concentration is reported, and cutting it is an owner risk preference, not a return claim.",
+    "failureConditions": [
+     "borrowing a premium measured against a capped market as if it were against the uncapped ETF (#419/#425 K4)"
+    ],
+    "id": "CAP_WEIGHT_CONCENTRATION_AND_BENCHMARK",
+    "information": "how much of the market sits in a few names, and which benchmark a premium was measured against",
+    "netInvestableValidated": true,
+    "ownEvidence": [
+     "attempt 2 (2016-04~2026-11, price return, after cost): capped K4 4.73% vs uncapped KOSPI200 proxy 9.39% CAGR; gap largest in 2017, 2020, 2025-26",
+     "kr-integrated-alpha audit: Samsung + SK hynix ~65% of the 2025-26 Top120 cap-weighted gain; Top120 without them +56.4% (2025) and +26.6% (2026) vs +86.9% and +65.1%",
+     "strategy batch (#350-352): differences to SPY were mostly replication concentration",
+     "K4 vs proxy exposure (this round, weights only): see k4-gap-exposure-20261210.json"
+    ],
+    "scope": "the investable core is the uncapped ETF; any capped or diversified alternative is an ACTIVE bet against the largest names"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "KODEX 200 (069500)"
+   ],
+   "businessPeerIdeas": [
+    "000660.KS",
+    "MU"
+   ],
+   "commonFactUnits": [
+    {
+     "availableOn": "2026-12-09",
+     "checkedBy": "Codex (#292 7550900870), reconciled by Claude",
+     "checkedOn": "2026-12-09",
+     "definition": "3Q26 지배주주 귀속 순이익과 3Q 말 유통주식 수",
+     "factId": "005930.KS:LEGACY:3Q26 지배주주 귀속 순이익과 3Q 말 유",
+     "kind": "LEGACY_CHECK",
+     "note": "weighted average, not quarter-end count; per-share effect within the 2-5% the condition names",
+     "period": null,
+     "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_con_quarter03_all.pdf",
+     "status": "VERIFIED",
+     "ticker": "005930.KS",
+     "unit": null,
+     "value": "3Q26 weighted average shares: common 5,757M, preferred 802M (company 3Q26 consolidated statements); the analysis's 6,550M total is consistent"
+    },
+    {
+     "availableOn": "2026-12-09",
+     "checkedBy": "Codex (#292 7550900870)",
+     "checkedOn": "2026-12-09",
+     "definition": "KODEX 200 내 삼성전자",
+     "factId": "005930.KS:LEGACY:KODEX 200 내 삼성전자",
+     "kind": "LEGACY_CHECK",
+     "note": "pre-12/11 index rebalance; re-read the PCF after the rebalance for the exposure total",
+     "period": null,
+     "source": "https://m.samsungfund.com/api/v1/kodex/product/2ETF01.do",
+     "status": "VERIFIED",
+     "ticker": "005930.KS",
+     "unit": null,
+     "value": "KODEX 200 PCF 2026-12-09: Samsung Electronics 31.62%, SK hynix 25.29%"
+    }
+   ],
+   "comparativeBudget": {
+    "externalCalls": 0,
+    "newCompanyAnalysesPerMarket": 6,
+    "webFetchLimit": 0
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.058716886692585235,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.11411165714506638,
+     "bull": 0.18534625964502982,
+     "months": 24,
+     "ticker": "069500.KS"
+    },
+    {
+     "base": 0.023265,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.01692,
+     "bull": 0.02961,
+     "months": 24,
+     "ticker": "CASH_KRW"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "MOMENTUM",
+     "events": [],
+     "route": "KR_MOMENTUM",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "momentum121",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [
+    {
+     "checkedBy": "Codex (#292 7550900870), reconciled by Claude",
+     "checkedOn": "2026-12-09",
+     "conditionPrefix": "3Q26 지배주주 귀속 순이익과 3Q 말 유통주식 수",
+     "note": "weighted average, not quarter-end count; per-share effect within the 2-5% the condition names",
+     "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_con_quarter03_all.pdf",
+     "status": "VERIFIED",
+     "ticker": "005930.KS",
+     "value": "3Q26 weighted average shares: common 5,757M, preferred 802M (company 3Q26 consolidated statements); the analysis's 6,550M total is consistent"
+    },
+    {
+     "checkedBy": "Codex (#292 7550900870)",
+     "checkedOn": "2026-12-09",
+     "conditionPrefix": "KODEX 200 내 삼성전자",
+     "note": "pre-12/11 index rebalance; re-read the PCF after the rebalance for the exposure total",
+     "source": "https://m.samsungfund.com/api/v1/kodex/product/2ETF01.do",
+     "status": "VERIFIED",
+     "ticker": "005930.KS",
+     "value": "KODEX 200 PCF 2026-12-09: Samsung Electronics 31.62%, SK hynix 25.29%"
+    }
+   ],
+   "fundConstituentWeights": {
+    "069500.KS": 0.3161833137041133,
+    "337120.KS": 0.27163757030855795
+   },
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {
+    "069500.KS": 0.29532659759893515
+   },
+   "industryMethod": "MEMORY: 기간 말 forward NTM(FY2028) 지배주주 순이익/주에 순현금을 뺀 배수(ex-cash P/E)를 곱하고, 기간 말 순현금/주를 더한다. 이익은 3사 공급(웨이퍼 투입, P5·M15X·용인 가동 시점), 범용 DRAM 계약가 경로(TrendForce), HBM 물량·가격 합의, LTA 비중으로 추정한다. 구조적 AI 수요(HBM·서버)와 경기적 범용 가격 상승을 나눠서 본다. 정점 이익에 정상 배수를 곱하지 않는다.",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 186700.0,
+    "currency": "KRW",
+    "date": "2026-12-10",
+    "source": "naver fchart daily"
+   },
+   "priorDecision": {
+    "conditionStates": [
+     {
+      "factIds": [],
+      "id": "005930.KS:f11ade60e2",
+      "note": null,
+      "state": "FUTURE_EVENT",
+      "text": "[FUTURE_EVENT] 직접 장부는 축소 비중만 타당하다. bear가 -25%이고, 그룹 장부 5.46%와 KODEX 200 내 삼성 비중을 합산한 총 노출로 상한을 관리한다. 시장 타이밍 판단(#415)이나 과거 상승폭(#355)을 근거로 쓰지 않는다. (by 상시(매 리밸런스))",
+      "type": "FUTURE_EVENT"
+     },
+     {
+      "factIds": [],
+      "id": "005930.KS:03c2d12e9d",
+      "note": "3Q26 weighted average shares: common 5,757M, preferred 802M (company 3Q26 consolidated statements); the analysis's 6,550M total is consistent",
+      "state": "SETTLED",
+      "text": "[FACT_VERIFICATION] 3Q26 지배주주 귀속 순이익과 3Q 말 유통주식 수(보통·우선, 3월 8,696만주 소각 반영)를 DART 분기보고서 원문으로 확인한다. 주당 지표가 약 2~5% 바뀔 수 있다. (by 2026-12-31)",
+      "type": "FACT_VERIFICATION"
+     },
+     {
+      "factIds": [],
+      "id": "005930.KS:cd761e456f",
+      "note": "KODEX 200 PCF 2026-12-09: Samsung Electronics 31.62%, SK hynix 25.29%",
+      "state": "SETTLED",
+      "text": "[FACT_VERIFICATION] KODEX 200 내 삼성전자(보통+우선) 최신 비중을 운용사 PDF(12/11 정기변경 후)로 확인해 총 노출을 계산한다. (by 2026-12-31)",
+      "type": "FACT_VERIFICATION"
+     },
+     {
+      "factIds": [],
+      "id": "005930.KS:7d7306ec4d",
+      "note": null,
+      "state": "FUTURE_EVENT",
+      "text": "[FUTURE_EVENT] 1월 말 이사회: 잔여 환원 55~75조원의 배당·소각 배분과 차기 정책(F3). 결과는 하방과 비중 판단의 재료이며 보유를 막는 조건이 아니다. (by 2027-01-31)",
+      "type": "FUTURE_EVENT"
+     },
+     {
+      "factIds": [],
+      "id": "005930.KS:32dd94b419",
+      "note": null,
+      "state": "FUTURE_EVENT",
+      "text": "[FUTURE_EVENT] 4Q26 실적: DS 영업이익(F2)과 2027년 시설투자 계획(F4), HBM 2027 완판·가격 유지 여부 (by 2027-01-29)",
+      "type": "FUTURE_EVENT"
+     }
+    ],
+    "conditions": [
+     "[FUTURE_EVENT] 직접 장부는 축소 비중만 타당하다. bear가 -25%이고, 그룹 장부 5.46%와 KODEX 200 내 삼성 비중을 합산한 총 노출로 상한을 관리한다. 시장 타이밍 판단(#415)이나 과거 상승폭(#355)을 근거로 쓰지 않는다. (by 상시(매 리밸런스))",
+     "[FACT_VERIFICATION] 3Q26 지배주주 귀속 순이익과 3Q 말 유통주식 수(보통·우선, 3월 8,696만주 소각 반영)를 DART 분기보고서 원문으로 확인한다. 주당 지표가 약 2~5% 바뀔 수 있다. (by 2026-12-31)",
+     "[FACT_VERIFICATION] KODEX 200 내 삼성전자(보통+우선) 최신 비중을 운용사 PDF(12/11 정기변경 후)로 확인해 총 노출을 계산한다. (by 2026-12-31)",
+     "[FUTURE_EVENT] 1월 말 이사회: 잔여 환원 55~75조원의 배당·소각 배분과 차기 정책(F3). 결과는 하방과 비중 판단의 재료이며 보유를 막는 조건이 아니다. (by 2027-01-31)",
+     "[FUTURE_EVENT] 4Q26 실적: DS 영업이익(F2)과 2027년 시설투자 계획(F4), HBM 2027 완판·가격 유지 여부 (by 2027-01-29)"
+    ],
+    "factsAfterThesis": [],
+    "falsifiers": [
+     {
+      "id": "F1",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F2",
+      "knownBeforeRule": true,
+      "observed": 106.5,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F3",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F4",
+      "knownBeforeRule": true,
+      "observed": 84.4,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-12-31(2026년 계획)",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F5",
+      "knownBeforeRule": true,
+      "observed": 197.6,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "state": "NOT_TRIGGERED",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     },
+     {
+      "id": "F6",
+      "onCross": "REVIEW",
+      "state": "UNKNOWN",
+      "thresholdBasis": "ANALYST_HYPOTHESIS"
+     }
+    ],
+    "level": 2,
+    "otherViews": [
+     {
+      "analyst": "Codex",
+      "annualised": {
+       "base": 0.1955,
+       "bear": -0.1292,
+       "noRerating": -0.0215
+      },
+      "asOf": "2026-12-10",
+      "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+      "comparisonMonths": 24,
+      "level": 2,
+      "reviewCondition": "무재평가 ₩160,216",
+      "sameLevel": true,
+      "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+      "ticker": "005930.KS",
+      "verdict": "증액 유보"
+     }
+    ],
+    "status": "CONDITIONAL"
+   },
+   "priorThesis": {
+    "aiChange": "status는 CONDITIONAL로 유지하되 근거를 바꿨다. 이전 조건 중 1월 이사회, 4Q26 실적, 2027년 시설투자는 v2 규칙상 FUTURE_EVENT이므로 보유를 막는 조건이 아니라 하방 판단의 재료로 옮겼다. 지금 CONDITIONAL인 이유는 bear -25%와 군집 집중(그룹 장부, KODEX 200) 때문에 직접 장부는 축소 비중만 타당하다는 점이다. 남은 공개 사실 확인 2건(지배주주 순이익·주식 수, KODEX 비중)은 결론을 바꾸지 않을 가능성이 높다. 숫자 변경은 다음과 같다. (a) 순현금 197.6조원을 확인해 시점 규약에 따라 기간 말 순현금/주(약 4.7만~5.8만원)를 더했다. 이전에는 null이었다. 그 결과 base 총수익이 +30.6%에서 +41.3%로 올랐지만, 배수는 ex-cash 기준으로 5.5배에서 4.0배로 낮췄다. (b) 잔여 환원은 회사 자료와 통화 기록 모두 55~75조원이다(이전 55~65조원 표기 정정). 4,601원 배당은 보통주·우선주 동일임을 확인했다. (c) 이전 위험 '우선주 중심 소각이 보통주 효과를 희석'을 정정한다. 우선주는 같은 EPS·배당을 할인된 가격에 사는 것이라 보통주 주당 지표도 오히려 더 개선된다. 남는 문제는 지배구조(금산법)뿐이다. (d) 주식 수 표기 오류(6.55억주 → 65.5억주)를 정정했다. 이전 계산은 실제로 65.5억주를 썼다. (e) TrendForce가 11/27 1Q27 전망을 +3~8%로 하향하고 1Q28 하락(약세는 4Q27)을 제시해 cyclePosition을 PEAK로 명시했다. bear 2028 영업이익은 220조원에서 200조원으로 낮췄다. (f) 사건형 falsifier(이전 F5 HBM 철회, F6 신뢰성)는 v2 규칙에 따라 risks로 옮겼다. 그 자리에 수치형 F5(순현금 <150조원)와 F6(반도체 수출 YoY <0, #356 최초 공표값 신뢰성 근거)를 넣었다. 그룹 장부 처리(FOLLOW_GROUP_REBALANCE)는 #409에 따라 그대로 둔다. 최근 주가 하락과 IB 목표가 하향은 #408·#415에 따라 타이밍 맥락으로만 반영했다.",
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/005930.KS.json",
+    "asOf": "2026-12-09",
+    "assetType": "STOCK",
+    "bestHorizonMonths": 12,
+    "chain": "하이퍼스케일러 AI capex → GPU·ASIC 출하 → HBM4/4E, 고용량 DDR5, eSSD 수요 → 3사 공급 제약(P5 1기는 2028년 목표, HBM 다이 페널티, 장비 리드타임) → 2027년 HBM 완판과 목표 수준 가격 합의, LTA(10개 고객 체결, 10개 협상 중, 2030년까지 생산능력의 60~70% 목표) → DS 영업이익(3Q26 106.5조원, 4Q26 컨센서스 132.9조원) → 순이익(3Q26 75.1조원) → FCF 50% 환원(배당과 보통주·우선주 매입·소각)과 순현금 누적 → 주당 분배금, 주식 수 감소, 순현금/주",
+    "changesVsPrior": "status는 CONDITIONAL로 유지하되 근거를 바꿨다. 이전 조건 중 1월 이사회, 4Q26 실적, 2027년 시설투자는 v2 규칙상 FUTURE_EVENT이므로 보유를 막는 조건이 아니라 하방 판단의 재료로 옮겼다. 지금 CONDITIONAL인 이유는 bear -25%와 군집 집중(그룹 장부, KODEX 200) 때문에 직접 장부는 축소 비중만 타당하다는 점이다. 남은 공개 사실 확인 2건(지배주주 순이익·주식 수, KODEX 비중)은 결론을 바꾸지 않을 가능성이 높다. 숫자 변경은 다음과 같다. (a) 순현금 197.6조원을 확인해 시점 규약에 따라 기간 말 순현금/주(약 4.7만~5.8만원)를 더했다. 이전에는 null이었다. 그 결과 base 총수익이 +30.6%에서 +41.3%로 올랐지만, 배수는 ex-cash 기준으로 5.5배에서 4.0배로 낮췄다. (b) 잔여 환원은 회사 자료와 통화 기록 모두 55~75조원이다(이전 55~65조원 표기 정정). 4,601원 배당은 보통주·우선주 동일임을 확인했다. (c) 이전 위험 '우선주 중심 소각이 보통주 효과를 희석'을 정정한다. 우선주는 같은 EPS·배당을 할인된 가격에 사는 것이라 보통주 주당 지표도 오히려 더 개선된다. 남는 문제는 지배구조(금산법)뿐이다. (d) 주식 수 표기 오류(6.55억주 → 65.5억주)를 정정했다. 이전 계산은 실제로 65.5억주를 썼다. (e) TrendForce가 11/27 1Q27 전망을 +3~8%로 하향하고 1Q28 하락(약세는 4Q27)을 제시해 cyclePosition을 PEAK로 명시했다. bear 2028 영업이익은 220조원에서 200조원으로 낮췄다. (f) 사건형 falsifier(이전 F5 HBM 철회, F6 신뢰성)는 v2 규칙에 따라 risks로 옮겼다. 그 자리에 수치형 F5(순현금 <150조원)와 F6(반도체 수출 YoY <0, #356 최초 공표값 신뢰성 근거)를 넣었다. 그룹 장부 처리(FOLLOW_GROUP_REBALANCE)는 #409에 따라 그대로 둔다. 최근 주가 하락과 IB 목표가 하향은 #408·#415에 따라 타이밍 맥락으로만 반영했다.",
+    "cluster": "AI_MEMORY",
+    "conditionTypes": [
+     "FUTURE_EVENT",
+     "FACT_VERIFICATION",
+     "FACT_VERIFICATION",
+     "FUTURE_EVENT",
+     "FUTURE_EVENT"
+    ],
+    "conditions": [
+     "[FUTURE_EVENT] 직접 장부는 축소 비중만 타당하다. bear가 -25%이고, 그룹 장부 5.46%와 KODEX 200 내 삼성 비중을 합산한 총 노출로 상한을 관리한다. 시장 타이밍 판단(#415)이나 과거 상승폭(#355)을 근거로 쓰지 않는다. (by 상시(매 리밸런스))",
+     "[FACT_VERIFICATION] 3Q26 지배주주 귀속 순이익과 3Q 말 유통주식 수(보통·우선, 3월 8,696만주 소각 반영)를 DART 분기보고서 원문으로 확인한다. 주당 지표가 약 2~5% 바뀔 수 있다. (by 2026-12-31)",
+     "[FACT_VERIFICATION] KODEX 200 내 삼성전자(보통+우선) 최신 비중을 운용사 PDF(12/11 정기변경 후)로 확인해 총 노출을 계산한다. (by 2026-12-31)",
+     "[FUTURE_EVENT] 1월 말 이사회: 잔여 환원 55~75조원의 배당·소각 배분과 차기 정책(F3). 결과는 하방과 비중 판단의 재료이며 보유를 막는 조건이 아니다. (by 2027-01-31)",
+     "[FUTURE_EVENT] 4Q26 실적: DS 영업이익(F2)과 2027년 시설투자 계획(F4), HBM 2027 완판·가격 유지 여부 (by 2027-01-29)"
+    ],
+    "currentImplied": {
+     "impliedMultiple": 2.16,
+     "metric": "지배주주 순이익/주(연결 순이익×0.98 근사, 가중주식 약 65.5억주)를 순현금 차감 가격으로 나눈 ex-cash 선행 P/E",
+     "metricPeriod": "FY2027 (NTM 2027-01~12 근사)",
+     "metricValue": 72300,
+     "requiredToMatchEtf": "KODEX 200(069500)의 12개월 총수익을 연 10%로 가정한다(분석자 가정, ETF 기대수익은 공시되지 않음). 같은 수익을 내려면 2027년 말 가격과 분배금 합이 약 200,300원이어야 한다. base의 분배금 12,000원, 순현금 58,100원/주, ex-cash 4.0배를 적용하면 FY2028 지배주주 EPS가 약 32,600원 이상이어야 한다. 이는 지배 순이익 약 202조원, 연결 영업이익 약 278조원이다(2026E 약 370조원의 약 75%, 2027 DS 컨센서스 628.9조원의 약 44%). 같은 ex-cash 배수를 현재 수준(약 2.2배)으로 두면 필요 EPS는 약 59,000원(영업이익 약 505조원)으로 높아진다. 따라서 ETF와 같은 수익을 내는 데 필요한 조건은 2028년 이익이 2027년 정점의 절반 아래로 떨어지지 않으면서 배수가 현재 극단적 저평가에서 일부 회복되는 것이다. KODEX 200 자체에도 삼성전자가 약 28%(2026-05 KOSPI200 시가총액 기준, 2차 출처) 들어 있어 이 비교는 부분적으로 자기 자신과의 비교다."
+    },
+    "currentState": "3Q26(10/29 발표, 회사 자료): 매출 195.3조원, 영업이익 107.4조원, 순이익 75.1조원, EPS 보통주 11,462원·우선주 11,492원, 순현금 197.6조원. DS는 매출 147.1조원, 영업이익 106.5조원이고 DX는 영업손실 0.8조원이다. 3Q 시설투자는 29조원, 9M 누계 56.9조원이며 2026년 계획은 84.4조원(DS 76.8조원)이다. 2027년 투자는 '크게 증가'한다고 했고 수치는 내지 않았다. 4Q 가이던스는 DRAM bit 10%대 중후반, NAND bit 10%대 중반 증가다. 3Q 배당은 보통주·우선주 동일 4,601원(총 30조원, 11/27 지급)이고, 잔여 환원 재원은 55~75조원으로 2027년 1월 말 이사회에서 차기 정책과 함께 확정한다. 12월 초 컨센서스는 DS 영업이익 4Q26 132.9조원, 2027년 628.9조원이다(CEO스코어데일리 12/7). TrendForce는 11/27에 1Q27 범용 DRAM 전망을 +3~8%로 낮췄고 중국 CSP의 서버 DRAM 구매 축소를 지적했다. 주요 IB는 메모리 가격 정점 우려로 목표가를 내렸다. 12-1개월 모멘텀은 +124%이고 주가는 18만원대다.",
+    "cyclePosition": "PEAK",
+    "dilutionAndReinvestment": "재투자: 2026년 시설투자 84.4조원(전년 대비 +31.7조원), 2027년은 회사가 '크게 증가'로만 언급했다. P5(팹 하나에 60조원 이상으로 보도, 1기 2028년 가동 목표)와 Taylor 파운드리 투자가 겹쳐 base에 2027년 약 115조원, bull에 약 130조원, bear에 약 120조원을 가정했다. 이는 FCF와 50% 환원 기준액을 줄이므로 FCF 계산에 그대로 차감했다. 희석: 임직원 보상용 자사주 약 15조원은 주식보상 희석을 상쇄하는 비용으로 보고 환원에서 제외했다. 주식 수: EPS로 역산한 가중주식 약 65.5억주(보통+우선)에서 2026 잔여 환원과 2027 환원의 매입·소각분을 반영해 2027년 말 약 62.0억주(base·bear)와 60.5억주(bull)로 가정했다. 발행주식은 3월 공시 기준 67.36억주이고, 8,696만주 소각 결정 이후 수치는 DART로 확인하지 못했다. 전환증권은 없다.",
+    "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+    "expectationGap": "시장(IB 목표가 하향과 ex-cash 2~3배 가격)은 범용 DRAM 정점과 2028년 공급 증가로 이익이 급락한다고 본다. 회사는 2027년 HBM 완판과 목표 가격 합의, 2028년까지 공급 부족, LTA 확대를 말한다. TrendForce 기준 경로(2H27 평탄, 1Q28부터 하락)는 시장보다 회사 쪽에 가깝고, 약세 경로(4Q27 하락)도 2027년 대부분의 이익은 보존한다. 괴리의 핵심은 (1) 2028년 하락 폭과 LTA 가격 조항(비공개, 상한 존재는 보도됨), (2) 순현금 약 200조원과 2027년 FCF 누적이 주주에게 얼마나 넘어가는지(1월 말 차기 환원 정책)이다. #408에 따르면 업종 가격은 공개 실적보다 먼저 움직이므로, 최근 하락은 정점 신호일 수도 있는 타이밍 맥락이다. 그러나 단일 종목 판단의 전제는 아니다.",
+    "falsifiers": [
+     {
+      "checkAt": "2027-03-31 (1Q27 확정·2Q27 전망 발표 시)",
+      "comparator": "<",
+      "id": "F1",
+      "metric": "TrendForce 범용(conventional) DRAM 분기 계약가 전분기 대비 변화율(실적치 또는 해당 분기 최종 발표치)",
+      "observed": null,
+      "observedDisclosedOn": null,
+      "observedPeriodEnd": null,
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "source": "TrendForce 분기 DRAM 가격 보도자료",
+      "threshold": 0,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "% QoQ"
+     },
+     {
+      "checkAt": "2027-01-29 (4Q26 확정실적)",
+      "comparator": "<",
+      "id": "F2",
+      "metric": "삼성전자 DS 부문 분기 영업이익",
+      "observed": 106.5,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "source": "삼성전자 분기 실적 발표(IR)",
+      "threshold": 90,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "조원"
+     },
+     {
+      "checkAt": "2027-01-31",
+      "comparator": "<",
+      "id": "F3",
+      "metric": "2026년 잔여 주주환원 이사회 결의 규모(현금배당+자사주 매입·소각, 임직원 보상용 제외)",
+      "observed": null,
+      "observedDisclosedOn": null,
+      "observedPeriodEnd": null,
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "source": "삼성전자 이사회 결의 공시(DART)",
+      "threshold": 55,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "조원"
+     },
+     {
+      "checkAt": "2027-01-29",
+      "comparator": ">",
+      "id": "F4",
+      "metric": "삼성전자 2027년 연간 시설투자 계획",
+      "observed": 84.4,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-12-31(2026년 계획)",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "source": "삼성전자 4Q26 실적 컨퍼런스콜",
+      "threshold": 127,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "조원(2026년 84.4조원 대비 +50% 초과)"
+     },
+     {
+      "checkAt": "2027-01-29 이후 분기마다",
+      "comparator": "<",
+      "id": "F5",
+      "metric": "삼성전자 분기 순현금(연결)",
+      "observed": 197.6,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "source": "삼성전자 분기 실적 발표 자료",
+      "threshold": 150,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "조원"
+     },
+     {
+      "checkAt": "매월 1일(다음: 2027-01-01, 12월분)",
+      "comparator": "<",
+      "id": "F6",
+      "metric": "한국 반도체 수출액 전년 동월 대비 증가율(산업통상자원부 최초 공표값)",
+      "observed": null,
+      "observedDisclosedOn": null,
+      "observedPeriodEnd": null,
+      "onCross": "REVIEW",
+      "ruleEffectiveFrom": "2026-12-09",
+      "source": "산업통상자원부 월간 수출입 동향",
+      "threshold": 0,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "% YoY"
+     }
+    ],
+    "horizon": "12M",
+    "horizonView": {
+     "12": "2027년 이익은 HBM 완판과 LTA로 대부분 확정될 가능성이 높다. 2027년 말 주가는 시장이 보는 2028년 하락 폭과 그때까지 쌓인 순현금(주당 약 5~6만원 추정), 그리고 환원 정책이 정한다. 3사 2027년 시설투자와 2H27 계약가 평탄화 여부가 주요 관측점이다.",
+     "24": "TrendForce 기준 경로에서는 범용 가격이 하락하는 해다. P5 1기와 경쟁사 신규 팹이 가동된다. LTA 가격 조항이 하방을 얼마나 막는지가 실제 숫자로 드러난다. 순현금이 많아 bear에서도 주가 바닥이 받쳐질 가능성이 있다.",
+     "36": "사이클 저점 가능성이 있다. 2026~2027년 정점 이익 중 얼마가 배당·소각과 순현금으로 주주에게 남았는지가 총수익을 좌우한다. 파운드리(Taylor)와 DX 적자가 줄어드는지도 영향을 준다.",
+     "6": "1월 초 4Q26 잠정실적(DS 컨센서스 132.9조원)과 1월 말 이사회(잔여 55~75조원, 차기 정책, 보통주·우선주 배분)가 핵심이다. 1Q27 계약가가 TrendForce +3~8% 범위에 드는지와 중국 CSP 구매 축소가 확산되는지를 본다. 주가 방향은 #408·#415에 따라 타이밍 맥락일 뿐이다.",
+     "60": "AI 메모리 수요가 구조적인지, 다음 저점 이익이 2023년 적자기보다 얼마나 높은지에 달렸다. 현재 정보로는 판단할 수 없다."
+    },
+    "industryMethod": "MEMORY: 기간 말 forward NTM(FY2028) 지배주주 순이익/주에 순현금을 뺀 배수(ex-cash P/E)를 곱하고, 기간 말 순현금/주를 더한다. 이익은 3사 공급(웨이퍼 투입, P5·M15X·용인 가동 시점), 범용 DRAM 계약가 경로(TrendForce), HBM 물량·가격 합의, LTA 비중으로 추정한다. 구조적 AI 수요(HBM·서버)와 경기적 범용 가격 상승을 나눠서 본다. 정점 이익에 정상 배수를 곱하지 않는다.",
+    "market": "KR",
+    "mechanism": "AI 가속기용 HBM과 서버 DRAM·eSSD 수요가 3사 공급 증가보다 빠르게 늘고 있다. HBM은 다이가 커서 웨이퍼당 bit가 적고, 신규 팹은 2027~2028년에야 가동한다. 그래서 계약가와 출하 bit가 함께 올라 DS 영업이익이 3Q26 106.5조원(전사 107.4조원의 99%)이 됐다. 이 이익은 FCF(시설투자 차감) 50% 정책을 거쳐 배당과 자사주 매입·소각으로 주주에게 간다. 2026년 환원 총액은 90~110조원이고, 3Q 배당 30조원은 11/27 지급됐다. 남은 이익은 순현금으로 쌓이며, 3Q26 말 순현금은 197.6조원(분기 중 +30조원)이다.",
+    "name": "삼성전자",
+    "nextEvent": {
+     "date": "2027-01-29",
+     "event": "4Q26 확정실적 컨퍼런스콜과 1월 말 이사회(차기 주주환원 정책, 2026년 잔여 55~75조원 확정, 2027년 시설투자). 4Q26 잠정실적은 1월 초 예정이며 정확한 날짜는 확인하지 못함. 1/29도 추정 날짜"
+    },
+    "priceRef": {
+     "close": 182100,
+     "currency": "KRW",
+     "date": "2026-12-09"
+    },
+    "priceRequires": "현재 가격 182,100원에서 3Q 말 순현금에서 11월 배당을 뺀 약 167.6조원(주당 약 25,600원)을 제외하면 영업가치는 주당 약 156,500원이다. 이는 2027E 컨센서스 수준 지배 순이익(약 474조원, 영업이익 약 640조원×0.74)의 약 2.2배, 분석자 base 2027(영업이익 500조원)의 약 2.8배에 해당한다. 이 가격이 맞으려면 2028년 이후 이익이 TrendForce 약세 경로(4Q27부터 범용 하락)보다 더 빠르고 깊게 꺾여 2029~2030년 이익이 2027년의 일부에 그치거나, 쌓이는 순현금이 주주에게 거의 가치로 인정되지 않아야 한다.",
+    "priorStatus": "CONDITIONAL",
+    "referencePrice": {
+     "currency": "KRW",
+     "date": "2026-12-09",
+     "source": "agent priceRef",
+     "value": 182100
+    },
+    "reviewDepth": "AGENT_ANALYSIS_V2",
+    "risks": [
+     "TrendForce 약세 경로: 범용 DRAM이 4Q27부터 하락. 중국 CSP가 4Q26부터 서버 DRAM 구매를 축소했고 1Q27 상승률 전망이 +3~8%로 하향됨",
+     "NAND 계약가 1Q27 0~5% 하락 전망",
+     "2028년 3사 신규 공급(P5, M15X, 용인, 마이크론 신규 팹) 유입과 HBM 가격 재협상",
+     "LTA 가격 상한이 상승기 이익을 제한하고, 하한 조항은 공개되지 않음",
+     "2027년 시설투자 급증(P5, Taylor)으로 FCF 50% 환원 기준액이 이익보다 덜 늘어나는 것",
+     "순현금이 계속 쌓여도 환원되지 않으면 시장이 할인함(순현금 가산 가치 실현 위험)",
+     "사건형: 감사의견 비적정, 재무제표 재작성, 발표한 2026년 환원 범위(90~110조원)의 공식 번복 → 신뢰성 사건으로 WITHDRAW 검토",
+     "사건형: 2027년 HBM 완판·합의가격 철회, 주요 고객 HBM4/4E 인증 실패",
+     "AI capex 하향, 미국 수출통제, 원화 강세(3Q26 환율 영향 약 -10조원)",
+     "HBM 점유율 열위(SK하이닉스 50% 대 삼성 33%, 2Q26)",
+     "DX 원가 압박이 2027년까지 지속(회사 언급)",
+     "직접 장부, 그룹 장부(5.46%), KODEX 200(삼성 약 28%, 5월 기준)을 합친 AI 메모리 군집 집중"
+    ],
+    "scenarioGrid": [
+     {
+      "assumptions": "TrendForce 약세 경로: 중국 CSP와 서버 OEM의 구매 축소로 범용 DRAM이 4Q27부터 하락하고 2028년 하락 폭이 커진다. NAND는 1Q27부터 하락한다. 2028년 신규 공급과 3사 HBM 증설로 HBM 가격도 재협상된다. 영업이익은 2027년 380조원, 2028년 200조원이고 순이익 전환율은 0.74, 지배 비율은 0.98이다(2028 지배 순이익 약 145조원, 주식 62.0억주). 2027년 FCF는 약 200조원(OCF 320조원에서 시설투자 120조원 차감)이다. 환원은 잔여 하단 55조원과 2027년분 약 80조원이고, 이 중 배당은 약 52조원(주당 8,400원)이다. 기간 말 순현금은 2026년 말 약 240조원 추정에 FCF를 더하고 환원 135조원을 빼서 약 290조원(주당 46,800원)으로, 배당 지급 후 값이다.",
+      "cumulativeDistributionsPerShare": 8400,
+      "horizonMonths": 12,
+      "impliedPrice": 128700,
+      "impliedTotalReturn": -0.2471,
+      "metric": "지배주주 순이익/주(원), 연결 순이익×0.98 근사",
+      "metricPeriod": "FY2028 (2027년 말 시점의 NTM 2028-01~12)",
+      "metricValue": 23400,
+      "multiple": 3.5,
+      "multipleBasis": "ex-cash 선행 P/E. 현재 시장이 2027E에 적용하는 약 2.2~2.8배와 같은 수준의 압축이 하락기에도 이어진다고 가정했다. 삼성전자의 역사적 12개월 선행 P/E 하단(약 6배, 2018년 정점)보다 낮다. ANALYST_HYPOTHESIS",
+      "name": "bear",
+      "netCashPerShare": 46800
+     },
+     {
+      "assumptions": "TrendForce 기준 경로: 범용 DRAM 상승률이 1Q27 +3~8%에서 줄어 2H27 평탄해지고 1Q28부터 하락한다. HBM 2027 완판·합의가격과 LTA 물량이 하락을 일부 완충한다. 영업이익은 2027년 500조원(DS 컨센서스 628.9조원을 약 20% 할인, 컨센서스가 가격 전망 하향을 늦게 반영한다고 봄), 2028년 400조원이다. 지배 순이익 약 290조원을 62.0억주로 나눴다. 2027년 FCF는 약 285조원(OCF 400조원에서 시설투자 115조원 차감)이다. 환원은 잔여 중간값 65조원과 2027년분 약 100조원(합계 165조원)이고, 이 중 현금배당은 약 78조원(주당 약 12,000원, 잔여분 배당 약 4,600원 포함)이며 나머지는 매입·소각해 주식 수를 줄인다. 기간 말 순현금은 240+285−165=약 360조원(주당 58,100원)으로 배당·매입 지급 후 값이다.",
+      "cumulativeDistributionsPerShare": 12000,
+      "horizonMonths": 12,
+      "impliedPrice": 245300,
+      "impliedTotalReturn": 0.413,
+      "metric": "지배주주 순이익/주(원), 연결 순이익×0.98 근사",
+      "metricPeriod": "FY2028 (2027년 말 시점의 NTM 2028-01~12)",
+      "metricValue": 46800,
+      "multiple": 4.0,
+      "multipleBasis": "ex-cash 선행 P/E. 현재 시장 압축(약 2.2~2.8배)과 역사적 하단(약 6배, 2018년 정점기) 사이에서 하단 쪽을 골랐다. 하락이 시작되는 연도의 이익이라 정상 배수(약 8~12배)는 쓰지 않았다. ANALYST_HYPOTHESIS",
+      "name": "base",
+      "netCashPerShare": 58100
+     },
+     {
+      "assumptions": "AI 수요가 2028년 신규 공급을 흡수하고, LTA 비중 확대와 HBM4E(1H27 양산, 2H27 램프)로 2028년 가격 하락이 완만하다. 영업이익은 2027년 620조원(컨센서스 수준), 2028년 550조원이다. 지배 순이익 약 399조원을 60.5억주로 나눴다. 2027년 FCF는 약 359조원(시설투자 130조원)이다. 새 정책은 'FCF 50% 이상'이고 잔여 상단 75조원을 더해 환원은 약 255조원이며, 이 중 배당은 약 95조원(주당 15,000원)이다. 기간 말 순현금은 약 354조원(주당 58,500원)으로 지급 후 값이다(2026년 말 시작값 약 250조원).",
+      "cumulativeDistributionsPerShare": 15000,
+      "horizonMonths": 12,
+      "impliedPrice": 421500,
+      "impliedTotalReturn": 1.397,
+      "metric": "지배주주 순이익/주(원), 연결 순이익×0.98 근사",
+      "metricPeriod": "FY2028 (2027년 말 시점의 NTM 2028-01~12)",
+      "metricValue": 66000,
+      "multiple": 5.5,
+      "multipleBasis": "ex-cash 선행 P/E. 2028년 이익 감소가 완만하다고 확인되면 역사적 하단(약 6배) 근처까지 회복한다고 가정했다. 정상 배수(8~12배)보다 낮다. ANALYST_HYPOTHESIS",
+      "name": "bull",
+      "netCashPerShare": 58500
+     }
+    ],
+    "shareholderCash": {
+     "annualValue": 90,
+     "basis": "OCF가 아니라 시설투자를 뺀 FCF의 50%이므로 #413 기준을 충족한다. 이미 지급한 3Q 배당은 30조원이고, 잔여 55~75조원(회사 자료·통화 기록 일치)은 2027년 1월 확정된다. 임직원 보상용 매입 15조원은 주식보상 희석을 상쇄하는 비용이라 환원에 넣지 않는다. 삼성디스플레이 소수주주 몫은 차감해야 하지만, 지배주주 귀속 순이익은 확인하지 못해 연결 대비 약 98%로 근사했다. 우선주 매입·소각은 같은 EPS·배당을 할인된 가격에 사는 것이라 보통주 주당 지표에도 희석이 아니라 증가 효과가 있다. 금산법 10% 제약은 보통주 소각 비율의 지배구조 문제이지 경제적 손실이 아니다.",
+     "metric": "회사가 발표한 2026년 주주환원 총액(FCF 50% 정책, 임직원 보상용 자사주 약 15조원 제외)",
+     "unit": "조원(2026년 하단값). 주당 약 13,700원(EPS 역산 가중주식수 약 65.5억주 기준)"
+    },
+    "sources": [
+     {
+      "accessed": "2026-12-09",
+      "primary": true,
+      "published": "2026-10-29",
+      "publisher": "삼성전자 IR",
+      "title": "삼성전자 2026년 3분기 실적발표 (컨퍼런스 자료)",
+      "url": "https://images.samsung.com/kdp/ir/events/2026/2026_3Q_conference_kor.pdf"
+     },
+     {
+      "accessed": "2026-12-09",
+      "primary": true,
+      "published": "2026",
+      "publisher": "삼성전자 IR",
+      "title": "삼성전자 IR 상장정보(발행주식수)",
+      "url": "https://www.samsung.com/sec/ir/stock-information/listing-info"
+     },
+     {
+      "accessed": "2026-12-09",
+      "primary": true,
+      "published": "2026",
+      "publisher": "삼성전자 IR",
+      "title": "삼성전자 IR 주주환원",
+      "url": "https://www.samsung.com/sec/ir/stock-information/shareholder-return"
+     },
+     {
+      "accessed": "2026-12-09",
+      "primary": true,
+      "published": "2026-08-21",
+      "publisher": "삼성전자 뉴스룸",
+      "title": "삼성전자 사상 최대 주주환원 실시 2026년 약 90조~110조원",
+      "url": "https://news.samsung.com/kr/삼성전자-사상-최대-주주환원-실시-2026년-약-90조~110조원"
+     },
+     {
+      "accessed": "2026-12-09",
+      "primary": false,
+      "published": "2026-10-29",
+      "publisher": "디일렉",
+      "title": "삼성전자 2026년 3분기 실적발표 컨퍼런스콜 전문",
+      "url": "https://www.thelec.kr/news/articleView.html?idxno=64531"
+     },
+     {
+      "accessed": "2026-12-09",
+      "primary": false,
+      "published": "2026-10-30",
+      "publisher": "머니투데이",
+      "title": "삼성전자, 3분기도 사상최대… 반도체로만 106.5조 벌었다",
+      "url": "https://www.mt.co.kr/industry/2026/10/30/2026102920012026147"
+     },
+     {
+      "accessed": "2026-12-09",
+      "primary": false,
+      "published": "2026-10-29",
+      "publisher": "CEO스코어데일리",
+      "title": "보통주·우선주 동일 배당…다음달 27일 지급 예정",
+      "url": "https://ceoscoredaily.com/page/view/2026102910224998995"
+     },
+     {
+      "accessed": "2026-12-09",
+      "primary": false,
+      "published": "2026-12-07",
+      "publisher": "CEO스코어데일리",
+      "title": "[2027 전망] ① 삼성·SK, 차세대 HBM4도 이미 '완판'",
+      "url": "https://www.ceoscoredaily.com/page/view/2026120412380411909"
+     },
+     {
+      "accessed": "2026-12-09",
+      "primary": false,
+      "published": "2026-11-28",
+      "publisher": "Hardware Busters (TrendForce 11/27 보고 인용)",
+      "title": "TrendForce Sees DRAM Contract Prices Peaking in 2027 and Falling From Early 2028, or Sooner if Servers Stall",
+      "url": "https://hwbusters.com/news/trendforce-sees-dram-contract-prices-peaking-in-2027-and-falling-from-early-2028-or-sooner-if-servers-stall/"
+     },
+     {
+      "accessed": "2026-12-09",
+      "primary": false,
+      "published": "2026-11",
+      "publisher": "VoltGrid News",
+      "title": "TrendForce Sees NAND Falling in 1Q27, DRAM in 2028; KB Sees 40% Rise",
+      "url": "https://voltgridnews.com/story/trendforce-sees-nand-falling-in-1q27-dram-in-2028-kb-sees-40-rise"
+     },
+     {
+      "accessed": "2026-12-09",
+      "primary": false,
+      "published": "2026-05-14",
+      "publisher": "아시아경제",
+      "title": "Samsung Electronics and SK hynix Jump from 39% to 52% of KOSPI 200 Since Year Start",
+      "url": "https://www.asiae.co.kr/en/article/2026051410173951991"
+     },
+     {
+      "accessed": "2026-12-09",
+      "primary": false,
+      "published": "2026-12-02",
+      "publisher": "미래에셋증권",
+      "title": "ETF 정기변경 리포트(12/10 KOSPI200 등)",
+      "url": "https://securities.miraeasset.com/bbs/download/2148836.pdf?attachmentId=2148836"
+     },
+     {
+      "accessed": "2026-12-09",
+      "primary": false,
+      "published": "2026-12-08",
+      "publisher": "한국경제",
+      "title": "월가 삼전닉스 목표가 '반토막'에 개미들 '비상'",
+      "url": "https://www.hankyung.com/article/2026120869486"
+     },
+     {
+      "accessed": "2026-12-09",
+      "primary": false,
+      "published": "2026-05-07",
+      "publisher": "한국경제",
+      "title": "삼성, 메모리 증설 총력…슈퍼사이클 이어간다(P5 투자 규모)",
+      "url": "https://www.hankyung.com/article/2026050723751"
+     }
+    ],
+    "status": "CONDITIONAL",
+    "strengtheners": [
+     "1월 말 차기 환원 정책이 'FCF 50% 이상'으로 높아지거나 누적 순현금 일부를 특별 환원하는 경우",
+     "LTA에 가격 하한(floor)이 있다는 회사 측 정량 공개, 또는 LTA 비중이 2030년 목표(60~70%)보다 빨리 오르는 경우",
+     "HBM4E 1H27 양산과 주요 GPU·ASIC 고객 인증 확인, 2Q26 33%였던 HBM 점유율 상승",
+     "3사 2027년 시설투자가 2028년 bit 증가를 제한하는 수준으로 공시되는 경우",
+     "TrendForce가 1Q28 하락 전망을 늦추는 경우",
+     "파운드리 손실 축소(회사는 4Q 매출 두 자릿수 증가, 수익성 개선을 언급)와 DX 흑자 전환"
+    ],
+    "ticker": "005930.KS",
+    "uncertainty": "(1) 삼성 IR PDF와 뉴스룸 원문은 직접 열지 못했다(바이너리·시간 초과). 순현금 197.6조원과 순이익 75.1조원은 검색 결과에 인용된 IR 자료 문구와 복수 언론으로 확인했다. 지배주주 귀속 순이익은 미확인이라 0.98을 곱해 근사했다. (2) 주식 수: 가중 약 65.5억주는 EPS로 역산한 값이다(이전 기록의 '6.55억주'는 단위 오기). 3월 소각 이후 실제 발행·유통 주식 수는 미확인이다. (3) 2027·2028년 이익, 시설투자, 환원 배분, 2026년 말 순현금(약 240~250조원)은 분석자 가정이다. 컨센서스(DS 2027 628.9조원)는 2차 출처다. (4) LTA 가격·기간 조항은 공개되지 않았다. (5) TrendForce 수치(1Q27 +3~8%, 1Q28 하락)는 원문이 아니라 복수 2차 보도로 확인했다. (6) 순현금을 전액 가산하는 것은 이 규약을 따른 것이다. 해외 보유 현금, 운영 필요 현금, 삼성디스플레이 소수주주 몫 때문에 실현 가치가 더 낮을 수 있다. (7) KODEX 200 내 삼성 비중은 5월 KOSPI200 기준 약 28%만 확인했다. (8) ex-cash 배수 3.5~5.5배는 역사적 범위 밖 또는 하단의 가설이다. 동일 정의의 역사 시계열을 primary로 확인하지 못했다. (9) KODEX 200 기대수익 10%는 비교를 위한 가정이다. (10) 12/9 종가는 패킷 값을 그대로 썼다.",
+    "validUntil": "2027-01-31",
+    "versusAlternatives": "SK하이닉스: HBM 점유율과 메모리 순수 노출이 더 높고(4Q26 영업이익 컨센서스 102.6조원, 2027년 460.9조원), 환원 기준도 이미 'FCF 50% 이상'이다. 사이클 상승을 담는 수단으로는 더 깨끗하다. 삼성전자는 순현금 197.6조원이라는 하방 완충, NAND·디스플레이·완제품 분산, 할인된 우선주 매입의 주당 증가 효과를 갖지만 DX·파운드리 부담을 안고 있다. 둘 사이에 근거 차이가 뚜렷하지 않아 교체는 정당화되지 않는다(alpha-reliability/switch-hurdle, 매도세 0.20%). KODEX 200: 삼성전자가 이미 약 28%(5월 KOSPI200 시가총액, 2차 출처), SK하이닉스와 합치면 약 52%를 차지한다. 그래서 ETF 대비 우위의 상당 부분은 같은 산업 노출이며 종목 선택 우위가 아니다(#348/#351, #406). 직접 보유를 늘리면 그룹 장부 5.46%와 ETF 간접 노출 위에 같은 군집이 중복된다. 이 판단은 #409에 따라 그룹 장부(FOLLOW_GROUP_REBALANCE)를 바꾸지 않는다."
+   },
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 100000000,
+    "direct": [
+     {
+      "price": 186700.0,
+      "qty": 7,
+      "ticker": "005930.KS",
+      "weight": 0.013069
+     }
+    ],
+    "funds": [
+     {
+      "ticker": "069500.KS",
+      "weight": 0.934036
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "7d58fb5b0f45fee927071df25ef250302c647b079f3c3fadcd1aa2e935302f8e",
+  "industryMethod": "MEMORY: 기간 말 forward NTM(FY2028) 지배주주 순이익/주에 순현금을 뺀 배수(ex-cash P/E)를 곱하고, 기간 말 순현금/주를 더한다. 이익은 3사 공급(웨이퍼 투입, P5·M15X·용인 가동 시점), 범용 DRAM 계약가 경로(TrendForce), HBM 물량·가격 합의, LTA 비중으로 추정한다. 구조적 AI 수요(HBM·서버)와 경기적 범용 가격 상승을 나눠서 본다. 정점 이익에 정상 배수를 곱하지 않는다.",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "삼성전자",
+  "priceRef": {
+   "close": 186700.0,
+   "currency": "KRW",
+   "date": "2026-12-10",
+   "source": "naver fchart daily"
+  },
+  "region": "KR",
+  "schema": "analysis-packet-v5",
+  "ticker": "005930.KS"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261211/analysis-records-noweb/005930.KS.json",
+  "fullRecordSha256": "8bdc55465d66a90ab4ea48a4c60c6c6f0e45343eb8149783529ebfd8f1965d52",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "9b5ae74cc9e98e53bfd900debda70ec198b16356f68578f55c563bde964f29e9",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\n \"ticker\": \"005930.KS\",\n \"name\": \"삼성전자\",\n \"asOf\": \"2026-12-10\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-10\", \"close\": 186700, \"currency\": \"KRW\"},\n \"industryMethod\": \"MEMORY: 기간 말(2028-12) 시점의 forward NTM(FY2029) 지배주주 순이익/주에 ex-cash P/E를 곱하고 기간 말 순현금/주를 더한다. 이익은 3사 공급(P5·M15X·용인·마이크론 신규 팹 가동 시점), 범용 DRAM 계약가 경로(TrendForce), HBM 물량·가격 합의, LTA 비중으로 추정한다. 구조적 AI 수요(HBM·서버)와 경기적 범용 가격 상승을 나눠 본다. 정점 이익(FY2027)에는 배수를 곱하지 않고, 하락기 이후 이익(FY2029)에 하단 배수를 적용한다.\",\n \"mechanism\": \"AI 가속기용 HBM과 서버 DRAM·eSSD 수요가 3사 공급 증가보다 빠르게 늘었다. HBM은 다이가 커서 웨이퍼당 bit가 적고, 신규 팹은 2027~2028년에야 가동된다. 그래서 계약가와 출하 bit가 함께 올랐고 DS 영업이익이 3Q26 106.5조원으로 전사 107.4조원의 99%를 차지했다. TTM(4Q25~3Q26, DART 연결) 기준 매출 594.5조원, 영업이익 274.2조원(마진 46.1%), 순이익 213.6조원, OCF 272.7조원, 시설투자 69.7조원이다. FCF 약 203조원의 50%(약 101조원)는 회사가 발표한 2026년 환원 90~110조원과 맞는다. 이 이익은 FCF 50% 정책을 거쳐 배당과 자사주 매입·소각으로 주주에게 가고, 나머지는 순현금으로 쌓인다(3Q26 말 197.6조원).\",\n \"chain\": \"하이퍼스케일러 AI capex → GPU·ASIC 출하 → HBM4/4E, 고용량 DDR5, eSSD 수요 → 3사 공급 제약(P5 1기 2028년 목표, HBM 다이 페널티, 장비 리드타임) → 2027년 HBM 완판과 목표 수준 가격 합의, LTA(10개 고객 체결, 10개 협상 중, 2030년까지 생산능력의 60~70% 목표) → DS 영업이익(3Q26 106.5조원, 4Q26 컨센서스 132.9조원) → 순이익(3Q26 75.1조원, 보통주 EPS 11,462원 × 가중 5,757M주와 우선주 11,492원 × 802M주를 합하면 지배 순이익 약 75.2조원) → FCF 50% 환원(배당, 보통·우선 매입·소각)과 순현금 누적 → 주당 분배금, 주식 수 감소, 순현금/주 → 2028년 신규 공급 유입과 범용 가격 하락 → FY2029 이익과 그 시점의 배수\",\n \"industryStructure\": \"DRAM은 삼성·SK하이닉스·마이크론 3사 과점이다. HBM 점유율은 2Q26 기준 SK하이닉스 약 50%, 삼성 약 33%(2차 출처)다. 공급 증가는 팹 건설(2~3년)과 장비 리드타임에 묶여 있고, 2028년에 P5 1기, M15X, 용인, 마이크론 신규 팹이 동시에 들어온다. LTA 확대(2030년 생산능력의 60~70% 목표)는 가격 변동성을 줄이는 쪽이지만 가격 상한은 보도됐고 하한은 공개되지 않았다. 삼성은 메모리 외에 파운드리(Taylor), 시스템LSI, 디스플레이(소수주주 존재), 완제품(DX)을 가진 복합기업이다.\",\n \"structuralVsCyclical\": \"구조적 부분: HBM과 서버용 고용량 메모리 수요, LTA 비중 확대, HBM 다이 페널티에 따른 bit 공급 제약. 경기적 부분: 범용 DRAM·NAND 계약가의 급등. TrendForce(11/27, 2차 보도)는 범용 DRAM 1Q27 +3~8%(하향), 2H27 평탄, 1Q28부터 하락을 기준 경로로, 4Q27 하락을 약세 경로로 제시했다. NAND는 1Q27 0~5% 하락 전망이다. TTM 영업이익률 46%는 AI 이전 사이클 정점(2018년 영업이익 약 58.9조원, 이번 회차 원천 미재확인)과 비교해 명백한 경기 정점 수준이다. 그래서 FY2027 이익에 배수를 곱하지 않고, 하락이 반영된 FY2029 이익을 기간 말 지표로 쓴다.\",\n \"currentState\": \"주가는 12/1 193,200원에서 12/10 186,700원이다. 12-1개월 모멘텀은 9월 말 +149.8%에서 10월 말 +123.9%로 둔화했다(산업 내 28개 중 5위, 시장 277개 중 11위). 3Q26(10/29 발표, 회사 자료): 매출 195.3조원, 영업이익 107.4조원, 순이익 75.1조원, 순현금 197.6조원. DS는 영업이익 106.5조원, DX는 영업손실 0.8조원이다. 3Q26 가중주식은 보통 5,757M주, 우선 802M주로 합계 6,559M주다(회사 3Q26 연결재무제표, 확인 완료). 2026년 시설투자 계획은 84.4조원이고 2027년은 '크게 증가'로만 언급됐다. 3Q 배당 4,601원(보통·우선 동일, 약 30조원)은 11/27 지급됐고, 잔여 환원 55~75조원은 2027년 1월 말 이사회에서 차기 정책과 함께 확정된다. 12월 초 컨센서스는 DS 영업이익 4Q26 132.9조원, 2027년 628.9조원이다(2차). 주요 IB는 메모리 가격 정점 우려로 목표가를 내렸다(2차). KODEX 200 PCF(12/9)에서 삼성전자 비중은 31.62%, SK하이닉스는 25.29%이며 12/11 정기변경 전 값이다.\",\n \"shareholderCash\": {\n  \"metric\": \"회사가 발표한 2026년 주주환원 총액(FCF 50% 정책, 임직원 보상용 자사주 약 15조원 제외)\",\n  \"annualValue\": 90,\n  \"unit\": \"조원(2026년 하단값). 주당 약 13,700원(3Q26 가중주식 6,559M주 기준)\",\n  \"basis\": \"기준은 OCF가 아니라 시설투자를 뺀 FCF의 50%다. TTM FCF(OCF 272.7조원 − 시설투자 69.7조원 = 약 203조원)의 50%인 약 101조원은 발표 범위 90~110조원 안에 든다. 리스 원금은 차감하지 않았고 규모는 미확인이다. 3Q 배당 30조원은 지급 완료됐고, 잔여 55~75조원은 2027년 1월에 확정된다. 임직원 보상용 매입 15조원은 주식보상 희석을 상쇄하는 비용이라 환원에서 뺐다. 우선주 매입·소각은 같은 EPS·배당을 할인된 가격에 사는 것이므로 보통주 주당 지표도 개선된다. 금산법 10% 제약은 지배구조 문제이며 경제적 손실은 아니다.\"\n },\n \"currentImplied\": {\n  \"metric\": \"지배주주 순이익/주(연결 영업이익×0.74×0.98, 3Q26 가중주식 6,559M주)를 순현금 차감 가격으로 나눈 ex-cash 선행 P/E\",\n  \"metricPeriod\": \"FY2027 (NTM 2027-01~12 근사)\",\n  \"metricValue\": 70800,\n  \"impliedMultiple\": 2.28,\n  \"requiredToMatchEtf\": \"기준은 패킷의 KODEX 200(069500) 24개월 base +5.87%(비용·세후)다. 순현금(3Q 말 197.6조원에서 11월 배당 30조원을 뺀 167.6조원, 주당 25,550원)을 빼면 영업가치는 주당 161,150원이다. 이는 컨센서스 수준 2027 지배 순이익(영업이익 약 640조원 기준 464조원, EPS 70,800원)의 2.28배, 분석자 base 2027(영업이익 500조원, EPS 55,300원)의 2.92배다. ETF와 같은 수익을 내려면 2028년 말 가격과 24개월 분배금의 합이 약 197,700원이어야 한다. 배당소득세 15.4%를 반영하면 약 201,000원이다. base의 분배금 22,000원과 기간 말 순현금 76,500원/주를 적용할 때 필요한 FY2029 지배 EPS는 배수에 따라 달라진다. (a) ex-cash 4.5배(base 배수)면 약 22,000원이다. 지배 순이익 약 131조원, 영업이익 약 181조원으로 2027 base의 36% 수준이다. (b) 오늘의 분석자 기준 배수 2.92배를 유지하면 약 34,000원이다. 영업이익 약 279조원으로 base 2029의 280조원과 거의 같다. (c) 컨센서스 기준 배수 2.28배를 유지하면 약 43,500원이다. 영업이익 약 357조원으로 base보다 높다. 정리하면 배수가 회복되지 않을 때 이 주식은 base 경로에서 ETF와 비슷하거나 못하다. ETF 대비 우위는 하락기 이익에 대한 배수 회복과 순현금이 가치로 인정되는 데서 나온다. KODEX 200 자체에 삼성전자 31.62%, SK하이닉스 25.29%가 들어 있어 이 비교의 절반 이상은 같은 군집끼리의 비교다.\"\n },\n \"priceRequires\": \"순현금을 뺀 시장 영업가치는 주당 161,150원 × 6,559M주 = 약 1,057조원이다. 분석자 base의 2027~2028년 FCF 505조원(285+220)을 10%로 할인하면 약 441조원이다. 나머지 약 616조원은 2028년 말 가치로 약 745조원이 되고, 이를 정당화하려면 2029년 이후 연 약 50~75조원의 FCF가 영구히 나와야 한다(할인율 10%, 성장률 0~3%, 분석자 가정). 이는 TTM FCF 약 203조원의 1/4~1/3 수준이다. AI 메모리 수요가 구조적이고 LTA가 하방을 막으면 낮은 요구치다. 반대로 2019~2023년형 하락(2023년 영업이익 약 6.6조원, 이번 회차 원천 미재확인)과 대규모 시설투자가 반복되면 맞지 않을 수 있는 요구치다. 이 계산은 순현금을 전액 가치로 인정한다는 전제를 둔다.\",\n \"expectationGap\": \"시장(ex-cash 2.3~2.9배, IB 목표가 하향, 모멘텀 둔화)은 범용 DRAM 정점과 2028년 공급 증가로 이익이 급락하고 쌓이는 현금이 충분히 환원되지 않는다고 본다. 회사는 2027년 HBM 완판과 목표 가격 합의, 2028년까지 공급 부족, LTA 확대를 말한다. TrendForce 기준 경로(2H27 평탄, 1Q28부터 하락)는 2027년 이익 대부분을 보존하므로 시장보다 회사 쪽에 가깝다. 그러나 24개월 시계에서는 2028~2029년 하락 폭이 가격을 정한다. 괴리의 핵심은 세 가지다. (1) 2028~2029년 하락 폭과 LTA 가격 하한(비공개). (2) 2028년 말까지 쌓일 순현금(base 455조원, 주당 76,500원)이 주주에게 얼마나 넘어가는지(1월 말 차기 정책). (3) 하락기 이익에 시장이 오늘보다 높은 배수를 줄지. #408에 따르면 업종 가격은 공개 실적보다 3~7개월 먼저 움직이므로 최근 모멘텀 둔화는 정점 신호일 수 있다. 다만 단일 종목 판단의 전제로 쓰지는 않는다.\",\n \"cyclePosition\": \"PEAK\",\n \"dilutionAndReinvestment\": \"재투자: 2026년 시설투자 계획은 84.4조원이다. 2027~2028년은 P5(팹 하나에 60조원 이상, 1기 2028년 가동 목표, 2차 보도)와 Taylor 투자가 겹친다고 보고 base 115조원/120조원, bear 120조원/110조원, bull 130조원/140조원을 가정했다. 이 값은 FCF와 50% 환원 기준액에서 그대로 차감했다. 리스 원금은 미확인이라 차감하지 않았다. 희석: 임직원 보상용 자사주 약 15조원은 주식보상 희석을 상쇄하는 비용으로 처리했고, 전환증권은 없다. 주식 수: 3Q26 가중 6,559M주(확인)에서 출발해 2027~2028년 매입·소각을 반영했다. 2027년 말은 base·bear 약 6.20B주, bull 6.05B주로 보수적으로 두었다(매입 가격과 보상용 재발행 불확실성 때문). 2028년 말은 base 5.95B주, bear 6.05B주, bull 5.85B주다. 보통·우선을 같은 주당 경제적 지분으로 합산했다.\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\n   \"name\": \"bear\",\n   \"horizonMonths\": 24,\n   \"metric\": \"지배주주 순이익/주(원), 연결 영업이익×0.74×0.98 근사\",\n   \"metricPeriod\": \"FY2029 (2028년 말 시점의 NTM 2029-01~12)\",\n   \"metricValue\": 14400,\n   \"multiple\": 4.0,\n   \"multipleBasis\": \"ex-cash 선행 P/E, ANALYST_HYPOTHESIS. 저점 이익에는 보통 정점보다 높은 배수가 붙지만, bear는 회복 기대가 약하고 현금 할인이 지속된다고 보고 오늘의 분석자 기준 배수(2.92배)보다 약간 높은 4.0배를 썼다. 역사적 12개월 선행 P/E 하단(약 6배, 2018년 정점기, 2차·미재확인)보다 낮다. 동일 정의의 역사 시계열은 primary로 확인하지 못했다.\",\n   \"netCashPerShare\": 56200,\n   \"cumulativeDistributionsPerShare\": 13300,\n   \"impliedPrice\": 113800,\n   \"impliedTotalReturn\": -0.3192,\n   \"assumptions\": \"TrendForce 약세 경로를 따른다. 범용 DRAM은 4Q27부터 하락하고, NAND는 1Q27부터 하락한다. 2028년 신규 공급으로 HBM 가격도 재협상된다. 영업이익은 2027년 380조원, 2028년 200조원, 2029년 120조원이다(2023년 저점보다는 높은데, HBM·LTA 때문이다). 2029 지배 순이익은 약 87조원, 2028년 말 주식은 6.05B주다. 현금 흐름: 2026년 말 순현금 약 240조원(추정)에 2027 FCF 200조원(OCF 320 − 시설투자 120)과 2028 FCF 90조원(OCF 200 − 110)을 더한다. 환원은 2027년 135조원(잔여 하단 55 + 2027년분 80)과 2028년 55조원을 뺀다. 기간 말 순현금은 약 340조원(주당 56,200원)이며 배당 지급 후 값이다. 배당은 2027년 8,400원, 2028년 4,900원이다. 순현금 이자수익에 따른 순이익 전환율 상승은 반영하지 않았다.\"\n  },\n  {\n   \"name\": \"base\",\n   \"horizonMonths\": 24,\n   \"metric\": \"지배주주 순이익/주(원), 연결 영업이익×0.74×0.98 근사\",\n   \"metricPeriod\": \"FY2029 (2028년 말 시점의 NTM 2029-01~12)\",\n   \"metricValue\": 34100,\n   \"multiple\": 4.5,\n   \"multipleBasis\": \"ex-cash 선행 P/E, ANALYST_HYPOTHESIS. FY2029는 하락이 진행 중이거나 저점에 가까운 이익이다. 그래서 오늘의 정점 이익 배수(2.28~2.92배)보다 높고, 역사적 하단(약 6배, 미재확인)과 정상 배수(8~12배)보다 낮은 4.5배를 골랐다. 배수 회복이 이 시나리오 수익의 대부분을 만든다(valueWithoutRerating 참조).\",\n   \"netCashPerShare\": 76500,\n   \"cumulativeDistributionsPerShare\": 22000,\n   \"impliedPrice\": 229950,\n   \"impliedTotalReturn\": 0.3495,\n   \"assumptions\": \"TrendForce 기준 경로를 따른다. 범용 DRAM은 2H27 평탄 후 1Q28부터 하락하고, HBM 2027 완판·합의가격과 LTA가 하락을 일부 완충한다. 영업이익은 2027년 500조원(DS 컨센서스 628.9조원을 약 20% 할인), 2028년 400조원, 2029년 280조원이다. 2029 지배 순이익은 약 203조원, 2028년 말 주식은 5.95B주다. 현금 흐름: 2026년 말 순현금 240조원(추정)에 2027 FCF 285조원(OCF 400 − 115)과 2028 FCF 220조원(OCF 340 − 120)을 더한다. 환원은 2027년 165조원(잔여 중간값 65 + 2027년분 100)과 2028년 125조원(2027년 잔여분과 2028년 분기분, FCF 50% 정책 유지)을 뺀다. 기간 말 순현금은 약 455조원(주당 76,500원)이며 배당·매입 지급 후 값이다. 배당은 2027년 12,000원, 2028년 10,000원이고 나머지 환원은 매입·소각으로 주식 수에 반영했다. 배당소득세 15.4%를 반영하면 총수익은 약 +33.2%다.\"\n  },\n  {\n   \"name\": \"bull\",\n   \"horizonMonths\": 24,\n   \"metric\": \"지배주주 순이익/주(원), 연결 영업이익×0.74×0.98 근사\",\n   \"metricPeriod\": \"FY2029 (2028년 말 시점의 NTM 2029-01~12)\",\n   \"metricValue\": 59500,\n   \"multiple\": 5.5,\n   \"multipleBasis\": \"ex-cash 선행 P/E, ANALYST_HYPOTHESIS. 2028~2029년 하락이 완만하다는 것이 확인되면 역사적 하단(약 6배, 미재확인) 근처로 회복한다고 가정했다. 정상 배수(8~12배)보다는 낮다.\",\n   \"netCashPerShare\": 87900,\n   \"cumulativeDistributionsPerShare\": 28500,\n   \"impliedPrice\": 415150,\n   \"impliedTotalReturn\": 1.3763,\n   \"assumptions\": \"AI 수요가 2028년 신규 공급을 흡수하고, LTA 비중 확대와 HBM4E(1H27 양산)로 가격 하락이 완만하다. 영업이익은 2027년 620조원, 2028년 550조원, 2029년 480조원이다. 2029 지배 순이익은 약 348조원, 2028년 말 주식은 5.85B주다. 현금 흐름: 2026년 말 순현금 250조원에 2027 FCF 359조원(시설투자 130)과 2028 FCF 320조원(시설투자 140)을 더한다. 환원은 2027년 255조원(잔여 상단 75 + 2027년분, 'FCF 50% 이상' 정책)과 2028년 160조원을 뺀다. 기간 말 순현금은 약 514조원(주당 87,900원)이다. 배당은 2027년 15,000원, 2028년 13,500원이다.\"\n  }\n ],\n \"horizonView\": {\n  \"6\": \"1월 초 4Q26 잠정실적(DS 컨센서스 132.9조원)과 1월 말 이사회(잔여 55~75조원, 차기 환원 정책, 보통·우선 배분)가 핵심이다. 1Q27 범용 DRAM 계약가가 TrendForce +3~8% 범위에 드는지, 중국 CSP 구매 축소가 확산되는지를 본다. 모멘텀 둔화와 IB 목표가 하향은 #408에 따라 정점 가능성을 알리는 타이밍 맥락이지 판단의 전제가 아니다.\",\n  \"12\": \"2027년 이익은 HBM 완판과 LTA로 대부분 확정될 가능성이 높다. 2027년 말 가격은 시장이 보는 2028년 하락 폭과 쌓인 순현금(base 약 360조원), 환원 정책이 정한다. 이 시점은 아직 정점 이익 구간이라 배수가 낮게 유지될 수 있다. 그래서 이번 분석은 12개월이 아니라 24개월을 기준으로 삼았다.\",\n  \"24\": \"기준 기간이다. TrendForce 기준 경로에서는 범용 가격이 하락하는 해이고, P5 1기와 경쟁사 신규 팹이 가동된다. LTA 가격 조항이 하방을 얼마나 막는지가 실제 숫자로 드러난다. 2028년 말 순현금(base 주당 약 7.65만원)이 주가의 40% 안팎을 차지할 수 있어 하방 완충이 되지만, 그 가치는 환원 정책에 달렸다. 배수가 오늘 수준에 머물면 ETF 대비 우위가 없다.\",\n  \"36\": \"사이클 저점 또는 회복 초기일 가능성이 있다. 2026~2028년 정점 이익 중 얼마가 배당·소각과 순현금으로 주주에게 남았는지가 총수익을 좌우한다. 파운드리(Taylor) 손실 축소와 DX 흑자 전환이 영향을 준다.\",\n  \"60\": \"AI 메모리 수요가 구조적인지, 다음 저점 이익이 2023년보다 얼마나 높은지에 달렸다. 가격이 요구하는 2029년 이후 연 50~75조원 FCF가 지속되는지가 장기 판단 기준이다. 현재 정보로는 판단할 수 없다.\"\n },\n \"falsifiers\": [\n  {\"id\": \"F1\", \"metric\": \"TrendForce 범용(conventional) DRAM 분기 계약가 전분기 대비 변화율(실적치 또는 해당 분기 최종 발표치)\", \"comparator\": \"<\", \"threshold\": 0, \"unit\": \"% QoQ\", \"source\": \"TrendForce 분기 DRAM 가격 보도자료\", \"checkAt\": \"2027-03-31 (1Q27 확정·2Q27 전망 발표 시)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F2\", \"metric\": \"삼성전자 DS 부문 분기 영업이익\", \"comparator\": \"<\", \"threshold\": 90, \"unit\": \"조원\", \"source\": \"삼성전자 분기 실적 발표(IR)\", \"checkAt\": \"2027-01-29 (4Q26 확정실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 106.5, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-29\"},\n  {\"id\": \"F3\", \"metric\": \"2026년 잔여 주주환원 이사회 결의 규모(현금배당+자사주 매입·소각, 임직원 보상용 제외)\", \"comparator\": \"<\", \"threshold\": 55, \"unit\": \"조원\", \"source\": \"삼성전자 이사회 결의 공시(DART)\", \"checkAt\": \"2027-01-31\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F4\", \"metric\": \"삼성전자 2027년 연간 시설투자 계획\", \"comparator\": \">\", \"threshold\": 127, \"unit\": \"조원(2026년 84.4조원 대비 +50% 초과)\", \"source\": \"삼성전자 4Q26 실적 컨퍼런스콜\", \"checkAt\": \"2027-01-29\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 84.4, \"observedPeriodEnd\": \"2026-12-31(2026년 계획)\", \"observedDisclosedOn\": \"2026-10-29\"},\n  {\"id\": \"F5\", \"metric\": \"삼성전자 분기 순현금(연결)\", \"comparator\": \"<\", \"threshold\": 150, \"unit\": \"조원\", \"source\": \"삼성전자 분기 실적 발표 자료\", \"checkAt\": \"2027-01-29 이후 분기마다\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 197.6, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-29\"},\n  {\"id\": \"F6\", \"metric\": \"한국 반도체 수출액 전년 동월 대비 증가율(산업통상자원부 최초 공표값)\", \"comparator\": \"<\", \"threshold\": 0, \"unit\": \"% YoY\", \"source\": \"산업통상자원부 월간 수출입 동향\", \"checkAt\": \"매월 1일(다음: 2027-01-01, 12월분)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F7\", \"metric\": \"삼성전자 DS 부문 분기 영업이익(2028년 각 분기, base 2028 연 400조원 경로의 하단 점검)\", \"comparator\": \"<\", \"threshold\": 70, \"unit\": \"조원\", \"source\": \"삼성전자 분기 실적 발표(IR)\", \"checkAt\": \"2028-04-30부터 분기마다\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 106.5, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-29\"}\n ],\n \"strengtheners\": [\n  \"1월 말 차기 환원 정책이 'FCF 50% 이상'으로 높아지거나, 누적 순현금 일부를 특별 환원하는 경우(순현금 가산 가치의 실현 위험이 줄어든다)\",\n  \"LTA에 가격 하한(floor)이 있다는 회사 측 정량 공개, 또는 LTA 비중이 2030년 목표(60~70%)보다 빨리 오르는 경우\",\n  \"HBM4E 1H27 양산과 주요 GPU·ASIC 고객 인증 확인, HBM 점유율이 2Q26 33%에서 상승\",\n  \"3사 2027년 시설투자가 2028년 bit 증가를 제한하는 수준으로 공시되는 경우\",\n  \"TrendForce가 1Q28 하락 전망을 늦추거나 2028년 하락 폭을 줄이는 경우\",\n  \"파운드리 손실 축소와 DX 흑자 전환\"\n ],\n \"risks\": [\n  \"TrendForce 약세 경로: 범용 DRAM이 4Q27부터 하락한다. 중국 CSP가 4Q26부터 서버 DRAM 구매를 줄였고 1Q27 상승률 전망이 +3~8%로 하향됐다\",\n  \"NAND 계약가가 1Q27에 0~5% 하락할 것이라는 전망\",\n  \"2028년 3사 신규 공급(P5, M15X, 용인, 마이크론 신규 팹) 유입과 HBM 가격 재협상. 24개월 기간 말 지표(FY2029)가 이 하락의 중심에 놓인다\",\n  \"LTA 가격 상한이 상승기 이익을 제한하고, 하한 조항은 공개되지 않았다\",\n  \"2027~2028년 시설투자 급증(P5, Taylor)으로 FCF 50% 환원 기준액이 이익보다 덜 늘어나는 것\",\n  \"순현금이 base에서 2028년 말 455조원(가격의 약 1/3)까지 쌓여도 환원되지 않으면 시장이 할인한다. 순현금을 50%만 인정하면 base 총수익은 약 20%p 낮아진다\",\n  \"배수 의존: base 수익의 대부분이 ex-cash 배수가 2.3~2.9배에서 4.5배로 회복되는 데서 나온다\",\n  \"사건형: 감사의견 비적정, 재무제표 재작성, 발표한 2026년 환원 범위(90~110조원)의 공식 번복 → 신뢰성 사건으로 WITHDRAW 검토\",\n  \"사건형: 2027년 HBM 완판·합의가격 철회, 주요 고객 HBM4/4E 인증 실패\",\n  \"AI capex 하향, 미국 수출통제, 원화 강세(3Q26 환율 영향 약 -10조원)\",\n  \"HBM 점유율 열위(SK하이닉스 50% 대 삼성 33%, 2Q26)\",\n  \"DX 원가 압박이 2027년까지 지속(회사 언급)\",\n  \"직접 장부, 그룹 장부(5.46%), KODEX 200(삼성 31.62%, 하이닉스 25.29%)을 합친 AI 메모리 군집 집중\"\n ],\n \"versusAlternatives\": \"KODEX 200(069500): 패킷의 24개월 비용·세후 시나리오는 base +5.9%, bear -11.4%, bull +18.5%다. 삼성전자 직접 보유는 base +35.0%(배당세 후 약 +33%), bear -31.9%, bull +137.6%이고, 배수 회복이 없으면 -5.6%~+6.1%다. 따라서 ETF 대비 우위는 배수 회복 가정에 달렸고, 하방은 ETF의 약 3배다. KODEX 200 안에 삼성전자 31.62%와 SK하이닉스 25.29%가 이미 들어 있다(PCF 12/9 확인). 그래서 ETF 대비 차이의 상당 부분은 같은 산업 노출이지 종목 선택 우위가 아니다(#406). 참조 장부(자본 1억원) 기준 삼성 총 노출은 직접 1.31%와 ETF 간접 29.53%를 합쳐 30.84%다. 이는 전액 ETF 보유자의 31.62%보다 낮고, 주식 투자분(94.7%) 대비로는 약 32.6%로 +1.0%p 초과다. 즉 지금 직접 보유는 벤치마크 대비 작은 능동 베팅이며, 이를 늘리면 군집 집중이 커진다. 참고로 Codex(같은 레벨, 12/10)는 24개월 연환산 base +19.6%, bear -12.9%, 무재평가 -2.2%로 '증액 유보' 판단을 냈고, 이번 결과와 방향이 같다. SK하이닉스 대비 판단은 peerComparison에 적었다. 둘 사이 근거 차이가 뚜렷하지 않아 교체는 정당화되지 않는다. 그룹 장부(FOLLOW_GROUP_REBALANCE)는 #409에 따라 바꾸지 않는다.\",\n \"status\": \"CONDITIONAL\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\"text\": \"직접 장부는 현 수준(참조 장부 1.31%) 이하의 축소 비중만 타당하며 증액하지 않는다. 이유는 세 가지다. bear가 -31.9%(ETF -11.4%)이고, base 초과수익이 배수 회복에 의존하며(무재평가 시 ETF와 비슷하거나 못함), 직접 보유와 KODEX 200 간접 보유의 합(30.84%)으로 이미 벤치마크 수준의 노출이 있다. 그룹 장부 5.46%를 포함한 총 노출로 상한을 관리한다. 시장 타이밍(#415)이나 과거 상승폭(#355)은 근거로 쓰지 않는다.\", \"type\": \"FUTURE_EVENT\", \"by\": \"상시(매 리밸런스)\"},\n  {\"text\": \"4Q26 잠정·확정실적: DS 영업이익(F2), 2027년 시설투자 계획(F4), HBM 2027 완판·가격 유지 여부. 하방과 비중 판단의 재료이며 보유를 막는 조건이 아니다.\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-01-29\"},\n  {\"text\": \"1월 말 이사회: 잔여 환원 55~75조원의 배당·소각 배분과 차기 정책(F3). 정책이 FCF 50% 미만이면 base의 순현금 가산 가치와 분배금을 낮춘다.\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-01-31\"},\n  {\"text\": \"12/11 KOSPI200 정기변경 이후 KODEX 200 PCF의 삼성전자 비중으로 간접 노출을 다시 계산한다(기준일에는 공개되지 않은 값).\", \"type\": \"FUTURE_EVENT\", \"by\": \"2026-12-31\"}\n ],\n \"cluster\": \"AI_MEMORY\",\n \"horizon\": \"24M\",\n \"validUntil\": \"2027-01-31\",\n \"nextEvent\": {\"date\": \"2027-01-29\", \"event\": \"4Q26 확정실적 컨퍼런스콜과 1월 말 이사회(차기 주주환원 정책, 2026년 잔여 55~75조원 확정, 2027년 시설투자). 4Q26 잠정실적은 1월 초 예정이나 정확한 날짜는 확인하지 못했다. 1/29도 추정 날짜다.\"},\n \"sources\": [\n  {\"title\": \"삼성전자 2026년 3분기 분기보고서(연결, 접수번호 20261116001482)\", \"url\": \"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001482\", \"publisher\": \"DART(금융감독원)\", \"published\": \"2026-11-16\", \"accessed\": \"2026-12-10 (패킷 commonFacts 경유, 이번 회차 직접 열람 안 함)\", \"primary\": true},\n  {\"title\": \"삼성전자 2026년 3분기 연결재무제표(가중평균 주식 수)\", \"url\": \"https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_con_quarter03_all.pdf\", \"publisher\": \"삼성전자 IR\", \"published\": \"2026-11\", \"accessed\": \"2026-12-09 (Codex 확인, 패킷 경유)\", \"primary\": true},\n  {\"title\": \"KODEX 200 PCF(구성종목 비중)\", \"url\": \"https://m.samsungfund.com/api/v1/kodex/product/2ETF01.do\", \"publisher\": \"삼성자산운용\", \"published\": \"2026-12-09\", \"accessed\": \"2026-12-09 (Codex 확인, 패킷 경유)\", \"primary\": true},\n  {\"title\": \"삼성전자 2026년 3분기 실적발표 (컨퍼런스 자료)\", \"url\": \"https://images.samsung.com/kdp/ir/events/2026/2026_3Q_conference_kor.pdf\", \"publisher\": \"삼성전자 IR\", \"published\": \"2026-10-29\", \"accessed\": \"2026-12-09 (이전 분석)\", \"primary\": true},\n  {\"title\": \"삼성전자 사상 최대 주주환원 실시 2026년 약 90조~110조원\", \"url\": \"https://news.samsung.com/kr/삼성전자-사상-최대-주주환원-실시-2026년-약-90조~110조원\", \"publisher\": \"삼성전자 뉴스룸\", \"published\": \"2026-08-21\", \"accessed\": \"2026-12-09 (이전 분석)\", \"primary\": true},\n  {\"title\": \"삼성전자 IR 주주환원\", \"url\": \"https://www.samsung.com/sec/ir/stock-information/shareholder-return\", \"publisher\": \"삼성전자 IR\", \"published\": \"2026\", \"accessed\": \"2026-12-09 (이전 분석)\", \"primary\": true},\n  {\"title\": \"삼성전자 2026년 3분기 실적발표 컨퍼런스콜 전문\", \"url\": \"https://www.thelec.kr/news/articleView.html?idxno=64531\", \"publisher\": \"디일렉\", \"published\": \"2026-10-29\", \"accessed\": \"2026-12-09 (이전 분석)\", \"primary\": false},\n  {\"title\": \"[2027 전망] ① 삼성·SK, 차세대 HBM4도 이미 '완판'\", \"url\": \"https://www.ceoscoredaily.com/page/view/2026120412380411909\", \"publisher\": \"CEO스코어데일리\", \"published\": \"2026-12-07\", \"accessed\": \"2026-12-09 (이전 분석)\", \"primary\": false},\n  {\"title\": \"TrendForce Sees DRAM Contract Prices Peaking in 2027 and Falling From Early 2028, or Sooner if Servers Stall\", \"url\": \"https://hwbusters.com/news/trendforce-sees-dram-contract-prices-peaking-in-2027-and-falling-from-early-2028-or-sooner-if-servers-stall/\", \"publisher\": \"Hardware Busters (TrendForce 11/27 보고 인용)\", \"published\": \"2026-11-28\", \"accessed\": \"2026-12-09 (이전 분석)\", \"primary\": false},\n  {\"title\": \"TrendForce Sees NAND Falling in 1Q27, DRAM in 2028; KB Sees 40% Rise\", \"url\": \"https://voltgridnews.com/story/trendforce-sees-nand-falling-in-1q27-dram-in-2028-kb-sees-40-rise\", \"publisher\": \"VoltGrid News\", \"published\": \"2026-11\", \"accessed\": \"2026-12-09 (이전 분석)\", \"primary\": false},\n  {\"title\": \"월가 삼전닉스 목표가 '반토막'에 개미들 '비상'\", \"url\": \"https://www.hankyung.com/article/2026120869486\", \"publisher\": \"한국경제\", \"published\": \"2026-12-08\", \"accessed\": \"2026-12-09 (이전 분석)\", \"primary\": false},\n  {\"title\": \"삼성, 메모리 증설 총력…슈퍼사이클 이어간다(P5 투자 규모)\", \"url\": \"https://www.hankyung.com/article/2026050723751\", \"publisher\": \"한국경제\", \"published\": \"2026-05-07\", \"accessed\": \"2026-12-09 (이전 분석)\", \"primary\": false}\n ],\n \"uncertainty\": \"(1) 이번 회차는 패킷 예산(webFetchLimit 0, externalCalls 0)에 따라 새 웹 검색을 하지 않았다. 모든 사실은 패킷 commonFacts, 확인된 fact unit, 이전 분석의 출처에 근거한다. 12/10 이후 정보는 없다. (2) 지배주주 귀속 순이익: 회사 EPS(보통 11,462원, 우선 11,492원)에 확인된 가중주식을 곱하면 3Q26 지배 순이익은 약 75.2조원으로 연결 순이익 75.1조원과 같다. 따라서 0.98 근사는 주당 이익을 약 2% 보수적으로 잡은 것이다. (3) 2027~2029년 이익, 시설투자, 환원 배분, 2026년 말 순현금(240~250조원), 순이익 전환율 0.74는 분석자 가정이다. 컨센서스(DS 2027 628.9조원)와 TrendForce 경로는 2차 출처다. (4) LTA 가격·기간 조항은 공개되지 않았다. (5) ex-cash 배수 4.0~5.5배와 역사적 하단 약 6배는 동일 정의의 역사 시계열을 primary로 확인하지 못한 가설이다. 2018년 영업이익 약 58.9조원과 2023년 약 6.6조원은 기억에 기반한 값이며 이번 회차에 원천을 다시 확인하지 않았다. (6) 순현금 전액 가산은 규약을 따른 것이다. 해외 현금, 운영 필요 현금, 삼성디스플레이 소수주주 몫 때문에 실현 가치는 더 낮을 수 있다. (7) 주가 수익은 세전(배당세 15.4% 별도 표기)이고 ETF 비교값은 패킷의 비용·세후 값이라 완전히 같은 기준은 아니다. 매도 거래세는 반영하지 않았다. (8) 패킷의 ETF base +5.9%는 ETF의 57%를 차지하는 삼성·하이닉스에 이 분석보다 훨씬 낮은 수익을 가정해야 성립한다. 같은 기간 Codex의 삼성 base는 24개월 약 +43%다. 따라서 ETF 비교 시나리오와 종목 시나리오의 가정이 서로 맞지 않을 가능성이 있다. (9) 우선주 가격이 패킷에 없어 보통·우선을 같은 주당 가치로 합산했다. 우선주 할인만큼 실제 시가총액 기준 배수는 더 낮다. (10) 패킷의 earningsYield 18.9%와 freeCashYield 18.0%는 보통주 시가총액만 분모로 쓴 값이고 연결 기준이라 비교 불가(comparable=false)로 표시돼 있다. (11) priceRequires의 할인율 10%와 성장률 0~3%는 가정이다.\",\n \"changesVsPrior\": \"status는 CONDITIONAL로 유지한다. 다만 근거를 '공개 사실 확인 + 하방'에서 '하방 + 배수 회복 의존'으로 좁혔다. (a) 투자기간을 12개월에서 24개월로 바꿨다. 패킷 comparisonMonths(24)와 ETF 비교 시나리오에 맞추기 위해서다. 또한 12개월 규약에서는 기간 말 지표가 FY2028, 즉 하락 첫해였지만 24개월에서는 FY2029가 되어 하락이 더 반영된다(규칙 8). ETF 기준도 분석자 가정 연 10%에서 패킷의 24개월 비용·세후 base +5.87%로 바꿨다. (b) FACT_VERIFICATION 2건을 종결했다. 3Q26 가중주식은 보통 5,757M, 우선 802M, 합계 6,559M주다. KODEX 200 비중은 삼성 31.62%, 하이닉스 25.29%로 이전의 2차 출처 약 28%를 대체한다. 따라서 남은 FACT_VERIFICATION은 없다. (c) currentImplied를 정정했다. 이전에는 지배 순이익 474조원에 0.98을 빠뜨려 EPS를 72,300원으로 잡았다. 올바른 값은 464조원, EPS 70,800원이다. 가격도 182,100원에서 186,700원으로 바뀌어 ex-cash 배수는 2.16배에서 2.28배가 됐다. 분석자 base 기준으로는 2.92배다. (d) 이전 bear의 2027년 말 순현금 계산 오류를 정정했다. 240+200−135는 290조원이 아니라 305조원이다. (e) EPS와 확인된 주식 수로 계산하면 지배 비율은 약 1.00이다. 0.98 근사가 약 2% 보수적이라는 점을 기록했고, 근사값은 유지했다. (f) 새 결과: 오늘의 배수를 유지하면 base 24개월 수익은 -5.6%~+6.1%로 ETF(+5.9%)와 비슷하거나 낮다. base +35.0%의 대부분은 배수 회복에서 나온다. 이것은 SCENARIO_VALUATION_BY_AGENT의 실패 조건에 해당하므로, 증액하지 않는다는 판단을 강화했다. (g) bear는 12개월 -24.7%에서 24개월 -31.9%가 됐다. 저점 이익인 FY2029 영업이익 120조원을 포함했기 때문이다. (h) 총 노출을 확인된 숫자로 다시 계산했다. 직접 1.31%와 간접 29.53%를 합쳐 30.84%로, 전액 ETF 보유자 수준(31.62%)과 비슷하다. 이전에는 '군집 집중'이 축소 비중의 이유였지만, 이제는 증액이 곧 능동적 초과 노출이 된다는 점으로 표현을 바꿨다. (i) 24개월 기간에 맞춰 수치형 F7(2028년 DS 분기 영업이익 <70조원)을 추가했다. (j) 12-1 모멘텀이 +149.8%에서 +123.9%로 둔화한 것을 PEAK 판단의 보조 근거로 기록했다. 매수·매도 근거로는 쓰지 않는다. 그룹 장부 처리(FOLLOW_GROUP_REBALANCE)는 #409에 따라 그대로 둔다.\",\n \"discovery\": {\n  \"routes\": [\"KR_MOMENTUM\"],\n  \"whyDiscovered\": \"KR_MOMENTUM 경로에서 REVIEW_SIGNAL로 올라왔다. 10월 말 12-1 분할조정 가격 변화는 +123.9%로 산업 내 28개 중 5위(85.2백분위), 시장 277개 중 11위(96.4백분위)다. 다만 9월 말 +149.8%에서 25.9%p 둔화했고, 이후 주가도 12/1 193,200원에서 12/10 186,700원으로 내렸다. 이 모멘텀은 회계상 일회성이 아니라 경상 영업이익의 급증에서 나왔다. TTM 순이익은 213.6조원으로 직전 TTM 33.3조원보다 크게 늘었고(시가총액 대비 이익 변화 16.0%), 영업이익률은 46.1%다. 그러나 이익은 경기 정점의 범용 메모리 가격을 포함한다. 패킷의 이익수익률 18.9%와 FCF 수익률 18.0%는 보통주 시가총액만 분모로 쓰고 연결 이익을 쓴 비교 불가 지표이며, 정점 이익 기준이다. 순위는 분석할 이유일 뿐이고 매수 이유가 아니다.\"\n },\n \"knowledgeApplied\": [\n  {\"id\": \"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"이익수익률 18.9%와 FCF 수익률 18.0%(정점, 비교 불가 기준)를 싸다는 신호로 쓰지 않았다. 대신 PRICE_REQUIRED_OPERATING_CASH 방식으로 현재 가격이 요구하는 현금을 계산해 priceRequires를 새로 썼다. 순현금을 뺀 영업가치 약 1,057조원은 2027~2028 base FCF를 빼면 2029년 이후 연 50~75조원의 FCF를 요구한다. 이는 TTM FCF 약 203조원의 1/4~1/3이다. 범위 조건(#410: 경기 정점은 계약·공급 사실로만 정상화)에 따라 정상화 수준을 과거 중위 마진이 아니라 TrendForce 경로와 LTA로 추정했다. 또 #406(OCF/P의 효과는 산업 배분에서 나오고 산업 내 선택에서는 나오지 않음)에 따라 삼성과 하이닉스 사이 교체의 근거로 쓰지 않았다.\"},\n  {\"id\": \"PROFITABILITY_LEVEL_AND_PERSISTENCE\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"TTM 영업이익률 46.1%와 ROA 27%를 미래 수준으로 읽지 않았다. 실패 조건(정점 마진을 정상으로 읽음)을 피하려고 기간을 24개월로 늘려 기간 말 지표를 FY2029로 옮겼다. base FY2029 영업이익은 280조원으로 2027년 500조원보다 44% 낮다. 시설투자가 현금을 흡수하는 실패 조건에 대해서는 2027~2028년 시설투자 115~140조원을 FCF와 환원 기준액에서 차감했다. 이익이 주주에게 도달하는 경로(LTA·HBM 계약 → DS 이익 → FCF 50% 환원)는 HBM 완판과 LTA 수가 2차 출처라서 PARTIAL로 남겼다.\"},\n  {\"id\": \"PRICE_MOMENTUM_12_1\", \"effect\": \"CONFIRMED\", \"how\": \"이 기업은 모멘텀 경로로 발견됐다. 그러나 한국에서는 순투자 가능성이 검증되지 않았고(netInvestableValidated: KR no), 대형주 6~12개월 범위의 근거다. 그래서 모멘텀 순위를 매수 근거로 쓰지 않았다. 12-1이 +149.8%에서 +123.9%로 둔화했고 12월 들어 주가가 하락했으며 IB 목표가도 하향됐다. 이 흐름은 #408(업종 가격이 공개 실적보다 3~7개월 선행)의 맥락에서 cyclePosition PEAK 판단을 지지한다. 숫자나 status를 바꾸지는 않았다.\"},\n  {\"id\": \"CAP_WEIGHT_CONCENTRATION_AND_BENCHMARK\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"벤치마크 KODEX 200이 삼성 31.62%를 이미 담고 있으므로 직접 보유를 그 위의 능동 초과 노출로 계산했다. 참조 장부의 총 노출은 직접 1.31%와 간접 29.53%(0.934×31.62%)를 합쳐 30.84%로, 전액 ETF 보유자(31.62%)와 비슷하다. 주식 투자분 기준으로는 +1.0%p 초과다. 삼성과 하이닉스를 합친 군집 노출은 약 54.5%다. 그래서 conditions의 비중 상한 문구를 '벤치마크 수준 노출이 이미 있으므로 증액은 능동 베팅'으로 바꿨다. 범위 조건(집중을 줄이는 것은 소유자의 위험 선호이지 수익 주장이 아님)에 따라 직접 보유를 줄이라는 수익 근거로는 쓰지 않았다.\"},\n  {\"id\": \"SCENARIO_VALUATION_BY_AGENT\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"실패 조건 '대부분이 배수 확대인 base'에 해당하는지 점검했고 해당한다. base +35.0% 중 오늘의 배수(분석자 기준 2.92배)를 유지할 때의 수익은 +6.1%, 컨센서스 기준 2.28배에서는 -5.6%다. 배수 확대를 절반만 인정하면(재평가×0.5, 배수 3.71배) +20.5%다. 이 결과는 증액하지 않는 축소 비중 판단(CONDITIONAL)을 직접 뒷받침한다. base를 기대수익으로 쓰지 않았다. 범위 조건(미확인 공개 사실은 비중을 막음)에 따라 확인한 결과, 남은 FACT_VERIFICATION은 없다.\"}\n ],\n \"valueWithoutRerating\": \"오늘의 배수를 그대로 기간 말 지표에 적용해 계산했다. (a) 분석자 base 2027 기준 ex-cash 2.92배를 FY2029 EPS 34,100원에 곱하면 99,600원이다. 여기에 순현금 76,500원과 분배금 22,000원을 더하면 198,100원으로 +6.1%(배당세 후 약 +4.3%)다. (b) 컨센서스 기준 2.28배면 77,700원 + 98,500원 = 176,200원으로 -5.6%다. ETF 24개월 base는 +5.9%(비용·세후)다. 따라서 배수 확대가 없으면 base 경로에서 ETF보다 낫다고 할 수 없다. 수익의 대부분은 배수 회복(4.5배)과 순현금의 전액 인정에서 나온다. 같은 2.92배라도 저점 이익에는 시장이 더 높은 배수를 주는 것이 일반적이라 (a)는 보수적인 하한에 가깝다. 하지만 그 회복 자체가 분석자 가설이다.\",\n \"peerComparison\": \"같은 지표(패킷 earningsYield, 연결 순이익을 보통주 시가총액으로 나눔, 비교 불가 표시)로 보면 SK하이닉스는 21.3%, 삼성전자는 18.9%다. 12-1 모멘텀은 하이닉스 +167.5%, 삼성 +123.9%다. 2차 출처 기준 하이닉스는 HBM 점유율 약 50%(삼성 33%), 4Q26 영업이익 컨센서스 102.6조원, 2027년 460.9조원이고, 환원 기준은 이미 'FCF 50% 이상'이다. 순수 메모리 노출이라 사이클 상승을 담는 수단으로는 더 깨끗하고, 이익 대비 가격도 조금 더 싸다. 삼성의 장점은 순현금 197.6조원(하락기 하방 완충이자 이번 시나리오의 주당 5.6만~8.8만원 가산분), NAND·디스플레이·완제품 분산, 할인된 우선주 매입의 주당 증가 효과다. 단점은 DX·파운드리 부담과 HBM 점유율 열위다. 하이닉스의 순현금은 패킷에 없어 같은 ex-cash 기준으로는 비교하지 못했다. 마이크론(MU)은 패킷에 지표가 없어 비교하지 못했다. 삼성전기(009150)는 이익수익률 1.8%, 모멘텀 +376%이지만 MLCC·기판 사업이라 같은 메모리 지표 비교 대상이 아니다. #406에 따라 산업 내 선택 우위는 입증되지 않았으므로 교체는 정당화되지 않는다.\"\n}",
+ "rawResponseSha256": "85b74ec825aa33a4e9e3d0ae9d383ec2605befbc7edff68d96af9caa4db5f321",
+ "runner": "claude-cli headless, web tools only, turns=1, reportedCostUsd=1.0333398",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-11T22:59:08+00:00",
+ "ticker": "005930.KS",
+ "valid": true
+}

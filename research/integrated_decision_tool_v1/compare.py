@@ -62,6 +62,67 @@ def restate(r: float, months: float) -> float | None:
     return (1 + r) ** (COMMON_MONTHS / months) - 1
 
 
+COMMON_HORIZON = 24
+DEC = None  # decide module, set by run() so the facts ledger decides which fact checks are still open
+
+
+def at_common(r: float, months: float | None, target: int) -> dict | None:
+    """A scenario on the common horizon. At the native horizon it is the analyst's own number. Otherwise there is no
+    single honest restatement, so two are given: the path continued at the same annual rate, and the price held flat
+    after the native horizon (no return, no dividend) for a shorter thesis. Read the gap between them as the cost of
+    not having a scenario for that horizon, not as information."""
+    if r is None or not months or r <= -1:
+        return None
+    if months == target:
+        return {"native": round(r, 4)}
+    cont = (1 + r) ** (target / months) - 1
+    out = {"continued": round(cont, 4)}
+    if months < target:
+        out["flatAfter"] = round(r, 4)
+    return out
+
+
+EPS_WORDS = ("EPS", "순이익", "P/E", "PER", "earnings per share")
+
+
+def valuation_flags(grid: dict) -> list[str]:
+    """Arithmetic checks on the analyst's own scenario. An equity multiple on EPS already prices interest; subtracting
+    net debt per share again counts the debt twice (EV metrics such as EBITDA or FCF before interest are exempt)."""
+    flags = []
+    for k, g in grid.items():
+        metric, ncs = str(g.get("metric") or ""), g.get("netCashPerShare")
+        if isinstance(ncs, (int, float)) and ncs < 0 and any(w in metric for w in EPS_WORDS) \
+                and not any(w in metric for w in ("EBITDA", "FCFbG", "EV")):
+            flags.append(f"{k}: NET_DEBT_SUBTRACTED_AFTER_EQUITY_MULTIPLE ({metric[:40]}, {ncs:+.2f}/share)")
+    return flags
+
+
+def look_through(etf: str, etf_summary: dict, idx: dict, rows: dict, closes: dict, funds: dict) -> dict | None:
+    """Is the ETF's own scenario consistent with the analysed constituents' scenarios? Weight x constituent base
+    (annual) over the analysed share, and the annual return the unanalysed remainder must then earn for the ETF base
+    to hold. A remainder far outside the ETF's own bear/bull is an inconsistency between two analyses, reported."""
+    f = (funds.get("funds") or {}).get(etf) or {}
+    w = f.get("issuerWeights") or {}
+    if not w or not etf_summary.get("analysed"):
+        return None
+    covered, contrib, parts = 0.0, 0.0, []
+    for t, wt in sorted(w.items(), key=lambda x: -x[1]):
+        s = summary(t, idx.get(t), rows.get(t), closes)
+        b = (s.get("base") or {}).get("annual") if s.get("analysed") else None
+        if b is None:
+            continue
+        covered += wt
+        contrib += wt * b
+        parts.append({"ticker": t, "weight": round(wt, 4), "baseAnnual": b})
+    eb = etf_summary["base"]["annual"]
+    rem = None if covered >= 0.999 else (eb - contrib) / (1 - covered)
+    lo, hi = etf_summary["bear"]["annual"], etf_summary["bull"]["annual"]
+    return {"etf": etf, "holdingsDate": f.get("holdingsDate"), "analysedWeight": round(covered, 4),
+            "analysedContribution": round(contrib, 4), "etfBaseAnnual": eb,
+            "impliedRemainderAnnual": None if rem is None else round(rem, 4),
+            "consistent": None if rem is None else (lo <= rem <= hi), "constituents": parts}
+
+
 def summary(ticker: str, th: dict | None, row: dict | None, closes: dict) -> dict:
     px = (closes.get(ticker) or {})
     out = {"ticker": ticker, "name": (th or {}).get("name") or (row or {}).get("name") or ticker,
@@ -79,13 +140,18 @@ def summary(ticker: str, th: dict | None, row: dict | None, closes: dict) -> dic
         native = g.get("impliedTotalReturn")
         if native is not None and scale != 1.0:
             native = (1 + native) * scale - 1
-        out[k] = {"native": None if native is None else round(native, 4), "months": g.get("horizonMonths"),
-                  "annual": None if native is None else round(restate(native, g.get("horizonMonths")), 4)}
+        h = g.get("horizonMonths")
+        out[k] = {"native": None if native is None else round(native, 4), "months": h,
+                  "annual": None if native is None else round(restate(native, h), 4),
+                  "at24": None if native is None else at_common(native, h, COMMON_HORIZON)}
     ci = th.get("currentImplied") or {}
     out["priceImplies"] = {k: ci.get(k) for k in ("metric", "metricPeriod", "metricValue", "impliedMultiple")} or None
     out["cyclePosition"] = th.get("cyclePosition")
     out["evidence"] = th.get("evidenceSufficiency")
-    out["openFactChecks"] = sum(1 for t in th.get("conditionTypes") or [] if t == "FACT_VERIFICATION")
+    states = DEC.condition_states(th) if DEC is not None else []
+    out["openFactChecks"] = (sum(1 for c in states if c["state"] in ("OPEN", "PARTIAL", "CONTRADICTED")) if states
+                             else sum(1 for t in th.get("conditionTypes") or [] if t == "FACT_VERIFICATION"))
+    out["valuationFlags"] = valuation_flags(grid)
     out["noRerating"] = th.get("valueWithoutRerating")
     out["referencePriceDate"] = (th.get("referencePrice") or {}).get("date")
     out["repriced"] = round(scale - 1, 4) if scale != 1.0 else 0.0
@@ -94,7 +160,11 @@ def summary(ticker: str, th: dict | None, row: dict | None, closes: dict) -> dic
 
 def run(manifest: Path) -> dict:
     m = json.loads(manifest.read_text())
+    global DEC
     dec = _load("idt_decide_cmp", HERE / "decide.py")
+    DEC = dec
+    dec.FACTS.clear()
+    dec.FACTS.update(dec.load_facts(ROOT / m["inputs"]["factChecks"] if m["inputs"].get("factChecks") else None))
     idx = dec.load_theses(m)
     rows = {r["ticker"]: r for r in json.loads((ROOT / m["output"] / "decisions.json").read_text())["rows"]}
     closes = json.loads((ROOT / m["inputs"]["prices"]).read_text())["closes"]
@@ -104,30 +174,54 @@ def run(manifest: Path) -> dict:
         etfs = [summary(t, idx.get(t), rows.get(t), closes) for r in regions for t in ETF[r]]
         groups[g] = {"driver": driver, "members": [summary(t, idx.get(t), rows.get(t), closes) for t in members],
                      "etf": etfs}
-    return {"schema": "peer-comparison-v1", "asOf": m["asOf"], "unit": "ANNUAL_RATE",
-            "evidenceClass": "ANALYST_SCENARIOS_RESTATED_NOT_EXPECTED_RETURNS", "groups": groups}
+    funds = json.loads((ROOT / m["inputs"]["referenceFunds"]).read_text()) if m["inputs"].get("referenceFunds") else {}
+    lt = [x for e in ("069500.KS", "SPY", "QQQ", "SPMO")
+          if (x := look_through(e, summary(e, idx.get(e), rows.get(e), closes), idx, rows, closes, funds))]
+    flags = {t: f for t, th in idx.items() if th.get("scenarioGrid")
+             and (f := valuation_flags({g["name"]: g for g in th["scenarioGrid"]}))}
+    return {"schema": "peer-comparison-v2", "asOf": m["asOf"], "unit": "ANNUAL_RATE",
+            "commonHorizonMonths": COMMON_HORIZON,
+            "evidenceClass": "ANALYST_SCENARIOS_RESTATED_NOT_EXPECTED_RETURNS", "groups": groups,
+            "etfLookThroughConsistency": lt, "valuationFlags": flags}
 
 
 def report(out: dict) -> str:
     def pct(x):
         return "" if x is None else f"{x:+.0%}"
+
+    def h24(a):
+        if not a:
+            return ""
+        if "native" in a:
+            return pct(a["native"])
+        return f"연장 {pct(a['continued'])}" + (f" / 정체 {pct(a['flatAfter'])}" if "flatAfter" in a else "")
     L = [f"# 동종·대안 비교 ({out['asOf']}, 연환산 공통 단위)", "",
          "시나리오는 분석자 경로를 오늘 종가로 재가격한 뒤 연율로 환산한 값이다. 기대수익률이 아니다. "
          "비용·세금은 allocate.py의 ETF 기준선에서 시장별로 같게 차감한다.", ""]
     for g, x in out["groups"].items():
         L += [f"## {g}", "", f"이익 동인: {x['driver']}", "",
-              "| 종목 | 판정 | 수준 | 약세 연 | 기준 연 | 강세 연 | 원 기간·기준 | 가격이 요구하는 것 | 사이클 | 원문 확인 미결 |",
-              "|---|---|---:|---:|---:|---:|---:|---|---|---:|"]
+              "| 종목 | 판정 | 수준 | 약세 연 | 기준 연 | 강세 연 | 원 기간·기준 | 기준 24M | 가격이 요구하는 것 | 사이클 | 원문 확인 미결 |",
+              "|---|---|---:|---:|---:|---:|---:|---|---|---|---:|"]
         for s in x["members"] + x["etf"]:
             if not s["analysed"]:
-                L.append(f"| {s['name']} ({s['ticker']}) | 미분석 | {s['level'] or ''} |  |  |  |  |  |  |  |")
+                L.append(f"| {s['name']} ({s['ticker']}) | 미분석 | {s['level'] or ''} |  |  |  |  |  |  |  |  |")
                 continue
             pi = s.get("priceImplies") or {}
             req = f"{pi.get('metric') or ''} {pi.get('metricValue') or ''} x{pi.get('impliedMultiple') or ''}".strip()
             L.append(f"| {s['name']} ({s['ticker']}) | {s['status']} | {s['level'] or ''} | {pct(s['bear']['annual'])} | "
-                     f"{pct(s['base']['annual'])} | {pct(s['bull']['annual'])} | {s['base']['months']}M {pct(s['base']['native'])} | {req[:60]} | "
+                     f"{pct(s['base']['annual'])} | {pct(s['bull']['annual'])} | {s['base']['months']}M {pct(s['base']['native'])} | "
+                     f"{h24(s['base'].get('at24'))} | {req[:60]} | "
                      f"{s.get('cyclePosition') or ''} | {s.get('openFactChecks') or 0} |")
         L.append("")
+    L += ["## ETF와 구성 종목 분석의 일관성", "",
+          "ETF 기준 시나리오(연) = Σ 구성 비중 × 분석된 구성 종목 기준(연) + 나머지 비중 × 나머지가 내야 하는 수익. "
+          "나머지 수익이 ETF 자신의 약세~강세 범위를 벗어나면 두 분석이 서로 맞지 않는다.", "",
+          "| ETF | 보유일 | 분석된 비중 | 분석분 기여 | ETF 기준 | 나머지에 필요한 수익 | 범위 내 |", "|---|---|---:|---:|---:|---:|---|"]
+    for x in out.get("etfLookThroughConsistency", []):
+        L.append(f"| {x['etf']} | {x['holdingsDate']} | {x['analysedWeight']:.1%} | {pct(x['analysedContribution'])} | "
+                 f"{pct(x['etfBaseAnnual'])} | {pct(x['impliedRemainderAnnual'])} | {x['consistent']} |")
+    L += ["", "## 가치평가 산술 점검", ""]
+    L += [f"- {t}: " + "; ".join(f) for t, f in sorted(out.get("valuationFlags", {}).items())] or ["- 없음"]
     return "\n".join(L) + "\n"
 
 
@@ -140,6 +234,11 @@ def main(argv=None) -> None:
     od.mkdir(parents=True, exist_ok=True)
     (od / "peer-comparison.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     (od / "PEER-COMPARISON-ko.md").write_text(report(out))
+    pub = json.loads(Path(a.manifest).read_text()).get("publicOutput")
+    if pub:  # analyst scenarios and fund weights only: nothing here comes from the private snapshot
+        (ROOT / pub).mkdir(parents=True, exist_ok=True)
+        (ROOT / pub / "peer-comparison.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+        (ROOT / pub / "PEER-COMPARISON-ko.md").write_text(report(out))
     print(od / "PEER-COMPARISON-ko.md")
 
 

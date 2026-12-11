@@ -1,0 +1,108 @@
+"""Integration rules of the 2026-12-11 unified decision path: one facts ledger linked by condition id, new facts
+send a name back for re-judgment, the full population is required, public outputs carry no snapshot values."""
+import json
+from pathlib import Path
+
+import pytest
+
+from research.integrated_decision_tool_v1 import allocate, analyze, compare, decide
+
+HERE = Path(decide.__file__).resolve().parent
+
+
+def _thesis(conds, types, as_of="2026-12-10", ticker="X.KS"):
+    return {"ticker": ticker, "status": "CONDITIONAL", "asOf": as_of, "conditions": conds, "conditionTypes": types}
+
+
+def _facts(units, settles):
+    return {"facts": {f["factId"]: f for f in units}, "settles": {s["conditionId"]: s for s in settles}, "checks": {}}
+
+
+def test_linked_facts_settle_a_condition_by_id_not_wording():
+    th = _thesis(["순현금과 주식 수를 원문으로 확인", "FY 결산 배당 확인", "1Q 계약가"],
+                 ["FACT_VERIFICATION", "FACT_VERIFICATION", "FUTURE_EVENT"])
+    c0, c1 = (decide.condition_id("X.KS", t) for t in th["conditions"][:2])
+    facts = _facts([{"factId": "X:NC", "ticker": "X.KS", "status": "VERIFIED", "checkedOn": "2026-12-11"},
+                    {"factId": "X:SH", "ticker": "X.KS", "status": "UNVERIFIED", "checkedOn": None}],
+                   [{"conditionId": c0, "factIds": ["X:NC"]}, {"conditionId": c1, "factIds": [], "resolution": "RECLASSIFIED_FUTURE"}])
+    st = decide.condition_states(th, facts)
+    assert [s["state"] for s in st] == ["SETTLED", "RECLASSIFIED_FUTURE", "FUTURE_EVENT"]
+    facts["settles"][c0]["factIds"] = ["X:NC", "X:SH"]
+    assert decide.condition_states(th, facts)[0]["state"] == "PARTIAL"
+    facts["facts"]["X:SH"]["status"] = "CONTRADICTED"
+    assert decide.condition_states(th, facts)[0]["state"] == "CONTRADICTED"
+
+
+def test_allocation_reads_the_same_ledger(monkeypatch):
+    th = _thesis(["순현금 확인", "결산 배당"], ["FACT_VERIFICATION", "FACT_VERIFICATION"])
+    c0, c1 = (decide.condition_id("X.KS", t) for t in th["conditions"])
+    led = _facts([{"factId": "X:NC", "ticker": "X.KS", "status": "VERIFIED", "checkedOn": "2026-12-09"}],
+                 [{"conditionId": c0, "factIds": ["X:NC"]}, {"conditionId": c1, "factIds": [], "resolution": "RECLASSIFIED_FUTURE"}])
+    monkeypatch.setattr(decide, "FACTS", led)
+    monkeypatch.setattr(allocate.DECIDE, "FACTS", led)
+    types = [t for t, _, _ in allocate.open_conditions(th)]
+    assert types == [None, "FUTURE_EVENT"]
+    # every public fact verified and the rest priced as future events: half-size tier, no longer blocked
+    assert allocate.sizing_tier(th, {"directBook": {"level": 2}}) == "CONDITIONAL_FUTURE_EVENTS_ONLY"
+
+
+def test_a_fact_checked_after_the_thesis_sends_the_name_back_not_to_a_buy(monkeypatch):
+    th = {**_thesis([], []), "status": "SUPPORT", "evidenceSufficiency": "SUFFICIENT", "falsifiers": []}
+    led = _facts([{"factId": "X:NC", "ticker": "X.KS", "status": "VERIFIED", "checkedOn": "2026-12-11"}], [])
+    monkeypatch.setattr(decide, "FACTS", led)
+    monkeypatch.setattr(decide, "EXTENDED", {"on": True})
+    policy = json.loads((HERE / "policy-v3.json").read_text())
+    rec = {"ticker": "X.KS", "name": "X", "region": "KR", "groupMember": False, "groupWeight": 0.0, "legs": [],
+           "validLegs": [], "invalidLegs": [], "mom121": None, "cluster": None}
+    row = decide.decide_row(rec, th, policy, set(), set(), "2026-12-10")
+    assert row["directBook"]["factsAfterThesis"] == ["X:NC"]
+    assert row["directBook"]["action"] == "REVIEW_BEFORE_BUY" and row["directBook"]["reviewRequired"]
+    th["asOf"] = "2026-12-11"
+    row = decide.decide_row(dict(rec), th, policy, set(), set(), "2026-12-11")
+    assert not row["directBook"]["factsAfterThesis"] and not row["directBook"]["reviewRequired"]
+
+
+def test_shared_review_never_falls_back_to_a_partial_roster(tmp_path):
+    m = json.loads((HERE / "manifest-integrated-20261211.json").read_text())
+    m["inputs"]["discoverySnapshot"] = "../outputs/does-not-exist/snapshot.json"
+    p = tmp_path / "m.json"
+    p.write_text(json.dumps(m))
+    with pytest.raises(SystemExit, match="FULL_POPULATION_INPUT_MISSING"):
+        decide.run(p)
+
+
+def test_public_view_drops_snapshot_values():
+    out = {"rows": [{"ticker": "A", "discoveryFacts": {"eligible": True, "metrics": {"earningsYield": {"value": 0.1}},
+                                                       "discovery": {"VALUE": {"status": "REVIEW_SIGNAL",
+                                                                               "triggers": [{"percentile": 90}]}}}}],
+           "selectionLedger": {"US": {"rows": [{"ticker": "A", "routes": [{"route": "VALUE", "status": "REVIEW_SIGNAL",
+                                                                              "triggers": [{"percentile": 90}]}]}]}},
+           "reviewQueue": {"US": [{"ticker": "A", "name": "A", "metrics": {"x": 1}}]}}
+    po = json.dumps(decide.public_view(out))
+    assert "percentile" not in po and "earningsYield" not in po and '"x"' not in po
+    assert '"VALUE": "REVIEW_SIGNAL"' in po
+
+
+def test_look_through_reports_the_remainder_the_etf_needs():
+    grid = [{"name": n, "horizonMonths": 12, "impliedTotalReturn": r} for n, r in (("bear", -0.1), ("base", 0.1), ("bull", 0.3))]
+    th = {"A": {"name": "A", "scenarioGrid": [dict(g, impliedTotalReturn=0.5) for g in grid]},
+          "E": {"name": "E", "scenarioGrid": grid}}
+    funds = {"funds": {"E": {"issuerWeights": {"A": 0.5}, "holdingsDate": "2026-12-01"}}}
+    es = compare.summary("E", th["E"], None, {})
+    lt = compare.look_through("E", es, th, {}, {}, funds)
+    # 0.5 x 50% + 0.5 x r = 10%  ->  r = -30%, below the ETF's own bear case
+    assert lt["impliedRemainderAnnual"] == pytest.approx(-0.3) and lt["consistent"] is False
+
+
+def test_valuation_flag_catches_net_debt_after_an_equity_multiple():
+    grid = {"base": {"metric": "조정 EPS", "netCashPerShare": -9.0}, "bear": {"metric": "EV/EBITDA", "netCashPerShare": -9.0}}
+    flags = compare.valuation_flags(grid)
+    assert len(flags) == 1 and flags[0].startswith("base:")
+
+
+def test_triage_flags_are_arithmetic_warnings():
+    df = {"metrics": {"earningsYield": {"value": 0.05}, "earningsChangeToCap": {"value": 0.09}},
+          "accountingFacts": {"ni": 1.0}}
+    assert analyze.triage_flags(df) == ["EARNINGS_CHANGE_EXCEEDS_LEVEL", "THIN_VALUE_DATA"]
+    df["metrics"]["operatingCashYield"] = {"value": 0.04}
+    assert analyze.triage_flags(df) == ["EARNINGS_CHANGE_EXCEEDS_LEVEL"]

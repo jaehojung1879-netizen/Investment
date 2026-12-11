@@ -203,6 +203,77 @@ def counter_evidence(rec: dict, th: dict | None, policy: dict) -> list:
     return out
 
 
+# ---------------------------------------------------------------- common facts (economic fact units)
+FACTS: dict = {"facts": {}, "settles": {}, "checks": {}}  # filled by run() from the manifest's factChecks input
+VIEWS: dict = {}  # ticker -> [other analysts' judgments], from the manifest's analystViews input
+TRIAGE: dict = {}  # ticker -> tier-2 low-cost review entry (analyze.py triage), a review priority only
+EXTENDED: dict = {"on": False}  # integration fields; off for earlier manifests so their committed outputs reproduce
+
+
+def condition_id(ticker: str, text: str) -> str:
+    """Stable id of one thesis condition. A link in the facts ledger names this id, not a phrase, so two
+    analysts wording the same fact differently cannot leave one side's check unread by the other."""
+    return f"{ticker}:{hashlib.sha256(text.encode()).hexdigest()[:10]}"
+
+
+def load_facts(path: Path | None) -> dict:
+    out = {"facts": {}, "settles": {}, "checks": {}}
+    if not path:
+        return out
+    doc = json.loads(path.read_text())
+    for f in doc.get("facts", []):
+        out["facts"][f["factId"]] = f
+    for s in doc.get("settles", []):
+        out["settles"][s["conditionId"]] = s
+    for c in doc.get("checks", []):
+        out["checks"].setdefault(c["ticker"], []).append(c)
+    return out
+
+
+def condition_states(th: dict, facts: dict | None = None) -> list[dict]:
+    """Each condition with its id and state. FACT_VERIFICATION (a public fact) is SETTLED when every fact unit the
+    ledger links to it is VERIFIED, or by a legacy dated check; RECLASSIFIED_FUTURE when the ledger records that
+    the figure is not yet disclosed at the decision date (it is then priced as a future event, never verified);
+    CONTRADICTED when a linked fact or check contradicts it. FUTURE_EVENT never blocks a buy."""
+    facts = facts if facts is not None else FACTS
+    t = th.get("ticker")
+    conds = th.get("conditions") or []
+    types = th.get("conditionTypes") or [None] * len(conds)
+    out = []
+    for ty, text in zip(types, conds):
+        cid = condition_id(t, text)
+        st = {"id": cid, "type": ty, "text": text, "state": "OPEN" if ty == "FACT_VERIFICATION" else ty,
+              "factIds": [], "note": None}
+        link = facts["settles"].get(cid)
+        legacy = next((c for c in facts["checks"].get(t, [])
+                       if c.get("conditionPrefix") and c["conditionPrefix"] in text), None)
+        if ty == "FACT_VERIFICATION" and link:
+            st["factIds"], st["note"] = link.get("factIds", []), link.get("note")
+            found = [facts["facts"].get(f) for f in st["factIds"]]
+            if link.get("resolution") == "RECLASSIFIED_FUTURE":
+                st["state"] = "RECLASSIFIED_FUTURE"
+            elif any(f and f["status"] == "CONTRADICTED" for f in found):
+                st["state"] = "CONTRADICTED"
+            elif found and all(f and f["status"] == "VERIFIED" for f in found):
+                st["state"] = "SETTLED"
+            elif any(f and f["status"] == "VERIFIED" for f in found):
+                st["state"] = "PARTIAL"
+        elif ty == "FACT_VERIFICATION" and legacy:
+            st["note"] = legacy.get("value")
+            st["state"] = {"VERIFIED": "SETTLED", "CONTRADICTED": "CONTRADICTED"}.get(legacy["status"], "OPEN")
+        out.append(st)
+    return out
+
+
+def facts_after_thesis(th: dict, facts: dict | None = None) -> list[str]:
+    """VERIFIED fact units for this company checked after the thesis was written: the judgment has not seen them.
+    A new fact is never an automatic buy; it sends the name back for re-judgment."""
+    facts = facts if facts is not None else FACTS
+    t, as_of = th.get("ticker"), th.get("analysedOn") or th.get("asOf") or ""  # the day the judgment was made
+    return sorted(f["factId"] for f in facts["facts"].values()
+                  if f["ticker"] == t and f["status"] == "VERIFIED" and (f.get("checkedOn") or "") > as_of)
+
+
 def decide_row(rec: dict, th: dict | None, policy: dict, held: set, exited: set, as_of: str) -> dict:
     for k in LEGACY_DECISION_KEYS:
         rec.pop(k, None)
@@ -224,11 +295,18 @@ def decide_row(rec: dict, th: dict | None, policy: dict, held: set, exited: set,
         level, why, fstates = direct_level(th, policy, as_of)
         table = ("held" if t in held else "previouslyExited" if t in exited else "notHeld")
         review = any(f["state"] == "TRIGGERED" and f["onCross"] == "REVIEW" for f in fstates)
+        cstates = condition_states(th) if EXTENDED["on"] else []
+        pending = facts_after_thesis(th) if EXTENDED["on"] else []
         action = policy["directBook"]["actions"][table][str(level)]
         if review and level < 5:
             action = {"held": "HOLD_PENDING_REVIEW", "previouslyExited": "REVIEW_BEFORE_REENTRY"}.get(
                 table, "REVIEW_BEFORE_BUY")
             why = "재분석 필요(분석자 임계 초과): " + why
+        if pending and level < 5 and not review:
+            review = True
+            action = {"held": "HOLD_PENDING_REVIEW", "previouslyExited": "REVIEW_BEFORE_REENTRY"}.get(
+                table, "REVIEW_BEFORE_BUY")
+            why = "재판단 필요(논거 이후 확인된 사실 " + ", ".join(pending) + "): " + why
         direct = {"level": level, "verdict": policy["directBook"]["levels"][str(level)],
                   "action": action, "reason": why, "reviewRequired": review,
                   "status": th["status"], "evidenceSufficiency": th.get("evidenceSufficiency"),
@@ -236,9 +314,21 @@ def decide_row(rec: dict, th: dict | None, policy: dict, held: set, exited: set,
                   "falsifiers": fstates, "validUntil": th.get("validUntil"), "nextEvent": th.get("nextEvent"),
                   "independentThesis": not rec["validLegs"], "correction": th.get("correction"),
                   "priorStatus": th.get("priorStatus")}
+        if EXTENDED["on"]:
+            direct.update({"conditionStates": cstates, "factsAfterThesis": pending, "thesisAsOf": th.get("asOf"),
+                           "analysisRecord": th.get("analysisRecord")})
     cluster = (th or {}).get("cluster") or rec.get("cluster")
     if th is not None and th.get("name") and rec["name"] == t:
         rec["name"] = th["name"]
+    if t in TRIAGE and direct.get("level") is None:
+        e = TRIAGE[t]
+        direct["lowCostReview"] = {k: e.get(k) for k in ("triage", "keyVariable", "reason", "flags")}
+        direct["reason"] = f"2차 저비용 검토 {e['triage']} (판정 아님)"
+    views = VIEWS.get(t, [])
+    if views and direct.get("level") is not None:
+        direct["otherViews"] = [{**v, "sameLevel": v.get("level") == direct["level"]} for v in views]
+    elif views:
+        direct["otherViews"] = views
     return {**rec, "cluster": cluster, "groupBook": group, "directBook": direct,
             "counterEvidence": counter_evidence(rec, th, policy),
             "decisionScope": "RESEARCH_DECISION_NOT_TARGET_WEIGHT"}
@@ -350,6 +440,16 @@ def run(manifest_path: Path) -> dict:
     book = json.loads(inp["currentDirectBook"].read_text()) if inp.get("currentDirectBook") else {"held": [], "exited": []}
     held, exited = set(book.get("held", [])), set(book.get("exited", []))
 
+    EXTENDED["on"] = bool(m.get("requiresFullPopulation"))
+    FACTS.clear()
+    FACTS.update(load_facts(inp.get("factChecks")))
+    TRIAGE.clear()
+    if inp.get("lowCostReview"):
+        TRIAGE.update({e["ticker"]: e for e in json.loads(inp["lowCostReview"].read_text())["entries"]})
+    VIEWS.clear()
+    if inp.get("analystViews"):
+        for v in json.loads(inp["analystViews"].read_text())["views"]:
+            VIEWS.setdefault(v["ticker"], []).append(v)
     cand = join_candidates(k, u, notes)
     bp = k["legBreakpoints"]["ret_12_1"]["top_tercile_breakpoint"]
     idx = load_theses(m)
@@ -360,6 +460,11 @@ def run(manifest_path: Path) -> dict:
     records = kr + us + extra
     source = inp.get("discoverySnapshot")
     shared = m.get("sharedReview")
+    if (shared or m.get("requiresFullPopulation")) and (not source or not source.exists()):
+        # never fall back to a partial roster silently: the full KR Top300 / S&P 500 + Nasdaq-100 snapshot is
+        # an access-controlled input (see dataContract in the manifest)
+        raise SystemExit(f"FULL_POPULATION_INPUT_MISSING: {m['inputs'].get('discoverySnapshot')} is not present here; "
+                         "the decision ledger needs the full snapshot and is not produced from a partial roster")
     if source:
         snapshot = parse(source)
         if shared:
@@ -403,6 +508,7 @@ def run(manifest_path: Path) -> dict:
                               "eligible": r["discoveryFacts"]["eligible"],
                               "thesis": (idx.get(r["ticker"]) or {}).get("status"),
                               "level": r["directBook"]["level"], "action": r["directBook"]["action"],
+                              "lowCostReview": (r["directBook"].get("lowCostReview") or {}).get("triage"),
                               "thesisSummary": thesis_summary(idx.get(r["ticker"]))} for r in regional]}
         else:
             pend = [r for r in rows if r["region"] == region and r["groupBook"]["member"]
@@ -441,7 +547,12 @@ def run(manifest_path: Path) -> dict:
         "counts": {"rows": len(rows), "kr": sum(r["region"] == "KR" for r in rows),
                    "us": sum(r["region"] == "US" for r in rows), "independentOnly": len(extra),
                    "byLevel": {str(lv): sum(r["directBook"]["level"] == lv for r in rows) for lv in (1, 2, 3, 4, 5)},
-                   "groupOnly": sum(r["directBook"]["action"] == "GROUP_ONLY" for r in rows)},
+                   "groupOnly": sum(r["directBook"]["action"] == "GROUP_ONLY" for r in rows),
+                   **({} if not EXTENDED["on"] else {"conditionStates": {k: sum(c["state"] == k for r in rows for c in r["directBook"].get("conditionStates", []))
+                                       for k in ("OPEN", "PARTIAL", "SETTLED", "RECLASSIFIED_FUTURE", "CONTRADICTED")},
+                   "lowCostReview": {c: sum((r["directBook"].get("lowCostReview") or {}).get("triage") == c for r in rows)
+                                     for c in sorted({e["triage"] for e in TRIAGE.values()})},
+                   "reJudgmentPending": sorted(r["ticker"] for r in rows if r["directBook"].get("factsAfterThesis"))})},
         "clusterOverlapAmongLevel1And2": {c: ts for c, ts in sorted(clusters.items()) if len(ts) > 1},
         "reviewQueue": q, "recheck": recheck, "diffVsPrevious": diff, "rows": rows,
         **({"selectionLedger": ledger} if ledger is not None else {}),
@@ -496,7 +607,37 @@ def main(argv=None) -> None:
     od.mkdir(parents=True, exist_ok=True)
     (od / "decisions.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     (od / "DECISIONS-ko.md").write_text(report(out))
+    pub = json.loads(mp.read_text()).get("publicOutput")
+    if pub:
+        pd_ = ROOT / pub
+        pd_.mkdir(parents=True, exist_ok=True)
+        po = public_view(out)
+        (pd_ / "decisions.json").write_text(json.dumps(po, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+        (pd_ / "DECISIONS-ko.md").write_text(report(po))
     print(json.dumps(out["counts"], ensure_ascii=False))
+
+
+PRIVATE_ROW_KEYS = ("discoveryFacts",)
+
+
+def public_view(out: dict) -> dict:
+    """The decision ledger without per-name values derived from the access-controlled snapshot (metric values,
+    ranks, percentiles, accounting facts). Route names, statuses, theses, levels and actions stay; the private
+    snapshot's sha256 stays in inputs so anyone holding it can reproduce the full ledger."""
+    po = json.loads(json.dumps(out))
+    for r in po["rows"]:
+        df = r.pop("discoveryFacts", None)
+        if df is not None:
+            r["discoveryRoutes"] = {k: v.get("status") for k, v in (df.get("discovery") or {}).items()}
+            r["eligible"] = df.get("eligible")
+    for led in (po.get("selectionLedger") or {}).values():
+        for e in led["rows"]:
+            e["routes"] = [{"route": x["route"], "status": x.get("status")} for x in e["routes"]]
+    for reg, items in (po.get("reviewQueue") or {}).items():
+        po["reviewQueue"][reg] = [{k: v for k, v in x.items() if k in ("ticker", "name", "routes", "reason", "region")}
+                                  for x in items]
+    po["redaction"] = "PUBLIC_VIEW: snapshot-derived per-name values removed; full ledger in the private output"
+    return po
 
 
 if __name__ == "__main__":

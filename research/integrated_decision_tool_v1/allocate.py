@@ -122,16 +122,19 @@ FACT_CHECKS: dict = {}  # ticker -> [check]; filled by context() from the manife
 
 
 def open_conditions(th: dict) -> list[tuple[str | None, str, dict | None]]:
-    """(type, text, check) for every condition; a FACT_VERIFICATION condition is closed only by a dated, sourced
-    check (fact-checks file) that VERIFIED it. A CONTRADICTED check keeps it open and is reported."""
-    types = th.get("conditionTypes")
-    conds = th.get("conditions") or []
-    if types is None:  # v1 thesis: untyped prose conditions cannot be told apart, so none qualifies
-        types = [None] * len(conds)
+    """(type, text, check) for every condition, from decide.condition_states (the common facts ledger). A
+    FACT_VERIFICATION condition is closed (type None) only when its linked fact units are all VERIFIED or a legacy
+    dated check verified it; one the ledger reclassified as not yet disclosed is priced as a FUTURE_EVENT; a
+    contradicted one is reported through its check."""
     out = []
-    for ty, text in zip(types, conds):
-        chk = next((c for c in FACT_CHECKS.get(th.get("ticker"), []) if c["conditionPrefix"] in text), None)
-        out.append((None if ty == "FACT_VERIFICATION" and chk and chk["status"] == "VERIFIED" else ty, text, chk))
+    facts = {**DECIDE.FACTS, "checks": FACT_CHECKS}  # FACT_CHECKS == DECIDE.FACTS["checks"] after context()
+    facts.setdefault("facts", {})
+    facts.setdefault("settles", {})
+    for st in DECIDE.condition_states(th, facts):
+        chk = {"status": "CONTRADICTED"} if st["state"] == "CONTRADICTED" else (
+            {"status": "VERIFIED"} if st["state"] == "SETTLED" else None)
+        ty = {"SETTLED": None, "RECLASSIFIED_FUTURE": "FUTURE_EVENT"}.get(st["state"], st["type"])
+        out.append((ty, st["text"], chk))
     return out
 
 
@@ -437,9 +440,9 @@ def context(manifest_path: Path) -> dict:
     prices = {t: v["close"] for t, v in json.loads((ROOT / m["inputs"]["prices"]).read_text())["closes"].items()}
     k4 = {h["ticker"]: h for h in parse(ROOT / m["inputs"]["krGroupBook"])["holdings"]}
     FACT_CHECKS.clear()
-    if m["inputs"].get("factChecks"):
-        for c in json.loads((ROOT / m["inputs"]["factChecks"]).read_text())["checks"]:
-            FACT_CHECKS.setdefault(c["ticker"], []).append(c)
+    DECIDE.FACTS.clear()
+    DECIDE.FACTS.update(DECIDE.load_facts(ROOT / m["inputs"]["factChecks"] if m["inputs"].get("factChecks") else None))
+    FACT_CHECKS.update(DECIDE.FACTS["checks"])
     return {"manifest": m, "asOf": m["asOf"], "alloc": policy["allocation"], "policy": policy,
             "rows": {r["ticker"]: r for r in dec["rows"]}, "theses": DECIDE.load_theses(m), "prices": prices,
             "k4": k4, "decisionsSha": DECIDE.sha256(ROOT / m["output"] / "decisions.json")}
@@ -627,6 +630,10 @@ def main(argv=None) -> None:
             rb[region] = rebalance_from(st, ctx, held_direct=kept)
         out["rebalanceFromPrevious"] = {"source": prev["path"], "note": prev["note"], **rb}
     (od / "model-portfolios.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    if ctx["manifest"].get("publicOutput"):  # prices, theses and weights only; nothing from the private snapshot
+        pd_ = ROOT / ctx["manifest"]["publicOutput"]
+        pd_.mkdir(parents=True, exist_ok=True)
+        (pd_ / "model-portfolios.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     print(json.dumps({r: [(p["capital"], p["namesHeld"], p["cashAfterPct"]) for p in ps]
                       for r, ps in out["portfolios"].items()}, ensure_ascii=False))
 
