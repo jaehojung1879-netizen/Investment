@@ -86,6 +86,35 @@ def test_support_without_primary_source_sufficiency_stays_conditional():
     assert row["directBook"]["level"] == 2
 
 
+def test_reconciliation_reuses_economic_facts_by_id_and_keeps_future_events_separate():
+    original = "Open the filing and estimate the eventual payout"
+    thesis = {**_th("SUPPORT", "SUFFICIENT"), "conditions": [original], "conditionTypes": ["FACT_VERIFICATION"]}
+    index = {"SYN_A": thesis}
+    definition = {"id": "balance.common_units", "value": 52, "unit": "shares", "period": "2026Q3",
+                  "availableOn": "2026-11-02", "source": "https://example.com/quarterly", "state": "VERIFIED"}
+    item = {"facts": [definition], "note": "decompose the prior condition", "bindings": {"0": {
+        "conditionSha256": DECIDE.condition_digest(original), "replaces": [
+            {"kind": "FACT_VERIFICATION", "text": "Observed common units", "factIds": ["balance.common_units"]},
+            {"kind": "FUTURE_EVENT", "text": "Board declares the payout", "factIds": []}]}}}
+    bundle = {"schema": "decision-fact-reconciliation-v1", "asOf": AS_OF, "companies": {"SYN_A": item}}
+    DECIDE.apply_fact_reconciliation(index, bundle, AS_OF)
+    assert index["SYN_A"]["conditions"] == ["Board declares the payout"]
+    assert DECIDE.direct_level(index["SYN_A"], POLICY, AS_OF)[0] == 1
+
+    misses = copy.deepcopy(bundle)
+    misses["companies"]["SYN_A"]["facts"][0]["state"] = "UNVERIFIED"
+    index = {"SYN_A": thesis}
+    DECIDE.apply_fact_reconciliation(index, misses, AS_OF)
+    assert DECIDE.direct_level(index["SYN_A"], POLICY, AS_OF)[0] == 2
+
+    with pytest.raises(ValueError, match="Stale legacy condition"):
+        DECIDE.apply_fact_reconciliation({"SYN_A": {**thesis, "conditions": ["changed"]}}, bundle, AS_OF)
+    future = copy.deepcopy(bundle)
+    future["companies"]["SYN_A"]["facts"][0]["availableOn"] = "2026-12-10"
+    with pytest.raises(ValueError, match="Unusable primary fact"):
+        DECIDE.apply_fact_reconciliation({"SYN_A": thesis}, future, AS_OF)
+
+
 def test_triggered_falsifier_exits_a_held_name_and_unknown_never_triggers():
     f = {"id": "F", "metric": "m", "comparator": "<", "threshold": 5, "unit": "", "source": "", "checkAt": ""}
     held = {"SYN_A"}

@@ -47,6 +47,7 @@ PEERS = {
                          "margin repair and cash normalisation; product cycles"),
 }
 ETF = {"KR": ["069500.KS"], "US": ["SPY", "QQQ", "SPMO"]}
+CASES = ("bear", "base", "bull")
 
 
 def _load(name: str, path: Path):
@@ -158,6 +159,87 @@ def summary(ticker: str, th: dict | None, row: dict | None, closes: dict) -> dic
     return out
 
 
+def matched_cases(m: dict, theses: dict, closes: dict) -> dict:
+    """Price the retained cash-flow paths on shared dates and portfolio.py's research cost basis."""
+    spec = m["integratedReview"]
+    with (ROOT / m["inputs"]["commonValuations"]).open() as f:
+        archive = json.load(f)
+    if archive["asOf"] > m["asOf"]:
+        raise ValueError("Future common valuation assumptions")
+    sys_path = str(ROOT)
+    import sys
+    if sys_path not in sys.path:
+        sys.path.insert(0, sys_path)
+    from research.integrated_decision_tool_v1.codex_paired_review import net
+    result = {}
+    for t in sorted(theses.keys() | archive["netAnnualIRR24m"].keys()):
+        market = "KR" if t.endswith(".KS") or t == "CASH_KRW" else "US"
+        quote = closes.get(t) or {}
+        quote_day = spec["quoteDates"][market]
+        row = {"price": quote.get("close"), "priceDate": quote.get("date"), "currency": "KRW" if market == "KR" else "USD",
+               "market": market, "paths": {}}
+        result[t] = row
+        if t in {"CASH_KRW", "CASH_USD"}:
+            row["paths"]["24"] = {"basis": "RETAINED_AFTER_TAX_CASH_RATE", "netAnnualIRR": archive["netAnnualIRR24m"][t]}
+            continue
+        if quote.get("date") != quote_day or not quote.get("close") or quote.get("currency") != row["currency"]:
+            row["unavailable"] = "NO_MATCHING_QUOTE"
+            continue
+        th = theses.get(t) or {}
+        grid = {s["name"]: s for s in th.get("scenarioGrid") or []}
+        for months in (12, 24, 36, 48, 60):
+            valid = all(s in grid and grid[s].get("horizonMonths") == months
+                        and isinstance(grid[s].get("impliedPrice"), (float, int))
+                        and grid[s]["impliedPrice"] >= 0
+                        and isinstance(grid[s].get("cumulativeDistributionsPerShare"), (float, int))
+                        and grid[s]["cumulativeDistributionsPerShare"] >= 0 for s in CASES)
+            if valid:
+                flows = {s: [grid[s]["impliedPrice"], [grid[s]["cumulativeDistributionsPerShare"] / (months / 12)]
+                             * (months // 12)] for s in CASES}
+                row["paths"][str(months)] = {"basis": "NATIVE_HORIZON", "cashFlows": flows}
+        archive_case = archive["caseInputs"].get(t)
+        if archive_case:
+            basis = archive["basis"][t]
+            bridge = basis.get("horizonBridge", "")
+            quality = ("DIAGNOSTIC_FLAT_EXTENSION" if bridge.startswith("Held the old 12-month") else
+                       "RECONCILED_MATCHED_PATH" if not bridge or bridge == "Original 24-month path" else "EXPLICIT_BRIDGE")
+            row["paths"]["24"] = {"basis": quality, "provenance": basis,
+                                  "cashFlows": {s: v for s, v in archive_case.items()
+                                                if len(v[1]) == 2 and v[0] >= 0}}
+        for path in row["paths"].values():
+            path["netAnnualIRR"] = {s: net(t, quote["close"], end, payouts, m["asOf"])
+                                    for s, (end, payouts) in path["cashFlows"].items()}
+    months = str(spec["comparisonMonths"])
+    for ticker, row in result.items():
+        path = row["paths"].get(months, {})
+        flows = path.get("cashFlows", {})
+        if not flows or path["basis"] == "DIAGNOSTIC_FLAT_EXTENSION":
+            continue
+        alternatives = [*ETF[row["market"]], "CASH_KRW" if row["market"] == "KR" else "CASH_USD"]
+        hurdle = max((result.get(symbol, {}).get("paths", {}).get(months, {})
+                      .get("netAnnualIRR", {}).get("base", -1) for symbol in alternatives), default=-1)
+        if hurdle <= -1 or ticker in alternatives:
+            continue
+        path["breakEvenVsBestAlternative"] = {}
+        for case in ("base", "noRerating", "alternativeEPSDenominator"):
+            if case not in flows:
+                continue
+            exit_value, payouts = flows[case]
+            low, high = 0.0, exit_value + sum(payouts) + row["price"]
+            for _ in range(48):
+                price = (high + low) / 2
+                if net(ticker, price, exit_value, payouts, m["asOf"]) >= hurdle:
+                    low = price
+                else:
+                    high = price
+            path["breakEvenVsBestAlternative"][case] = round(low, 4)
+    return {"evidence": "AFTER_TAX_SCENARIOS_NOT_PROBABILITY_WEIGHTED", "quoteDates": spec["quoteDates"],
+            "fx": "local currency; constant FX within a market; no diversification benefit assumed across KRW/USD",
+            "tax": {"KR": {"capitalGains": 0, "income": .154}, "US": {"capitalGains": .22, "income": .15},
+                    "note": "research marginal rates; no exemptions or loss offset; dated costs from portfolio.cost_rates"},
+            "commonMonths": spec["comparisonMonths"], "assets": result}
+
+
 def run(manifest: Path) -> dict:
     m = json.loads(manifest.read_text())
     global DEC
@@ -182,7 +264,8 @@ def run(manifest: Path) -> dict:
     return {"schema": "peer-comparison-v2", "asOf": m["asOf"], "unit": "ANNUAL_RATE",
             "commonHorizonMonths": COMMON_HORIZON,
             "evidenceClass": "ANALYST_SCENARIOS_RESTATED_NOT_EXPECTED_RETURNS", "groups": groups,
-            "etfLookThroughConsistency": lt, "valuationFlags": flags}
+            "etfLookThroughConsistency": lt, "valuationFlags": flags,
+            **({"matched": matched_cases(m, idx, closes)} if m.get("integratedReview") else {})}
 
 
 def report(out: dict) -> str:
@@ -213,6 +296,18 @@ def report(out: dict) -> str:
                      f"{h24(s['base'].get('at24'))} | {req[:60]} | "
                      f"{s.get('cyclePosition') or ''} | {s.get('openFactChecks') or 0} |")
         L.append("")
+    if "matched" in out:
+        m = out["matched"]
+        L += [f"## {m['commonMonths']}개월 공통 세후 시나리오", "",
+              "| 종목 | 종가 | 경로 | 약세 | 기준 | 강세 | 배수 확대 제외 |",
+              "|---|---:|---|---:|---:|---:|---:|"]
+        for ticker, asset in m["assets"].items():
+            path = asset["paths"].get(str(m["commonMonths"]))
+            if path is None:
+                continue
+            rr = path["netAnnualIRR"]
+            L.append(f"| {ticker} | {asset['price'] or ''} | {path['basis']} | "
+                     f"{pct(rr.get('bear'))} | {pct(rr.get('base'))} | {pct(rr.get('bull'))} | {pct(rr.get('noRerating'))} |")
     L += ["## ETF와 구성 종목 분석의 일관성", "",
           "ETF 기준 시나리오(연) = Σ 구성 비중 × 분석된 구성 종목 기준(연) + 나머지 비중 × 나머지가 내야 하는 수익. "
           "나머지 수익이 ETF 자신의 약세~강세 범위를 벗어나면 두 분석이 서로 맞지 않는다.", "",

@@ -405,6 +405,9 @@ def discovery_packet(ctx, r, price, method, alternatives, etf, reason, *, includ
              "alternatives": alternatives, "comparisonMonths": 24,
              "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
              "industryMethod": method}
+    if ctx["manifest"].get("integratedReview"):
+        facts["reconciledFacts"] = (r.get("directBook", {}).get("factReconciliation") or {}).get("facts", [])
+        facts["economicTriage"] = r.get("economicTriage")
     packet = {"schema": "analysis-packet-discovery-v4", "asOf": ctx["asOf"], "ticker": ticker,
               "name": r["name"], "region": r["region"], "assetType": "ETF" if etf else "STOCK",
               "commonFacts": facts, "commonFactsSha256": d.stamp(facts), "priceRef": facts["priceRef"],
