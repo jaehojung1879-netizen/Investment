@@ -50,3 +50,31 @@ def test_same_fact_packet_through_both_arms(monkeypatch, tmp_path):
     assert any(x["id"] == "VALUE_PRICE_VS_CASH_EARNINGS_BOOK" for x in treated["research"]["evidence"])
     assert Path(analyze.run_record_dir(ctx)).parent == tmp_path
     assert json.dumps(treated, allow_nan=False)
+
+
+def test_v5_arms_share_portfolio_prior_horizon_and_budget(monkeypatch):
+    sample = row("A", .2)
+    sample["discovery"] = {}
+    snapshot = {"asOf": "2026-12-09", "schema": "independent-opportunity-snapshot-v4", "rows": [sample]}
+    row_a = decide.merge_opportunity_snapshot([], snapshot, "2026-12-10", retain_earlier=True)[0]
+    direct = {"ticker": "A", "weight": .1, "qty": 1, "price": 50}
+    held = {"asOf": "2026-12-10", "capital": 500, "lines": [direct, {"ticker": "SPY", "weight": .8}]}
+    memo = {"thesis": "Prior economics"}
+    ctx = {"asOf": "2026-12-10", "rows": {"A": row_a}, "prices": {"closes": {"A": {"close": 50}}},
+           "manifest": {"inputs": {"discoverySnapshot": "private.json"}, "sharedReview": {
+               "referenceCapital": {"US": 500}, "comparisonMonths": 24, "budget": {"webFetchLimit": 0}}},
+           "referenceHoldings": {"US": [held]}, "referenceFunds": {"asOf": "2026-12-09",
+                                      "funds": {"SPY": {"issuerWeights": {"A": .05}}}},
+           "discovery": discovery, "theses": {"A": memo}}
+    monkeypatch.setitem(analyze.ARM, "knowledge", True)
+    with_k = analyze.packet(ctx, "A")
+    monkeypatch.setitem(analyze.ARM, "knowledge", False)
+    control = analyze.packet(ctx, "A")
+    removed = with_k.pop("applicableKnowledge")
+    assert removed and control.pop("applicableKnowledge") == []
+    assert with_k == control
+    assert control["commonFacts"]["referenceHoldings"]["direct"] == [direct]
+    assert control["commonFacts"]["priorThesis"] == memo
+    assert abs(control["commonFacts"]["indirectWeights"]["SPY"] - .04) < 1e-12
+    assert control["commonFacts"]["comparisonMonths"] == 24
+    assert control["commonFacts"]["comparativeBudget"]["webFetchLimit"] == 0

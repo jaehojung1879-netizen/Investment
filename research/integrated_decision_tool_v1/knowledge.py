@@ -50,7 +50,7 @@ def applicable(row: dict, method: str, routes: list[dict], look_through: float |
         out.append(("PRICE_MOMENTUM_12_1", "found by the momentum route"))
     elif mom is not None and mom < 0:
         out.append(("PRICE_MOMENTUM_12_1", f"12-1 return {mom:+.1%}: the price may know something the filings do not"))
-    if method in STRUCTURAL_METHODS or rids & {"KR_EARNINGS_CHANGE", "KR_CONTRARIAN"}:
+    if method in STRUCTURAL_METHODS or rids & {"KR_EARNINGS_CHANGE", "KR_CONTRARIAN", "US_EARNINGS_CHANGE", "US_CONTRARIAN"}:
         out.append(("STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS",
                     f"industry method {method}" if method in STRUCTURAL_METHODS else "found by an earnings-path route"))
     if "KR_VALUE" in rids or "KR_CONTRARIAN" in rids:
