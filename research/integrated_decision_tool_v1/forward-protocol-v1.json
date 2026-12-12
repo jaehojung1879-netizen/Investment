@@ -1,0 +1,56 @@
+{
+ "schema": "forward-protocol-v1",
+ "state": "DRAFT_PENDING_CANONICAL_INTEGRATION",
+ "decisionDate": "2026-12-12",
+ "analysisQuoteDate": {"KR": "2026-12-11", "US": "2026-12-11"},
+ "frozenExperiment": "research/integrated_decision_tool_v1/out-claude-20261212/FROZEN-20261212.json",
+ "arms": {
+  "A_MARKET_ETF": {"KR": "069500.KS", "US": "SPY", "role": "benchmark"},
+  "B_STRATEGY_ETF": {"US": ["SPMO", "QQQ", "SPY 80 / SPMO 20"], "KR": "none with research evidence", "role": "investable alternatives"},
+  "C_QUANT_ONLY": {"role": "preserved quant books in their original construction; implementation result, not the academic premium"},
+  "D_GENERAL_AI": {"role": "REFERENCE_ONLY unless SAME_DAY_AUTONOMOUS",
+                   "rule": "a general-AI book decided on another date and repriced is ARCHIVED_REPRICED: kept, shown, never scored against E. It is scored only if run on the same decision date, with web only, no repository, and its budget class stated (free-form or budgeted)."},
+  "E_MINUS_KNOWLEDGE": {"role": "knowledge control", "rule": "same facts, prompt, model, web budget, validator and allocation policy as E; only the research knowledge packet is absent"},
+  "E_INTEGRATED": {"role": "the policy under test (research knowledge + quant discovery + AI analysis + allocation + rebalancing)"},
+  "E_INTEGRATED_WIDE": {"role": "sizing sensitivity (10% per name / 40% direct), not a separate claim"}
+ },
+ "comparisons": {
+  "systemValue": "E vs A and E vs B (is the system worth running over the ETF)",
+  "aiLayer": "E vs C",
+  "generalAi": "E vs D only when D is SAME_DAY_AUTONOMOUS",
+  "knowledgeIncrement": "E vs E_MINUS_KNOWLEDGE, paired by date"
+ },
+ "accounting": {
+  "capital": {"KR": 100000000, "US": 30000, "note": "1천만/5천만/3억원 and $10k/$100k books test integer-share feasibility only; they are not scored"},
+  "currency": "each market is scored in its own currency against its own A; FX moves every arm of a market alike and cannot change the within-market ranking. A combined KRW view uses one named daily FX series stated in the tape",
+  "execution": "targets are decided on the analysis closes; quantities are filled at the close of the first regular session whose closing auction is still ahead when the decision is final (market-on-close). Never at the analysis price, never retroactively (shadow_paths.execution_marks).",
+  "marks": "official daily close of each session, same source for every arm",
+  "costs": "portfolio.cost_rates: REALISTIC_COSTS commission + half spread, dated Korean securities transaction tax on sells, Korean ETFs exempt",
+  "taxes": {"KR_dividend_withholding": 0.154, "US_dividend_withholding": 0.15, "US_realised_gain": 0.22, "KR_listed_equity_gain": 0.0,
+            "note": "the annual KRW 2.5m overseas-gain deduction is ignored (overstates tax, equally across US arms)"},
+  "dividends": "entitlement on the ex-date, cash on the payment date net of withholding; cash stays cash until the next rebalance in every arm",
+  "corporateActions": "splits and bonus issues adjust quantity; a merger or exchange uses the cited disclosed terms; a delisting without cited consideration blocks that market's path (no zero fill, no last-price exit)",
+  "missingMark": "a held name without a mark stops that arm on that date; it is never filled with zero or carried silently"
+ },
+ "symmetry": [
+  "the 2026-12-11 analyses of E and E-K are frozen; neither is re-run to improve it",
+  "a fact verified later (DART, SEC) enters common facts and applies to both arms at once",
+  "a correction is a new overlay naming the frozen file and field it corrects; the original stays and is reported beside it",
+  "re-analysis is triggered by the same events for both arms (new primary disclosure, falsifier crossed, price threshold) and uses the same budget",
+  "rebalancing uses policy v3 for every AI arm: no switch for a better candidate alone; the switch gain must exceed cost, tax and uncertainty"
+ ],
+ "evaluation": {
+  "netExcessReturn": {"horizonsMonths": [6, 12, 24, 36, 48, 60],
+                      "metrics": ["net, pre-tax and gross return", "CAGR", "gap to A", "maximum drawdown", "Sharpe (zero rf)",
+                                  "turnover", "regime-split relative wealth", "name and industry attribution", "analysis cost charged to the arm"],
+                      "tool": "shadow_paths.evaluate --accounting-tape (OWNER_ACTIVATED tape; activation must follow the decision date)"},
+  "forecastAccuracy": {"register": "research/integrated_decision_tool_v1/out-claude-20261212/forecast-register.json",
+                       "rule": "when a forecast metric for its period is disclosed, record realised vs bear/base/bull per arm and each falsifier's realised side; scored separately from returns"},
+  "knowledgeContribution": "for every inference the knowledge packet changed (knowledgeEffects CHANGED_JUDGMENT), record whether E ended closer to the realised value than E-K; a changed judgment is not counted as a better one",
+  "earlyResults": "first 6-12 months are exploratory observations, not alpha"
+ },
+ "notApproved": ["real trades", "real asset weights", "production", "main merge"],
+ "pending": ["Codex canonical integration of the E/E-K overlays and the four disagreements", "DART and SEC fact checks",
+             "net-cash basis and ETF repricing check", "start book at the first executable session after finalisation",
+             "owner go-ahead for the ledger write"]
+}

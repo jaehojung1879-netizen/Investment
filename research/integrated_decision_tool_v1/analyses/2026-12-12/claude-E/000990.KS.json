@@ -1,0 +1,593 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "수요처는 AI 데이터센터, 로봇, ESS, 차량용 전력관리 IC다. 2027년 클린룸 증설 1단계(+11K wpm)가 끝나면 물량이 늘고, 2028년 2단계가 이어진다. 2027년 1~2회 단가를 인상하면 매출이 늘어난다. 반면 감가상각비가 늘어(삼성증권이 2027년 하반기 감가상각비 추정을 올림) 영업이익률은 21~24%에 머문다. 영업현금흐름(TTM 4,391억원)에서 설비투자(2026년 계획 4,177억원)와 비반도체 투자(신사동 AI 엣지 데이터센터 부지 1,473억원)를 빼면 주주에게 남는 현금이 크게 줄어든다. 주주에게는 배당 약 810원/주, 자사주 신탁 420억원(80% 소각), 주주환원율 30% 이상 정책으로 돌아간다.",
+  "changesVsPrior": "이전 판단이 없는 첫 분석이다(priorThesis null). 검증 오류를 반영해 F3의 관측값(공시일 미확인 2차 보도 값)을 null로 바꿨고, 사건형 성격의 F4는 risks로 옮겼다. 시나리오, 상태, 숫자는 바꾸지 않았다.",
+  "cluster": "KR_SEMICONDUCTOR_NON_MEMORY",
+  "conditions": [
+   {
+    "by": "다음 분석 라운드 (DART 20261113001333)",
+    "text": "2026년 3분기 분기보고서에서 차입금(단기·장기·리스)과 금융자산 구성(단기 운용분과 지분투자)을 확인해 순현금/주를 확정한다. 같은 보고서의 9월 말 금융자산 합계로 F3의 관측값도 채운다. 시나리오의 12,000~20,000원/주는 추정이다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "다음 분석 라운드",
+    "text": "FY2025 결산 주당 배당금과 2026년 배당 정책을 DART 현금배당결정 공시로 확인한다. 현재 값은 investing.com의 810원이다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02",
+    "text": "FY2026 4분기 실적(삼성 추정 매출 4,210억원, 영업이익 1,113억원)과 2027년 단가 인상 실행 여부.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "미정",
+    "text": "김준기 창업회장 위장계열사 고발·행정소송 결과와 국민성장펀드 7,500억원 집행 여부.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027 하반기",
+    "text": "1단계 +11K wpm 증설 가동과 가동률 유지(회사의 2026년 예상 98%).",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 7.4,
+   "metric": "현금 제외 P/E = (주가 − 추정 순현금/주 18,000원) / NTM 핵심 EPS",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 7950,
+   "requiredToMatchEtf": "KODEX 200의 24개월 기준 수익률 +5.87%를 따라가려면 2028년 말 주가가 약 81,100원이어야 한다. 누적 배당 약 1,700원을 빼면 79,400원이다. 오늘과 같은 현금 제외 7.5배와 순현금 17,000원/주를 가정하면, FY2029 핵심 EPS가 약 8,320원이어야 한다. 이는 핵심 순이익 약 3,540억원, 영업이익 약 4,700억원에 해당한다. 2026E 영업이익 약 3,735억원(9개월 2,622억원 + 삼성증권 4분기 추정 1,113억원)보다 약 26% 높은 수준이다. 즉 증설 1·2단계와 2027년 단가 인상이 감가상각비 증가와 원화 강세를 이겨내고 영업이익률 약 22%를 유지해야 한다."
+  },
+  "currentState": "2026년 3분기 연결 매출은 4,034억원(+14% YoY), 영업이익은 900억원(영업이익률 22.3%), 순이익은 225억원(−75% YoY)이다. 순이익이 급감한 원인은 DB글로벌칩 부진, DB월드 중단사업 손실(9개월 누적 −441억원), 외환·금융투자 손실이다. 별도 기준 영업이익은 980억원, EBITDA는 1,383억원이다. 9개월 누적 영업이익은 2,622억원(+24%)이다. 주가는 10월 2일 140,800원이었고, 실적 발표 당일 16% 넘게 떨어진 뒤 76,600원이 됐다. 하락 요인은 실적 미달, 김준기 창업회장의 위장계열사 고발과 행정소송, 국민성장펀드 7,500억원 투입 보류, 그룹 데이터센터 사업용 부동산 매입이다. 11월 18일에는 보통주 59.2만주(1.36%) 소각과 420억원 자사주 신탁을 결의했다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "설비투자는 2026년 계획이 4,177억원이며 3분기까지 2,295억원을 집행했다. 2027~28년에도 증설 1·2단계와 200K wpm 인프라 때문에 연 4,000억~5,000억원으로 가정했다. 따라서 TTM 영업현금흐름 4,391억원은 거의 전부 재투자된다. 패킷의 freeCashYield 6.9%(capex 2,123억원 기준)는 향후 2년 FCF를 과대평가한다. 비반도체 투자로 신사동 부지 1,473억원과 미공시 데이터센터 구축비가 더해진다. 희석 요인으로는 신규 취득 자사주의 20%가 임직원 보상에 쓰인다. 전환증권은 확인하지 못했다. 보통주는 약 4,353만주에서 59.2만주를 소각해 약 4,294만주가 되며, 2028년 말 약 4,250만주로 가정했다.",
+  "discovery": {
+   "routes": [
+    "KR_VALUE"
+   ],
+   "whyDiscovered": "업종 내 순위로 발견됐다. freeCashYield 6.9%(업종 89백분위), earningsYield 8.5%(86백분위), operatingCashYield 13.3%(86백분위)다. 실제 회계 내용을 보면 두 신호가 반대 방향으로 왜곡돼 있다. earningsYield의 순이익 2,809억원(TTM, 연결)에는 중단사업 손실(9개월 −441억원)과 외환·금융투자 손실이 섞여 있어, 계속사업 이익 기준 수익률은 약 10%로 더 높다. 반면 freeCashYield의 capex 2,123억원에는 2026년 계획 4,177억원과 2027~28년 증설이 반영되지 않아, 향후 2년 FCF 수익률은 0~3%로 낮다. 따라서 '현금 창출 대비 싸다'는 신호는 '재투자가 큰 이익 대비 싸다'로 읽어야 한다. 이 순위는 분석할 이유이지 매수 근거가 아니다. momentum121 +44.7%(10/30 기준)는 실적 발표 당일 16% 넘는 급락과 12월 KOSPI 급락 이전의 값이라 이미 낡았다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "증권사 추정(9월 기준 2027E 영업이익 5,000억원대)과 주가가 반영한 이익(2029년 영업이익 약 4,700억원) 사이 차이가 크다. 다만 그 추정은 3분기 실적 미달과 환율 하락 전에 나온 수치다. 삼성증권은 11월에 2027년 추정과 2027E BVPS(67,590원)를 낮췄다. 실제 갭은 이익 추정보다 자본 배분에 대한 신뢰다. 신사동 부동산 1,473억원은 현재 시가총액의 약 4.5%다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02 (FY2026 4분기 잠정실적)",
+    "comparator": "<",
+    "id": "F1_CONSOL_OPM",
+    "metric": "분기 연결 영업이익률",
+    "observed": 0.223,
+    "observedDisclosedOn": "2026-11-12",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기·연간 보고서 / 잠정실적 공시",
+    "threshold": 0.17,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "비율"
+   },
+   {
+    "checkAt": "2027-02 (FY2026 4분기 잠정실적)",
+    "comparator": "<",
+    "id": "F2_SEPARATE_OP",
+    "metric": "별도(파운드리) 분기 영업이익",
+    "observed": 98000000000,
+    "observedDisclosedOn": "2026-11-12",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 잠정실적 공시 / IR 자료",
+    "threshold": 80000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "2027-03 (FY2026 사업보고서)",
+    "comparator": "<",
+    "id": "F3_FINANCIAL_ASSETS",
+    "metric": "연결 현금 및 단기금융자산 합계(금융자산)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 분기보고서 재무상태표",
+    "threshold": 800000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "1단계 증설 가동과 2027년 상반기 이익률을 확인하는 기간이다. 영업이익률이 22% 이상 유지되면 현금 제외 7배대는 낮은 배수다.",
+   "24": "기준 기간이다. 기준 시나리오는 +7.6%로 KODEX 200 기준치(+5.9%)를 1.7%p 웃돌 뿐이며 오차 범위 안이다. 하방(−42%)은 ETF 하방(−11%)보다 훨씬 크다.",
+   "36": "2단계 증설과 200K wpm 인프라 투자가 주주 현금으로 바뀌는지가 관건이며, 자본 배분 기록에 따라 결과가 갈린다.",
+   "6": "단기 촉매는 4분기 실적(삼성 추정 영업이익 1,113억원)과 2027년 단가 인상 공지다. 그러나 지배구조 관련 법적 절차와 원화 강세 때문에 방향을 판단하기 어렵다. 6개월 판단을 뒷받침할 근거는 없다.",
+   "60": "8인치 업황 한 주기를 포함하는 기간이다. 중국 8인치 증설과 SiC/GaN 전환 성공 여부가 결과를 좌우하므로 지금의 근거로는 판단할 수 없다."
+  },
+  "industryMethod": "GENERIC를 8인치 특화 파운드리(전력반도체 BCD·이미지센서·DDI)에 맞게 적용했다. 지표는 기간 말 NTM의 계속사업 '핵심 EPS'다. 핵심 EPS는 영업이익×(1−유효세율 22%)에서 종속회사(DB글로벌칩 등) 손실을 빼고 희석 주식 수로 나눈 값이다. 금융수익과 외환손익은 넣지 않는다. 배수는 현금을 뺀 P/E로 적용하고 순현금/주는 따로 더한다. 순현금 이자가 EPS와 순현금에 두 번 들어가지 않게 하기 위해서다. 중단사업(DB월드 합금철)과 외환·금융투자손익은 일회성 또는 비경상 항목으로 분리했다.",
+  "industryStructure": "8인치 특화 파운드리는 세계적으로 소수 업체가 공급한다(TSMC 구형 라인, UMC, VIS, Tower, SMIC, Hua Hong, DB하이텍). 8인치 장비가 새로 거의 생산되지 않아 공급 증설이 느리고 가격 규율이 비교적 유지된다. 다만 중국 업체(Hua Hong, SMIC 등)의 저가 증설과 국산화가 장기적인 가격 압력이다. DB하이텍의 강점은 고전압 BCD 공정의 기술 레퍼런스와 다변화된 고객이다. 고객 집중도와 전방 수요 구성은 공개 자료로 확인하지 못했다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "OCF/P(13.3%) 순위를 그대로 쓰지 않았다. PRICE_REQUIRED_OPERATING_CASH에 따라 피할 수 없는 재투자(설비투자 연 4,000억~5,000억원, 부동산 1,473억원)를 빼 FCF 수익률을 0~3%로 다시 계산했다. 그 결과 지표를 OCF에서 현금 제외 핵심 EPS로 바꿨고, 현재가가 2029년 영업이익 약 4,700억원을 요구한다고 역산했다. 업종 내 저가 순위는 #406(업종 내 선택 −0.20%p)에 해당하므로 매수 근거에서 뺐다. 가치함정 조건(현금이 주주가 아닌 곳으로 감)이 데이터센터 투자로 일부 나타나 risks에 비파운드리 투자 누적 감시 항목을 넣었다. 기준 시나리오에 배수 확대가 없어(7.4→7.5배) 재평가 ×0.5 조정은 필요 없었다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "영업이익률 21.2%(시장 87백분위)를 미래 수준으로 보지 않았다. 계약·물량→매출→이익률→현금→주주 체인을 점검했다. 물량(증설)과 가격(인상)은 확인되지만, 현금이 주주에게 가는 고리는 설비투자와 그룹 사업 투자에 흡수된다. 그래서 기준 시나리오의 이익률을 증권사 추정(25% 이상)보다 낮은 23%로 잡았고, 약세 시나리오에는 하강 사이클을 반영한 17%를 넣었다. 이 체인이 검증되지 않았으므로 비중 등급을 0으로 낮췄다(OBSERVE).",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "발견 근거가 업종 내 가치 순위뿐이라 #406·#407을 반증 근거로 붙였다. 업종 논거는 8인치 공급 제약과 전력 IC 수요로 따로 세웠지만, 중국 증설 위험 때문에 업종 비중 확대 근거로는 부족하다. 패킷 피어(LG디스플레이, 엘앤에프, 대한전선)는 경제적으로 다른 산업이라 동종 비교에 쓰지 않았다. 포트폴리오의 반도체 노출이 KODEX 200의 메모리 대형주에 있다는 점은 분산 가치로만 기록했다.",
+    "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "세 시나리오를 같은 규율(핵심 EPS × 현금 제외 배수 + 순현금)로 계산했다. 자사주는 주식 수에만 반영하고 배당만 분배금에 넣었다. 기준 시나리오는 기대값이 아니라 가장 가능성 높은 경로의 서술이다. 입력 사실 중 순현금과 배당이 2차 원천이라 FACT_VERIFICATION 조건으로 남겼고, 이는 지금 비중을 정할 수 없다는 판단을 지지한다. 실패 조건인 '기준 시나리오가 대부분 배수 확대'에는 해당하지 않는다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "8인치 웨이퍼 생산능력(가동률 약 98~100%)을 고전압 BCD 전력반도체, PMIC, 센서 고객에게 웨이퍼 단가로 판다. 이익은 가동률, 웨이퍼 단가, 제품 믹스(HV BCD 비중), 원/달러 환율로 정해진다. 단가는 2026년 3월에 인상했고 2027년 추가 인상을 계획하고 있다. 매출은 달러 기준이고 원가는 원화 기준이다. 3분기에는 환율 상승으로 늘어난 원가 부담이 단가 효과보다 커서 영업이익이 컨센서스(1,107억원)를 밑돌았다고 보도됐다.",
+  "name": "DB하이텍",
+  "nextEvent": {
+   "date": "2027-02 (회사 일정 미공시)",
+   "event": "FY2026 4분기·연간 잠정실적 및 결산배당 결정"
+  },
+  "peerComparison": "같은 8인치 특화 파운드리인 Tower Semiconductor(TSEM)와 비교했다. Tower의 trailing P/E는 약 54배(Wisesheets, 2026-11-03)이고, forward P/E는 원천에 따라 21~35배다. DB하이텍의 trailing P/E는 약 11.7배(시가총액 3.29조원 / TTM 순이익 2,809억원), 현금 제외 forward P/E는 약 7.4배다. 같은 정의의 trailing P/E로 보면 DB하이텍이 약 4.6배 싸고, 영업이익률도 22%로 높다. DB하이텍이 싼 이유는 세 가지다. (1) Tower가 가진 실리콘포토닉스·SiGe 등 AI 광통신 성장 노출이 없다. (2) 지배구조와 그룹 자본 유출 위험이 있다. (3) 한국 상장 할인이 있다. 이익 대비로는 DB하이텍이 낫지만, 성장의 질과 이익이 주주에게 돌아올 확실성에서는 못하다. 패킷 피어 3곳은 모두 적자(earningsYield −0.5~−17%)이고 업종도 다르다(디스플레이, 2차전지 소재, 전선). 이익률과 수익률 비교에서는 DB하이텍이 앞서지만, 업종 내 순위 비교이므로 매수 근거로 쓰지 않았다(#406).",
+  "priceRef": {
+   "close": 76600,
+   "currency": "KRW",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "현재가는 계속사업 이익이 증설만큼 늘고 영업이익률이 21~23%를 유지한다는 기준 경로를 대체로 반영한다. 증권사의 낙관 경로(DS 2027E 영업이익 5,112억~5,500억원, 삼성 목표주가 130,000원)는 반영하지 않는다. 반대로 지배구조 할인(데이터센터 등 그룹 사업으로 자본 유출)과 8인치 업황 하강 위험은 상당 부분 반영돼 있다. 시장이 할인하는 것은 영업이익 자체보다 '그 현금이 주주에게 돌아오는가'다.",
+  "risks": [
+   "지배구조와 자본 유출: 그룹이 데이터센터를 중점 사업으로 정한 뒤 파운드리 현금 1,473억원이 강남 부동산 매입에 쓰였다. 전력망 접속 문의도 하지 않았다는 보도(2026-12-11)가 있다. 계열사(DB INC, DB월드)도 같은 사업에 묶여 있다.",
+   "김준기 창업회장의 위장계열사 고발과 행정소송: 결과에 따라 정책자금 보류가 길어지거나 평판이 손상될 수 있다.",
+   "8인치 사이클: 2023년처럼 가동률이 꺾이면 고정비 레버리지 때문에 영업이익이 급감한다. 중국 업체의 8인치·12인치 전력 IC 증설도 위험이다.",
+   "환율: 원화 강세(11월 원/달러 1,300원대 초반)는 달러 매출의 원화 환산액을 줄이고, 금융자산의 외환손실 변동성을 키운다.",
+   "종속회사 DB글로벌칩(DDI 팹리스)의 적자 지속과 DB월드 중단사업의 추가 손실.",
+   "감가상각비 급증: 증설 2단계와 200K wpm 인프라 투자가 수요보다 먼저 들어오면 영업이익률이 낮아진다.",
+   "비파운드리 투자 확대: 2026-11 이후 누적 비파운드리 투자(현재 1,473억원)가 3,000억원을 넘으면 자본 배분 논거를 다시 검토한다. 사건형 위험이라 반증 지표 대신 위험으로 관리한다."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "8인치 공급 과잉(중국 증설)과 전력 IC 재고 조정으로 단가 인상이 되돌려지고 가동률이 80%대로 떨어진다. 매출 약 1.75조원, 영업이익률 17%, 영업이익 약 3,000억원을 가정했다. 종속회사 손실은 150억원이다. 데이터센터와 증설에 현금이 더 들어가 순현금은 약 5,100억원(12,000원/주)으로 줄어든다. 배당은 연 800원을 유지한다.",
+    "cumulativeDistributionsPerShare": 1600,
+    "horizonMonths": 24,
+    "impliedPrice": 42900,
+    "impliedTotalReturn": -0.419,
+    "metric": "계속사업 핵심 EPS(금융손익 제외), 희석",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 5150,
+    "multiple": 6.0,
+    "multipleBasis": "현금 제외 forward P/E 6배다. 2023~24년 8인치 하강기와 지배구조 할인이 겹친 하단으로 보고 오늘(7.4배)보다 낮게 잡았다. 역사 범위는 1차 원천으로 확인하지 못한 분석가 가정이다.",
+    "name": "bear",
+    "netCashPerShare": 12000
+   },
+   {
+    "assumptions": "1단계 +11K wpm(2027년)과 2단계(2028년) 증설에 2027년 단가 인상 1회가 더해져 매출이 약 2.1조원에 이른다. 감가상각비 증가와 원화 강세로 영업이익률은 약 23%, 영업이익은 약 4,800억원이다. 세율 22%를 적용하고 종속회사 손실 120억원을 빼면 핵심 순이익은 약 3,620억원이며, 4,250만주 기준 EPS는 약 8,500원이다. 순현금은 2026년 6월 말 금융자산 1조2,287억원(2차 보도)에서 부동산 매입, 설비투자, 주주환원, 추정 차입금을 빼 약 7,200억원(17,000원/주)으로 가정했다. 차입금은 확인하지 못했다.",
+    "cumulativeDistributionsPerShare": 1700,
+    "horizonMonths": 24,
+    "impliedPrice": 80750,
+    "impliedTotalReturn": 0.076,
+    "metric": "계속사업 핵심 EPS(금융손익 제외), 희석",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 8500,
+    "multiple": 7.5,
+    "multipleBasis": "현금 제외 forward P/E 7.5배다. 오늘의 역산치(7.4배)와 같아 배수 확대가 없다. Tower Semiconductor(trailing 약 54배, 2026-11)보다 크게 낮은데, 지배구조 할인과 한국 상장 할인이 유지된다고 봤다.",
+    "name": "base",
+    "netCashPerShare": 17000
+   },
+   {
+    "assumptions": "2,000V 이상 신제품 양산, 데이터센터·ESS 수요 증가, 2027년 2회 단가 인상으로 HV BCD 비중이 커진다. 매출 약 2.4조원, 영업이익률 27%, 영업이익 약 6,500억원이다(DS가 9월에 제시한 2027E 5,500억원 경로를 연장). 종속회사 손실은 70억원으로 줄고, 국민성장펀드 7,500억원이 일부 집행돼 순현금 소모가 적다.",
+    "cumulativeDistributionsPerShare": 1800,
+    "horizonMonths": 24,
+    "impliedPrice": 125840,
+    "impliedTotalReturn": 0.666,
+    "metric": "계속사업 핵심 EPS(금융손익 제외), 희석",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 11760,
+    "multiple": 9.0,
+    "multipleBasis": "현금 제외 forward P/E 9배다. 지배구조 사건이 종결되고 정책자금이 집행돼 할인이 일부 해소된다고 봤다. 9월 KB가 인용한 12개월 선행 PER 9.4배(현금 포함 기준)와 비슷한 수준이다.",
+    "name": "bull",
+    "netCashPerShare": 20000
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 77000000000,
+   "basis": "배당은 주당 약 810원 × 약 4,290만주 ≈ 350억원이다. 810원은 investing.com 값이며 DART 배당결정 공시로 확인하지 못했다. 자사주 신탁 420억원(2026-11-19~2027-05-18)은 6개월 계약이지만 연 1회 반복된다고 가정했다. 회사는 2023년 이후 주주환원율 30% 이상을 공표해 왔다. 자사주는 시나리오에서 주식 수 감소(약 4,250만주)에만 반영하고 분배금에는 넣지 않았다.",
+   "metric": "연간 배당 + 자사주 매입 집행액",
+   "unit": "KRW/년"
+  },
+  "sources": [
+   {
+    "accessed": "패킷 경유 (직접 열람 안 함)",
+    "primary": true,
+    "published": "2026-11-13",
+    "publisher": "DART / 금융감독원",
+    "title": "DB하이텍 2026년 3분기 보고서(패킷 commonFacts, 접수번호 20261113001333)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001333"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-12",
+    "publisher": "뉴스토마토",
+    "title": "DB하이텍, 전력반도체 호조에 '풀가동'…3분기 영업익 900억",
+    "url": "https://newstomato.com/ReadNews.aspx?no=1320178"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-13",
+    "publisher": "서울경제TV",
+    "title": "DB하이텍, 풀가동에도 투자·이익 '제동'…김준기 리스크 부각",
+    "url": "https://www.sentv.co.kr/article/view/sentv202611130071"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-13",
+    "publisher": "한국경제",
+    "title": "DB하이텍, 8인치 파운드리 업황 견조…목표가는 하향-삼성",
+    "url": "https://www.hankyung.com/article/2026111341306"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-13",
+    "publisher": "삼성증권",
+    "title": "DB하이텍 3Q26 review (삼성증권, 회사 IR 사이트 게시, PDF 본문 판독 불가)",
+    "url": "https://www.dbhitek.com/files/699/DB%ED%95%98%EC%9D%B4%ED%85%8D_%EC%82%BC%EC%84%B1%EC%A6%9D%EA%B6%8C_20261113.pdf"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-13",
+    "publisher": "Quartr (AI 요약)",
+    "title": "DB HiTek Q3 2026 earnings summary",
+    "url": "https://quartr.com/events/db-hitek-co-ltd-000990-q3-2026_FM8ZkjiB"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-18",
+    "publisher": "머니투데이방송",
+    "title": "DB하이텍, 파운드리 넘어 AI 데이터센터 짓는다…1473억원 투입",
+    "url": "https://news.mtn.co.kr/article/2026111820161973071"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-18",
+    "publisher": "아이뉴스24",
+    "title": "DB하이텍, 자사주 431억원 소각…420억원 추가 취득",
+    "url": "https://inews24.com/view/2027891"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-12",
+    "publisher": "Investing.com",
+    "title": "DB하이텍 (000990) 시세·배당",
+    "url": "https://kr.investing.com/equities/dongbu-hitek"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-02",
+    "publisher": "재경일보",
+    "title": "[마감분석] DB하이텍, 하락 전환하며 14만8백원 마감",
+    "url": "https://news.jkn.co.kr/post/1005424"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-09-08",
+    "publisher": "파이낸셜뉴스",
+    "title": "KB증권 DB하이텍 목표주가 20만원 상향 보도",
+    "url": "https://en.fnnews.com/news/202609080815073102"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-03",
+    "publisher": "Wisesheets",
+    "title": "Tower Semiconductor PE ratio",
+    "url": "https://www.wisesheets.io/pe-ratio/TSEM"
+   }
+  ],
+  "status": "OBSERVE",
+  "strengtheners": [
+   "2027년 HV BCD 단가 인상이 공지되고 4분기 영업이익률이 25% 이상으로 회복하는 경우. 원화 강세에도 단가 효과가 원가 부담을 이긴다는 근거가 된다.",
+   "1단계 +11K wpm 물량이 2027년 중 장기계약이나 선수금이 붙은 수주로 채워진다는 공시가 나오는 경우.",
+   "김준기 창업회장 관련 검찰 고발과 행정소송이 종결되고 국민성장펀드 7,500억원 투입이 재개되는 경우. 자본 조달 문제와 지배구조 할인이 함께 해소된다.",
+   "자사주 신탁 420억원이 집행된 뒤 80%가 실제로 소각되고 주주환원율이 30%를 넘는 경우."
+  ],
+  "structuralVsCyclical": "구조적 요인과 경기적 요인이 섞여 있다. 구조적 요인은 AI 데이터센터·로봇용 고전압 전력 IC 수요와 2,000V 이상 신제품(2027년 초기 양산 목표)이다. 경기적 요인으로 8인치 가동률과 단가는 2021~22년 정점 이후 2023~24년에 급락한 이력이 있다. 현재 영업이익률 21~22%는 2022년 정점(40%대로 기억하지만 이번에 원천으로 확인하지 못함)보다 낮고 2023~24년 저점보다 높다. 따라서 정점 이익으로 보지 않는다. 기준 시나리오는 증설과 단가 인상 효과가 이익에 일부만 남는다고 가정한다.",
+  "ticker": "000990.KS",
+  "uncertainty": "(1) 순현금: 차입금과 금융자산 구성을 확인하지 못했다. 6월 말 금융자산 1조2,287억원(현금 2,345억원 포함)은 2차 보도 값이고, 원 공시(반기보고서)의 공시일도 확인하지 못했다. 그래서 F3의 관측값은 null로 두고 3분기 보고서로 확인하는 FACT_VERIFICATION 조건에 넘겼다. 순현금/주를 ±5,000원 바꾸면 기준 수익률이 ±6.5%p 움직여 ETF 대비 판단이 바뀔 수 있다. (2) 지배주주 귀속 순이익과 비지배지분을 분리하지 못했다(패킷 owner=false, 연결). (3) 2027E 컨센서스는 9월 DS 추정(영업이익 5,112억~5,500억원) 이후 하향됐지만 11월 이후 수치는 얻지 못했다. 삼성 리포트 PDF는 판독할 수 없었다. (4) 배당 810원/주는 집계 사이트 값이다. (5) 2022년 정점 이익률은 기억에 의존했고 원천으로 확인하지 못했다. (6) investing.com의 52주 고가 230,500원은 다른 보도(10월 140,800원, 9월 약 132,000원)와 맞지 않아 쓰지 않았다. (7) 패킷의 capex 2,123억원과 Quartr의 9개월 반도체 투자 2,295억원은 정의와 기간이 다를 수 있다. (8) 피어 Tower의 P/E는 원천마다 21~54배로 정의가 엇갈린다. (9) 이전 출력의 F4(비파운드리 투자 누적)는 관측 수치형 지표라기보다 사건 누적형이라 risks로 옮겼다.",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "오늘의 현금 제외 배수(7.4배)를 7.5배로 유지하면 기준 시나리오의 24개월 총수익률은 +7.6%(80,750원 + 배당 1,700원)다. KODEX 200 기준치 +5.9%보다 1.7%p 높지만, 이 차이는 순현금 추정 오차(±6.5%p)보다 작다. 배수 확대 없이 ETF를 확실히 이기려면(+15% 초과수익 기준) FY2029 영업이익이 약 5,300억원 이상이어야 한다. 이는 증권사의 9월 낙관 경로 수준이다.",
+  "versusAlternatives": "KODEX 200의 24개월 수익률은 기준 +5.9%, 약세 −11.4%, 강세 +18.5%다. DB하이텍의 기준 +7.6%는 이보다 1.7%p 높을 뿐이고, 하방은 −42%로 훨씬 깊다. 위험을 조정하면 ETF보다 못하다. 패킷 기준으로 보유 자산의 93.4%가 KODEX 200이다. DB하이텍은 KOSPI200 구성 종목일 가능성이 높지만 패킷에 비중이 없다(indirectWeights 비어 있음). 시가총액이 약 3.3조원이라 ETF 안의 비중은 매우 작으므로, 직접 보유하면 사실상 전액이 액티브 노출이다. 다만 이 포트폴리오의 반도체 노출이 KODEX 200 안의 메모리 대형주(삼성전자·SK하이닉스)에 몰려 있다면, 메모리가 아닌 8인치 전력 IC 노출이라는 분산 가치는 있다. 같은 산업(반도체) 안에서 이 종목을 고를 근거는 가치 순위뿐이다(#406: 업종 내 선택 효과 −0.20%p)."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "d5aac7d583eb812453886748ee1430e67c8a1702dabed5a20b9d17c4fe11d82b",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires; found by the value route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "Korean value candidate: the past edge was industry allocation, not the rank inside the industry",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "industry demand, supply and price cycles move all members together"
+    },
+    "codex": [
+     {
+      "failed": "No arbitrary K4, ETF or semiconductor quota, no fully invested target after unusable quotes, no proof by concentrated realized top winners.",
+      "id": "WRAPPER_AND_LOOK_THROUGH",
+      "liveInputs": [
+       "indirect holdings",
+       "scenario common shocks",
+       "time horizon",
+       "tax lots",
+       "currency",
+       "minimum lot and liquidity"
+      ],
+      "localEvidence": "405–406: equal/cap weighting and sector attribution substantially change answers. 425 K4 cap changes the same-name semiconductor exposure. Execution research shows turnover control alone need not add value.",
+      "netEvidence": "KR active candidate policy is a prospective experiment. IAR actual products retain their own evidence only.",
+      "use": "Compare ETFs, direct holdings, current baskets and cash at the same horizon/tax/cost. Disclose look-through sectors, issuer siblings and linked earnings drivers. Use the incremental return after sale taxes and executable costs versus continuing the prior holding."
+     }
+    ],
+    "decisionUse": "ANALYSIS: #406/#407 attach as counter-evidence when a thesis rests only on an industry rank or rule; the cluster cap limits active weight per economic cluster.",
+    "failureConditions": [
+     "mechanical industry rules (#407)",
+     "ranking value inside an industry (#406)"
+    ],
+    "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION",
+    "information": "which industry a name is in explains more of a long-only book's excess than which name inside the industry",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "#406 (above); #407: independent industry rules 0/7, 2025+ -8.79pp; alpha-mechanism decomposition: KR allocation loss, ETF-relative contains 0"
+    ],
+    "scope": "an industry over- or underweight needs an industry thesis (supply, demand, price, capacity), not a factor rank"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "KODEX 200 (069500)"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.058716886692585235,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.11411165714506638,
+     "bull": 0.18534625964502982,
+     "months": 24,
+     "ticker": "069500.KS"
+    },
+    {
+     "base": 0.023265,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.01692,
+     "bull": 0.02961,
+     "months": 24,
+     "ticker": "CASH_KRW"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "KR_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "earningsYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "operatingCashYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "GENERIC",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 76600.0,
+    "currency": "KRW",
+    "date": "2026-12-11",
+    "source": "naver fchart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 100000000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "069500.KS",
+      "weight": 0.934036
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "d5aac7d583eb812453886748ee1430e67c8a1702dabed5a20b9d17c4fe11d82b",
+  "industryMethod": "GENERIC",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "DB하이텍",
+  "priceRef": {
+   "close": 76600.0,
+   "currency": "KRW",
+   "date": "2026-12-11",
+   "source": "naver fchart daily"
+  },
+  "region": "KR",
+  "schema": "analysis-packet-v5",
+  "ticker": "000990.KS"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records/000990.KS.json",
+  "fullRecordSha256": "a0b92723575e20533d851cc4a22781e5471a6e0eab877c88c50290187eec7508",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "306f6dca04527d34e558cef92da4483b782d35bb3fad70a6aad7d4bba75e66f3",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"000990.KS\",\"name\":\"DB하이텍\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":76600,\"currency\":\"KRW\"},\"industryMethod\":\"GENERIC를 8인치 특화 파운드리(전력반도체 BCD·이미지센서·DDI)에 맞게 적용했다. 지표는 FY(기간 말 NTM)의 계속사업 '핵심 EPS'다. 핵심 EPS는 영업이익×(1−유효세율 22%)에서 종속회사(DB글로벌칩 등) 손실을 빼고 희석 주식 수로 나눈 값이며, 금융수익·외환손익은 제외한다. 배수는 현금을 제외한 P/E로 적용하고, 순현금/주는 별도로 더한다. 순현금 이자를 EPS와 순현금에 이중으로 넣지 않기 위해서다. 중단사업(DB월드 합금철)과 외환·금융투자손익은 일회성 또는 비경상으로 분리했다.\",\"mechanism\":\"8인치 웨이퍼 생산능력(약 98~100% 가동)을 고전압 BCD 전력반도체, PMIC, 센서 고객에게 웨이퍼 단가로 판다. 이익은 가동률, 웨이퍼 단가(2026년 3월 인상, 2027년 추가 인상 계획), 제품 믹스(HV BCD 비중), 원/달러 환율로 정해진다. 매출은 달러 기준이고 원가는 원화다. 다만 3분기에는 환율 상승에 따른 원가 부담이 ASP 효과보다 커 영업이익이 컨센서스(1,107억원)를 밑돌았다고 보도됐다.\",\"chain\":\"수요는 AI 데이터센터, 로봇, ESS, 차량용 전력관리 IC다. 2027년에 클린룸 증설 1단계(+11K wpm)가 끝나면 물량이 늘고, 2028년 2단계가 이어진다. 2027년 1~2회 단가 인상은 매출 증가로 이어진다. 감가상각비 증가(삼성증권은 2027년 하반기 감가상각비 추정을 올림)는 영업이익률을 21~24%에 묶는다. 영업현금흐름(TTM 4,391억원)에서 설비투자(2026년 계획 4,177억원)와 비반도체 투자(신사동 AI 엣지 데이터센터 부지 1,473억원)를 빼면 주주에게 남는 현금이 크게 줄어든다. 주주에게는 배당 약 810원/주, 자사주 신탁 420억원(80% 소각), 주주환원율 30% 이상 정책으로 돌아간다.\",\"industryStructure\":\"8인치 특화 파운드리는 세계적으로 소수 업체(TSMC 구형 라인, UMC, VIS, Tower, SMIC, Hua Hong, DB하이텍)가 공급한다. 8인치 장비가 신규로 거의 생산되지 않아 공급 증설이 느리고 가격 규율이 비교적 유지된다. 반면 중국 업체(Hua Hong, SMIC 등)의 저가 증설과 국산화가 장기 가격 압력이다. DB하이텍은 고전압 BCD 공정의 기술 레퍼런스와 고객 다변화가 강점이다. 고객 집중과 전방 수요는 공개 자료로 확인하지 못했다.\",\"structuralVsCyclical\":\"혼합이다. 구조적 측면: AI 데이터센터·로봇용 고전압 전력 IC 수요와 2,000V 이상 신제품(2027년 초기 양산 목표)이 있다. 경기적 측면: 8인치 가동률과 단가는 2021~22년 정점 이후 2023~24년 급락한 이력이 있다. 현재 영업이익률 21~22%는 2022년 정점(40%대로 기억하나 이번에 원천을 확인하지 못함)보다 낮지만 2023~24년 저점보다 높다. 그래서 정점 이익으로 보지는 않고, 기준 시나리오에서는 증설과 인상이 일부만 이익에 남는다고 본다.\",\"currentState\":\"2026년 3분기 연결 기준 매출은 4,034억원(+14% YoY), 영업이익은 900억원(영업이익률 22.3%), 순이익은 225억원(−75% YoY)이다. 순이익 급감은 DB글로벌칩 부진, DB월드 중단사업 손실(9개월 누적 −441억원), 외환·금융투자 손실 때문이다. 별도 기준 영업이익은 980억원, EBITDA는 1,383억원이다. 9개월 누적 영업이익은 2,622억원(+24%)이다. 주가는 10월 2일 140,800원에서 실적 발표 당일 16% 넘게 떨어진 뒤 76,600원이 됐다. 하락 요인은 실적 미달, 김준기 창업회장의 위장계열사 고발·행정소송, 국민성장펀드 7,500억원 투입 보류, 그룹 데이터센터 사업용 부동산 매입이다. 11월 18일 보통주 59.2만주(1.36%) 소각과 420억원 자사주 신탁을 결의했다.\",\"shareholderCash\":{\"metric\":\"연간 배당 + 자사주 매입 집행액\",\"annualValue\":77000000000,\"unit\":\"KRW/년\",\"basis\":\"배당은 주당 약 810원 × 약 4,290만주 ≈ 350억원이다(investing.com 기준이며 DART 배당결정 공시로는 확인하지 못함). 자사주 신탁 420억원(2026-11-19~2027-05-18)은 6개월 계약이지만 연간 1회 반복된다고 가정했다. 회사는 2023년 이후 주주환원율 30% 이상을 공표했다. 자사주는 시나리오의 주식 수 감소(약 4,250만주)에만 반영하고 분배금에는 넣지 않았다.\"},\"currentImplied\":{\"metric\":\"현금 제외 P/E = (주가 − 추정 순현금/주 18,000원) / NTM 핵심 EPS\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":7950,\"impliedMultiple\":7.4,\"requiredToMatchEtf\":\"KODEX 200의 24개월 기준 수익률 +5.87%를 따라가려면 2028년 말 주가가 약 81,100원이어야 한다. 누적 배당 약 1,700원을 빼면 79,400원이다. 오늘과 같은 현금 제외 7.5배와 순현금 17,000원/주를 가정하면 FY2029 핵심 EPS가 약 8,320원이어야 한다. 이는 핵심 순이익 약 3,540억원, 영업이익 약 4,700억원에 해당하며 2026E 영업이익(약 3,735억원 = 9개월 2,622억원 + 삼성증권 4분기 추정 1,113억원)보다 약 26% 높다. 즉 증설 1·2단계와 2027년 단가 인상이 감가상각비 증가와 환율 하락(원화 강세)을 넘어 영업이익률 약 22%를 유지해야 한다.\"},\"priceRequires\":\"현재가는 계속사업 이익이 증설만큼 늘고 영업이익률이 21~23%를 유지한다는 기준 경로를 대체로 반영한다. 증권사 낙관 경로(DS 2027E 영업이익 5,112억~5,500억원, 삼성 목표주가 130,000원)는 반영하지 않는다. 반대로 지배구조 할인(데이터센터 등 그룹 사업으로의 자본 유출)과 8인치 하강 위험은 상당 부분 반영돼 있다. 시장은 영업이익보다 '그 현금이 주주에게 가는가'를 할인하고 있다.\",\"expectationGap\":\"증권사 추정(2027E 영업이익 5,000억원대, 9월 기준)과 주가가 반영한 이익(2029년에 영업이익 약 4,700억원) 사이 차이가 크다. 다만 그 추정은 3분기 미달과 환율 하락 전의 수치다. 삼성증권은 11월에 2027년 추정과 2027E BVPS(67,590원)를 낮췄다. 갭의 실체는 이익 추정보다 자본 배분 신뢰다. 신사동 부동산 1,473억원은 현재 시가총액의 약 4.5%다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"설비투자는 2026년 계획 4,177억원(3분기까지 2,295억원 집행)이며, 2027~28년에도 증설 1·2단계와 200K wpm 인프라 때문에 연 4,000억~5,000억원으로 가정했다. 따라서 TTM 영업현금흐름 4,391억원은 거의 전부 재투자된다. 패킷의 freeCashYield 6.9%(capex 2,123억원 기준)는 향후 2년의 FCF를 과대평가한다. 비반도체 투자로 신사동 부지 1,473억원과 데이터센터 구축비(미공시)가 추가된다. 희석 요인으로는 신규 자사주의 20%가 임직원 보상에 쓰이며, 전환증권은 확인하지 못했다. 보통주는 약 4,353만주에서 59.2만주 소각 후 약 4,294만주이고, 2028년 말 약 4,250만주로 가정했다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"계속사업 핵심 EPS(금융손익 제외), 희석\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":5150,\"multiple\":6.0,\"multipleBasis\":\"현금 제외 forward P/E 6배다. 2023~24년 8인치 하강기와 지배구조 할인이 겹친 하단으로, 오늘(7.4배)보다 낮다. 역사 범위는 1차 원천으로 확인하지 못했고 분석가 가정이다.\",\"netCashPerShare\":12000,\"cumulativeDistributionsPerShare\":1600,\"impliedPrice\":42900,\"impliedTotalReturn\":-0.419,\"assumptions\":\"8인치 공급 과잉(중국 증설)과 전력 IC 재고 조정으로 단가 인상이 되돌려지고 가동률이 80%대로 떨어진다. 매출 약 1.75조원, 영업이익률 17%, 영업이익 약 3,000억원이다. 종속회사 손실은 150억원이다. 데이터센터와 증설에 현금이 더 들어가 순현금이 약 5,100억원(12,000원/주)으로 줄어든다. 배당은 연 800원을 유지한다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"계속사업 핵심 EPS(금융손익 제외), 희석\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":8500,\"multiple\":7.5,\"multipleBasis\":\"현금 제외 forward P/E 7.5배로 오늘의 역산치(7.4배)와 같아 배수 확대가 없다. Tower Semiconductor(trailing 약 54배, 2026-11)보다 크게 낮은데, 지배구조와 한국 상장 할인을 유지한다고 본다.\",\"netCashPerShare\":17000,\"cumulativeDistributionsPerShare\":1700,\"impliedPrice\":80750,\"impliedTotalReturn\":0.076,\"assumptions\":\"1단계 +11K wpm(2027년)과 2단계(2028년)에 2027년 단가 인상 1회가 더해져 매출이 약 2.1조원에 이른다. 감가상각비 증가와 원화 강세로 영업이익률은 약 23%, 영업이익은 약 4,800억원이다. 세율 22%를 적용하고 종속회사 손실 120억원을 빼면 핵심 순이익은 약 3,620억원이며, 4,250만주 기준 EPS는 약 8,500원이다. 순현금은 2026년 6월 말 금융자산 1조2,287억원에서 부동산 매입, 설비투자, 주주환원, 추정 차입금을 빼 약 7,200억원(17,000원/주)으로 가정했다. 차입금은 미확인이다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"계속사업 핵심 EPS(금융손익 제외), 희석\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":11760,\"multiple\":9.0,\"multipleBasis\":\"현금 제외 forward P/E 9배다. 지배구조 사건 종결과 정책자금 집행으로 할인이 일부 해소된다고 본다. 9월 KB가 인용한 12개월 선행 PER 9.4배(현금 포함 기준) 수준이다.\",\"netCashPerShare\":20000,\"cumulativeDistributionsPerShare\":1800,\"impliedPrice\":125840,\"impliedTotalReturn\":0.666,\"assumptions\":\"2,000V 이상 신제품 양산, 데이터센터·ESS 수요, 2027년 2회 인상으로 HV BCD 비중이 커진다. 매출은 약 2.4조원, 영업이익률 27%, 영업이익은 약 6,500억원이다(DS의 9월 2027E 5,500억원 경로를 연장). 종속회사 손실은 70억원으로 줄고, 국민성장펀드 7,500억원이 일부 집행돼 순현금 소모가 적다.\"}],\"horizonView\":{\"6\":\"4분기 실적(삼성 추정 영업이익 1,113억원)과 2027년 단가 인상 공지가 단기 촉매다. 그러나 지배구조 관련 법적 절차와 원화 강세 때문에 방향을 판단하기 어렵다. 6개월 판단은 근거가 없다.\",\"12\":\"1단계 증설 가동과 2027년 상반기 이익률을 확인하는 기간이다. 영업이익률 22% 이상이 유지되면 현금 제외 7배대는 낮은 편이다.\",\"24\":\"기준 기간이다. 기준 시나리오는 +7.6%로 KODEX 200 기준치(+5.9%)를 1.7%p 웃돌 뿐이며 오차 범위 안이다. 하방(−42%)이 ETF 하방(−11%)보다 훨씬 크다.\",\"36\":\"2단계 증설과 200K wpm 인프라가 주주 현금으로 바뀌는지가 관건이다. 자본 배분 기록에 따라 갈린다.\",\"60\":\"8인치 한 주기를 포함한다. 중국 8인치 증설과 SiC/GaN 전환 성공 여부가 지배하므로 지금 근거로는 판단할 수 없다.\"},\"falsifiers\":[{\"id\":\"F1_CONSOL_OPM\",\"metric\":\"분기 연결 영업이익률\",\"comparator\":\"<\",\"threshold\":0.17,\"unit\":\"비율\",\"source\":\"DART 분기·연간 보고서 / 잠정실적 공시\",\"checkAt\":\"2027-02 (FY2026 4분기 잠정실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":0.223,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-12\"},{\"id\":\"F2_SEPARATE_OP\",\"metric\":\"별도(파운드리) 분기 영업이익\",\"comparator\":\"<\",\"threshold\":80000000000,\"unit\":\"KRW\",\"source\":\"DART 잠정실적 공시 / IR 자료\",\"checkAt\":\"2027-02 (FY2026 4분기 잠정실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":98000000000,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-12\"},{\"id\":\"F3_FINANCIAL_ASSETS\",\"metric\":\"연결 현금 및 단기금융자산 합계(금융자산)\",\"comparator\":\"<\",\"threshold\":800000000000,\"unit\":\"KRW\",\"source\":\"DART 분기보고서 재무상태표\",\"checkAt\":\"2027-03 (FY2026 사업보고서)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1228700000000,\"observedPeriodEnd\":\"2026-06-30\",\"observedDisclosedOn\":null},{\"id\":\"F4_NONCORE_INVEST\",\"metric\":\"2026-11 이후 누적 비파운드리 투자(데이터센터·그룹 관련 자산 취득)\",\"comparator\":\">\",\"threshold\":300000000000,\"unit\":\"KRW\",\"source\":\"DART 유형자산 양수·타법인 출자 공시\",\"checkAt\":\"매 공시 시\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":147300000000,\"observedPeriodEnd\":\"2026-11-18\",\"observedDisclosedOn\":\"2026-11-18\"}],\"strengtheners\":[\"2027년 HV BCD 단가 인상이 공지되고 4분기 영업이익률이 25% 이상으로 회복하면, 원화 강세에도 ASP 효과가 원가를 이긴다는 근거가 된다.\",\"1단계 +11K wpm이 2027년 중 장기계약이나 선수금이 붙은 수주로 채워진다는 공시가 나오는 경우.\",\"김준기 창업회장 관련 검찰 고발·행정소송이 종결되고 국민성장펀드 7,500억원 투입이 재개되는 경우. 자본 조달과 지배구조 할인이 동시에 해소된다.\",\"자사주 신탁 420억원이 집행된 뒤 80%가 실제로 소각되고, 주주환원율이 30%를 넘는 경우.\"],\"risks\":[\"지배구조와 자본 유출: 그룹이 데이터센터를 중점 사업으로 정한 뒤 파운드리 현금 1,473억원이 강남 부동산으로 갔다. 전력망 접속 문의도 하지 않았다는 보도(2026-12-11)가 있다. 계열사(DB INC, DB월드)가 같은 사업에 묶여 있다.\",\"김준기 창업회장의 위장계열사 고발과 행정소송: 결과에 따라 정책자금 보류가 장기화되거나 평판이 손상될 수 있다.\",\"8인치 사이클: 2023년처럼 가동률이 꺾이면 고정비 레버리지로 영업이익이 급감한다. 중국 업체의 8인치·12인치 전력 IC 증설도 위험이다.\",\"환율: 원화 강세(11월 원/달러 1,300원대 초반)는 달러 매출의 원화 환산액을 줄이고, 금융자산의 외환손실 변동성을 키운다.\",\"종속회사 DB글로벌칩(DDI 팹리스) 적자 지속과 DB월드 중단사업 추가 손실.\",\"감가상각비 급증: 증설 2단계와 200K wpm 인프라 투자가 수요보다 먼저 들어오면 영업이익률이 희석된다.\"],\"versusAlternatives\":\"KODEX 200(24개월 기준 +5.9%, 약세 −11.4%, 강세 +18.5%)과 비교하면 DB하이텍은 기준 +7.6%로 차이가 1.7%p에 그치고, 하방은 −42%로 훨씬 깊다. 위험을 조정하면 ETF보다 못하다. 패킷 기준으로 보유 자산의 93.4%가 KODEX 200이며, DB하이텍은 KOSPI200 구성 종목일 가능성이 높지만 비중은 패킷에 없다(indirectWeights 비어 있음). 시가총액 약 3.3조원이라 ETF 내 비중은 매우 작아, 직접 보유하면 사실상 전액 액티브 노출이다. 다만 이 포트폴리오의 반도체 노출이 KODEX 200 안의 메모리 대형주(삼성전자·SK하이닉스)에 집중돼 있다면, 메모리가 아닌 8인치 전력 IC 노출이라는 분산 가치는 있다. 같은 산업(반도체) 안에서 이 종목을 고를 근거는 가치 순위뿐이다(#406: 업종 내 선택은 −0.20%p).\",\"status\":\"OBSERVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"2026년 3분기 분기보고서에서 차입금(단기·장기·리스)과 금융자산 중 단기 운용분·지분투자 구분을 확인해 순현금/주를 확정한다. 시나리오의 12,000~20,000원/주는 추정이다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"다음 분석 라운드 (DART 20261113001333)\"},{\"text\":\"FY2025 결산 주당 배당금과 2026 배당 정책을 DART 현금배당결정 공시로 확인한다(현재는 investing.com의 810원).\",\"type\":\"FACT_VERIFICATION\",\"by\":\"다음 분석 라운드\"},{\"text\":\"FY2026 4분기 실적(삼성 추정 매출 4,210억원, 영업이익 1,113억원)과 2027년 단가 인상 실행.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"},{\"text\":\"김준기 창업회장 위장계열사 고발·행정소송 결과와 국민성장펀드 7,500억원 집행 여부.\",\"type\":\"FUTURE_EVENT\",\"by\":\"미정\"},{\"text\":\"1단계 +11K wpm 증설 가동과 가동률 유지(2026년 회사 예상 98%).\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027 하반기\"}],\"cluster\":\"KR_SEMICONDUCTOR_NON_MEMORY\",\"horizon\":\"24M\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02 (회사 일정 미공시)\",\"event\":\"FY2026 4분기·연간 잠정실적 및 결산배당 결정\"},\"sources\":[{\"title\":\"DB하이텍 2026년 3분기 보고서(패킷 commonFacts, 접수번호 20261113001333)\",\"url\":\"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001333\",\"publisher\":\"DART / 금융감독원\",\"published\":\"2026-11-13\",\"accessed\":\"패킷 경유 (직접 열람 안 함)\",\"primary\":true},{\"title\":\"DB하이텍, 전력반도체 호조에 '풀가동'…3분기 영업익 900억\",\"url\":\"https://newstomato.com/ReadNews.aspx?no=1320178\",\"publisher\":\"뉴스토마토\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 풀가동에도 투자·이익 '제동'…김준기 리스크 부각\",\"url\":\"https://www.sentv.co.kr/article/view/sentv202611130071\",\"publisher\":\"서울경제TV\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 8인치 파운드리 업황 견조…목표가는 하향-삼성\",\"url\":\"https://www.hankyung.com/article/2026111341306\",\"publisher\":\"한국경제\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍 3Q26 review (삼성증권, 회사 IR 사이트 게시, PDF 본문 판독 불가)\",\"url\":\"https://www.dbhitek.com/files/699/DB%ED%95%98%EC%9D%B4%ED%85%8D_%EC%82%BC%EC%84%B1%EC%A6%9D%EA%B6%8C_20261113.pdf\",\"publisher\":\"삼성증권\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB HiTek Q3 2026 earnings summary\",\"url\":\"https://quartr.com/events/db-hitek-co-ltd-000990-q3-2026_FM8ZkjiB\",\"publisher\":\"Quartr (AI 요약)\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 파운드리 넘어 AI 데이터센터 짓는다…1473억원 투입\",\"url\":\"https://news.mtn.co.kr/article/2026111820161973071\",\"publisher\":\"머니투데이방송\",\"published\":\"2026-11-18\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 자사주 431억원 소각…420억원 추가 취득\",\"url\":\"https://inews24.com/view/2027891\",\"publisher\":\"아이뉴스24\",\"published\":\"2026-11-18\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍 (000990) 시세·배당\",\"url\":\"https://kr.investing.com/equities/dongbu-hitek\",\"publisher\":\"Investing.com\",\"published\":\"2026-12-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"[마감분석] DB하이텍, 하락 전환하며 14만8백원 마감\",\"url\":\"https://news.jkn.co.kr/post/1005424\",\"publisher\":\"재경일보\",\"published\":\"2026-10-02\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"KB증권 DB하이텍 목표주가 20만원 상향 보도\",\"url\":\"https://en.fnnews.com/news/202609080815073102\",\"publisher\":\"파이낸셜뉴스\",\"published\":\"2026-09-08\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Tower Semiconductor PE ratio\",\"url\":\"https://www.wisesheets.io/pe-ratio/TSEM\",\"publisher\":\"Wisesheets\",\"published\":\"2026-11-03\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) 순현금: 차입금과 금융자산 구성을 확인하지 못했다. 6월 말 금융자산 1조2,287억원(현금 2,345억원 포함)은 2차 보도다. 순현금/주를 ±5,000원 바꾸면 기준 수익률이 ±6.5%p 움직여 ETF 대비 판단이 바뀔 수 있다. (2) 지배주주 귀속 순이익과 비지배지분을 분리하지 못했다(패킷 owner=false, 연결). (3) 2027E 컨센서스는 9월 DS(영업이익 5,112억~5,500억원) 이후 하향됐으나 11월 이후 수치를 얻지 못했다. 삼성 리포트 PDF는 판독할 수 없었다. (4) 배당 810원/주는 집계 사이트 값이다. (5) 2022년 정점 이익률은 기억에 의존했고 원천으로 확인하지 못했다. (6) investing.com의 52주 고가 230,500원은 다른 보도(10월 140,800원, 9월 약 132,000원)와 맞지 않아 쓰지 않았다. (7) 패킷 capex 2,123억원과 Quartr의 반도체 투자 9개월 2,295억원은 정의와 기간이 다를 수 있다. (8) 피어 Tower의 P/E는 원천마다 21~54배로 정의가 엇갈린다.\",\"changesVsPrior\":\"이전 판단이 없다(priorThesis null). 첫 분석이다.\",\"discovery\":{\"routes\":[\"KR_VALUE\"],\"whyDiscovered\":\"업종 내 순위로 발견됐다. freeCashYield 6.9%(업종 89백분위), earningsYield 8.5%(86백분위), operatingCashYield 13.3%(86백분위)다. 기업 실제로 보면: earningsYield의 순이익 2,809억원(TTM, 연결)에는 중단사업 손실(9개월 −441억원)과 외환·금융투자 손실이 섞여 있어, 계속사업 이익 수익률은 약 10%로 더 높다. 반면 freeCashYield의 capex 2,123억원은 2026년 계획 4,177억원과 2027~28년 증설을 반영하지 않아, 향후 2년 FCF 수익률은 0~3%로 낮다. 따라서 '현금 창출 대비 싸다'는 신호는 '재투자가 큰 이익 대비 싸다'로 읽어야 한다. 이 순위는 분석할 이유일 뿐 매수 근거가 아니다. momentum121 +44.7%(10/30 기준)는 그 뒤 실적 발표 당일 16% 넘는 급락과 12월 KOSPI 급락 이전의 값이라 오래됐다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"OCF/P(13.3%) 순위를 그대로 쓰지 않았다. PRICE_REQUIRED_OPERATING_CASH 원칙에 따라 피할 수 없는 재투자(설비투자 연 4,000억~5,000억원, 부동산 1,473억원)를 빼 FCF 수익률을 0~3%로 다시 계산했다. 그 결과 지표를 OCF가 아니라 현금 제외 핵심 EPS로 바꿨고, 현재가가 2029년 영업이익 약 4,700억원을 요구한다고 역산했다. 업종 내 저가 순위는 #406(업종 내 선택 −0.20%p)에 해당해 매수 근거에서 뺐다. 가치함정 조건(현금이 주주가 아닌 곳으로 감)이 데이터센터 투자로 일부 나타나 F4를 추가했다. 기준 시나리오에 배수 확대가 없어(7.4→7.5배) 재평가 ×0.5 조정은 필요 없다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"영업이익률 21.2%(시장 87백분위)를 미래 수준으로 보지 않았다. 계약·물량→매출→이익률→현금→주주의 체인을 점검한 결과, 물량(증설)과 가격(인상)은 확인되지만 현금→주주 고리가 설비투자와 그룹 사업 투자에 흡수된다. 그래서 기준 시나리오의 이익률을 23%로 잡아 증권사 추정(25% 이상)보다 낮췄고, 약세 시나리오에는 17%로 하강 사이클을 넣었다. 이 체인이 미검증이라 비중 등급을 0으로 낮췄다(OBSERVE).\"},{\"id\":\"INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"발견 근거가 업종 내 가치 순위뿐이므로 #406·#407을 반증 근거로 붙였다. 업종 논거는 8인치 공급 제약과 전력 IC 수요로 따로 세웠으나, 중국 증설 위험 때문에 업종 비중 확대 근거로는 불충분하다. 패킷 피어(LG디스플레이, 엘앤에프, 대한전선)는 경제적으로 다른 산업이어서 동종 비교에 쓰지 않았다. 포트폴리오의 반도체 노출이 KODEX 200의 메모리 대형주에 있다는 점은 분산 가치로만 기록했다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CONFIRMED\",\"how\":\"세 시나리오를 같은 규율로 계산했다. 핵심 EPS × 현금 제외 배수 + 순현금이며, 자사주는 주식 수에만 넣고 배당만 분배금에 넣었다. 기준 시나리오는 기대값이 아니라 경로 서술이다. 입력 사실 중 순현금·배당이 2차 원천이라 FACT_VERIFICATION 조건으로 남겼고, 그래서 비중을 정할 수 없다는 판단을 지지한다. 실패 조건인 '기준 시나리오가 대부분 배수 확대'에는 해당하지 않는다.\"}],\"valueWithoutRerating\":\"오늘의 현금 제외 배수(7.4배)를 7.5배로 유지하면 기준 시나리오 24개월 총수익률은 +7.6%(80,750원 + 배당 1,700원)로, KODEX 200 기준치 +5.9%보다 1.7%p 높다. 이 차이는 순현금 추정 오차(±6.5%p)보다 작다. 배수 확대 없이 ETF를 확실히 이기려면 FY2029 영업이익이 약 5,300억원 이상이어야 한다(+15% 초과수익 기준). 이는 증권사의 9월 낙관 경로 수준이다.\",\"peerComparison\":\"같은 8인치 특화 파운드리인 Tower Semiconductor(TSEM)와 비교했다. Tower의 trailing P/E는 약 54배(Wisesheets, 2026-11-03)이고 forward P/E는 원천에 따라 21~35배다. DB하이텍의 trailing P/E는 약 11.7배(시가총액 3.29조원 / TTM 순이익 2,809억원), 현금 제외 forward P/E는 약 7.4배다. 같은 정의의 trailing P/E로 보면 DB하이텍이 약 4.6배 싸다. 이익률은 DB하이텍이 22%로 높다. DB하이텍이 싼 이유는 (1) Tower의 실리콘포토닉스·SiGe 등 AI 광통신 성장 노출이 DB하이텍에 없고, (2) 지배구조·그룹 자본 유출 위험이 있으며, (3) 한국 상장 할인이 있기 때문이다. 이익 대비로는 DB하이텍이 낫지만, 성장 질과 주주 귀속 확실성에서는 못하다. 패킷 피어 3곳은 모두 적자(earningsYield −0.5~−17%)이고 업종이 다르다(디스플레이, 2차전지 소재, 전선). 이익률·수익률 비교에서는 DB하이텍이 앞서지만 업종 내 순위 비교라 매수 근거로 쓰지 않았다(#406).\"}\n\nSources:\n- [뉴스토마토 – 3분기 영업익 900억](https://newstomato.com/ReadNews.aspx?no=1320178)\n- [서울경제TV – 김준기 리스크](https://www.sentv.co.kr/article/view/sentv202611130071)\n- [한국경제 – 삼성증권 목표가 하향](https://www.hankyung.com/article/2026111341306)\n- [삼성증권 3Q26 리뷰 PDF](https://www.dbhitek.com/files/699/DB%ED%95%98%EC%9D%B4%ED%85%8D_%EC%82%BC%EC%84%B1%EC%A6%9D%EA%B6%8C_20261113.pdf)\n- [Quartr Q3 2026 summary](https://quartr.com/events/db-hitek-co-ltd-000990-q3-2026_FM8ZkjiB)\n- [MTN – AI 데이터센터 1,473억원](https://news.mtn.co.kr/article/2026111820161973071)\n- [아이뉴스24 – 자사주 소각·취득](https://inews24.com/view/2027891)\n- [Investing.com DB하이텍](https://kr.investing.com/equities/dongbu-hitek)\n- [재경일보 10/2 마감](https://news.jkn.co.kr/post/1005424)\n- [파이낸셜뉴스 9/8 KB](https://en.fnnews.com/news/202609080815073102)\n- [Wisesheets TSEM PE](https://www.wisesheets.io/pe-ratio/TSEM)\n\n=== REPAIR ROUND ===\n{\"ticker\":\"000990.KS\",\"name\":\"DB하이텍\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":76600,\"currency\":\"KRW\"},\"industryMethod\":\"GENERIC를 8인치 특화 파운드리(전력반도체 BCD·이미지센서·DDI)에 맞게 적용했다. 지표는 기간 말 NTM의 계속사업 '핵심 EPS'다. 핵심 EPS는 영업이익×(1−유효세율 22%)에서 종속회사(DB글로벌칩 등) 손실을 빼고 희석 주식 수로 나눈 값이다. 금융수익과 외환손익은 넣지 않는다. 배수는 현금을 뺀 P/E로 적용하고 순현금/주는 따로 더한다. 순현금 이자가 EPS와 순현금에 두 번 들어가지 않게 하기 위해서다. 중단사업(DB월드 합금철)과 외환·금융투자손익은 일회성 또는 비경상 항목으로 분리했다.\",\"mechanism\":\"8인치 웨이퍼 생산능력(가동률 약 98~100%)을 고전압 BCD 전력반도체, PMIC, 센서 고객에게 웨이퍼 단가로 판다. 이익은 가동률, 웨이퍼 단가, 제품 믹스(HV BCD 비중), 원/달러 환율로 정해진다. 단가는 2026년 3월에 인상했고 2027년 추가 인상을 계획하고 있다. 매출은 달러 기준이고 원가는 원화 기준이다. 3분기에는 환율 상승으로 늘어난 원가 부담이 단가 효과보다 커서 영업이익이 컨센서스(1,107억원)를 밑돌았다고 보도됐다.\",\"chain\":\"수요처는 AI 데이터센터, 로봇, ESS, 차량용 전력관리 IC다. 2027년 클린룸 증설 1단계(+11K wpm)가 끝나면 물량이 늘고, 2028년 2단계가 이어진다. 2027년 1~2회 단가를 인상하면 매출이 늘어난다. 반면 감가상각비가 늘어(삼성증권이 2027년 하반기 감가상각비 추정을 올림) 영업이익률은 21~24%에 머문다. 영업현금흐름(TTM 4,391억원)에서 설비투자(2026년 계획 4,177억원)와 비반도체 투자(신사동 AI 엣지 데이터센터 부지 1,473억원)를 빼면 주주에게 남는 현금이 크게 줄어든다. 주주에게는 배당 약 810원/주, 자사주 신탁 420억원(80% 소각), 주주환원율 30% 이상 정책으로 돌아간다.\",\"industryStructure\":\"8인치 특화 파운드리는 세계적으로 소수 업체가 공급한다(TSMC 구형 라인, UMC, VIS, Tower, SMIC, Hua Hong, DB하이텍). 8인치 장비가 새로 거의 생산되지 않아 공급 증설이 느리고 가격 규율이 비교적 유지된다. 다만 중국 업체(Hua Hong, SMIC 등)의 저가 증설과 국산화가 장기적인 가격 압력이다. DB하이텍의 강점은 고전압 BCD 공정의 기술 레퍼런스와 다변화된 고객이다. 고객 집중도와 전방 수요 구성은 공개 자료로 확인하지 못했다.\",\"structuralVsCyclical\":\"구조적 요인과 경기적 요인이 섞여 있다. 구조적 요인은 AI 데이터센터·로봇용 고전압 전력 IC 수요와 2,000V 이상 신제품(2027년 초기 양산 목표)이다. 경기적 요인으로 8인치 가동률과 단가는 2021~22년 정점 이후 2023~24년에 급락한 이력이 있다. 현재 영업이익률 21~22%는 2022년 정점(40%대로 기억하지만 이번에 원천으로 확인하지 못함)보다 낮고 2023~24년 저점보다 높다. 따라서 정점 이익으로 보지 않는다. 기준 시나리오는 증설과 단가 인상 효과가 이익에 일부만 남는다고 가정한다.\",\"currentState\":\"2026년 3분기 연결 매출은 4,034억원(+14% YoY), 영업이익은 900억원(영업이익률 22.3%), 순이익은 225억원(−75% YoY)이다. 순이익이 급감한 원인은 DB글로벌칩 부진, DB월드 중단사업 손실(9개월 누적 −441억원), 외환·금융투자 손실이다. 별도 기준 영업이익은 980억원, EBITDA는 1,383억원이다. 9개월 누적 영업이익은 2,622억원(+24%)이다. 주가는 10월 2일 140,800원이었고, 실적 발표 당일 16% 넘게 떨어진 뒤 76,600원이 됐다. 하락 요인은 실적 미달, 김준기 창업회장의 위장계열사 고발과 행정소송, 국민성장펀드 7,500억원 투입 보류, 그룹 데이터센터 사업용 부동산 매입이다. 11월 18일에는 보통주 59.2만주(1.36%) 소각과 420억원 자사주 신탁을 결의했다.\",\"shareholderCash\":{\"metric\":\"연간 배당 + 자사주 매입 집행액\",\"annualValue\":77000000000,\"unit\":\"KRW/년\",\"basis\":\"배당은 주당 약 810원 × 약 4,290만주 ≈ 350억원이다. 810원은 investing.com 값이며 DART 배당결정 공시로 확인하지 못했다. 자사주 신탁 420억원(2026-11-19~2027-05-18)은 6개월 계약이지만 연 1회 반복된다고 가정했다. 회사는 2023년 이후 주주환원율 30% 이상을 공표해 왔다. 자사주는 시나리오에서 주식 수 감소(약 4,250만주)에만 반영하고 분배금에는 넣지 않았다.\"},\"currentImplied\":{\"metric\":\"현금 제외 P/E = (주가 − 추정 순현금/주 18,000원) / NTM 핵심 EPS\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":7950,\"impliedMultiple\":7.4,\"requiredToMatchEtf\":\"KODEX 200의 24개월 기준 수익률 +5.87%를 따라가려면 2028년 말 주가가 약 81,100원이어야 한다. 누적 배당 약 1,700원을 빼면 79,400원이다. 오늘과 같은 현금 제외 7.5배와 순현금 17,000원/주를 가정하면, FY2029 핵심 EPS가 약 8,320원이어야 한다. 이는 핵심 순이익 약 3,540억원, 영업이익 약 4,700억원에 해당한다. 2026E 영업이익 약 3,735억원(9개월 2,622억원 + 삼성증권 4분기 추정 1,113억원)보다 약 26% 높은 수준이다. 즉 증설 1·2단계와 2027년 단가 인상이 감가상각비 증가와 원화 강세를 이겨내고 영업이익률 약 22%를 유지해야 한다.\"},\"priceRequires\":\"현재가는 계속사업 이익이 증설만큼 늘고 영업이익률이 21~23%를 유지한다는 기준 경로를 대체로 반영한다. 증권사의 낙관 경로(DS 2027E 영업이익 5,112억~5,500억원, 삼성 목표주가 130,000원)는 반영하지 않는다. 반대로 지배구조 할인(데이터센터 등 그룹 사업으로 자본 유출)과 8인치 업황 하강 위험은 상당 부분 반영돼 있다. 시장이 할인하는 것은 영업이익 자체보다 '그 현금이 주주에게 돌아오는가'다.\",\"expectationGap\":\"증권사 추정(9월 기준 2027E 영업이익 5,000억원대)과 주가가 반영한 이익(2029년 영업이익 약 4,700억원) 사이 차이가 크다. 다만 그 추정은 3분기 실적 미달과 환율 하락 전에 나온 수치다. 삼성증권은 11월에 2027년 추정과 2027E BVPS(67,590원)를 낮췄다. 실제 갭은 이익 추정보다 자본 배분에 대한 신뢰다. 신사동 부동산 1,473억원은 현재 시가총액의 약 4.5%다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"설비투자는 2026년 계획이 4,177억원이며 3분기까지 2,295억원을 집행했다. 2027~28년에도 증설 1·2단계와 200K wpm 인프라 때문에 연 4,000억~5,000억원으로 가정했다. 따라서 TTM 영업현금흐름 4,391억원은 거의 전부 재투자된다. 패킷의 freeCashYield 6.9%(capex 2,123억원 기준)는 향후 2년 FCF를 과대평가한다. 비반도체 투자로 신사동 부지 1,473억원과 미공시 데이터센터 구축비가 더해진다. 희석 요인으로는 신규 취득 자사주의 20%가 임직원 보상에 쓰인다. 전환증권은 확인하지 못했다. 보통주는 약 4,353만주에서 59.2만주를 소각해 약 4,294만주가 되며, 2028년 말 약 4,250만주로 가정했다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"계속사업 핵심 EPS(금융손익 제외), 희석\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":5150,\"multiple\":6.0,\"multipleBasis\":\"현금 제외 forward P/E 6배다. 2023~24년 8인치 하강기와 지배구조 할인이 겹친 하단으로 보고 오늘(7.4배)보다 낮게 잡았다. 역사 범위는 1차 원천으로 확인하지 못한 분석가 가정이다.\",\"netCashPerShare\":12000,\"cumulativeDistributionsPerShare\":1600,\"impliedPrice\":42900,\"impliedTotalReturn\":-0.419,\"assumptions\":\"8인치 공급 과잉(중국 증설)과 전력 IC 재고 조정으로 단가 인상이 되돌려지고 가동률이 80%대로 떨어진다. 매출 약 1.75조원, 영업이익률 17%, 영업이익 약 3,000억원을 가정했다. 종속회사 손실은 150억원이다. 데이터센터와 증설에 현금이 더 들어가 순현금은 약 5,100억원(12,000원/주)으로 줄어든다. 배당은 연 800원을 유지한다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"계속사업 핵심 EPS(금융손익 제외), 희석\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":8500,\"multiple\":7.5,\"multipleBasis\":\"현금 제외 forward P/E 7.5배다. 오늘의 역산치(7.4배)와 같아 배수 확대가 없다. Tower Semiconductor(trailing 약 54배, 2026-11)보다 크게 낮은데, 지배구조 할인과 한국 상장 할인이 유지된다고 봤다.\",\"netCashPerShare\":17000,\"cumulativeDistributionsPerShare\":1700,\"impliedPrice\":80750,\"impliedTotalReturn\":0.076,\"assumptions\":\"1단계 +11K wpm(2027년)과 2단계(2028년) 증설에 2027년 단가 인상 1회가 더해져 매출이 약 2.1조원에 이른다. 감가상각비 증가와 원화 강세로 영업이익률은 약 23%, 영업이익은 약 4,800억원이다. 세율 22%를 적용하고 종속회사 손실 120억원을 빼면 핵심 순이익은 약 3,620억원이며, 4,250만주 기준 EPS는 약 8,500원이다. 순현금은 2026년 6월 말 금융자산 1조2,287억원(2차 보도)에서 부동산 매입, 설비투자, 주주환원, 추정 차입금을 빼 약 7,200억원(17,000원/주)으로 가정했다. 차입금은 확인하지 못했다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"계속사업 핵심 EPS(금융손익 제외), 희석\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":11760,\"multiple\":9.0,\"multipleBasis\":\"현금 제외 forward P/E 9배다. 지배구조 사건이 종결되고 정책자금이 집행돼 할인이 일부 해소된다고 봤다. 9월 KB가 인용한 12개월 선행 PER 9.4배(현금 포함 기준)와 비슷한 수준이다.\",\"netCashPerShare\":20000,\"cumulativeDistributionsPerShare\":1800,\"impliedPrice\":125840,\"impliedTotalReturn\":0.666,\"assumptions\":\"2,000V 이상 신제품 양산, 데이터센터·ESS 수요 증가, 2027년 2회 단가 인상으로 HV BCD 비중이 커진다. 매출 약 2.4조원, 영업이익률 27%, 영업이익 약 6,500억원이다(DS가 9월에 제시한 2027E 5,500억원 경로를 연장). 종속회사 손실은 70억원으로 줄고, 국민성장펀드 7,500억원이 일부 집행돼 순현금 소모가 적다.\"}],\"horizonView\":{\"6\":\"단기 촉매는 4분기 실적(삼성 추정 영업이익 1,113억원)과 2027년 단가 인상 공지다. 그러나 지배구조 관련 법적 절차와 원화 강세 때문에 방향을 판단하기 어렵다. 6개월 판단을 뒷받침할 근거는 없다.\",\"12\":\"1단계 증설 가동과 2027년 상반기 이익률을 확인하는 기간이다. 영업이익률이 22% 이상 유지되면 현금 제외 7배대는 낮은 배수다.\",\"24\":\"기준 기간이다. 기준 시나리오는 +7.6%로 KODEX 200 기준치(+5.9%)를 1.7%p 웃돌 뿐이며 오차 범위 안이다. 하방(−42%)은 ETF 하방(−11%)보다 훨씬 크다.\",\"36\":\"2단계 증설과 200K wpm 인프라 투자가 주주 현금으로 바뀌는지가 관건이며, 자본 배분 기록에 따라 결과가 갈린다.\",\"60\":\"8인치 업황 한 주기를 포함하는 기간이다. 중국 8인치 증설과 SiC/GaN 전환 성공 여부가 결과를 좌우하므로 지금의 근거로는 판단할 수 없다.\"},\"falsifiers\":[{\"id\":\"F1_CONSOL_OPM\",\"metric\":\"분기 연결 영업이익률\",\"comparator\":\"<\",\"threshold\":0.17,\"unit\":\"비율\",\"source\":\"DART 분기·연간 보고서 / 잠정실적 공시\",\"checkAt\":\"2027-02 (FY2026 4분기 잠정실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":0.223,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-12\"},{\"id\":\"F2_SEPARATE_OP\",\"metric\":\"별도(파운드리) 분기 영업이익\",\"comparator\":\"<\",\"threshold\":80000000000,\"unit\":\"KRW\",\"source\":\"DART 잠정실적 공시 / IR 자료\",\"checkAt\":\"2027-02 (FY2026 4분기 잠정실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":98000000000,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-12\"},{\"id\":\"F3_FINANCIAL_ASSETS\",\"metric\":\"연결 현금 및 단기금융자산 합계(금융자산)\",\"comparator\":\"<\",\"threshold\":800000000000,\"unit\":\"KRW\",\"source\":\"DART 분기보고서 재무상태표\",\"checkAt\":\"2027-03 (FY2026 사업보고서)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"2027년 HV BCD 단가 인상이 공지되고 4분기 영업이익률이 25% 이상으로 회복하는 경우. 원화 강세에도 단가 효과가 원가 부담을 이긴다는 근거가 된다.\",\"1단계 +11K wpm 물량이 2027년 중 장기계약이나 선수금이 붙은 수주로 채워진다는 공시가 나오는 경우.\",\"김준기 창업회장 관련 검찰 고발과 행정소송이 종결되고 국민성장펀드 7,500억원 투입이 재개되는 경우. 자본 조달 문제와 지배구조 할인이 함께 해소된다.\",\"자사주 신탁 420억원이 집행된 뒤 80%가 실제로 소각되고 주주환원율이 30%를 넘는 경우.\"],\"risks\":[\"지배구조와 자본 유출: 그룹이 데이터센터를 중점 사업으로 정한 뒤 파운드리 현금 1,473억원이 강남 부동산 매입에 쓰였다. 전력망 접속 문의도 하지 않았다는 보도(2026-12-11)가 있다. 계열사(DB INC, DB월드)도 같은 사업에 묶여 있다.\",\"김준기 창업회장의 위장계열사 고발과 행정소송: 결과에 따라 정책자금 보류가 길어지거나 평판이 손상될 수 있다.\",\"8인치 사이클: 2023년처럼 가동률이 꺾이면 고정비 레버리지 때문에 영업이익이 급감한다. 중국 업체의 8인치·12인치 전력 IC 증설도 위험이다.\",\"환율: 원화 강세(11월 원/달러 1,300원대 초반)는 달러 매출의 원화 환산액을 줄이고, 금융자산의 외환손실 변동성을 키운다.\",\"종속회사 DB글로벌칩(DDI 팹리스)의 적자 지속과 DB월드 중단사업의 추가 손실.\",\"감가상각비 급증: 증설 2단계와 200K wpm 인프라 투자가 수요보다 먼저 들어오면 영업이익률이 낮아진다.\",\"비파운드리 투자 확대: 2026-11 이후 누적 비파운드리 투자(현재 1,473억원)가 3,000억원을 넘으면 자본 배분 논거를 다시 검토한다. 사건형 위험이라 반증 지표 대신 위험으로 관리한다.\"],\"versusAlternatives\":\"KODEX 200의 24개월 수익률은 기준 +5.9%, 약세 −11.4%, 강세 +18.5%다. DB하이텍의 기준 +7.6%는 이보다 1.7%p 높을 뿐이고, 하방은 −42%로 훨씬 깊다. 위험을 조정하면 ETF보다 못하다. 패킷 기준으로 보유 자산의 93.4%가 KODEX 200이다. DB하이텍은 KOSPI200 구성 종목일 가능성이 높지만 패킷에 비중이 없다(indirectWeights 비어 있음). 시가총액이 약 3.3조원이라 ETF 안의 비중은 매우 작으므로, 직접 보유하면 사실상 전액이 액티브 노출이다. 다만 이 포트폴리오의 반도체 노출이 KODEX 200 안의 메모리 대형주(삼성전자·SK하이닉스)에 몰려 있다면, 메모리가 아닌 8인치 전력 IC 노출이라는 분산 가치는 있다. 같은 산업(반도체) 안에서 이 종목을 고를 근거는 가치 순위뿐이다(#406: 업종 내 선택 효과 −0.20%p).\",\"status\":\"OBSERVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"2026년 3분기 분기보고서에서 차입금(단기·장기·리스)과 금융자산 구성(단기 운용분과 지분투자)을 확인해 순현금/주를 확정한다. 같은 보고서의 9월 말 금융자산 합계로 F3의 관측값도 채운다. 시나리오의 12,000~20,000원/주는 추정이다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"다음 분석 라운드 (DART 20261113001333)\"},{\"text\":\"FY2025 결산 주당 배당금과 2026년 배당 정책을 DART 현금배당결정 공시로 확인한다. 현재 값은 investing.com의 810원이다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"다음 분석 라운드\"},{\"text\":\"FY2026 4분기 실적(삼성 추정 매출 4,210억원, 영업이익 1,113억원)과 2027년 단가 인상 실행 여부.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"},{\"text\":\"김준기 창업회장 위장계열사 고발·행정소송 결과와 국민성장펀드 7,500억원 집행 여부.\",\"type\":\"FUTURE_EVENT\",\"by\":\"미정\"},{\"text\":\"1단계 +11K wpm 증설 가동과 가동률 유지(회사의 2026년 예상 98%).\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027 하반기\"}],\"cluster\":\"KR_SEMICONDUCTOR_NON_MEMORY\",\"horizon\":\"24M\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02 (회사 일정 미공시)\",\"event\":\"FY2026 4분기·연간 잠정실적 및 결산배당 결정\"},\"sources\":[{\"title\":\"DB하이텍 2026년 3분기 보고서(패킷 commonFacts, 접수번호 20261113001333)\",\"url\":\"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001333\",\"publisher\":\"DART / 금융감독원\",\"published\":\"2026-11-13\",\"accessed\":\"패킷 경유 (직접 열람 안 함)\",\"primary\":true},{\"title\":\"DB하이텍, 전력반도체 호조에 '풀가동'…3분기 영업익 900억\",\"url\":\"https://newstomato.com/ReadNews.aspx?no=1320178\",\"publisher\":\"뉴스토마토\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 풀가동에도 투자·이익 '제동'…김준기 리스크 부각\",\"url\":\"https://www.sentv.co.kr/article/view/sentv202611130071\",\"publisher\":\"서울경제TV\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 8인치 파운드리 업황 견조…목표가는 하향-삼성\",\"url\":\"https://www.hankyung.com/article/2026111341306\",\"publisher\":\"한국경제\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍 3Q26 review (삼성증권, 회사 IR 사이트 게시, PDF 본문 판독 불가)\",\"url\":\"https://www.dbhitek.com/files/699/DB%ED%95%98%EC%9D%B4%ED%85%8D_%EC%82%BC%EC%84%B1%EC%A6%9D%EA%B6%8C_20261113.pdf\",\"publisher\":\"삼성증권\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB HiTek Q3 2026 earnings summary\",\"url\":\"https://quartr.com/events/db-hitek-co-ltd-000990-q3-2026_FM8ZkjiB\",\"publisher\":\"Quartr (AI 요약)\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 파운드리 넘어 AI 데이터센터 짓는다…1473억원 투입\",\"url\":\"https://news.mtn.co.kr/article/2026111820161973071\",\"publisher\":\"머니투데이방송\",\"published\":\"2026-11-18\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 자사주 431억원 소각…420억원 추가 취득\",\"url\":\"https://inews24.com/view/2027891\",\"publisher\":\"아이뉴스24\",\"published\":\"2026-11-18\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍 (000990) 시세·배당\",\"url\":\"https://kr.investing.com/equities/dongbu-hitek\",\"publisher\":\"Investing.com\",\"published\":\"2026-12-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"[마감분석] DB하이텍, 하락 전환하며 14만8백원 마감\",\"url\":\"https://news.jkn.co.kr/post/1005424\",\"publisher\":\"재경일보\",\"published\":\"2026-10-02\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"KB증권 DB하이텍 목표주가 20만원 상향 보도\",\"url\":\"https://en.fnnews.com/news/202609080815073102\",\"publisher\":\"파이낸셜뉴스\",\"published\":\"2026-09-08\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Tower Semiconductor PE ratio\",\"url\":\"https://www.wisesheets.io/pe-ratio/TSEM\",\"publisher\":\"Wisesheets\",\"published\":\"2026-11-03\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) 순현금: 차입금과 금융자산 구성을 확인하지 못했다. 6월 말 금융자산 1조2,287억원(현금 2,345억원 포함)은 2차 보도 값이고, 원 공시(반기보고서)의 공시일도 확인하지 못했다. 그래서 F3의 관측값은 null로 두고 3분기 보고서로 확인하는 FACT_VERIFICATION 조건에 넘겼다. 순현금/주를 ±5,000원 바꾸면 기준 수익률이 ±6.5%p 움직여 ETF 대비 판단이 바뀔 수 있다. (2) 지배주주 귀속 순이익과 비지배지분을 분리하지 못했다(패킷 owner=false, 연결). (3) 2027E 컨센서스는 9월 DS 추정(영업이익 5,112억~5,500억원) 이후 하향됐지만 11월 이후 수치는 얻지 못했다. 삼성 리포트 PDF는 판독할 수 없었다. (4) 배당 810원/주는 집계 사이트 값이다. (5) 2022년 정점 이익률은 기억에 의존했고 원천으로 확인하지 못했다. (6) investing.com의 52주 고가 230,500원은 다른 보도(10월 140,800원, 9월 약 132,000원)와 맞지 않아 쓰지 않았다. (7) 패킷의 capex 2,123억원과 Quartr의 9개월 반도체 투자 2,295억원은 정의와 기간이 다를 수 있다. (8) 피어 Tower의 P/E는 원천마다 21~54배로 정의가 엇갈린다. (9) 이전 출력의 F4(비파운드리 투자 누적)는 관측 수치형 지표라기보다 사건 누적형이라 risks로 옮겼다.\",\"changesVsPrior\":\"이전 판단이 없는 첫 분석이다(priorThesis null). 검증 오류를 반영해 F3의 관측값(공시일 미확인 2차 보도 값)을 null로 바꿨고, 사건형 성격의 F4는 risks로 옮겼다. 시나리오, 상태, 숫자는 바꾸지 않았다.\",\"discovery\":{\"routes\":[\"KR_VALUE\"],\"whyDiscovered\":\"업종 내 순위로 발견됐다. freeCashYield 6.9%(업종 89백분위), earningsYield 8.5%(86백분위), operatingCashYield 13.3%(86백분위)다. 실제 회계 내용을 보면 두 신호가 반대 방향으로 왜곡돼 있다. earningsYield의 순이익 2,809억원(TTM, 연결)에는 중단사업 손실(9개월 −441억원)과 외환·금융투자 손실이 섞여 있어, 계속사업 이익 기준 수익률은 약 10%로 더 높다. 반면 freeCashYield의 capex 2,123억원에는 2026년 계획 4,177억원과 2027~28년 증설이 반영되지 않아, 향후 2년 FCF 수익률은 0~3%로 낮다. 따라서 '현금 창출 대비 싸다'는 신호는 '재투자가 큰 이익 대비 싸다'로 읽어야 한다. 이 순위는 분석할 이유이지 매수 근거가 아니다. momentum121 +44.7%(10/30 기준)는 실적 발표 당일 16% 넘는 급락과 12월 KOSPI 급락 이전의 값이라 이미 낡았다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"OCF/P(13.3%) 순위를 그대로 쓰지 않았다. PRICE_REQUIRED_OPERATING_CASH에 따라 피할 수 없는 재투자(설비투자 연 4,000억~5,000억원, 부동산 1,473억원)를 빼 FCF 수익률을 0~3%로 다시 계산했다. 그 결과 지표를 OCF에서 현금 제외 핵심 EPS로 바꿨고, 현재가가 2029년 영업이익 약 4,700억원을 요구한다고 역산했다. 업종 내 저가 순위는 #406(업종 내 선택 −0.20%p)에 해당하므로 매수 근거에서 뺐다. 가치함정 조건(현금이 주주가 아닌 곳으로 감)이 데이터센터 투자로 일부 나타나 risks에 비파운드리 투자 누적 감시 항목을 넣었다. 기준 시나리오에 배수 확대가 없어(7.4→7.5배) 재평가 ×0.5 조정은 필요 없었다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"영업이익률 21.2%(시장 87백분위)를 미래 수준으로 보지 않았다. 계약·물량→매출→이익률→현금→주주 체인을 점검했다. 물량(증설)과 가격(인상)은 확인되지만, 현금이 주주에게 가는 고리는 설비투자와 그룹 사업 투자에 흡수된다. 그래서 기준 시나리오의 이익률을 증권사 추정(25% 이상)보다 낮은 23%로 잡았고, 약세 시나리오에는 하강 사이클을 반영한 17%를 넣었다. 이 체인이 검증되지 않았으므로 비중 등급을 0으로 낮췄다(OBSERVE).\"},{\"id\":\"INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"발견 근거가 업종 내 가치 순위뿐이라 #406·#407을 반증 근거로 붙였다. 업종 논거는 8인치 공급 제약과 전력 IC 수요로 따로 세웠지만, 중국 증설 위험 때문에 업종 비중 확대 근거로는 부족하다. 패킷 피어(LG디스플레이, 엘앤에프, 대한전선)는 경제적으로 다른 산업이라 동종 비교에 쓰지 않았다. 포트폴리오의 반도체 노출이 KODEX 200의 메모리 대형주에 있다는 점은 분산 가치로만 기록했다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CONFIRMED\",\"how\":\"세 시나리오를 같은 규율(핵심 EPS × 현금 제외 배수 + 순현금)로 계산했다. 자사주는 주식 수에만 반영하고 배당만 분배금에 넣었다. 기준 시나리오는 기대값이 아니라 가장 가능성 높은 경로의 서술이다. 입력 사실 중 순현금과 배당이 2차 원천이라 FACT_VERIFICATION 조건으로 남겼고, 이는 지금 비중을 정할 수 없다는 판단을 지지한다. 실패 조건인 '기준 시나리오가 대부분 배수 확대'에는 해당하지 않는다.\"}],\"valueWithoutRerating\":\"오늘의 현금 제외 배수(7.4배)를 7.5배로 유지하면 기준 시나리오의 24개월 총수익률은 +7.6%(80,750원 + 배당 1,700원)다. KODEX 200 기준치 +5.9%보다 1.7%p 높지만, 이 차이는 순현금 추정 오차(±6.5%p)보다 작다. 배수 확대 없이 ETF를 확실히 이기려면(+15% 초과수익 기준) FY2029 영업이익이 약 5,300억원 이상이어야 한다. 이는 증권사의 9월 낙관 경로 수준이다.\",\"peerComparison\":\"같은 8인치 특화 파운드리인 Tower Semiconductor(TSEM)와 비교했다. Tower의 trailing P/E는 약 54배(Wisesheets, 2026-11-03)이고, forward P/E는 원천에 따라 21~35배다. DB하이텍의 trailing P/E는 약 11.7배(시가총액 3.29조원 / TTM 순이익 2,809억원), 현금 제외 forward P/E는 약 7.4배다. 같은 정의의 trailing P/E로 보면 DB하이텍이 약 4.6배 싸고, 영업이익률도 22%로 높다. DB하이텍이 싼 이유는 세 가지다. (1) Tower가 가진 실리콘포토닉스·SiGe 등 AI 광통신 성장 노출이 없다. (2) 지배구조와 그룹 자본 유출 위험이 있다. (3) 한국 상장 할인이 있다. 이익 대비로는 DB하이텍이 낫지만, 성장의 질과 이익이 주주에게 돌아올 확실성에서는 못하다. 패킷 피어 3곳은 모두 적자(earningsYield −0.5~−17%)이고 업종도 다르다(디스플레이, 2차전지 소재, 전선). 이익률과 수익률 비교에서는 DB하이텍이 앞서지만, 업종 내 순위 비교이므로 매수 근거로 쓰지 않았다(#406).\"}",
+ "rawResponseSha256": "871a4fbbf0f0a924b54bf8b09df6159267e21243dad652276083f342b8c11d48",
+ "runner": "claude-cli headless, web tools only, turns=20, reportedCostUsd=1.0793103; repair round turns=1, reportedCostUsd=0.4684304, prior errors=['falsifier F3_FINANCIAL_ASSETS observed without disclosure date']",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T10:41:23+00:00",
+ "ticker": "000990.KS",
+ "valid": true
+}

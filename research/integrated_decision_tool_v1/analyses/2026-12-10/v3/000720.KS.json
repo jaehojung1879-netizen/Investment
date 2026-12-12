@@ -1,0 +1,670 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "수주(2026년 누적 28.87조원, 목표의 86.5%) → 매출(9개월 누적 19.36조원, -15.8%, 가이던스 27.4조원의 70.7%) → 연결 영업이익(9개월 누적 6,645억원, 가이던스 8,000억원의 83.1%) → 지배주주 순이익(9개월 누적 약 3,277억원, 언론 보도. 영업이익의 약 49%만 남는다. 현대엔지니어링 비지배지분, 3분기 외환손실 약 697억원, 법인세 증가 때문) → 현금(9월 말 현금·예금 약 3.5조원, 연초 대비 약 1.7조원 감소. 차입금 약 4.5조원. 차입금에서 현금을 뺀 순차입 1조312억원으로 6월 말 5,619억원에서 증가. 패킷 OCF/P -3.8%로 TTM 영업현금흐름이 음수) → 주주(최소 DPS 800원을 2027년까지 보장, 조정 별도 순이익의 25% 이상 배당). 사슬은 현금 단계에서 끊겨 있다. 이익은 늘지만 현금이 쌓이지 않는다.",
+  "changesVsPrior": "이전 논거는 없다(priorThesis null, priorDecision GROUP_ONLY). 처음 분석한 결과는 OBSERVE다. 개별 비중을 주지 않고 KODEX 200 안의 노출(0.37%)만 유지하는 기존 GROUP_ONLY 조치와 같은 결론이다.",
+  "cluster": "KR_CONSTRUCTION_NUCLEAR_EPC",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "DART 2026년 3분기 보고서로 지배주주 자본(BPS), 9개월 누적 지배주주 순이익(보도 간 3분기 378억원과 954억원이 충돌), 영업활동현금흐름, 차입금·현금 잔액을 primary 원천으로 확인. 이번 분석에서는 원문을 읽지 못했다",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "FY2025 배당(보통주 800원)과 최소 DPS 800원(2027년까지) 정책을 DART 배당 공시와 회사 IR로 확인",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "해외 원전 본계약(Palisades SMR, Kozloduy 2차, Fermi Matador) 체결 여부. 매수를 막는 조건이 아니라 bull과 bear를 가르는 사건",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-08-15",
+    "text": "토목·플랜트 일회성 원가가 2027년 상반기에 끝나는지 여부",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 1.0,
+   "metric": "12개월 선행 지배주주 BPS 대비 P/B (교차 점검: 2027E 지배주주 EPS 대비 P/E)",
+   "metricPeriod": "NTM 2026-11~2027-10 (대신증권이 목표가 산정에 쓴 12개월 선행 BPS)",
+   "metricValue": 80000,
+   "requiredToMatchEtf": "BPS 80,000원은 대신증권 목표가 152,000원 ÷ 목표 P/B 1.9배로 역산한 값이다. 지금 가격은 선행 BPS의 약 1.0배이고, 이 분석의 2027E 지배주주 EPS 4,500원 기준으로는 약 17.8배다. 귀속 ROE 약 5~6.6%와 한국 자기자본비용 약 9~10%로 계산한 정당 P/B는 약 0.6배다. 즉 현재 가격의 약 0.4배분은 원전·데이터센터 옵션 가치다. KODEX 200의 24개월 수익률 기준선은 +15%로 두었다(분석가 가정. 코스피 12개월 선행 PER이 3.75배로 메모리 이익 정점에 왜곡돼 있어 ETF 시나리오를 따로 계산하지 않았다). 이 기준선을 맞추려면 2028년 12월 주가가 약 90,600원(누적 배당 1,700원 제외)이어야 한다. 기준 시나리오의 선행 BPS 88,100원에서는 1.03배가 필요하다. 다르게 말하면 배수가 지금 그대로일 때 2027~2029년 지배주주 EPS가 평균 약 5,500원 이상(ROE 약 7% 이상)이어야 하고, 동시에 원전 본계약이 실제로 체결돼 옵션 가치가 유지돼야 한다."
+  },
+  "currentState": "주가는 2026년 6월 9일 122,300원(CB 결정일)에서 12월 8일 81,900원으로 약 33% 하락했다. 4월 고점 부근은 17만원대였다(키움 리포트 기준 4/17 177,000원). 하락 원인은 해외 원전 연내 계약 무산, 토목·플랜트의 연속 일회성 비용, 현금 감소다. 증권사 목표가는 11월에 일제히 내려갔다(키움 178,000→146,000원, 신한 140,000→130,000원, IBK 140,000→120,000원, 대신 168,000→152,000원, DS 94,000원).",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "보통주는 111,355,765주다(패킷 시가총액 ÷ 종가로 역산). 우선주는 소량이다. 2026년 7월 7일 발행한 5,000억원 사모 CB가 있다. 전환가는 150,607원, 표면·만기 이율 0%, 풋옵션·리픽싱 없음, 전환청구는 2027년 7월 7일부터 가능하고 최대 3,319,898주(기발행의 약 2.9~3.0%)로 전환된다. 현재가의 약 1.9배 가격이라 기준·하방 시나리오에서는 희석이 없고 2031년 상환할 부채로 본다. bull(138,300원)에서도 전환가 아래라 희석하지 않았다. 재투자 측면에서는 CB 자금을 2026·2027년 각 2,500억원씩 해상풍력·태양광·SMR·대형원전 운영자금으로 쓴다. 이와 별개로 공사 미수금·미청구공사 증가가 현금 약 1.7조원 감소의 주원인으로 보이지만, DART 현금흐름표로 확인하지 못했다. 성장에는 운전자본이 크게 들어간다.",
+  "discovery": {
+   "routes": [
+    "KR_MOMENTUM",
+    "KR_EARNINGS_CHANGE"
+   ],
+   "whyDiscovered": "KR_MOMENTUM: 12-1 수익률 +24.8%(시장 80번째 백분위, 업종 60번째)다. 측정 창이 2026년 상반기 원전 기대에 따른 급등(4월 17만원대, 6월 122,300원)을 포함한다. 6월 이후 주가가 -33% 하락했으므로 '추세 지속'이 아니라 이미 꺾인 재평가의 잔여분이다. 패킷 종가 76,600원도 기준가 80,300원과 거의 같은 저점권이다. KR_EARNINGS_CHANGE: 영업이익 TTM의 6개월 변화 ÷ 시가총액이 +1.9%(시장 67번째 백분위)다. 이는 3Q25 영업이익 1,035억원(2,217억원 ÷ 2.142로 역산)이라는 낮은 기저에서 3Q26 2,217억원으로 바뀐 효과다. 3Q26 안에는 주택 정산이익 656억원(일회성 +)과 토목·플랜트 원가 1,230억원(일회성 -)이 섞여 있다. 경상 이익의 개선은 주택 원가율 정상화가 핵심이고, 영업이익과 달리 지배주주 순이익과 현금은 같이 늘지 않았다. 두 순위 모두 분석할 이유일 뿐, 매수할 이유는 아니다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "증권사 목표가(94,000~152,000원)는 P/B 1.2~1.9배를 적용하고 대신증권 기준 2027년 영업이익 +32%(1.156조원)를 가정한다. 이 분석의 기준 시나리오는 영업이익 약 1.0조원, 지배주주 귀속 약 50%, P/B 1.0배 유지로 더 보수적이다. 차이가 나는 이유는 세 가지다. ① 영업이익에서 지배주주 순이익까지 손실이 크다(9개월 49%). ② 토목·플랜트 추가 원가는 회사도 '추가 비용이 없다고 말하기 어렵다'고 밝혔고, DS는 2027년 상반기까지 이어진다고 본다. ③ 원전 계약 일정이 세 번째로 밀렸다. 시장이 증권사보다 비관적이라는 점(주가 -33%)은 이 분석과 같은 방향이다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-01-31",
+    "comparator": "<",
+    "id": "F1_Q4_OP_GUIDANCE",
+    "metric": "4Q26 연결 영업이익 (연간 가이던스 8,000억원 - 9개월 누적 6,645억원 = 1,355억원)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "현대건설 2026년 4분기 잠정실적 공시(DART/KRX)",
+    "threshold": 135.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "십억원"
+   },
+   {
+    "checkAt": "2027-08-15",
+    "comparator": "<",
+    "id": "F2_HOUSING_GM",
+    "metric": "건축·주택 부문 분기 매출총이익률",
+    "observed": 13.0,
+    "observedDisclosedOn": "2026-10-30",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "현대건설 분기 IR 자료",
+    "threshold": 11.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-05-15",
+    "comparator": ">",
+    "id": "F3_NET_DEBT",
+    "metric": "연결 차입금 - 현금·예금 (분기 말)",
+    "observed": 1.0312,
+    "observedDisclosedOn": "2026-10-30",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "현대건설 분기보고서 연결 재무상태표(DART)",
+    "threshold": 2.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "조원"
+   },
+   {
+    "checkAt": "2027-08-15",
+    "comparator": ">",
+    "id": "F4_PLANT_COST_RATIO",
+    "metric": "플랜트 부문 원가율 (2Q27 분기)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "현대건설 분기 IR 자료",
+    "threshold": 100.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-05-15",
+    "comparator": "<",
+    "id": "F5_BACKLOG",
+    "metric": "연결 수주잔고",
+    "observed": 99.531,
+    "observedDisclosedOn": "2026-10-30",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "현대건설 분기 IR 자료",
+    "threshold": 90.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "조원"
+   },
+   {
+    "checkAt": "2027-07-15",
+    "comparator": "<",
+    "id": "F6_NUCLEAR_SIGNED",
+    "metric": "2027-06-30까지 체결된 해외 원전 본계약(EPC) 누적 금액",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "현대건설 단일판매·공급계약 공시(DART/KRX)",
+    "threshold": 1.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "조원"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "원전 계약이 체결되고 일회성 비용이 끝났는지가 2027년 2분기 실적에서 확인된다. 계약 체결 시 P/B 1.2배 이상으로 재평가될 수 있지만 미체결 시 0.7배 쪽으로 하락할 수 있다.",
+   "24": "최적 기간이다. 원전 본계약의 매출 인식 시작과 주택 마진 지속 여부가 귀속 ROE를 6~9% 범위 중 어디에 둘지 결정한다. 기준 시나리오는 +11.8%로 ETF 기준선(+15%, 가정)을 밑돈다.",
+   "36": "원전 매출이 실제로 늘면 ROE가 개선될 여지가 있다. 그러나 해외 고정가 EPC의 원가 초과 이력(싱가포르, 사우디 Shaheen, 솔로몬)이 반복될 위험이 같이 커진다.",
+   "6": "2027년 1월 말 4분기 실적(가이던스 8,000억원 달성에 4분기 1,355억원 이상 필요)과 상반기 원전 본계약 여부라는 두 이벤트가 주가를 결정한다. 결과가 양쪽으로 크게 갈려 6개월 보유의 기대 우위는 없다.",
+   "60": "원전 시공의 구조적 수요(미국·유럽)가 실현되면 업종 내 최선호가 될 수 있다. 그러나 현금 전환과 비지배지분 누수가 개선되지 않으면 장기 복리 수익이 ETF를 넘기 어렵다."
+  },
+  "industryMethod": "GENERIC (건설·EPC): 수주잔고 → 매출 인식 → 부문 원가율(주택·건축 / 토목 / 플랜트) → 연결 영업이익 → 지배주주 귀속 이익(현대엔지니어링 비지배지분, 외환, 세금 차감) → 운전자본 회수(OCF) → 배당. 장부가치가 핵심이므로 가치평가는 12개월 선행 지배주주 BPS × P/B로 했다. 귀속 ROE로 P/B의 근거를 대고, 2027년 지배주주 EPS 기준 P/E로 교차 점검했다. P/B에는 대차대조표가 이미 들어 있으므로 순현금을 따로 더하지 않는다.",
+  "industryStructure": "국내 대형 건설사 과점(현대·삼성물산·대우·GS·DL). 주택은 분양가와 공사비 재협상에 따라 마진이 순환한다. 해외 EPC는 고정가 계약에 따른 원가 초과 위험이 크다. 원전 시공은 진입장벽이 높다. KHNP 팀과 Westinghouse·Holtec·TerraPower 같은 미국 원전 기업과 협력할 수 있는 시공사가 적어 현대건설이 우위에 있다. 다만 원전 저가 입찰과 고정가 요구(불가리아)가 마진을 압박할 수 있다. 2026년 12월 9일 Turner·Hochtief와 북미·유럽 원전 협력 MOU를 맺었다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "패킷의 B/M 1.28(저평가처럼 보임)을 지배주주 기준 P/B 약 1.0배로 다시 읽었다. 귀속 ROE 약 5~6.6%의 정당 P/B 약 0.6배보다 비싸다는 결론이 나왔다. OCF/P -3.8%와 현금 1.7조원 감소는 scope의 '현금이 줄어드는 저가주(value trap)' 실패 조건에 해당하므로 싸다는 근거로 쓰지 않았다. 업종 안 저가 순위는 효과가 없었으므로(#406) 동종사 대비 싸다는 논리도 쓰지 않았다. 결과적으로 기준 시나리오의 배수를 오늘의 1.0배로 고정하고(재평가 0), 하방 배수를 0.6배로 정했다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "OP/BE 7.2%, ROE 5.3%를 수주 → 매출 → 마진 → 현금 → 주주 사슬로 점검했다. 마진(주택 매출총이익률 13%)까지는 확인되지만 현금(OCF 음수, 순차입 증가)과 주주 몫(영업이익의 약 49%만 지배주주 순이익으로 남음)에서 끊긴다. 사슬이 검증되지 않았으므로 비중 등급은 0이다. 기준 시나리오의 지배주주 EPS는 대신증권 영업이익 추정(1.156조원)이 아니라 1.0조원 × 약 50% 귀속으로 낮춰 2027년 4,500원으로 잡았다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CONTRADICTED_BY_COMPANY_FACTS",
+    "how": "12-1 +24.8%는 2026년 상반기의 원전 재평가 급등에서 나왔다. 6월 이후 -33% 반락해 측정 창 후반부의 가격 경로는 오히려 '가격이 공시보다 먼저 나쁜 정보(원전 지연, 원가 초과)를 반영했다'는 신호다(PRICE_LEADS_DISCLOSURE). 근거가 대형주·시가총액 가중·6~12개월 범위로 한정되고 한국에서는 투자 가능성이 검증되지 않았으므로(netInvestableValidated KR no), 수익 가정에 모멘텀 가산을 넣지 않았다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "정점과 새 수준을 가르는 관측값을 '해외 원전 EPC 본계약 체결액'으로 정하고(F6), 주택 마진은 2023년 이후 착공 현장 비중(46%에서 76%)에 따른 정상화로 보아 cyclePosition을 ABOVE_MID로 두었다. 과거 중앙값 마진으로 캡을 씌우지는 않았다(기준 시나리오의 주택 매출총이익률 13~15% 유지). 다만 미체결 계약을 소유주 현금으로 옮기지 않는다는 실패 조건에 따라 원전 이익과 배수 상향은 bull에만 넣었다. 재평가에 의존하는 bull은 패킷 규칙상 절반 비중 대상이다.",
+    "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "기준 시나리오의 수익(+11.8%)이 배수 확대 없이 BPS 증가(유보이익)와 배당만으로 계산됐음을 확인했다. bull(+74.6%)의 약 3/4이 배수 재평가(1.0배에서 1.5배)라는 점을 명시했다. 언론 보도 간 지배주주 순이익 충돌과 DART 미확인을 FACT_VERIFICATION 조건으로 남겼다. 이 조건이 닫히기 전에는 비중을 줄 수 없다는 규칙과 OBSERVE 판단이 일치한다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "매출은 수주잔고(3분기 말 99.53조원, 약 3.6년치, 전년 대비 +4.7%)를 진행률로 인식해 생긴다. 2026년 이익 개선은 두 가지에서 왔다. 첫째, 2023년 이후 착공한 높은 원가 반영 주택·건축 현장의 비중이 2025년 말 46%에서 2026년 9월 말 76%로 올라, 이 부문 매출총이익률이 13.0~13.2%가 됐다. 둘째, 2025년의 고원가 플랜트 현장이 끝났다. 반대로 토목에서는 싱가포르 남북도로 800억원(원가율 106.0%)이, 플랜트에서는 원가율 102.4%와 현대엔지니어링 솔로몬 수력 430억원이 두 분기 연속 일회성 비용으로 이익을 깎고 있다. 다음 성장 축은 원전(Palisades SMR EPC 약 1.3조원, Kozloduy 7·8호기, Fermi America 대형 원전 'Matador')과 AI 데이터센터(3분기 주택·건축 매출의 약 20%, 약 4,000억원)다.",
+  "name": "현대건설",
+  "nextEvent": {
+   "date": "2027-01-29",
+   "event": "2026년 4분기·연간 잠정실적과 2027년 가이던스 발표 (날짜는 예년 관행에 따른 추정, 미확인)"
+  },
+  "peerComparison": "같은 지표(P/B)로 비교하면 DL이앤씨는 약 0.5배(2026년 증권사 보고서 언급, 시점 미확인)이고 현대건설은 선행 BPS 기준 약 1.0배다. iM증권 커버리지 5사(현대·대우·GS·DL·삼성E&A)의 2026년 합산 P/B는 1.3배였다(2026년 4월, 업종 급등기). 현대건설이 나은 점은 수주잔고(99.5조원)와 원전 시공의 독보적 위치(KHNP·Westinghouse·Holtec·Fermi 파이프라인), 그리고 데이터센터 실적(20개 프로젝트)이다. 못한 점은 해외 토목·플랜트의 연속 원가 초과, 비지배지분 누수(현대엔지니어링), 순차입 증가다. 이 때문에 동종사의 약 2배인 P/B 프리미엄 대부분을 원전 옵션에 기대고 있다. GS건설·대우건설의 같은 시점 P/B는 확인하지 못했다.",
+  "priceRef": {
+   "close": 80300,
+   "currency": "KRW",
+   "date": "2026-12-10"
+  },
+  "priceRequires": "현재가 80,300원이 정당화되려면 두 가지가 필요하다. (1) 연결 영업이익이 2026년 약 8,000~8,700억원에서 2027년 약 1조원 이상으로 오르고, 지배주주 몫이 약 50% 이상 남아 2027년 EPS 약 4,500원 이상이 돼야 한다. (2) 2027년 상반기 중 해외 원전 본계약(Palisades·Kozloduy·Fermi 중 최소 1건)이 체결돼 P/B 1.0배의 옵션 가치가 유지돼야 한다. 둘 중 하나라도 실패하면 정당 P/B 0.6~0.7배 쪽으로 내려갈 위험이 있다.",
+  "risks": [
+   "해외 고정가 EPC 원가 초과의 반복: 싱가포르 남북도로(원가율 106%), 플랜트(102.4%), 사우디 Shaheen 정산 협상, 현대엔지니어링 솔로몬 수력",
+   "원전 계약의 추가 지연 또는 저가 수주. 불가리아는 고정가를 요구하고 있고, 키움도 저가 입찰을 우려한다",
+   "현금 감소: 9개월 동안 현금·예금 약 1.7조원 감소, 차입금 약 4.5조원으로 증가, TTM OCF 음수",
+   "지배주주 귀속 누수: 현대엔지니어링 비지배지분, 외환손실(3분기 약 697억원), 세율 상승",
+   "국내 주택 경기와 PF 리스크, 공사비 분쟁",
+   "매출 감소(9개월 -15.8%)로 고정비 부담이 커지는 것"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "2026년 말 BPS 약 77,500원(추정)에서 출발한다. 토목·플랜트 추가 원가가 2027년 하반기까지 이어지고, 원전 본계약이 2028년 이후로 미뤄지며, 외환손실과 미수금 대손이 생긴다. 지배주주 EPS는 2027년 2,500원, 2028년 3,000원, 2029년 3,500원, DPS는 800원(최소 보장)이다. 2027년 4월과 2028년 4월 배당 800원씩을 받는다. 순차입은 2조원 이상으로 는다.",
+    "cumulativeDistributionsPerShare": 1600,
+    "horizonMonths": 24,
+    "impliedPrice": 49650,
+    "impliedTotalReturn": -0.362,
+    "metric": "12개월 선행 지배주주 BPS",
+    "metricPeriod": "NTM 2029-01~12 (2028년 말 BPS에 2029년 유보이익 절반을 더함)",
+    "metricValue": 82750,
+    "multiple": 0.6,
+    "multipleBasis": "현대건설의 2019~2024년 원전 재평가 이전 P/B는 약 0.4~0.7배였다(대략적인 역사 범위, 데이터 제공사 원자료 미확인). iM증권에 따르면 업종 P/B는 0.3배에서 0.7배로 올랐다. 귀속 ROE 약 4%이고 자기자본비용 약 9.5%이면 정당 P/B는 약 0.3~0.4배이지만, 원전 옵션 잔존가치를 반영해 0.6배로 했다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "주택·건축 매출총이익률은 13~15%를 유지한다. 토목·플랜트 일회성 비용은 2027년 상반기에 끝난다. 연결 영업이익은 2027년 약 1.0조원(대신 추정 1.156조원보다 낮게)이고 지배주주 귀속은 약 50%다. 지배주주 EPS는 2027년 4,500원, 2028년 5,300원, 2029년 5,800원, DPS는 약 850원이다. 해외 원전 본계약은 2027년 중 1~2건 체결되지만 매출 기여는 2028년 이후다. 순차입은 1조원 안팎을 유지한다.",
+    "cumulativeDistributionsPerShare": 1700,
+    "horizonMonths": 24,
+    "impliedPrice": 88100,
+    "impliedTotalReturn": 0.118,
+    "metric": "12개월 선행 지배주주 BPS",
+    "metricPeriod": "NTM 2029-01~12 (2028년 말 BPS에 2029년 유보이익 절반을 더함)",
+    "metricValue": 88100,
+    "multiple": 1.0,
+    "multipleBasis": "오늘의 선행 P/B 약 1.0배를 그대로 유지한다(배수 확대 없음). 이 배수에는 귀속 ROE 약 6.6%의 정당 P/B 약 0.6배와 원전·데이터센터 옵션 약 0.4배가 들어 있다. 대신증권의 중동 플랜트 사이클 평균 2.4배와 그 20% 할인인 1.9배는 쓰지 않았다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "2027년 상반기에 Palisades SMR EPC(약 1.3조원)와 Kozloduy 2차 계약이 체결되고, Fermi America 본계약도 진행된다. 데이터센터 수주(포항·안산·새만금)가 이어지고 주택 매출총이익률은 15%에 이른다. 지배주주 EPS는 2027년 6,000원, 2028년 7,000원, 2029년 8,000원이다. bull 수익의 약 3/4(BPS 1.0배 기준 92,200원에서 138,300원까지)은 배수 확대에서 나온다. CB 전환가 150,607원 미만이라 희석은 없다.",
+    "cumulativeDistributionsPerShare": 1900,
+    "horizonMonths": 24,
+    "impliedPrice": 138300,
+    "impliedTotalReturn": 0.746,
+    "metric": "12개월 선행 지배주주 BPS",
+    "metricPeriod": "NTM 2029-01~12 (2028년 말 BPS에 2029년 유보이익 절반을 더함)",
+    "metricValue": 92200,
+    "multiple": 1.5,
+    "multipleBasis": "2026년 상반기 원전 재평가 구간의 P/B는 약 1.5~2.2배였다(4월 주가 17만원대 ÷ BPS 약 8만원). 증권사 목표 P/B는 1.2~1.9배다. 원전 본계약 체결과 ROE 약 8.7%를 조건으로 1.5배를 적용했다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 800,
+   "basis": "최소 DPS를 600원에서 800원으로 올려 2027년까지 적용한다(그린포스트코리아 보도). FY2025 보통주 800원은 2026년 4월 24일 지급됐다(배당 집계 사이트, DART 미확인). 기준가 대비 수익률은 약 1.0%다. 자사주 매입은 확인되지 않았다. FCF는 음수라서 배당은 차입과 현금 잔고로 지급하는 상황이다.",
+   "metric": "보통주 DPS (최소 보장 배당)",
+   "unit": "KRW/share"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-10-30",
+    "publisher": "데일리안",
+    "title": "현대건설, 3분기 영업이익 2217억원…전년비 114.2%↑",
+    "url": "https://www.dailian.co.kr/news/view/1708777/%ED%98%84%EB%8C%80%EA%B1%B4%EC%84%A4-3%EB%B6%84%EA%B8%B0-%EC%98%81%EC%97%85%EC%9D%B4%EC%9D%B5-2217%EC%96%B5%EC%9B%90-2026"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-10-30",
+    "publisher": "디지털투데이",
+    "title": "현대건설, 2026년 3분기 영업이익 2217억원으로 전년 동기 대비 114.2% 증가",
+    "url": "https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=711320"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-10-30",
+    "publisher": "한국경제TV",
+    "title": "현대건설, 3분기 영업익 2217억…컨센서스 부합",
+    "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202610300104"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11-02",
+    "publisher": "더파워뉴스",
+    "title": "대신증권 \"현대건설, 3분기 영업익 114%↑…목표가 15만2000원\"",
+    "url": "https://www.thepowernews.co.kr/view.php?ud=202611021324559995de3f0aa1be_7"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11-02",
+    "publisher": "머니투데이",
+    "title": "\"현대건설, 연내 실적 불확실하나 원전 확고한 지위…목표가 14.6만원\"",
+    "url": "https://www.mt.co.kr/stock/2026/11/02/2026110207563891341"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-10-31",
+    "publisher": "비즈트리뷴",
+    "title": "[분석] 현대건설, 3분기 영업이익 114% 증가… 증권가 \"원전 수주가 중장기 성장 좌우\"",
+    "url": "https://www.biztribune.co.kr/news/articleView.html?idxno=361714"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11-26",
+    "publisher": "이투데이",
+    "title": "DS證, \"현대건설, AI 데이터센터 역량 우수하지만⋯주가 반등 열쇠는 원전\"",
+    "url": "https://www.etoday.co.kr/news/view/2653101"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "허프포스트코리아",
+    "title": "현대건설 이한우 미국·독일 건설사와 원전 협력망 확대: 올해 목표한 해외 원전 수주는 내년으로 넘어갈 듯",
+    "url": "https://www.huffingtonpost.kr/article/262800"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-06-10",
+    "publisher": "머니투데이",
+    "title": "현대건설, 5000억 전환사채 발행…원전·SMR 투자 실탄 확보",
+    "url": "https://www.mt.co.kr/estate/2026/06/10/2026061008494225307"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-06-09",
+    "publisher": "Investing.com (DART 공시 요약)",
+    "title": "현대건설, 전환사채 5,000억 원 발행 결정",
+    "url": "https://kr.investing.com/news/global-filings/article-93CH-1976903"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-10-31",
+    "publisher": "블로터",
+    "title": "현대건설, '현금·차입금' 격차 1조로 확대",
+    "url": "https://www.bloter.net/news/articleView.html?idxno=677328"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11",
+    "publisher": "신아일보",
+    "title": "이익 수준 높인 현대건설…더딘 현금 회수는 과제",
+    "url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5078851"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11",
+    "publisher": "그린포스트코리아",
+    "title": "영업이익 두 배 늘어도, 순이익은 뒷걸음··· 건설사 주주몫 흔드는 '영업 밖 변수'",
+    "url": "https://www.greenpostkorea.co.kr/news/articleView.html?idxno=308098"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-04",
+    "publisher": "etfshopping",
+    "title": "현대건설 배당금 지급일·배당락일",
+    "url": "https://etfshopping.com/stock/000720/dividend"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11-16",
+    "publisher": "헤럴드경제",
+    "title": "코스피 '역대급 저평가'라지만 '박스피' 벗어날 동력이 없다",
+    "url": "https://biz.heraldcorp.com/article/10938464"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-04-15",
+    "publisher": "iM증권",
+    "title": "iM증권 건설 In-Depth: 에너지 자립",
+    "url": "https://file.alphasquare.co.kr/media/pdfs/market-report/%EA%B1%B4%EC%84%A4%EC%97%90%EB%84%88%EC%A7%8020260415iM%EC%A6%9D%EA%B6%8C."
+   }
+  ],
+  "status": "OBSERVE",
+  "strengtheners": [
+   "Palisades SMR EPC(약 1.3조원) 또는 Kozloduy 7·8호기 2차 계약 체결 공시",
+   "4Q26 영업이익 1,355억원 이상으로 연간 가이던스 달성, 토목·플랜트 추가 원가 없음",
+   "분기 영업현금흐름이 양수로 돌아서고 순차입이 1조원 아래로 감소",
+   "건축·주택 매출총이익률 15% 도달(DS 4분기 전망)과 데이터센터 수주 확대(새만금 AIDC)",
+   "조정 별도 순이익 25% 배당 정책에 따라 DPS가 800원을 넘어서는 것"
+  ],
+  "structuralVsCyclical": "주택 마진 회복은 경기 순환의 정상화다. 2022~2024년 원가 급등기 현장이 끝나고 새 현장으로 교체된 결과이지 구조적 변화가 아니다. 구조적 변화의 후보는 원전과 데이터센터이지만, 해외 원전 본계약은 2026년 12월 8일 기준 한 건도 없고 2027년으로 미뤄졌다. 따라서 구조적 상향은 bull 시나리오에만 넣었다.",
+  "ticker": "000720.KS",
+  "uncertainty": "DART 원문(3분기 보고서)과 회사 IR 자료를 직접 읽지 못해 모든 숫자가 언론·증권사 2차 원천에서 왔다. 확인하지 못한 값과 그 처리는 다음과 같다. ① 현재 지배주주 BPS는 대신증권 목표가 152,000원 ÷ 1.9배로 역산한 선행 BPS 80,000원이고, 2026년 말 BPS 77,500원은 추정이다. 패킷 B/M 1.28은 비지배지분을 포함한 자본으로 보이며, 지배주주 기준 P/B는 약 1.0배로 다르다. ② 3분기 지배주주 순이익이 보도 간에 378억원과 954억원으로 충돌한다. 9개월 누적 3,277억원은 1개 보도에만 있다. ③ TTM 영업현금흐름의 절대값은 패킷 OCF/P(-3.8%, 약 -3,200억원)로 추정했다. ④ 2027년 이후 EPS와 DPS는 분석가 추정이다(컨센서스를 확보하지 못했다). ⑤ ETF 기준선 +15%는 가정이다. 코스피 선행 PER 3.75배라는 이례적인 값은 2개 보도로 확인했지만 지수 산식은 원자료로 확인하지 못했다. ⑥ 플랜트 원가율 102.4%(3Q26)는 F4 기준치를 이미 넘었지만, 회사와 증권사는 2027년 상반기까지 이어질 것으로 예고했다. 그래서 F4는 2Q27 값으로 판정한다. ⑦ 동종사 P/B는 시점이 불분명한 보도 수치다. ⑧ 4분기 실적 발표일은 추정이다.",
+  "validUntil": "2027-01-31",
+  "valueWithoutRerating": "오늘의 P/B 약 1.0배를 유지하면 24개월 뒤 가치는 선행 BPS 88,100원 + 누적 배당 1,700원이고, 수익률은 +11.8%(연 약 5.7%)다. ETF 기준선 +15%(가정)에 약 3%p 못 미친다. 기준선을 맞추려면 2027~2029년 지배주주 EPS가 연평균 약 5,500원(ROE 약 7%) 이상이어야 한다. 게다가 1.0배 자체가 정당 P/B 약 0.6배 위에 원전 옵션을 얹은 값이다. 옵션이 사라지면 '배수 유지'가 아니라 축소가 된다. 따라서 배수 확대 없이 ETF보다 낫다고 볼 근거는 없다.",
+  "versusAlternatives": "KODEX 200 안에서 현대건설 비중은 약 0.37%로, ETF를 보유하면 사실상 노출이 없다. 코스피 12개월 선행 PER은 약 3.75배로, 메모리 이익 정점을 반영해 왜곡돼 있다(10년 평균 10.1배). 따라서 ETF 수익률 기준선은 확정할 수 없고 24개월 +15%로 가정했다. 현대건설의 기준 시나리오 +11.8%는 이 기준선을 밑돌고, 하방은 -36%로 ETF보다 분포가 나쁘다. bull(+75%)은 대부분 배수 재평가라서 패킷 규칙(재평가 의존 기준은 절반 비중)에 따라도 지금 따로 비중을 줄 근거가 약하다. 업종 안에서는 원전 시공 역량과 수주잔고 규모가 가장 크다는 점이 우위다. 반면 P/B가 동종사(DL이앤씨 약 0.5배, 보도 기준)보다 높아 그 옵션을 이미 가격에 반영하고 있다."
+ },
+ "asOf": "2026-12-10",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "found by the momentum route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "found by an earnings-path route",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "contracts, capacity additions and pricing terms decide the next earnings path"
+    },
+    "codex": [
+     {
+      "failed": "Do not treat industry growth, receivables or planned orders as transportable owner returns.",
+      "id": "DEMAND_SUPPLY_AND_OWNER_ECONOMICS",
+      "liveInputs": [
+       "public timestamp",
+       "confirmed vs announced activity",
+       "normal volume and margins",
+       "next falsifier"
+      ],
+      "localEvidence": "Phase 6B and 409–413 contribute timing, contractual and price-implied facts; outcomes were known and standalone forecast rules were unproven.",
+      "netEvidence": "Client/supplier links and analyst historical revisions remain source-limited for investable tests.",
+      "use": "Map delivery dates and actual contracting to owner cash. Semis: volume, mix, capex, competition and customer deposits. Shipbuilding: enforceable orders, cash advances and real capacity. Chemicals: new supply, margin and leverage. Consumer/software: repeat demand, price, maintenance and capital return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: #410 note attaches to AI memory / AI infra / shipbuilding theses; a group member is never removed on a normal-earnings view; rerating-dependent bases sized at half.",
+    "failureConditions": [
+     "capping margins at a past median",
+     "assuming a forecastable earnings beat is not already in the price (#354)"
+    ],
+    "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS",
+    "information": "whether today's earnings are a cycle peak or a new level",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "#409: excluding group members by past-normal expectation -7.04pp [-26.1, +2.2]",
+     "#413: price-implied requirements for 8 companies; bearish memory calls were wrong (24m +35.5%)",
+     "#354: next earnings are forecastable, but large-cap 6-month drift after surprises is not"
+    ],
+    "scope": "the thesis states which observable (contract price floor, capacity, inventory) separates peak from new level"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "facts": {
+   "discovery": [
+    {
+     "evidenceLevel": "ACADEMIC",
+     "indPct": 0.6,
+     "meaning": "12-1 price return: information the price already carries",
+     "metric": "ret_12_1",
+     "mktPct": 0.8014,
+     "route": "KR_MOMENTUM",
+     "value": 0.247761194
+    },
+    {
+     "evidenceLevel": "OWN_EXPLORATORY",
+     "indPct": 0.5556,
+     "meaning": "operating income TTM now minus six months ago, per unit of market cap: how much the earnings path moved against the price (a growth rate on a small base would rank noise first)",
+     "metric": "opChangeToPrice",
+     "mktPct": 0.669,
+     "route": "KR_EARNINGS_CHANGE",
+     "value": 0.0191128765
+    }
+   ],
+   "quantPosition": {
+    "accountingClass": null,
+    "adv60": 61485107708.333336,
+    "bm": 1.2817332017,
+    "close": 76600.0,
+    "ep": 0.0675293108,
+    "filing": {
+     "availableFrom": "2026-11-16",
+     "basis": "CFS",
+     "period": "2026-11014"
+    },
+    "financial": false,
+    "industry": "CONSTRUCTION_ENGINEERING",
+    "marketCap": 8529851599000.0,
+    "name": "현대건설",
+    "ocf_me": -0.0378872946,
+    "opChangeToPrice": 0.0191128765,
+    "opGrowth6m": 0.262867241,
+    "ope_be": 0.0716390222,
+    "profitMetric": 0.0716390222,
+    "profitMetricName": "OP/BE",
+    "ret_12_1": 0.247761194,
+    "roe": 0.052685934,
+    "ticker": "000720.KS",
+    "valueMetric": -0.0378872946,
+    "valueMetricName": "OCF/P"
+   },
+   "verifiedFacts": []
+  },
+  "industryMethod": "GENERIC",
+  "industryMethodGuide": "revenue drivers, margin structure, capital intensity, FCF to shareholders, balance sheet",
+  "lookThrough": {
+   "groupWeight": 0.0037300071960314958
+  },
+  "name": "현대건설",
+  "priceRef": {
+   "close": 80300.0,
+   "currency": "KRW",
+   "date": "2026-12-10",
+   "source": "naver fchart daily"
+  },
+  "priorDecision": {
+   "action": "GROUP_ONLY",
+   "conditions": null,
+   "falsifiers": null,
+   "level": null,
+   "status": null
+  },
+  "priorThesis": null,
+  "region": "KR",
+  "schema": "analysis-packet-v3",
+  "ticker": "000720.KS",
+  "trigger": ""
+ },
+ "packetSha256": "98f2f2f3d3abd9a574361c2d6984446450302c8f7937f22b095814bcba0bab3c",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"000720.KS\",\"name\":\"현대건설\",\"asOf\":\"2026-12-10\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-10\",\"close\":80300,\"currency\":\"KRW\"},\"industryMethod\":\"GENERIC (건설·EPC): 수주잔고 → 매출 인식 → 부문 원가율(주택·건축 / 토목 / 플랜트) → 연결 영업이익 → 지배주주 귀속 이익(현대엔지니어링 비지배지분, 외환, 세금 차감) → 운전자본 회수(OCF) → 배당. 장부가치가 핵심이므로 가치평가는 12개월 선행 지배주주 BPS × P/B로 했다. 귀속 ROE로 P/B의 근거를 대고, 2027년 지배주주 EPS 기준 P/E로 교차 점검했다. P/B에는 대차대조표가 이미 들어 있으므로 순현금을 따로 더하지 않는다.\",\"mechanism\":\"매출은 수주잔고(3분기 말 99.53조원, 약 3.6년치, 전년 대비 +4.7%)를 진행률로 인식해 생긴다. 2026년 이익 개선은 두 가지에서 왔다. 첫째, 2023년 이후 착공한 높은 원가 반영 주택·건축 현장의 비중이 2025년 말 46%에서 2026년 9월 말 76%로 올라, 이 부문 매출총이익률이 13.0~13.2%가 됐다. 둘째, 2025년의 고원가 플랜트 현장이 끝났다. 반대로 토목에서는 싱가포르 남북도로 800억원(원가율 106.0%)이, 플랜트에서는 원가율 102.4%와 현대엔지니어링 솔로몬 수력 430억원이 두 분기 연속 일회성 비용으로 이익을 깎고 있다. 다음 성장 축은 원전(Palisades SMR EPC 약 1.3조원, Kozloduy 7·8호기, Fermi America 대형 원전 'Matador')과 AI 데이터센터(3분기 주택·건축 매출의 약 20%, 약 4,000억원)다.\",\"chain\":\"수주(2026년 누적 28.87조원, 목표의 86.5%) → 매출(9개월 누적 19.36조원, -15.8%, 가이던스 27.4조원의 70.7%) → 연결 영업이익(9개월 누적 6,645억원, 가이던스 8,000억원의 83.1%) → 지배주주 순이익(9개월 누적 약 3,277억원, 언론 보도. 영업이익의 약 49%만 남는다. 현대엔지니어링 비지배지분, 3분기 외환손실 약 697억원, 법인세 증가 때문) → 현금(9월 말 현금·예금 약 3.5조원, 연초 대비 약 1.7조원 감소. 차입금 약 4.5조원. 차입금에서 현금을 뺀 순차입 1조312억원으로 6월 말 5,619억원에서 증가. 패킷 OCF/P -3.8%로 TTM 영업현금흐름이 음수) → 주주(최소 DPS 800원을 2027년까지 보장, 조정 별도 순이익의 25% 이상 배당). 사슬은 현금 단계에서 끊겨 있다. 이익은 늘지만 현금이 쌓이지 않는다.\",\"industryStructure\":\"국내 대형 건설사 과점(현대·삼성물산·대우·GS·DL). 주택은 분양가와 공사비 재협상에 따라 마진이 순환한다. 해외 EPC는 고정가 계약에 따른 원가 초과 위험이 크다. 원전 시공은 진입장벽이 높다. KHNP 팀과 Westinghouse·Holtec·TerraPower 같은 미국 원전 기업과 협력할 수 있는 시공사가 적어 현대건설이 우위에 있다. 다만 원전 저가 입찰과 고정가 요구(불가리아)가 마진을 압박할 수 있다. 2026년 12월 9일 Turner·Hochtief와 북미·유럽 원전 협력 MOU를 맺었다.\",\"structuralVsCyclical\":\"주택 마진 회복은 경기 순환의 정상화다. 2022~2024년 원가 급등기 현장이 끝나고 새 현장으로 교체된 결과이지 구조적 변화가 아니다. 구조적 변화의 후보는 원전과 데이터센터이지만, 해외 원전 본계약은 2026년 12월 8일 기준 한 건도 없고 2027년으로 미뤄졌다. 따라서 구조적 상향은 bull 시나리오에만 넣었다.\",\"currentState\":\"주가는 2026년 6월 9일 122,300원(CB 결정일)에서 12월 8일 81,900원으로 약 33% 하락했다. 4월 고점 부근은 17만원대였다(키움 리포트 기준 4/17 177,000원). 하락 원인은 해외 원전 연내 계약 무산, 토목·플랜트의 연속 일회성 비용, 현금 감소다. 증권사 목표가는 11월에 일제히 내려갔다(키움 178,000→146,000원, 신한 140,000→130,000원, IBK 140,000→120,000원, 대신 168,000→152,000원, DS 94,000원).\",\"shareholderCash\":{\"metric\":\"보통주 DPS (최소 보장 배당)\",\"annualValue\":800,\"unit\":\"KRW/share\",\"basis\":\"최소 DPS를 600원에서 800원으로 올려 2027년까지 적용한다(그린포스트코리아 보도). FY2025 보통주 800원은 2026년 4월 24일 지급됐다(배당 집계 사이트, DART 미확인). 기준가 대비 수익률은 약 1.0%다. 자사주 매입은 확인되지 않았다. FCF는 음수라서 배당은 차입과 현금 잔고로 지급하는 상황이다.\"},\"currentImplied\":{\"metric\":\"12개월 선행 지배주주 BPS 대비 P/B (교차 점검: 2027E 지배주주 EPS 대비 P/E)\",\"metricPeriod\":\"NTM 2026-11~2027-10 (대신증권이 목표가 산정에 쓴 12개월 선행 BPS)\",\"metricValue\":80000,\"impliedMultiple\":1.0,\"requiredToMatchEtf\":\"BPS 80,000원은 대신증권 목표가 152,000원 ÷ 목표 P/B 1.9배로 역산한 값이다. 지금 가격은 선행 BPS의 약 1.0배이고, 이 분석의 2027E 지배주주 EPS 4,500원 기준으로는 약 17.8배다. 귀속 ROE 약 5~6.6%와 한국 자기자본비용 약 9~10%로 계산한 정당 P/B는 약 0.6배다. 즉 현재 가격의 약 0.4배분은 원전·데이터센터 옵션 가치다. KODEX 200의 24개월 수익률 기준선은 +15%로 두었다(분석가 가정. 코스피 12개월 선행 PER이 3.75배로 메모리 이익 정점에 왜곡돼 있어 ETF 시나리오를 따로 계산하지 않았다). 이 기준선을 맞추려면 2028년 12월 주가가 약 90,600원(누적 배당 1,700원 제외)이어야 한다. 기준 시나리오의 선행 BPS 88,100원에서는 1.03배가 필요하다. 다르게 말하면 배수가 지금 그대로일 때 2027~2029년 지배주주 EPS가 평균 약 5,500원 이상(ROE 약 7% 이상)이어야 하고, 동시에 원전 본계약이 실제로 체결돼 옵션 가치가 유지돼야 한다.\"},\"priceRequires\":\"현재가 80,300원이 정당화되려면 두 가지가 필요하다. (1) 연결 영업이익이 2026년 약 8,000~8,700억원에서 2027년 약 1조원 이상으로 오르고, 지배주주 몫이 약 50% 이상 남아 2027년 EPS 약 4,500원 이상이 돼야 한다. (2) 2027년 상반기 중 해외 원전 본계약(Palisades·Kozloduy·Fermi 중 최소 1건)이 체결돼 P/B 1.0배의 옵션 가치가 유지돼야 한다. 둘 중 하나라도 실패하면 정당 P/B 0.6~0.7배 쪽으로 내려갈 위험이 있다.\",\"expectationGap\":\"증권사 목표가(94,000~152,000원)는 P/B 1.2~1.9배를 적용하고 대신증권 기준 2027년 영업이익 +32%(1.156조원)를 가정한다. 이 분석의 기준 시나리오는 영업이익 약 1.0조원, 지배주주 귀속 약 50%, P/B 1.0배 유지로 더 보수적이다. 차이가 나는 이유는 세 가지다. ① 영업이익에서 지배주주 순이익까지 손실이 크다(9개월 49%). ② 토목·플랜트 추가 원가는 회사도 '추가 비용이 없다고 말하기 어렵다'고 밝혔고, DS는 2027년 상반기까지 이어진다고 본다. ③ 원전 계약 일정이 세 번째로 밀렸다. 시장이 증권사보다 비관적이라는 점(주가 -33%)은 이 분석과 같은 방향이다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"보통주는 111,355,765주다(패킷 시가총액 ÷ 종가로 역산). 우선주는 소량이다. 2026년 7월 7일 발행한 5,000억원 사모 CB가 있다. 전환가는 150,607원, 표면·만기 이율 0%, 풋옵션·리픽싱 없음, 전환청구는 2027년 7월 7일부터 가능하고 최대 3,319,898주(기발행의 약 2.9~3.0%)로 전환된다. 현재가의 약 1.9배 가격이라 기준·하방 시나리오에서는 희석이 없고 2031년 상환할 부채로 본다. bull(138,300원)에서도 전환가 아래라 희석하지 않았다. 재투자 측면에서는 CB 자금을 2026·2027년 각 2,500억원씩 해상풍력·태양광·SMR·대형원전 운영자금으로 쓴다. 이와 별개로 공사 미수금·미청구공사 증가가 현금 약 1.7조원 감소의 주원인으로 보이지만, DART 현금흐름표로 확인하지 못했다. 성장에는 운전자본이 크게 들어간다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"12개월 선행 지배주주 BPS\",\"metricPeriod\":\"NTM 2029-01~12 (2028년 말 BPS에 2029년 유보이익 절반을 더함)\",\"metricValue\":82750,\"multiple\":0.6,\"multipleBasis\":\"현대건설의 2019~2024년 원전 재평가 이전 P/B는 약 0.4~0.7배였다(대략적인 역사 범위, 데이터 제공사 원자료 미확인). iM증권에 따르면 업종 P/B는 0.3배에서 0.7배로 올랐다. 귀속 ROE 약 4%이고 자기자본비용 약 9.5%이면 정당 P/B는 약 0.3~0.4배이지만, 원전 옵션 잔존가치를 반영해 0.6배로 했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1600,\"impliedPrice\":49650,\"impliedTotalReturn\":-0.362,\"assumptions\":\"2026년 말 BPS 약 77,500원(추정)에서 출발한다. 토목·플랜트 추가 원가가 2027년 하반기까지 이어지고, 원전 본계약이 2028년 이후로 미뤄지며, 외환손실과 미수금 대손이 생긴다. 지배주주 EPS는 2027년 2,500원, 2028년 3,000원, 2029년 3,500원, DPS는 800원(최소 보장)이다. 2027년 4월과 2028년 4월 배당 800원씩을 받는다. 순차입은 2조원 이상으로 는다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"12개월 선행 지배주주 BPS\",\"metricPeriod\":\"NTM 2029-01~12 (2028년 말 BPS에 2029년 유보이익 절반을 더함)\",\"metricValue\":88100,\"multiple\":1.0,\"multipleBasis\":\"오늘의 선행 P/B 약 1.0배를 그대로 유지한다(배수 확대 없음). 이 배수에는 귀속 ROE 약 6.6%의 정당 P/B 약 0.6배와 원전·데이터센터 옵션 약 0.4배가 들어 있다. 대신증권의 중동 플랜트 사이클 평균 2.4배와 그 20% 할인인 1.9배는 쓰지 않았다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1700,\"impliedPrice\":88100,\"impliedTotalReturn\":0.118,\"assumptions\":\"주택·건축 매출총이익률은 13~15%를 유지한다. 토목·플랜트 일회성 비용은 2027년 상반기에 끝난다. 연결 영업이익은 2027년 약 1.0조원(대신 추정 1.156조원보다 낮게)이고 지배주주 귀속은 약 50%다. 지배주주 EPS는 2027년 4,500원, 2028년 5,300원, 2029년 5,800원, DPS는 약 850원이다. 해외 원전 본계약은 2027년 중 1~2건 체결되지만 매출 기여는 2028년 이후다. 순차입은 1조원 안팎을 유지한다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"12개월 선행 지배주주 BPS\",\"metricPeriod\":\"NTM 2029-01~12 (2028년 말 BPS에 2029년 유보이익 절반을 더함)\",\"metricValue\":92200,\"multiple\":1.5,\"multipleBasis\":\"2026년 상반기 원전 재평가 구간의 P/B는 약 1.5~2.2배였다(4월 주가 17만원대 ÷ BPS 약 8만원). 증권사 목표 P/B는 1.2~1.9배다. 원전 본계약 체결과 ROE 약 8.7%를 조건으로 1.5배를 적용했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1900,\"impliedPrice\":138300,\"impliedTotalReturn\":0.746,\"assumptions\":\"2027년 상반기에 Palisades SMR EPC(약 1.3조원)와 Kozloduy 2차 계약이 체결되고, Fermi America 본계약도 진행된다. 데이터센터 수주(포항·안산·새만금)가 이어지고 주택 매출총이익률은 15%에 이른다. 지배주주 EPS는 2027년 6,000원, 2028년 7,000원, 2029년 8,000원이다. bull 수익의 약 3/4(BPS 1.0배 기준 92,200원에서 138,300원까지)은 배수 확대에서 나온다. CB 전환가 150,607원 미만이라 희석은 없다.\"}],\"horizonView\":{\"6\":\"2027년 1월 말 4분기 실적(가이던스 8,000억원 달성에 4분기 1,355억원 이상 필요)과 상반기 원전 본계약 여부라는 두 이벤트가 주가를 결정한다. 결과가 양쪽으로 크게 갈려 6개월 보유의 기대 우위는 없다.\",\"12\":\"원전 계약이 체결되고 일회성 비용이 끝났는지가 2027년 2분기 실적에서 확인된다. 계약 체결 시 P/B 1.2배 이상으로 재평가될 수 있지만 미체결 시 0.7배 쪽으로 하락할 수 있다.\",\"24\":\"최적 기간이다. 원전 본계약의 매출 인식 시작과 주택 마진 지속 여부가 귀속 ROE를 6~9% 범위 중 어디에 둘지 결정한다. 기준 시나리오는 +11.8%로 ETF 기준선(+15%, 가정)을 밑돈다.\",\"36\":\"원전 매출이 실제로 늘면 ROE가 개선될 여지가 있다. 그러나 해외 고정가 EPC의 원가 초과 이력(싱가포르, 사우디 Shaheen, 솔로몬)이 반복될 위험이 같이 커진다.\",\"60\":\"원전 시공의 구조적 수요(미국·유럽)가 실현되면 업종 내 최선호가 될 수 있다. 그러나 현금 전환과 비지배지분 누수가 개선되지 않으면 장기 복리 수익이 ETF를 넘기 어렵다.\"},\"falsifiers\":[{\"id\":\"F1_Q4_OP_GUIDANCE\",\"metric\":\"4Q26 연결 영업이익 (연간 가이던스 8,000억원 - 9개월 누적 6,645억원 = 1,355억원)\",\"comparator\":\"<\",\"threshold\":135.5,\"unit\":\"십억원\",\"source\":\"현대건설 2026년 4분기 잠정실적 공시(DART/KRX)\",\"checkAt\":\"2027-01-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F2_HOUSING_GM\",\"metric\":\"건축·주택 부문 분기 매출총이익률\",\"comparator\":\"<\",\"threshold\":11.0,\"unit\":\"%\",\"source\":\"현대건설 분기 IR 자료\",\"checkAt\":\"2027-08-15\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":13.0,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-30\"},{\"id\":\"F3_NET_DEBT\",\"metric\":\"연결 차입금 - 현금·예금 (분기 말)\",\"comparator\":\">\",\"threshold\":2.0,\"unit\":\"조원\",\"source\":\"현대건설 분기보고서 연결 재무상태표(DART)\",\"checkAt\":\"2027-05-15\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1.0312,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-30\"},{\"id\":\"F4_PLANT_COST_RATIO\",\"metric\":\"플랜트 부문 원가율 (2Q27 분기)\",\"comparator\":\">\",\"threshold\":100.0,\"unit\":\"%\",\"source\":\"현대건설 분기 IR 자료\",\"checkAt\":\"2027-08-15\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F5_BACKLOG\",\"metric\":\"연결 수주잔고\",\"comparator\":\"<\",\"threshold\":90.0,\"unit\":\"조원\",\"source\":\"현대건설 분기 IR 자료\",\"checkAt\":\"2027-05-15\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":99.531,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-30\"},{\"id\":\"F6_NUCLEAR_SIGNED\",\"metric\":\"2027-06-30까지 체결된 해외 원전 본계약(EPC) 누적 금액\",\"comparator\":\"<\",\"threshold\":1.0,\"unit\":\"조원\",\"source\":\"현대건설 단일판매·공급계약 공시(DART/KRX)\",\"checkAt\":\"2027-07-15\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"Palisades SMR EPC(약 1.3조원) 또는 Kozloduy 7·8호기 2차 계약 체결 공시\",\"4Q26 영업이익 1,355억원 이상으로 연간 가이던스 달성, 토목·플랜트 추가 원가 없음\",\"분기 영업현금흐름이 양수로 돌아서고 순차입이 1조원 아래로 감소\",\"건축·주택 매출총이익률 15% 도달(DS 4분기 전망)과 데이터센터 수주 확대(새만금 AIDC)\",\"조정 별도 순이익 25% 배당 정책에 따라 DPS가 800원을 넘어서는 것\"],\"risks\":[\"해외 고정가 EPC 원가 초과의 반복: 싱가포르 남북도로(원가율 106%), 플랜트(102.4%), 사우디 Shaheen 정산 협상, 현대엔지니어링 솔로몬 수력\",\"원전 계약의 추가 지연 또는 저가 수주. 불가리아는 고정가를 요구하고 있고, 키움도 저가 입찰을 우려한다\",\"현금 감소: 9개월 동안 현금·예금 약 1.7조원 감소, 차입금 약 4.5조원으로 증가, TTM OCF 음수\",\"지배주주 귀속 누수: 현대엔지니어링 비지배지분, 외환손실(3분기 약 697억원), 세율 상승\",\"국내 주택 경기와 PF 리스크, 공사비 분쟁\",\"매출 감소(9개월 -15.8%)로 고정비 부담이 커지는 것\"],\"versusAlternatives\":\"KODEX 200 안에서 현대건설 비중은 약 0.37%로, ETF를 보유하면 사실상 노출이 없다. 코스피 12개월 선행 PER은 약 3.75배로, 메모리 이익 정점을 반영해 왜곡돼 있다(10년 평균 10.1배). 따라서 ETF 수익률 기준선은 확정할 수 없고 24개월 +15%로 가정했다. 현대건설의 기준 시나리오 +11.8%는 이 기준선을 밑돌고, 하방은 -36%로 ETF보다 분포가 나쁘다. bull(+75%)은 대부분 배수 재평가라서 패킷 규칙(재평가 의존 기준은 절반 비중)에 따라도 지금 따로 비중을 줄 근거가 약하다. 업종 안에서는 원전 시공 역량과 수주잔고 규모가 가장 크다는 점이 우위다. 반면 P/B가 동종사(DL이앤씨 약 0.5배, 보도 기준)보다 높아 그 옵션을 이미 가격에 반영하고 있다.\",\"status\":\"OBSERVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"DART 2026년 3분기 보고서로 지배주주 자본(BPS), 9개월 누적 지배주주 순이익(보도 간 3분기 378억원과 954억원이 충돌), 영업활동현금흐름, 차입금·현금 잔액을 primary 원천으로 확인. 이번 분석에서는 원문을 읽지 못했다\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"FY2025 배당(보통주 800원)과 최소 DPS 800원(2027년까지) 정책을 DART 배당 공시와 회사 IR로 확인\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"해외 원전 본계약(Palisades SMR, Kozloduy 2차, Fermi Matador) 체결 여부. 매수를 막는 조건이 아니라 bull과 bear를 가르는 사건\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"},{\"text\":\"토목·플랜트 일회성 원가가 2027년 상반기에 끝나는지 여부\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-08-15\"}],\"cluster\":\"KR_CONSTRUCTION_NUCLEAR_EPC\",\"horizon\":\"24M\",\"validUntil\":\"2027-01-31\",\"nextEvent\":{\"date\":\"2027-01-29\",\"event\":\"2026년 4분기·연간 잠정실적과 2027년 가이던스 발표 (날짜는 예년 관행에 따른 추정, 미확인)\"},\"sources\":[{\"title\":\"현대건설, 3분기 영업이익 2217억원…전년비 114.2%↑\",\"url\":\"https://www.dailian.co.kr/news/view/1708777/%ED%98%84%EB%8C%80%EA%B1%B4%EC%84%A4-3%EB%B6%84%EA%B8%B0-%EC%98%81%EC%97%85%EC%9D%B4%EC%9D%B5-2217%EC%96%B5%EC%9B%90-2026\",\"publisher\":\"데일리안\",\"published\":\"2026-10-30\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"현대건설, 2026년 3분기 영업이익 2217억원으로 전년 동기 대비 114.2% 증가\",\"url\":\"https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=711320\",\"publisher\":\"디지털투데이\",\"published\":\"2026-10-30\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"현대건설, 3분기 영업익 2217억…컨센서스 부합\",\"url\":\"https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202610300104\",\"publisher\":\"한국경제TV\",\"published\":\"2026-10-30\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"대신증권 \\\"현대건설, 3분기 영업익 114%↑…목표가 15만2000원\\\"\",\"url\":\"https://www.thepowernews.co.kr/view.php?ud=202611021324559995de3f0aa1be_7\",\"publisher\":\"더파워뉴스\",\"published\":\"2026-11-02\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"\\\"현대건설, 연내 실적 불확실하나 원전 확고한 지위…목표가 14.6만원\\\"\",\"url\":\"https://www.mt.co.kr/stock/2026/11/02/2026110207563891341\",\"publisher\":\"머니투데이\",\"published\":\"2026-11-02\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"[분석] 현대건설, 3분기 영업이익 114% 증가… 증권가 \\\"원전 수주가 중장기 성장 좌우\\\"\",\"url\":\"https://www.biztribune.co.kr/news/articleView.html?idxno=361714\",\"publisher\":\"비즈트리뷴\",\"published\":\"2026-10-31\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"DS證, \\\"현대건설, AI 데이터센터 역량 우수하지만⋯주가 반등 열쇠는 원전\\\"\",\"url\":\"https://www.etoday.co.kr/news/view/2653101\",\"publisher\":\"이투데이\",\"published\":\"2026-11-26\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"현대건설 이한우 미국·독일 건설사와 원전 협력망 확대: 올해 목표한 해외 원전 수주는 내년으로 넘어갈 듯\",\"url\":\"https://www.huffingtonpost.kr/article/262800\",\"publisher\":\"허프포스트코리아\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"현대건설, 5000억 전환사채 발행…원전·SMR 투자 실탄 확보\",\"url\":\"https://www.mt.co.kr/estate/2026/06/10/2026061008494225307\",\"publisher\":\"머니투데이\",\"published\":\"2026-06-10\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"현대건설, 전환사채 5,000억 원 발행 결정\",\"url\":\"https://kr.investing.com/news/global-filings/article-93CH-1976903\",\"publisher\":\"Investing.com (DART 공시 요약)\",\"published\":\"2026-06-09\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"현대건설, '현금·차입금' 격차 1조로 확대\",\"url\":\"https://www.bloter.net/news/articleView.html?idxno=677328\",\"publisher\":\"블로터\",\"published\":\"2026-10-31\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"이익 수준 높인 현대건설…더딘 현금 회수는 과제\",\"url\":\"https://www.shinailbo.co.kr/news/articleView.html?idxno=5078851\",\"publisher\":\"신아일보\",\"published\":\"2026-11\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"영업이익 두 배 늘어도, 순이익은 뒷걸음··· 건설사 주주몫 흔드는 '영업 밖 변수'\",\"url\":\"https://www.greenpostkorea.co.kr/news/articleView.html?idxno=308098\",\"publisher\":\"그린포스트코리아\",\"published\":\"2026-11\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"현대건설 배당금 지급일·배당락일\",\"url\":\"https://etfshopping.com/stock/000720/dividend\",\"publisher\":\"etfshopping\",\"published\":\"2026-04\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"코스피 '역대급 저평가'라지만 '박스피' 벗어날 동력이 없다\",\"url\":\"https://biz.heraldcorp.com/article/10938464\",\"publisher\":\"헤럴드경제\",\"published\":\"2026-11-16\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"iM증권 건설 In-Depth: 에너지 자립\",\"url\":\"https://file.alphasquare.co.kr/media/pdfs/market-report/%EA%B1%B4%EC%84%A4%EC%97%90%EB%84%88%EC%A7%8020260415iM%EC%A6%9D%EA%B6%8C.\",\"publisher\":\"iM증권\",\"published\":\"2026-04-15\",\"accessed\":\"2026-12-11\",\"primary\":false}],\"uncertainty\":\"DART 원문(3분기 보고서)과 회사 IR 자료를 직접 읽지 못해 모든 숫자가 언론·증권사 2차 원천에서 왔다. 확인하지 못한 값과 그 처리는 다음과 같다. ① 현재 지배주주 BPS는 대신증권 목표가 152,000원 ÷ 1.9배로 역산한 선행 BPS 80,000원이고, 2026년 말 BPS 77,500원은 추정이다. 패킷 B/M 1.28은 비지배지분을 포함한 자본으로 보이며, 지배주주 기준 P/B는 약 1.0배로 다르다. ② 3분기 지배주주 순이익이 보도 간에 378억원과 954억원으로 충돌한다. 9개월 누적 3,277억원은 1개 보도에만 있다. ③ TTM 영업현금흐름의 절대값은 패킷 OCF/P(-3.8%, 약 -3,200억원)로 추정했다. ④ 2027년 이후 EPS와 DPS는 분석가 추정이다(컨센서스를 확보하지 못했다). ⑤ ETF 기준선 +15%는 가정이다. 코스피 선행 PER 3.75배라는 이례적인 값은 2개 보도로 확인했지만 지수 산식은 원자료로 확인하지 못했다. ⑥ 플랜트 원가율 102.4%(3Q26)는 F4 기준치를 이미 넘었지만, 회사와 증권사는 2027년 상반기까지 이어질 것으로 예고했다. 그래서 F4는 2Q27 값으로 판정한다. ⑦ 동종사 P/B는 시점이 불분명한 보도 수치다. ⑧ 4분기 실적 발표일은 추정이다.\",\"changesVsPrior\":\"이전 논거는 없다(priorThesis null, priorDecision GROUP_ONLY). 처음 분석한 결과는 OBSERVE다. 개별 비중을 주지 않고 KODEX 200 안의 노출(0.37%)만 유지하는 기존 GROUP_ONLY 조치와 같은 결론이다.\",\"discovery\":{\"routes\":[\"KR_MOMENTUM\",\"KR_EARNINGS_CHANGE\"],\"whyDiscovered\":\"KR_MOMENTUM: 12-1 수익률 +24.8%(시장 80번째 백분위, 업종 60번째)다. 측정 창이 2026년 상반기 원전 기대에 따른 급등(4월 17만원대, 6월 122,300원)을 포함한다. 6월 이후 주가가 -33% 하락했으므로 '추세 지속'이 아니라 이미 꺾인 재평가의 잔여분이다. 패킷 종가 76,600원도 기준가 80,300원과 거의 같은 저점권이다. KR_EARNINGS_CHANGE: 영업이익 TTM의 6개월 변화 ÷ 시가총액이 +1.9%(시장 67번째 백분위)다. 이는 3Q25 영업이익 1,035억원(2,217억원 ÷ 2.142로 역산)이라는 낮은 기저에서 3Q26 2,217억원으로 바뀐 효과다. 3Q26 안에는 주택 정산이익 656억원(일회성 +)과 토목·플랜트 원가 1,230억원(일회성 -)이 섞여 있다. 경상 이익의 개선은 주택 원가율 정상화가 핵심이고, 영업이익과 달리 지배주주 순이익과 현금은 같이 늘지 않았다. 두 순위 모두 분석할 이유일 뿐, 매수할 이유는 아니다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"패킷의 B/M 1.28(저평가처럼 보임)을 지배주주 기준 P/B 약 1.0배로 다시 읽었다. 귀속 ROE 약 5~6.6%의 정당 P/B 약 0.6배보다 비싸다는 결론이 나왔다. OCF/P -3.8%와 현금 1.7조원 감소는 scope의 '현금이 줄어드는 저가주(value trap)' 실패 조건에 해당하므로 싸다는 근거로 쓰지 않았다. 업종 안 저가 순위는 효과가 없었으므로(#406) 동종사 대비 싸다는 논리도 쓰지 않았다. 결과적으로 기준 시나리오의 배수를 오늘의 1.0배로 고정하고(재평가 0), 하방 배수를 0.6배로 정했다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"OP/BE 7.2%, ROE 5.3%를 수주 → 매출 → 마진 → 현금 → 주주 사슬로 점검했다. 마진(주택 매출총이익률 13%)까지는 확인되지만 현금(OCF 음수, 순차입 증가)과 주주 몫(영업이익의 약 49%만 지배주주 순이익으로 남음)에서 끊긴다. 사슬이 검증되지 않았으므로 비중 등급은 0이다. 기준 시나리오의 지배주주 EPS는 대신증권 영업이익 추정(1.156조원)이 아니라 1.0조원 × 약 50% 귀속으로 낮춰 2027년 4,500원으로 잡았다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"CONTRADICTED_BY_COMPANY_FACTS\",\"how\":\"12-1 +24.8%는 2026년 상반기의 원전 재평가 급등에서 나왔다. 6월 이후 -33% 반락해 측정 창 후반부의 가격 경로는 오히려 '가격이 공시보다 먼저 나쁜 정보(원전 지연, 원가 초과)를 반영했다'는 신호다(PRICE_LEADS_DISCLOSURE). 근거가 대형주·시가총액 가중·6~12개월 범위로 한정되고 한국에서는 투자 가능성이 검증되지 않았으므로(netInvestableValidated KR no), 수익 가정에 모멘텀 가산을 넣지 않았다.\"},{\"id\":\"STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"정점과 새 수준을 가르는 관측값을 '해외 원전 EPC 본계약 체결액'으로 정하고(F6), 주택 마진은 2023년 이후 착공 현장 비중(46%에서 76%)에 따른 정상화로 보아 cyclePosition을 ABOVE_MID로 두었다. 과거 중앙값 마진으로 캡을 씌우지는 않았다(기준 시나리오의 주택 매출총이익률 13~15% 유지). 다만 미체결 계약을 소유주 현금으로 옮기지 않는다는 실패 조건에 따라 원전 이익과 배수 상향은 bull에만 넣었다. 재평가에 의존하는 bull은 패킷 규칙상 절반 비중 대상이다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CONFIRMED\",\"how\":\"기준 시나리오의 수익(+11.8%)이 배수 확대 없이 BPS 증가(유보이익)와 배당만으로 계산됐음을 확인했다. bull(+74.6%)의 약 3/4이 배수 재평가(1.0배에서 1.5배)라는 점을 명시했다. 언론 보도 간 지배주주 순이익 충돌과 DART 미확인을 FACT_VERIFICATION 조건으로 남겼다. 이 조건이 닫히기 전에는 비중을 줄 수 없다는 규칙과 OBSERVE 판단이 일치한다.\"}],\"valueWithoutRerating\":\"오늘의 P/B 약 1.0배를 유지하면 24개월 뒤 가치는 선행 BPS 88,100원 + 누적 배당 1,700원이고, 수익률은 +11.8%(연 약 5.7%)다. ETF 기준선 +15%(가정)에 약 3%p 못 미친다. 기준선을 맞추려면 2027~2029년 지배주주 EPS가 연평균 약 5,500원(ROE 약 7%) 이상이어야 한다. 게다가 1.0배 자체가 정당 P/B 약 0.6배 위에 원전 옵션을 얹은 값이다. 옵션이 사라지면 '배수 유지'가 아니라 축소가 된다. 따라서 배수 확대 없이 ETF보다 낫다고 볼 근거는 없다.\",\"peerComparison\":\"같은 지표(P/B)로 비교하면 DL이앤씨는 약 0.5배(2026년 증권사 보고서 언급, 시점 미확인)이고 현대건설은 선행 BPS 기준 약 1.0배다. iM증권 커버리지 5사(현대·대우·GS·DL·삼성E&A)의 2026년 합산 P/B는 1.3배였다(2026년 4월, 업종 급등기). 현대건설이 나은 점은 수주잔고(99.5조원)와 원전 시공의 독보적 위치(KHNP·Westinghouse·Holtec·Fermi 파이프라인), 그리고 데이터센터 실적(20개 프로젝트)이다. 못한 점은 해외 토목·플랜트의 연속 원가 초과, 비지배지분 누수(현대엔지니어링), 순차입 증가다. 이 때문에 동종사의 약 2배인 P/B 프리미엄 대부분을 원전 옵션에 기대고 있다. GS건설·대우건설의 같은 시점 P/B는 확인하지 못했다.\"}",
+ "rawResponseSha256": "8e2fce4cd3e4345fffa572e094848252c609d67cfaada49907bd395488cf2464",
+ "runner": "claude-cli headless, web tools only, turns=25, reportedCostUsd=1.1157015000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-11T05:05:55+00:00",
+ "ticker": "000720.KS",
+ "valid": true
+}

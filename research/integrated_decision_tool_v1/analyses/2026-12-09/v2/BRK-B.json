@@ -1,0 +1,428 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 36,
+  "chain": "이익은 다음 경로로 주주가치가 된다. 보험료 성장과 GEICO 손해율이 언더라이팅 이익을 정한다. 단기금리가 플로트와 현금 약 $370B에서 나오는 이자수익을 정한다. 철도 물동량·운임과 유틸리티 요금 인가가 BNSF와 BHE 이익을 정한다. 미국 경기는 제조·유통과 주택(Taylor Morrison) 이익을 움직인다. 이렇게 쌓인 영업이익(2025년 $44.5B, 2026년 9개월 $37.0B)과 주식 포트폴리오의 세후 평가이익이 장부가치에 더해진다. 장부가치보다 낮은 가격에 자사주를 사면 BVPS가 오르고, 높은 가격에 사면 BVPS가 약간 희석된다. 그 결과가 주가에 반영된다.",
+  "changesVsPrior": "이전 판단(priorThesis)이 없는 첫 분석이다. 적용한 연구 지식은 다음과 같다. #400에 따라 SPMO 모멘텀이나 가치 팩터 소속을 종목 우위로 보지 않았다. event_as_trigger에 따라 자사주 매입 확대를 매수 근거가 아닌 재분석 계기로만 썼다. #413에 따라 BNSF·BHE의 설비투자와 자회사 부채를 주주 현금과 구분했다. #415에 따라 시장 타이밍을 근거로 쓰지 않았다. #355 S3에 따라 연초 대비 약 15% 오른 것 자체는 매도 근거로 쓰지 않았다. 보유 중이라면 hold_on_missing과 상관없이 유지하고 비중 확대는 보류하는 것이 타당하다.",
+  "cluster": null,
+  "conditions": [
+   {
+    "by": "2027-02-27",
+    "text": "2026년 3분기 10-Q Item 4(통제 및 절차) 결론에 중대한 취약점이 없는지 원문을 확인한다. 이번에 읽은 발췌에는 해당 부분이 없었고, 관련 보도도 없다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-12-31",
+    "text": "Buffett 유산 집행인이 재단 이전·매도 일정을 공시하는지, Berkshire가 재단 지분을 장외로 매입하는지(Form 4, 13D/A)",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02-27",
+    "text": "2026년 4분기 실적과 Abel 서한에서 자본배분 방향(대형 인수, 배당 도입 여부)이 나오는지",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 1.61,
+   "metric": "클래스 B 주당 장부가치(BRK 귀속)",
+   "metricPeriod": "2026-09-30 BVPS(주식 수는 2026-10-28 기준 B주 환산 2,124.5백만 주)",
+   "metricValue": 358.4,
+   "requiredToMatchEtf": "SPY의 연 총수익률을 약 7%로 가정했다(분석가 가정, 검증하지 않음). 이 경우 3년 후 2029-12에 BRK-B가 약 $707이 되어야 SPY와 같은 수익이 난다. 기준 BVPS 경로($453, 연 7.5% 성장)라면 P/B를 1.56배로 지금 수준과 거의 같게 유지해야 한다. P/B가 1.45배로 내려가면 BVPS가 연 10% 이상 늘어 $488을 넘어야 한다. 그러려면 약 $350B 현금 가운데 큰 몫을 T-bill보다 확실히 높은 수익률로 투자해야 한다. QQQ나 SPMO와 같은 수익을 내려면 대형 기술·모멘텀 쪽 이익 성장이 이어지는 상황과 맞서야 하는데, 이는 BRK의 수익 구조와 상관이 낮다. 영업이익 P/E로 보면 현재 TTM 영업EPS 약 $22.2(2025년 4분기 $10.2B 2차 출처 + 2026년 9개월 $37.0B)에 대해 약 26배다."
+  },
+  "currentState": "2026년 3분기 영업이익은 $12.7B로 전년 같은 분기보다 5.8% 줄었다. 언더라이팅 이익이 43% 감소했고 투자수익도 14% 줄었다. 반면 BNSF는 +19%, BHE는 +8%, 제조·서비스·유통은 +12%였다. 9개월 누적 영업이익은 $37.0B로 전년 $34.3B보다 많다. 다만 전년 기타 부문에 외환손실 $1.3B가 있었다. 자사주 매입은 3분기 $9.6B, 9개월 $14.4B다. 9월 말 현금·T-bill은 보험·기타 부문 $352.3B(결제 시차 조정 후), BRK 귀속 자본은 $761.4B다. 클래스 B 기준 BVPS는 약 $358.4로 P/B 약 1.61배다. 경영 상황으로는 Greg Abel이 CEO, Howard Buffett이 이사회 의장(2026-09-18 선임)이다. Warren Buffett은 2026-12-01 별세했다. 유산은 A주 약 182천 주(B주 환산 약 2.73억 주, 발행주식의 약 12.9%)로, 2034년까지 가족 재단 4곳에 이전될 예정이다. 7월에는 Taylor Morrison 인수를 완료했다(현금 약 $6.8B).",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "주식 보상과 전환증권이 없어 희석이 거의 없다. 주식 수는 매입으로 줄고 있다(평균 A주 환산 1,438,223주에서 9월 말 1,418,900주, 10-28 기준 약 1,416,346주). P/B 약 1.6배에서 매입하면 BVPS가 연 약 0.7%p 희석되지만 주당 영업이익은 늘어난다. BNSF와 BHE는 자본 집약적이어서 감가상각보다 큰 설비투자가 필요하다. BHE는 산불 관련 보강 투자도 해야 한다. 이 부분은 영업이익을 그대로 주주 현금으로 볼 수 없게 만든다(#413). BNSF와 BHE의 부채 $85.0B는 지주사가 보증하지 않는 자회사 부채이고, 보험·기타 부문 부채 $45.8B와 따로 본다.",
+  "evidenceSufficiency": "SUFFICIENT",
+  "expectationGap": "시장은 버크셔를 '안정적 복리 + 현금 옵션'으로 보고 높은 배수를 준다. 반면 3분기 숫자에는 보험 언더라이팅과 투자수익이 순환적으로 둔화하는 모습이 보인다. 회사는 2026년 3분기에 P/B 약 1.5~1.6배 구간에서 사상 최대 규모에 가까운 $9.6B를 매입했다. 경영진이 내재가치가 가격보다 높다고 본다는 신호지만, 연구 노트(event_as_trigger)에 따르면 매입 단독으로는 초과수익 근거가 되지 못한다. 기대 격차는 크지 않다. 상방은 대형 투자로 현금을 고수익 자산으로 바꾸는 데 달려 있다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-05-02(1분기 실적)",
+    "comparator": ">",
+    "id": "F1",
+    "metric": "GEICO 분기 합산비율",
+    "observed": 91.4,
+    "observedDisclosedOn": "2026-11-07",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "BRK 10-Q 보험 언더라이팅 섹션",
+    "threshold": 96,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02-27",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "분기 자사주 매입액",
+    "observed": 9.6,
+    "observedDisclosedOn": "2026-11-07",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "BRK 분기 실적 8-K, 10-Q",
+    "threshold": 1.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "2027-02-27",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "클래스 B BVPS(BRK 귀속 자본 / B주 환산 주식 수)",
+    "observed": 358.4,
+    "observedDisclosedOn": "2026-11-07",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "BRK 10-Q, 10-K 재무상태표와 표지 주식 수",
+    "threshold": 330,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD"
+   },
+   {
+    "checkAt": "2027-02-27",
+    "comparator": ">",
+    "id": "F4",
+    "metric": "P/B(종가 / 최근 BVPS)",
+    "observed": 1.61,
+    "observedDisclosedOn": "2026-12-08",
+    "observedPeriodEnd": "2026-12-08",
+    "onCross": "REVIEW",
+    "source": "종가와 최근 공시 BVPS",
+    "threshold": 1.9,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "배"
+   },
+   {
+    "checkAt": "2027-02-27",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "보험 플로트",
+    "observed": 178.5,
+    "observedDisclosedOn": "2026-11-07",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "BRK 실적 8-K, 10-K",
+    "threshold": 170,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   }
+  ],
+  "horizon": "36M",
+  "horizonView": {
+   "12": "금리가 내려가 이자수익이 줄어드는 영향과 BNSF·제조 부문 개선이 서로 상쇄된다. BVPS는 6~8% 늘 것으로 본다. P/B가 내려가면 주가 수익은 BVPS 성장률에 못 미친다.",
+   "24": "현금을 어디에 투자하는지가 드러나는 기간이다. 대형 인수가 없으면 시장 대비 열위가 굳어질 가능성이 있다.",
+   "36": "기준 경로의 총수익은 약 +14%(연 약 4.4%)로 SPY 가정치 연 7%보다 낮다. 하방은 약 -17%로 제한된다.",
+   "6": "2026년 4분기 실적과 Abel의 두 번째 서한(2027-02 말)이 나오고, 유산 이전 일정이 공개되는 것이 주요 변수다. 방향을 말하기 어렵고, 시장 타이밍 근거로 쓰지 않는다(#415).",
+   "60": "가치 복리 효과가 배수 정상화를 이길 수 있는 기간이다. BVPS가 연 7~8%로 늘고 P/B가 1.4~1.5배면 연 약 5~6%다. 저변동 방어 자산으로는 의미가 있지만 성장형 ETF보다 높은 수익을 기대하기는 어렵다."
+  },
+  "industryMethod": "보험 중심 복합기업은 주당 장부가치(BVPS)에 P/B를 곱해 평가하고, 영업이익 P/E로 교차 확인했다. 표준 규약인 '선행 NTM 유량 지표 × 배수'는 버크셔에 그대로 적용하지 않았다. 이유는 세 가지다. (1) 영업이익에는 상장주식 포트폴리오(공정가치 $335.5B, 원가 $108.5B)에서 피투자회사가 쌓아 두는 이익이 들어가지 않는다. (2) 현금·T-bill $372.8B(보험·기타 부문)의 이자가 이미 영업이익에 들어 있어서, 순현금을 따로 더하면 같은 돈을 두 번 세게 된다. (3) 장부가치에는 보험 플로트, 투자자산, 운영자회사가 함께 담겨 있다. 그래서 metric은 기간 말 BVPS이고 netCashPerShare는 null이다. 현금이 장부가치 안에 들어 있기 때문이다. 교차 확인한 값은 현재 TTM 영업EPS 기준 약 26배다.",
+  "industryStructure": "부문마다 경쟁 구도가 다르다. 미국 자동차보험(GEICO)은 Progressive 등과 과점 경쟁을 하며 가격 사이클을 탄다. 재보험(BH Re, Gen Re)은 큰 자본과 대재해를 감당하는 능력이 진입장벽이다. 미국 서부 철도(BNSF)는 UNP와의 복점 구조이고 규제를 받는다. 유틸리티(BHE)는 요금이 규제되고 서부 지역 산불 책임 리스크가 있다. 제조·서비스·유통은 다각화되어 있다. 지주사는 그룹 차원에서 자본을 배분할 수 있고 AA급 신용으로 낮은 금리에 조달한다(2026-11-19 엔화채 ¥182.3B 발행, 만기 2029~2056년, 쿠폰 2.6~4.6%).",
+  "mechanism": "보험 플로트($178.5B, 2026-09-30)는 사실상 비용 없이 쓰는 레버리지다. 이 돈을 T-bill과 상장주식, 그리고 완전 자회사(BNSF, BHE, 제조·서비스·유통, OxyChem, Taylor Morrison)에 넣어 돈을 번다. 주주에게 돌아가는 현금은 배당이 없고 자사주 매입뿐이다. 그 밖의 이익은 유보되어 장부가치를 키운다.",
+  "name": "Berkshire Hathaway Inc. Class B",
+  "nextEvent": {
+   "date": "2027-02-27",
+   "event": "2026년 4분기·연간 실적, 10-K, CEO 주주서한(추정일: 관례상 2월 마지막 토요일)"
+  },
+  "priceRef": {
+   "close": 577.37,
+   "currency": "USD",
+   "date": "2026-12-08"
+  },
+  "priceRequires": "지금 가격(P/B 1.61배, 영업이익 약 26배)이 정당하려면 세 가지가 필요하다. 첫째, Buffett 없이도 자본배분 신뢰가 유지되어야 한다. 둘째, 금리가 내려가 이자수익이 줄어도 BVPS가 연 7~8% 이상 꾸준히 늘어야 한다. 셋째, 유산 이전에 따른 물량 부담을 자사주 매입이 흡수해야 한다. 지금 가격은 지난 10년 P/B 범위(약 1.2~1.7배, 분석가 추정)의 상단에 있다.",
+  "risks": [
+   "Buffett 별세 후 재단 4곳에 약 2.73억 B주 상당이 이전된다(2034년 시한). 매입이 멈춘 상태에서 연 $20B 넘게 매도하면 수급이 나빠진다.",
+   "단기금리가 내려가면 약 $350B 현금의 이자수익이 줄어 영업이익이 순환적으로 감소한다.",
+   "보험 대재해 손실과 GEICO 손해율 상승",
+   "BHE 산불 소송·책임과 규제 요금 때문에 이익이 주주에게 가기 어려운 문제(#420 KEPCO 유형)",
+   "주식 포트폴리오 집중: 상위 5개 종목이 약 65%다(Apple, AmEx, BofA, Coca-Cola, Chevron/Alphabet 등, 2차 출처).",
+   "자회사 소송: 캘리포니아주가 Pilot Travel Centers를 상대로 휘발유 가격 조작 소송을 냈다(2026-12, BRK 자체는 피고가 아님).",
+   "대규모 인수가 고평가 가격에 이뤄지는 경우의 자본배분 리스크, 이사회의 배당 정책 변경이나 분할 압력",
+   "8-K Item 4.02 또는 내부통제 중대 취약점 공시: 신뢰성 사건으로 보고 WITHDRAW 후보로 둔다(현재 보도 없음)."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "BVPS가 연 3.5% 성장한다. 주식시장이 약 20% 하락하는 구간이 있고, 단기금리가 2%대로 내려가 이자수익이 30% 줄며, GEICO 합산비율이 95%를 넘는다. 대형 투자는 없다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 36,
+    "impliedPrice": 480.8,
+    "impliedTotalReturn": -0.167,
+    "metric": "클래스 B BVPS(기간 말)",
+    "metricPeriod": "BVPS 2029-12-31(NTM 2030 시작 시점 장부가)",
+    "metricValue": 400.7,
+    "multiple": 1.2,
+    "multipleBasis": "과거 Berkshire가 자사주 매입 기준으로 쓴 1.2배이자 2020년 저점 부근 P/B다. Buffett 프리미엄이 사라지고 재단 매도 물량이 실제로 나오는 경우다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "BVPS가 연 7.5% 성장한다. 매년 유보 영업이익 약 $47B, 주식 포트폴리오의 세후 평가이익 약 $18B, 자사주 매입 약 $15B를 가정했다. 배당은 계속 없다. 주식 수는 연 약 1.2% 줄어 약 2,050백만 주가 된다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 36,
+    "impliedPrice": 657.4,
+    "impliedTotalReturn": 0.139,
+    "metric": "클래스 B BVPS(기간 말)",
+    "metricPeriod": "BVPS 2029-12-31(NTM 2030 시작 시점 장부가)",
+    "metricValue": 453.4,
+    "multiple": 1.45,
+    "multipleBasis": "지난 10년 P/B 범위(약 1.2~1.7배, 분석가 추정)의 중상단이다. 현재 1.61배에서 Buffett 프리미엄 일부가 빠진다고 봤다. 이때 FY2030 영업EPS 약 $25에 대해 약 26배로, 2022~2025년 연말 P/영업이익 약 20~24배보다 높다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "BVPS가 연 10% 성장한다. 약 $150B를 세후 7% 이상 수익 자산(인수나 대형 지분 투자)에 넣고, 주식시장은 강세이며, 언더라이팅은 정상 수준인 연 $6B 이상을 유지한다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 36,
+    "impliedPrice": 806.0,
+    "impliedTotalReturn": 0.396,
+    "metric": "클래스 B BVPS(기간 말)",
+    "metricPeriod": "BVPS 2029-12-31(NTM 2030 시작 시점 장부가)",
+    "metricValue": 488.5,
+    "multiple": 1.65,
+    "multipleBasis": "현재 1.61배와 과거 상단 1.7배 부근이다. 대규모 투자가 성공하면서 Abel 체제의 자본배분 신뢰가 확인되는 경우다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 14.4,
+   "basis": "2026년 1~9월 매입액이다(8-K, 2026-11-07). 2025년 4분기 매입액은 확인하지 못했다. 10월에 약 $2B를 더 샀다는 보도(Reuters 계열 2차 출처)가 있다. 매입은 연결 현금이 $30B 아래로 내려가지 않는 범위에서만 가능하다(10-Q).",
+   "metric": "자사주 매입(배당 없음)",
+   "unit": "USD bn"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-07",
+    "publisher": "SEC / Berkshire Hathaway",
+    "title": "Berkshire Hathaway Q3 2026 earnings release (Form 8-K Ex.99.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001067983/000119312526452530/brka-ex99_1.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-07",
+    "publisher": "SEC / Berkshire Hathaway",
+    "title": "Berkshire Hathaway Form 10-Q for quarter ended 2026-09-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001067983/000119312526452412/brka-20260930.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-19",
+    "publisher": "SEC / Berkshire Hathaway",
+    "title": "Form 8-K: Yen-denominated senior notes issuance",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001067983/000119312526468549/d197844d8k.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-12-01",
+    "publisher": "Berkshire Hathaway",
+    "title": "Berkshire Hathaway 2026 News Releases (Buffett passing, Taylor Morrison, OxyChem, chairman change)",
+    "url": "https://www.berkshirehathaway.com/news/2026news.html"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "Google Finance",
+    "title": "Berkshire Hathaway Inc Class B (BRK.B) quote",
+    "url": "https://www.google.com/finance/quote/BRK.B:NYSE"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-07",
+    "publisher": "Bloomberg",
+    "title": "Berkshire Hathaway Boosts Buybacks as Operating Income Slips",
+    "url": "https://www.bloomberg.com/news/articles/2026-11-07/berkshire-hathaway-s-operating-earnings-fall-buybacks-rise"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-10",
+    "publisher": "sec-api.io",
+    "title": "Berkshire Hathaway Q3 2026 earnings analysis: GEICO combined ratio 91.4% vs 84.3%",
+    "url": "https://sec-api.io/insights/berkshire-hathaway-brk-b-q3-2026-earnings-analysis-geico-combined-ratio-91-4-vs-84-3-bnsf-19-3-9-6bn-q3-buybacks-in-greg-abel-s-first-year-as-ceo"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-02-28",
+    "publisher": "Finviz / Benzinga",
+    "title": "Berkshire Hathaway Misses Projections As Abel Takes The Helm (Q4 2025 operating earnings)",
+    "url": "https://finviz.com/news/326050/berkshire-hathaway-misses-projections-as-abel-takes-the-helm-operating-earnings-down-nearly-25"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-02",
+    "publisher": "CNBC",
+    "title": "The 'Buffett premium' is gone: What the legend's passing means for Berkshire's stock",
+    "url": "https://www.cnbc.com/2026/12/02/warren-buffetts-death-berkshire-stock.html"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-07",
+    "publisher": "24/7 Wall St.",
+    "title": "Warren Buffett's $160 Billion Fortune Comes With a 2034 Deadline",
+    "url": "https://247wallst.com/investing/2026/12/07/warren-buffetts-160-billion-fortune-comes-with-a-2034-deadline-berkshire-hathaway-investors-should-be-paying-attention/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-02",
+    "publisher": "Journal Arta",
+    "title": "Berkshire Hathaway stock slips as California sues subsidiaries",
+    "url": "https://journalarta.com/en/2026/12/02/berkshire-hathaway-stock-slips-to-573-72-as-california-sues-subsidiaries/"
+   }
+  ],
+  "status": "PRICE_UNATTRACTIVE",
+  "strengtheners": [
+   "보험·기타 부문 현금·T-bill $352.3B를 세후 수익률이 T-bill보다 확실히 높은 대형 인수에 쓰는 경우",
+   "P/B 1.6배 이하에서 분기 $5B 이상의 매입이 이어지고, 재단 지분을 장외(사적 협상)로 사서 물량 부담을 줄이는 경우",
+   "GEICO 합산비율이 90% 안팎에서 안정되고 BNSF 영업비율이 63%대에서 더 좋아지는 경우",
+   "Abel 체제에서 부문별 실적 공시와 자본배분 원칙이 명확해지는 경우"
+  ],
+  "structuralVsCyclical": "구조적 요인은 플로트 규모와 무비용성, 신용등급, 다각화된 이익 기반, 그리고 규모가 너무 커서 성장률이 둔해지는 점이다. 순환적 요인은 네 가지다. 2025~26년 단기금리가 높아 T-bill 이자수익이 컸다(보험 투자수익은 2026년 3분기 $2.73B로 전년 $3.18B보다 줄었다). GEICO는 손해율이 이례적으로 낮았던 시기를 지나 정상화되는 중이다(합산비율 84.3%에서 91.4%로, 2차 출처). 철도는 물동량이 회복 중이다(BNSF 3분기 +19.3%). 외환 손익은 분기마다 변동한다.",
+  "ticker": "BRK-B",
+  "uncertainty": "(1) 평가 기준이 규약과 다르다. 선행 NTM 유량 배수 대신 기간 말 BVPS × P/B를 썼고, P/B 역사 범위(1.2~1.7배)와 P/영업이익 범위(20~24배)는 공시 원천으로 검증하지 않은 분석가 추정이다. (2) 2025년 4분기 영업이익 $10.2B와 2025년 연간 $44.49B는 2차 출처다. (3) GEICO 합산비율 91.4%와 주식 포트폴리오 원가 $108.5B는 2차 출처가 10-Q에서 옮긴 값이고, 직접 대조하지 않았다. (4) 10월 매입액 약 $2B와 매입 평균가는 확인하지 못했다. (5) BVPS는 9월 30일 자본을 10월 28일 주식 수로 나눈 값이어서 1개월 시차가 있다. (6) 10-Q Item 4(내부통제) 원문을 읽지 못했다. (7) SPY 연 7% 기대수익은 분석가 가정이다. (8) 유산 규모(약 $157~160B)와 이전 속도는 보도마다 다르다. (9) BHE 산불 관련 충당금을 확인하지 못했다. (10) 주가는 2026-12-08 종가(Google Finance)다.",
+  "validUntil": "2027-03-01",
+  "versusAlternatives": "SPY 대비: BRK-B는 SPY에 약 1.5~1.7% 들어 있어(비중 미확인) 일부 간접 노출이 있다. 베타가 낮고 현금이 많아 하락장에서 방어력이 있다. 하지만 기준 시나리오의 연 약 4.4%는 SPY 가정치보다 낮고, 기업 우위를 보여 줄 증거 차이가 뚜렷하지 않다(alpha-reliability 기준). QQQ 대비: QQQ는 BRK를 담지 않으며 기술 성장주에 노출된다. 수익원이 달라서 분산 효과는 있지만 기대수익은 열위다. SPMO 대비: 모멘텀 팩터 수익은 그룹 단위 증거여서 BRK 단독으로 이어받을 수 없다(#400). BRK의 1년 상승(연초 $502.7에서 $577)은 모멘텀 편입 근거일 뿐 종목 우위가 아니다. 동종 대비: Markel, Loews 같은 보험 복합기업이나 Progressive, Chubb 같은 순수 보험사와 비교하면 BRK는 플로트, 현금, 신용에서 앞서지만 규모가 커서 성장률이 낮다. 정리하면, 같은 노출의 ETF 조합보다 나은 근거가 부족하다. 방어 목적이라면 보유할 이유가 있지만 신규로 비중을 늘리기에는 가격이 매력적이지 않다."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "industryMethod": "GENERIC",
+  "industryMethodGuide": "revenue drivers, margin structure, capital intensity, FCF to shareholders, balance sheet",
+  "lookThrough": {},
+  "name": "BRK-B",
+  "priceRef": null,
+  "priorDecision": null,
+  "priorThesis": null,
+  "quant": {
+   "cluster": null,
+   "groupBook": null,
+   "invalidLegs": null,
+   "legs": null,
+   "mom121": null,
+   "validLegs": null
+  },
+  "region": "US",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "researchNotes": {
+   "concentration": {
+    "scope": "KR",
+    "source": "kr-integrated-alpha-portfolio-v1 post-outcome audit (#203, #206)",
+    "text": "통합 KR 포트폴리오의 초과성과는 2025-26년과 전기전자 산업에 집중됐다. KODEX 200은 삼성전자·SK하이닉스 비중이 크므로 같은 군집 종목의 직접 보유는 간접 노출과 합산해 판단"
+   },
+   "etf_same_exposure": {
+    "scope": "all",
+    "source": "followup_round8_v1 (#348), kr_us_exposure_preserving_v1 (#351)",
+    "text": "개별 종목·전략은 같은 노출의 ETF 혼합과 비교해야 한다. 산업 노출로 설명되는 수익은 종목 선택 우위가 아니다"
+   },
+   "event_as_trigger": {
+    "scope": "KR",
+    "source": "broad_alpha_screen_v1 (#327), corporate_event_outcome_v1, alpha_mechanism_sprint_v1 (#308)",
+    "text": "자사주·배당·잠정실적 등 기업 사건 단독으로는 지지된 초과수익이 없었다. 사건은 재분석 계기이며 매수 근거가 아니다"
+   },
+   "hold_on_missing": {
+    "scope": "held names",
+    "source": "kr-integrated-alpha-portfolio-v1 prelock availability (#202)",
+    "text": "정보 부재는 매도 근거가 아니다. 분석이 갱신되지 않은 보유 종목은 유지하고 재분석 대상으로 표시"
+   },
+   "industry_first_release": {
+    "scope": "MEMORY, semiconductors",
+    "source": "research/industry_first_release_v1 (#356)",
+    "text": "한국 반도체 수출액 최초 공표값은 사실상 최종값(개정 최대 0.2%). 수출 속보치를 그 시점 정보로 써도 개정 누출이 거의 없다. 단가·물량 구분 없이 금액만으로 이익을 추정하지 말 것"
+   },
+   "m3_backlog": {
+    "scope": "POWER_EQUIPMENT, SHIPBUILDING, 수주산업",
+    "source": "research/m3_backlog_v1 (#302)",
+    "text": "실제 수주잔고 예측이 이익 지속성 예측을 개선하지 못했다. 수주잔고 규모만으로 이익 지속을 주장하지 말고 수주 선가·원가·인식 시점·수금 조건을 함께 제시할 것"
+   },
+   "nonreliance": {
+    "scope": "US",
+    "source": "research/us_nonreliance_source_pilot_v1 (#375)",
+    "text": "SEC 8-K Item 4.02(과거 재무제표 비신뢰)·내부통제 중대한 취약점은 정보 신뢰성 문제다. 확인되면 AVOID_RELIABILITY 후보. 보도만 있고 원문이 없으면 원문 확인 전 판정 보류"
+   },
+   "within_industry": {
+    "scope": "KR",
+    "source": "kr-stock-within-industry-anatomy-v1 (#195)",
+    "text": "산업 수준 관계가 산업 내 종목 선택보다 뚜렷했다. 기업 우위를 주장하기 전에 산업의 수급·가격 국면을 먼저 판단"
+   }
+  },
+  "schema": "analysis-packet-v1",
+  "ticker": "BRK-B",
+  "trigger": ""
+ },
+ "packetSha256": "72230ec20f168a12b27ea42941f229aef7c13ae5a9f412f5870b9ec16bc5c5f9",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\n \"ticker\": \"BRK-B\",\n \"name\": \"Berkshire Hathaway Inc. Class B\",\n \"asOf\": \"2026-12-09\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-08\", \"close\": 577.37, \"currency\": \"USD\"},\n \"industryMethod\": \"보험 중심 복합기업은 주당 장부가치(BVPS)에 P/B를 곱해 평가하고, 영업이익 P/E로 교차 확인했다. 표준 규약인 '선행 NTM 유량 지표 × 배수'는 버크셔에 그대로 적용하지 않았다. 이유는 세 가지다. (1) 영업이익에는 상장주식 포트폴리오(공정가치 $335.5B, 원가 $108.5B)에서 피투자회사가 쌓아 두는 이익이 들어가지 않는다. (2) 현금·T-bill $372.8B(보험·기타 부문)의 이자가 이미 영업이익에 들어 있어서, 순현금을 따로 더하면 같은 돈을 두 번 세게 된다. (3) 장부가치에는 보험 플로트, 투자자산, 운영자회사가 함께 담겨 있다. 그래서 metric은 기간 말 BVPS이고 netCashPerShare는 null이다. 현금이 장부가치 안에 들어 있기 때문이다. 교차 확인한 값은 현재 TTM 영업EPS 기준 약 26배다.\",\n \"mechanism\": \"보험 플로트($178.5B, 2026-09-30)는 사실상 비용 없이 쓰는 레버리지다. 이 돈을 T-bill과 상장주식, 그리고 완전 자회사(BNSF, BHE, 제조·서비스·유통, OxyChem, Taylor Morrison)에 넣어 돈을 번다. 주주에게 돌아가는 현금은 배당이 없고 자사주 매입뿐이다. 그 밖의 이익은 유보되어 장부가치를 키운다.\",\n \"chain\": \"이익은 다음 경로로 주주가치가 된다. 보험료 성장과 GEICO 손해율이 언더라이팅 이익을 정한다. 단기금리가 플로트와 현금 약 $370B에서 나오는 이자수익을 정한다. 철도 물동량·운임과 유틸리티 요금 인가가 BNSF와 BHE 이익을 정한다. 미국 경기는 제조·유통과 주택(Taylor Morrison) 이익을 움직인다. 이렇게 쌓인 영업이익(2025년 $44.5B, 2026년 9개월 $37.0B)과 주식 포트폴리오의 세후 평가이익이 장부가치에 더해진다. 장부가치보다 낮은 가격에 자사주를 사면 BVPS가 오르고, 높은 가격에 사면 BVPS가 약간 희석된다. 그 결과가 주가에 반영된다.\",\n \"industryStructure\": \"부문마다 경쟁 구도가 다르다. 미국 자동차보험(GEICO)은 Progressive 등과 과점 경쟁을 하며 가격 사이클을 탄다. 재보험(BH Re, Gen Re)은 큰 자본과 대재해를 감당하는 능력이 진입장벽이다. 미국 서부 철도(BNSF)는 UNP와의 복점 구조이고 규제를 받는다. 유틸리티(BHE)는 요금이 규제되고 서부 지역 산불 책임 리스크가 있다. 제조·서비스·유통은 다각화되어 있다. 지주사는 그룹 차원에서 자본을 배분할 수 있고 AA급 신용으로 낮은 금리에 조달한다(2026-11-19 엔화채 ¥182.3B 발행, 만기 2029~2056년, 쿠폰 2.6~4.6%).\",\n \"structuralVsCyclical\": \"구조적 요인은 플로트 규모와 무비용성, 신용등급, 다각화된 이익 기반, 그리고 규모가 너무 커서 성장률이 둔해지는 점이다. 순환적 요인은 네 가지다. 2025~26년 단기금리가 높아 T-bill 이자수익이 컸다(보험 투자수익은 2026년 3분기 $2.73B로 전년 $3.18B보다 줄었다). GEICO는 손해율이 이례적으로 낮았던 시기를 지나 정상화되는 중이다(합산비율 84.3%에서 91.4%로, 2차 출처). 철도는 물동량이 회복 중이다(BNSF 3분기 +19.3%). 외환 손익은 분기마다 변동한다.\",\n \"currentState\": \"2026년 3분기 영업이익은 $12.7B로 전년 같은 분기보다 5.8% 줄었다. 언더라이팅 이익이 43% 감소했고 투자수익도 14% 줄었다. 반면 BNSF는 +19%, BHE는 +8%, 제조·서비스·유통은 +12%였다. 9개월 누적 영업이익은 $37.0B로 전년 $34.3B보다 많다. 다만 전년 기타 부문에 외환손실 $1.3B가 있었다. 자사주 매입은 3분기 $9.6B, 9개월 $14.4B다. 9월 말 현금·T-bill은 보험·기타 부문 $352.3B(결제 시차 조정 후), BRK 귀속 자본은 $761.4B다. 클래스 B 기준 BVPS는 약 $358.4로 P/B 약 1.61배다. 경영 상황으로는 Greg Abel이 CEO, Howard Buffett이 이사회 의장(2026-09-18 선임)이다. Warren Buffett은 2026-12-01 별세했다. 유산은 A주 약 182천 주(B주 환산 약 2.73억 주, 발행주식의 약 12.9%)로, 2034년까지 가족 재단 4곳에 이전될 예정이다. 7월에는 Taylor Morrison 인수를 완료했다(현금 약 $6.8B).\",\n \"shareholderCash\": {\"metric\": \"자사주 매입(배당 없음)\", \"annualValue\": 14.4, \"unit\": \"USD bn\", \"basis\": \"2026년 1~9월 매입액이다(8-K, 2026-11-07). 2025년 4분기 매입액은 확인하지 못했다. 10월에 약 $2B를 더 샀다는 보도(Reuters 계열 2차 출처)가 있다. 매입은 연결 현금이 $30B 아래로 내려가지 않는 범위에서만 가능하다(10-Q).\"},\n \"currentImplied\": {\"metric\": \"클래스 B 주당 장부가치(BRK 귀속)\", \"metricPeriod\": \"2026-09-30 BVPS(주식 수는 2026-10-28 기준 B주 환산 2,124.5백만 주)\", \"metricValue\": 358.4, \"impliedMultiple\": 1.61,\n   \"requiredToMatchEtf\": \"SPY의 연 총수익률을 약 7%로 가정했다(분석가 가정, 검증하지 않음). 이 경우 3년 후 2029-12에 BRK-B가 약 $707이 되어야 SPY와 같은 수익이 난다. 기준 BVPS 경로($453, 연 7.5% 성장)라면 P/B를 1.56배로 지금 수준과 거의 같게 유지해야 한다. P/B가 1.45배로 내려가면 BVPS가 연 10% 이상 늘어 $488을 넘어야 한다. 그러려면 약 $350B 현금 가운데 큰 몫을 T-bill보다 확실히 높은 수익률로 투자해야 한다. QQQ나 SPMO와 같은 수익을 내려면 대형 기술·모멘텀 쪽 이익 성장이 이어지는 상황과 맞서야 하는데, 이는 BRK의 수익 구조와 상관이 낮다. 영업이익 P/E로 보면 현재 TTM 영업EPS 약 $22.2(2025년 4분기 $10.2B 2차 출처 + 2026년 9개월 $37.0B)에 대해 약 26배다.\"},\n \"priceRequires\": \"지금 가격(P/B 1.61배, 영업이익 약 26배)이 정당하려면 세 가지가 필요하다. 첫째, Buffett 없이도 자본배분 신뢰가 유지되어야 한다. 둘째, 금리가 내려가 이자수익이 줄어도 BVPS가 연 7~8% 이상 꾸준히 늘어야 한다. 셋째, 유산 이전에 따른 물량 부담을 자사주 매입이 흡수해야 한다. 지금 가격은 지난 10년 P/B 범위(약 1.2~1.7배, 분석가 추정)의 상단에 있다.\",\n \"expectationGap\": \"시장은 버크셔를 '안정적 복리 + 현금 옵션'으로 보고 높은 배수를 준다. 반면 3분기 숫자에는 보험 언더라이팅과 투자수익이 순환적으로 둔화하는 모습이 보인다. 회사는 2026년 3분기에 P/B 약 1.5~1.6배 구간에서 사상 최대 규모에 가까운 $9.6B를 매입했다. 경영진이 내재가치가 가격보다 높다고 본다는 신호지만, 연구 노트(event_as_trigger)에 따르면 매입 단독으로는 초과수익 근거가 되지 못한다. 기대 격차는 크지 않다. 상방은 대형 투자로 현금을 고수익 자산으로 바꾸는 데 달려 있다.\",\n \"cyclePosition\": \"ABOVE_MID\",\n \"dilutionAndReinvestment\": \"주식 보상과 전환증권이 없어 희석이 거의 없다. 주식 수는 매입으로 줄고 있다(평균 A주 환산 1,438,223주에서 9월 말 1,418,900주, 10-28 기준 약 1,416,346주). P/B 약 1.6배에서 매입하면 BVPS가 연 약 0.7%p 희석되지만 주당 영업이익은 늘어난다. BNSF와 BHE는 자본 집약적이어서 감가상각보다 큰 설비투자가 필요하다. BHE는 산불 관련 보강 투자도 해야 한다. 이 부분은 영업이익을 그대로 주주 현금으로 볼 수 없게 만든다(#413). BNSF와 BHE의 부채 $85.0B는 지주사가 보증하지 않는 자회사 부채이고, 보험·기타 부문 부채 $45.8B와 따로 본다.\",\n \"bestHorizonMonths\": 36,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 36, \"metric\": \"클래스 B BVPS(기간 말)\", \"metricPeriod\": \"BVPS 2029-12-31(NTM 2030 시작 시점 장부가)\", \"metricValue\": 400.7, \"multiple\": 1.2, \"multipleBasis\": \"과거 Berkshire가 자사주 매입 기준으로 쓴 1.2배이자 2020년 저점 부근 P/B다. Buffett 프리미엄이 사라지고 재단 매도 물량이 실제로 나오는 경우다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 480.8, \"impliedTotalReturn\": -0.167, \"assumptions\": \"BVPS가 연 3.5% 성장한다. 주식시장이 약 20% 하락하는 구간이 있고, 단기금리가 2%대로 내려가 이자수익이 30% 줄며, GEICO 합산비율이 95%를 넘는다. 대형 투자는 없다.\"},\n  {\"name\": \"base\", \"horizonMonths\": 36, \"metric\": \"클래스 B BVPS(기간 말)\", \"metricPeriod\": \"BVPS 2029-12-31(NTM 2030 시작 시점 장부가)\", \"metricValue\": 453.4, \"multiple\": 1.45, \"multipleBasis\": \"지난 10년 P/B 범위(약 1.2~1.7배, 분석가 추정)의 중상단이다. 현재 1.61배에서 Buffett 프리미엄 일부가 빠진다고 봤다. 이때 FY2030 영업EPS 약 $25에 대해 약 26배로, 2022~2025년 연말 P/영업이익 약 20~24배보다 높다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 657.4, \"impliedTotalReturn\": 0.139, \"assumptions\": \"BVPS가 연 7.5% 성장한다. 매년 유보 영업이익 약 $47B, 주식 포트폴리오의 세후 평가이익 약 $18B, 자사주 매입 약 $15B를 가정했다. 배당은 계속 없다. 주식 수는 연 약 1.2% 줄어 약 2,050백만 주가 된다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 36, \"metric\": \"클래스 B BVPS(기간 말)\", \"metricPeriod\": \"BVPS 2029-12-31(NTM 2030 시작 시점 장부가)\", \"metricValue\": 488.5, \"multiple\": 1.65, \"multipleBasis\": \"현재 1.61배와 과거 상단 1.7배 부근이다. 대규모 투자가 성공하면서 Abel 체제의 자본배분 신뢰가 확인되는 경우다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 806.0, \"impliedTotalReturn\": 0.396, \"assumptions\": \"BVPS가 연 10% 성장한다. 약 $150B를 세후 7% 이상 수익 자산(인수나 대형 지분 투자)에 넣고, 주식시장은 강세이며, 언더라이팅은 정상 수준인 연 $6B 이상을 유지한다.\"}\n ],\n \"horizonView\": {\"6\": \"2026년 4분기 실적과 Abel의 두 번째 서한(2027-02 말)이 나오고, 유산 이전 일정이 공개되는 것이 주요 변수다. 방향을 말하기 어렵고, 시장 타이밍 근거로 쓰지 않는다(#415).\", \"12\": \"금리가 내려가 이자수익이 줄어드는 영향과 BNSF·제조 부문 개선이 서로 상쇄된다. BVPS는 6~8% 늘 것으로 본다. P/B가 내려가면 주가 수익은 BVPS 성장률에 못 미친다.\", \"24\": \"현금을 어디에 투자하는지가 드러나는 기간이다. 대형 인수가 없으면 시장 대비 열위가 굳어질 가능성이 있다.\", \"36\": \"기준 경로의 총수익은 약 +14%(연 약 4.4%)로 SPY 가정치 연 7%보다 낮다. 하방은 약 -17%로 제한된다.\", \"60\": \"가치 복리 효과가 배수 정상화를 이길 수 있는 기간이다. BVPS가 연 7~8%로 늘고 P/B가 1.4~1.5배면 연 약 5~6%다. 저변동 방어 자산으로는 의미가 있지만 성장형 ETF보다 높은 수익을 기대하기는 어렵다.\"},\n \"falsifiers\": [\n  {\"id\": \"F1\", \"metric\": \"GEICO 분기 합산비율\", \"comparator\": \">\", \"threshold\": 96, \"unit\": \"%\", \"source\": \"BRK 10-Q 보험 언더라이팅 섹션\", \"checkAt\": \"2027-05-02(1분기 실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 91.4, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-07\"},\n  {\"id\": \"F2\", \"metric\": \"분기 자사주 매입액\", \"comparator\": \"<\", \"threshold\": 1.0, \"unit\": \"USD bn\", \"source\": \"BRK 분기 실적 8-K, 10-Q\", \"checkAt\": \"2027-02-27\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 9.6, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-07\"},\n  {\"id\": \"F3\", \"metric\": \"클래스 B BVPS(BRK 귀속 자본 / B주 환산 주식 수)\", \"comparator\": \"<\", \"threshold\": 330, \"unit\": \"USD\", \"source\": \"BRK 10-Q, 10-K 재무상태표와 표지 주식 수\", \"checkAt\": \"2027-02-27\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 358.4, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-07\"},\n  {\"id\": \"F4\", \"metric\": \"P/B(종가 / 최근 BVPS)\", \"comparator\": \">\", \"threshold\": 1.9, \"unit\": \"배\", \"source\": \"종가와 최근 공시 BVPS\", \"checkAt\": \"2027-02-27\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 1.61, \"observedPeriodEnd\": \"2026-12-08\", \"observedDisclosedOn\": \"2026-12-08\"},\n  {\"id\": \"F5\", \"metric\": \"보험 플로트\", \"comparator\": \"<\", \"threshold\": 170, \"unit\": \"USD bn\", \"source\": \"BRK 실적 8-K, 10-K\", \"checkAt\": \"2027-02-27\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 178.5, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-07\"}\n ],\n \"strengtheners\": [\n  \"보험·기타 부문 현금·T-bill $352.3B를 세후 수익률이 T-bill보다 확실히 높은 대형 인수에 쓰는 경우\",\n  \"P/B 1.6배 이하에서 분기 $5B 이상의 매입이 이어지고, 재단 지분을 장외(사적 협상)로 사서 물량 부담을 줄이는 경우\",\n  \"GEICO 합산비율이 90% 안팎에서 안정되고 BNSF 영업비율이 63%대에서 더 좋아지는 경우\",\n  \"Abel 체제에서 부문별 실적 공시와 자본배분 원칙이 명확해지는 경우\"\n ],\n \"risks\": [\n  \"Buffett 별세 후 재단 4곳에 약 2.73억 B주 상당이 이전된다(2034년 시한). 매입이 멈춘 상태에서 연 $20B 넘게 매도하면 수급이 나빠진다.\",\n  \"단기금리가 내려가면 약 $350B 현금의 이자수익이 줄어 영업이익이 순환적으로 감소한다.\",\n  \"보험 대재해 손실과 GEICO 손해율 상승\",\n  \"BHE 산불 소송·책임과 규제 요금 때문에 이익이 주주에게 가기 어려운 문제(#420 KEPCO 유형)\",\n  \"주식 포트폴리오 집중: 상위 5개 종목이 약 65%다(Apple, AmEx, BofA, Coca-Cola, Chevron/Alphabet 등, 2차 출처).\",\n  \"자회사 소송: 캘리포니아주가 Pilot Travel Centers를 상대로 휘발유 가격 조작 소송을 냈다(2026-12, BRK 자체는 피고가 아님).\",\n  \"대규모 인수가 고평가 가격에 이뤄지는 경우의 자본배분 리스크, 이사회의 배당 정책 변경이나 분할 압력\",\n  \"8-K Item 4.02 또는 내부통제 중대 취약점 공시: 신뢰성 사건으로 보고 WITHDRAW 후보로 둔다(현재 보도 없음).\"\n ],\n \"versusAlternatives\": \"SPY 대비: BRK-B는 SPY에 약 1.5~1.7% 들어 있어(비중 미확인) 일부 간접 노출이 있다. 베타가 낮고 현금이 많아 하락장에서 방어력이 있다. 하지만 기준 시나리오의 연 약 4.4%는 SPY 가정치보다 낮고, 기업 우위를 보여 줄 증거 차이가 뚜렷하지 않다(alpha-reliability 기준). QQQ 대비: QQQ는 BRK를 담지 않으며 기술 성장주에 노출된다. 수익원이 달라서 분산 효과는 있지만 기대수익은 열위다. SPMO 대비: 모멘텀 팩터 수익은 그룹 단위 증거여서 BRK 단독으로 이어받을 수 없다(#400). BRK의 1년 상승(연초 $502.7에서 $577)은 모멘텀 편입 근거일 뿐 종목 우위가 아니다. 동종 대비: Markel, Loews 같은 보험 복합기업이나 Progressive, Chubb 같은 순수 보험사와 비교하면 BRK는 플로트, 현금, 신용에서 앞서지만 규모가 커서 성장률이 낮다. 정리하면, 같은 노출의 ETF 조합보다 나은 근거가 부족하다. 방어 목적이라면 보유할 이유가 있지만 신규로 비중을 늘리기에는 가격이 매력적이지 않다.\",\n \"status\": \"PRICE_UNATTRACTIVE\",\n \"evidenceSufficiency\": \"SUFFICIENT\",\n \"conditions\": [\n  {\"text\": \"2026년 3분기 10-Q Item 4(통제 및 절차) 결론에 중대한 취약점이 없는지 원문을 확인한다. 이번에 읽은 발췌에는 해당 부분이 없었고, 관련 보도도 없다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2027-02-27\"},\n  {\"text\": \"Buffett 유산 집행인이 재단 이전·매도 일정을 공시하는지, Berkshire가 재단 지분을 장외로 매입하는지(Form 4, 13D/A)\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-12-31\"},\n  {\"text\": \"2026년 4분기 실적과 Abel 서한에서 자본배분 방향(대형 인수, 배당 도입 여부)이 나오는지\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-02-27\"}\n ],\n \"cluster\": null,\n \"horizon\": \"36M\",\n \"validUntil\": \"2027-03-01\",\n \"nextEvent\": {\"date\": \"2027-02-27\", \"event\": \"2026년 4분기·연간 실적, 10-K, CEO 주주서한(추정일: 관례상 2월 마지막 토요일)\"},\n \"sources\": [\n  {\"title\": \"Berkshire Hathaway Q3 2026 earnings release (Form 8-K Ex.99.1)\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001067983/000119312526452530/brka-ex99_1.htm\", \"publisher\": \"SEC / Berkshire Hathaway\", \"published\": \"2026-11-07\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Berkshire Hathaway Form 10-Q for quarter ended 2026-09-30\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001067983/000119312526452412/brka-20260930.htm\", \"publisher\": \"SEC / Berkshire Hathaway\", \"published\": \"2026-11-07\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Form 8-K: Yen-denominated senior notes issuance\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001067983/000119312526468549/d197844d8k.htm\", \"publisher\": \"SEC / Berkshire Hathaway\", \"published\": \"2026-11-19\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Berkshire Hathaway 2026 News Releases (Buffett passing, Taylor Morrison, OxyChem, chairman change)\", \"url\": \"https://www.berkshirehathaway.com/news/2026news.html\", \"publisher\": \"Berkshire Hathaway\", \"published\": \"2026-12-01\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Berkshire Hathaway Inc Class B (BRK.B) quote\", \"url\": \"https://www.google.com/finance/quote/BRK.B:NYSE\", \"publisher\": \"Google Finance\", \"published\": \"2026-12-08\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Berkshire Hathaway Boosts Buybacks as Operating Income Slips\", \"url\": \"https://www.bloomberg.com/news/articles/2026-11-07/berkshire-hathaway-s-operating-earnings-fall-buybacks-rise\", \"publisher\": \"Bloomberg\", \"published\": \"2026-11-07\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Berkshire Hathaway Q3 2026 earnings analysis: GEICO combined ratio 91.4% vs 84.3%\", \"url\": \"https://sec-api.io/insights/berkshire-hathaway-brk-b-q3-2026-earnings-analysis-geico-combined-ratio-91-4-vs-84-3-bnsf-19-3-9-6bn-q3-buybacks-in-greg-abel-s-first-year-as-ceo\", \"publisher\": \"sec-api.io\", \"published\": \"2026-11-10\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Berkshire Hathaway Misses Projections As Abel Takes The Helm (Q4 2025 operating earnings)\", \"url\": \"https://finviz.com/news/326050/berkshire-hathaway-misses-projections-as-abel-takes-the-helm-operating-earnings-down-nearly-25\", \"publisher\": \"Finviz / Benzinga\", \"published\": \"2026-02-28\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"The 'Buffett premium' is gone: What the legend's passing means for Berkshire's stock\", \"url\": \"https://www.cnbc.com/2026/12/02/warren-buffetts-death-berkshire-stock.html\", \"publisher\": \"CNBC\", \"published\": \"2026-12-02\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Warren Buffett's $160 Billion Fortune Comes With a 2034 Deadline\", \"url\": \"https://247wallst.com/investing/2026/12/07/warren-buffetts-160-billion-fortune-comes-with-a-2034-deadline-berkshire-hathaway-investors-should-be-paying-attention/\", \"publisher\": \"24/7 Wall St.\", \"published\": \"2026-12-07\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Berkshire Hathaway stock slips as California sues subsidiaries\", \"url\": \"https://journalarta.com/en/2026/12/02/berkshire-hathaway-stock-slips-to-573-72-as-california-sues-subsidiaries/\", \"publisher\": \"Journal Arta\", \"published\": \"2026-12-02\", \"accessed\": \"2026-12-09\", \"primary\": false}\n ],\n \"uncertainty\": \"(1) 평가 기준이 규약과 다르다. 선행 NTM 유량 배수 대신 기간 말 BVPS × P/B를 썼고, P/B 역사 범위(1.2~1.7배)와 P/영업이익 범위(20~24배)는 공시 원천으로 검증하지 않은 분석가 추정이다. (2) 2025년 4분기 영업이익 $10.2B와 2025년 연간 $44.49B는 2차 출처다. (3) GEICO 합산비율 91.4%와 주식 포트폴리오 원가 $108.5B는 2차 출처가 10-Q에서 옮긴 값이고, 직접 대조하지 않았다. (4) 10월 매입액 약 $2B와 매입 평균가는 확인하지 못했다. (5) BVPS는 9월 30일 자본을 10월 28일 주식 수로 나눈 값이어서 1개월 시차가 있다. (6) 10-Q Item 4(내부통제) 원문을 읽지 못했다. (7) SPY 연 7% 기대수익은 분석가 가정이다. (8) 유산 규모(약 $157~160B)와 이전 속도는 보도마다 다르다. (9) BHE 산불 관련 충당금을 확인하지 못했다. (10) 주가는 2026-12-08 종가(Google Finance)다.\",\n \"changesVsPrior\": \"이전 판단(priorThesis)이 없는 첫 분석이다. 적용한 연구 지식은 다음과 같다. #400에 따라 SPMO 모멘텀이나 가치 팩터 소속을 종목 우위로 보지 않았다. event_as_trigger에 따라 자사주 매입 확대를 매수 근거가 아닌 재분석 계기로만 썼다. #413에 따라 BNSF·BHE의 설비투자와 자회사 부채를 주주 현금과 구분했다. #415에 따라 시장 타이밍을 근거로 쓰지 않았다. #355 S3에 따라 연초 대비 약 15% 오른 것 자체는 매도 근거로 쓰지 않았다. 보유 중이라면 hold_on_missing과 상관없이 유지하고 비중 확대는 보류하는 것이 타당하다.\"\n}",
+ "rawResponseSha256": "c309dc3e08fa477b3e0303023dfe6a1f44b667947861ea310ba88158fcca7348",
+ "runner": "claude-cli headless, web tools only, turns=13, reportedCostUsd=0.6891293000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T15:18:40+00:00",
+ "ticker": "BRK-B",
+ "valid": true
+}

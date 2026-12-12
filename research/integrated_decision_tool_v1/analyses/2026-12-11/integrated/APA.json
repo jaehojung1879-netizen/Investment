@@ -1,0 +1,546 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "유가·가스가격 → 실현가격 × 생산량 → 영업이익(TTM 3,796백만달러) → 영업현금흐름(TTM 4,444백만달러) → 설비투자(이번 분석에서 미확인) → FCF → 이집트 비지배지분(Sinopec 몫으로 기억하나 원천 미확인) 차감 → 배당·자사주·부채상환 → 주주. capex와 비지배지분 단계를 확인하지 못해 FCF에서 주주로 가는 연결은 검증되지 않았다.",
+  "changesVsPrior": "이전 판단 없음(priorThesis null). 신규 분석이다.",
+  "cluster": "US_ENERGY_E&P_OIL",
+  "conditions": [
+   {
+    "by": "2027-01-15",
+    "text": "TTM 순이익 2,443백만달러가 지배주주 귀속인지(이집트 비지배지분 차감 여부), 일회성 항목(자산매각 손익, 파생상품 평가손익, 손상)이 포함됐는지 10-Q 원문으로 확인",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-15",
+    "text": "TTM capex와 2026-09-30 순부채, 희석 주식 수를 10-Q 원문으로 확인",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-15",
+    "text": "현행 분기 배당 0.25달러 유지 여부를 공시로 확인",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02-28",
+    "text": "FY2026 실적과 2027 생산·capex 가이던스 발표",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2028-12-31",
+    "text": "수리남 개발 일정(첫 생산 2028 목표) 진행",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 6.17,
+   "metric": "희석 EPS (NTM 컨센서스 미확보로 TTM 대용)",
+   "metricPeriod": "TTM 2025-10~2026-09",
+   "metricValue": 7.27,
+   "requiredToMatchEtf": "SPY 24개월 기준 시나리오 +8.4%와 같으려면 2028-12 가격과 누적배당의 합이 48.66달러여야 한다. 누적배당 2.00달러를 빼면 기말 가격은 46.66달러다. 오늘의 TTM 배수 6.17배를 유지하면 FY2029 EPS 7.56달러가 필요하다. 이는 정점에 가까운 TTM 이익(7.27달러)이 유지되고 주식 수가 약 4% 더 줄어야 한다는 뜻이다. 동종 정상 배수 8배를 적용하면 EPS 5.83달러가 필요하다. 이는 정상화 이익(기준 5.20달러)보다 약 12% 높은 수준이다."
+  },
+  "currentState": "패킷 기준(10-Q, 기간말 2026-09-30, 공개 2026-11-05): TTM 순이익 2,443백만달러, 영업이익 3,796백만달러, OCF 4,444백만달러, 자기자본 6,456백만달러다. 2026-12-07 시총 14,901백만달러와 종가 44.37달러로 역산한 주식 수는 약 335.8백만주다. 이로부터 TTM EPS 약 7.27달러, OCF/주 약 13.23달러가 나온다. 산업 내 이익수익률과 OCF수익률은 모두 17개 중 1위다. 12-1 모멘텀은 2026-11-05 +103%에서 2026-12-07 +67%로 한 달 사이 크게 낮아졌다. 이는 기준점 이동 또는 최근 가격 하락을 뜻한다. 기준일 시점의 유가 수준은 이번 분석에서 확인하지 못했다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "주식 수는 시총/종가 역산치 335.8백만주만 쓴다. 희석 주식 수는 원천 미확인이다. 기준 시나리오는 자사주 매입으로 2028년 말 주식 수가 약 320백만주가 된다고 가정했다. 연 약 2.4% 감소다. 이 감소는 EPS에만 반영하고 분배금에는 넣지 않았다. E&P는 생산 유지를 위해 OCF의 상당 부분(역사적으로 대략 절반 내외)을 유지 설비투자에 재투자해야 한다. 이번 패킷의 capex가 null이므로 OCF/P 29.8%를 주주수익률로 읽지 않는다. 수리남 개발비 분담은 2028년 생산 개시 전까지 FCF를 줄이는 요인이다(기억, 미확인).",
+  "discovery": {
+   "routes": [
+    "US_MOMENTUM",
+    "US_VALUE"
+   ],
+   "whyDiscovered": "VALUE 경로: 이익수익률 16.4%(산업 1/17, 시장 3/412)와 OCF수익률 29.8%(산업 1/17)가 TTM 기준으로 높다. 그러나 OCF는 capex 차감 전이고, 순이익은 전년 대비 +55% 급증한 경기 상단 이익이다. 지배주주 귀속 여부와 일회성 포함 여부도 미확인이다. MOMENTUM 경로: 12-1 수익률 +67%(산업 85백분위)는 원자재 가격 상승에 따른 재평가로 보인다. 한 달 전 +103%에서 크게 꺾였다. 두 경로 모두 같은 원인(높은 원자재 가격)을 가리키며, 이는 분석할 이유이지 매수 이유가 아니다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "정량 순위(E/P, OCF/P 산업 1위)는 정점 근처 이익을 분모로 쓴다. 시장이 이 이익을 일시적으로 보고 낮은 배수를 주는 것은 합리적이다. 이익 지속성을 시장보다 높게 볼 근거(가격 헤지, 장기 계약, 비용 구조 변화)를 이번 분석에서 확인하지 못했다. 그래서 기대 격차는 확인되지 않는다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-08-10",
+    "comparator": ">",
+    "id": "APA-F1",
+    "metric": "TTM 순이익(이익 정상화 가정 반박)",
+    "observed": 2443,
+    "observedDisclosedOn": "2026-11-05",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "APA 10-Q/10-K (SEC EDGAR CIK 1841666)",
+    "threshold": 2800,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD mn"
+   },
+   {
+    "checkAt": "2027-03-15",
+    "comparator": "<",
+    "id": "APA-F2",
+    "metric": "주가(기준 시나리오로도 SPY 기준을 넘는 진입가)",
+    "observed": 44.89,
+    "observedDisclosedOn": "2026-12-09",
+    "observedPeriodEnd": "2026-12-09",
+    "onCross": "REVIEW",
+    "source": "NYSE 종가",
+    "threshold": 40.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD"
+   },
+   {
+    "checkAt": "2027-05-10",
+    "comparator": ">",
+    "id": "APA-F3",
+    "metric": "보통주 발행주식 수(자사주 매입 중단 확인)",
+    "observed": 335.8,
+    "observedDisclosedOn": "2026-12-07",
+    "observedPeriodEnd": "2026-12-07",
+    "onCross": "REVIEW",
+    "source": "APA 10-Q/10-K 표지 발행주식 수",
+    "threshold": 340,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "mn shares"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "FY2026 실적과 2027 가이던스(2027년 2월 예상)로 capex, 비지배지분, 일회성 항목이 확인된다. 이익 정상화가 시작되면 주가에 하방 압력이 생긴다.",
+   "24": "기준 −2.9%로 SPY 기준 +8.4%에 못 미친다. 하방 −48.8%가 상방 +47.0%와 대칭이어서 비대칭 매력이 없다.",
+   "36": "수리남 첫 생산(2028 목표, 미확인)이 실현되면 생산 기반이 넓어진다. 개발비 회수 전이라 주주현금 기여는 제한적이다.",
+   "6": "유가 단기 방향과 모멘텀 반전 여부가 지배한다. 12-1 모멘텀이 한 달 새 +103%에서 +67%로 꺾였다. 종목 고유 우위는 없다.",
+   "60": "원자재 사이클 1회전을 포함하는 기간이다. 정상 이익 × 정상 배수에 가까운 결과가 예상되며, 현재 가격이 그 값보다 낮지 않다."
+  },
+  "industryMethod": "ENERGY_E&P: 정상화된(경기 중간) 주당순이익 × forward P/E. 순이익은 이자 차감 후이므로 순부채를 따로 더하거나 빼지 않는다(netCashPerShare=null). 영업현금흐름 배수(P/OCF)는 보조로만 쓴다. OCF는 설비투자 차감 전이고, 이번 패킷에는 capex가 null이다.",
+  "industryStructure": "미국 상장 E&P는 가격 수용자다. 비용 곡선상 위치와 재고(시추 잔량) 깊이가 차별점이다. APA는 동종 대형사(EOG, COP, DVN, FANG)보다 시가총액이 작다. 패킷 산업 표본 21개 중 시총 21위다. 자산은 미국 퍼미안, 이집트, 영국 북해, 수리남 탐사·개발로 기억하나 이번 분석에서 원천을 확인하지 못했다. 해외 자산에는 국가 리스크(이집트 대금 회수, 영국 횡재세)가 있어 동종 대비 낮은 배수가 구조적으로 적용돼 왔다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "산업 내 E/P·OCF/P 1위를 매수 근거로 쓰지 않았다. #406에 따르면 산업 내 선택 효과는 −0.20pp였다. 실패 조건인 '정점 이익을 정상 배수로 읽기'를 피하려고 EPS를 TTM 7.27달러에서 기준 5.20달러로 정상화했다. 그 결과 현재 가격의 배수가 6.2배(TTM)에서 8.6배(정상화)로 바뀌었고, 판단이 PRICE_UNATTRACTIVE가 됐다. OCF/P는 capex 차감 전이므로 주주현금으로 쓰지 않았다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "현재 수익성(영업이익/자기자본 0.59, 산출 시점 불일치)을 미래 수준으로 보지 않았다. cyclePosition을 ABOVE_MID로 두었다. chain의 capex와 비지배지분 단계가 미확인이어서 사슬이 검증되지 않았으므로 비중 0, evidenceSufficiency PARTIAL로 판단했다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "NOT_DECISIVE",
+    "how": "+67%는 산업 85백분위지만 근거의 적용 범위는 시총가중 포트폴리오(SPMO)와 6~12개월이다. 단일 종목, 산업 내 최소 시총, 24개월 판단에는 범위 밖이다. 모멘텀 경로는 이미 SPMO 20%로 보유 중이다. 한 달 새 +103%에서 +67%로 꺾인 점은 반증 정보로만 기록했다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "기준 시나리오가 배수 확대에 의존하지 않도록 8배를 썼다. 이는 정상화 이익 기준 현재 8.6배보다 낮아, 재평가 기여는 0 이하다. 미확인 공개 사실(귀속 이익, capex, 순부채, 배당)을 FACT_VERIFICATION으로 남겼으므로, 확인 전 비중은 0이다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "원유·천연가스·NGL을 생산해 판매한다. 이익은 판매량 × (실현가격 − 생산비·운송비·로열티·세금)으로 결정된다. 실현가격은 외생 변수(WTI/Brent, Henry Hub, 이집트 계약 가스가격)다. 회사가 통제하는 것은 생산비, 설비투자 효율, 자본배분(배당·자사주·부채상환)이다.",
+  "name": "APA Corporation",
+  "nextEvent": {
+   "date": "2027-02-25",
+   "event": "FY2026 4분기 실적 및 2027 가이던스 발표(날짜는 과거 관행 기반 추정, 미확인)"
+  },
+  "peerComparison": "같은 정의(패킷 이익수익률, 12-1 모멘텀)로 비교한다. APA 16.4%/+67%, EXE(Expand Energy, 가스 중심 E&P) 14.3%/−29%, HAL(유전 서비스) 7.7%/+16%, TPL(로열티·토지) 3.1%/−11%. APA는 E&P 동종인 EXE보다 이익수익률이 약간 높다. 그러나 주가는 이미 크게 올랐고, 이집트·영국 해외 리스크와 비지배지분 때문에 같은 이익에 낮은 배수가 정당화된다. EXE는 가스가격 사이클에서 다른 위치에 있어 두 회사 이익의 정상화 방향이 다를 수 있다. TPL은 capex가 거의 없는 로열티 모델이라 높은 배수가 정당하므로 E/P로 직접 비교하는 것은 부적절하다. 결론적으로 APA의 E/P 우위는 경기 상단 이익과 국가 리스크 할인에서 나온다. 같은 산업 안에서 더 나은 기업이라는 근거는 확인되지 않았다.",
+  "priceRef": {
+   "close": 44.89,
+   "currency": "USD",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "44.89달러는 TTM 이익의 6.2배, OCF의 3.4배다. 낮아 보이지만 정상화 EPS 5.20달러 기준으로는 8.6배다. 즉 현재 가격은 이익이 정상화되면 이미 동종 정상 배수 상단을 반영하고 있다. 높은 원자재 가격이 2029년까지 대부분 유지된다는 가정이 있어야 싸다.",
+  "risks": [
+   "원자재 가격 하락: 정점 근처 이익을 분모로 한 저배수가 가치 함정이 될 수 있다(#409 CHEAP 그룹 사례)",
+   "이집트 대금 회수 지연과 국가 리스크, 비지배지분으로 인한 주주귀속 이익 축소(원천 미확인)",
+   "영국 북해 횡재세와 폐쇄비용 부담",
+   "수리남 개발비 초과와 일정 지연",
+   "모멘텀 반전: 한 달 새 12-1 수익률이 +103%에서 +67%로 하락",
+   "순부채 수준과 만기 구조 미확인"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "원자재 가격이 경기 중간 아래로 하락한다. 순이익 약 950백만달러, 주식 약 316백만주. 배당 연 1.00달러가 유지된다고 가정했다. 이 경우 배당 삭감 위험이 있다.",
+    "cumulativeDistributionsPerShare": 2.0,
+    "horizonMonths": 24,
+    "impliedPrice": 21.0,
+    "impliedTotalReturn": -0.4876,
+    "metric": "희석 EPS (forward NTM)",
+    "metricPeriod": "FY2029",
+    "metricValue": 3.0,
+    "multiple": 7.0,
+    "multipleBasis": "하락 국면 E&P forward P/E 하단(6~8배)의 중간. 동종·역사 범위는 분석가 가설이며 원천 미확인이다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "순이익이 전년(1,580백만달러)과 TTM(2,443백만달러) 사이인 약 1,660백만달러로 정상화된다. 주식 수는 약 320백만주. 배당 연 1.00달러가 유지된다. 수리남 생산 기여는 FY2029에 일부만 반영된다.",
+    "cumulativeDistributionsPerShare": 2.0,
+    "horizonMonths": 24,
+    "impliedPrice": 41.6,
+    "impliedTotalReturn": -0.0287,
+    "metric": "희석 EPS (forward NTM)",
+    "metricPeriod": "FY2029",
+    "metricValue": 5.2,
+    "multiple": 8.0,
+    "multipleBasis": "경기 중간 E&P forward P/E 8배. 해외 국가 리스크를 감안해 미국 대형 E&P 통상 범위(8~12배, 분석가 가설)의 하단을 썼다. 현재 정상화 이익 기준 배수 8.6배보다 낮으므로 배수 확대가 없다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "높은 원자재 가격이 FY2029까지 유지된다. 수리남 생산이 계획대로 개시된다. 순이익 약 2,560백만달러, 주식 약 320백만주.",
+    "cumulativeDistributionsPerShare": 2.0,
+    "horizonMonths": 24,
+    "impliedPrice": 64.0,
+    "impliedTotalReturn": 0.4703,
+    "metric": "희석 EPS (forward NTM)",
+    "metricPeriod": "FY2029",
+    "metricValue": 8.0,
+    "multiple": 8.0,
+    "multipleBasis": "기준 시나리오와 같은 8배. 상승분이 배수가 아니라 이익에서만 나오도록 설정했다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 4444,
+   "basis": "패킷 10-Q(2026-09-30) 벤더 집계. capex, 비지배지분 배분, 리스 원금을 확인하지 못해 주주귀속 FCF는 null이다. 배당은 분기 0.25달러(연 1.00달러)로 기억하나 원천은 미확인이다.",
+   "metric": "영업현금흐름 TTM (설비투자 차감 전)",
+   "unit": "USD mn"
+  },
+  "sources": [
+   {
+    "accessed": "미접속(webFetchLimit 0). 패킷 수치만 사용",
+    "primary": false,
+    "published": "2026-11-05",
+    "publisher": "Finnhub report archive (SEC 공시 재집계)",
+    "title": "APA Corporation Form 10-Q for period ended 2026-09-30 (accession 0001841666-26-000071), 패킷 벤더 집계값",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1841666&type=10-Q"
+   },
+   {
+    "accessed": "미접속(webFetchLimit 0). 패킷 수치만 사용",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "Yahoo Finance (패킷 제공)",
+    "title": "APA 일별 종가 2026-12-09, 2026-12-07 및 시가총액",
+    "url": "https://finance.yahoo.com/quote/APA"
+   }
+  ],
+  "status": "PRICE_UNATTRACTIVE",
+  "strengtheners": [
+   "FY2026 10-K에서 TTM 순이익에 일회성 손실이 포함돼 경상 이익이 더 높은 것으로 확인되는 경우",
+   "2027 가이던스에서 유지 capex가 OCF의 절반 미만이고 순부채 감소가 확인되는 경우",
+   "수리남 개발 일정과 예산이 지켜지는 경우",
+   "가격이 40달러 아래로 내려와 정상화 이익 기준 배수가 7.7배 이하가 되는 경우"
+  ],
+  "structuralVsCyclical": "주로 경기적이다. TTM 순이익 2,443백만달러는 전년 동기 1,580백만달러 대비 +55%다. 주가 12-1 모멘텀은 +67%다. 이 상승은 원자재 가격 국면의 결과로 보는 것이 기본 해석이다. 구조적 요소(수리남 개발 생산 개시, 비용 절감, 주식 수 감소)는 2028년 이후에 기여할 수 있다. 다만 원천을 확인하지 못했으므로 기준 시나리오의 핵심 근거로 쓰지 않는다.",
+  "ticker": "APA",
+  "uncertainty": "패킷 예산상 외부 조회를 하지 않았다(webFetchLimit 0). 다음 값은 확인하지 못했다: 기준일 시점의 유가·가스 가격, NTM 컨센서스 EPS, capex, 순부채, 비지배지분, 일회성 항목, 희석 주식 수, 배당 금액. 주식 수 335.8백만주는 시총/종가 역산치다. 배당 연 1.00달러, 이집트 Sinopec 지분, 수리남 2028 생산 목표, 영국 횡재세는 기준일 이전 공개 정보에 대한 기억이며 원천을 확인하지 못했다. 시나리오 EPS와 배수는 분석가 가설이다. 특히 이익 정상화 수준이 기준일 원자재 가격에 크게 좌우되므로, 실제 가격이 현재 이익을 장기 유지할 수준이면 기준 시나리오가 과소평가일 수 있다.",
+  "validUntil": "2027-03-15",
+  "valueWithoutRerating": "오늘의 TTM 배수 6.17배를 유지하고 순이익이 TTM 수준(2,443백만달러)에 머문다고 가정한다. 이 경우 24개월 수익은 배당 약 4.5%(2.00/44.89)에 주식 수 감소 효과를 더한 값이다. 주식 수가 연 2.4% 줄면 약 +4.9%가 추가돼 합계 약 +9.4%이고, SPY 기준 +8.4%와 비슷하다. 그러나 이는 경기 상단 이익이 2년간 줄지 않는다는 가정이다. 이익이 기준 시나리오처럼 정상화되면 같은 배수에서도 −24% 수준이다(5.20 × 6.17 + 2.00 = 34.08). 따라서 배수 확대 없이 ETF를 이긴다고 볼 근거가 없다.",
+  "versusAlternatives": "24개월 기준 시나리오 −2.9%는 SPY +8.4%, QQQ +9.0%, SPMO +6.9%, USD 현금 +3.4%에 모두 못 미친다. 하방 −48.8%는 SPY −8.9%보다 훨씬 깊다. 기존 보유(SPY 70%, SPMO 20%)를 통한 간접 노출은 S&P500 편입분뿐이다. 시총 비율상 SPY 내 비중은 0.1% 미만으로 추정하며, 패킷 indirectWeights는 비어 있다. 따라서 에너지 노출을 늘리는 의미는 있다. 그러나 노출을 늘릴 목적이라도 단일 해외 리스크 E&P보다 정상 이익 대비 싼 가격이 확인될 때까지 기다리는 편이 낫다."
+ },
+ "asOf": "2026-12-10",
+ "commonFactsSha256": "7b6e8d3d3e758069182ebb5a9a6059892912662b6cc20c113e69fd19298e51c3",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires; found by the value route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "found by the momentum route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "SPY",
+    "QQQ",
+    "SPMO"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 0,
+    "newCompanyAnalysesPerMarket": 6,
+    "webFetchLimit": 0
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.08398524525354756,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.08867621440284718,
+     "bull": 0.18823653732558865,
+     "months": 24,
+     "ticker": "SPY"
+    },
+    {
+     "base": 0.09035080351646141,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.113281489789891,
+     "bull": 0.24730569051249252,
+     "months": 24,
+     "ticker": "QQQ"
+    },
+    {
+     "base": 0.0692715458264167,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.10279386035648413,
+     "bull": 0.16878315083938034,
+     "months": 24,
+     "ticker": "SPMO"
+    },
+    {
+     "base": 0.033575,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.017,
+     "bull": 0.0425,
+     "months": 24,
+     "ticker": "CASH_USD"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "MOMENTUM",
+     "events": [],
+     "route": "US_MOMENTUM",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "momentum121",
+       "scope": "industry"
+      }
+     ]
+    },
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "US_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "earningsYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "operatingCashYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "ENERGY_E&P",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 44.89,
+    "currency": "USD",
+    "date": "2026-12-09",
+    "source": "yahoo chart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 30000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "SPY",
+      "weight": 0.700592
+     },
+     {
+      "ticker": "SPMO",
+      "weight": 0.199844
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "7b6e8d3d3e758069182ebb5a9a6059892912662b6cc20c113e69fd19298e51c3",
+  "industryMethod": "ENERGY_E&P",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "APA Corporation",
+  "priceRef": {
+   "close": 44.89,
+   "currency": "USD",
+   "date": "2026-12-09",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v5",
+  "ticker": "APA"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261211/analysis-records-noweb/APA.json",
+  "fullRecordSha256": "24ae583f758d4c3102637948143c4751a296574e5da6b929352d30b0f1845380",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "7c7039f0f00e068c762a2a036e58361b5964b3c1812123e733d9a1a7039ce0e2",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"APA\",\"name\":\"APA Corporation\",\"asOf\":\"2026-12-10\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":44.89,\"currency\":\"USD\"},\"industryMethod\":\"ENERGY_E&P: 정상화된(경기 중간) 주당순이익 × forward P/E. 순이익은 이자 차감 후이므로 순부채를 따로 더하거나 빼지 않는다(netCashPerShare=null). 영업현금흐름 배수(P/OCF)는 보조로만 쓴다. OCF는 설비투자 차감 전이고, 이번 패킷에는 capex가 null이다.\",\"mechanism\":\"원유·천연가스·NGL을 생산해 판매한다. 이익은 판매량 × (실현가격 − 생산비·운송비·로열티·세금)으로 결정된다. 실현가격은 외생 변수(WTI/Brent, Henry Hub, 이집트 계약 가스가격)다. 회사가 통제하는 것은 생산비, 설비투자 효율, 자본배분(배당·자사주·부채상환)이다.\",\"chain\":\"유가·가스가격 → 실현가격 × 생산량 → 영업이익(TTM 3,796백만달러) → 영업현금흐름(TTM 4,444백만달러) → 설비투자(이번 분석에서 미확인) → FCF → 이집트 비지배지분(Sinopec 몫으로 기억하나 원천 미확인) 차감 → 배당·자사주·부채상환 → 주주. capex와 비지배지분 단계를 확인하지 못해 FCF에서 주주로 가는 연결은 검증되지 않았다.\",\"industryStructure\":\"미국 상장 E&P는 가격 수용자다. 비용 곡선상 위치와 재고(시추 잔량) 깊이가 차별점이다. APA는 동종 대형사(EOG, COP, DVN, FANG)보다 시가총액이 작다. 패킷 산업 표본 21개 중 시총 21위다. 자산은 미국 퍼미안, 이집트, 영국 북해, 수리남 탐사·개발로 기억하나 이번 분석에서 원천을 확인하지 못했다. 해외 자산에는 국가 리스크(이집트 대금 회수, 영국 횡재세)가 있어 동종 대비 낮은 배수가 구조적으로 적용돼 왔다.\",\"structuralVsCyclical\":\"주로 경기적이다. TTM 순이익 2,443백만달러는 전년 동기 1,580백만달러 대비 +55%다. 주가 12-1 모멘텀은 +67%다. 이 상승은 원자재 가격 국면의 결과로 보는 것이 기본 해석이다. 구조적 요소(수리남 개발 생산 개시, 비용 절감, 주식 수 감소)는 2028년 이후에 기여할 수 있다. 다만 원천을 확인하지 못했으므로 기준 시나리오의 핵심 근거로 쓰지 않는다.\",\"currentState\":\"패킷 기준(10-Q, 기간말 2026-09-30, 공개 2026-11-05): TTM 순이익 2,443백만달러, 영업이익 3,796백만달러, OCF 4,444백만달러, 자기자본 6,456백만달러다. 2026-12-07 시총 14,901백만달러와 종가 44.37달러로 역산한 주식 수는 약 335.8백만주다. 이로부터 TTM EPS 약 7.27달러, OCF/주 약 13.23달러가 나온다. 산업 내 이익수익률과 OCF수익률은 모두 17개 중 1위다. 12-1 모멘텀은 2026-11-05 +103%에서 2026-12-07 +67%로 한 달 사이 크게 낮아졌다. 이는 기준점 이동 또는 최근 가격 하락을 뜻한다. 기준일 시점의 유가 수준은 이번 분석에서 확인하지 못했다.\",\"shareholderCash\":{\"metric\":\"영업현금흐름 TTM (설비투자 차감 전)\",\"annualValue\":4444,\"unit\":\"USD mn\",\"basis\":\"패킷 10-Q(2026-09-30) 벤더 집계. capex, 비지배지분 배분, 리스 원금을 확인하지 못해 주주귀속 FCF는 null이다. 배당은 분기 0.25달러(연 1.00달러)로 기억하나 원천은 미확인이다.\"},\"currentImplied\":{\"metric\":\"희석 EPS (NTM 컨센서스 미확보로 TTM 대용)\",\"metricPeriod\":\"TTM 2025-10~2026-09\",\"metricValue\":7.27,\"impliedMultiple\":6.17,\"requiredToMatchEtf\":\"SPY 24개월 기준 시나리오 +8.4%와 같으려면 2028-12 가격과 누적배당의 합이 48.66달러여야 한다. 누적배당 2.00달러를 빼면 기말 가격은 46.66달러다. 오늘의 TTM 배수 6.17배를 유지하면 FY2029 EPS 7.56달러가 필요하다. 이는 정점에 가까운 TTM 이익(7.27달러)이 유지되고 주식 수가 약 4% 더 줄어야 한다는 뜻이다. 동종 정상 배수 8배를 적용하면 EPS 5.83달러가 필요하다. 이는 정상화 이익(기준 5.20달러)보다 약 12% 높은 수준이다.\"},\"priceRequires\":\"44.89달러는 TTM 이익의 6.2배, OCF의 3.4배다. 낮아 보이지만 정상화 EPS 5.20달러 기준으로는 8.6배다. 즉 현재 가격은 이익이 정상화되면 이미 동종 정상 배수 상단을 반영하고 있다. 높은 원자재 가격이 2029년까지 대부분 유지된다는 가정이 있어야 싸다.\",\"expectationGap\":\"정량 순위(E/P, OCF/P 산업 1위)는 정점 근처 이익을 분모로 쓴다. 시장이 이 이익을 일시적으로 보고 낮은 배수를 주는 것은 합리적이다. 이익 지속성을 시장보다 높게 볼 근거(가격 헤지, 장기 계약, 비용 구조 변화)를 이번 분석에서 확인하지 못했다. 그래서 기대 격차는 확인되지 않는다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"주식 수는 시총/종가 역산치 335.8백만주만 쓴다. 희석 주식 수는 원천 미확인이다. 기준 시나리오는 자사주 매입으로 2028년 말 주식 수가 약 320백만주가 된다고 가정했다. 연 약 2.4% 감소다. 이 감소는 EPS에만 반영하고 분배금에는 넣지 않았다. E&P는 생산 유지를 위해 OCF의 상당 부분(역사적으로 대략 절반 내외)을 유지 설비투자에 재투자해야 한다. 이번 패킷의 capex가 null이므로 OCF/P 29.8%를 주주수익률로 읽지 않는다. 수리남 개발비 분담은 2028년 생산 개시 전까지 FCF를 줄이는 요인이다(기억, 미확인).\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"희석 EPS (forward NTM)\",\"metricPeriod\":\"FY2029\",\"metricValue\":3.0,\"multiple\":7.0,\"multipleBasis\":\"하락 국면 E&P forward P/E 하단(6~8배)의 중간. 동종·역사 범위는 분석가 가설이며 원천 미확인이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":2.0,\"impliedPrice\":21.0,\"impliedTotalReturn\":-0.4876,\"assumptions\":\"원자재 가격이 경기 중간 아래로 하락한다. 순이익 약 950백만달러, 주식 약 316백만주. 배당 연 1.00달러가 유지된다고 가정했다. 이 경우 배당 삭감 위험이 있다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"희석 EPS (forward NTM)\",\"metricPeriod\":\"FY2029\",\"metricValue\":5.2,\"multiple\":8.0,\"multipleBasis\":\"경기 중간 E&P forward P/E 8배. 해외 국가 리스크를 감안해 미국 대형 E&P 통상 범위(8~12배, 분석가 가설)의 하단을 썼다. 현재 정상화 이익 기준 배수 8.6배보다 낮으므로 배수 확대가 없다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":2.0,\"impliedPrice\":41.6,\"impliedTotalReturn\":-0.0287,\"assumptions\":\"순이익이 전년(1,580백만달러)과 TTM(2,443백만달러) 사이인 약 1,660백만달러로 정상화된다. 주식 수는 약 320백만주. 배당 연 1.00달러가 유지된다. 수리남 생산 기여는 FY2029에 일부만 반영된다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"희석 EPS (forward NTM)\",\"metricPeriod\":\"FY2029\",\"metricValue\":8.0,\"multiple\":8.0,\"multipleBasis\":\"기준 시나리오와 같은 8배. 상승분이 배수가 아니라 이익에서만 나오도록 설정했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":2.0,\"impliedPrice\":64.0,\"impliedTotalReturn\":0.4703,\"assumptions\":\"높은 원자재 가격이 FY2029까지 유지된다. 수리남 생산이 계획대로 개시된다. 순이익 약 2,560백만달러, 주식 약 320백만주.\"}],\"horizonView\":{\"6\":\"유가 단기 방향과 모멘텀 반전 여부가 지배한다. 12-1 모멘텀이 한 달 새 +103%에서 +67%로 꺾였다. 종목 고유 우위는 없다.\",\"12\":\"FY2026 실적과 2027 가이던스(2027년 2월 예상)로 capex, 비지배지분, 일회성 항목이 확인된다. 이익 정상화가 시작되면 주가에 하방 압력이 생긴다.\",\"24\":\"기준 −2.9%로 SPY 기준 +8.4%에 못 미친다. 하방 −48.8%가 상방 +47.0%와 대칭이어서 비대칭 매력이 없다.\",\"36\":\"수리남 첫 생산(2028 목표, 미확인)이 실현되면 생산 기반이 넓어진다. 개발비 회수 전이라 주주현금 기여는 제한적이다.\",\"60\":\"원자재 사이클 1회전을 포함하는 기간이다. 정상 이익 × 정상 배수에 가까운 결과가 예상되며, 현재 가격이 그 값보다 낮지 않다.\"},\"falsifiers\":[{\"id\":\"APA-F1\",\"metric\":\"TTM 순이익(이익 정상화 가정 반박)\",\"comparator\":\">\",\"threshold\":2800,\"unit\":\"USD mn\",\"source\":\"APA 10-Q/10-K (SEC EDGAR CIK 1841666)\",\"checkAt\":\"2027-08-10\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":2443,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-05\"},{\"id\":\"APA-F2\",\"metric\":\"주가(기준 시나리오로도 SPY 기준을 넘는 진입가)\",\"comparator\":\"<\",\"threshold\":40.0,\"unit\":\"USD\",\"source\":\"NYSE 종가\",\"checkAt\":\"2027-03-15\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":44.89,\"observedPeriodEnd\":\"2026-12-09\",\"observedDisclosedOn\":\"2026-12-09\"},{\"id\":\"APA-F3\",\"metric\":\"보통주 발행주식 수(자사주 매입 중단 확인)\",\"comparator\":\">\",\"threshold\":340,\"unit\":\"mn shares\",\"source\":\"APA 10-Q/10-K 표지 발행주식 수\",\"checkAt\":\"2027-05-10\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":335.8,\"observedPeriodEnd\":\"2026-12-07\",\"observedDisclosedOn\":\"2026-12-07\"}],\"strengtheners\":[\"FY2026 10-K에서 TTM 순이익에 일회성 손실이 포함돼 경상 이익이 더 높은 것으로 확인되는 경우\",\"2027 가이던스에서 유지 capex가 OCF의 절반 미만이고 순부채 감소가 확인되는 경우\",\"수리남 개발 일정과 예산이 지켜지는 경우\",\"가격이 40달러 아래로 내려와 정상화 이익 기준 배수가 7.7배 이하가 되는 경우\"],\"risks\":[\"원자재 가격 하락: 정점 근처 이익을 분모로 한 저배수가 가치 함정이 될 수 있다(#409 CHEAP 그룹 사례)\",\"이집트 대금 회수 지연과 국가 리스크, 비지배지분으로 인한 주주귀속 이익 축소(원천 미확인)\",\"영국 북해 횡재세와 폐쇄비용 부담\",\"수리남 개발비 초과와 일정 지연\",\"모멘텀 반전: 한 달 새 12-1 수익률이 +103%에서 +67%로 하락\",\"순부채 수준과 만기 구조 미확인\"],\"versusAlternatives\":\"24개월 기준 시나리오 −2.9%는 SPY +8.4%, QQQ +9.0%, SPMO +6.9%, USD 현금 +3.4%에 모두 못 미친다. 하방 −48.8%는 SPY −8.9%보다 훨씬 깊다. 기존 보유(SPY 70%, SPMO 20%)를 통한 간접 노출은 S&P500 편입분뿐이다. 시총 비율상 SPY 내 비중은 0.1% 미만으로 추정하며, 패킷 indirectWeights는 비어 있다. 따라서 에너지 노출을 늘리는 의미는 있다. 그러나 노출을 늘릴 목적이라도 단일 해외 리스크 E&P보다 정상 이익 대비 싼 가격이 확인될 때까지 기다리는 편이 낫다.\",\"status\":\"PRICE_UNATTRACTIVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"TTM 순이익 2,443백만달러가 지배주주 귀속인지(이집트 비지배지분 차감 여부), 일회성 항목(자산매각 손익, 파생상품 평가손익, 손상)이 포함됐는지 10-Q 원문으로 확인\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-01-15\"},{\"text\":\"TTM capex와 2026-09-30 순부채, 희석 주식 수를 10-Q 원문으로 확인\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-01-15\"},{\"text\":\"현행 분기 배당 0.25달러 유지 여부를 공시로 확인\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-01-15\"},{\"text\":\"FY2026 실적과 2027 생산·capex 가이던스 발표\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-28\"},{\"text\":\"수리남 개발 일정(첫 생산 2028 목표) 진행\",\"type\":\"FUTURE_EVENT\",\"by\":\"2028-12-31\"}],\"cluster\":\"US_ENERGY_E&P_OIL\",\"horizon\":\"24M\",\"validUntil\":\"2027-03-15\",\"nextEvent\":{\"date\":\"2027-02-25\",\"event\":\"FY2026 4분기 실적 및 2027 가이던스 발표(날짜는 과거 관행 기반 추정, 미확인)\"},\"sources\":[{\"title\":\"APA Corporation Form 10-Q for period ended 2026-09-30 (accession 0001841666-26-000071), 패킷 벤더 집계값\",\"url\":\"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1841666&type=10-Q\",\"publisher\":\"Finnhub report archive (SEC 공시 재집계)\",\"published\":\"2026-11-05\",\"accessed\":\"미접속(webFetchLimit 0). 패킷 수치만 사용\",\"primary\":false},{\"title\":\"APA 일별 종가 2026-12-09, 2026-12-07 및 시가총액\",\"url\":\"https://finance.yahoo.com/quote/APA\",\"publisher\":\"Yahoo Finance (패킷 제공)\",\"published\":\"2026-12-09\",\"accessed\":\"미접속(webFetchLimit 0). 패킷 수치만 사용\",\"primary\":false}],\"uncertainty\":\"패킷 예산상 외부 조회를 하지 않았다(webFetchLimit 0). 다음 값은 확인하지 못했다: 기준일 시점의 유가·가스 가격, NTM 컨센서스 EPS, capex, 순부채, 비지배지분, 일회성 항목, 희석 주식 수, 배당 금액. 주식 수 335.8백만주는 시총/종가 역산치다. 배당 연 1.00달러, 이집트 Sinopec 지분, 수리남 2028 생산 목표, 영국 횡재세는 기준일 이전 공개 정보에 대한 기억이며 원천을 확인하지 못했다. 시나리오 EPS와 배수는 분석가 가설이다. 특히 이익 정상화 수준이 기준일 원자재 가격에 크게 좌우되므로, 실제 가격이 현재 이익을 장기 유지할 수준이면 기준 시나리오가 과소평가일 수 있다.\",\"changesVsPrior\":\"이전 판단 없음(priorThesis null). 신규 분석이다.\",\"discovery\":{\"routes\":[\"US_MOMENTUM\",\"US_VALUE\"],\"whyDiscovered\":\"VALUE 경로: 이익수익률 16.4%(산업 1/17, 시장 3/412)와 OCF수익률 29.8%(산업 1/17)가 TTM 기준으로 높다. 그러나 OCF는 capex 차감 전이고, 순이익은 전년 대비 +55% 급증한 경기 상단 이익이다. 지배주주 귀속 여부와 일회성 포함 여부도 미확인이다. MOMENTUM 경로: 12-1 수익률 +67%(산업 85백분위)는 원자재 가격 상승에 따른 재평가로 보인다. 한 달 전 +103%에서 크게 꺾였다. 두 경로 모두 같은 원인(높은 원자재 가격)을 가리키며, 이는 분석할 이유이지 매수 이유가 아니다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"산업 내 E/P·OCF/P 1위를 매수 근거로 쓰지 않았다. #406에 따르면 산업 내 선택 효과는 −0.20pp였다. 실패 조건인 '정점 이익을 정상 배수로 읽기'를 피하려고 EPS를 TTM 7.27달러에서 기준 5.20달러로 정상화했다. 그 결과 현재 가격의 배수가 6.2배(TTM)에서 8.6배(정상화)로 바뀌었고, 판단이 PRICE_UNATTRACTIVE가 됐다. OCF/P는 capex 차감 전이므로 주주현금으로 쓰지 않았다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"현재 수익성(영업이익/자기자본 0.59, 산출 시점 불일치)을 미래 수준으로 보지 않았다. cyclePosition을 ABOVE_MID로 두었다. chain의 capex와 비지배지분 단계가 미확인이어서 사슬이 검증되지 않았으므로 비중 0, evidenceSufficiency PARTIAL로 판단했다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"NOT_DECISIVE\",\"how\":\"+67%는 산업 85백분위지만 근거의 적용 범위는 시총가중 포트폴리오(SPMO)와 6~12개월이다. 단일 종목, 산업 내 최소 시총, 24개월 판단에는 범위 밖이다. 모멘텀 경로는 이미 SPMO 20%로 보유 중이다. 한 달 새 +103%에서 +67%로 꺾인 점은 반증 정보로만 기록했다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"기준 시나리오가 배수 확대에 의존하지 않도록 8배를 썼다. 이는 정상화 이익 기준 현재 8.6배보다 낮아, 재평가 기여는 0 이하다. 미확인 공개 사실(귀속 이익, capex, 순부채, 배당)을 FACT_VERIFICATION으로 남겼으므로, 확인 전 비중은 0이다.\"}],\"valueWithoutRerating\":\"오늘의 TTM 배수 6.17배를 유지하고 순이익이 TTM 수준(2,443백만달러)에 머문다고 가정한다. 이 경우 24개월 수익은 배당 약 4.5%(2.00/44.89)에 주식 수 감소 효과를 더한 값이다. 주식 수가 연 2.4% 줄면 약 +4.9%가 추가돼 합계 약 +9.4%이고, SPY 기준 +8.4%와 비슷하다. 그러나 이는 경기 상단 이익이 2년간 줄지 않는다는 가정이다. 이익이 기준 시나리오처럼 정상화되면 같은 배수에서도 −24% 수준이다(5.20 × 6.17 + 2.00 = 34.08). 따라서 배수 확대 없이 ETF를 이긴다고 볼 근거가 없다.\",\"peerComparison\":\"같은 정의(패킷 이익수익률, 12-1 모멘텀)로 비교한다. APA 16.4%/+67%, EXE(Expand Energy, 가스 중심 E&P) 14.3%/−29%, HAL(유전 서비스) 7.7%/+16%, TPL(로열티·토지) 3.1%/−11%. APA는 E&P 동종인 EXE보다 이익수익률이 약간 높다. 그러나 주가는 이미 크게 올랐고, 이집트·영국 해외 리스크와 비지배지분 때문에 같은 이익에 낮은 배수가 정당화된다. EXE는 가스가격 사이클에서 다른 위치에 있어 두 회사 이익의 정상화 방향이 다를 수 있다. TPL은 capex가 거의 없는 로열티 모델이라 높은 배수가 정당하므로 E/P로 직접 비교하는 것은 부적절하다. 결론적으로 APA의 E/P 우위는 경기 상단 이익과 국가 리스크 할인에서 나온다. 같은 산업 안에서 더 나은 기업이라는 근거는 확인되지 않았다.\"}",
+ "rawResponseSha256": "b4999ba9bd903d6cd83a3dcbcb61d4944f1910f3a332967e2239c1f626b3f745",
+ "runner": "claude-cli headless, web tools only, turns=1, reportedCostUsd=0.3906518",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-11T23:05:08+00:00",
+ "ticker": "APA",
+ "valid": true
+}

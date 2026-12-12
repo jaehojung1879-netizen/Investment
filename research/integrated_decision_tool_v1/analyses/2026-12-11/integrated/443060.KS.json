@@ -1,0 +1,562 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "인도 선대 누적(2020년대 대량 수주분의 보증 만료) → 부품·정비 매출(TTM 2조3,213억원) → 영업이익률 16.2%(TTM 영업이익 3,772억원) → 순이익 2,872억원(연결, 지배주주 귀속 미확인) → 영업현금 2,558억원(순이익 대비 89%, 영업이익 대비 68%) → FCF 약 2,398억원 → 배당. 확인된 고리는 매출, 마진, 순이익, 영업현금이다(DART 3분기 보고서 기반 패킷 수치). 배당 정책 수치와 순현금은 이번 예산(웹 0회)으로 확인하지 못했다.",
+  "changesVsPrior": "이전 판단 없음(priorThesis null). 최초 분석이다.",
+  "cluster": "KR_SHIPBUILDING_HD_HYUNDAI",
+  "conditions": [
+   {
+    "by": "2027-01-31",
+    "text": "배당 정책(배당성향, 분기배당 여부)과 최근 주당배당금을 DART·IR에서 확인한다. 시나리오의 누적 배당 6,000~7,600원은 미확인 가정이다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "2026-09-30 기준 순현금(현금 − 차입금)과 선수금(계약부채) 규모를 확인한다. 현재는 0으로 처리했다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "연결 순이익 중 지배주주 귀속분과 희석 주식 수를 확인한다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-03-31",
+    "text": "FY2026 실적에서 순이익 증가율이 8% 안팎으로 유지되는지 본다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-12-31",
+    "text": "IMO Net-Zero Framework 채택 여부와 시행 일정.",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 27.5,
+   "metric": "EPS(연결 순이익/주, 지배주주 귀속 미확인)",
+   "metricPeriod": "NTM 2027-01~12 (애널리스트 가정: TTM EPS 6,407원에 연 9% 성장)",
+   "metricValue": 7000,
+   "requiredToMatchEtf": "24개월 동안 KODEX 200 기준 시나리오(+5.87%)와 같으려면 2028-12 가격이 약 197,000원이어야 한다(누적 배당 7,000원 가정을 뺀 값). FY2029 EPS로 환산하면 forward 27배 유지 시 7,300원(TTM 대비 연 +4%), 24배로 축소 시 8,200원(연 +8%), 20배로 축소 시 9,850원(연 +14%)이 필요하다. 배수가 조금만 줄어도 지금의 성장률(+8.6%)이 그대로 이어져야 ETF와 비긴다."
+  },
+  "currentState": "TTM(2026-09 종료로 해석) 순이익은 2,872억원으로 전년 동기 2,645억원보다 8.6% 늘었다. 영업이익률은 16.2%다. 시가총액은 8조6,394억원(192,700원 × 추정 4,483만주)이고, TTM P/E는 30.1배, FCF 수익률은 약 2.8%다. 12-1 모멘텀은 -11.7%로 한 달 전(-1.0%)보다 나빠졌다. 이익 증가율이 한 자릿수로 둔화한 상태에서 높은 배수를 지키고 있다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "설비투자는 매출의 0.7%로 낮다. 성장에 필요한 재투자는 주로 운전자본(부품 재고, 매출채권)이다. 영업현금이 순이익의 89%, 영업이익의 68%에 그치는 것은 운전자본 증가나 세금 시점 차이 때문으로 보인다. 원인은 확인하지 못했다. 전환증권과 주식보상 규모는 확인하지 못했으며 상장 후 큰 희석은 없는 것으로 가정했다. 주식 수는 시가총액 ÷ 가격으로 역산한 4,483만주를 쓰고 자사주 매입은 가정하지 않았다.",
+  "discovery": {
+   "routes": [
+    "KR_PROFITABILITY"
+   ],
+   "whyDiscovered": "산업 내 영업이익/자기자본(0.43), ROA(0.21), 영업이익률(16.2%)이 모두 1위(백분위 100)여서 발견됐다. 그러나 비교 집단이 건설·엔지니어링 기업(n=6~10)이다. 자산이 가벼운 선박 애프터마켓 기업이 건설사보다 수익성이 높은 것은 사업 모델 차이 때문이지 경쟁 우위의 증거가 아니다. 회계상 영업이익은 경상 서비스 이익으로 보인다. 일회성 항목은 패킷에 없다. ROA가 높은 것은 장부 자산이 작기 때문이기도 하다(자산 1조3,580억원 대 시가총액 8조6천억원). 시장 전체 기준 백분위(ROA 96, OP/BE 97)도 높아 수익성 자체는 사실이다. 하지만 가격은 이미 이를 반영하고 있다(이익수익률 시장 백분위 32)."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "가격이 요구하는 성장(연 8% 안팎)은 최근 실적(+8.6%)과 대체로 같다. 그래서 시장 기대보다 나은 결과가 나올 여지는 작다. 차이를 만들 수 있는 것은 IMO 규제 확정에 따른 개조 수요 급증(상방)과 해운 경기 하강에 따른 프로젝트 지연(하방)이다. 12-1 모멘텀이 음수인 것은 시장이 성장 둔화를 이미 반영하기 시작했다는 신호일 수 있다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-03 (FY2026 사업보고서)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "TTM 영업이익률",
+    "observed": 16.2,
+    "observedDisclosedOn": "2026-11-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기보고서",
+    "threshold": 13.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-03",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "TTM 순이익 전년 동기 대비 증가율",
+    "observed": 8.6,
+    "observedDisclosedOn": "2026-11-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기보고서",
+    "threshold": 0.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-03",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "TTM 영업현금 ÷ 순이익",
+    "observed": 0.89,
+    "observedDisclosedOn": "2026-11-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기보고서",
+    "threshold": 0.7,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "배"
+   }
+  ],
+  "horizon": "24m",
+  "horizonView": {
+   "12": "FY2027 성장률이 8% 이상으로 확인되는지가 배수 유지의 조건이다.",
+   "24": "기준 시나리오는 +8.3%로 ETF(+5.9%)를 2.4%p 앞선다. 그러나 하방은 -40.9%로 ETF 하방 -11.4%의 3.6배다. 위험 대비 매력이 부족하다.",
+   "36": "선대 보증 만료 물량과 규제 일정이 확정되면 성장 경로를 더 잘 판단할 수 있다. 배수 축소를 이익 성장이 흡수할 시간이 생긴다.",
+   "6": "FY2026 실적과 배당 공시(2027년 2~3월)가 주가를 움직인다. 모멘텀이 음수이므로 단기 방향은 판단하지 않는다.",
+   "60": "구조적 애프터마켓 성장(설치 기반 확대)이 이익을 이끌 수 있는 기간이다. 다만 배수가 20배대 초반으로 정상화될 가능성이 크다."
+  },
+  "industryMethod": "SHIPBUILDING(패킷 지정). 이 회사는 조선소가 아니다. HD현대그룹 선박의 애프터마켓 회사다(부품, 정비, 친환경 개조, 디지털). 그래서 수주잔고나 선수금 대신 '설치 선대 × 서비스 침투 → 매출 → 마진 → 현금 → 배당' 체인과 forward P/E로 평가한다. 패킷의 산업 분류 CONSTRUCTION_ENGINEERING과 동종 표본(현대건설, 삼성E&A, KAI)은 경제적 동종이 아니다.",
+  "industryStructure": "순정 부품과 OEM 기술 데이터를 가진 계열 애프터마켓은 반독점에 가까운 지위를 갖는다. 그룹이 세계 상선 건조의 큰 몫을 차지해 설치 기반 자체가 크다. 경쟁은 비순정 부품 업체, 독립 정비소, 엔진 라이선서(Everllence 등)의 서비스망, Wärtsilä 같은 글로벌 서비스 기업이다. 개조 시장은 규제 시점에 좌우되는 프로젝트성 수요다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "OCF/P 3.1%, E/P 3.4%, B/M 약 0.10으로 가치 지표상 비싸다. 이 연구는 매수 근거로 쓰지 않았고 currentImplied 계산에만 썼다. 가격이 요구하는 FY2029 EPS는 24배 기준 8,200원(연 +8%)이다. 기준 시나리오가 ETF를 앞서는 것은 배수 확대 덕이 아니다(배수는 오히려 27.5→24배로 축소). 이 계산 때문에 status를 PRICE_UNATTRACTIVE로 정했다. 산업 내 저가 순위 비교는 #406 실패 조건(산업 내 선택 -0.20pp)이고 분류도 맞지 않아 쓰지 않았다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "현재 마진(16.2%)을 미래 수준으로 그대로 쓰지 않았다. 체인(선대 → 매출 → 마진 → 현금 → 주주)을 적고, 현금 전환(영업현금/순이익 0.89, 영업현금/영업이익 0.68)과 배당 미확인을 약점으로 표시했다. 하방 시나리오에 마진 13% 정상화를 넣었고 F1, F3를 반증 조건으로 추가했다. 체인 중 '주주' 고리가 확인되지 않아 evidenceSufficiency를 PARTIAL로 두었다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "12-1 수익률 -11.7%(산업 백분위 22, 시장 39)로 한 달 사이 -1.0%에서 나빠졌다. 공시 이익은 +8.6% 성장했는데 가격은 떨어졌다. 성장 둔화나 배수 정상화를 가격이 먼저 반영하는 것으로 해석했고, 비싼 가격이라는 판단을 지지한다. 매수 금지 규칙으로 쓰지는 않았다. KR 모멘텀은 투자 가능성이 검증되지 않았다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "과거 중앙값으로 마진을 일률 제한하지 않았다. 기준 시나리오는 15~16% 마진 유지를 가정했다(설치 선대 증가라는 구조적 요인). cyclePosition은 개조 수요의 규제 의존성 때문에 ABOVE_MID로 두었다. 정점과 새 수준을 가르는 관측 지표로 영업이익률(F1)과 이익 증가율(F2)을 지정했다. 기준 시나리오가 배수 확대에 의존하지 않으므로 '절반 비중' 규칙은 적용되지 않는다.",
+    "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "세 시나리오를 같은 24개월, 같은 시점 규약(FY2029 EPS × forward 배수)으로 계산했고 확률을 붙이지 않았다. 배당과 순현금 같은 미확인 공개 사실은 FACT_VERIFICATION 조건으로 남겼다. 이 조건들이 해소될 때까지 비중을 정하지 않는다. 기준 시나리오는 기대수익이 아니다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "HD현대 계열 조선소가 인도한 선박과 엔진의 보증 기간이 끝나면, 순정 부품과 정비 수요가 이 회사로 넘어온다. 여기에 IMO 규제(EEXI, CII)와 EU ETS가 연료 효율 및 탄소 개조(retrofit) 수요를 더한다. 자산이 가벼운 사업이라 설비투자는 TTM 160억원(매출의 0.7%)에 그친다. 이익 대부분이 영업현금으로 이어지는 구조다.",
+  "name": "HD현대마린솔루션",
+  "nextEvent": {
+   "date": "2027-02 (추정, 공시일 미발표)",
+   "event": "FY2026 잠정실적 및 결산배당 공시"
+  },
+  "peerComparison": "패킷 동종(이익수익률 기준): 현대건설 6.75%, 삼성E&A 6.33%, KAI -9.13% 대 HD현대마린솔루션 3.43%. 이익 1원당 가격은 이 회사가 건설사의 약 2배다. 하지만 건설사는 수주 프로젝트 위험과 저마진 구조를 갖고, 이 회사는 설비투자 0.7%의 경상 애프터마켓 이익을 가져 같은 배수를 받을 이유가 없다. 경제적 동종인 Wärtsilä(선박 서비스)와 엔진 OEM 서비스 부문은 같은 지표(forward P/E, 서비스 마진)를 이번 예산으로 확인하지 못했다. 그래서 수치 비교 결론은 내리지 않는다. 품질(마진, 자본 효율)은 이 회사가 낫고, 가격은 이 회사가 비싸다.",
+  "priceRef": {
+   "close": 192700,
+   "currency": "KRW",
+   "date": "2026-12-10"
+  },
+  "priceRequires": "30배 TTM P/E는 순이익이 연 8~9% 이상 꾸준히 늘고, 시장이 서비스 이익에 25배 이상의 프리미엄을 계속 주는 상황을 요구한다. 이익 증가율이 5% 아래로 떨어지거나 배수가 20배로 내려가면 ETF보다 못하다.",
+  "risks": [
+   "배수 축소 위험: TTM P/E 30배에서 20배로 내려가면 이익이 9% 성장해도 가격이 약 20% 떨어진다",
+   "IMO 규제 지연이 길어지거나 미국의 반대로 개조 수요가 미뤄지는 경우",
+   "해운 운임 하락에 따른 정비 이연과 비순정 부품 대체",
+   "계열 조선소·엔진 회사와의 거래 조건, 이익 배분 같은 지배구조 변경",
+   "상장 전 재무적 투자자의 잔여 지분 매각에 따른 물량 부담(잔여 지분 규모 미확인)",
+   "연결 순이익 중 소수주주 지분 비중 미확인"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "IMO 규제 지연과 해운 하강으로 개조 프로젝트가 줄고, 영업이익률이 13% 안팎으로 정상화된다. EPS는 TTM보다 6% 낮아진다. 배당은 배당성향 약 50% 가정(미확인). 순현금은 미확인이라 0으로 처리했다(보수적).",
+    "cumulativeDistributionsPerShare": 6000,
+    "horizonMonths": 24,
+    "impliedPrice": 108000,
+    "impliedTotalReturn": -0.4087,
+    "metric": "EPS(연결)",
+    "metricPeriod": "FY2029 (2029-01~12)",
+    "metricValue": 6000,
+    "multiple": 18,
+    "multipleBasis": "Forward P/E 18배는 성장이 멈춘 국내 산업재·서비스 기업의 상단 수준이다. 상장(2024-05, 공모가 83,400원) 이후 이 종목의 forward 범위 하단 아래다. 역사 범위 수치는 이번 예산으로 확인하지 못했다(ANALYST_HYPOTHESIS).",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "TTM EPS 6,407원이 연 9% 성장하고(최근 +8.6% 연장) 마진은 15~16%를 유지한다. 2년 누적 배당은 7,000원(배당성향 약 50% 가정, 미확인). 순현금은 0으로 처리했다.",
+    "cumulativeDistributionsPerShare": 7000,
+    "horizonMonths": 24,
+    "impliedPrice": 201600,
+    "impliedTotalReturn": 0.0825,
+    "metric": "EPS(연결)",
+    "metricPeriod": "FY2029 (2029-01~12)",
+    "metricValue": 8400,
+    "multiple": 24,
+    "multipleBasis": "오늘의 추정 forward 27.5배에서 소폭 축소했다. 이익 증가율이 10% 아래인 고ROE 애프터마켓 기업에 성장 둔화를 반영한 배수다. 동종(Wärtsilä 등) forward 배수는 이번 예산으로 확인하지 못했다(ANALYST_HYPOTHESIS).",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "IMO 탄소 규제가 확정되고 개조 수요가 늘어 EPS가 연 15% 성장한다. 보증 만료 선대도 빠르게 증가한다. 배당은 이익 증가에 비례한다. 순현금은 0으로 처리했다.",
+    "cumulativeDistributionsPerShare": 7600,
+    "horizonMonths": 24,
+    "impliedPrice": 280000,
+    "impliedTotalReturn": 0.4925,
+    "metric": "EPS(연결)",
+    "metricPeriod": "FY2029 (2029-01~12)",
+    "metricValue": 10000,
+    "multiple": 28,
+    "multipleBasis": "오늘의 forward 배수 수준을 유지한다. 성장이 다시 빨라지면 프리미엄이 지속된다는 가정이다(ANALYST_HYPOTHESIS).",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 239794656153,
+   "basis": "패킷 ocfTtm 2,558억원 − capex 160억원. 주식보상, 소수주주 지분, 리스 원금은 미차감(패킷 qualification). 주당 약 5,350원(희석 전 4,483만주 추정).",
+   "metric": "FCF(영업현금 − 설비투자, 리스 원금 미차감)",
+   "unit": "KRW"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-10 (패킷 수치 사용, 직접 열람 안 함: webFetchLimit 0)",
+    "primary": true,
+    "published": "2026-11-13",
+    "publisher": "금융감독원 DART",
+    "title": "HD현대마린솔루션 2026년 3분기 분기보고서(연결), 접수번호 20261113000467 — 패킷 commonFacts 경유",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000467"
+   },
+   {
+    "accessed": "2026-12-10 (패킷 경유)",
+    "primary": true,
+    "published": "2026-12-01",
+    "publisher": "한국거래소",
+    "title": "KRX 종가·시가총액 스냅샷(2026-12-01) — 패킷 경유",
+    "url": "https://data.krx.co.kr"
+   },
+   {
+    "accessed": "2026-12-10 (패킷 경유)",
+    "primary": false,
+    "published": "2026-12-10",
+    "publisher": "Naver Finance",
+    "title": "일별 종가(2026-12-10) — 패킷 priceRef",
+    "url": "https://finance.naver.com/item/main.naver?code=443060"
+   }
+  ],
+  "status": "PRICE_UNATTRACTIVE",
+  "strengtheners": [
+   "IMO Net-Zero Framework 채택이 확정되고 친환경 개조 수주가 공시되는 경우",
+   "TTM 순이익 증가율이 다시 15% 이상으로 빨라지는 경우",
+   "영업현금/순이익 비율이 1.0 이상으로 회복되는 경우",
+   "배당성향 확대나 자사주 매입·소각 공시"
+  ],
+  "structuralVsCyclical": "구조적 요소: 인도 선대가 늘면서 부품과 정비 수요의 기저가 커진다. 이 수요는 선박 운항 연수에 비례해 비교적 안정적이다. 경기 요소: 친환경 개조와 고가 프로젝트는 IMO 규제 일정과 해운 운임에 민감하다. 2025년 10월 IMO가 Net-Zero Framework 채택을 1년 연기했다. 2026년 재논의 결과는 이번 예산으로 확인하지 못했다.",
+  "ticker": "443060.KS",
+  "uncertainty": "외부 조회 예산이 0이라 패킷 밖의 모든 수치를 확인하지 못했다. (1) 배당 정책과 주당배당금이 미확인이다(시나리오는 배당성향 50% 가정). (2) 순현금과 선수금이 미확인이다(0으로 처리해 가격이 보수적으로 나온다. 순현금이 시가총액의 수% 수준이면 각 시나리오 수익률이 몇 %p 오른다). (3) 주식 수 4,483만주는 시가총액 ÷ 종가로 역산했다. (4) 패킷 ni는 연결 기준(owner=false)이며 지배주주 귀속분은 미확인이다. (5) period '2026-11014'는 3분기 보고서(9월 말)의 TTM으로 해석했다. (6) forward 컨센서스, 동종 forward 배수, 상장 후 배수 범위를 확인하지 못해 모든 배수 근거가 ANALYST_HYPOTHESIS다. (7) 2026년 IMO 회의 결과는 미확인이다. (8) 산업 분류(CONSTRUCTION_ENGINEERING)가 사업과 맞지 않아 산업 내 백분위는 쓸모가 없다.",
+  "validUntil": "2027-03-31",
+  "valueWithoutRerating": "오늘의 forward 약 27.5배를 2028-12까지 유지하고 FY2029 EPS 8,400원(연 +9%)을 적용하면 가격은 231,000원이다. 누적 배당 7,000원을 더하면 총수익은 +23.5%로 ETF 기준 시나리오 +5.9%를 크게 앞선다. 즉 배수가 유지되기만 하면 이 종목은 ETF보다 낫다. 문제는 배수가 그대로 머무는 것을 기본으로 가정할 근거가 약하다는 점이다(성장 9%에 P/E 30배). 24배로 조금만 줄어도 초과분은 2.4%p로 줄어든다.",
+  "versusAlternatives": "KODEX 200 대비 24개월 기준 시나리오는 +8.3% 대 +5.9%로 2.4%p 높다. 하방은 -40.9% 대 -11.4%로 훨씬 크고, 상방은 +49.3% 대 +18.5%다. 기준 시나리오 초과분이 작은데 하방이 3배 넘게 크므로 ETF를 대체할 이유가 약하다. KODEX 200 안에서 이 종목의 간접 비중은 패킷에 없다(fundConstituentWeights 비어 있음). 시가총액 기준으로 보면 이미 소량 보유 중일 가능성이 있다. 패킷 동종 표본(건설사)보다 이익수익률이 3.4% 대 6.3~6.8%로 비싸다. 다만 이 회사들은 경제적 동종이 아니다."
+ },
+ "asOf": "2026-12-10",
+ "commonFactsSha256": "01293e925238272f7a6a532dd1df4f7c3d445e5951c2c57cb70af2b6715a17c9",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level; found by the profitability route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "12-1 return -11.7%: the price may know something the filings do not",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "industry method SHIPBUILDING",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "contracts, capacity additions and pricing terms decide the next earnings path"
+    },
+    "codex": [
+     {
+      "failed": "Do not treat industry growth, receivables or planned orders as transportable owner returns.",
+      "id": "DEMAND_SUPPLY_AND_OWNER_ECONOMICS",
+      "liveInputs": [
+       "public timestamp",
+       "confirmed vs announced activity",
+       "normal volume and margins",
+       "next falsifier"
+      ],
+      "localEvidence": "Phase 6B and 409–413 contribute timing, contractual and price-implied facts; outcomes were known and standalone forecast rules were unproven.",
+      "netEvidence": "Client/supplier links and analyst historical revisions remain source-limited for investable tests.",
+      "use": "Map delivery dates and actual contracting to owner cash. Semis: volume, mix, capex, competition and customer deposits. Shipbuilding: enforceable orders, cash advances and real capacity. Chemicals: new supply, margin and leverage. Consumer/software: repeat demand, price, maintenance and capital return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: #410 note attaches to AI memory / AI infra / shipbuilding theses; a group member is never removed on a normal-earnings view; rerating-dependent bases sized at half.",
+    "failureConditions": [
+     "capping margins at a past median",
+     "assuming a forecastable earnings beat is not already in the price (#354)"
+    ],
+    "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS",
+    "information": "whether today's earnings are a cycle peak or a new level",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "#409: excluding group members by past-normal expectation -7.04pp [-26.1, +2.2]",
+     "#413: price-implied requirements for 8 companies; bearish memory calls were wrong (24m +35.5%)",
+     "#354: next earnings are forecastable, but large-cap 6-month drift after surprises is not"
+    ],
+    "scope": "the thesis states which observable (contract price floor, capacity, inventory) separates peak from new level"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "KODEX 200 (069500)"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 0,
+    "newCompanyAnalysesPerMarket": 6,
+    "webFetchLimit": 0
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.058716886692585235,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.11411165714506638,
+     "bull": 0.18534625964502982,
+     "months": 24,
+     "ticker": "069500.KS"
+    },
+    {
+     "base": 0.023265,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.01692,
+     "bull": 0.02961,
+     "months": 24,
+     "ticker": "CASH_KRW"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "PROFITABILITY",
+     "events": [],
+     "route": "KR_PROFITABILITY",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "operatingProfitToBook",
+       "scope": "industry"
+      },
+      {
+       "metric": "returnOnAssets",
+       "scope": "industry"
+      },
+      {
+       "metric": "operatingMargin",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "SHIPBUILDING",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 192700.0,
+    "currency": "KRW",
+    "date": "2026-12-10",
+    "source": "naver fchart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 100000000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "069500.KS",
+      "weight": 0.934036
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "01293e925238272f7a6a532dd1df4f7c3d445e5951c2c57cb70af2b6715a17c9",
+  "industryMethod": "SHIPBUILDING",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "HD현대마린솔루션",
+  "priceRef": {
+   "close": 192700.0,
+   "currency": "KRW",
+   "date": "2026-12-10",
+   "source": "naver fchart daily"
+  },
+  "region": "KR",
+  "schema": "analysis-packet-v5",
+  "ticker": "443060.KS"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261211/analysis-records-noweb/443060.KS.json",
+  "fullRecordSha256": "a10296ab2e1cd069ad3b16907593335fa90de59d92709ab9321494db219104c6",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "8359a8ab2b8c19c3c79f138f2eac43e38a8c1a25c24eaa02c13e6bbf9c24f107",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\n \"ticker\": \"443060.KS\",\n \"name\": \"HD현대마린솔루션\",\n \"asOf\": \"2026-12-10\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-10\", \"close\": 192700, \"currency\": \"KRW\"},\n \"industryMethod\": \"SHIPBUILDING(패킷 지정). 이 회사는 조선소가 아니다. HD현대그룹 선박의 애프터마켓 회사다(부품, 정비, 친환경 개조, 디지털). 그래서 수주잔고나 선수금 대신 '설치 선대 × 서비스 침투 → 매출 → 마진 → 현금 → 배당' 체인과 forward P/E로 평가한다. 패킷의 산업 분류 CONSTRUCTION_ENGINEERING과 동종 표본(현대건설, 삼성E&A, KAI)은 경제적 동종이 아니다.\",\n \"mechanism\": \"HD현대 계열 조선소가 인도한 선박과 엔진의 보증 기간이 끝나면, 순정 부품과 정비 수요가 이 회사로 넘어온다. 여기에 IMO 규제(EEXI, CII)와 EU ETS가 연료 효율 및 탄소 개조(retrofit) 수요를 더한다. 자산이 가벼운 사업이라 설비투자는 TTM 160억원(매출의 0.7%)에 그친다. 이익 대부분이 영업현금으로 이어지는 구조다.\",\n \"chain\": \"인도 선대 누적(2020년대 대량 수주분의 보증 만료) → 부품·정비 매출(TTM 2조3,213억원) → 영업이익률 16.2%(TTM 영업이익 3,772억원) → 순이익 2,872억원(연결, 지배주주 귀속 미확인) → 영업현금 2,558억원(순이익 대비 89%, 영업이익 대비 68%) → FCF 약 2,398억원 → 배당. 확인된 고리는 매출, 마진, 순이익, 영업현금이다(DART 3분기 보고서 기반 패킷 수치). 배당 정책 수치와 순현금은 이번 예산(웹 0회)으로 확인하지 못했다.\",\n \"industryStructure\": \"순정 부품과 OEM 기술 데이터를 가진 계열 애프터마켓은 반독점에 가까운 지위를 갖는다. 그룹이 세계 상선 건조의 큰 몫을 차지해 설치 기반 자체가 크다. 경쟁은 비순정 부품 업체, 독립 정비소, 엔진 라이선서(Everllence 등)의 서비스망, Wärtsilä 같은 글로벌 서비스 기업이다. 개조 시장은 규제 시점에 좌우되는 프로젝트성 수요다.\",\n \"structuralVsCyclical\": \"구조적 요소: 인도 선대가 늘면서 부품과 정비 수요의 기저가 커진다. 이 수요는 선박 운항 연수에 비례해 비교적 안정적이다. 경기 요소: 친환경 개조와 고가 프로젝트는 IMO 규제 일정과 해운 운임에 민감하다. 2025년 10월 IMO가 Net-Zero Framework 채택을 1년 연기했다. 2026년 재논의 결과는 이번 예산으로 확인하지 못했다.\",\n \"currentState\": \"TTM(2026-09 종료로 해석) 순이익은 2,872억원으로 전년 동기 2,645억원보다 8.6% 늘었다. 영업이익률은 16.2%다. 시가총액은 8조6,394억원(192,700원 × 추정 4,483만주)이고, TTM P/E는 30.1배, FCF 수익률은 약 2.8%다. 12-1 모멘텀은 -11.7%로 한 달 전(-1.0%)보다 나빠졌다. 이익 증가율이 한 자릿수로 둔화한 상태에서 높은 배수를 지키고 있다.\",\n \"shareholderCash\": {\"metric\": \"FCF(영업현금 − 설비투자, 리스 원금 미차감)\", \"annualValue\": 239794656153, \"unit\": \"KRW\", \"basis\": \"패킷 ocfTtm 2,558억원 − capex 160억원. 주식보상, 소수주주 지분, 리스 원금은 미차감(패킷 qualification). 주당 약 5,350원(희석 전 4,483만주 추정).\"},\n \"currentImplied\": {\"metric\": \"EPS(연결 순이익/주, 지배주주 귀속 미확인)\", \"metricPeriod\": \"NTM 2027-01~12 (애널리스트 가정: TTM EPS 6,407원에 연 9% 성장)\", \"metricValue\": 7000, \"impliedMultiple\": 27.5,\n   \"requiredToMatchEtf\": \"24개월 동안 KODEX 200 기준 시나리오(+5.87%)와 같으려면 2028-12 가격이 약 197,000원이어야 한다(누적 배당 7,000원 가정을 뺀 값). FY2029 EPS로 환산하면 forward 27배 유지 시 7,300원(TTM 대비 연 +4%), 24배로 축소 시 8,200원(연 +8%), 20배로 축소 시 9,850원(연 +14%)이 필요하다. 배수가 조금만 줄어도 지금의 성장률(+8.6%)이 그대로 이어져야 ETF와 비긴다.\"},\n \"priceRequires\": \"30배 TTM P/E는 순이익이 연 8~9% 이상 꾸준히 늘고, 시장이 서비스 이익에 25배 이상의 프리미엄을 계속 주는 상황을 요구한다. 이익 증가율이 5% 아래로 떨어지거나 배수가 20배로 내려가면 ETF보다 못하다.\",\n \"expectationGap\": \"가격이 요구하는 성장(연 8% 안팎)은 최근 실적(+8.6%)과 대체로 같다. 그래서 시장 기대보다 나은 결과가 나올 여지는 작다. 차이를 만들 수 있는 것은 IMO 규제 확정에 따른 개조 수요 급증(상방)과 해운 경기 하강에 따른 프로젝트 지연(하방)이다. 12-1 모멘텀이 음수인 것은 시장이 성장 둔화를 이미 반영하기 시작했다는 신호일 수 있다.\",\n \"cyclePosition\": \"ABOVE_MID\",\n \"dilutionAndReinvestment\": \"설비투자는 매출의 0.7%로 낮다. 성장에 필요한 재투자는 주로 운전자본(부품 재고, 매출채권)이다. 영업현금이 순이익의 89%, 영업이익의 68%에 그치는 것은 운전자본 증가나 세금 시점 차이 때문으로 보인다. 원인은 확인하지 못했다. 전환증권과 주식보상 규모는 확인하지 못했으며 상장 후 큰 희석은 없는 것으로 가정했다. 주식 수는 시가총액 ÷ 가격으로 역산한 4,483만주를 쓰고 자사주 매입은 가정하지 않았다.\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 24, \"metric\": \"EPS(연결)\", \"metricPeriod\": \"FY2029 (2029-01~12)\", \"metricValue\": 6000, \"multiple\": 18, \"multipleBasis\": \"Forward P/E 18배는 성장이 멈춘 국내 산업재·서비스 기업의 상단 수준이다. 상장(2024-05, 공모가 83,400원) 이후 이 종목의 forward 범위 하단 아래다. 역사 범위 수치는 이번 예산으로 확인하지 못했다(ANALYST_HYPOTHESIS).\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 6000, \"impliedPrice\": 108000, \"impliedTotalReturn\": -0.4087, \"assumptions\": \"IMO 규제 지연과 해운 하강으로 개조 프로젝트가 줄고, 영업이익률이 13% 안팎으로 정상화된다. EPS는 TTM보다 6% 낮아진다. 배당은 배당성향 약 50% 가정(미확인). 순현금은 미확인이라 0으로 처리했다(보수적).\"},\n  {\"name\": \"base\", \"horizonMonths\": 24, \"metric\": \"EPS(연결)\", \"metricPeriod\": \"FY2029 (2029-01~12)\", \"metricValue\": 8400, \"multiple\": 24, \"multipleBasis\": \"오늘의 추정 forward 27.5배에서 소폭 축소했다. 이익 증가율이 10% 아래인 고ROE 애프터마켓 기업에 성장 둔화를 반영한 배수다. 동종(Wärtsilä 등) forward 배수는 이번 예산으로 확인하지 못했다(ANALYST_HYPOTHESIS).\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 7000, \"impliedPrice\": 201600, \"impliedTotalReturn\": 0.0825, \"assumptions\": \"TTM EPS 6,407원이 연 9% 성장하고(최근 +8.6% 연장) 마진은 15~16%를 유지한다. 2년 누적 배당은 7,000원(배당성향 약 50% 가정, 미확인). 순현금은 0으로 처리했다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 24, \"metric\": \"EPS(연결)\", \"metricPeriod\": \"FY2029 (2029-01~12)\", \"metricValue\": 10000, \"multiple\": 28, \"multipleBasis\": \"오늘의 forward 배수 수준을 유지한다. 성장이 다시 빨라지면 프리미엄이 지속된다는 가정이다(ANALYST_HYPOTHESIS).\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 7600, \"impliedPrice\": 280000, \"impliedTotalReturn\": 0.4925, \"assumptions\": \"IMO 탄소 규제가 확정되고 개조 수요가 늘어 EPS가 연 15% 성장한다. 보증 만료 선대도 빠르게 증가한다. 배당은 이익 증가에 비례한다. 순현금은 0으로 처리했다.\"}\n ],\n \"horizonView\": {\"6\": \"FY2026 실적과 배당 공시(2027년 2~3월)가 주가를 움직인다. 모멘텀이 음수이므로 단기 방향은 판단하지 않는다.\", \"12\": \"FY2027 성장률이 8% 이상으로 확인되는지가 배수 유지의 조건이다.\", \"24\": \"기준 시나리오는 +8.3%로 ETF(+5.9%)를 2.4%p 앞선다. 그러나 하방은 -40.9%로 ETF 하방 -11.4%의 3.6배다. 위험 대비 매력이 부족하다.\", \"36\": \"선대 보증 만료 물량과 규제 일정이 확정되면 성장 경로를 더 잘 판단할 수 있다. 배수 축소를 이익 성장이 흡수할 시간이 생긴다.\", \"60\": \"구조적 애프터마켓 성장(설치 기반 확대)이 이익을 이끌 수 있는 기간이다. 다만 배수가 20배대 초반으로 정상화될 가능성이 크다.\"},\n \"falsifiers\": [\n  {\"id\": \"F1\", \"metric\": \"TTM 영업이익률\", \"comparator\": \"<\", \"threshold\": 13.0, \"unit\": \"%\", \"source\": \"DART 분기보고서\", \"checkAt\": \"2027-03 (FY2026 사업보고서)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 16.2, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-13\"},\n  {\"id\": \"F2\", \"metric\": \"TTM 순이익 전년 동기 대비 증가율\", \"comparator\": \"<\", \"threshold\": 0.0, \"unit\": \"%\", \"source\": \"DART 분기보고서\", \"checkAt\": \"2027-03\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 8.6, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-13\"},\n  {\"id\": \"F3\", \"metric\": \"TTM 영업현금 ÷ 순이익\", \"comparator\": \"<\", \"threshold\": 0.7, \"unit\": \"배\", \"source\": \"DART 분기보고서\", \"checkAt\": \"2027-03\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 0.89, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-13\"}\n ],\n \"strengtheners\": [\"IMO Net-Zero Framework 채택이 확정되고 친환경 개조 수주가 공시되는 경우\", \"TTM 순이익 증가율이 다시 15% 이상으로 빨라지는 경우\", \"영업현금/순이익 비율이 1.0 이상으로 회복되는 경우\", \"배당성향 확대나 자사주 매입·소각 공시\"],\n \"risks\": [\"배수 축소 위험: TTM P/E 30배에서 20배로 내려가면 이익이 9% 성장해도 가격이 약 20% 떨어진다\", \"IMO 규제 지연이 길어지거나 미국의 반대로 개조 수요가 미뤄지는 경우\", \"해운 운임 하락에 따른 정비 이연과 비순정 부품 대체\", \"계열 조선소·엔진 회사와의 거래 조건, 이익 배분 같은 지배구조 변경\", \"상장 전 재무적 투자자의 잔여 지분 매각에 따른 물량 부담(잔여 지분 규모 미확인)\", \"연결 순이익 중 소수주주 지분 비중 미확인\"],\n \"versusAlternatives\": \"KODEX 200 대비 24개월 기준 시나리오는 +8.3% 대 +5.9%로 2.4%p 높다. 하방은 -40.9% 대 -11.4%로 훨씬 크고, 상방은 +49.3% 대 +18.5%다. 기준 시나리오 초과분이 작은데 하방이 3배 넘게 크므로 ETF를 대체할 이유가 약하다. KODEX 200 안에서 이 종목의 간접 비중은 패킷에 없다(fundConstituentWeights 비어 있음). 시가총액 기준으로 보면 이미 소량 보유 중일 가능성이 있다. 패킷 동종 표본(건설사)보다 이익수익률이 3.4% 대 6.3~6.8%로 비싸다. 다만 이 회사들은 경제적 동종이 아니다.\",\n \"status\": \"PRICE_UNATTRACTIVE\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\"text\": \"배당 정책(배당성향, 분기배당 여부)과 최근 주당배당금을 DART·IR에서 확인한다. 시나리오의 누적 배당 6,000~7,600원은 미확인 가정이다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2027-01-31\"},\n  {\"text\": \"2026-09-30 기준 순현금(현금 − 차입금)과 선수금(계약부채) 규모를 확인한다. 현재는 0으로 처리했다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2027-01-31\"},\n  {\"text\": \"연결 순이익 중 지배주주 귀속분과 희석 주식 수를 확인한다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2027-01-31\"},\n  {\"text\": \"FY2026 실적에서 순이익 증가율이 8% 안팎으로 유지되는지 본다.\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-03-31\"},\n  {\"text\": \"IMO Net-Zero Framework 채택 여부와 시행 일정.\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-12-31\"}\n ],\n \"cluster\": \"KR_SHIPBUILDING_HD_HYUNDAI\",\n \"horizon\": \"24m\",\n \"validUntil\": \"2027-03-31\",\n \"nextEvent\": {\"date\": \"2027-02 (추정, 공시일 미발표)\", \"event\": \"FY2026 잠정실적 및 결산배당 공시\"},\n \"sources\": [\n  {\"title\": \"HD현대마린솔루션 2026년 3분기 분기보고서(연결), 접수번호 20261113000467 — 패킷 commonFacts 경유\", \"url\": \"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000467\", \"publisher\": \"금융감독원 DART\", \"published\": \"2026-11-13\", \"accessed\": \"2026-12-10 (패킷 수치 사용, 직접 열람 안 함: webFetchLimit 0)\", \"primary\": true},\n  {\"title\": \"KRX 종가·시가총액 스냅샷(2026-12-01) — 패킷 경유\", \"url\": \"https://data.krx.co.kr\", \"publisher\": \"한국거래소\", \"published\": \"2026-12-01\", \"accessed\": \"2026-12-10 (패킷 경유)\", \"primary\": true},\n  {\"title\": \"일별 종가(2026-12-10) — 패킷 priceRef\", \"url\": \"https://finance.naver.com/item/main.naver?code=443060\", \"publisher\": \"Naver Finance\", \"published\": \"2026-12-10\", \"accessed\": \"2026-12-10 (패킷 경유)\", \"primary\": false}\n ],\n \"uncertainty\": \"외부 조회 예산이 0이라 패킷 밖의 모든 수치를 확인하지 못했다. (1) 배당 정책과 주당배당금이 미확인이다(시나리오는 배당성향 50% 가정). (2) 순현금과 선수금이 미확인이다(0으로 처리해 가격이 보수적으로 나온다. 순현금이 시가총액의 수% 수준이면 각 시나리오 수익률이 몇 %p 오른다). (3) 주식 수 4,483만주는 시가총액 ÷ 종가로 역산했다. (4) 패킷 ni는 연결 기준(owner=false)이며 지배주주 귀속분은 미확인이다. (5) period '2026-11014'는 3분기 보고서(9월 말)의 TTM으로 해석했다. (6) forward 컨센서스, 동종 forward 배수, 상장 후 배수 범위를 확인하지 못해 모든 배수 근거가 ANALYST_HYPOTHESIS다. (7) 2026년 IMO 회의 결과는 미확인이다. (8) 산업 분류(CONSTRUCTION_ENGINEERING)가 사업과 맞지 않아 산업 내 백분위는 쓸모가 없다.\",\n \"changesVsPrior\": \"이전 판단 없음(priorThesis null). 최초 분석이다.\",\n \"discovery\": {\"routes\": [\"KR_PROFITABILITY\"], \"whyDiscovered\": \"산업 내 영업이익/자기자본(0.43), ROA(0.21), 영업이익률(16.2%)이 모두 1위(백분위 100)여서 발견됐다. 그러나 비교 집단이 건설·엔지니어링 기업(n=6~10)이다. 자산이 가벼운 선박 애프터마켓 기업이 건설사보다 수익성이 높은 것은 사업 모델 차이 때문이지 경쟁 우위의 증거가 아니다. 회계상 영업이익은 경상 서비스 이익으로 보인다. 일회성 항목은 패킷에 없다. ROA가 높은 것은 장부 자산이 작기 때문이기도 하다(자산 1조3,580억원 대 시가총액 8조6천억원). 시장 전체 기준 백분위(ROA 96, OP/BE 97)도 높아 수익성 자체는 사실이다. 하지만 가격은 이미 이를 반영하고 있다(이익수익률 시장 백분위 32).\"},\n \"knowledgeApplied\": [\n  {\"id\": \"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"OCF/P 3.1%, E/P 3.4%, B/M 약 0.10으로 가치 지표상 비싸다. 이 연구는 매수 근거로 쓰지 않았고 currentImplied 계산에만 썼다. 가격이 요구하는 FY2029 EPS는 24배 기준 8,200원(연 +8%)이다. 기준 시나리오가 ETF를 앞서는 것은 배수 확대 덕이 아니다(배수는 오히려 27.5→24배로 축소). 이 계산 때문에 status를 PRICE_UNATTRACTIVE로 정했다. 산업 내 저가 순위 비교는 #406 실패 조건(산업 내 선택 -0.20pp)이고 분류도 맞지 않아 쓰지 않았다.\"},\n  {\"id\": \"PROFITABILITY_LEVEL_AND_PERSISTENCE\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"현재 마진(16.2%)을 미래 수준으로 그대로 쓰지 않았다. 체인(선대 → 매출 → 마진 → 현금 → 주주)을 적고, 현금 전환(영업현금/순이익 0.89, 영업현금/영업이익 0.68)과 배당 미확인을 약점으로 표시했다. 하방 시나리오에 마진 13% 정상화를 넣었고 F1, F3를 반증 조건으로 추가했다. 체인 중 '주주' 고리가 확인되지 않아 evidenceSufficiency를 PARTIAL로 두었다.\"},\n  {\"id\": \"PRICE_MOMENTUM_12_1\", \"effect\": \"CONFIRMED\", \"how\": \"12-1 수익률 -11.7%(산업 백분위 22, 시장 39)로 한 달 사이 -1.0%에서 나빠졌다. 공시 이익은 +8.6% 성장했는데 가격은 떨어졌다. 성장 둔화나 배수 정상화를 가격이 먼저 반영하는 것으로 해석했고, 비싼 가격이라는 판단을 지지한다. 매수 금지 규칙으로 쓰지는 않았다. KR 모멘텀은 투자 가능성이 검증되지 않았다.\"},\n  {\"id\": \"STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"과거 중앙값으로 마진을 일률 제한하지 않았다. 기준 시나리오는 15~16% 마진 유지를 가정했다(설치 선대 증가라는 구조적 요인). cyclePosition은 개조 수요의 규제 의존성 때문에 ABOVE_MID로 두었다. 정점과 새 수준을 가르는 관측 지표로 영업이익률(F1)과 이익 증가율(F2)을 지정했다. 기준 시나리오가 배수 확대에 의존하지 않으므로 '절반 비중' 규칙은 적용되지 않는다.\"},\n  {\"id\": \"SCENARIO_VALUATION_BY_AGENT\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"세 시나리오를 같은 24개월, 같은 시점 규약(FY2029 EPS × forward 배수)으로 계산했고 확률을 붙이지 않았다. 배당과 순현금 같은 미확인 공개 사실은 FACT_VERIFICATION 조건으로 남겼다. 이 조건들이 해소될 때까지 비중을 정하지 않는다. 기준 시나리오는 기대수익이 아니다.\"}\n ],\n \"valueWithoutRerating\": \"오늘의 forward 약 27.5배를 2028-12까지 유지하고 FY2029 EPS 8,400원(연 +9%)을 적용하면 가격은 231,000원이다. 누적 배당 7,000원을 더하면 총수익은 +23.5%로 ETF 기준 시나리오 +5.9%를 크게 앞선다. 즉 배수가 유지되기만 하면 이 종목은 ETF보다 낫다. 문제는 배수가 그대로 머무는 것을 기본으로 가정할 근거가 약하다는 점이다(성장 9%에 P/E 30배). 24배로 조금만 줄어도 초과분은 2.4%p로 줄어든다.\",\n \"peerComparison\": \"패킷 동종(이익수익률 기준): 현대건설 6.75%, 삼성E&A 6.33%, KAI -9.13% 대 HD현대마린솔루션 3.43%. 이익 1원당 가격은 이 회사가 건설사의 약 2배다. 하지만 건설사는 수주 프로젝트 위험과 저마진 구조를 갖고, 이 회사는 설비투자 0.7%의 경상 애프터마켓 이익을 가져 같은 배수를 받을 이유가 없다. 경제적 동종인 Wärtsilä(선박 서비스)와 엔진 OEM 서비스 부문은 같은 지표(forward P/E, 서비스 마진)를 이번 예산으로 확인하지 못했다. 그래서 수치 비교 결론은 내리지 않는다. 품질(마진, 자본 효율)은 이 회사가 낫고, 가격은 이 회사가 비싸다.\"\n}",
+ "rawResponseSha256": "64d740e32616c1b0a694de606d19f67854645df6fd831d0f4a4bb58902727e9a",
+ "runner": "claude-cli headless, web tools only, turns=1, reportedCostUsd=0.4033278",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-11T23:05:08+00:00",
+ "ticker": "443060.KS",
+ "valid": true
+}

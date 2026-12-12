@@ -1,0 +1,271 @@
+{
+ "studyId": "integrated-decision-backtest-v1",
+ "status": "ATTEMPT_2_EXECUTED_20261210; PRIMARY NOT_SUPPORTED (price-return diagnostic)",
+ "evidenceClass": "EXPLORATORY_DEVELOPMENT_ON_OUTCOME_EXPOSED_HISTORY",
+ "question": "Does the integrated repeatable policy beat the investable ETFs and the quant-only control on net-of-cost, net-of-tax performance, and does the economic (AI) layer add an increment?",
+ "frozenBeforeOutcomes": "2026-12-09; no historical return of any cell below has been computed or viewed for this study",
+ "phaseDException": {
+  "fact": "KR Alpha Atlas Phase D (#217) closed Korean historical discovery on the price/financial/volume information set; K4 uses the same information",
+  "scope": "cells KR_A and KR_B only, as development evidence on exposed history; no claim of independent out-of-sample evidence",
+  "requires": "explicit owner approval naming this protocol SHA-256 and runner SHA-256"
+ },
+ "noRerun": [
+  "Top120 K4-family books already measured in INTEGRATED-POLICY §4.2 (#405/#406/#415)",
+  "IAR SPY/QQQ/SPMO common-life comparison (#403)",
+  "every sealed study in docs/results"
+ ],
+ "controls": {
+  "KR": [
+   "KODEX 200 official total return (Samsung AM closes and distributions; replay-v16 KODEX is NOT used: +2.22pp/yr distribution double count)",
+   "QUANT_ONLY_K4 (#416 construction without the accounting leg block) on the same candidate set",
+   "same-population cap-weighted (KOSPI200 proxy)"
+  ],
+  "US": [
+   "SPY (official)",
+   "QQQ (competitor)",
+   "SPMO over its common life (from 2015-10)",
+   "all from IAR #403; not recomputed"
+  ],
+  "commonAssumptions": "same starting capital, monthly execution at next session close, KRW base for KR, USD for US with USDKRW stated separately; KR sell tax and commission from build.py; half-spread 10bp stated as an assumption; ETF expense ratios inside ETF returns only; no double counting of tax, spread, fees or US deferral"
+ },
+ "cells": {
+  "KR_A_PRIMARY": {
+   "policy": "INTEGRATED_K4_LEG_BLOCK",
+   "vs": "KODEX 200 official TR",
+   "status": "RUNNER_READY_PENDING_OWNER_AUTHORIZATION (basis A diagnostic); TR basis still NOT_READY",
+   "why": [
+    "return basis decision",
+    "22 terminated names without consideration",
+    "historical NYSE breakpoints and USDKRW vintages for build.py"
+   ]
+  },
+  "KR_B_ABLATION_ECONOMIC_LAYER": {
+   "policy": "INTEGRATED_K4_LEG_BLOCK",
+   "vs": "QUANT_ONLY_K4",
+   "status": "NOT_READY",
+   "why": [
+    "same as KR_A"
+   ]
+  },
+  "KR_C_SAME_EXPOSURE": {
+   "status": "NOT_APPLICABLE",
+   "why": "the policy has no market timing; both paths are fully invested every month"
+  },
+  "KR_D_ATTRIBUTION": {
+   "status": "DESCRIPTIVE_IF_KR_A_RUNS",
+   "what": "industry allocation vs within-industry selection (#406 method), Samsung+Hynix weight, cost x2"
+  },
+  "US_ETF": {
+   "status": "NO_NEW_RUN",
+   "cite": "research/iar_etf_v1 (#403)"
+  },
+  "US_DIRECT_STOCKS": {
+   "status": "NOT_READY",
+   "why": [
+    "no US daily price ledger on signal-history",
+    "212 of 324 departed S&P identities unpriced (v2.27)"
+   ]
+  },
+  "AI_LAYER_HISTORICAL": {
+   "status": "NOT_TESTED",
+   "why": "no rights-cleared point-in-time document corpus; a current model can know later history and a past-dated prompt does not establish PIT; current judgments are never projected backward"
+  },
+  "AI_LAYER_PROSPECTIVE": {
+   "status": "SHADOW_SNAPSHOT_PREPARED",
+   "paths": [
+    "QUANT_ONLY",
+    "INTEGRATED",
+    "AI_ONLY"
+   ],
+   "recording": "automatic ledger recording requires separate owner approval"
+  }
+ },
+ "metrics": {
+  "primary": "annualised net-of-cost return difference vs the cell's control, monthly paired, circular block bootstrap (block 6, 2000 draws, seed 20261209)",
+  "reported": [
+   "CAGR before cost, after cost, after tax (KR 0 capital-gains tax on listed large caps for individuals below threshold; US 22% realised for direct US stocks vs deferred inside ETFs)",
+   "annual and cumulative excess",
+   "MDD",
+   "Sharpe and Sortino (rf = KRW cash proxy stated)",
+   "turnover one-way",
+   "effective N and max weight",
+   "rolling 6/12/24/36/60m win rate with overlap dependence stated",
+   "up/down/sideways months of the control",
+   "event-exclusion robustness: drop the single best and worst 12 months",
+   "feasibility by capital 10m/30m/100m/300m/1bn KRW using build.share_plan"
+  ],
+  "edgeSplit": "arithmetic selection vs compounding term reported separately (v2.11 selection-value)",
+  "attribution": "universe carry vs selection spread kept separate (v2.7)"
+ },
+ "passCriteria": {
+  "SUPPORTED_DEVELOPMENT": "point estimate > 0 and 95% interval excludes 0",
+  "DIRECTIONAL": "point estimate > 0 and interval contains 0",
+  "NOT_SUPPORTED": "point estimate <= 0",
+  "riskReadingSeparate": "MDD difference vs control is reported beside, never combined into one score",
+  "neverIndependentOOS": true
+ },
+ "power": {
+  "formula": "MDE ~= 2.8 x TE / sqrt(years)",
+  "illustration": "TE 8-12%/yr over 9.6 years gives MDE about 7-11pp/yr; the historical KR cells are underpowered for effects below that"
+ },
+ "multipleComparisons": "one primary cell per market; KR_B ablation reported with Holm over {KR_A, KR_B}",
+ "dataEligibility": {
+  "returnBasis": {
+   "decision": "OWNER",
+   "options": [
+    "A: price return both sides (KRX bars vs KOSPI200 price index)",
+    "B: replay-v16 partial-distribution closes vs official KODEX TR (bias against the portfolio, 0~0.6pp/yr per INTEGRATED-POLICY)",
+    "C: build a KR dividend history first (data build)"
+   ]
+  },
+  "blockers": [
+   "KR 22 terminated securities: TERMINATION_TYPE_UNRESOLVED (a path holding one is BLOCKED, never zero-filled)",
+   "KODEX distribution double count in replay-v16: use the official series",
+   "#415 KR date gap: not filled, not retried; affected months are reported as gaps",
+   "build.py uses NYSE breakpoints of 2026-09 and USDKRW of 2026-11-23: historical vintages needed",
+   "#424 missing 12-1 for non-members: now UNKNOWN unless a price directory is supplied (never 0)",
+   "#424 US review queue absent: fixed (decide.py builds a US queue)",
+   "Codex #423: US financial period mismatch 95/100, 9 missing, 58 price blanks: US_VALUE_PROFIT book quarantined (development only, not used for decisions)"
+  ],
+  "pit": [
+   "PIT KOSPI universe monthly (ledger/universe/kr)",
+   "DART receipt-date availableFrom",
+   "corporate actions by listed-share change (Phase B rule)",
+   "tradability: ADV60 from KRX bars"
+  ]
+ },
+ "paidDataWorthCost": [
+  "KR dividend history for total return (only if option C)",
+  "US PIT prices with delisting returns (only if a US direct-stock history is wanted)",
+  "memory contract-price history (TrendForce) for AI-memory theses"
+ ],
+ "execution": {
+  "runner": "research/integrated_decision_tool_v1/backtest_runner.py",
+  "authorization": "docs/research-program/authorizations/integrated-decision-backtest-v1.json (absent): owner file pinning protocolSha256, runnerSha256, dependencySha256 (build.py, apply_research_routes.py, benchmark_alpha.py, portfolio_validation.py, bt-inputs), refCommit, start and returnBasis A_PRICE_BOTH_SIDES; execute also requires a new output path and writes a one-shot lock file before reading any value",
+  "oneShot": true
+ },
+ "primaryComparisonFrozen20261209": {
+  "frozenBeforeOutcomes": true,
+  "policy": "INTEGRATED_POLICY_MACHINE_READABLE (core KOSPI200 proxy 70% + leg-blocked K4 30%, monthly)",
+  "vs": "BENCHMARK_KOSPI200_PROXY (same provider, same return basis)",
+  "secondary": [
+   "QUANT_ONLY_K4 vs BENCHMARK (path C)",
+   "INTEGRATED_K4_LEG_BLOCK vs QUANT_ONLY_K4 (leg-block increment)"
+  ],
+  "returnBasis": "A_PRICE_BOTH_SIDES: diagnostic only, never reported as economic (total-return) performance",
+  "period": "common start = first monthly snapshot at which every variant builds a book (dry run: 2016-04-01; K4 cannot build 2016-01..03 for lack of visible filings) to the latest month with a next mark; last 60 months reported on the same path",
+  "aiLayer": "ABSENT historically; reported as NOT_TESTED, never proxied by a quant variant",
+  "blockRule": "primary: a held name that never trades again blocks the path (no zero fill, no last-price exit). R4: two pre-declared bounds run beside it -- LAST_TRADE (exit at the last traded close) and ZERO (total loss) -- applied identically to every variant including the benchmark; a difference is read only where its sign holds under both.",
+  "inference": "circular 6-month block bootstrap of the paired monthly difference (95%); no promotion from this run",
+  "metrics": [
+   "cagr",
+   "cagrBeforeCost",
+   "excessCagr",
+   "mdd (initial NAV included)",
+   "sharpe",
+   "sortino (downside deviation)",
+   "turnoverOneWayPerYear",
+   "costDragPerYear",
+   "effectiveNMean",
+   "rollingWinRate 6/12/24/36/60",
+   "yearly"
+  ],
+  "notAvailable": [
+   "after-tax CAGR: KR listed stocks carry no capital-gains tax for the assumed investor; sell tax is in costs",
+   "industry vs selection attribution: needs PIT industry map (not in this runner)"
+  ],
+  "suspensionRule": "a held name is marked at its last traded KRX close on or before each date; prices after the date never value the position. A name that never trades again after the date (termination or halt at ledger end) blocks the path.",
+  "preOutcomeRevisions": [
+   "R1 2026-12-09: presence-only dry run #1 blocked every path in 2016-01..04 on temporary halts (split halts); rule changed from 'bar on the exact date' to 'last trade on or before the date, blocked after 92 days stale'.",
+   "R2 2026-12-09: dry run #2 blocked the benchmark in 2016-10 (042660.KS, a 15-month halt that later resumed) and K4 in 2017-12 (011810.KS). The 92-day cutoff was an arbitrary proxy for termination; replaced by 'blocked only if the name never trades again'. No return, NAV or performance value had been read at either revision.",
+   "R3 2026-12-09: Codex review (#292, 7550900870) found the runner started each holding period at the close of the snapshot it read; execution moved to the next session close. No return value had been read.",
+   "R4 2026-12-09: dry run #3 under R2 still blocked every path (benchmark 2016-10 003450.KS; K4 2016-05 008020.KS): genuine terminations with no sealed terminal consideration. Primary stays BLOCK; LAST_TRADE and ZERO bounds added and declared before any return was read (the promotion-gate 'bound the bias' rule)."
+  ],
+  "executionTiming": "R3: weights from the snapshot of date t trade at the next KRX session close; the holding period runs to the execution close after the next snapshot."
+ },
+ "ownerApproval": {
+  "date": "2026-12-10",
+  "channel": "owner message in the Claude Code session driving PR #425: 'Approve KR history run' (answer to: approve one KR history run, price-return basis, diagnostic)",
+  "scope": "one execution of this frozen protocol, primary comparison and bounds unchanged; returnBasis A_PRICE_BOTH_SIDES (diagnostic, not economic performance)"
+ },
+ "attempts": [
+  {
+   "attempt": 1,
+   "date": "2026-12-10",
+   "authorization": "docs/research-program/authorizations/integrated-decision-backtest-v1.json",
+   "lock": "docs/research-program/authorizations/integrated-decision-backtest-v1.lock",
+   "result": "out-20261210/backtest-result-v1.json",
+   "resultSha256": "95a261677dbd7cd2eeebe5b9ade8ba68130c9ef11832c83e00b2e6b2c8225ab5",
+   "outcome": "BLOCKED_BY_RUNNER_DEFECT on every variant under BLOCK, LAST_TRADE and ZERO; no return, NAV or metric value was computed or written",
+   "firstBlocks": {
+    "BLOCK": "benchmark 2016-10 003450.KS, K4 variants 2016-05 008020.KS",
+    "LAST_TRADE/ZERO": "benchmark and 70/30 policy 2017-01 037620.KS+068870.KS; K4 and leg-block K4 2019-02 000030.KS"
+   },
+   "defect": "the monthly target was rebuilt from a snapshot that still listed a name after its last trade (068870.KS last traded 2016-12-27 and was re-selected for 2017-01); the bound had settled it in the period of its last trade, but the next period re-bought it and found no return. Independently identified by Codex (codex-execution-readiness-20261210-ko.md: terminated securities re-appearing in stale targets)."
+  },
+  {
+   "attempt": 2,
+   "date": "2026-12-10",
+   "authorization": "docs/research-program/authorizations/integrated-decision-backtest-v1-attempt2.json",
+   "lock": "docs/research-program/authorizations/integrated-decision-backtest-v1-attempt2.lock",
+   "result": "out-20261210/backtest-result-v1-attempt2.json",
+   "resultSha256": "4572abbcb9e21d78bf03c67e2d2b42dc12018cab3936e470f39a723d772b73bf",
+   "period": "2016-04-01 to 2026-11 (127 monthly periods; K4 first constructible 2016-04)",
+   "primary": {
+    "comparison": "INTEGRATED_POLICY_MACHINE_READABLE vs BENCHMARK_KOSPI200_PROXY",
+    "annualisedPairedDiffPct": {
+     "LAST_TRADE": -1.54,
+     "ZERO": -1.58
+    },
+    "ci95AnnualisedPct": {
+     "LAST_TRADE": [
+      -3.66,
+      0.36
+     ],
+     "ZERO": [
+      -3.68,
+      0.34
+     ]
+    },
+    "verdict": "NOT_SUPPORTED (point estimate <= 0 under both bounds; interval contains 0)"
+   },
+   "secondary": {
+    "QUANT_ONLY_K4_vs_BENCHMARK_annualisedPct": {
+     "LAST_TRADE": [
+      -5.11,
+      [
+       -11.63,
+       1.1
+      ]
+     ],
+     "ZERO": [
+      -5.21,
+      [
+       -11.77,
+       0.95
+      ]
+     ]
+    },
+    "LEG_BLOCK_increment": "leg-block K4 CAGR 4.75% vs quant-only K4 4.73% (LAST_TRADE): no measurable difference"
+   },
+   "BLOCK": "primary terminal rule still stops at genuine delistings (008020.KS 2016-05, 003450.KS 2016-10), as designed",
+   "readingCaveats": [
+    "price return on both sides: distributions excluded; a value-tilted K4 likely carries a higher dividend yield than the cap-weighted proxy, so the basis biases against K4",
+    "LAST_TRADE and ZERO are sensitivity bounds for unconfirmed terminal consideration, not validated values",
+    "outcome-exposed KR history; development evidence, not independent out-of-sample",
+    "the AI layer is absent historically and was not proxied"
+   ]
+  }
+ ],
+ "revisionR5": {
+  "date": "2026-12-10",
+  "preOutcome": true,
+  "rule": "a target name can be bought only if it has a bar on the execution date; a held name halted that day keeps its drifted weight (frozen); a held name with no trade on or after the execution date is cash (its value was settled by the R4 bound in the period of its last trade). Untradable target weight is redistributed pro rata over the tradable target names.",
+  "lookAheadNote": "TERMINATED reads whether the name trades again (the same R2 dating the bounds already use). Codex's stateful engine instead dates termination from the disclosed effective date; that engine, not R5, is the candidate for an economic total-return run once terminal considerations are confirmed."
+ },
+ "attempt2Approval": {
+  "date": "2026-12-10",
+  "channel": "owner message in the Claude Code session driving PR #425: 'Approve attempt 2' (answer to: approve attempt 2 of the KR history run with R5)",
+  "scope": "one execution of this protocol with R5; primary comparison, bounds, reading rule and return basis unchanged"
+ }
+}

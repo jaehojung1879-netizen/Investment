@@ -1,0 +1,467 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "AI 서버 수요 → HBM·DRAM·NAND 가격·물량 → SK하이닉스 이익·배당(2026 현금배당 30조원 이상, 자사주 60조원 이상) → SK스퀘어 배당수입(경상 배당수입의 60% 이상을 2028년까지 주주환원) → SK㈜ 배당수익 → SK㈜ DPS·자사주. 병렬 경로: 반도체 클러스터·메모리 유통 → SK에코플랜트 이익(3Q26 영업이익 7,950억원, 자산 라이프사이클 부문 5,390억원이 D램·낸드 가격에 연동) → 완전자회사화(2027-02-05 교환) 후 배당 재개 → SK㈜",
+  "changesVsPrior": "이전 판단 없음(priorThesis null, priorDecision GROUP_ONLY). 이번 판단은 OBSERVE로, 직접북 신규 편입은 보류하고 그룹북은 #409 규칙대로 FOLLOW_GROUP_REBALANCE를 유지(부정적 견해로 그룹북 구성원을 제외하지 않음). 사유: 기준 시나리오 24개월 수익 약 +10%로 동일 노출 ETF 대비 우위가 불분명하고, NAV가 경기 정점권의 메모리에 집중되어 있으며, 최근 사건(에코플랜트 편입, 환원 기대)은 #327에 따라 재분석 계기일 뿐 매수 근거가 아님. ret_12_1 레그의 모멘텀(+89%)은 그룹 수준의 증거로, 개별 종목 알파를 상속하지 않음(#400/#403)",
+  "cluster": null,
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "소각 후 발행·유통 주식수(임직원 보상용 자사주 수 포함)를 DART 자기주식 소각 결정 공시로 확인하고 희석 주식수 57.8백만주를 확정",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "3Q26 별도 순차입금과 회사 공시 NAV(2Q26 총NAV 91.1조원, 순차입금 8.5조원은 검색 스니펫으로만 확인)를 실적발표 원문으로 확인. 회사 NAV와 증권사 NAV(약 71조원) 차이의 원인 규명",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "에코플랜트 잔여지분(재무적투자자 보유분 포함) 취득 총비용을 DART 포괄적 주식교환 공시 원문으로 확인",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-03-31",
+    "text": "신규 기업가치 제고 계획의 배당수입 전달률(배당수입 증가분 중 DPS·자사주로 쓰는 비율)",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02-28",
+    "text": "FY2026 결산 DPS 공시",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02-05",
+    "text": "에코플랜트 주식교환 완료(교환일 2027-02-05) 및 반대주주 주식매수청구 규모",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 0.467,
+   "metric": "주가/희석 주당 NAV (상장 지분은 시가, 비상장은 증권사 공정가치, 브랜드·자체사업 포함, 별도 순차입금 차감)",
+   "metricPeriod": "NAV 시점 2026-12-08~09 시가 기준",
+   "metricValue": 1263000,
+   "requiredToMatchEtf": "24개월 누적 배당 약 16,000원을 가정. KODEX 200 24개월 총수익이 0%이면 SK 기간 말 주가는 약 574,000원 이상이어야 함(NAV 불변 시 P/NAV 0.455, 할인 54.5%). KODEX 200이 +20%이면 약 692,000원이 필요함. 이는 NAV 불변 시 P/NAV 0.548(할인 45%), 현재 할인 유지 시 희석 NAV 약 1.48백만원(+17%, 하이닉스 연동 가치 약 +30%에 해당)을 뜻함. KODEX 200 자체도 SK하이닉스 비중이 커서, 하이닉스 하락 시 둘 다 하락하지만 SK는 지주 할인 확대가 겹쳐 하방 베타가 더 큼. 따라서 ETF 대비 초과수익의 원천은 할인 축소뿐이며, 할인이 50% 아래로 내려가야 함"
+  },
+  "currentState": "3Q26 연결 매출 41.3조원(+32.3% YoY), 영업이익 5.03조원(컨센서스 3.45조원 상회). 별도 매출 1.10조원(+16%), 별도 영업이익 2,285억원(+15%). 브랜드 로열티 +18%, IT서비스 +21%, 별도 배당수익 −9% YoY(하이닉스 배당 증가분이 아직 SK㈜까지 전달되지 않음). 주가는 11/16 475,500원에서 11/26~12/3 6거래일 동안 33% 오른 뒤 12/9 590,000원. 계기는 11/30 SK에코플랜트 현금교부형 포괄적 주식교환 이사회 결의(주당 88,000원, 교부금 약 1,013억원, 신주 미발행)와 SK스퀘어의 환원 정책 상향. 12개월 모멘텀 +89%. 2027년 초 신규 기업가치 제고 계획 발표가 예상됨",
+  "cyclePosition": "PEAK",
+  "dilutionAndReinvestment": "자사주 24.8% 중 20.3%(약 1,469만주) 소각, 4.5%(약 330만주)는 임직원 보상용으로 보유. 임직원 보상분은 결국 유통되므로 희석 주식수를 약 57.8백만주로 사용(증권사는 약 54.5백만주 사용 → 주당 NAV가 약 6% 높게 산출됨). 에코플랜트 교환은 현금교부형이라 신주 희석은 없으나 현금 유출 발생(교부금 약 1,013억원과 잔여지분 취득 비용, 후자는 미확인). 재투자 수요: AI 데이터센터(2035년까지 15GW, 1단계 5GW 착공 2028년 상반기), KKR 재생에너지 JV 49%, 에코플랜트·팜테코 설비투자. 이 재투자 때문에 배당수입 증가분이 주주환원보다 투자에 먼저 쓰일 위험이 있음. 별도 순차입금은 2Q26 약 8.5조원(회사 자료 인용 스니펫)",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장은 이미 에코플랜트 편입과 SK스퀘어 환원 상향을 6거래일 +33%로 반영함. 남은 차이는 (1) SK㈜ 자체 환원 정책이 배당수입 증가분을 얼마나 전달하는가(3Q 별도 배당수익은 오히려 −9%)와 (2) 메모리 정점 여부. 할인 53%는 2026년 범위(52~62%)의 낮은 쪽이라 추가 축소 여지는 있으나 크지 않음. 매수 근거로서의 기대 격차는 작음",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02-28",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "FY2026 보통주 DPS(결산 배당 공시 기준)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 현금·현물배당 결정 공시",
+    "threshold": 8000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW/share"
+   },
+   {
+    "checkAt": "2027-05-31",
+    "comparator": ">",
+    "id": "F2",
+    "metric": "SK㈜ 별도 순차입금",
+    "observed": 8.5,
+    "observedDisclosedOn": "2026-08-14",
+    "observedPeriodEnd": "2026-06-30",
+    "onCross": "REVIEW",
+    "source": "SK㈜ 분기 실적발표 자료 / 분기보고서",
+    "threshold": 12,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW tn"
+   },
+   {
+    "checkAt": "2027-03-31",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "주가/희석 주당 NAV (분기말 시가 기준, 본 분석과 같은 방법)",
+    "observed": 0.467,
+    "observedDisclosedOn": "2026-12-09",
+    "observedPeriodEnd": "2026-12-09",
+    "onCross": "REVIEW",
+    "source": "본 분석 방법 재계산 (거래소 시가 + 회사 NAV 공시)",
+    "threshold": 0.38,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "ratio"
+   },
+   {
+    "checkAt": "2027-04-30",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "SK하이닉스 분기 연결 영업이익",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "SK하이닉스 분기 실적 공시 (DART / SEC 6-K)",
+    "threshold": 40,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW tn"
+   }
+  ],
+  "horizon": "24M (2028-12)",
+  "horizonView": {
+   "12": "하이닉스 주가와 할인율이 결정. FY2027 별도 배당수익이 실제로 늘었는지(SK스퀘어 환원 → SK㈜)로 전달률을 확인",
+   "24": "선택 기간. 메모리 사이클의 2028년 위치가 NAV를 결정. 기준 경로의 총수익은 약 +10%이고, 하방 −32%가 상방 +62%보다 발생 경로가 구체적",
+   "36": "AI 데이터센터와 에코플랜트의 이익 기여가 커지면 NAV에서 하이닉스 의존도가 낮아질 수 있으나, 재투자 규모가 환원을 제약할 수 있음",
+   "6": "신규 기업가치 제고 계획(2027년 초 예상)과 FY2026 DPS가 단기 촉매. 다만 11월 말 이후 +24%로 이미 상당 부분 반영됨. 사건 단독으로는 초과수익 근거가 없음(#327)",
+   "60": "지주 할인의 구조적 축소(지배구조 개혁)가 지속되는지가 핵심. 메모리 사이클을 한 번 이상 통과하므로 정점 NAV를 기준으로 판단하면 안 됨"
+  },
+  "industryMethod": "HOLDCO_NAV (패킷의 BANK 지정은 이 자산과 맞지 않음. SK㈜는 은행이 아니라 사업지주회사이며 CET1·RWA·대손비용 지표가 존재하지 않음. 규칙 5의 취지(산업에 맞는 방법)에 따라 순자산가치(NAV) 대비 할인율, 별도 현금흐름(배당수익+브랜드 로열티+IT서비스), 별도 순차입금, 주주환원 전달률로 평가. 패킷의 industryMethod 매핑 오류로 기록 요망)",
+  "industryStructure": "한국 지주회사는 중복상장, 소수주주 보호 미흡, 낮은 배당 전달률 때문에 NAV 대비 구조적 할인 상태(2026년 SK 52~62%, 주요 지주 평균 50% 초반). 2026년 자사주 20.3% 소각 결정(2027년 1월 완료), 상법 개정, 배당소득 분리과세 논의가 할인 축소 요인. SK㈜ NAV는 메모리 한 산업에 과도하게 쏠림(SK스퀘어 가치의 97~99%가 SK하이닉스이고, SK스퀘어 지분이 SK㈜ NAV의 약 45%(본 추정, 순차입금 차감 후 기준)~62%(NH 7월 기준))",
+  "mechanism": "SK㈜의 주주가치 = 상장 자회사 지분 시가(SK스퀘어 약 32.2%를 통한 SK하이닉스 간접 약 6.4%, SK이노베이션, SK텔레콤, SK바이오팜 등) + 비상장 자회사(SK에코플랜트, SK실트론, SK팜테코) + 브랜드 로열티·자체사업 가치 − 별도 순차입금. 주주가 실제로 받는 현금은 자회사 배당·로열티가 지주사를 거쳐 배당·자사주로 전달되는 몫뿐이고, 시장은 이 전달률이 낮다고 보아 NAV를 50~60% 할인해 왔음. 주가는 (1) NAV의 절반 가까이를 차지하는 SK하이닉스 주가, (2) 할인율로 결정됨",
+  "name": "SK",
+  "nextEvent": {
+   "date": "2027-02-10",
+   "event": "FY2026 실적·결산 DPS 발표(예상 시점, 미확정), 전후로 신규 기업가치 제고 계획 발표 예상. 그 이전 일정: 2026-12-17 소규모 주식교환 반대주주 확정 기준일, 2027-01-04 자사주 소각 예정일, 2027-02-05 에코플랜트 교환일"
+  },
+  "priceRef": {
+   "close": 590000,
+   "currency": "KRW",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "590,000원은 희석 NAV 약 126만원에 할인율 약 53%를 적용한 값. 동시에 SK하이닉스 123만원대(12/8 종가)와 SK스퀘어 76.7만원(시총 101.2조원)이 대체로 유지된다는 가정. 즉 메모리 이익이 2027~2028년까지 고점권에 머무르고, 지주 할인이 2026년 3월 수준(소각 반영 후 61.6%)으로 되돌아가지 않는다는 기대",
+  "risks": [
+   "NAV의 약 45~62%가 SK하이닉스 한 종목의 간접 지분이며, 메모리는 2026년 기록 이익으로 경기 정점권. 하락 시 SK스퀘어와 SK㈜의 이중 할인이 함께 확대됨",
+   "3Q26 별도 배당수익이 −9%로, 자회사 이익 증가가 SK㈜ 주주에게 자동으로 전달되지 않음",
+   "AI 데이터센터(5GW 1단계), KKR JV, 에코플랜트 잔여지분 취득 등 대규모 재투자가 환원 재원을 먼저 소진할 위험",
+   "SK이노베이션(정유·화학·배터리)의 재무 부담이 지주사 지원 요구로 이어질 위험",
+   "에코플랜트 이익의 상당 부분(자산 라이프사이클 부문)이 메모리 가격에 연동되어 하이닉스와 같은 방향으로 움직임",
+   "11월 말 이후 단기 +24% 급등. 촉매(편입·환원 기대)가 이미 가격에 반영됨"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "2028년 메모리 하강으로 SK하이닉스 연동 가치(SK스퀘어 지분) 32.5조원 → 17.9조원(−45%, SK스퀘어 할인 확대 포함). 에코플랜트 6.8조원 → 4.5조원(메모리 유통 이익 정상화). 기타 순자산(SK이노베이션, SKT, 바이오팜, 비상장, 브랜드, 순차입금 차감 후) 약 33조원. NAV 합계 약 55.4조원 / 57.8백만주. DPS는 정책 최저 수준 근처에서 연 8,000원 유지(2회 지급). 순차입금은 NAV에 이미 차감했으므로 netCashPerShare는 null(이중계산 방지)",
+    "cumulativeDistributionsPerShare": 16000,
+    "horizonMonths": 24,
+    "impliedPrice": 383400,
+    "impliedTotalReturn": -0.3231,
+    "metric": "희석 주당 NAV (KRW, 순차입금 차감 후)",
+    "metricPeriod": "NAV at 2028-12 (상장지분 시가는 FY2029 NTM 이익을 반영한 가격, 비상장은 FY2029 이익 기준 가치)",
+    "metricValue": 958500,
+    "multiple": 0.4,
+    "multipleBasis": "P/NAV 0.40(할인 60%): 2026-03 자사주 소각 반영 추정 할인 61.6%(NH), 소각 전 55.8%, 2026-05 56.4%. 메모리 하강기에 지주 할인 범위의 상단으로 복귀",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "메모리 이익이 2028년 정점에서 내려오지만 HBM 장기계약으로 완만하게 하락. 하이닉스 연동 가치 −10%(29.3조원), 에코플랜트 6.8조원, 기타 약 35조원. 2년간 별도 잉여현금 약 1.5조원이 순차입금을 줄임. NAV 약 72.6조원 / 57.8백만주. DPS는 FY2026 10,000원, FY2027 12,000원으로 상향(별도 영업이익 2027E 약 1.4조원, 삼성증권 추정 +25%)",
+    "cumulativeDistributionsPerShare": 22000,
+    "horizonMonths": 24,
+    "impliedPrice": 628000,
+    "impliedTotalReturn": 0.1017,
+    "metric": "희석 주당 NAV (KRW, 순차입금 차감 후)",
+    "metricPeriod": "NAV at 2028-12 (상장지분 시가는 FY2029 NTM 이익 반영)",
+    "metricValue": 1256000,
+    "multiple": 0.5,
+    "multipleBasis": "P/NAV 0.50(할인 50%): 한화(11월)가 목표 산정에 적용한 할인 50%, 주요 지주 평균 50% 초반. 현재 0.467에서 소폭 축소(소각 완료, 에코플랜트 중복상장 해소, 신규 환원정책 반영)",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "AI 메모리 수요가 2029년까지 공급 증가를 앞섬. 하이닉스 연동 가치 +30%(42.3조원), 에코플랜트 8조원(배당 재개), 기타 37조원, 순차입금 2조원 감소. NAV 약 89.3조원 / 57.8백만주. 신규 정책으로 배당수입 증가분의 상당 부분이 DPS로 전달(FY2026 12,000원, FY2027 14,000원)",
+    "cumulativeDistributionsPerShare": 26000,
+    "horizonMonths": 24,
+    "impliedPrice": 927000,
+    "impliedTotalReturn": 0.6153,
+    "metric": "희석 주당 NAV (KRW, 순차입금 차감 후)",
+    "metricPeriod": "NAV at 2028-12 (상장지분 시가는 FY2029 NTM 이익 반영)",
+    "metricValue": 1545000,
+    "multiple": 0.6,
+    "multipleBasis": "P/NAV 0.60(할인 40%): NH투자증권 7월 목표 할인 40%. 상법 개정과 배당 분리과세로 지주 할인이 구조적으로 재평가되는 경우",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 0.44,
+   "basis": "FY2025 DPS 8,000원(언론 보도, 전년 대비 +14%) × 소각 후 유통주식 약 54.5백만주. 시가 대비 배당수익률 약 1.36%. 정책상 최소 DPS 5,000원에 더해 자산매각 이익·특별배당 수입으로 시총의 1~2%를 자사주 소각 또는 추가 배당. 연결 영업현금흐름은 소수주주 몫과 자회사 재투자를 포함하므로 주주현금으로 쓰지 않음(#413/#420)",
+   "metric": "보통주 현금배당 총액 (자사주 매입은 주당지표에 반영, 별도 표시 안 함)",
+   "unit": "KRW tn"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-17",
+    "publisher": "더파워 (한화투자증권 리포트 인용)",
+    "title": "SK, 3분기 매출 41.3조·영업익 5조…한화투자증권 AI 수혜 본격화",
+    "url": "https://www.thepowernews.co.kr/view.php?ud=202611171354538875de3f0aa1be_7"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-17",
+    "publisher": "아주경제 via 네이트",
+    "title": "한화證 SK, 상장 자회사 가치 하향 반영…목표가↓",
+    "url": "https://m.news.nate.com/view/20261117n05872"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "이투데이",
+    "title": "6거래일 33% 뛴 뒤 숨 고른 SK…추가 상승 관건은 주주환원",
+    "url": "https://www.etoday.co.kr/news/view/2657157"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-01",
+    "publisher": "잡포스트",
+    "title": "SK 55만5000원…SK에코플랜트 완전자회사화 추진",
+    "url": "https://www.job-post.co.kr/news/articleView.html?idxno=242216"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-02",
+    "publisher": "매일경제 via 네이트",
+    "title": "SK, 늘어나는 이익 주주와 나눈다…목표가 58만원 유지",
+    "url": "https://news.nate.com/view/20261202n03660"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-03-11",
+    "publisher": "스마트투데이",
+    "title": "SK(주), 자사주 20.3% 소각...저평가 메리트 부각 기대-NH",
+    "url": "https://www.smarttoday.co.kr/ko-kr/articles/104708"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-03-11",
+    "publisher": "한국경제",
+    "title": "SK, 자사주 소각 결정에 6%대 상승",
+    "url": "https://www.hankyung.com/article/2026031129576"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-07-07",
+    "publisher": "파이낸셜뉴스",
+    "title": "NH證 SK, AI·반도체 가치 재평가…목표가 79만→95만원",
+    "url": "https://www.fnnews.com/news/202607070859175707"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-08-14",
+    "publisher": "SK㈜ IR",
+    "title": "SK㈜ 2026.2Q 실적발표 Earnings Briefing",
+    "url": "http://www.skholdings.co.kr/_UPLOAD/PRES/d8e2ad9e-6ea3-4337-a43a-e532c6600c4e.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "잡포스트",
+    "title": "SK스퀘어 76만1000원…주주환원 재원에 하이닉스 배당 반영",
+    "url": "https://www.job-post.co.kr/news/articleView.html?idxno=243780"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "이투데이",
+    "title": "[전날 애프터마켓] 삼전 낙폭 축소·SK하닉 추가 하락",
+    "url": "https://www.etoday.co.kr/news/view/2657955"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-25",
+    "publisher": "뉴스핌",
+    "title": "SK하이닉스, 주주환원 35조 더 남았다…매 분기 자사주 매입·소각",
+    "url": "https://search.newspim.com/news/view/20261125001253"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12",
+    "publisher": "FETV",
+    "title": "SK, 에코플랜트 완전자회사 속도...자본시장법 막차 탄다",
+    "url": "https://www.fetv.co.kr/news/articleView.html?idxno=314650"
+   }
+  ],
+  "status": "OBSERVE",
+  "strengtheners": [
+   "자사주 약 1,469만주(20.3%) 소각이 2027년 1월 완료되어 주당 NAV가 구조적으로 높아짐",
+   "SK에코플랜트 완전자회사화(현금교부형, 신주 희석 없음)로 중복상장 할인이 해소되고 배당 재개 가능성이 생김",
+   "SK스퀘어가 2028년까지 경상 배당수입의 60% 이상을 환원하기로 하여 SK㈜로 오는 현금이 늘어날 경로가 생김",
+   "브랜드 로열티 +18%, IT서비스 +21% 등 경상 별도이익이 성장 중(2027E 별도 영업이익 약 1.4조원)",
+   "2027년 초 신규 기업가치 제고 계획 발표 예정"
+  ],
+  "structuralVsCyclical": "할인율 축소는 부분적으로 구조적(자사주 소각, 에코플랜트 중복상장 해소, 자회사 환원 정책 상향). NAV 수준은 주로 경기적: 핵심 구성요소(SK하이닉스, 에코플랜트 자산 라이프사이클, SK이노베이션 정유·화학)가 모두 경기 민감. 연구 #410/#411에 따라 HBM 장기계약·환원 약속은 이익 지속성의 정보로 반영하지만, 2026년 메모리 이익 수준을 2029년 NTM까지 연장하지는 않음",
+  "ticker": "034730.KS",
+  "uncertainty": "(1) 회사 IR PDF(2Q26)는 압축 형식이라 본문을 직접 읽지 못했음. 총NAV 91.1조원, 순차입금 8.5조원, 주당 NAV 1,256,172원은 검색 색인 발췌로만 확인했으므로 primary 표시에도 불구하고 원문 재확인이 필요함. 회사 NAV(91.1조원, 비상장·브랜드를 높게 평가하고 소각 전 주식수 기준으로 추정)와 증권사 NAV(약 71조원)의 차이가 큼. 본 분석은 보수적으로 증권사 기반 약 73조원을 사용. (2) 3Q26 별도 배당수익의 절대액, 순차입금, SK스퀘어 지분율(32.1~32.2%)은 2차 출처. (3) FY2025 DPS 8,000원은 언론 보도 기준. (4) SK하이닉스 3Q26 영업이익의 원화 금액을 원문으로 확인하지 못해 F4의 observed를 null로 둠. (5) 기타 상장 자회사(SKC, SK네트웍스 등)와 투자자산 가치는 개별 확인하지 못하고 '기타'로 묶음. (6) KODEX 200의 기대수익은 추정하지 않았으므로 requiredToMatchEtf는 조건부 표로 제시. (7) 이 자산은 실질적으로 메모리·SK하이닉스 군집에 속하지만 패킷 cluster가 null이어서 null을 유지함. 군집 합산 판단 시 메모리 군집으로 취급할 것을 권고. (8) 패킷 industryMethod=BANK는 분류 오류로 보임",
+  "validUntil": "2027-02-28",
+  "versusAlternatives": "KODEX 200은 이미 SK하이닉스 비중이 크고, 패킷 lookThrough 기준 그룹북 내 SK 비중은 3.36%. SK를 직접 추가하면 하이닉스·메모리 군집 노출이 ETF 간접 노출과 겹쳐 쌓임(concentration 노트). SK는 하이닉스를 지분율 약 6.4%와 이중 할인을 거쳐 보유하는 셈이라, 메모리 노출을 원한다면 하이닉스나 ETF가 더 직접적이고 할인 변동 위험이 없음. 다른 지주(LG 등) 대비 SK의 우위는 자사주 20% 소각 규모와 에코플랜트 정리이며, 할인율(53%)은 지주 평균 수준이라 가격 우위는 크지 않음. 산업 노출로 설명되는 수익은 종목 선택 우위가 아니므로(#348/#351), 같은 노출의 ETF 혼합 대비 차별적 근거는 할인 축소 하나뿐. 그룹북은 #409에 따라 규칙대로 유지(FOLLOW_GROUP_REBALANCE)하고, 직접북 추가는 근거가 부족"
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "industryMethod": "BANK",
+  "industryMethodGuide": "normalised ROE vs cost of equity, P/B, CET1 and RWA growth, credit cost ratio, non-interest income one-offs, payout (dividend + buyback/cancellation) capacity bounded by CET1 target",
+  "lookThrough": {
+   "groupWeight": 0.03359253391138272
+  },
+  "name": "SK",
+  "priceRef": {
+   "close": 590000.0,
+   "currency": "KRW",
+   "date": "2026-12-09",
+   "source": "naver fchart daily"
+  },
+  "priorDecision": {
+   "action": "GROUP_ONLY",
+   "conditions": null,
+   "falsifiers": null,
+   "level": null,
+   "status": null
+  },
+  "priorThesis": null,
+  "quant": {
+   "cluster": null,
+   "groupBook": {
+    "action": "FOLLOW_GROUP_REBALANCE",
+    "member": true,
+    "researchSetOnly": null,
+    "route": "KR_K4_GROUP"
+   },
+   "invalidLegs": [
+    "ocf_me: 연결 분자/지주사 시총 과대(§3.3)"
+   ],
+   "legs": [
+    "ocf_me",
+    "ret_12_1"
+   ],
+   "mom121": 0.8945386064030132,
+   "validLegs": [
+    "ret_12_1"
+   ]
+  },
+  "region": "KR",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "researchNotes": {
+   "concentration": {
+    "scope": "KR",
+    "source": "kr-integrated-alpha-portfolio-v1 post-outcome audit (#203, #206)",
+    "text": "통합 KR 포트폴리오의 초과성과는 2025-26년과 전기전자 산업에 집중됐다. KODEX 200은 삼성전자·SK하이닉스 비중이 크므로 같은 군집 종목의 직접 보유는 간접 노출과 합산해 판단"
+   },
+   "etf_same_exposure": {
+    "scope": "all",
+    "source": "followup_round8_v1 (#348), kr_us_exposure_preserving_v1 (#351)",
+    "text": "개별 종목·전략은 같은 노출의 ETF 혼합과 비교해야 한다. 산업 노출로 설명되는 수익은 종목 선택 우위가 아니다"
+   },
+   "event_as_trigger": {
+    "scope": "KR",
+    "source": "broad_alpha_screen_v1 (#327), corporate_event_outcome_v1, alpha_mechanism_sprint_v1 (#308)",
+    "text": "자사주·배당·잠정실적 등 기업 사건 단독으로는 지지된 초과수익이 없었다. 사건은 재분석 계기이며 매수 근거가 아니다"
+   },
+   "hold_on_missing": {
+    "scope": "held names",
+    "source": "kr-integrated-alpha-portfolio-v1 prelock availability (#202)",
+    "text": "정보 부재는 매도 근거가 아니다. 분석이 갱신되지 않은 보유 종목은 유지하고 재분석 대상으로 표시"
+   },
+   "industry_first_release": {
+    "scope": "MEMORY, semiconductors",
+    "source": "research/industry_first_release_v1 (#356)",
+    "text": "한국 반도체 수출액 최초 공표값은 사실상 최종값(개정 최대 0.2%). 수출 속보치를 그 시점 정보로 써도 개정 누출이 거의 없다. 단가·물량 구분 없이 금액만으로 이익을 추정하지 말 것"
+   },
+   "m3_backlog": {
+    "scope": "POWER_EQUIPMENT, SHIPBUILDING, 수주산업",
+    "source": "research/m3_backlog_v1 (#302)",
+    "text": "실제 수주잔고 예측이 이익 지속성 예측을 개선하지 못했다. 수주잔고 규모만으로 이익 지속을 주장하지 말고 수주 선가·원가·인식 시점·수금 조건을 함께 제시할 것"
+   },
+   "nonreliance": {
+    "scope": "US",
+    "source": "research/us_nonreliance_source_pilot_v1 (#375)",
+    "text": "SEC 8-K Item 4.02(과거 재무제표 비신뢰)·내부통제 중대한 취약점은 정보 신뢰성 문제다. 확인되면 AVOID_RELIABILITY 후보. 보도만 있고 원문이 없으면 원문 확인 전 판정 보류"
+   },
+   "within_industry": {
+    "scope": "KR",
+    "source": "kr-stock-within-industry-anatomy-v1 (#195)",
+    "text": "산업 수준 관계가 산업 내 종목 선택보다 뚜렷했다. 기업 우위를 주장하기 전에 산업의 수급·가격 국면을 먼저 판단"
+   }
+  },
+  "schema": "analysis-packet-v1",
+  "ticker": "034730.KS",
+  "trigger": "new research-selected candidate without analysis"
+ },
+ "packetSha256": "ac6a9a8a43241bdeca2484bbcea4af684008e7ff90dcca2d9347925b62baa6ed",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\"ticker\":\"034730.KS\",\"name\":\"SK\",\"asOf\":\"2026-12-09\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":590000,\"currency\":\"KRW\"},\"industryMethod\":\"HOLDCO_NAV (패킷의 BANK 지정은 이 자산과 맞지 않음. SK㈜는 은행이 아니라 사업지주회사이며 CET1·RWA·대손비용 지표가 존재하지 않음. 규칙 5의 취지(산업에 맞는 방법)에 따라 순자산가치(NAV) 대비 할인율, 별도 현금흐름(배당수익+브랜드 로열티+IT서비스), 별도 순차입금, 주주환원 전달률로 평가. 패킷의 industryMethod 매핑 오류로 기록 요망)\",\"mechanism\":\"SK㈜의 주주가치 = 상장 자회사 지분 시가(SK스퀘어 약 32.2%를 통한 SK하이닉스 간접 약 6.4%, SK이노베이션, SK텔레콤, SK바이오팜 등) + 비상장 자회사(SK에코플랜트, SK실트론, SK팜테코) + 브랜드 로열티·자체사업 가치 − 별도 순차입금. 주주가 실제로 받는 현금은 자회사 배당·로열티가 지주사를 거쳐 배당·자사주로 전달되는 몫뿐이고, 시장은 이 전달률이 낮다고 보아 NAV를 50~60% 할인해 왔음. 주가는 (1) NAV의 절반 가까이를 차지하는 SK하이닉스 주가, (2) 할인율로 결정됨\",\"chain\":\"AI 서버 수요 → HBM·DRAM·NAND 가격·물량 → SK하이닉스 이익·배당(2026 현금배당 30조원 이상, 자사주 60조원 이상) → SK스퀘어 배당수입(경상 배당수입의 60% 이상을 2028년까지 주주환원) → SK㈜ 배당수익 → SK㈜ DPS·자사주. 병렬 경로: 반도체 클러스터·메모리 유통 → SK에코플랜트 이익(3Q26 영업이익 7,950억원, 자산 라이프사이클 부문 5,390억원이 D램·낸드 가격에 연동) → 완전자회사화(2027-02-05 교환) 후 배당 재개 → SK㈜\",\"industryStructure\":\"한국 지주회사는 중복상장, 소수주주 보호 미흡, 낮은 배당 전달률 때문에 NAV 대비 구조적 할인 상태(2026년 SK 52~62%, 주요 지주 평균 50% 초반). 2026년 자사주 20.3% 소각 결정(2027년 1월 완료), 상법 개정, 배당소득 분리과세 논의가 할인 축소 요인. SK㈜ NAV는 메모리 한 산업에 과도하게 쏠림(SK스퀘어 가치의 97~99%가 SK하이닉스이고, SK스퀘어 지분이 SK㈜ NAV의 약 45%(본 추정, 순차입금 차감 후 기준)~62%(NH 7월 기준))\",\"structuralVsCyclical\":\"할인율 축소는 부분적으로 구조적(자사주 소각, 에코플랜트 중복상장 해소, 자회사 환원 정책 상향). NAV 수준은 주로 경기적: 핵심 구성요소(SK하이닉스, 에코플랜트 자산 라이프사이클, SK이노베이션 정유·화학)가 모두 경기 민감. 연구 #410/#411에 따라 HBM 장기계약·환원 약속은 이익 지속성의 정보로 반영하지만, 2026년 메모리 이익 수준을 2029년 NTM까지 연장하지는 않음\",\"currentState\":\"3Q26 연결 매출 41.3조원(+32.3% YoY), 영업이익 5.03조원(컨센서스 3.45조원 상회). 별도 매출 1.10조원(+16%), 별도 영업이익 2,285억원(+15%). 브랜드 로열티 +18%, IT서비스 +21%, 별도 배당수익 −9% YoY(하이닉스 배당 증가분이 아직 SK㈜까지 전달되지 않음). 주가는 11/16 475,500원에서 11/26~12/3 6거래일 동안 33% 오른 뒤 12/9 590,000원. 계기는 11/30 SK에코플랜트 현금교부형 포괄적 주식교환 이사회 결의(주당 88,000원, 교부금 약 1,013억원, 신주 미발행)와 SK스퀘어의 환원 정책 상향. 12개월 모멘텀 +89%. 2027년 초 신규 기업가치 제고 계획 발표가 예상됨\",\"shareholderCash\":{\"metric\":\"보통주 현금배당 총액 (자사주 매입은 주당지표에 반영, 별도 표시 안 함)\",\"annualValue\":0.44,\"unit\":\"KRW tn\",\"basis\":\"FY2025 DPS 8,000원(언론 보도, 전년 대비 +14%) × 소각 후 유통주식 약 54.5백만주. 시가 대비 배당수익률 약 1.36%. 정책상 최소 DPS 5,000원에 더해 자산매각 이익·특별배당 수입으로 시총의 1~2%를 자사주 소각 또는 추가 배당. 연결 영업현금흐름은 소수주주 몫과 자회사 재투자를 포함하므로 주주현금으로 쓰지 않음(#413/#420)\"},\"currentImplied\":{\"metric\":\"주가/희석 주당 NAV (상장 지분은 시가, 비상장은 증권사 공정가치, 브랜드·자체사업 포함, 별도 순차입금 차감)\",\"metricPeriod\":\"NAV 시점 2026-12-08~09 시가 기준\",\"metricValue\":1263000,\"impliedMultiple\":0.467,\"requiredToMatchEtf\":\"24개월 누적 배당 약 16,000원을 가정. KODEX 200 24개월 총수익이 0%이면 SK 기간 말 주가는 약 574,000원 이상이어야 함(NAV 불변 시 P/NAV 0.455, 할인 54.5%). KODEX 200이 +20%이면 약 692,000원이 필요함. 이는 NAV 불변 시 P/NAV 0.548(할인 45%), 현재 할인 유지 시 희석 NAV 약 1.48백만원(+17%, 하이닉스 연동 가치 약 +30%에 해당)을 뜻함. KODEX 200 자체도 SK하이닉스 비중이 커서, 하이닉스 하락 시 둘 다 하락하지만 SK는 지주 할인 확대가 겹쳐 하방 베타가 더 큼. 따라서 ETF 대비 초과수익의 원천은 할인 축소뿐이며, 할인이 50% 아래로 내려가야 함\"},\"priceRequires\":\"590,000원은 희석 NAV 약 126만원에 할인율 약 53%를 적용한 값. 동시에 SK하이닉스 123만원대(12/8 종가)와 SK스퀘어 76.7만원(시총 101.2조원)이 대체로 유지된다는 가정. 즉 메모리 이익이 2027~2028년까지 고점권에 머무르고, 지주 할인이 2026년 3월 수준(소각 반영 후 61.6%)으로 되돌아가지 않는다는 기대\",\"expectationGap\":\"시장은 이미 에코플랜트 편입과 SK스퀘어 환원 상향을 6거래일 +33%로 반영함. 남은 차이는 (1) SK㈜ 자체 환원 정책이 배당수입 증가분을 얼마나 전달하는가(3Q 별도 배당수익은 오히려 −9%)와 (2) 메모리 정점 여부. 할인 53%는 2026년 범위(52~62%)의 낮은 쪽이라 추가 축소 여지는 있으나 크지 않음. 매수 근거로서의 기대 격차는 작음\",\"cyclePosition\":\"PEAK\",\"dilutionAndReinvestment\":\"자사주 24.8% 중 20.3%(약 1,469만주) 소각, 4.5%(약 330만주)는 임직원 보상용으로 보유. 임직원 보상분은 결국 유통되므로 희석 주식수를 약 57.8백만주로 사용(증권사는 약 54.5백만주 사용 → 주당 NAV가 약 6% 높게 산출됨). 에코플랜트 교환은 현금교부형이라 신주 희석은 없으나 현금 유출 발생(교부금 약 1,013억원과 잔여지분 취득 비용, 후자는 미확인). 재투자 수요: AI 데이터센터(2035년까지 15GW, 1단계 5GW 착공 2028년 상반기), KKR 재생에너지 JV 49%, 에코플랜트·팜테코 설비투자. 이 재투자 때문에 배당수입 증가분이 주주환원보다 투자에 먼저 쓰일 위험이 있음. 별도 순차입금은 2Q26 약 8.5조원(회사 자료 인용 스니펫)\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"희석 주당 NAV (KRW, 순차입금 차감 후)\",\"metricPeriod\":\"NAV at 2028-12 (상장지분 시가는 FY2029 NTM 이익을 반영한 가격, 비상장은 FY2029 이익 기준 가치)\",\"metricValue\":958500,\"multiple\":0.4,\"multipleBasis\":\"P/NAV 0.40(할인 60%): 2026-03 자사주 소각 반영 추정 할인 61.6%(NH), 소각 전 55.8%, 2026-05 56.4%. 메모리 하강기에 지주 할인 범위의 상단으로 복귀\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":16000,\"impliedPrice\":383400,\"impliedTotalReturn\":-0.3231,\"assumptions\":\"2028년 메모리 하강으로 SK하이닉스 연동 가치(SK스퀘어 지분) 32.5조원 → 17.9조원(−45%, SK스퀘어 할인 확대 포함). 에코플랜트 6.8조원 → 4.5조원(메모리 유통 이익 정상화). 기타 순자산(SK이노베이션, SKT, 바이오팜, 비상장, 브랜드, 순차입금 차감 후) 약 33조원. NAV 합계 약 55.4조원 / 57.8백만주. DPS는 정책 최저 수준 근처에서 연 8,000원 유지(2회 지급). 순차입금은 NAV에 이미 차감했으므로 netCashPerShare는 null(이중계산 방지)\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"희석 주당 NAV (KRW, 순차입금 차감 후)\",\"metricPeriod\":\"NAV at 2028-12 (상장지분 시가는 FY2029 NTM 이익 반영)\",\"metricValue\":1256000,\"multiple\":0.5,\"multipleBasis\":\"P/NAV 0.50(할인 50%): 한화(11월)가 목표 산정에 적용한 할인 50%, 주요 지주 평균 50% 초반. 현재 0.467에서 소폭 축소(소각 완료, 에코플랜트 중복상장 해소, 신규 환원정책 반영)\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":22000,\"impliedPrice\":628000,\"impliedTotalReturn\":0.1017,\"assumptions\":\"메모리 이익이 2028년 정점에서 내려오지만 HBM 장기계약으로 완만하게 하락. 하이닉스 연동 가치 −10%(29.3조원), 에코플랜트 6.8조원, 기타 약 35조원. 2년간 별도 잉여현금 약 1.5조원이 순차입금을 줄임. NAV 약 72.6조원 / 57.8백만주. DPS는 FY2026 10,000원, FY2027 12,000원으로 상향(별도 영업이익 2027E 약 1.4조원, 삼성증권 추정 +25%)\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"희석 주당 NAV (KRW, 순차입금 차감 후)\",\"metricPeriod\":\"NAV at 2028-12 (상장지분 시가는 FY2029 NTM 이익 반영)\",\"metricValue\":1545000,\"multiple\":0.6,\"multipleBasis\":\"P/NAV 0.60(할인 40%): NH투자증권 7월 목표 할인 40%. 상법 개정과 배당 분리과세로 지주 할인이 구조적으로 재평가되는 경우\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":26000,\"impliedPrice\":927000,\"impliedTotalReturn\":0.6153,\"assumptions\":\"AI 메모리 수요가 2029년까지 공급 증가를 앞섬. 하이닉스 연동 가치 +30%(42.3조원), 에코플랜트 8조원(배당 재개), 기타 37조원, 순차입금 2조원 감소. NAV 약 89.3조원 / 57.8백만주. 신규 정책으로 배당수입 증가분의 상당 부분이 DPS로 전달(FY2026 12,000원, FY2027 14,000원)\"}],\"horizonView\":{\"6\":\"신규 기업가치 제고 계획(2027년 초 예상)과 FY2026 DPS가 단기 촉매. 다만 11월 말 이후 +24%로 이미 상당 부분 반영됨. 사건 단독으로는 초과수익 근거가 없음(#327)\",\"12\":\"하이닉스 주가와 할인율이 결정. FY2027 별도 배당수익이 실제로 늘었는지(SK스퀘어 환원 → SK㈜)로 전달률을 확인\",\"24\":\"선택 기간. 메모리 사이클의 2028년 위치가 NAV를 결정. 기준 경로의 총수익은 약 +10%이고, 하방 −32%가 상방 +62%보다 발생 경로가 구체적\",\"36\":\"AI 데이터센터와 에코플랜트의 이익 기여가 커지면 NAV에서 하이닉스 의존도가 낮아질 수 있으나, 재투자 규모가 환원을 제약할 수 있음\",\"60\":\"지주 할인의 구조적 축소(지배구조 개혁)가 지속되는지가 핵심. 메모리 사이클을 한 번 이상 통과하므로 정점 NAV를 기준으로 판단하면 안 됨\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"FY2026 보통주 DPS(결산 배당 공시 기준)\",\"comparator\":\"<\",\"threshold\":8000,\"unit\":\"KRW/share\",\"source\":\"DART 현금·현물배당 결정 공시\",\"checkAt\":\"2027-02-28\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F2\",\"metric\":\"SK㈜ 별도 순차입금\",\"comparator\":\">\",\"threshold\":12,\"unit\":\"KRW tn\",\"source\":\"SK㈜ 분기 실적발표 자료 / 분기보고서\",\"checkAt\":\"2027-05-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":8.5,\"observedPeriodEnd\":\"2026-06-30\",\"observedDisclosedOn\":\"2026-08-14\"},{\"id\":\"F3\",\"metric\":\"주가/희석 주당 NAV (분기말 시가 기준, 본 분석과 같은 방법)\",\"comparator\":\"<\",\"threshold\":0.38,\"unit\":\"ratio\",\"source\":\"본 분석 방법 재계산 (거래소 시가 + 회사 NAV 공시)\",\"checkAt\":\"2027-03-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":0.467,\"observedPeriodEnd\":\"2026-12-09\",\"observedDisclosedOn\":\"2026-12-09\"},{\"id\":\"F4\",\"metric\":\"SK하이닉스 분기 연결 영업이익\",\"comparator\":\"<\",\"threshold\":40,\"unit\":\"KRW tn\",\"source\":\"SK하이닉스 분기 실적 공시 (DART / SEC 6-K)\",\"checkAt\":\"2027-04-30\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"자사주 약 1,469만주(20.3%) 소각이 2027년 1월 완료되어 주당 NAV가 구조적으로 높아짐\",\"SK에코플랜트 완전자회사화(현금교부형, 신주 희석 없음)로 중복상장 할인이 해소되고 배당 재개 가능성이 생김\",\"SK스퀘어가 2028년까지 경상 배당수입의 60% 이상을 환원하기로 하여 SK㈜로 오는 현금이 늘어날 경로가 생김\",\"브랜드 로열티 +18%, IT서비스 +21% 등 경상 별도이익이 성장 중(2027E 별도 영업이익 약 1.4조원)\",\"2027년 초 신규 기업가치 제고 계획 발표 예정\"],\"risks\":[\"NAV의 약 45~62%가 SK하이닉스 한 종목의 간접 지분이며, 메모리는 2026년 기록 이익으로 경기 정점권. 하락 시 SK스퀘어와 SK㈜의 이중 할인이 함께 확대됨\",\"3Q26 별도 배당수익이 −9%로, 자회사 이익 증가가 SK㈜ 주주에게 자동으로 전달되지 않음\",\"AI 데이터센터(5GW 1단계), KKR JV, 에코플랜트 잔여지분 취득 등 대규모 재투자가 환원 재원을 먼저 소진할 위험\",\"SK이노베이션(정유·화학·배터리)의 재무 부담이 지주사 지원 요구로 이어질 위험\",\"에코플랜트 이익의 상당 부분(자산 라이프사이클 부문)이 메모리 가격에 연동되어 하이닉스와 같은 방향으로 움직임\",\"11월 말 이후 단기 +24% 급등. 촉매(편입·환원 기대)가 이미 가격에 반영됨\"],\"versusAlternatives\":\"KODEX 200은 이미 SK하이닉스 비중이 크고, 패킷 lookThrough 기준 그룹북 내 SK 비중은 3.36%. SK를 직접 추가하면 하이닉스·메모리 군집 노출이 ETF 간접 노출과 겹쳐 쌓임(concentration 노트). SK는 하이닉스를 지분율 약 6.4%와 이중 할인을 거쳐 보유하는 셈이라, 메모리 노출을 원한다면 하이닉스나 ETF가 더 직접적이고 할인 변동 위험이 없음. 다른 지주(LG 등) 대비 SK의 우위는 자사주 20% 소각 규모와 에코플랜트 정리이며, 할인율(53%)은 지주 평균 수준이라 가격 우위는 크지 않음. 산업 노출로 설명되는 수익은 종목 선택 우위가 아니므로(#348/#351), 같은 노출의 ETF 혼합 대비 차별적 근거는 할인 축소 하나뿐. 그룹북은 #409에 따라 규칙대로 유지(FOLLOW_GROUP_REBALANCE)하고, 직접북 추가는 근거가 부족\",\"status\":\"OBSERVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"소각 후 발행·유통 주식수(임직원 보상용 자사주 수 포함)를 DART 자기주식 소각 결정 공시로 확인하고 희석 주식수 57.8백만주를 확정\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"3Q26 별도 순차입금과 회사 공시 NAV(2Q26 총NAV 91.1조원, 순차입금 8.5조원은 검색 스니펫으로만 확인)를 실적발표 원문으로 확인. 회사 NAV와 증권사 NAV(약 71조원) 차이의 원인 규명\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"에코플랜트 잔여지분(재무적투자자 보유분 포함) 취득 총비용을 DART 포괄적 주식교환 공시 원문으로 확인\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"신규 기업가치 제고 계획의 배당수입 전달률(배당수입 증가분 중 DPS·자사주로 쓰는 비율)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-03-31\"},{\"text\":\"FY2026 결산 DPS 공시\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-28\"},{\"text\":\"에코플랜트 주식교환 완료(교환일 2027-02-05) 및 반대주주 주식매수청구 규모\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-05\"}],\"cluster\":null,\"horizon\":\"24M (2028-12)\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02-10\",\"event\":\"FY2026 실적·결산 DPS 발표(예상 시점, 미확정), 전후로 신규 기업가치 제고 계획 발표 예상. 그 이전 일정: 2026-12-17 소규모 주식교환 반대주주 확정 기준일, 2027-01-04 자사주 소각 예정일, 2027-02-05 에코플랜트 교환일\"},\"sources\":[{\"title\":\"SK, 3분기 매출 41.3조·영업익 5조…한화투자증권 AI 수혜 본격화\",\"url\":\"https://www.thepowernews.co.kr/view.php?ud=202611171354538875de3f0aa1be_7\",\"publisher\":\"더파워 (한화투자증권 리포트 인용)\",\"published\":\"2026-11-17\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"한화證 SK, 상장 자회사 가치 하향 반영…목표가↓\",\"url\":\"https://m.news.nate.com/view/20261117n05872\",\"publisher\":\"아주경제 via 네이트\",\"published\":\"2026-11-17\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"6거래일 33% 뛴 뒤 숨 고른 SK…추가 상승 관건은 주주환원\",\"url\":\"https://www.etoday.co.kr/news/view/2657157\",\"publisher\":\"이투데이\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SK 55만5000원…SK에코플랜트 완전자회사화 추진\",\"url\":\"https://www.job-post.co.kr/news/articleView.html?idxno=242216\",\"publisher\":\"잡포스트\",\"published\":\"2026-12-01\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SK, 늘어나는 이익 주주와 나눈다…목표가 58만원 유지\",\"url\":\"https://news.nate.com/view/20261202n03660\",\"publisher\":\"매일경제 via 네이트\",\"published\":\"2026-12-02\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SK(주), 자사주 20.3% 소각...저평가 메리트 부각 기대-NH\",\"url\":\"https://www.smarttoday.co.kr/ko-kr/articles/104708\",\"publisher\":\"스마트투데이\",\"published\":\"2026-03-11\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SK, 자사주 소각 결정에 6%대 상승\",\"url\":\"https://www.hankyung.com/article/2026031129576\",\"publisher\":\"한국경제\",\"published\":\"2026-03-11\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"NH證 SK, AI·반도체 가치 재평가…목표가 79만→95만원\",\"url\":\"https://www.fnnews.com/news/202607070859175707\",\"publisher\":\"파이낸셜뉴스\",\"published\":\"2026-07-07\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SK㈜ 2026.2Q 실적발표 Earnings Briefing\",\"url\":\"http://www.skholdings.co.kr/_UPLOAD/PRES/d8e2ad9e-6ea3-4337-a43a-e532c6600c4e.pdf\",\"publisher\":\"SK㈜ IR\",\"published\":\"2026-08-14\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"SK스퀘어 76만1000원…주주환원 재원에 하이닉스 배당 반영\",\"url\":\"https://www.job-post.co.kr/news/articleView.html?idxno=243780\",\"publisher\":\"잡포스트\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[전날 애프터마켓] 삼전 낙폭 축소·SK하닉 추가 하락\",\"url\":\"https://www.etoday.co.kr/news/view/2657955\",\"publisher\":\"이투데이\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SK하이닉스, 주주환원 35조 더 남았다…매 분기 자사주 매입·소각\",\"url\":\"https://search.newspim.com/news/view/20261125001253\",\"publisher\":\"뉴스핌\",\"published\":\"2026-11-25\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SK, 에코플랜트 완전자회사 속도...자본시장법 막차 탄다\",\"url\":\"https://www.fetv.co.kr/news/articleView.html?idxno=314650\",\"publisher\":\"FETV\",\"published\":\"2026-12\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"(1) 회사 IR PDF(2Q26)는 압축 형식이라 본문을 직접 읽지 못했음. 총NAV 91.1조원, 순차입금 8.5조원, 주당 NAV 1,256,172원은 검색 색인 발췌로만 확인했으므로 primary 표시에도 불구하고 원문 재확인이 필요함. 회사 NAV(91.1조원, 비상장·브랜드를 높게 평가하고 소각 전 주식수 기준으로 추정)와 증권사 NAV(약 71조원)의 차이가 큼. 본 분석은 보수적으로 증권사 기반 약 73조원을 사용. (2) 3Q26 별도 배당수익의 절대액, 순차입금, SK스퀘어 지분율(32.1~32.2%)은 2차 출처. (3) FY2025 DPS 8,000원은 언론 보도 기준. (4) SK하이닉스 3Q26 영업이익의 원화 금액을 원문으로 확인하지 못해 F4의 observed를 null로 둠. (5) 기타 상장 자회사(SKC, SK네트웍스 등)와 투자자산 가치는 개별 확인하지 못하고 '기타'로 묶음. (6) KODEX 200의 기대수익은 추정하지 않았으므로 requiredToMatchEtf는 조건부 표로 제시. (7) 이 자산은 실질적으로 메모리·SK하이닉스 군집에 속하지만 패킷 cluster가 null이어서 null을 유지함. 군집 합산 판단 시 메모리 군집으로 취급할 것을 권고. (8) 패킷 industryMethod=BANK는 분류 오류로 보임\",\"changesVsPrior\":\"이전 판단 없음(priorThesis null, priorDecision GROUP_ONLY). 이번 판단은 OBSERVE로, 직접북 신규 편입은 보류하고 그룹북은 #409 규칙대로 FOLLOW_GROUP_REBALANCE를 유지(부정적 견해로 그룹북 구성원을 제외하지 않음). 사유: 기준 시나리오 24개월 수익 약 +10%로 동일 노출 ETF 대비 우위가 불분명하고, NAV가 경기 정점권의 메모리에 집중되어 있으며, 최근 사건(에코플랜트 편입, 환원 기대)은 #327에 따라 재분석 계기일 뿐 매수 근거가 아님. ret_12_1 레그의 모멘텀(+89%)은 그룹 수준의 증거로, 개별 종목 알파를 상속하지 않음(#400/#403)\"}",
+ "rawResponseSha256": "7960c91ba7caaf16458ab8095fbba0e6c113a109ed2cddb2bc151be9e582cdbf",
+ "runner": "claude-cli headless, web tools only, turns=19, reportedCostUsd=0.8689541000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T15:22:24+00:00",
+ "ticker": "034730.KS",
+ "valid": true
+}

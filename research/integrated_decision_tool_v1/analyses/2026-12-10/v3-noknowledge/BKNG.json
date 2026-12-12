@@ -1,0 +1,356 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "Travel demand (household income, airfare and route capacity, geopolitics) → room nights (+7% in Q3 2026) × ADR → gross bookings (+10% in Q3 2026, $54.5B) → × take rate (down about 15bp YoY, from flight mix and booking timing) → adjusted revenue (+9%, $9.8B) → operating leverage from fixed and marketing costs → adjusted EBITDA (+9%, $4.6B, 47.0% margin, Q3 being the seasonal peak) → FCF → buybacks (9M 2026 $9.5B, average share count down 7.5% YoY) → adjusted EPS (+17%, $4.66).",
+  "changesVsPrior": "The packet notes that BKNG was queued by a prior thesis, but it contains no content from that thesis (status, numbers, conditions). There is nothing to compare against, so changes are not stated. Facts that are new in this analysis: the Q3 2026 FTC charge ($1.0B), the Q4 slowdown guidance, and the stock at $155.42, down about 16% from about $186 in April 2026.",
+  "cluster": "consumer-internet / travel",
+  "conditions": [
+   {
+    "by": "2027-06-30",
+    "text": "The outcome of the FTC–Priceline matter: the settlement amount and any business-practice restrictions. It is already reflected in the bear case and the net debt assumption, so it does not block a purchase.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02-28",
+    "text": "FY2027 guidance (Q4 2026 results, February 2027): whether EPS growth in the low teens or better is maintained",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 12.7,
+   "metric": "Adjusted diluted EPS (company non-GAAP)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 12.24,
+   "requiredToMatchEtf": "Assume SPY returns about 22% over 24 months with its multiple held flat. That assumption is not verified; it reflects roughly 10–11% annual index EPS growth plus a 1.2% dividend. For BKNG to match it by 2028-12 at today's 12.7x forward multiple, it needs FY2029 adjusted EPS of about $15.1. That is a three-year CAGR of about 13% from FY2026's ~$10.45, roughly consistent with consensus FY2027 of $12.24 (+17%) followed by +11–12% a year. If the multiple compresses to 11x, the required EPS rises to about $17.4, a CAGR of about 18.5%. QQQ and SPMO carry higher multiples, so matching them would need either rerating or EPS growth above 15%."
+  },
+  "currentState": "Q3 2026 (reported 2026-11-03): room nights 345M (+7%), gross bookings $54.5B (+10%), reported revenue $8.9B (−1%, including a $900M FTC revenue reduction), adjusted revenue $9.8B (+9%), adjusted EBITDA $4.607B (+9%), adjusted EPS $4.66 (+17%, beating the $4.49 consensus), GAAP EPS $3.61. Diluted shares were 753M versus 814M a year earlier; 743.7M shares were outstanding on 2026-10-26. FY2026 guidance is high-single-digit growth in gross bookings, adjusted revenue and adjusted EBITDA, and low-to-mid-teens growth in adjusted EPS. FY2025 adjusted EPS was $228.06 pre-split, or $9.12 post-split. Consensus is FY2026 about $10.45 and FY2027 about $12.24, with the FY2027 figure revised down slightly over 30 days (from 12.37 to 12.23). On 9/30, cash and investments were $16.2B and total debt $20.06B; stockholders' equity is a $10.4B deficit because of buybacks. The FTC accrual of $1.0B sits in current liabilities. No settlement has been agreed, and the FTC may seek more than $1B.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "Share count fell 7.5% over the past year: diluted shares went from 814M to 753M on $9.5B of 9M 2026 buybacks. The $12.4B authorization remaining is about 11% of market value. Buybacks exceed FCF (9M FCF $7.8B, buybacks plus dividends above $10B), so the funding is partly debt and cash drawdown, and net debt widened from about $1.6B at year-end 2025 to about $3.8B. Annual buybacks therefore need to drop back to roughly FCF less dividends, about $8B, which implies an annual share-count reduction of about 5–6%. SBC dilution was not confirmed but is estimated at roughly 1% a year (unverified). Capex is about 3% of OCF, so little reinvestment is needed. The main growth investments are marketing (performance plus brand), AI and payments, and these run through the income statement as expenses. Management flagged higher planned strategic investment in Q4.",
+  "discovery": {
+   "routes": [
+    "INDEPENDENT_OR_PRIOR_THESIS"
+   ],
+   "whyDiscovered": "No scan route or quantitative position was supplied; the name came from the prior-thesis queue. That makes this a scheduled re-analysis, not a new signal. The adjusted EPS used here is company non-GAAP: it excludes the FTC revenue reduction and accrual ($1.0B, one-off) and equity investment gains and losses."
+  },
+  "evidenceSufficiency": "SUFFICIENT",
+  "expectationGap": "Management's long-term target is 15% annual adjusted EPS growth on at least 8% constant-currency growth in gross bookings and revenue. FY2025 delivered +22% and FY2026 is guided to low-to-mid teens. The stock prices in something closer to a deceleration. The gap is the market's skepticism about (1) a structural fall in Booking's share of distribution because of AI agents and (2) the durability of travel demand. The first has not shown up in the numbers yet: Q3 room nights accelerated from 5% to 7% and alternative accommodation listings grew 9%. The second is partly showing in the Q4 guidance of room nights +1–3%.",
+  "falsifiers": [
+   {
+    "checkAt": "Q1 2027 results (around 2027-04/05)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "Room nights YoY growth (quarterly)",
+    "observed": 7,
+    "observedDisclosedOn": "2026-11-03",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "BKNG quarterly earnings release (SEC 8-K)",
+    "threshold": 3,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "Each quarterly result (from 2027-02)",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "Take rate change (adjusted revenue / gross bookings, YoY)",
+    "observed": -15,
+    "observedDisclosedOn": "2026-11-03",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "BKNG earnings release and call",
+    "threshold": -50,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "bp"
+   },
+   {
+    "checkAt": "Q4 2026 10-K (2027-02)",
+    "comparator": ">",
+    "id": "F3",
+    "metric": "FTC matter cumulative recognized cost (settlement + accrual)",
+    "observed": 1.0,
+    "observedDisclosedOn": "2026-11-03",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "BKNG 10-Q/10-K contingencies note, FTC announcements",
+    "threshold": 2.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "Q2 2027 results (2027-07/08)",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "YoY decline in diluted weighted-average shares",
+    "observed": 7.5,
+    "observedDisclosedOn": "2026-11-03",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "BKNG earnings release",
+    "threshold": 3,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02 Q4 results",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "FY2027 adjusted EPS growth guidance (midpoint)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Q4 2026 earnings release and call",
+    "threshold": 8,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "24M (to 2028-12)",
+  "horizonView": {
+   "12": "Depends on whether the FY2027 EPS of about $12.2 is delivered and 2028 guidance holds. At constant multiples, the expected return is EPS growth plus dividend, about 15–18% (ANALYST_HYPOTHESIS).",
+   "24": "Best horizon. It runs past the demand trough and the FTC settlement and gives buybacks time to compound share-count shrinkage. The base case is +34%, about 15.8% a year, and +21% even with no rerating.",
+   "36": "Value keeps compounding if the long-term 15% EPS target holds. Whether AI agents structurally change distribution becomes clear within this horizon, so uncertainty widens on both sides.",
+   "6": "Only a 6-month window, so Q4 2026 room nights of +1–3%, the FY2027 guidance (February 2027) and the FTC resolution drive the outcome. Expect a sentiment-driven range; this is too short to capture value.",
+   "60": "The key question is OTAs' distribution share in an AI-agent world. Current numbers cannot settle it."
+  },
+  "industryMethod": "GENERIC (online travel platform). This follows the packet's industryMethodGuide. Revenue drivers are room nights, gross bookings and take rate (adjusted revenue as a share of gross bookings). Margins are measured by adjusted EBITDA margin. Capital intensity is low: capex was $251M over 9M 2026 against OCF of $8,071M. Shareholder cash is FCF, with merchant working-capital float and SBC noted separately and the one-off FTC cost handled on its own. The balance sheet is gross debt of $20.1B, cash and investments of $16.2B, and an FTC accrual of $1.0B. Valuation uses the end of the 24-month period, 2028-12, as the price point: FY2029 adjusted EPS × forward P/E + net cash per share at period end (negative) + cumulative dividends. All per-share figures are after the 25:1 split of 2026-04-02.",
+  "industryStructure": "Global OTA hotel and accommodation distribution is effectively an oligopoly with Expedia, with Airbnb competing in alternative accommodations. Booking.com leads hotel supply in Europe, where it holds the largest share. The main risks are (1) dependence on Google search and paid marketing; (2) the possibility that horizontal AI agents from LLM providers capture the starting point of the customer journey (management says LLM referrals are still \"significantly less than 1%\" of room nights but growing); (3) regulation, including the EU DMA designation as a gatekeeper, parity-clause rulings in individual countries and the US FTC matter. Hotel chains' push toward direct bookings is a long-running source of tension.",
+  "knowledgeApplied": [],
+  "mechanism": "Booking matches travelers with accommodation suppliers through a two-sided network. Booking.com has about 37% of its room nights in alternative accommodations, and the group also includes Priceline, Agoda, KAYAK and OpenTable. It earns commission and merchant margin on bookings, with a take rate of roughly 18% of gross bookings. Merchant bookings are about 75% of gross bookings, so payments revenue and working-capital float are growing. Revenue is driven by room night volume, ADR (average daily rate) and take rate. The cost base is mainly marketing (performance ads such as Google) and fixed costs. The Transformation Program targets $650M of annualized savings in 2027.",
+  "name": "Booking Holdings Inc.",
+  "nextEvent": {
+   "date": "2027-02 (late February expected; date not confirmed)",
+   "event": "Q4 and full-year 2026 results, plus FY2027 outlook"
+  },
+  "peerComparison": "Expedia (EXPE), Q3 2026: gross bookings $34.0B (+11%), revenue $4.94B (+12%), adjusted EPS $9.39 (+24%), Q4 gross bookings guidance +3–5%, stock about $293 after a post-earnings drop. BKNG, Q3 2026: gross bookings $54.5B (+10%), adjusted revenue +9%, adjusted EPS +17%, Q4 gross bookings +2–4%. Growth rates are similar, and Expedia benefits from B2B (+23%). BKNG has an adjusted EBITDA margin of 47% in Q3 and dominant hotel supply in Europe, compared with Expedia's leverage to US and B2B. BKNG's strengths are larger scale, a higher take rate and more consistent buybacks (9M $9.5B against Expedia's $0.58B in Q3). Its weaknesses are the FTC risk tied to Priceline and greater exposure to EU regulation. Expedia's forward P/E was not confirmed, so the two could not be compared on the same multiple; that comparison is incomplete.",
+  "priceRef": {
+   "close": 155.42,
+   "currency": "USD",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "$155.42 is 12.7x FY2027 consensus adjusted EPS and about 14.9x FY2026. That is well below the average forward P/E over the past five years, which secondary sources put above 25x. The price implies (a) EPS growth falling to high single digits after 2027, or (b) the market pricing in a permanent discount for AI-agent disintermediation, regulatory risk (FTC and DMA) and a peaking travel cycle. With constant shares and a flat multiple, an FCF yield of about 7.9% plus the buyback effect would deliver around 10% a year even with low growth.",
+  "risks": [
+   "FTC: no settlement yet, and the FTC may seek more than $1B; similar claims could follow in other jurisdictions (10-Q Note 13).",
+   "Horizontal AI agents (LLM providers) or Google could take over the starting point of travel search and erode take rate and marketing efficiency.",
+   "Slowing travel demand: Q4 room nights +1–3%, adjusted EBITDA flat, Middle East disruption, high airfares and reduced route capacity.",
+   "Europe is the largest market, so the EU DMA and parity-clause regulation in individual countries matter.",
+   "Buybacks exceed FCF, widening net debt. In a demand shock, merchant working capital could reverse.",
+   "FX: a stronger dollar hurts reported growth, with Q4 FX expected to cost about 2 points."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "International travel stays weak into 2027 (room nights +2–4%) and the take rate falls 20–30bp a year from AI channels and higher marketing costs. Adjusted EPS grows about 6% a year from FY2026's $10.45, including the buyback effect. The FTC settlement reaches about $2B and debt-funded buybacks widen net debt to about −$8 per share. The dividend stays at $0.42 for 9 payments.",
+    "cumulativeDistributionsPerShare": 3.78,
+    "horizonMonths": 24,
+    "impliedPrice": 128.4,
+    "impliedTotalReturn": -0.15,
+    "metric": "Adjusted diluted EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 12.4,
+    "multiple": 11.0,
+    "multipleBasis": "About 13% below today's NTM 12.7x. Assumes the discount persists because AI-agent disintermediation starts to show in the numbers. BKNG's forward P/E has rarely fallen below 12x in its own history, and this figure was not checked against primary data.",
+    "name": "bear",
+    "netCashPerShare": -8.0
+   },
+   {
+    "assumptions": "Demand bottoms in H1 2027 (management says the 1H27 on-the-book data \"looks healthy\") and room nights grow 5–6% a year. Gross bookings grow 7–8% and the take rate is flat. The $650M Transformation savings offset reinvestment, keeping margins flat to slightly higher. Shares shrink about 5% a year. Adjusted EPS goes from FY26 $10.45 to FY27 about $12.2 (consensus), FY28 about $13.6 and FY29 about $15.0, a CAGR of about 13%. The FTC settlement is about $1–1.5B. Dividends rise about 9% a year: $0.42 in December 2026, $0.46×4 in 2027 and $0.50×4 in 2028.",
+    "cumulativeDistributionsPerShare": 4.26,
+    "horizonMonths": 24,
+    "impliedPrice": 204.0,
+    "impliedTotalReturn": 0.34,
+    "metric": "Adjusted diluted EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 15.0,
+    "multiple": 14.0,
+    "multipleBasis": "A slight rerating from today's NTM 12.7x and today's FY2026 14.9x. Still far below the five-year average forward P/E, which secondary sources put above 25x. If EPS growth holds at around 13%, the market is unlikely to keep pricing BKNG as a low-growth stock, but no full rerating is assumed.",
+    "name": "base",
+    "netCashPerShare": -6.0
+   },
+   {
+    "assumptions": "Travel demand recovers in 2027, with room nights +7–8% and continued growth in alternative accommodations and Connected Trip. AI agents become a new distribution channel, as management argues, and marketing efficiency improves. The long-term 15% EPS target is beaten, giving a CAGR of about 16%. The FTC matter settles at the accrued $1B.",
+    "cumulativeDistributionsPerShare": 4.26,
+    "horizonMonths": 24,
+    "impliedPrice": 288.4,
+    "impliedTotalReturn": 0.883,
+    "metric": "Adjusted diluted EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 16.3,
+    "multiple": 18.0,
+    "multipleBasis": "Still well below the five-year average of 20x+, and about where the stock traded in April 2026 (about $186, 17x FY2026). AI agents strengthen OTAs and the overhang lifts.",
+    "name": "bull",
+    "netCashPerShare": -5.0
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 9.15,
+   "basis": "The packet gives FY25 capex of $322M, about 3.4% of OCF, which implies OCF of about $9.47B and FCF of about $9.15B. Neither figure was checked directly against a primary source. 9M 2026 FCF was $7,820M (+2%, primary source), and Q3 alone was $1,069M (−22%). Because 75% of bookings are merchant, part of the FCF is supplier-payable float, so a slowdown can reverse working capital. SBC was not confirmed and has not been deducted. The FTC payment, expected at about $1B, is a one-off and is reflected in period-end net debt. FY25 FCF of $9.15B divided by 745M shares is about $12.3 per share, an FCF yield of about 7.9% before SBC deduction.",
+   "metric": "Free cash flow (OCF − capex), before SBC and working-capital adjustments",
+   "unit": "USD bn (FY2025, estimated)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-10",
+    "primary": true,
+    "published": "2026-11-03",
+    "publisher": "Booking Holdings / SEC",
+    "title": "Booking Holdings Reports Third Quarter 2026 Financial Results (Form 8-K Ex.99)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001075531/000107553126000044/q3-26bkngearningsrelease.htm"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": true,
+    "published": "2026-11-03",
+    "publisher": "Booking Holdings IR",
+    "title": "Booking Holdings Q3 2026 Earnings Release (PDF)",
+    "url": "https://s25.q4cdn.com/383369491/files/content_files/BKNG-Q3-2026-Earnings-Release.pdf"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": true,
+    "published": "2026-11-03",
+    "publisher": "Booking Holdings IR",
+    "title": "BKNG 3Q26 Form 10-Q",
+    "url": "https://s25.q4cdn.com/383369491/files/content_files/BKNG-3Q26-10Q.pdf"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": true,
+    "published": "2026-02-18",
+    "publisher": "Booking Holdings IR",
+    "title": "Q4 25 BKNG Earnings Release",
+    "url": "https://s201.q4cdn.com/865305287/files/doc_financials/2025/q4/Q4-25-BKNG-Earnings-Release.pdf"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "The Motley Fool",
+    "title": "Booking Holdings (BKNG) Q3 2026 Earnings Call Transcript",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/11/04/booking-holdings-bkng-q3-2026-earnings-call-transcript/"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-03",
+    "publisher": "Skift",
+    "title": "Booking takes $1 billion hit over possible FTC settlement",
+    "url": "https://skift.com/2026/11/03/booking-takes-1-billion-hit-over-possible-ftc-settlement-sees-mixed-travel-market/"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-24",
+    "publisher": "Settlement Insight",
+    "title": "Priceline Lawsuit: FTC Case, $1 Billion Set Aside, No Claims Yet",
+    "url": "https://settlementinsight.com/priceline-lawsuit"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "Yahoo Finance",
+    "title": "Booking Holdings Analyst Estimates",
+    "url": "https://finance.yahoo.com/quote/BKNG/analysis/"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12-03",
+    "publisher": "Trefis",
+    "title": "Booking Holdings (BKNG) valuation data",
+    "url": "https://www.trefis.com/data/companies/BKNG"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-04-16",
+    "publisher": "TIKR",
+    "title": "Booking Holdings Stock Is Flat for a Year While EPS Growth Hit 22%",
+    "url": "https://www.tikr.com/blog/booking-holdings-stock-is-flat-for-a-year-while-eps-growth-hit-22-whats-next"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-02",
+    "publisher": "Yahoo Finance / Motley Fool",
+    "title": "Booking Holdings announces massive 25-for-1 stock split",
+    "url": "https://finance.yahoo.com/news/booking-holdings-announces-massive-25-210101657.html"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": true,
+    "published": "2026-11-04",
+    "publisher": "Expedia Group / SEC",
+    "title": "Expedia Group Reports Third Quarter 2026 Results (Form 8-K)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001324424/000132442426000059/earningsrelease-q32026.htm"
+   }
+  ],
+  "status": "SUPPORT",
+  "strengtheners": [
+   "Q3 2026 room night growth accelerated from 5% in Q2 to 7%, and alternative accommodation listings grew 9%. There is no numerical sign of AI disintermediation yet.",
+   "The $650M Transformation Program run-rate savings in 2027 and Connected Trip growth of about 20% support margins.",
+   "The share count is falling about 7.5% a year, a structural boost to per-share metrics, with $12.4B of authorization remaining.",
+   "The H1 2027 on-the-book data \"looks healthy,\" per management on the Q3 call.",
+   "At 12.7x NTM and a pre-SBC FCF yield of about 7.9%, the valuation is at the low end of the company's own history."
+  ],
+  "structuralVsCyclical": "Structural factors: (a) scale on both sides of the network and the merchant/payments model, plus Connected Trip, which grew almost 20% and is now a low-double-digit share of transactions; (b) a high-ROIC, low-capex model with buybacks shrinking the share count by about 7.5% a year; (c) the potential reshaping of distribution by AI agents, which could cut either way. Cyclical factors: management described moderating international travel demand at the end of Q3 and an October hit from Middle East disruption, higher airfares and reduced route capacity. Q4 guidance is room nights +1–3% and adjusted EBITDA about flat. Travel spending is discretionary, so recessions hit it directly.",
+  "ticker": "BKNG",
+  "uncertainty": "(1) FY2026–2027 EPS consensus comes from secondary aggregators (Yahoo, Trefis), which differ by about 1–2%. No FY2028–2029 consensus was found; those figures are analyst assumptions. (2) The five-year average forward P/E (\"above 25x\") is a single secondary source (TIKR) and was not checked against primary data. (3) It was not confirmed whether adjusted EPS excludes SBC, nor what SBC was. (4) FY2025 OCF and FCF are inferred from the packet's capex ratio, not checked in the primary 10-K. (5) The SPY, QQQ and SPMO expected returns and BKNG's weights in them were not verified. (6) No settlement has been agreed in the FTC matter, so the final cost is unknown. (7) Expedia's forward P/E was not confirmed, so the peer valuation comparison is incomplete. (8) Net debt per share uses cash and investments of $16.2B, debt of $20.06B and 745M shares, and the FTC cash outflow (about $1B) is an assumed timing.",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "If today's NTM multiple of 12.7x is held to 2028-12, FY2029 EPS of $15.0 × 12.7 = $190.5, less net debt of $6 per share, plus cumulative dividends of $4.26, gives +21.5% over 24 months, about 10.2% a year. That is roughly in line with the assumed SPY return of about 22% (unverified), not clearly better. Without rerating, the excess return depends on EPS growth (13%+) and buybacks continuing. The edge over ETFs comes from being priced at the bottom of the multiple range, which limits downside to −15% in the bear case, and from the option of a modest rerating to 14x.",
+  "versusAlternatives": "Against SPY (index forward P/E around 20x+, not verified), BKNG trades at about 12.7x with EPS growth expected in the low-to-mid teens, so it earns more per dollar of earnings and grows faster. It also carries single-stock and regulatory/AI risk. Look-through weight is small: roughly 0.2–0.3% of SPY and about 0.7% of QQQ (estimates, not verified). Holding the ETFs therefore gives almost no BKNG exposure, so owning it directly adds independent value exposure. Versus QQQ, which is concentrated in large tech at higher multiples, BKNG adds diversification as a lower-multiple consumer-internet name. Versus SPMO, a momentum strategy, BKNG has lagged for a year and is unlikely to be in it; the two diverge in style. Relative to the alternatives, BKNG offers a margin of safety at constant multiples, with the 24-month base case at +34% against about 22% assumed for SPY. The trade-off is a bear case of −15%, which argues for keeping the weight at core-plus-satellite size."
+ },
+ "asOf": "2026-12-10",
+ "diffVsPrior": {
+  "priorStatus": "SUPPORT",
+  "priorSufficiency": "SUFFICIENT",
+  "status": "SUPPORT",
+  "statusChanged": false,
+  "sufficiency": "SUFFICIENT"
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "facts": {
+   "discovery": [
+    {
+     "note": "no scan route; queued by prior thesis",
+     "route": "INDEPENDENT_OR_PRIOR_THESIS"
+    }
+   ],
+   "quantPosition": null,
+   "verifiedFacts": []
+  },
+  "industryMethod": "GENERIC(온라인 여행 플랫폼). 근거는 다섯 가지다. 매출 동인(room nights, gross bookings, take rate), 마진 구조(조정 EBITDA 마진), 자본 집약도(FY25 capex $3.22억으로 OCF의 약 3.4%), 주주현금(OCF에서 운전자본 변동·capex·SBC를 빼고 FTC 발생액은 따로 처리), 재무구조(순부채와 FTC 부채)다. 밸류에이션은 v2 규약을 따른다. 24개월 뒤인 2028-12 시점의 forward(FY2029) 조정 EPS에 forward P/E를 곱하고, 기간 말 순현금(음수)과 누적 배당을 더한다. 숫자는 모두 2026-04-02 25:1 액면분할 이후 기준이다.",
+  "name": "Booking",
+  "priceRef": {
+   "close": 155.42,
+   "currency": "USD",
+   "date": "2026-12-09",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v3-noknowledge",
+  "ticker": "BKNG"
+ },
+ "packetSha256": "9f2242bcc3e37fdcb2c2bb4ae73e03c307b111890508dfc8959402a84045356d",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"BKNG\",\"name\":\"Booking Holdings Inc.\",\"asOf\":\"2026-12-10\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":155.42,\"currency\":\"USD\"},\"industryMethod\":\"GENERIC (online travel platform). This follows the packet's industryMethodGuide. Revenue drivers are room nights, gross bookings and take rate (adjusted revenue as a share of gross bookings). Margins are measured by adjusted EBITDA margin. Capital intensity is low: capex was $251M over 9M 2026 against OCF of $8,071M. Shareholder cash is FCF, with merchant working-capital float and SBC noted separately and the one-off FTC cost handled on its own. The balance sheet is gross debt of $20.1B, cash and investments of $16.2B, and an FTC accrual of $1.0B. Valuation uses the end of the 24-month period, 2028-12, as the price point: FY2029 adjusted EPS × forward P/E + net cash per share at period end (negative) + cumulative dividends. All per-share figures are after the 25:1 split of 2026-04-02.\",\"mechanism\":\"Booking matches travelers with accommodation suppliers through a two-sided network. Booking.com has about 37% of its room nights in alternative accommodations, and the group also includes Priceline, Agoda, KAYAK and OpenTable. It earns commission and merchant margin on bookings, with a take rate of roughly 18% of gross bookings. Merchant bookings are about 75% of gross bookings, so payments revenue and working-capital float are growing. Revenue is driven by room night volume, ADR (average daily rate) and take rate. The cost base is mainly marketing (performance ads such as Google) and fixed costs. The Transformation Program targets $650M of annualized savings in 2027.\",\"chain\":\"Travel demand (household income, airfare and route capacity, geopolitics) → room nights (+7% in Q3 2026) × ADR → gross bookings (+10% in Q3 2026, $54.5B) → × take rate (down about 15bp YoY, from flight mix and booking timing) → adjusted revenue (+9%, $9.8B) → operating leverage from fixed and marketing costs → adjusted EBITDA (+9%, $4.6B, 47.0% margin, Q3 being the seasonal peak) → FCF → buybacks (9M 2026 $9.5B, average share count down 7.5% YoY) → adjusted EPS (+17%, $4.66).\",\"industryStructure\":\"Global OTA hotel and accommodation distribution is effectively an oligopoly with Expedia, with Airbnb competing in alternative accommodations. Booking.com leads hotel supply in Europe, where it holds the largest share. The main risks are (1) dependence on Google search and paid marketing; (2) the possibility that horizontal AI agents from LLM providers capture the starting point of the customer journey (management says LLM referrals are still \\\"significantly less than 1%\\\" of room nights but growing); (3) regulation, including the EU DMA designation as a gatekeeper, parity-clause rulings in individual countries and the US FTC matter. Hotel chains' push toward direct bookings is a long-running source of tension.\",\"structuralVsCyclical\":\"Structural factors: (a) scale on both sides of the network and the merchant/payments model, plus Connected Trip, which grew almost 20% and is now a low-double-digit share of transactions; (b) a high-ROIC, low-capex model with buybacks shrinking the share count by about 7.5% a year; (c) the potential reshaping of distribution by AI agents, which could cut either way. Cyclical factors: management described moderating international travel demand at the end of Q3 and an October hit from Middle East disruption, higher airfares and reduced route capacity. Q4 guidance is room nights +1–3% and adjusted EBITDA about flat. Travel spending is discretionary, so recessions hit it directly.\",\"currentState\":\"Q3 2026 (reported 2026-11-03): room nights 345M (+7%), gross bookings $54.5B (+10%), reported revenue $8.9B (−1%, including a $900M FTC revenue reduction), adjusted revenue $9.8B (+9%), adjusted EBITDA $4.607B (+9%), adjusted EPS $4.66 (+17%, beating the $4.49 consensus), GAAP EPS $3.61. Diluted shares were 753M versus 814M a year earlier; 743.7M shares were outstanding on 2026-10-26. FY2026 guidance is high-single-digit growth in gross bookings, adjusted revenue and adjusted EBITDA, and low-to-mid-teens growth in adjusted EPS. FY2025 adjusted EPS was $228.06 pre-split, or $9.12 post-split. Consensus is FY2026 about $10.45 and FY2027 about $12.24, with the FY2027 figure revised down slightly over 30 days (from 12.37 to 12.23). On 9/30, cash and investments were $16.2B and total debt $20.06B; stockholders' equity is a $10.4B deficit because of buybacks. The FTC accrual of $1.0B sits in current liabilities. No settlement has been agreed, and the FTC may seek more than $1B.\",\"shareholderCash\":{\"metric\":\"Free cash flow (OCF − capex), before SBC and working-capital adjustments\",\"annualValue\":9.15,\"unit\":\"USD bn (FY2025, estimated)\",\"basis\":\"The packet gives FY25 capex of $322M, about 3.4% of OCF, which implies OCF of about $9.47B and FCF of about $9.15B. Neither figure was checked directly against a primary source. 9M 2026 FCF was $7,820M (+2%, primary source), and Q3 alone was $1,069M (−22%). Because 75% of bookings are merchant, part of the FCF is supplier-payable float, so a slowdown can reverse working capital. SBC was not confirmed and has not been deducted. The FTC payment, expected at about $1B, is a one-off and is reflected in period-end net debt. FY25 FCF of $9.15B divided by 745M shares is about $12.3 per share, an FCF yield of about 7.9% before SBC deduction.\"},\"currentImplied\":{\"metric\":\"Adjusted diluted EPS (company non-GAAP)\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":12.24,\"impliedMultiple\":12.7,\"requiredToMatchEtf\":\"Assume SPY returns about 22% over 24 months with its multiple held flat. That assumption is not verified; it reflects roughly 10–11% annual index EPS growth plus a 1.2% dividend. For BKNG to match it by 2028-12 at today's 12.7x forward multiple, it needs FY2029 adjusted EPS of about $15.1. That is a three-year CAGR of about 13% from FY2026's ~$10.45, roughly consistent with consensus FY2027 of $12.24 (+17%) followed by +11–12% a year. If the multiple compresses to 11x, the required EPS rises to about $17.4, a CAGR of about 18.5%. QQQ and SPMO carry higher multiples, so matching them would need either rerating or EPS growth above 15%.\"},\"priceRequires\":\"$155.42 is 12.7x FY2027 consensus adjusted EPS and about 14.9x FY2026. That is well below the average forward P/E over the past five years, which secondary sources put above 25x. The price implies (a) EPS growth falling to high single digits after 2027, or (b) the market pricing in a permanent discount for AI-agent disintermediation, regulatory risk (FTC and DMA) and a peaking travel cycle. With constant shares and a flat multiple, an FCF yield of about 7.9% plus the buyback effect would deliver around 10% a year even with low growth.\",\"expectationGap\":\"Management's long-term target is 15% annual adjusted EPS growth on at least 8% constant-currency growth in gross bookings and revenue. FY2025 delivered +22% and FY2026 is guided to low-to-mid teens. The stock prices in something closer to a deceleration. The gap is the market's skepticism about (1) a structural fall in Booking's share of distribution because of AI agents and (2) the durability of travel demand. The first has not shown up in the numbers yet: Q3 room nights accelerated from 5% to 7% and alternative accommodation listings grew 9%. The second is partly showing in the Q4 guidance of room nights +1–3%.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"Share count fell 7.5% over the past year: diluted shares went from 814M to 753M on $9.5B of 9M 2026 buybacks. The $12.4B authorization remaining is about 11% of market value. Buybacks exceed FCF (9M FCF $7.8B, buybacks plus dividends above $10B), so the funding is partly debt and cash drawdown, and net debt widened from about $1.6B at year-end 2025 to about $3.8B. Annual buybacks therefore need to drop back to roughly FCF less dividends, about $8B, which implies an annual share-count reduction of about 5–6%. SBC dilution was not confirmed but is estimated at roughly 1% a year (unverified). Capex is about 3% of OCF, so little reinvestment is needed. The main growth investments are marketing (performance plus brand), AI and payments, and these run through the income statement as expenses. Management flagged higher planned strategic investment in Q4.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"Adjusted diluted EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":12.4,\"multiple\":11.0,\"multipleBasis\":\"About 13% below today's NTM 12.7x. Assumes the discount persists because AI-agent disintermediation starts to show in the numbers. BKNG's forward P/E has rarely fallen below 12x in its own history, and this figure was not checked against primary data.\",\"netCashPerShare\":-8.0,\"cumulativeDistributionsPerShare\":3.78,\"impliedPrice\":128.4,\"impliedTotalReturn\":-0.150,\"assumptions\":\"International travel stays weak into 2027 (room nights +2–4%) and the take rate falls 20–30bp a year from AI channels and higher marketing costs. Adjusted EPS grows about 6% a year from FY2026's $10.45, including the buyback effect. The FTC settlement reaches about $2B and debt-funded buybacks widen net debt to about −$8 per share. The dividend stays at $0.42 for 9 payments.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"Adjusted diluted EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":15.0,\"multiple\":14.0,\"multipleBasis\":\"A slight rerating from today's NTM 12.7x and today's FY2026 14.9x. Still far below the five-year average forward P/E, which secondary sources put above 25x. If EPS growth holds at around 13%, the market is unlikely to keep pricing BKNG as a low-growth stock, but no full rerating is assumed.\",\"netCashPerShare\":-6.0,\"cumulativeDistributionsPerShare\":4.26,\"impliedPrice\":204.0,\"impliedTotalReturn\":0.340,\"assumptions\":\"Demand bottoms in H1 2027 (management says the 1H27 on-the-book data \\\"looks healthy\\\") and room nights grow 5–6% a year. Gross bookings grow 7–8% and the take rate is flat. The $650M Transformation savings offset reinvestment, keeping margins flat to slightly higher. Shares shrink about 5% a year. Adjusted EPS goes from FY26 $10.45 to FY27 about $12.2 (consensus), FY28 about $13.6 and FY29 about $15.0, a CAGR of about 13%. The FTC settlement is about $1–1.5B. Dividends rise about 9% a year: $0.42 in December 2026, $0.46×4 in 2027 and $0.50×4 in 2028.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"Adjusted diluted EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":16.3,\"multiple\":18.0,\"multipleBasis\":\"Still well below the five-year average of 20x+, and about where the stock traded in April 2026 (about $186, 17x FY2026). AI agents strengthen OTAs and the overhang lifts.\",\"netCashPerShare\":-5.0,\"cumulativeDistributionsPerShare\":4.26,\"impliedPrice\":288.4,\"impliedTotalReturn\":0.883,\"assumptions\":\"Travel demand recovers in 2027, with room nights +7–8% and continued growth in alternative accommodations and Connected Trip. AI agents become a new distribution channel, as management argues, and marketing efficiency improves. The long-term 15% EPS target is beaten, giving a CAGR of about 16%. The FTC matter settles at the accrued $1B.\"}],\"horizonView\":{\"6\":\"Only a 6-month window, so Q4 2026 room nights of +1–3%, the FY2027 guidance (February 2027) and the FTC resolution drive the outcome. Expect a sentiment-driven range; this is too short to capture value.\",\"12\":\"Depends on whether the FY2027 EPS of about $12.2 is delivered and 2028 guidance holds. At constant multiples, the expected return is EPS growth plus dividend, about 15–18% (ANALYST_HYPOTHESIS).\",\"24\":\"Best horizon. It runs past the demand trough and the FTC settlement and gives buybacks time to compound share-count shrinkage. The base case is +34%, about 15.8% a year, and +21% even with no rerating.\",\"36\":\"Value keeps compounding if the long-term 15% EPS target holds. Whether AI agents structurally change distribution becomes clear within this horizon, so uncertainty widens on both sides.\",\"60\":\"The key question is OTAs' distribution share in an AI-agent world. Current numbers cannot settle it.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"Room nights YoY growth (quarterly)\",\"comparator\":\"<\",\"threshold\":3,\"unit\":\"%\",\"source\":\"BKNG quarterly earnings release (SEC 8-K)\",\"checkAt\":\"Q1 2027 results (around 2027-04/05)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":7,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-03\"},{\"id\":\"F2\",\"metric\":\"Take rate change (adjusted revenue / gross bookings, YoY)\",\"comparator\":\"<\",\"threshold\":-50,\"unit\":\"bp\",\"source\":\"BKNG earnings release and call\",\"checkAt\":\"Each quarterly result (from 2027-02)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":-15,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-03\"},{\"id\":\"F3\",\"metric\":\"FTC matter cumulative recognized cost (settlement + accrual)\",\"comparator\":\">\",\"threshold\":2.5,\"unit\":\"USD bn\",\"source\":\"BKNG 10-Q/10-K contingencies note, FTC announcements\",\"checkAt\":\"Q4 2026 10-K (2027-02)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1.0,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-03\"},{\"id\":\"F4\",\"metric\":\"YoY decline in diluted weighted-average shares\",\"comparator\":\"<\",\"threshold\":3,\"unit\":\"%\",\"source\":\"BKNG earnings release\",\"checkAt\":\"Q2 2027 results (2027-07/08)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":7.5,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-03\"},{\"id\":\"F5\",\"metric\":\"FY2027 adjusted EPS growth guidance (midpoint)\",\"comparator\":\"<\",\"threshold\":8,\"unit\":\"%\",\"source\":\"Q4 2026 earnings release and call\",\"checkAt\":\"2027-02 Q4 results\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"Q3 2026 room night growth accelerated from 5% in Q2 to 7%, and alternative accommodation listings grew 9%. There is no numerical sign of AI disintermediation yet.\",\"The $650M Transformation Program run-rate savings in 2027 and Connected Trip growth of about 20% support margins.\",\"The share count is falling about 7.5% a year, a structural boost to per-share metrics, with $12.4B of authorization remaining.\",\"The H1 2027 on-the-book data \\\"looks healthy,\\\" per management on the Q3 call.\",\"At 12.7x NTM and a pre-SBC FCF yield of about 7.9%, the valuation is at the low end of the company's own history.\"],\"risks\":[\"FTC: no settlement yet, and the FTC may seek more than $1B; similar claims could follow in other jurisdictions (10-Q Note 13).\",\"Horizontal AI agents (LLM providers) or Google could take over the starting point of travel search and erode take rate and marketing efficiency.\",\"Slowing travel demand: Q4 room nights +1–3%, adjusted EBITDA flat, Middle East disruption, high airfares and reduced route capacity.\",\"Europe is the largest market, so the EU DMA and parity-clause regulation in individual countries matter.\",\"Buybacks exceed FCF, widening net debt. In a demand shock, merchant working capital could reverse.\",\"FX: a stronger dollar hurts reported growth, with Q4 FX expected to cost about 2 points.\"],\"versusAlternatives\":\"Against SPY (index forward P/E around 20x+, not verified), BKNG trades at about 12.7x with EPS growth expected in the low-to-mid teens, so it earns more per dollar of earnings and grows faster. It also carries single-stock and regulatory/AI risk. Look-through weight is small: roughly 0.2–0.3% of SPY and about 0.7% of QQQ (estimates, not verified). Holding the ETFs therefore gives almost no BKNG exposure, so owning it directly adds independent value exposure. Versus QQQ, which is concentrated in large tech at higher multiples, BKNG adds diversification as a lower-multiple consumer-internet name. Versus SPMO, a momentum strategy, BKNG has lagged for a year and is unlikely to be in it; the two diverge in style. Relative to the alternatives, BKNG offers a margin of safety at constant multiples, with the 24-month base case at +34% against about 22% assumed for SPY. The trade-off is a bear case of −15%, which argues for keeping the weight at core-plus-satellite size.\",\"status\":\"SUPPORT\",\"evidenceSufficiency\":\"SUFFICIENT\",\"conditions\":[{\"text\":\"The outcome of the FTC–Priceline matter: the settlement amount and any business-practice restrictions. It is already reflected in the bear case and the net debt assumption, so it does not block a purchase.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"},{\"text\":\"FY2027 guidance (Q4 2026 results, February 2027): whether EPS growth in the low teens or better is maintained\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-28\"}],\"cluster\":\"consumer-internet / travel\",\"horizon\":\"24M (to 2028-12)\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02 (late February expected; date not confirmed)\",\"event\":\"Q4 and full-year 2026 results, plus FY2027 outlook\"},\"sources\":[{\"title\":\"Booking Holdings Reports Third Quarter 2026 Financial Results (Form 8-K Ex.99)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0001075531/000107553126000044/q3-26bkngearningsrelease.htm\",\"publisher\":\"Booking Holdings / SEC\",\"published\":\"2026-11-03\",\"accessed\":\"2026-12-10\",\"primary\":true},{\"title\":\"Booking Holdings Q3 2026 Earnings Release (PDF)\",\"url\":\"https://s25.q4cdn.com/383369491/files/content_files/BKNG-Q3-2026-Earnings-Release.pdf\",\"publisher\":\"Booking Holdings IR\",\"published\":\"2026-11-03\",\"accessed\":\"2026-12-10\",\"primary\":true},{\"title\":\"BKNG 3Q26 Form 10-Q\",\"url\":\"https://s25.q4cdn.com/383369491/files/content_files/BKNG-3Q26-10Q.pdf\",\"publisher\":\"Booking Holdings IR\",\"published\":\"2026-11-03\",\"accessed\":\"2026-12-10\",\"primary\":true},{\"title\":\"Q4 25 BKNG Earnings Release\",\"url\":\"https://s201.q4cdn.com/865305287/files/doc_financials/2025/q4/Q4-25-BKNG-Earnings-Release.pdf\",\"publisher\":\"Booking Holdings IR\",\"published\":\"2026-02-18\",\"accessed\":\"2026-12-10\",\"primary\":true},{\"title\":\"Booking Holdings (BKNG) Q3 2026 Earnings Call Transcript\",\"url\":\"https://www.fool.com/earnings/call-transcripts/2026/11/04/booking-holdings-bkng-q3-2026-earnings-call-transcript/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Booking takes $1 billion hit over possible FTC settlement\",\"url\":\"https://skift.com/2026/11/03/booking-takes-1-billion-hit-over-possible-ftc-settlement-sees-mixed-travel-market/\",\"publisher\":\"Skift\",\"published\":\"2026-11-03\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Priceline Lawsuit: FTC Case, $1 Billion Set Aside, No Claims Yet\",\"url\":\"https://settlementinsight.com/priceline-lawsuit\",\"publisher\":\"Settlement Insight\",\"published\":\"2026-11-24\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Booking Holdings Analyst Estimates\",\"url\":\"https://finance.yahoo.com/quote/BKNG/analysis/\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Booking Holdings (BKNG) valuation data\",\"url\":\"https://www.trefis.com/data/companies/BKNG\",\"publisher\":\"Trefis\",\"published\":\"2026-12-03\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Booking Holdings Stock Is Flat for a Year While EPS Growth Hit 22%\",\"url\":\"https://www.tikr.com/blog/booking-holdings-stock-is-flat-for-a-year-while-eps-growth-hit-22-whats-next\",\"publisher\":\"TIKR\",\"published\":\"2026-04-16\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Booking Holdings announces massive 25-for-1 stock split\",\"url\":\"https://finance.yahoo.com/news/booking-holdings-announces-massive-25-210101657.html\",\"publisher\":\"Yahoo Finance / Motley Fool\",\"published\":\"2026-02\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Expedia Group Reports Third Quarter 2026 Results (Form 8-K)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0001324424/000132442426000059/earningsrelease-q32026.htm\",\"publisher\":\"Expedia Group / SEC\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-10\",\"primary\":true}],\"uncertainty\":\"(1) FY2026–2027 EPS consensus comes from secondary aggregators (Yahoo, Trefis), which differ by about 1–2%. No FY2028–2029 consensus was found; those figures are analyst assumptions. (2) The five-year average forward P/E (\\\"above 25x\\\") is a single secondary source (TIKR) and was not checked against primary data. (3) It was not confirmed whether adjusted EPS excludes SBC, nor what SBC was. (4) FY2025 OCF and FCF are inferred from the packet's capex ratio, not checked in the primary 10-K. (5) The SPY, QQQ and SPMO expected returns and BKNG's weights in them were not verified. (6) No settlement has been agreed in the FTC matter, so the final cost is unknown. (7) Expedia's forward P/E was not confirmed, so the peer valuation comparison is incomplete. (8) Net debt per share uses cash and investments of $16.2B, debt of $20.06B and 745M shares, and the FTC cash outflow (about $1B) is an assumed timing.\",\"changesVsPrior\":\"The packet notes that BKNG was queued by a prior thesis, but it contains no content from that thesis (status, numbers, conditions). There is nothing to compare against, so changes are not stated. Facts that are new in this analysis: the Q3 2026 FTC charge ($1.0B), the Q4 slowdown guidance, and the stock at $155.42, down about 16% from about $186 in April 2026.\",\"discovery\":{\"routes\":[\"INDEPENDENT_OR_PRIOR_THESIS\"],\"whyDiscovered\":\"No scan route or quantitative position was supplied; the name came from the prior-thesis queue. That makes this a scheduled re-analysis, not a new signal. The adjusted EPS used here is company non-GAAP: it excludes the FTC revenue reduction and accrual ($1.0B, one-off) and equity investment gains and losses.\"},\"knowledgeApplied\":[],\"valueWithoutRerating\":\"If today's NTM multiple of 12.7x is held to 2028-12, FY2029 EPS of $15.0 × 12.7 = $190.5, less net debt of $6 per share, plus cumulative dividends of $4.26, gives +21.5% over 24 months, about 10.2% a year. That is roughly in line with the assumed SPY return of about 22% (unverified), not clearly better. Without rerating, the excess return depends on EPS growth (13%+) and buybacks continuing. The edge over ETFs comes from being priced at the bottom of the multiple range, which limits downside to −15% in the bear case, and from the option of a modest rerating to 14x.\",\"peerComparison\":\"Expedia (EXPE), Q3 2026: gross bookings $34.0B (+11%), revenue $4.94B (+12%), adjusted EPS $9.39 (+24%), Q4 gross bookings guidance +3–5%, stock about $293 after a post-earnings drop. BKNG, Q3 2026: gross bookings $54.5B (+10%), adjusted revenue +9%, adjusted EPS +17%, Q4 gross bookings +2–4%. Growth rates are similar, and Expedia benefits from B2B (+23%). BKNG has an adjusted EBITDA margin of 47% in Q3 and dominant hotel supply in Europe, compared with Expedia's leverage to US and B2B. BKNG's strengths are larger scale, a higher take rate and more consistent buybacks (9M $9.5B against Expedia's $0.58B in Q3). Its weaknesses are the FTC risk tied to Priceline and greater exposure to EU regulation. Expedia's forward P/E was not confirmed, so the two could not be compared on the same multiple; that comparison is incomplete.\"}",
+ "rawResponseSha256": "65564fe724a850a014a6ad54ca219de44673fb32863dc3ec10248dc3076e2af0",
+ "runner": "claude-cli headless, web tools only, turns=14, reportedCostUsd=0.6521819000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-10T22:31:13+00:00",
+ "ticker": "BKNG",
+ "valid": true
+}

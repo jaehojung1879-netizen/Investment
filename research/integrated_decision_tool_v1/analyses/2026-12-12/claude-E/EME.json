@@ -1,0 +1,720 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "수주(RPO 9/30 $18.57B, +47% YoY, 12개월 내 인식분 $14.36B) → 매출(FY2026 가이던스 $20.6–21.0B, +~20%) → 마진(비GAAP 영업이익률 ~10%. CFO가 제시한 밴드는 전기 12–13%, 기계 12–12.5%) → 현금(FY2026 OCF 가이던스 $1.5–1.7B, 설비투자 TTM $129M) → 주주(9M 자사주 $456.5M + 배당 $53.3M, 인수 $797.4M, 자사주 한도 $500M 추가). 앞의 세 단계(수주·매출·마진)는 8-K와 10-Q로 확인했다. 2027년 이후 신규 수주 속도는 아직 일어나지 않은 미래 사건이다.",
+  "changesVsPrior": "이전 판단이 없는 최초 분석이다(priorThesis null). 이번 재출력에서 바뀐 점: 공개일이 기준일 이후일 수 있는 Yahoo Finance UK 애널리스트 페이지를 출처에서 빼고, 그 페이지의 컨센서스 수치($41.06, 12명)도 근거에서 뺐다. 컨센서스는 Zacks $40.57(≈$40.6)만 쓴다. 숫자, 시나리오, status는 바뀌지 않았다.",
+  "cluster": "US AI/데이터센터 인프라 시공(EME, FIX, STRL, PWR, MTZ)",
+  "conditions": [
+   {
+    "by": "2027-02-28",
+    "text": "FY2027 가이던스(2027년 2월 말)가 컨센서스 EPS ~$40.6 근처인지. 미래 사건이므로 매수를 막지 않으며, 하방 판단과 비중 재조정의 재료다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "텍사스 데이터센터 승인 규칙의 입법 결과와 버지니아 신규 데이터센터 발표 추이. 2027–28 데이터센터 수주 경로를 결정한다. bear 시나리오의 주 경로이고, 기준 비중의 절반으로 축소 보유하는 이유다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-04-30",
+    "text": "Q4 2026 및 2027 분기 데이터센터 RPO 추세(F2 임계치 $7.0B).",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 15.75,
+   "metric": "비GAAP 희석 EPS (forward NTM ≈ FY2027 컨센서스)",
+   "metricPeriod": "FY2027 (2027-01~12)",
+   "metricValue": 40.6,
+   "requiredToMatchEtf": "24개월 SPY 기준 수익 +8.4%(QQQ +9.0%)를 따라잡으려면, 기간 말(2028-12) 가격과 누적 배당($4.0)의 합이 약 $693–697이어야 한다. 순현금 $15/주를 더하고 오늘의 배수 15.75x를 유지하면 FY2029 EPS가 약 $42.8–43.1 이상이어야 한다. FY2026 가이던스 중앙값 $35에서 연 6.9–7.2% 성장이고, FY2027 컨센서스 $40.6에서는 이후 2년간 연 ~3%면 된다. 배수가 14x(과거 저점권)로 내려가면 FY2029 EPS가 약 $48.2 이상이어야 한다(2026→2029 연 ~11%). 순현금 $17.7/주를 빼고 계산하면 현재 배수는 약 15.3x다."
+  },
+  "currentState": "Q3 2026 매출 $5.54B(+28.8%, 유기적 +25.5%), 비GAAP EPS $9.60(+46%), 비GAAP 영업이익률 10.5%였다. 회사는 가이던스를 올렸다(EPS $34.50–35.50, 매출 $20.6–21.0B). 실적 직후 주가는 올랐지만, 11월 초 텍사스 선거 결과가 나온 뒤 이틀 동안 약 16% 떨어졌다. 11/6 종가 $608.45는 고점 대비 약 −36%다. 12/9 종가 $667은 5월 고점 대비 약 −29%이고, 12/11 종가는 $639.48이다. 이익 추정치는 오르고 주가는 내려서 P/E가 약 31.7x(5월, trailing)에서 약 15.8x(FY2027 컨센서스, forward)로 압축됐다. 9/30 현금은 $774.8M이다. 9M 동안 리볼버에서 $150M을 빌렸다가 $150M을 갚았고, 별도 차입금 항목은 보이지 않았다. 다만 계약부채 $2.97B가 계약자산 $0.47B보다 훨씬 커서, 현금의 상당 부분은 고객 선수금 성격이다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "주식보상 희석은 작고 자사주 매입이 이를 넘어선다. 희석 주식 수는 9M 44.49M에서 Q3 44.25M으로, 10/23 발행주식은 43.78M으로 줄었다. 시나리오는 순주식 수가 연 1–1.5% 줄어든다고 가정했다. 성장 재투자는 세 가지다: (1) 설비투자, 매출의 ~1%(TTM $129M). (2) 매출 성장에 따른 운전자본. 9M 매출채권이 +$1.29B 늘었고 계약부채 +$0.64B가 일부를 상쇄했다. (3) 볼트온 인수. 9M $797M을 썼고, 2027년 인수 관련 백로그 상각 $128M이 예정돼 있다(비GAAP에서는 제외). 인수가 주당 지표 성장의 일부를 사 오는 구조이므로, 기준 시나리오 EPS 성장에는 인수 기여 연 ~2–3%p가 들어 있다. 인수 자금은 순현금 가정($15/주 유지)에서 이미 빠져 있다.",
+  "discovery": {
+   "routes": [
+    "US_EARNINGS_CHANGE",
+    "US_CONTRARIAN"
+   ],
+   "whyDiscovered": "earningsChangeToCap 1.45%(업종 87백분위, 시장 77백분위) = (TTM 순이익 $1,543.7M − 전년 $1,130.4M) / 시총 $28.5B. 증가분 대부분은 경상 영업에서 나왔다: 9M 영업이익 $1.50B(+31%), 유기적 매출 +20.8%, 인수 기여 9M 매출 $716.6M. 다만 TTM에 2025년 4분기 핵심 외 이익 약 $145M(2차 원천)이 들어 있어 경상 증가분은 이보다 작다. 2026 Q3 손상차손은 반대 방향의 일회성이다. CONTRARIAN 경로는 이익이 느는 동안 주가가 5월 고점 대비 약 29–36% 떨어져(12-1 모멘텀 −6.1%, 한 달 전 +20.1%) 배수가 압축된 점을 가리킨다. 순위는 분석할 이유일 뿐이고, 판단은 아래 시나리오와 정책 리스크 평가에 근거한다."
+  },
+  "evidenceSufficiency": "SUFFICIENT",
+  "expectationGap": "시장은 데이터센터 정책 위험(텍사스, Loudoun)을 EMCOR와 Comfort Systems에 똑같이 적용해 업종 전체를 다시 가격 매겼다. 그러나 EMCOR의 데이터센터 비중은 매출의 약 37%(FIX 약 61%), RPO의 47%다. 수요는 하이퍼스케일러 중심이고(경영진: 네오클라우드·투기형 노출은 적음), 주요 시장의 약 75%가 기존 거점이다. 나머지 RPO도 늘었다(의료 $1.71B, 수처리 $1.42B, 공공 $1.72B, 제조 $1.18B, +10~38%). 매출이 줄면 운전자본이 풀려 현금이 들어오므로 하방에 현금 쿠션이 있다(CFO 발언). 결국 시장과의 차이는 2028 이익을 정점으로 보느냐다. 실제 위험도 있다. 버지니아의 신규 데이터센터 발표 둔화와 텍사스 정책은 2027–28 수주에 실제로 영향을 줄 수 있고, 가격이 공시보다 먼저 이를 반영하고 있을 수 있다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02 (FY2026 10-K), 이후 분기마다",
+    "comparator": "<",
+    "id": "EME-F1",
+    "metric": "총 RPO(잔여수행의무)",
+    "observed": 18.57,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "EMCOR 10-K/10-Q RPO 공시",
+    "threshold": 16.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "분기 실적 발표 시",
+    "comparator": "<",
+    "id": "EME-F2",
+    "metric": "Network & Communications(데이터센터) RPO",
+    "observed": 8.74,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "EMCOR 실적 발표·10-Q 시장별 RPO",
+    "threshold": 7.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "2027-02 말",
+    "comparator": "<",
+    "id": "EME-F3",
+    "metric": "FY2027 비GAAP 희석 EPS 가이던스 중앙값",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "EMCOR Q4 2026 실적 발표(8-K)",
+    "threshold": 37.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD/share"
+   },
+   {
+    "checkAt": "분기마다",
+    "comparator": "<",
+    "id": "EME-F4",
+    "metric": "US Electrical 분기 영업이익률",
+    "observed": 13.3,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "EMCOR 분기 부문 실적",
+    "threshold": 11.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "분기마다",
+    "comparator": "<",
+    "id": "EME-F5",
+    "metric": "TTM 영업현금흐름",
+    "observed": 1.611,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "EMCOR 10-K/10-Q 현금흐름표",
+    "threshold": 1.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   }
+  ],
+  "horizon": "24개월 (2026-12 ~ 2028-12, 기간 말 NTM = FY2029)",
+  "horizonView": {
+   "12": "RPO 12개월분 $14.36B가 2027 매출 대부분을 덮고 있어 FY2027 EPS의 하방은 제한적이다. 2028 이익은 2027 하반기 신규 수주, 특히 데이터센터 RPO 추세가 가른다.",
+   "24": "선택한 투자기간이다. 기준 시나리오 +22.6%(배수 유지 시 +13.8%)로 SPY 기준 +8.4%를 앞선다. 그러나 bear −31%가 SPY bear −8.9%보다 훨씬 깊어서 축소 비중이 맞다.",
+   "36": "데이터센터 사이클 한 바퀴(2028–29 정상화 여부)가 드러나는 기간이다. 데이터센터 외 RPO 성장과 인수 확장이 이어지면 EPS 연 8–10% 복리가 가능하다. 다만 사이클 판단의 불확실성이 커진다.",
+   "6": "Q4 2026 실적과 FY2027 가이던스(2027년 2월 말 예상)가 주가를 좌우한다. 가이던스 중앙값이 컨센서스 $40.6 근처면 배수가 회복될 여지가 있다. 다만 업종 전체를 움직이는 데이터센터 정책 뉴스로 변동성이 크다. 6개월로는 ETF 대비 우위가 분명하지 않다.",
+   "60": "구조적인 숙련 인력 부족, 프리패브, 볼트온 인수로 연 8–10%대 주당이익 성장과 5% 안팎의 주주환원이 가능해 보인다. 다만 5년 안에 비주거 건설 침체를 한 번은 겪을 가능성이 높다. 그때 마진이 6–8%로 돌아가는지가 장기 수익을 결정한다."
+  },
+  "industryMethod": "GENERIC(Industrials). EMCOR는 전기·기계 시공과 시설 서비스를 하는 전문 시공업체다. 세 가지를 보았다: 수주잔고(RPO)가 매출로 넘어가는 속도, 부문별 영업이익률 밴드, 영업이익이 현금으로 바뀌는 비율(선수금·미청구분을 순액으로 고려). 가치는 forward 비GAAP 희석 EPS × forward P/E에 순현금/주를 더해 매겼다. 설비투자가 매출의 약 1%로 작아서 FCF와 순이익의 차이는 주로 운전자본에서 나온다.",
+  "industryStructure": "미국 비주거 전문 시공 시장은 지역별로 쪼개져 있다. 데이터센터·첨단제조처럼 크고 복잡한 프로젝트는 숙련 인력, 프리패브 역량, 보증 능력을 갖춘 소수 업체에 몰린다(EMCOR, Comfort Systems, 일부 대형 지역 업체). 경쟁을 묶는 제약은 가격보다 인력 공급이다. 경영진은 '받을 수 있는 것보다 함께 일하려는 시공사가 많다'고 말하며 일감을 골라 받는다. 협상력은 하이퍼스케일러와 GC 쪽에 있지만, 인력 부족이 시공업체의 가격 결정력을 받쳐 준다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "PRICE_REQUIRED_OPERATING_CASH를 적용했다. 고객 순선수금(계약부채 $2.97B − 계약자산 $0.47B ≈ $2.5B)이 현금 $0.77B보다 커서 순현금을 그대로 주가에 더하지 않았고, 기간 말 순현금/주를 오늘의 $17.7보다 낮은 $15로 두었다. FCF 수익률 5.2%(업종 71백분위)는 운전자본 변동이 섞여 있어 매수 근거로 쓰지 않았다(#406: 업종 내 순위로 고르는 것은 효과가 없었다). 대신 현재 가격이 요구하는 FY2029 EPS($42.8, 연 ~7%)를 계산해 currentImplied에 넣었다. 기준 +22.6% 중 배수 확대분(17x vs 15.75x, 약 8.8%p)을 절반만 인정한 약 +18.2%를 ETF 비교에 썼다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "현재 마진 ~10%를 미래 수준으로 그대로 쓰지 않았다. 수주→매출→마진→현금→주주 연결고리를 1차 원천(8-K, 10-Q)으로 확인했다. 기준 마진은 현재보다 조금 낮은 9.8%, bear는 7.5%로 정상화했다. FCF가 주식보상 차감 전 값임을 shareholderCash에 적었다. 연결고리가 확인돼 evidenceSufficiency는 SUFFICIENT로 두었지만, 2028 이후 수주가 정해지지 않아 비중은 축소로 정했다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "12-1 수익 −6.1%(한 달 만에 +20%에서 하락)를 반대 증거로 붙였다. 하락은 텍사스 선거 뒤 업종 전체에서 일어났다(FIX −25%, EME 이틀 −16%). 이는 2027–28 데이터센터 수주 둔화를 공시보다 먼저 반영한 것일 수 있다(#408: 업종 가격이 이익 공시를 3–7개월 앞섰다). 그래서 bear 시나리오를 '정책 때문에 데이터센터 수주 급감'으로 구체화했다. 데이터센터 RPO(F2)와 FY2027 가이던스(F3)를 반증 지표로 두었고, 이를 축소 비중의 근거로 썼다. 음의 모멘텀은 금지 조건이 아니므로(scope) 이것만으로 회피하지는 않았다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "기준 이익을 과거 중앙값 마진(2021–22 약 5%)으로 깎지 않았다(#410, #413 실패 조건). 계약 구조 변화(GMP/원가가산), 프리패브 생산성, 인력 제약을 구조적 요소로 보았다. 정점과 새 수준을 가를 관측값으로 데이터센터 RPO, 총 RPO, US Electrical 마진 밴드(12–13%), FY2027 가이던스를 falsifiers에 지정했다. 예측 가능한 이익 상향은 이미 가격에 있을 수 있으므로(#354), 기준 시나리오의 FY2027 EPS를 컨센서스($40.6) 이하로 잡았다.",
+    "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "세 시나리오를 같은 규약으로 계산했다: 기간 말 NTM(FY2029) EPS × forward P/E + 순현금, 누적 배당은 따로. 확률은 붙이지 않았고 ETF 비교 기준(SPY/QQQ/SPMO 24개월)과 맞췄다. 기준 시나리오가 주로 배수 확대에 기대지 않는다는 점을 확인했다(배수 유지 시에도 +13.8% > SPY +8.4%). 확인 안 된 공개 사실 조건이 없어서, 비중은 하방 크기로만 정했다(축소).",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "EMCOR는 데이터센터, 의료, 수처리, 제조 시설의 전기·기계(HVAC, 배관, 소방) 시공과 건물·산업 유지보수 서비스를 한다. 미국 전기·기계 두 부문이 9M 2026 매출의 77%(4.96B+6.87B / 15.32B)와 영업이익 대부분을 낸다(전기 마진 13.2%, 기계 11.9%). 이익은 숙련 인력 확보와 선별 입찰, 프리패브(공장 사전 제작)로 낸 생산성, GMP·원가가산 계약 비중에 달려 있다. 설비투자가 매출의 1% 이하여서 이익 대부분이 주주 현금(자사주, 배당, 볼트온 인수)으로 간다.",
+  "name": "EMCOR Group, Inc.",
+  "nextEvent": {
+   "date": "2027-02-25",
+   "event": "Q4·FY2026 실적 발표와 FY2027 가이던스(날짜는 과거 관행에서 추정)"
+  },
+  "peerComparison": "가장 가까운 경쟁사는 Comfort Systems(FIX, 기계·전기 전문 시공)다. 11/6 종가 기준 Quality Equities의 오너이익 배수는 FIX 약 21x, EME 약 17x다. FIX는 마진이 더 높지만(TTM 영업이익률 16.7% vs EME ~9.9%), 데이터센터(기술 고객) 비중이 Q3 매출의 60.8%로 EME 약 37%보다 훨씬 높다. 백로그는 FIX $17.81B(매출 약 1.4년치, +90%), EME $18.57B(1년치 미만, +47%)다. EME는 더 싸고, 의료·수처리·공공·건물 서비스로 분산돼 데이터센터 정책 충격에 덜 민감하다. FIX는 높은 마진과 수주 가시성 덕분에 성장 탄력이 크지만 정점 마진과 집중 리스크도 크다. Sterling(STRL)은 forward P/E 15.09x(10/23)로 비슷하게 싸고 2027 EPS 성장 추정치 28.9%로 더 빠르지만, 부지 조성 중심이라 사업 구조가 다르다. 패킷의 동종 그룹과 이익수익률을 비교하면 EME 5.4%가 가장 높다(DOV 4.2%, OTIS 5.3%, VLTO 3.5%). 다만 OTIS(엘리베이터 유지보수 반복 매출), DOV, VLTO는 시공 사이클 노출이 작은 다른 사업이어서 이 비교는 판단에 결정적이지 않다.",
+  "priceRef": {
+   "close": 639.48,
+   "currency": "USD",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "$639.48은 FY2027 컨센서스 EPS 약 $40.6의 15.75x다. 2018–2025 연말 trailing P/E 중앙값 18.2x(Trefis)와 업종 forward P/E 약 17x(10/23 Zacks)보다 낮다. 현재 가격은 2027년 이익에는 대체로 동의한다(RPO 12개월분 $14.36B가 이미 쌓여 있다). 다만 2028년 이후 데이터센터 수주가 꺾여 이익이 정체·하락할 가능성을 크게 할인해 두었다. 이익이 2029년까지 FY2026 수준(~$35)에 멈추면 공정가치는 대략 35×17+15 ≈ $610으로 현재가와 비슷하다. 즉 현재 가격은 '2027년까지 성장한 뒤 정체'에 가까운 경로를 반영한다.",
+  "risks": [
+   "데이터센터 집중: RPO의 47%($8.74B), 매출의 약 1/3–37%. 경영진은 건설 매출 중 이 비중이 50%에 이를 수 있다고 언급했다",
+   "정책·규제: 텍사스 주지사 당선인이 2027 규칙 제정 전까지 신규 데이터센터 승인 중단을 공약했다. Loudoun 카운티 중단과 뉴욕 모라토리엄도 있다. 경영진은 진행 중인 프로젝트에는 영향이 없다고 했지만 2027–28 수주에는 영향을 줄 수 있다",
+   "정점 마진 위험: 영업이익률이 2021–22년 약 5%에서 ~10%로 두 배가 됐다. 인력 부족이 풀리거나 경쟁 입찰이 늘면 마진이 밴드 하단 아래로 내려갈 수 있다",
+   "기계 부문에서 CM/GMP·원가가산 계약 비중이 늘어 마진율(%)이 희석된다. 경영진은 마진 금액에 집중한다고 말했다",
+   "인수 통합 위험(9M $797M, 전기 업체 5곳)과 인수 관련 백로그 상각. 에너지효율 성능계약 사업의 무형자산 손상 $34M이 이미 발생했다",
+   "고객 선수금 성격의 현금: 계약부채 $2.97B가 현금 $0.77B보다 크다. 성장이 멈추면 선수금이 줄면서 현금이 빠져나갈 수 있다",
+   "연료비: 갤런당 $1 변동에 약 $20M 영향(고객 전가율 50–75%)",
+   "12-1 모멘텀 −6.1%(한 달 전 +20%에서 급락): 가격이 공시보다 먼저 수주 둔화를 반영하고 있을 수 있다"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "텍사스 승인 중단과 버지니아 둔화로 2027 하반기~2028 데이터센터 신규 수주가 크게 줄고, 고금리 탓에 일반 비주거 건설도 약하다. FY2029 매출은 약 $20B로 2026 수준에 머물고, 마진은 ~7.5%로 내려가 EPS가 2025 수준(약 $28)으로 돌아간다. 운전자본이 풀려 들어온 현금은 선수금 감소로 상쇄되어 순현금은 $15/주를 유지한다. 배당은 거의 동결이다.",
+    "cumulativeDistributionsPerShare": 3.4,
+    "horizonMonths": 24,
+    "impliedPrice": 435.0,
+    "impliedTotalReturn": -0.3144,
+    "metric": "비GAAP 희석 EPS (forward NTM)",
+    "metricPeriod": "FY2029 (2029-01~12)",
+    "metricValue": 28.0,
+    "multiple": 15.0,
+    "multipleBasis": "이익이 줄어드는 시점의 forward P/E다. 2018–2020년 EMCOR forward P/E는 대체로 13–17x였고 2018–2025 연말 trailing 중앙값은 18.2x다. 이익 하락기이므로 중앙값보다 낮은 15x를 쓴다.",
+    "name": "bear",
+    "netCashPerShare": 15.0
+   },
+   {
+    "assumptions": "FY2027 매출 ~$22.9B(+11%, 컨센서스 수준), 이후 연 ~7% 성장해 FY2029 ~$26B. 비GAAP 영업이익률은 현재 ~10%보다 조금 낮은 9.8%. 기계 부문 마진은 2027에 기저효과가 끝나고, 전기는 12–13% 밴드를 유지한다. 세율 ~27%, 주식 수 ~42M으로 EPS ~$45. 데이터센터 성장은 2027 이후 한 자릿수로 둔화하고 의료·수처리·공공이 일부를 메운다. 분기 배당은 $0.40→$0.50→$0.60으로 올라 8분기 누계 $4.0. FCF는 자사주와 인수에 쓰고 순현금/주는 유지한다.",
+    "cumulativeDistributionsPerShare": 4.0,
+    "horizonMonths": 24,
+    "impliedPrice": 780.0,
+    "impliedTotalReturn": 0.226,
+    "metric": "비GAAP 희석 EPS (forward NTM)",
+    "metricPeriod": "FY2029 (2029-01~12)",
+    "metricValue": 45.0,
+    "multiple": 17.0,
+    "multipleBasis": "2018–2025 연말 trailing P/E 중앙값 18.2x(Trefis)를 forward 기준으로 약간 낮추고, 10/23 업종 forward P/E 16.99x(Zacks)에 맞췄다. 현재 15.75x보다 1.25x 높으므로 배수 확대가 들어 있다.",
+    "name": "base",
+    "netCashPerShare": 15.0
+   },
+   {
+    "assumptions": "데이터센터 RPO가 2027–28에도 늘고, AI 비중이 50%로 올라 기계 작업량이 늘어난다. FY2029 매출 ~$29B, 마진 10.5%, 주식 수 ~41.5M으로 EPS ~$54. 텍사스는 2027 입법 뒤 승인을 재개하고, 수요는 다른 주로도 옮겨 간다.",
+    "cumulativeDistributionsPerShare": 4.2,
+    "horizonMonths": 24,
+    "impliedPrice": 1100.0,
+    "impliedTotalReturn": 0.7267,
+    "metric": "비GAAP 희석 EPS (forward NTM)",
+    "metricPeriod": "FY2029 (2029-01~12)",
+    "metricValue": 54.0,
+    "multiple": 20.0,
+    "multipleBasis": "2024–2025년 AI 인프라 기대가 높던 구간의 forward P/E는 20x를 넘었고, 5월 고점의 trailing P/E는 31.7x였다. 성장이 이어지는 경로라면 20x는 그 구간의 아래쪽이다.",
+    "name": "bull",
+    "netCashPerShare": 20.0
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 1482102000,
+   "basis": "패킷 ocfTtm $1,611.0M − capex $128.9M. 시가총액 대비 5.2%(freeCashYield). 9M 2026 실제 주주환원은 자사주 $456.5M + 배당 $53.3M = $509.8M이고, 인수에 $797.4M을 썼다. 이 값에는 매출 성장에 따른 운전자본 흡수(매출채권 $4.24B→$5.53B)와 계약부채(선수금) 증가가 섞여 있다. 그래서 정상 FCF는 순이익의 약 90–100%로 본다.",
+   "metric": "OCF − 설비투자 (TTM, 주식보상 차감 전)",
+   "unit": "USD"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-10-29",
+    "publisher": "SEC EDGAR / EMCOR Group",
+    "title": "EMCOR Group, Inc. Form 10-Q for quarter ended September 30, 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000105634/000010563426000130/eme-20260930.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-10-29",
+    "publisher": "SEC EDGAR / EMCOR Group",
+    "title": "EMCOR Group, Inc. Reports Record Third Quarter 2026 Results (8-K Exhibit 99.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000105634/000010563426000132/eme-ex991_2026930xq3.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-29",
+    "publisher": "The Motley Fool",
+    "title": "EMCOR (EME) Q3 2026 Earnings Call Transcript",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/10/29/emcor-eme-q3-2026-earnings-call-transcript/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-10",
+    "publisher": "Trefis via Yahoo Finance",
+    "title": "How Much Data-Center Boom Is Left In EMCOR Stock?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/much-data-center-boom-left-141444410.html"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-09",
+    "publisher": "Quality Equities (Substack)",
+    "title": "Comfort Systems and EMCOR: The Builders Behind the Boom",
+    "url": "https://qualityequities.substack.com/p/comfort-systems-and-emcor"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-23",
+    "publisher": "Zacks via Yahoo Finance",
+    "title": "Sterling vs. EMCOR: Which Infrastructure Giant Has the Edge Now?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/sterling-vs-emcor-infrastructure-giant-152600187.html"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "FY2027 가이던스 중앙값이 컨센서스 $40.6 이상이고, 데이터센터 외 RPO(의료·수처리·공공)가 두 자릿수 성장을 이어 갈 때",
+   "기계 부문 마진이 12% 이상으로 돌아와 계약 구조 변화에 따른 마진 압박이 끝났음을 보일 때",
+   "텍사스 2027 입법 뒤 데이터센터 승인이 재개되거나, 수요가 버지니아 외 EMCOR 핵심 거점으로 옮겨 간다는 공시 근거가 나올 때",
+   "주가 약세 구간에 자사주 매입이 빨라지고($500M 추가 한도) 순주식 수가 연 2% 이상 줄 때",
+   "운전자본 회수로 OCF가 순이익 이상(전환율 100%+)을 유지할 때"
+  ],
+  "structuralVsCyclical": "구조적 요소는 네 가지다: 프리패브와 생산성, 원가가산·GMP 계약 비중 증가, 볼트온 인수로 넓힌 지역 거점, 전력·냉각 밀도가 높아지며 데이터센터 1MW당 늘어난 MEP 작업량. 경기적 요소는 데이터센터 착공(현재 매출의 약 1/3, RPO의 47%), 고금리 아래 비주거 건설, 정치·규제(텍사스 주지사 당선인의 데이터센터 신규 승인 중단 공약, Loudoun 카운티의 중단)다. 영업이익률은 2021–22년 약 5%에서 ~10%로 올랐다. 일부는 계약 구조와 생산성의 구조적 변화이고, 일부는 데이터센터 사이클 정점 근처의 수요 우위다. 그래서 기준 시나리오는 마진을 과거 중앙값(5–7%)으로 낮추지 않고 9.8%로 둔다. 하방 시나리오에서는 마진과 매출이 함께 정상화되는 경로를 쓴다.",
+  "ticker": "EME",
+  "uncertainty": "(1) FY2027 컨센서스 EPS $40.6은 Zacks 집계(2차 원천, $40.57)다. 공개일이 기준일 이전인지 확인되지 않는 집계 페이지(Yahoo 애널리스트 추정 페이지)는 출처와 근거에서 뺐다. 다른 집계에서는 약 $41까지 다를 수 있어 ±$0.5 정도의 차이는 결론을 바꾸지 않는다. (2) 9/30 차입금 잔액은 10-Q 본문에서 직접 확인하지 못했다. 확인한 것은 9M 리볼버 차입 $150M과 상환 $150M뿐이다. 순현금 $17.7/주는 무차입을 가정한 값이고, 운용리스 부채 $560M은 순현금에 넣지 않았다. (3) 데이터센터 RPO $8.74B와 시장별 RPO는 콜 트랜스크립트(2차 원천)에서 가져왔고, 10-Q 시장별 표로 교차 확인하지 않았다. (4) TTM 순이익 $1.544B에는 2025년 12월 분기의 핵심 외 이익 약 $145M(Trefis, 1차 원천 미확인)과 2026 Q3 무형자산 손상(세후 $24.7M)이 섞여 있다. (5) 11월 하락 원인(텍사스 선거)과 날짜별 종가는 2차 원천이고, 출처 간 날짜가 일부 엇갈린다. (6) 과거 forward P/E 범위는 trailing 중앙값(18.2x)에서 추정했다. 같은 정의의 forward 역사 시계열은 확보하지 못했다. (7) 시나리오 EPS는 분석가 가정이며 확률이 아니다.",
+  "validUntil": "2027-03-15",
+  "valueWithoutRerating": "오늘의 forward 배수 15.75x를 유지하면 기간 말 가격은 45 × 15.75 + 15 = $723.75이고, 배당 $4.0을 더한 24개월 총수익은 +13.8%다. SPY 기준 +8.4%, QQQ +9.0%, SPMO +6.9%보다 높다. 배수 확대가 없어도 기준 경로(FY2029 EPS $45, 2026→2029 연 ~8.7%)에서는 ETF보다 낫고, 손익분기 EPS는 $42.8이다. 다만 이 우위는 이익 성장 가정에 기댄다. 이익이 FY2027 수준에서 멈추면 40.6×15.75+15+4 ≈ $658, +2.9%로 ETF보다 못하다.",
+  "versusAlternatives": "24개월 기준 시나리오에서 EME는 +22.6%로 SPY(+8.4%, bear −8.9%, bull +18.8%)를 앞선다. 배수를 유지하면 +13.8%, 연구 지식에 따라 배수 확대분을 절반만 인정하면 약 +18.2%로 여전히 앞선다. 그러나 bear −31.4%는 SPY bear의 3.5배이고, bull +72.7%까지 분포가 넓다. QQQ(+9.0%)와 SPMO(+6.9%)보다도 기준 시나리오는 높다. 다만 SPMO는 이미 AI 인프라 모멘텀 종목을 담고 있다. EME는 S&P 500 종목이지만 시총 ~$28.5B로 SPY 비중이 약 0.04%로 추정된다(패킷에 lookThrough 없음). 참조 포트폴리오(SPY 70%, SPMO 20%)를 통한 간접 노출은 무시할 수준이므로 직접 보유는 새 노출이다. 같은 산업 안에서는 Comfort Systems(FIX)보다 데이터센터 비중이 낮고 배수가 싸다. 데이터센터 업종에 노출되고 싶다면 위험 대비 더 나은 선택으로 본다. 다만 두 종목의 상관이 높아 함께 담아도 분산 효과는 작다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "524534c42eb330c1ecb2392066c3e8793596bdb4def2dff9f81c10c53fba2c37",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "12-1 return -6.1%: the price may know something the filings do not",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "found by an earnings-path route",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "contracts, capacity additions and pricing terms decide the next earnings path"
+    },
+    "codex": [
+     {
+      "failed": "Do not treat industry growth, receivables or planned orders as transportable owner returns.",
+      "id": "DEMAND_SUPPLY_AND_OWNER_ECONOMICS",
+      "liveInputs": [
+       "public timestamp",
+       "confirmed vs announced activity",
+       "normal volume and margins",
+       "next falsifier"
+      ],
+      "localEvidence": "Phase 6B and 409–413 contribute timing, contractual and price-implied facts; outcomes were known and standalone forecast rules were unproven.",
+      "netEvidence": "Client/supplier links and analyst historical revisions remain source-limited for investable tests.",
+      "use": "Map delivery dates and actual contracting to owner cash. Semis: volume, mix, capex, competition and customer deposits. Shipbuilding: enforceable orders, cash advances and real capacity. Chemicals: new supply, margin and leverage. Consumer/software: repeat demand, price, maintenance and capital return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: #410 note attaches to AI memory / AI infra / shipbuilding theses; a group member is never removed on a normal-earnings view; rerating-dependent bases sized at half.",
+    "failureConditions": [
+     "capping margins at a past median",
+     "assuming a forecastable earnings beat is not already in the price (#354)"
+    ],
+    "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS",
+    "information": "whether today's earnings are a cycle peak or a new level",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "#409: excluding group members by past-normal expectation -7.04pp [-26.1, +2.2]",
+     "#413: price-implied requirements for 8 companies; bearish memory calls were wrong (24m +35.5%)",
+     "#354: next earnings are forecastable, but large-cap 6-month drift after surprises is not"
+    ],
+    "scope": "the thesis states which observable (contract price floor, capacity, inventory) separates peak from new level"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "SPY",
+    "QQQ",
+    "SPMO"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [
+    {
+     "availableOn": "2026-10-29",
+     "checkedBy": "Codex SEC iXBRL",
+     "checkedOn": "2026-10-29",
+     "definition": "동일 연결 공시 기간의 매출, 영업이익, 현금흐름 및 명시 항목. 필드별 비교기간과 항목 정의 포함.",
+     "factId": "EME:SEC_REVIEW:2026",
+     "kind": "CURRENT_FACT",
+     "period": "2026-09-30",
+     "source": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000130/eme-20260930.htm",
+     "status": "VERIFIED",
+     "ticker": "EME",
+     "unit": "USD unless per-share EPS or shares",
+     "value": {
+      "buybacks": {
+       "end": "2026-09-30",
+       "prior": 432165000.0,
+       "start": "2026-01-01",
+       "tag": "PaymentsForRepurchaseOfCommonStock",
+       "value": 456501000.0
+      },
+      "capex": {
+       "end": "2026-09-30",
+       "prior": 80831000.0,
+       "start": "2026-01-01",
+       "tag": "PaymentsToAcquireProductiveAssets",
+       "value": 97014000.0
+      },
+      "cash": {
+       "end": "2026-09-30",
+       "prior": null,
+       "start": null,
+       "tag": "CashAndCashEquivalentsAtCarryingValue",
+       "value": 774752000.0
+      },
+      "cfo": {
+       "end": "2026-09-30",
+       "prior": 777659000.0,
+       "start": "2026-01-01",
+       "tag": "NetCashProvidedByUsedInOperatingActivities",
+       "value": 1086631000.0
+      },
+      "dilutedEPS": {
+       "end": "2026-09-30",
+       "prior": 18.53,
+       "start": "2026-01-01",
+       "tag": "EarningsPerShareDiluted",
+       "value": 24.93
+      },
+      "dividends": {
+       "end": "2026-09-30",
+       "prior": 33832000.0,
+       "start": "2026-01-01",
+       "tag": "PaymentsOfDividendsCommonStock",
+       "value": 53251000.0
+      },
+      "ebit": {
+       "end": "2026-09-30",
+       "prior": 1139664000.0,
+       "start": "2026-01-01",
+       "tag": "OperatingIncomeLoss",
+       "value": 1496977000.0
+      },
+      "netIncome": {
+       "end": "2026-09-30",
+       "prior": 838210000.0,
+       "start": "2026-01-01",
+       "tag": "NetIncomeLoss",
+       "value": 1109108000.0
+      },
+      "sales": {
+       "end": "2026-09-30",
+       "prior": 12473301000.0,
+       "start": "2026-01-01",
+       "tag": "Revenues",
+       "value": 15324645000.0
+      },
+      "shares": {
+       "end": "2026-10-23",
+       "value": 43782004.0
+      }
+     }
+    }
+   ],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.08398524525354756,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.08867621440284718,
+     "bull": 0.18823653732558865,
+     "months": 24,
+     "ticker": "SPY"
+    },
+    {
+     "base": 0.09035080351646141,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.113281489789891,
+     "bull": 0.24730569051249252,
+     "months": 24,
+     "ticker": "QQQ"
+    },
+    {
+     "base": 0.0692715458264167,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.10279386035648413,
+     "bull": 0.16878315083938034,
+     "months": 24,
+     "ticker": "SPMO"
+    },
+    {
+     "base": 0.033575,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.017,
+     "bull": 0.0425,
+     "months": 24,
+     "ticker": "CASH_USD"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "EARNINGS_CHANGE",
+     "events": [],
+     "route": "US_EARNINGS_CHANGE",
+     "status": "EXPLORATORY",
+     "triggers": [
+      {
+       "metric": "earningsChangeToCap",
+       "scope": "industry"
+      }
+     ]
+    },
+    {
+     "discoveryKey": "RECOVERY",
+     "events": [],
+     "route": "US_CONTRARIAN",
+     "status": "EXPLORATORY",
+     "triggers": [
+      {
+       "metric": "earningsChangeToCap",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "GENERIC",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 639.48,
+    "currency": "USD",
+    "date": "2026-12-11",
+    "source": "yahoo chart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 30000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "SPY",
+      "weight": 0.700592
+     },
+     {
+      "ticker": "SPMO",
+      "weight": 0.199844
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "524534c42eb330c1ecb2392066c3e8793596bdb4def2dff9f81c10c53fba2c37",
+  "industryMethod": "GENERIC",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "EMCOR Group, Inc.",
+  "priceRef": {
+   "close": 639.48,
+   "currency": "USD",
+   "date": "2026-12-11",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v5",
+  "ticker": "EME"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records/EME.json",
+  "fullRecordSha256": "2c54efa3c09fc07e2a7c5d827cdf137ca756a9313575a45ef261ed81030a9501",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "b9f861465852f20c3ca61aa621018b8b0f2d220ac79ba1d8e718e253264f29dd",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"EME\",\"name\":\"EMCOR Group, Inc.\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":639.48,\"currency\":\"USD\"},\"industryMethod\":\"GENERIC(Industrials). 전문 시공업체(전기·기계 시공 및 시설 서비스)이므로 수주잔고(RPO)가 매출로 넘어가는 속도, 부문별 영업이익률 밴드, 영업이익이 현금으로 바뀌는 비율(선수금·미청구분 순액 고려)로 보았다. 가치는 forward 비GAAP 희석 EPS × forward P/E에 순현금/주를 더해 매겼다. 설비투자가 매출의 약 1%로 작아 FCF와 순이익의 괴리는 주로 운전자본에서 나온다.\",\"mechanism\":\"EMCOR는 데이터센터, 의료, 수처리, 제조 시설의 전기·기계(HVAC, 배관, 소방) 시공과 건물·산업 유지보수 서비스를 한다. 미국 전기·기계 두 부문이 9M 2026 매출의 77%(4.96B+6.87B / 15.32B)와 영업이익 대부분을 낸다(전기 마진 13.2%, 기계 11.9%). 이익은 숙련 인력 확보와 선별 입찰, 프리패브(공장 사전 제작)로 낸 생산성, GMP·원가가산 계약 비중에 달려 있다. 설비투자가 매출의 1% 이하여서 이익이 대부분 주주 현금(자사주, 배당, 볼트온 인수)으로 간다.\",\"chain\":\"수주(RPO 9/30 $18.57B, +47% YoY. 12개월 내 인식 $14.36B) → 매출(FY2026 가이던스 $20.6–21.0B, +~20%) → 마진(비GAAP 영업이익률 ~10%. 전기 12–13%, 기계 12–12.5% 밴드라고 CFO가 제시) → 현금(FY2026 OCF 가이던스 $1.5–1.7B. 설비투자 TTM $129M) → 주주(9M 자사주 $456.5M + 배당 $53.3M, 인수 $797.4M, 자사주 한도 $500M 추가). 연결고리 앞 세 단계(수주·매출·마진)는 8-K와 10-Q로 확인했다. 2027년 이후 신규 수주 속도는 미래 사건이다.\",\"industryStructure\":\"미국 비주거 전문 시공 시장은 지역별로 쪼개져 있다. 데이터센터·첨단제조처럼 크고 복잡한 프로젝트는 숙련 인력과 프리패브 역량, 보증 능력을 갖춘 소수(EMCOR, Comfort Systems, 일부 대형 지역 업체)에게 몰린다. 경쟁 제약은 가격보다 인력 공급이다. 경영진은 '받을 수 있는 것보다 함께 일하려는 시공사가 많다'며 일감을 골라 받는다고 말한다. 고객 협상력은 하이퍼스케일러·GC에 있지만 인력 부족이 업체의 가격 결정력을 받쳐 준다.\",\"structuralVsCyclical\":\"구조적 요소: 프리패브·생산성, 원가가산·GMP 계약 비중 증가, 볼트온 인수로 넓힌 지역 거점, 전력·냉각 밀도가 높아져 데이터센터 1MW당 MEP 내용이 늘어난 점. 경기적 요소: 데이터센터 착공(현재 매출의 약 1/3, RPO의 47%), 고금리 아래 비주거 건설, 정치·규제(텍사스 주지사 당선인의 데이터센터 신규 승인 중단 공약, Loudoun 카운티 중단). 영업이익률은 2021–22년 약 5%에서 ~10%로 올랐다. 일부는 구조적 변화(계약 구조, 생산성)이고 일부는 데이터센터 사이클 정점 근처의 수요 우위다. 그래서 기준 시나리오는 마진을 과거 중앙값(5–7%)으로 낮추지 않는다. 다만 9.8%(현재 ~10%보다 약간 낮게)로 두고, 하방에서는 마진·매출이 함께 정상화되는 경로를 쓴다.\",\"currentState\":\"Q3 2026 매출 $5.54B(+28.8%, 유기적 +25.5%), 비GAAP EPS $9.60(+46%), 비GAAP 영업이익률 10.5%. 가이던스를 상향했다(EPS $34.50–35.50, 매출 $20.6–21.0B). 실적 직후 주가는 올랐지만 11월 초 텍사스 선거 결과 뒤 이틀 동안 약 16% 떨어졌다. 11/6 종가는 $608.45로 고점 대비 약 −36%였다. 12/9 종가 $667은 5월 고점 대비 약 −29%이고, 12/11 종가는 $639.48이다. 이익 추정치는 오르는데 주가는 떨어져서 forward P/E가 약 31.7x(5월 trailing)에서 약 15.8x(FY2027 컨센서스 기준)로 압축됐다. 9/30 현금 $774.8M. 9M에 리볼버 $150M을 빌렸다가 $150M을 갚았고 별도 차입금 항목은 보이지 않았다. 다만 계약부채 $2.97B가 계약자산 $0.47B를 크게 넘어서, 현금의 상당 부분은 고객 선수금 성격이다.\",\"shareholderCash\":{\"metric\":\"OCF − 설비투자 (TTM, 주식보상 차감 전)\",\"annualValue\":1482102000,\"unit\":\"USD\",\"basis\":\"패킷 ocfTtm $1,611.0M − capex $128.9M. 시가총액 대비 5.2%(freeCashYield). 9M 2026 실제 주주환원은 자사주 $456.5M + 배당 $53.3M = $509.8M이고 인수에 $797.4M을 썼다. 매출 성장기의 운전자본(매출채권 $4.24B→$5.53B) 흡수와 계약부채(선수금) 증가가 섞인 값이므로 정상 FCF는 순이익의 약 90–100%로 본다.\"},\"currentImplied\":{\"metric\":\"비GAAP 희석 EPS (forward NTM ≈ FY2027 컨센서스)\",\"metricPeriod\":\"FY2027 (2027-01~12)\",\"metricValue\":40.6,\"impliedMultiple\":15.75,\"requiredToMatchEtf\":\"24개월 SPY 기준 수익 +8.4%(QQQ +9.0%)와 같으려면 기간 말(2028-12) 가격과 누적 배당($4.0)의 합이 약 $693–697이어야 한다. 순현금 $15/주를 넣고 오늘의 배수 15.75x를 유지하면 FY2029 EPS ≥ 약 $42.8–43.1이 필요하다. 이는 FY2026 가이던스 중앙값 $35 대비 연 6.9–7.2% 성장이고, FY2027 컨센서스 $40.6에서는 이후 2년간 연 ~3%만 자라면 된다. 배수가 14x(과거 저점권)로 내려가면 FY2029 EPS ≥ 약 $48.2(2026→2029 연 ~11%)가 필요하다. 순현금 $17.7/주를 빼면 현재 배수는 약 15.3x다.\"},\"priceRequires\":\"$639.48은 FY2027 컨센서스 EPS 약 $40.6의 15.75x다. 2018–2025 연말 trailing P/E 중앙값 18.2x(Trefis)보다 낮고, 업종 forward P/E 약 17x(10/23 Zacks)보다도 낮다. 현재 가격은 2027년 이익(RPO 12개월분 $14.36B가 이미 깔려 있음)에는 대체로 동의한다. 다만 2028년 이후 데이터센터 수주가 꺾여 이익이 정체·하락할 확률을 상당히 할인해 두었다. 이익이 FY2026 수준(~$35)에서 2029년까지 멈추면 공정가치는 대략 35×17+15 ≈ $610으로 현재가와 비슷하다. 따라서 현재 가격은 '2027년까지 성장한 뒤 정체'에 가까운 경로를 반영한다.\",\"expectationGap\":\"시장은 데이터센터 정책(텍사스, Loudoun) 위험을 EMCOR와 Comfort Systems에 함께 적용해 업종 전체를 다시 가격 매겼다. EMCOR는 데이터센터 비중이 매출의 약 37%(FIX 약 61%), RPO의 47%다. 수요는 하이퍼스케일러 중심(경영진: 네오클라우드·투기형 노출 적음)이고, 주요 시장의 약 75%가 기존 거점이다. 나머지 RPO(의료 $1.71B, 수처리 $1.42B, 공공 $1.72B, 제조 $1.18B)도 +10~38%로 늘었다. 하락하면 운전자본이 풀려 현금이 들어오는 구조라 하방 현금 쿠션이 있다(CFO 발언). 차이는 시장이 2028 이익을 정점으로 보는지 여부다. 반대로 실제 리스크도 있다. 신규 데이터센터 발표 둔화(버지니아)와 텍사스 정책은 2027–28 수주에 실제로 영향을 줄 수 있고, 가격이 공시보다 먼저 이를 반영하고 있을 수 있다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"주식보상 희석은 작고, 자사주로 상쇄하고도 남는다. 희석 주식 수는 9M 44.49M에서 Q3 44.25M, 10/23 발행주식 43.78M으로 줄었다. 시나리오는 순주식 수가 연 1–1.5% 감소한다고 가정했다. 성장 재투자는 (1) 설비투자 매출의 ~1%(TTM $129M), (2) 매출 성장에 따른 운전자본(9M 매출채권 +$1.29B, 계약부채 +$0.64B가 일부 상쇄), (3) 볼트온 인수(9M $797M. 2027 인수 관련 백로그 상각 $128M 예정, 비GAAP에서 제외)다. 인수가 주당 지표 성장의 일부를 사는 구조이므로, 기준 시나리오의 EPS 성장에는 인수 기여 연 ~2–3%p가 들어 있다고 본다. 이 인수 자금은 순현금 가정($15/주 유지)에서 빠진다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"비GAAP 희석 EPS (forward NTM)\",\"metricPeriod\":\"FY2029 (2029-01~12)\",\"metricValue\":28.0,\"multiple\":15.0,\"multipleBasis\":\"하락 이익에 대한 forward P/E. 2018–2020년 EMCOR forward P/E는 대체로 13–17x였고, 2018–2025 연말 trailing 중앙값은 18.2x다. 이익이 하락 중인 시점이므로 중앙값보다 낮은 15x를 쓴다.\",\"netCashPerShare\":15.0,\"cumulativeDistributionsPerShare\":3.4,\"impliedPrice\":435.0,\"impliedTotalReturn\":-0.3144,\"assumptions\":\"텍사스 승인 중단과 버지니아 둔화로 2027 하반기~2028 데이터센터 신규 수주가 크게 줄고, 고금리로 일반 비주거도 약하다. FY2029 매출이 약 $20B로 2026 수준에 머물고 마진이 ~7.5%로 내려가 EPS가 2025 수준(약 $28)으로 돌아간다. 운전자본이 풀려 들어온 현금은 선수금 감소와 상쇄돼 순현금 $15/주를 유지한다. 배당은 동결에 가깝다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"비GAAP 희석 EPS (forward NTM)\",\"metricPeriod\":\"FY2029 (2029-01~12)\",\"metricValue\":45.0,\"multiple\":17.0,\"multipleBasis\":\"2018–2025 연말 trailing P/E 중앙값 18.2x(Trefis)를 forward로 약간 낮추고, 10/23 업종 forward P/E 16.99x(Zacks)와 맞췄다. 현재 15.75x 대비 +1.25x의 배수 확대가 들어 있다.\",\"netCashPerShare\":15.0,\"cumulativeDistributionsPerShare\":4.0,\"impliedPrice\":780.0,\"impliedTotalReturn\":0.226,\"assumptions\":\"FY2027 매출 ~$22.9B(컨센서스 +11%), 이후 연 ~7% 성장해 FY2029 ~$26B. 비GAAP 영업이익률 9.8%로 현재 ~10%보다 조금 낮다. 기계 부문 마진은 2027에 한 바퀴 돌아 기저효과가 끝나고 전기는 12–13% 밴드를 유지한다. 세율 ~27%, 주식 수 ~42M → EPS ~$45. 데이터센터 성장은 2027 이후 한 자릿수로 둔화하고 의료·수처리·공공이 일부 메운다. 분기 배당 $0.40→$0.50→$0.60으로 8분기 누계 $4.0. FCF는 자사주와 인수에 써서 순현금/주는 유지한다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"비GAAP 희석 EPS (forward NTM)\",\"metricPeriod\":\"FY2029 (2029-01~12)\",\"metricValue\":54.0,\"multiple\":20.0,\"multipleBasis\":\"2024–2025년 AI 인프라 기대 구간의 forward P/E는 20x를 넘었고 5월 고점 trailing은 31.7x였다. 성장이 이어지면 20x는 그 구간의 아래쪽이다.\",\"netCashPerShare\":20.0,\"cumulativeDistributionsPerShare\":4.2,\"impliedPrice\":1100.0,\"impliedTotalReturn\":0.7267,\"assumptions\":\"데이터센터 RPO가 2027–28에도 늘고(AI 비중 50%로 상승해 기계 내용 증가), FY2029 매출 ~$29B, 마진 10.5%, 주식 수 ~41.5M → EPS ~$54. 텍사스 규칙은 2027 입법 뒤 승인이 재개되고 다른 주로 수요가 옮겨 간다.\"}],\"horizonView\":{\"6\":\"Q4 2026 실적과 FY2027 가이던스(2027년 2월 말 예상)가 주가를 좌우한다. 가이던스 중앙값이 컨센서스 $40.6 근처면 배수 회복 여지가 있지만, 업종 전체를 움직이는 데이터센터 정책 뉴스에 따른 변동성이 크다. 6개월 판단은 ETF 대비 우위가 불명확하다.\",\"12\":\"RPO 12개월분 $14.36B가 2027 매출을 대부분 덮고 있어 FY2027 EPS 하방은 제한적이다. 2027 하반기 신규 수주(특히 데이터센터 RPO 추세)가 2028 이익을 가른다.\",\"24\":\"선택 기간이다. 기준 +22.6%(배수 유지 시 +13.8%)로 SPY 기준 +8.4%를 앞서지만 bear −31%는 SPY bear −8.9%보다 훨씬 깊다. 그래서 축소 비중이 맞다.\",\"36\":\"데이터센터 사이클 한 바퀴(2028–29 정상화 여부)가 드러나는 기간이다. 비데이터센터 RPO 성장과 인수 확장이 이어지면 EPS 연 8–10% 복리가 가능하지만 사이클 판단 불확실성이 커진다.\",\"60\":\"구조적 숙련 인력 부족, 프리패브, 볼트온 인수로 연 8–10%대 주당이익 성장과 5% 안팎의 주주환원이 가능해 보인다. 다만 5년이면 비주거 건설 침체를 한 번 겪을 확률이 높고, 그때 마진이 6–8%로 돌아가는지가 장기 수익을 결정한다.\"},\"falsifiers\":[{\"id\":\"EME-F1\",\"metric\":\"총 RPO(잔여수행의무)\",\"comparator\":\"<\",\"threshold\":16.0,\"unit\":\"USD bn\",\"source\":\"EMCOR 10-K/10-Q RPO 공시\",\"checkAt\":\"2027-02 (FY2026 10-K), 이후 분기마다\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":18.57,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"EME-F2\",\"metric\":\"Network & Communications(데이터센터) RPO\",\"comparator\":\"<\",\"threshold\":7.0,\"unit\":\"USD bn\",\"source\":\"EMCOR 실적 발표·10-Q 시장별 RPO\",\"checkAt\":\"분기 실적 발표 시\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":8.74,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"EME-F3\",\"metric\":\"FY2027 비GAAP 희석 EPS 가이던스 중앙값\",\"comparator\":\"<\",\"threshold\":37.0,\"unit\":\"USD/share\",\"source\":\"EMCOR Q4 2026 실적 발표(8-K)\",\"checkAt\":\"2027-02 말\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"EME-F4\",\"metric\":\"US Electrical 분기 영업이익률\",\"comparator\":\"<\",\"threshold\":11.0,\"unit\":\"%\",\"source\":\"EMCOR 분기 부문 실적\",\"checkAt\":\"분기마다\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":13.3,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"EME-F5\",\"metric\":\"TTM 영업현금흐름\",\"comparator\":\"<\",\"threshold\":1.0,\"unit\":\"USD bn\",\"source\":\"EMCOR 10-K/10-Q 현금흐름표\",\"checkAt\":\"분기마다\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1.611,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-29\"}],\"strengtheners\":[\"FY2027 가이던스 중앙값이 컨센서스 $40.6 이상이고 데이터센터 외 RPO(의료·수처리·공공)가 두 자릿수 성장을 이어 갈 때\",\"기계 부문 마진이 12% 이상으로 돌아와 계약 구조 변화에 따른 마진 압박이 끝났음을 보일 때\",\"텍사스 2027 입법 이후 데이터센터 승인 재개, 또는 수요가 EMCOR 핵심 거점(버지니아 외)으로 옮겨 간다는 공시 근거\",\"주가 약세 구간의 자사주 매입 가속($500M 추가 한도)과 순주식 수 연 2% 이상 감소\",\"운전자본 회수로 OCF가 순이익 이상(전환율 100%+)을 유지할 때\"],\"risks\":[\"데이터센터 집중: RPO의 47%($8.74B), 매출의 약 1/3–37%. 경영진은 건설 매출 중 비중이 50%에 이를 수 있다고 언급했다\",\"정책·규제: 텍사스 주지사 당선인이 2027 규칙 제정 전까지 신규 데이터센터 승인 중단을 공약했고, Loudoun 카운티 중단과 뉴욕 모라토리엄도 있다. 진행 중 프로젝트 영향은 없다고 경영진이 밝혔지만 2027–28 수주에 영향을 줄 수 있다\",\"정점 마진 위험: 영업이익률이 2021–22년 약 5%에서 ~10%로 두 배가 됐다. 인력 부족이 풀리거나 경쟁 입찰이 늘면 밴드 하단을 벗어날 수 있다\",\"기계 부문의 CM/GMP·원가가산 계약 비중 증가로 마진(%) 희석. 경영진은 마진 금액에 집중한다고 말했다\",\"인수 통합 위험(9M $797M, 5개 전기 업체)과 인수 관련 백로그 상각. 에너지효율 성능계약 사업 무형자산 손상 $34M이 이미 발생했다\",\"고객 선수금 성격의 현금: 계약부채 $2.97B가 현금 $0.77B보다 커서, 성장이 멈추면 선수금이 줄며 현금이 빠져나갈 수 있다\",\"연료비: $1 변동당 약 $20M(전가율 50–75%)\",\"12-1 모멘텀 −6.1%, 1개월 전 +20%에서 급락: 가격이 공시보다 먼저 수주 둔화를 반영하고 있을 가능성\"],\"versusAlternatives\":\"SPY(24개월 기준 +8.4%, bear −8.9%, bull +18.8%) 대비 EME 기준 시나리오는 +22.6%다. 배수 유지 시 +13.8%, 연구 지식에 따라 배수 확대분을 0.5로 줄이면 약 +18.2%로 여전히 앞선다. 그러나 bear −31.4%는 SPY bear의 3.5배이고, bull +72.7%로 분포가 넓다. QQQ(+9.0%)·SPMO(+6.9%) 대비도 기준은 앞서지만, SPMO는 이미 AI 인프라 모멘텀 종목을 담고 있다. EME는 S&P 500 구성 종목이지만(시총 ~$28.5B로 SPY 비중은 약 0.04% 수준으로 추정, 패킷에 lookThrough 없음) 참조 포트폴리오(SPY 70%, SPMO 20%)를 통한 간접 노출은 무시할 수준이다. 따라서 직접 보유가 새 노출이다. 같은 산업 안에서는 Comfort Systems(FIX)보다 데이터센터 비중이 낮고 배수가 싸서, 데이터센터 업종 노출을 원하면 위험 대비 더 나은 선택으로 본다. 다만 업종 상관이 높아 분산 효과는 작다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"SUFFICIENT\",\"conditions\":[{\"text\":\"FY2027 가이던스(2027년 2월 말)가 컨센서스 EPS ~$40.6 근처인지 여부. 미래 사건으로 매수를 막는 조건이 아니며 하방 판단과 비중 재조정의 재료다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-28\"},{\"text\":\"텍사스 데이터센터 승인 규칙의 입법 결과와 버지니아 신규 데이터센터 발표 추이. 2027–28 데이터센터 수주 경로를 결정한다. bear 시나리오의 주 경로이므로 축소 비중(기준 비중의 절반)으로 보유하는 이유다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"},{\"text\":\"Q4 2026 및 2027 분기 데이터센터 RPO 추세(F2 임계치 $7.0B).\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-04-30\"}],\"cluster\":\"US AI/데이터센터 인프라 시공(EME, FIX, STRL, PWR, MTZ)\",\"horizon\":\"24개월 (2026-12 ~ 2028-12, 기간 말 NTM = FY2029)\",\"validUntil\":\"2027-03-15\",\"nextEvent\":{\"date\":\"2027-02-25\",\"event\":\"Q4·FY2026 실적 발표와 FY2027 가이던스(날짜는 과거 관행 기준 추정)\"},\"sources\":[{\"title\":\"EMCOR Group, Inc. Form 10-Q for quarter ended September 30, 2026\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000105634/000010563426000130/eme-20260930.htm\",\"publisher\":\"SEC EDGAR / EMCOR Group\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"EMCOR Group, Inc. Reports Record Third Quarter 2026 Results (8-K Exhibit 99.1)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000105634/000010563426000132/eme-ex991_2026930xq3.htm\",\"publisher\":\"SEC EDGAR / EMCOR Group\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"EMCOR (EME) Q3 2026 Earnings Call Transcript\",\"url\":\"https://www.fool.com/earnings/call-transcripts/2026/10/29/emcor-eme-q3-2026-earnings-call-transcript/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"How Much Data-Center Boom Is Left In EMCOR Stock?\",\"url\":\"https://finance.yahoo.com/markets/stocks/articles/much-data-center-boom-left-141444410.html\",\"publisher\":\"Trefis via Yahoo Finance\",\"published\":\"2026-12-10\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Comfort Systems and EMCOR: The Builders Behind the Boom\",\"url\":\"https://qualityequities.substack.com/p/comfort-systems-and-emcor\",\"publisher\":\"Quality Equities (Substack)\",\"published\":\"2026-11-09\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Sterling vs. EMCOR: Which Infrastructure Giant Has the Edge Now?\",\"url\":\"https://finance.yahoo.com/markets/stocks/articles/sterling-vs-emcor-infrastructure-giant-152600187.html\",\"publisher\":\"Zacks via Yahoo Finance\",\"published\":\"2026-10-23\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"EMCOR Group, Inc. (EME) analyst ratings, estimates and forecasts\",\"url\":\"https://uk.finance.yahoo.com/quote/EME/analysis/\",\"publisher\":\"Yahoo Finance UK\",\"published\":\"unknown (검색 시점 기준 최신, asOf 이전으로 가정)\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) FY2027 컨센서스 EPS는 출처마다 $40.57(Zacks, 실적 후 약 1개월)와 $41.06(Yahoo, 12명, 날짜 미상)으로 다르다. $40.6을 썼다. (2) 9/30 차입금 잔액은 10-Q 본문에서 직접 확인하지 못했다. 리볼버 9M 차입 $150M·상환 $150M만 확인했고, 순현금 $17.7/주는 무차입을 가정한 값이다. 운용리스 부채 $560M은 순현금에 넣지 않았다. (3) 데이터센터 RPO $8.74B와 시장별 RPO는 콜 트랜스크립트(2차)에서 가져왔다. 10-Q 시장별 표로 교차 확인하지는 않았다. (4) TTM 순이익 $1.544B에는 2025년 12월 분기의 핵심 외 이익 약 $145M(Trefis, 1차 원천 미확인)과 2026 Q3 무형자산 손상(세후 $24.7M)이 섞여 있다. (5) 11월 하락 원인(텍사스 선거)과 날짜별 종가는 2차 원천이고 출처 간 날짜가 일부 엇갈린다. (6) 과거 forward P/E 범위는 trailing 중앙값(18.2x)에서 추정했다. 동일 정의의 forward 역사 시계열은 확보하지 못했다. (7) 시나리오 EPS는 분석가 가정이며 확률이 아니다.\",\"changesVsPrior\":\"이전 판단 없음(priorThesis null). 최초 분석이다.\",\"discovery\":{\"routes\":[\"US_EARNINGS_CHANGE\",\"US_CONTRARIAN\"],\"whyDiscovered\":\"earningsChangeToCap 1.45%(업종 87백분위, 시장 77백분위) = (TTM 순이익 $1,543.7M − 전년 $1,130.4M) / 시총 $28.5B. 이 증가는 대부분 경상 영업에서 나왔다. 9M 영업이익 $1.50B로 +31%, 유기적 매출 +20.8%이고, 인수 기여 9M 매출은 $716.6M이다. 다만 TTM에 2025년 4분기 핵심 외 이익 약 $145M(2차 원천)이 들어 있어 경상 증가분은 이보다 작다. 2026 Q3 손상차손은 반대 방향의 일회성이다. CONTRARIAN 경로는 이익이 늘어나는 동안 주가가 5월 고점 대비 약 29–36% 떨어져(12-1 모멘텀 −6.1%, 한 달 전 +20.1%) 배수가 압축된 점을 가리킨다. 순위는 분석할 이유일 뿐이며, 판단은 아래 시나리오와 정책 리스크 평가에 근거한다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"PRICE_REQUIRED_OPERATING_CASH를 적용했다. 고객 선수금(계약부채 $2.97B − 계약자산 $0.47B ≈ $2.5B 순선수금)이 현금 $0.77B보다 크기 때문에, 순현금을 그대로 주가에 더하지 않았다. 기간 말 순현금/주를 오늘의 $17.7보다 낮은 $15로 두었다. FCF 수익률 5.2%(업종 71백분위)는 운전자본 변동이 섞여 있어 매수 근거로 쓰지 않았다(#406: 업종 내 순위 선택은 효과 없음). 대신 현재 가격이 요구하는 FY2029 EPS($42.8, 연 ~7%)를 계산해 currentImplied에 넣었다. 배수 확대분(17x vs 15.75x, 기준 +22.6% 중 약 8.8%p)을 0.5로 줄인 약 +18.2%를 ETF 비교에 썼다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"현재 마진 ~10%를 미래 수준으로 그대로 쓰지 않았다. 수주→매출→마진→현금→주주 연결고리를 1차 원천(8-K, 10-Q)으로 확인했다. 기준 마진은 9.8%로 현재보다 약간 낮췄고, bear는 7.5%로 정상화했다. ROIC(TTM 28%, Zacks)는 근거로 쓰되 주식보상 차감 전 FCF임을 shareholderCash에 적었다. 연결고리가 확인됐으므로 evidenceSufficiency는 SUFFICIENT다. 그러나 2028 이후 수주가 미확정이라 비중은 축소로 정했다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"12-1 수익 −6.1%(한 달 만에 +20%에서 하락)를 반대 증거로 붙였다. 가격 하락은 텍사스 선거 뒤 업종 전체(FIX −25%, EME −16% 이틀)에서 일어났다. 이는 2027–28 데이터센터 수주 둔화를 공시보다 먼저 반영한 것일 수 있다(#408: 업종 가격이 이익 공시를 3–7개월 선행). 그래서 bear 시나리오를 '정책 기인 데이터센터 수주 급감'으로 구체화했다. 데이터센터 RPO(F2)와 FY2027 가이던스(F3)를 반증 지표로 두었고, 축소 비중의 근거로 썼다. 음의 모멘텀만으로 회피하지는 않았다(scope: 금지 조건이 아님).\"},{\"id\":\"STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"과거 중앙값 마진(2021–22 약 5%)으로 기준 이익을 깎지 않았다(#410, #413 실패 조건). 계약 구조 변화(GMP/원가가산), 프리패브 생산성, 인력 제약을 구조적 요소로 보았다. 정점과 새 수준을 가르는 관측값으로 데이터센터 RPO와 총 RPO, US Electrical 마진 밴드(12–13%), FY2027 가이던스를 falsifiers에 지정했다. 예측 가능한 이익 상향이 이미 가격에 있을 수 있다는 점(#354)을 반영해, 기준 시나리오의 FY2027 EPS를 컨센서스($40.6) 이하로 잡았다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CONFIRMED\",\"how\":\"세 시나리오를 같은 규약(기간 말 NTM FY2029 EPS × forward P/E + 순현금, 누적 배당 별도)으로 계산했다. 확률 없이 ETF 비교 기준(SPY/QQQ/SPMO 24개월)과 맞췄다. 기준 시나리오가 주로 배수 확대에 기대지 않는다(배수 유지 시에도 +13.8% > SPY +8.4%)는 점을 확인했다. 미확인 공개 사실 조건은 없어서 비중은 하방 크기로만 정했다(축소).\"}],\"valueWithoutRerating\":\"오늘의 forward 배수 15.75x를 유지하면 기간 말 가격은 45 × 15.75 + 15 = $723.75이고, 배당 $4.0을 더한 24개월 총수익은 +13.8%다. 이는 SPY 기준 +8.4%, QQQ +9.0%, SPMO +6.9%보다 높다. 배수 확대가 없어도 기준 경로(FY2029 EPS $45, 2026→2029 연 ~8.7%)에서는 ETF보다 낫다. 손익분기 EPS는 $42.8이다. 다만 이 우위는 이익 성장 가정에 기대므로, 이익이 FY2027 수준에서 멈추면(40.6×15.75+15+4 ≈ $658, +2.9%) ETF보다 못하다.\",\"peerComparison\":\"가장 가까운 경쟁사는 Comfort Systems(FIX, 기계·전기 전문 시공)다. 11/6 종가 기준 Quality Equities의 오너이익으로 계산하면 FIX는 약 21x, EME는 약 17x다. FIX는 마진이 높지만(영업이익률 TTM 16.7% vs EME ~9.9%) 데이터센터(기술 고객) 비중이 Q3 매출의 60.8%로 EME 약 37%보다 훨씬 높다. 백로그는 FIX $17.81B(매출 약 1.4년치, +90%), EME $18.57B(1년치 미만, +47%)다. EME는 더 싸고, 의료·수처리·공공·건물 서비스로 분산돼 있으며, 데이터센터 정책 충격에 덜 민감하다. FIX는 더 높은 마진과 수주 가시성으로 성장 탄력이 크지만, 정점 마진과 집중 리스크도 크다. Sterling(STRL)은 forward P/E 15.09x(10/23)로 비슷하게 싸고 2027 EPS 성장 추정 28.9%로 더 빠르지만, 사이트 개발 중심이라 사업 구조가 다르다. 패킷의 동종 그룹(DOV 이익수익률 4.2%, OTIS 5.3%, VLTO 3.5%)과 비교하면 EME 5.4%가 가장 높다. 다만 OTIS(엘리베이터 유지보수 반복 매출)·DOV·VLTO는 시공 사이클 노출이 작은 다른 사업이라 이 비교는 판단에 결정적이지 않다.\"}\n\n=== REPAIR ROUND ===\n{\"ticker\":\"EME\",\"name\":\"EMCOR Group, Inc.\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":639.48,\"currency\":\"USD\"},\"industryMethod\":\"GENERIC(Industrials). EMCOR는 전기·기계 시공과 시설 서비스를 하는 전문 시공업체다. 세 가지를 보았다: 수주잔고(RPO)가 매출로 넘어가는 속도, 부문별 영업이익률 밴드, 영업이익이 현금으로 바뀌는 비율(선수금·미청구분을 순액으로 고려). 가치는 forward 비GAAP 희석 EPS × forward P/E에 순현금/주를 더해 매겼다. 설비투자가 매출의 약 1%로 작아서 FCF와 순이익의 차이는 주로 운전자본에서 나온다.\",\"mechanism\":\"EMCOR는 데이터센터, 의료, 수처리, 제조 시설의 전기·기계(HVAC, 배관, 소방) 시공과 건물·산업 유지보수 서비스를 한다. 미국 전기·기계 두 부문이 9M 2026 매출의 77%(4.96B+6.87B / 15.32B)와 영업이익 대부분을 낸다(전기 마진 13.2%, 기계 11.9%). 이익은 숙련 인력 확보와 선별 입찰, 프리패브(공장 사전 제작)로 낸 생산성, GMP·원가가산 계약 비중에 달려 있다. 설비투자가 매출의 1% 이하여서 이익 대부분이 주주 현금(자사주, 배당, 볼트온 인수)으로 간다.\",\"chain\":\"수주(RPO 9/30 $18.57B, +47% YoY, 12개월 내 인식분 $14.36B) → 매출(FY2026 가이던스 $20.6–21.0B, +~20%) → 마진(비GAAP 영업이익률 ~10%. CFO가 제시한 밴드는 전기 12–13%, 기계 12–12.5%) → 현금(FY2026 OCF 가이던스 $1.5–1.7B, 설비투자 TTM $129M) → 주주(9M 자사주 $456.5M + 배당 $53.3M, 인수 $797.4M, 자사주 한도 $500M 추가). 앞의 세 단계(수주·매출·마진)는 8-K와 10-Q로 확인했다. 2027년 이후 신규 수주 속도는 아직 일어나지 않은 미래 사건이다.\",\"industryStructure\":\"미국 비주거 전문 시공 시장은 지역별로 쪼개져 있다. 데이터센터·첨단제조처럼 크고 복잡한 프로젝트는 숙련 인력, 프리패브 역량, 보증 능력을 갖춘 소수 업체에 몰린다(EMCOR, Comfort Systems, 일부 대형 지역 업체). 경쟁을 묶는 제약은 가격보다 인력 공급이다. 경영진은 '받을 수 있는 것보다 함께 일하려는 시공사가 많다'고 말하며 일감을 골라 받는다. 협상력은 하이퍼스케일러와 GC 쪽에 있지만, 인력 부족이 시공업체의 가격 결정력을 받쳐 준다.\",\"structuralVsCyclical\":\"구조적 요소는 네 가지다: 프리패브와 생산성, 원가가산·GMP 계약 비중 증가, 볼트온 인수로 넓힌 지역 거점, 전력·냉각 밀도가 높아지며 데이터센터 1MW당 늘어난 MEP 작업량. 경기적 요소는 데이터센터 착공(현재 매출의 약 1/3, RPO의 47%), 고금리 아래 비주거 건설, 정치·규제(텍사스 주지사 당선인의 데이터센터 신규 승인 중단 공약, Loudoun 카운티의 중단)다. 영업이익률은 2021–22년 약 5%에서 ~10%로 올랐다. 일부는 계약 구조와 생산성의 구조적 변화이고, 일부는 데이터센터 사이클 정점 근처의 수요 우위다. 그래서 기준 시나리오는 마진을 과거 중앙값(5–7%)으로 낮추지 않고 9.8%로 둔다. 하방 시나리오에서는 마진과 매출이 함께 정상화되는 경로를 쓴다.\",\"currentState\":\"Q3 2026 매출 $5.54B(+28.8%, 유기적 +25.5%), 비GAAP EPS $9.60(+46%), 비GAAP 영업이익률 10.5%였다. 회사는 가이던스를 올렸다(EPS $34.50–35.50, 매출 $20.6–21.0B). 실적 직후 주가는 올랐지만, 11월 초 텍사스 선거 결과가 나온 뒤 이틀 동안 약 16% 떨어졌다. 11/6 종가 $608.45는 고점 대비 약 −36%다. 12/9 종가 $667은 5월 고점 대비 약 −29%이고, 12/11 종가는 $639.48이다. 이익 추정치는 오르고 주가는 내려서 P/E가 약 31.7x(5월, trailing)에서 약 15.8x(FY2027 컨센서스, forward)로 압축됐다. 9/30 현금은 $774.8M이다. 9M 동안 리볼버에서 $150M을 빌렸다가 $150M을 갚았고, 별도 차입금 항목은 보이지 않았다. 다만 계약부채 $2.97B가 계약자산 $0.47B보다 훨씬 커서, 현금의 상당 부분은 고객 선수금 성격이다.\",\"shareholderCash\":{\"metric\":\"OCF − 설비투자 (TTM, 주식보상 차감 전)\",\"annualValue\":1482102000,\"unit\":\"USD\",\"basis\":\"패킷 ocfTtm $1,611.0M − capex $128.9M. 시가총액 대비 5.2%(freeCashYield). 9M 2026 실제 주주환원은 자사주 $456.5M + 배당 $53.3M = $509.8M이고, 인수에 $797.4M을 썼다. 이 값에는 매출 성장에 따른 운전자본 흡수(매출채권 $4.24B→$5.53B)와 계약부채(선수금) 증가가 섞여 있다. 그래서 정상 FCF는 순이익의 약 90–100%로 본다.\"},\"currentImplied\":{\"metric\":\"비GAAP 희석 EPS (forward NTM ≈ FY2027 컨센서스)\",\"metricPeriod\":\"FY2027 (2027-01~12)\",\"metricValue\":40.6,\"impliedMultiple\":15.75,\"requiredToMatchEtf\":\"24개월 SPY 기준 수익 +8.4%(QQQ +9.0%)를 따라잡으려면, 기간 말(2028-12) 가격과 누적 배당($4.0)의 합이 약 $693–697이어야 한다. 순현금 $15/주를 더하고 오늘의 배수 15.75x를 유지하면 FY2029 EPS가 약 $42.8–43.1 이상이어야 한다. FY2026 가이던스 중앙값 $35에서 연 6.9–7.2% 성장이고, FY2027 컨센서스 $40.6에서는 이후 2년간 연 ~3%면 된다. 배수가 14x(과거 저점권)로 내려가면 FY2029 EPS가 약 $48.2 이상이어야 한다(2026→2029 연 ~11%). 순현금 $17.7/주를 빼고 계산하면 현재 배수는 약 15.3x다.\"},\"priceRequires\":\"$639.48은 FY2027 컨센서스 EPS 약 $40.6의 15.75x다. 2018–2025 연말 trailing P/E 중앙값 18.2x(Trefis)와 업종 forward P/E 약 17x(10/23 Zacks)보다 낮다. 현재 가격은 2027년 이익에는 대체로 동의한다(RPO 12개월분 $14.36B가 이미 쌓여 있다). 다만 2028년 이후 데이터센터 수주가 꺾여 이익이 정체·하락할 가능성을 크게 할인해 두었다. 이익이 2029년까지 FY2026 수준(~$35)에 멈추면 공정가치는 대략 35×17+15 ≈ $610으로 현재가와 비슷하다. 즉 현재 가격은 '2027년까지 성장한 뒤 정체'에 가까운 경로를 반영한다.\",\"expectationGap\":\"시장은 데이터센터 정책 위험(텍사스, Loudoun)을 EMCOR와 Comfort Systems에 똑같이 적용해 업종 전체를 다시 가격 매겼다. 그러나 EMCOR의 데이터센터 비중은 매출의 약 37%(FIX 약 61%), RPO의 47%다. 수요는 하이퍼스케일러 중심이고(경영진: 네오클라우드·투기형 노출은 적음), 주요 시장의 약 75%가 기존 거점이다. 나머지 RPO도 늘었다(의료 $1.71B, 수처리 $1.42B, 공공 $1.72B, 제조 $1.18B, +10~38%). 매출이 줄면 운전자본이 풀려 현금이 들어오므로 하방에 현금 쿠션이 있다(CFO 발언). 결국 시장과의 차이는 2028 이익을 정점으로 보느냐다. 실제 위험도 있다. 버지니아의 신규 데이터센터 발표 둔화와 텍사스 정책은 2027–28 수주에 실제로 영향을 줄 수 있고, 가격이 공시보다 먼저 이를 반영하고 있을 수 있다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"주식보상 희석은 작고 자사주 매입이 이를 넘어선다. 희석 주식 수는 9M 44.49M에서 Q3 44.25M으로, 10/23 발행주식은 43.78M으로 줄었다. 시나리오는 순주식 수가 연 1–1.5% 줄어든다고 가정했다. 성장 재투자는 세 가지다: (1) 설비투자, 매출의 ~1%(TTM $129M). (2) 매출 성장에 따른 운전자본. 9M 매출채권이 +$1.29B 늘었고 계약부채 +$0.64B가 일부를 상쇄했다. (3) 볼트온 인수. 9M $797M을 썼고, 2027년 인수 관련 백로그 상각 $128M이 예정돼 있다(비GAAP에서는 제외). 인수가 주당 지표 성장의 일부를 사 오는 구조이므로, 기준 시나리오 EPS 성장에는 인수 기여 연 ~2–3%p가 들어 있다. 인수 자금은 순현금 가정($15/주 유지)에서 이미 빠져 있다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"비GAAP 희석 EPS (forward NTM)\",\"metricPeriod\":\"FY2029 (2029-01~12)\",\"metricValue\":28.0,\"multiple\":15.0,\"multipleBasis\":\"이익이 줄어드는 시점의 forward P/E다. 2018–2020년 EMCOR forward P/E는 대체로 13–17x였고 2018–2025 연말 trailing 중앙값은 18.2x다. 이익 하락기이므로 중앙값보다 낮은 15x를 쓴다.\",\"netCashPerShare\":15.0,\"cumulativeDistributionsPerShare\":3.4,\"impliedPrice\":435.0,\"impliedTotalReturn\":-0.3144,\"assumptions\":\"텍사스 승인 중단과 버지니아 둔화로 2027 하반기~2028 데이터센터 신규 수주가 크게 줄고, 고금리 탓에 일반 비주거 건설도 약하다. FY2029 매출은 약 $20B로 2026 수준에 머물고, 마진은 ~7.5%로 내려가 EPS가 2025 수준(약 $28)으로 돌아간다. 운전자본이 풀려 들어온 현금은 선수금 감소로 상쇄되어 순현금은 $15/주를 유지한다. 배당은 거의 동결이다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"비GAAP 희석 EPS (forward NTM)\",\"metricPeriod\":\"FY2029 (2029-01~12)\",\"metricValue\":45.0,\"multiple\":17.0,\"multipleBasis\":\"2018–2025 연말 trailing P/E 중앙값 18.2x(Trefis)를 forward 기준으로 약간 낮추고, 10/23 업종 forward P/E 16.99x(Zacks)에 맞췄다. 현재 15.75x보다 1.25x 높으므로 배수 확대가 들어 있다.\",\"netCashPerShare\":15.0,\"cumulativeDistributionsPerShare\":4.0,\"impliedPrice\":780.0,\"impliedTotalReturn\":0.226,\"assumptions\":\"FY2027 매출 ~$22.9B(+11%, 컨센서스 수준), 이후 연 ~7% 성장해 FY2029 ~$26B. 비GAAP 영업이익률은 현재 ~10%보다 조금 낮은 9.8%. 기계 부문 마진은 2027에 기저효과가 끝나고, 전기는 12–13% 밴드를 유지한다. 세율 ~27%, 주식 수 ~42M으로 EPS ~$45. 데이터센터 성장은 2027 이후 한 자릿수로 둔화하고 의료·수처리·공공이 일부를 메운다. 분기 배당은 $0.40→$0.50→$0.60으로 올라 8분기 누계 $4.0. FCF는 자사주와 인수에 쓰고 순현금/주는 유지한다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"비GAAP 희석 EPS (forward NTM)\",\"metricPeriod\":\"FY2029 (2029-01~12)\",\"metricValue\":54.0,\"multiple\":20.0,\"multipleBasis\":\"2024–2025년 AI 인프라 기대가 높던 구간의 forward P/E는 20x를 넘었고, 5월 고점의 trailing P/E는 31.7x였다. 성장이 이어지는 경로라면 20x는 그 구간의 아래쪽이다.\",\"netCashPerShare\":20.0,\"cumulativeDistributionsPerShare\":4.2,\"impliedPrice\":1100.0,\"impliedTotalReturn\":0.7267,\"assumptions\":\"데이터센터 RPO가 2027–28에도 늘고, AI 비중이 50%로 올라 기계 작업량이 늘어난다. FY2029 매출 ~$29B, 마진 10.5%, 주식 수 ~41.5M으로 EPS ~$54. 텍사스는 2027 입법 뒤 승인을 재개하고, 수요는 다른 주로도 옮겨 간다.\"}],\"horizonView\":{\"6\":\"Q4 2026 실적과 FY2027 가이던스(2027년 2월 말 예상)가 주가를 좌우한다. 가이던스 중앙값이 컨센서스 $40.6 근처면 배수가 회복될 여지가 있다. 다만 업종 전체를 움직이는 데이터센터 정책 뉴스로 변동성이 크다. 6개월로는 ETF 대비 우위가 분명하지 않다.\",\"12\":\"RPO 12개월분 $14.36B가 2027 매출 대부분을 덮고 있어 FY2027 EPS의 하방은 제한적이다. 2028 이익은 2027 하반기 신규 수주, 특히 데이터센터 RPO 추세가 가른다.\",\"24\":\"선택한 투자기간이다. 기준 시나리오 +22.6%(배수 유지 시 +13.8%)로 SPY 기준 +8.4%를 앞선다. 그러나 bear −31%가 SPY bear −8.9%보다 훨씬 깊어서 축소 비중이 맞다.\",\"36\":\"데이터센터 사이클 한 바퀴(2028–29 정상화 여부)가 드러나는 기간이다. 데이터센터 외 RPO 성장과 인수 확장이 이어지면 EPS 연 8–10% 복리가 가능하다. 다만 사이클 판단의 불확실성이 커진다.\",\"60\":\"구조적인 숙련 인력 부족, 프리패브, 볼트온 인수로 연 8–10%대 주당이익 성장과 5% 안팎의 주주환원이 가능해 보인다. 다만 5년 안에 비주거 건설 침체를 한 번은 겪을 가능성이 높다. 그때 마진이 6–8%로 돌아가는지가 장기 수익을 결정한다.\"},\"falsifiers\":[{\"id\":\"EME-F1\",\"metric\":\"총 RPO(잔여수행의무)\",\"comparator\":\"<\",\"threshold\":16.0,\"unit\":\"USD bn\",\"source\":\"EMCOR 10-K/10-Q RPO 공시\",\"checkAt\":\"2027-02 (FY2026 10-K), 이후 분기마다\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":18.57,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"EME-F2\",\"metric\":\"Network & Communications(데이터센터) RPO\",\"comparator\":\"<\",\"threshold\":7.0,\"unit\":\"USD bn\",\"source\":\"EMCOR 실적 발표·10-Q 시장별 RPO\",\"checkAt\":\"분기 실적 발표 시\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":8.74,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"EME-F3\",\"metric\":\"FY2027 비GAAP 희석 EPS 가이던스 중앙값\",\"comparator\":\"<\",\"threshold\":37.0,\"unit\":\"USD/share\",\"source\":\"EMCOR Q4 2026 실적 발표(8-K)\",\"checkAt\":\"2027-02 말\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"EME-F4\",\"metric\":\"US Electrical 분기 영업이익률\",\"comparator\":\"<\",\"threshold\":11.0,\"unit\":\"%\",\"source\":\"EMCOR 분기 부문 실적\",\"checkAt\":\"분기마다\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":13.3,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"EME-F5\",\"metric\":\"TTM 영업현금흐름\",\"comparator\":\"<\",\"threshold\":1.0,\"unit\":\"USD bn\",\"source\":\"EMCOR 10-K/10-Q 현금흐름표\",\"checkAt\":\"분기마다\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1.611,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-29\"}],\"strengtheners\":[\"FY2027 가이던스 중앙값이 컨센서스 $40.6 이상이고, 데이터센터 외 RPO(의료·수처리·공공)가 두 자릿수 성장을 이어 갈 때\",\"기계 부문 마진이 12% 이상으로 돌아와 계약 구조 변화에 따른 마진 압박이 끝났음을 보일 때\",\"텍사스 2027 입법 뒤 데이터센터 승인이 재개되거나, 수요가 버지니아 외 EMCOR 핵심 거점으로 옮겨 간다는 공시 근거가 나올 때\",\"주가 약세 구간에 자사주 매입이 빨라지고($500M 추가 한도) 순주식 수가 연 2% 이상 줄 때\",\"운전자본 회수로 OCF가 순이익 이상(전환율 100%+)을 유지할 때\"],\"risks\":[\"데이터센터 집중: RPO의 47%($8.74B), 매출의 약 1/3–37%. 경영진은 건설 매출 중 이 비중이 50%에 이를 수 있다고 언급했다\",\"정책·규제: 텍사스 주지사 당선인이 2027 규칙 제정 전까지 신규 데이터센터 승인 중단을 공약했다. Loudoun 카운티 중단과 뉴욕 모라토리엄도 있다. 경영진은 진행 중인 프로젝트에는 영향이 없다고 했지만 2027–28 수주에는 영향을 줄 수 있다\",\"정점 마진 위험: 영업이익률이 2021–22년 약 5%에서 ~10%로 두 배가 됐다. 인력 부족이 풀리거나 경쟁 입찰이 늘면 마진이 밴드 하단 아래로 내려갈 수 있다\",\"기계 부문에서 CM/GMP·원가가산 계약 비중이 늘어 마진율(%)이 희석된다. 경영진은 마진 금액에 집중한다고 말했다\",\"인수 통합 위험(9M $797M, 전기 업체 5곳)과 인수 관련 백로그 상각. 에너지효율 성능계약 사업의 무형자산 손상 $34M이 이미 발생했다\",\"고객 선수금 성격의 현금: 계약부채 $2.97B가 현금 $0.77B보다 크다. 성장이 멈추면 선수금이 줄면서 현금이 빠져나갈 수 있다\",\"연료비: 갤런당 $1 변동에 약 $20M 영향(고객 전가율 50–75%)\",\"12-1 모멘텀 −6.1%(한 달 전 +20%에서 급락): 가격이 공시보다 먼저 수주 둔화를 반영하고 있을 수 있다\"],\"versusAlternatives\":\"24개월 기준 시나리오에서 EME는 +22.6%로 SPY(+8.4%, bear −8.9%, bull +18.8%)를 앞선다. 배수를 유지하면 +13.8%, 연구 지식에 따라 배수 확대분을 절반만 인정하면 약 +18.2%로 여전히 앞선다. 그러나 bear −31.4%는 SPY bear의 3.5배이고, bull +72.7%까지 분포가 넓다. QQQ(+9.0%)와 SPMO(+6.9%)보다도 기준 시나리오는 높다. 다만 SPMO는 이미 AI 인프라 모멘텀 종목을 담고 있다. EME는 S&P 500 종목이지만 시총 ~$28.5B로 SPY 비중이 약 0.04%로 추정된다(패킷에 lookThrough 없음). 참조 포트폴리오(SPY 70%, SPMO 20%)를 통한 간접 노출은 무시할 수준이므로 직접 보유는 새 노출이다. 같은 산업 안에서는 Comfort Systems(FIX)보다 데이터센터 비중이 낮고 배수가 싸다. 데이터센터 업종에 노출되고 싶다면 위험 대비 더 나은 선택으로 본다. 다만 두 종목의 상관이 높아 함께 담아도 분산 효과는 작다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"SUFFICIENT\",\"conditions\":[{\"text\":\"FY2027 가이던스(2027년 2월 말)가 컨센서스 EPS ~$40.6 근처인지. 미래 사건이므로 매수를 막지 않으며, 하방 판단과 비중 재조정의 재료다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-28\"},{\"text\":\"텍사스 데이터센터 승인 규칙의 입법 결과와 버지니아 신규 데이터센터 발표 추이. 2027–28 데이터센터 수주 경로를 결정한다. bear 시나리오의 주 경로이고, 기준 비중의 절반으로 축소 보유하는 이유다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"},{\"text\":\"Q4 2026 및 2027 분기 데이터센터 RPO 추세(F2 임계치 $7.0B).\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-04-30\"}],\"cluster\":\"US AI/데이터센터 인프라 시공(EME, FIX, STRL, PWR, MTZ)\",\"horizon\":\"24개월 (2026-12 ~ 2028-12, 기간 말 NTM = FY2029)\",\"validUntil\":\"2027-03-15\",\"nextEvent\":{\"date\":\"2027-02-25\",\"event\":\"Q4·FY2026 실적 발표와 FY2027 가이던스(날짜는 과거 관행에서 추정)\"},\"sources\":[{\"title\":\"EMCOR Group, Inc. Form 10-Q for quarter ended September 30, 2026\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000105634/000010563426000130/eme-20260930.htm\",\"publisher\":\"SEC EDGAR / EMCOR Group\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"EMCOR Group, Inc. Reports Record Third Quarter 2026 Results (8-K Exhibit 99.1)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000105634/000010563426000132/eme-ex991_2026930xq3.htm\",\"publisher\":\"SEC EDGAR / EMCOR Group\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"EMCOR (EME) Q3 2026 Earnings Call Transcript\",\"url\":\"https://www.fool.com/earnings/call-transcripts/2026/10/29/emcor-eme-q3-2026-earnings-call-transcript/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"How Much Data-Center Boom Is Left In EMCOR Stock?\",\"url\":\"https://finance.yahoo.com/markets/stocks/articles/much-data-center-boom-left-141444410.html\",\"publisher\":\"Trefis via Yahoo Finance\",\"published\":\"2026-12-10\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Comfort Systems and EMCOR: The Builders Behind the Boom\",\"url\":\"https://qualityequities.substack.com/p/comfort-systems-and-emcor\",\"publisher\":\"Quality Equities (Substack)\",\"published\":\"2026-11-09\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Sterling vs. EMCOR: Which Infrastructure Giant Has the Edge Now?\",\"url\":\"https://finance.yahoo.com/markets/stocks/articles/sterling-vs-emcor-infrastructure-giant-152600187.html\",\"publisher\":\"Zacks via Yahoo Finance\",\"published\":\"2026-10-23\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) FY2027 컨센서스 EPS $40.6은 Zacks 집계(2차 원천, $40.57)다. 공개일이 기준일 이전인지 확인되지 않는 집계 페이지(Yahoo 애널리스트 추정 페이지)는 출처와 근거에서 뺐다. 다른 집계에서는 약 $41까지 다를 수 있어 ±$0.5 정도의 차이는 결론을 바꾸지 않는다. (2) 9/30 차입금 잔액은 10-Q 본문에서 직접 확인하지 못했다. 확인한 것은 9M 리볼버 차입 $150M과 상환 $150M뿐이다. 순현금 $17.7/주는 무차입을 가정한 값이고, 운용리스 부채 $560M은 순현금에 넣지 않았다. (3) 데이터센터 RPO $8.74B와 시장별 RPO는 콜 트랜스크립트(2차 원천)에서 가져왔고, 10-Q 시장별 표로 교차 확인하지 않았다. (4) TTM 순이익 $1.544B에는 2025년 12월 분기의 핵심 외 이익 약 $145M(Trefis, 1차 원천 미확인)과 2026 Q3 무형자산 손상(세후 $24.7M)이 섞여 있다. (5) 11월 하락 원인(텍사스 선거)과 날짜별 종가는 2차 원천이고, 출처 간 날짜가 일부 엇갈린다. (6) 과거 forward P/E 범위는 trailing 중앙값(18.2x)에서 추정했다. 같은 정의의 forward 역사 시계열은 확보하지 못했다. (7) 시나리오 EPS는 분석가 가정이며 확률이 아니다.\",\"changesVsPrior\":\"이전 판단이 없는 최초 분석이다(priorThesis null). 이번 재출력에서 바뀐 점: 공개일이 기준일 이후일 수 있는 Yahoo Finance UK 애널리스트 페이지를 출처에서 빼고, 그 페이지의 컨센서스 수치($41.06, 12명)도 근거에서 뺐다. 컨센서스는 Zacks $40.57(≈$40.6)만 쓴다. 숫자, 시나리오, status는 바뀌지 않았다.\",\"discovery\":{\"routes\":[\"US_EARNINGS_CHANGE\",\"US_CONTRARIAN\"],\"whyDiscovered\":\"earningsChangeToCap 1.45%(업종 87백분위, 시장 77백분위) = (TTM 순이익 $1,543.7M − 전년 $1,130.4M) / 시총 $28.5B. 증가분 대부분은 경상 영업에서 나왔다: 9M 영업이익 $1.50B(+31%), 유기적 매출 +20.8%, 인수 기여 9M 매출 $716.6M. 다만 TTM에 2025년 4분기 핵심 외 이익 약 $145M(2차 원천)이 들어 있어 경상 증가분은 이보다 작다. 2026 Q3 손상차손은 반대 방향의 일회성이다. CONTRARIAN 경로는 이익이 느는 동안 주가가 5월 고점 대비 약 29–36% 떨어져(12-1 모멘텀 −6.1%, 한 달 전 +20.1%) 배수가 압축된 점을 가리킨다. 순위는 분석할 이유일 뿐이고, 판단은 아래 시나리오와 정책 리스크 평가에 근거한다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"PRICE_REQUIRED_OPERATING_CASH를 적용했다. 고객 순선수금(계약부채 $2.97B − 계약자산 $0.47B ≈ $2.5B)이 현금 $0.77B보다 커서 순현금을 그대로 주가에 더하지 않았고, 기간 말 순현금/주를 오늘의 $17.7보다 낮은 $15로 두었다. FCF 수익률 5.2%(업종 71백분위)는 운전자본 변동이 섞여 있어 매수 근거로 쓰지 않았다(#406: 업종 내 순위로 고르는 것은 효과가 없었다). 대신 현재 가격이 요구하는 FY2029 EPS($42.8, 연 ~7%)를 계산해 currentImplied에 넣었다. 기준 +22.6% 중 배수 확대분(17x vs 15.75x, 약 8.8%p)을 절반만 인정한 약 +18.2%를 ETF 비교에 썼다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"현재 마진 ~10%를 미래 수준으로 그대로 쓰지 않았다. 수주→매출→마진→현금→주주 연결고리를 1차 원천(8-K, 10-Q)으로 확인했다. 기준 마진은 현재보다 조금 낮은 9.8%, bear는 7.5%로 정상화했다. FCF가 주식보상 차감 전 값임을 shareholderCash에 적었다. 연결고리가 확인돼 evidenceSufficiency는 SUFFICIENT로 두었지만, 2028 이후 수주가 정해지지 않아 비중은 축소로 정했다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"12-1 수익 −6.1%(한 달 만에 +20%에서 하락)를 반대 증거로 붙였다. 하락은 텍사스 선거 뒤 업종 전체에서 일어났다(FIX −25%, EME 이틀 −16%). 이는 2027–28 데이터센터 수주 둔화를 공시보다 먼저 반영한 것일 수 있다(#408: 업종 가격이 이익 공시를 3–7개월 앞섰다). 그래서 bear 시나리오를 '정책 때문에 데이터센터 수주 급감'으로 구체화했다. 데이터센터 RPO(F2)와 FY2027 가이던스(F3)를 반증 지표로 두었고, 이를 축소 비중의 근거로 썼다. 음의 모멘텀은 금지 조건이 아니므로(scope) 이것만으로 회피하지는 않았다.\"},{\"id\":\"STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"기준 이익을 과거 중앙값 마진(2021–22 약 5%)으로 깎지 않았다(#410, #413 실패 조건). 계약 구조 변화(GMP/원가가산), 프리패브 생산성, 인력 제약을 구조적 요소로 보았다. 정점과 새 수준을 가를 관측값으로 데이터센터 RPO, 총 RPO, US Electrical 마진 밴드(12–13%), FY2027 가이던스를 falsifiers에 지정했다. 예측 가능한 이익 상향은 이미 가격에 있을 수 있으므로(#354), 기준 시나리오의 FY2027 EPS를 컨센서스($40.6) 이하로 잡았다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CONFIRMED\",\"how\":\"세 시나리오를 같은 규약으로 계산했다: 기간 말 NTM(FY2029) EPS × forward P/E + 순현금, 누적 배당은 따로. 확률은 붙이지 않았고 ETF 비교 기준(SPY/QQQ/SPMO 24개월)과 맞췄다. 기준 시나리오가 주로 배수 확대에 기대지 않는다는 점을 확인했다(배수 유지 시에도 +13.8% > SPY +8.4%). 확인 안 된 공개 사실 조건이 없어서, 비중은 하방 크기로만 정했다(축소).\"}],\"valueWithoutRerating\":\"오늘의 forward 배수 15.75x를 유지하면 기간 말 가격은 45 × 15.75 + 15 = $723.75이고, 배당 $4.0을 더한 24개월 총수익은 +13.8%다. SPY 기준 +8.4%, QQQ +9.0%, SPMO +6.9%보다 높다. 배수 확대가 없어도 기준 경로(FY2029 EPS $45, 2026→2029 연 ~8.7%)에서는 ETF보다 낫고, 손익분기 EPS는 $42.8이다. 다만 이 우위는 이익 성장 가정에 기댄다. 이익이 FY2027 수준에서 멈추면 40.6×15.75+15+4 ≈ $658, +2.9%로 ETF보다 못하다.\",\"peerComparison\":\"가장 가까운 경쟁사는 Comfort Systems(FIX, 기계·전기 전문 시공)다. 11/6 종가 기준 Quality Equities의 오너이익 배수는 FIX 약 21x, EME 약 17x다. FIX는 마진이 더 높지만(TTM 영업이익률 16.7% vs EME ~9.9%), 데이터센터(기술 고객) 비중이 Q3 매출의 60.8%로 EME 약 37%보다 훨씬 높다. 백로그는 FIX $17.81B(매출 약 1.4년치, +90%), EME $18.57B(1년치 미만, +47%)다. EME는 더 싸고, 의료·수처리·공공·건물 서비스로 분산돼 데이터센터 정책 충격에 덜 민감하다. FIX는 높은 마진과 수주 가시성 덕분에 성장 탄력이 크지만 정점 마진과 집중 리스크도 크다. Sterling(STRL)은 forward P/E 15.09x(10/23)로 비슷하게 싸고 2027 EPS 성장 추정치 28.9%로 더 빠르지만, 부지 조성 중심이라 사업 구조가 다르다. 패킷의 동종 그룹과 이익수익률을 비교하면 EME 5.4%가 가장 높다(DOV 4.2%, OTIS 5.3%, VLTO 3.5%). 다만 OTIS(엘리베이터 유지보수 반복 매출), DOV, VLTO는 시공 사이클 노출이 작은 다른 사업이어서 이 비교는 판단에 결정적이지 않다.\"}",
+ "rawResponseSha256": "6265df25a29fb56b66d5cd170cd633d7b4c299a6a4b36aef011ff8eb4f123c19",
+ "runner": "claude-cli headless, web tools only, turns=12, reportedCostUsd=0.746839; repair round turns=1, reportedCostUsd=0.5061424, prior errors=['source published after asOf: https://uk.finance.yahoo.com/quote/EME/analysis/']",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T11:01:39+00:00",
+ "ticker": "EME",
+ "valid": true
+}

@@ -1,0 +1,267 @@
+{
+ "schema": "analyst-views-v1",
+ "asOf": "2026-12-11",
+ "note": "Other analysts' judgments kept beside the primary thesis, never merged into it. decide.py attaches them as directBook.otherViews; a level difference is explained in the integration report by its source (facts, earnings path, multiple, risk).",
+ "views": [
+  {
+   "ticker": "105560.KS",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": 1,
+   "verdict": "기존 보유 우선",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.0736,
+    "base": 0.1201,
+    "noRerating": 0.1201
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": "무재평가 손익분기 ₩171,476; 대손·환원 변화 시 재검토"
+  },
+  {
+   "ticker": "055550.KS",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": 2,
+   "verdict": "동종 비교에서 KB 다음",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.0877,
+    "base": 0.1244,
+    "noRerating": 0.1089
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": "배수 고정 시 기준 우위가 사라짐"
+  },
+  {
+   "ticker": "005930.KS",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": 2,
+   "verdict": "증액 유보",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.1292,
+    "base": 0.1955,
+    "noRerating": -0.0215
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": "무재평가 ₩160,216"
+  },
+  {
+   "ticker": "000660.KS",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": 2,
+   "verdict": "증액 유보",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.1649,
+    "base": 0.0618,
+    "noRerating": 0.0618
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": "현재가에서 KODEX 대비 증액 여지 작음; 12개월 경로를 2년 차 가격 정체로 연장"
+  },
+  {
+   "ticker": "MU",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": 2,
+   "verdict": "증액 근거 작음",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.2507,
+    "base": -0.0038,
+    "noRerating": -0.0368
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": null
+  },
+  {
+   "ticker": "009150.KS",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": 3,
+   "verdict": "가격 하락 또는 경제적 확인 시",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.31,
+    "base": 0.0707,
+    "noRerating": null
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": "이익 10% 하방에서도 KODEX와 맞는 가격 약 ₩888,600",
+   "note": "순현금 원문 문제는 해소. 결정 한계는 가격 대비 마진·CAPEX"
+  },
+  {
+   "ticker": "071970.KS",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": 3,
+   "verdict": "가격 또는 반복 현금 확인 시",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.431,
+    "base": -0.012,
+    "noRerating": null
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": "정상 현금 0.140조·종료 8.5배에서 약 ₩33,747; 현재가의 KODEX 손익분기 정상 현금 0.161조원"
+  },
+  {
+   "ticker": "SWK",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": 3,
+   "verdict": "가격 또는 반복 현금 확인 시",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.1902,
+    "base": -0.0008,
+    "noRerating": null
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": "약 $85.99 또는 정상 FCF $1.37B(일시 항목 제외)"
+  },
+  {
+   "ticker": "CHTR",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": 4,
+   "verdict": "현재 가격 부담으로 회피",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.7795,
+    "base": -0.0908,
+    "noRerating": null
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": "상환 $7B·종료 EBITDA $25B·5.27배에서 QQQ 손익분기 $121.16; 현 가격은 종료 EBITDA $27.35B 필요"
+  },
+  {
+   "ticker": "GOOGL",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": 1,
+   "verdict": "기존 보유 우선",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.0716,
+    "base": 0.1099,
+    "noRerating": 0.1099
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": "무재평가 손익분기 $295.07"
+  },
+  {
+   "ticker": "MSFT",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": 2,
+   "verdict": "증액 유보",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.0628,
+    "base": 0.1485,
+    "noRerating": 0.079
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": "무재평가 QQQ 손익분기 $446.25"
+  },
+  {
+   "ticker": "BKNG",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": 2,
+   "verdict": "증액 유보",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.1263,
+    "base": 0.1281,
+    "noRerating": 0.0828
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": "QQQ 손익분기 $152.78 또는 $141.36(EPS 정의 차이)",
+   "note": "대체 EPS 분모에서 기준 4.92%"
+  },
+  {
+   "ticker": "069500.KS",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": null,
+   "verdict": "ETF 기준",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.1141,
+    "base": 0.0587,
+    "noRerating": null
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": null
+  },
+  {
+   "ticker": "SPY",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": null,
+   "verdict": "ETF 기준",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.0887,
+    "base": 0.084,
+    "noRerating": null
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": null,
+   "note": "다른 이익 분모에서 5.49%"
+  },
+  {
+   "ticker": "QQQ",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": null,
+   "verdict": "ETF 기준",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": -0.1133,
+    "base": 0.0904,
+    "noRerating": null
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": null
+  },
+  {
+   "ticker": "SPMO",
+   "analyst": "Codex",
+   "source": "research/integrated_decision_tool_v1/SELECTION-V5-20261210-ko.md (Codex, 2c4af832)",
+   "asOf": "2026-12-10",
+   "level": null,
+   "verdict": "ETF 기준",
+   "comparisonMonths": 24,
+   "annualised": {
+    "bear": null,
+    "base": 0.0693,
+    "noRerating": null
+   },
+   "basis": "24-month after-cost, after-tax cash-flow scenario, annualised; KRW and USD separately, no FX forecast",
+   "reviewCondition": null,
+   "note": "36개월 이익 경로를 24개월로 보간"
+  }
+ ]
+}

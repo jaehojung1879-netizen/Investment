@@ -1,0 +1,466 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "가격 인상과 광고 확대 → 매출 +10~12% → 콘텐츠 상각 증가율이 매출 증가율보다 낮음 → 영업마진 연 +1~2%p → 순이익 +13~16% → 자사주 매입으로 주식 수 연 -3% → EPS +16~19%. 끊길 수 있는 고리는 시청시간 정체(2026 상반기 시청 +2%)다. 정체가 이어지면 가격 인상 여력과 이탈률이 나빠진다. 광고 도구 출시도 지연됐다(2026 광고 매출 가이던스를 약 30억 달러에서 약 27억 달러로 하향).",
+  "changesVsPrior": "이전 판단(priorThesis)이 없는 첫 분석이다.",
+  "cluster": "US_MEGACAP_MEDIA_STREAMING",
+  "conditions": [
+   {
+    "by": "2027-01-15",
+    "text": "2026년 3분기 shareholder letter 원문(투자자 관계 PDF, SEC 8-K EX-99.1)에서 FY2026 FCF 가이던스 약 120억 달러, 9월 말 순차입 71억 달러, 1~9월 자사주 매입 107억 달러, 남은 한도 223억 달러를 확인할 것. 이번 분석에서 원문 PDF를 시도했지만 텍스트를 추출하지 못해 2차 원천(StockTitan, sec-api) 수치를 썼다. 손익 TTM(매출 497억, 영업이익 156억, 순이익 148억 달러)은 패킷의 10-Q 기반 사실과 일치한다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "2027 가이던스(매출 증가율, 영업마진, 광고 매출)와 2026년 4분기 실적. 하방 시나리오와 비중 판단의 재료이며 매수를 막는 조건은 아니다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-07-31",
+    "text": "광고 요금제 15개국 확대(2027-03 첫 출시)의 실행",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 16.5,
+   "metric": "희석 EPS(컨센서스)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 3.76,
+   "requiredToMatchEtf": "SPY 기준 시나리오(24개월 +8.4%)와 같으려면 2028-12 주가가 67.09달러여야 한다. 배수가 지금처럼 16.5배로 유지되면 FY2029 EPS 4.07달러면 충분하다. 이는 2026년 해지수수료 제외 EPS 약 3.04달러 대비 연 약 10%, 2027 컨센서스 3.76달러 대비 2년간 연 약 4% 성장이다. QQQ(+9.0%) 기준으로는 FY2029 EPS 4.09달러가 필요하다. 기준 시나리오 EPS 4.95달러가 맞다면 배수가 13.6배로 내려가도 SPY와 같은 수익이 난다."
+  },
+  "currentState": "2026년 3분기(2026-10-20 발표) 매출은 128.7억 달러(+11.8%), 영업이익 44.6억 달러, 마진 34.6%(비용 집행 시점 효과 포함), 희석 EPS 0.87달러였다. 4분기 가이던스는 매출 134.4억 달러(+11.5%), 마진 26.0%(감원 비용 약 1.2%p 포함)다. 2026년 연간 가이던스는 매출 511억 달러(+13%), 마진 31.5%, FCF 약 120억 달러(125억 달러에서 하향, 부동산 거래 영향), 광고 약 27억 달러다. 9월 말 현금 82억 달러, 총차입 151억 달러, 순차입 71억 달러였다. 1~9월 자사주 매입은 107억 달러(1.303억 주)이고 남은 한도는 223억 달러다. 주가는 2026년 들어 약 37% 하락했고 12-1 모멘텀은 -36.5%(시장 하위 4%)다. 매출 증가율 둔화(2025년 4분기 17.6%에서 2026년 3분기 11.8%), 광고 하향, 2027년 가이던스 불확실성 때문이다.",
+  "cyclePosition": "NON_CYCLICAL",
+  "dilutionAndReinvestment": "TTM 주식보상은 약 5억 달러로 시총의 약 0.2%이고, 연간 희석은 약 0.5~1%로 추정한다. 연 100억 달러 이상의 매입이 이를 상쇄해 순 주식 수는 연 약 -3%로 가정했다. 성장 재투자의 핵심은 콘텐츠 현금지출이다. 2025년 현금 콘텐츠 177억 달러 대 상각 164억 달러(1.08배), 2026년 약 1.1배다. 라이브·스포츠 권리 확대로 이 비율이 1.2배를 넘으면 FCF가 이익보다 약해진다. 설비투자는 TTM 약 9억 달러로 작다. 순차입 71억 달러는 P/E 기반 가치평가(이자비용이 이미 EPS에 반영)이므로 netCashPerShare에 따로 넣지 않았다.",
+  "discovery": {
+   "routes": [
+    "US_EARNINGS_CHANGE",
+    "US_PROFITABILITY",
+    "US_CONTRARIAN"
+   ],
+   "whyDiscovered": "earningsChangeToCap 1.79%(업종 82백분위)는 TTM 순이익 104억에서 148억 달러로 약 43억 달러 증가한 데서 나왔다. 이 중 상당 부분은 경상 이익이 아니다. WBD 해지수수료 28억 달러(2026년 1분기 영업외수익, 세후 약 22억 달러로 추정)가 일회성이고, 2025년 3분기 브라질 세금 6.19억 달러(영업비용)를 기저로 둔 효과도 있다. 둘을 빼면 경상 순이익 증가는 시총 대비 약 0.7~0.8%로 순위가 크게 낮아진다. earningsYield 6.1%도 수수료를 포함한 값이며, 제외하면 약 5.0%(TTM EPS 2.94/58.98)다. 반면 operatingMargin 31.3%(업종 90백분위)는 영업외인 해지수수료와 무관한 경상 영업 수익성이고, 브라질 세금 기저 효과만 약 1%p 섞여 있다. US_CONTRARIAN 경로는 12-1 모멘텀 -36.5%(시장 4백분위)와 이익 증가가 엇갈린다는 신호다. 정량 순위는 분석할 이유일 뿐 매수 이유가 아니다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장은 매출 증가율 둔화와 광고 하향을 성장 스토리의 종말로 읽고 있다. 하지만 2027 컨센서스 자체가 매출 +10.6%, EPS 약 +24%(해지수수료 제외 기준)다. 마진 확대와 자사주 매입의 복리 효과는 매출 둔화 속에서도 이어진다. 갭은 'EPS 성장 15% 내외 기업이 16배'라는 점이다. 반대로 시청시간이 실제로 줄기 시작하면 이 갭은 함정이 된다. 판별 데이터는 2027년 1월 2027 가이던스(매출 증가율, 마진)다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-01, 2027-04, 이후 매 분기",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "분기 매출 전년비 증가율",
+    "observed": 11.8,
+    "observedDisclosedOn": "2026-10-20",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Netflix 분기 shareholder letter",
+    "threshold": 8,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-01 (4분기 실적 발표)",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "FY2027 영업마진 가이던스",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Netflix 2026년 4분기 shareholder letter",
+    "threshold": 32,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02, 이후 분기별",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "FY2027 희석 EPS 컨센서스",
+    "observed": 3.76,
+    "observedDisclosedOn": "2026-12-11",
+    "observedPeriodEnd": "2026-12-11",
+    "onCross": "REVIEW",
+    "source": "Yahoo Finance 등 컨센서스 집계",
+    "threshold": 3.4,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD/주"
+   },
+   {
+    "checkAt": "매 분기",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "TTM 잉여현금흐름",
+    "observed": 11.4,
+    "observedDisclosedOn": "2026-10-20",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Netflix 10-Q/10-K, shareholder letter",
+    "threshold": 9,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "2027-01, 2028-01",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "FY2027 광고 매출(실적 또는 가이던스)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Netflix shareholder letter",
+    "threshold": 3.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   }
+  ],
+  "horizon": "24개월 (2026-12 ~ 2028-12)",
+  "horizonView": {
+   "12": "2027 실적이 EPS 3.7~3.8달러 경로를 확인하면 16~18배에서 주가 65~70달러대다. 2027년 1분기는 해지수수료 기저로 EPS가 -25%가 되는 착시가 있어 단기 노이즈 요인이다.",
+   "24": "주 판단 기간이다. 기준 시나리오는 +44%, SPY 기준은 +8.4%다. 배수가 그대로여도 약 +32%다. 하방은 -17%로 SPY 하방 -8.9%보다 크다.",
+   "36": "마진 확대 여지가 줄면 EPS 성장은 매출 증가율 + 자사주 효과(약 12%)로 수렴한다. 이때는 배수 유지 여부가 핵심이다.",
+   "6": "2027년 1월 2027 가이던스와 4분기 실적이 주가 방향을 정한다. 모멘텀이 시장 하위 4%라서 단기 추세 반전 근거는 없다. 6개월 결과는 사실상 동전 던지기에 가깝다.",
+   "60": "시청시간 점유율(YouTube 대비)과 라이브·스포츠 비용의 장기 균형이 결정한다. 현재 근거로는 판단이 어렵다."
+  },
+  "industryMethod": "패킷은 TELECOM_UTILITY로 분류했다. 실제 사업은 전 세계 구독형 스트리밍이며 광고가 보조 수익이고, 설비투자 부담이 큰 망 사업자가 아니다. 그래서 규제자산이나 배당 중심의 통신·유틸리티 방법론은 맞지 않는다. 이 분석은 대신 (1) 희석 forward EPS와 forward P/E(자사 역사 범위와 미디어 동종 대비), (2) FCF(콘텐츠 현금지출 대 상각 비율 확인, SBC 차감)를 함께 썼다. 배당이 없고 주주환원은 전부 자사주 매입이므로 주당 지표에 반영했다.",
+  "industryStructure": "구독 스트리밍에서 Netflix는 규모 1위이고 회원은 3.25억 명 이상(2025년 말)이다. 이익을 내는 스트리머가 극히 드물어서 콘텐츠 단위비용 우위가 있다. 2026년 Paramount Skydance가 WBD를 인수해 Skydance Corporation이 됐고(2026-10-06 완료), 그 결과 Paramount+와 HBO Max를 합친 2위권 경쟁자가 생겼다. YouTube 같은 무료·크리에이터 플랫폼과의 시청시간 경쟁은 구조적 위협이다. Netflix 자체의 WBD 인수 시도는 2026-02 철회로 끝났다. 그 대가로 해지수수료 28억 달러를 2026년 1분기에 받았다.",
+  "knowledgeApplied": [],
+  "mechanism": "매출은 유료 회원 수 × 회원당 매출(가격 인상, 광고 요금제, 계정공유 유료화)이다. 콘텐츠 비용은 상각 기준으로 대체로 고정비라서 매출이 10% 이상 늘면 영업레버리지로 마진이 오른다. 영업마진은 2025년 약 29.5%에서 2026년 가이던스 31.5%로 올랐다. 늘어난 현금은 거의 다 자사주 매입에 쓰여 주식 수가 연 약 3% 줄어든다. 이 구조에서 EPS는 매출보다 빠르게(연 15~20%) 늘 수 있다.",
+  "name": "Netflix, Inc.",
+  "nextEvent": {
+   "date": "2027-01-20",
+   "event": "2026년 4분기 실적과 2027 연간 가이던스(정확한 날짜는 미확인, 예년 1월 셋째 주 관행 기준)"
+  },
+  "peerComparison": "가장 가까운 상장 동종은 DIS(Disney: 스트리밍, 스튜디오, 파크)다. 패킷 기준 trailing 이익수익률은 DIS 4.36%(약 23배)이고 NFLX는 6.09%(약 16.4배)다. 해지수수료를 빼도 NFLX는 약 5.0%(약 20배)로 DIS보다 싸다. 12-1 모멘텀은 DIS +12.7%, NFLX -36.5%로 시장은 DIS를 선호하고 있다. NFLX가 나은 점은 세 가지다. 영업마진이 31%로 업종 90백분위다. 순수 구독 모델이라 테마파크 같은 경기 민감 사업이 없다. FCF 전액을 자사주 매입에 쓴다. DIS는 스트리밍 마진이 아직 한 자릿수에서 개선 중이고 파크 사업이 경기 민감하다. NFLX가 못한 점은 단일 사업 집중(시청시간 정체가 곧 전사 리스크)과 매출 증가율 둔화 추세다. VZ(이익수익률 8.13%)와 TMUS(6.32%)는 패킷이 같은 업종으로 묶었지만 통신 인프라 사업이라 경제적 동종이 아니고, 비교 근거로 쓰지 않았다. Skydance Corporation(옛 Paramount과 WBD)은 2026-10 합병 직후라 비교 가능한 지표가 없다.",
+  "priceRef": {
+   "close": 61.89,
+   "currency": "USD",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "지금 가격은 FY2027 컨센서스 EPS에 16.5배를 매긴 수준이다. 1년 평균 약 24배, 5년 평균 약 32배보다 훨씬 낮고, 2014년 이후 분기말 최저(2022-06 약 16배) 부근이다. 이 가격은 EPS가 2027년 이후 한 자릿수 후반 성장으로 둔화하고, 시청 정체가 가격 결정력을 갉아먹는 성숙 미디어 경로를 상당 부분 반영하고 있다.",
+  "risks": [
+   "시청시간 정체가 YouTube 등 무료 플랫폼으로의 구조적 점유율 이탈로 확인될 위험. 이때 가격 인상 여력과 이탈률이 함께 나빠진다.",
+   "Skydance Corporation(Paramount+와 WBD/HBO Max 결합)의 콘텐츠·가격 경쟁, 스포츠 권리 비용 상승(FIFA 등 라이브 투자)",
+   "광고 기술·제품 출시가 다시 지연될 위험(2026 가이던스 하향 전례)",
+   "대형 M&A 재시도 위험. 2026년 WBD 인수 시도는 828억 달러 EV 규모였다. 재시도하면 자본배분과 차입이 크게 바뀐다.",
+   "2027년 1분기 EPS가 해지수수료 기저 때문에 전년비 약 -25%로 보일 헤드라인 위험",
+   "모멘텀 하위 4%: 가치 논거가 맞아도 단기 추가 하락이 이어질 수 있다",
+   "환율: 매출의 절반 이상이 미국·캐나다 밖이고 달러 강세는 역풍"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "매출 2027 555억, 2028 590억, 2029 625억 달러(+6~7%). 광고 확대가 계속 지연된다. 마진은 31.5%에서 정체(콘텐츠·스포츠 권리 비용 상승). 순이자 약 -8억 달러, 세율 15%, 주식 수 2029년 약 38.5억 주.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 51.35,
+    "impliedTotalReturn": -0.1703,
+    "metric": "희석 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 3.95,
+    "multiple": 13,
+    "multipleBasis": "성장이 매출 +6~7%로 둔화한 성숙 미디어 수준이다. 2014년 이후 최저 분기말 forward 배수(약 16배)보다 낮게 잡았다. 시청 감소가 확인되면 구조적 디레이팅이 일어날 수 있음을 반영했다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "매출 2027 약 565억(컨센서스), 2028 616억, 2029 665억 달러(+9%, +8%). 마진 2027 약 33.5%, 2029 34.5%. 순이자 약 -8억 달러, 세율 15%, FCF 거의 전액 자사주 매입, 주식 수 2029년 약 38.0억 주. 2027 EPS가 약 3.8달러로 컨센서스 3.76달러와 일치한다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 89.1,
+    "impliedTotalReturn": 0.4397,
+    "metric": "희석 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 4.95,
+    "multiple": 18,
+    "multipleBasis": "현재 FY2027 기준 16.5배와 1년 평균 24배 사이다. EPS 성장 약 14~15%를 감안하면 PEG 약 1.2~1.3이다. 대형 성장주 forward P/E(지수 약 20~22배)보다 낮게 둔다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "매출 2027 573억, 2028 640억, 2029 710억 달러(+11~12%). 광고 15개국 확대(2027-03~)가 성공하고 광고 매출이 2028년 60억 달러를 넘는다. 마진 37%, 주식 수 2029년 약 37.5억 주.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 127.16,
+    "impliedTotalReturn": 1.0546,
+    "metric": "희석 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 5.78,
+    "multiple": 22,
+    "multipleBasis": "광고 재가속과 시청 회복이 확인될 때의 재평가다. 1년 평균 24배보다 낮고 5년 평균 32배보다 크게 낮다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 11.5,
+   "basis": "회사 FY2026 FCF 가이던스 약 120억 달러에서 TTM 주식보상 약 5억 달러를 빼 소유주 현금 약 115억 달러로 잡았다. 시가총액 약 2,540억 달러(61.89달러 × 약 41.1억 주) 대비 약 4.5%다. 배당은 없다. 전액이 자사주 매입에 쓰인다(1~9월 107억 달러).",
+   "metric": "FCF(영업현금흐름 − 설비투자), 주식보상 차감 후 추정",
+   "unit": "USD bn (FY2026E)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-10-20",
+    "publisher": "Netflix IR",
+    "title": "Netflix Q3 2026 Shareholder Letter (FINAL-Q3-26-Shareholder-Letter.pdf)",
+    "url": "https://s22.q4cdn.com/959853165/files/doc_financials/2026/q3/FINAL-Q3-26-Shareholder-Letter.pdf"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-20",
+    "publisher": "Stock Titan",
+    "title": "Netflix Q3 2026 Earnings: Revenue of $12.87 Billion and the 2026 Outlook",
+    "url": "https://www.stocktitan.net/articles/netflix-q3-2026-earnings-results"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-21",
+    "publisher": "sec-api.io",
+    "title": "Financial analysis of Netflix (NFLX), Q3 2026 earnings",
+    "url": "https://sec-api.io/insights/financial-analysis-of-netflix-nflx-q3-2026-earnings"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-11",
+    "publisher": "Yahoo Finance",
+    "title": "Netflix, Inc. (NFLX) Analyst Ratings, Estimates & Forecasts",
+    "url": "https://finance.yahoo.com/quote/NFLX/analysis/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "Yahoo Finance / TIKR",
+    "title": "Netflix Trades at 17x Forward Earnings. Is It a Buy Before 2027?",
+    "url": "https://finance.yahoo.com/news/netflix-trades-17x-forward-earnings-191559443.html"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-21",
+    "publisher": "Investing.com",
+    "title": "Bernstein cuts Netflix stock price target on 2027 uncertainty",
+    "url": "https://www.investing.com/news/analyst-ratings/bernstein-cuts-netflix-stock-price-target-on-2027-uncertainty-93CH-4961752"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12",
+    "publisher": "Wikipedia",
+    "title": "Proposed acquisition of Warner Bros. Discovery",
+    "url": "https://en.wikipedia.org/wiki/Proposed_acquisition_of_Warner_Bros._Discovery"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2025-12-05",
+    "publisher": "Netflix",
+    "title": "Netflix to Acquire Warner Bros. Following the Separation of Discovery Global",
+    "url": "http://about.netflix.com/en/news/netflix-to-acquire-warner-bros"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-01-20",
+    "publisher": "Variety",
+    "title": "Netflix Upgrades Warner Bros. Deal to All Cash",
+    "url": "https://variety.com/2026/tv/news/netflix-warner-bros-deal-all-cash-shareholder-vote-1236635142/"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "2027 가이던스에서 매출 +11% 이상, 마진 33% 이상",
+   "광고 15개국 확대(2027-03~) 후 광고 매출 연 2배 가까운 성장 재개",
+   "시청시간 증가율 회복(2026 상반기 +2%에서 반등)",
+   "주가 하락 국면에서 자사주 매입 가속(남은 한도 223억 달러)",
+   "콘텐츠 현금지출/상각 비율 1.1배 이하 유지"
+  ],
+  "structuralVsCyclical": "이익 증가는 대부분 구조적이다(가격 결정력, 영업레버리지, 광고라는 새 매출원). 광고 매출은 2026년 기준 매출의 약 5%라서 경기 민감도는 낮다. 다만 2026년 이익에는 일회성이 섞여 있다. WBD 해지수수료 28억 달러(1분기 영업외수익, 주당 약 0.52달러)가 들어 있고, 2025년 3분기 브라질 세금 6.19억 달러를 기저로 둔 효과도 있다. 둘을 빼면 TTM EPS는 약 2.94달러다(보고치 3.46달러).",
+  "ticker": "NFLX",
+  "uncertainty": "(1) 3분기 shareholder letter 원문 PDF는 텍스트 추출에 실패했다. 3분기 수치와 가이던스는 원문을 인용한 2차 원천 두 곳(StockTitan, sec-api)이 서로 일치하는 값을 썼다. 순차입, 자사주 매입, FCF 가이던스는 원문으로 확인하지 못했다. (2) FY2028과 FY2029 EPS 컨센서스는 찾지 못했다. 시나리오 지표(3.95/4.95/5.78달러)는 분석가 자체 모형(매출 성장, 마진, 세율 15%, 주식 수 감소 가정)이며 숫자로 확인된 값이 아니다. 기간 말 NTM이 FY2029여서 추정 오차가 크다. (3) 해지수수료 28억 달러의 세후 금액과 주당 효과(약 0.52달러)는 TTM EPS 3.46달러 대 2.94달러의 차이로 역산했다. (4) 희석 주식 수는 시총/주가로 약 41.1억 주를 추정했고 공시값이 아니다. (5) 4분기 실적 발표 날짜는 미확인이다. (6) SPY 안의 NFLX 비중은 패킷에 없어 시총 비례로 추정했다. (7) 업종 분류(TELECOM_UTILITY)와 실제 사업이 맞지 않는다. 패킷 동종군(VZ, TMUS)은 경제적 동종이 아니다.",
+  "validUntil": "2027-01-31",
+  "valueWithoutRerating": "오늘의 배수 16.5배(FY2027 컨센서스 기준)가 그대로 유지돼도 기준 시나리오 FY2029 EPS 4.95달러면 2028-12 주가는 81.7달러, 24개월 수익률은 약 +32%다. SPY 기준(+8.4%), QQQ(+9.0%), SPMO(+6.9%)보다 약 23~25%p 높다. 배수 유지 시 손익분기는 FY2029 EPS 약 4.07달러다(2026 경상 EPS 약 3.04달러 대비 연 약 10% 성장). 하방 시나리오 EPS 3.95달러에 오늘 배수 16.5배를 적용하면 65.2달러(+5%)로 ETF 기준과 비슷하다. 손실은 배수가 13배 수준으로 더 내려갈 때 생긴다.",
+  "versusAlternatives": "24개월 비교에서 SPY는 기준/하방/상방 +8.4%/-8.9%/+18.8%, QQQ는 +9.0%/-11.3%/+24.7%, SPMO는 +6.9%/-10.3%/+16.9%다. NFLX는 +44%/-17%/+105%다. 기준 시나리오 우위는 크지만 하방이 ETF 하방의 약 2배다. 단일 종목이라 분산이 없다. 기존 보유를 통한 간접 노출은 작다. QQQ 내 비중은 1.18%이지만 참조 포트폴리오는 QQQ를 보유하지 않는다. SPY(70%) 안의 NFLX 비중은 패킷에 없지만 시총 비례로 약 0.4%, 포트폴리오 기준 약 0.3%로 추정된다. SPMO(20%)는 모멘텀 전략이라 -36% 모멘텀인 NFLX를 거의 담지 않았을 것이다. 따라서 직접 소량 편입(자본의 2~4%)은 중복 없이 포트폴리오에 저배수 성장 노출을 더한다. 직접 경쟁사 대비는 peerComparison을 참조하라."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "7f2d5a6e1c150022c58c0ee6db579a9a2d2c8a5be994bfa29774a0d0a524ed50",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "SPY",
+    "QQQ",
+    "SPMO"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.08398524525354756,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.08867621440284718,
+     "bull": 0.18823653732558865,
+     "months": 24,
+     "ticker": "SPY"
+    },
+    {
+     "base": 0.09035080351646141,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.113281489789891,
+     "bull": 0.24730569051249252,
+     "months": 24,
+     "ticker": "QQQ"
+    },
+    {
+     "base": 0.0692715458264167,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.10279386035648413,
+     "bull": 0.16878315083938034,
+     "months": 24,
+     "ticker": "SPMO"
+    },
+    {
+     "base": 0.033575,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.017,
+     "bull": 0.0425,
+     "months": 24,
+     "ticker": "CASH_USD"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "EARNINGS_CHANGE",
+     "events": [],
+     "route": "US_EARNINGS_CHANGE",
+     "status": "EXPLORATORY",
+     "triggers": [
+      {
+       "metric": "earningsChangeToCap",
+       "scope": "industry"
+      }
+     ]
+    },
+    {
+     "discoveryKey": "PROFITABILITY",
+     "events": [],
+     "route": "US_PROFITABILITY",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "operatingMargin",
+       "scope": "industry"
+      }
+     ]
+    },
+    {
+     "discoveryKey": "RECOVERY",
+     "events": [],
+     "route": "US_CONTRARIAN",
+     "status": "EXPLORATORY",
+     "triggers": [
+      {
+       "metric": "earningsChangeToCap",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {
+    "QQQ": 0.01180847
+   },
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "TELECOM_UTILITY",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 61.89,
+    "currency": "USD",
+    "date": "2026-12-11",
+    "source": "yahoo chart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 30000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "SPY",
+      "weight": 0.700592
+     },
+     {
+      "ticker": "SPMO",
+      "weight": 0.199844
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "7f2d5a6e1c150022c58c0ee6db579a9a2d2c8a5be994bfa29774a0d0a524ed50",
+  "industryMethod": "TELECOM_UTILITY",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "Netflix, Inc.",
+  "priceRef": {
+   "close": 61.89,
+   "currency": "USD",
+   "date": "2026-12-11",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v5",
+  "ticker": "NFLX"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records-noknowledge/NFLX.json",
+  "fullRecordSha256": "4f55adb00b53caee062837a6386d4b761ad0d2a70f76758f5df2be6c514590c9",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "21ca089d7700cdc85dfaea4d40c035e7ee9e6ae1f7f53e1047c24aca7e89fb61",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"NFLX\",\"name\":\"Netflix, Inc.\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":61.89,\"currency\":\"USD\"},\"industryMethod\":\"패킷은 TELECOM_UTILITY로 분류했다. 실제 사업은 전 세계 구독형 스트리밍이며 광고가 보조 수익이고, 설비투자 부담이 큰 망 사업자가 아니다. 그래서 규제자산이나 배당 중심의 통신·유틸리티 방법론은 맞지 않는다. 이 분석은 대신 (1) 희석 forward EPS와 forward P/E(자사 역사 범위와 미디어 동종 대비), (2) FCF(콘텐츠 현금지출 대 상각 비율 확인, SBC 차감)를 함께 썼다. 배당이 없고 주주환원은 전부 자사주 매입이므로 주당 지표에 반영했다.\",\"mechanism\":\"매출은 유료 회원 수 × 회원당 매출(가격 인상, 광고 요금제, 계정공유 유료화)이다. 콘텐츠 비용은 상각 기준으로 대체로 고정비라서 매출이 10% 이상 늘면 영업레버리지로 마진이 오른다. 영업마진은 2025년 약 29.5%에서 2026년 가이던스 31.5%로 올랐다. 늘어난 현금은 거의 다 자사주 매입에 쓰여 주식 수가 연 약 3% 줄어든다. 이 구조에서 EPS는 매출보다 빠르게(연 15~20%) 늘 수 있다.\",\"chain\":\"가격 인상과 광고 확대 → 매출 +10~12% → 콘텐츠 상각 증가율이 매출 증가율보다 낮음 → 영업마진 연 +1~2%p → 순이익 +13~16% → 자사주 매입으로 주식 수 연 -3% → EPS +16~19%. 끊길 수 있는 고리는 시청시간 정체(2026 상반기 시청 +2%)다. 정체가 이어지면 가격 인상 여력과 이탈률이 나빠진다. 광고 도구 출시도 지연됐다(2026 광고 매출 가이던스를 약 30억 달러에서 약 27억 달러로 하향).\",\"industryStructure\":\"구독 스트리밍에서 Netflix는 규모 1위이고 회원은 3.25억 명 이상(2025년 말)이다. 이익을 내는 스트리머가 극히 드물어서 콘텐츠 단위비용 우위가 있다. 2026년 Paramount Skydance가 WBD를 인수해 Skydance Corporation이 됐고(2026-10-06 완료), 그 결과 Paramount+와 HBO Max를 합친 2위권 경쟁자가 생겼다. YouTube 같은 무료·크리에이터 플랫폼과의 시청시간 경쟁은 구조적 위협이다. Netflix 자체의 WBD 인수 시도는 2026-02 철회로 끝났다. 그 대가로 해지수수료 28억 달러를 2026년 1분기에 받았다.\",\"structuralVsCyclical\":\"이익 증가는 대부분 구조적이다(가격 결정력, 영업레버리지, 광고라는 새 매출원). 광고 매출은 2026년 기준 매출의 약 5%라서 경기 민감도는 낮다. 다만 2026년 이익에는 일회성이 섞여 있다. WBD 해지수수료 28억 달러(1분기 영업외수익, 주당 약 0.52달러)가 들어 있고, 2025년 3분기 브라질 세금 6.19억 달러를 기저로 둔 효과도 있다. 둘을 빼면 TTM EPS는 약 2.94달러다(보고치 3.46달러).\",\"currentState\":\"2026년 3분기(2026-10-20 발표) 매출은 128.7억 달러(+11.8%), 영업이익 44.6억 달러, 마진 34.6%(비용 집행 시점 효과 포함), 희석 EPS 0.87달러였다. 4분기 가이던스는 매출 134.4억 달러(+11.5%), 마진 26.0%(감원 비용 약 1.2%p 포함)다. 2026년 연간 가이던스는 매출 511억 달러(+13%), 마진 31.5%, FCF 약 120억 달러(125억 달러에서 하향, 부동산 거래 영향), 광고 약 27억 달러다. 9월 말 현금 82억 달러, 총차입 151억 달러, 순차입 71억 달러였다. 1~9월 자사주 매입은 107억 달러(1.303억 주)이고 남은 한도는 223억 달러다. 주가는 2026년 들어 약 37% 하락했고 12-1 모멘텀은 -36.5%(시장 하위 4%)다. 매출 증가율 둔화(2025년 4분기 17.6%에서 2026년 3분기 11.8%), 광고 하향, 2027년 가이던스 불확실성 때문이다.\",\"shareholderCash\":{\"metric\":\"FCF(영업현금흐름 − 설비투자), 주식보상 차감 후 추정\",\"annualValue\":11.5,\"unit\":\"USD bn (FY2026E)\",\"basis\":\"회사 FY2026 FCF 가이던스 약 120억 달러에서 TTM 주식보상 약 5억 달러를 빼 소유주 현금 약 115억 달러로 잡았다. 시가총액 약 2,540억 달러(61.89달러 × 약 41.1억 주) 대비 약 4.5%다. 배당은 없다. 전액이 자사주 매입에 쓰인다(1~9월 107억 달러).\"},\"currentImplied\":{\"metric\":\"희석 EPS(컨센서스)\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":3.76,\"impliedMultiple\":16.5,\"requiredToMatchEtf\":\"SPY 기준 시나리오(24개월 +8.4%)와 같으려면 2028-12 주가가 67.09달러여야 한다. 배수가 지금처럼 16.5배로 유지되면 FY2029 EPS 4.07달러면 충분하다. 이는 2026년 해지수수료 제외 EPS 약 3.04달러 대비 연 약 10%, 2027 컨센서스 3.76달러 대비 2년간 연 약 4% 성장이다. QQQ(+9.0%) 기준으로는 FY2029 EPS 4.09달러가 필요하다. 기준 시나리오 EPS 4.95달러가 맞다면 배수가 13.6배로 내려가도 SPY와 같은 수익이 난다.\"},\"priceRequires\":\"지금 가격은 FY2027 컨센서스 EPS에 16.5배를 매긴 수준이다. 1년 평균 약 24배, 5년 평균 약 32배보다 훨씬 낮고, 2014년 이후 분기말 최저(2022-06 약 16배) 부근이다. 이 가격은 EPS가 2027년 이후 한 자릿수 후반 성장으로 둔화하고, 시청 정체가 가격 결정력을 갉아먹는 성숙 미디어 경로를 상당 부분 반영하고 있다.\",\"expectationGap\":\"시장은 매출 증가율 둔화와 광고 하향을 성장 스토리의 종말로 읽고 있다. 하지만 2027 컨센서스 자체가 매출 +10.6%, EPS 약 +24%(해지수수료 제외 기준)다. 마진 확대와 자사주 매입의 복리 효과는 매출 둔화 속에서도 이어진다. 갭은 'EPS 성장 15% 내외 기업이 16배'라는 점이다. 반대로 시청시간이 실제로 줄기 시작하면 이 갭은 함정이 된다. 판별 데이터는 2027년 1월 2027 가이던스(매출 증가율, 마진)다.\",\"cyclePosition\":\"NON_CYCLICAL\",\"dilutionAndReinvestment\":\"TTM 주식보상은 약 5억 달러로 시총의 약 0.2%이고, 연간 희석은 약 0.5~1%로 추정한다. 연 100억 달러 이상의 매입이 이를 상쇄해 순 주식 수는 연 약 -3%로 가정했다. 성장 재투자의 핵심은 콘텐츠 현금지출이다. 2025년 현금 콘텐츠 177억 달러 대 상각 164억 달러(1.08배), 2026년 약 1.1배다. 라이브·스포츠 권리 확대로 이 비율이 1.2배를 넘으면 FCF가 이익보다 약해진다. 설비투자는 TTM 약 9억 달러로 작다. 순차입 71억 달러는 P/E 기반 가치평가(이자비용이 이미 EPS에 반영)이므로 netCashPerShare에 따로 넣지 않았다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":3.95,\"multiple\":13,\"multipleBasis\":\"성장이 매출 +6~7%로 둔화한 성숙 미디어 수준이다. 2014년 이후 최저 분기말 forward 배수(약 16배)보다 낮게 잡았다. 시청 감소가 확인되면 구조적 디레이팅이 일어날 수 있음을 반영했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":51.35,\"impliedTotalReturn\":-0.1703,\"assumptions\":\"매출 2027 555억, 2028 590억, 2029 625억 달러(+6~7%). 광고 확대가 계속 지연된다. 마진은 31.5%에서 정체(콘텐츠·스포츠 권리 비용 상승). 순이자 약 -8억 달러, 세율 15%, 주식 수 2029년 약 38.5억 주.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":4.95,\"multiple\":18,\"multipleBasis\":\"현재 FY2027 기준 16.5배와 1년 평균 24배 사이다. EPS 성장 약 14~15%를 감안하면 PEG 약 1.2~1.3이다. 대형 성장주 forward P/E(지수 약 20~22배)보다 낮게 둔다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":89.1,\"impliedTotalReturn\":0.4397,\"assumptions\":\"매출 2027 약 565억(컨센서스), 2028 616억, 2029 665억 달러(+9%, +8%). 마진 2027 약 33.5%, 2029 34.5%. 순이자 약 -8억 달러, 세율 15%, FCF 거의 전액 자사주 매입, 주식 수 2029년 약 38.0억 주. 2027 EPS가 약 3.8달러로 컨센서스 3.76달러와 일치한다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":5.78,\"multiple\":22,\"multipleBasis\":\"광고 재가속과 시청 회복이 확인될 때의 재평가다. 1년 평균 24배보다 낮고 5년 평균 32배보다 크게 낮다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":127.16,\"impliedTotalReturn\":1.0546,\"assumptions\":\"매출 2027 573억, 2028 640억, 2029 710억 달러(+11~12%). 광고 15개국 확대(2027-03~)가 성공하고 광고 매출이 2028년 60억 달러를 넘는다. 마진 37%, 주식 수 2029년 약 37.5억 주.\"}],\"horizonView\":{\"6\":\"2027년 1월 2027 가이던스와 4분기 실적이 주가 방향을 정한다. 모멘텀이 시장 하위 4%라서 단기 추세 반전 근거는 없다. 6개월 결과는 사실상 동전 던지기에 가깝다.\",\"12\":\"2027 실적이 EPS 3.7~3.8달러 경로를 확인하면 16~18배에서 주가 65~70달러대다. 2027년 1분기는 해지수수료 기저로 EPS가 -25%가 되는 착시가 있어 단기 노이즈 요인이다.\",\"24\":\"주 판단 기간이다. 기준 시나리오는 +44%, SPY 기준은 +8.4%다. 배수가 그대로여도 약 +32%다. 하방은 -17%로 SPY 하방 -8.9%보다 크다.\",\"36\":\"마진 확대 여지가 줄면 EPS 성장은 매출 증가율 + 자사주 효과(약 12%)로 수렴한다. 이때는 배수 유지 여부가 핵심이다.\",\"60\":\"시청시간 점유율(YouTube 대비)과 라이브·스포츠 비용의 장기 균형이 결정한다. 현재 근거로는 판단이 어렵다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"분기 매출 전년비 증가율\",\"comparator\":\"<\",\"threshold\":8,\"unit\":\"%\",\"source\":\"Netflix 분기 shareholder letter\",\"checkAt\":\"2027-01, 2027-04, 이후 매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":11.8,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-20\"},{\"id\":\"F2\",\"metric\":\"FY2027 영업마진 가이던스\",\"comparator\":\"<\",\"threshold\":32,\"unit\":\"%\",\"source\":\"Netflix 2026년 4분기 shareholder letter\",\"checkAt\":\"2027-01 (4분기 실적 발표)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F3\",\"metric\":\"FY2027 희석 EPS 컨센서스\",\"comparator\":\"<\",\"threshold\":3.4,\"unit\":\"USD/주\",\"source\":\"Yahoo Finance 등 컨센서스 집계\",\"checkAt\":\"2027-02, 이후 분기별\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":3.76,\"observedPeriodEnd\":\"2026-12-11\",\"observedDisclosedOn\":\"2026-12-11\"},{\"id\":\"F4\",\"metric\":\"TTM 잉여현금흐름\",\"comparator\":\"<\",\"threshold\":9,\"unit\":\"USD bn\",\"source\":\"Netflix 10-Q/10-K, shareholder letter\",\"checkAt\":\"매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":11.4,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-20\"},{\"id\":\"F5\",\"metric\":\"FY2027 광고 매출(실적 또는 가이던스)\",\"comparator\":\"<\",\"threshold\":3.5,\"unit\":\"USD bn\",\"source\":\"Netflix shareholder letter\",\"checkAt\":\"2027-01, 2028-01\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"2027 가이던스에서 매출 +11% 이상, 마진 33% 이상\",\"광고 15개국 확대(2027-03~) 후 광고 매출 연 2배 가까운 성장 재개\",\"시청시간 증가율 회복(2026 상반기 +2%에서 반등)\",\"주가 하락 국면에서 자사주 매입 가속(남은 한도 223억 달러)\",\"콘텐츠 현금지출/상각 비율 1.1배 이하 유지\"],\"risks\":[\"시청시간 정체가 YouTube 등 무료 플랫폼으로의 구조적 점유율 이탈로 확인될 위험. 이때 가격 인상 여력과 이탈률이 함께 나빠진다.\",\"Skydance Corporation(Paramount+와 WBD/HBO Max 결합)의 콘텐츠·가격 경쟁, 스포츠 권리 비용 상승(FIFA 등 라이브 투자)\",\"광고 기술·제품 출시가 다시 지연될 위험(2026 가이던스 하향 전례)\",\"대형 M&A 재시도 위험. 2026년 WBD 인수 시도는 828억 달러 EV 규모였다. 재시도하면 자본배분과 차입이 크게 바뀐다.\",\"2027년 1분기 EPS가 해지수수료 기저 때문에 전년비 약 -25%로 보일 헤드라인 위험\",\"모멘텀 하위 4%: 가치 논거가 맞아도 단기 추가 하락이 이어질 수 있다\",\"환율: 매출의 절반 이상이 미국·캐나다 밖이고 달러 강세는 역풍\"],\"versusAlternatives\":\"24개월 비교에서 SPY는 기준/하방/상방 +8.4%/-8.9%/+18.8%, QQQ는 +9.0%/-11.3%/+24.7%, SPMO는 +6.9%/-10.3%/+16.9%다. NFLX는 +44%/-17%/+105%다. 기준 시나리오 우위는 크지만 하방이 ETF 하방의 약 2배다. 단일 종목이라 분산이 없다. 기존 보유를 통한 간접 노출은 작다. QQQ 내 비중은 1.18%이지만 참조 포트폴리오는 QQQ를 보유하지 않는다. SPY(70%) 안의 NFLX 비중은 패킷에 없지만 시총 비례로 약 0.4%, 포트폴리오 기준 약 0.3%로 추정된다. SPMO(20%)는 모멘텀 전략이라 -36% 모멘텀인 NFLX를 거의 담지 않았을 것이다. 따라서 직접 소량 편입(자본의 2~4%)은 중복 없이 포트폴리오에 저배수 성장 노출을 더한다. 직접 경쟁사 대비는 peerComparison을 참조하라.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"2026년 3분기 shareholder letter 원문(투자자 관계 PDF, SEC 8-K EX-99.1)에서 FY2026 FCF 가이던스 약 120억 달러, 9월 말 순차입 71억 달러, 1~9월 자사주 매입 107억 달러, 남은 한도 223억 달러를 확인할 것. 이번 분석에서 원문 PDF를 시도했지만 텍스트를 추출하지 못해 2차 원천(StockTitan, sec-api) 수치를 썼다. 손익 TTM(매출 497억, 영업이익 156억, 순이익 148억 달러)은 패킷의 10-Q 기반 사실과 일치한다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-01-15\"},{\"text\":\"2027 가이던스(매출 증가율, 영업마진, 광고 매출)와 2026년 4분기 실적. 하방 시나리오와 비중 판단의 재료이며 매수를 막는 조건은 아니다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-01-31\"},{\"text\":\"광고 요금제 15개국 확대(2027-03 첫 출시)의 실행\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-07-31\"}],\"cluster\":\"US_MEGACAP_MEDIA_STREAMING\",\"horizon\":\"24개월 (2026-12 ~ 2028-12)\",\"validUntil\":\"2027-01-31\",\"nextEvent\":{\"date\":\"2027-01-20\",\"event\":\"2026년 4분기 실적과 2027 연간 가이던스(정확한 날짜는 미확인, 예년 1월 셋째 주 관행 기준)\"},\"sources\":[{\"title\":\"Netflix Q3 2026 Shareholder Letter (FINAL-Q3-26-Shareholder-Letter.pdf)\",\"url\":\"https://s22.q4cdn.com/959853165/files/doc_financials/2026/q3/FINAL-Q3-26-Shareholder-Letter.pdf\",\"publisher\":\"Netflix IR\",\"published\":\"2026-10-20\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Netflix Q3 2026 Earnings: Revenue of $12.87 Billion and the 2026 Outlook\",\"url\":\"https://www.stocktitan.net/articles/netflix-q3-2026-earnings-results\",\"publisher\":\"Stock Titan\",\"published\":\"2026-10-20\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Financial analysis of Netflix (NFLX), Q3 2026 earnings\",\"url\":\"https://sec-api.io/insights/financial-analysis-of-netflix-nflx-q3-2026-earnings\",\"publisher\":\"sec-api.io\",\"published\":\"2026-10-21\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Netflix, Inc. (NFLX) Analyst Ratings, Estimates & Forecasts\",\"url\":\"https://finance.yahoo.com/quote/NFLX/analysis/\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-12-11\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Netflix Trades at 17x Forward Earnings. Is It a Buy Before 2027?\",\"url\":\"https://finance.yahoo.com/news/netflix-trades-17x-forward-earnings-191559443.html\",\"publisher\":\"Yahoo Finance / TIKR\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Bernstein cuts Netflix stock price target on 2027 uncertainty\",\"url\":\"https://www.investing.com/news/analyst-ratings/bernstein-cuts-netflix-stock-price-target-on-2027-uncertainty-93CH-4961752\",\"publisher\":\"Investing.com\",\"published\":\"2026-10-21\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Proposed acquisition of Warner Bros. Discovery\",\"url\":\"https://en.wikipedia.org/wiki/Proposed_acquisition_of_Warner_Bros._Discovery\",\"publisher\":\"Wikipedia\",\"published\":\"2026-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Netflix to Acquire Warner Bros. Following the Separation of Discovery Global\",\"url\":\"http://about.netflix.com/en/news/netflix-to-acquire-warner-bros\",\"publisher\":\"Netflix\",\"published\":\"2025-12-05\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Netflix Upgrades Warner Bros. Deal to All Cash\",\"url\":\"https://variety.com/2026/tv/news/netflix-warner-bros-deal-all-cash-shareholder-vote-1236635142/\",\"publisher\":\"Variety\",\"published\":\"2026-01-20\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) 3분기 shareholder letter 원문 PDF는 텍스트 추출에 실패했다. 3분기 수치와 가이던스는 원문을 인용한 2차 원천 두 곳(StockTitan, sec-api)이 서로 일치하는 값을 썼다. 순차입, 자사주 매입, FCF 가이던스는 원문으로 확인하지 못했다. (2) FY2028과 FY2029 EPS 컨센서스는 찾지 못했다. 시나리오 지표(3.95/4.95/5.78달러)는 분석가 자체 모형(매출 성장, 마진, 세율 15%, 주식 수 감소 가정)이며 숫자로 확인된 값이 아니다. 기간 말 NTM이 FY2029여서 추정 오차가 크다. (3) 해지수수료 28억 달러의 세후 금액과 주당 효과(약 0.52달러)는 TTM EPS 3.46달러 대 2.94달러의 차이로 역산했다. (4) 희석 주식 수는 시총/주가로 약 41.1억 주를 추정했고 공시값이 아니다. (5) 4분기 실적 발표 날짜는 미확인이다. (6) SPY 안의 NFLX 비중은 패킷에 없어 시총 비례로 추정했다. (7) 업종 분류(TELECOM_UTILITY)와 실제 사업이 맞지 않는다. 패킷 동종군(VZ, TMUS)은 경제적 동종이 아니다.\",\"changesVsPrior\":\"이전 판단(priorThesis)이 없는 첫 분석이다.\",\"discovery\":{\"routes\":[\"US_EARNINGS_CHANGE\",\"US_PROFITABILITY\",\"US_CONTRARIAN\"],\"whyDiscovered\":\"earningsChangeToCap 1.79%(업종 82백분위)는 TTM 순이익 104억에서 148억 달러로 약 43억 달러 증가한 데서 나왔다. 이 중 상당 부분은 경상 이익이 아니다. WBD 해지수수료 28억 달러(2026년 1분기 영업외수익, 세후 약 22억 달러로 추정)가 일회성이고, 2025년 3분기 브라질 세금 6.19억 달러(영업비용)를 기저로 둔 효과도 있다. 둘을 빼면 경상 순이익 증가는 시총 대비 약 0.7~0.8%로 순위가 크게 낮아진다. earningsYield 6.1%도 수수료를 포함한 값이며, 제외하면 약 5.0%(TTM EPS 2.94/58.98)다. 반면 operatingMargin 31.3%(업종 90백분위)는 영업외인 해지수수료와 무관한 경상 영업 수익성이고, 브라질 세금 기저 효과만 약 1%p 섞여 있다. US_CONTRARIAN 경로는 12-1 모멘텀 -36.5%(시장 4백분위)와 이익 증가가 엇갈린다는 신호다. 정량 순위는 분석할 이유일 뿐 매수 이유가 아니다.\"},\"knowledgeApplied\":[],\"valueWithoutRerating\":\"오늘의 배수 16.5배(FY2027 컨센서스 기준)가 그대로 유지돼도 기준 시나리오 FY2029 EPS 4.95달러면 2028-12 주가는 81.7달러, 24개월 수익률은 약 +32%다. SPY 기준(+8.4%), QQQ(+9.0%), SPMO(+6.9%)보다 약 23~25%p 높다. 배수 유지 시 손익분기는 FY2029 EPS 약 4.07달러다(2026 경상 EPS 약 3.04달러 대비 연 약 10% 성장). 하방 시나리오 EPS 3.95달러에 오늘 배수 16.5배를 적용하면 65.2달러(+5%)로 ETF 기준과 비슷하다. 손실은 배수가 13배 수준으로 더 내려갈 때 생긴다.\",\"peerComparison\":\"가장 가까운 상장 동종은 DIS(Disney: 스트리밍, 스튜디오, 파크)다. 패킷 기준 trailing 이익수익률은 DIS 4.36%(약 23배)이고 NFLX는 6.09%(약 16.4배)다. 해지수수료를 빼도 NFLX는 약 5.0%(약 20배)로 DIS보다 싸다. 12-1 모멘텀은 DIS +12.7%, NFLX -36.5%로 시장은 DIS를 선호하고 있다. NFLX가 나은 점은 세 가지다. 영업마진이 31%로 업종 90백분위다. 순수 구독 모델이라 테마파크 같은 경기 민감 사업이 없다. FCF 전액을 자사주 매입에 쓴다. DIS는 스트리밍 마진이 아직 한 자릿수에서 개선 중이고 파크 사업이 경기 민감하다. NFLX가 못한 점은 단일 사업 집중(시청시간 정체가 곧 전사 리스크)과 매출 증가율 둔화 추세다. VZ(이익수익률 8.13%)와 TMUS(6.32%)는 패킷이 같은 업종으로 묶었지만 통신 인프라 사업이라 경제적 동종이 아니고, 비교 근거로 쓰지 않았다. Skydance Corporation(옛 Paramount과 WBD)은 2026-10 합병 직후라 비교 가능한 지표가 없다.\"}",
+ "rawResponseSha256": "289e8fcf58af27801533444aa2f7fad84e504c64bd32a505bfcbbe04faf7f291",
+ "runner": "claude-cli headless, web tools only, turns=14, reportedCostUsd=0.7124052000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T15:50:50+00:00",
+ "ticker": "NFLX",
+ "valid": true
+}

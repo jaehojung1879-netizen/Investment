@@ -1,0 +1,475 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "Vet visits (Q3: canine visits about -5%, US all categories about -3% YTD) and pet-owner budget pressure (vet costs up about 50% since 2022) → fewer prescriptions → competitors enter (Elanco's Zenrelia in dermatology and Credelio Quattro in parasiticides, plus new entrants in Europe) and Convenia/Cerenia go generic → Zoetis spends more on price concessions (gross-to-net) → companion animal revenue falls (Q3 US CA -8%) → adjusted net income falls (2026 guide: -5% to -7% organic operational) → buybacks cut the share count by about 7% (diluted 443.2M → 411.6M), which offsets this, so adjusted EPS is roughly flat (2026 guide $6.25–6.35 vs 2025 $6.41).",
+  "changesVsPrior": "There is no prior analysis (priorThesis = null), so this is the first assessment.",
+  "cluster": "US animal health / companion animal pharma",
+  "conditions": [
+   {
+    "by": "2027-02",
+    "text": "FY2027 guidance at the Q4 2026 results (adjusted EPS midpoint at or above $6.0, plus the direction of the companion animal outlook). This does not block buying now; it is the input for sizing and for checking the bear case.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-05",
+    "text": "Whether the dermatology share loss trend (about 4pt in Q3) narrows further in Q4 2026–Q1 2027",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-08",
+    "text": "Elanco Credelio Quattro EU launch (Q1 2027) and its effect on Simparica Trio's international growth (+10% in Q3)",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 12.7,
+   "metric": "Adjusted diluted EPS (forward)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 6.41,
+   "requiredToMatchEtf": "Matching SPY's 24-month base of +8.4% requires a price of about $83.8 at end-2028 including $4.48 of cumulative dividends. If today's 12.7x holds, FY2029 EPS needs to be at least about $6.6 (+5% vs 2026's $6.30), which buybacks alone can roughly deliver if net income stays near current levels. If the multiple compresses to 11x, FY2029 EPS needs to be about $7.6. Two things would make it underperform SPY: further de-rating, or adjusted net income falling another 5% or more a year in 2027–28."
+  },
+  "currentState": "Q3 2026: revenue $2.391bn (-1%), adjusted EPS $1.75 (+3%), GAAP EPS $1.44 (including a $78mn IPR&D impairment). 2026 guidance was narrowed and raised: revenue $9.22–9.32bn, adjusted EPS $6.25–6.35. Simparica franchise $358mn (+1%), US Trio share 22.5% (held). Key dermatology $396mn (-16%). Diagnostics +13%. Balance sheet at 9/30: cash $1.333bn, debt $9.049bn ($750mn current + $8.299bn long-term), net debt about $7.72bn (about $19/share). Shares outstanding 406.3M (10/30). $2.4bn returned through Q3 (9M buybacks $1.69bn / 17.7M shares). Approvals: Cytopoint Plus (75-day duration) received a USDA license in November 2026 and Convenia RTU received FDA approval on 10/20. The Q1 2027 dividend was declared at $0.55 (+3.8%) on 12/10. The stock fell about 21–25% on the Q1 report in May 2026 and closed at $81.4 on 12/11.",
+  "cyclePosition": "BELOW_MID",
+  "dilutionAndReinvestment": "The diluted share count fell from 443.2M to 411.6M (about 7%), driven by buybacks. Stock compensation dilution is small relative to buybacks (exact figure not checked). Growth reinvestment: adjusted R&D $705–715mn a year (about 7.6% of revenue), capex about $450–500mn (about 5% of revenue), plus bolt-on acquisitions (VitalRADS, VPG). Net debt is about $7.7bn, roughly 2x EBITDA by my estimate. If buybacks continue above FCF, leverage rises. The scenarios therefore assume buybacks of about 3–3.5% of shares a year, financed within FCF.",
+  "discovery": {
+   "routes": [
+    "US_PROFITABILITY",
+    "US_VALUE"
+   ],
+   "whyDiscovered": "Operating margin 32.8% (94th industry percentile): GAAP operating income over revenue, TTM to 2026-09. It is roughly consistent with the adjusted gross margin of 71% and is ongoing rather than one-off. One-off items such as the IPR&D impairment and acquisition costs (about $210mn for the year) lower GAAP income, so the adjusted operating margin is higher. Earnings yield 7.3% (94th): GAAP net income of $2.486bn over market cap. It reflects a de-rating (the stock fell about 30% in 12 months) rather than earnings growth, and GAAP income actually fell from $2.651bn the prior year (earningsChangeToCap is at the 17th market percentile). FCF yield 6.7% (81st): before stock compensation. In short, the stock was flagged because a high-quality franchise's price fell faster than its earnings. The ranking is a reason to analyze the stock, not a reason to buy, because earnings are still declining."
+  },
+  "evidenceSufficiency": "SUFFICIENT",
+  "expectationGap": "Over the past 90 days the 2027 consensus fell from $7.39 to $6.41, so expectations have already been reset sharply. Management is not assuming any macro recovery for 2027 and expects competition to persist for most of the year. Its cost savings (COGS and SG&A) mostly land in 2028–29. The gap: (1) dermatology share loss is narrowing (7pt→4pt), (2) new products (Cytopoint Plus, Lenivia/Portela, Simparica Duo, Convenia RTU) start contributing from 2028, (3) buybacks keep cutting the share count by about 3–4% a year. If these hold, FY2029 EPS of $7.2–7.5 is plausible. The counterpoint is that estimate revisions are still negative and price momentum is in the bottom 3% of the industry.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02 (Q4 2026 results)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "Global key dermatology revenue YoY (organic operational, quarterly)",
+    "observed": -16,
+    "observedDisclosedOn": "2026-11-05",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Zoetis quarterly results / earnings call",
+    "threshold": -20,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "Each quarterly results release",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "US Simparica Trio market share",
+    "observed": 22.5,
+    "observedDisclosedOn": "2026-11-05",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Zoetis earnings call",
+    "threshold": 20,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "FY2027 adjusted diluted EPS guidance midpoint",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Zoetis Q4 2026 results 8-K",
+    "threshold": 6.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD"
+   },
+   {
+    "checkAt": "Each quarterly results release",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "Global companion animal revenue YoY (organic operational, quarterly)",
+    "observed": -5,
+    "observedDisclosedOn": "2026-11-05",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Zoetis quarterly results",
+    "threshold": -8,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "Each quarterly results release",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "Adjusted gross margin (quarterly)",
+    "observed": 71,
+    "observedDisclosedOn": "2026-11-05",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Zoetis earnings call",
+    "threshold": 68,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "24 months (2026-12 → 2028-12, valued on FY2029 NTM EPS)",
+  "horizonView": {
+   "12": "Whether 2027 adjusted EPS holds at $6.3–6.4 and whether dermatology share loss is trending toward zero are decisive. The early-launch performance of Cytopoint Plus is the main check.",
+   "24": "Base horizon. Without any re-rating, EPS from buybacks plus modest recovery plus dividends adds up to about +21%. The base is +31%, against SPY's base of +8.4%. The bear case is -19%, worse than SPY's -8.9%.",
+   "36": "Pipeline contributions (CKD, oncology, obesity, etc.) and the full cost savings in 2028–29 become visible. If structural decline is ruled out, a higher multiple becomes possible.",
+   "6": "The catalysts are the Q4 2026 results and 2027 guidance (February 2027) and the JPM pipeline update (January). Management has already said 2027 will be conservative, so guidance risk is partly priced in. The direction depends on estimate revisions, and the 6-month edge is low.",
+   "60": "Pet ownership and premium pet care remain long-term growth drivers, but the earlier monopoly-level margins and multiples are unlikely to return. The outcome depends on whether the newly competitive structure settles down."
+  },
+  "industryMethod": "PHARMA. This is an animal-health company, so the method is adjusted for that. The test is how long the major franchises (dermatology: Apoquel/Cytopoint; parasiticides: Simparica Trio; OA pain: Librela/Solensia) stay competitive, how quickly generics and new rivals erode them, and whether the pipeline replaces the loss. Valuation uses forward P/E on adjusted diluted EPS. The P/E is an equity multiple, so net debt is already reflected in the share price and is not added again as netCash (no double counting).",
+  "industryStructure": "Animal health is an oligopoly of Zoetis, Merck Animal Health, Boehringer Ingelheim, Elanco and IDEXX (diagnostics). It requires separate approvals (FDA CVM and USDA), owners pay directly, and vets have strong control over what is prescribed. Over 2025–26 the main structural change has been in dermatology (JAK inhibitor competition) and the triple-combination parasiticide segment (Credelio Quattro), where the market has shifted from a near-monopoly to a duopoly or more. Credelio Quattro became Elanco's largest US pet product in Q3 2026 (Elanco 8-K).",
+  "knowledgeApplied": [],
+  "mechanism": "Zoetis sells prescription drugs, vaccines and diagnostics to vets and livestock producers. Companion animal is about 2/3 of revenue (Q3 2026: $1.565bn of $2.391bn). Pet owners pay out of pocket rather than through insurance, so demand depends on vet visit volume and owner spending on pets. The main brands are long-acting, patent-protected products, which keeps the adjusted gross margin around 71%. Livestock (Q3: $797mn, +7%) grows slowly but steadily and offsets part of the companion animal swings.",
+  "name": "Zoetis Inc.",
+  "nextEvent": {
+   "date": "2027-02 (estimated, mid-month; date not confirmed)",
+   "event": "Q4 and full-year 2026 results, FY2027 guidance"
+  },
+  "peerComparison": "Elanco (ELAN), on the same adjusted-EPS basis: 2026 guidance $1.17–1.20 (raised), Q3 revenue +9% organic, and a 2027 algorithm of low-double-digit adjusted EPS growth. Zenrelia and Credelio Quattro are the share-gain drivers, so Elanco is the direct beneficiary of Zoetis's losses. Its forward P/E is about 17–22x (2026 snapshots), above ZTS's 12.7x. ZTS leads on quality: adjusted gross margin about 71%, operating margin 32.8%, and a dividend and buyback capacity that Elanco has stronger leverage constraints on. Elanco leads on growth and momentum. Packet peer RMD (medical devices) has an earnings yield of 4.5%, well below ZTS's 7.3%. Conclusion: ZTS is cheaper and higher quality, but it is the share donor in the competition, so the discount is justified to the extent that structural decline continues. If Elanco's share gains slow during 2027, ZTS's multiple discount is likely to narrow.",
+  "priceRef": {
+   "close": 81.4,
+   "currency": "USD",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "$81.4 is 12.7x 2027 consensus EPS ($6.41, Yahoo, 15 analysts) and about 12.9x the 2026 guidance midpoint ($6.30). Trailing P/E is about 12–13x, near the 10-year low of about 12x, against a 10-year median of about 37x (GuruFocus). The price assumes a low-margin consumer-staple stock with no growth and continued erosion, not a high-growth company. That is, it prices adjusted EPS staying around $6.3–6.4 for the next 2–3 years.",
+  "risks": [
+   "Credelio Quattro (Elanco, EU launch Q1 2027) expanding further into the triple-combination parasiticide segment",
+   "Zenrelia and new European entrants continuing to erode Apoquel",
+   "Librela safety-perception issue deepening (regulatory label changes, litigation)",
+   "Generic Convenia/Cerenia erosion (permanent)",
+   "Pet-owner affordability pressure and falling vet visits lasting longer than expected",
+   "Buybacks running above FCF pushing leverage up (net debt about $7.7bn)",
+   "Further impairments of in-process R&D (Q3: $78mn)"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "Credelio Quattro keeps taking US share (Trio share falls below 20%), dermatology keeps falling at a double-digit rate, and Librela's safety-perception problem persists. Adjusted net income falls 4–6% a year in 2027–29, and buybacks only partly offset it (2027 $6.0, 2028 $5.8, 2029 $5.6). Dividend held at $0.55 with no increase in 2028.",
+    "cumulativeDistributionsPerShare": 4.4,
+    "horizonMonths": 24,
+    "impliedPrice": 61.6,
+    "impliedTotalReturn": -0.189,
+    "metric": "Adjusted diluted EPS (forward)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 5.6,
+    "multiple": 11,
+    "multipleBasis": "Near the 10-year low of trailing P/E (about 12x, GuruFocus). Forward P/E is about 12.7x now. Applied when structural decline is confirmed and the market prices it as an ex-growth pharma company.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "2027 is flat-to-slightly-down with buybacks offsetting (about $6.35), close to consensus. In 2028, dermatology share loss bottoms out, new products and cost savings arrive, and adjusted net income grows +4–5%. With buybacks of about 3.5% a year, that gives 2028 $6.85 and 2029 $7.3. Dividends: $0.55×4 in 2027 plus about $0.57×4 in 2028.",
+    "cumulativeDistributionsPerShare": 4.48,
+    "horizonMonths": 24,
+    "impliedPrice": 102.2,
+    "impliedTotalReturn": 0.311,
+    "metric": "Adjusted diluted EPS (forward)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 7.3,
+    "multiple": 14,
+    "multipleBasis": "Partial re-rating from today's 12.7x. Below the S&P 500 forward P/E (about 20x+) and Elanco's adjusted forward P/E (about 17–22x, 2026 snapshots). Far below ZTS's own history (10-year trailing median about 37x).",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "Vet visits recover, Cytopoint Plus, Lenivia (US approval 2027) and Simparica Duo succeed, Trio share holds, and margins widen through cost savings. Adjusted net income grows +7–9% a year in 2028–29, plus buybacks.",
+    "cumulativeDistributionsPerShare": 4.48,
+    "horizonMonths": 24,
+    "impliedPrice": 139.4,
+    "impliedTotalReturn": 0.768,
+    "metric": "Adjusted diluted EPS (forward)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 8.2,
+    "multiple": 17,
+    "multipleBasis": "Return toward the 2025 forward P/E range (about 20x+). Assumes growth recovery is confirmed, while staying below the old 25–35x range.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 2278,
+   "basis": "Packet accountingFacts: ocfTtm $2,773mn − capex $495mn. Per share about $5.6 (406.3M shares), a 6.7% yield on the current price. 2026 buybacks plus dividends (about $2.4bn through Q3) are running above FCF and are partly funded by drawing down cash. The quarterly dividend is $0.55 (annual $2.20, 2.7% yield).",
+   "metric": "FCF (operating cash flow − capex, TTM, before stock compensation)",
+   "unit": "USD mn"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-05",
+    "publisher": "Zoetis / SEC",
+    "title": "Zoetis 8-K Exhibit 99 – Third Quarter 2026 Results",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000048/exhibit99q32026.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-05",
+    "publisher": "Zoetis / SEC",
+    "title": "Zoetis Form 10-Q for quarter ended 2026-09-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000050/zts-20260930.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-12-10",
+    "publisher": "Zoetis / SEC",
+    "title": "Zoetis Declares First Quarter 2027 Dividend (8-K Exhibit 99.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000052/exhibit9911q2027dividendpr.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-05",
+    "publisher": "StockAnalysis",
+    "title": "Zoetis Q3 2026 Earnings Call Transcript",
+    "url": "https://stockanalysis.com/stocks/zts/transcripts/726225-q3-2026/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-02-12",
+    "publisher": "Zoetis / Business Wire",
+    "title": "Zoetis Reports Fourth Quarter and Full Year 2025 Results",
+    "url": "https://www.businesswire.com/news/home/20260211839882/en/Zoetis-Reports-Fourth-Quarter-and-Full-Year-2025-Results"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11 (dvm360 report dated 2026-11-11)",
+    "publisher": "Zoetis",
+    "title": "Zoetis Receives USDA License for Cytopoint Plus",
+    "url": "https://investor.zoetis.com/news/news-details/2026/Zoetis-Receives-USDA-License-for-Cytopoint-Plus-The-First-and-Only-Long-Acting-Monoclonal-Antibody-Providing-75-Days-of-Allergic-Itch-Relief-in-Dogs-with-Allergic-Dermatitis/default.aspx"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-06",
+    "publisher": "Elanco / SEC",
+    "title": "Elanco 8-K Exhibit 99.1 – Third Quarter 2026 Results",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001739104/000173910426000054/elanco-20260930exhibit991.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11 (snapshot)",
+    "publisher": "Yahoo Finance",
+    "title": "Zoetis Inc. (ZTS) Analyst Estimates",
+    "url": "https://beta.finance.yahoo.com/quote/ZTS/analysis/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-09-01",
+    "publisher": "GuruFocus",
+    "title": "ZTS PE Ratio (TTM) history",
+    "url": "https://www.gurufocus.com/term/pettm/ZTS"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-05",
+    "publisher": "TIKR",
+    "title": "Zoetis Stock Drops 21% After Q1 Earnings",
+    "url": "https://www.tikr.com/blog/zoetis-stock-drops-21-after-q1-earnings-heres-what-the-numbers-actually-show"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-04-02 (snapshot)",
+    "publisher": "Seeking Alpha",
+    "title": "Elanco ELAN valuation metrics",
+    "url": "https://seekingalpha.com/symbol/ELAN/valuation/metrics"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "Dermatology share loss falls to near zero (management target) and global derm YoY improves to single digits",
+   "Early Cytopoint Plus sales and the US Lenivia approval and launch in 2027",
+   "2027 guidance midpoint of $6.4 or higher, or consensus revisions turning positive",
+   "Adjusted net income margin held through cost savings, and buybacks continuing within FCF",
+   "Livestock and diagnostics keep growing high single digits (Q3: +7% and +13%)"
+  ],
+  "structuralVsCyclical": "Both are present. Cyclical: falling vet visits and weak pet-owner spending, which hit every competitor. Structural: (1) lost share in dermatology (Q3 global -16%; share loss narrowed from about 7pt in Q2 to about 4pt in Q3), (2) generic Convenia/Cerenia, which is permanent, (3) Librela held back by the safety-perception issue (US OA pain -12%). The structural parts will not recover when the cycle turns, so the downside case cannot rest on cyclical recovery alone.",
+  "ticker": "ZTS",
+  "uncertainty": "(1) The 2027 consensus EPS differs by source: $6.31 (MarketBeat), $6.34 (Stocklytics), $6.41 (Yahoo). I used $6.41, the most recent with the most analysts, but at $6.31 the forward P/E is 12.9x. (2) 2025 adjusted EPS of $6.41 and the original 2026 guidance of $7.00–7.10 come only from secondary summaries of the Q4 2025 release; I did not read the source directly. (3) I could not get a 10-year forward P/E history; the comparison uses trailing P/E (10-year median about 37x, low about 12x). (4) I could not confirm Elanco's December 2026 share price or forward P/E; only 2026 snapshots of about 17–22x. (5) I did not confirm stock compensation, the remaining buyback authorization, or EBITDA, so net debt / EBITDA of about 2x is my estimate. (6) Packet momentum121 moved from -0.416 to -0.303 within a month, mostly a base effect as the May 2026 drop rolls through the lookback window. (7) No brand-level revenue in the 10-Q (dermatology, parasiticides and OA pain are category totals only); brand figures come from the call transcript (secondary).",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "If the multiple stays at today's 12.7x and base FY2029 EPS is $7.3, end-2028 price = $92.7. Adding $4.48 of dividends gives a 24-month total return of about +19.4%, above SPY's base (+8.4%), QQQ (+9.0%) and SPMO (+6.9%). In other words, buybacks (about 3.5% a year) plus a modest net income recovery plus a 2.7% dividend can beat the ETFs without any re-rating. Even with EPS flat at $6.4, the result is $81.3 plus $4.48 = +5.4%, a bit below SPY, so the case needs at least some EPS growth.",
+  "versusAlternatives": "SPY's 24-month base is +8.4% (bear -8.9%, bull +18.8%). QQQ +9.0% / -11.3% / +24.7%. SPMO +6.9% / -10.3% / +16.9%. ZTS's base +31% and bull +77% are well above all of them, and even with no re-rating it beats SPY at about +21%. The bear case of -19% is about twice as bad as SPY's, which reflects the concentration risk of structural competitive decline. ZTS's look-through weight inside the current holdings (SPY 70%, SPMO 20%) is a guess of about 0.05% via SPY, based on a $33.9bn market cap and not checked. SPMO probably holds none given its momentum screen. Owning the stock directly therefore adds almost all of its exposure as new. It is a quality-value bet that diversifies away from the momentum-heavy portfolio, but the negative momentum and falling estimates argue for a small position."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "131a096ed26536bd28aa99b8686689bf510ca56afc87681815f767287da43de3",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "SPY",
+    "QQQ",
+    "SPMO"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.08398524525354756,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.08867621440284718,
+     "bull": 0.18823653732558865,
+     "months": 24,
+     "ticker": "SPY"
+    },
+    {
+     "base": 0.09035080351646141,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.113281489789891,
+     "bull": 0.24730569051249252,
+     "months": 24,
+     "ticker": "QQQ"
+    },
+    {
+     "base": 0.0692715458264167,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.10279386035648413,
+     "bull": 0.16878315083938034,
+     "months": 24,
+     "ticker": "SPMO"
+    },
+    {
+     "base": 0.033575,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.017,
+     "bull": 0.0425,
+     "months": 24,
+     "ticker": "CASH_USD"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "PROFITABILITY",
+     "events": [],
+     "route": "US_PROFITABILITY",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "operatingMargin",
+       "scope": "industry"
+      }
+     ]
+    },
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "US_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "earningsYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "operatingCashYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "PHARMA",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 81.4,
+    "currency": "USD",
+    "date": "2026-12-11",
+    "source": "yahoo chart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 30000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "SPY",
+      "weight": 0.700592
+     },
+     {
+      "ticker": "SPMO",
+      "weight": 0.199844
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "131a096ed26536bd28aa99b8686689bf510ca56afc87681815f767287da43de3",
+  "industryMethod": "PHARMA",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "Zoetis Inc.",
+  "priceRef": {
+   "close": 81.4,
+   "currency": "USD",
+   "date": "2026-12-11",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v5",
+  "ticker": "ZTS"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records-noknowledge/ZTS.json",
+  "fullRecordSha256": "0527539459a9cd9dbd6369a4c63ec55da2ae1b4744be9df449e2971d7d7cbd4d",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "845f21054d3b39db2b0b1027dfd9303a9a144e48e3fc29379efc184563b3facb",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"ZTS\",\"name\":\"Zoetis Inc.\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":81.4,\"currency\":\"USD\"},\"industryMethod\":\"PHARMA. This is an animal-health company, so the method is adjusted for that. The test is how long the major franchises (dermatology: Apoquel/Cytopoint; parasiticides: Simparica Trio; OA pain: Librela/Solensia) stay competitive, how quickly generics and new rivals erode them, and whether the pipeline replaces the loss. Valuation uses forward P/E on adjusted diluted EPS. The P/E is an equity multiple, so net debt is already reflected in the share price and is not added again as netCash (no double counting).\",\"mechanism\":\"Zoetis sells prescription drugs, vaccines and diagnostics to vets and livestock producers. Companion animal is about 2/3 of revenue (Q3 2026: $1.565bn of $2.391bn). Pet owners pay out of pocket rather than through insurance, so demand depends on vet visit volume and owner spending on pets. The main brands are long-acting, patent-protected products, which keeps the adjusted gross margin around 71%. Livestock (Q3: $797mn, +7%) grows slowly but steadily and offsets part of the companion animal swings.\",\"chain\":\"Vet visits (Q3: canine visits about -5%, US all categories about -3% YTD) and pet-owner budget pressure (vet costs up about 50% since 2022) → fewer prescriptions → competitors enter (Elanco's Zenrelia in dermatology and Credelio Quattro in parasiticides, plus new entrants in Europe) and Convenia/Cerenia go generic → Zoetis spends more on price concessions (gross-to-net) → companion animal revenue falls (Q3 US CA -8%) → adjusted net income falls (2026 guide: -5% to -7% organic operational) → buybacks cut the share count by about 7% (diluted 443.2M → 411.6M), which offsets this, so adjusted EPS is roughly flat (2026 guide $6.25–6.35 vs 2025 $6.41).\",\"industryStructure\":\"Animal health is an oligopoly of Zoetis, Merck Animal Health, Boehringer Ingelheim, Elanco and IDEXX (diagnostics). It requires separate approvals (FDA CVM and USDA), owners pay directly, and vets have strong control over what is prescribed. Over 2025–26 the main structural change has been in dermatology (JAK inhibitor competition) and the triple-combination parasiticide segment (Credelio Quattro), where the market has shifted from a near-monopoly to a duopoly or more. Credelio Quattro became Elanco's largest US pet product in Q3 2026 (Elanco 8-K).\",\"structuralVsCyclical\":\"Both are present. Cyclical: falling vet visits and weak pet-owner spending, which hit every competitor. Structural: (1) lost share in dermatology (Q3 global -16%; share loss narrowed from about 7pt in Q2 to about 4pt in Q3), (2) generic Convenia/Cerenia, which is permanent, (3) Librela held back by the safety-perception issue (US OA pain -12%). The structural parts will not recover when the cycle turns, so the downside case cannot rest on cyclical recovery alone.\",\"currentState\":\"Q3 2026: revenue $2.391bn (-1%), adjusted EPS $1.75 (+3%), GAAP EPS $1.44 (including a $78mn IPR&D impairment). 2026 guidance was narrowed and raised: revenue $9.22–9.32bn, adjusted EPS $6.25–6.35. Simparica franchise $358mn (+1%), US Trio share 22.5% (held). Key dermatology $396mn (-16%). Diagnostics +13%. Balance sheet at 9/30: cash $1.333bn, debt $9.049bn ($750mn current + $8.299bn long-term), net debt about $7.72bn (about $19/share). Shares outstanding 406.3M (10/30). $2.4bn returned through Q3 (9M buybacks $1.69bn / 17.7M shares). Approvals: Cytopoint Plus (75-day duration) received a USDA license in November 2026 and Convenia RTU received FDA approval on 10/20. The Q1 2027 dividend was declared at $0.55 (+3.8%) on 12/10. The stock fell about 21–25% on the Q1 report in May 2026 and closed at $81.4 on 12/11.\",\"shareholderCash\":{\"metric\":\"FCF (operating cash flow − capex, TTM, before stock compensation)\",\"annualValue\":2278,\"unit\":\"USD mn\",\"basis\":\"Packet accountingFacts: ocfTtm $2,773mn − capex $495mn. Per share about $5.6 (406.3M shares), a 6.7% yield on the current price. 2026 buybacks plus dividends (about $2.4bn through Q3) are running above FCF and are partly funded by drawing down cash. The quarterly dividend is $0.55 (annual $2.20, 2.7% yield).\"},\"currentImplied\":{\"metric\":\"Adjusted diluted EPS (forward)\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":6.41,\"impliedMultiple\":12.7,\"requiredToMatchEtf\":\"Matching SPY's 24-month base of +8.4% requires a price of about $83.8 at end-2028 including $4.48 of cumulative dividends. If today's 12.7x holds, FY2029 EPS needs to be at least about $6.6 (+5% vs 2026's $6.30), which buybacks alone can roughly deliver if net income stays near current levels. If the multiple compresses to 11x, FY2029 EPS needs to be about $7.6. Two things would make it underperform SPY: further de-rating, or adjusted net income falling another 5% or more a year in 2027–28.\"},\"priceRequires\":\"$81.4 is 12.7x 2027 consensus EPS ($6.41, Yahoo, 15 analysts) and about 12.9x the 2026 guidance midpoint ($6.30). Trailing P/E is about 12–13x, near the 10-year low of about 12x, against a 10-year median of about 37x (GuruFocus). The price assumes a low-margin consumer-staple stock with no growth and continued erosion, not a high-growth company. That is, it prices adjusted EPS staying around $6.3–6.4 for the next 2–3 years.\",\"expectationGap\":\"Over the past 90 days the 2027 consensus fell from $7.39 to $6.41, so expectations have already been reset sharply. Management is not assuming any macro recovery for 2027 and expects competition to persist for most of the year. Its cost savings (COGS and SG&A) mostly land in 2028–29. The gap: (1) dermatology share loss is narrowing (7pt→4pt), (2) new products (Cytopoint Plus, Lenivia/Portela, Simparica Duo, Convenia RTU) start contributing from 2028, (3) buybacks keep cutting the share count by about 3–4% a year. If these hold, FY2029 EPS of $7.2–7.5 is plausible. The counterpoint is that estimate revisions are still negative and price momentum is in the bottom 3% of the industry.\",\"cyclePosition\":\"BELOW_MID\",\"dilutionAndReinvestment\":\"The diluted share count fell from 443.2M to 411.6M (about 7%), driven by buybacks. Stock compensation dilution is small relative to buybacks (exact figure not checked). Growth reinvestment: adjusted R&D $705–715mn a year (about 7.6% of revenue), capex about $450–500mn (about 5% of revenue), plus bolt-on acquisitions (VitalRADS, VPG). Net debt is about $7.7bn, roughly 2x EBITDA by my estimate. If buybacks continue above FCF, leverage rises. The scenarios therefore assume buybacks of about 3–3.5% of shares a year, financed within FCF.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"Adjusted diluted EPS (forward)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":5.6,\"multiple\":11,\"multipleBasis\":\"Near the 10-year low of trailing P/E (about 12x, GuruFocus). Forward P/E is about 12.7x now. Applied when structural decline is confirmed and the market prices it as an ex-growth pharma company.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":4.4,\"impliedPrice\":61.6,\"impliedTotalReturn\":-0.189,\"assumptions\":\"Credelio Quattro keeps taking US share (Trio share falls below 20%), dermatology keeps falling at a double-digit rate, and Librela's safety-perception problem persists. Adjusted net income falls 4–6% a year in 2027–29, and buybacks only partly offset it (2027 $6.0, 2028 $5.8, 2029 $5.6). Dividend held at $0.55 with no increase in 2028.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"Adjusted diluted EPS (forward)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":7.3,\"multiple\":14,\"multipleBasis\":\"Partial re-rating from today's 12.7x. Below the S&P 500 forward P/E (about 20x+) and Elanco's adjusted forward P/E (about 17–22x, 2026 snapshots). Far below ZTS's own history (10-year trailing median about 37x).\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":4.48,\"impliedPrice\":102.2,\"impliedTotalReturn\":0.311,\"assumptions\":\"2027 is flat-to-slightly-down with buybacks offsetting (about $6.35), close to consensus. In 2028, dermatology share loss bottoms out, new products and cost savings arrive, and adjusted net income grows +4–5%. With buybacks of about 3.5% a year, that gives 2028 $6.85 and 2029 $7.3. Dividends: $0.55×4 in 2027 plus about $0.57×4 in 2028.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"Adjusted diluted EPS (forward)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":8.2,\"multiple\":17,\"multipleBasis\":\"Return toward the 2025 forward P/E range (about 20x+). Assumes growth recovery is confirmed, while staying below the old 25–35x range.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":4.48,\"impliedPrice\":139.4,\"impliedTotalReturn\":0.768,\"assumptions\":\"Vet visits recover, Cytopoint Plus, Lenivia (US approval 2027) and Simparica Duo succeed, Trio share holds, and margins widen through cost savings. Adjusted net income grows +7–9% a year in 2028–29, plus buybacks.\"}],\"horizonView\":{\"6\":\"The catalysts are the Q4 2026 results and 2027 guidance (February 2027) and the JPM pipeline update (January). Management has already said 2027 will be conservative, so guidance risk is partly priced in. The direction depends on estimate revisions, and the 6-month edge is low.\",\"12\":\"Whether 2027 adjusted EPS holds at $6.3–6.4 and whether dermatology share loss is trending toward zero are decisive. The early-launch performance of Cytopoint Plus is the main check.\",\"24\":\"Base horizon. Without any re-rating, EPS from buybacks plus modest recovery plus dividends adds up to about +21%. The base is +31%, against SPY's base of +8.4%. The bear case is -19%, worse than SPY's -8.9%.\",\"36\":\"Pipeline contributions (CKD, oncology, obesity, etc.) and the full cost savings in 2028–29 become visible. If structural decline is ruled out, a higher multiple becomes possible.\",\"60\":\"Pet ownership and premium pet care remain long-term growth drivers, but the earlier monopoly-level margins and multiples are unlikely to return. The outcome depends on whether the newly competitive structure settles down.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"Global key dermatology revenue YoY (organic operational, quarterly)\",\"comparator\":\"<\",\"threshold\":-20,\"unit\":\"%\",\"source\":\"Zoetis quarterly results / earnings call\",\"checkAt\":\"2027-02 (Q4 2026 results)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":-16,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-05\"},{\"id\":\"F2\",\"metric\":\"US Simparica Trio market share\",\"comparator\":\"<\",\"threshold\":20,\"unit\":\"%\",\"source\":\"Zoetis earnings call\",\"checkAt\":\"Each quarterly results release\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":22.5,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-05\"},{\"id\":\"F3\",\"metric\":\"FY2027 adjusted diluted EPS guidance midpoint\",\"comparator\":\"<\",\"threshold\":6.0,\"unit\":\"USD\",\"source\":\"Zoetis Q4 2026 results 8-K\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F4\",\"metric\":\"Global companion animal revenue YoY (organic operational, quarterly)\",\"comparator\":\"<\",\"threshold\":-8,\"unit\":\"%\",\"source\":\"Zoetis quarterly results\",\"checkAt\":\"Each quarterly results release\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":-5,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-05\"},{\"id\":\"F5\",\"metric\":\"Adjusted gross margin (quarterly)\",\"comparator\":\"<\",\"threshold\":68,\"unit\":\"%\",\"source\":\"Zoetis earnings call\",\"checkAt\":\"Each quarterly results release\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":71,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-05\"}],\"strengtheners\":[\"Dermatology share loss falls to near zero (management target) and global derm YoY improves to single digits\",\"Early Cytopoint Plus sales and the US Lenivia approval and launch in 2027\",\"2027 guidance midpoint of $6.4 or higher, or consensus revisions turning positive\",\"Adjusted net income margin held through cost savings, and buybacks continuing within FCF\",\"Livestock and diagnostics keep growing high single digits (Q3: +7% and +13%)\"],\"risks\":[\"Credelio Quattro (Elanco, EU launch Q1 2027) expanding further into the triple-combination parasiticide segment\",\"Zenrelia and new European entrants continuing to erode Apoquel\",\"Librela safety-perception issue deepening (regulatory label changes, litigation)\",\"Generic Convenia/Cerenia erosion (permanent)\",\"Pet-owner affordability pressure and falling vet visits lasting longer than expected\",\"Buybacks running above FCF pushing leverage up (net debt about $7.7bn)\",\"Further impairments of in-process R&D (Q3: $78mn)\"],\"versusAlternatives\":\"SPY's 24-month base is +8.4% (bear -8.9%, bull +18.8%). QQQ +9.0% / -11.3% / +24.7%. SPMO +6.9% / -10.3% / +16.9%. ZTS's base +31% and bull +77% are well above all of them, and even with no re-rating it beats SPY at about +21%. The bear case of -19% is about twice as bad as SPY's, which reflects the concentration risk of structural competitive decline. ZTS's look-through weight inside the current holdings (SPY 70%, SPMO 20%) is a guess of about 0.05% via SPY, based on a $33.9bn market cap and not checked. SPMO probably holds none given its momentum screen. Owning the stock directly therefore adds almost all of its exposure as new. It is a quality-value bet that diversifies away from the momentum-heavy portfolio, but the negative momentum and falling estimates argue for a small position.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"SUFFICIENT\",\"conditions\":[{\"text\":\"FY2027 guidance at the Q4 2026 results (adjusted EPS midpoint at or above $6.0, plus the direction of the companion animal outlook). This does not block buying now; it is the input for sizing and for checking the bear case.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"},{\"text\":\"Whether the dermatology share loss trend (about 4pt in Q3) narrows further in Q4 2026–Q1 2027\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-05\"},{\"text\":\"Elanco Credelio Quattro EU launch (Q1 2027) and its effect on Simparica Trio's international growth (+10% in Q3)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-08\"}],\"cluster\":\"US animal health / companion animal pharma\",\"horizon\":\"24 months (2026-12 → 2028-12, valued on FY2029 NTM EPS)\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02 (estimated, mid-month; date not confirmed)\",\"event\":\"Q4 and full-year 2026 results, FY2027 guidance\"},\"sources\":[{\"title\":\"Zoetis 8-K Exhibit 99 – Third Quarter 2026 Results\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000048/exhibit99q32026.htm\",\"publisher\":\"Zoetis / SEC\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis Form 10-Q for quarter ended 2026-09-30\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000050/zts-20260930.htm\",\"publisher\":\"Zoetis / SEC\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis Declares First Quarter 2027 Dividend (8-K Exhibit 99.1)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/1555280/000155528026000052/exhibit9911q2027dividendpr.htm\",\"publisher\":\"Zoetis / SEC\",\"published\":\"2026-12-10\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis Q3 2026 Earnings Call Transcript\",\"url\":\"https://stockanalysis.com/stocks/zts/transcripts/726225-q3-2026/\",\"publisher\":\"StockAnalysis\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Zoetis Reports Fourth Quarter and Full Year 2025 Results\",\"url\":\"https://www.businesswire.com/news/home/20260211839882/en/Zoetis-Reports-Fourth-Quarter-and-Full-Year-2025-Results\",\"publisher\":\"Zoetis / Business Wire\",\"published\":\"2026-02-12\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis Receives USDA License for Cytopoint Plus\",\"url\":\"https://investor.zoetis.com/news/news-details/2026/Zoetis-Receives-USDA-License-for-Cytopoint-Plus-The-First-and-Only-Long-Acting-Monoclonal-Antibody-Providing-75-Days-of-Allergic-Itch-Relief-in-Dogs-with-Allergic-Dermatitis/default.aspx\",\"publisher\":\"Zoetis\",\"published\":\"2026-11 (dvm360 report dated 2026-11-11)\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Elanco 8-K Exhibit 99.1 – Third Quarter 2026 Results\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0001739104/000173910426000054/elanco-20260930exhibit991.htm\",\"publisher\":\"Elanco / SEC\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis Inc. (ZTS) Analyst Estimates\",\"url\":\"https://beta.finance.yahoo.com/quote/ZTS/analysis/\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-11 (snapshot)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"ZTS PE Ratio (TTM) history\",\"url\":\"https://www.gurufocus.com/term/pettm/ZTS\",\"publisher\":\"GuruFocus\",\"published\":\"2026-09-01\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Zoetis Stock Drops 21% After Q1 Earnings\",\"url\":\"https://www.tikr.com/blog/zoetis-stock-drops-21-after-q1-earnings-heres-what-the-numbers-actually-show\",\"publisher\":\"TIKR\",\"published\":\"2026-05\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Elanco ELAN valuation metrics\",\"url\":\"https://seekingalpha.com/symbol/ELAN/valuation/metrics\",\"publisher\":\"Seeking Alpha\",\"published\":\"2026-04-02 (snapshot)\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) The 2027 consensus EPS differs by source: $6.31 (MarketBeat), $6.34 (Stocklytics), $6.41 (Yahoo). I used $6.41, the most recent with the most analysts, but at $6.31 the forward P/E is 12.9x. (2) 2025 adjusted EPS of $6.41 and the original 2026 guidance of $7.00–7.10 come only from secondary summaries of the Q4 2025 release; I did not read the source directly. (3) I could not get a 10-year forward P/E history; the comparison uses trailing P/E (10-year median about 37x, low about 12x). (4) I could not confirm Elanco's December 2026 share price or forward P/E; only 2026 snapshots of about 17–22x. (5) I did not confirm stock compensation, the remaining buyback authorization, or EBITDA, so net debt / EBITDA of about 2x is my estimate. (6) Packet momentum121 moved from -0.416 to -0.303 within a month, mostly a base effect as the May 2026 drop rolls through the lookback window. (7) No brand-level revenue in the 10-Q (dermatology, parasiticides and OA pain are category totals only); brand figures come from the call transcript (secondary).\",\"changesVsPrior\":\"There is no prior analysis (priorThesis = null), so this is the first assessment.\",\"discovery\":{\"routes\":[\"US_PROFITABILITY\",\"US_VALUE\"],\"whyDiscovered\":\"Operating margin 32.8% (94th industry percentile): GAAP operating income over revenue, TTM to 2026-09. It is roughly consistent with the adjusted gross margin of 71% and is ongoing rather than one-off. One-off items such as the IPR&D impairment and acquisition costs (about $210mn for the year) lower GAAP income, so the adjusted operating margin is higher. Earnings yield 7.3% (94th): GAAP net income of $2.486bn over market cap. It reflects a de-rating (the stock fell about 30% in 12 months) rather than earnings growth, and GAAP income actually fell from $2.651bn the prior year (earningsChangeToCap is at the 17th market percentile). FCF yield 6.7% (81st): before stock compensation. In short, the stock was flagged because a high-quality franchise's price fell faster than its earnings. The ranking is a reason to analyze the stock, not a reason to buy, because earnings are still declining.\"},\"knowledgeApplied\":[],\"valueWithoutRerating\":\"If the multiple stays at today's 12.7x and base FY2029 EPS is $7.3, end-2028 price = $92.7. Adding $4.48 of dividends gives a 24-month total return of about +19.4%, above SPY's base (+8.4%), QQQ (+9.0%) and SPMO (+6.9%). In other words, buybacks (about 3.5% a year) plus a modest net income recovery plus a 2.7% dividend can beat the ETFs without any re-rating. Even with EPS flat at $6.4, the result is $81.3 plus $4.48 = +5.4%, a bit below SPY, so the case needs at least some EPS growth.\",\"peerComparison\":\"Elanco (ELAN), on the same adjusted-EPS basis: 2026 guidance $1.17–1.20 (raised), Q3 revenue +9% organic, and a 2027 algorithm of low-double-digit adjusted EPS growth. Zenrelia and Credelio Quattro are the share-gain drivers, so Elanco is the direct beneficiary of Zoetis's losses. Its forward P/E is about 17–22x (2026 snapshots), above ZTS's 12.7x. ZTS leads on quality: adjusted gross margin about 71%, operating margin 32.8%, and a dividend and buyback capacity that Elanco has stronger leverage constraints on. Elanco leads on growth and momentum. Packet peer RMD (medical devices) has an earnings yield of 4.5%, well below ZTS's 7.3%. Conclusion: ZTS is cheaper and higher quality, but it is the share donor in the competition, so the discount is justified to the extent that structural decline continues. If Elanco's share gains slow during 2027, ZTS's multiple discount is likely to narrow.\"}",
+ "rawResponseSha256": "bfe1c76c964304d8be555abdbe2bc933523868c2e8e67d8e6f2a9c41baf1ce6a",
+ "runner": "claude-cli headless, web tools only, turns=14, reportedCostUsd=0.7585807",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T15:50:06+00:00",
+ "ticker": "ZTS",
+ "valid": true
+}

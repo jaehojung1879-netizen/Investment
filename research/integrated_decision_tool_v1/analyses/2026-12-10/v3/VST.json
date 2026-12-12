@@ -1,0 +1,603 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "계약·물량: 2027년 예상 발전량의 약 98%, 2028년의 약 78%를 헤지했다(2026-10-30 기준). 다만 2028년 ERCOT 헤지율은 이보다 낮다고 경영진이 말했다. 장기 PPA는 누적 4GW를 넘는다. → 매출·마진: 2026 조정 EBITDA 가이던스 71~75억 달러, 2027년은 77~85억 달러(Cogentrix·Perry PPA 포함). → 현금: FCFbG 2026년 43~47억, 2027년 43~51억 달러. → 주주: 자사주 매입 연 10억 달러 이상(2028년까지, 잔여 한도 약 25억), 보통주 배당 연 3억 달러 이상(분기 0.231달러). 2021년 11월 이후 주식 수가 약 30% 줄어 약 3.39억 주가 됐다. 경영진이 말한 주당 FCFbG는 2025년 약 10.5달러, 2027년 약 14달러이고 2027→2030년 약 70% 증가(약 24달러)를 비전으로 제시했다.",
+  "changesVsPrior": "이전 판단이 없다(priorThesis null, NOT_REVIEWED). 첫 분석이다.",
+  "cluster": "US_POWER_AI_LOAD",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "2026-09-30 10-Q의 장기부채·현금·희석주식 수로 순부채(pro forma 2.8배)를 직접 확인. 이번 분석에서 10-Q 본문 확인을 시도했지만 읽지 못했다. 현금 27.43억 달러는 8-K에서 확인했다",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02-28",
+    "text": "Perry-Meta PPA의 용량·기간·가격 구조를 primary 원천으로 확인. 콜 녹취록에 Perry와 Davis-Besse 표기가 섞여 있고, 8-K 보도자료에는 Meta 언급이 없다",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "ERCOT 대형부하 감사 결과(12/10 제출)와 PUC 처리(12/17), 2027년 텍사스 주의회 입법 결과. 하방 시나리오와 비중 판단의 재료로만 쓴다",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-12-31",
+    "text": "2027년 PJM 기준 용량경매(2028/29 인도연도) 결과와 collar 연장 여부",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 9.65,
+   "metric": "조정 FCFbG/희석주식 (보통주 기준, 우선주 배당 미차감)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 14.2,
+   "requiredToMatchEtf": "24개월 동안 SPY 기준 시나리오를 총수익 약 +20%로 가정한다(지수 forward P/E 유지, EPS 연 9~10% 성장, 분석가 가정). 이 수익을 내려면 기간 말(2028-12) 주가가 약 162.5달러여야 한다(배당 누적 1.89달러 차감). 현재 배수 9.65배가 유지되면 FY2029 주당 FCFbG가 약 16.8달러면 된다. 2027년 14.2달러 대비 연 약 9% 증가이고, 경영진 경로(2030년 약 24달러)의 약 70% 수준이다. 배수가 8배로 낮아지면 20.3달러가 필요하다. 이는 경영진 경로를 거의 그대로 달성해야 하는 수준이다. QQQ·SPMO는 기대 수익과 변동성이 더 커서 필요 성장률도 더 높다."
+  },
+  "currentState": "3분기 조정 EBITDA는 23.78억 달러로 사상 최대였고 2026·2027 가이던스 중간값도 올렸다. 그런데도 주가는 12-1 수익률 -35.5%, 고점 대비 약 -41%다. 원인: 텍사스 중간선거(11/4 주지사 Hinojosa 당선, KeyBanc 하향, 당일 -13.5%), Abbott 주지사의 대형부하 감사·데이터센터 허가 보류, ERCOT 선도가격 하락, AI 전력주 전반의 매도(CEG 하락폭이 더 큼). 시가총액 약 465억 달러(12/9), Cogentrix 이후 순부채/EBITDA 약 2.8배(pro forma).",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "주식보상 희석은 작다(주식 수는 매입으로 순감소, 2021년 이후 -30%). 우선주(Series B/C 등, Series A 상환 후 잔존)의 배당은 보통주보다 앞서므로 보통주 FCF에서 연 약 1억 달러대(주당 약 0.3달러)를 차감해서 봐야 한다. 경영진 주당 FCF 수치는 이 차감 전 값으로 보인다. 성장 재투자: Permian 피커, PJM 원전 출력증강 433MW(2031년부터 이익), 석탄→가스 전환(2028), Helix Digital Infrastructure 출자(2027년으로 이연). 레버리지 기준 mid-teens 이상의 수익률 기준을 쓴다. 이 투자는 FCFbG에서 차감되지 않으므로, 경영진의 연 약 20억 달러 여유 현금은 확정 성장 투자를 차감한 뒤의 값으로 해석했다. Cogentrix 인수에 현금 약 22억 달러를 쓰고 인수 부채 약 17억 달러를 상환해 순부채가 늘었다(pro forma 2.8배).",
+  "discovery": {
+   "routes": [
+    "US_VALUE",
+    "US_PROFITABILITY"
+   ],
+   "whyDiscovered": "OCF/P 13.1%(시장 76백분위, 산업 71백분위)는 종가 129.21달러 기준 TTM 영업현금흐름 약 57.6억 달러를 뜻한다. VST의 OCF에는 헤지 담보금(margin deposit) 유출입과 운전자본 변동이 크게 섞여 있어 경상 현금으로 보기 어렵다. 경상 기준으로는 2026 FCFbG 가이던스 43~47억 달러(시가총액 대비 약 9.7%)가 맞다. FCF/P 5.9%는 성장 설비투자와 원전 연료를 차감한 값이다. OP/BE 0.756(산업 100백분위)은 자산 수익성이 뛰어나서가 아니다. 2021년 이후 67억 달러 자사주 매입과 레버리지로 보통주 장부자본이 줄어든 데서 나온 회계 효과다. 기업가치 기준으로 보면 EBITDA/EV 약 11~12%(분석가 계산)다. E/P 6.2%는 헤지 파생상품 평가손익(일회성 성격)을 포함한 GAAP 수치다. 정량 순위는 이 기업을 들여다볼 이유일 뿐이고, 매수 논거는 FCFbG와 계약 체인에서 나와야 한다."
+  },
+  "evidenceSufficiency": "SUFFICIENT",
+  "expectationGap": "시장은 텍사스 정책(데이터센터 보류·대형부하 요금·주의회 입법)과 ERCOT 선도가격 하락을 2028~29년 무헤지 물량에 반영하고 있다. 경영진 전망은 ERCOT 가격 회복을 가정하지 않는다고 밝혔다. 차이는 세 곳에서 나온다. (1) 계약 PPA·Cogentrix 증익, (2) 낮은 주가에서의 자사주 매입 효과, (3) 2029년 이후 PJM 용량가격. 정책 위험이 해소되면 차이가 좁혀지지만, 그 해소 자체는 미래 사건이다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02 (4Q26 실적)",
+    "comparator": "<",
+    "id": "VST-F1",
+    "metric": "2027 Ongoing Ops 조정 FCFbG 가이던스 중간값",
+    "observed": 4.7,
+    "observedDisclosedOn": "2026-11-06",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Vistra 분기 실적 8-K",
+    "threshold": 4.3,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "VST-F2",
+    "metric": "FY2026 실제 Ongoing Ops 조정 EBITDA",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Vistra 4Q26 8-K / 10-K",
+    "threshold": 7.1,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "분기마다",
+    "comparator": ">",
+    "id": "VST-F3",
+    "metric": "순부채/조정 EBITDA (회사 공시 기준)",
+    "observed": 2.8,
+    "observedDisclosedOn": "2026-11-06",
+    "observedPeriodEnd": "2026-10-30 (pro forma)",
+    "onCross": "REVIEW",
+    "source": "Vistra 실적 발표·컨퍼런스콜",
+    "threshold": 3.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "x"
+   },
+   {
+    "checkAt": "분기마다",
+    "comparator": ">",
+    "id": "VST-F4",
+    "metric": "보통주 발행주식 수",
+    "observed": 339,
+    "observedDisclosedOn": "2026-11-06",
+    "observedPeriodEnd": "2026-11-02",
+    "onCross": "REVIEW",
+    "source": "10-Q/10-K 표지",
+    "threshold": 345,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "mn shares"
+   },
+   {
+    "checkAt": "2028-02 (FY2027)",
+    "comparator": "<",
+    "id": "VST-F5",
+    "metric": "연간 자사주 매입 집행액",
+    "observed": 1.0,
+    "observedDisclosedOn": "2026-11-06",
+    "observedPeriodEnd": "2026-11-02 (2026 연초 이후 누적)",
+    "onCross": "REVIEW",
+    "source": "10-K 현금흐름표·실적 발표",
+    "threshold": 1.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn/yr"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "VST-F6",
+    "metric": "2028년 예상 발전량 헤지 비율",
+    "observed": 78,
+    "observedDisclosedOn": "2026-11-06",
+    "observedPeriodEnd": "2026-10-30",
+    "onCross": "REVIEW",
+    "source": "Vistra 실적 발표 자료",
+    "threshold": 70,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "24M (2028-12, 지표 FY2029)",
+  "horizonView": {
+   "12": "2027년 FCFbG(헤지 98%)는 가시성이 높다. 2027년 말 주가는 2028년 지표(헤지 78%, ERCOT 헤지는 그보다 낮음)와 정책 결과로 정해진다. 현재 배수가 유지되면 주당 약 16달러 × 9.65 ≈ 155달러 + 배당, 즉 약 +14%로 SPY 가정과 비슷하다.",
+   "24": "최적 기간이다. Cogentrix 증익, PPA 가동, 2년간의 매입 효과가 주당 지표에 쌓이고, 정책 위험의 결과도 대부분 드러난다. 기준 +26%, 약세 -27%, 강세 +85%.",
+   "36": "PJM collar 이후 용량가격과 2030년 ERCOT 수급이 핵심이다. 경영진의 2030년 경로(약 24달러)를 달성하면 현 배수로 230달러 수준이지만, 추정 오차가 커진다.",
+   "6": "텍사스 이벤트가 주가를 좌우한다: ERCOT 감사 보고(12/10), PUC 논의(12/17), 주의회 회기(2027년 1월 개회), 4분기 실적과 2028년 전망. 이익은 헤지로 거의 고정돼 있어 6개월 성과는 배수 변동에 달려 있다. 판단 근거로 쓰기 어렵다.",
+   "60": "원전 출력증강(2031년), 원전 장기 PPA 재계약, 가스 신규 건설 여부에 달려 있다. 이 기간에는 시나리오 숫자를 신뢰하기 어렵다."
+  },
+  "industryMethod": "TELECOM_UTILITY 가이드를 경쟁시장 발전·소매사(IPP)에 맞춰 바꿔 적용했다. VST는 규제 요금 유틸리티가 아니다. ERCOT·PJM에서 시장 가격을 받는 발전과 텍사스 소매(TXU 등)를 함께 운영한다. 그래서 요금 기반 대신 '조정 FCFbG(성장 투자 전 잉여현금흐름: 유지 설비투자·원전 연료·이자 차감 후)/희석주식수'를 주주 지표로 쓴다. 성장 설비투자, 우선주 배당, 헤지 담보금 변동은 따로 차감하거나 주석으로 적는다. 레버리지는 순부채/조정 EBITDA로 본다.",
+  "industryStructure": "ERCOT는 에너지 전용 시장이라 가격 변동이 크다. VST는 ERCOT 최대 발전·소매 통합 사업자다. PJM은 용량시장이 있고, 2026/27·2027/28 인도연도에 가격 상·하한(collar)이 적용된다. 경쟁사는 Constellation(원전 중심, Calpine 인수), NRG(소매 중심), Talen이다. 진입 장벽은 원전 희소성, 가스 터빈 공급 부족, 송전 연계 대기열이다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "OCF/P 순위를 그대로 쓰지 않았다. 담보금 변동이 섞인 OCF를 FCFbG(유지투자·원전 연료·이자 차감 후)로 바꾸고, 우선주 배당과 성장투자는 따로 표시했다(codex PRICE_REQUIRED_OPERATING_CASH: 정의·기간·희석주식·ETF 동일 기간 비교). 그 결과 현재 가격이 요구하는 것은 'FY2027 주당 약 14.2달러의 9.65배'이고, SPY와 같은 수익을 내려면 FY2029에 16.8달러가 필요하다는 손익분기를 currentImplied에 넣었다. 실패 조건 #406(산업 내 싼 종목 고르기)을 고려해 IPP 안에서 싸다는 사실만으로 매수 근거를 삼지 않았다. 기준 시나리오에는 배수 확대가 없다(9.65 → 9.5배). 따라서 'rerating ×0.5' 조정은 거의 영향이 없다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "OP/BE 0.756은 장부자본 축소에서 나온 회계 효과라 지속 수익성 근거에서 제외했다. 실패 조건 '경기 고점 마진을 정상으로 읽기'에 따라 cyclePosition을 ABOVE_MID(PJM 용량가격 collar 상한 근처, ERCOT 에너지는 약세)로 두었다. FY2029 기준 지표는 경영진 경로를 10% 할인한 18달러로 했다. 계약·물량 → 매출 → 마진 → 현금 → 주주 체인은 2027년 구간(헤지 98%, 가이던스, 매입·배당 약정)까지만 primary로 확인됐다. 2028~29년은 미확인이므로 비중을 절반으로 제한하는 근거로 썼다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "12-1 수익률 -35.5%를 반대 증거로 붙이고 원인을 진단했다: 텍사스 정책(11/4 선거·KeyBanc 하향 -13.5%, 감사·허가 보류), ERCOT 선도가격 하락, 섹터 동반 하락. 가격이 공시보다 먼저 알고 있을 수 있는 정보는 '2028~29년 무헤지 ERCOT 물량의 가격'이다. 이를 약세 시나리오(지표가 2027년 수준에 정체, 7배)와 반증 조건 F6(2028년 헤지 비율)에 반영했다. 이 때문에 SUPPORT 대신 CONDITIONAL(축소 비중)로 판단했다. 규칙에 따라 음의 모멘텀만으로 매수를 금지하지는 않았다(codex: 경제적으로 근거가 확인된 회복 종목은 허용).",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "기준 시나리오는 기대값이 아니라 가장 가능성 높은 경로로 서술했다. 기준 수익 +26%의 대부분은 지표 성장(14.2 → 18달러)에서 나오고 배수는 오히려 소폭 줄었다(9.65 → 9.5배). 실패 조건 '배수 확대에 기대는 기준 시나리오'에 해당하지 않는다. 2차 자료로 읽은 핵심 사실(가이던스, 주식 수, 헤지 비율, 배당)은 8-K·IR 원문으로 확인했다. 아직 확인하지 못한 부채·PPA 사실은 FACT_VERIFICATION 조건으로 남겼다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "원전(Comanche Peak, Beaver Valley, Perry, Davis-Besse 등)과 가스 복합화력 약 50GW(10/30 Cogentrix 5.5GW 인수 포함)에서 전력과 용량을 판다. 자체 소매 고객과 장기 헤지로 가격을 고정하고, 남는 현금은 자사주 매입과 배당으로 돌린다. 데이터센터 수요는 장기 PPA(AWS-Comanche Peak, Meta-Perry, Microsoft-Pulaski Solar, New Era-Odessa 207MW)로 계약 물량에 들어오고, 원전 PTC가 하방을 일부 받쳐 준다.",
+  "name": "Vistra Corp.",
+  "nextEvent": {
+   "date": "2026-12-17",
+   "event": "텍사스 PUC의 ERCOT 대형부하 감사 결과 논의 (그 다음 이벤트: 2027년 2월 4Q26 실적과 2028년 가이던스, 날짜 미확인)"
+  },
+  "peerComparison": "Constellation(CEG): 시가총액 약 852억 달러(12/9), 2026 조정 EPS 가이던스 12.50~12.80달러, 희석주식 3.56억 주. 주가는 약 239달러로 2026 EPS의 약 19배다. VST는 같은 이익 지표 가이던스가 없어 주주 현금 기준으로 비교했다: 2027년 FCFbG 기준 9.65배(FCF 수익률 약 10.4%). 2차 자료의 EV/EBITDA는 CEG 14.7배, VST 10.3배다. VST가 나은 점: 배수가 낮고, 같은 현금으로 더 많은 주식을 사들여(2021년 이후 -30%) 주당 성장이 크며, 2027년 헤지율 98%다. 못한 점: ERCOT 상인형 노출과 텍사스 정책 집중도가 높다. CEG는 원전 비중과 장기계약 비중이 더 크다(다만 Calpine 인수로 가스·ERCOT 노출이 늘었다). CEG는 2027년 가이던스를 아직 내지 않아 동일 기간 비교에 한계가 있다. NRG·Talen은 같은 정의의 최신 수치를 확보하지 못했다.",
+  "priceRef": {
+   "close": 137.04,
+   "currency": "USD",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "137달러는 2027년 주당 FCFbG 약 14.2달러의 9.65배, FCF 수익률 약 10.4%다. 이 가격은 2027년 이후 주당 FCF가 거의 늘지 않는 경로, 즉 ERCOT 가격 침체가 지속되고 PJM 용량가격이 정상화되는 경로와 대체로 맞는다. 경영진의 2030년 약 24달러 경로는 거의 반영돼 있지 않다.",
+  "risks": [
+   "텍사스 입법·규제: 새 주지사 취임 후 데이터센터 연계 제한, 대형부하 비용 전가, 소매 요금 압력. VST는 ERCOT 집중도가 높다",
+   "ERCOT 도매가격 약세 지속(연초 이후 약 30달러/MWh): 2028~29년 무헤지 물량의 마진 하락",
+   "PJM 용량가격 collar 종료 후 하락 또는 재설계",
+   "2분기에 있었던 헤지 미실현 손실처럼 GAAP 이익 변동이 크고, 담보금 유출입으로 OCF도 크게 변한다",
+   "레버리지(순부채 약 210억 달러대, 2.8배)와 금리. GuruFocus 재무건전성 점수가 낮다",
+   "원전 운영 사고·정지, 가스 가격 급변, 소매 고객 이탈",
+   "AI 전력주 전반의 배수 축소(섹터 동조화)"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "ERCOT 가격이 30달러대에 머물러 2028~29년 무헤지 물량이 낮은 가격에 헤지된다. PJM 용량가격은 collar 종료 후 하락한다. 텍사스 입법이 데이터센터 연계를 제약해 Comanche Peak 2기 계약이 미체결로 남는다. FCFbG 약 44억 달러/주식 약 3.15억 주로 주당 지표가 2027년 수준에 머문다. 순부채는 레버리지 FCF 지표에 이미 반영됐으므로 netCash는 별도로 더하지 않는다.",
+    "cumulativeDistributionsPerShare": 1.89,
+    "horizonMonths": 24,
+    "impliedPrice": 98.0,
+    "impliedTotalReturn": -0.2711,
+    "metric": "조정 FCFbG/주",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 14.0,
+    "multiple": 7.0,
+    "multipleBasis": "AI 부하 이전(2019~2022년) 상인형 IPP의 FCFbG 배수 범위 약 5~8배(FCFbG 약 20억 달러, 시가총액 약 80~100억 달러에서 계산)의 상단. 텍사스 정책 불확실성이 지속되는 상황을 가정했다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "경영진 경로(2027년 14달러 → 2030년 약 24달러, 보간하면 2029년 약 20달러)에서 10% 할인했다. FCFbG 약 56억 달러/주식 약 3.12억 주. 반영 요소: Cogentrix 증익(근기 high single-digit, 2029년부터 double-digit), Perry-Meta와 Comanche Peak-AWS PPA, 연 15~30억 달러 매입. ERCOT 가격 회복은 가정하지 않는다. 배당은 분기 0.231달러에서 소폭 증가해 8회 누적 1.89달러.",
+    "cumulativeDistributionsPerShare": 1.89,
+    "horizonMonths": 24,
+    "impliedPrice": 171.0,
+    "impliedTotalReturn": 0.2616,
+    "metric": "조정 FCFbG/주",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 18.0,
+    "multiple": 9.5,
+    "multipleBasis": "현재 NTM 9.65배를 유지하되 소폭 할인했다. 2024~25년 고점 약 15~17배와 2019~22년 약 5~8배의 중간 아래이고, CEG 약 19배(2026 조정 EPS 기준)보다 크게 낮다. 배수 확대는 없다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "텍사스 대형부하 요금(최소 사용·기간 요건)이 확정돼 Comanche Peak 잔여 용량과 Beaver Valley가 장기 계약된다. ERCOT 선도가격이 반등하고 PJM 용량가격이 높게 유지된다. FCFbG 약 65억 달러/주식 약 3.1억 주.",
+    "cumulativeDistributionsPerShare": 1.89,
+    "horizonMonths": 24,
+    "impliedPrice": 252.0,
+    "impliedTotalReturn": 0.8527,
+    "metric": "조정 FCFbG/주",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 21.0,
+    "multiple": 12.0,
+    "multipleBasis": "계약 비중이 늘어 현금흐름 질이 좋아지는 경우. CEG(약 19배 P/E)와 2024~25년 VST 배수(15배 이상)보다 낮은 중간값이다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 4500,
+   "basis": "2026-11-06 8-K 가이던스 43~47억 달러(2027년 43~51억). 성장 설비투자는 차감 전이고 우선주 배당(2026년 9월까지 누적 1.17억 달러)보다 앞선 값이다. 주주 환원은 자사주 매입 연 10억 달러 이상과 보통주 배당 연 3억 달러 이상이며, 경영진은 확정 프로젝트 이후 연 약 20억 달러의 여유 현금이 있다고 했다.",
+   "metric": "Ongoing Operations 조정 FCFbG (성장 투자 전)",
+   "unit": "USD mn (2026 가이던스 중간값)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-11",
+    "primary": true,
+    "published": "2026-11-06",
+    "publisher": "SEC EDGAR / Vistra",
+    "title": "Vistra Corp. Form 8-K Q3 2026 earnings release",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001692819/000169281926000023/vistra-20260930xearningsre.htm"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": true,
+    "published": "2026-11-06",
+    "publisher": "Vistra IR",
+    "title": "Vistra Reports Third Quarter 2026 Results",
+    "url": "https://investor.vistracorp.com/2026-11-06-Vistra-Reports-Third-Quarter-2026-Results"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": true,
+    "published": "2026-02-19",
+    "publisher": "Vistra IR",
+    "title": "Vistra Declares Dividend on Common Stock and Series A Preferred Stock (Feb 2026)",
+    "url": "https://investor.vistracorp.com/2026-02-19-Vistra-Declares-Dividend-on-Common-Stock-and-Series-A-Preferred-Stock"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": true,
+    "published": "2026-04-30",
+    "publisher": "Vistra IR",
+    "title": "Vistra Declares Dividend on Common Stock, Series B and Series C Preferred (Apr 2026)",
+    "url": "https://investor.vistracorp.com/2026-04-30-Vistra-Declares-Dividend-on-Common-Stock,-Series-B-Preferred-Stock,-and-Series-C-Preferred-Stock"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-10-29",
+    "publisher": "Finviz (PR Newswire)",
+    "title": "Vistra declares dividend (Oct 2026, $0.231 payable Dec 31)",
+    "url": "https://finviz.com/news/412120/vistra-declares-dividend-on-common-stock-series-b-preferred-stock-and-series-c-preferred-stock"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11-06",
+    "publisher": "The Motley Fool",
+    "title": "Vistra (VST) Q3 2026 Earnings Call Transcript",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/11/06/vistra-vst-q3-2026-earnings-call-transcript/"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "GuruFocus",
+    "title": "Vistra Corp (VST) Shares Plunge 13.5% Amid Regulatory Concerns Post-Texas Midterms",
+    "url": "https://www.gurufocus.com/news/9170427/vistra-corp-vst-shares-plunge-135-amid-regulatory-concerns-posttexas-midterms"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11-24",
+    "publisher": "Utility Dive",
+    "title": "Midterms provide clarity on data center development: Vistra CEO",
+    "url": "https://www.utilitydive.com/news/vistra-midterms-data-center-ercot-pjm/875626/"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11",
+    "publisher": "Utility Dive",
+    "title": "Vistra supports Texas data center pause, execs say",
+    "url": "https://www.utilitydive.com/news/vistra-texas-data-center-pause-comanche-amazon-earnings/827434/"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11-17",
+    "publisher": "The Motley Fool",
+    "title": "Vistra Is Down 41% From Its High",
+    "url": "https://www.fool.com/investing/2026/11/17/vistra-is-down-41-from-its-high-history-suggests-this-is-what-happens-next/"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": true,
+    "published": "2026-11-09",
+    "publisher": "Constellation Energy",
+    "title": "Constellation Reports Third Quarter 2026 Results",
+    "url": "https://www.constellationenergy.com/news/2026/11/constellation-reports-third-quarter-2026-results.html"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "FinanceCharts",
+    "title": "Independent Power Producers & Energy Traders (market caps)",
+    "url": "https://www.financecharts.com/sectors/utilities/independent_power_producers__amp__energy_traders"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "텍사스 PUC가 대형부하 요금(최소 사용·기간·담보 요건)을 확정하고, 이를 근거로 Comanche Peak 잔여 용량 또는 Beaver Valley의 장기 PPA 체결",
+   "ERCOT 2028~29 선도가격 반등 또는 2028년 헤지 비율이 높아진 상태에서 가이던스 상향",
+   "4분기 실적 때 2028년 가이던스·주당 FCF 경로 재확인과 매입 가속(현 주가에서 매입하면 주당 효과가 큼)",
+   "CEO 자사주 매수(내부자 매수 120만 달러, 최근 12개월, 2차 자료)"
+  ],
+  "structuralVsCyclical": "구조적 요인: 데이터센터·전기화 부하 증가(경영진 전망 ERCOT 연 4~6%, PJM 연 2~3%, 2030년까지), 원전 장기 PPA, 주식 수 감소. 경기적 요인: ERCOT 도매가격(2026년 연초 이후 약 30달러/MWh, 경영진 발언)과 선도가격이 내려가 있다. PJM 용량가격은 collar 상한 근처라 2029년 이후 재설정 위험이 있다. 헤지가 2027년을 거의 덮고 있어 경기 변동은 2028~29년 지표에 주로 드러난다.",
+  "ticker": "VST",
+  "uncertainty": "(1) 9/30 10-Q의 총부채·희석주식 수를 직접 읽지 못했다. 순부채 2.8배는 콜 발언(2차 녹취록)에서 가져왔다. (2) 우선주 잔액과 연간 배당을 정확히 확인하지 못했다(연 약 1억 달러대로 추정). 경영진 주당 FCF가 우선주 차감 전인지도 추정이다. (3) FY2029 지표는 회사 가이던스가 없는 구간이다. 경영진의 2030년 비전(약 24달러, 콜 발언에서 역산; 2차 자료의 '$24' 표기)을 보간하고 할인한 분석가 가정이다. (4) 역사 FCFbG 배수 범위(5~8배, 15~17배)는 과거 가이던스와 시가총액으로 계산한 근사치다. (5) Perry/Davis-Besse 표기가 충돌한다. (6) SPY 24개월 +20%는 분석가 가정이다. (7) 12/10 ERCOT 감사 보고 내용은 기준일 시점에 확인되지 않았다. (8) 패킷의 quantPosition close(129.21)와 priceRef(137.04)가 달라, OCF/P 등은 계산 시점이 다르다.",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "현재 NTM 배수 9.65배를 그대로 쓰면 기준 FY2029 주당 FCFbG 18달러에서 주가 173.7달러다. 배당 1.89달러를 더하면 24개월 총수익 약 +28%로, SPY 가정 +20%보다 약 8%p 높다. 반대로 주당 FCF가 16.8달러에 못 미치면(연 9% 미만 성장) 배수 확대 없이는 SPY에 뒤진다. 2027년 지표는 헤지로 거의 확정돼 있다. 그래서 배수 확대 없는 초과수익은 2028~29년 성장분(Cogentrix, PPA, 매입)에 달려 있다.",
+  "versusAlternatives": "SPY 비중 0.063%, SPMO·QQQ에는 들어 있지 않다(lookThrough). 따라서 VST를 보유하면 ETF와 거의 겹치지 않는 노출이 생긴다. 현재 9.65배·FCF 수익률 약 10%라는 출발점은 SPY(forward P/E 20배대)보다 싸다. 배수 확대 없이도 기준 시나리오(+26%/24개월)가 SPY 가정(+20%)을 앞선다. 다만 약세 -27%로 하방이 ETF보다 크고 정책이라는 단일 요인에 집중돼 있다. 모멘텀 -35.5%라 SPMO의 규칙과는 반대 방향이다. 동종 대비로는 CEG보다 배수가 낮고 매입 효과가 크지만, 텍사스 노출이 더 크다."
+ },
+ "asOf": "2026-12-10",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires; found by the value route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level; found by the profitability route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "12-1 return -35.5%: the price may know something the filings do not",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "facts": {
+   "discovery": [
+    {
+     "evidenceLevel": "ACADEMIC",
+     "indPct": 0.7143,
+     "meaning": "OCF/P (non-financial)",
+     "metric": "ocfMe",
+     "mktPct": 0.7579,
+     "route": "US_VALUE",
+     "value": 0.1313726242
+    },
+    {
+     "evidenceLevel": "ACADEMIC",
+     "indPct": 1.0,
+     "meaning": "operating profit on book equity",
+     "metric": "opBeMeaningful",
+     "mktPct": 0.7931,
+     "route": "US_PROFITABILITY",
+     "value": 0.7561193497
+    }
+   ],
+   "quantPosition": {
+    "close": 129.2100067139,
+    "epTtm": 0.0617191416,
+    "families": [
+     "VALUE",
+     "PROFIT"
+    ],
+    "fcfMe": 0.0594391585,
+    "filing": {
+     "availableFrom": "2026-11-09",
+     "equityFrom": "2026-Q1",
+     "filing": "2026-Q3",
+     "form": "10-Q",
+     "ocfBasis": "TTM_ROLLFORWARD",
+     "opBasis": "TTM_ROLLFORWARD",
+     "periodEnd": "2026-09-30"
+    },
+    "financial": false,
+    "industry": "Utilities",
+    "marketCap": 43859.974884,
+    "mom121": -0.3551099694,
+    "name": "Vistra Corp.",
+    "ocfMe": 0.1313726242,
+    "opBe": 0.7561193497,
+    "opBeMeaningful": 0.7561193497,
+    "spmoReplicaWeight": null,
+    "spyWeight": 0.0006307719,
+    "ticker": "VST"
+   },
+   "verifiedFacts": []
+  },
+  "industryMethod": "TELECOM_UTILITY",
+  "industryMethodGuide": "regulated tariffs, capex and leases, FCF after dividends, regulatory penalties",
+  "lookThrough": {
+   "groupWeight": 0.0,
+   "ndxMomentumWeight": 0.0,
+   "spyWeight": 0.0006307719330223746
+  },
+  "name": "Vistra Corp.",
+  "priceRef": {
+   "close": 137.04,
+   "currency": "USD",
+   "date": "2026-12-09",
+   "source": "yahoo chart daily"
+  },
+  "priorDecision": {
+   "action": "NOT_REVIEWED",
+   "conditions": null,
+   "falsifiers": null,
+   "level": null,
+   "status": null
+  },
+  "priorThesis": null,
+  "region": "US",
+  "schema": "analysis-packet-v3",
+  "ticker": "VST",
+  "trigger": ""
+ },
+ "packetSha256": "e3ad7064264ba61a0f32178296dd24ddcc7ba75011fc6d5c2daa91dc1bec214f",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "분석을 마쳤습니다. 지시대로 JSON 하나만 출력합니다.\n\n{\"ticker\":\"VST\",\"name\":\"Vistra Corp.\",\"asOf\":\"2026-12-10\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":137.04,\"currency\":\"USD\"},\"industryMethod\":\"TELECOM_UTILITY 가이드를 경쟁시장 발전·소매사(IPP)에 맞춰 바꿔 적용했다. VST는 규제 요금 유틸리티가 아니다. ERCOT·PJM에서 시장 가격을 받는 발전과 텍사스 소매(TXU 등)를 함께 운영한다. 그래서 요금 기반 대신 '조정 FCFbG(성장 투자 전 잉여현금흐름: 유지 설비투자·원전 연료·이자 차감 후)/희석주식수'를 주주 지표로 쓴다. 성장 설비투자, 우선주 배당, 헤지 담보금 변동은 따로 차감하거나 주석으로 적는다. 레버리지는 순부채/조정 EBITDA로 본다.\",\"mechanism\":\"원전(Comanche Peak, Beaver Valley, Perry, Davis-Besse 등)과 가스 복합화력 약 50GW(10/30 Cogentrix 5.5GW 인수 포함)에서 전력과 용량을 판다. 자체 소매 고객과 장기 헤지로 가격을 고정하고, 남는 현금은 자사주 매입과 배당으로 돌린다. 데이터센터 수요는 장기 PPA(AWS-Comanche Peak, Meta-Perry, Microsoft-Pulaski Solar, New Era-Odessa 207MW)로 계약 물량에 들어오고, 원전 PTC가 하방을 일부 받쳐 준다.\",\"chain\":\"계약·물량: 2027년 예상 발전량의 약 98%, 2028년의 약 78%를 헤지했다(2026-10-30 기준). 다만 2028년 ERCOT 헤지율은 이보다 낮다고 경영진이 말했다. 장기 PPA는 누적 4GW를 넘는다. → 매출·마진: 2026 조정 EBITDA 가이던스 71~75억 달러, 2027년은 77~85억 달러(Cogentrix·Perry PPA 포함). → 현금: FCFbG 2026년 43~47억, 2027년 43~51억 달러. → 주주: 자사주 매입 연 10억 달러 이상(2028년까지, 잔여 한도 약 25억), 보통주 배당 연 3억 달러 이상(분기 0.231달러). 2021년 11월 이후 주식 수가 약 30% 줄어 약 3.39억 주가 됐다. 경영진이 말한 주당 FCFbG는 2025년 약 10.5달러, 2027년 약 14달러이고 2027→2030년 약 70% 증가(약 24달러)를 비전으로 제시했다.\",\"industryStructure\":\"ERCOT는 에너지 전용 시장이라 가격 변동이 크다. VST는 ERCOT 최대 발전·소매 통합 사업자다. PJM은 용량시장이 있고, 2026/27·2027/28 인도연도에 가격 상·하한(collar)이 적용된다. 경쟁사는 Constellation(원전 중심, Calpine 인수), NRG(소매 중심), Talen이다. 진입 장벽은 원전 희소성, 가스 터빈 공급 부족, 송전 연계 대기열이다.\",\"structuralVsCyclical\":\"구조적 요인: 데이터센터·전기화 부하 증가(경영진 전망 ERCOT 연 4~6%, PJM 연 2~3%, 2030년까지), 원전 장기 PPA, 주식 수 감소. 경기적 요인: ERCOT 도매가격(2026년 연초 이후 약 30달러/MWh, 경영진 발언)과 선도가격이 내려가 있다. PJM 용량가격은 collar 상한 근처라 2029년 이후 재설정 위험이 있다. 헤지가 2027년을 거의 덮고 있어 경기 변동은 2028~29년 지표에 주로 드러난다.\",\"currentState\":\"3분기 조정 EBITDA는 23.78억 달러로 사상 최대였고 2026·2027 가이던스 중간값도 올렸다. 그런데도 주가는 12-1 수익률 -35.5%, 고점 대비 약 -41%다. 원인: 텍사스 중간선거(11/4 주지사 Hinojosa 당선, KeyBanc 하향, 당일 -13.5%), Abbott 주지사의 대형부하 감사·데이터센터 허가 보류, ERCOT 선도가격 하락, AI 전력주 전반의 매도(CEG 하락폭이 더 큼). 시가총액 약 465억 달러(12/9), Cogentrix 이후 순부채/EBITDA 약 2.8배(pro forma).\",\"shareholderCash\":{\"metric\":\"Ongoing Operations 조정 FCFbG (성장 투자 전)\",\"annualValue\":4500,\"unit\":\"USD mn (2026 가이던스 중간값)\",\"basis\":\"2026-11-06 8-K 가이던스 43~47억 달러(2027년 43~51억). 성장 설비투자는 차감 전이고 우선주 배당(2026년 9월까지 누적 1.17억 달러)보다 앞선 값이다. 주주 환원은 자사주 매입 연 10억 달러 이상과 보통주 배당 연 3억 달러 이상이며, 경영진은 확정 프로젝트 이후 연 약 20억 달러의 여유 현금이 있다고 했다.\"},\"currentImplied\":{\"metric\":\"조정 FCFbG/희석주식 (보통주 기준, 우선주 배당 미차감)\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":14.2,\"impliedMultiple\":9.65,\"requiredToMatchEtf\":\"24개월 동안 SPY 기준 시나리오를 총수익 약 +20%로 가정한다(지수 forward P/E 유지, EPS 연 9~10% 성장, 분석가 가정). 이 수익을 내려면 기간 말(2028-12) 주가가 약 162.5달러여야 한다(배당 누적 1.89달러 차감). 현재 배수 9.65배가 유지되면 FY2029 주당 FCFbG가 약 16.8달러면 된다. 2027년 14.2달러 대비 연 약 9% 증가이고, 경영진 경로(2030년 약 24달러)의 약 70% 수준이다. 배수가 8배로 낮아지면 20.3달러가 필요하다. 이는 경영진 경로를 거의 그대로 달성해야 하는 수준이다. QQQ·SPMO는 기대 수익과 변동성이 더 커서 필요 성장률도 더 높다.\"},\"priceRequires\":\"137달러는 2027년 주당 FCFbG 약 14.2달러의 9.65배, FCF 수익률 약 10.4%다. 이 가격은 2027년 이후 주당 FCF가 거의 늘지 않는 경로, 즉 ERCOT 가격 침체가 지속되고 PJM 용량가격이 정상화되는 경로와 대체로 맞는다. 경영진의 2030년 약 24달러 경로는 거의 반영돼 있지 않다.\",\"expectationGap\":\"시장은 텍사스 정책(데이터센터 보류·대형부하 요금·주의회 입법)과 ERCOT 선도가격 하락을 2028~29년 무헤지 물량에 반영하고 있다. 경영진 전망은 ERCOT 가격 회복을 가정하지 않는다고 밝혔다. 차이는 세 곳에서 나온다. (1) 계약 PPA·Cogentrix 증익, (2) 낮은 주가에서의 자사주 매입 효과, (3) 2029년 이후 PJM 용량가격. 정책 위험이 해소되면 차이가 좁혀지지만, 그 해소 자체는 미래 사건이다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"주식보상 희석은 작다(주식 수는 매입으로 순감소, 2021년 이후 -30%). 우선주(Series B/C 등, Series A 상환 후 잔존)의 배당은 보통주보다 앞서므로 보통주 FCF에서 연 약 1억 달러대(주당 약 0.3달러)를 차감해서 봐야 한다. 경영진 주당 FCF 수치는 이 차감 전 값으로 보인다. 성장 재투자: Permian 피커, PJM 원전 출력증강 433MW(2031년부터 이익), 석탄→가스 전환(2028), Helix Digital Infrastructure 출자(2027년으로 이연). 레버리지 기준 mid-teens 이상의 수익률 기준을 쓴다. 이 투자는 FCFbG에서 차감되지 않으므로, 경영진의 연 약 20억 달러 여유 현금은 확정 성장 투자를 차감한 뒤의 값으로 해석했다. Cogentrix 인수에 현금 약 22억 달러를 쓰고 인수 부채 약 17억 달러를 상환해 순부채가 늘었다(pro forma 2.8배).\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"조정 FCFbG/주\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":14.0,\"multiple\":7.0,\"multipleBasis\":\"AI 부하 이전(2019~2022년) 상인형 IPP의 FCFbG 배수 범위 약 5~8배(FCFbG 약 20억 달러, 시가총액 약 80~100억 달러에서 계산)의 상단. 텍사스 정책 불확실성이 지속되는 상황을 가정했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1.89,\"impliedPrice\":98.0,\"impliedTotalReturn\":-0.2711,\"assumptions\":\"ERCOT 가격이 30달러대에 머물러 2028~29년 무헤지 물량이 낮은 가격에 헤지된다. PJM 용량가격은 collar 종료 후 하락한다. 텍사스 입법이 데이터센터 연계를 제약해 Comanche Peak 2기 계약이 미체결로 남는다. FCFbG 약 44억 달러/주식 약 3.15억 주로 주당 지표가 2027년 수준에 머문다. 순부채는 레버리지 FCF 지표에 이미 반영됐으므로 netCash는 별도로 더하지 않는다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"조정 FCFbG/주\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":18.0,\"multiple\":9.5,\"multipleBasis\":\"현재 NTM 9.65배를 유지하되 소폭 할인했다. 2024~25년 고점 약 15~17배와 2019~22년 약 5~8배의 중간 아래이고, CEG 약 19배(2026 조정 EPS 기준)보다 크게 낮다. 배수 확대는 없다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1.89,\"impliedPrice\":171.0,\"impliedTotalReturn\":0.2616,\"assumptions\":\"경영진 경로(2027년 14달러 → 2030년 약 24달러, 보간하면 2029년 약 20달러)에서 10% 할인했다. FCFbG 약 56억 달러/주식 약 3.12억 주. 반영 요소: Cogentrix 증익(근기 high single-digit, 2029년부터 double-digit), Perry-Meta와 Comanche Peak-AWS PPA, 연 15~30억 달러 매입. ERCOT 가격 회복은 가정하지 않는다. 배당은 분기 0.231달러에서 소폭 증가해 8회 누적 1.89달러.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"조정 FCFbG/주\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":21.0,\"multiple\":12.0,\"multipleBasis\":\"계약 비중이 늘어 현금흐름 질이 좋아지는 경우. CEG(약 19배 P/E)와 2024~25년 VST 배수(15배 이상)보다 낮은 중간값이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1.89,\"impliedPrice\":252.0,\"impliedTotalReturn\":0.8527,\"assumptions\":\"텍사스 대형부하 요금(최소 사용·기간 요건)이 확정돼 Comanche Peak 잔여 용량과 Beaver Valley가 장기 계약된다. ERCOT 선도가격이 반등하고 PJM 용량가격이 높게 유지된다. FCFbG 약 65억 달러/주식 약 3.1억 주.\"}],\"horizonView\":{\"6\":\"텍사스 이벤트가 주가를 좌우한다: ERCOT 감사 보고(12/10), PUC 논의(12/17), 주의회 회기(2027년 1월 개회), 4분기 실적과 2028년 전망. 이익은 헤지로 거의 고정돼 있어 6개월 성과는 배수 변동에 달려 있다. 판단 근거로 쓰기 어렵다.\",\"12\":\"2027년 FCFbG(헤지 98%)는 가시성이 높다. 2027년 말 주가는 2028년 지표(헤지 78%, ERCOT 헤지는 그보다 낮음)와 정책 결과로 정해진다. 현재 배수가 유지되면 주당 약 16달러 × 9.65 ≈ 155달러 + 배당, 즉 약 +14%로 SPY 가정과 비슷하다.\",\"24\":\"최적 기간이다. Cogentrix 증익, PPA 가동, 2년간의 매입 효과가 주당 지표에 쌓이고, 정책 위험의 결과도 대부분 드러난다. 기준 +26%, 약세 -27%, 강세 +85%.\",\"36\":\"PJM collar 이후 용량가격과 2030년 ERCOT 수급이 핵심이다. 경영진의 2030년 경로(약 24달러)를 달성하면 현 배수로 230달러 수준이지만, 추정 오차가 커진다.\",\"60\":\"원전 출력증강(2031년), 원전 장기 PPA 재계약, 가스 신규 건설 여부에 달려 있다. 이 기간에는 시나리오 숫자를 신뢰하기 어렵다.\"},\"falsifiers\":[{\"id\":\"VST-F1\",\"metric\":\"2027 Ongoing Ops 조정 FCFbG 가이던스 중간값\",\"comparator\":\"<\",\"threshold\":4.3,\"unit\":\"USD bn\",\"source\":\"Vistra 분기 실적 8-K\",\"checkAt\":\"2027-02 (4Q26 실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":4.7,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-06\"},{\"id\":\"VST-F2\",\"metric\":\"FY2026 실제 Ongoing Ops 조정 EBITDA\",\"comparator\":\"<\",\"threshold\":7.1,\"unit\":\"USD bn\",\"source\":\"Vistra 4Q26 8-K / 10-K\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"VST-F3\",\"metric\":\"순부채/조정 EBITDA (회사 공시 기준)\",\"comparator\":\">\",\"threshold\":3.5,\"unit\":\"x\",\"source\":\"Vistra 실적 발표·컨퍼런스콜\",\"checkAt\":\"분기마다\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":2.8,\"observedPeriodEnd\":\"2026-10-30 (pro forma)\",\"observedDisclosedOn\":\"2026-11-06\"},{\"id\":\"VST-F4\",\"metric\":\"보통주 발행주식 수\",\"comparator\":\">\",\"threshold\":345,\"unit\":\"mn shares\",\"source\":\"10-Q/10-K 표지\",\"checkAt\":\"분기마다\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":339,\"observedPeriodEnd\":\"2026-11-02\",\"observedDisclosedOn\":\"2026-11-06\"},{\"id\":\"VST-F5\",\"metric\":\"연간 자사주 매입 집행액\",\"comparator\":\"<\",\"threshold\":1.0,\"unit\":\"USD bn/yr\",\"source\":\"10-K 현금흐름표·실적 발표\",\"checkAt\":\"2028-02 (FY2027)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1.0,\"observedPeriodEnd\":\"2026-11-02 (2026 연초 이후 누적)\",\"observedDisclosedOn\":\"2026-11-06\"},{\"id\":\"VST-F6\",\"metric\":\"2028년 예상 발전량 헤지 비율\",\"comparator\":\"<\",\"threshold\":70,\"unit\":\"%\",\"source\":\"Vistra 실적 발표 자료\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":78,\"observedPeriodEnd\":\"2026-10-30\",\"observedDisclosedOn\":\"2026-11-06\"}],\"strengtheners\":[\"텍사스 PUC가 대형부하 요금(최소 사용·기간·담보 요건)을 확정하고, 이를 근거로 Comanche Peak 잔여 용량 또는 Beaver Valley의 장기 PPA 체결\",\"ERCOT 2028~29 선도가격 반등 또는 2028년 헤지 비율이 높아진 상태에서 가이던스 상향\",\"4분기 실적 때 2028년 가이던스·주당 FCF 경로 재확인과 매입 가속(현 주가에서 매입하면 주당 효과가 큼)\",\"CEO 자사주 매수(내부자 매수 120만 달러, 최근 12개월, 2차 자료)\"],\"risks\":[\"텍사스 입법·규제: 새 주지사 취임 후 데이터센터 연계 제한, 대형부하 비용 전가, 소매 요금 압력. VST는 ERCOT 집중도가 높다\",\"ERCOT 도매가격 약세 지속(연초 이후 약 30달러/MWh): 2028~29년 무헤지 물량의 마진 하락\",\"PJM 용량가격 collar 종료 후 하락 또는 재설계\",\"2분기에 있었던 헤지 미실현 손실처럼 GAAP 이익 변동이 크고, 담보금 유출입으로 OCF도 크게 변한다\",\"레버리지(순부채 약 210억 달러대, 2.8배)와 금리. GuruFocus 재무건전성 점수가 낮다\",\"원전 운영 사고·정지, 가스 가격 급변, 소매 고객 이탈\",\"AI 전력주 전반의 배수 축소(섹터 동조화)\"],\"versusAlternatives\":\"SPY 비중 0.063%, SPMO·QQQ에는 들어 있지 않다(lookThrough). 따라서 VST를 보유하면 ETF와 거의 겹치지 않는 노출이 생긴다. 현재 9.65배·FCF 수익률 약 10%라는 출발점은 SPY(forward P/E 20배대)보다 싸다. 배수 확대 없이도 기준 시나리오(+26%/24개월)가 SPY 가정(+20%)을 앞선다. 다만 약세 -27%로 하방이 ETF보다 크고 정책이라는 단일 요인에 집중돼 있다. 모멘텀 -35.5%라 SPMO의 규칙과는 반대 방향이다. 동종 대비로는 CEG보다 배수가 낮고 매입 효과가 크지만, 텍사스 노출이 더 크다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"SUFFICIENT\",\"conditions\":[{\"text\":\"2026-09-30 10-Q의 장기부채·현금·희석주식 수로 순부채(pro forma 2.8배)를 직접 확인. 이번 분석에서 10-Q 본문 확인을 시도했지만 읽지 못했다. 현금 27.43억 달러는 8-K에서 확인했다\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"Perry-Meta PPA의 용량·기간·가격 구조를 primary 원천으로 확인. 콜 녹취록에 Perry와 Davis-Besse 표기가 섞여 있고, 8-K 보도자료에는 Meta 언급이 없다\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-02-28\"},{\"text\":\"ERCOT 대형부하 감사 결과(12/10 제출)와 PUC 처리(12/17), 2027년 텍사스 주의회 입법 결과. 하방 시나리오와 비중 판단의 재료로만 쓴다\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"},{\"text\":\"2027년 PJM 기준 용량경매(2028/29 인도연도) 결과와 collar 연장 여부\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-12-31\"}],\"cluster\":\"US_POWER_AI_LOAD\",\"horizon\":\"24M (2028-12, 지표 FY2029)\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2026-12-17\",\"event\":\"텍사스 PUC의 ERCOT 대형부하 감사 결과 논의 (그 다음 이벤트: 2027년 2월 4Q26 실적과 2028년 가이던스, 날짜 미확인)\"},\"sources\":[{\"title\":\"Vistra Corp. Form 8-K Q3 2026 earnings release\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0001692819/000169281926000023/vistra-20260930xearningsre.htm\",\"publisher\":\"SEC EDGAR / Vistra\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-11\",\"primary\":true},{\"title\":\"Vistra Reports Third Quarter 2026 Results\",\"url\":\"https://investor.vistracorp.com/2026-11-06-Vistra-Reports-Third-Quarter-2026-Results\",\"publisher\":\"Vistra IR\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-11\",\"primary\":true},{\"title\":\"Vistra Declares Dividend on Common Stock and Series A Preferred Stock (Feb 2026)\",\"url\":\"https://investor.vistracorp.com/2026-02-19-Vistra-Declares-Dividend-on-Common-Stock-and-Series-A-Preferred-Stock\",\"publisher\":\"Vistra IR\",\"published\":\"2026-02-19\",\"accessed\":\"2026-12-11\",\"primary\":true},{\"title\":\"Vistra Declares Dividend on Common Stock, Series B and Series C Preferred (Apr 2026)\",\"url\":\"https://investor.vistracorp.com/2026-04-30-Vistra-Declares-Dividend-on-Common-Stock,-Series-B-Preferred-Stock,-and-Series-C-Preferred-Stock\",\"publisher\":\"Vistra IR\",\"published\":\"2026-04-30\",\"accessed\":\"2026-12-11\",\"primary\":true},{\"title\":\"Vistra declares dividend (Oct 2026, $0.231 payable Dec 31)\",\"url\":\"https://finviz.com/news/412120/vistra-declares-dividend-on-common-stock-series-b-preferred-stock-and-series-c-preferred-stock\",\"publisher\":\"Finviz (PR Newswire)\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"Vistra (VST) Q3 2026 Earnings Call Transcript\",\"url\":\"https://www.fool.com/earnings/call-transcripts/2026/11/06/vistra-vst-q3-2026-earnings-call-transcript/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"Vistra Corp (VST) Shares Plunge 13.5% Amid Regulatory Concerns Post-Texas Midterms\",\"url\":\"https://www.gurufocus.com/news/9170427/vistra-corp-vst-shares-plunge-135-amid-regulatory-concerns-posttexas-midterms\",\"publisher\":\"GuruFocus\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"Midterms provide clarity on data center development: Vistra CEO\",\"url\":\"https://www.utilitydive.com/news/vistra-midterms-data-center-ercot-pjm/875626/\",\"publisher\":\"Utility Dive\",\"published\":\"2026-11-24\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"Vistra supports Texas data center pause, execs say\",\"url\":\"https://www.utilitydive.com/news/vistra-texas-data-center-pause-comanche-amazon-earnings/827434/\",\"publisher\":\"Utility Dive\",\"published\":\"2026-11\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"Vistra Is Down 41% From Its High\",\"url\":\"https://www.fool.com/investing/2026/11/17/vistra-is-down-41-from-its-high-history-suggests-this-is-what-happens-next/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-11-17\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"Constellation Reports Third Quarter 2026 Results\",\"url\":\"https://www.constellationenergy.com/news/2026/11/constellation-reports-third-quarter-2026-results.html\",\"publisher\":\"Constellation Energy\",\"published\":\"2026-11-09\",\"accessed\":\"2026-12-11\",\"primary\":true},{\"title\":\"Independent Power Producers & Energy Traders (market caps)\",\"url\":\"https://www.financecharts.com/sectors/utilities/independent_power_producers__amp__energy_traders\",\"publisher\":\"FinanceCharts\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-11\",\"primary\":false}],\"uncertainty\":\"(1) 9/30 10-Q의 총부채·희석주식 수를 직접 읽지 못했다. 순부채 2.8배는 콜 발언(2차 녹취록)에서 가져왔다. (2) 우선주 잔액과 연간 배당을 정확히 확인하지 못했다(연 약 1억 달러대로 추정). 경영진 주당 FCF가 우선주 차감 전인지도 추정이다. (3) FY2029 지표는 회사 가이던스가 없는 구간이다. 경영진의 2030년 비전(약 24달러, 콜 발언에서 역산; 2차 자료의 '$24' 표기)을 보간하고 할인한 분석가 가정이다. (4) 역사 FCFbG 배수 범위(5~8배, 15~17배)는 과거 가이던스와 시가총액으로 계산한 근사치다. (5) Perry/Davis-Besse 표기가 충돌한다. (6) SPY 24개월 +20%는 분석가 가정이다. (7) 12/10 ERCOT 감사 보고 내용은 기준일 시점에 확인되지 않았다. (8) 패킷의 quantPosition close(129.21)와 priceRef(137.04)가 달라, OCF/P 등은 계산 시점이 다르다.\",\"changesVsPrior\":\"이전 판단이 없다(priorThesis null, NOT_REVIEWED). 첫 분석이다.\",\"discovery\":{\"routes\":[\"US_VALUE\",\"US_PROFITABILITY\"],\"whyDiscovered\":\"OCF/P 13.1%(시장 76백분위, 산업 71백분위)는 종가 129.21달러 기준 TTM 영업현금흐름 약 57.6억 달러를 뜻한다. VST의 OCF에는 헤지 담보금(margin deposit) 유출입과 운전자본 변동이 크게 섞여 있어 경상 현금으로 보기 어렵다. 경상 기준으로는 2026 FCFbG 가이던스 43~47억 달러(시가총액 대비 약 9.7%)가 맞다. FCF/P 5.9%는 성장 설비투자와 원전 연료를 차감한 값이다. OP/BE 0.756(산업 100백분위)은 자산 수익성이 뛰어나서가 아니다. 2021년 이후 67억 달러 자사주 매입과 레버리지로 보통주 장부자본이 줄어든 데서 나온 회계 효과다. 기업가치 기준으로 보면 EBITDA/EV 약 11~12%(분석가 계산)다. E/P 6.2%는 헤지 파생상품 평가손익(일회성 성격)을 포함한 GAAP 수치다. 정량 순위는 이 기업을 들여다볼 이유일 뿐이고, 매수 논거는 FCFbG와 계약 체인에서 나와야 한다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"OCF/P 순위를 그대로 쓰지 않았다. 담보금 변동이 섞인 OCF를 FCFbG(유지투자·원전 연료·이자 차감 후)로 바꾸고, 우선주 배당과 성장투자는 따로 표시했다(codex PRICE_REQUIRED_OPERATING_CASH: 정의·기간·희석주식·ETF 동일 기간 비교). 그 결과 현재 가격이 요구하는 것은 'FY2027 주당 약 14.2달러의 9.65배'이고, SPY와 같은 수익을 내려면 FY2029에 16.8달러가 필요하다는 손익분기를 currentImplied에 넣었다. 실패 조건 #406(산업 내 싼 종목 고르기)을 고려해 IPP 안에서 싸다는 사실만으로 매수 근거를 삼지 않았다. 기준 시나리오에는 배수 확대가 없다(9.65 → 9.5배). 따라서 'rerating ×0.5' 조정은 거의 영향이 없다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"OP/BE 0.756은 장부자본 축소에서 나온 회계 효과라 지속 수익성 근거에서 제외했다. 실패 조건 '경기 고점 마진을 정상으로 읽기'에 따라 cyclePosition을 ABOVE_MID(PJM 용량가격 collar 상한 근처, ERCOT 에너지는 약세)로 두었다. FY2029 기준 지표는 경영진 경로를 10% 할인한 18달러로 했다. 계약·물량 → 매출 → 마진 → 현금 → 주주 체인은 2027년 구간(헤지 98%, 가이던스, 매입·배당 약정)까지만 primary로 확인됐다. 2028~29년은 미확인이므로 비중을 절반으로 제한하는 근거로 썼다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"12-1 수익률 -35.5%를 반대 증거로 붙이고 원인을 진단했다: 텍사스 정책(11/4 선거·KeyBanc 하향 -13.5%, 감사·허가 보류), ERCOT 선도가격 하락, 섹터 동반 하락. 가격이 공시보다 먼저 알고 있을 수 있는 정보는 '2028~29년 무헤지 ERCOT 물량의 가격'이다. 이를 약세 시나리오(지표가 2027년 수준에 정체, 7배)와 반증 조건 F6(2028년 헤지 비율)에 반영했다. 이 때문에 SUPPORT 대신 CONDITIONAL(축소 비중)로 판단했다. 규칙에 따라 음의 모멘텀만으로 매수를 금지하지는 않았다(codex: 경제적으로 근거가 확인된 회복 종목은 허용).\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CONFIRMED\",\"how\":\"기준 시나리오는 기대값이 아니라 가장 가능성 높은 경로로 서술했다. 기준 수익 +26%의 대부분은 지표 성장(14.2 → 18달러)에서 나오고 배수는 오히려 소폭 줄었다(9.65 → 9.5배). 실패 조건 '배수 확대에 기대는 기준 시나리오'에 해당하지 않는다. 2차 자료로 읽은 핵심 사실(가이던스, 주식 수, 헤지 비율, 배당)은 8-K·IR 원문으로 확인했다. 아직 확인하지 못한 부채·PPA 사실은 FACT_VERIFICATION 조건으로 남겼다.\"}],\"valueWithoutRerating\":\"현재 NTM 배수 9.65배를 그대로 쓰면 기준 FY2029 주당 FCFbG 18달러에서 주가 173.7달러다. 배당 1.89달러를 더하면 24개월 총수익 약 +28%로, SPY 가정 +20%보다 약 8%p 높다. 반대로 주당 FCF가 16.8달러에 못 미치면(연 9% 미만 성장) 배수 확대 없이는 SPY에 뒤진다. 2027년 지표는 헤지로 거의 확정돼 있다. 그래서 배수 확대 없는 초과수익은 2028~29년 성장분(Cogentrix, PPA, 매입)에 달려 있다.\",\"peerComparison\":\"Constellation(CEG): 시가총액 약 852억 달러(12/9), 2026 조정 EPS 가이던스 12.50~12.80달러, 희석주식 3.56억 주. 주가는 약 239달러로 2026 EPS의 약 19배다. VST는 같은 이익 지표 가이던스가 없어 주주 현금 기준으로 비교했다: 2027년 FCFbG 기준 9.65배(FCF 수익률 약 10.4%). 2차 자료의 EV/EBITDA는 CEG 14.7배, VST 10.3배다. VST가 나은 점: 배수가 낮고, 같은 현금으로 더 많은 주식을 사들여(2021년 이후 -30%) 주당 성장이 크며, 2027년 헤지율 98%다. 못한 점: ERCOT 상인형 노출과 텍사스 정책 집중도가 높다. CEG는 원전 비중과 장기계약 비중이 더 크다(다만 Calpine 인수로 가스·ERCOT 노출이 늘었다). CEG는 2027년 가이던스를 아직 내지 않아 동일 기간 비교에 한계가 있다. NRG·Talen은 같은 정의의 최신 수치를 확보하지 못했다.\"}",
+ "rawResponseSha256": "9da0bb9551c396a95c2d5c2ebc54e16b6d9edc087f7945e762f8037d3b919905",
+ "runner": "claude-cli headless, web tools only, turns=12, reportedCostUsd=0.7692517000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-11T05:06:31+00:00",
+ "ticker": "VST",
+ "valid": true
+}

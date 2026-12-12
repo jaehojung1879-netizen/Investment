@@ -1,0 +1,103 @@
+{
+ "schema": "decision-tool-manifest-v1",
+ "asOf": "2026-12-12",
+ "inputs": {
+  "krGroupBook": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json",
+  "usGroupBook": "research/active_alpha_portfolio_v1/us-book-20261207.json",
+  "economicNotes": "research/investment_opportunities_v1/integration-inputs-20261209.json",
+  "carryover": "research/integrated_decision_tool_v1/carryover-corrections-20261209.json",
+  "theses": "research/integrated_decision_tool_v1/theses-20261209.json",
+  "policy": "research/integrated_decision_tool_v1/policy-v3.json",
+  "currentDirectBook": null,
+  "previousDecisions": "research/integrated_decision_tool_v1/out-integrated-20261211/decisions.json",
+  "prices": "research/integrated_decision_tool_v1/prices-20261212.json",
+  "factChecks": "research/integrated_decision_tool_v1/common-facts-20261211.json",
+  "discoverySnapshot": "../outputs/codex-discovery-v4/snapshot.json",
+  "referenceHoldings": "research/integrated_decision_tool_v1/out-20261210-v4/model-portfolios.json",
+  "referenceFunds": "research/integrated_decision_tool_v1/codex_active_inputs_20261209.json",
+  "discoveryFactOverlay": "research/integrated_decision_tool_v1/selection-v5-verified-facts.json",
+  "analystViews": "research/integrated_decision_tool_v1/analyst-views-20261211.json",
+  "lowCostReview": "research/integrated_decision_tool_v1/low-cost-review-20261211.json"
+ },
+ "reviewQueueSize": {
+  "KR": 6,
+  "US": 6
+ },
+ "output": "../outputs/integrated-20261212",
+ "thesisOverlays": [
+  "research/integrated_decision_tool_v1/theses-overlay-20261209.json",
+  "research/integrated_decision_tool_v1/theses-overlay-20261209-v2.json",
+  "research/integrated_decision_tool_v1/theses-overlay-20261210-v5.json",
+  "research/integrated_decision_tool_v1/theses-overlay-20261211-integrated.json"
+ ],
+ "previousPortfolio": {
+  "path": "research/active_alpha_portfolio_v1/orders-20261208.json",
+  "krCapital": 100000000,
+  "usCapital": 30000,
+  "note": "#419 research plan (KR 1억 primary book priced 2026-12-08; US 30k SPY80/SPMO20 priced 2026-12-07) treated as the held state; cost basis = those prices. Every #419 KR line was a research-route group-book line (no direct thesis), so none is a direct holding",
+  "directHoldings": {
+   "KR": [],
+   "US": []
+  }
+ },
+ "note": "ANALYSIS-RUN manifest (Claude, 2026-12-12): builds the packets for the same-day paired deep analyses E (research knowledge) and E-K (none), same web budget, prompt, model and turns. It is not a decision manifest: decisions run on Codex's canonical manifest-integrated-20261212.json, which reads the resulting overlays. Prices = public closes of 2026-12-11; facts = public common-facts-20261211.json.",
+ "sharedReview": {
+  "topShare": 0.2,
+  "comparisonMonths": 24,
+  "referenceCapital": {
+   "KR": 100000000,
+   "US": 30000
+  },
+  "budget": {
+   "webFetchLimit": 20,
+   "externalCalls": 20,
+   "newCompanyAnalysesPerMarket": 12,
+   "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs"
+  },
+  "events": [
+   {
+    "ticker": "CHTR",
+    "route": "INDUSTRY_SUPPLY",
+    "availableOn": "2026-11-06",
+    "source": "https://www.sec.gov/Archives/edgar/data/1091667/000109166726000073/chtr-20260930.htm",
+    "observation": "Cox 결합 이후 회선투자와 부채의 현금 전환을 검토. 공표된 순레버리지 3.93배. 가입자 감소와 설비투자가 남아 있다."
+   },
+   {
+    "ticker": "009150.KS",
+    "route": "INDUSTRY_SUPPLY",
+    "availableOn": "2026-11-16",
+    "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001915",
+    "observation": "9개월 유형투자 1.731조원, 전년 0.646조원. 투자 종결과 제품 믹스가 이익·현금으로 전환되는지 검증."
+   },
+   {
+    "ticker": "SWK",
+    "route": "EARNINGS_CHANGE",
+    "availableOn": "2026-11-04",
+    "source": "https://www.sec.gov/Archives/edgar/data/93556/000009355626000039/swk-20261003.htm",
+    "observation": "회사가 2026 FCF 전망을 $1.0–1.2B로 상향. 3Q까지 실현 관세환급이 포함되어 지속성을 분리."
+   },
+   {
+    "ticker": "000660.KS",
+    "route": "ECONOMIC_LINK",
+    "availableOn": "2026-10-28",
+    "source": "https://news.skhynix.com/en/q3-2026-business-results/",
+    "observation": "발행사가 2027–28 생산능력 50% 이상 장기계약을 공표. 상대방별 가격 하한과 배정량 미공표."
+   }
+  ]
+ },
+ "publicOutput": null,
+ "requiresFullPopulation": true,
+ "dataContract": {
+  "discoverySnapshot": {
+   "path": "../outputs/codex-discovery-v4/snapshot.json",
+   "schema": "independent-opportunity-snapshot-v4",
+   "access": "access-controlled Cloud outputs (vendor-derived; never committed)",
+   "claudeBuildSha256": "307484a5f70b9ed5ae4c3106a2644c1d1ab4db615204cc2a8a2603f0472a2ce6",
+   "rebuild": "python3 -m research.integrated_decision_tool_v1.discovery_snapshot --source-dir <kr shards> --us <ledger/fundamentals/us finnhub-2023..2026.jsonl.gz> --us-windows <yahoo chart 2y> --events research/integrated_decision_tool_v1/discovery-events-20261209.json --as-of 2026-12-09 --out <path>",
+   "note": "Claude's rebuild differs from Codex's by 1-2 US names per metric (E/P 412 vs 414). Both sides record the sha256 they ran on; deterministic outputs are compared only between runs on the same sha256."
+  },
+  "privateOutput": "../outputs/integrated-20261212 holds the full ledger and analysis records; publicOutput holds the redacted view (decide.public_view)",
+  "missingInputPolicy": "FULL_POPULATION_INPUT_MISSING: decide.py stops; it never falls back to the in-repo partial scan"
+ },
+ "roundOverlay": "theses-overlay-20261212-integrated.json: deep analyses of 2026-12-12 (web, knowledge arm). The paired no-knowledge arm (E-K) is in theses-overlay-20261212-noknowledge.json and never enters this manifest's decisions."
+}

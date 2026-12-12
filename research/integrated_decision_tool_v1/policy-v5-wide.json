@@ -1,0 +1,313 @@
+{
+ "schema": "integrated-decision-policy-v3",
+ "status": "RESEARCH_POLICY_NOT_A_TARGET_WEIGHT",
+ "chain": [
+  "QUANT_DISCOVERY",
+  "AI_ECONOMIC_ANALYSIS",
+  "ALTERNATIVE_COMPARISON",
+  "CAPITAL_ALLOCATION_HOLD_REPLACE_EXIT_REENTER",
+  "PERFORMANCE_VERIFICATION"
+ ],
+ "markets": {
+  "separateBooks": {
+   "rule": "KR and US are decided as separate books; no cross-region quota is opened",
+   "evidence": [
+    "region-quota-removal (-1.630pp, CI contains 0; loss in selection)"
+   ]
+  }
+ },
+ "routes": {
+  "KR_K4_GROUP": {
+   "kind": "DISCOVERY_AND_COMPARISON",
+   "producer": "research/kr_vmp_model_portfolio_v1/build.py",
+   "rule": "JKP K4 union of OCF/P, 12-1 momentum and OP/BE top terciles; capped value weight; held as a group in its original construction",
+   "evidence": [
+    "global-alpha-buffett (#400) academic premia",
+    "regime-conditional-alpha (#404): K4 1995+ +5.34pp, 2013+ +2.60pp gross USD academic",
+    "#405 momentum survives a 6-month hold"
+   ],
+   "rebalance": "monthly signal (first business day); value leg turnover cost noted by #405 (value 6m hold -4.4)",
+   "evidenceStatus": "ACADEMIC_GROUP_EVIDENCE (capped market, full universe, USD, gross) + IMPLEMENTATION_EVIDENCE_NEGATIVE (attempt 2: K4 4.73% vs KOSPI200 proxy 9.39%, price return after cost, 2016-04~2026-11; paired CI contains 0)",
+   "accountingRule": "an accounting-unsuitable leg (bank/insurer/securities OCF/P; holdco) is blocked for that leg only; the company may still enter through another valid leg",
+   "capitalRole": "none: K4 membership puts a name in the review queue (each of its three legs is an independent route: union, never intersection) and K4 is recorded as comparison path C; no capital is assigned to the book"
+  },
+  "US_MOMENTUM_ETF": {
+   "kind": "GROUP",
+   "producer": "SPMO (Invesco S&P 500 Momentum) as the implementation; research/active_alpha_portfolio_v1/us_book.py replica for membership",
+   "evidence": [
+    "French D10 VW +6.38pp/yr (1963+), +4.29pp (2013+) academic",
+    "IAR (#403): SPMO live vs SPY favourable, vs QQQ unfavourable/unconfirmed; SPY80/SPMO20 +0.88pp/yr unconfirmed",
+    "60m win rate 65% belongs to French D10 VW, not SPMO"
+   ],
+   "evidenceStatus": "ACADEMIC_AND_LIVE_PRODUCT_EVIDENCE"
+  },
+  "US_VALUE_PROFIT_BOOK": {
+   "kind": "GROUP",
+   "evidenceStatus": "DEVELOPMENT_ONLY",
+   "rule": "2-of-3 book is not an independent alpha book; membership is recorded as corroboration only"
+  },
+  "INDEPENDENT_ECONOMIC_THESIS": {
+   "kind": "DIRECT",
+   "evidenceStatus": "HYPOTHESIS_UNTIL_PROSPECTIVELY_RECORDED",
+   "rule": "may compete for capital when its evidence is SUFFICIENT; never labelled a validated signal"
+  }
+ },
+ "groupBook": {
+  "noEconomicExclusion": {
+   "rule": "a negative economic review does not remove a member from the group book",
+   "evidence": "#409 expectation filter -7.04pp [-26.1, +2.2] vs B0; scope: removing group members by past-normal-earnings expectation only"
+  },
+  "action": "FOLLOW_GROUP_REBALANCE",
+  "memberRule": {
+   "rule": "a group member is a name the group book holds at weight > 0; names listed only by the unvalidated Nasdaq momentum replica (group weight 0) are researchSetOnly and never a rebalance or shadow comparator",
+   "correction": "2026-12-09 Codex review c077cf91: 13 zero-weight Nasdaq-only names were marked FOLLOW_GROUP_REBALANCE"
+  },
+  "actionByRoute": {
+   "KR_K4_GROUP": "DISCOVERY_AND_COMPARISON_ONLY",
+   "US_MOMENTUM_ETF": "FOLLOW_GROUP_REBALANCE"
+  }
+ },
+ "directBook": {
+  "statusToLevel": {
+   "SUPPORT": 1,
+   "CONDITIONAL": 2,
+   "OBSERVE": 3,
+   "DATA_BLOCKED": 3,
+   "PRICE_UNATTRACTIVE": 4,
+   "AVOID_ECONOMIC": 5,
+   "AVOID_RELIABILITY": 5
+  },
+  "supportRequiresSufficiency": "SUFFICIENT",
+  "supportWithoutSufficiencyLevel": 2,
+  "falsifierTriggeredLevel": 5,
+  "falsifierObservationRule": {
+   "rule": "an observation counts only when observedDisclosedOn <= asOf; a value without a disclosure date is an error; an observation public before ruleEffectiveFrom is still applied and flagged knownBeforeRule (the threshold is not re-specified); a missing disclosure date may be replaced only by the later bound of the date the observation was read",
+   "correction": "2026-12-09 Codex review c077cf91: AMD-F1 inventory +35.37% (disclosed 2026-11-04) was left unobserved"
+  },
+  "falsifierResponse": {
+   "rule": "every falsifier states thresholdBasis (RESEARCH_VALIDATED | ANALYST_HYPOTHESIS) and onCross (REVIEW | WITHDRAW). A crossed REVIEW threshold keeps the level, blocks buying (REVIEW_BEFORE_BUY / HOLD_PENDING_REVIEW) and queues an agent re-analysis that decides the meaning of the number; only WITHDRAW (reliability events such as a missed filing) moves the name to level 5 mechanically",
+   "why": "the same number can mean different things by business cause (GPT instruction 2026-12-09 §5, AMD inventory)",
+   "strength": "HYPOTHESIS"
+  },
+  "levels": {
+   "1": "현재 투자 논거 충분",
+   "2": "조건 확인 후 투자 가능",
+   "3": "관찰",
+   "4": "현재 가격 매력 부족",
+   "5": "정보 신뢰성·경제적 위험 회피"
+  },
+  "actions": {
+   "notHeld": {
+    "1": "BUY_ADD",
+    "2": "OBSERVE_UNTIL_CONDITIONS",
+    "3": "OBSERVE",
+    "4": "AVOID",
+    "5": "AVOID"
+   },
+   "held": {
+    "1": "HOLD",
+    "2": "HOLD",
+    "3": "HOLD_REVIEW",
+    "4": "REDUCE",
+    "5": "EXIT"
+   },
+   "previouslyExited": {
+    "1": "REENTER",
+    "2": "OBSERVE_UNTIL_CONDITIONS",
+    "3": "OBSERVE",
+    "4": "AVOID",
+    "5": "AVOID"
+   }
+  },
+  "priceDirection": {
+   "rule": "12-1 return and entry state are recorded as counter-evidence attributes; they never cap a level",
+   "evidence": [
+    "#408 is industry-level (n=30), not an individual negative-momentum ban",
+    "entry-selection-separation (+2.069pp, CI contains 0)"
+   ]
+  }
+ },
+ "counterEvidence": {
+  "#406": "within-industry selection -0.20 [-4.0, 2.3]: attaches when a direct thesis rests only on a value rank inside its industry",
+  "#407": "industry rules 0/7, 2025+ -8.79pp: attaches when a direct thesis rests only on industry allocation",
+  "#408": "industry price led public earnings 3-7m; recorded when 12-1 < 0 as an attribute",
+  "#409": "applies to excluding group members by expectation; not to independent theses",
+  "#410": "past-margin caps missed structural change: attaches to AI_MEMORY / AI_INFRA / SHIPBUILDING theses that normalise to past medians"
+ },
+ "replacement": {
+  "noSwapWithoutDistinguishableEvidence": {
+   "rule": "a held direct name is not replaced by a candidate with an equal or indistinguishable evidence level",
+   "evidence": [
+    "alpha-reliability: tied swaps -2.601%/block (CI contains 0)",
+    "signal-persistence (corroboration)"
+   ],
+   "strength": "HYPOTHESIS"
+  },
+  "costHurdle": {
+   "rule": "a switch must clear the dated regional round-trip cost (KR sell tax) before it is proposed",
+   "evidence": [
+    "switch-hurdle (lower bound +0.122pp, thin)"
+   ],
+   "strength": "HYPOTHESIS"
+  },
+  "noPeakReduceRule": {
+   "rule": "no price-peak reduction rule",
+   "evidence": [
+    "#355 S3 -0.09pp not supported"
+   ]
+  },
+  "exitTriggers": [
+   "falsifier triggered",
+   "evidence route lost and no independent thesis",
+   "status moves to level 4/5"
+  ]
+ },
+ "hypothesisChoices": {
+  "onePerCluster": {
+   "rule": "at most one direct holding per economic cluster",
+   "strength": "HYPOTHESIS",
+   "note": "not established research; declared before any test"
+  },
+  "targetWeights": {
+   "rule": "not set in this cycle",
+   "strength": "DEFERRED_TO_ALLOCATION_CYCLE"
+  },
+  "sellThresholds": {
+   "rule": "falsifier thresholds in theses are analyst-declared",
+   "strength": "HYPOTHESIS"
+  }
+ },
+ "forbidden": {
+  "compositeScore": "no new arbitrary composite score (#145, #144, Atlas)",
+  "perNameQuantScoreWithinGroup": "no per-name quant ranking inside the K4 group (Atlas 0 nominated, #406)",
+  "fixedNameCount": "no 0-5 or other fixed name count (dynamic-breadth contains 0)",
+  "requiredLegCount": "no required leg count or forced intersection",
+  "positiveMomentumRequirement": "no positive-momentum requirement",
+  "unconditionalIndustryNeutrality": "no unconditional industry neutrality",
+  "marketDirectionAsBasis": "market direction is not a basis for buying or selling (#329, #331, #358, #361, #367, kr-market-risk-model)"
+ },
+ "cadence": {
+  "monthlyQuantRefresh": "first business day after the KRX/NYSE month-end snapshot; re-run producers and this tool",
+  "eventDriven": "each new filing or disclosure that maps to a falsifier metric re-evaluates that thesis",
+  "dailyRiskObservation": "descriptive only; produces no action (#367, #368, #369)"
+ },
+ "dailyRiskObservation": {
+  "descriptiveOnly": true
+ },
+ "thesisTemplate": {
+  "chain": "contract/volume -> revenue -> margin -> cash -> shareholder; contract and guidance facts preferred over past-margin caps (#410/#411)",
+  "required": [
+   "mechanism",
+   "chain",
+   "currentState",
+   "priceRequires",
+   "scenarios",
+   "falsifiers",
+   "validUntil",
+   "nextEvent",
+   "referencePrice",
+   "sources",
+   "aiChange"
+  ]
+ },
+ "thesisSources": {
+  "admission": "primary filings (DART/SEC/IR) preferred; secondary press marks evidenceSufficiency PARTIAL_SECONDARY_SOURCES (#383 source admission)"
+ },
+ "sizing": {
+  "deferredToAllocationCycle": "risk-aware sizing (alpha-risk-separation) is designed in the next cycle"
+ },
+ "horizon": {
+  "notes": "selection effects faded beyond weeks in #345; momentum survives 6m (#405); each thesis carries its own horizon"
+ },
+ "alternatives": {
+  "etfFirst": "KODEX 200, SPY, QQQ, SPMO and cash are compared before any direct name (#350-#352)"
+ },
+ "corrections": [
+  "#419: unverified normalisation rule must not borrow academic K4 excess",
+  "#424: price cap, blanket #409 and independent-thesis cap removed (GPT 7538529263)",
+  "v3 (2026-12-10): KR attempt 2 NOT_SUPPORTED; the K4 capital sleeve is retired, K4 kept as discovery route and comparison path"
+ ],
+ "allocation": {
+  "strength": "RESEARCH ALTERNATIVE (v5-wide, 2026-12-11): same gates and tiers as v3; only the three size limits are doubled or widened. Fixed before any v5 portfolio was computed; not an optimum",
+  "core": {
+   "KR": "069500.KS",
+   "US": "SPY"
+  },
+  "strategySleeve": {
+   "KR": {
+    "instrument": "NONE",
+    "weight": 0.0,
+    "heldMemberRule": "RUN_OFF",
+    "runOffCap": 0.3
+   },
+   "US": {
+    "instrument": "SPMO",
+    "weight": 0.2
+   }
+  },
+  "activeBudget": 0.4,
+  "activeNameMax": 0.1,
+  "activeClusterMax": 0.15,
+  "sizing": {
+   "SUPPORT_SUFFICIENT": 1.0,
+   "SUPPORT_PARTIAL": 0.5,
+   "CONDITIONAL_FUTURE_EVENTS_ONLY": 0.5,
+   "OTHER": 0.0
+  },
+  "etfReference": {
+   "source": "AGENT_ETF_ANALYSIS (prompt v2, same valuation discipline as stocks), annualised base case at the stock's own horizon",
+   "fallback": {
+    "KR": 0.07,
+    "US": 0.07
+   }
+  },
+  "evidenceMargin": 0.0,
+  "reduceFraction": 0.5,
+  "sleeveMaxDeviation": 0.1,
+  "noTradeBand": 0.005,
+  "cashReserve": 0.002,
+  "capitals": {
+   "KR": [
+    10000000,
+    50000000,
+    100000000,
+    300000000
+   ],
+   "US": [
+    10000,
+    30000,
+    100000
+   ]
+  },
+  "why": {
+   "core": "capital without an established edge stays in the market ETF (#350-#352 ETF-first); cash is not a market-timing tool (#415)",
+   "strategySleeve": "v3: KR K4 sleeve removed as a capital rule. The academic K4 premium (#415: +5.34pp 1995+, +2.6pp 2013+) is measured against a CAPPED value-weighted Korean market, in USD, gross, on the full universe; the investable alternative is the UNCAPPED KODEX 200, and against an uncapped proxy the implemented K4 trailed by 4.66pp/yr (4.17pp before cost) over 2016-04~2026-11 with the gap concentrated where the two largest names led (2017, 2020, 2025-26). The premium does not transfer to this comparison, so no capital is assigned to it. US SPMO 20% is kept: its evidence is the product itself (IAR live record) plus academic momentum, both measured against SPY-like cap weighting; the 20% size is the IAR 80/20 design, a risk choice, not an optimum",
+   "direct": "direct positions are active overweights on top of the benchmark ETF; size by evidence tier (full / half / zero), never by a point return estimate",
+   "etfReferenceReturn": "assumed long-run equity ETF return (cash ~3% + equity premium ~4%); a reference for the gate, not a forecast",
+   "evidenceMargin": "2pp/yr buffer for scenario error, a stated assumption",
+   "qqq": "QQQ is compared, not held by default: IAR ranked it above SPMO without confirmation, and it adds AI-compute concentration (NVDA 8.1%, reliability event) that SPY+SPMO already carry",
+   "compactMaxActiveShare": "a compact top-N K4 (largest N within the integer-share limit) replaces the full K4 only while its holdings-based active share vs K4 is <= 25%; exposure rule fixed before any return was read; the compact book is a different portfolio and inherits no K4 evidence (hypothesis)",
+   "heldGroupMembers": "v3 run-off: held K4 members are not sold to switch into KODEX 200 because the measured gap is not distinguishable from zero (switch rule, alpha-reliability tied swaps); they leave when the monthly K4 signal drops them (book turnover 1.53x/yr). Immediate liquidation cost is reported beside the run-off; run-off covers at most the 30% that policy v2 assigned to K4 (the last capital assignment); holdings above it were never inside a K4 risk budget and move to the core now",
+   "reratingDependentFactor": "a direct position whose base case earns more than half of its return from a higher valuation multiple is sized at half its tier: the multiple is the least observable part of a scenario (#410 normal-earnings failure; no study here establishes multiple reversion). Hypothesis, fixed before any return was read",
+   "activeSizes": "active overweights are a tracking-error budget, not a return estimate: a 5pp name at 25-35% idiosyncratic volatility adds about 1.3-1.8pp of tracking error; a 20pp budget across 4-6 such names stays near 3-4pp. The numbers are a risk choice for the owner; policy-sensitivity shows which names change when they move",
+   "industryExposure": "industry weight relative to the core moves only through a name's own thesis; a concentration in the core ETF (KODEX 200: Samsung + SK hynix about 57%) is neither cut mechanically nor added to for its past return. An absolute concentration limit is an owner risk preference, not a research result",
+   "activeSizesWide": "v5 comparison only: name 10%, cluster 15%, active budget 40%. Same evidence tiers, ETF hurdle, fact-check and rerating rules as v3, so a name that v3 refuses is refused here too; only how much capital a qualifying name can take changes. Bear-case shortfall versus the core ETF is reported beside each book, not used as a constraint."
+  },
+  "changedFromV1": {
+   "etfReferenceReturn": "v1 fixed 7% for every ETF and horizon; v2 values the ETF with the same scenario method as a stock, so a name competes with the ETF priced today",
+   "evidenceMargin": "v1 added 2pp to the hurdle AND required level 1; uncertainty is now priced once, through sizing tiers, not twice",
+   "lookThroughNameMax": "v1 capped look-through at 15% and so forbade a direct Samsung position while KODEX alone held 22%; risk is measured relative to the benchmark: a direct position is an active overweight, capped per name and per cluster",
+   "onePerCluster": "v1 allowed one name per cluster; v2 caps the cluster's active weight (10pp), so two banks can be held at half size each",
+   "conditionalNames": "v1 never bought a CONDITIONAL name; v2 buys at half size when the only open conditions are FUTURE_EVENT (facts verified) and no REVIEW falsifier is crossed"
+  },
+  "compactMaxActiveShare": 0.25,
+  "reratingDependentFactor": 0.5,
+  "changedFromV2": {
+   "krStrategySleeve": "v2 held K4 at 30% of KR capital; v3 assigns no capital to it (run-off of held members)",
+   "k4Role": "K4 stays a discovery source (three independent legs) and comparison path C",
+   "informationLedger": "research/integrated_decision_tool_v1/information-ledger-v1.json maps each piece of information to the decision step that reads it"
+  }
+ },
+ "informationLedger": "research/integrated_decision_tool_v1/information-ledger-v1.json",
+ "policyId": "v3-wide-v5"
+}

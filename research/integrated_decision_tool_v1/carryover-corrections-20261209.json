@@ -1,0 +1,166 @@
+{
+ "schema": "carryover-corrections-v1",
+ "asOf": "2026-12-09",
+ "source": "integration-inputs-20261209.json notes (38 prior reviews) + #420/#422/#424; corrections per GitHub #292 comment 7538529263",
+ "defaultStatusMap": {
+  "CONDITIONAL": "CONDITIONAL",
+  "OBSERVE": "OBSERVE",
+  "THESIS_ONLY": "OBSERVE",
+  "CAUTION": "PRICE_UNATTRACTIVE",
+  "DATA_REVIEW": "DATA_BLOCKED"
+ },
+ "overrides": {
+  "000660.KS": {
+   "status": "CONDITIONAL",
+   "conditions": [
+    "HBM 장기계약의 가격 조건(고정/연동·최소구매) 공시 또는 확인; 2027 1Q DRAM 계약가 방향"
+   ],
+   "correction": "#420~#424 조건부 유지. 가격 방향은 속성으로만 기록",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적·2027 1분기 DRAM 계약가"
+   }
+  },
+  "105560.KS": {
+   "status": "CONDITIONAL",
+   "conditions": [
+    "연말 CET1 확정치 13% 이상과 2027 1차 환원 규모"
+   ],
+   "correction": "#424 조건부 유지",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "2026 연말 CET1·2027 1차 환원"
+   }
+  },
+  "055550.KS": {
+   "status": "CONDITIONAL",
+   "conditions": [
+    "CET1 13.1% 이상 유지와 2027 환원 계획"
+   ],
+   "correction": "#424는 가치 다리의 금융 회계 부적합을 종목 전체 제약처럼 적용해 관찰로 내렸다. GPT 교정: 회계 부적합은 해당 다리만 차단, 은행 독립 논거는 경쟁 가능",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "2026 연말 CET1·2027 환원"
+   }
+  },
+  "000270.KS": {
+   "status": "CONDITIONAL",
+   "conditions": [
+    "4Q26 자동차 부문 순현금과 2027 주주환원 계획; 관세 후 영업이익률 8% 이상"
+   ],
+   "correction": "#424는 12-1 음수(#408)와 #409를 일괄 적용해 관찰로 낮췄다. GPT 교정: 가격 방향은 상한이 아니라 반대 근거 속성, #409는 그룹 제외 규칙의 반증",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적·자동차 부문 순현금·2027 환원"
+   }
+  },
+  "271560.KS": {
+   "status": "CONDITIONAL",
+   "conditions": [
+    "순현금·해외 성장의 공시 원문 확인"
+   ],
+   "correction": "#424 독립 가설 상한(관찰) 제거. 증거 충분성으로만 판정",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적·순현금"
+   }
+  },
+  "267260.KS": {
+   "status": "CONDITIONAL",
+   "conditions": [
+    "4Q26 수주와 증설 후 마진"
+   ],
+   "correction": "#424 관찰(12-1 −45%) → 가격 방향 상한 제거",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 수주·증설 후 마진"
+   }
+  },
+  "MU": {
+   "status": "CONDITIONAL",
+   "conditions": [
+    "SEC 자본 분모 정정 확인과 HBM 가이던스; AI 메모리 군집 중복"
+   ],
+   "correction": "#424 조건부 유지",
+   "validUntil": "2027-01-31",
+   "nextEvent": {
+    "date": "2027-01",
+    "event": "FQ1'27 실적(12월)"
+   }
+  },
+  "BKNG": {
+   "status": "CONDITIONAL",
+   "conditions": [
+    "운전자본 제외 정상 FCF $80억 이상, AI 예약 채널 참여"
+   ],
+   "correction": "#424 관찰(독립 가설 상한) → 조건부",
+   "validUntil": "2027-02-28",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적·정상 FCF"
+   }
+  },
+  "INTU": {
+   "status": "OBSERVE",
+   "conditions": [
+    "정상 주주현금·AI 영향"
+   ],
+   "correction": "독립 가설; 증거 부족"
+  },
+  "015760.KS": {
+   "status": "AVOID_ECONOMIC",
+   "conditions": [
+    "요금 정상화 공식 발표"
+   ],
+   "correction": "규제로 주주 현금 경로 부재(#410·#413 원리)"
+  },
+  "051910.KS": {
+   "status": "AVOID_ECONOMIC",
+   "conditions": [
+    "석화 공급과잉 완화의 공식 지표"
+   ],
+   "correction": "FCF 음수·구조적 공급과잉"
+  },
+  "SNDK": {
+   "status": "PRICE_UNATTRACTIVE",
+   "conditions": [
+    "NAND 정상 마진 재검토"
+   ],
+   "correction": "고점 마진 전제"
+  },
+  "042660.KS": {
+   "status": "AVOID_ECONOMIC",
+   "conditions": [
+    "수금·OCF 개선 공시"
+   ],
+   "correction": "Codex 수금·OCF 위험"
+  },
+  "012450.KS": {
+   "status": "AVOID_ECONOMIC",
+   "conditions": [
+    "투자 차감 현금 양전환"
+   ],
+   "correction": "Codex 투자 차감 현금 음수"
+  },
+  "010140.KS": {
+   "status": "OBSERVE",
+   "conditions": [
+    "2026-06 이후 −40~−68% 급락의 원인 확인(수주 취소·마진·수금 여부)"
+   ],
+   "correction": "#420이 조선·방산 급락 원인을 확인하지 못해 판단하지 않은 상태를 유지. 노트의 CONDITIONAL을 그대로 조건부로 올리지 않음"
+  },
+  "329180.KS": {
+   "status": "OBSERVE",
+   "conditions": [
+    "2026-06 이후 −40~−68% 급락의 원인 확인(수주 취소·마진·수금 여부)"
+   ],
+   "correction": "#420이 조선·방산 급락 원인을 확인하지 못해 판단하지 않은 상태를 유지. 노트의 CONDITIONAL을 그대로 조건부로 올리지 않음"
+  }
+ }
+}

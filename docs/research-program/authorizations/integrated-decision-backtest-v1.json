@@ -1,0 +1,30 @@
+{
+ "studyId": "integrated-decision-backtest-v1",
+ "ownerLogin": "jaehojung1879-netizen",
+ "protocolSha256": "67f48f53230ce59d8a42fd3e394de8132a46cdb031ca1ea2be59c84f91c09751",
+ "runnerSha256": "50d6d624046f32e3d59cbb3b66f22be5a927bb58353a3c9b0f8722c4d4e7642b",
+ "dependencySha256": {
+  "research/kr_vmp_model_portfolio_v1/build.py": "18ec934a085feabafda7ce8b1fe3df578995d4816de5ae358a29fa7cf4031388",
+  "research/investment_opportunities_v1/apply_research_routes.py": "48381e0d8269ef016a5055ee762609a122d4fc2d7aec472f15eac08fbed4a9d2",
+  "pipeline/benchmark_alpha.py": "9a2aeaeaf9fb92831a44df499e0a2dc420bd3dde45943a93e83281a7ac3445cf",
+  "pipeline/portfolio_validation.py": "a22c18fc31f47b1701ea4c426ff31dec48f3f367163bd1eb3e8cf75c1fadf2a5",
+  "research/integrated_decision_tool_v1/bt-inputs/nyse-me-breakpoints.json": "f953bdbcc0d45ab11bbb8b1bcaa3609681e1c4f6e2c6021b0f5ea44f67def993",
+  "research/integrated_decision_tool_v1/bt-inputs/usdkrw-dexkous.json": "06732f8f58919b52bdf088efc81810136e76a4434b475beef4663baf59388122"
+ },
+ "refCommit": "1ca604a8b7c95dd5185a26ef652c61e3c0d9ff76",
+ "start": "2016-01-01",
+ "returnBasis": "A_PRICE_BOTH_SIDES",
+ "approval": {
+  "date": "2026-12-10",
+  "channel": "owner message in the Claude Code session driving PR #425: 'Approve KR history run' (answer to: approve one KR history run, price-return basis, diagnostic)",
+  "scope": "one execution of this frozen protocol, primary comparison and bounds unchanged; returnBasis A_PRICE_BOTH_SIDES (diagnostic, not economic performance)"
+ },
+ "acknowledgments": {
+  "oneExecution": true,
+  "anyFailureAfterTheLockConsumesTheStudy": true,
+  "developmentEvidenceOnOutcomeExposedHistory": true,
+  "priceReturnDiagnosticNotEconomicPerformance": true,
+  "aiLayerNotTestedHistorically": true,
+  "noProductionLedgerOrWeightChange": true
+ }
+}

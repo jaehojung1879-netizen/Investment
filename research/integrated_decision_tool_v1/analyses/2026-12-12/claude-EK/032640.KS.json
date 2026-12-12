@@ -1,0 +1,460 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "요금 인상 여력이 제한된 성숙 통신 매출(+0~2%) → 인건비·마케팅비 안정화로 마진 회복(TTM 영업이익 1.08조원) → AIDC(파주 200MW, 1동 50MW 2027년 6월 가동) 매출 증가. 다만 설비투자 증가(3분기 별도 CAPEX +30.1%)와 감가상각이 순이익 증가를 일부 상쇄한다 → 별도 순이익 40% 이상 배당과 자사주 매입·소각 → 주당 배당 증가(2025년 660원 → 2026년 중간 270원, 연 700원 추정).",
+  "changesVsPrior": "이전 판단 없음(priorThesis null). 최초 분석.",
+  "cluster": "KR_TELECOM_DIVIDEND",
+  "conditions": [
+   {
+    "by": "2027-02-28",
+    "text": "2026년 결산배당(기말 DPS) 및 2027년 이후 주주환원 정책 발표. 정책 약화 시 base→bear 재조정, 비중 판단 재료.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-12-31",
+    "text": "서버 폐기 의혹 경찰 수사 결과와 제재 수준. 하방과 비중 판단 재료이며 매수 차단 조건은 아님.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-01-15",
+    "text": "9월 말 순차입금(순차입금비율 49.4%는 언론 보도 수치)과 FY2026 연간 설비투자 금액을 DART 3분기 보고서(접수 20261116000347) 원문으로 대조",
+    "type": "FACT_VERIFICATION"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 8.18,
+   "metric": "지배주주 EPS (forward NTM)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 1890,
+   "requiredToMatchEtf": "KODEX 200 기준 시나리오(24개월 +5.87%)와 같으려면 2028-12 말 가치가 16,368원이어야 한다. 누적 배당 약 1,480원을 빼면 주가 14,888원이 필요하다. 현재 배수 8.18배 유지 시 FY2029 EPS 1,820원(412백만 주 기준 순이익 약 7,500억원)이면 된다. 이는 FY2027 컨센서스 1,890원보다 낮으므로 이익이 소폭 줄어도 ETF 기준 수익에 도달한다. 기준 EPS 2,060원이면 배수가 7.23배까지 내려가도 ETF와 같다."
+  },
+  "currentState": "연간 영업이익 1조원 초과를 예상한다(9개월 누적 9,144억원). 3분기 영업이익은 전분기 대비 -13.6%였다. 9월 말 부채비율은 122.7%, 순차입금비율은 49.4%다(약 4.6조원, 자기자본 9.27조원 기준 추정). 900억원 자사주 매입(2026년 8월~2027년 2월, 전량 소각 예정)이 진행 중이다. 2024~2026 밸류업 환원 계획은 2026년으로 끝나며, 2027년 이후 정책은 미공시다. 개인정보위는 서버 폐기 의혹으로 수사를 의뢰했다(2026-07-30).",
+  "cyclePosition": "NON_CYCLICAL",
+  "dilutionAndReinvestment": "주식보상은 미미하고 전환증권은 확인되지 않았다. 자사주 매입·소각(2025년 약 1,000억원, 2026년 5월 약 800억원 소각, 900억원 매입 진행)으로 주식 수가 연 1~2% 줄어든다고 가정한다(4.244억 → 2028년 말 약 4.12억주). 재투자 부담이 커지고 있다. 2026년 3분기 별도 CAPEX는 5,698억원(+30.1%), 9개월 누적 +17.2%이며, 회사는 2027년 투자 증가를 예고했다(파주 AIDC 200MW, 2028년까지 순차 개소). 일부 DBO는 외부 자산운용사 자본을 쓴다. 감가상각 증가로 FY2027~28 순이익 증가폭이 제한된다고 가정한다. 주파수 재할당 대가도 현금 유출 요인이다(금액 미확인).",
+  "discovery": {
+   "routes": [
+    "KR_VALUE"
+   ],
+   "whyDiscovered": "업종 내 OCF 수익률(58.1%)과 FCF 수익률(28.3%) 1위, 이익수익률(10.9%) 85.7백분위로 발견됐다. 이 값들이 실제로 뜻하는 바: OCF는 감가상각이 큰 통신업 특성상 EBITDA에 가까워 시가총액 대비 크게 나오고, 순차입금 약 4.6조원(시가총액의 약 70%)의 레버리지를 무시한 지분 기준 비율이다. FCF는 리스 원금·이자·주파수 대가·무형자산 투자를 차감하지 않은 값(qualification 명시)이고 AIDC 설비투자 증가 전이라 지속성이 낮다. 순이익 증가(earningsChangeToCap 5.7%)는 2025년 3분기 희망퇴직 비용(약 1,500억원) 기저가 큰 몫을 하는 일회성 성격이다. 따라서 정량 순위는 분석할 이유이지 매수 근거가 아니다. 판단은 forward EPS 8.2배와 배당 4.5%에 근거한다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장은 성숙 통신 매출 정체와 AIDC 설비투자 부담(FCF 감소)을 반영해 낮은 배수를 준다. 갭은 (1) 2027년 이후 신규 환원정책이 기존 '40% 이상·최대 60%'를 유지·확대하고 자사주 소각으로 주당 지표가 연 1~2% 늘어나는 점, (2) 파주 AIDC 4개 동 모두 고객 수요를 확보했다는 회사 발언이 2027년 하반기부터 매출로 확인되는 점이다. 반대 갭으로, 패킷의 FCF 수익률 28%·OCF 수익률 58%는 레버리지(순차입금 약 4.6조원)와 리스·주파수·이자를 차감하지 않은 값이라 실제 주주 FCF 수익률은 훨씬 낮다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02 (4Q26 실적)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "연결 서비스수익 YoY 성장률(분기)",
+    "observed": -0.5,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "LG유플러스 분기 실적 발표/DART",
+    "threshold": -1.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "FY2026 연간 DPS(중간+기말)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "이사회 결산배당 공시(DART)",
+    "threshold": 660,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW/주"
+   },
+   {
+    "checkAt": "2027-05 (1Q27 실적)",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "AIDC 분기 매출 YoY 성장률",
+    "observed": 27.7,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "LG유플러스 분기 실적 발표",
+    "threshold": 10,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기",
+    "comparator": ">",
+    "id": "F4",
+    "metric": "연결 순차입금비율",
+    "observed": 49.4,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "LG유플러스 분기 실적 발표/DART",
+    "threshold": 70,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2028-02",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "FY2027 연결 영업이익",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "FY2027 실적 발표/DART",
+    "threshold": 950000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   }
+  ],
+  "horizon": "24M (2026-12 ~ 2028-12)",
+  "horizonView": {
+   "12": "FY2026 실적 확정(영업이익 1조원 초과 여부), 파주 1동(2027-06) 가동과 설비투자 규모가 FY2028 이익 경로를 결정한다.",
+   "24": "기준 시나리오 +22.8%(세전) 대 KODEX 200 기준 +5.9%. 배당과 주식 수 감소만으로도 ETF를 앞선다. 최적 기간이다.",
+   "36": "파주 4개 동(2028) 매출화가 완성되는 시점이다. 다만 설비투자 회수와 감가상각 상쇄가 불확실하다.",
+   "6": "2026년 기말배당(약 430원 추정)과 2027년 이후 신규 환원정책 발표(2027년 2월 전후 예상)가 주가를 좌우한다. 이익 지표 변화는 작다.",
+   "60": "성숙 통신과 위성 직접통신 등 기술 대체 위험 때문에 장기 배수 확대 근거가 약하다. 배당 복리에 의존한다."
+  },
+  "industryMethod": "TELECOM_UTILITY: 지배주주 EPS×forward P/E를 주 지표로 쓰고, 배당 지속성(별도 순이익 대비 환원율), 순차입금 비율, 설비투자(5G·AIDC) 부담을 함께 본다. P/E는 지분 배수이므로 순차입금을 다시 더하거나 빼지 않는다(netCashPerShare=null). EV/EBITDA는 리스·설비투자 차이 때문에 보조 지표로만 쓴다.",
+  "industryStructure": "SKT·KT·LGU+ 3사 과점에 정부 요금 규제가 있다. 번호이동 경쟁은 주기적으로 격화된다(2026년 3분기 마케팅비 +5.6%). 알뜰폰과 위성 직접통신(Starlink D2D)은 장기 위협이다. AIDC 시장은 하이퍼스케일러·GPU 수요에 의존하며 경쟁(통신 3사·SI·전문 DC사업자)이 치열하다.",
+  "knowledgeApplied": [],
+  "mechanism": "무선(MNO 2,305만 회선, 5G 핸드셋 비중 85.5%)과 스마트홈(인터넷·IPTV)의 가입자 기반 정기 요금이 매출의 대부분이다. 성장은 기업 인프라, 특히 AIDC(코로케이션·DBO)에서 나온다. 이익은 마케팅비·인건비·감가상각의 통제로 결정된다. 2026년 3분기 연결 서비스수익은 3조1,021억원(-0.5% YoY), 영업이익은 2,976억원(+84.1%, 2025년 3분기 희망퇴직 비용 약 1,500억원의 기저효과)이었다. AIDC 매출은 1,317억원(+27.7%)이었다.",
+  "name": "LG유플러스",
+  "nextEvent": {
+   "date": "2027-02 초(예정, 미확정)",
+   "event": "4Q26 실적 발표, 결산배당 결정, 2027년 이후 주주환원 정책 공개 여부"
+  },
+  "peerComparison": "이익수익률 기준: LGU+ 10.9%(패킷, 12-01 가격), 현재가 기준 약 10.0%. 패킷 동종 분류의 LG CNS(064400) 6.2%, 엔씨소프트(036570) 7.6%, 하이브(352820) -3.9%와 비교하면 가장 높다. 다만 이들은 IT서비스·게임·엔터라 사업 비교는 제한적이다. LG CNS는 12-1 모멘텀 +24.5%로 AI·DC 성장을 높은 배수로 반영받고, LGU+는 같은 AIDC 테마를 통신 저배수로 보유한다. 통신 직접 경쟁사와의 2026E 주주환원수익률 비교(2026년 상반기 증권사 2곳, 2차 자료): 한 곳은 SKT 3.7%·KT 6.4%·LGU+ 6.3%, 다른 곳은 SKT 6.6%·KT 7.1%·LGU+ 5.4%로 KT와 비슷한 수준이다. LGU+가 KT보다 나은 점은 AIDC 성장 노출(매출 +27.7%)과 이미 확정된 과징금 같은 제재가 없다는 점이다. 못한 점은 수사가 미해소라 규제 결과의 불확실성이 크고, 레버리지(순차입금비율 49.4%)와 AIDC 설비투자 부담이 있다는 점이다.",
+  "priceRef": {
+   "close": 15460,
+   "currency": "KRW",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "현재가 15,460원은 FY2027 컨센서스 EPS 1,890원(2026년 5월 컨센서스, 2차 자료)의 8.2배, TTM 순이익 6,574억원의 약 10.0배, 2026E 배당수익률 약 4.5%를 반영한다. 순이익이 7,000억~8,000억원대에서 유지되고 배당이 줄지 않는다는 것 정도만 요구한다. AIDC 고성장이나 배수 확대는 요구하지 않는다.",
+  "risks": [
+   "개인정보위의 서버 폐기 의혹 수사의뢰(2026-07-30). 경찰 수사 결과에 따른 형사·행정 제재, 집단소송, 평판 손실(사건형, FUTURE_EVENT). 개보위가 추진하는 '증거 은닉·폐기 시 매출 3% 과징금' 개정안이 소급 적용되면 약 4,500억원 규모가 된다(소급 여부 불확실).",
+   "AIDC 설비투자 확대로 FCF 감소와 배당 여력 압박. 감가상각이 이익 증가를 상쇄.",
+   "무선 번호이동 경쟁 재격화, 정부 요금 인하 압력.",
+   "2026년 3분기 이익률 9.6%는 비용 기저효과를 포함하며, 직전 분기 대비 -13.6%였다.",
+   "위성 직접통신 등 장기 대체 기술.",
+   "2024~2026 환원 계획 종료 후 신규 정책이 약할 가능성."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "순이익 약 7,000억원/4.12억주. 무선 경쟁 재격화로 서비스수익 역성장, AIDC 가동 지연·공실, 감가상각 증가, 수사 결과에 따른 제재·소송비용(일회성). DPS 동결(2026 기말 410, 2027 중간 270·기말 410, 2028 중간 270). P/E 접근이라 순차입금은 별도로 가감하지 않음. 세전.",
+    "cumulativeDistributionsPerShare": 1360,
+    "horizonMonths": 24,
+    "impliedPrice": 11900,
+    "impliedTotalReturn": -0.1429,
+    "metric": "지배주주 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 1700,
+    "multiple": 7.0,
+    "multipleBasis": "LGU+ forward P/E 하단(약 7배, 2차 자료 기반 추정 범위 7~11배). 규제·수사 리스크와 설비투자 부담이 겹칠 때의 배수.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "순이익 FY2027 약 7,900억원(2026-05 컨센서스 7,885억원) → FY2029 약 8,500억원(4.12억주, EPS 2,060). 서비스수익 +1~2%, AIDC 파주 1~2동 가동, 비용 통제 유지. DPS 2026 기말 430, 2027 중간 290·기말 460, 2028 중간 300. 배당세 15.4% 차감 시 약 +21%.",
+    "cumulativeDistributionsPerShare": 1480,
+    "horizonMonths": 24,
+    "impliedPrice": 17510,
+    "impliedTotalReturn": 0.2283,
+    "metric": "지배주주 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 2060,
+    "multiple": 8.5,
+    "multipleBasis": "현재 FY2027 forward P/E 8.2배 근처, 2차 자료 기반 추정 역사 범위(7~11배) 중간 하단. 현대차증권의 목표 PER 10배(2025-11)보다 보수적.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "순이익 약 9,700억원. AIDC 200MW 대부분 계약 가동, 무선 경쟁 완화, 신규 환원정책에서 환원율 상향(자사주 소각 확대). DPS 2026 기말 440, 2027 중간 300·기말 500, 2028 중간 330.",
+    "cumulativeDistributionsPerShare": 1570,
+    "horizonMonths": 24,
+    "impliedPrice": 23500,
+    "impliedTotalReturn": 0.6216,
+    "metric": "지배주주 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 2350,
+    "multiple": 10.0,
+    "multipleBasis": "역사 범위 상단, 증권사 목표 PER 10배와 동일. 2027년 이후 환원율 상향과 금리 하락 시 통신주 재평가를 반영.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 385000000000,
+   "basis": "DPS 700원(중간 270원 확정, 기말 430원은 증권사 추정)×약 4.21억주 ≈ 2,950억원 + 자사주 매입 900억원. 시가총액(15,460원×4.244억주 ≈ 6.56조원) 대비 약 5.9%. 기말배당은 미확정(FUTURE_EVENT).",
+   "metric": "연간 주주환원(배당 총액+자사주 매입) 2026E",
+   "unit": "KRW"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-04",
+    "publisher": "LG",
+    "title": "LG유플러스 2026년 3분기 실적 발표 (LG 뉴스룸 보도자료)",
+    "url": "https://www.lg.co.kr/media/release/30748"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-16",
+    "publisher": "금융감독원 DART",
+    "title": "DART 분기보고서 (접수번호 20261116000347, 패킷 제공)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000347"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026",
+    "publisher": "LG유플러스",
+    "title": "LG유플러스 배당 정보 (IR)",
+    "url": "https://www.lguplus.com/about/ko/investing/stock-info/dividend-information"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "디지털데일리",
+    "title": "LGU+, 3분기 영업익 84%↑…\"내년 AI 투자 더 늘린다\"(종합)",
+    "url": "https://www.ddaily.co.kr/page/view/2026110417345291707"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "디지털데일리",
+    "title": "LGU+, 3분기 영업익 2976억원…AIDC·기업인프라가 견인",
+    "url": "https://www.ddaily.co.kr/page/view/2026110410163008826"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-05",
+    "publisher": "ppss",
+    "title": "IBK투자증권, LG유플러스 목표가 2만2000원 상향",
+    "url": "https://www.ppss.kr/news/articleView.html?idxno=319176"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-01-26",
+    "publisher": "딜사이트",
+    "title": "LG유플러스 2025년 기말배당 410원 결정",
+    "url": "https://dealsite.co.kr/articles/155732"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-05-28",
+    "publisher": "증권사 리서치(네이버 금융)",
+    "title": "LG유플러스 기업분석 리포트(컨센서스 표: 2027 순이익 7,885억원, EPS 1,890원)",
+    "url": "https://stock.pstatic.net/stock-research/company/57/20260528_company_530556000.pdf"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-08",
+    "publisher": "이투데이",
+    "title": "SK證, LG유플러스 올해 영업익 사상 최대 전망⋯주주환원도 기대 이상",
+    "url": "https://www.etoday.co.kr/news/view/2611969"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-09-02",
+    "publisher": "아시아경제",
+    "title": "LG Uplus: Active Shareholder Returns and Anticipated Data Center Growth [Click e-Stock]",
+    "url": "https://view.asiae.co.kr/en/article/2026090215033374189"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-07-30",
+    "publisher": "뉴시스",
+    "title": "개인정보위, '서버 폐기 의혹' LGU+ 수사 의뢰",
+    "url": "https://www.newsis.com/view/NISX20260730_0003729305"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-07-30",
+    "publisher": "머니투데이",
+    "title": "개인정보위, 1만6647명 개인정보 유출 KT에 과징금 540억",
+    "url": "https://www.mt.co.kr/tech/2026/07/30/2026073007400264953"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-01-21",
+    "publisher": "디지털데일리",
+    "title": "LGU+, 해킹 은폐 의혹 리스크 첫 언급…경영 부담 가능성 공시",
+    "url": "https://www.ddaily.co.kr/page/view/2026012117453024359"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2025-11-06",
+    "publisher": "아시아경제",
+    "title": "[Click e-Stock] LG Uplus Expected to Maintain Solid Stock Performance (현대차증권 목표 PER 10배 언급)",
+    "url": "https://www.asiae.co.kr/en/article/2025110608441236323"
+   }
+  ],
+  "status": "SUPPORT",
+  "strengtheners": [
+   "2027년 이후 환원정책이 '별도 순이익 40% 이상 배당 + 자사주로 최대 60%'를 유지하거나 상향하고 소각을 명시",
+   "파주 AIDC 1동(50MW) 2027년 6월 정상 가동 및 장기 계약 공시",
+   "4분기 무선 경쟁 완화(회사 발언)로 마케팅비가 전년 수준 이하",
+   "금리 하락에 따른 배당주 재평가"
+  ],
+  "structuralVsCyclical": "통신 본업은 비경기적이고 성숙했다. 이익 개선의 대부분은 구조적 비용 절감(인력 구조조정 효과)과 2025년 일회성 비용 기저다. AIDC는 구조적 성장이지만 AI 투자 사이클에 노출된다.",
+  "ticker": "032640.KS",
+  "uncertainty": "(1) FY2027 컨센서스 EPS 1,890원은 2026-05-28 자료이며, 3분기 실적 후 최신 컨센서스는 확인하지 못했다(증권사 PDF 판독 실패). (2) 순차입금 약 4.6조원은 언론 보도의 순차입금비율 49.4%×자기자본으로 추정했고 원문 미대조다. (3) 패킷 capex 1.795조원의 기간 정의(TTM 여부, 무형자산·주파수 포함 여부)가 불명확하다. 리스 원금·이자·주파수 대가를 차감하지 않아 FCF 수익률 28%는 과대 평가로 본다. (4) 2026 기말 DPS 430원은 증권사 추정이다. (5) forward P/E 역사 범위 7~11배는 원천 시계열로 확인하지 않은 분석가 추정이다. (6) 수사 결과·과징금 규모와 개정 법 소급 여부는 미지수다. (7) 2027년 설비투자 규모가 미공시다. (8) KODEX 200 내 LGU+ 비중이 미확인이다. (9) 시나리오 수익률은 세전이고, ETF 비교치는 세후·비용 반영 기준이라 엄밀히 같은 기준이 아니다(배당세 반영 시 기준 시나리오 약 +21%).",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "현재 forward P/E 8.18배를 유지하면 FY2029 EPS 2,060원 × 8.18 = 16,851원에 누적 배당 1,480원을 더해 24개월 +18.6%(세전, 배당세 차감 시 약 +17%)다. KODEX 200 기준 시나리오 +5.9%보다 약 11~13%p 높다. 수익원은 배당(약 9.6%)과 자사주 소각 및 이익 증가에 따른 EPS 성장(약 9%)이며 배수 확대가 필요 없다.",
+  "versusAlternatives": "KODEX 200(24개월 기준 +5.9%, 하단 -11.4%, 상단 +18.5%) 대비 기준 시나리오 +22.8%(세전, 배당세 차감 시 약 +21%)로 우위다. 배수 확대 없이도 +18.6%다. 하단(-14.3%)은 ETF 하단과 비슷하지만, 통신주는 시장 하락과 상관이 낮아 두 하단이 동시에 실현될 가능성은 낮다. 참조 포트폴리오는 KODEX 200에 93.4%를 담고 있다. KODEX 200 내 LGU+ 비중은 패킷에 없어 미확인이며, 시가총액 순위상 1% 미만의 작은 비중으로 추정한다. 직접 보유는 지수 대비 저베타·고배당 분산 효과가 있다. 통신 경쟁사 대비로는 SKT(2025년 해킹 후 환원 축소, 성장 민감도 높음), KT(배당·환원 수익률 유사, 2026년 과징금 539억원 확정)와 비교해 비슷한 환원 수익률에 AIDC 성장 노출을 더한다. 대신 수사 리스크는 미해소다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "614be14456f8c77eb84d554cc8392a8978970c97d86e493f2d66a9169e15fb70",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "KODEX 200 (069500)"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.058716886692585235,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.11411165714506638,
+     "bull": 0.18534625964502982,
+     "months": 24,
+     "ticker": "069500.KS"
+    },
+    {
+     "base": 0.023265,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.01692,
+     "bull": 0.02961,
+     "months": 24,
+     "ticker": "CASH_KRW"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "KR_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "operatingCashYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "earningsYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "TELECOM_UTILITY",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 15460.0,
+    "currency": "KRW",
+    "date": "2026-12-11",
+    "source": "naver fchart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 100000000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "069500.KS",
+      "weight": 0.934036
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "614be14456f8c77eb84d554cc8392a8978970c97d86e493f2d66a9169e15fb70",
+  "industryMethod": "TELECOM_UTILITY",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "LG유플러스",
+  "priceRef": {
+   "close": 15460.0,
+   "currency": "KRW",
+   "date": "2026-12-11",
+   "source": "naver fchart daily"
+  },
+  "region": "KR",
+  "schema": "analysis-packet-v5",
+  "ticker": "032640.KS"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records-noknowledge/032640.KS.json",
+  "fullRecordSha256": "970bf04e39640ca8ea13034760029befeca4a9ef9aa9e054afa51ad60fed7378",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "ab9933e42f6d0b0f95b5f06342338232ffd47bf7a52ae79ce7ce5d08f6ec41d8",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"032640.KS\",\"name\":\"LG유플러스\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":15460,\"currency\":\"KRW\"},\"industryMethod\":\"TELECOM_UTILITY: 지배주주 EPS×forward P/E를 주 지표로 쓰고, 배당 지속성(별도 순이익 대비 환원율), 순차입금 비율, 설비투자(5G·AIDC) 부담을 함께 본다. P/E는 지분 배수이므로 순차입금을 다시 더하거나 빼지 않는다(netCashPerShare=null). EV/EBITDA는 리스·설비투자 차이 때문에 보조 지표로만 쓴다.\",\"mechanism\":\"무선(MNO 2,305만 회선, 5G 핸드셋 비중 85.5%)과 스마트홈(인터넷·IPTV)의 가입자 기반 정기 요금이 매출의 대부분이다. 성장은 기업 인프라, 특히 AIDC(코로케이션·DBO)에서 나온다. 이익은 마케팅비·인건비·감가상각의 통제로 결정된다. 2026년 3분기 연결 서비스수익은 3조1,021억원(-0.5% YoY), 영업이익은 2,976억원(+84.1%, 2025년 3분기 희망퇴직 비용 약 1,500억원의 기저효과)이었다. AIDC 매출은 1,317억원(+27.7%)이었다.\",\"chain\":\"요금 인상 여력이 제한된 성숙 통신 매출(+0~2%) → 인건비·마케팅비 안정화로 마진 회복(TTM 영업이익 1.08조원) → AIDC(파주 200MW, 1동 50MW 2027년 6월 가동) 매출 증가. 다만 설비투자 증가(3분기 별도 CAPEX +30.1%)와 감가상각이 순이익 증가를 일부 상쇄한다 → 별도 순이익 40% 이상 배당과 자사주 매입·소각 → 주당 배당 증가(2025년 660원 → 2026년 중간 270원, 연 700원 추정).\",\"industryStructure\":\"SKT·KT·LGU+ 3사 과점에 정부 요금 규제가 있다. 번호이동 경쟁은 주기적으로 격화된다(2026년 3분기 마케팅비 +5.6%). 알뜰폰과 위성 직접통신(Starlink D2D)은 장기 위협이다. AIDC 시장은 하이퍼스케일러·GPU 수요에 의존하며 경쟁(통신 3사·SI·전문 DC사업자)이 치열하다.\",\"structuralVsCyclical\":\"통신 본업은 비경기적이고 성숙했다. 이익 개선의 대부분은 구조적 비용 절감(인력 구조조정 효과)과 2025년 일회성 비용 기저다. AIDC는 구조적 성장이지만 AI 투자 사이클에 노출된다.\",\"currentState\":\"연간 영업이익 1조원 초과를 예상한다(9개월 누적 9,144억원). 3분기 영업이익은 전분기 대비 -13.6%였다. 9월 말 부채비율은 122.7%, 순차입금비율은 49.4%다(약 4.6조원, 자기자본 9.27조원 기준 추정). 900억원 자사주 매입(2026년 8월~2027년 2월, 전량 소각 예정)이 진행 중이다. 2024~2026 밸류업 환원 계획은 2026년으로 끝나며, 2027년 이후 정책은 미공시다. 개인정보위는 서버 폐기 의혹으로 수사를 의뢰했다(2026-07-30).\",\"shareholderCash\":{\"metric\":\"연간 주주환원(배당 총액+자사주 매입) 2026E\",\"annualValue\":385000000000,\"unit\":\"KRW\",\"basis\":\"DPS 700원(중간 270원 확정, 기말 430원은 증권사 추정)×약 4.21억주 ≈ 2,950억원 + 자사주 매입 900억원. 시가총액(15,460원×4.244억주 ≈ 6.56조원) 대비 약 5.9%. 기말배당은 미확정(FUTURE_EVENT).\"},\"currentImplied\":{\"metric\":\"지배주주 EPS (forward NTM)\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":1890,\"impliedMultiple\":8.18,\"requiredToMatchEtf\":\"KODEX 200 기준 시나리오(24개월 +5.87%)와 같으려면 2028-12 말 가치가 16,368원이어야 한다. 누적 배당 약 1,480원을 빼면 주가 14,888원이 필요하다. 현재 배수 8.18배 유지 시 FY2029 EPS 1,820원(412백만 주 기준 순이익 약 7,500억원)이면 된다. 이는 FY2027 컨센서스 1,890원보다 낮으므로 이익이 소폭 줄어도 ETF 기준 수익에 도달한다. 기준 EPS 2,060원이면 배수가 7.23배까지 내려가도 ETF와 같다.\"},\"priceRequires\":\"현재가 15,460원은 FY2027 컨센서스 EPS 1,890원(2026년 5월 컨센서스, 2차 자료)의 8.2배, TTM 순이익 6,574억원의 약 10.0배, 2026E 배당수익률 약 4.5%를 반영한다. 순이익이 7,000억~8,000억원대에서 유지되고 배당이 줄지 않는다는 것 정도만 요구한다. AIDC 고성장이나 배수 확대는 요구하지 않는다.\",\"expectationGap\":\"시장은 성숙 통신 매출 정체와 AIDC 설비투자 부담(FCF 감소)을 반영해 낮은 배수를 준다. 갭은 (1) 2027년 이후 신규 환원정책이 기존 '40% 이상·최대 60%'를 유지·확대하고 자사주 소각으로 주당 지표가 연 1~2% 늘어나는 점, (2) 파주 AIDC 4개 동 모두 고객 수요를 확보했다는 회사 발언이 2027년 하반기부터 매출로 확인되는 점이다. 반대 갭으로, 패킷의 FCF 수익률 28%·OCF 수익률 58%는 레버리지(순차입금 약 4.6조원)와 리스·주파수·이자를 차감하지 않은 값이라 실제 주주 FCF 수익률은 훨씬 낮다.\",\"cyclePosition\":\"NON_CYCLICAL\",\"dilutionAndReinvestment\":\"주식보상은 미미하고 전환증권은 확인되지 않았다. 자사주 매입·소각(2025년 약 1,000억원, 2026년 5월 약 800억원 소각, 900억원 매입 진행)으로 주식 수가 연 1~2% 줄어든다고 가정한다(4.244억 → 2028년 말 약 4.12억주). 재투자 부담이 커지고 있다. 2026년 3분기 별도 CAPEX는 5,698억원(+30.1%), 9개월 누적 +17.2%이며, 회사는 2027년 투자 증가를 예고했다(파주 AIDC 200MW, 2028년까지 순차 개소). 일부 DBO는 외부 자산운용사 자본을 쓴다. 감가상각 증가로 FY2027~28 순이익 증가폭이 제한된다고 가정한다. 주파수 재할당 대가도 현금 유출 요인이다(금액 미확인).\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":1700,\"multiple\":7.0,\"multipleBasis\":\"LGU+ forward P/E 하단(약 7배, 2차 자료 기반 추정 범위 7~11배). 규제·수사 리스크와 설비투자 부담이 겹칠 때의 배수.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1360,\"impliedPrice\":11900,\"impliedTotalReturn\":-0.1429,\"assumptions\":\"순이익 약 7,000억원/4.12억주. 무선 경쟁 재격화로 서비스수익 역성장, AIDC 가동 지연·공실, 감가상각 증가, 수사 결과에 따른 제재·소송비용(일회성). DPS 동결(2026 기말 410, 2027 중간 270·기말 410, 2028 중간 270). P/E 접근이라 순차입금은 별도로 가감하지 않음. 세전.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":2060,\"multiple\":8.5,\"multipleBasis\":\"현재 FY2027 forward P/E 8.2배 근처, 2차 자료 기반 추정 역사 범위(7~11배) 중간 하단. 현대차증권의 목표 PER 10배(2025-11)보다 보수적.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1480,\"impliedPrice\":17510,\"impliedTotalReturn\":0.2283,\"assumptions\":\"순이익 FY2027 약 7,900억원(2026-05 컨센서스 7,885억원) → FY2029 약 8,500억원(4.12억주, EPS 2,060). 서비스수익 +1~2%, AIDC 파주 1~2동 가동, 비용 통제 유지. DPS 2026 기말 430, 2027 중간 290·기말 460, 2028 중간 300. 배당세 15.4% 차감 시 약 +21%.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":2350,\"multiple\":10.0,\"multipleBasis\":\"역사 범위 상단, 증권사 목표 PER 10배와 동일. 2027년 이후 환원율 상향과 금리 하락 시 통신주 재평가를 반영.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1570,\"impliedPrice\":23500,\"impliedTotalReturn\":0.6216,\"assumptions\":\"순이익 약 9,700억원. AIDC 200MW 대부분 계약 가동, 무선 경쟁 완화, 신규 환원정책에서 환원율 상향(자사주 소각 확대). DPS 2026 기말 440, 2027 중간 300·기말 500, 2028 중간 330.\"}],\"horizonView\":{\"6\":\"2026년 기말배당(약 430원 추정)과 2027년 이후 신규 환원정책 발표(2027년 2월 전후 예상)가 주가를 좌우한다. 이익 지표 변화는 작다.\",\"12\":\"FY2026 실적 확정(영업이익 1조원 초과 여부), 파주 1동(2027-06) 가동과 설비투자 규모가 FY2028 이익 경로를 결정한다.\",\"24\":\"기준 시나리오 +22.8%(세전) 대 KODEX 200 기준 +5.9%. 배당과 주식 수 감소만으로도 ETF를 앞선다. 최적 기간이다.\",\"36\":\"파주 4개 동(2028) 매출화가 완성되는 시점이다. 다만 설비투자 회수와 감가상각 상쇄가 불확실하다.\",\"60\":\"성숙 통신과 위성 직접통신 등 기술 대체 위험 때문에 장기 배수 확대 근거가 약하다. 배당 복리에 의존한다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"연결 서비스수익 YoY 성장률(분기)\",\"comparator\":\"<\",\"threshold\":-1.5,\"unit\":\"%\",\"source\":\"LG유플러스 분기 실적 발표/DART\",\"checkAt\":\"2027-02 (4Q26 실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":-0.5,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F2\",\"metric\":\"FY2026 연간 DPS(중간+기말)\",\"comparator\":\"<\",\"threshold\":660,\"unit\":\"KRW/주\",\"source\":\"이사회 결산배당 공시(DART)\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F3\",\"metric\":\"AIDC 분기 매출 YoY 성장률\",\"comparator\":\"<\",\"threshold\":10,\"unit\":\"%\",\"source\":\"LG유플러스 분기 실적 발표\",\"checkAt\":\"2027-05 (1Q27 실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":27.7,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F4\",\"metric\":\"연결 순차입금비율\",\"comparator\":\">\",\"threshold\":70,\"unit\":\"%\",\"source\":\"LG유플러스 분기 실적 발표/DART\",\"checkAt\":\"매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":49.4,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F5\",\"metric\":\"FY2027 연결 영업이익\",\"comparator\":\"<\",\"threshold\":950000000000,\"unit\":\"KRW\",\"source\":\"FY2027 실적 발표/DART\",\"checkAt\":\"2028-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"2027년 이후 환원정책이 '별도 순이익 40% 이상 배당 + 자사주로 최대 60%'를 유지하거나 상향하고 소각을 명시\",\"파주 AIDC 1동(50MW) 2027년 6월 정상 가동 및 장기 계약 공시\",\"4분기 무선 경쟁 완화(회사 발언)로 마케팅비가 전년 수준 이하\",\"금리 하락에 따른 배당주 재평가\"],\"risks\":[\"개인정보위의 서버 폐기 의혹 수사의뢰(2026-07-30). 경찰 수사 결과에 따른 형사·행정 제재, 집단소송, 평판 손실(사건형, FUTURE_EVENT). 개보위가 추진하는 '증거 은닉·폐기 시 매출 3% 과징금' 개정안이 소급 적용되면 약 4,500억원 규모가 된다(소급 여부 불확실).\",\"AIDC 설비투자 확대로 FCF 감소와 배당 여력 압박. 감가상각이 이익 증가를 상쇄.\",\"무선 번호이동 경쟁 재격화, 정부 요금 인하 압력.\",\"2026년 3분기 이익률 9.6%는 비용 기저효과를 포함하며, 직전 분기 대비 -13.6%였다.\",\"위성 직접통신 등 장기 대체 기술.\",\"2024~2026 환원 계획 종료 후 신규 정책이 약할 가능성.\"],\"versusAlternatives\":\"KODEX 200(24개월 기준 +5.9%, 하단 -11.4%, 상단 +18.5%) 대비 기준 시나리오 +22.8%(세전, 배당세 차감 시 약 +21%)로 우위다. 배수 확대 없이도 +18.6%다. 하단(-14.3%)은 ETF 하단과 비슷하지만, 통신주는 시장 하락과 상관이 낮아 두 하단이 동시에 실현될 가능성은 낮다. 참조 포트폴리오는 KODEX 200에 93.4%를 담고 있다. KODEX 200 내 LGU+ 비중은 패킷에 없어 미확인이며, 시가총액 순위상 1% 미만의 작은 비중으로 추정한다. 직접 보유는 지수 대비 저베타·고배당 분산 효과가 있다. 통신 경쟁사 대비로는 SKT(2025년 해킹 후 환원 축소, 성장 민감도 높음), KT(배당·환원 수익률 유사, 2026년 과징금 539억원 확정)와 비교해 비슷한 환원 수익률에 AIDC 성장 노출을 더한다. 대신 수사 리스크는 미해소다.\",\"status\":\"SUPPORT\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"2026년 결산배당(기말 DPS) 및 2027년 이후 주주환원 정책 발표. 정책 약화 시 base→bear 재조정, 비중 판단 재료.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-28\"},{\"text\":\"서버 폐기 의혹 경찰 수사 결과와 제재 수준. 하방과 비중 판단 재료이며 매수 차단 조건은 아님.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-12-31\"},{\"text\":\"9월 말 순차입금(순차입금비율 49.4%는 언론 보도 수치)과 FY2026 연간 설비투자 금액을 DART 3분기 보고서(접수 20261116000347) 원문으로 대조\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-01-15\"}],\"cluster\":\"KR_TELECOM_DIVIDEND\",\"horizon\":\"24M (2026-12 ~ 2028-12)\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02 초(예정, 미확정)\",\"event\":\"4Q26 실적 발표, 결산배당 결정, 2027년 이후 주주환원 정책 공개 여부\"},\"sources\":[{\"title\":\"LG유플러스 2026년 3분기 실적 발표 (LG 뉴스룸 보도자료)\",\"url\":\"https://www.lg.co.kr/media/release/30748\",\"publisher\":\"LG\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"DART 분기보고서 (접수번호 20261116000347, 패킷 제공)\",\"url\":\"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000347\",\"publisher\":\"금융감독원 DART\",\"published\":\"2026-11-16\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"LG유플러스 배당 정보 (IR)\",\"url\":\"https://www.lguplus.com/about/ko/investing/stock-info/dividend-information\",\"publisher\":\"LG유플러스\",\"published\":\"2026\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"LGU+, 3분기 영업익 84%↑…\\\"내년 AI 투자 더 늘린다\\\"(종합)\",\"url\":\"https://www.ddaily.co.kr/page/view/2026110417345291707\",\"publisher\":\"디지털데일리\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LGU+, 3분기 영업익 2976억원…AIDC·기업인프라가 견인\",\"url\":\"https://www.ddaily.co.kr/page/view/2026110410163008826\",\"publisher\":\"디지털데일리\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"IBK투자증권, LG유플러스 목표가 2만2000원 상향\",\"url\":\"https://www.ppss.kr/news/articleView.html?idxno=319176\",\"publisher\":\"ppss\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG유플러스 2025년 기말배당 410원 결정\",\"url\":\"https://dealsite.co.kr/articles/155732\",\"publisher\":\"딜사이트\",\"published\":\"2026-01-26\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG유플러스 기업분석 리포트(컨센서스 표: 2027 순이익 7,885억원, EPS 1,890원)\",\"url\":\"https://stock.pstatic.net/stock-research/company/57/20260528_company_530556000.pdf\",\"publisher\":\"증권사 리서치(네이버 금융)\",\"published\":\"2026-05-28\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"SK證, LG유플러스 올해 영업익 사상 최대 전망⋯주주환원도 기대 이상\",\"url\":\"https://www.etoday.co.kr/news/view/2611969\",\"publisher\":\"이투데이\",\"published\":\"2026-08\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG Uplus: Active Shareholder Returns and Anticipated Data Center Growth [Click e-Stock]\",\"url\":\"https://view.asiae.co.kr/en/article/2026090215033374189\",\"publisher\":\"아시아경제\",\"published\":\"2026-09-02\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"개인정보위, '서버 폐기 의혹' LGU+ 수사 의뢰\",\"url\":\"https://www.newsis.com/view/NISX20260730_0003729305\",\"publisher\":\"뉴시스\",\"published\":\"2026-07-30\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"개인정보위, 1만6647명 개인정보 유출 KT에 과징금 540억\",\"url\":\"https://www.mt.co.kr/tech/2026/07/30/2026073007400264953\",\"publisher\":\"머니투데이\",\"published\":\"2026-07-30\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LGU+, 해킹 은폐 의혹 리스크 첫 언급…경영 부담 가능성 공시\",\"url\":\"https://www.ddaily.co.kr/page/view/2026012117453024359\",\"publisher\":\"디지털데일리\",\"published\":\"2026-01-21\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"[Click e-Stock] LG Uplus Expected to Maintain Solid Stock Performance (현대차증권 목표 PER 10배 언급)\",\"url\":\"https://www.asiae.co.kr/en/article/2025110608441236323\",\"publisher\":\"아시아경제\",\"published\":\"2025-11-06\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) FY2027 컨센서스 EPS 1,890원은 2026-05-28 자료이며, 3분기 실적 후 최신 컨센서스는 확인하지 못했다(증권사 PDF 판독 실패). (2) 순차입금 약 4.6조원은 언론 보도의 순차입금비율 49.4%×자기자본으로 추정했고 원문 미대조다. (3) 패킷 capex 1.795조원의 기간 정의(TTM 여부, 무형자산·주파수 포함 여부)가 불명확하다. 리스 원금·이자·주파수 대가를 차감하지 않아 FCF 수익률 28%는 과대 평가로 본다. (4) 2026 기말 DPS 430원은 증권사 추정이다. (5) forward P/E 역사 범위 7~11배는 원천 시계열로 확인하지 않은 분석가 추정이다. (6) 수사 결과·과징금 규모와 개정 법 소급 여부는 미지수다. (7) 2027년 설비투자 규모가 미공시다. (8) KODEX 200 내 LGU+ 비중이 미확인이다. (9) 시나리오 수익률은 세전이고, ETF 비교치는 세후·비용 반영 기준이라 엄밀히 같은 기준이 아니다(배당세 반영 시 기준 시나리오 약 +21%).\",\"changesVsPrior\":\"이전 판단 없음(priorThesis null). 최초 분석.\",\"discovery\":{\"routes\":[\"KR_VALUE\"],\"whyDiscovered\":\"업종 내 OCF 수익률(58.1%)과 FCF 수익률(28.3%) 1위, 이익수익률(10.9%) 85.7백분위로 발견됐다. 이 값들이 실제로 뜻하는 바: OCF는 감가상각이 큰 통신업 특성상 EBITDA에 가까워 시가총액 대비 크게 나오고, 순차입금 약 4.6조원(시가총액의 약 70%)의 레버리지를 무시한 지분 기준 비율이다. FCF는 리스 원금·이자·주파수 대가·무형자산 투자를 차감하지 않은 값(qualification 명시)이고 AIDC 설비투자 증가 전이라 지속성이 낮다. 순이익 증가(earningsChangeToCap 5.7%)는 2025년 3분기 희망퇴직 비용(약 1,500억원) 기저가 큰 몫을 하는 일회성 성격이다. 따라서 정량 순위는 분석할 이유이지 매수 근거가 아니다. 판단은 forward EPS 8.2배와 배당 4.5%에 근거한다.\"},\"knowledgeApplied\":[],\"valueWithoutRerating\":\"현재 forward P/E 8.18배를 유지하면 FY2029 EPS 2,060원 × 8.18 = 16,851원에 누적 배당 1,480원을 더해 24개월 +18.6%(세전, 배당세 차감 시 약 +17%)다. KODEX 200 기준 시나리오 +5.9%보다 약 11~13%p 높다. 수익원은 배당(약 9.6%)과 자사주 소각 및 이익 증가에 따른 EPS 성장(약 9%)이며 배수 확대가 필요 없다.\",\"peerComparison\":\"이익수익률 기준: LGU+ 10.9%(패킷, 12-01 가격), 현재가 기준 약 10.0%. 패킷 동종 분류의 LG CNS(064400) 6.2%, 엔씨소프트(036570) 7.6%, 하이브(352820) -3.9%와 비교하면 가장 높다. 다만 이들은 IT서비스·게임·엔터라 사업 비교는 제한적이다. LG CNS는 12-1 모멘텀 +24.5%로 AI·DC 성장을 높은 배수로 반영받고, LGU+는 같은 AIDC 테마를 통신 저배수로 보유한다. 통신 직접 경쟁사와의 2026E 주주환원수익률 비교(2026년 상반기 증권사 2곳, 2차 자료): 한 곳은 SKT 3.7%·KT 6.4%·LGU+ 6.3%, 다른 곳은 SKT 6.6%·KT 7.1%·LGU+ 5.4%로 KT와 비슷한 수준이다. LGU+가 KT보다 나은 점은 AIDC 성장 노출(매출 +27.7%)과 이미 확정된 과징금 같은 제재가 없다는 점이다. 못한 점은 수사가 미해소라 규제 결과의 불확실성이 크고, 레버리지(순차입금비율 49.4%)와 AIDC 설비투자 부담이 있다는 점이다.\"}",
+ "rawResponseSha256": "73f31f6827c0edd8ec19e8ada1f72e491d3bbef1555d6157a3f59d04e65650cb",
+ "runner": "claude-cli headless, web tools only, turns=17, reportedCostUsd=0.8227545",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T11:13:53+00:00",
+ "ticker": "032640.KS",
+ "valid": true
+}

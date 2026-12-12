@@ -1,0 +1,268 @@
+{
+ "facts": [
+  {
+   "ticker": "AMZN",
+   "factId": "AMZN:20261204:CONVERTIBLE_CLOSE",
+   "kind": "CURRENT_FACT",
+   "definition": "Closed notes, no optional tranche assumed.",
+   "unit": "USD, percentages as ratios",
+   "period": "2026-12-04",
+   "availableOn": "2026-12-04",
+   "checkedOn": "2026-12-12",
+   "status": "VERIFIED",
+   "value": {
+    "principal": 13000000000.0,
+    "proceedsBeforeCappedCall": 12960000000.0,
+    "annualCoupon": 0.0075,
+    "maturity": "2030-01-15"
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_8k.htm",
+   "checkedBy": "Codex original issuer filing"
+  },
+  {
+   "ticker": "AMZN",
+   "factId": "AMZN:20261201:CONVERTIBLE_TERMS",
+   "kind": "CURRENT_FACT",
+   "definition": "Priced capped call and conversion terms; principal settled in cash.",
+   "unit": "USD, percentages as ratios",
+   "period": "2026-12-01",
+   "availableOn": "2026-12-01",
+   "checkedOn": "2026-12-12",
+   "status": "VERIFIED",
+   "value": {
+    "callCost": 1385000000.0,
+    "initialConversionPrice": 341.23,
+    "cappedCallCapPrice": 524.96,
+    "conversionSharesPer1000": 2.9306
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_ex99-2.htm",
+   "checkedBy": "Codex original issuer filing"
+  },
+  {
+   "ticker": "AMZN",
+   "factId": "AMZN:20261030:CAPEX_AND_CASH",
+   "kind": "CURRENT_FACT",
+   "definition": "Nine-month operating cash and gross purchases of property and equipment. FY capex is management guidance.",
+   "unit": "USD, percentages as ratios",
+   "period": "2026-09-30",
+   "availableOn": "2026-10-30",
+   "checkedOn": "2026-12-12",
+   "status": "VERIFIED",
+   "value": {
+    "cfo9m": 113841000000.0,
+    "grossPPEPurchases9m": 175670000000.0,
+    "sbc9m": 15476000000.0,
+    "guidedFY26CashCapexApprox": 220000000000.0
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+   "checkedBy": "Codex original issuer filing"
+  },
+  {
+   "ticker": "005930.KS",
+   "factId": "005930.KS:20261209:MOD_MERGER",
+   "kind": "CURRENT_FACT",
+   "definition": "Definitive cash agreement; conditional closing; equity consideration not enterprise value.",
+   "unit": "USD, percentages as ratios",
+   "period": "2026-12-08",
+   "availableOn": "2026-12-09",
+   "checkedOn": "2026-12-12",
+   "status": "VERIFIED",
+   "value": {
+    "equityOfferPerShare": 267.35,
+    "cashEquityValueApprox": 14500000000.0,
+    "conditionalTerminationFeeInEitherDirection": 525000000.0,
+    "financingCondition": false,
+    "CFIUSCondition": true,
+    "outsideDate": "2027-12-08",
+    "conditionalExtension": "2028-06-08"
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/67347/000110465926135799/tm2631533d1_8k.htm",
+   "checkedBy": "Codex original issuer filing"
+  },
+  {
+   "ticker": "MOD",
+   "factId": "MOD:20261209:MOD_MERGER",
+   "kind": "CURRENT_FACT",
+   "definition": "Definitive cash agreement; conditional closing; equity consideration not enterprise value.",
+   "unit": "USD, percentages as ratios",
+   "period": "2026-12-08",
+   "availableOn": "2026-12-09",
+   "checkedOn": "2026-12-12",
+   "status": "VERIFIED",
+   "value": {
+    "equityOfferPerShare": 267.35,
+    "cashEquityValueApprox": 14500000000.0,
+    "conditionalTerminationFeeInEitherDirection": 525000000.0,
+    "financingCondition": false,
+    "CFIUSCondition": true,
+    "outsideDate": "2027-12-08",
+    "conditionalExtension": "2028-06-08"
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/67347/000110465926135799/tm2631533d1_8k.htm",
+   "checkedBy": "Codex original issuer filing"
+  },
+  {
+   "ticker": "MOD",
+   "factId": "MOD:20261104:CASH_CONVERSION",
+   "kind": "CURRENT_FACT",
+   "definition": "Reported first six months include Performance Technologies; divestiture closed October 1. Standalone post-spin cash flow is not this figure.",
+   "unit": "USD, percentages as ratios",
+   "period": "2026-09-30",
+   "availableOn": "2026-11-04",
+   "checkedOn": "2026-12-12",
+   "status": "VERIFIED",
+   "value": {
+    "operatingCashSixMonths": -57100000.0,
+    "capexSixMonths": 88500000.0,
+    "totalLongTermDebtAtQuarterEnd": 677400000.0,
+    "cash": 150600000.0,
+    "dataCenterQuarterSales": 439700000.0,
+    "priorDataCenterQuarterSales": 225000000.0,
+    "dataCenterSixMonthGrossMargin": 0.199
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/67347/000110465926122523/mod-20260930x10q.htm",
+   "checkedBy": "Codex original issuer filing"
+  },
+  {
+   "ticker": "AVGO",
+   "factId": "AVGO:20261209:FY26_OWNER_BRIDGE",
+   "kind": "CURRENT_FACT",
+   "definition": "FY cash and stock compensation; Q1 is guidance. Owner cash proxy subtracts stock compensation from issuer FCF.",
+   "unit": "USD, percentages as ratios",
+   "period": "2026-11-01",
+   "availableOn": "2026-12-09",
+   "checkedOn": "2026-12-12",
+   "status": "VERIFIED",
+   "value": {
+    "fyRevenue": 106531000000.0,
+    "fyFCF": 45281000000.0,
+    "fySBC": 8328000000.0,
+    "q4AIRevenue": 22300000000.0,
+    "q1GuidedAIRevenue": 26000000000.0,
+    "q1GuidedTotalRevenue": 38700000000.0,
+    "q4GAAPDilutedShares": 4882000000.0,
+    "declaredQuarterDividend": 0.72
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm",
+   "checkedBy": "Codex original issuer filing"
+  },
+  {
+   "ticker": "MRVL",
+   "factId": "MRVL:20261201:MERGER_AND_OWNER",
+   "kind": "CURRENT_FACT",
+   "definition": "Fixed Lumentum exchange ratio and 9m cash flow. Annualization and synergies are separate judgments.",
+   "unit": "USD, percentages as ratios",
+   "period": "2026-10-31",
+   "availableOn": "2026-12-01",
+   "checkedOn": "2026-12-12",
+   "status": "VERIFIED",
+   "value": {
+    "sharesPerLITE": 4.5,
+    "estimatedFormerLiteOwnership": 0.33,
+    "conditionalMRVLRegulatoryFee": 3200000000.0,
+    "cfo9m": 2019800000.0,
+    "capex9m": 463900000.0,
+    "sbc9m": 833200000.0
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm",
+   "checkedBy": "Codex original issuer filing"
+  },
+  {
+   "ticker": "CRDO",
+   "factId": "CRDO:20261202:END_CUSTOMER",
+   "kind": "CURRENT_FACT",
+   "definition": "Anonymous end customer, manufacturing commitments, and cash flow; customer identity unknown.",
+   "unit": "USD, percentages as ratios",
+   "period": "2026-10-31",
+   "availableOn": "2026-12-02",
+   "checkedOn": "2026-12-12",
+   "status": "VERIFIED",
+   "value": {
+    "largestEndCustomer3m": 0.51,
+    "precedingYearSameQuarter": 0.16,
+    "largestEndCustomer6m": 0.4,
+    "productPurchaseCommitments": 302155000.0,
+    "cfo6m": 242960000.0,
+    "capex6m": 38180000.0,
+    "sbc6m": 189950000.0,
+    "dustNetCash": 735600000.0
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm",
+   "checkedBy": "Codex original issuer filing"
+  },
+  {
+   "ticker": "CRDO",
+   "factId": "CRDO:20261201:GAAP_OUTLOOK",
+   "kind": "CURRENT_FACT",
+   "definition": "Fiscal Q2 actual plus management GAAP ranges for fiscal Q3.",
+   "unit": "USD, percentages as ratios",
+   "period": "2026-10-31",
+   "availableOn": "2026-12-01",
+   "checkedOn": "2026-12-12",
+   "status": "VERIFIED",
+   "value": {
+    "salesQ2": 540200000.0,
+    "grossMarginQ2": 0.639,
+    "salesQ3Guidance": [
+     645000000.0,
+     655000000.0
+    ],
+    "grossMarginQ3Guidance": [
+     0.62,
+     0.64
+    ],
+    "operatingExpensesQ3Guidance": [
+     204000000.0,
+     209000000.0
+    ]
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm",
+   "checkedBy": "Codex original issuer filing"
+  },
+  {
+   "ticker": "VRT",
+   "factId": "VRT:20261028:WORKING_CAPITAL",
+   "kind": "CURRENT_FACT",
+   "definition": "9m operating cash flow benefited from trade working capital, primarily deferred revenue.",
+   "unit": "USD, percentages as ratios",
+   "period": "2026-09-30",
+   "availableOn": "2026-10-28",
+   "checkedOn": "2026-12-12",
+   "status": "VERIFIED",
+   "value": {
+    "cfo9m": 2660600000.0,
+    "capex9m": 425000000.0,
+    "capitalizedSoftware9m": 5300000.0,
+    "sbc9m": 50500000.0,
+    "tradeWorkingCapitalCashInflow9m": 540500000.0
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/vrt-20260930.htm",
+   "checkedBy": "Codex original issuer filing"
+  },
+  {
+   "ticker": "POWL",
+   "factId": "POWL:20261117:BACKLOG_ADVANCES",
+   "kind": "CURRENT_FACT",
+   "definition": "Fixed-price backlog, scheduled recognition, customer cash advances and annual cash.",
+   "unit": "USD, percentages as ratios",
+   "period": "2026-09-30",
+   "availableOn": "2026-11-17",
+   "checkedOn": "2026-12-12",
+   "status": "VERIFIED",
+   "value": {
+    "fyRevenue": 1256246000.0,
+    "fyEBIT": 264990000.0,
+    "fyNetIncome": 220980000.0,
+    "backlog": 2700000000.0,
+    "expectedNext12mBacklogRecognition": 1300000000.0,
+    "dataCenterAwardLowerBound": 900000000.0,
+    "netContractCashInflow": 284199000.0,
+    "cfo": 433690000.0,
+    "capex": 18460000.0,
+    "sbc": 6790000.0
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm",
+   "checkedBy": "Codex original issuer filing"
+  }
+ ]
+}

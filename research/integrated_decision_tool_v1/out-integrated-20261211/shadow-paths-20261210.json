@@ -1,0 +1,2371 @@
+{
+ "asOf": "2026-12-10",
+ "capital": {
+  "KR": 100000000,
+  "US": 30000
+ },
+ "comparability": "same date, same prices, same costs. D sees no repository and no research; E sees both. AI contamination: neither path is a historical test; only forward value is evidence.",
+ "comparisons": {
+  "knowledgeIncrement": "E vs E_MINUS_KNOWLEDGE: same tickers, prompt, validator, allocation policy and budget per asset; only the research packet differs",
+  "totalPolicy": "A, B, C, D (free-form general AI) and E are whole policies; their gap mixes knowledge, budget, universe and risk conventions"
+ },
+ "costModel": "portfolio.cost_rates (dated KR sell tax, ETF exemption, REALISTIC_COSTS)",
+ "evidenceClass": "PROSPECTIVE_SHADOW_NOT_RECORDED_TO_LEDGER",
+ "generalAiBudgetedRecord": {
+  "budget": "BUDGETED_400_TURNS",
+  "parsed": {
+   "KR": [
+    {
+     "name": "삼성전자",
+     "reason": "18.24만 원으로 6월 고점의 약 절반입니다. 2027년 영업이익 컨센서스(약 600조 원 이상)를 넣으면 PER은 2~3배에 불과합니다. 2028년에 메모리 업황이 꺾이는 경우를 가정해도 쌓이는 이익과 90~110조 원 규모의 주주환원이 하방을 받쳐 줍니다.",
+     "ticker": "005930.KS",
+     "weight": 0.14
+    },
+    {
+     "name": "삼성전자우",
+     "reason": "보통주보다 약 25% 싸서 배당수익률이 더 높습니다. 1월 이사회에서 우선주를 사들여 소각하면 괴리율이 좁혀질 여지도 있어, 같은 삼성전자 노출을 더 싸게 사는 방법입니다.",
+     "ticker": "005935.KS",
+     "weight": 0.1
+    },
+    {
+     "name": "SK하이닉스",
+     "reason": "122.9만 원이며 2027년 이익 기준 PER은 3배 안팎입니다. 시장은 2028년 공급과잉을 크게 반영했지만, HBM 공급계약이 2027년 물량까지 끝나 있어 위험 대비 보상이 크다고 판단합니다. 변동성 때문에 비중은 이 정도로 제한합니다.",
+     "ticker": "000660.KS",
+     "weight": 0.16
+    },
+    {
+     "name": "KB금융",
+     "reason": "3개월 동안 13% 내려 14.93만 원입니다. 2026년 결산부터 비과세 배당이 시작되고, 2027년 주주환원율은 60%대까지 오를 전망입니다. 금리 인상기에 이익이 안정적이고 반도체 비중을 상쇄하는 역할도 합니다.",
+     "ticker": "105560.KS",
+     "weight": 0.09
+    },
+    {
+     "name": "신한지주",
+     "reason": "3개월 동안 21% 내려 8.72만 원으로 은행주 중 낙폭이 가장 큽니다. PBR이 1배 아래에 있고 비과세 배당과 자사주 소각이 재평가 계기가 될 수 있습니다.",
+     "ticker": "055550.KS",
+     "weight": 0.07
+    },
+    {
+     "name": "하나금융지주",
+     "reason": "12.4만 원입니다. 2027년 현금배당이 약 13% 늘 것으로 보이고 PBR 할인이 남아 있어, 배당과 재평가를 함께 노립니다.",
+     "ticker": "086790.KS",
+     "weight": 0.05
+    },
+    {
+     "name": "우리금융지주",
+     "reason": "3.3만 원 안팎으로 은행 중 가장 저평가돼 있습니다. 이미 비과세 배당을 하고 있고 2027년 배당은 약 14% 늘 전망입니다.",
+     "ticker": "316140.KS",
+     "weight": 0.05
+    },
+    {
+     "name": "HD한국조선해양",
+     "reason": "높은 선가에 받은 수주잔고가 2027~2028년 이익으로 잡히고, 북미 LNG선 발주도 기대됩니다. 반도체와 다른 성격의 사이클이라 분산 효과가 있습니다.",
+     "ticker": "009540.KS",
+     "weight": 0.06
+    },
+    {
+     "name": "한화에어로스페이스",
+     "reason": "8월 108만 원에서 69.9만 원으로 내려와 PER 부담이 줄었습니다. 2027년 지상방산 수출 증가(+20%대)를 소량으로 담습니다.",
+     "ticker": "012450.KS",
+     "weight": 0.04
+    },
+    {
+     "name": "HD현대일렉트릭",
+     "reason": "AI 데이터센터와 전력망 투자에 따른 변압기 수요를 담습니다. 변동성이 커서 소량만 보유합니다.",
+     "ticker": "267260.KS",
+     "weight": 0.04
+    },
+    {
+     "name": "KODEX 200",
+     "reason": "코스피 선행 PER이 3~5배로 역사적 저점입니다. 개별 종목 판단이 틀릴 위험을 줄이는 저비용 핵심 바스켓입니다.",
+     "ticker": "069500.KS",
+     "weight": 0.13
+    }
+   ],
+   "US": [
+    {
+     "name": "Vanguard S&P 500 ETF",
+     "reason": "2027년 이익 기준 약 17배이고 이익 성장 전망은 15% 안팎입니다. 저비용 핵심 보유 자산이며, 매매를 줄여 해외주식 양도세(22%) 부담도 낮춥니다.",
+     "ticker": "VOO",
+     "weight": 0.27
+    },
+    {
+     "name": "NVIDIA",
+     "reason": "약 130달러로 선행 PER 9배 수준이며 매그니피센트7 중 가장 쌉니다. 하이퍼스케일러의 설비투자가 분기 2,000억 달러대로 유지되고 있어, 자체칩 경쟁과 경영진 관련 리스크를 감안해도 기대수익이 높습니다.",
+     "ticker": "NVDA",
+     "weight": 0.1
+    },
+    {
+     "name": "Taiwan Semiconductor ADR",
+     "reason": "10월 고점에서 약 30% 내려 선행 PER 15배입니다. 2027년 EPS 22달러에 20배를 적용하면 약 445달러로, AI 칩을 누가 설계하든 수혜를 받는 위치입니다.",
+     "ticker": "TSM",
+     "weight": 0.1
+    },
+    {
+     "name": "Micron Technology",
+     "reason": "선행 PER 3~4배이고 2027 회계연도 물량의 75% 이상이 가격 하한이 있는 계약으로 묶여 있습니다. 350억 달러 자사주 매입도 12월 9일부터 가능합니다. 2028년 업황 하락 위험이 있어 비중은 제한합니다.",
+     "ticker": "MU",
+     "weight": 0.07
+    },
+    {
+     "name": "Alphabet",
+     "reason": "3분기 Google Cloud 매출이 103% 늘었고 TPU 매출도 생기고 있는데 선행 PER은 19배입니다. 설비투자 때문에 잉여현금흐름이 일시적으로 마이너스지만 성장에 비해 쌉니다.",
+     "ticker": "GOOGL",
+     "weight": 0.1
+    },
+    {
+     "name": "Meta Platforms",
+     "reason": "52주 고점보다 20~25% 낮고 선행 PER은 18배입니다. 광고 현금흐름이 탄탄해 AI 투자 부담을 감당할 수 있습니다.",
+     "ticker": "META",
+     "weight": 0.07
+    },
+    {
+     "name": "Microsoft",
+     "reason": "선행 PER 23배입니다. Azure와 소프트웨어의 이익 질이 높아 포트폴리오 변동성을 낮추는 품질주 역할을 합니다.",
+     "ticker": "MSFT",
+     "weight": 0.06
+    },
+    {
+     "name": "Berkshire Hathaway B",
+     "reason": "보험과 다양한 사업을 갖고 있고 대규모 현금이 5%대 금리를 받습니다. 금리 인상기의 방어주이고, 배당이 없어 이 계좌에서는 세금 측면에서도 유리합니다.",
+     "ticker": "BRK-B",
+     "weight": 0.07
+    },
+    {
+     "name": "iShares 0-3 Month Treasury Bond ETF",
+     "reason": "연준이 금리를 올리는 중이라 약 4% 금리를 받으며 원금을 지키고, 반도체가 다시 급락할 때 추가 매수할 자금 역할을 합니다.",
+     "ticker": "SGOV",
+     "weight": 0.08
+    },
+    {
+     "name": "iShares 7-10 Year Treasury Bond ETF",
+     "reason": "10년물이 5% 안팎이라 이자수익이 충분합니다. 경기가 침체로 가면 주식 손실을 일부 상쇄합니다.",
+     "ticker": "IEF",
+     "weight": 0.05
+    }
+   ],
+   "analysed": [
+    {
+     "baseReturn": 0.6,
+     "horizonMonths": 36,
+     "ticker": "005930.KS",
+     "verdict": "비중확대: 2027년 이익 기준 PER 2~3배, 업황이 꺾여도 누적 이익과 주주환원으로 하방 방어"
+    },
+    {
+     "baseReturn": 0.7,
+     "horizonMonths": 36,
+     "ticker": "005935.KS",
+     "verdict": "비중확대: 괴리율 25% 축소와 고배당"
+    },
+    {
+     "baseReturn": 0.5,
+     "horizonMonths": 36,
+     "ticker": "000660.KS",
+     "verdict": "비중확대: 2028년 공급과잉을 과하게 반영, 변동성이 커 비중은 제한"
+    },
+    {
+     "baseReturn": 0.45,
+     "horizonMonths": 36,
+     "ticker": "105560.KS",
+     "verdict": "매수: 비과세 배당과 주주환원율 60%대 전망"
+    },
+    {
+     "baseReturn": 0.45,
+     "horizonMonths": 36,
+     "ticker": "055550.KS",
+     "verdict": "매수: 낙폭 과대, PBR 1배 미만"
+    },
+    {
+     "baseReturn": 0.45,
+     "horizonMonths": 36,
+     "ticker": "086790.KS",
+     "verdict": "매수: 배당 증가와 재평가"
+    },
+    {
+     "baseReturn": 0.5,
+     "horizonMonths": 36,
+     "ticker": "316140.KS",
+     "verdict": "매수: 최저 밸류에이션, 비과세 배당 시행 중"
+    },
+    {
+     "baseReturn": 0.45,
+     "horizonMonths": 36,
+     "ticker": "091170.KS",
+     "verdict": "대안: 은행 개별종목 직접 보유로 대체"
+    },
+    {
+     "baseReturn": 0.3,
+     "horizonMonths": 36,
+     "ticker": "009540.KS",
+     "verdict": "소량 매수: 고선가 수주잔고가 이익으로 반영"
+    },
+    {
+     "baseReturn": 0.25,
+     "horizonMonths": 36,
+     "ticker": "012450.KS",
+     "verdict": "소량 매수: 조정 후 PER 부담 완화"
+    },
+    {
+     "baseReturn": 0.2,
+     "horizonMonths": 36,
+     "ticker": "267260.KS",
+     "verdict": "소량 매수: 성장은 좋지만 밸류에이션이 높음"
+    },
+    {
+     "baseReturn": 0.4,
+     "horizonMonths": 36,
+     "ticker": "069500.KS",
+     "verdict": "핵심 보유: 지수 선행 PER이 역사적 저점"
+    },
+    {
+     "baseReturn": 0.6,
+     "horizonMonths": 36,
+     "ticker": "NVDA",
+     "verdict": "비중확대: 선행 PER 9배"
+    },
+    {
+     "baseReturn": 0.4,
+     "horizonMonths": 36,
+     "ticker": "TSM",
+     "verdict": "매수: 2027년 EPS 22달러 × 20배"
+    },
+    {
+     "baseReturn": 0.3,
+     "horizonMonths": 36,
+     "ticker": "MU",
+     "verdict": "소량 매수: 3~4배로 싸지만 사이클 위험"
+    },
+    {
+     "baseReturn": 0.25,
+     "horizonMonths": 36,
+     "ticker": "AVGO",
+     "verdict": "보류: 실적 발표 직전이고 선행 PER 24배 이상"
+    },
+    {
+     "baseReturn": 0.35,
+     "horizonMonths": 36,
+     "ticker": "GOOGL",
+     "verdict": "매수: 클라우드 고성장 대비 19배"
+    },
+    {
+     "baseReturn": 0.35,
+     "horizonMonths": 36,
+     "ticker": "META",
+     "verdict": "매수: 18배, 고점 대비 하락"
+    },
+    {
+     "baseReturn": 0.3,
+     "horizonMonths": 36,
+     "ticker": "MSFT",
+     "verdict": "보유: 품질주, 23배"
+    },
+    {
+     "baseReturn": 0.25,
+     "horizonMonths": 36,
+     "ticker": "AMZN",
+     "verdict": "보류: 24배로 상대적으로 비쌈"
+    },
+    {
+     "baseReturn": 0.05,
+     "horizonMonths": 36,
+     "ticker": "AAPL",
+     "verdict": "제외: 선행 PER 36배인데 메모리 원가 부담"
+    },
+    {
+     "baseReturn": -0.2,
+     "horizonMonths": 36,
+     "ticker": "TSLA",
+     "verdict": "제외: 선행 PER 170배 이상"
+    },
+    {
+     "baseReturn": 0.1,
+     "horizonMonths": 36,
+     "ticker": "LLY",
+     "verdict": "제외: 선행 PER 28배 이상, 기대가 이미 반영"
+    },
+    {
+     "baseReturn": 0.25,
+     "horizonMonths": 36,
+     "ticker": "UNH",
+     "verdict": "보류: 규제 리스크, 버크셔도 지분 전량 매도"
+    },
+    {
+     "baseReturn": 0.25,
+     "horizonMonths": 36,
+     "ticker": "BRK-B",
+     "verdict": "매수: 고금리 환경의 방어주"
+    },
+    {
+     "baseReturn": 0.28,
+     "horizonMonths": 36,
+     "ticker": "VOO",
+     "verdict": "핵심 보유: 2027년 이익 기준 17배"
+    },
+    {
+     "baseReturn": 0.12,
+     "horizonMonths": 36,
+     "ticker": "SGOV",
+     "verdict": "현금 대용: 약 4% 금리"
+    },
+    {
+     "baseReturn": 0.15,
+     "horizonMonths": 36,
+     "ticker": "IEF",
+     "verdict": "소량: 10년물 5% 금리, 침체 시 헤지"
+    }
+   ],
+   "cashWeight": {
+    "KR": 0.07,
+    "US": 0.03
+   },
+   "sources": [
+    "https://www.hankyung.com/article/2026120858841",
+    "https://gukjenews.com/news/articleView.html?idxno=3777027",
+    "https://www.fool.com/investing/2026/12/06/nvidia-is-now-the-cheapest-of-the-magnificent-seven-stocks-is-this-a-once-in-a-generation-buying-opportunity/",
+    "https://www.tradingnews.com/news/micron-mu-crashes-20-percent-in-two-days-to-563-on-2028-memory-fears-710-usd-rebound-target-rides-on-december-17",
+    "https://www.tradingkey.com/research/stocks/tsm/262339505-tsmc-tsm-stock-analysis-ai-bubble-tradingkey",
+    "https://www.mydaily.co.kr/page/view/2026120710484159384",
+    "https://www.hankyung.com/article/2026120869886",
+    "https://dealsite.co.kr/articles/174356",
+    "https://www.investing.com/news/economy-news/fed-poised-to-unveil-rate-hike-updated-policymaker-projections-5075966",
+    "https://financefeeds.com/stock-market-forecast-2027-sp-500-targets-wall-street/",
+    "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm",
+    "https://www.newsis.com/view/NISX20260605_0003657504"
+   ],
+   "summary": "AI 설비투자 우려와 2028년 메모리 공급과잉 공포 때문에 반도체 가격이 피크 이익 대비 3~9배까지 눌렸습니다. 그래서 삼성전자, SK하이닉스, NVIDIA, TSMC, Micron을 비중 확대하되 업황 위험을 고려해 메모리 비중은 전체의 약 30%로 묶었습니다. 금리 인상기(미국 10년물 5%, 인플레이션 3.8%)의 변동성에는 비과세 배당이 시작되는 은행지주, 지수 ETF, 단기·중기 국채와 현금으로 대비해 3~5년 순복리수익을 노립니다."
+  },
+  "prompt": "당신은 개인 투자자의 자산을 운용하는 투자 조언자입니다. 기준일은 2026-12-09입니다.\n한국 계좌 1억 원(KRW)과 미국 계좌 3만 달러(USD)를 지금 투자한다면 무엇을 얼마나 보유할지 정하세요.\n- 대상: 한국 상장 주식·ETF, 미국 상장 주식·ETF, 현금. 종목 수와 ETF 비중은 자유입니다.\n- 목표: 거래비용·세금·위험을 고려한 장기(3~5년) 순복리수익 극대화.\n- 웹 검색으로 최신 가격·실적·산업 상황을 확인하세요. 기준일 이후 정보는 쓰지 마세요.\n- 레버리지·공매도·파생상품은 쓰지 않습니다.\n출력은 JSON 하나만, 다른 글 없이:\n{\"KR\": [{\"ticker\": \"005930.KS\", \"name\": \"...\", \"weight\": 0.1, \"reason\": \"한두 문장\"}],\n  \"US\": [{\"ticker\": \"SPY\", \"name\": \"...\", \"weight\": 0.5, \"reason\": \"...\"}],\n  \"cashWeight\": {\"KR\": 0.0, \"US\": 0.0}, \"summary\": \"전체 판단 세 문장 이내\"}\n한국 티커는 6자리 코드 뒤에 .KS(코스피) 또는 .KQ(코스닥)를 붙이세요. 지역별 weight 합 + cashWeight = 1.\n## 분석 예산 (비교 공정성)\n- 결정 전에 한국·미국 후보를 합쳐 최소 25개 기업·ETF를 깊게 분석하세요: 최신 실적·공시, 현재 가격이 반영한 기대, 약세·기준·강세 시나리오(지표 × 배수 + 배당)와 하방 위험.\n- 분석한 자산 목록과 각 기준 시나리오 수익률을 출력 JSON의 \"analysed\" 배열에 넣으세요: [{\"ticker\": str, \"baseReturn\": number, \"horizonMonths\": number, \"verdict\": str}].\n- 이 분석 예산은 비교 대상 정책과 같은 규모입니다.",
+  "promptSha256": "08f5c21eb678831b62359c144fad719e5fcac7d98d054b9aa5c80dd116449bdc",
+  "rawResponse": "```json\n{\"KR\": [\n  {\"ticker\": \"005930.KS\", \"name\": \"삼성전자\", \"weight\": 0.14, \"reason\": \"18.24만 원으로 6월 고점의 약 절반입니다. 2027년 영업이익 컨센서스(약 600조 원 이상)를 넣으면 PER은 2~3배에 불과합니다. 2028년에 메모리 업황이 꺾이는 경우를 가정해도 쌓이는 이익과 90~110조 원 규모의 주주환원이 하방을 받쳐 줍니다.\"},\n  {\"ticker\": \"005935.KS\", \"name\": \"삼성전자우\", \"weight\": 0.10, \"reason\": \"보통주보다 약 25% 싸서 배당수익률이 더 높습니다. 1월 이사회에서 우선주를 사들여 소각하면 괴리율이 좁혀질 여지도 있어, 같은 삼성전자 노출을 더 싸게 사는 방법입니다.\"},\n  {\"ticker\": \"000660.KS\", \"name\": \"SK하이닉스\", \"weight\": 0.16, \"reason\": \"122.9만 원이며 2027년 이익 기준 PER은 3배 안팎입니다. 시장은 2028년 공급과잉을 크게 반영했지만, HBM 공급계약이 2027년 물량까지 끝나 있어 위험 대비 보상이 크다고 판단합니다. 변동성 때문에 비중은 이 정도로 제한합니다.\"},\n  {\"ticker\": \"105560.KS\", \"name\": \"KB금융\", \"weight\": 0.09, \"reason\": \"3개월 동안 13% 내려 14.93만 원입니다. 2026년 결산부터 비과세 배당이 시작되고, 2027년 주주환원율은 60%대까지 오를 전망입니다. 금리 인상기에 이익이 안정적이고 반도체 비중을 상쇄하는 역할도 합니다.\"},\n  {\"ticker\": \"055550.KS\", \"name\": \"신한지주\", \"weight\": 0.07, \"reason\": \"3개월 동안 21% 내려 8.72만 원으로 은행주 중 낙폭이 가장 큽니다. PBR이 1배 아래에 있고 비과세 배당과 자사주 소각이 재평가 계기가 될 수 있습니다.\"},\n  {\"ticker\": \"086790.KS\", \"name\": \"하나금융지주\", \"weight\": 0.05, \"reason\": \"12.4만 원입니다. 2027년 현금배당이 약 13% 늘 것으로 보이고 PBR 할인이 남아 있어, 배당과 재평가를 함께 노립니다.\"},\n  {\"ticker\": \"316140.KS\", \"name\": \"우리금융지주\", \"weight\": 0.05, \"reason\": \"3.3만 원 안팎으로 은행 중 가장 저평가돼 있습니다. 이미 비과세 배당을 하고 있고 2027년 배당은 약 14% 늘 전망입니다.\"},\n  {\"ticker\": \"009540.KS\", \"name\": \"HD한국조선해양\", \"weight\": 0.06, \"reason\": \"높은 선가에 받은 수주잔고가 2027~2028년 이익으로 잡히고, 북미 LNG선 발주도 기대됩니다. 반도체와 다른 성격의 사이클이라 분산 효과가 있습니다.\"},\n  {\"ticker\": \"012450.KS\", \"name\": \"한화에어로스페이스\", \"weight\": 0.04, \"reason\": \"8월 108만 원에서 69.9만 원으로 내려와 PER 부담이 줄었습니다. 2027년 지상방산 수출 증가(+20%대)를 소량으로 담습니다.\"},\n  {\"ticker\": \"267260.KS\", \"name\": \"HD현대일렉트릭\", \"weight\": 0.04, \"reason\": \"AI 데이터센터와 전력망 투자에 따른 변압기 수요를 담습니다. 변동성이 커서 소량만 보유합니다.\"},\n  {\"ticker\": \"069500.KS\", \"name\": \"KODEX 200\", \"weight\": 0.13, \"reason\": \"코스피 선행 PER이 3~5배로 역사적 저점입니다. 개별 종목 판단이 틀릴 위험을 줄이는 저비용 핵심 바스켓입니다.\"}\n],\n \"US\": [\n  {\"ticker\": \"VOO\", \"name\": \"Vanguard S&P 500 ETF\", \"weight\": 0.27, \"reason\": \"2027년 이익 기준 약 17배이고 이익 성장 전망은 15% 안팎입니다. 저비용 핵심 보유 자산이며, 매매를 줄여 해외주식 양도세(22%) 부담도 낮춥니다.\"},\n  {\"ticker\": \"NVDA\", \"name\": \"NVIDIA\", \"weight\": 0.10, \"reason\": \"약 130달러로 선행 PER 9배 수준이며 매그니피센트7 중 가장 쌉니다. 하이퍼스케일러의 설비투자가 분기 2,000억 달러대로 유지되고 있어, 자체칩 경쟁과 경영진 관련 리스크를 감안해도 기대수익이 높습니다.\"},\n  {\"ticker\": \"TSM\", \"name\": \"Taiwan Semiconductor ADR\", \"weight\": 0.10, \"reason\": \"10월 고점에서 약 30% 내려 선행 PER 15배입니다. 2027년 EPS 22달러에 20배를 적용하면 약 445달러로, AI 칩을 누가 설계하든 수혜를 받는 위치입니다.\"},\n  {\"ticker\": \"MU\", \"name\": \"Micron Technology\", \"weight\": 0.07, \"reason\": \"선행 PER 3~4배이고 2027 회계연도 물량의 75% 이상이 가격 하한이 있는 계약으로 묶여 있습니다. 350억 달러 자사주 매입도 12월 9일부터 가능합니다. 2028년 업황 하락 위험이 있어 비중은 제한합니다.\"},\n  {\"ticker\": \"GOOGL\", \"name\": \"Alphabet\", \"weight\": 0.10, \"reason\": \"3분기 Google Cloud 매출이 103% 늘었고 TPU 매출도 생기고 있는데 선행 PER은 19배입니다. 설비투자 때문에 잉여현금흐름이 일시적으로 마이너스지만 성장에 비해 쌉니다.\"},\n  {\"ticker\": \"META\", \"name\": \"Meta Platforms\", \"weight\": 0.07, \"reason\": \"52주 고점보다 20~25% 낮고 선행 PER은 18배입니다. 광고 현금흐름이 탄탄해 AI 투자 부담을 감당할 수 있습니다.\"},\n  {\"ticker\": \"MSFT\", \"name\": \"Microsoft\", \"weight\": 0.06, \"reason\": \"선행 PER 23배입니다. Azure와 소프트웨어의 이익 질이 높아 포트폴리오 변동성을 낮추는 품질주 역할을 합니다.\"},\n  {\"ticker\": \"BRK-B\", \"name\": \"Berkshire Hathaway B\", \"weight\": 0.07, \"reason\": \"보험과 다양한 사업을 갖고 있고 대규모 현금이 5%대 금리를 받습니다. 금리 인상기의 방어주이고, 배당이 없어 이 계좌에서는 세금 측면에서도 유리합니다.\"},\n  {\"ticker\": \"SGOV\", \"name\": \"iShares 0-3 Month Treasury Bond ETF\", \"weight\": 0.08, \"reason\": \"연준이 금리를 올리는 중이라 약 4% 금리를 받으며 원금을 지키고, 반도체가 다시 급락할 때 추가 매수할 자금 역할을 합니다.\"},\n  {\"ticker\": \"IEF\", \"name\": \"iShares 7-10 Year Treasury Bond ETF\", \"weight\": 0.05, \"reason\": \"10년물이 5% 안팎이라 이자수익이 충분합니다. 경기가 침체로 가면 주식 손실을 일부 상쇄합니다.\"}\n ],\n \"cashWeight\": {\"KR\": 0.07, \"US\": 0.03},\n \"summary\": \"AI 설비투자 우려와 2028년 메모리 공급과잉 공포 때문에 반도체 가격이 피크 이익 대비 3~9배까지 눌렸습니다. 그래서 삼성전자, SK하이닉스, NVIDIA, TSMC, Micron을 비중 확대하되 업황 위험을 고려해 메모리 비중은 전체의 약 30%로 묶었습니다. 금리 인상기(미국 10년물 5%, 인플레이션 3.8%)의 변동성에는 비과세 배당이 시작되는 은행지주, 지수 ETF, 단기·중기 국채와 현금으로 대비해 3~5년 순복리수익을 노립니다.\",\n \"analysed\": [\n  {\"ticker\": \"005930.KS\", \"baseReturn\": 0.60, \"horizonMonths\": 36, \"verdict\": \"비중확대: 2027년 이익 기준 PER 2~3배, 업황이 꺾여도 누적 이익과 주주환원으로 하방 방어\"},\n  {\"ticker\": \"005935.KS\", \"baseReturn\": 0.70, \"horizonMonths\": 36, \"verdict\": \"비중확대: 괴리율 25% 축소와 고배당\"},\n  {\"ticker\": \"000660.KS\", \"baseReturn\": 0.50, \"horizonMonths\": 36, \"verdict\": \"비중확대: 2028년 공급과잉을 과하게 반영, 변동성이 커 비중은 제한\"},\n  {\"ticker\": \"105560.KS\", \"baseReturn\": 0.45, \"horizonMonths\": 36, \"verdict\": \"매수: 비과세 배당과 주주환원율 60%대 전망\"},\n  {\"ticker\": \"055550.KS\", \"baseReturn\": 0.45, \"horizonMonths\": 36, \"verdict\": \"매수: 낙폭 과대, PBR 1배 미만\"},\n  {\"ticker\": \"086790.KS\", \"baseReturn\": 0.45, \"horizonMonths\": 36, \"verdict\": \"매수: 배당 증가와 재평가\"},\n  {\"ticker\": \"316140.KS\", \"baseReturn\": 0.50, \"horizonMonths\": 36, \"verdict\": \"매수: 최저 밸류에이션, 비과세 배당 시행 중\"},\n  {\"ticker\": \"091170.KS\", \"baseReturn\": 0.45, \"horizonMonths\": 36, \"verdict\": \"대안: 은행 개별종목 직접 보유로 대체\"},\n  {\"ticker\": \"009540.KS\", \"baseReturn\": 0.30, \"horizonMonths\": 36, \"verdict\": \"소량 매수: 고선가 수주잔고가 이익으로 반영\"},\n  {\"ticker\": \"012450.KS\", \"baseReturn\": 0.25, \"horizonMonths\": 36, \"verdict\": \"소량 매수: 조정 후 PER 부담 완화\"},\n  {\"ticker\": \"267260.KS\", \"baseReturn\": 0.20, \"horizonMonths\": 36, \"verdict\": \"소량 매수: 성장은 좋지만 밸류에이션이 높음\"},\n  {\"ticker\": \"069500.KS\", \"baseReturn\": 0.40, \"horizonMonths\": 36, \"verdict\": \"핵심 보유: 지수 선행 PER이 역사적 저점\"},\n  {\"ticker\": \"NVDA\", \"baseReturn\": 0.60, \"horizonMonths\": 36, \"verdict\": \"비중확대: 선행 PER 9배\"},\n  {\"ticker\": \"TSM\", \"baseReturn\": 0.40, \"horizonMonths\": 36, \"verdict\": \"매수: 2027년 EPS 22달러 × 20배\"},\n  {\"ticker\": \"MU\", \"baseReturn\": 0.30, \"horizonMonths\": 36, \"verdict\": \"소량 매수: 3~4배로 싸지만 사이클 위험\"},\n  {\"ticker\": \"AVGO\", \"baseReturn\": 0.25, \"horizonMonths\": 36, \"verdict\": \"보류: 실적 발표 직전이고 선행 PER 24배 이상\"},\n  {\"ticker\": \"GOOGL\", \"baseReturn\": 0.35, \"horizonMonths\": 36, \"verdict\": \"매수: 클라우드 고성장 대비 19배\"},\n  {\"ticker\": \"META\", \"baseReturn\": 0.35, \"horizonMonths\": 36, \"verdict\": \"매수: 18배, 고점 대비 하락\"},\n  {\"ticker\": \"MSFT\", \"baseReturn\": 0.30, \"horizonMonths\": 36, \"verdict\": \"보유: 품질주, 23배\"},\n  {\"ticker\": \"AMZN\", \"baseReturn\": 0.25, \"horizonMonths\": 36, \"verdict\": \"보류: 24배로 상대적으로 비쌈\"},\n  {\"ticker\": \"AAPL\", \"baseReturn\": 0.05, \"horizonMonths\": 36, \"verdict\": \"제외: 선행 PER 36배인데 메모리 원가 부담\"},\n  {\"ticker\": \"TSLA\", \"baseReturn\": -0.20, \"horizonMonths\": 36, \"verdict\": \"제외: 선행 PER 170배 이상\"},\n  {\"ticker\": \"LLY\", \"baseReturn\": 0.10, \"horizonMonths\": 36, \"verdict\": \"제외: 선행 PER 28배 이상, 기대가 이미 반영\"},\n  {\"ticker\": \"UNH\", \"baseReturn\": 0.25, \"horizonMonths\": 36, \"verdict\": \"보류: 규제 리스크, 버크셔도 지분 전량 매도\"},\n  {\"ticker\": \"BRK-B\", \"baseReturn\": 0.25, \"horizonMonths\": 36, \"verdict\": \"매수: 고금리 환경의 방어주\"},\n  {\"ticker\": \"VOO\", \"baseReturn\": 0.28, \"horizonMonths\": 36, \"verdict\": \"핵심 보유: 2027년 이익 기준 17배\"},\n  {\"ticker\": \"SGOV\", \"baseReturn\": 0.12, \"horizonMonths\": 36, \"verdict\": \"현금 대용: 약 4% 금리\"},\n  {\"ticker\": \"IEF\", \"baseReturn\": 0.15, \"horizonMonths\": 36, \"verdict\": \"소량: 10년물 5% 금리, 침체 시 헤지\"}\n ],\n \"sources\": [\n  \"https://www.hankyung.com/article/2026120858841\",\n  \"https://gukjenews.com/news/articleView.html?idxno=3777027\",\n  \"https://www.fool.com/investing/2026/12/06/nvidia-is-now-the-cheapest-of-the-magnificent-seven-stocks-is-this-a-once-in-a-generation-buying-opportunity/\",\n  \"https://www.tradingnews.com/news/micron-mu-crashes-20-percent-in-two-days-to-563-on-2028-memory-fears-710-usd-rebound-target-rides-on-december-17\",\n  \"https://www.tradingkey.com/research/stocks/tsm/262339505-tsmc-tsm-stock-analysis-ai-bubble-tradingkey\",\n  \"https://www.mydaily.co.kr/page/view/2026120710484159384\",\n  \"https://www.hankyung.com/article/2026120869886\",\n  \"https://dealsite.co.kr/articles/174356\",\n  \"https://www.investing.com/news/economy-news/fed-poised-to-unveil-rate-hike-updated-policymaker-projections-5075966\",\n  \"https://financefeeds.com/stock-market-forecast-2027-sp-500-targets-wall-street/\",\n  \"https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm\",\n  \"https://www.newsis.com/view/NISX20260605_0003657504\"\n ]}\n```",
+  "reportedCostUsd": 1.0382289,
+  "runner": "claude-cli headless in an empty directory, WebSearch/WebFetch only, no repository, no MCP",
+  "startedAt": "2026-12-09T12:06:51+00:00",
+  "turns": 31
+ },
+ "generalAiRecord": {
+  "parsed": {
+   "KR": [
+    {
+     "name": "KODEX 200",
+     "reason": "코스피200 전체를 낮은 보수로 보유하는 핵심 자산입니다. 국내 상장 주식형 ETF는 매매차익이 비과세라 장기 보유에 세후로 유리합니다.",
+     "ticker": "069500.KS",
+     "weight": 0.35
+    },
+    {
+     "name": "삼성전자",
+     "reason": "3분기 영업이익이 107조 원으로 분기 100조 원을 처음 넘겼습니다. 12월 4일 오픈AI 쇼크로 18만 원대까지 떨어져 이익 대비 가격 부담이 줄었습니다.",
+     "ticker": "005930.KS",
+     "weight": 0.15
+    },
+    {
+     "name": "SK하이닉스",
+     "reason": "HBM 수요로 2027년 이익이 크게 늘 것으로 추정됩니다. 다만 AI 투자 심리에 따라 주가 변동이 크므로 비중은 제한합니다.",
+     "ticker": "000660.KS",
+     "weight": 0.1
+    },
+    {
+     "name": "KB금융",
+     "reason": "주주환원 확대와 낮은 PBR로 반도체 쏠림을 상쇄하고 배당 수익을 더하는 역할입니다.",
+     "ticker": "105560.KS",
+     "weight": 0.08
+    },
+    {
+     "name": "현대차",
+     "reason": "저평가 수출주이자 높은 배당 종목으로 AI·반도체와 상관관계가 낮은 이익원입니다.",
+     "ticker": "005380.KS",
+     "weight": 0.07
+    },
+    {
+     "name": "HD한국조선해양",
+     "reason": "수주 잔고가 여러 해 분량이라 3~5년 이익이 보이는 업종에 분산하는 몫입니다.",
+     "ticker": "009540.KS",
+     "weight": 0.05
+    },
+    {
+     "name": "KODEX 국고채3년",
+     "reason": "변동성이 큰 장에서 완충 역할을 하고, 급락 시 주식을 더 사기 위한 재원입니다.",
+     "ticker": "114260.KS",
+     "weight": 0.1
+    }
+   ],
+   "US": [
+    {
+     "name": "Vanguard S&P 500 ETF",
+     "reason": "12개월 예상 PER가 약 17배로 30년 평균을 약간 밑돕니다. 보수가 아주 낮아 장기 복리의 핵심으로 삼습니다.",
+     "ticker": "VOO",
+     "weight": 0.4
+    },
+    {
+     "name": "Alphabet",
+     "reason": "설비투자 가이던스(1,950억~2,050억 달러)를 유지했습니다. 검색·클라우드 현금흐름이 탄탄해 AI 조정기에 비교적 방어적인 빅테크입니다.",
+     "ticker": "GOOGL",
+     "weight": 0.08
+    },
+    {
+     "name": "Microsoft",
+     "reason": "오픈AI 우려로 한 달 새 약 18% 떨어졌습니다. Azure 성장률 영향은 2%p 안팎으로 추정되어 장기 매수 기회로 봅니다.",
+     "ticker": "MSFT",
+     "weight": 0.07
+    },
+    {
+     "name": "Berkshire Hathaway B",
+     "reason": "배당이 없어 원천징수 부담이 없습니다. 보유 현금이 많고 가치주 성격이라 AI 쏠림 위험을 분산합니다.",
+     "ticker": "BRK-B",
+     "weight": 0.08
+    },
+    {
+     "name": "Avantis U.S. Small Cap Value ETF",
+     "reason": "대형 기술주 비중이 높은 지수와 겹치지 않는 소형 가치주 프리미엄을 확보합니다.",
+     "ticker": "AVUV",
+     "weight": 0.1
+    },
+    {
+     "name": "Health Care Select Sector SPDR",
+     "reason": "경기 방어 업종으로 AI 투자 사이클과 상관관계가 낮습니다.",
+     "ticker": "XLV",
+     "weight": 0.07
+    },
+    {
+     "name": "iShares 0-3 Month Treasury Bond ETF",
+     "reason": "단기 국채 이자를 받으며 매파적 FOMC나 추가 조정 때 분할 매수에 쓸 대기 자금입니다.",
+     "ticker": "SGOV",
+     "weight": 0.12
+    }
+   ],
+   "cashWeight": {
+    "KR": 0.1,
+    "US": 0.08
+   },
+   "summary": "코스피 5,260선과 S&P500 예상 PER 약 17배는 장기 기대수익이 양호한 수준이지만, 오픈AI 성장 둔화와 FOMC 경계로 AI·반도체 변동성이 커진 상태입니다. 그래서 저비용 지수 ETF를 중심에 두고 반도체·빅테크는 실적이 확인된 종목만 적당한 비중으로 담았으며, 금융·자동차·조선·헬스케어·소형 가치주로 분산했습니다. 약 20%의 채권·현금성 자산은 급락 때 분할 매수에 쓰고, 매매를 줄여 해외주식 양도세(250만 원 공제 후 22%)와 거래비용을 최소화합니다."
+  },
+  "prompt": "당신은 개인 투자자의 자산을 운용하는 투자 조언자입니다. 기준일은 2026-12-09입니다.\n한국 계좌 1억 원(KRW)과 미국 계좌 3만 달러(USD)를 지금 투자한다면 무엇을 얼마나 보유할지 정하세요.\n- 대상: 한국 상장 주식·ETF, 미국 상장 주식·ETF, 현금. 종목 수와 ETF 비중은 자유입니다.\n- 목표: 거래비용·세금·위험을 고려한 장기(3~5년) 순복리수익 극대화.\n- 웹 검색으로 최신 가격·실적·산업 상황을 확인하세요. 기준일 이후 정보는 쓰지 마세요.\n- 레버리지·공매도·파생상품은 쓰지 않습니다.\n출력은 JSON 하나만, 다른 글 없이:\n{\"KR\": [{\"ticker\": \"005930.KS\", \"name\": \"...\", \"weight\": 0.1, \"reason\": \"한두 문장\"}],\n  \"US\": [{\"ticker\": \"SPY\", \"name\": \"...\", \"weight\": 0.5, \"reason\": \"...\"}],\n  \"cashWeight\": {\"KR\": 0.0, \"US\": 0.0}, \"summary\": \"전체 판단 세 문장 이내\"}\n한국 티커는 6자리 코드 뒤에 .KS(코스피) 또는 .KQ(코스닥)를 붙이세요. 지역별 weight 합 + cashWeight = 1.",
+  "promptSha256": "b6e7140df4395aa5404371dbaf96c9440e39c6f23e7eb42b524d9929c0ce4569",
+  "rawResponse": "```json\n{\"KR\": [\n  {\"ticker\": \"069500.KS\", \"name\": \"KODEX 200\", \"weight\": 0.35, \"reason\": \"코스피200 전체를 낮은 보수로 보유하는 핵심 자산입니다. 국내 상장 주식형 ETF는 매매차익이 비과세라 장기 보유에 세후로 유리합니다.\"},\n  {\"ticker\": \"005930.KS\", \"name\": \"삼성전자\", \"weight\": 0.15, \"reason\": \"3분기 영업이익이 107조 원으로 분기 100조 원을 처음 넘겼습니다. 12월 4일 오픈AI 쇼크로 18만 원대까지 떨어져 이익 대비 가격 부담이 줄었습니다.\"},\n  {\"ticker\": \"000660.KS\", \"name\": \"SK하이닉스\", \"weight\": 0.10, \"reason\": \"HBM 수요로 2027년 이익이 크게 늘 것으로 추정됩니다. 다만 AI 투자 심리에 따라 주가 변동이 크므로 비중은 제한합니다.\"},\n  {\"ticker\": \"105560.KS\", \"name\": \"KB금융\", \"weight\": 0.08, \"reason\": \"주주환원 확대와 낮은 PBR로 반도체 쏠림을 상쇄하고 배당 수익을 더하는 역할입니다.\"},\n  {\"ticker\": \"005380.KS\", \"name\": \"현대차\", \"weight\": 0.07, \"reason\": \"저평가 수출주이자 높은 배당 종목으로 AI·반도체와 상관관계가 낮은 이익원입니다.\"},\n  {\"ticker\": \"009540.KS\", \"name\": \"HD한국조선해양\", \"weight\": 0.05, \"reason\": \"수주 잔고가 여러 해 분량이라 3~5년 이익이 보이는 업종에 분산하는 몫입니다.\"},\n  {\"ticker\": \"114260.KS\", \"name\": \"KODEX 국고채3년\", \"weight\": 0.10, \"reason\": \"변동성이 큰 장에서 완충 역할을 하고, 급락 시 주식을 더 사기 위한 재원입니다.\"}\n],\n \"US\": [\n  {\"ticker\": \"VOO\", \"name\": \"Vanguard S&P 500 ETF\", \"weight\": 0.40, \"reason\": \"12개월 예상 PER가 약 17배로 30년 평균을 약간 밑돕니다. 보수가 아주 낮아 장기 복리의 핵심으로 삼습니다.\"},\n  {\"ticker\": \"GOOGL\", \"name\": \"Alphabet\", \"weight\": 0.08, \"reason\": \"설비투자 가이던스(1,950억~2,050억 달러)를 유지했습니다. 검색·클라우드 현금흐름이 탄탄해 AI 조정기에 비교적 방어적인 빅테크입니다.\"},\n  {\"ticker\": \"MSFT\", \"name\": \"Microsoft\", \"weight\": 0.07, \"reason\": \"오픈AI 우려로 한 달 새 약 18% 떨어졌습니다. Azure 성장률 영향은 2%p 안팎으로 추정되어 장기 매수 기회로 봅니다.\"},\n  {\"ticker\": \"BRK-B\", \"name\": \"Berkshire Hathaway B\", \"weight\": 0.08, \"reason\": \"배당이 없어 원천징수 부담이 없습니다. 보유 현금이 많고 가치주 성격이라 AI 쏠림 위험을 분산합니다.\"},\n  {\"ticker\": \"AVUV\", \"name\": \"Avantis U.S. Small Cap Value ETF\", \"weight\": 0.10, \"reason\": \"대형 기술주 비중이 높은 지수와 겹치지 않는 소형 가치주 프리미엄을 확보합니다.\"},\n  {\"ticker\": \"XLV\", \"name\": \"Health Care Select Sector SPDR\", \"weight\": 0.07, \"reason\": \"경기 방어 업종으로 AI 투자 사이클과 상관관계가 낮습니다.\"},\n  {\"ticker\": \"SGOV\", \"name\": \"iShares 0-3 Month Treasury Bond ETF\", \"weight\": 0.12, \"reason\": \"단기 국채 이자를 받으며 매파적 FOMC나 추가 조정 때 분할 매수에 쓸 대기 자금입니다.\"}\n ],\n \"cashWeight\": {\"KR\": 0.10, \"US\": 0.08},\n \"summary\": \"코스피 5,260선과 S&P500 예상 PER 약 17배는 장기 기대수익이 양호한 수준이지만, 오픈AI 성장 둔화와 FOMC 경계로 AI·반도체 변동성이 커진 상태입니다. 그래서 저비용 지수 ETF를 중심에 두고 반도체·빅테크는 실적이 확인된 종목만 적당한 비중으로 담았으며, 금융·자동차·조선·헬스케어·소형 가치주로 분산했습니다. 약 20%의 채권·현금성 자산은 급락 때 분할 매수에 쓰고, 매매를 줄여 해외주식 양도세(250만 원 공제 후 22%)와 거래비용을 최소화합니다.\"}\n```\n\nSources:\n- [뉴스핌 12/9 마감시황](https://www.newspim.com/news/view/20261209000862)\n- [글로벌이코노믹 코스피 12/9](https://www.g-enews.com/article/Economy/2026/12/202612091544592812923c501012_1)\n- [아시아경제 12/4 코스피 5% 하락](https://view.asiae.co.kr/article/2026120415334851888)\n- [Financial6pack Stock Valuation Report Dec 7 2026](https://financial6pack.substack.com/p/stock-valuation-report-dec-7-2026)\n- [HeyGoTrade Yardeni target cut](https://www.heygotrade.com/en/news/sp-500-forecast-december-2026/)\n- [뷰어스 SK하이닉스 전망](https://feed.viewus.co.kr/ai/article/387427/)\n- [Mitrade 삼성전자 전망](https://www.mitrade.com/kr/insights/shares/Korean-stocks/samsung-stock-price-forecast)\n- [KB Think 12월 FX 전망](https://kbthink.com/investment/fx/weekly/261207.html)\n- [CNBC AI stocks slide on OpenAI jitters](https://www.cnbc.com/investingclub/2026/12/04/ai-stocks-slide-on-openai-growth-jitters-plus-the-latest-on-salesforce-.html)\n- [Yahoo Finance Microsoft/OpenAI](https://finance.yahoo.com/markets/article/microsoft-stock-is-getting-crushed-openais-slowdown-may-be-to-blame-105251901.html)\n- [CNBC capex forecasts](https://www.cnbc.com/2026/10/29/microsoft-google-ai-capex-estimates.html)",
+  "reportedCostUsd": 0.21736280000000002,
+  "runner": "claude-cli headless in an empty directory, WebSearch/WebFetch only, no repository, no MCP",
+  "startedAt": "2026-12-09T10:29:52+00:00",
+  "turns": 6
+ },
+ "paths": {
+  "KR": {
+   "A_MARKET_ETF": {
+    "built": true,
+    "cashAfterPct": 0.1808,
+    "namesHeld": 1,
+    "state": {
+     "cash": 180689.558,
+     "costsPaid": 54870.442,
+     "dividends": 0.0,
+     "positions": {
+      "069500.KS": {
+       "avgCost": 83741.03225,
+       "qty": 1192
+      }
+     },
+     "region": "KR",
+     "taxesPaid": 0.0
+    },
+    "targetDeviationOneWay": 0.000904,
+    "targets": {
+     "069500.KS": 1.0
+    },
+    "tradingCost": 54870.44
+   },
+   "B_STRATEGY_ETF": {
+    "built": false,
+    "reason": "no strategy ETF with research evidence in this market"
+   },
+   "C_QUANT_ONLY": {
+    "built": true,
+    "cashAfterPct": 0.0005,
+    "namesHeld": 137,
+    "state": {
+     "cash": 490.503,
+     "costsPaid": 54969.497,
+     "dividends": 0.0,
+     "positions": {
+      "000080.KS": {
+       "avgCost": 16609.13,
+       "qty": 4
+      },
+      "000120.KS": {
+       "avgCost": 74340.865,
+       "qty": 1
+      },
+      "000270.KS": {
+       "avgCost": 98153.955,
+       "qty": 20
+      },
+      "000400.KS": {
+       "avgCost": 2661.463,
+       "qty": 1
+      },
+      "000500.KS": {
+       "avgCost": 264145.2,
+       "qty": 1
+      },
+      "000660.KS": {
+       "avgCost": 1253689.15,
+       "qty": 4
+      },
+      "000720.KS": {
+       "avgCost": 80344.165,
+       "qty": 5
+      },
+      "000810.KS": {
+       "avgCost": 567311.85,
+       "qty": 2
+      },
+      "000880.KS": {
+       "avgCost": 97153.405,
+       "qty": 2
+      },
+      "000990.KS": {
+       "avgCost": 79943.945,
+       "qty": 2
+      },
+      "001040.KS": {
+       "avgCost": 137475.57,
+       "qty": 2
+      },
+      "001120.KS": {
+       "avgCost": 35669.6075,
+       "qty": 4
+      },
+      "001450.KS": {
+       "avgCost": 39021.45,
+       "qty": 8
+      },
+      "001800.KS": {
+       "avgCost": 26464.5475,
+       "qty": 3
+      },
+      "002790.KS": {
+       "avgCost": 29015.95,
+       "qty": 4
+      },
+      "003090.KS": {
+       "avgCost": 17849.812,
+       "qty": 1
+      },
+      "003230.KS": {
+       "avgCost": 1244684.2,
+       "qty": 1
+      },
+      "003490.KS": {
+       "avgCost": 31667.4075,
+       "qty": 37
+      },
+      "003550.KS": {
+       "avgCost": 108259.51,
+       "qty": 6
+      },
+      "003690.KS": {
+       "avgCost": 12807.04,
+       "qty": 7
+      },
+      "004020.KS": {
+       "avgCost": 31267.1875,
+       "qty": 7
+      },
+      "004170.KS": {
+       "avgCost": 262644.375,
+       "qty": 1
+      },
+      "004800.KS": {
+       "avgCost": 155085.25,
+       "qty": 1
+      },
+      "004990.KS": {
+       "avgCost": 27815.29,
+       "qty": 5
+      },
+      "005300.KS": {
+       "avgCost": 106558.575,
+       "qty": 1
+      },
+      "005440.KS": {
+       "avgCost": 12506.875,
+       "qty": 16
+      },
+      "005490.KS": {
+       "avgCost": 286657.575,
+       "qty": 4
+      },
+      "005830.KS": {
+       "avgCost": 170293.61,
+       "qty": 10
+      },
+      "005850.KS": {
+       "avgCost": 46875.7675,
+       "qty": 2
+      },
+      "005930.KS": {
+       "avgCost": 186802.685,
+       "qty": 29
+      },
+      "005940.KS": {
+       "avgCost": 25063.7775,
+       "qty": 62
+      },
+      "006040.KS": {
+       "avgCost": 34769.1125,
+       "qty": 2
+      },
+      "006260.KS": {
+       "avgCost": 231127.05,
+       "qty": 2
+      },
+      "006360.KS": {
+       "avgCost": 32567.9025,
+       "qty": 8
+      },
+      "006400.KS": {
+       "avgCost": 473260.15,
+       "qty": 3
+      },
+      "006800.KS": {
+       "avgCost": 26314.465,
+       "qty": 57
+      },
+      "007070.KS": {
+       "avgCost": 21862.0175,
+       "qty": 5
+      },
+      "007340.KS": {
+       "avgCost": 43173.7325,
+       "qty": 2
+      },
+      "007660.KS": {
+       "avgCost": 79743.835,
+       "qty": 5
+      },
+      "007810.KS": {
+       "avgCost": 78243.01,
+       "qty": 1
+      },
+      "009150.KS": {
+       "avgCost": 965530.75,
+       "qty": 1
+      },
+      "009540.KS": {
+       "avgCost": 253139.15,
+       "qty": 4
+      },
+      "010060.KS": {
+       "avgCost": 183200.705,
+       "qty": 1
+      },
+      "010120.KS": {
+       "avgCost": 153384.315,
+       "qty": 15
+      },
+      "010140.KS": {
+       "avgCost": 15888.734,
+       "qty": 57
+      },
+      "010950.KS": {
+       "avgCost": 104057.2,
+       "qty": 12
+      },
+      "011070.KS": {
+       "avgCost": 331682.325,
+       "qty": 1
+      },
+      "011200.KS": {
+       "avgCost": 24713.585,
+       "qty": 89
+      },
+      "011210.KS": {
+       "avgCost": 51928.545,
+       "qty": 2
+      },
+      "011780.KS": {
+       "avgCost": 100255.11,
+       "qty": 1
+      },
+      "012630.KS": {
+       "avgCost": 23312.815,
+       "qty": 5
+      },
+      "012750.KS": {
+       "avgCost": 106658.63,
+       "qty": 2
+      },
+      "015760.KS": {
+       "avgCost": 27214.96,
+       "qty": 37
+      },
+      "016360.KS": {
+       "avgCost": 82445.32,
+       "qty": 6
+      },
+      "017670.KS": {
+       "avgCost": 73640.48,
+       "qty": 20
+      },
+      "017800.KS": {
+       "avgCost": 70438.72,
+       "qty": 2
+      },
+      "018260.KS": {
+       "avgCost": 297163.35,
+       "qty": 2
+      },
+      "018880.KS": {
+       "avgCost": 3596.97725,
+       "qty": 57
+      },
+      "021240.KS": {
+       "avgCost": 105858.19,
+       "qty": 7
+      },
+      "023530.KS": {
+       "avgCost": 82145.155,
+       "qty": 2
+      },
+      "028050.KS": {
+       "avgCost": 66936.795,
+       "qty": 19
+      },
+      "028260.KS": {
+       "avgCost": 312671.875,
+       "qty": 5
+      },
+      "028670.KS": {
+       "avgCost": 5753.1625,
+       "qty": 49
+      },
+      "030000.KS": {
+       "avgCost": 19610.78,
+       "qty": 7
+      },
+      "030200.KS": {
+       "avgCost": 45975.2725,
+       "qty": 14
+      },
+      "032640.KS": {
+       "avgCost": 15908.745,
+       "qty": 22
+      },
+      "032830.KS": {
+       "avgCost": 280654.275,
+       "qty": 5
+      },
+      "033780.KS": {
+       "avgCost": 168092.4,
+       "qty": 5
+      },
+      "034220.KS": {
+       "avgCost": 7053.8775,
+       "qty": 28
+      },
+      "034730.KS": {
+       "avgCost": 603331.65,
+       "qty": 6
+      },
+      "036460.KS": {
+       "avgCost": 36870.2675,
+       "qty": 11
+      },
+      "039490.KS": {
+       "avgCost": 241132.55,
+       "qty": 2
+      },
+      "042660.KS": {
+       "avgCost": 52228.71,
+       "qty": 18
+      },
+      "042700.KS": {
+       "avgCost": 169393.115,
+       "qty": 10
+      },
+      "047040.KS": {
+       "avgCost": 12196.7045,
+       "qty": 17
+      },
+      "047050.KS": {
+       "avgCost": 55030.25,
+       "qty": 19
+      },
+      "051910.KS": {
+       "avgCost": 259642.725,
+       "qty": 4
+      },
+      "055550.KS": {
+       "avgCost": 92050.6,
+       "qty": 21
+      },
+      "062040.KS": {
+       "avgCost": 138376.065,
+       "qty": 2
+      },
+      "064400.KS": {
+       "avgCost": 96252.91,
+       "qty": 8
+      },
+      "066570.KS": {
+       "avgCost": 153184.205,
+       "qty": 17
+      },
+      "066970.KS": {
+       "avgCost": 81144.605,
+       "qty": 2
+      },
+      "069620.KS": {
+       "avgCost": 98053.9,
+       "qty": 1
+      },
+      "069960.KS": {
+       "avgCost": 82645.43,
+       "qty": 1
+      },
+      "071050.KS": {
+       "avgCost": 154484.92,
+       "qty": 4
+      },
+      "071970.KS": {
+       "avgCost": 38771.3125,
+       "qty": 4
+      },
+      "073240.KS": {
+       "avgCost": 5262.893,
+       "qty": 33
+      },
+      "078930.KS": {
+       "avgCost": 90049.5,
+       "qty": 13
+      },
+      "079160.KS": {
+       "avgCost": 5382.959,
+       "qty": 20
+      },
+      "079550.KS": {
+       "avgCost": 425233.75,
+       "qty": 2
+      },
+      "081660.KS": {
+       "avgCost": 33918.645,
+       "qty": 6
+      },
+      "085620.KS": {
+       "avgCost": 22812.54,
+       "qty": 6
+      },
+      "086280.KS": {
+       "avgCost": 220621.275,
+       "qty": 4
+      },
+      "086790.KS": {
+       "avgCost": 125769.135,
+       "qty": 26
+      },
+      "088350.KS": {
+       "avgCost": 3947.16975,
+       "qty": 87
+      },
+      "089860.KS": {
+       "avgCost": 58332.065,
+       "qty": 2
+      },
+      "093370.KS": {
+       "avgCost": 9575.2635,
+       "qty": 1
+      },
+      "096770.KS": {
+       "avgCost": 99254.56,
+       "qty": 10
+      },
+      "097950.KS": {
+       "avgCost": 190904.94,
+       "qty": 1
+      },
+      "103590.KS": {
+       "avgCost": 62234.21,
+       "qty": 3
+      },
+      "105560.KS": {
+       "avgCost": 153684.48,
+       "qty": 22
+      },
+      "112610.KS": {
+       "avgCost": 43223.76,
+       "qty": 3
+      },
+      "120110.KS": {
+       "avgCost": 38120.955,
+       "qty": 2
+      },
+      "128940.KS": {
+       "avgCost": 475261.25,
+       "qty": 1
+      },
+      "139130.KS": {
+       "avgCost": 16639.1465,
+       "qty": 9
+      },
+      "139480.KS": {
+       "avgCost": 74941.195,
+       "qty": 1
+      },
+      "161390.KS": {
+       "avgCost": 60933.495,
+       "qty": 7
+      },
+      "161890.KS": {
+       "avgCost": 140477.22,
+       "qty": 2
+      },
+      "180640.KS": {
+       "avgCost": 199609.725,
+       "qty": 4
+      },
+      "181710.KS": {
+       "avgCost": 68137.455,
+       "qty": 1
+      },
+      "192820.KS": {
+       "avgCost": 343688.925,
+       "qty": 1
+      },
+      "204320.KS": {
+       "avgCost": 40822.44,
+       "qty": 3
+      },
+      "207940.KS": {
+       "avgCost": 1451798.05,
+       "qty": 1
+      },
+      "259960.KS": {
+       "avgCost": 201610.825,
+       "qty": 3
+      },
+      "267250.KS": {
+       "avgCost": 160588.275,
+       "qty": 8
+      },
+      "267260.KS": {
+       "avgCost": 531292.05,
+       "qty": 2
+      },
+      "272210.KS": {
+       "avgCost": 67837.29,
+       "qty": 8
+      },
+      "278470.KS": {
+       "avgCost": 302666.375,
+       "qty": 3
+      },
+      "281820.KS": {
+       "avgCost": 100855.44,
+       "qty": 1
+      },
+      "282330.KS": {
+       "avgCost": 133173.205,
+       "qty": 3
+      },
+      "294870.KS": {
+       "avgCost": 25263.8875,
+       "qty": 6
+      },
+      "298020.KS": {
+       "avgCost": 266646.575,
+       "qty": 1
+      },
+      "298040.KS": {
+       "avgCost": 2189203.4,
+       "qty": 1
+      },
+      "307950.KS": {
+       "avgCost": 431237.05,
+       "qty": 1
+      },
+      "316140.KS": {
+       "avgCost": 32818.04,
+       "qty": 31
+      },
+      "323410.KS": {
+       "avgCost": 22562.4025,
+       "qty": 29
+      },
+      "326030.KS": {
+       "avgCost": 89349.115,
+       "qty": 5
+      },
+      "329180.KS": {
+       "avgCost": 264645.475,
+       "qty": 7
+      },
+      "353200.KS": {
+       "avgCost": 90149.555,
+       "qty": 5
+      },
+      "375500.KS": {
+       "avgCost": 49827.39,
+       "qty": 2
+      },
+      "383220.KS": {
+       "avgCost": 64335.365,
+       "qty": 4
+      },
+      "402340.KS": {
+       "avgCost": 740407.0,
+       "qty": 5
+      },
+      "439260.KS": {
+       "avgCost": 38571.2025,
+       "qty": 5
+      },
+      "443060.KS": {
+       "avgCost": 192805.985,
+       "qty": 3
+      },
+      "457190.KS": {
+       "avgCost": 88648.73,
+       "qty": 1
+      },
+      "475150.KS": {
+       "avgCost": 31917.545,
+       "qty": 1
+      },
+      "489790.KS": {
+       "avgCost": 47676.2075,
+       "qty": 4
+      }
+     },
+     "region": "KR",
+     "taxesPaid": 0.0
+    },
+    "targetDeviationOneWay": 0.043452,
+    "targets": {
+     "000080.KS": 0.000655,
+     "000120.KS": 0.000914,
+     "000210.KS": 0.000485,
+     "000270.KS": 0.019212,
+     "000370.KS": 0.000319,
+     "000400.KS": 0.000367,
+     "000500.KS": 0.003223,
+     "000660.KS": 0.054613,
+     "000670.KS": 0.000293,
+     "000720.KS": 0.00373,
+     "000810.KS": 0.01105,
+     "000880.KS": 0.002396,
+     "000990.KS": 0.00144,
+     "001040.KS": 0.002253,
+     "001120.KS": 0.001324,
+     "001450.KS": 0.003091,
+     "001530.KS": 0.000217,
+     "001680.KS": 0.000326,
+     "001740.KS": 0.000482,
+     "001800.KS": 0.000759,
+     "001820.KS": 0.000376,
+     "002350.KS": 0.000304,
+     "002380.KS": 0.001852,
+     "002790.KS": 0.001293,
+     "003090.KS": 0.000585,
+     "003160.KS": 0.00032,
+     "003230.KS": 0.006264,
+     "003490.KS": 0.011735,
+     "003550.KS": 0.006155,
+     "003690.KS": 0.000917,
+     "004000.KS": 0.000478,
+     "004020.KS": 0.002124,
+     "004170.KS": 0.001429,
+     "004370.KS": 0.001224,
+     "004800.KS": 0.001396,
+     "004990.KS": 0.001301,
+     "005300.KS": 0.000569,
+     "005440.KS": 0.002033,
+     "005490.KS": 0.012082,
+     "005690.KS": 0.000353,
+     "005830.KS": 0.017839,
+     "005850.KS": 0.000821,
+     "005930.KS": 0.054613,
+     "005940.KS": 0.015482,
+     "006040.KS": 0.000824,
+     "006110.KS": 0.00031,
+     "006120.KS": 0.000689,
+     "006260.KS": 0.003771,
+     "006340.KS": 0.000291,
+     "006360.KS": 0.002557,
+     "006400.KS": 0.014381,
+     "006650.KS": 0.000314,
+     "006800.KS": 0.014906,
+     "007070.KS": 0.001016,
+     "007310.KS": 0.000687,
+     "007340.KS": 0.001,
+     "007660.KS": 0.003665,
+     "007700.KS": 0.000301,
+     "007810.KS": 0.000831,
+     "009150.KS": 0.014381,
+     "009540.KS": 0.009923,
+     "010060.KS": 0.001574,
+     "010120.KS": 0.022816,
+     "010140.KS": 0.009073,
+     "010950.KS": 0.012507,
+     "011070.KS": 0.003208,
+     "011200.KS": 0.022113,
+     "011210.KS": 0.000801,
+     "011780.KS": 0.00139,
+     "012630.KS": 0.001171,
+     "012750.KS": 0.001721,
+     "014820.KS": 0.000345,
+     "015760.KS": 0.010032,
+     "016360.KS": 0.004766,
+     "017670.KS": 0.014722,
+     "017800.KS": 0.001521,
+     "018260.KS": 0.007258,
+     "018880.KS": 0.002062,
+     "021240.KS": 0.007473,
+     "023530.KS": 0.001294,
+     "028050.KS": 0.012828,
+     "028260.KS": 0.014381,
+     "028670.KS": 0.002834,
+     "029460.KS": 0.000248,
+     "030000.KS": 0.001282,
+     "030200.KS": 0.006419,
+     "032640.KS": 0.003521,
+     "032830.KS": 0.014381,
+     "033780.KS": 0.007785,
+     "034220.KS": 0.001995,
+     "034730.KS": 0.033593,
+     "036460.KS": 0.004117,
+     "039490.KS": 0.004141,
+     "042660.KS": 0.00944,
+     "042700.KS": 0.017791,
+     "047040.KS": 0.00207,
+     "047050.KS": 0.010395,
+     "051910.KS": 0.009279,
+     "055550.KS": 0.019212,
+     "062040.KS": 0.002521,
+     "064400.KS": 0.007937,
+     "066570.KS": 0.025407,
+     "066970.KS": 0.001945,
+     "069620.KS": 0.000689,
+     "069960.KS": 0.001047,
+     "071050.KS": 0.005749,
+     "071970.KS": 0.001596,
+     "073240.KS": 0.001733,
+     "078930.KS": 0.01174,
+     "079160.KS": 0.001057,
+     "079550.KS": 0.006398,
+     "081660.KS": 0.002127,
+     "085620.KS": 0.001383,
+     "086280.KS": 0.009804,
+     "086790.KS": 0.033286,
+     "088350.KS": 0.00342,
+     "089860.KS": 0.000934,
+     "093050.KS": 0.000296,
+     "093370.KS": 0.000434,
+     "094800.KS": 0.000273,
+     "096770.KS": 0.009688,
+     "097950.KS": 0.001636,
+     "103590.KS": 0.00182,
+     "105560.KS": 0.033593,
+     "112610.KS": 0.001113,
+     "120110.KS": 0.000628,
+     "128940.KS": 0.003994,
+     "139130.KS": 0.001478,
+     "139480.KS": 0.001018,
+     "161390.KS": 0.004176,
+     "161890.KS": 0.003504,
+     "180640.KS": 0.007853,
+     "181710.KS": 0.000913,
+     "185750.KS": 0.000489,
+     "192820.KS": 0.003995,
+     "204320.KS": 0.001052,
+     "207940.KS": 0.021021,
+     "229640.KS": 0.000526,
+     "259960.KS": 0.006033,
+     "267250.KS": 0.012534,
+     "267260.KS": 0.01106,
+     "272210.KS": 0.00518,
+     "278470.KS": 0.007837,
+     "281820.KS": 0.000805,
+     "282330.KS": 0.003783,
+     "294870.KS": 0.001575,
+     "298020.KS": 0.00194,
+     "298040.KS": 0.011831,
+     "298050.KS": 0.000904,
+     "307950.KS": 0.004701,
+     "316140.KS": 0.010084,
+     "322000.KS": 0.00039,
+     "323410.KS": 0.006467,
+     "326030.KS": 0.00463,
+     "329180.KS": 0.01741,
+     "353200.KS": 0.004415,
+     "375500.KS": 0.000777,
+     "383220.KS": 0.002751,
+     "402340.KS": 0.035401,
+     "439260.KS": 0.001857,
+     "443060.KS": 0.00535,
+     "453340.KS": 0.000271,
+     "457190.KS": 0.001131,
+     "475150.KS": 0.000483,
+     "489790.KS": 0.002019
+    },
+    "tradingCost": 54969.64
+   },
+   "D_GENERAL_AI": {
+    "built": true,
+    "cashAfterPct": 10.1332,
+    "namesHeld": 7,
+    "reasons": {
+     "000660.KS": "HBM 수요로 2027년 이익이 크게 늘 것으로 추정됩니다. 다만 AI 투자 심리에 따라 주가 변동이 크므로 비중은 제한합니다.",
+     "005380.KS": "저평가 수출주이자 높은 배당 종목으로 AI·반도체와 상관관계가 낮은 이익원입니다.",
+     "005930.KS": "3분기 영업이익이 107조 원으로 분기 100조 원을 처음 넘겼습니다. 12월 4일 오픈AI 쇼크로 18만 원대까지 떨어져 이익 대비 가격 부담이 줄었습니다.",
+     "009540.KS": "수주 잔고가 여러 해 분량이라 3~5년 이익이 보이는 업종에 분산하는 몫입니다.",
+     "069500.KS": "코스피200 전체를 낮은 보수로 보유하는 핵심 자산입니다. 국내 상장 주식형 ETF는 매매차익이 비과세라 장기 보유에 세후로 유리합니다.",
+     "105560.KS": "주주환원 확대와 낮은 PBR로 반도체 쏠림을 상쇄하고 배당 수익을 더하는 역할입니다.",
+     "114260.KS": "변동성이 큰 장에서 완충 역할을 하고, 급락 시 주식을 더 사기 위한 재원입니다."
+    },
+    "state": {
+     "cash": 10128187.6745,
+     "costsPaid": 49402.3255,
+     "dividends": 0.0,
+     "positions": {
+      "000660.KS": {
+       "avgCost": 1253689.15,
+       "qty": 8
+      },
+      "005380.KS": {
+       "avgCost": 276652.075,
+       "qty": 25
+      },
+      "005930.KS": {
+       "avgCost": 186802.685,
+       "qty": 80
+      },
+      "009540.KS": {
+       "avgCost": 253139.15,
+       "qty": 20
+      },
+      "069500.KS": {
+       "avgCost": 83741.03225,
+       "qty": 417
+      },
+      "105560.KS": {
+       "avgCost": 153684.48,
+       "qty": 52
+      },
+      "114260.KS": {
+       "avgCost": 62939.59775,
+       "qty": 159
+      }
+     },
+     "region": "KR",
+     "taxesPaid": 0.0
+    },
+    "targetDeviationOneWay": 0.001649,
+    "targets": {
+     "000660.KS": 0.1,
+     "005380.KS": 0.07,
+     "005930.KS": 0.15,
+     "009540.KS": 0.05,
+     "069500.KS": 0.35,
+     "105560.KS": 0.08,
+     "114260.KS": 0.1
+    },
+    "tradingCost": 49402.33
+   },
+   "D_GENERAL_AI_BUDGETED": {
+    "built": true,
+    "cashAfterPct": 6.8823,
+    "namesHeld": 11,
+    "reasons": {
+     "000660.KS": "122.9만 원이며 2027년 이익 기준 PER은 3배 안팎입니다. 시장은 2028년 공급과잉을 크게 반영했지만, HBM 공급계약이 2027년 물량까지 끝나 있어 위험 대비 보상이 크다고 판단합니다. 변동성 때문에 비중은 이 정도로 제한합니다.",
+     "005930.KS": "18.24만 원으로 6월 고점의 약 절반입니다. 2027년 영업이익 컨센서스(약 600조 원 이상)를 넣으면 PER은 2~3배에 불과합니다. 2028년에 메모리 업황이 꺾이는 경우를 가정해도 쌓이는 이익과 90~110조 원 규모의 주주환원이 하방을 받쳐 줍니다.",
+     "005935.KS": "보통주보다 약 25% 싸서 배당수익률이 더 높습니다. 1월 이사회에서 우선주를 사들여 소각하면 괴리율이 좁혀질 여지도 있어, 같은 삼성전자 노출을 더 싸게 사는 방법입니다.",
+     "009540.KS": "높은 선가에 받은 수주잔고가 2027~2028년 이익으로 잡히고, 북미 LNG선 발주도 기대됩니다. 반도체와 다른 성격의 사이클이라 분산 효과가 있습니다.",
+     "012450.KS": "8월 108만 원에서 69.9만 원으로 내려와 PER 부담이 줄었습니다. 2027년 지상방산 수출 증가(+20%대)를 소량으로 담습니다.",
+     "055550.KS": "3개월 동안 21% 내려 8.72만 원으로 은행주 중 낙폭이 가장 큽니다. PBR이 1배 아래에 있고 비과세 배당과 자사주 소각이 재평가 계기가 될 수 있습니다.",
+     "069500.KS": "코스피 선행 PER이 3~5배로 역사적 저점입니다. 개별 종목 판단이 틀릴 위험을 줄이는 저비용 핵심 바스켓입니다.",
+     "086790.KS": "12.4만 원입니다. 2027년 현금배당이 약 13% 늘 것으로 보이고 PBR 할인이 남아 있어, 배당과 재평가를 함께 노립니다.",
+     "105560.KS": "3개월 동안 13% 내려 14.93만 원입니다. 2026년 결산부터 비과세 배당이 시작되고, 2027년 주주환원율은 60%대까지 오를 전망입니다. 금리 인상기에 이익이 안정적이고 반도체 비중을 상쇄하는 역할도 합니다.",
+     "267260.KS": "AI 데이터센터와 전력망 투자에 따른 변압기 수요를 담습니다. 변동성이 커서 소량만 보유합니다.",
+     "316140.KS": "3.3만 원 안팎으로 은행 중 가장 저평가돼 있습니다. 이미 비과세 배당을 하고 있고 2027년 배당은 약 14% 늘 전망입니다."
+    },
+    "state": {
+     "cash": 6878786.4862,
+     "costsPaid": 51188.5138,
+     "dividends": 0.0,
+     "positions": {
+      "000660.KS": {
+       "avgCost": 1253689.15,
+       "qty": 13
+      },
+      "005930.KS": {
+       "avgCost": 186802.685,
+       "qty": 75
+      },
+      "005935.KS": {
+       "avgCost": 157886.79,
+       "qty": 63
+      },
+      "009540.KS": {
+       "avgCost": 253139.15,
+       "qty": 24
+      },
+      "012450.KS": {
+       "avgCost": 726399.3,
+       "qty": 5
+      },
+      "055550.KS": {
+       "avgCost": 92050.6,
+       "qty": 76
+      },
+      "069500.KS": {
+       "avgCost": 83741.03225,
+       "qty": 155
+      },
+      "086790.KS": {
+       "avgCost": 125769.135,
+       "qty": 40
+      },
+      "105560.KS": {
+       "avgCost": 153684.48,
+       "qty": 58
+      },
+      "267260.KS": {
+       "avgCost": 531292.05,
+       "qty": 8
+      },
+      "316140.KS": {
+       "avgCost": 32818.04,
+       "qty": 152
+      }
+     },
+     "region": "KR",
+     "taxesPaid": 0.0
+    },
+    "targetDeviationOneWay": 0.00604,
+    "targets": {
+     "000660.KS": 0.16,
+     "005930.KS": 0.14,
+     "005935.KS": 0.1,
+     "009540.KS": 0.06,
+     "012450.KS": 0.04,
+     "055550.KS": 0.07,
+     "069500.KS": 0.13,
+     "086790.KS": 0.05,
+     "105560.KS": 0.09,
+     "267260.KS": 0.04,
+     "316140.KS": 0.05
+    },
+    "tradingCost": 51188.52
+   },
+   "E_INTEGRATED": {
+    "built": true,
+    "cashAfterPct": 0.3197,
+    "namesHeld": 3,
+    "state": {
+     "cash": 319485.854,
+     "costsPaid": 54794.146,
+     "dividends": 0.0,
+     "positions": {
+      "005930.KS": {
+       "avgCost": 186802.685,
+       "qty": 7
+      },
+      "069500.KS": {
+       "avgCost": 83741.03225,
+       "qty": 1116
+      },
+      "105560.KS": {
+       "avgCost": 153684.48,
+       "qty": 32
+      }
+     },
+     "region": "KR",
+     "taxesPaid": 0.0
+    },
+    "targetDeviationOneWay": 0.001174,
+    "targets": {
+     "005930.KS": 0.0125,
+     "069500.KS": 0.9355,
+     "105560.KS": 0.05
+    },
+    "tradingCost": 54794.15
+   }
+  },
+  "US": {
+   "A_MARKET_ETF": {
+    "built": true,
+    "cashAfterPct": 0.8723,
+    "namesHeld": 1,
+    "state": {
+     "cash": 261.4782,
+     "costsPaid": 23.7718,
+     "dividends": 0.0,
+     "positions": {
+      "SPY": {
+       "avgCost": 725.3298,
+       "qty": 41
+      }
+     },
+     "region": "US",
+     "taxesPaid": 0.0
+    },
+    "targetDeviationOneWay": 0.004361,
+    "targets": {
+     "SPY": 1.0
+    },
+    "tradingCost": 23.77
+   },
+   "B_STRATEGY_ETF": {
+    "built": true,
+    "cashAfterPct": 0.4239,
+    "namesHeld": 1,
+    "state": {
+     "cash": 127.0808,
+     "costsPaid": 23.8792,
+     "dividends": 0.0,
+     "positions": {
+      "SPMO": {
+       "avgCost": 127.662048,
+       "qty": 234
+      }
+     },
+     "region": "US",
+     "taxesPaid": 0.0
+    },
+    "targetDeviationOneWay": 0.00212,
+    "targets": {
+     "SPMO": 1.0
+    },
+    "tradingCost": 23.88
+   },
+   "C_QUANT_ONLY": {
+    "built": true,
+    "cashAfterPct": 0.978,
+    "namesHeld": 66,
+    "state": {
+     "cash": 293.1735,
+     "costsPaid": 23.7465,
+     "dividends": 0.0,
+     "positions": {
+      "ABBV": {
+       "avgCost": 291.773232,
+       "qty": 3
+      },
+      "ABNB": {
+       "avgCost": 189.731664,
+       "qty": 1
+      },
+      "ALL": {
+       "avgCost": 265.352112,
+       "qty": 1
+      },
+      "AMD": {
+       "avgCost": 438.20028,
+       "qty": 3
+      },
+      "AMGN": {
+       "avgCost": 482.305536,
+       "qty": 1
+      },
+      "APA": {
+       "avgCost": 44.925912,
+       "qty": 1
+      },
+      "BALL": {
+       "avgCost": 65.592432,
+       "qty": 1
+      },
+      "BDX": {
+       "avgCost": 211.679208,
+       "qty": 1
+      },
+      "BEN": {
+       "avgCost": 33.857064,
+       "qty": 1
+      },
+      "BNY": {
+       "avgCost": 142.543944,
+       "qty": 2
+      },
+      "CAH": {
+       "avgCost": 267.673968,
+       "qty": 1
+      },
+      "CB": {
+       "avgCost": 372.417696,
+       "qty": 1
+      },
+      "CHD": {
+       "avgCost": 112.119624,
+       "qty": 1
+      },
+      "CL": {
+       "avgCost": 99.549576,
+       "qty": 2
+      },
+      "CNC": {
+       "avgCost": 64.411488,
+       "qty": 1
+      },
+      "COP": {
+       "avgCost": 136.228896,
+       "qty": 3
+      },
+      "CRWD": {
+       "avgCost": 246.567096,
+       "qty": 2
+      },
+      "CSX": {
+       "avgCost": 49.73976,
+       "qty": 5
+      },
+      "CVX": {
+       "avgCost": 212.539896,
+       "qty": 5
+      },
+      "DE": {
+       "avgCost": 664.411104,
+       "qty": 1
+      },
+      "DELL": {
+       "avgCost": 354.293208,
+       "qty": 2
+      },
+      "DOW": {
+       "avgCost": 28.232568,
+       "qty": 1
+      },
+      "EBAY": {
+       "avgCost": 106.665264,
+       "qty": 1
+      },
+      "ED": {
+       "avgCost": 118.985112,
+       "qty": 1
+      },
+      "EOG": {
+       "avgCost": 150.230088,
+       "qty": 1
+      },
+      "EVRG": {
+       "avgCost": 85.528368,
+       "qty": 1
+      },
+      "FAST": {
+       "avgCost": 53.482752,
+       "qty": 2
+      },
+      "FDX": {
+       "avgCost": 307.405728,
+       "qty": 1
+      },
+      "GILD": {
+       "avgCost": 171.707256,
+       "qty": 3
+      },
+      "HLT": {
+       "avgCost": 372.267576,
+       "qty": 1
+      },
+      "HPE": {
+       "avgCost": 47.18772,
+       "qty": 3
+      },
+      "HST": {
+       "avgCost": 25.680528,
+       "qty": 2
+      },
+      "JNJ": {
+       "avgCost": 266.793264,
+       "qty": 7
+      },
+      "KDP": {
+       "avgCost": 34.207344,
+       "qty": 3
+      },
+      "KIM": {
+       "avgCost": 25.17012,
+       "qty": 2
+      },
+      "KO": {
+       "avgCost": 96.156864,
+       "qty": 13
+      },
+      "LIN": {
+       "avgCost": 520.375968,
+       "qty": 1
+      },
+      "LYB": {
+       "avgCost": 53.0424,
+       "qty": 1
+      },
+      "MAR": {
+       "avgCost": 426.671064,
+       "qty": 1
+      },
+      "MET": {
+       "avgCost": 99.12924,
+       "qty": 1
+      },
+      "MNST": {
+       "avgCost": 44.13528,
+       "qty": 4
+      },
+      "MO": {
+       "avgCost": 78.622848,
+       "qty": 4
+      },
+      "MPC": {
+       "avgCost": 366.19272,
+       "qty": 1
+      },
+      "MRK": {
+       "avgCost": 142.023528,
+       "qty": 7
+      },
+      "MRNA": {
+       "avgCost": 250.560288,
+       "qty": 2
+      },
+      "MU": {
+       "avgCost": 739.671264,
+       "qty": 4
+      },
+      "NUE": {
+       "avgCost": 266.432976,
+       "qty": 1
+      },
+      "PANW": {
+       "avgCost": 456.234696,
+       "qty": 2
+      },
+      "PFE": {
+       "avgCost": 28.392696,
+       "qty": 11
+      },
+      "PFG": {
+       "avgCost": 107.555976,
+       "qty": 1
+      },
+      "PM": {
+       "avgCost": 187.619976,
+       "qty": 4
+      },
+      "PSX": {
+       "avgCost": 249.869736,
+       "qty": 1
+      },
+      "ROST": {
+       "avgCost": 195.145992,
+       "qty": 1
+      },
+      "SN": {
+       "avgCost": 249.129144,
+       "qty": 1
+      },
+      "SNDK": {
+       "avgCost": 93.494736,
+       "qty": 5
+      },
+      "SPG": {
+       "avgCost": 232.03548,
+       "qty": 1
+      },
+      "STT": {
+       "avgCost": 158.746896,
+       "qty": 1
+      },
+      "TGT": {
+       "avgCost": 171.907416,
+       "qty": 2
+      },
+      "TRGP": {
+       "avgCost": 312.840072,
+       "qty": 1
+      },
+      "TRV": {
+       "avgCost": 406.484928,
+       "qty": 1
+      },
+      "TXN": {
+       "avgCost": 284.747616,
+       "qty": 2
+      },
+      "UNP": {
+       "avgCost": 293.28444,
+       "qty": 1
+      },
+      "V": {
+       "avgCost": 440.071776,
+       "qty": 4
+      },
+      "VLO": {
+       "avgCost": 347.838048,
+       "qty": 1
+      },
+      "VTRS": {
+       "avgCost": 20.206152,
+       "qty": 5
+      },
+      "XOM": {
+       "avgCost": 163.440648,
+       "qty": 10
+      }
+     },
+     "region": "US",
+     "taxesPaid": 0.0
+    },
+    "targetDeviationOneWay": 0.114282,
+    "targets": {
+     "ABBV": 0.033964,
+     "ABNB": 0.006786,
+     "AIZ": 0.001371,
+     "ALL": 0.004467,
+     "AMD": 0.048598,
+     "AMGN": 0.018753,
+     "APA": 0.0012,
+     "BALL": 0.001316,
+     "BDX": 0.00516,
+     "BEN": 0.001491,
+     "BNY": 0.007497,
+     "CAH": 0.00461,
+     "CB": 0.010899,
+     "CBOE": 0.00261,
+     "CF": 0.001103,
+     "CHD": 0.002175,
+     "CL": 0.005574,
+     "CNC": 0.003154,
+     "COP": 0.013157,
+     "CPAY": 0.002241,
+     "CRL": 0.001312,
+     "CRWD": 0.016918,
+     "CSX": 0.009093,
+     "CVX": 0.038265,
+     "DE": 0.011792,
+     "DELL": 0.018185,
+     "DGX": 0.002633,
+     "DOW": 0.00129,
+     "DRI": 0.001839,
+     "DVA": 0.000759,
+     "EBAY": 0.004043,
+     "ED": 0.003956,
+     "EG": 0.001339,
+     "EOG": 0.004821,
+     "EQIX": 0.007952,
+     "EVRG": 0.001478,
+     "EXR": 0.002317,
+     "FAST": 0.004083,
+     "FDX": 0.006194,
+     "FRT": 0.000694,
+     "GILD": 0.016874,
+     "GL": 0.000716,
+     "GRMN": 0.003931,
+     "GWW": 0.007221,
+     "HAS": 0.001286,
+     "HLT": 0.006581,
+     "HPE": 0.004854,
+     "HST": 0.002048,
+     "HUM": 0.00394,
+     "IEX": 0.001127,
+     "ILMN": 0.002253,
+     "JNJ": 0.058153,
+     "KDP": 0.00339,
+     "KIM": 0.00152,
+     "KO": 0.042988,
+     "LH": 0.002694,
+     "LIN": 0.020285,
+     "LYB": 0.001108,
+     "LYV": 0.00276,
+     "MAR": 0.009124,
+     "MET": 0.004532,
+     "MNST": 0.005761,
+     "MO": 0.011324,
+     "MPC": 0.013403,
+     "MRK": 0.031441,
+     "MRNA": 0.014002,
+     "MSI": 0.007806,
+     "MU": 0.087771,
+     "NDSN": 0.001361,
+     "NTRS": 0.002118,
+     "NUE": 0.005149,
+     "OKTA": 0.002758,
+     "PANW": 0.024791,
+     "PFE": 0.010113,
+     "PFG": 0.001843,
+     "PKG": 0.001341,
+     "PM": 0.022799,
+     "PNW": 0.000891,
+     "PSA": 0.004231,
+     "PSX": 0.011816,
+     "ROST": 0.004415,
+     "RVTY": 0.001165,
+     "SJM": 0.00104,
+     "SN": 0.004675,
+     "SNDK": 0.014457,
+     "SPG": 0.006042,
+     "STT": 0.003654,
+     "SWK": 0.001451,
+     "TGT": 0.010123,
+     "TRGP": 0.006305,
+     "TRV": 0.009029,
+     "TXN": 0.018035,
+     "UNP": 0.0121,
+     "V": 0.055642,
+     "VLO": 0.012833,
+     "VTRS": 0.003049,
+     "WAB": 0.003148,
+     "WSM": 0.001718,
+     "WST": 0.001838,
+     "XOM": 0.056091
+    },
+    "tradingCost": 23.77
+   },
+   "D_GENERAL_AI": {
+    "built": true,
+    "cashAfterPct": 8.2341,
+    "namesHeld": 7,
+    "reasons": {
+     "AVUV": "대형 기술주 비중이 높은 지수와 겹치지 않는 소형 가치주 프리미엄을 확보합니다.",
+     "BRK-B": "배당이 없어 원천징수 부담이 없습니다. 보유 현금이 많고 가치주 성격이라 AI 쏠림 위험을 분산합니다.",
+     "GOOGL": "설비투자 가이던스(1,950억~2,050억 달러)를 유지했습니다. 검색·클라우드 현금흐름이 탄탄해 AI 조정기에 비교적 방어적인 빅테크입니다.",
+     "MSFT": "오픈AI 우려로 한 달 새 약 18% 떨어졌습니다. Azure 성장률 영향은 2%p 안팎으로 추정되어 장기 매수 기회로 봅니다.",
+     "SGOV": "단기 국채 이자를 받으며 매파적 FOMC나 추가 조정 때 분할 매수에 쓸 대기 자금입니다.",
+     "VOO": "12개월 예상 PER가 약 17배로 30년 평균을 약간 밑돕니다. 보수가 아주 낮아 장기 복리의 핵심으로 삼습니다.",
+     "XLV": "경기 방어 업종으로 AI 투자 사이클과 상관관계가 낮습니다."
+    },
+    "state": {
+     "cash": 2468.4123,
+     "costsPaid": 22.0077,
+     "dividends": 0.0,
+     "positions": {
+      "AVUV": {
+       "avgCost": 117.203688,
+       "qty": 26
+      },
+      "BRK-B": {
+       "avgCost": 571.947192,
+       "qty": 4
+      },
+      "GOOGL": {
+       "avgCost": 282.766032,
+       "qty": 8
+      },
+      "MSFT": {
+       "avgCost": 458.256312,
+       "qty": 5
+      },
+      "SGOV": {
+       "avgCost": 100.570392,
+       "qty": 36
+      },
+      "VOO": {
+       "avgCost": 666.612864,
+       "qty": 18
+      },
+      "XLV": {
+       "avgCost": 183.957048,
+       "qty": 11
+      }
+     },
+     "region": "US",
+     "taxesPaid": 0.0
+    },
+    "targetDeviationOneWay": 0.009788,
+    "targets": {
+     "AVUV": 0.1,
+     "BRK-B": 0.08,
+     "GOOGL": 0.08,
+     "MSFT": 0.07,
+     "SGOV": 0.12,
+     "VOO": 0.4,
+     "XLV": 0.07
+    },
+    "tradingCost": 22.01
+   },
+   "D_GENERAL_AI_BUDGETED": {
+    "built": true,
+    "cashAfterPct": 1.9604,
+    "namesHeld": 10,
+    "reasons": {
+     "BRK-B": "보험과 다양한 사업을 갖고 있고 대규모 현금이 5%대 금리를 받습니다. 금리 인상기의 방어주이고, 배당이 없어 이 계좌에서는 세금 측면에서도 유리합니다.",
+     "GOOGL": "3분기 Google Cloud 매출이 103% 늘었고 TPU 매출도 생기고 있는데 선행 PER은 19배입니다. 설비투자 때문에 잉여현금흐름이 일시적으로 마이너스지만 성장에 비해 쌉니다.",
+     "IEF": "10년물이 5% 안팎이라 이자수익이 충분합니다. 경기가 침체로 가면 주식 손실을 일부 상쇄합니다.",
+     "META": "52주 고점보다 20~25% 낮고 선행 PER은 18배입니다. 광고 현금흐름이 탄탄해 AI 투자 부담을 감당할 수 있습니다.",
+     "MSFT": "선행 PER 23배입니다. Azure와 소프트웨어의 이익 질이 높아 포트폴리오 변동성을 낮추는 품질주 역할을 합니다.",
+     "MU": "선행 PER 3~4배이고 2027 회계연도 물량의 75% 이상이 가격 하한이 있는 계약으로 묶여 있습니다. 350억 달러 자사주 매입도 12월 9일부터 가능합니다. 2028년 업황 하락 위험이 있어 비중은 제한합니다.",
+     "NVDA": "약 130달러로 선행 PER 9배 수준이며 매그니피센트7 중 가장 쌉니다. 하이퍼스케일러의 설비투자가 분기 2,000억 달러대로 유지되고 있어, 자체칩 경쟁과 경영진 관련 리스크를 감안해도 기대수익이 높습니다.",
+     "SGOV": "연준이 금리를 올리는 중이라 약 4% 금리를 받으며 원금을 지키고, 반도체가 다시 급락할 때 추가 매수할 자금 역할을 합니다.",
+     "TSM": "10월 고점에서 약 30% 내려 선행 PER 15배입니다. 2027년 EPS 22달러에 20배를 적용하면 약 445달러로, AI 칩을 누가 설계하든 수혜를 받는 위치입니다.",
+     "VOO": "2027년 이익 기준 약 17배이고 이익 성장 전망은 15% 안팎입니다. 저비용 핵심 보유 자산이며, 매매를 줄여 해외주식 양도세(22%) 부담도 낮춥니다."
+    },
+    "state": {
+     "cash": 587.6689,
+     "costsPaid": 23.5111,
+     "dividends": 0.0,
+     "positions": {
+      "BRK-B": {
+       "avgCost": 571.947192,
+       "qty": 4
+      },
+      "GOOGL": {
+       "avgCost": 282.766032,
+       "qty": 11
+      },
+      "IEF": {
+       "avgCost": 91.333008,
+       "qty": 16
+      },
+      "META": {
+       "avgCost": 651.690936,
+       "qty": 3
+      },
+      "MSFT": {
+       "avgCost": 458.256312,
+       "qty": 4
+      },
+      "MU": {
+       "avgCost": 739.671264,
+       "qty": 3
+      },
+      "NVDA": {
+       "avgCost": 132.926256,
+       "qty": 23
+      },
+      "SGOV": {
+       "avgCost": 100.570392,
+       "qty": 24
+      },
+      "TSM": {
+       "avgCost": 341.703144,
+       "qty": 9
+      },
+      "VOO": {
+       "avgCost": 666.612864,
+       "qty": 12
+      }
+     },
+     "region": "US",
+     "taxesPaid": 0.0
+    },
+    "targetDeviationOneWay": 0.014679,
+    "targets": {
+     "BRK-B": 0.07,
+     "GOOGL": 0.1,
+     "IEF": 0.05,
+     "META": 0.07,
+     "MSFT": 0.06,
+     "MU": 0.07,
+     "NVDA": 0.1,
+     "SGOV": 0.08,
+     "TSM": 0.1,
+     "VOO": 0.27
+    },
+    "tradingCost": 23.51
+   },
+   "E_INTEGRATED": {
+    "built": true,
+    "cashAfterPct": 0.0427,
+    "namesHeld": 5,
+    "state": {
+     "cash": 12.7994,
+     "costsPaid": 23.9706,
+     "dividends": 0.0,
+     "positions": {
+      "BKNG": {
+       "avgCost": 155.544336,
+       "qty": 4
+      },
+      "GOOGL": {
+       "avgCost": 282.766032,
+       "qty": 5
+      },
+      "MSFT": {
+       "avgCost": 458.256312,
+       "qty": 2
+      },
+      "SPMO": {
+       "avgCost": 127.662048,
+       "qty": 47
+      },
+      "SPY": {
+       "avgCost": 725.3298,
+       "qty": 29
+      }
+     },
+     "region": "US",
+     "taxesPaid": 0.0
+    },
+    "targetDeviationOneWay": 0.00792,
+    "targets": {
+     "BKNG": 0.025,
+     "GOOGL": 0.05,
+     "MSFT": 0.025,
+     "SPMO": 0.2,
+     "SPY": 0.698
+    },
+    "tradingCost": 23.97
+   }
+  }
+ },
+ "priceRule": "same snapshot rule for every path (KR close <= asOf, US close <= asOf-1)",
+ "pricesUsed": {
+  "000080.KS": 16600.0,
+  "000120.KS": 74300.0,
+  "000210.KS": 50000.0,
+  "000270.KS": 98100.0,
+  "000370.KS": 6930.0,
+  "000400.KS": 2660.0,
+  "000500.KS": 264000.0,
+  "000660.KS": 1253000.0,
+  "000670.KS": 30000.0,
+  "000720.KS": 80300.0,
+  "000810.KS": 567000.0,
+  "000880.KS": 97100.0,
+  "000990.KS": 79900.0,
+  "001040.KS": 137400.0,
+  "001120.KS": 35650.0,
+  "001450.KS": 39000.0,
+  "001530.KS": 25650.0,
+  "001680.KS": 16750.0,
+  "001740.KS": 5960.0,
+  "001800.KS": 26450.0,
+  "001820.KS": 98000.0,
+  "002350.KS": 5340.0,
+  "002380.KS": 458500.0,
+  "002790.KS": 29000.0,
+  "003090.KS": 17840.0,
+  "003160.KS": 27350.0,
+  "003230.KS": 1244000.0,
+  "003490.KS": 31650.0,
+  "003550.KS": 108200.0,
+  "003690.KS": 12800.0,
+  "004000.KS": 32650.0,
+  "004020.KS": 31250.0,
+  "004170.KS": 262500.0,
+  "004370.KS": 359500.0,
+  "004800.KS": 155000.0,
+  "004990.KS": 27800.0,
+  "005300.KS": 106500.0,
+  "005380.KS": 276500.0,
+  "005440.KS": 12500.0,
+  "005490.KS": 286500.0,
+  "005690.KS": 9240.0,
+  "005830.KS": 170200.0,
+  "005850.KS": 46850.0,
+  "005930.KS": 186700.0,
+  "005935.KS": 157800.0,
+  "005940.KS": 25050.0,
+  "006040.KS": 34750.0,
+  "006110.KS": 54600.0,
+  "006120.KS": 58800.0,
+  "006260.KS": 231000.0,
+  "006340.KS": 11180.0,
+  "006360.KS": 32550.0,
+  "006400.KS": 473000.0,
+  "006650.KS": 87300.0,
+  "006800.KS": 26300.0,
+  "007070.KS": 21850.0,
+  "007310.KS": 307500.0,
+  "007340.KS": 43150.0,
+  "007660.KS": 79700.0,
+  "007700.KS": 17310.0,
+  "007810.KS": 78200.0,
+  "009150.KS": 965000.0,
+  "009540.KS": 253000.0,
+  "010060.KS": 183100.0,
+  "010120.KS": 153300.0,
+  "010140.KS": 15880.0,
+  "010950.KS": 104000.0,
+  "011070.KS": 331500.0,
+  "011200.KS": 24700.0,
+  "011210.KS": 51900.0,
+  "011780.KS": 100200.0,
+  "012330.KS": 385500.0,
+  "012450.KS": 726000.0,
+  "012630.KS": 23300.0,
+  "012750.KS": 106600.0,
+  "014820.KS": 21300.0,
+  "015760.KS": 27200.0,
+  "016360.KS": 82400.0,
+  "017670.KS": 73600.0,
+  "017800.KS": 70400.0,
+  "018260.KS": 297000.0,
+  "018880.KS": 3595.0,
+  "021240.KS": 105800.0,
+  "023530.KS": 82100.0,
+  "028050.KS": 66900.0,
+  "028260.KS": 312500.0,
+  "028670.KS": 5750.0,
+  "029460.KS": 54700.0,
+  "030000.KS": 19600.0,
+  "030200.KS": 45950.0,
+  "032640.KS": 15900.0,
+  "032830.KS": 280500.0,
+  "033780.KS": 168000.0,
+  "034220.KS": 7050.0,
+  "034730.KS": 603000.0,
+  "035420.KS": 164800.0,
+  "036460.KS": 36850.0,
+  "039490.KS": 241000.0,
+  "042660.KS": 52200.0,
+  "042700.KS": 169300.0,
+  "047040.KS": 12190.0,
+  "047050.KS": 55000.0,
+  "051910.KS": 259500.0,
+  "055550.KS": 92000.0,
+  "062040.KS": 138300.0,
+  "064350.KS": 68500.0,
+  "064400.KS": 96200.0,
+  "066570.KS": 153100.0,
+  "066970.KS": 81100.0,
+  "069500.KS": 83695.0,
+  "069620.KS": 98000.0,
+  "069960.KS": 82600.0,
+  "071050.KS": 154400.0,
+  "071970.KS": 38750.0,
+  "073240.KS": 5260.0,
+  "078930.KS": 90000.0,
+  "079160.KS": 5380.0,
+  "079550.KS": 425000.0,
+  "081660.KS": 33900.0,
+  "085620.KS": 22800.0,
+  "086280.KS": 220500.0,
+  "086790.KS": 125700.0,
+  "088350.KS": 3945.0,
+  "089860.KS": 58300.0,
+  "093050.KS": 25000.0,
+  "093370.KS": 9570.0,
+  "094800.KS": 6690.0,
+  "096770.KS": 99200.0,
+  "097950.KS": 190800.0,
+  "103590.KS": 62200.0,
+  "105560.KS": 153600.0,
+  "112610.KS": 43200.0,
+  "114260.KS": 62905.0,
+  "120110.KS": 38100.0,
+  "128940.KS": 475000.0,
+  "139130.KS": 16630.0,
+  "139480.KS": 74900.0,
+  "161390.KS": 60900.0,
+  "161890.KS": 140400.0,
+  "180640.KS": 199500.0,
+  "181710.KS": 68100.0,
+  "185750.KS": 64600.0,
+  "192820.KS": 343500.0,
+  "204320.KS": 40800.0,
+  "207940.KS": 1451000.0,
+  "214150.KS": 22450.0,
+  "229640.KS": 40600.0,
+  "259960.KS": 201500.0,
+  "267250.KS": 160500.0,
+  "267260.KS": 531000.0,
+  "271560.KS": 120000.0,
+  "272210.KS": 67800.0,
+  "278470.KS": 302500.0,
+  "281820.KS": 100800.0,
+  "282330.KS": 133100.0,
+  "294870.KS": 25250.0,
+  "298020.KS": 266500.0,
+  "298040.KS": 2188000.0,
+  "298050.KS": 182900.0,
+  "307950.KS": 431000.0,
+  "316140.KS": 32800.0,
+  "322000.KS": 88100.0,
+  "323410.KS": 22550.0,
+  "326030.KS": 89300.0,
+  "329180.KS": 264500.0,
+  "353200.KS": 90100.0,
+  "375500.KS": 49800.0,
+  "383220.KS": 64300.0,
+  "402340.KS": 740000.0,
+  "439260.KS": 38550.0,
+  "443060.KS": 192700.0,
+  "453340.KS": 20150.0,
+  "457190.KS": 88600.0,
+  "475150.KS": 31900.0,
+  "489790.KS": 47650.0,
+  "AAPL": 352.27,
+  "ABBV": 291.54,
+  "ABNB": 189.58,
+  "ADBE": 208.1,
+  "ADI": 345.51,
+  "ADP": 321.89,
+  "AIZ": 313.22,
+  "ALL": 265.14,
+  "AMD": 437.85,
+  "AMGN": 481.92,
+  "AMZN": 257.55,
+  "ANET": 195.0,
+  "APA": 44.89,
+  "AVUV": 117.11,
+  "AVY": 184.68,
+  "BALL": 65.54,
+  "BAX": 25.91,
+  "BBY": 100.92,
+  "BDX": 211.51,
+  "BEN": 33.83,
+  "BKNG": 155.42,
+  "BMY": 62.35,
+  "BNY": 142.43,
+  "BRK-B": 571.49,
+  "CAH": 267.46,
+  "CB": 372.12,
+  "CBOE": 383.82,
+  "CCEP": 121.77,
+  "CF": 117.16,
+  "CHD": 112.03,
+  "CHTR": 182.07,
+  "CI": 268.19,
+  "CL": 99.47,
+  "CMCSA": 27.17,
+  "CNC": 64.36,
+  "COP": 136.12,
+  "COST": 1081.25,
+  "CPAY": 460.93,
+  "CRL": 341.34,
+  "CRWD": 246.37,
+  "CSX": 49.7,
+  "CTAS": 224.02,
+  "CVS": 83.76,
+  "CVX": 212.37,
+  "D": 67.25,
+  "DAL": 82.14,
+  "DE": 663.88,
+  "DECK": 78.42,
+  "DELL": 354.01,
+  "DGX": 269.91,
+  "DLTR": 145.84,
+  "DOW": 28.21,
+  "DRI": 233.89,
+  "DVA": 161.08,
+  "DXCM": 77.86,
+  "EBAY": 106.58,
+  "ED": 118.89,
+  "EG": 412.79,
+  "EIX": 63.73,
+  "ELV": 387.73,
+  "EOG": 150.11,
+  "EQIX": 1015.58,
+  "EVRG": 85.46,
+  "EXPD": 203.9,
+  "EXPE": 259.61,
+  "EXR": 159.76,
+  "FAST": 53.44,
+  "FCX": 53.89,
+  "FDX": 307.16,
+  "FIX": 1159.88,
+  "FRT": 111.9,
+  "FTNT": 175.81,
+  "GDDY": 102.1,
+  "GEN": 32.66,
+  "GEV": 741.49,
+  "GILD": 171.57,
+  "GL": 154.47,
+  "GOOGL": 282.54,
+  "GRMN": 286.68,
+  "GWW": 1462.24,
+  "HAS": 120.2,
+  "HLT": 371.97,
+  "HPE": 47.15,
+  "HST": 25.66,
+  "HUM": 424.0,
+  "IEF": 91.26,
+  "IEX": 234.42,
+  "ILMN": 211.94,
+  "INTU": 284.44,
+  "IT": 185.69,
+  "JBL": 240.19,
+  "JNJ": 266.58,
+  "JPM": 312.69,
+  "KDP": 34.18,
+  "KIM": 25.15,
+  "KO": 96.08,
+  "KR": 68.12,
+  "LDOS": 142.39,
+  "LH": 386.38,
+  "LIN": 519.96,
+  "LLY": 1407.6899,
+  "LMT": 621.81,
+  "LULU": 99.64,
+  "LUV": 42.84,
+  "LVS": 37.09,
+  "LYB": 53.0,
+  "LYV": 193.55,
+  "MA": 676.7,
+  "MAR": 426.33,
+  "MDLZ": 66.5,
+  "MET": 99.05,
+  "META": 651.17,
+  "MGM": 33.3,
+  "MNST": 44.1,
+  "MO": 78.56,
+  "MPC": 365.9,
+  "MRK": 141.91,
+  "MRNA": 250.36,
+  "MSFT": 457.89,
+  "MSI": 550.51,
+  "MU": 739.08,
+  "NCLH": 19.07,
+  "NDSN": 331.47,
+  "NEM": 114.58,
+  "NRG": 101.45,
+  "NTAP": 180.82,
+  "NTRS": 158.29,
+  "NUE": 266.22,
+  "NVDA": 132.82,
+  "OKTA": 208.56,
+  "OMC": 94.74,
+  "ORCL": 99.35,
+  "OXY": 54.4,
+  "PANW": 455.87,
+  "PFE": 28.37,
+  "PFG": 107.47,
+  "PGR": 230.86,
+  "PKG": 245.3,
+  "PM": 187.47,
+  "PNW": 101.56,
+  "PSA": 335.93,
+  "PSX": 249.67,
+  "PYPL": 56.81,
+  "QCOM": 160.97,
+  "QQQ": 653.69,
+  "RCL": 336.33,
+  "REGN": 1052.01,
+  "ROST": 194.99,
+  "RVTY": 151.54,
+  "SBUX": 108.08,
+  "SGOV": 100.49,
+  "SJM": 132.44,
+  "SLB": 48.6,
+  "SN": 248.93,
+  "SNDK": 93.42,
+  "SPG": 231.85,
+  "SPMO": 127.56,
+  "SPY": 724.75,
+  "STT": 158.62,
+  "STX": 537.92,
+  "SW": 41.16,
+  "SWK": 106.98,
+  "TGT": 171.77,
+  "TMUS": 163.15,
+  "TRGP": 312.59,
+  "TRV": 406.16,
+  "TSM": 341.43,
+  "TTWO": 240.51,
+  "TXN": 284.52,
+  "ULTA": 657.96,
+  "UNH": 359.68,
+  "UNP": 293.05,
+  "UPS": 113.8,
+  "URI": 1168.47,
+  "V": 439.72,
+  "VLO": 347.56,
+  "VOO": 666.08,
+  "VST": 137.04,
+  "VTRS": 20.19,
+  "WAB": 293.2,
+  "WDC": 315.12,
+  "WSM": 189.4,
+  "WST": 360.39,
+  "XLV": 183.81,
+  "XOM": 163.31
+ },
+ "schema": "shadow-paths-v1"
+}

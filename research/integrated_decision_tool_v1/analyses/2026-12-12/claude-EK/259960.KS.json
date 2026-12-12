@@ -1,0 +1,428 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "PUBG PC·모바일 트래픽과 결제 → 콜라보·업데이트 빈도(분기 PC 매출 변동의 주원인) → 영업이익(ADK 연결로 마진 희석) → 영업외 손익(달러 약세 환손실, 인수 관련 비용) → 지배주주 순이익 → 자사주 소각(주당 지표)과 감액배당(분배금).",
+  "changesVsPrior": "이전 판단 없음(priorThesis null). 첫 분석이다.",
+  "cluster": "KR_GAMES_SINGLE_IP",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "9월 말 순현금(현금성자산 2.42조에 단기금융상품 포함 여부, 차입금·ADK 부채·리스부채)과 보통주 유통·희석 주식 수를 3분기 분기보고서(DART)로 확인한다. 순현금/주가 가치의 약 25~30%를 차지한다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "3분기 순손실의 지배주주 귀속분과 2분기 인수 관련 영업외손실 3,167억 원의 성격(일회성 여부)을 분기보고서 주석으로 확인한다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-08",
+    "text": "PUBG 10주년 업데이트 이후 2027년 상반기 PC 매출 회복 여부",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02",
+    "text": "2027년 주주환원 규모 발표(하한 대비 확대 여부)",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 11.0,
+   "metric": "증권사 12개월 선행 EPS(신영증권, 연결 순이익 기준)",
+   "metricPeriod": "NTM 2026-11~2027-10",
+   "metricValue": 18187,
+   "requiredToMatchEtf": "KODEX 200의 24개월 기준 시나리오 수익률 +5.9%를 맞추려면 2028-12 주가와 누적 배당의 합이 약 212,300원이어야 한다. 배당 약 4,600원과 기준 경로의 순현금 약 62,000원/주를 빼면 현금 제외 가치 약 145,700원이 필요하다. 현금 제외 핵심 P/E 8배를 적용하면 FY2029 핵심 EPS 약 18,200원, 즉 핵심 순이익 약 0.77조 원(희석 42.5백만 주)이고, 영업이익으로는 약 1.07조 원이다. 2026E 영업이익 약 1.3조 원에서 18% 정도 줄어도 ETF와 비슷한 수익이 난다는 뜻이다. 오늘 배수(현금 제외 약 6.8배 핵심 EPS)를 그대로 쓰면 필요한 영업이익은 약 1.26조 원이다."
+  },
+  "currentState": "2026년 3분기 연결 매출 9,714억 원(+11.6% YoY), 영업이익 2,250억 원(−35.5% YoY)으로 컨센서스(OP 약 2,715억)보다 17% 낮았다. 순손실은 684억 원이고, 영업외손실 3,058억 원 대부분이 달러 약세 환손실이다. 2분기에도 Unknown Worlds 인수 관련 비용으로 영업외손실 3,167억 원, 순손실 299억 원이 났다. 1~3분기 누적 매출 3조 6,330억 원(+51%), 영업이익 1조 1,975억 원(+14%)은 역대 최대다. 9월 말 현금성자산 2.42조 원(보도 기준), 자본 6.99조 원. 2026년 주주환원 9,172억 원(자사주 매입 6,999억 원 전량 소각, 기존 자사주 소각 1,177억 원, 감액배당 996억 원). 4분기 3,000억 원 추가 매입·소각을 결의했다. 12개월 주가 모멘텀은 −29%다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "주식보상(스톡옵션·RSU)으로 연 약 0.4백만 주가 희석된다고 가정했다(ANALYST_HYPOTHESIS, 공시로 확인하지 못함). 설비투자는 TTM 약 1,142억 원으로 작다. 핵심 재투자는 신작 개발비(인건비 분기 약 2,100억 원), AI 투자, M&A다. ADK 인수(약 7,000억 원)와 Unknown Worlds 인수 관련 비용이 예다. 기준 시나리오는 2027~2028년 M&A·전략투자 0.6조 원을 순현금에서 차감했다. TTM FCF 수익률 7.95%(패킷)는 주식보상 차감 전 값이다.",
+  "discovery": {
+   "routes": [
+    "KR_PROFITABILITY"
+   ],
+   "whyDiscovered": "TTM 영업이익률 26.4%(영업이익 1.1999조 / 매출 4.5527조, DART 연결)가 산업 13개 중 1위다. 이 마진은 ADK 연결로 희석된 값이다. 2025년 4분기 영업이익이 약 24억 원에 그친 것을 포함하므로 경상적이며 일회성으로 부풀려지지 않았다. 반면 TTM 순이익 0.393조는 2분기 인수 관련 비용(3,167억 영업외손실)과 3분기 환손실(3,058억)로 크게 줄었다. 그래서 이익수익률(4.2%, 시장 37백분위)과 이익변화/시총(−9.1%, 산업 최하위)은 일시적 영업외 요인으로 나빠 보이는 것이다. 정량 순위는 분석할 이유일 뿐이며, 판단은 영업이익의 지속성(PUBG)과 영업외 손실의 반복 여부에 달려 있다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "증권사의 2027년 영업이익 추정은 1.16조(미래에셋, 10월)부터 1.52조(다올, 11월), 1.61조(교보)까지 넓게 갈린다. 목표가는 28만~37만 원이다. 시장 가격은 하단 추정보다도 보수적이다. 반대로 3분기 실적 미스와 ADK 광고 부진, 2분기·3분기 연속 대규모 영업외손실은 '영업이익이 주주 순이익으로 온전히 이어지지 않는다'는 할인 근거가 된다. 기대 차이를 좁힐 핵심은 2027년 1분기 PUBG 10주년 업데이트(3월)의 매출 반응과 4분기로 이연된 콜라보 매출의 회복이다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02(4분기 실적)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "분기 PC 플랫폼 매출(연결)",
+    "observed": 238900000000,
+    "observedDisclosedOn": "2026-11-10",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "크래프톤 분기 실적발표/DART",
+    "threshold": 200000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "2027-05",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "2027년 1분기 연결 영업이익",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "크래프톤 1분기 실적발표/DART",
+    "threshold": 400000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "2028-02",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "FY2027 연결 영업이익",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "크래프톤 4분기 실적발표/DART",
+    "threshold": 1000000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "매 분기",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "분기말 현금성자산(실적발표 기준)",
+    "observed": 2418500000000,
+    "observedDisclosedOn": "2026-11-10",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "크래프톤 분기 실적발표",
+    "threshold": 1500000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "2027년 상반기 PUBG 매출이 2026년 상반기(사상 최대) 대비 어떤지, 신작 출시 결과가 확인된다. 재평가의 1차 판정 구간이다.",
+   "24": "최적 기간이다. 2027년 신작 5~7종의 성과와 2028년 이익 기반이 드러나고, 주주환원 3개년 정책이 완결된다.",
+   "36": "PUBG 12년차 감쇠 위험이 커지고 신작 포트폴리오 의존도가 높아진다. 불확실성이 크다.",
+   "6": "2027년 2월 4분기 실적(계절적 저점, 3분기에서 이연된 콜라보 반영)과 3월 PUBG 10주년 업데이트가 단기 변수다. 방향성 판단이 어렵다.",
+   "60": "단일 IP 수명과 재투자 효율(M&A 성과)이 핵심이다. 현재 정보로는 판단 근거가 부족하다."
+  },
+  "industryMethod": "패킷은 TELECOM_UTILITY 방법을 지정했지만 크래프톤은 게임 퍼블리셔·IP 기업이다. 규제 자산이나 요금 기반 같은 유틸리티 방법은 맞지 않는다. 대신 '핵심이익(영업이익 × (1 − 세금·기타 경상 영업외 비용) ÷ 희석 주식 수, 이자수익·환손익 제외) × 현금 제외 P/E + 순현금/주'를 썼다. 수명이 긴 IP 하나(PUBG)에 매출이 집중된 점, 신작 성공 여부(hit 분포), 대규모 순현금을 따로 다루기 위해서다.",
+  "industryStructure": "글로벌 배틀로열과 슈터는 소수 IP(Fortnite, PUBG, CoD 등)가 장기간 과점한다. 신작 성공률은 낮고 결과가 hit 하나에 크게 좌우된다. 모바일은 인도·중동·동남아에서 PUBG Mobile·BGMI가 지배적이다(중국은 텐센트 화평정영 로열티). 국내 게임사(엔씨소프트, 넷마블)와 비교하면 크래프톤은 해외 매출 비중이 높고 단일 IP 의존이 강하다.",
+  "knowledgeApplied": [],
+  "mechanism": "PUBG IP(PC 스팀 부분유료화, 모바일 PUBG Mobile·BGMI)가 이익 대부분을 만든다. 콜라보 스킨, 시즌·패스, 인도 BGMI 같은 지역 확장으로 이용자 1인당 매출을 늘린다. PUBG 현금으로 신작(Subnautica 2, inZOI, 2027년 신작 5~7종)과 M&A(ADK, Unknown Worlds)에 재투자하고, 남는 현금은 자사주 소각과 감액배당으로 돌려준다.",
+  "name": "크래프톤",
+  "nextEvent": {
+   "date": "2027-02",
+   "event": "2026년 4분기·연간 실적 발표 및 2027년 주주환원 계획(정확한 날짜 미정)"
+  },
+  "peerComparison": "패킷 동종은 모두 게임 기업이 아니다. 같은 지표(TTM 이익수익률)로 보면 크래프톤 4.2%, KT(030200) 12.1%, 현대오토에버(307950) 1.7%, 하이브(352820) −3.9%다. 크래프톤의 TTM 이익수익률은 영업외 일회성 손실로 낮아진 값이다. 영업이익 기준으로 보면 영업이익/시가총액 약 13%(1.2조 / 9.1조)여서 KT를 뺀 콘텐츠 동종보다 높다. 하이브는 적자에 모멘텀 −47.6%로 크래프톤(−29.3%)보다 약하다. 게임 동종(엔씨소프트, 넷마블)은 이번 예산 안에서 같은 지표를 확인하지 못해 정성 비교만 했다. 크래프톤은 해외 매출 비중과 IP 수명에서 우위가 있고, 단일 IP 집중과 M&A 실행 위험에서 열위다.",
+  "priceRef": {
+   "close": 200500,
+   "currency": "KRW",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "현재가 200,500원은 순현금 약 49,000원/주를 빼면 약 151,000원이다. 이는 2027년 핵심 EPS 추정(약 22,100원, 영업이익 1.35조 × 0.72 ÷ 44백만 주)의 약 6.8배, 증권사 NTM EPS의 약 8.3배다. 시장은 PUBG 이익이 해마다 줄고, 신작은 대부분 실패하며, 현금 일부가 낮은 수익률의 M&A로 쓰인다고 가격에 반영한 것으로 해석된다.",
+  "risks": [
+   "PUBG 단일 IP 의존: PC 매출이 콜라보 일정에 따라 분기 −57% QoQ까지 흔들린 바 있다.",
+   "ADK 광고 사업이 계획에 못 미침(일본 시장 축소, 통합 지연). 영업권 손상 가능성이 있다.",
+   "달러 자산 비중이 높아 원화 강세 시 대규모 환손실이 난다(3분기 기타비용 2,778억).",
+   "Unknown Worlds 인수 관련 비용·분쟁 등 인수 관련 영업외 비용이 반복될 수 있다.",
+   "현금을 수익률 낮은 M&A·AI 투자에 쓸 위험이 있다(순현금 가치 훼손).",
+   "인도 BGMI 규제 재발 위험, 2027년 신작 다수 동시 출시에 따른 마케팅비 증가"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "PUBG PC 콜라보 효과가 줄고 트래픽이 감소하며, 2027년 신작 대부분이 손익분기를 넘지 못하고 ADK 광고가 계속 부진하다. FY2029 영업이익 0.95조, 확정 배당 외 추가 매입 없음, 희석 주식 수 44.5백만 주, M&A 0.8조. 기간 말 순현금 약 2.2조 원.",
+    "cumulativeDistributionsPerShare": 4500,
+    "horizonMonths": 24,
+    "impliedPrice": 149100,
+    "impliedTotalReturn": -0.2339,
+    "metric": "핵심 EPS(지배, 이자·환손익 제외, 영업이익×0.72÷희석 주식 수)",
+    "metricPeriod": "FY2029",
+    "metricValue": 15400,
+    "multiple": 6.5,
+    "multipleBasis": "현금 제외 forward P/E. 현재 현금 제외 약 6.8배(핵심 EPS 기준), 약 8.3배(증권사 NTM EPS 기준)에서 낮아지는 경우다. 2022~2023년 PUBG 성숙 우려 시기의 저점 수준이며 역사 범위는 ANALYST_HYPOTHESIS다.",
+    "name": "bear",
+    "netCashPerShare": 49000
+   },
+   {
+    "assumptions": "PUBG 10주년(2027-03)과 콜라보 정상화로 PUBG 매출이 정체~소폭 증가한다. 신작 1~2개가 의미 있는 기여를 하고 ADK는 저마진으로 유지된다. FY2029 영업이익 1.40조(2026E 약 1.3조와 비슷해 정점 분기 run-rate는 쓰지 않음). 연 3,000억 원 매입, 희석 주식 수 42.5백만 주, M&A 0.6조. 기간 말 순현금 약 2.65조 원.",
+    "cumulativeDistributionsPerShare": 4600,
+    "horizonMonths": 24,
+    "impliedPrice": 251600,
+    "impliedTotalReturn": 0.2778,
+    "metric": "핵심 EPS(지배, 이자·환손익 제외, 영업이익×0.72÷희석 주식 수)",
+    "metricPeriod": "FY2029",
+    "metricValue": 23700,
+    "multiple": 8.0,
+    "multipleBasis": "현금 제외 forward P/E. 현재 약 6.8~8.3배 범위의 상단이고, 증권사 목표 PER(신영 18배, 현금 포함)과 글로벌 게임 동종(할인 전 20배 이상)보다 크게 낮다. 6.8배를 유지하는 경우는 valueWithoutRerating에 따로 적었다.",
+    "name": "base",
+    "netCashPerShare": 62000
+   },
+   {
+    "assumptions": "PUBG 10주년 효과가 2027년 내내 이어지고 BGMI·BGMI Air가 인도에서 확장한다. Subnautica 2 정식 출시, inZOI·Palworld Mobile 중 hit가 나온다. FY2029 영업이익 1.85조, 매입 확대, 희석 주식 수 41.5백만 주, 기간 말 순현금 약 2.85조 원.",
+    "cumulativeDistributionsPerShare": 4700,
+    "horizonMonths": 24,
+    "impliedPrice": 389000,
+    "impliedTotalReturn": 0.9636,
+    "metric": "핵심 EPS(지배, 이자·환손익 제외, 영업이익×0.72÷희석 주식 수)",
+    "metricPeriod": "FY2029",
+    "metricValue": 32100,
+    "multiple": 10.0,
+    "multipleBasis": "현금 제외 forward P/E. 신작 성공으로 단일 IP 할인이 줄어드는 경우다. 그래도 글로벌 동종 대비 할인이 남는 수준이다(ANALYST_HYPOTHESIS).",
+    "name": "bull",
+    "netCashPerShare": 68000
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 799500000000,
+   "basis": "자사주 매입 6,999억(4분기 3,000억 포함 계획치) + 감액배당 996억. 3개년 정책(2026~2028)은 1조 원 이상이며 배당은 연 1,000억 원 확정이다. 회사는 이를 하한으로 설명했다. 시가총액 약 9.1조 원 대비 약 8.8%이며, 2027년 이후 매입 규모는 미정이다.",
+   "metric": "2026년 현금 주주환원(자사주 매입 + 감액배당, 기존 보유 자사주 소각 제외)",
+   "unit": "KRW"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-10",
+    "publisher": "비즈니스포스트",
+    "title": "크래프톤 3분기 영업이익 35% 줄어든 2250억, 달러 약세에 순손실 지속",
+    "url": "https://www.businesspost.co.kr/BP?command=article_view&num=451668"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-10",
+    "publisher": "Investing.com",
+    "title": "크래프톤 실적발표: 2026년 3분기 이익 감소, 성장 투자 확대",
+    "url": "https://kr.investing.com/news/transcripts/article-93CH-2167829"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-10",
+    "publisher": "Investing.com",
+    "title": "KRAFTON Q3 2026 slides: strong 9-month growth masks quarterly dip",
+    "url": "https://za.investing.com/news/stock-market-news/krafton-q3-2026-slides-strong-9month-growth-masks-quarterly-dip-93CH-4563920"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-07-29",
+    "publisher": "Investing.com",
+    "title": "KRAFTON Q2 2026 slides: record H1 profit, net loss on acquisition costs",
+    "url": "https://ph.investing.com/news/company-news/krafton-q2-2026-slides-record-h1-profit-net-loss-on-acquisition-costs-93CH-2514802"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-10",
+    "publisher": "KRAFTON",
+    "title": "크래프톤, 3분기 누적 역대 최대 매출 3조 6,330억 원·영업이익 1조 1,975억 원 달성(접근 403, 제목만 확인)",
+    "url": "https://www.krafton.com/news/press/%ED%81%AC%EB%9E%98%ED%94%84%ED%86%A4-3%EB%B6%84%EA%B8%B0-%EB%88%84%EC%A0%81-%EC%97%AD%EB%8C%80-%EC%B5%9C%EB%8C%80-%EB%A7%A4%EC%B6%9C-3%EC%A1%B0-6330%EC%96%B5-%EC%9B%90%C2%B7%EC%98%81%EC%97%85/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-11",
+    "publisher": "아시아타임즈",
+    "title": "크래프톤 3분기 영업익 36%↓… 신영증권 \"내년 PUBG 10주년·신작 7종 주목\"",
+    "url": "https://www.asiatime.co.kr/article/20261111500363"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-27",
+    "publisher": "네이트뉴스",
+    "title": "[리포트 브리핑] 크래프톤, 'PUBG 10주년과 다작의 콜라보' 목표가 310,000원 - 다올투자증권",
+    "url": "https://m.news.nate.com/view/20261127n16155"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-10",
+    "publisher": "코리안센터",
+    "title": "크래프톤 3분기 매출 9714억·영업익 2250억 (ADK 관련)",
+    "url": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1437380"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-07-29",
+    "publisher": "CEO스코어데일리",
+    "title": "2026년 2분기 매출 1조2902억원·영업이익 4109억원 '역대 최대'",
+    "url": "https://www.ceoscoredaily.com/page/view/2026072916280478733"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-02-09",
+    "publisher": "쿠키뉴스",
+    "title": "크래프톤 3개년 주주환원 정책 관련 보도",
+    "url": "https://www.kukinews.com/article/view/kuk202602090318"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-04-20",
+    "publisher": "헤럴드K",
+    "title": "'게임 대장주' 크래프톤, '3362억' 규모 자사주 소각",
+    "url": "https://www.heraldk.com/article/2026042016031751636"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-06",
+    "publisher": "KRAFTON",
+    "title": "KRAFTON FY25 Consolidated Financial Statements",
+    "url": "https://www.krafton.com/wp-content/uploads/2026/06/FY25_%ED%81%AC%EB%9E%98%ED%94%84%ED%86%A4-%EC%97%B0%EA%B2%B0-%EC%98%81%EB%AC%B8%EB%B3%B4%EA%B3%A0%EC%84%9C_%EC%B5%9C%EC%A2%85-1.pdf"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "2026년 4분기 PC 매출이 이연 콜라보(주술회전, IVE, Bentley) 반영으로 3,500억 원 이상 회복",
+   "PUBG 10주년(2027-03) 이후 PC·콘솔 MAU 두 자릿수 증가 지속",
+   "2027년 주주환원이 확정 하한(배당 1,000억) 대비 크게 확대(연 3,000억 이상 매입·소각)",
+   "Subnautica 2 정식 출시 또는 2027년 신작 중 1종 이상 판매 500만 장 이상",
+   "영업외 환손실·인수 관련 비용이 멈춰 영업이익이 순이익으로 이어짐"
+  ],
+  "structuralVsCyclical": "구조적 측면: PUBG가 출시 9~10년차인데도 2025~2026년 상반기 PC 매출 사상 최대를 기록할 만큼 수명이 길다. 순환적 측면: 분기 이익은 콜라보 일정에 따라 크게 흔들린다(3분기 PC 매출이 전 분기 대비 −57.4%, 콜라보가 4분기로 이연). ADK 광고 사업은 일본 광고 경기에 연동된다. 4분기는 계절적으로 약하다(패킷 TTM에서 역산한 2025년 4분기 영업이익은 약 24억 원).",
+  "ticker": "259960.KS",
+  "uncertainty": "(1) 순현금은 보도된 '현금성자산 2.42조'(단기금융상품 포함 여부 불명)에서 차입금·리스 약 0.2조를 빼 2.2조로 가정했다(ANALYST_HYPOTHESIS). FY25 감사보고서의 현금 0.60조와 단기투자 2.7조는 서로 정의가 다르다. (2) 주식 수: 시가총액/종가로 계산한 상장주식 약 45.5백만 주에서 자사주와 4분기 매입분을 빼 약 44백만 주로 추정했고, 공시로 확인하지 못했다. (3) 핵심이익 전환율 0.72(세금과 경상 기타비용)는 가정이다. 증권사 NTM EPS 18,187원은 이 방식보다 순이익을 낮게 본다. (4) 2분기 영업외손실의 성격(Unknown Worlds 관련)과 지배·비지배 구분을 확인하지 못했다. (5) 2027년 영업이익 컨센서스 평균은 확인하지 못했다(개별 추정 1.16~1.61조). (6) KODEX 200 내 크래프톤 비중은 미확인이다. (7) 회사 IR 원문은 403으로 접근하지 못해 수치는 보도로 확인했다. 다만 패킷의 DART TTM 값(영업이익 1.1999조, 자산 8.97조, 자본 6.99조)과 일치한다.",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "오늘의 현금 제외 배수 약 6.8배(2027 핵심 EPS 기준)를 FY2029 기준 핵심 EPS 23,700원에 그대로 쓰면 161,200원이다. 순현금 62,000원과 배당 4,600원을 더하면 총수익 약 +13.6%(24개월)로, KODEX 200 기준 +5.9%보다 높다. 배수 확대 없이 ETF를 이기는 조건은 FY2029 영업이익 약 1.26조 원 이상이다(2026E 약 1.3조 원 수준 유지).",
+  "versusAlternatives": "KODEX 200의 24개월 시나리오는 −11.4% / +5.9% / +18.5%이고, 크래프톤은 −23.4% / +27.8% / +96.4%다. 기준 경로에서는 크래프톤이 크게 앞선다. 배수 확대가 없어도 +13.6%로 ETF보다 높다. 대신 하방은 ETF의 두 배 수준이다. 기준 포트폴리오의 93.4%가 KODEX 200이라 크래프톤에 간접 노출이 일부 있지만, 패킷에 구성 비중이 없어 그 크기는 확인하지 못했다(KOSPI200 내 비중은 1% 안팎으로 추정). 패킷 동종(현대오토에버, KT, 하이브)은 게임 기업이 아니어서 직접 대안이 아니다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "569b4359bd98723740b302c570391ba06650fc7805dff5327d763eeea01f6b99",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "KODEX 200 (069500)"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.058716886692585235,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.11411165714506638,
+     "bull": 0.18534625964502982,
+     "months": 24,
+     "ticker": "069500.KS"
+    },
+    {
+     "base": 0.023265,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.01692,
+     "bull": 0.02961,
+     "months": 24,
+     "ticker": "CASH_KRW"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "PROFITABILITY",
+     "events": [],
+     "route": "KR_PROFITABILITY",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "operatingMargin",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "TELECOM_UTILITY",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 200500.0,
+    "currency": "KRW",
+    "date": "2026-12-11",
+    "source": "naver fchart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 100000000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "069500.KS",
+      "weight": 0.934036
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "569b4359bd98723740b302c570391ba06650fc7805dff5327d763eeea01f6b99",
+  "industryMethod": "TELECOM_UTILITY",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "크래프톤",
+  "priceRef": {
+   "close": 200500.0,
+   "currency": "KRW",
+   "date": "2026-12-11",
+   "source": "naver fchart daily"
+  },
+  "region": "KR",
+  "schema": "analysis-packet-v5",
+  "ticker": "259960.KS"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records-noknowledge/259960.KS.json",
+  "fullRecordSha256": "8439f0b836c124b4f9a4b3a5b5424eac379b99a71176a2aba1e87a5f15fc134d",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "bec57f25a6068a4d56b77090a4640ac0f95c41c9c7175c42486f7a99dd53033a",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"259960.KS\",\"name\":\"크래프톤\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":200500,\"currency\":\"KRW\"},\"industryMethod\":\"패킷은 TELECOM_UTILITY 방법을 지정했지만 크래프톤은 게임 퍼블리셔·IP 기업이다. 규제 자산이나 요금 기반 같은 유틸리티 방법은 맞지 않는다. 대신 '핵심이익(영업이익 × (1 − 세금·기타 경상 영업외 비용) ÷ 희석 주식 수, 이자수익·환손익 제외) × 현금 제외 P/E + 순현금/주'를 썼다. 수명이 긴 IP 하나(PUBG)에 매출이 집중된 점, 신작 성공 여부(hit 분포), 대규모 순현금을 따로 다루기 위해서다.\",\"mechanism\":\"PUBG IP(PC 스팀 부분유료화, 모바일 PUBG Mobile·BGMI)가 이익 대부분을 만든다. 콜라보 스킨, 시즌·패스, 인도 BGMI 같은 지역 확장으로 이용자 1인당 매출을 늘린다. PUBG 현금으로 신작(Subnautica 2, inZOI, 2027년 신작 5~7종)과 M&A(ADK, Unknown Worlds)에 재투자하고, 남는 현금은 자사주 소각과 감액배당으로 돌려준다.\",\"chain\":\"PUBG PC·모바일 트래픽과 결제 → 콜라보·업데이트 빈도(분기 PC 매출 변동의 주원인) → 영업이익(ADK 연결로 마진 희석) → 영업외 손익(달러 약세 환손실, 인수 관련 비용) → 지배주주 순이익 → 자사주 소각(주당 지표)과 감액배당(분배금).\",\"industryStructure\":\"글로벌 배틀로열과 슈터는 소수 IP(Fortnite, PUBG, CoD 등)가 장기간 과점한다. 신작 성공률은 낮고 결과가 hit 하나에 크게 좌우된다. 모바일은 인도·중동·동남아에서 PUBG Mobile·BGMI가 지배적이다(중국은 텐센트 화평정영 로열티). 국내 게임사(엔씨소프트, 넷마블)와 비교하면 크래프톤은 해외 매출 비중이 높고 단일 IP 의존이 강하다.\",\"structuralVsCyclical\":\"구조적 측면: PUBG가 출시 9~10년차인데도 2025~2026년 상반기 PC 매출 사상 최대를 기록할 만큼 수명이 길다. 순환적 측면: 분기 이익은 콜라보 일정에 따라 크게 흔들린다(3분기 PC 매출이 전 분기 대비 −57.4%, 콜라보가 4분기로 이연). ADK 광고 사업은 일본 광고 경기에 연동된다. 4분기는 계절적으로 약하다(패킷 TTM에서 역산한 2025년 4분기 영업이익은 약 24억 원).\",\"currentState\":\"2026년 3분기 연결 매출 9,714억 원(+11.6% YoY), 영업이익 2,250억 원(−35.5% YoY)으로 컨센서스(OP 약 2,715억)보다 17% 낮았다. 순손실은 684억 원이고, 영업외손실 3,058억 원 대부분이 달러 약세 환손실이다. 2분기에도 Unknown Worlds 인수 관련 비용으로 영업외손실 3,167억 원, 순손실 299억 원이 났다. 1~3분기 누적 매출 3조 6,330억 원(+51%), 영업이익 1조 1,975억 원(+14%)은 역대 최대다. 9월 말 현금성자산 2.42조 원(보도 기준), 자본 6.99조 원. 2026년 주주환원 9,172억 원(자사주 매입 6,999억 원 전량 소각, 기존 자사주 소각 1,177억 원, 감액배당 996억 원). 4분기 3,000억 원 추가 매입·소각을 결의했다. 12개월 주가 모멘텀은 −29%다.\",\"shareholderCash\":{\"metric\":\"2026년 현금 주주환원(자사주 매입 + 감액배당, 기존 보유 자사주 소각 제외)\",\"annualValue\":799500000000,\"unit\":\"KRW\",\"basis\":\"자사주 매입 6,999억(4분기 3,000억 포함 계획치) + 감액배당 996억. 3개년 정책(2026~2028)은 1조 원 이상이며 배당은 연 1,000억 원 확정이다. 회사는 이를 하한으로 설명했다. 시가총액 약 9.1조 원 대비 약 8.8%이며, 2027년 이후 매입 규모는 미정이다.\"},\"currentImplied\":{\"metric\":\"증권사 12개월 선행 EPS(신영증권, 연결 순이익 기준)\",\"metricPeriod\":\"NTM 2026-11~2027-10\",\"metricValue\":18187,\"impliedMultiple\":11.0,\"requiredToMatchEtf\":\"KODEX 200의 24개월 기준 시나리오 수익률 +5.9%를 맞추려면 2028-12 주가와 누적 배당의 합이 약 212,300원이어야 한다. 배당 약 4,600원과 기준 경로의 순현금 약 62,000원/주를 빼면 현금 제외 가치 약 145,700원이 필요하다. 현금 제외 핵심 P/E 8배를 적용하면 FY2029 핵심 EPS 약 18,200원, 즉 핵심 순이익 약 0.77조 원(희석 42.5백만 주)이고, 영업이익으로는 약 1.07조 원이다. 2026E 영업이익 약 1.3조 원에서 18% 정도 줄어도 ETF와 비슷한 수익이 난다는 뜻이다. 오늘 배수(현금 제외 약 6.8배 핵심 EPS)를 그대로 쓰면 필요한 영업이익은 약 1.26조 원이다.\"},\"priceRequires\":\"현재가 200,500원은 순현금 약 49,000원/주를 빼면 약 151,000원이다. 이는 2027년 핵심 EPS 추정(약 22,100원, 영업이익 1.35조 × 0.72 ÷ 44백만 주)의 약 6.8배, 증권사 NTM EPS의 약 8.3배다. 시장은 PUBG 이익이 해마다 줄고, 신작은 대부분 실패하며, 현금 일부가 낮은 수익률의 M&A로 쓰인다고 가격에 반영한 것으로 해석된다.\",\"expectationGap\":\"증권사의 2027년 영업이익 추정은 1.16조(미래에셋, 10월)부터 1.52조(다올, 11월), 1.61조(교보)까지 넓게 갈린다. 목표가는 28만~37만 원이다. 시장 가격은 하단 추정보다도 보수적이다. 반대로 3분기 실적 미스와 ADK 광고 부진, 2분기·3분기 연속 대규모 영업외손실은 '영업이익이 주주 순이익으로 온전히 이어지지 않는다'는 할인 근거가 된다. 기대 차이를 좁힐 핵심은 2027년 1분기 PUBG 10주년 업데이트(3월)의 매출 반응과 4분기로 이연된 콜라보 매출의 회복이다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"주식보상(스톡옵션·RSU)으로 연 약 0.4백만 주가 희석된다고 가정했다(ANALYST_HYPOTHESIS, 공시로 확인하지 못함). 설비투자는 TTM 약 1,142억 원으로 작다. 핵심 재투자는 신작 개발비(인건비 분기 약 2,100억 원), AI 투자, M&A다. ADK 인수(약 7,000억 원)와 Unknown Worlds 인수 관련 비용이 예다. 기준 시나리오는 2027~2028년 M&A·전략투자 0.6조 원을 순현금에서 차감했다. TTM FCF 수익률 7.95%(패킷)는 주식보상 차감 전 값이다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"핵심 EPS(지배, 이자·환손익 제외, 영업이익×0.72÷희석 주식 수)\",\"metricPeriod\":\"FY2029\",\"metricValue\":15400,\"multiple\":6.5,\"multipleBasis\":\"현금 제외 forward P/E. 현재 현금 제외 약 6.8배(핵심 EPS 기준), 약 8.3배(증권사 NTM EPS 기준)에서 낮아지는 경우다. 2022~2023년 PUBG 성숙 우려 시기의 저점 수준이며 역사 범위는 ANALYST_HYPOTHESIS다.\",\"netCashPerShare\":49000,\"cumulativeDistributionsPerShare\":4500,\"impliedPrice\":149100,\"impliedTotalReturn\":-0.2339,\"assumptions\":\"PUBG PC 콜라보 효과가 줄고 트래픽이 감소하며, 2027년 신작 대부분이 손익분기를 넘지 못하고 ADK 광고가 계속 부진하다. FY2029 영업이익 0.95조, 확정 배당 외 추가 매입 없음, 희석 주식 수 44.5백만 주, M&A 0.8조. 기간 말 순현금 약 2.2조 원.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"핵심 EPS(지배, 이자·환손익 제외, 영업이익×0.72÷희석 주식 수)\",\"metricPeriod\":\"FY2029\",\"metricValue\":23700,\"multiple\":8.0,\"multipleBasis\":\"현금 제외 forward P/E. 현재 약 6.8~8.3배 범위의 상단이고, 증권사 목표 PER(신영 18배, 현금 포함)과 글로벌 게임 동종(할인 전 20배 이상)보다 크게 낮다. 6.8배를 유지하는 경우는 valueWithoutRerating에 따로 적었다.\",\"netCashPerShare\":62000,\"cumulativeDistributionsPerShare\":4600,\"impliedPrice\":251600,\"impliedTotalReturn\":0.2778,\"assumptions\":\"PUBG 10주년(2027-03)과 콜라보 정상화로 PUBG 매출이 정체~소폭 증가한다. 신작 1~2개가 의미 있는 기여를 하고 ADK는 저마진으로 유지된다. FY2029 영업이익 1.40조(2026E 약 1.3조와 비슷해 정점 분기 run-rate는 쓰지 않음). 연 3,000억 원 매입, 희석 주식 수 42.5백만 주, M&A 0.6조. 기간 말 순현금 약 2.65조 원.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"핵심 EPS(지배, 이자·환손익 제외, 영업이익×0.72÷희석 주식 수)\",\"metricPeriod\":\"FY2029\",\"metricValue\":32100,\"multiple\":10.0,\"multipleBasis\":\"현금 제외 forward P/E. 신작 성공으로 단일 IP 할인이 줄어드는 경우다. 그래도 글로벌 동종 대비 할인이 남는 수준이다(ANALYST_HYPOTHESIS).\",\"netCashPerShare\":68000,\"cumulativeDistributionsPerShare\":4700,\"impliedPrice\":389000,\"impliedTotalReturn\":0.9636,\"assumptions\":\"PUBG 10주년 효과가 2027년 내내 이어지고 BGMI·BGMI Air가 인도에서 확장한다. Subnautica 2 정식 출시, inZOI·Palworld Mobile 중 hit가 나온다. FY2029 영업이익 1.85조, 매입 확대, 희석 주식 수 41.5백만 주, 기간 말 순현금 약 2.85조 원.\"}],\"horizonView\":{\"6\":\"2027년 2월 4분기 실적(계절적 저점, 3분기에서 이연된 콜라보 반영)과 3월 PUBG 10주년 업데이트가 단기 변수다. 방향성 판단이 어렵다.\",\"12\":\"2027년 상반기 PUBG 매출이 2026년 상반기(사상 최대) 대비 어떤지, 신작 출시 결과가 확인된다. 재평가의 1차 판정 구간이다.\",\"24\":\"최적 기간이다. 2027년 신작 5~7종의 성과와 2028년 이익 기반이 드러나고, 주주환원 3개년 정책이 완결된다.\",\"36\":\"PUBG 12년차 감쇠 위험이 커지고 신작 포트폴리오 의존도가 높아진다. 불확실성이 크다.\",\"60\":\"단일 IP 수명과 재투자 효율(M&A 성과)이 핵심이다. 현재 정보로는 판단 근거가 부족하다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"분기 PC 플랫폼 매출(연결)\",\"comparator\":\"<\",\"threshold\":200000000000,\"unit\":\"KRW\",\"source\":\"크래프톤 분기 실적발표/DART\",\"checkAt\":\"2027-02(4분기 실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":238900000000,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-10\"},{\"id\":\"F2\",\"metric\":\"2027년 1분기 연결 영업이익\",\"comparator\":\"<\",\"threshold\":400000000000,\"unit\":\"KRW\",\"source\":\"크래프톤 1분기 실적발표/DART\",\"checkAt\":\"2027-05\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F3\",\"metric\":\"FY2027 연결 영업이익\",\"comparator\":\"<\",\"threshold\":1000000000000,\"unit\":\"KRW\",\"source\":\"크래프톤 4분기 실적발표/DART\",\"checkAt\":\"2028-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F4\",\"metric\":\"분기말 현금성자산(실적발표 기준)\",\"comparator\":\"<\",\"threshold\":1500000000000,\"unit\":\"KRW\",\"source\":\"크래프톤 분기 실적발표\",\"checkAt\":\"매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":2418500000000,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-10\"}],\"strengtheners\":[\"2026년 4분기 PC 매출이 이연 콜라보(주술회전, IVE, Bentley) 반영으로 3,500억 원 이상 회복\",\"PUBG 10주년(2027-03) 이후 PC·콘솔 MAU 두 자릿수 증가 지속\",\"2027년 주주환원이 확정 하한(배당 1,000억) 대비 크게 확대(연 3,000억 이상 매입·소각)\",\"Subnautica 2 정식 출시 또는 2027년 신작 중 1종 이상 판매 500만 장 이상\",\"영업외 환손실·인수 관련 비용이 멈춰 영업이익이 순이익으로 이어짐\"],\"risks\":[\"PUBG 단일 IP 의존: PC 매출이 콜라보 일정에 따라 분기 −57% QoQ까지 흔들린 바 있다.\",\"ADK 광고 사업이 계획에 못 미침(일본 시장 축소, 통합 지연). 영업권 손상 가능성이 있다.\",\"달러 자산 비중이 높아 원화 강세 시 대규모 환손실이 난다(3분기 기타비용 2,778억).\",\"Unknown Worlds 인수 관련 비용·분쟁 등 인수 관련 영업외 비용이 반복될 수 있다.\",\"현금을 수익률 낮은 M&A·AI 투자에 쓸 위험이 있다(순현금 가치 훼손).\",\"인도 BGMI 규제 재발 위험, 2027년 신작 다수 동시 출시에 따른 마케팅비 증가\"],\"versusAlternatives\":\"KODEX 200의 24개월 시나리오는 −11.4% / +5.9% / +18.5%이고, 크래프톤은 −23.4% / +27.8% / +96.4%다. 기준 경로에서는 크래프톤이 크게 앞선다. 배수 확대가 없어도 +13.6%로 ETF보다 높다. 대신 하방은 ETF의 두 배 수준이다. 기준 포트폴리오의 93.4%가 KODEX 200이라 크래프톤에 간접 노출이 일부 있지만, 패킷에 구성 비중이 없어 그 크기는 확인하지 못했다(KOSPI200 내 비중은 1% 안팎으로 추정). 패킷 동종(현대오토에버, KT, 하이브)은 게임 기업이 아니어서 직접 대안이 아니다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"9월 말 순현금(현금성자산 2.42조에 단기금융상품 포함 여부, 차입금·ADK 부채·리스부채)과 보통주 유통·희석 주식 수를 3분기 분기보고서(DART)로 확인한다. 순현금/주가 가치의 약 25~30%를 차지한다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"3분기 순손실의 지배주주 귀속분과 2분기 인수 관련 영업외손실 3,167억 원의 성격(일회성 여부)을 분기보고서 주석으로 확인한다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"PUBG 10주년 업데이트 이후 2027년 상반기 PC 매출 회복 여부\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-08\"},{\"text\":\"2027년 주주환원 규모 발표(하한 대비 확대 여부)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"}],\"cluster\":\"KR_GAMES_SINGLE_IP\",\"horizon\":\"24M\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02\",\"event\":\"2026년 4분기·연간 실적 발표 및 2027년 주주환원 계획(정확한 날짜 미정)\"},\"sources\":[{\"title\":\"크래프톤 3분기 영업이익 35% 줄어든 2250억, 달러 약세에 순손실 지속\",\"url\":\"https://www.businesspost.co.kr/BP?command=article_view&num=451668\",\"publisher\":\"비즈니스포스트\",\"published\":\"2026-11-10\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"크래프톤 실적발표: 2026년 3분기 이익 감소, 성장 투자 확대\",\"url\":\"https://kr.investing.com/news/transcripts/article-93CH-2167829\",\"publisher\":\"Investing.com\",\"published\":\"2026-11-10\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"KRAFTON Q3 2026 slides: strong 9-month growth masks quarterly dip\",\"url\":\"https://za.investing.com/news/stock-market-news/krafton-q3-2026-slides-strong-9month-growth-masks-quarterly-dip-93CH-4563920\",\"publisher\":\"Investing.com\",\"published\":\"2026-11-10\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"KRAFTON Q2 2026 slides: record H1 profit, net loss on acquisition costs\",\"url\":\"https://ph.investing.com/news/company-news/krafton-q2-2026-slides-record-h1-profit-net-loss-on-acquisition-costs-93CH-2514802\",\"publisher\":\"Investing.com\",\"published\":\"2026-07-29\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"크래프톤, 3분기 누적 역대 최대 매출 3조 6,330억 원·영업이익 1조 1,975억 원 달성(접근 403, 제목만 확인)\",\"url\":\"https://www.krafton.com/news/press/%ED%81%AC%EB%9E%98%ED%94%84%ED%86%A4-3%EB%B6%84%EA%B8%B0-%EB%88%84%EC%A0%81-%EC%97%AD%EB%8C%80-%EC%B5%9C%EB%8C%80-%EB%A7%A4%EC%B6%9C-3%EC%A1%B0-6330%EC%96%B5-%EC%9B%90%C2%B7%EC%98%81%EC%97%85/\",\"publisher\":\"KRAFTON\",\"published\":\"2026-11-10\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"크래프톤 3분기 영업익 36%↓… 신영증권 \\\"내년 PUBG 10주년·신작 7종 주목\\\"\",\"url\":\"https://www.asiatime.co.kr/article/20261111500363\",\"publisher\":\"아시아타임즈\",\"published\":\"2026-11-11\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"[리포트 브리핑] 크래프톤, 'PUBG 10주년과 다작의 콜라보' 목표가 310,000원 - 다올투자증권\",\"url\":\"https://m.news.nate.com/view/20261127n16155\",\"publisher\":\"네이트뉴스\",\"published\":\"2026-11-27\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"크래프톤 3분기 매출 9714억·영업익 2250억 (ADK 관련)\",\"url\":\"https://www.koreancenter.or.kr/news/articleView.html?idxno=1437380\",\"publisher\":\"코리안센터\",\"published\":\"2026-11-10\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"2026년 2분기 매출 1조2902억원·영업이익 4109억원 '역대 최대'\",\"url\":\"https://www.ceoscoredaily.com/page/view/2026072916280478733\",\"publisher\":\"CEO스코어데일리\",\"published\":\"2026-07-29\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"크래프톤 3개년 주주환원 정책 관련 보도\",\"url\":\"https://www.kukinews.com/article/view/kuk202602090318\",\"publisher\":\"쿠키뉴스\",\"published\":\"2026-02-09\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"'게임 대장주' 크래프톤, '3362억' 규모 자사주 소각\",\"url\":\"https://www.heraldk.com/article/2026042016031751636\",\"publisher\":\"헤럴드K\",\"published\":\"2026-04-20\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"KRAFTON FY25 Consolidated Financial Statements\",\"url\":\"https://www.krafton.com/wp-content/uploads/2026/06/FY25_%ED%81%AC%EB%9E%98%ED%94%84%ED%86%A4-%EC%97%B0%EA%B2%B0-%EC%98%81%EB%AC%B8%EB%B3%B4%EA%B3%A0%EC%84%9C_%EC%B5%9C%EC%A2%85-1.pdf\",\"publisher\":\"KRAFTON\",\"published\":\"2026-06\",\"accessed\":\"2026-12-12\",\"primary\":true}],\"uncertainty\":\"(1) 순현금은 보도된 '현금성자산 2.42조'(단기금융상품 포함 여부 불명)에서 차입금·리스 약 0.2조를 빼 2.2조로 가정했다(ANALYST_HYPOTHESIS). FY25 감사보고서의 현금 0.60조와 단기투자 2.7조는 서로 정의가 다르다. (2) 주식 수: 시가총액/종가로 계산한 상장주식 약 45.5백만 주에서 자사주와 4분기 매입분을 빼 약 44백만 주로 추정했고, 공시로 확인하지 못했다. (3) 핵심이익 전환율 0.72(세금과 경상 기타비용)는 가정이다. 증권사 NTM EPS 18,187원은 이 방식보다 순이익을 낮게 본다. (4) 2분기 영업외손실의 성격(Unknown Worlds 관련)과 지배·비지배 구분을 확인하지 못했다. (5) 2027년 영업이익 컨센서스 평균은 확인하지 못했다(개별 추정 1.16~1.61조). (6) KODEX 200 내 크래프톤 비중은 미확인이다. (7) 회사 IR 원문은 403으로 접근하지 못해 수치는 보도로 확인했다. 다만 패킷의 DART TTM 값(영업이익 1.1999조, 자산 8.97조, 자본 6.99조)과 일치한다.\",\"changesVsPrior\":\"이전 판단 없음(priorThesis null). 첫 분석이다.\",\"discovery\":{\"routes\":[\"KR_PROFITABILITY\"],\"whyDiscovered\":\"TTM 영업이익률 26.4%(영업이익 1.1999조 / 매출 4.5527조, DART 연결)가 산업 13개 중 1위다. 이 마진은 ADK 연결로 희석된 값이다. 2025년 4분기 영업이익이 약 24억 원에 그친 것을 포함하므로 경상적이며 일회성으로 부풀려지지 않았다. 반면 TTM 순이익 0.393조는 2분기 인수 관련 비용(3,167억 영업외손실)과 3분기 환손실(3,058억)로 크게 줄었다. 그래서 이익수익률(4.2%, 시장 37백분위)과 이익변화/시총(−9.1%, 산업 최하위)은 일시적 영업외 요인으로 나빠 보이는 것이다. 정량 순위는 분석할 이유일 뿐이며, 판단은 영업이익의 지속성(PUBG)과 영업외 손실의 반복 여부에 달려 있다.\"},\"knowledgeApplied\":[],\"valueWithoutRerating\":\"오늘의 현금 제외 배수 약 6.8배(2027 핵심 EPS 기준)를 FY2029 기준 핵심 EPS 23,700원에 그대로 쓰면 161,200원이다. 순현금 62,000원과 배당 4,600원을 더하면 총수익 약 +13.6%(24개월)로, KODEX 200 기준 +5.9%보다 높다. 배수 확대 없이 ETF를 이기는 조건은 FY2029 영업이익 약 1.26조 원 이상이다(2026E 약 1.3조 원 수준 유지).\",\"peerComparison\":\"패킷 동종은 모두 게임 기업이 아니다. 같은 지표(TTM 이익수익률)로 보면 크래프톤 4.2%, KT(030200) 12.1%, 현대오토에버(307950) 1.7%, 하이브(352820) −3.9%다. 크래프톤의 TTM 이익수익률은 영업외 일회성 손실로 낮아진 값이다. 영업이익 기준으로 보면 영업이익/시가총액 약 13%(1.2조 / 9.1조)여서 KT를 뺀 콘텐츠 동종보다 높다. 하이브는 적자에 모멘텀 −47.6%로 크래프톤(−29.3%)보다 약하다. 게임 동종(엔씨소프트, 넷마블)은 이번 예산 안에서 같은 지표를 확인하지 못해 정성 비교만 했다. 크래프톤은 해외 매출 비중과 IP 수명에서 우위가 있고, 단일 IP 집중과 M&A 실행 위험에서 열위다.\"}",
+ "rawResponseSha256": "ad92649b474fa9a2c99079aacca383abb5aca055c9959690c092689c2079b97c",
+ "runner": "claude-cli headless, web tools only, turns=15, reportedCostUsd=0.779776",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T11:13:53+00:00",
+ "ticker": "259960.KS",
+ "valid": true
+}

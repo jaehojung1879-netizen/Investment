@@ -1,0 +1,675 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "MA 요율·Star 등급 → 보험료 수입 → MBR(2026 3Q 91.3%, 전년 92.8%) → Aetna 조정 영업이익(3Q $912M, 전년 대비 약 +$600M) → 연결 조정 EPS(2026 가이던스 최소 $8.20) → 영업현금흐름(2026 가이던스 최소 $15.5B) → 배당(분기 $0.665)과 2026년 4분기부터 재개한 자사주 매입(2027년에는 희석 상쇄 수준만 가정) → 주주. 이익 상당 부분이 보험 자회사의 규제자본에 머문다. 지주사와 비제한 자회사에 있는 현금은 약 $6B로 언급됐다.",
+  "changesVsPrior": "이전 판단(priorThesis) 없음. 최초 분석.",
+  "cluster": "US_MANAGED_CARE_PBM",
+  "conditions": [
+   {
+    "by": "2027-01-15",
+    "text": "2027 조정 EPS 하한 $8.65와 Health Services 2027 영업이익 하한 $7B를 1차 원천(3Q2026 콜 녹취록이나 IR 자료)으로 확인한다. 이번 분석에서 IR 녹취록 PDF를 읽지 못했다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-15",
+    "text": "Star 소송에서 주장한 2028 지급액 영향($2B 이상)과 대상(44개 계약, 700만 명 이상)을 소장이나 10-Q 원문으로 확인한다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02",
+    "text": "2027년 2월 공식 FY2027 가이던스와 2028 이후 성장 경로를 다시 제시하는지.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-04",
+    "text": "2028 MA 최종 요율 공지(CMS)와 Aetna의 2028 입찰 전략으로 Star 역풍을 얼마나 상쇄하는지.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-12",
+    "text": "Form 10에서 공개될 부채 배분, 분리 비용, 두 회사의 배당·자본배분 정책.",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 9.68,
+   "metric": "조정 희석 EPS (회사 정의)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12, 회사 하한)",
+   "metricValue": 8.65,
+   "requiredToMatchEtf": "SPY의 2년 총수익을 약 +23%로 가정한다(FactSet 기준 S&P 500 forward P/E 17.7, 2026-11-05. 배수 유지에 EPS 연 약 10%와 배당 1%대를 더한 값이며 분석가 가정이다). 2028-12 시점에 주가와 누적배당의 합이 약 $103이어야 한다. 배당 $5.32를 빼면 주가는 약 $97.7이다. 현재 배수 9.7배에서는 FY2029 조정 EPS 약 $10.1이 필요하다(2027 하한 대비 연 약 8%). 배수가 9.5배면 약 $10.3이 필요하다. 이를 달성하려면 2028 Star 역풍(최대 $2B 세전)을 MA 가격 조정이나 소송 승소로 상쇄하고, 2028년 이후 Health Services가 성장을 재개하며, 분할 시너지 손실이 작아야 한다."
+  },
+  "currentState": "2026년 3분기 조정 EPS $2.09(전년 $1.60), 매출 $108.4B. 2026 가이던스를 세 번째로 올려 조정 EPS 최소 $8.20, OCF 최소 $15.5B다. 2027년 가이던스 하한은 조정 EPS 최소 $8.65(2026 하한 대비 약 +5.5%)로 2025년 12월 Investor Day의 2028년까지 mid-teens 성장 목표보다 크게 낮다. 2026-11-04에 소매약국 분리 계획을 발표하면서 주가가 하루 −12.6% 떨어졌다($79.96). 2027 Star 등급 하락에 대해 CMS를 상대로 소송 중이다(회사 주장으로는 2028 지급액 $2B 이상 영향). 2026-09-30 기준 총차입 $60.7B, 현금 $11.7B다.",
+  "cyclePosition": "BELOW_MID",
+  "dilutionAndReinvestment": "2027년 하한은 자사주 매입이 희석을 상쇄하는 수준만 가정한다. 그래서 주식 수 감소에 따른 EPS 증가는 기준 시나리오에 넣지 않았다. 재투자는 연 설비투자 약 $3.2B와 Oak Street·Signify 등 가치기반 진료 확장 비용이다. 분할 비용과 중복 본사 비용(stranded cost)은 미공시라서 기준 시나리오 FY2029 EPS에 소폭 감익으로 반영했다. 주식보상은 조정 EPS에서 제외되지 않으므로 희석 주식 수로 반영된다.",
+  "discovery": {
+   "routes": [
+    "CODEX_VALUE",
+    "CODEX_EARNINGS_CHANGE"
+   ],
+   "whyDiscovered": "VALUE 경로는 Health Care 업종(n=48~52) 안에서 이익수익률 10.3%, FCF 수익률 14.5%, OCF 수익률 17.5%가 1~2위였기 때문이다. 이 업종 모집단에는 고마진 제약·바이오가 섞여 있다. CVS의 높은 현금 수익률은 매출 $420B, 영업이익률 3.6%(업종 20퍼센타일)라는 패스스루 사업 구조와 2026 OCF의 시점 효과 가능성에서 나온다. 같은 사업모델의 동종사(Cigna 약 8.3배)와 비교하면 저평가 1위가 아니다. EARNINGS_CHANGE 경로의 TTM 순이익 변화/시총 9.9%는 대부분 2025년 3분기 $5.7B 영업권 손상의 기저 효과(일회성)다. 경상 이익 개선(조정 EPS $1.60→$2.09)은 그중 일부다. 두 순위 모두 분석할 이유일 뿐, 매수할 이유는 아니다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "회사가 2026 가이던스를 세 번 올렸고 2027 하한($8.65)도 컨센서스($8.53~8.54)보다 높았다. 그런데도 주가가 떨어진 것은 시장이 실적 자체보다 분할 재무 세부(부채 배분, 투자등급 유지 조건, 잔존 CVS Health가 보험사로 분류될 때 배분 가능 자본 $35B가 줄어드는지)와 2028 Star 역풍에 더 크게 가격을 매기고 있다는 뜻이다. 2027년 2월의 공식 가이던스와 Form 10 공시가 이 간극을 닫거나 키울 첫 관측점이다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "FY2027 조정 EPS 공식 가이던스 하단",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "CVS 4Q2026 실적 발표(8-K)",
+    "threshold": 8.65,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD/주"
+   },
+   {
+    "checkAt": "2027-11",
+    "comparator": ">",
+    "id": "F2",
+    "metric": "Health Care Benefits 분기 의료비율(MBR), 3Q2027",
+    "observed": 91.3,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "CVS 분기 8-K",
+    "threshold": 92.3,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2028-02",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "Health Services 조정 영업이익 FY2027",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "CVS 10-K / 4Q2027 8-K",
+    "threshold": 7.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD billion"
+   },
+   {
+    "checkAt": "2027-10",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "Aetna MA 가입자 중 4성 이상 플랜 비율 (2028 Star, 2029 지급 기준)",
+    "observed": 69,
+    "observedDisclosedOn": "2026-10-08",
+    "observedPeriodEnd": "2027 Star Ratings",
+    "onCross": "REVIEW",
+    "source": "Aetna/CVS 보도자료, CMS Star Ratings",
+    "threshold": 60,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "FY2026 영업현금흐름",
+    "observed": 15.318,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30 (9개월 누적)",
+    "onCross": "REVIEW",
+    "source": "CVS 10-K FY2026",
+    "threshold": 15.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD billion"
+   }
+  ],
+  "horizon": "24M (2026-12 ~ 2028-12, FY2029 NTM)",
+  "horizonView": {
+   "12": "FY2028 NTM에 Star 역풍이 그대로 들어간다. 배수를 유지해도 EPS가 거의 늘지 않으면 배당(약 3.2%) 외의 수익이 제한된다. SPY 대비 열위 가능성이 높다.",
+   "24": "이 자산의 기준 기간이다. 분할이 완료되고 2029 Star 등급이 확인되며 Health Services가 저점을 통과한다. 기준 시나리오는 +16%(연 약 7.9%)로 SPY 가정(연 약 11%)보다 낮다.",
+   "36": "MA 마진 정상화와 PBM 규제 결과가 이익 수준을 결정한다. 분할된 두 회사가 개별 배수를 받는지가 추가 변수다.",
+   "6": "2027년 2월 공식 가이던스, 4월 2028 MA 최종 요율, Form 10의 부채 배분이 주가를 결정한다. 사건 의존도가 높아서 방향을 판단하기 어렵다.",
+   "60": "관리의료와 PBM의 구조적 수익성(정부 규제, 리베이트 개혁)에 대한 장기 판단이 필요하다. 현재 근거로는 판단하기 어렵다."
+  },
+  "industryMethod": "패킷의 PHARMA 지침(약물별 매출·특허만료·파이프라인)은 CVS에 맞지 않는다. CVS는 신약 개발사가 아니라 관리의료(Aetna)·PBM(Caremark)·소매약국 결합체다. 그래서 다음 기준으로 바꿔 쓴다. (1) 세그먼트별 조정 영업이익(Health Care Benefits, Health Services, Pharmacy & Consumer Wellness)과 의료비율(MBR). (2) 메디케어 어드밴티지(MA) 요율과 Star 등급이 다음 연도 지급액에 미치는 영향. (3) PBM 규제·340B·리베이트 구조 변화. (4) 조정 EPS에 forward P/E를 곱하는 방식. 보험 자회사 현금은 규제자본이라 순현금 항은 쓰지 않는다(P/E가 이미 지배주주 기준 이자비용을 반영한다).",
+  "industryStructure": "PBM은 사실상 3강 과점이다(Caremark, Cigna의 Express Scripts, UnitedHealth의 Optum Rx). 다만 리베이트 투명화 압력, 340B 변화, 클라이언트 이탈로 마진 구조가 바뀌는 중이다. MA는 CMS가 요율과 Star 등급 보너스를 정하는 규제 시장이다. 2027 Star 등급에서 업계의 4성 이상 계약 비율이 44.4%에서 37%로 떨어져 요건이 강화됐다. 소매약국은 경쟁사 폐점으로 처방 물량을 흡수하는 수혜를 보고 있다(동일점 처방 약 +4%).",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "패킷의 FCF 수익률 14.5%를 그대로 쓰지 않았다. 2026 OCF 가이던스 기반 FCF 약 $12.3B(시가 대비 약 11.5%)로 낮추고, 규제자본에 묶이는 점을 함께 적었다. currentImplied는 현금 순위가 아니라 회사 정의 조정 EPS 9.7배로 계산했다. 'cheap-rank inside one industry' 실패 조건에 따라, 업종 1위라는 사실이 이질적 모집단(제약 포함)의 결과임을 discovery에 적었다. 매수 근거에서도 제외했다. 연구 근거가 한국 Top120이라는 점도 적용 범위 한계로 남긴다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "현재 수준을 미래 수준으로 외삽하지 않았다. Health Services는 2026 런레이트(3Q $2.1B, 연 약 $8B대) 대신 회사가 제시한 2027 저점 $7B를 기준 시나리오 경로에 썼다. Aetna는 MBR 91.3%가 목표 마진에 아직 못 미친 회복 과정이라 상향 여지가 있다. 그러나 Star 하락이 2028 지급을 줄여 회복이 지연되는 경로로 FY2028 EPS를 약 $9.0으로 묶었다. 영업이익률 3.6%의 낮은 순위는 사업모델 특성이라 품질 판단에 쓰지 않았다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "과거 정상 이익(2022~2023년 조정 EPS $8~9대)이나 Investor Day의 mid-teens 목표로 되돌아간다고 가정하지 않았다. 대신 저점과 새 수준을 가르는 관측치를 falsifier로 지정했다. 대상은 2027 가이던스(F1), MBR(F2), Health Services $7B(F3), Star 비율(F4)이다. 구조적 변화(340B, PBM 리베이트 개혁, Star 기준 강화)를 기준 시나리오에 반영해 FY2029 EPS를 $9.7로 두었다. 2027 하한이 컨센서스보다 높았는데도 주가가 떨어졌으므로, 예측 가능한 실적 상회가 가격에 없다고 가정하지 않는다(#354).",
+    "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+   },
+   {
+    "effect": "NOT_DECISIVE",
+    "how": "이 항목의 적용 근거는 '한국 가치 후보'이고 CVS는 미국 종목이라 직접 적용 범위 밖이다. 다만 '업종 내 순위만으로는 논거가 되지 않는다'는 반증 논리는 이 판단과 일치한다. 판단은 업종 순위가 아니라 MA 요율, Star 등급, PBM 규제라는 산업 논거로 했다. cluster는 US_MANAGED_CARE_PBM으로 지정했다.",
+    "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "기준 시나리오의 배수는 9.5배로 현재(9.7배)와 같거나 약간 낮다. 그래서 배수 확대 기여는 0이고 'rerating ×0.5' 조정은 필요 없다. 기준 수익률(2년 +16.4%)은 ETF 기준선(약 +23%)보다 낮다. 핵심 사실(2027 하한)은 2차 원천에만 의존한다. 이 두 가지로 비중 등급을 '0'(OBSERVE)으로 정했다. FACT_VERIFICATION 조건 2건이 닫히기 전에는 비중을 정하지 않는다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "보험료와 PBM·약국 처방 물량에서 매출이 나온다. 이익을 좌우하는 것은 매출이 아니라 세 가지다. (1) Aetna의 의료비율(보험료 중 의료비 지출 비율, MBR). (2) Caremark의 클라이언트 유지와 스프레드·리베이트 경제성. (3) 약국의 처방 물량과 상환율. 매출 대비 영업이익률이 3~4%로 얇아서 MBR 1%p가 수십억 달러의 이익을 움직인다.",
+  "name": "CVS Health Corporation",
+  "nextEvent": {
+   "date": "2027-02 (정확한 날짜 미확인)",
+   "event": "4Q2026 실적과 FY2027 공식 가이던스"
+  },
+  "peerComparison": "Cigna(CI)와 같은 지표(조정 EPS, forward P/E)로 비교했다. CI는 2026 조정 EPS 하한 $30.60, 2027년 '진행 사업 기준 최소 +10% 성장'을 제시했다. 2026-10 무렵 forward P/E는 약 8.3배다(날짜 불명확, 2차 원천). CVS는 2027 하한 $8.65 기준 약 9.7배에 2027 성장 약 +5.5%다. 성장 대비 배수에서 CI가 더 싸다. CI도 Express Scripts 조정 영업이익이 −22%(3Q)로 PBM 모델 전환 비용을 겪고 있어 PBM 위험은 같다. 차이점은 두 가지다. CVS에는 MA 마진 회복이라는 상방 레버(그리고 Star 하락이라는 하방)가 있다. CI는 개인 MA 사업을 매각해 그 레버가 없다. CVS는 분할 이벤트로 sum-of-parts 상방이 있지만 재무 세부가 미정이다. 같은 관리의료·PBM 노출을 원하면 현재 숫자로는 CI가 더 낮은 요구 성장률을 가진다. CVS가 낫다는 판단은 Star 소송이나 MA 회복에 베팅할 때만 성립한다.",
+  "priceRef": {
+   "close": 83.76,
+   "currency": "USD",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "현재 가격은 2027 하한 EPS의 약 9.7배다. 시장은 2028년 Star 역풍과 분할 불확실성 때문에 Investor Day의 mid-teens 성장 경로를 믿지 않는다. 대신 2027~2029년 EPS가 연 한 자릿수 중반 정도로만 자란다고 가격에 반영하고 있다.",
+  "risks": [
+   "2027 Star 등급 하락(4성 이상 비율 81%→69%)이 2028 MA 지급을 줄인다. 회사 주장으로 $2B 이상이며, 소송 결과는 불확실하다.",
+   "분할 재무 세부(부채 배분, 분리 비용, 시너지 손실, 배당 정책)가 15~18개월 뒤에야 공개된다. 잔존 CVS Health가 보험사 기준으로 신용평가를 받으면 배분 가능 자본이 줄어들 수 있다.",
+   "Health Services 2027 저점의 원인은 340B 감소, 약한 영업 시즌, 클라이언트 가입자 감소다. PBM 리베이트·스프레드 규제가 추가로 강화될 위험도 있다.",
+   "MA·Medicaid 의료비 추세가 높게 유지될 위험이 있다. 회사도 2026년 남은 기간에 대해 보수적 관점을 유지했다.",
+   "배당은 2024년 이후 동결 상태다. 분할 후 두 회사의 배당 합계가 현재 수준을 유지할지는 미정이다."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "Star 소송에서 패소하고 2029 등급도 회복하지 못한다. MA 의료비 추세가 높게 유지되어 MBR이 92%를 넘는다. Health Services는 $7B 저점에서 회복하지 못한다(PBM 규제, 클라이언트 이탈). 분할 비용과 시너지 손실을 연 $0.5 이상으로 가정한다. 배당은 분기 $0.665 합산으로 유지된다고 가정한다.",
+    "cumulativeDistributionsPerShare": 5.32,
+    "horizonMonths": 24,
+    "impliedPrice": 58.5,
+    "impliedTotalReturn": -0.2381,
+    "metric": "조정 희석 EPS (분할 후 두 회사 합산, 현 CVS 1주 기준)",
+    "metricPeriod": "FY2029",
+    "metricValue": 7.8,
+    "multiple": 7.5,
+    "multipleBasis": "CVS forward P/E의 2024년 하반기 저점 약 7배 부근(Aetna 가격 실패 국면). 동종사 Cigna가 현재 약 8.3배 수준이다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "2027 EPS는 약 $8.8(하한 소폭 상회)로 본다. 2028년은 Star 역풍을 가격·혜택 조정으로 절반가량 흡수해 약 $9.0이다. 2029년은 Star 등급 회복과 MA 목표 마진 접근, Health Services 저점 이후 성장, 분할 비용 소멸로 약 $9.7이다. 주식 수는 대체로 일정하다고 본다. 8분기 배당은 $0.665×8이다.",
+    "cumulativeDistributionsPerShare": 5.32,
+    "horizonMonths": 24,
+    "impliedPrice": 92.15,
+    "impliedTotalReturn": 0.1637,
+    "metric": "조정 희석 EPS (분할 후 두 회사 합산, 현 CVS 1주 기준)",
+    "metricPeriod": "FY2029",
+    "metricValue": 9.7,
+    "multiple": 9.5,
+    "multipleBasis": "현재 2027 하한 기준 9.7배를 대체로 유지한다(배수 확대 없음). 2023~2026년 CVS forward P/E 범위는 약 7~12배다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "Star 소송 승소나 재산정으로 2028 지급액 $2B를 회복한다. MA가 목표 마진에 도달한다. Health Services가 2028년부터 성장한다. 남는 현금으로 자사주를 순매입한다. 분할 후 sum-of-parts 할인이 해소된다. 이 경우 EPS 경로는 원래의 mid-teens 목표 경로에 근접한다.",
+    "cumulativeDistributionsPerShare": 5.32,
+    "horizonMonths": 24,
+    "impliedPrice": 121.0,
+    "impliedTotalReturn": 0.5081,
+    "metric": "조정 희석 EPS (분할 후 두 회사 합산, 현 CVS 1주 기준)",
+    "metricPeriod": "FY2029",
+    "metricValue": 11.0,
+    "multiple": 11.0,
+    "multipleBasis": "2025년 말~2026년 초 CVS forward P/E 약 11배(야후 기준 2026-02 약 10.9배). 분할 뒤 순수 약국 회사와 관리의료·PBM 회사의 개별 배수를 합산한 결과로 가정한다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 12.3,
+   "basis": "2026 OCF 가이던스 최소 $15.5B에서 설비투자 연환산 약 $3.2B(9개월 $2.357B)를 뺀 값이다. 주당 약 $9.6(희석 주식 약 1.28~1.29B주), 시가 대비 약 11.5%다. OCF 가이던스가 연중 $11.5B에서 $15.5B로 오른 데는 운전자본·CMS 지급 시점 효과가 섞였을 수 있다(이번 분석에서 확인하지 못함). 보험 자회사 현금은 규제자본으로 묶여 있다. 그래서 주주에게 실제로 배분 가능한 현금은 이보다 작다고 본다. 배당 지급은 9개월 $2.578B(연 약 $3.4B, 주당 $2.66)다.",
+   "metric": "영업현금흐름 − 설비투자 (2026E)",
+   "unit": "USD billion"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-11",
+    "primary": true,
+    "published": "2026-11-04",
+    "publisher": "SEC EDGAR / CVS Health",
+    "title": "CVS Health Q3 2026 earnings release (8-K Exhibit 99.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000064803/000006480326000107/cvs_ex99x1q3-26.htm"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": true,
+    "published": "2026-11-04",
+    "publisher": "CVS Health",
+    "title": "CVS Health Corporation reports third quarter 2026 results and raises full year 2026 guidance",
+    "url": "https://www.cvshealth.com/news/company-news/cvs-health-corporation-reports-third-quarter-2026-results-and-raises-full-year-2026-guidance.html"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": true,
+    "published": "2026-10-08",
+    "publisher": "CVS Health",
+    "title": "Aetna 2027 Star Ratings reflect strong clinical quality and member experience",
+    "url": "https://www.cvshealth.com/news/company-news/aetna-2027-star-ratings-reflect-strong-clinical-quality-and-member-experience.html"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": true,
+    "published": "2026-03-18",
+    "publisher": "CVS Health",
+    "title": "CVS Health declares quarterly dividend (March 2026)",
+    "url": "https://www.cvshealth.com/news/company-news/cvs-health-declares-quarterly-dividend-march-2026.html"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "Quantisnow",
+    "title": "CVS sheds nearly $15 billion as a breakup plan lands alongside a raised forecast",
+    "url": "https://www.quantisnow.com/articles/cvs-sinks-12-6-after-raising-guidance-and-the-split-plan-lacks-key-numbers"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "Yahoo Finance",
+    "title": "What CVS Health (CVS) Said on Its Q3 Earnings Call",
+    "url": "https://finance.yahoo.com/healthcare/articles/cvs-health-cvs-said-q3-131449319.html"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-10 (정확한 날짜 미확인)",
+    "publisher": "HFMA",
+    "title": "2027 Medicare Advantage Star Ratings",
+    "url": "https://www.hfma.org/payment-reimbursement-and-managed-care/2027-medicare-advantage-star-ratings/"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026 (asOf 이전, 정확한 날짜 미확인)",
+    "publisher": "Healthcare Finance News",
+    "title": "Aetna sues CMS over star ratings citing more than $2B stake",
+    "url": "https://www.healthcarefinancenews.com/news/aetna-sues-cms-over-star-ratings-citing-more-2b-stake"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11-18",
+    "publisher": "24/7 Wall St.",
+    "title": "CVS Health Raised Its 2026 Outlook 3 Times, but Not Its Dividend",
+    "url": "https://247wallst.com/investing/2026/11/18/cvs-health-raised-its-2026-outlook-3-times-but-not-its-dividend"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11-05",
+    "publisher": "Healthcare Dive",
+    "title": "Cigna boosts 2026 outlook as insurance, specialty pharmacy profits climb",
+    "url": "https://www.healthcaredive.com/news/cigna-boosts-2026-outlook-insurance-specialty-pharmacy-profits-climb/873787/"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-10 (정확한 날짜 미확인)",
+    "publisher": "Insider Monkey",
+    "title": "The Cigna Group's Forward P/E Signals Value. Earnings Risks Remain",
+    "url": "https://www.insidermonkey.com/news/the-cigna-groups-forward-p-e-signals-value-earnings-risks-remain-1854044/"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-11 (정확한 날짜 미확인)",
+    "publisher": "FactSet",
+    "title": "Lowest forward 12-month P/E ratio for the S&P 500 in more than 3 years",
+    "url": "https://insight.factset.com/lowest-forward-12-month-p/e-ratio-for-the-sp-500-in-more-than-3-years"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "FactSet",
+    "title": "Are industry analysts overestimating S&P 500 EPS for 2027?",
+    "url": "https://insight.factset.com/are-industry-analysts-overestimating-sp-500-eps-for-2027"
+   }
+  ],
+  "status": "OBSERVE",
+  "strengtheners": [
+   "2026 가이던스를 세 번 올렸고 3분기 MBR이 150bp 개선됐다. Aetna 마진 회복이 실제로 진행 중이다(SEC 8-K 확인).",
+   "2027 하한 $8.65가 컨센서스 $8.53~8.54보다 높다.",
+   "레버리지 목표를 조기 달성했고 2026년 4분기에 자사주 매입을 재개했다.",
+   "경쟁사 폐점으로 약국 처방 물량이 늘고 있다(동일점 처방 약 +4%, PCW 영업이익 +10% 이상).",
+   "Star 소송 승소 시 2028 지급액 $2B 이상이 회복될 수 있다(회사 주장)."
+  ],
+  "structuralVsCyclical": "Aetna 마진 회복은 경기 순환이 아니라 2023~2025년 가격 책정 실패에서 회복하는 과정이다. 하지만 Star 등급 하락(4성 이상 가입자 비율 81%→69%)이라는 구조적 역풍이 2028년 지급액에 반영된다. Health Services는 340B 감소와 건강보험 클라이언트 가입자 감소로 2027년을 저점으로 제시했다(최소 $7B). PBM 규제는 구조적 위험이다. 분할(2028년 상반기 완료 예정)은 지배구조 변화이고 이익의 총량을 바꾸지 않지만, 분리 비용·시너지 손실·부채 배분이 미정이다.",
+  "ticker": "CVS",
+  "uncertainty": "(1) 2027 하한($8.65)과 Health Services 하한($7B)은 2차 원천으로만 확인했다. IR 녹취록 PDF를 해석하지 못했다. 한 원천은 '2026 대비 13% 성장'이라는 CFO 발언을 전했지만 $8.20 하한 기준으로는 5.5%라서 맞춰지지 않는다. 기준점이 다를 수 있다. (2) Star 역풍 $2B는 소송에서 회사가 주장한 값이다. 실제 2028 EPS 영향(입찰 조정 후)은 미공시다. 기준 시나리오의 '절반 상쇄'는 분석가 가정이다. (3) 2026 OCF 가이던스 상향($11.5B→$15.5B)에 시점 효과가 섞였는지 확인하지 못했다. 정량 스냅샷의 FCF 수익률 14.5%는 이 효과로 부풀려졌을 수 있다. (4) 분할 후 부채 배분, 배당, 비용이 미정이라 FY2029 합산 EPS와 배당 $5.32 가정의 불확실성이 크다. (5) Cigna 주가($282.53)와 forward P/E(약 8.3배)의 날짜가 불명확하다. UnitedHealth·Elevance는 확인하지 못했다. (6) SPY 2년 수익 +23%는 분석가 가정이다. 2026-12 시점 S&P 500 forward P/E는 확인하지 못했고 11월 5일 값(17.7배)을 썼다. (7) 희석 주식 수는 3Q 가중평균 1,291M이고, 스냅샷 시가총액에서 역산하면 약 1,280M이다.",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "오늘의 배수(2027 하한 기준 약 9.7배)를 FY2029 기준 시나리오 EPS $9.7에 적용하면 주가는 약 $94이다. 배당 $5.32를 더한 2년 총수익은 약 +18.6%(연 약 8.9%)다. 기준 시나리오 배수 9.5배로는 +16.4%다. SPY 가정(2년 약 +23%, forward P/E 17.7배 유지에 EPS 연 약 10%)보다 4~7%p 낮다. 배수 확대 없이 ETF를 이기려면 FY2029 EPS가 약 $10.1 이상이어야 하고, 그러려면 2028 Star 역풍을 대부분 상쇄해야 한다. 현재 근거로는 기준 경로가 아니다.",
+  "versusAlternatives": "SPY는 forward P/E 약 17.7배(2025년 말 22배에서 하락)에 이익 성장이 분산돼 있다. CVS의 기준 시나리오(2년 +16%)는 SPY 가정(약 +23%)보다 낮고, 하방(−24%)은 개별 규제 사건에 집중돼 있다. QQQ·SPMO는 성격이 다른 성장·모멘텀 노출이라 직접 비교하기 어렵다. CVS 모멘텀은 업종 내 31퍼센타일로 SPMO 편입 성격과도 반대다. CVS는 SPY 안에 시가총액 비중으로 이미 소량(0.2% 미만으로 추정, 미확인) 들어 있다. 별도 보유는 관리의료·PBM 규제 위험을 키우는 능동적 베팅이다. 동종사 Cigna는 2027 기준 더 낮은 배수(약 8~8.5배)에 더 높은 성장 하한(+10% 이상)을 제시했다."
+ },
+ "asOf": "2026-12-10",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires; found by the value route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "found by an earnings-path route",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "contracts, capacity additions and pricing terms decide the next earnings path"
+    },
+    "codex": [
+     {
+      "failed": "Do not treat industry growth, receivables or planned orders as transportable owner returns.",
+      "id": "DEMAND_SUPPLY_AND_OWNER_ECONOMICS",
+      "liveInputs": [
+       "public timestamp",
+       "confirmed vs announced activity",
+       "normal volume and margins",
+       "next falsifier"
+      ],
+      "localEvidence": "Phase 6B and 409–413 contribute timing, contractual and price-implied facts; outcomes were known and standalone forecast rules were unproven.",
+      "netEvidence": "Client/supplier links and analyst historical revisions remain source-limited for investable tests.",
+      "use": "Map delivery dates and actual contracting to owner cash. Semis: volume, mix, capex, competition and customer deposits. Shipbuilding: enforceable orders, cash advances and real capacity. Chemicals: new supply, margin and leverage. Consumer/software: repeat demand, price, maintenance and capital return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: #410 note attaches to AI memory / AI infra / shipbuilding theses; a group member is never removed on a normal-earnings view; rerating-dependent bases sized at half.",
+    "failureConditions": [
+     "capping margins at a past median",
+     "assuming a forecastable earnings beat is not already in the price (#354)"
+    ],
+    "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS",
+    "information": "whether today's earnings are a cycle peak or a new level",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "#409: excluding group members by past-normal expectation -7.04pp [-26.1, +2.2]",
+     "#413: price-implied requirements for 8 companies; bearish memory calls were wrong (24m +35.5%)",
+     "#354: next earnings are forecastable, but large-cap 6-month drift after surprises is not"
+    ],
+    "scope": "the thesis states which observable (contract price floor, capacity, inventory) separates peak from new level"
+   },
+   {
+    "applicableBecause": "Korean value candidate: the past edge was industry allocation, not the rank inside the industry",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "industry demand, supply and price cycles move all members together"
+    },
+    "codex": [
+     {
+      "failed": "No arbitrary K4, ETF or semiconductor quota, no fully invested target after unusable quotes, no proof by concentrated realized top winners.",
+      "id": "WRAPPER_AND_LOOK_THROUGH",
+      "liveInputs": [
+       "indirect holdings",
+       "scenario common shocks",
+       "time horizon",
+       "tax lots",
+       "currency",
+       "minimum lot and liquidity"
+      ],
+      "localEvidence": "405–406: equal/cap weighting and sector attribution substantially change answers. 425 K4 cap changes the same-name semiconductor exposure. Execution research shows turnover control alone need not add value.",
+      "netEvidence": "KR active candidate policy is a prospective experiment. IAR actual products retain their own evidence only.",
+      "use": "Compare ETFs, direct holdings, current baskets and cash at the same horizon/tax/cost. Disclose look-through sectors, issuer siblings and linked earnings drivers. Use the incremental return after sale taxes and executable costs versus continuing the prior holding."
+     }
+    ],
+    "decisionUse": "ANALYSIS: #406/#407 attach as counter-evidence when a thesis rests only on an industry rank or rule; the cluster cap limits active weight per economic cluster.",
+    "failureConditions": [
+     "mechanical industry rules (#407)",
+     "ranking value inside an industry (#406)"
+    ],
+    "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION",
+    "information": "which industry a name is in explains more of a long-only book's excess than which name inside the industry",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "#406 (above); #407: independent industry rules 0/7, 2025+ -8.79pp; alpha-mechanism decomposition: KR allocation loss, ETF-relative contains 0"
+    ],
+    "scope": "an industry over- or underweight needs an industry thesis (supply, demand, price, capacity), not a factor rank"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "facts": {
+   "discovery": [
+    {
+     "events": [],
+     "route": "CODEX_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "earningsYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "operatingCashYield",
+       "scope": "industry"
+      }
+     ]
+    },
+    {
+     "events": [],
+     "route": "CODEX_EARNINGS_CHANGE",
+     "status": "EXPLORATORY",
+     "triggers": [
+      {
+       "metric": "earningsChangeToCap",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "quantPosition": {
+    "filing": {
+     "accession": "0000064803-26-000108",
+     "availableFrom": "2026-11-04",
+     "equityFrom": "2026-Q1",
+     "form": "10-Q",
+     "periodEnd": "2026-09-30",
+     "source": "Finnhub report archive"
+    },
+    "industry": "Health Care",
+    "marketCap": "REDACTED",
+    "metrics": {
+     "earningsChangeToCap": {
+      "basis": "US_VISIBLE_USD_YOY_TTM_INCOME_CHANGE_OVER_CAP",
+      "asOf": "2026-12-07",
+      "redacted": "VENDOR_DERIVED_VALUE_AND_RANK_KEPT_OUTSIDE_GIT"
+     },
+     "earningsYield": {
+      "basis": "US_VISIBLE_USD_NET_INCOME_YIELD",
+      "asOf": "2026-12-07",
+      "redacted": "VENDOR_DERIVED_VALUE_AND_RANK_KEPT_OUTSIDE_GIT"
+     },
+     "freeCashYield": {
+      "basis": "US_VISIBLE_USD_OCF_LESS_CAPEX_YIELD",
+      "asOf": "2026-12-07",
+      "redacted": "VENDOR_DERIVED_VALUE_AND_RANK_KEPT_OUTSIDE_GIT"
+     },
+     "momentum121": {
+      "basis": "US_12_1_VENDOR_ADJUSTED",
+      "asOf": "2026-12-07",
+      "redacted": "VENDOR_DERIVED_VALUE_AND_RANK_KEPT_OUTSIDE_GIT"
+     },
+     "operatingCashYield": {
+      "basis": "US_VISIBLE_USD_OCF_YIELD",
+      "asOf": "2026-12-07",
+      "redacted": "VENDOR_DERIVED_VALUE_AND_RANK_KEPT_OUTSIDE_GIT"
+     },
+     "operatingMargin": {
+      "basis": "US_VISIBLE_USD_OPERATING_MARGIN",
+      "asOf": "2026-12-07",
+      "redacted": "VENDOR_DERIVED_VALUE_AND_RANK_KEPT_OUTSIDE_GIT"
+     },
+     "operatingProfitToBook": {
+      "basis": "US_VISIBLE_USD_OP_OVER_REPORTED_BOOK",
+      "asOf": "2026-12-07",
+      "redacted": "VENDOR_DERIVED_VALUE_AND_RANK_KEPT_OUTSIDE_GIT"
+     },
+     "securityMarketCap": {
+      "basis": "USD",
+      "asOf": "2026-12-07",
+      "redacted": "VENDOR_DERIVED_VALUE_AND_RANK_KEPT_OUTSIDE_GIT"
+     }
+    },
+    "name": "CVS Health Corporation",
+    "source": "codex discovery snapshot v4 (private input)",
+    "ticker": "CVS"
+   },
+   "verifiedFacts": []
+  },
+  "industryMethod": "PHARMA",
+  "industryMethodGuide": "product revenue by drug and patent expiry, pipeline readouts, pricing (IRA), guidance, acquired IPR&D effects on GAAP EPS",
+  "lookThrough": {},
+  "name": "CVS",
+  "priceRef": {
+   "close": 83.76,
+   "currency": "USD",
+   "date": "2026-12-09",
+   "source": "yahoo chart daily"
+  },
+  "priorDecision": null,
+  "priorThesis": null,
+  "region": "US",
+  "schema": "analysis-packet-v3",
+  "ticker": "CVS",
+  "trigger": ""
+ },
+ "packetSha256": "4390a1399676165a1c69b35a6cb2c1b960952cc2403ef7e8e5493a02729d39e7",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"CVS\",\"name\":\"CVS Health Corporation\",\"asOf\":\"2026-12-10\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":83.76,\"currency\":\"USD\"},\"industryMethod\":\"패킷의 PHARMA 지침(약물별 매출·특허만료·파이프라인)은 CVS에 맞지 않는다. CVS는 신약 개발사가 아니라 관리의료(Aetna)·PBM(Caremark)·소매약국 결합체다. 그래서 다음 기준으로 바꿔 쓴다. (1) 세그먼트별 조정 영업이익(Health Care Benefits, Health Services, Pharmacy & Consumer Wellness)과 의료비율(MBR). (2) 메디케어 어드밴티지(MA) 요율과 Star 등급이 다음 연도 지급액에 미치는 영향. (3) PBM 규제·340B·리베이트 구조 변화. (4) 조정 EPS에 forward P/E를 곱하는 방식. 보험 자회사 현금은 규제자본이라 순현금 항은 쓰지 않는다(P/E가 이미 지배주주 기준 이자비용을 반영한다).\",\"mechanism\":\"보험료와 PBM·약국 처방 물량에서 매출이 나온다. 이익을 좌우하는 것은 매출이 아니라 세 가지다. (1) Aetna의 의료비율(보험료 중 의료비 지출 비율, MBR). (2) Caremark의 클라이언트 유지와 스프레드·리베이트 경제성. (3) 약국의 처방 물량과 상환율. 매출 대비 영업이익률이 3~4%로 얇아서 MBR 1%p가 수십억 달러의 이익을 움직인다.\",\"chain\":\"MA 요율·Star 등급 → 보험료 수입 → MBR(2026 3Q 91.3%, 전년 92.8%) → Aetna 조정 영업이익(3Q $912M, 전년 대비 약 +$600M) → 연결 조정 EPS(2026 가이던스 최소 $8.20) → 영업현금흐름(2026 가이던스 최소 $15.5B) → 배당(분기 $0.665)과 2026년 4분기부터 재개한 자사주 매입(2027년에는 희석 상쇄 수준만 가정) → 주주. 이익 상당 부분이 보험 자회사의 규제자본에 머문다. 지주사와 비제한 자회사에 있는 현금은 약 $6B로 언급됐다.\",\"industryStructure\":\"PBM은 사실상 3강 과점이다(Caremark, Cigna의 Express Scripts, UnitedHealth의 Optum Rx). 다만 리베이트 투명화 압력, 340B 변화, 클라이언트 이탈로 마진 구조가 바뀌는 중이다. MA는 CMS가 요율과 Star 등급 보너스를 정하는 규제 시장이다. 2027 Star 등급에서 업계의 4성 이상 계약 비율이 44.4%에서 37%로 떨어져 요건이 강화됐다. 소매약국은 경쟁사 폐점으로 처방 물량을 흡수하는 수혜를 보고 있다(동일점 처방 약 +4%).\",\"structuralVsCyclical\":\"Aetna 마진 회복은 경기 순환이 아니라 2023~2025년 가격 책정 실패에서 회복하는 과정이다. 하지만 Star 등급 하락(4성 이상 가입자 비율 81%→69%)이라는 구조적 역풍이 2028년 지급액에 반영된다. Health Services는 340B 감소와 건강보험 클라이언트 가입자 감소로 2027년을 저점으로 제시했다(최소 $7B). PBM 규제는 구조적 위험이다. 분할(2028년 상반기 완료 예정)은 지배구조 변화이고 이익의 총량을 바꾸지 않지만, 분리 비용·시너지 손실·부채 배분이 미정이다.\",\"currentState\":\"2026년 3분기 조정 EPS $2.09(전년 $1.60), 매출 $108.4B. 2026 가이던스를 세 번째로 올려 조정 EPS 최소 $8.20, OCF 최소 $15.5B다. 2027년 가이던스 하한은 조정 EPS 최소 $8.65(2026 하한 대비 약 +5.5%)로 2025년 12월 Investor Day의 2028년까지 mid-teens 성장 목표보다 크게 낮다. 2026-11-04에 소매약국 분리 계획을 발표하면서 주가가 하루 −12.6% 떨어졌다($79.96). 2027 Star 등급 하락에 대해 CMS를 상대로 소송 중이다(회사 주장으로는 2028 지급액 $2B 이상 영향). 2026-09-30 기준 총차입 $60.7B, 현금 $11.7B다.\",\"shareholderCash\":{\"metric\":\"영업현금흐름 − 설비투자 (2026E)\",\"annualValue\":12.3,\"unit\":\"USD billion\",\"basis\":\"2026 OCF 가이던스 최소 $15.5B에서 설비투자 연환산 약 $3.2B(9개월 $2.357B)를 뺀 값이다. 주당 약 $9.6(희석 주식 약 1.28~1.29B주), 시가 대비 약 11.5%다. OCF 가이던스가 연중 $11.5B에서 $15.5B로 오른 데는 운전자본·CMS 지급 시점 효과가 섞였을 수 있다(이번 분석에서 확인하지 못함). 보험 자회사 현금은 규제자본으로 묶여 있다. 그래서 주주에게 실제로 배분 가능한 현금은 이보다 작다고 본다. 배당 지급은 9개월 $2.578B(연 약 $3.4B, 주당 $2.66)다.\"},\"currentImplied\":{\"metric\":\"조정 희석 EPS (회사 정의)\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12, 회사 하한)\",\"metricValue\":8.65,\"impliedMultiple\":9.68,\"requiredToMatchEtf\":\"SPY의 2년 총수익을 약 +23%로 가정한다(FactSet 기준 S&P 500 forward P/E 17.7, 2026-11-05. 배수 유지에 EPS 연 약 10%와 배당 1%대를 더한 값이며 분석가 가정이다). 2028-12 시점에 주가와 누적배당의 합이 약 $103이어야 한다. 배당 $5.32를 빼면 주가는 약 $97.7이다. 현재 배수 9.7배에서는 FY2029 조정 EPS 약 $10.1이 필요하다(2027 하한 대비 연 약 8%). 배수가 9.5배면 약 $10.3이 필요하다. 이를 달성하려면 2028 Star 역풍(최대 $2B 세전)을 MA 가격 조정이나 소송 승소로 상쇄하고, 2028년 이후 Health Services가 성장을 재개하며, 분할 시너지 손실이 작아야 한다.\"},\"priceRequires\":\"현재 가격은 2027 하한 EPS의 약 9.7배다. 시장은 2028년 Star 역풍과 분할 불확실성 때문에 Investor Day의 mid-teens 성장 경로를 믿지 않는다. 대신 2027~2029년 EPS가 연 한 자릿수 중반 정도로만 자란다고 가격에 반영하고 있다.\",\"expectationGap\":\"회사가 2026 가이던스를 세 번 올렸고 2027 하한($8.65)도 컨센서스($8.53~8.54)보다 높았다. 그런데도 주가가 떨어진 것은 시장이 실적 자체보다 분할 재무 세부(부채 배분, 투자등급 유지 조건, 잔존 CVS Health가 보험사로 분류될 때 배분 가능 자본 $35B가 줄어드는지)와 2028 Star 역풍에 더 크게 가격을 매기고 있다는 뜻이다. 2027년 2월의 공식 가이던스와 Form 10 공시가 이 간극을 닫거나 키울 첫 관측점이다.\",\"cyclePosition\":\"BELOW_MID\",\"dilutionAndReinvestment\":\"2027년 하한은 자사주 매입이 희석을 상쇄하는 수준만 가정한다. 그래서 주식 수 감소에 따른 EPS 증가는 기준 시나리오에 넣지 않았다. 재투자는 연 설비투자 약 $3.2B와 Oak Street·Signify 등 가치기반 진료 확장 비용이다. 분할 비용과 중복 본사 비용(stranded cost)은 미공시라서 기준 시나리오 FY2029 EPS에 소폭 감익으로 반영했다. 주식보상은 조정 EPS에서 제외되지 않으므로 희석 주식 수로 반영된다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS (분할 후 두 회사 합산, 현 CVS 1주 기준)\",\"metricPeriod\":\"FY2029\",\"metricValue\":7.8,\"multiple\":7.5,\"multipleBasis\":\"CVS forward P/E의 2024년 하반기 저점 약 7배 부근(Aetna 가격 실패 국면). 동종사 Cigna가 현재 약 8.3배 수준이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5.32,\"impliedPrice\":58.5,\"impliedTotalReturn\":-0.2381,\"assumptions\":\"Star 소송에서 패소하고 2029 등급도 회복하지 못한다. MA 의료비 추세가 높게 유지되어 MBR이 92%를 넘는다. Health Services는 $7B 저점에서 회복하지 못한다(PBM 규제, 클라이언트 이탈). 분할 비용과 시너지 손실을 연 $0.5 이상으로 가정한다. 배당은 분기 $0.665 합산으로 유지된다고 가정한다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS (분할 후 두 회사 합산, 현 CVS 1주 기준)\",\"metricPeriod\":\"FY2029\",\"metricValue\":9.7,\"multiple\":9.5,\"multipleBasis\":\"현재 2027 하한 기준 9.7배를 대체로 유지한다(배수 확대 없음). 2023~2026년 CVS forward P/E 범위는 약 7~12배다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5.32,\"impliedPrice\":92.15,\"impliedTotalReturn\":0.1637,\"assumptions\":\"2027 EPS는 약 $8.8(하한 소폭 상회)로 본다. 2028년은 Star 역풍을 가격·혜택 조정으로 절반가량 흡수해 약 $9.0이다. 2029년은 Star 등급 회복과 MA 목표 마진 접근, Health Services 저점 이후 성장, 분할 비용 소멸로 약 $9.7이다. 주식 수는 대체로 일정하다고 본다. 8분기 배당은 $0.665×8이다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS (분할 후 두 회사 합산, 현 CVS 1주 기준)\",\"metricPeriod\":\"FY2029\",\"metricValue\":11.0,\"multiple\":11.0,\"multipleBasis\":\"2025년 말~2026년 초 CVS forward P/E 약 11배(야후 기준 2026-02 약 10.9배). 분할 뒤 순수 약국 회사와 관리의료·PBM 회사의 개별 배수를 합산한 결과로 가정한다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5.32,\"impliedPrice\":121.0,\"impliedTotalReturn\":0.5081,\"assumptions\":\"Star 소송 승소나 재산정으로 2028 지급액 $2B를 회복한다. MA가 목표 마진에 도달한다. Health Services가 2028년부터 성장한다. 남는 현금으로 자사주를 순매입한다. 분할 후 sum-of-parts 할인이 해소된다. 이 경우 EPS 경로는 원래의 mid-teens 목표 경로에 근접한다.\"}],\"horizonView\":{\"6\":\"2027년 2월 공식 가이던스, 4월 2028 MA 최종 요율, Form 10의 부채 배분이 주가를 결정한다. 사건 의존도가 높아서 방향을 판단하기 어렵다.\",\"12\":\"FY2028 NTM에 Star 역풍이 그대로 들어간다. 배수를 유지해도 EPS가 거의 늘지 않으면 배당(약 3.2%) 외의 수익이 제한된다. SPY 대비 열위 가능성이 높다.\",\"24\":\"이 자산의 기준 기간이다. 분할이 완료되고 2029 Star 등급이 확인되며 Health Services가 저점을 통과한다. 기준 시나리오는 +16%(연 약 7.9%)로 SPY 가정(연 약 11%)보다 낮다.\",\"36\":\"MA 마진 정상화와 PBM 규제 결과가 이익 수준을 결정한다. 분할된 두 회사가 개별 배수를 받는지가 추가 변수다.\",\"60\":\"관리의료와 PBM의 구조적 수익성(정부 규제, 리베이트 개혁)에 대한 장기 판단이 필요하다. 현재 근거로는 판단하기 어렵다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"FY2027 조정 EPS 공식 가이던스 하단\",\"comparator\":\"<\",\"threshold\":8.65,\"unit\":\"USD/주\",\"source\":\"CVS 4Q2026 실적 발표(8-K)\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F2\",\"metric\":\"Health Care Benefits 분기 의료비율(MBR), 3Q2027\",\"comparator\":\">\",\"threshold\":92.3,\"unit\":\"%\",\"source\":\"CVS 분기 8-K\",\"checkAt\":\"2027-11\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":91.3,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F3\",\"metric\":\"Health Services 조정 영업이익 FY2027\",\"comparator\":\"<\",\"threshold\":7.0,\"unit\":\"USD billion\",\"source\":\"CVS 10-K / 4Q2027 8-K\",\"checkAt\":\"2028-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F4\",\"metric\":\"Aetna MA 가입자 중 4성 이상 플랜 비율 (2028 Star, 2029 지급 기준)\",\"comparator\":\"<\",\"threshold\":60,\"unit\":\"%\",\"source\":\"Aetna/CVS 보도자료, CMS Star Ratings\",\"checkAt\":\"2027-10\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":69,\"observedPeriodEnd\":\"2027 Star Ratings\",\"observedDisclosedOn\":\"2026-10-08\"},{\"id\":\"F5\",\"metric\":\"FY2026 영업현금흐름\",\"comparator\":\"<\",\"threshold\":15.5,\"unit\":\"USD billion\",\"source\":\"CVS 10-K FY2026\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":15.318,\"observedPeriodEnd\":\"2026-09-30 (9개월 누적)\",\"observedDisclosedOn\":\"2026-11-04\"}],\"strengtheners\":[\"2026 가이던스를 세 번 올렸고 3분기 MBR이 150bp 개선됐다. Aetna 마진 회복이 실제로 진행 중이다(SEC 8-K 확인).\",\"2027 하한 $8.65가 컨센서스 $8.53~8.54보다 높다.\",\"레버리지 목표를 조기 달성했고 2026년 4분기에 자사주 매입을 재개했다.\",\"경쟁사 폐점으로 약국 처방 물량이 늘고 있다(동일점 처방 약 +4%, PCW 영업이익 +10% 이상).\",\"Star 소송 승소 시 2028 지급액 $2B 이상이 회복될 수 있다(회사 주장).\"],\"risks\":[\"2027 Star 등급 하락(4성 이상 비율 81%→69%)이 2028 MA 지급을 줄인다. 회사 주장으로 $2B 이상이며, 소송 결과는 불확실하다.\",\"분할 재무 세부(부채 배분, 분리 비용, 시너지 손실, 배당 정책)가 15~18개월 뒤에야 공개된다. 잔존 CVS Health가 보험사 기준으로 신용평가를 받으면 배분 가능 자본이 줄어들 수 있다.\",\"Health Services 2027 저점의 원인은 340B 감소, 약한 영업 시즌, 클라이언트 가입자 감소다. PBM 리베이트·스프레드 규제가 추가로 강화될 위험도 있다.\",\"MA·Medicaid 의료비 추세가 높게 유지될 위험이 있다. 회사도 2026년 남은 기간에 대해 보수적 관점을 유지했다.\",\"배당은 2024년 이후 동결 상태다. 분할 후 두 회사의 배당 합계가 현재 수준을 유지할지는 미정이다.\"],\"versusAlternatives\":\"SPY는 forward P/E 약 17.7배(2025년 말 22배에서 하락)에 이익 성장이 분산돼 있다. CVS의 기준 시나리오(2년 +16%)는 SPY 가정(약 +23%)보다 낮고, 하방(−24%)은 개별 규제 사건에 집중돼 있다. QQQ·SPMO는 성격이 다른 성장·모멘텀 노출이라 직접 비교하기 어렵다. CVS 모멘텀은 업종 내 31퍼센타일로 SPMO 편입 성격과도 반대다. CVS는 SPY 안에 시가총액 비중으로 이미 소량(0.2% 미만으로 추정, 미확인) 들어 있다. 별도 보유는 관리의료·PBM 규제 위험을 키우는 능동적 베팅이다. 동종사 Cigna는 2027 기준 더 낮은 배수(약 8~8.5배)에 더 높은 성장 하한(+10% 이상)을 제시했다.\",\"status\":\"OBSERVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"2027 조정 EPS 하한 $8.65와 Health Services 2027 영업이익 하한 $7B를 1차 원천(3Q2026 콜 녹취록이나 IR 자료)으로 확인한다. 이번 분석에서 IR 녹취록 PDF를 읽지 못했다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-01-15\"},{\"text\":\"Star 소송에서 주장한 2028 지급액 영향($2B 이상)과 대상(44개 계약, 700만 명 이상)을 소장이나 10-Q 원문으로 확인한다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-01-15\"},{\"text\":\"2027년 2월 공식 FY2027 가이던스와 2028 이후 성장 경로를 다시 제시하는지.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"},{\"text\":\"2028 MA 최종 요율 공지(CMS)와 Aetna의 2028 입찰 전략으로 Star 역풍을 얼마나 상쇄하는지.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-04\"},{\"text\":\"Form 10에서 공개될 부채 배분, 분리 비용, 두 회사의 배당·자본배분 정책.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-12\"}],\"cluster\":\"US_MANAGED_CARE_PBM\",\"horizon\":\"24M (2026-12 ~ 2028-12, FY2029 NTM)\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02 (정확한 날짜 미확인)\",\"event\":\"4Q2026 실적과 FY2027 공식 가이던스\"},\"sources\":[{\"title\":\"CVS Health Q3 2026 earnings release (8-K Exhibit 99.1)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000064803/000006480326000107/cvs_ex99x1q3-26.htm\",\"publisher\":\"SEC EDGAR / CVS Health\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-11\",\"primary\":true},{\"title\":\"CVS Health Corporation reports third quarter 2026 results and raises full year 2026 guidance\",\"url\":\"https://www.cvshealth.com/news/company-news/cvs-health-corporation-reports-third-quarter-2026-results-and-raises-full-year-2026-guidance.html\",\"publisher\":\"CVS Health\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-11\",\"primary\":true},{\"title\":\"Aetna 2027 Star Ratings reflect strong clinical quality and member experience\",\"url\":\"https://www.cvshealth.com/news/company-news/aetna-2027-star-ratings-reflect-strong-clinical-quality-and-member-experience.html\",\"publisher\":\"CVS Health\",\"published\":\"2026-10-08\",\"accessed\":\"2026-12-11\",\"primary\":true},{\"title\":\"CVS Health declares quarterly dividend (March 2026)\",\"url\":\"https://www.cvshealth.com/news/company-news/cvs-health-declares-quarterly-dividend-march-2026.html\",\"publisher\":\"CVS Health\",\"published\":\"2026-03-18\",\"accessed\":\"2026-12-11\",\"primary\":true},{\"title\":\"CVS sheds nearly $15 billion as a breakup plan lands alongside a raised forecast\",\"url\":\"https://www.quantisnow.com/articles/cvs-sinks-12-6-after-raising-guidance-and-the-split-plan-lacks-key-numbers\",\"publisher\":\"Quantisnow\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"What CVS Health (CVS) Said on Its Q3 Earnings Call\",\"url\":\"https://finance.yahoo.com/healthcare/articles/cvs-health-cvs-said-q3-131449319.html\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"2027 Medicare Advantage Star Ratings\",\"url\":\"https://www.hfma.org/payment-reimbursement-and-managed-care/2027-medicare-advantage-star-ratings/\",\"publisher\":\"HFMA\",\"published\":\"2026-10 (정확한 날짜 미확인)\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"Aetna sues CMS over star ratings citing more than $2B stake\",\"url\":\"https://www.healthcarefinancenews.com/news/aetna-sues-cms-over-star-ratings-citing-more-2b-stake\",\"publisher\":\"Healthcare Finance News\",\"published\":\"2026 (asOf 이전, 정확한 날짜 미확인)\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"CVS Health Raised Its 2026 Outlook 3 Times, but Not Its Dividend\",\"url\":\"https://247wallst.com/investing/2026/11/18/cvs-health-raised-its-2026-outlook-3-times-but-not-its-dividend\",\"publisher\":\"24/7 Wall St.\",\"published\":\"2026-11-18\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"Cigna boosts 2026 outlook as insurance, specialty pharmacy profits climb\",\"url\":\"https://www.healthcaredive.com/news/cigna-boosts-2026-outlook-insurance-specialty-pharmacy-profits-climb/873787/\",\"publisher\":\"Healthcare Dive\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"The Cigna Group's Forward P/E Signals Value. Earnings Risks Remain\",\"url\":\"https://www.insidermonkey.com/news/the-cigna-groups-forward-p-e-signals-value-earnings-risks-remain-1854044/\",\"publisher\":\"Insider Monkey\",\"published\":\"2026-10 (정확한 날짜 미확인)\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"Lowest forward 12-month P/E ratio for the S&P 500 in more than 3 years\",\"url\":\"https://insight.factset.com/lowest-forward-12-month-p/e-ratio-for-the-sp-500-in-more-than-3-years\",\"publisher\":\"FactSet\",\"published\":\"2026-11 (정확한 날짜 미확인)\",\"accessed\":\"2026-12-11\",\"primary\":false},{\"title\":\"Are industry analysts overestimating S&P 500 EPS for 2027?\",\"url\":\"https://insight.factset.com/are-industry-analysts-overestimating-sp-500-eps-for-2027\",\"publisher\":\"FactSet\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-11\",\"primary\":false}],\"uncertainty\":\"(1) 2027 하한($8.65)과 Health Services 하한($7B)은 2차 원천으로만 확인했다. IR 녹취록 PDF를 해석하지 못했다. 한 원천은 '2026 대비 13% 성장'이라는 CFO 발언을 전했지만 $8.20 하한 기준으로는 5.5%라서 맞춰지지 않는다. 기준점이 다를 수 있다. (2) Star 역풍 $2B는 소송에서 회사가 주장한 값이다. 실제 2028 EPS 영향(입찰 조정 후)은 미공시다. 기준 시나리오의 '절반 상쇄'는 분석가 가정이다. (3) 2026 OCF 가이던스 상향($11.5B→$15.5B)에 시점 효과가 섞였는지 확인하지 못했다. 정량 스냅샷의 FCF 수익률 14.5%는 이 효과로 부풀려졌을 수 있다. (4) 분할 후 부채 배분, 배당, 비용이 미정이라 FY2029 합산 EPS와 배당 $5.32 가정의 불확실성이 크다. (5) Cigna 주가($282.53)와 forward P/E(약 8.3배)의 날짜가 불명확하다. UnitedHealth·Elevance는 확인하지 못했다. (6) SPY 2년 수익 +23%는 분석가 가정이다. 2026-12 시점 S&P 500 forward P/E는 확인하지 못했고 11월 5일 값(17.7배)을 썼다. (7) 희석 주식 수는 3Q 가중평균 1,291M이고, 스냅샷 시가총액에서 역산하면 약 1,280M이다.\",\"changesVsPrior\":\"이전 판단(priorThesis) 없음. 최초 분석.\",\"discovery\":{\"routes\":[\"CODEX_VALUE\",\"CODEX_EARNINGS_CHANGE\"],\"whyDiscovered\":\"VALUE 경로는 Health Care 업종(n=48~52) 안에서 이익수익률 10.3%, FCF 수익률 14.5%, OCF 수익률 17.5%가 1~2위였기 때문이다. 이 업종 모집단에는 고마진 제약·바이오가 섞여 있다. CVS의 높은 현금 수익률은 매출 $420B, 영업이익률 3.6%(업종 20퍼센타일)라는 패스스루 사업 구조와 2026 OCF의 시점 효과 가능성에서 나온다. 같은 사업모델의 동종사(Cigna 약 8.3배)와 비교하면 저평가 1위가 아니다. EARNINGS_CHANGE 경로의 TTM 순이익 변화/시총 9.9%는 대부분 2025년 3분기 $5.7B 영업권 손상의 기저 효과(일회성)다. 경상 이익 개선(조정 EPS $1.60→$2.09)은 그중 일부다. 두 순위 모두 분석할 이유일 뿐, 매수할 이유는 아니다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"패킷의 FCF 수익률 14.5%를 그대로 쓰지 않았다. 2026 OCF 가이던스 기반 FCF 약 $12.3B(시가 대비 약 11.5%)로 낮추고, 규제자본에 묶이는 점을 함께 적었다. currentImplied는 현금 순위가 아니라 회사 정의 조정 EPS 9.7배로 계산했다. 'cheap-rank inside one industry' 실패 조건에 따라, 업종 1위라는 사실이 이질적 모집단(제약 포함)의 결과임을 discovery에 적었다. 매수 근거에서도 제외했다. 연구 근거가 한국 Top120이라는 점도 적용 범위 한계로 남긴다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"현재 수준을 미래 수준으로 외삽하지 않았다. Health Services는 2026 런레이트(3Q $2.1B, 연 약 $8B대) 대신 회사가 제시한 2027 저점 $7B를 기준 시나리오 경로에 썼다. Aetna는 MBR 91.3%가 목표 마진에 아직 못 미친 회복 과정이라 상향 여지가 있다. 그러나 Star 하락이 2028 지급을 줄여 회복이 지연되는 경로로 FY2028 EPS를 약 $9.0으로 묶었다. 영업이익률 3.6%의 낮은 순위는 사업모델 특성이라 품질 판단에 쓰지 않았다.\"},{\"id\":\"STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"과거 정상 이익(2022~2023년 조정 EPS $8~9대)이나 Investor Day의 mid-teens 목표로 되돌아간다고 가정하지 않았다. 대신 저점과 새 수준을 가르는 관측치를 falsifier로 지정했다. 대상은 2027 가이던스(F1), MBR(F2), Health Services $7B(F3), Star 비율(F4)이다. 구조적 변화(340B, PBM 리베이트 개혁, Star 기준 강화)를 기준 시나리오에 반영해 FY2029 EPS를 $9.7로 두었다. 2027 하한이 컨센서스보다 높았는데도 주가가 떨어졌으므로, 예측 가능한 실적 상회가 가격에 없다고 가정하지 않는다(#354).\"},{\"id\":\"INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION\",\"effect\":\"NOT_DECISIVE\",\"how\":\"이 항목의 적용 근거는 '한국 가치 후보'이고 CVS는 미국 종목이라 직접 적용 범위 밖이다. 다만 '업종 내 순위만으로는 논거가 되지 않는다'는 반증 논리는 이 판단과 일치한다. 판단은 업종 순위가 아니라 MA 요율, Star 등급, PBM 규제라는 산업 논거로 했다. cluster는 US_MANAGED_CARE_PBM으로 지정했다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"기준 시나리오의 배수는 9.5배로 현재(9.7배)와 같거나 약간 낮다. 그래서 배수 확대 기여는 0이고 'rerating ×0.5' 조정은 필요 없다. 기준 수익률(2년 +16.4%)은 ETF 기준선(약 +23%)보다 낮다. 핵심 사실(2027 하한)은 2차 원천에만 의존한다. 이 두 가지로 비중 등급을 '0'(OBSERVE)으로 정했다. FACT_VERIFICATION 조건 2건이 닫히기 전에는 비중을 정하지 않는다.\"}],\"valueWithoutRerating\":\"오늘의 배수(2027 하한 기준 약 9.7배)를 FY2029 기준 시나리오 EPS $9.7에 적용하면 주가는 약 $94이다. 배당 $5.32를 더한 2년 총수익은 약 +18.6%(연 약 8.9%)다. 기준 시나리오 배수 9.5배로는 +16.4%다. SPY 가정(2년 약 +23%, forward P/E 17.7배 유지에 EPS 연 약 10%)보다 4~7%p 낮다. 배수 확대 없이 ETF를 이기려면 FY2029 EPS가 약 $10.1 이상이어야 하고, 그러려면 2028 Star 역풍을 대부분 상쇄해야 한다. 현재 근거로는 기준 경로가 아니다.\",\"peerComparison\":\"Cigna(CI)와 같은 지표(조정 EPS, forward P/E)로 비교했다. CI는 2026 조정 EPS 하한 $30.60, 2027년 '진행 사업 기준 최소 +10% 성장'을 제시했다. 2026-10 무렵 forward P/E는 약 8.3배다(날짜 불명확, 2차 원천). CVS는 2027 하한 $8.65 기준 약 9.7배에 2027 성장 약 +5.5%다. 성장 대비 배수에서 CI가 더 싸다. CI도 Express Scripts 조정 영업이익이 −22%(3Q)로 PBM 모델 전환 비용을 겪고 있어 PBM 위험은 같다. 차이점은 두 가지다. CVS에는 MA 마진 회복이라는 상방 레버(그리고 Star 하락이라는 하방)가 있다. CI는 개인 MA 사업을 매각해 그 레버가 없다. CVS는 분할 이벤트로 sum-of-parts 상방이 있지만 재무 세부가 미정이다. 같은 관리의료·PBM 노출을 원하면 현재 숫자로는 CI가 더 낮은 요구 성장률을 가진다. CVS가 낫다는 판단은 Star 소송이나 MA 회복에 베팅할 때만 성립한다.\"}",
+ "rawResponseSha256": "9ac840b0c7713c5818ef0bdb177f9b09b69cd06ae5a1ca554c0e6c5d0d4f1d25",
+ "runner": "claude-cli headless, web tools only, turns=15, reportedCostUsd=0.8115668999999999",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-11T05:10:16+00:00",
+ "ticker": "CVS",
+ "valid": true,
+ "packetRedaction": {
+  "why": "public repository; per-name values derived from the access-controlled discovery snapshot stay outside git (Codex rule)",
+  "fullRecordSha256": "86ac50872e4360028b84cad7d63bf7e33cecb3a0fe147482b288a5f3e458a7b8",
+  "fullRecordLocation": "../outputs/claude-selection-v5/records/CVS.json"
+ }
+}

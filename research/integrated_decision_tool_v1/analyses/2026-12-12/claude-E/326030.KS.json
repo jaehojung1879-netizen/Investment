@@ -1,0 +1,666 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "처방(TRx): 3분기 약 15.2만건, +6.0% QoQ, 월평균 5만건 첫 돌파 → 미국 매출: 9개월 누적 4억4,129만달러, 연간 가이던스 5.5억~5.8억달러 유지 → 영업이익: 9개월 누적 3,031억원(+92.3%) → 현금: TTM 영업현금흐름 2,781억원이 영업이익 3,494억원보다 작다(운전자본·세금) → 주주: 배당·자사주 매입은 확인하지 못했다. 현금은 오파칼림 도입 선급금 3억5,000만달러(2026-12-03 종결 예정 보도)와 후속 파이프라인에 투입된다. 이익이 주주에게 직접 돌아가지 않고 재투자로 흡수되는 구조다.",
+  "changesVsPrior": "이전 판단 없음(priorThesis null). 최초 분석.",
+  "cluster": "KR_PHARMA_SINGLE_PRODUCT_US_CNS",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "3분기말 연결 현금성자산·단기금융상품·차입금(7월 2,000억원 단기차입 포함)과 자기주식 수를 DART 분기보고서(접수 20261116000480) 원문으로 확인. 순현금/주 가정(선급금 지급 후 약 0)을 검증",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "오파칼림 기술도입 2026-12-03 종결 여부와 선급금 3.5억달러 실제 지급 여부를 회사 공시로 확인",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "TTM 순이익 3,749억원이 영업이익 3,494억원을 넘는 원인(이연법인세 인식 등 영업외 항목)을 사업보고서·분기보고서 주석으로 확인",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "FDA의 오파칼림 부분 임상보류 해제",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-09-17",
+    "text": "아제투칼너 FDA 결정(PDUFA 2027-09-17)과 출시 후 처방 점유",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-12-31",
+    "text": "오로빈도·제나라 ANDA 특허소송 판결 또는 합의 조건",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02-28",
+    "text": "FY2026 실적과 2027 엑스코프리 매출 가이던스",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 21.2,
+   "metric": "정상화 지배주주순이익/주 (영업이익 × (1−21%), 영업외 제외)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 4140,
+   "requiredToMatchEtf": "KODEX 200의 24개월 기준 시나리오 +5.87%를 맞추려면 2028-12 주가가 약 92,960원이어야 한다. 특허 잔존이 3.8년 남은 시점의 배수를 15배로 보면 FY2029 정상화 EPS 약 5,860원(순이익 약 4,590억원, 영업이익 약 5,800억원)과 순현금 약 5,100원/주가 필요하다. 이는 엑스코프리 미국 매출 약 9.5억달러(2029)와 영업이익률 40%에 해당한다. 반대로 오늘의 약 21배가 유지되면 FY2029 EPS가 약 4,190원으로 2027년 수준에 머물러도 ETF와 같아진다. 결국 관건은 이익 성장이 아니라 2028년 말에도 시장이 20배 안팎을 줄지, 즉 실질 독점기간과 파이프라인이다."
+  },
+  "currentState": "실적은 사상 최대다(3분기 매출 2,584억원, 영업이익 1,163억원). 그런데 주가는 연초 122,900원에서 10월 20일 74,100원(-39.7%)까지 내렸고 현재 87,800원이다. 하락 사유로 확인된 공개 사실은 세 가지다. ① 8월 도입 계약한 오파칼림(최대 7억9,500만달러)에 9일 만에 FDA 부분 임상보류(설치류 대사체 독성)가 걸렸고, 12-03 종결일 현재 해제되지 않았다는 보도가 있다. ② 경쟁약 아제투칼너 NDA 제출(9월) 및 수락(12-01). ③ 제네릭사 2곳과 특허소송이 진행 중이다. 3분기 순이익은 543억원(-23.9% YoY)으로, 영업이익과 반대로 영업외·법인세 항목 때문에 줄었다.",
+  "cyclePosition": "NON_CYCLICAL",
+  "dilutionAndReinvestment": "희석: 전환증권은 확인하지 못했다. 자기주식 수도 확인하지 못했다(DART 분기보고서 원문을 읽지 못함). 주식 수는 패킷 시가총액/가격으로 계산한 78.31M주를 썼다. 재투자는 크다. 오파칼림 선급금 3.5억달러가 있고, 마일스톤을 포함해 최대 7.95억달러에 미국 순매출의 mid-10%~low-20% 로열티를 낸다. 오파칼림 3상(RISE2·3) 개발비와 2027년 IND 2~3건도 있다. 증권사들은 2027년 R&D 증가로 영업이익 증가율이 매출 증가율을 밑돌 것으로 본다. 7월 2,000억원 단기차입 결정 보도가 있다. 시나리오의 순현금은 선급금 지급 후 약 0에서 시작해, 2027~2028년 FCF에서 오파칼림 개발비·마일스톤을 뺀 누적치로 잡았다.",
+  "discovery": {
+   "routes": [
+    "KR_PROFITABILITY"
+   ],
+   "whyDiscovered": "ROA 26.9%(시장 98.6백분위), 영업이익률 37.6%(96.7백분위), 영업이익/자기자본 33.4%(93.0백분위)로 수익성 경로에서 발견됐다. 실제 의미는 다음과 같다. (a) 영업이익률은 미국 직판 신약의 영업 레버리지로 얻은 경상 마진이다. 3분기 단독은 약 45%이고, 일회성 용역수익 289억원을 빼도 분기 영업이익이 1,000억원을 넘었다(회사 설명). (b) ROA는 순이익 기준이다. 그런데 TTM 순이익 3,749억원이 영업이익 3,494억원보다 커서 영업외·법인세 항목(원인 미확인)으로 부풀려져 있다. 영업이익 기준 ROA는 약 25%다. (c) 산업 백분위(n=2, 비교 대상 에스원)는 오분류여서 의미가 없다. (d) 이 수익성에는 만료일이 있다(물질특허 2032-10). 순위는 분석할 이유일 뿐 오늘 수준이 미래 수준이라는 근거가 아니다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장은 실적 상향보다 엑스코프리 이후를 할인하고 있다. 12-1 모멘텀 -44%와 실적 +66%의 괴리가 그것이다. 나는 2027~2029년 이익 성장은 컨센서스와 비슷하게 본다. 다만 2028년 말 시점에는 물질특허 잔존이 3.8년으로 줄고 경쟁약이 출시돼 있어 배수가 오늘보다 낮을 가능성이 높다고 본다. 시장보다 낙관할 근거는 두 가지다. 오파칼림 보류 해제 시 파이프라인 가치가 생기고, MSN 합의 구조상 용도특허가 2032년 이후 일정 기간 방어 수단이 될 수 있다. 다만 둘 다 아직 일어나지 않은 사건이다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-05 (1Q27 실적; 1분기 GTN 계절성 고려)",
+    "comparator": "<",
+    "id": "F1_XCOPRI_US_QTR_SALES",
+    "metric": "엑스코프리 미국 분기 순매출",
+    "observed": 156.81,
+    "observedDisclosedOn": "2026-11-05",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "SK바이오팜 분기 실적 발표/IR",
+    "threshold": 145,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD mn"
+   },
+   {
+    "checkAt": "2027-02 (4Q26 실적)",
+    "comparator": "<",
+    "id": "F2_XCOPRI_TRX_QTR",
+    "metric": "엑스코프리 미국 분기 총처방수(TRx)",
+    "observed": 152000,
+    "observedDisclosedOn": "2026-11-05",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "SK바이오팜 실적 발표(IQVIA 기반)",
+    "threshold": 145000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "건/분기"
+   },
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": "<",
+    "id": "F3_OP_MARGIN_QTR",
+    "metric": "연결 분기 영업이익률",
+    "observed": 0.45,
+    "observedDisclosedOn": "2026-11-05",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기/연간 보고서",
+    "threshold": 0.3,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "비율"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "F4_FY27_GUIDANCE_MID",
+    "metric": "2027 엑스코프리 미국 매출 가이던스 중간값",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "SK바이오팜 FY2026 실적 발표",
+    "threshold": 620,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD mn"
+   },
+   {
+    "checkAt": "2027-03 (사업보고서)",
+    "comparator": "<",
+    "id": "F5_CASH_CONVERSION",
+    "metric": "TTM 영업현금흐름 / TTM 영업이익",
+    "observed": 0.796,
+    "observedDisclosedOn": "2026-11-16",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 연결 현금흐름표",
+    "threshold": 0.6,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "비율"
+   }
+  ],
+  "horizon": "24개월 (2026-12 ~ 2028-12)",
+  "horizonView": {
+   "12": "아제투칼너 PDUFA(2027-09-17) 직전 구간이다. 2027년 영업이익이 컨센서스 약 4,100억원을 달성해도 경쟁약 승인 전후로 배수가 압박받을 수 있다.",
+   "24": "기준 시나리오 -4.7%로, KODEX 200 기준 +5.9%에 못 미친다. 하방 -53%, 상방 +58%로 결과 폭이 매우 넓다. 결과는 이익 성장보다 2028년 말의 배수, 즉 실질 독점기간과 오파칼림에 좌우된다.",
+   "36": "2029년 말이면 물질특허 잔존이 2.8년이다. 용도특허 방어나 후속 제품 상업화가 확인되지 않으면 배수 축소가 이익 성장을 압도할 가능성이 크다.",
+   "6": "2027-02 FY2026 실적과 2027 가이던스, 오파칼림 보류 해제 여부에 따라 움직인다. 이익 모멘텀은 강하지만 주가는 파이프라인과 특허 뉴스에 반응하고 있어 방향 예측 근거가 약하다.",
+   "60": "2031년 말은 물질특허 만료 직전이다. 엑스코프리 단일 제품 가치는 대부분 소진되고, 가치는 오파칼림·후속 파이프라인과 2032년 이후 독점 여부에 달린다. 현재 정보로는 판단할 수 없다."
+  },
+  "industryMethod": "GENERIC 대신 단일 상업 신약(세노바메이트/엑스코프리) 보유 제약사 방식을 쓴다. 지표는 정상화 순이익이다. 영업이익에 정상 법인세율 약 21%를 적용하고, 영업외 손익(이연법인세·환율·금융손익)은 제외한다. 배수는 특허 잔존기간에 맞춘 forward P/E다. 물질특허는 2032-10-30, 용도특허는 2039-06-16에 끝난다. 패킷 분류 HOLDINGS_BUSINESS_SERVICES(산업 n=2)는 오분류여서 산업 내 백분위는 쓰지 않는다.",
+  "industryStructure": "미국 성인 부분발작 치료제 시장은 대부분 제네릭이다. Xenon CFO는 엑스코프리를 '사실상 유일하게 남은 브랜드 약'이라고 표현했다. 경쟁약 Xenon 아제투칼너(Kv7 개방제, 3상 발작빈도 53.2% 감소)는 NDA가 수락됐고 PDUFA는 2027-09-17이다. 진입 장벽은 특허다. 물질특허는 2032-10 만료다. 용도특허(2039-06)를 두고 MSN과는 합의했고(진입 시점 2032~2039 사이, 조건 비공개), 오로빈도·제나라와는 소송 중이다. 제나라는 물질특허에도 도전했다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "패킷 E/P 5.18%는 TTM 순이익이 영업이익을 넘는 영업외 효과를 포함한다. 그래서 currentImplied는 영업이익×0.79 정상화 EPS(FY2027 약 4,140원, P/E 약 21배)로 다시 계산했다. OCF/P는 87,800원 기준 약 4.0%다. 이 범위가 산업 순위에 쓰이지 않도록 패킷의 산업 내 백분위(n=2, 오분류)는 버렸다(#406 산업 내 순위 실패조건). B/M은 약 0.15로 성장주 영역이다. 이 연구 결과는 '싸다'는 근거를 주지 않으며, 그 판단은 매수 논거에 넣지 않았다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "이 항목의 체인(처방 → 매출 → 마진 → 현금 → 주주)을 따라가 보니 현금 → 주주 단계가 끊겨 있다. 현금은 오파칼림 선급금 등 재투자로 흡수되고 배당·자사주 매입은 확인되지 않는다. OCF/OP는 0.80이다. '현재 수준 ≠ 미래 수준'에 따라 기준 시나리오 영업이익률을 3분기 45%가 아닌 40%로 낮췄다(오파칼림 개발비 반영). 특허 잔존기간 축소를 이유로 배수를 오늘 21배에서 15배로 낮췄다. 그 결과 기준 시나리오가 ETF를 밑돌게 됐다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "NOT_DECISIVE",
+    "how": "12-1 수익률 -44.4%(시장 6.9백분위)를 반대 증거로 붙였다. 하락은 공개 사실로 설명된다. 오파칼림 임상보류(2026-09), 경쟁약 NDA 제출(09) 및 수락(12-01), 제나라의 물질특허 도전이다. 즉 가격이 공시 이익에 없는 정보(경쟁과 파이프라인 위험)를 반영하고 있다는 해석과 일치한다. 이 해석을 bear 시나리오 배수 10배와 falsifier F1, F2에 반영했다. 다만 KR 모멘텀은 순투자 검증이 안 됐다(netInvestableValidated: KR no). 그래서 상태 결정의 근거로는 쓰지 않았다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "기준 시나리오는 배수 확대가 아니라 축소(21배 → 15배)다. 그래서 '기준 시나리오 대부분이 배수 확대' 실패조건에 해당하지 않는다. 상방(20배)은 오늘 배수 유지 수준이다. 기준 -4.7%는 확률 가중 기대값이 아니라 경로 서술이다. 미확인 공개 사실 세 건(순현금·자기주식, 오파칼림 종결·지급, 순이익 > 영업이익 원인)은 FACT_VERIFICATION으로 남았다. 이 규율에 따라 이 사실들이 확인될 때까지 비중 판단을 막아야 한다는 결론을 지지한다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "자회사 SK라이프사이언스가 미국에서 뇌전증 신약 엑스코프리를 직접 판매한다. 처방이 늘어도 영업조직 고정비는 크게 늘지 않아 증분 매출 대부분이 영업이익이 된다. 2026년 3분기 미국 매출은 1억5,681만달러(+26.4% YoY), 연결 영업이익률은 약 45%였다. 그 밖에 용역·로열티 수익(3분기 289억원)이 있다.",
+  "name": "SK바이오팜",
+  "nextEvent": {
+   "date": "2027-02 (초순, 추정)",
+   "event": "FY2026 실적 발표 및 2027 엑스코프리 미국 매출 가이던스"
+  },
+  "peerComparison": "패킷 peer 012750.KS(에스원, 보안서비스)는 같은 산업이 아니다(분류 오류). 같은 지표로 보면 E/P는 SK바이오팜 5.18% 대 에스원 3.91%, 12-1 모멘텀은 -44.4% 대 +30.3%다. 다만 SK바이오팜의 E/P는 영업외 이익으로 부풀려져 있어 비교 가치가 낮다. 사업상 경쟁 기업은 Xenon Pharmaceuticals(아제투칼너, 같은 성인 부분발작 적응증)다. Xenon은 아직 매출이 없어 같은 이익 지표로 비교할 수 없다. 질적 비교로는 SK바이오팜이 앞선다. 이미 상업화했고(분기 1.57억달러, 영업이익률 45%), 미국 직판망이 있으며, 브랜드 처방 기반이 있다. 열위는 셋이다. 물질특허 만료가 더 이르다(2032). 후속 제품인 오파칼림이 임상보류 상태다. Xenon이 더 높은 가격과 다른 기전(Kv7)으로 진입한다. 국내 제약 동종사(유한양행, 한미약품 등)의 같은 정의 forward P/E는 이번 예산 안에서 원천으로 확인하지 못했다.",
+  "priceRef": {
+   "close": 87800,
+   "currency": "KRW",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "현재가는 FY2027 영업이익 컨센서스 범위(3,663억~4,530억원, 중간값 약 4,100억원) 기준 EV/EBIT 약 16.8배, 정상화 P/E 약 21배다. 순현금은 선급금 지급 후 약 0으로 가정했다. 이 배수는 세 가지를 함께 가정한다. 엑스코프리가 2032년 이후에도 용도특허로 상당 기간 독점을 유지하고, 아제투칼너 출시(빠르면 2027년 4분기) 이후에도 성장을 이어가며, 오파칼림 또는 다른 파이프라인이 2032년 이후 이익을 메운다는 것이다. 물질특허만 유효하다면 21배는 남은 약 6년의 이익을 넘어서는 값이다.",
+  "risks": [
+   "제나라의 물질특허 무효 도전이 성공하면 2032년 이전 제네릭 진입. 오로빈도·제나라는 같은 날 PIV를 제출해 180일 독점을 공유할 수 있어, 진입 시 동시 2개 제네릭과 경쟁",
+   "아제투칼너 승인(PDUFA 2027-09-17) 후 신규 환자 점유 경쟁과 가격 경쟁. Xenon은 더 높은 가격을 시사했다",
+   "오파칼림 보류 장기화나 개발 실패. 보류 미해제 상태에서 선급금 3.5억달러를 지급했다는 보도가 있으며, 사실이면 자본 손실 위험",
+   "단일 제품 의존: 2분기 엑스코프리가 연결 매출의 91%",
+   "원/달러 환율: 매출은 달러, 보고는 원화",
+   "4분기 GTN(매출 차감) 집중과 미국 약가 정책 변화",
+   "현금 재투자 위험: 경영진이 '빅 바이오텍' 전환을 위한 추가 대형 M&A를 공언"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "아제투칼너가 2027-09 승인 후 신규 환자를 잠식해 엑스코프리 2029 미국 매출이 7.0억달러(약 ₩0.98조, 1,400원/$ 가정)에 그친다. 기타매출은 ₩0.1조다. 오파칼림 보류가 길어지거나 실패하고 경쟁 대응 비용이 늘어 영업이익률은 35%다. 영업이익 ₩3,780억원, 순이익 ₩2,950억원이다. 순현금은 ₩2,740억원이고 배당은 없다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 41200,
+    "impliedTotalReturn": -0.5308,
+    "metric": "정상화 순이익/주 (영업이익×0.79)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 3770,
+    "multiple": 10,
+    "multipleBasis": "2028-12 시점 물질특허 잔존 3.8년, 경쟁약 출시, 제나라의 물질특허 도전 진행을 반영한다. 남은 독점 이익 4년치와 소규모 잔여가치에 해당하는 배수다. 오늘 forward P/E 약 21배의 절반 이하다.",
+    "name": "bear",
+    "netCashPerShare": 3500
+   },
+   {
+    "assumptions": "엑스코프리 미국 매출은 2026년 약 5.75억달러, 2027년 6.8억, 2028년 7.7억, 2029년 8.4억달러(약 ₩1.18조)로 간다. 경쟁약 출시로 성장률이 10% 안팎으로 둔화된다. 기타매출은 ₩0.12조이고, 오파칼림 3상 비용을 반영한 영업이익률은 40%다. 영업이익 ₩5,200억원, 순이익 ₩4,110억원이다. 2027~2028년 누적 FCF 약 ₩5,500억원에서 오파칼림 마일스톤·개발비를 빼면 순현금은 약 ₩4,000억원이다. 배당은 가정하지 않았다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 83700,
+    "impliedTotalReturn": -0.0467,
+    "metric": "정상화 순이익/주 (영업이익×0.79)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 5240,
+    "multiple": 15,
+    "multipleBasis": "오늘 NTM 정상화 P/E 약 21배에서 출발한다. 2년 뒤 물질특허 잔존이 5.8년에서 3.8년으로 줄고 경쟁약이 시장에 있는 점을 반영해 15배로 낮췄다. 용도특허·MSN 합의로 실질 독점이 2034~2035년까지 이어지고 파이프라인 가치가 일부 있다고 보는 수준이다. 같은 정의의 동종 forward P/E 원천은 이번 예산 안에서 확인하지 못했다(ANALYST_HYPOTHESIS).",
+    "name": "base",
+    "netCashPerShare": 5100
+   },
+   {
+    "assumptions": "엑스코프리 2029 미국 매출 9.5억달러(약 ₩1.33조)이고, 소아 적응증 확대와 경쟁약의 시장 확대 효과가 있다. 기타매출 ₩0.15조, 영업이익률 45%(3분기 수준 유지)다. 영업이익 ₩6,660억원, 순이익 ₩5,200억원, 순현금 ₩4,700억원이다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 138800,
+    "impliedTotalReturn": 0.5809,
+    "metric": "정상화 순이익/주 (영업이익×0.79)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 6640,
+    "multiple": 20,
+    "multipleBasis": "오늘 수준(약 21배)을 거의 유지하는 경우다. 오파칼림 보류 해제와 RISE3 성공, 오로빈도·제나라 소송의 합의 또는 승소로 용도특허 기반 독점이 2030년대 중후반까지 이어진다고 보는 경우에만 정당화된다.",
+    "name": "bull",
+    "netCashPerShare": 6000
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 270.0,
+   "basis": "패킷 DART CFS 기준 ocfTtm 2,780.9억원 − capex 80.7억원 = 2,700억원. 시가총액 6.876조원(87,800원 × 78.31M주) 대비 약 3.9%다. 이 현금은 배당·자사주 매입이 아니라 오파칼림 선급금 3.5억달러(약 0.5조원)에 쓰인다. 주주에게 실제 분배되는 현금은 확인된 것이 없다.",
+   "metric": "TTM 영업현금흐름 − 설비투자(주식보상·소수주주 조정 전)",
+   "unit": "십억원(KRW bn)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-05",
+    "publisher": "비즈니스포스트",
+    "title": "SK바이오팜 3분기 영업이익 1163억으로 66% 증가, 뇌전증 치료제 미국 판매 확대",
+    "url": "https://www.businesspost.co.kr/BP?command=article_view&num=451243"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-05",
+    "publisher": "데일리안",
+    "title": "SK바이오팜, 3분기 영업익 1163억 전년비 66%↑",
+    "url": "https://www.dailian.co.kr/news/view/1711112/SK%EB%B0%94%EC%9D%B4%EC%98%A4%ED%8C%9C-3%EB%B6%84%EA%B8%B0-%EC%98%81%EC%97%85%EC%9D%B5-1163%EC%96%B5-2026"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11 (정확한 일자 미확인)",
+    "publisher": "뉴스밸류",
+    "title": "[심층분석] SK바이오팜, 분기 영업이익 1,163억원…세노바메이트 현금창출력으로 '빅 바이오텍' 전환 시험대",
+    "url": "https://www.newsvalue.kr/news/articleView.html?idxno=25006"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-05",
+    "publisher": "The Asia Business Daily",
+    "title": "SK Biopharmaceuticals Posts Q3 Operating Profit of 116.3 Billion Won, Up 66% YoY",
+    "url": "https://view.asiae.co.kr/en/article/2026110510232958840"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-20",
+    "publisher": "The Asia Business Daily",
+    "title": "\"Why Is the Stock Falling Despite Such Strong Results?\"... SK Biopharmaceuticals' 'Next Cenobamate' Put to the Test",
+    "url": "https://view.asiae.co.kr/en/article/2026102017140389598"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-09-16",
+    "publisher": "아시아투데이",
+    "title": "1조 빅딜 뒤, 1조 시총 증발… SK바이오팜 몸값 재평가 기로",
+    "url": "https://www.asiatoday.co.kr/kn/view.php?key=20260916010005863"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-08-26",
+    "publisher": "KED Global",
+    "title": "SK Biopharm signs $795 mn deal to buy new epilepsy drug candidate from Biohaven",
+    "url": "https://www.kedglobal.com/bio-pharma/newsView/ked202608260009"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-08-31",
+    "publisher": "Seoul Economic Daily",
+    "title": "SK Biopharmaceuticals CEO Buys 180 Million Won of Company Stock",
+    "url": "https://en.sedaily.com/finance/2026/08/31/sk-biopharmaceuticals-ceo-buys-180-million-won-of-company"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-01",
+    "publisher": "NeurologyLive",
+    "title": "FDA accepts azetukalner NDA for focal seizures, sets 2027 date",
+    "url": "https://www.neurologylive.com/view/fda-accepts-azetukalner-nda-for-focal-seizures-sets-2027-date"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-12-01",
+    "publisher": "Xenon Pharmaceuticals (보도자료 재게재)",
+    "title": "Xenon Announces FDA Acceptance of New Drug Application for Azetukalner",
+    "url": "https://finviz.com/news/428771/xenon-announces-fda-acceptance-of-new-drug-application-for-azetukalner-as-a-treatment-for-focal-seizures"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-08-19",
+    "publisher": "의약일보",
+    "title": "SK바이오팜 엑스코프리 특허 분쟁 첫 매듭…2039년까지 시장 수성 전략은?",
+    "url": "https://www.medicaldaily.co.kr/post/22213"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-08-19",
+    "publisher": "비즈워치",
+    "title": "SK바이오팜 '엑스코프리' 특허 분쟁 첫 합의…불씨 남아",
+    "url": "https://news.bizwatch.co.kr/article/0113/2026/08/19/0013"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-02-06",
+    "publisher": "메트로신문",
+    "title": "SK바이오팜 2025 연간 실적 (매출 7067억, 영업이익 2039억, 순이익 2533억)",
+    "url": "https://www.metroseoul.co.kr/article/20260206500155"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11~12 (정확한 일자 미확인)",
+    "publisher": "스마트투데이",
+    "title": "SK바이오팜 2027 실적 전망 (다올·KB·대신 등 증권사 추정 보도 모음)",
+    "url": "https://www.smarttoday.co.kr/ko-kr/articles/110189"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12 (정확한 일자 미확인)",
+    "publisher": "코리안센터",
+    "title": "美바이오헤이븐과의 '오파칼림' 라이선스 계약 선행조건 모두 충족",
+    "url": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1449221"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-16",
+    "publisher": "금융감독원 DART",
+    "title": "SK바이오팜 공시 목록 (분기보고서 2026.11.16 접수 20261116000480)",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000480"
+   }
+  ],
+  "status": "PRICE_UNATTRACTIVE",
+  "strengtheners": [
+   "FDA가 오파칼림 RISE2·RISE3 부분 임상보류를 해제하는 것(엑스코프리 이후 이익원의 존재 확인)",
+   "오로빈도·제나라 소송의 합의 또는 승소, 특히 물질특허 무효 주장 기각과 2032년 이후 진입 시점 확정",
+   "2027 엑스코프리 가이던스 6.5억달러 이상과 월 TRx 5만건 이상 성장 지속",
+   "배당 또는 자사주 매입 등 주주환원 정책 도입(현재 현금은 재투자로 흡수)",
+   "아제투칼너가 엑스코프리를 대체하기보다 병용·후순위 라인으로 쓰인다는 처방 데이터"
+  ],
+  "structuralVsCyclical": "경기순환 이익이 아니다. 이익은 제품 수명주기에 따른 것이다. 처방 확대는 구조적이지만 특허 만료(2032~2039)가 정해진 끝점이다. 현재 마진은 경기 정점이 아니라 출시 7년차 성장 단계의 마진이다. 정상화 요인은 경기가 아니라 경쟁약 진입, 오파칼림 개발비, 특허 잔존기간이다.",
+  "ticker": "326030.KS",
+  "uncertainty": "① 재무상태표를 확인하지 못했다(DART 뷰어·FnGuide·네이버·회사 IR 재무 페이지 모두 접근 실패). 순현금/주는 추정이다. 선급금 지급 후 약 0에서 출발한다고 가정했고, 오차가 ±₩5,000/주 이상일 수 있다. ② 자기주식·희석 주식 수는 확인하지 못했다(78.31M주 = 패킷 시총/가격). ③ 오파칼림 12-03 종결과 3.5억달러 지급은 보도 기준이며 회사 공시로 확인하지 않았다. ④ TTM 순이익이 영업이익보다 큰 원인을 확인하지 못했다. 그래서 E/P 5.2%(패킷)는 경상 수익률로 쓰지 않고 영업이익 기반 정상화 이익을 썼다. ⑤ 2027 컨센서스는 증권사별 영업이익 3,663억~4,530억원으로 편차가 크다. EPS 컨센서스는 확인하지 못했다. ⑥ 배당 지급 이력을 확인하지 못해 0으로 두었다. ⑦ 환율은 1,400원/$ 고정 가정(3분기 실효 약 1,426원)이다. ⑧ 시나리오 배수(10/15/20배)는 같은 정의 동종 비교로 검증하지 못한 분석자 가설이다. ⑨ 3분기 실적 수치는 공시를 보도한 언론 원천으로만 확인했다.",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "오늘의 NTM 정상화 P/E 약 21.2배를 2028년 말까지 유지하면 이렇다. FY2029 기준 EPS 5,240원 × 21.2 = 약 111,100원에 순현금 5,100원을 더하면 약 116,200원이다. 24개월 +32%로 KODEX 200 기준 +5.9%를 크게 앞선다. 즉 이익 성장만으로는 ETF보다 낫다. 그러나 이 계산은 2년 뒤에도 물질특허 잔존 3.8년, 경쟁약 출시 상태에서 시장이 같은 배수를 준다는 가정에 의존한다. 독점기간이 줄어드는 자산에 배수 유지를 가정하는 것은 사실상 리레이팅 방어에 해당한다. 그래서 기준 시나리오에는 배수 축소를 넣었고, 그 결과는 -4.7%다.",
+  "versusAlternatives": "참조 포트폴리오는 KODEX 200이 93.4%다. 이 종목의 KODEX 200 내 비중은 패킷에 없다(fundConstituentWeights 비어 있음). 시가총액(KOSPI 약 76위) 기준으로 낮은 단위 %로 추정하며, 간접 보유는 이미 작다. 24개월 기준 시나리오는 SK바이오팜 -4.7%, KODEX 200 +5.9%, 현금 +2.3%다. 하방도 SK바이오팜 -53% 대 ETF -11%로 훨씬 깊다. 상방(+58%)은 크지만 오파칼림 보류 해제와 특허 방어라는 아직 일어나지 않은 이산 사건 두 개가 필요하다. 이익 성장과 수익성은 ETF 평균보다 훨씬 좋다. 그러나 그 이익의 유효기간이 특허로 정해져 있다는 점이 지수 대비 핵심 열위다. 국내 제약 경쟁사 대비 우위는 미국 직판 조직과 45% 마진이다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "429d8764cbb6576edecf602b2dfc0e1f9e34db42c94b1a3058d532f56904d75e",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level; found by the profitability route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "12-1 return -44.4%: the price may know something the filings do not",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "KODEX 200 (069500)"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.058716886692585235,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.11411165714506638,
+     "bull": 0.18534625964502982,
+     "months": 24,
+     "ticker": "069500.KS"
+    },
+    {
+     "base": 0.023265,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.01692,
+     "bull": 0.02961,
+     "months": 24,
+     "ticker": "CASH_KRW"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "PROFITABILITY",
+     "events": [],
+     "route": "KR_PROFITABILITY",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "returnOnAssets",
+       "scope": "market"
+      },
+      {
+       "metric": "operatingMargin",
+       "scope": "market"
+      },
+      {
+       "metric": "operatingProfitToBook",
+       "scope": "market"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "GENERIC",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 87800.0,
+    "currency": "KRW",
+    "date": "2026-12-11",
+    "source": "naver fchart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 100000000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "069500.KS",
+      "weight": 0.934036
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "429d8764cbb6576edecf602b2dfc0e1f9e34db42c94b1a3058d532f56904d75e",
+  "industryMethod": "GENERIC",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "SK바이오팜",
+  "priceRef": {
+   "close": 87800.0,
+   "currency": "KRW",
+   "date": "2026-12-11",
+   "source": "naver fchart daily"
+  },
+  "region": "KR",
+  "schema": "analysis-packet-v5",
+  "ticker": "326030.KS"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records/326030.KS.json",
+  "fullRecordSha256": "2ad45be1ddb9bed7f9b97a7eb8ab233dd21ffb81529459062d949a558b169cb7",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "c6312be0d77630c8b0dcf576cb0ae06f0cfceed1b879261dd51d951e70144747",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\n \"ticker\": \"326030.KS\",\n \"name\": \"SK바이오팜\",\n \"asOf\": \"2026-12-12\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-11\", \"close\": 87800, \"currency\": \"KRW\"},\n \"industryMethod\": \"GENERIC 대신 단일 상업 신약(세노바메이트/엑스코프리) 보유 제약사 방식을 쓴다. 지표는 정상화 순이익이다. 영업이익에 정상 법인세율 약 21%를 적용하고, 영업외 손익(이연법인세·환율·금융손익)은 제외한다. 배수는 특허 잔존기간에 맞춘 forward P/E다. 물질특허는 2032-10-30, 용도특허는 2039-06-16에 끝난다. 패킷 분류 HOLDINGS_BUSINESS_SERVICES(산업 n=2)는 오분류여서 산업 내 백분위는 쓰지 않는다.\",\n \"mechanism\": \"자회사 SK라이프사이언스가 미국에서 뇌전증 신약 엑스코프리를 직접 판매한다. 처방이 늘어도 영업조직 고정비는 크게 늘지 않아 증분 매출 대부분이 영업이익이 된다. 2026년 3분기 미국 매출은 1억5,681만달러(+26.4% YoY), 연결 영업이익률은 약 45%였다. 그 밖에 용역·로열티 수익(3분기 289억원)이 있다.\",\n \"chain\": \"처방(TRx): 3분기 약 15.2만건, +6.0% QoQ, 월평균 5만건 첫 돌파 → 미국 매출: 9개월 누적 4억4,129만달러, 연간 가이던스 5.5억~5.8억달러 유지 → 영업이익: 9개월 누적 3,031억원(+92.3%) → 현금: TTM 영업현금흐름 2,781억원이 영업이익 3,494억원보다 작다(운전자본·세금) → 주주: 배당·자사주 매입은 확인하지 못했다. 현금은 오파칼림 도입 선급금 3억5,000만달러(2026-12-03 종결 예정 보도)와 후속 파이프라인에 투입된다. 이익이 주주에게 직접 돌아가지 않고 재투자로 흡수되는 구조다.\",\n \"industryStructure\": \"미국 성인 부분발작 치료제 시장은 대부분 제네릭이다. Xenon CFO는 엑스코프리를 '사실상 유일하게 남은 브랜드 약'이라고 표현했다. 경쟁약 Xenon 아제투칼너(Kv7 개방제, 3상 발작빈도 53.2% 감소)는 NDA가 수락됐고 PDUFA는 2027-09-17이다. 진입 장벽은 특허다. 물질특허는 2032-10 만료다. 용도특허(2039-06)를 두고 MSN과는 합의했고(진입 시점 2032~2039 사이, 조건 비공개), 오로빈도·제나라와는 소송 중이다. 제나라는 물질특허에도 도전했다.\",\n \"structuralVsCyclical\": \"경기순환 이익이 아니다. 이익은 제품 수명주기에 따른 것이다. 처방 확대는 구조적이지만 특허 만료(2032~2039)가 정해진 끝점이다. 현재 마진은 경기 정점이 아니라 출시 7년차 성장 단계의 마진이다. 정상화 요인은 경기가 아니라 경쟁약 진입, 오파칼림 개발비, 특허 잔존기간이다.\",\n \"currentState\": \"실적은 사상 최대다(3분기 매출 2,584억원, 영업이익 1,163억원). 그런데 주가는 연초 122,900원에서 10월 20일 74,100원(-39.7%)까지 내렸고 현재 87,800원이다. 하락 사유로 확인된 공개 사실은 세 가지다. ① 8월 도입 계약한 오파칼림(최대 7억9,500만달러)에 9일 만에 FDA 부분 임상보류(설치류 대사체 독성)가 걸렸고, 12-03 종결일 현재 해제되지 않았다는 보도가 있다. ② 경쟁약 아제투칼너 NDA 제출(9월) 및 수락(12-01). ③ 제네릭사 2곳과 특허소송이 진행 중이다. 3분기 순이익은 543억원(-23.9% YoY)으로, 영업이익과 반대로 영업외·법인세 항목 때문에 줄었다.\",\n \"shareholderCash\": {\"metric\": \"TTM 영업현금흐름 − 설비투자(주식보상·소수주주 조정 전)\", \"annualValue\": 270.0, \"unit\": \"십억원(KRW bn)\", \"basis\": \"패킷 DART CFS 기준 ocfTtm 2,780.9억원 − capex 80.7억원 = 2,700억원. 시가총액 6.876조원(87,800원 × 78.31M주) 대비 약 3.9%다. 이 현금은 배당·자사주 매입이 아니라 오파칼림 선급금 3.5억달러(약 0.5조원)에 쓰인다. 주주에게 실제 분배되는 현금은 확인된 것이 없다.\"},\n \"currentImplied\": {\"metric\": \"정상화 지배주주순이익/주 (영업이익 × (1−21%), 영업외 제외)\", \"metricPeriod\": \"FY2027 (NTM 2027-01~12)\", \"metricValue\": 4140, \"impliedMultiple\": 21.2, \"requiredToMatchEtf\": \"KODEX 200의 24개월 기준 시나리오 +5.87%를 맞추려면 2028-12 주가가 약 92,960원이어야 한다. 특허 잔존이 3.8년 남은 시점의 배수를 15배로 보면 FY2029 정상화 EPS 약 5,860원(순이익 약 4,590억원, 영업이익 약 5,800억원)과 순현금 약 5,100원/주가 필요하다. 이는 엑스코프리 미국 매출 약 9.5억달러(2029)와 영업이익률 40%에 해당한다. 반대로 오늘의 약 21배가 유지되면 FY2029 EPS가 약 4,190원으로 2027년 수준에 머물러도 ETF와 같아진다. 결국 관건은 이익 성장이 아니라 2028년 말에도 시장이 20배 안팎을 줄지, 즉 실질 독점기간과 파이프라인이다.\"},\n \"priceRequires\": \"현재가는 FY2027 영업이익 컨센서스 범위(3,663억~4,530억원, 중간값 약 4,100억원) 기준 EV/EBIT 약 16.8배, 정상화 P/E 약 21배다. 순현금은 선급금 지급 후 약 0으로 가정했다. 이 배수는 세 가지를 함께 가정한다. 엑스코프리가 2032년 이후에도 용도특허로 상당 기간 독점을 유지하고, 아제투칼너 출시(빠르면 2027년 4분기) 이후에도 성장을 이어가며, 오파칼림 또는 다른 파이프라인이 2032년 이후 이익을 메운다는 것이다. 물질특허만 유효하다면 21배는 남은 약 6년의 이익을 넘어서는 값이다.\",\n \"expectationGap\": \"시장은 실적 상향보다 엑스코프리 이후를 할인하고 있다. 12-1 모멘텀 -44%와 실적 +66%의 괴리가 그것이다. 나는 2027~2029년 이익 성장은 컨센서스와 비슷하게 본다. 다만 2028년 말 시점에는 물질특허 잔존이 3.8년으로 줄고 경쟁약이 출시돼 있어 배수가 오늘보다 낮을 가능성이 높다고 본다. 시장보다 낙관할 근거는 두 가지다. 오파칼림 보류 해제 시 파이프라인 가치가 생기고, MSN 합의 구조상 용도특허가 2032년 이후 일정 기간 방어 수단이 될 수 있다. 다만 둘 다 아직 일어나지 않은 사건이다.\",\n \"cyclePosition\": \"NON_CYCLICAL\",\n \"dilutionAndReinvestment\": \"희석: 전환증권은 확인하지 못했다. 자기주식 수도 확인하지 못했다(DART 분기보고서 원문을 읽지 못함). 주식 수는 패킷 시가총액/가격으로 계산한 78.31M주를 썼다. 재투자는 크다. 오파칼림 선급금 3.5억달러가 있고, 마일스톤을 포함해 최대 7.95억달러에 미국 순매출의 mid-10%~low-20% 로열티를 낸다. 오파칼림 3상(RISE2·3) 개발비와 2027년 IND 2~3건도 있다. 증권사들은 2027년 R&D 증가로 영업이익 증가율이 매출 증가율을 밑돌 것으로 본다. 7월 2,000억원 단기차입 결정 보도가 있다. 시나리오의 순현금은 선급금 지급 후 약 0에서 시작해, 2027~2028년 FCF에서 오파칼림 개발비·마일스톤을 뺀 누적치로 잡았다.\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 24, \"metric\": \"정상화 순이익/주 (영업이익×0.79)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 3770, \"multiple\": 10, \"multipleBasis\": \"2028-12 시점 물질특허 잔존 3.8년, 경쟁약 출시, 제나라의 물질특허 도전 진행을 반영한다. 남은 독점 이익 4년치와 소규모 잔여가치에 해당하는 배수다. 오늘 forward P/E 약 21배의 절반 이하다.\", \"netCashPerShare\": 3500, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 41200, \"impliedTotalReturn\": -0.5308, \"assumptions\": \"아제투칼너가 2027-09 승인 후 신규 환자를 잠식해 엑스코프리 2029 미국 매출이 7.0억달러(약 ₩0.98조, 1,400원/$ 가정)에 그친다. 기타매출은 ₩0.1조다. 오파칼림 보류가 길어지거나 실패하고 경쟁 대응 비용이 늘어 영업이익률은 35%다. 영업이익 ₩3,780억원, 순이익 ₩2,950억원이다. 순현금은 ₩2,740억원이고 배당은 없다.\"},\n  {\"name\": \"base\", \"horizonMonths\": 24, \"metric\": \"정상화 순이익/주 (영업이익×0.79)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 5240, \"multiple\": 15, \"multipleBasis\": \"오늘 NTM 정상화 P/E 약 21배에서 출발한다. 2년 뒤 물질특허 잔존이 5.8년에서 3.8년으로 줄고 경쟁약이 시장에 있는 점을 반영해 15배로 낮췄다. 용도특허·MSN 합의로 실질 독점이 2034~2035년까지 이어지고 파이프라인 가치가 일부 있다고 보는 수준이다. 같은 정의의 동종 forward P/E 원천은 이번 예산 안에서 확인하지 못했다(ANALYST_HYPOTHESIS).\", \"netCashPerShare\": 5100, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 83700, \"impliedTotalReturn\": -0.0467, \"assumptions\": \"엑스코프리 미국 매출은 2026년 약 5.75억달러, 2027년 6.8억, 2028년 7.7억, 2029년 8.4억달러(약 ₩1.18조)로 간다. 경쟁약 출시로 성장률이 10% 안팎으로 둔화된다. 기타매출은 ₩0.12조이고, 오파칼림 3상 비용을 반영한 영업이익률은 40%다. 영업이익 ₩5,200억원, 순이익 ₩4,110억원이다. 2027~2028년 누적 FCF 약 ₩5,500억원에서 오파칼림 마일스톤·개발비를 빼면 순현금은 약 ₩4,000억원이다. 배당은 가정하지 않았다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 24, \"metric\": \"정상화 순이익/주 (영업이익×0.79)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 6640, \"multiple\": 20, \"multipleBasis\": \"오늘 수준(약 21배)을 거의 유지하는 경우다. 오파칼림 보류 해제와 RISE3 성공, 오로빈도·제나라 소송의 합의 또는 승소로 용도특허 기반 독점이 2030년대 중후반까지 이어진다고 보는 경우에만 정당화된다.\", \"netCashPerShare\": 6000, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 138800, \"impliedTotalReturn\": 0.5809, \"assumptions\": \"엑스코프리 2029 미국 매출 9.5억달러(약 ₩1.33조)이고, 소아 적응증 확대와 경쟁약의 시장 확대 효과가 있다. 기타매출 ₩0.15조, 영업이익률 45%(3분기 수준 유지)다. 영업이익 ₩6,660억원, 순이익 ₩5,200억원, 순현금 ₩4,700억원이다.\"}\n ],\n \"horizonView\": {\n  \"6\": \"2027-02 FY2026 실적과 2027 가이던스, 오파칼림 보류 해제 여부에 따라 움직인다. 이익 모멘텀은 강하지만 주가는 파이프라인과 특허 뉴스에 반응하고 있어 방향 예측 근거가 약하다.\",\n  \"12\": \"아제투칼너 PDUFA(2027-09-17) 직전 구간이다. 2027년 영업이익이 컨센서스 약 4,100억원을 달성해도 경쟁약 승인 전후로 배수가 압박받을 수 있다.\",\n  \"24\": \"기준 시나리오 -4.7%로, KODEX 200 기준 +5.9%에 못 미친다. 하방 -53%, 상방 +58%로 결과 폭이 매우 넓다. 결과는 이익 성장보다 2028년 말의 배수, 즉 실질 독점기간과 오파칼림에 좌우된다.\",\n  \"36\": \"2029년 말이면 물질특허 잔존이 2.8년이다. 용도특허 방어나 후속 제품 상업화가 확인되지 않으면 배수 축소가 이익 성장을 압도할 가능성이 크다.\",\n  \"60\": \"2031년 말은 물질특허 만료 직전이다. 엑스코프리 단일 제품 가치는 대부분 소진되고, 가치는 오파칼림·후속 파이프라인과 2032년 이후 독점 여부에 달린다. 현재 정보로는 판단할 수 없다.\"\n },\n \"falsifiers\": [\n  {\"id\": \"F1_XCOPRI_US_QTR_SALES\", \"metric\": \"엑스코프리 미국 분기 순매출\", \"comparator\": \"<\", \"threshold\": 145, \"unit\": \"USD mn\", \"source\": \"SK바이오팜 분기 실적 발표/IR\", \"checkAt\": \"2027-05 (1Q27 실적; 1분기 GTN 계절성 고려)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 156.81, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-05\"},\n  {\"id\": \"F2_XCOPRI_TRX_QTR\", \"metric\": \"엑스코프리 미국 분기 총처방수(TRx)\", \"comparator\": \"<\", \"threshold\": 145000, \"unit\": \"건/분기\", \"source\": \"SK바이오팜 실적 발표(IQVIA 기반)\", \"checkAt\": \"2027-02 (4Q26 실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 152000, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-05\"},\n  {\"id\": \"F3_OP_MARGIN_QTR\", \"metric\": \"연결 분기 영업이익률\", \"comparator\": \"<\", \"threshold\": 0.30, \"unit\": \"비율\", \"source\": \"DART 분기/연간 보고서\", \"checkAt\": \"매 분기 실적\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 0.45, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-05\"},\n  {\"id\": \"F4_FY27_GUIDANCE_MID\", \"metric\": \"2027 엑스코프리 미국 매출 가이던스 중간값\", \"comparator\": \"<\", \"threshold\": 620, \"unit\": \"USD mn\", \"source\": \"SK바이오팜 FY2026 실적 발표\", \"checkAt\": \"2027-02\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F5_CASH_CONVERSION\", \"metric\": \"TTM 영업현금흐름 / TTM 영업이익\", \"comparator\": \"<\", \"threshold\": 0.6, \"unit\": \"비율\", \"source\": \"DART 연결 현금흐름표\", \"checkAt\": \"2027-03 (사업보고서)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 0.796, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-16\"}\n ],\n \"strengtheners\": [\n  \"FDA가 오파칼림 RISE2·RISE3 부분 임상보류를 해제하는 것(엑스코프리 이후 이익원의 존재 확인)\",\n  \"오로빈도·제나라 소송의 합의 또는 승소, 특히 물질특허 무효 주장 기각과 2032년 이후 진입 시점 확정\",\n  \"2027 엑스코프리 가이던스 6.5억달러 이상과 월 TRx 5만건 이상 성장 지속\",\n  \"배당 또는 자사주 매입 등 주주환원 정책 도입(현재 현금은 재투자로 흡수)\",\n  \"아제투칼너가 엑스코프리를 대체하기보다 병용·후순위 라인으로 쓰인다는 처방 데이터\"\n ],\n \"risks\": [\n  \"제나라의 물질특허 무효 도전이 성공하면 2032년 이전 제네릭 진입. 오로빈도·제나라는 같은 날 PIV를 제출해 180일 독점을 공유할 수 있어, 진입 시 동시 2개 제네릭과 경쟁\",\n  \"아제투칼너 승인(PDUFA 2027-09-17) 후 신규 환자 점유 경쟁과 가격 경쟁. Xenon은 더 높은 가격을 시사했다\",\n  \"오파칼림 보류 장기화나 개발 실패. 보류 미해제 상태에서 선급금 3.5억달러를 지급했다는 보도가 있으며, 사실이면 자본 손실 위험\",\n  \"단일 제품 의존: 2분기 엑스코프리가 연결 매출의 91%\",\n  \"원/달러 환율: 매출은 달러, 보고는 원화\",\n  \"4분기 GTN(매출 차감) 집중과 미국 약가 정책 변화\",\n  \"현금 재투자 위험: 경영진이 '빅 바이오텍' 전환을 위한 추가 대형 M&A를 공언\"\n ],\n \"versusAlternatives\": \"참조 포트폴리오는 KODEX 200이 93.4%다. 이 종목의 KODEX 200 내 비중은 패킷에 없다(fundConstituentWeights 비어 있음). 시가총액(KOSPI 약 76위) 기준으로 낮은 단위 %로 추정하며, 간접 보유는 이미 작다. 24개월 기준 시나리오는 SK바이오팜 -4.7%, KODEX 200 +5.9%, 현금 +2.3%다. 하방도 SK바이오팜 -53% 대 ETF -11%로 훨씬 깊다. 상방(+58%)은 크지만 오파칼림 보류 해제와 특허 방어라는 아직 일어나지 않은 이산 사건 두 개가 필요하다. 이익 성장과 수익성은 ETF 평균보다 훨씬 좋다. 그러나 그 이익의 유효기간이 특허로 정해져 있다는 점이 지수 대비 핵심 열위다. 국내 제약 경쟁사 대비 우위는 미국 직판 조직과 45% 마진이다.\",\n \"status\": \"PRICE_UNATTRACTIVE\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\"text\": \"3분기말 연결 현금성자산·단기금융상품·차입금(7월 2,000억원 단기차입 포함)과 자기주식 수를 DART 분기보고서(접수 20261116000480) 원문으로 확인. 순현금/주 가정(선급금 지급 후 약 0)을 검증\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2026-12-31\"},\n  {\"text\": \"오파칼림 기술도입 2026-12-03 종결 여부와 선급금 3.5억달러 실제 지급 여부를 회사 공시로 확인\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2026-12-31\"},\n  {\"text\": \"TTM 순이익 3,749억원이 영업이익 3,494억원을 넘는 원인(이연법인세 인식 등 영업외 항목)을 사업보고서·분기보고서 주석으로 확인\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2026-12-31\"},\n  {\"text\": \"FDA의 오파칼림 부분 임상보류 해제\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-06-30\"},\n  {\"text\": \"아제투칼너 FDA 결정(PDUFA 2027-09-17)과 출시 후 처방 점유\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-09-17\"},\n  {\"text\": \"오로빈도·제나라 ANDA 특허소송 판결 또는 합의 조건\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-12-31\"},\n  {\"text\": \"FY2026 실적과 2027 엑스코프리 매출 가이던스\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-02-28\"}\n ],\n \"cluster\": \"KR_PHARMA_SINGLE_PRODUCT_US_CNS\",\n \"horizon\": \"24개월 (2026-12 ~ 2028-12)\",\n \"validUntil\": \"2027-02-28\",\n \"nextEvent\": {\"date\": \"2027-02 (초순, 추정)\", \"event\": \"FY2026 실적 발표 및 2027 엑스코프리 미국 매출 가이던스\"},\n \"sources\": [\n  {\"title\": \"SK바이오팜 3분기 영업이익 1163억으로 66% 증가, 뇌전증 치료제 미국 판매 확대\", \"url\": \"https://www.businesspost.co.kr/BP?command=article_view&num=451243\", \"publisher\": \"비즈니스포스트\", \"published\": \"2026-11-05\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"SK바이오팜, 3분기 영업익 1163억 전년비 66%↑\", \"url\": \"https://www.dailian.co.kr/news/view/1711112/SK%EB%B0%94%EC%9D%B4%EC%98%A4%ED%8C%9C-3%EB%B6%84%EA%B8%B0-%EC%98%81%EC%97%85%EC%9D%B5-1163%EC%96%B5-2026\", \"publisher\": \"데일리안\", \"published\": \"2026-11-05\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"[심층분석] SK바이오팜, 분기 영업이익 1,163억원…세노바메이트 현금창출력으로 '빅 바이오텍' 전환 시험대\", \"url\": \"https://www.newsvalue.kr/news/articleView.html?idxno=25006\", \"publisher\": \"뉴스밸류\", \"published\": \"2026-11 (정확한 일자 미확인)\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"SK Biopharmaceuticals Posts Q3 Operating Profit of 116.3 Billion Won, Up 66% YoY\", \"url\": \"https://view.asiae.co.kr/en/article/2026110510232958840\", \"publisher\": \"The Asia Business Daily\", \"published\": \"2026-11-05\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"\\\"Why Is the Stock Falling Despite Such Strong Results?\\\"... SK Biopharmaceuticals' 'Next Cenobamate' Put to the Test\", \"url\": \"https://view.asiae.co.kr/en/article/2026102017140389598\", \"publisher\": \"The Asia Business Daily\", \"published\": \"2026-10-20\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"1조 빅딜 뒤, 1조 시총 증발… SK바이오팜 몸값 재평가 기로\", \"url\": \"https://www.asiatoday.co.kr/kn/view.php?key=20260916010005863\", \"publisher\": \"아시아투데이\", \"published\": \"2026-09-16\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"SK Biopharm signs $795 mn deal to buy new epilepsy drug candidate from Biohaven\", \"url\": \"https://www.kedglobal.com/bio-pharma/newsView/ked202608260009\", \"publisher\": \"KED Global\", \"published\": \"2026-08-26\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"SK Biopharmaceuticals CEO Buys 180 Million Won of Company Stock\", \"url\": \"https://en.sedaily.com/finance/2026/08/31/sk-biopharmaceuticals-ceo-buys-180-million-won-of-company\", \"publisher\": \"Seoul Economic Daily\", \"published\": \"2026-08-31\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"FDA accepts azetukalner NDA for focal seizures, sets 2027 date\", \"url\": \"https://www.neurologylive.com/view/fda-accepts-azetukalner-nda-for-focal-seizures-sets-2027-date\", \"publisher\": \"NeurologyLive\", \"published\": \"2026-12-01\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"Xenon Announces FDA Acceptance of New Drug Application for Azetukalner\", \"url\": \"https://finviz.com/news/428771/xenon-announces-fda-acceptance-of-new-drug-application-for-azetukalner-as-a-treatment-for-focal-seizures\", \"publisher\": \"Xenon Pharmaceuticals (보도자료 재게재)\", \"published\": \"2026-12-01\", \"accessed\": \"2026-12-12\", \"primary\": true},\n  {\"title\": \"SK바이오팜 엑스코프리 특허 분쟁 첫 매듭…2039년까지 시장 수성 전략은?\", \"url\": \"https://www.medicaldaily.co.kr/post/22213\", \"publisher\": \"의약일보\", \"published\": \"2026-08-19\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"SK바이오팜 '엑스코프리' 특허 분쟁 첫 합의…불씨 남아\", \"url\": \"https://news.bizwatch.co.kr/article/0113/2026/08/19/0013\", \"publisher\": \"비즈워치\", \"published\": \"2026-08-19\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"SK바이오팜 2025 연간 실적 (매출 7067억, 영업이익 2039억, 순이익 2533억)\", \"url\": \"https://www.metroseoul.co.kr/article/20260206500155\", \"publisher\": \"메트로신문\", \"published\": \"2026-02-06\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"SK바이오팜 2027 실적 전망 (다올·KB·대신 등 증권사 추정 보도 모음)\", \"url\": \"https://www.smarttoday.co.kr/ko-kr/articles/110189\", \"publisher\": \"스마트투데이\", \"published\": \"2026-11~12 (정확한 일자 미확인)\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"美바이오헤이븐과의 '오파칼림' 라이선스 계약 선행조건 모두 충족\", \"url\": \"https://www.koreancenter.or.kr/news/articleView.html?idxno=1449221\", \"publisher\": \"코리안센터\", \"published\": \"2026-12 (정확한 일자 미확인)\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"SK바이오팜 공시 목록 (분기보고서 2026.11.16 접수 20261116000480)\", \"url\": \"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000480\", \"publisher\": \"금융감독원 DART\", \"published\": \"2026-11-16\", \"accessed\": \"2026-12-12\", \"primary\": true}\n ],\n \"uncertainty\": \"① 재무상태표를 확인하지 못했다(DART 뷰어·FnGuide·네이버·회사 IR 재무 페이지 모두 접근 실패). 순현금/주는 추정이다. 선급금 지급 후 약 0에서 출발한다고 가정했고, 오차가 ±₩5,000/주 이상일 수 있다. ② 자기주식·희석 주식 수는 확인하지 못했다(78.31M주 = 패킷 시총/가격). ③ 오파칼림 12-03 종결과 3.5억달러 지급은 보도 기준이며 회사 공시로 확인하지 않았다. ④ TTM 순이익이 영업이익보다 큰 원인을 확인하지 못했다. 그래서 E/P 5.2%(패킷)는 경상 수익률로 쓰지 않고 영업이익 기반 정상화 이익을 썼다. ⑤ 2027 컨센서스는 증권사별 영업이익 3,663억~4,530억원으로 편차가 크다. EPS 컨센서스는 확인하지 못했다. ⑥ 배당 지급 이력을 확인하지 못해 0으로 두었다. ⑦ 환율은 1,400원/$ 고정 가정(3분기 실효 약 1,426원)이다. ⑧ 시나리오 배수(10/15/20배)는 같은 정의 동종 비교로 검증하지 못한 분석자 가설이다. ⑨ 3분기 실적 수치는 공시를 보도한 언론 원천으로만 확인했다.\",\n \"changesVsPrior\": \"이전 판단 없음(priorThesis null). 최초 분석.\",\n \"discovery\": {\n  \"routes\": [\"KR_PROFITABILITY\"],\n  \"whyDiscovered\": \"ROA 26.9%(시장 98.6백분위), 영업이익률 37.6%(96.7백분위), 영업이익/자기자본 33.4%(93.0백분위)로 수익성 경로에서 발견됐다. 실제 의미는 다음과 같다. (a) 영업이익률은 미국 직판 신약의 영업 레버리지로 얻은 경상 마진이다. 3분기 단독은 약 45%이고, 일회성 용역수익 289억원을 빼도 분기 영업이익이 1,000억원을 넘었다(회사 설명). (b) ROA는 순이익 기준이다. 그런데 TTM 순이익 3,749억원이 영업이익 3,494억원보다 커서 영업외·법인세 항목(원인 미확인)으로 부풀려져 있다. 영업이익 기준 ROA는 약 25%다. (c) 산업 백분위(n=2, 비교 대상 에스원)는 오분류여서 의미가 없다. (d) 이 수익성에는 만료일이 있다(물질특허 2032-10). 순위는 분석할 이유일 뿐 오늘 수준이 미래 수준이라는 근거가 아니다.\"\n },\n \"knowledgeApplied\": [\n  {\"id\": \"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"패킷 E/P 5.18%는 TTM 순이익이 영업이익을 넘는 영업외 효과를 포함한다. 그래서 currentImplied는 영업이익×0.79 정상화 EPS(FY2027 약 4,140원, P/E 약 21배)로 다시 계산했다. OCF/P는 87,800원 기준 약 4.0%다. 이 범위가 산업 순위에 쓰이지 않도록 패킷의 산업 내 백분위(n=2, 오분류)는 버렸다(#406 산업 내 순위 실패조건). B/M은 약 0.15로 성장주 영역이다. 이 연구 결과는 '싸다'는 근거를 주지 않으며, 그 판단은 매수 논거에 넣지 않았다.\"},\n  {\"id\": \"PROFITABILITY_LEVEL_AND_PERSISTENCE\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"이 항목의 체인(처방 → 매출 → 마진 → 현금 → 주주)을 따라가 보니 현금 → 주주 단계가 끊겨 있다. 현금은 오파칼림 선급금 등 재투자로 흡수되고 배당·자사주 매입은 확인되지 않는다. OCF/OP는 0.80이다. '현재 수준 ≠ 미래 수준'에 따라 기준 시나리오 영업이익률을 3분기 45%가 아닌 40%로 낮췄다(오파칼림 개발비 반영). 특허 잔존기간 축소를 이유로 배수를 오늘 21배에서 15배로 낮췄다. 그 결과 기준 시나리오가 ETF를 밑돌게 됐다.\"},\n  {\"id\": \"PRICE_MOMENTUM_12_1\", \"effect\": \"NOT_DECISIVE\", \"how\": \"12-1 수익률 -44.4%(시장 6.9백분위)를 반대 증거로 붙였다. 하락은 공개 사실로 설명된다. 오파칼림 임상보류(2026-09), 경쟁약 NDA 제출(09) 및 수락(12-01), 제나라의 물질특허 도전이다. 즉 가격이 공시 이익에 없는 정보(경쟁과 파이프라인 위험)를 반영하고 있다는 해석과 일치한다. 이 해석을 bear 시나리오 배수 10배와 falsifier F1, F2에 반영했다. 다만 KR 모멘텀은 순투자 검증이 안 됐다(netInvestableValidated: KR no). 그래서 상태 결정의 근거로는 쓰지 않았다.\"},\n  {\"id\": \"SCENARIO_VALUATION_BY_AGENT\", \"effect\": \"CONFIRMED\", \"how\": \"기준 시나리오는 배수 확대가 아니라 축소(21배 → 15배)다. 그래서 '기준 시나리오 대부분이 배수 확대' 실패조건에 해당하지 않는다. 상방(20배)은 오늘 배수 유지 수준이다. 기준 -4.7%는 확률 가중 기대값이 아니라 경로 서술이다. 미확인 공개 사실 세 건(순현금·자기주식, 오파칼림 종결·지급, 순이익 > 영업이익 원인)은 FACT_VERIFICATION으로 남았다. 이 규율에 따라 이 사실들이 확인될 때까지 비중 판단을 막아야 한다는 결론을 지지한다.\"}\n ],\n \"valueWithoutRerating\": \"오늘의 NTM 정상화 P/E 약 21.2배를 2028년 말까지 유지하면 이렇다. FY2029 기준 EPS 5,240원 × 21.2 = 약 111,100원에 순현금 5,100원을 더하면 약 116,200원이다. 24개월 +32%로 KODEX 200 기준 +5.9%를 크게 앞선다. 즉 이익 성장만으로는 ETF보다 낫다. 그러나 이 계산은 2년 뒤에도 물질특허 잔존 3.8년, 경쟁약 출시 상태에서 시장이 같은 배수를 준다는 가정에 의존한다. 독점기간이 줄어드는 자산에 배수 유지를 가정하는 것은 사실상 리레이팅 방어에 해당한다. 그래서 기준 시나리오에는 배수 축소를 넣었고, 그 결과는 -4.7%다.\",\n \"peerComparison\": \"패킷 peer 012750.KS(에스원, 보안서비스)는 같은 산업이 아니다(분류 오류). 같은 지표로 보면 E/P는 SK바이오팜 5.18% 대 에스원 3.91%, 12-1 모멘텀은 -44.4% 대 +30.3%다. 다만 SK바이오팜의 E/P는 영업외 이익으로 부풀려져 있어 비교 가치가 낮다. 사업상 경쟁 기업은 Xenon Pharmaceuticals(아제투칼너, 같은 성인 부분발작 적응증)다. Xenon은 아직 매출이 없어 같은 이익 지표로 비교할 수 없다. 질적 비교로는 SK바이오팜이 앞선다. 이미 상업화했고(분기 1.57억달러, 영업이익률 45%), 미국 직판망이 있으며, 브랜드 처방 기반이 있다. 열위는 셋이다. 물질특허 만료가 더 이르다(2032). 후속 제품인 오파칼림이 임상보류 상태다. Xenon이 더 높은 가격과 다른 기전(Kv7)으로 진입한다. 국내 제약 동종사(유한양행, 한미약품 등)의 같은 정의 forward P/E는 이번 예산 안에서 원천으로 확인하지 못했다.\"\n}",
+ "rawResponseSha256": "776cff4d4e3058d5fcb832feb5c3026c4594166ffa6c9be3dc22c1d95f222880",
+ "runner": "claude-cli headless, web tools only, turns=23, reportedCostUsd=1.0589024000000002",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T10:37:58+00:00",
+ "ticker": "326030.KS",
+ "valid": true
+}

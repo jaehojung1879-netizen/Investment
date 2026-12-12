@@ -1,0 +1,157 @@
+{
+  "schema": "investment-decision-evidence-v1",
+  "asOf": "2026-12-10",
+  "quotesBasis": "KR 2026-12-09 close; US 2026-12-08 close",
+  "allocationAuthority": "RESEARCH_INPUT_ONLY",
+  "hypotheses": {
+    "signalInformation": "RETAIN_BY_DECISION_ROLE",
+    "krStandaloneK4PriceDiagnostic": "NOT_SUPPORTED",
+    "krStandaloneK4InvestableNetAdvantage": "NOT_ESTABLISHED",
+    "k4ImplementationResearch": "STOP_REWEIGHTING_ON_EXPOSED_HISTORY",
+    "aiIncrementalPortfolioPerformance": "NOT_YET_MEASURED"
+  },
+  "information": [
+    {
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "useAt": [
+        "candidate_discovery",
+        "company_underwriting"
+      ],
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred.",
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "liveInputs": [
+        "cash-flow definition and period",
+        "term coverage",
+        "diluted shares",
+        "required price breakeven",
+        "ETFs on same horizon"
+      ],
+      "claudeLedgerEntries": [
+        "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+        "SCENARIO_VALUATION_BY_AGENT"
+      ]
+    },
+    {
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "useAt": [
+        "candidate_discovery",
+        "falsification",
+        "replacement"
+      ],
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum.",
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "liveInputs": [
+        "preannouncement price path",
+        "public release timestamp",
+        "benchmark and peer-relative return",
+        "diagnostic reason for price move"
+      ],
+      "claudeLedgerEntries": [
+        "PRICE_MOMENTUM_12_1"
+      ]
+    },
+    {
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "useAt": [
+        "company_underwriting",
+        "position_review"
+      ],
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return.",
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "liveInputs": [
+        "maintenance vs growth reinvestment",
+        "operating capital",
+        "minorities, rights and share classes",
+        "dilution"
+      ],
+      "claudeLedgerEntries": [
+        "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+      ]
+    },
+    {
+      "id": "DEMAND_SUPPLY_AND_OWNER_ECONOMICS",
+      "useAt": [
+        "candidate_discovery",
+        "company_underwriting",
+        "falsification"
+      ],
+      "use": "Map delivery dates and actual contracting to owner cash. Semis: volume, mix, capex, competition and customer deposits. Shipbuilding: enforceable orders, cash advances and real capacity. Chemicals: new supply, margin and leverage. Consumer/software: repeat demand, price, maintenance and capital return.",
+      "localEvidence": "Phase 6B and 409–413 contribute timing, contractual and price-implied facts; outcomes were known and standalone forecast rules were unproven.",
+      "netEvidence": "Client/supplier links and analyst historical revisions remain source-limited for investable tests.",
+      "failed": "Do not treat industry growth, receivables or planned orders as transportable owner returns.",
+      "liveInputs": [
+        "public timestamp",
+        "confirmed vs announced activity",
+        "normal volume and margins",
+        "next falsifier"
+      ],
+      "claudeLedgerEntries": [
+        "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+      ]
+    },
+    {
+      "id": "WRAPPER_AND_LOOK_THROUGH",
+      "useAt": [
+        "position_size",
+        "portfolio_risk",
+        "replacement"
+      ],
+      "use": "Compare ETFs, direct holdings, current baskets and cash at the same horizon/tax/cost. Disclose look-through sectors, issuer siblings and linked earnings drivers. Use the incremental return after sale taxes and executable costs versus continuing the prior holding.",
+      "localEvidence": "405–406: equal/cap weighting and sector attribution substantially change answers. 425 K4 cap changes the same-name semiconductor exposure. Execution research shows turnover control alone need not add value.",
+      "netEvidence": "KR active candidate policy is a prospective experiment. IAR actual products retain their own evidence only.",
+      "failed": "No arbitrary K4, ETF or semiconductor quota, no fully invested target after unusable quotes, no proof by concentrated realized top winners.",
+      "liveInputs": [
+        "indirect holdings",
+        "scenario common shocks",
+        "time horizon",
+        "tax lots",
+        "currency",
+        "minimum lot and liquidity"
+      ],
+      "claudeLedgerEntries": [
+        "CAP_WEIGHT_CONCENTRATION_AND_BENCHMARK",
+        "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION",
+        "ETF_PRODUCT_RECORDS",
+        "HOLDING_PERIOD_TURNOVER_REPLACEMENT"
+      ]
+    }
+  ],
+  "monitor": {
+    "repriceWithoutNewResearch": [
+      "ordinary quote changes",
+      "ownership and fees unchanged"
+    ],
+    "refreshOnlyOn": [
+      "updated public filing",
+      "scheduled falsifier",
+      "transacting price crosses net breakeven",
+      "source correction",
+      "industry contractual change"
+    ],
+    "preserveVersions": [
+      "decision-time data",
+      "comparator",
+      "period",
+      "cash-flow definition",
+      "model sensitivities",
+      "declined trades"
+    ]
+  },
+  "reviewStop": "No further exposed-history K4 parameter search. Reopen only if a single isolated construction comparison can change a predeclared real decision and same-basis returns, credible terminal settlements and dated eligibility exist. Current company judgments remain prospective.",
+  "integration": {
+    "reviewedHead": "bd5e53672142cdbf38934d7b0d8fc652e122c4b3",
+    "ledgerPath": "information-ledger-v1.json",
+    "sharedDecision": "Keep factor information available to discovery; run off the previously modeled direct K4 basket without a forced liquidation.",
+    "differencesToTest": [
+      "Same-horizon valuation evidence before adding direct memory exposure",
+      "Normalize Booking EPS basis and Microsoft exit multiple before treating model inclusion as supported",
+      "Compare ETF routes using priced scenarios and prior holding costs"
+    ]
+  }
+}
