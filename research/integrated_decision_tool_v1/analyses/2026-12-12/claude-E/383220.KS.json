@@ -1,0 +1,684 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "이익이 주주에게 닿는 경로는 중국 대리상 출고량과 국내 MLB 판매 → 매출 → 높은 총이익률과 판관비 통제 → 영업이익률 → 영업현금흐름(TTM 4,491억원) → 배당(주당 2,700원)과 현금 축적(2026년 상반기 말 현금 4,707억원)이다. 2026년 3분기에는 이 경로의 첫 고리가 약해졌다. 중국 재고 건전화를 위해 출고를 조절했고, 매출은 -4.7%, 영업이익은 -15.3%였다. 이 경로에 미치는 가장 큰 변수는 따로 있다. 이익잉여 현금과 TaylorMade 펀드 회수금(약 1.16조원 추정)이 주주에게 돌아갈지, 아니면 3.8조원짜리 TaylorMade 인수의 자기자본으로 들어갈지다.",
+  "changesVsPrior": "이전 판단(priorThesis)이 없다. 최초 분석이다.",
+  "cluster": "KR_CONSUMER_APPAREL_CHINA",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "F&F가 TaylorMade 우선매수권을 행사하는지, 그리고 최종 자금조달 구조(자체 현금, LP 회수금, 차입, 공동투자·PRS 여부)를 DART 공시로 확인해야 한다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "F&F의 TaylorMade 펀드 LP 원금(밸류파트너스 추정 5,537억원)과 장부상 공정가치를 2026년 3분기 보고서 주석으로 확인해야 한다. TTM 영업외이익 약 1,800억원의 정체도 함께 확인한다. 이번 예산 안에서 DART 원문을 읽지 못했다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-03-15",
+    "text": "FY2026 결산 배당과 인수 후 배당 정책이 발표되는지 본다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-05-15",
+    "text": "2027년 1분기에 중국 MLB 출고가 정상화되는지 본다(전년 대비 매출 증가 여부).",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 6.24,
+   "metric": "정상화 지배주주 EPS (TaylorMade 펀드 평가이익 제외, 인수 미반영 단독)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12, 한경 컨센서스 예상 EPS 근사)",
+   "metricValue": 10055,
+   "requiredToMatchEtf": "KODEX 200의 24개월 기준 시나리오 수익률은 +5.87%다. 따라잡으려면 2028-12 주가와 누적배당의 합이 약 66,380원 이상이어야 한다. 배당을 약 4,700원으로 보면 기간 말 주가가 약 61,700원 이상이어야 한다. 오늘 배수 6.2배를 유지하면 FY2029 EPS가 약 9,950원 이상이면 된다. 레버리지 할인으로 배수가 5.0배가 되면 EPS 약 12,340원이 필요하다. 단독 사업만 보면 현재 가격은 영업이익 정체만 가정해도 ETF 수준을 맞춘다. 결국 관건은 TaylorMade 인수가 레버리지 할인과 이익 희석을 얼마나 만드느냐다."
+  },
+  "currentState": "F&F 공시는 아래와 같다.\n- 3분기 잠정: 2026-11-10 공시. 매출 4,521억원(-4.7%), 영업이익 1,084억원(-15.3%), 순이익 659억원(-34.6%).\n- 2분기: 영업이익 864억원으로 컨센서스를 13% 밑돌았고, 주가는 2026-08-03 장중 -23%였다.\n- TTM: 순이익 4,912억원이 영업이익 4,813억원보다 크다. 세전 기준 영업외이익은 약 1,800억원으로 추정되며, TaylorMade 관련 평가이익으로 보인다. 경상이익이 아니다.\n\nTaylorMade 인수 진행 상황은 아래와 같다.\n- 2026-12-04 Centroid가 Entrada 컨소시엄과 TaylorMade 100%를 28.5억달러(약 3.78조원)에 매각하는 SPA를 맺었다. F&F는 같은 날 주식양도 통지를 받았다고 공시했다.\n- F&F는 약 14일 안(12-18 전후)에 우선매수권 행사 여부를 정해야 한다.\n- 딜사이트(2026-12-09)는 F&F가 행사 방침을 내부 확정했다고 보도했다. F&F는 공식적으로 '검토 단계'라고 했다.\n- F&F는 약 4조원의 인수금융 LOC를 확보했다.\n- 밸류파트너스는 행사 포기, 태그얼롱으로 투자금 회수(세후 약 1.16조원), 자사주 소각을 요구했다.",
+  "cyclePosition": "BELOW_MID",
+  "dilutionAndReinvestment": "단독 사업:\n- 전환증권이 확인되지 않았고 주식보상도 미미하다.\n- 희석 주식 수는 약 3,760만주로 잡았다. stockanalysis의 순이익÷EPS로 역산했으며, 상장 3,830.7만주에서 자기주식 약 70만주를 뺀 근사치다.\n- 성장 재투자는 매장과 중국 물류 정도로 작다.\n\nTaylorMade 인수 시:\n- 인수가는 약 3.8조원이다. 자금은 F&F 현금 일부, 펀드 LP 회수금(약 1.2조원), 외부 차입 약 2조~2.5조원으로 조달된다고 가정했다.\n- 외부 차입분은 PRS·TRS 구조화나 공동투자자가 쓰일 수 있다는 보도가 있다. 그러면 비지배지분이나 사실상 지분 희석이 생길 수 있다.\n- 이자비용(약 5% 가정 시 연 1,000억~1,250억원 세전)과 인수 무형자산 PPA 상각이 EPS를 깎는다.\n- 배당 성향이 차입 상환에 밀려 낮아질 수 있다.\n- 이번 분석은 유상증자를 가정하지 않았다. 유상증자가 나오면 별도로 재분석해야 한다.",
+  "discovery": {
+   "routes": [
+    "KR_PROFITABILITY",
+    "KR_VALUE"
+   ],
+   "whyDiscovered": "발견 경로는 수익성과 가치 두 가지다.\n- 수익성: 영업이익률 24.2%로 산업 1위(n=12). ROA 18.1%는 산업 93.8백분위, 영업이익/장부자본 22.8%는 92.9백분위다.\n- 가치: 순이익 수익률 21.8%로 산업 1위(n=17).\n\n이 기업에서 실제로 뜻하는 바는 다음과 같다.\n- 영업이익률과 OCF 수익률(약 19~20%)은 자산이 가벼운 라이선스 모델의 경상 수치다.\n- 순이익 수익률 21.8%는 부풀려져 있다. TTM 순이익 4,912억원이 영업이익보다 크고, 약 1,800억원의 영업외 이익(TaylorMade 관련 평가이익 추정, 일회성)이 들어 있다.\n- 정상화 E/P는 약 16%(EPS 약 10,000원 ÷ 62,700원)다.\n- ROA·ROE도 같은 평가이익 때문에 높게 나온다.\n\n정량 순위가 높은 이유는 시장이 TaylorMade 인수와 중국 둔화를 할인했기 때문이다. 높은 순위는 분석할 이유이지 매수 근거가 아니다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "증권사 목표주가 평균은 94,643원(2026-12-11 한경)이다. 대부분 단독 사업 기준 P/E 9~10배를 쓴다. 시장은 6.2배이며, 인수 위험과 중국 둔화를 할인하고 있다. 이 분석의 기준 시나리오(인수 실행)는 시장 쪽에 가깝다. 인수 후 EPS는 약간 늘지만 레버리지 때문에 배수 확대를 기대하기 어렵다. 차이가 가장 큰 경로는 우선매수권 포기와 자사주 소각이다. 이 경로라면 시장 기대보다 크게 좋다. 다만 2026-12-09 보도 기준으로는 가능성이 낮은 경로다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02-15",
+    "comparator": "<",
+    "id": "FNF_OP_FY2026",
+    "metric": "FY2026 연결 영업이익",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 2026 사업보고서 / 잠정실적 공시",
+    "threshold": 430000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "2027-05-15",
+    "comparator": "<",
+    "id": "FNF_QTR_OPM",
+    "metric": "분기 연결 영업이익률",
+    "observed": 0.24,
+    "observedDisclosedOn": "2026-11-10",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기 잠정실적",
+    "threshold": 0.18,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "ratio"
+   },
+   {
+    "checkAt": "2027-11-15",
+    "comparator": ">",
+    "id": "FNF_NETDEBT_EBITDA",
+    "metric": "인수 종결 후 연결 순차입금/EBITDA",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 분기보고서 연결재무제표",
+    "threshold": 3.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "x"
+   },
+   {
+    "checkAt": "2027-03-15",
+    "comparator": "<",
+    "id": "FNF_DPS_FY2026",
+    "metric": "FY2026 주당 배당금",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 현금·현물배당 결정 공시",
+    "threshold": 2000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "2026-12-31",
+    "comparator": ">",
+    "id": "FNF_TM_PRICE_MULTIPLE",
+    "metric": "F&F 최종 인수가의 TaylorMade EV/EBITDA (직전 연도 EBITDA)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 타법인 주식 취득 결정 공시",
+    "threshold": 14.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "x"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "인수가 종결되면 첫 연결 실적, 차입 구조(PRS·TRS·공동투자 여부), 배당 정책이 나온다. 중국 MLB 재고 정상화가 끝났는지, 2027년 상반기 출고가 회복되는지가 확인된다.",
+   "24": "선택한 기간이다. 기준 시나리오 +8.0%는 KODEX 200의 +5.9%를 2.1%p 앞선다. 하방은 -26%로 ETF 하방 -11%보다 훨씬 깊다.",
+   "36": "인수 차입이 상환되면(연 FCF 약 4,000억원 이상) 레버리지 할인이 줄어든다. TaylorMade 이익이 바닥을 찍으면 배수가 회복될 여지가 있다. 반대로 골프 시장이 계속 하강하면 손상차손 위험이 있다.",
+   "6": "12월 18일 전후 우선매수권 결정과 12월 31일 재공시가 주가를 좌우하는 이진 사건이다. 행사하면 레버리지 우려로 단기 약세가 날 수 있고, 포기와 회수가 나오면 급등할 수 있다. 6개월 안에서는 사업 펀더멘털보다 이 결정이 지배적이다.",
+   "60": "MLB 라이선스 갱신과 중국 브랜드 수명이 핵심 불확실성이다. 인수가 성공하면 골프·의류 포트폴리오로 이익 기반이 넓어진다. 실패하면 높은 인수가가 장기 ROE를 8~9% 자본비용 아래로 끌어내린다."
+  },
+  "industryMethod": "CONSUMER: 브랜드 의류 판매자의 정상화 지배주주 EPS에 forward P/E를 곱했다. TaylorMade 펀드 평가이익 같은 영업외 일회성 이익은 뺐다. 주주현금은 영업현금흐름에서 설비투자를 빼고, 배당과 순현금을 따로 봤다. TaylorMade 인수가 실행되면 인수금융 이자와 PPA 상각을 EPS에 반영한다. 이자를 EPS에 이미 넣었으므로 순현금/주는 따로 더하지 않는다(null).",
+  "industryStructure": "한국 의류 산업은 브랜드 수명주기가 짧고 유행을 타는 경쟁 구조다. MLB는 미국 MLB의 라이선스라 F&F가 상표를 소유하지 않는다. 라이선스 갱신과 로열티 조건이 구조적 위험이다. 중국 사업은 대리상 도매 비중이 높아 재고 사이클이 출고량을 크게 흔든다. 국내 패션 소비는 둔화돼 있다. 인바운드 관광은 MLB에 우호적이지만 Discovery에는 효과가 제한적이다(3분기 Discovery 매출 -13.3%, 매장 277→260곳).",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "E/P 21.8%를 그대로 쓰지 않았다. 일회성 영업외 이익을 빼고 정상화 EPS 약 10,055원(E/P 약 16%)으로 currentImplied를 계산했다. OCF/P 19%는 리스 원금 차감 전이라 상한으로 표시했다. 기준 시나리오의 배수는 오늘 6.24배보다 낮은 6.0배로 두어, 수익을 배수 확대에 기대지 않게 했다. 실패 조건인 가치 함정(현금이 주주에게 닿지 않는 경우)이 바로 TaylorMade 인수 위험에 해당한다. 그래서 싼 배수만으로 SUPPORT를 주지 않았다. #406(산업 내 순위로는 초과수익이 없음)에 따라 산업 내 E/P 1위를 근거로 쓰지 않았다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "영업이익률 24%를 미래 수준으로 외삽하지 않았다. 출고량 → 매출 → 마진 → 현금 → 주주 경로를 점검했다. 중국 출고 조절로 3분기 영업이익이 -15.3%였으므로, 기준 시나리오의 단독 영업이익을 2025년 수준인 4,700억원에서 늘리지 않았다. bear에서는 4,100억원으로 낮췄다. '이익이 주주에게 닿지 않는 경우'(설비투자가 현금을 흡수)라는 실패 조건을 인수 자본 투입에 적용했다. 인수가 실행되면 증분 투하자본수익률이 약 4.8%(보도 추정)로 낮아진다. 그래서 기준 EPS 증가가 레버리지에서 나온다고 판단하고 배수를 할인했다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "12-1 수익률 -13.8%(산업 23.5백분위)를 반증 정보로 다뤘다. 원인은 관측 가능한 사건이다. 2026년 2분기 영업이익이 컨센서스를 13% 밑돌아 주가가 08-03 장중 -23%였고, 3분기에는 중국 출고 조절이 있었고, 3.8조원 인수 부담이 겹쳤다. 가격이 공시보다 먼저 중국 둔화와 인수 위험을 반영했다는 해석과 맞는다. 그래서 bear의 단독 영업이익 하향과 TaylorMade 이익 0 가정을 유지했다. 음의 모멘텀을 매수 금지로 쓰지는 않았다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "NOT_DECISIVE",
+    "how": "F&F의 매력은 산업 배분(소비·유통)이 아니라 종목 고유 사건, 즉 펀드 회수냐 인수냐에서 나온다. 산업 내 순위나 업종 규칙에 기대지 않았다. 동종 유통 3사의 양의 모멘텀은 업종 전체가 오르는 국면임을 보여준다. 따라서 F&F의 약세는 업종 문제가 아니라 개별 문제다. 이 항목이 숫자를 바꾸지는 않았다.",
+    "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "기준 시나리오 +8.0%를 기대수익으로 읽지 않았다. ETF 대비 우위 +2.1%p는 인수 구조 가정(금리, PPA, 공동투자)의 추정 오차보다 작다. 하방 -26%는 ETF -11%보다 깊다. 그래서 SUPPORT 대신 OBSERVE로 두었다. 미공개 미래 사건(우선매수권 결정)은 FUTURE_EVENT로 분류했다. 확인하지 못한 공개 사실(LP 장부가, 영업외이익 정체)은 FACT_VERIFICATION으로 남겼다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "F&F는 MLB(국내·중국·홍콩·동남아)와 Discovery Expedition 라이선스 브랜드를 기획하고 외주 생산해 판매한다. 공장이 거의 없어 설비투자가 매출의 1% 미만이다(TTM capex 175억원 대비 매출 1.99조원). 그래서 영업이익률 24%가 대부분 현금으로 바뀐다. 이익의 원천은 MLB 브랜드의 아시아 수요, 중국 대리상 도매 채널, 국내 면세·관광객 수요다.",
+  "name": "F&F",
+  "nextEvent": {
+   "date": "2026-12-18",
+   "event": "TaylorMade 우선매수권 행사 기한(양도 통지 2026-12-04 + 14일 추정). 재공시 예정일은 2026-12-31."
+  },
+  "peerComparison": "아래는 패킷이 제공한 동종 지표다. F&F의 E/P 21.8%는 일회성 이익을 포함한 값이고, 정상화하면 약 16%다.\n- BGF리테일(282330): E/P 9.2%, 12-1 +22.7%.\n- 롯데쇼핑(023530): E/P 18.8%, 12-1 +14.5%.\n- 신세계(004170): E/P 13.3%, 12-1 +12.6%.\n\nF&F가 나은 점은 수익성이다. 영업이익률 24%(산업 1위), 설비투자가 매출의 1% 미만인 현금 전환, 순현금 재무구조가 장점이다. 롯데쇼핑은 E/P가 비슷하지만 자산 집약적 백화점·마트 구조에 ROE가 낮고 부채가 크다. 같은 E/P에서 F&F의 현금 질이 더 좋다.\n\nF&F가 못한 점은 세 가지다.\n- 이익이 중국 대리상과 단일 라이선스 브랜드(MLB)에 집중돼 있다.\n- 동종 3사가 모두 양의 모멘텀인데 F&F만 음수다.\n- 시가총액보다 큰 인수로 재무구조가 동종 대비 가장 크게 나빠질 수 있다.\n\n한국 의류 기업이 미국 골프 장비 회사를 인수한 선례로 휠라홀딩스-Acushnet이 있다. 다만 이번 예산 안에서 같은 지표로 수치 비교는 하지 못했다.",
+  "priceRef": {
+   "close": 62700,
+   "currency": "KRW",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "시가총액은 약 2.40조원이다(62,700원 × 상장 38,306,785주). 2026년 상반기 말 현금은 4,707억원이다. 밸류파트너스는 TaylorMade 펀드 지분 회수 가치를 세후 약 1.16조원으로 추정했다. 둘을 빼면 영업 사업에 남는 가치는 약 0.77조원으로, 영업이익 4,800억원의 약 1.6배에 불과하다. 따라서 현재 가격은 단독 사업의 지속을 요구하지 않는다. 시장은 그 현금이 주주에게 돌아오지 않고 3.8조원 인수(EV/EBITDA 약 12~13배, 투하자본수익률 약 4.8%)에 쓰이며 가치를 깎는 것을 반영하는 것으로 읽힌다. 중국 MLB의 추가 둔화도 함께 반영된 것으로 보인다.",
+  "risks": [
+   "TaylorMade 인수 실행 시 F&F 시가총액(약 2.4조원)보다 큰 3.8조원 거래로 순현금이 순차입으로 바뀐다. 보도된 EBITDA 약 3,200억원은 2022년 이후 연 -10% 추세다. 밸류파트너스는 투하자본수익률을 4.8%로 보며 자본비용 8~9%에 못 미친다고 주장한다.",
+   "TaylorMade 현지 경영진이 F&F 인수에 냉담하다는 보도가 있다(인베스트조선, 2026-12-07). 통합과 인력 유지의 위험이다.",
+   "중국 MLB의 브랜드 피로와 대리상 재고 문제다. 2026년 2분기 어닝미스, 3분기 출고 조절이 있었다.",
+   "MLB 라이선스는 F&F 소유 상표가 아니다. 갱신 조건이 바뀔 위험이 있다.",
+   "Discovery 매장이 줄고 매출이 역성장하고 있다. 중국 Discovery는 27개점으로 목표 100개점에 크게 못 미친다.",
+   "인수금융에 PRS·TRS 구조화 금융이 쓰이면 사실상 지분 희석이나 우발채무가 생길 수 있다.",
+   "외화 차입 또는 달러 자산 인수에 따른 환율 영향이 있다."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "우선매수권을 행사해 2027년 상반기에 인수가 끝난다고 본다. 중국 MLB 출고가 회복되지 않고 Discovery가 계속 역성장해, 단독 영업이익이 4,100억원으로 2025년 대비 -12%가 된다. TaylorMade EBITDA는 연 -10% 추세가 이어진다. 그 결과 NOPAT이 이자와 PPA를 메우는 수준에 그쳐 순이익 기여는 0이다. 순이익은 약 3,150억원, EPS는 8,400원이다. 배당은 FY2026 2,700원 후 FY2027에 1,500원으로 줄인다.",
+    "cumulativeDistributionsPerShare": 4200,
+    "horizonMonths": 24,
+    "impliedPrice": 42000,
+    "impliedTotalReturn": -0.2632,
+    "metric": "지배주주 EPS (정상화, 인수 이자·PPA 반영)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 8400,
+    "multiple": 5.0,
+    "multipleBasis": "F&F의 forward P/E는 2021~22년 중국 고성장기 10배대 중반에서 2024~26년 6~9배로 내려왔고, 오늘은 6.2배다. 순차입 3배 수준의 한국 소비재 지주형 기업이 받는 저점 배수 5배를 적용했다. 동종 국내 유통 3사의 E/P는 9~19%(P/E 약 5~11배)다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "우선매수권을 행사해 EV 약 3.8조원에 인수하고 2027년 중반에 종결된다고 본다. 자금은 LP 회수금 약 1.16조원, 자체 현금 약 0.4조원, 차입 약 2.2조원(5%)이다. 단독 영업이익은 4,700억원 수준을 유지해 2025년과 비슷하다. 중국은 재고 정상화 뒤 횡보한다. TaylorMade의 순이익 기여는 다음과 같이 계산했다. NOPAT 약 1,700억원(EBITDA 약 2,800억원 수준)에서 차입 이자(세후 약 850억원), 이자수익 감소(약 120억원), PPA(약 300억원)를 빼면 약 430억원이다. 연결 순이익은 약 3,950억원, 3,760만주 기준 EPS는 약 10,500원이다. 배당은 FY2026 2,700원, FY2027 2,000원이다.",
+    "cumulativeDistributionsPerShare": 4700,
+    "horizonMonths": 24,
+    "impliedPrice": 63000,
+    "impliedTotalReturn": 0.0797,
+    "metric": "지배주주 EPS (정상화, 인수 이자·PPA 반영)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 10500,
+    "multiple": 6.0,
+    "multipleBasis": "오늘의 forward P/E 6.24배(NTM 2027 컨센서스 EPS 10,055원)에서 순현금이 순차입으로 바뀌는 만큼 약간 할인했다. 배수 확대는 가정하지 않았다. 2024~26년 F&F의 forward P/E 범위는 약 6~9배다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "우선매수권을 포기하고 태그얼롱으로 세후 약 1.16조원을 회수한다(밸류파트너스 추정). 그중 6,000억원으로 평균 약 75,000원에 자사주 약 800만주를 매입·소각해 주식 수가 약 2,960만주가 된다. 단독 영업이익은 5,000억원으로 중국이 회복한다. 잔여 현금 이자수익을 더한 세후 순이익은 약 4,030억원, EPS는 약 13,600원이다. 배당은 FY2026 2,700원, FY2027 3,500원이다.",
+    "cumulativeDistributionsPerShare": 6200,
+    "horizonMonths": 24,
+    "impliedPrice": 88400,
+    "impliedTotalReturn": 0.5088,
+    "metric": "지배주주 EPS (정상화, 이자수익 포함)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 13600,
+    "multiple": 6.5,
+    "multipleBasis": "순현금 기업에 소각 정책이 확립된 경우다. 오늘 6.24배에서 소폭 높였다. 배수 기여는 약 +4%로 작게 잡았다(rerating ×0.5 원칙). 여전히 2024~26년 범위의 하단이다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 431570893736,
+   "basis": "패킷 DART CFS 2026년 3분기 기준이다. OCF TTM 449,050,243,676원에서 capex 17,479,349,940원을 뺐다. 매장 리스 원금 상환은 확인하지 못해 차감하지 않았으므로 상한값이다. 현재 배당은 주당 2,700원 × 약 3,760만주로 연 약 1,015억원이다. 남는 현금은 쌓이고 있으며, 인수가 실행되면 인수금융 상환에 쓰일 가능성이 높다.",
+   "metric": "영업현금흐름 − 설비투자 (TTM, 리스 원금 차감 전)",
+   "unit": "KRW"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "머니투데이방송(MTN)",
+    "title": "'글로벌 골프 공룡' 품나…F&F, 테일러메이드 인수 초읽기",
+    "url": "https://news.mtn.co.kr/article/2026120416034885219"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-05",
+    "publisher": "머니투데이방송(MTN)",
+    "title": "밸류파트너스, F&F에 테일러메이드 우선매수권 포기·자사주 소각 요구",
+    "url": "https://news.mtn.co.kr/article/2026120512553590250"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "딜사이트",
+    "title": "[테일러메이드 M&A] 김창수 3.8조 새 승부…우선권으로 테일러메이드 품는다",
+    "url": "https://dealsite.co.kr/articles/174185"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "재경일보",
+    "title": "F&F 테일러메이드 주식양도 통지 접수…우선매수 검토",
+    "url": "https://news.jkn.co.kr/post/1145428"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-07",
+    "publisher": "인베스트조선",
+    "title": "F&F, '판권' 넘어 테일러메이드 본사 노리지만…현지 경영진은 냉담",
+    "url": "https://www.investchosun.com/site/data/html_dir/2026/12/07/2026120780106.html"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-11",
+    "publisher": "인사이트",
+    "title": "F&F 3분기 매출 4521억원, 영업이익 1084억원",
+    "url": "https://www.insight.co.kr/news/581535"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-07-31",
+    "publisher": "뉴스1",
+    "title": "F&F, 2분기 매출 5%·영업익 3%↑…MLB 중심 성장세",
+    "url": "https://www.news1.kr/amp/industry/distribution/6245635"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-08-03",
+    "publisher": "머니투데이",
+    "title": "F&F, 2Q 어닝미스…20%대 급락",
+    "url": "https://www.mt.co.kr/article/2026080309191265521"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-16",
+    "publisher": "금융감독원 DART",
+    "title": "F&F 분기보고서(2026년 3분기, 연결) 접수번호 20261116001889",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001889"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-12",
+    "publisher": "StockAnalysis",
+    "title": "F&F Co., Ltd (KRX:383220) Financials",
+    "url": "https://stockanalysis.com/quote/krx/383220/financials/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-11",
+    "publisher": "한국경제 마켓",
+    "title": "F&F 컨센서스",
+    "url": "https://markets.hankyung.com/stock/383220/consensus"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026",
+    "publisher": "뉴스토마토",
+    "title": "[IB토마토] F&F, 테일러메이드 인수 기로…'돈줄'이 변수",
+    "url": "https://newstomato.com/ReadNews.aspx?no=1283709"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-08-03",
+    "publisher": "한화투자증권",
+    "title": "F&F (383220) 2Q26 Review: 테일러메이드 인수 or 주주환원 강화 필요",
+    "url": "https://stock.pstatic.net/stock-research/company/16/20260803_company_313268000.pdf"
+   }
+  ],
+  "status": "OBSERVE",
+  "strengtheners": [
+   "우선매수권을 포기하고 태그얼롱으로 회수한 뒤 자사주 매입·소각을 발표하는 경우다. 그러면 bull 경로로 간다.",
+   "행사하더라도 자기자본 투입이 적은 구조(공동투자자 지분 50% 등)로 F&F 차입이 1조원대에 그치고 배당 2,700원을 유지하는 경우다.",
+   "2027년 상반기 중국 MLB 출고와 매출이 성장으로 돌아서는 경우다(3분기 출고 조절이 일시적이었다는 확인).",
+   "국내 MLB가 인바운드 수요로 계속 늘어나는 경우다(3분기 +4.4%)."
+  ],
+  "structuralVsCyclical": "이익률 24%는 자산이 가벼운 라이선스·외주 모델에서 나온다. 2022년 이후 영업이익은 4,530억~5,470억원 범위에 있었으니 구조적 성격이 크다. 다만 매출은 2023년 1.98조원 이후 정체됐고, 중국 성장이 멈춰 성장주에서 현금창출주로 바뀌었다. 이것도 구조적 변화다. 2026년 출고 조절은 재고 사이클(경기적) 요인이다. TaylorMade(골프 장비)는 2022년 이후 EBITDA가 연 10%가량 줄었다는 보도가 있다. 코로나 골프 붐 이후 정상화되는 경기적 하강 구간이다.",
+  "ticker": "383220.KS",
+  "uncertainty": "출처와 확인 수준:\n- 손익 숫자 가운데 패킷 DART 사실(TTM 매출, 영업이익, OCF, capex, 자본)만 primary다.\n- 분기 실적, TaylorMade 거래 조건, LP 원금과 회수액, EBITDA는 언론과 주주서한 보도다.\n- 한화 PDF는 압축된 바이너리라 읽지 못했다.\n\n확인하지 못한 값:\n- TaylorMade 펀드 지분의 장부가와 공정가치, TTM 영업외이익 약 1,800억원의 정체.\n- 자기주식 수. 희석 주식 수 3,760만주는 순이익÷EPS 역산 근사다.\n- FY2025 배당 2,700원은 집계 사이트 값이며 DART 원문은 미확인이다.\n- 리스 원금 상환액.\n- TaylorMade의 순차입금. 28.5억달러가 EV인지 지분가치인지 확인하지 못했다.\n\n추정과 가정:\n- 시나리오 EPS의 인수 효과(NOPAT, 금리 5%, PPA)는 분석자 추정이다. 실제 구조에 따라 ±2,000원/주 이상 바뀔 수 있다.\n- 한경 컨센서스 '예상 EPS 10,055원'의 회계연도가 명시되지 않아 NTM 2027로 근사했다.\n\n자료 간 불일치:\n- priceRef 62,700원(naver, 12-11)과 한경 표시 62,900원(12-11)이 200원 다르다.\n- MTN은 F&F가 TaylorMade 지분이 없다고 썼다. 밸류파트너스는 회수할 원금이 5,537억원이라고 했다. 펀드 LP 출자로 해석했다.",
+  "validUntil": "2026-12-31",
+  "valueWithoutRerating": "오늘 배수 6.24배를 유지하면 기준 FY2029 EPS 10,500원 기준 기간 말 주가는 약 65,500원이다. 배당 4,700원을 더하면 24개월 수익률은 약 +12.0%로, KODEX 200 기준 +5.9%보다 약 6%p 높다. 단독 EPS가 9,950원 이상만 유지돼도 ETF와 같다. 오늘 배수로도 ETF보다 높은 이유는 배수 확대가 아니라 저배수 자체와 배당 수익(연 약 4.3%)이다. 다만 이 계산은 인수 후 순차입 기업도 오늘(순현금 상태)과 같은 배수를 받는다는 가정에 기대고 있다. 그 가정이 틀리면 bear처럼 5배로 떨어질 수 있다.",
+  "versusAlternatives": "KODEX 200의 24개월 시나리오는 bear -11.4%, base +5.9%, bull +18.5%다. F&F는 bear -26.3%, base +8.0%, bull +50.9%다. 기준 시나리오에서는 2.1%p 앞서지만 하방이 2배 이상 깊다. 상방은 주로 우선매수권 포기라는, 현재 보도 기준으로 가능성이 낮은 경로에서 나온다. F&F의 KODEX 200 내 비중은 0.033%이고, 참조 포트폴리오의 간접 비중은 0.031%다. 직접 편입하면 사실상 전부 순증 노출이다. 동종 국내 소비·유통주(BGF리테일, 롯데쇼핑, 신세계)는 12-1 모멘텀이 +13~23%로 F&F(-13.8%)와 반대다. F&F의 저평가는 업종 배분이 아니라 종목 고유 사건(중국, 인수)에서 나온다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "f8e7f0625917ad7cdb6e5564cdc64a3176746259b3b8c65e65219f8c23d9d3ff",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires; found by the value route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level; found by the profitability route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "12-1 return -13.8%: the price may know something the filings do not",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "Korean value candidate: the past edge was industry allocation, not the rank inside the industry",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "industry demand, supply and price cycles move all members together"
+    },
+    "codex": [
+     {
+      "failed": "No arbitrary K4, ETF or semiconductor quota, no fully invested target after unusable quotes, no proof by concentrated realized top winners.",
+      "id": "WRAPPER_AND_LOOK_THROUGH",
+      "liveInputs": [
+       "indirect holdings",
+       "scenario common shocks",
+       "time horizon",
+       "tax lots",
+       "currency",
+       "minimum lot and liquidity"
+      ],
+      "localEvidence": "405–406: equal/cap weighting and sector attribution substantially change answers. 425 K4 cap changes the same-name semiconductor exposure. Execution research shows turnover control alone need not add value.",
+      "netEvidence": "KR active candidate policy is a prospective experiment. IAR actual products retain their own evidence only.",
+      "use": "Compare ETFs, direct holdings, current baskets and cash at the same horizon/tax/cost. Disclose look-through sectors, issuer siblings and linked earnings drivers. Use the incremental return after sale taxes and executable costs versus continuing the prior holding."
+     }
+    ],
+    "decisionUse": "ANALYSIS: #406/#407 attach as counter-evidence when a thesis rests only on an industry rank or rule; the cluster cap limits active weight per economic cluster.",
+    "failureConditions": [
+     "mechanical industry rules (#407)",
+     "ranking value inside an industry (#406)"
+    ],
+    "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION",
+    "information": "which industry a name is in explains more of a long-only book's excess than which name inside the industry",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "#406 (above); #407: independent industry rules 0/7, 2025+ -8.79pp; alpha-mechanism decomposition: KR allocation loss, ETF-relative contains 0"
+    ],
+    "scope": "an industry over- or underweight needs an industry thesis (supply, demand, price, capacity), not a factor rank"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "KODEX 200 (069500)"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.058716886692585235,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.11411165714506638,
+     "bull": 0.18534625964502982,
+     "months": 24,
+     "ticker": "069500.KS"
+    },
+    {
+     "base": 0.023265,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.01692,
+     "bull": 0.02961,
+     "months": 24,
+     "ticker": "CASH_KRW"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "PROFITABILITY",
+     "events": [],
+     "route": "KR_PROFITABILITY",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "operatingMargin",
+       "scope": "industry"
+      },
+      {
+       "metric": "returnOnAssets",
+       "scope": "industry"
+      },
+      {
+       "metric": "operatingProfitToBook",
+       "scope": "industry"
+      }
+     ]
+    },
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "KR_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "earningsYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {
+    "069500.KS": 0.0003347924467327264
+   },
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {
+    "069500.KS": 0.0003127081977764488
+   },
+   "industryMethod": "CONSUMER",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 62700.0,
+    "currency": "KRW",
+    "date": "2026-12-11",
+    "source": "naver fchart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 100000000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "069500.KS",
+      "weight": 0.934036
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "f8e7f0625917ad7cdb6e5564cdc64a3176746259b3b8c65e65219f8c23d9d3ff",
+  "industryMethod": "CONSUMER",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "F&F",
+  "priceRef": {
+   "close": 62700.0,
+   "currency": "KRW",
+   "date": "2026-12-11",
+   "source": "naver fchart daily"
+  },
+  "region": "KR",
+  "schema": "analysis-packet-v5",
+  "ticker": "383220.KS"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records/383220.KS.json",
+  "fullRecordSha256": "2d52d2957a933938e32db0017308738253f93cf3545283af5259987fae36f364",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "7cb8d3fe3833b79d982e107fcf97ed907239ec75aeaf2f432ece505eb3431c4d",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"383220.KS\",\"name\":\"F&F\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":62700,\"currency\":\"KRW\"},\"industryMethod\":\"CONSUMER: 브랜드 의류 판매자의 정상화 지배주주 EPS에 forward P/E를 곱했다. TaylorMade 펀드 평가이익 같은 영업외 일회성 이익은 뺐다. 주주현금은 영업현금흐름에서 설비투자를 빼고, 배당과 순현금을 따로 봤다. TaylorMade 인수가 실행되면 인수금융 이자와 PPA 상각을 EPS에 반영한다. 이자를 EPS에 이미 넣었으므로 순현금/주는 따로 더하지 않는다(null).\",\"mechanism\":\"F&F는 MLB(국내·중국·홍콩·동남아)와 Discovery Expedition 라이선스 브랜드를 기획하고 외주 생산해 판매한다. 공장이 거의 없어 설비투자가 매출의 1% 미만이다(TTM capex 175억원 대비 매출 1.99조원). 그래서 영업이익률 24%가 대부분 현금으로 바뀐다. 이익의 원천은 MLB 브랜드의 아시아 수요, 중국 대리상 도매 채널, 국내 면세·관광객 수요다.\",\"chain\":\"이익이 주주에게 닿는 경로는 중국 대리상 출고량과 국내 MLB 판매 → 매출 → 높은 총이익률과 판관비 통제 → 영업이익률 → 영업현금흐름(TTM 4,491억원) → 배당(주당 2,700원)과 현금 축적(2026년 상반기 말 현금 4,707억원)이다. 2026년 3분기에는 이 경로의 첫 고리가 약해졌다. 중국 재고 건전화를 위해 출고를 조절했고, 매출은 -4.7%, 영업이익은 -15.3%였다. 이 경로에 미치는 가장 큰 변수는 따로 있다. 이익잉여 현금과 TaylorMade 펀드 회수금(약 1.16조원 추정)이 주주에게 돌아갈지, 아니면 3.8조원짜리 TaylorMade 인수의 자기자본으로 들어갈지다.\",\"industryStructure\":\"한국 의류 산업은 브랜드 수명주기가 짧고 유행을 타는 경쟁 구조다. MLB는 미국 MLB의 라이선스라 F&F가 상표를 소유하지 않는다. 라이선스 갱신과 로열티 조건이 구조적 위험이다. 중국 사업은 대리상 도매 비중이 높아 재고 사이클이 출고량을 크게 흔든다. 국내 패션 소비는 둔화돼 있다. 인바운드 관광은 MLB에 우호적이지만 Discovery에는 효과가 제한적이다(3분기 Discovery 매출 -13.3%, 매장 277→260곳).\",\"structuralVsCyclical\":\"이익률 24%는 자산이 가벼운 라이선스·외주 모델에서 나온다. 2022년 이후 영업이익은 4,530억~5,470억원 범위에 있었으니 구조적 성격이 크다. 다만 매출은 2023년 1.98조원 이후 정체됐고, 중국 성장이 멈춰 성장주에서 현금창출주로 바뀌었다. 이것도 구조적 변화다. 2026년 출고 조절은 재고 사이클(경기적) 요인이다. TaylorMade(골프 장비)는 2022년 이후 EBITDA가 연 10%가량 줄었다는 보도가 있다. 코로나 골프 붐 이후 정상화되는 경기적 하강 구간이다.\",\"currentState\":\"F&F 공시는 아래와 같다.\\n- 3분기 잠정: 2026-11-10 공시. 매출 4,521억원(-4.7%), 영업이익 1,084억원(-15.3%), 순이익 659억원(-34.6%).\\n- 2분기: 영업이익 864억원으로 컨센서스를 13% 밑돌았고, 주가는 2026-08-03 장중 -23%였다.\\n- TTM: 순이익 4,912억원이 영업이익 4,813억원보다 크다. 세전 기준 영업외이익은 약 1,800억원으로 추정되며, TaylorMade 관련 평가이익으로 보인다. 경상이익이 아니다.\\n\\nTaylorMade 인수 진행 상황은 아래와 같다.\\n- 2026-12-04 Centroid가 Entrada 컨소시엄과 TaylorMade 100%를 28.5억달러(약 3.78조원)에 매각하는 SPA를 맺었다. F&F는 같은 날 주식양도 통지를 받았다고 공시했다.\\n- F&F는 약 14일 안(12-18 전후)에 우선매수권 행사 여부를 정해야 한다.\\n- 딜사이트(2026-12-09)는 F&F가 행사 방침을 내부 확정했다고 보도했다. F&F는 공식적으로 '검토 단계'라고 했다.\\n- F&F는 약 4조원의 인수금융 LOC를 확보했다.\\n- 밸류파트너스는 행사 포기, 태그얼롱으로 투자금 회수(세후 약 1.16조원), 자사주 소각을 요구했다.\",\"shareholderCash\":{\"metric\":\"영업현금흐름 − 설비투자 (TTM, 리스 원금 차감 전)\",\"annualValue\":431570893736,\"unit\":\"KRW\",\"basis\":\"패킷 DART CFS 2026년 3분기 기준이다. OCF TTM 449,050,243,676원에서 capex 17,479,349,940원을 뺐다. 매장 리스 원금 상환은 확인하지 못해 차감하지 않았으므로 상한값이다. 현재 배당은 주당 2,700원 × 약 3,760만주로 연 약 1,015억원이다. 남는 현금은 쌓이고 있으며, 인수가 실행되면 인수금융 상환에 쓰일 가능성이 높다.\"},\"currentImplied\":{\"metric\":\"정상화 지배주주 EPS (TaylorMade 펀드 평가이익 제외, 인수 미반영 단독)\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12, 한경 컨센서스 예상 EPS 근사)\",\"metricValue\":10055,\"impliedMultiple\":6.24,\"requiredToMatchEtf\":\"KODEX 200의 24개월 기준 시나리오 수익률은 +5.87%다. 따라잡으려면 2028-12 주가와 누적배당의 합이 약 66,380원 이상이어야 한다. 배당을 약 4,700원으로 보면 기간 말 주가가 약 61,700원 이상이어야 한다. 오늘 배수 6.2배를 유지하면 FY2029 EPS가 약 9,950원 이상이면 된다. 레버리지 할인으로 배수가 5.0배가 되면 EPS 약 12,340원이 필요하다. 단독 사업만 보면 현재 가격은 영업이익 정체만 가정해도 ETF 수준을 맞춘다. 결국 관건은 TaylorMade 인수가 레버리지 할인과 이익 희석을 얼마나 만드느냐다.\"},\"priceRequires\":\"시가총액은 약 2.40조원이다(62,700원 × 상장 38,306,785주). 2026년 상반기 말 현금은 4,707억원이다. 밸류파트너스는 TaylorMade 펀드 지분 회수 가치를 세후 약 1.16조원으로 추정했다. 둘을 빼면 영업 사업에 남는 가치는 약 0.77조원으로, 영업이익 4,800억원의 약 1.6배에 불과하다. 따라서 현재 가격은 단독 사업의 지속을 요구하지 않는다. 시장은 그 현금이 주주에게 돌아오지 않고 3.8조원 인수(EV/EBITDA 약 12~13배, 투하자본수익률 약 4.8%)에 쓰이며 가치를 깎는 것을 반영하는 것으로 읽힌다. 중국 MLB의 추가 둔화도 함께 반영된 것으로 보인다.\",\"expectationGap\":\"증권사 목표주가 평균은 94,643원(2026-12-11 한경)이다. 대부분 단독 사업 기준 P/E 9~10배를 쓴다. 시장은 6.2배이며, 인수 위험과 중국 둔화를 할인하고 있다. 이 분석의 기준 시나리오(인수 실행)는 시장 쪽에 가깝다. 인수 후 EPS는 약간 늘지만 레버리지 때문에 배수 확대를 기대하기 어렵다. 차이가 가장 큰 경로는 우선매수권 포기와 자사주 소각이다. 이 경로라면 시장 기대보다 크게 좋다. 다만 2026-12-09 보도 기준으로는 가능성이 낮은 경로다.\",\"cyclePosition\":\"BELOW_MID\",\"dilutionAndReinvestment\":\"단독 사업:\\n- 전환증권이 확인되지 않았고 주식보상도 미미하다.\\n- 희석 주식 수는 약 3,760만주로 잡았다. stockanalysis의 순이익÷EPS로 역산했으며, 상장 3,830.7만주에서 자기주식 약 70만주를 뺀 근사치다.\\n- 성장 재투자는 매장과 중국 물류 정도로 작다.\\n\\nTaylorMade 인수 시:\\n- 인수가는 약 3.8조원이다. 자금은 F&F 현금 일부, 펀드 LP 회수금(약 1.2조원), 외부 차입 약 2조~2.5조원으로 조달된다고 가정했다.\\n- 외부 차입분은 PRS·TRS 구조화나 공동투자자가 쓰일 수 있다는 보도가 있다. 그러면 비지배지분이나 사실상 지분 희석이 생길 수 있다.\\n- 이자비용(약 5% 가정 시 연 1,000억~1,250억원 세전)과 인수 무형자산 PPA 상각이 EPS를 깎는다.\\n- 배당 성향이 차입 상환에 밀려 낮아질 수 있다.\\n- 이번 분석은 유상증자를 가정하지 않았다. 유상증자가 나오면 별도로 재분석해야 한다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS (정상화, 인수 이자·PPA 반영)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":8400,\"multiple\":5.0,\"multipleBasis\":\"F&F의 forward P/E는 2021~22년 중국 고성장기 10배대 중반에서 2024~26년 6~9배로 내려왔고, 오늘은 6.2배다. 순차입 3배 수준의 한국 소비재 지주형 기업이 받는 저점 배수 5배를 적용했다. 동종 국내 유통 3사의 E/P는 9~19%(P/E 약 5~11배)다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":4200,\"impliedPrice\":42000,\"impliedTotalReturn\":-0.2632,\"assumptions\":\"우선매수권을 행사해 2027년 상반기에 인수가 끝난다고 본다. 중국 MLB 출고가 회복되지 않고 Discovery가 계속 역성장해, 단독 영업이익이 4,100억원으로 2025년 대비 -12%가 된다. TaylorMade EBITDA는 연 -10% 추세가 이어진다. 그 결과 NOPAT이 이자와 PPA를 메우는 수준에 그쳐 순이익 기여는 0이다. 순이익은 약 3,150억원, EPS는 8,400원이다. 배당은 FY2026 2,700원 후 FY2027에 1,500원으로 줄인다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS (정상화, 인수 이자·PPA 반영)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":10500,\"multiple\":6.0,\"multipleBasis\":\"오늘의 forward P/E 6.24배(NTM 2027 컨센서스 EPS 10,055원)에서 순현금이 순차입으로 바뀌는 만큼 약간 할인했다. 배수 확대는 가정하지 않았다. 2024~26년 F&F의 forward P/E 범위는 약 6~9배다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":4700,\"impliedPrice\":63000,\"impliedTotalReturn\":0.0797,\"assumptions\":\"우선매수권을 행사해 EV 약 3.8조원에 인수하고 2027년 중반에 종결된다고 본다. 자금은 LP 회수금 약 1.16조원, 자체 현금 약 0.4조원, 차입 약 2.2조원(5%)이다. 단독 영업이익은 4,700억원 수준을 유지해 2025년과 비슷하다. 중국은 재고 정상화 뒤 횡보한다. TaylorMade의 순이익 기여는 다음과 같이 계산했다. NOPAT 약 1,700억원(EBITDA 약 2,800억원 수준)에서 차입 이자(세후 약 850억원), 이자수익 감소(약 120억원), PPA(약 300억원)를 빼면 약 430억원이다. 연결 순이익은 약 3,950억원, 3,760만주 기준 EPS는 약 10,500원이다. 배당은 FY2026 2,700원, FY2027 2,000원이다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS (정상화, 이자수익 포함)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":13600,\"multiple\":6.5,\"multipleBasis\":\"순현금 기업에 소각 정책이 확립된 경우다. 오늘 6.24배에서 소폭 높였다. 배수 기여는 약 +4%로 작게 잡았다(rerating ×0.5 원칙). 여전히 2024~26년 범위의 하단이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":6200,\"impliedPrice\":88400,\"impliedTotalReturn\":0.5088,\"assumptions\":\"우선매수권을 포기하고 태그얼롱으로 세후 약 1.16조원을 회수한다(밸류파트너스 추정). 그중 6,000억원으로 평균 약 75,000원에 자사주 약 800만주를 매입·소각해 주식 수가 약 2,960만주가 된다. 단독 영업이익은 5,000억원으로 중국이 회복한다. 잔여 현금 이자수익을 더한 세후 순이익은 약 4,030억원, EPS는 약 13,600원이다. 배당은 FY2026 2,700원, FY2027 3,500원이다.\"}],\"horizonView\":{\"6\":\"12월 18일 전후 우선매수권 결정과 12월 31일 재공시가 주가를 좌우하는 이진 사건이다. 행사하면 레버리지 우려로 단기 약세가 날 수 있고, 포기와 회수가 나오면 급등할 수 있다. 6개월 안에서는 사업 펀더멘털보다 이 결정이 지배적이다.\",\"12\":\"인수가 종결되면 첫 연결 실적, 차입 구조(PRS·TRS·공동투자 여부), 배당 정책이 나온다. 중국 MLB 재고 정상화가 끝났는지, 2027년 상반기 출고가 회복되는지가 확인된다.\",\"24\":\"선택한 기간이다. 기준 시나리오 +8.0%는 KODEX 200의 +5.9%를 2.1%p 앞선다. 하방은 -26%로 ETF 하방 -11%보다 훨씬 깊다.\",\"36\":\"인수 차입이 상환되면(연 FCF 약 4,000억원 이상) 레버리지 할인이 줄어든다. TaylorMade 이익이 바닥을 찍으면 배수가 회복될 여지가 있다. 반대로 골프 시장이 계속 하강하면 손상차손 위험이 있다.\",\"60\":\"MLB 라이선스 갱신과 중국 브랜드 수명이 핵심 불확실성이다. 인수가 성공하면 골프·의류 포트폴리오로 이익 기반이 넓어진다. 실패하면 높은 인수가가 장기 ROE를 8~9% 자본비용 아래로 끌어내린다.\"},\"falsifiers\":[{\"id\":\"FNF_OP_FY2026\",\"metric\":\"FY2026 연결 영업이익\",\"comparator\":\"<\",\"threshold\":430000000000,\"unit\":\"KRW\",\"source\":\"DART 2026 사업보고서 / 잠정실적 공시\",\"checkAt\":\"2027-02-15\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"FNF_QTR_OPM\",\"metric\":\"분기 연결 영업이익률\",\"comparator\":\"<\",\"threshold\":0.18,\"unit\":\"ratio\",\"source\":\"DART 분기 잠정실적\",\"checkAt\":\"2027-05-15\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":0.24,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-10\"},{\"id\":\"FNF_NETDEBT_EBITDA\",\"metric\":\"인수 종결 후 연결 순차입금/EBITDA\",\"comparator\":\">\",\"threshold\":3.0,\"unit\":\"x\",\"source\":\"DART 분기보고서 연결재무제표\",\"checkAt\":\"2027-11-15\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"FNF_DPS_FY2026\",\"metric\":\"FY2026 주당 배당금\",\"comparator\":\"<\",\"threshold\":2000,\"unit\":\"KRW\",\"source\":\"DART 현금·현물배당 결정 공시\",\"checkAt\":\"2027-03-15\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"FNF_TM_PRICE_MULTIPLE\",\"metric\":\"F&F 최종 인수가의 TaylorMade EV/EBITDA (직전 연도 EBITDA)\",\"comparator\":\">\",\"threshold\":14.0,\"unit\":\"x\",\"source\":\"DART 타법인 주식 취득 결정 공시\",\"checkAt\":\"2026-12-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"우선매수권을 포기하고 태그얼롱으로 회수한 뒤 자사주 매입·소각을 발표하는 경우다. 그러면 bull 경로로 간다.\",\"행사하더라도 자기자본 투입이 적은 구조(공동투자자 지분 50% 등)로 F&F 차입이 1조원대에 그치고 배당 2,700원을 유지하는 경우다.\",\"2027년 상반기 중국 MLB 출고와 매출이 성장으로 돌아서는 경우다(3분기 출고 조절이 일시적이었다는 확인).\",\"국내 MLB가 인바운드 수요로 계속 늘어나는 경우다(3분기 +4.4%).\"],\"risks\":[\"TaylorMade 인수 실행 시 F&F 시가총액(약 2.4조원)보다 큰 3.8조원 거래로 순현금이 순차입으로 바뀐다. 보도된 EBITDA 약 3,200억원은 2022년 이후 연 -10% 추세다. 밸류파트너스는 투하자본수익률을 4.8%로 보며 자본비용 8~9%에 못 미친다고 주장한다.\",\"TaylorMade 현지 경영진이 F&F 인수에 냉담하다는 보도가 있다(인베스트조선, 2026-12-07). 통합과 인력 유지의 위험이다.\",\"중국 MLB의 브랜드 피로와 대리상 재고 문제다. 2026년 2분기 어닝미스, 3분기 출고 조절이 있었다.\",\"MLB 라이선스는 F&F 소유 상표가 아니다. 갱신 조건이 바뀔 위험이 있다.\",\"Discovery 매장이 줄고 매출이 역성장하고 있다. 중국 Discovery는 27개점으로 목표 100개점에 크게 못 미친다.\",\"인수금융에 PRS·TRS 구조화 금융이 쓰이면 사실상 지분 희석이나 우발채무가 생길 수 있다.\",\"외화 차입 또는 달러 자산 인수에 따른 환율 영향이 있다.\"],\"versusAlternatives\":\"KODEX 200의 24개월 시나리오는 bear -11.4%, base +5.9%, bull +18.5%다. F&F는 bear -26.3%, base +8.0%, bull +50.9%다. 기준 시나리오에서는 2.1%p 앞서지만 하방이 2배 이상 깊다. 상방은 주로 우선매수권 포기라는, 현재 보도 기준으로 가능성이 낮은 경로에서 나온다. F&F의 KODEX 200 내 비중은 0.033%이고, 참조 포트폴리오의 간접 비중은 0.031%다. 직접 편입하면 사실상 전부 순증 노출이다. 동종 국내 소비·유통주(BGF리테일, 롯데쇼핑, 신세계)는 12-1 모멘텀이 +13~23%로 F&F(-13.8%)와 반대다. F&F의 저평가는 업종 배분이 아니라 종목 고유 사건(중국, 인수)에서 나온다.\",\"status\":\"OBSERVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"F&F가 TaylorMade 우선매수권을 행사하는지, 그리고 최종 자금조달 구조(자체 현금, LP 회수금, 차입, 공동투자·PRS 여부)를 DART 공시로 확인해야 한다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2026-12-31\"},{\"text\":\"F&F의 TaylorMade 펀드 LP 원금(밸류파트너스 추정 5,537억원)과 장부상 공정가치를 2026년 3분기 보고서 주석으로 확인해야 한다. TTM 영업외이익 약 1,800억원의 정체도 함께 확인한다. 이번 예산 안에서 DART 원문을 읽지 못했다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"FY2026 결산 배당과 인수 후 배당 정책이 발표되는지 본다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-03-15\"},{\"text\":\"2027년 1분기에 중국 MLB 출고가 정상화되는지 본다(전년 대비 매출 증가 여부).\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-05-15\"}],\"cluster\":\"KR_CONSUMER_APPAREL_CHINA\",\"horizon\":\"24M\",\"validUntil\":\"2026-12-31\",\"nextEvent\":{\"date\":\"2026-12-18\",\"event\":\"TaylorMade 우선매수권 행사 기한(양도 통지 2026-12-04 + 14일 추정). 재공시 예정일은 2026-12-31.\"},\"sources\":[{\"title\":\"'글로벌 골프 공룡' 품나…F&F, 테일러메이드 인수 초읽기\",\"url\":\"https://news.mtn.co.kr/article/2026120416034885219\",\"publisher\":\"머니투데이방송(MTN)\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"밸류파트너스, F&F에 테일러메이드 우선매수권 포기·자사주 소각 요구\",\"url\":\"https://news.mtn.co.kr/article/2026120512553590250\",\"publisher\":\"머니투데이방송(MTN)\",\"published\":\"2026-12-05\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"[테일러메이드 M&A] 김창수 3.8조 새 승부…우선권으로 테일러메이드 품는다\",\"url\":\"https://dealsite.co.kr/articles/174185\",\"publisher\":\"딜사이트\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"F&F 테일러메이드 주식양도 통지 접수…우선매수 검토\",\"url\":\"https://news.jkn.co.kr/post/1145428\",\"publisher\":\"재경일보\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"F&F, '판권' 넘어 테일러메이드 본사 노리지만…현지 경영진은 냉담\",\"url\":\"https://www.investchosun.com/site/data/html_dir/2026/12/07/2026120780106.html\",\"publisher\":\"인베스트조선\",\"published\":\"2026-12-07\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"F&F 3분기 매출 4521억원, 영업이익 1084억원\",\"url\":\"https://www.insight.co.kr/news/581535\",\"publisher\":\"인사이트\",\"published\":\"2026-11-11\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"F&F, 2분기 매출 5%·영업익 3%↑…MLB 중심 성장세\",\"url\":\"https://www.news1.kr/amp/industry/distribution/6245635\",\"publisher\":\"뉴스1\",\"published\":\"2026-07-31\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"F&F, 2Q 어닝미스…20%대 급락\",\"url\":\"https://www.mt.co.kr/article/2026080309191265521\",\"publisher\":\"머니투데이\",\"published\":\"2026-08-03\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"F&F 분기보고서(2026년 3분기, 연결) 접수번호 20261116001889\",\"url\":\"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001889\",\"publisher\":\"금융감독원 DART\",\"published\":\"2026-11-16\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"F&F Co., Ltd (KRX:383220) Financials\",\"url\":\"https://stockanalysis.com/quote/krx/383220/financials/\",\"publisher\":\"StockAnalysis\",\"published\":\"2026-12-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"F&F 컨센서스\",\"url\":\"https://markets.hankyung.com/stock/383220/consensus\",\"publisher\":\"한국경제 마켓\",\"published\":\"2026-12-11\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"[IB토마토] F&F, 테일러메이드 인수 기로…'돈줄'이 변수\",\"url\":\"https://newstomato.com/ReadNews.aspx?no=1283709\",\"publisher\":\"뉴스토마토\",\"published\":\"2026\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"F&F (383220) 2Q26 Review: 테일러메이드 인수 or 주주환원 강화 필요\",\"url\":\"https://stock.pstatic.net/stock-research/company/16/20260803_company_313268000.pdf\",\"publisher\":\"한화투자증권\",\"published\":\"2026-08-03\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"출처와 확인 수준:\\n- 손익 숫자 가운데 패킷 DART 사실(TTM 매출, 영업이익, OCF, capex, 자본)만 primary다.\\n- 분기 실적, TaylorMade 거래 조건, LP 원금과 회수액, EBITDA는 언론과 주주서한 보도다.\\n- 한화 PDF는 압축된 바이너리라 읽지 못했다.\\n\\n확인하지 못한 값:\\n- TaylorMade 펀드 지분의 장부가와 공정가치, TTM 영업외이익 약 1,800억원의 정체.\\n- 자기주식 수. 희석 주식 수 3,760만주는 순이익÷EPS 역산 근사다.\\n- FY2025 배당 2,700원은 집계 사이트 값이며 DART 원문은 미확인이다.\\n- 리스 원금 상환액.\\n- TaylorMade의 순차입금. 28.5억달러가 EV인지 지분가치인지 확인하지 못했다.\\n\\n추정과 가정:\\n- 시나리오 EPS의 인수 효과(NOPAT, 금리 5%, PPA)는 분석자 추정이다. 실제 구조에 따라 ±2,000원/주 이상 바뀔 수 있다.\\n- 한경 컨센서스 '예상 EPS 10,055원'의 회계연도가 명시되지 않아 NTM 2027로 근사했다.\\n\\n자료 간 불일치:\\n- priceRef 62,700원(naver, 12-11)과 한경 표시 62,900원(12-11)이 200원 다르다.\\n- MTN은 F&F가 TaylorMade 지분이 없다고 썼다. 밸류파트너스는 회수할 원금이 5,537억원이라고 했다. 펀드 LP 출자로 해석했다.\",\"changesVsPrior\":\"이전 판단(priorThesis)이 없다. 최초 분석이다.\",\"discovery\":{\"routes\":[\"KR_PROFITABILITY\",\"KR_VALUE\"],\"whyDiscovered\":\"발견 경로는 수익성과 가치 두 가지다.\\n- 수익성: 영업이익률 24.2%로 산업 1위(n=12). ROA 18.1%는 산업 93.8백분위, 영업이익/장부자본 22.8%는 92.9백분위다.\\n- 가치: 순이익 수익률 21.8%로 산업 1위(n=17).\\n\\n이 기업에서 실제로 뜻하는 바는 다음과 같다.\\n- 영업이익률과 OCF 수익률(약 19~20%)은 자산이 가벼운 라이선스 모델의 경상 수치다.\\n- 순이익 수익률 21.8%는 부풀려져 있다. TTM 순이익 4,912억원이 영업이익보다 크고, 약 1,800억원의 영업외 이익(TaylorMade 관련 평가이익 추정, 일회성)이 들어 있다.\\n- 정상화 E/P는 약 16%(EPS 약 10,000원 ÷ 62,700원)다.\\n- ROA·ROE도 같은 평가이익 때문에 높게 나온다.\\n\\n정량 순위가 높은 이유는 시장이 TaylorMade 인수와 중국 둔화를 할인했기 때문이다. 높은 순위는 분석할 이유이지 매수 근거가 아니다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"E/P 21.8%를 그대로 쓰지 않았다. 일회성 영업외 이익을 빼고 정상화 EPS 약 10,055원(E/P 약 16%)으로 currentImplied를 계산했다. OCF/P 19%는 리스 원금 차감 전이라 상한으로 표시했다. 기준 시나리오의 배수는 오늘 6.24배보다 낮은 6.0배로 두어, 수익을 배수 확대에 기대지 않게 했다. 실패 조건인 가치 함정(현금이 주주에게 닿지 않는 경우)이 바로 TaylorMade 인수 위험에 해당한다. 그래서 싼 배수만으로 SUPPORT를 주지 않았다. #406(산업 내 순위로는 초과수익이 없음)에 따라 산업 내 E/P 1위를 근거로 쓰지 않았다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"영업이익률 24%를 미래 수준으로 외삽하지 않았다. 출고량 → 매출 → 마진 → 현금 → 주주 경로를 점검했다. 중국 출고 조절로 3분기 영업이익이 -15.3%였으므로, 기준 시나리오의 단독 영업이익을 2025년 수준인 4,700억원에서 늘리지 않았다. bear에서는 4,100억원으로 낮췄다. '이익이 주주에게 닿지 않는 경우'(설비투자가 현금을 흡수)라는 실패 조건을 인수 자본 투입에 적용했다. 인수가 실행되면 증분 투하자본수익률이 약 4.8%(보도 추정)로 낮아진다. 그래서 기준 EPS 증가가 레버리지에서 나온다고 판단하고 배수를 할인했다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"CONFIRMED\",\"how\":\"12-1 수익률 -13.8%(산업 23.5백분위)를 반증 정보로 다뤘다. 원인은 관측 가능한 사건이다. 2026년 2분기 영업이익이 컨센서스를 13% 밑돌아 주가가 08-03 장중 -23%였고, 3분기에는 중국 출고 조절이 있었고, 3.8조원 인수 부담이 겹쳤다. 가격이 공시보다 먼저 중국 둔화와 인수 위험을 반영했다는 해석과 맞는다. 그래서 bear의 단독 영업이익 하향과 TaylorMade 이익 0 가정을 유지했다. 음의 모멘텀을 매수 금지로 쓰지는 않았다.\"},{\"id\":\"INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION\",\"effect\":\"NOT_DECISIVE\",\"how\":\"F&F의 매력은 산업 배분(소비·유통)이 아니라 종목 고유 사건, 즉 펀드 회수냐 인수냐에서 나온다. 산업 내 순위나 업종 규칙에 기대지 않았다. 동종 유통 3사의 양의 모멘텀은 업종 전체가 오르는 국면임을 보여준다. 따라서 F&F의 약세는 업종 문제가 아니라 개별 문제다. 이 항목이 숫자를 바꾸지는 않았다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"기준 시나리오 +8.0%를 기대수익으로 읽지 않았다. ETF 대비 우위 +2.1%p는 인수 구조 가정(금리, PPA, 공동투자)의 추정 오차보다 작다. 하방 -26%는 ETF -11%보다 깊다. 그래서 SUPPORT 대신 OBSERVE로 두었다. 미공개 미래 사건(우선매수권 결정)은 FUTURE_EVENT로 분류했다. 확인하지 못한 공개 사실(LP 장부가, 영업외이익 정체)은 FACT_VERIFICATION으로 남겼다.\"}],\"valueWithoutRerating\":\"오늘 배수 6.24배를 유지하면 기준 FY2029 EPS 10,500원 기준 기간 말 주가는 약 65,500원이다. 배당 4,700원을 더하면 24개월 수익률은 약 +12.0%로, KODEX 200 기준 +5.9%보다 약 6%p 높다. 단독 EPS가 9,950원 이상만 유지돼도 ETF와 같다. 오늘 배수로도 ETF보다 높은 이유는 배수 확대가 아니라 저배수 자체와 배당 수익(연 약 4.3%)이다. 다만 이 계산은 인수 후 순차입 기업도 오늘(순현금 상태)과 같은 배수를 받는다는 가정에 기대고 있다. 그 가정이 틀리면 bear처럼 5배로 떨어질 수 있다.\",\"peerComparison\":\"아래는 패킷이 제공한 동종 지표다. F&F의 E/P 21.8%는 일회성 이익을 포함한 값이고, 정상화하면 약 16%다.\\n- BGF리테일(282330): E/P 9.2%, 12-1 +22.7%.\\n- 롯데쇼핑(023530): E/P 18.8%, 12-1 +14.5%.\\n- 신세계(004170): E/P 13.3%, 12-1 +12.6%.\\n\\nF&F가 나은 점은 수익성이다. 영업이익률 24%(산업 1위), 설비투자가 매출의 1% 미만인 현금 전환, 순현금 재무구조가 장점이다. 롯데쇼핑은 E/P가 비슷하지만 자산 집약적 백화점·마트 구조에 ROE가 낮고 부채가 크다. 같은 E/P에서 F&F의 현금 질이 더 좋다.\\n\\nF&F가 못한 점은 세 가지다.\\n- 이익이 중국 대리상과 단일 라이선스 브랜드(MLB)에 집중돼 있다.\\n- 동종 3사가 모두 양의 모멘텀인데 F&F만 음수다.\\n- 시가총액보다 큰 인수로 재무구조가 동종 대비 가장 크게 나빠질 수 있다.\\n\\n한국 의류 기업이 미국 골프 장비 회사를 인수한 선례로 휠라홀딩스-Acushnet이 있다. 다만 이번 예산 안에서 같은 지표로 수치 비교는 하지 못했다.\"}",
+ "rawResponseSha256": "5a32ff0bbe9f58d07c3e0f0d1a73ee9998621d0503a049dcce861675708febfe",
+ "runner": "claude-cli headless, web tools only, turns=16, reportedCostUsd=0.9731365999999999",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T10:32:54+00:00",
+ "ticker": "383220.KS",
+ "valid": true
+}

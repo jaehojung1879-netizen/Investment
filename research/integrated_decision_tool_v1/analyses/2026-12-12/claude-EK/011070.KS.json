@@ -1,0 +1,469 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "출발점은 고객사 아이폰의 출하량과 사양이다. 이것이 카메라 모듈 물량과 단가를 정한다. 여기에 원/달러 환율의 매입·출하 시차와 고객의 판가 인하 압력이 더해져 광학 마진이 결정된다. 이 마진에 FC-BGA 서버용 출하(2026년 4분기 시작, 2027년 하반기 본격화 전망)로 생기는 기판 이익을 더하면 연결 영업이익이 된다. 영업이익의 약 0.63~0.70배가 지배주주 순이익이다. 이를 주식 수 약 2,367만주로 나누면 EPS가 되고, 배당성향 약 14.5%를 적용하면 DPS가 된다.",
+  "changesVsPrior": "이전 판단(priorThesis)이 없는 첫 분석이다.",
+  "cluster": "KR_APPLE_SUPPLY_CHAIN / 스마트폰 부품·기판",
+  "conditions": [
+   {
+    "by": "2027-01-31",
+    "text": "2026년 9월 말 순차입금(차입금 − 현금성자산)과 리스 부채를 DART 3분기 보고서로 확인한다(이번 분석에서 확인하지 못함)",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "FY2025 결산 DPS 1,880원과 배당성향 14.49%를 DART 현금배당결정 공시로 확인한다(이번에는 2차 원천으로만 확인)",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "2026년 4분기 영업이익이 증권사 추정 1,680~1,849억원 범위에 드는지, 그리고 2027년 가이던스와 FC-BGA 서버 기판 매출이 나오는지",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-10-31",
+    "text": "2027년 하반기 서버용 FC-BGA 매출이 본격화되는지와 선수금 LTA 금액이 공시되는지",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 10.5,
+   "metric": "지배주주 EPS (forward)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 30700,
+   "requiredToMatchEtf": "KODEX 200의 24개월 기준 시나리오 수익률은 +5.87%다. 이를 맞추려면 2028년 12월에 주가와 누적 배당의 합이 약 342,500원이어야 한다. 배당 누적을 약 8,000원으로 보면 주가는 약 334,500원이어야 한다. 배수 10배를 가정하면 FY2029 EPS 약 33,450원, 즉 지배주주 순이익 약 7,920억원이 필요하다. 순이익이 영업이익의 0.68배라고 보면 영업이익 약 1.16조원이다. 2027년 추정치 1.08~1.15조원 수준을 2029년까지 유지하거나 소폭 넘어야 한다는 뜻이다. 배수가 8배로 내려가면 영업이익 약 1.45조원이 필요하다. 이는 2021~2022년 정점 수준이다."
+  },
+  "currentState": "DART 연결 기준 TTM(2025년 4분기~2026년 3분기)은 매출 25.04조원, 영업이익 9,607억원(마진 3.8%), 순이익 6,300억원(전년 TTM 3,122억원), 영업현금흐름 1.097조원, 설비투자 7,371억원이다. 분기 영업이익은 2025년 4분기 약 3,248억원(역산), 2026년 1분기 2,953억원, 2분기 2,458억원, 3분기 948억원(마진 1.5%, 컨센서스 대비 −37~−51%)이다. 2026년 4분기 증권사 추정치는 1,680~1,849억원이다. 실적 발표 전 컨센서스 3,900억원을 크게 밑돈다. 2027년 영업이익 추정은 Daol 1.079조원, SK 1.10조원, DB 1.153조원이다. 이전 컨센서스는 약 1.4조원이었다. 목표주가는 53만~70만원으로 일제히 하향됐다. 주가는 10월 27일 37.45만원, 11월 3일 30.4만원, 12월 11일 32.35만원이다.",
+  "cyclePosition": "BELOW_MID",
+  "dilutionAndReinvestment": "주식 수는 약 2,367만주다. 주식보상이나 전환증권에 따른 유의미한 희석은 확인되지 않았다. 재투자 부담은 크다. TTM 설비투자 7,371억원은 영업현금흐름의 67%다. FC-BGA 증설(2030년 매출 1조원 목표)과 카메라 신사양 라인 때문에 연 7천억~1조원 수준의 설비투자가 이어질 것으로 본다. 매수 측의 선수금 LTA가 있다면 투자 부담이 일부 줄지만, 금액은 확인하지 못했다. 그래서 FCF의 대부분이 재투자로 쓰이고 주주 분배는 배당성향 약 15%에 머문다고 가정했다.",
+  "discovery": {
+   "routes": [
+    "KR_EARNINGS_CHANGE (산업 내 백분위 80, earningsChangeToCap 4.33%)",
+    "KR_VALUE (산업 내 earningsYield 백분위 90.9 = 8.59%, operatingCashYield 백분위 90.9 = 14.96%)"
+   ],
+   "whyDiscovered": "이익 변화가 크게 잡힌 이유는 TTM 순이익 6,300억원이 전년 TTM 3,122억원보다 3,178억원 늘었기 때문이다. 이 증가의 대부분은 2025년 2분기의 비정상적 저점(영업이익 114억원)이 2026년 2분기의 2,458억원으로 바뀐 기저효과와 2026년 1분기 호실적에서 나왔다. 일회성 손익은 확인되지 않았지만 지속되는 개선도 아니다. 2026년 3분기에는 이미 영업이익이 전년 대비 53% 줄었고, 4분기도 전년 대비 감소가 예상된다. 따라서 앞으로의 TTM 이익 변화는 마이너스로 돌아설 가능성이 높다. 이익수익률 8.6%는 상반기 호실적이 들어간 TTM 순이익 기준이다. 4분기 추정치(약 1,700~1,850억원)를 반영한 2026년 연간 순이익 약 6,100억원으로 보면 약 8.0%이고, 2027년 추정으로 보면 약 9.5%다. 영업현금 수익률 15%에는 운전자본 변동이 들어 있다. 설비투자 7,371억원을 빼면 FCF 수익률은 4.7%로 내려간다. 이 정량 순위는 하락 후 가격이 이익 대비 싸졌다는 신호다. 이익의 질과 지속성은 별도 판단이 필요하다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "증권사 목표가(53만~70만원)는 2027년 영업이익 1.1~1.15조원에 12~15배 이상의 배수를 적용한 값이다. 이 회사의 과거 forward P/E는 대체로 한 자릿수 후반에서 10배 초반이었고, 이 범위를 벗어나는 것은 FC-BGA가 이익으로 확인될 때뿐이다. 시장가는 이 범위 안에 있으므로 실적이 추정치를 지키면 주가는 이익을 따라가는 정도에 그친다. 기대와의 괴리가 생기는 방향은 오히려 하방이다. 고객사 재고조정이나 오더컷(SK증권이 언급), 메모리 가격 상승에 따른 세트 수요 둔화, 원화 강세가 지속되면 2027년 추정치가 1.1조원 아래로 내려갈 수 있다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-01-31",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "2026년 4분기 연결 영업이익",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 잠정실적 공정공시",
+    "threshold": 120000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "2028-01-31",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "FY2027 연결 영업이익",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 연간 잠정실적",
+    "threshold": 900000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "2027-10-31",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "패키지솔루션 분기 매출 전년 대비 증가율 (2027년 3분기)",
+    "observed": 0.101,
+    "observedDisclosedOn": "2026-10-27",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "LG이노텍 IR 분기 실적 자료",
+    "threshold": 0.1,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "ratio"
+   },
+   {
+    "checkAt": "2027-10-31",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "광학솔루션 분기 매출 전년 대비 증가율 (2027년 3분기, 고객사 점유율 손실 대용)",
+    "observed": 0.206,
+    "observedDisclosedOn": "2026-10-27",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "LG이노텍 IR 분기 실적 자료",
+    "threshold": -0.1,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "ratio"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "FY2027 실적의 윤곽이 잡힌다. 서버용 FC-BGA의 매출 기여(2027년 하반기 본격화 전망)와 하반기 신모델 카메라 사양이 확인 지점이다. 영업이익 1.1조원이 유지되면 현재가가 정당화되는 수준이다.",
+   "24": "기준 기간이다. 기준 시나리오 +9.1%는 KODEX 200 기준 +5.9%보다 약 3%p 높다. 하방은 −44%로 ETF 하방 −11%보다 훨씬 크다. 위험을 감안한 우위는 불충분하다.",
+   "36": "FC-BGA가 2030년 매출 1조원 목표의 궤도에 있는지가 핵심이다. 궤도에 있으면 배수 재평가가 가능하다. 궤도를 벗어나면 카메라 모듈 업체로서 한 자릿수 배수에 머문다.",
+   "6": "2026년 4분기 실적(2027년 1월 말)과 2027년 1분기 실적이 나온다. 4분기 추정치는 1,680~1,849억원이고 이전 컨센서스는 3,900억원이었다. 환율이 실적에 반영되는 시차가 커서 주가 변동성이 높다. ETF보다 낫다고 볼 근거가 약하다.",
+   "60": "사업 구성이 바뀌는지(기판·차량용 비중 확대)와 고객사가 공급망을 다변화하는지가 지배적인 변수다. 지금 근거로는 추정하기 어렵다."
+  },
+  "industryMethod": "GENERIC를 적용했다. 이 회사는 애플 비중이 큰 부품 조립·소재 제조사이고 이익이 경기와 환율에 따라 크게 움직인다. 그래서 정상화한 forward 지배주주 EPS에 forward P/E를 곱했다. 순차입금은 확인하지 못했다. P/E는 이자비용을 뺀 뒤의 주당순이익에 곱하는 배수이므로 netCashPerShare를 null로 두고 따로 더하지 않았다. FCF는 보조 지표로만 썼다.",
+  "industryStructure": "고사양 스마트폰 카메라 모듈 시장은 고객 한 곳에 대한 의존이 크다. 경쟁자는 중화권 업체들과 삼성전기다. SK증권은 현재 점유율 구도가 안정적이라고 평가했다. 고객이 협상력을 쥐고 있어 판가 인하 압력이 상시 존재한다. FC-BGA는 AI 서버 기판 부족으로 공급자 우위다. 다만 이 회사의 FC-BGA 규모는 아직 작다. 회사가 밝힌 목표는 2030년 1조원이다. 매수 측의 선수금 장기공급계약(LTA)이 보도됐지만 계약 조건은 1차 원천으로 확인하지 못했다.",
+  "knowledgeApplied": [],
+  "mechanism": "매출의 약 85%가 광학솔루션이다(2026년 3분기 5.40조원, 전체 6.37조원). 북미 주요 고객의 스마트폰 신모델에 들어가는 고사양 카메라 모듈이 대부분이다. 원재료는 달러로 산다. 출하는 매입보다 시차를 두고 이루어진다. 그래서 매입 시점보다 출하 시점의 원화가 강하면 마진이 깎인다. 2026년 3분기에는 이 환율 효과로 약 2천억원의 이익이 줄었다는 증권사 추정이 있다. 마진을 올릴 요인은 세 가지다. 패키지솔루션(FC-BGA·RF-SiP, 3분기 4,818억원, 전년 대비 +10.1%)의 비중 확대, 카메라 사양 상향(조리개·부품 업그레이드), 자동차용 카메라(모빌리티 4,811억원, +6.8%)다.",
+  "name": "LG이노텍",
+  "nextEvent": {
+   "date": "2027-01-27",
+   "event": "2026년 4분기 및 연간 잠정실적 발표(예상일, 전년 발표일 1월 26~27일 기준)"
+  },
+  "peerComparison": "패킷의 동종 기업과 같은 지표로 비교했다. 이익수익률(TTM)은 LG이노텍 8.6%, 이수페타시스(007660, AI 서버용 PCB) 3.8%, 두산(000150, 전자소재 CCL 포함) 7.0%, 가온전선(000500) 1.0%다. 12-1 모멘텀은 LG이노텍 +37.6%, 이수페타시스 −41.5%, 두산 +1.7%, 가온전선 +205%다. LG이노텍이 가장 싸다. 이유는 매출의 85%가 단일 고객의 카메라 모듈이라는 데 있다. 이 사업은 환율 시차와 판가 인하 압력으로 영업이익률이 1.5~4%대에 머문다. 반면 이수페타시스는 AI 서버 기판 순수 사업자라 성장 프리미엄을 받는다. LG이노텍의 FC-BGA는 같은 AI 기판 수요에 노출되어 있다. 하지만 2030년 목표가 1조원으로 매출의 약 4% 수준이어서 아직 연결 이익을 좌우하지 못한다. 따라서 싸게 거래되는 것은 대체로 정당하다. 할인이 해소되려면 기판 비중이 커지는 것이 확인되어야 한다. 카메라 모듈의 직접 경쟁사인 삼성전기는 패킷에 지표가 없어 같은 지표로 비교하지 못했다.",
+  "priceRef": {
+   "close": 323500,
+   "currency": "KRW",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "현재가는 2027년 영업이익 약 1.1조원(추정치 하단 근처)을 전제로 한 순이익의 약 10.5배다. 즉 2026년 3분기 같은 환율 충격이 반복되지 않는다는 것, 2027년 아이폰 라인업 확대(일반형 아이폰 18의 출시 시차, 폴더블 가능성)로 물량이 유지된다는 것, 그리고 FC-BGA 서버 기판의 실제 매출화가 가격에 들어 있다. 반면 6월 고점 때의 FC-BGA 재평가 프리미엄은 거의 남아 있지 않다. 10월 말 증권사들은 패키지솔루션 가치만 10.3조원으로 추산했는데, 당시 시가총액은 8.8조원이었다.",
+  "risks": [
+   "단일 고객 의존. 판가 인하 요구와 공급망 다변화(중화권 경쟁사, 삼성전기)에 노출되어 있다.",
+   "원화 강세가 지속되면 환율 시차 손실이 반복될 수 있다. 2026년 3분기 영업이익률은 1.5%였다.",
+   "메모리 가격 상승에 따른 세트 원가 부담과 스마트폰 수요 둔화, 복수 고객사의 오더컷과 재고조정 가능성",
+   "FC-BGA 증설에 투자가 앞서 들어가 감가상각이 늘어나는데 램프가 지연될 위험",
+   "2026년의 극단적 주가 변동(장중 178.8만원에서 30.4만원). 수급과 심리가 펀더멘털과 크게 엇갈릴 수 있다.",
+   "순차입금과 리스 부채를 확인하지 못했다. 재무 레버리지가 예상보다 크면 하방이 더 커진다."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "영업이익이 약 0.75조원으로 2024~2025년 수준에 머문다. 원인은 고객 판가 인하, 원화 강세의 지속, 스마트폰 수요 둔화와 재고조정, FC-BGA 램프 지연이다. 순이익은 영업이익의 0.63배로 약 4,720억원이다. 배당은 FY2026 약 2,500원과 FY2027 약 2,500원을 합친 값이다.",
+    "cumulativeDistributionsPerShare": 5000,
+    "horizonMonths": 24,
+    "impliedPrice": 180000,
+    "impliedTotalReturn": -0.4436,
+    "metric": "지배주주 EPS (forward)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 20000,
+    "multiple": 9,
+    "multipleBasis": "2023~2025년의 이익 하락기 forward P/E는 대략 8~12배였다. 이익이 낮은 구간에서는 배수가 상대적으로 높게 유지된다(2025년 순이익 약 3,070억원 국면에서 연초 주가 26만원이면 실적 P/E는 20배 수준). 그러나 카메라 마진의 구조적 하락이 확인되는 경우라 9배를 적용했다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "영업이익 약 1.2조원(마진 약 4.5%, 매출 약 27조원). 2027년 추정치 1.08~1.15조원에서 FC-BGA 서버 기판과 카메라 사양 상향으로 완만히 늘어난다. 순이익은 영업이익의 0.68배로 약 8,160억원이다. 배당은 FY2026 약 3,700원과 FY2027 약 4,300원이다(배당성향 약 14.5% 유지 가정).",
+    "cumulativeDistributionsPerShare": 8000,
+    "horizonMonths": 24,
+    "impliedPrice": 345000,
+    "impliedTotalReturn": 0.0912,
+    "metric": "지배주주 EPS (forward)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 34500,
+    "multiple": 10,
+    "multipleBasis": "현재 FY2027 기준 배수는 약 10.5배다. 과거 forward P/E 중간값 근처에서 소폭 할인했다. 이 할인은 사업이 단일 고객에 의존하고 2029년 이익을 추정하는 불확실성을 반영한다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "영업이익 약 1.6조원. FC-BGA 매출이 1조원에 가까워지고 높은 마진을 낸다. 폴더블 아이폰과 라인업 확대로 카메라 단가가 오른다. 환율은 안정된다. 순이익은 영업이익의 0.70배로 약 1.12조원이다. 증권사 목표가 범위(53만~70만원) 안에 있다.",
+    "cumulativeDistributionsPerShare": 9000,
+    "horizonMonths": 24,
+    "impliedPrice": 614900,
+    "impliedTotalReturn": 0.9286,
+    "metric": "지배주주 EPS (forward)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 47300,
+    "multiple": 13,
+    "multipleBasis": "기판 비중이 커져 사업 구성이 바뀌는 것이 확인되면 기판 동종사 배수를 일부 적용한다. 2026년 상반기 재평가 당시 배수보다는 훨씬 낮게 잡았다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 360283000000,
+   "basis": "DART CFS TTM 기준 OCF 1,097,376백만원에서 capex 737,093백만원을 뺐다. 주당 약 15,220원이고 현재가 기준 4.7%다. 운전자본 변동과 리스 원금이 들어 있지 않아 과대 계상일 수 있다. 실제로 주주에게 지급되는 현금은 배당이다. FY2025 DPS는 1,880원이고 배당성향은 14.49%다(2차 원천). 자사주 매입은 확인된 것이 없다.",
+   "metric": "TTM FCF(OCF−capex, 리스 원금 차감 전)",
+   "unit": "KRW"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-12",
+    "publisher": "DART",
+    "title": "LG이노텍 2026년 3분기 보고서(연결) 접수번호 20261112000323",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000323"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-27",
+    "publisher": "치킨스탁(DART 공시 집계)",
+    "title": "LG이노텍 연결재무제표기준영업(잠정)실적(공정공시) 2026.10.27",
+    "url": "https://www.chickstockfi.com/disclosures/20261027800388"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-27",
+    "publisher": "The Korea Times",
+    "title": "LG Innotek Q3 net down 25.8% on fluctuating exchange rate",
+    "url": "https://www.koreatimes.co.kr/business/companies/20261027/lg-innotek-q3-net-down-258-on-fluctuating-exchange-rate"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-27",
+    "publisher": "Businesskorea",
+    "title": "LG이노텍, 3분기 매출 18.6%↑영업익은 53.4% 급감",
+    "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=279787"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-28",
+    "publisher": "Financial News",
+    "title": "LG Innotek target price cut 40% as earnings outlook lowered",
+    "url": "https://en.fnnews.com/news/202610280823108470"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-28",
+    "publisher": "인포스탁데일리/Investing.com",
+    "title": "LG이노텍, 3분기 이어 4분기도 실적 부진 전망… 목표가↓-SK",
+    "url": "https://kr.investing.com/news/stock-market-news/article-2144567"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-28",
+    "publisher": "증권경제신문",
+    "title": "영업이익 '반토막' LG이노텍, 환율 한파+수요 우려···'잔혹한 겨울'",
+    "url": "https://www.koreastocknews.com/news/articleView.html?idxno=121974"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-28",
+    "publisher": "한국경제TV",
+    "title": "4분기엔 나아지나 기대했더니…이익 전망 56% 깎인 종목 (DB증권 추정 인용)",
+    "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202610280002"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-05",
+    "publisher": "핀포인트뉴스",
+    "title": "LG이노텍, 2026년 EPS 23.6% 하향…그래도 중장기 비중확대",
+    "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=492628"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-03",
+    "publisher": "잡포스트",
+    "title": "LG이노텍 30만4000원…카메라모듈 계절성에 7.18% 하락",
+    "url": "https://www.job-post.co.kr/news/articleView.html?idxno=236190"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-07-07",
+    "publisher": "데일리한국",
+    "title": "'주가 반토막' LG이노텍…증권가 \"아이폰·FC-BGA 성장 기대\"",
+    "url": "https://daily.hankooki.com/news/articleView.html?idxno=1383461"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-06-01",
+    "publisher": "알파경제/Investing.com",
+    "title": "‘카메라 부품사’ 낙인 지운 LG이노텍 주가, 6개월새 26만원→140만원 수직 상승",
+    "url": "https://kr.investing.com/news/stock-market-news/article-1966160"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-07-27",
+    "publisher": "데일리안",
+    "title": "LG이노텍 2분기 영업익 2458억…전년比 2057% 급증",
+    "url": "https://www.dailian.co.kr/news/view/1671314/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-01-26",
+    "publisher": "디지털데일리",
+    "title": "LG이노텍, 카메라·기판 힘입어 4분기 최대 매출…영업익은 컨센서스 하회 (2025년 실적)",
+    "url": "https://www.ddaily.co.kr/page/view/2026012617031663131"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-01-26",
+    "publisher": "etfshopping",
+    "title": "LG이노텍 배당금 지급일·배당락일",
+    "url": "https://etfshopping.com/stock/011070/dividend"
+   }
+  ],
+  "status": "OBSERVE",
+  "strengtheners": [
+   "서버용 FC-BGA 출하가 2026년 4분기에 시작되고 2027년 하반기에 매출이 본격 증가하는 것이 확인되는 경우",
+   "선수금 장기공급계약(LTA)의 금액과 조건이 공시로 확인되어 FC-BGA 설비투자 부담이 줄어드는 경우",
+   "원/달러 환율이 안정되어 매입·출하 시차 손실이 사라지는 경우(2026년 3분기 영향은 약 2천억원으로 추정)",
+   "2027년 아이폰 라인업 확대와 폴더블 출시로 카메라 모듈 단가가 오르는 경우",
+   "주가가 고점 대비 약 80% 하락해 FC-BGA 재평가 프리미엄이 대부분 빠진 상태라는 점"
+  ],
+  "structuralVsCyclical": "단기 이익 변동의 대부분은 환율 시차와 아이폰 사이클이라는 경기·일시 요인이다. 2025년 2분기 영업이익은 114억원이었고 2026년 2분기는 2,458억원이었다. 2026년 3분기에는 948억원으로 줄었다. 구조적인 문제는 카메라 모듈 마진이 장기적으로 하락하는 추세라는 점이다. 영업이익률은 2021년 약 8.5%에서 2024년 약 3.3%로 내려왔다. 반대로 구조적인 기회는 기판 사업 비중 확대다. 다만 2026년 6월의 주가 급등(장중 고점 178.8만원)은 FC-BGA라는 구조 성장 서사를 지나치게 가격에 반영한 것이었다. 이후 약 80% 하락해 지금은 그 기대가 대부분 빠졌다.",
+  "ticker": "011070.KS",
+  "uncertainty": "1) 순차입금, 현금, 리스 부채를 확인하지 못했다. 그래서 netCashPerShare는 null로 두었고 P/E는 이자비용을 뺀 뒤의 EPS로 계산했다. 2) 2026년 1·2분기 영업이익(2,953억원, 2,458억원)과 순이익(2,291억원, 1,697억원)은 2차 원천과 집계 사이트의 값이다. 2025년 4분기 영업이익 약 3,248억원은 패킷의 TTM 9,607억원에서 역산한 값이다. 3) 2027~2029년 이익과 배당은 모두 분석가의 가정이다. 2027년 증권사 영업이익 추정치는 1.08~1.15조원으로 흩어져 있다. 4) FY2025 DPS 1,880원은 2차 원천이다. 기사마다 다른 값(2,090원)이 섞여 있다. 5) 6월 고점은 기사마다 153만원(종가), 178.8만원, 181.4만원으로 다르다. 6) 선수금 LTA의 존재와 조건은 언론 보도로만 확인했다. 7) 영업이익에서 순이익으로 바뀌는 비율이 0.46(2025년)에서 0.66(TTM)까지 크게 변해 EPS 추정 오차가 크다. 8) 패킷 기준 주식 수는 시가총액을 주가로 나눈 값으로 약 2,366만주다.",
+  "validUntil": "2027-01-31",
+  "valueWithoutRerating": "오늘의 배수 10.5배(FY2027 EPS 30,700원 기준)를 유지한다고 가정한다. 기준 시나리오의 FY2029 EPS 34,500원에 적용하면 362,250원이 되고, 배당 8,000원을 더하면 24개월 수익률은 +14.5%다. KODEX 200 기준 시나리오 +5.9%보다 약 8.6%p 높다. 반면 이익이 2027년 추정 수준(영업이익 약 1.1조원, EPS 약 31,600원)에서 멈추면 결과가 달라진다. 이때는 10.5배 × 31,600원 = 331,800원에 배당 8,000원을 더해 수익률 +5.0%가 되어 ETF와 비슷하거나 약간 낮다. 결국 배수가 오르지 않는다면 ETF보다 나으려면 2027년 이후에도 영업이익이 성장해야 한다. 그 성장은 FC-BGA 매출화에 달려 있다.",
+  "versusAlternatives": "KODEX 200의 24개월 기준 시나리오는 +5.9%(하방 −11.4%, 상방 +18.5%)이고 현금은 +2.3%다. LG이노텍의 기준 시나리오는 +9.1%로 ETF보다 약 3%p 높다. 하지만 하방은 −44%로 ETF보다 약 4배 깊다. 이익 변동의 원천도 환율, 단일 고객, 아이폰 사이클로 집중되어 있다. 참고 포트폴리오는 이미 93.4%를 KODEX 200에 두고 있다. KODEX 200 안의 LG이노텍 비중은 시가총액 약 7.7조원 규모로 볼 때 0.3% 안팎으로 추정되지만, 패킷에는 확인된 비중이 없다. 직접 편입하면 ETF 대비 기대 초과수익이 작은데 비해 개별 위험이 크게 늘어난다. 동종 기업과 비교하면 이 회사는 더 싸다. 이수페타시스의 이익수익률은 3.8%인데 LG이노텍은 8.6%다. 그러나 이 싼 가격은 이익의 질(환율 시차, 고객 협상력)을 반영한 것이다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "88cb8eb93d716f1e95ca05952da6b09b227b576b25739b47a1c404bbbcc8bba6",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "KODEX 200 (069500)"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.058716886692585235,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.11411165714506638,
+     "bull": 0.18534625964502982,
+     "months": 24,
+     "ticker": "069500.KS"
+    },
+    {
+     "base": 0.023265,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.01692,
+     "bull": 0.02961,
+     "months": 24,
+     "ticker": "CASH_KRW"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "EARNINGS_CHANGE",
+     "events": [],
+     "route": "KR_EARNINGS_CHANGE",
+     "status": "EXPLORATORY",
+     "triggers": [
+      {
+       "metric": "earningsChangeToCap",
+       "scope": "industry"
+      }
+     ]
+    },
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "KR_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "earningsYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "operatingCashYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "GENERIC",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 323500.0,
+    "currency": "KRW",
+    "date": "2026-12-11",
+    "source": "naver fchart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 100000000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "069500.KS",
+      "weight": 0.934036
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "88cb8eb93d716f1e95ca05952da6b09b227b576b25739b47a1c404bbbcc8bba6",
+  "industryMethod": "GENERIC",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "LG이노텍",
+  "priceRef": {
+   "close": 323500.0,
+   "currency": "KRW",
+   "date": "2026-12-11",
+   "source": "naver fchart daily"
+  },
+  "region": "KR",
+  "schema": "analysis-packet-v5",
+  "ticker": "011070.KS"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records-noknowledge/011070.KS.json",
+  "fullRecordSha256": "e5083459246c9087d2ef47bd1dbca930ff82723c94e2f0d4f1ec09a106498d67",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "9ccab809af7aab0831143f92972f2f6eda6b8ed917838339859e17aedb70a171",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"011070.KS\",\"name\":\"LG이노텍\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":323500,\"currency\":\"KRW\"},\"industryMethod\":\"GENERIC를 적용했다. 이 회사는 애플 비중이 큰 부품 조립·소재 제조사이고 이익이 경기와 환율에 따라 크게 움직인다. 그래서 정상화한 forward 지배주주 EPS에 forward P/E를 곱했다. 순차입금은 확인하지 못했다. P/E는 이자비용을 뺀 뒤의 주당순이익에 곱하는 배수이므로 netCashPerShare를 null로 두고 따로 더하지 않았다. FCF는 보조 지표로만 썼다.\",\"mechanism\":\"매출의 약 85%가 광학솔루션이다(2026년 3분기 5.40조원, 전체 6.37조원). 북미 주요 고객의 스마트폰 신모델에 들어가는 고사양 카메라 모듈이 대부분이다. 원재료는 달러로 산다. 출하는 매입보다 시차를 두고 이루어진다. 그래서 매입 시점보다 출하 시점의 원화가 강하면 마진이 깎인다. 2026년 3분기에는 이 환율 효과로 약 2천억원의 이익이 줄었다는 증권사 추정이 있다. 마진을 올릴 요인은 세 가지다. 패키지솔루션(FC-BGA·RF-SiP, 3분기 4,818억원, 전년 대비 +10.1%)의 비중 확대, 카메라 사양 상향(조리개·부품 업그레이드), 자동차용 카메라(모빌리티 4,811억원, +6.8%)다.\",\"chain\":\"출발점은 고객사 아이폰의 출하량과 사양이다. 이것이 카메라 모듈 물량과 단가를 정한다. 여기에 원/달러 환율의 매입·출하 시차와 고객의 판가 인하 압력이 더해져 광학 마진이 결정된다. 이 마진에 FC-BGA 서버용 출하(2026년 4분기 시작, 2027년 하반기 본격화 전망)로 생기는 기판 이익을 더하면 연결 영업이익이 된다. 영업이익의 약 0.63~0.70배가 지배주주 순이익이다. 이를 주식 수 약 2,367만주로 나누면 EPS가 되고, 배당성향 약 14.5%를 적용하면 DPS가 된다.\",\"industryStructure\":\"고사양 스마트폰 카메라 모듈 시장은 고객 한 곳에 대한 의존이 크다. 경쟁자는 중화권 업체들과 삼성전기다. SK증권은 현재 점유율 구도가 안정적이라고 평가했다. 고객이 협상력을 쥐고 있어 판가 인하 압력이 상시 존재한다. FC-BGA는 AI 서버 기판 부족으로 공급자 우위다. 다만 이 회사의 FC-BGA 규모는 아직 작다. 회사가 밝힌 목표는 2030년 1조원이다. 매수 측의 선수금 장기공급계약(LTA)이 보도됐지만 계약 조건은 1차 원천으로 확인하지 못했다.\",\"structuralVsCyclical\":\"단기 이익 변동의 대부분은 환율 시차와 아이폰 사이클이라는 경기·일시 요인이다. 2025년 2분기 영업이익은 114억원이었고 2026년 2분기는 2,458억원이었다. 2026년 3분기에는 948억원으로 줄었다. 구조적인 문제는 카메라 모듈 마진이 장기적으로 하락하는 추세라는 점이다. 영업이익률은 2021년 약 8.5%에서 2024년 약 3.3%로 내려왔다. 반대로 구조적인 기회는 기판 사업 비중 확대다. 다만 2026년 6월의 주가 급등(장중 고점 178.8만원)은 FC-BGA라는 구조 성장 서사를 지나치게 가격에 반영한 것이었다. 이후 약 80% 하락해 지금은 그 기대가 대부분 빠졌다.\",\"currentState\":\"DART 연결 기준 TTM(2025년 4분기~2026년 3분기)은 매출 25.04조원, 영업이익 9,607억원(마진 3.8%), 순이익 6,300억원(전년 TTM 3,122억원), 영업현금흐름 1.097조원, 설비투자 7,371억원이다. 분기 영업이익은 2025년 4분기 약 3,248억원(역산), 2026년 1분기 2,953억원, 2분기 2,458억원, 3분기 948억원(마진 1.5%, 컨센서스 대비 −37~−51%)이다. 2026년 4분기 증권사 추정치는 1,680~1,849억원이다. 실적 발표 전 컨센서스 3,900억원을 크게 밑돈다. 2027년 영업이익 추정은 Daol 1.079조원, SK 1.10조원, DB 1.153조원이다. 이전 컨센서스는 약 1.4조원이었다. 목표주가는 53만~70만원으로 일제히 하향됐다. 주가는 10월 27일 37.45만원, 11월 3일 30.4만원, 12월 11일 32.35만원이다.\",\"shareholderCash\":{\"metric\":\"TTM FCF(OCF−capex, 리스 원금 차감 전)\",\"annualValue\":360283000000,\"unit\":\"KRW\",\"basis\":\"DART CFS TTM 기준 OCF 1,097,376백만원에서 capex 737,093백만원을 뺐다. 주당 약 15,220원이고 현재가 기준 4.7%다. 운전자본 변동과 리스 원금이 들어 있지 않아 과대 계상일 수 있다. 실제로 주주에게 지급되는 현금은 배당이다. FY2025 DPS는 1,880원이고 배당성향은 14.49%다(2차 원천). 자사주 매입은 확인된 것이 없다.\"},\"currentImplied\":{\"metric\":\"지배주주 EPS (forward)\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":30700,\"impliedMultiple\":10.5,\"requiredToMatchEtf\":\"KODEX 200의 24개월 기준 시나리오 수익률은 +5.87%다. 이를 맞추려면 2028년 12월에 주가와 누적 배당의 합이 약 342,500원이어야 한다. 배당 누적을 약 8,000원으로 보면 주가는 약 334,500원이어야 한다. 배수 10배를 가정하면 FY2029 EPS 약 33,450원, 즉 지배주주 순이익 약 7,920억원이 필요하다. 순이익이 영업이익의 0.68배라고 보면 영업이익 약 1.16조원이다. 2027년 추정치 1.08~1.15조원 수준을 2029년까지 유지하거나 소폭 넘어야 한다는 뜻이다. 배수가 8배로 내려가면 영업이익 약 1.45조원이 필요하다. 이는 2021~2022년 정점 수준이다.\"},\"priceRequires\":\"현재가는 2027년 영업이익 약 1.1조원(추정치 하단 근처)을 전제로 한 순이익의 약 10.5배다. 즉 2026년 3분기 같은 환율 충격이 반복되지 않는다는 것, 2027년 아이폰 라인업 확대(일반형 아이폰 18의 출시 시차, 폴더블 가능성)로 물량이 유지된다는 것, 그리고 FC-BGA 서버 기판의 실제 매출화가 가격에 들어 있다. 반면 6월 고점 때의 FC-BGA 재평가 프리미엄은 거의 남아 있지 않다. 10월 말 증권사들은 패키지솔루션 가치만 10.3조원으로 추산했는데, 당시 시가총액은 8.8조원이었다.\",\"expectationGap\":\"증권사 목표가(53만~70만원)는 2027년 영업이익 1.1~1.15조원에 12~15배 이상의 배수를 적용한 값이다. 이 회사의 과거 forward P/E는 대체로 한 자릿수 후반에서 10배 초반이었고, 이 범위를 벗어나는 것은 FC-BGA가 이익으로 확인될 때뿐이다. 시장가는 이 범위 안에 있으므로 실적이 추정치를 지키면 주가는 이익을 따라가는 정도에 그친다. 기대와의 괴리가 생기는 방향은 오히려 하방이다. 고객사 재고조정이나 오더컷(SK증권이 언급), 메모리 가격 상승에 따른 세트 수요 둔화, 원화 강세가 지속되면 2027년 추정치가 1.1조원 아래로 내려갈 수 있다.\",\"cyclePosition\":\"BELOW_MID\",\"dilutionAndReinvestment\":\"주식 수는 약 2,367만주다. 주식보상이나 전환증권에 따른 유의미한 희석은 확인되지 않았다. 재투자 부담은 크다. TTM 설비투자 7,371억원은 영업현금흐름의 67%다. FC-BGA 증설(2030년 매출 1조원 목표)과 카메라 신사양 라인 때문에 연 7천억~1조원 수준의 설비투자가 이어질 것으로 본다. 매수 측의 선수금 LTA가 있다면 투자 부담이 일부 줄지만, 금액은 확인하지 못했다. 그래서 FCF의 대부분이 재투자로 쓰이고 주주 분배는 배당성향 약 15%에 머문다고 가정했다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS (forward)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":20000,\"multiple\":9,\"multipleBasis\":\"2023~2025년의 이익 하락기 forward P/E는 대략 8~12배였다. 이익이 낮은 구간에서는 배수가 상대적으로 높게 유지된다(2025년 순이익 약 3,070억원 국면에서 연초 주가 26만원이면 실적 P/E는 20배 수준). 그러나 카메라 마진의 구조적 하락이 확인되는 경우라 9배를 적용했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5000,\"impliedPrice\":180000,\"impliedTotalReturn\":-0.4436,\"assumptions\":\"영업이익이 약 0.75조원으로 2024~2025년 수준에 머문다. 원인은 고객 판가 인하, 원화 강세의 지속, 스마트폰 수요 둔화와 재고조정, FC-BGA 램프 지연이다. 순이익은 영업이익의 0.63배로 약 4,720억원이다. 배당은 FY2026 약 2,500원과 FY2027 약 2,500원을 합친 값이다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS (forward)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":34500,\"multiple\":10,\"multipleBasis\":\"현재 FY2027 기준 배수는 약 10.5배다. 과거 forward P/E 중간값 근처에서 소폭 할인했다. 이 할인은 사업이 단일 고객에 의존하고 2029년 이익을 추정하는 불확실성을 반영한다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":8000,\"impliedPrice\":345000,\"impliedTotalReturn\":0.0912,\"assumptions\":\"영업이익 약 1.2조원(마진 약 4.5%, 매출 약 27조원). 2027년 추정치 1.08~1.15조원에서 FC-BGA 서버 기판과 카메라 사양 상향으로 완만히 늘어난다. 순이익은 영업이익의 0.68배로 약 8,160억원이다. 배당은 FY2026 약 3,700원과 FY2027 약 4,300원이다(배당성향 약 14.5% 유지 가정).\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS (forward)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":47300,\"multiple\":13,\"multipleBasis\":\"기판 비중이 커져 사업 구성이 바뀌는 것이 확인되면 기판 동종사 배수를 일부 적용한다. 2026년 상반기 재평가 당시 배수보다는 훨씬 낮게 잡았다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":9000,\"impliedPrice\":614900,\"impliedTotalReturn\":0.9286,\"assumptions\":\"영업이익 약 1.6조원. FC-BGA 매출이 1조원에 가까워지고 높은 마진을 낸다. 폴더블 아이폰과 라인업 확대로 카메라 단가가 오른다. 환율은 안정된다. 순이익은 영업이익의 0.70배로 약 1.12조원이다. 증권사 목표가 범위(53만~70만원) 안에 있다.\"}],\"horizonView\":{\"6\":\"2026년 4분기 실적(2027년 1월 말)과 2027년 1분기 실적이 나온다. 4분기 추정치는 1,680~1,849억원이고 이전 컨센서스는 3,900억원이었다. 환율이 실적에 반영되는 시차가 커서 주가 변동성이 높다. ETF보다 낫다고 볼 근거가 약하다.\",\"12\":\"FY2027 실적의 윤곽이 잡힌다. 서버용 FC-BGA의 매출 기여(2027년 하반기 본격화 전망)와 하반기 신모델 카메라 사양이 확인 지점이다. 영업이익 1.1조원이 유지되면 현재가가 정당화되는 수준이다.\",\"24\":\"기준 기간이다. 기준 시나리오 +9.1%는 KODEX 200 기준 +5.9%보다 약 3%p 높다. 하방은 −44%로 ETF 하방 −11%보다 훨씬 크다. 위험을 감안한 우위는 불충분하다.\",\"36\":\"FC-BGA가 2030년 매출 1조원 목표의 궤도에 있는지가 핵심이다. 궤도에 있으면 배수 재평가가 가능하다. 궤도를 벗어나면 카메라 모듈 업체로서 한 자릿수 배수에 머문다.\",\"60\":\"사업 구성이 바뀌는지(기판·차량용 비중 확대)와 고객사가 공급망을 다변화하는지가 지배적인 변수다. 지금 근거로는 추정하기 어렵다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"2026년 4분기 연결 영업이익\",\"comparator\":\"<\",\"threshold\":120000000000,\"unit\":\"KRW\",\"source\":\"DART 잠정실적 공정공시\",\"checkAt\":\"2027-01-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F2\",\"metric\":\"FY2027 연결 영업이익\",\"comparator\":\"<\",\"threshold\":900000000000,\"unit\":\"KRW\",\"source\":\"DART 연간 잠정실적\",\"checkAt\":\"2028-01-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F3\",\"metric\":\"패키지솔루션 분기 매출 전년 대비 증가율 (2027년 3분기)\",\"comparator\":\"<\",\"threshold\":0.1,\"unit\":\"ratio\",\"source\":\"LG이노텍 IR 분기 실적 자료\",\"checkAt\":\"2027-10-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":0.101,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-27\"},{\"id\":\"F4\",\"metric\":\"광학솔루션 분기 매출 전년 대비 증가율 (2027년 3분기, 고객사 점유율 손실 대용)\",\"comparator\":\"<\",\"threshold\":-0.1,\"unit\":\"ratio\",\"source\":\"LG이노텍 IR 분기 실적 자료\",\"checkAt\":\"2027-10-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":0.206,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-27\"}],\"strengtheners\":[\"서버용 FC-BGA 출하가 2026년 4분기에 시작되고 2027년 하반기에 매출이 본격 증가하는 것이 확인되는 경우\",\"선수금 장기공급계약(LTA)의 금액과 조건이 공시로 확인되어 FC-BGA 설비투자 부담이 줄어드는 경우\",\"원/달러 환율이 안정되어 매입·출하 시차 손실이 사라지는 경우(2026년 3분기 영향은 약 2천억원으로 추정)\",\"2027년 아이폰 라인업 확대와 폴더블 출시로 카메라 모듈 단가가 오르는 경우\",\"주가가 고점 대비 약 80% 하락해 FC-BGA 재평가 프리미엄이 대부분 빠진 상태라는 점\"],\"risks\":[\"단일 고객 의존. 판가 인하 요구와 공급망 다변화(중화권 경쟁사, 삼성전기)에 노출되어 있다.\",\"원화 강세가 지속되면 환율 시차 손실이 반복될 수 있다. 2026년 3분기 영업이익률은 1.5%였다.\",\"메모리 가격 상승에 따른 세트 원가 부담과 스마트폰 수요 둔화, 복수 고객사의 오더컷과 재고조정 가능성\",\"FC-BGA 증설에 투자가 앞서 들어가 감가상각이 늘어나는데 램프가 지연될 위험\",\"2026년의 극단적 주가 변동(장중 178.8만원에서 30.4만원). 수급과 심리가 펀더멘털과 크게 엇갈릴 수 있다.\",\"순차입금과 리스 부채를 확인하지 못했다. 재무 레버리지가 예상보다 크면 하방이 더 커진다.\"],\"versusAlternatives\":\"KODEX 200의 24개월 기준 시나리오는 +5.9%(하방 −11.4%, 상방 +18.5%)이고 현금은 +2.3%다. LG이노텍의 기준 시나리오는 +9.1%로 ETF보다 약 3%p 높다. 하지만 하방은 −44%로 ETF보다 약 4배 깊다. 이익 변동의 원천도 환율, 단일 고객, 아이폰 사이클로 집중되어 있다. 참고 포트폴리오는 이미 93.4%를 KODEX 200에 두고 있다. KODEX 200 안의 LG이노텍 비중은 시가총액 약 7.7조원 규모로 볼 때 0.3% 안팎으로 추정되지만, 패킷에는 확인된 비중이 없다. 직접 편입하면 ETF 대비 기대 초과수익이 작은데 비해 개별 위험이 크게 늘어난다. 동종 기업과 비교하면 이 회사는 더 싸다. 이수페타시스의 이익수익률은 3.8%인데 LG이노텍은 8.6%다. 그러나 이 싼 가격은 이익의 질(환율 시차, 고객 협상력)을 반영한 것이다.\",\"status\":\"OBSERVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"2026년 9월 말 순차입금(차입금 − 현금성자산)과 리스 부채를 DART 3분기 보고서로 확인한다(이번 분석에서 확인하지 못함)\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-01-31\"},{\"text\":\"FY2025 결산 DPS 1,880원과 배당성향 14.49%를 DART 현금배당결정 공시로 확인한다(이번에는 2차 원천으로만 확인)\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-01-31\"},{\"text\":\"2026년 4분기 영업이익이 증권사 추정 1,680~1,849억원 범위에 드는지, 그리고 2027년 가이던스와 FC-BGA 서버 기판 매출이 나오는지\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-01-31\"},{\"text\":\"2027년 하반기 서버용 FC-BGA 매출이 본격화되는지와 선수금 LTA 금액이 공시되는지\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-10-31\"}],\"cluster\":\"KR_APPLE_SUPPLY_CHAIN / 스마트폰 부품·기판\",\"horizon\":\"24M\",\"validUntil\":\"2027-01-31\",\"nextEvent\":{\"date\":\"2027-01-27\",\"event\":\"2026년 4분기 및 연간 잠정실적 발표(예상일, 전년 발표일 1월 26~27일 기준)\"},\"sources\":[{\"title\":\"LG이노텍 2026년 3분기 보고서(연결) 접수번호 20261112000323\",\"url\":\"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000323\",\"publisher\":\"DART\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"LG이노텍 연결재무제표기준영업(잠정)실적(공정공시) 2026.10.27\",\"url\":\"https://www.chickstockfi.com/disclosures/20261027800388\",\"publisher\":\"치킨스탁(DART 공시 집계)\",\"published\":\"2026-10-27\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG Innotek Q3 net down 25.8% on fluctuating exchange rate\",\"url\":\"https://www.koreatimes.co.kr/business/companies/20261027/lg-innotek-q3-net-down-258-on-fluctuating-exchange-rate\",\"publisher\":\"The Korea Times\",\"published\":\"2026-10-27\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG이노텍, 3분기 매출 18.6%↑영업익은 53.4% 급감\",\"url\":\"https://www.businesskorea.co.kr/news/articleView.html?idxno=279787\",\"publisher\":\"Businesskorea\",\"published\":\"2026-10-27\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG Innotek target price cut 40% as earnings outlook lowered\",\"url\":\"https://en.fnnews.com/news/202610280823108470\",\"publisher\":\"Financial News\",\"published\":\"2026-10-28\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG이노텍, 3분기 이어 4분기도 실적 부진 전망… 목표가↓-SK\",\"url\":\"https://kr.investing.com/news/stock-market-news/article-2144567\",\"publisher\":\"인포스탁데일리/Investing.com\",\"published\":\"2026-10-28\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"영업이익 '반토막' LG이노텍, 환율 한파+수요 우려···'잔혹한 겨울'\",\"url\":\"https://www.koreastocknews.com/news/articleView.html?idxno=121974\",\"publisher\":\"증권경제신문\",\"published\":\"2026-10-28\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"4분기엔 나아지나 기대했더니…이익 전망 56% 깎인 종목 (DB증권 추정 인용)\",\"url\":\"https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202610280002\",\"publisher\":\"한국경제TV\",\"published\":\"2026-10-28\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG이노텍, 2026년 EPS 23.6% 하향…그래도 중장기 비중확대\",\"url\":\"https://www.pinpointnews.co.kr/news/articleView.html?idxno=492628\",\"publisher\":\"핀포인트뉴스\",\"published\":\"2026-10-05\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG이노텍 30만4000원…카메라모듈 계절성에 7.18% 하락\",\"url\":\"https://www.job-post.co.kr/news/articleView.html?idxno=236190\",\"publisher\":\"잡포스트\",\"published\":\"2026-11-03\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"'주가 반토막' LG이노텍…증권가 \\\"아이폰·FC-BGA 성장 기대\\\"\",\"url\":\"https://daily.hankooki.com/news/articleView.html?idxno=1383461\",\"publisher\":\"데일리한국\",\"published\":\"2026-07-07\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"‘카메라 부품사’ 낙인 지운 LG이노텍 주가, 6개월새 26만원→140만원 수직 상승\",\"url\":\"https://kr.investing.com/news/stock-market-news/article-1966160\",\"publisher\":\"알파경제/Investing.com\",\"published\":\"2026-06-01\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG이노텍 2분기 영업익 2458억…전년比 2057% 급증\",\"url\":\"https://www.dailian.co.kr/news/view/1671314/\",\"publisher\":\"데일리안\",\"published\":\"2026-07-27\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG이노텍, 카메라·기판 힘입어 4분기 최대 매출…영업익은 컨센서스 하회 (2025년 실적)\",\"url\":\"https://www.ddaily.co.kr/page/view/2026012617031663131\",\"publisher\":\"디지털데일리\",\"published\":\"2026-01-26\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG이노텍 배당금 지급일·배당락일\",\"url\":\"https://etfshopping.com/stock/011070/dividend\",\"publisher\":\"etfshopping\",\"published\":\"2026-01-26\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"1) 순차입금, 현금, 리스 부채를 확인하지 못했다. 그래서 netCashPerShare는 null로 두었고 P/E는 이자비용을 뺀 뒤의 EPS로 계산했다. 2) 2026년 1·2분기 영업이익(2,953억원, 2,458억원)과 순이익(2,291억원, 1,697억원)은 2차 원천과 집계 사이트의 값이다. 2025년 4분기 영업이익 약 3,248억원은 패킷의 TTM 9,607억원에서 역산한 값이다. 3) 2027~2029년 이익과 배당은 모두 분석가의 가정이다. 2027년 증권사 영업이익 추정치는 1.08~1.15조원으로 흩어져 있다. 4) FY2025 DPS 1,880원은 2차 원천이다. 기사마다 다른 값(2,090원)이 섞여 있다. 5) 6월 고점은 기사마다 153만원(종가), 178.8만원, 181.4만원으로 다르다. 6) 선수금 LTA의 존재와 조건은 언론 보도로만 확인했다. 7) 영업이익에서 순이익으로 바뀌는 비율이 0.46(2025년)에서 0.66(TTM)까지 크게 변해 EPS 추정 오차가 크다. 8) 패킷 기준 주식 수는 시가총액을 주가로 나눈 값으로 약 2,366만주다.\",\"changesVsPrior\":\"이전 판단(priorThesis)이 없는 첫 분석이다.\",\"discovery\":{\"routes\":[\"KR_EARNINGS_CHANGE (산업 내 백분위 80, earningsChangeToCap 4.33%)\",\"KR_VALUE (산업 내 earningsYield 백분위 90.9 = 8.59%, operatingCashYield 백분위 90.9 = 14.96%)\"],\"whyDiscovered\":\"이익 변화가 크게 잡힌 이유는 TTM 순이익 6,300억원이 전년 TTM 3,122억원보다 3,178억원 늘었기 때문이다. 이 증가의 대부분은 2025년 2분기의 비정상적 저점(영업이익 114억원)이 2026년 2분기의 2,458억원으로 바뀐 기저효과와 2026년 1분기 호실적에서 나왔다. 일회성 손익은 확인되지 않았지만 지속되는 개선도 아니다. 2026년 3분기에는 이미 영업이익이 전년 대비 53% 줄었고, 4분기도 전년 대비 감소가 예상된다. 따라서 앞으로의 TTM 이익 변화는 마이너스로 돌아설 가능성이 높다. 이익수익률 8.6%는 상반기 호실적이 들어간 TTM 순이익 기준이다. 4분기 추정치(약 1,700~1,850억원)를 반영한 2026년 연간 순이익 약 6,100억원으로 보면 약 8.0%이고, 2027년 추정으로 보면 약 9.5%다. 영업현금 수익률 15%에는 운전자본 변동이 들어 있다. 설비투자 7,371억원을 빼면 FCF 수익률은 4.7%로 내려간다. 이 정량 순위는 하락 후 가격이 이익 대비 싸졌다는 신호다. 이익의 질과 지속성은 별도 판단이 필요하다.\"},\"knowledgeApplied\":[],\"valueWithoutRerating\":\"오늘의 배수 10.5배(FY2027 EPS 30,700원 기준)를 유지한다고 가정한다. 기준 시나리오의 FY2029 EPS 34,500원에 적용하면 362,250원이 되고, 배당 8,000원을 더하면 24개월 수익률은 +14.5%다. KODEX 200 기준 시나리오 +5.9%보다 약 8.6%p 높다. 반면 이익이 2027년 추정 수준(영업이익 약 1.1조원, EPS 약 31,600원)에서 멈추면 결과가 달라진다. 이때는 10.5배 × 31,600원 = 331,800원에 배당 8,000원을 더해 수익률 +5.0%가 되어 ETF와 비슷하거나 약간 낮다. 결국 배수가 오르지 않는다면 ETF보다 나으려면 2027년 이후에도 영업이익이 성장해야 한다. 그 성장은 FC-BGA 매출화에 달려 있다.\",\"peerComparison\":\"패킷의 동종 기업과 같은 지표로 비교했다. 이익수익률(TTM)은 LG이노텍 8.6%, 이수페타시스(007660, AI 서버용 PCB) 3.8%, 두산(000150, 전자소재 CCL 포함) 7.0%, 가온전선(000500) 1.0%다. 12-1 모멘텀은 LG이노텍 +37.6%, 이수페타시스 −41.5%, 두산 +1.7%, 가온전선 +205%다. LG이노텍이 가장 싸다. 이유는 매출의 85%가 단일 고객의 카메라 모듈이라는 데 있다. 이 사업은 환율 시차와 판가 인하 압력으로 영업이익률이 1.5~4%대에 머문다. 반면 이수페타시스는 AI 서버 기판 순수 사업자라 성장 프리미엄을 받는다. LG이노텍의 FC-BGA는 같은 AI 기판 수요에 노출되어 있다. 하지만 2030년 목표가 1조원으로 매출의 약 4% 수준이어서 아직 연결 이익을 좌우하지 못한다. 따라서 싸게 거래되는 것은 대체로 정당하다. 할인이 해소되려면 기판 비중이 커지는 것이 확인되어야 한다. 카메라 모듈의 직접 경쟁사인 삼성전기는 패킷에 지표가 없어 같은 지표로 비교하지 못했다.\"}",
+ "rawResponseSha256": "1ae51a8a25dab82dc07839b9abaf320d7944f6c8844f1c28973e75c49fb1e842",
+ "runner": "claude-cli headless, web tools only, turns=19, reportedCostUsd=0.9030241000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T15:40:30+00:00",
+ "ticker": "011070.KS",
+ "valid": true
+}

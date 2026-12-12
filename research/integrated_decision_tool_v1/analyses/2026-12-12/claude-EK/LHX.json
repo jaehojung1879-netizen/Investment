@@ -1,0 +1,483 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "요격·장거리 정밀무기 재고 소진(우크라이나, 중동) → PAC-3·THAAD 증산 계약 → 로켓모터 수주(3분기 Missile Solutions 수주/매출 11.8배, PAC-3·THAAD 추진체 수주 약 110억 달러) → 2027년 PAC-3 모터 인도 두 배, THAAD 세 배(경영진) → 매출 성장 8% 내외. 다만 증산 설비투자와 401(k) 현금 지급 전환 때문에 2028년 FCF 목표가 35억 달러에서 30억 달러로 내려가 이익 성장이 FCF로 바로 이어지지 않는다. 주당 FCF는 자사주 매입으로만 늘어나는 구조.",
+  "changesVsPrior": "이전 판단(priorThesis) 없음. 첫 분석. 검증 오류를 고쳐 다시 낸 출력: 공개일을 확인할 수 없는 GuruFocus NOC 페이지를 출처에서 뺐고, NOC 비교 수치를 참고치로 낮춰 표시했다. 숫자, 시나리오, status는 그대로다.",
+  "cluster": "US_DEFENSE_PRIME",
+  "conditions": [
+   {
+    "by": "2027-01-31",
+    "text": "하방이 SPY보다 크다(bear −20.6% 대 −8.9%). 따라서 전체 비중이 아니라 축소 비중(예: 자본의 2~3% 이내)만 타당하다. 축소 비중 보유에는 사실 확인이 남아 있지 않다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "2028 프레임워크(FCF 30억 달러, 세그먼트 마진 약 16%)는 2차 원천(실적 발표 녹취 요약)으로만 확인했다. 3분기 투자자 슬라이드 또는 8-K 원문으로 확인한다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02-15",
+    "text": "2027 가이던스(EPS, FCF, 설비투자)가 4분기 실적에서 공개된다. 기준 시나리오의 2027 EPS 13.65달러와 비교한다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "FAA 지상정지 조사 결과와 L3Harris 책임 여부, 그에 따른 계약상 조치",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-09-30",
+    "text": "2027년 중반 MSL IPO 재검토 결과(가격, 국방부 전환 후 LHX 지분)",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 22.2,
+   "metric": "순부채를 더한 P/E = (주가 + 순부채/주) / 컨센서스 EPS",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 13.65,
+   "requiredToMatchEtf": "24개월 SPY 기준 시나리오 수익률 +8.4%를 내려면 2028-12 주가가 약 277.7달러여야 한다(배당 누적 약 10.5달러 포함). 기간 말 순부채 −30달러/주 가정에서 EPS × 배수 = 307.7이 필요하다. 오늘의 순부채 포함 배수 22.2배를 유지하면 FY2029 EPS 13.9달러면 충분하다. 이는 2027 컨센서스 13.65달러에서 사실상 성장이 없는 수준이다. 배수가 20.5배로 내려가면 15.0달러(2027년 이후 연 약 4.9% 성장), 18배로 내려가면 17.1달러(연 약 12%)가 필요하다. 단순 P/E로는 현재 19.5배(265.89/13.65)."
+  },
+  "currentState": "[1차 원천 확인] 3분기(2026-10-02 종료) 실적: 매출 60.6억 달러(+7%, 유기적 +9%), 영업이익률 13.0%, 세그먼트 마진 15.9%, GAAP EPS 3.28달러(+33%), FCF 12.6억 달러(연초 이후 18.4억), 수주 193억 달러(수주/매출 3.2배), 백로그 532억 달러. 2026년 가이던스: 매출 235~237억 달러, GAAP EPS 12.25~12.35달러(상향, 상향분의 절반은 이자비용 감소), FCF 30억 달러 유지, 설비투자 약 6억 달러. 총부채 약 110억 달러, 현금 24.7억 달러와 단기투자 5.5억 달러. 4분기에 부채 8억 달러 상환 예정. [2차 원천] 2028년 프레임워크: 유기적 성장 8% 유지, 세그먼트 마진 약 16%(종전 16.3%), FCF 30억 달러(종전 35억). MSL IPO는 2026년 7월 2027년 중반으로 연기됐고, 그 다음 날 주가가 두 자릿수 하락. 2026-11-13 FAA 전국 지상정지 사태 때 교통장관이 L3Harris를 원인 후보로 지목했고, 회사는 자사 기술자의 관여를 부인. 주가는 52주 범위 232~379달러 중 265.89달러로, 200일 이동평균 296달러보다 낮다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "설비투자는 2026년 약 6억 달러(매출의 약 2.5%, 3분기 3%는 경영진도 '역사적으로 높다'고 표현)이고, 미사일 생산능력 투자는 총 약 30억 달러(약 25%는 공급망 투자, 아칸소 대형 로켓모터 시설로 생산능력 6배)로 2027~2028년에 집중된다. 이것이 2028년 FCF 목표 하향의 한 원인이다. 401(k)를 신주 대신 현금 약 2.5억 달러로 출연해 희석은 줄지만 FCF가 그만큼 감소한다. MSL IPO 시 국방부 전환우선주(10억 달러)가 보통주로 전환되고 워런트가 있어 LHX의 MSL 지분은 80%를 조금 넘는 수준으로 희석된다(연결 유지, 비지배지분만큼 귀속 이익 감소). 희석 주식 수는 3분기 186.9백만 주. 경영진은 2028년까지 투자와 배당 후 초과현금이 50억 달러를 넘는다고 제시하지만, 자사주 매입은 자본배분 우선순위 4위다.",
+  "discovery": {
+   "routes": [
+    "US_VALUE"
+   ],
+   "whyDiscovered": "freeCashYield 7.4%(업종 94백분위)와 operatingCashYield 8.5%(업종 86백분위)로 발견됐다. 이 값은 TTM OCF 41.85억 달러(2025년 4분기 약 19.6억 + 2026년 1~3분기 22.2억)에서 설비투자 5.44억 달러를 뺀 것이다. 2025년 4분기 OCF가 컸던 것은 계절성과 운전자본 회수 때문으로 보이며, 경상적인 연간 수준은 2026 가이던스인 OCF 약 36억, FCF 30억 달러(수익률 약 6.0%)다. 주식으로 출연한 401(k)와 주식보상을 빼면 소유주 기준은 약 5.3~5.5%다. 2025년 사업 매각 대금(CAS 등 8.31억 달러)은 투자활동으로 분류돼 OCF에는 들어가지 않는다. 즉 업종 내 순위는 실제보다 1~1.5%포인트 부풀려져 있다. 전망 기준 6%도 SPY보다는 높지만, 2028년까지 FCF가 늘지 않는다는 회사 프레임 때문에 '싼 FCF'의 절반은 성장이 없는 FCF다."
+  },
+  "evidenceSufficiency": "SUFFICIENT",
+  "expectationGap": "시장은 'FCF가 늘지 않는 성장'과 MSL IPO 연기, FAA 사태 같은 신뢰성 이슈로 배수를 낮췄다. 반면 미사일 수요 증거(Missile Solutions 수주/매출 11.8배, 백로그 +47%, PAC-3·THAAD 인도 증가)는 1차 원천으로 확인된다. 갭이 생길 수 있는 곳은 2029년 이후다. 2028년까지 들어가는 증산 설비투자가 끝나면 FCF가 이익 성장을 따라잡아야 하는데, 시장이 이를 할인하고 있다면 기간 말에 FY2029 NTM 기준으로 재평가될 여지가 있다. 반대로 시장이 옳다면 증산 계약(고정가격 비중) 마진이 12%대에 머물고 FCF 전환이 늦어진다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-01 4분기 실적 발표",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "FY2026 FCF(회사 정의, 자산매각 대금 제외)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "L3Harris 4분기 실적 발표(8-K/IR)",
+    "threshold": 2800000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "분기 전사 세그먼트 영업이익률",
+    "observed": 15.9,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-10-02",
+    "onCross": "REVIEW",
+    "source": "L3Harris 분기 실적 발표",
+    "threshold": 15.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "총 백로그",
+    "observed": 53200000000,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-10-02",
+    "onCross": "REVIEW",
+    "source": "L3Harris 분기 실적 발표",
+    "threshold": 48000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD"
+   },
+   {
+    "checkAt": "2027-01 4분기 실적 발표",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "FY2027 EPS 가이던스 중간값",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "L3Harris 4분기 실적 발표의 2027 가이던스",
+    "threshold": 13.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD/주"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "분기 유기적 매출 성장률(전년 대비)",
+    "observed": 9.0,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-10-02",
+    "onCross": "REVIEW",
+    "source": "L3Harris 분기 실적 발표",
+    "threshold": 4.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 공시",
+    "comparator": ">",
+    "id": "F6",
+    "metric": "분기 희석 가중평균 주식 수",
+    "observed": 186900000,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-10-02",
+    "onCross": "REVIEW",
+    "source": "L3Harris 10-Q/10-K",
+    "threshold": 190000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "주"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "PAC-3·THAAD 인도 증가가 Missile Solutions 매출과 마진에 실제로 나타나는지, 그리고 2027년 중반 MSL IPO 재검토 결과를 확인하는 기간. 배수 회복보다는 이익 성장 확인 구간.",
+   "24": "최적 기간. FY2029 NTM이 증산 설비투자가 끝난 뒤의 이익과 FCF를 반영하기 시작한다. 기준 시나리오 +15%로 SPY 기준(+8.4%)보다 높지만 하방 −21%(SPY −8.9%)도 더 크다.",
+   "36": "증산 설비투자가 끝나는 2029년 이후 FCF가 30억 달러를 넘어 늘어야 논거가 완성된다. 국방예산 주기 정점 위험도 커진다.",
+   "6": "2027년 1월 4분기 실적과 2027 가이던스, 그리고 FY2027 예산·임시예산 결과가 주가를 좌우한다. FCF 30억 달러 달성 여부와 2027 EPS 가이던스가 컨센서스 13.65달러보다 높은지가 핵심. 방향성 판단은 어렵다.",
+   "60": "방산 예산 주기 하나를 넘는 기간이라 예측력이 낮다. 로켓모터 과점 유지와 신규 진입자 위협이 핵심 변수."
+  },
+  "industryMethod": "GENERIC를 방산 원청 업체에 맞게 적용함. 기준 지표는 회사 기준 희석 EPS(2026년부터 회사가 GAAP EPS로 가이던스를 주고, 컨센서스 'normalized' EPS 12.33이 GAAP 가이던스 12.25~12.35와 일치)와 '순부채를 더한 P/E', 즉 (주가+순부채/주)/NTM EPS. FCF(회사 정의, 2026년 3분기부터 자산매각 대금 제외)와 수주잔고로 교차 검증함. 계약 구조(cost-plus 대 fixed-price)와 예산 주기를 함께 봄. 일률 DCF는 쓰지 않음.",
+  "industryStructure": "미국 방산 원청은 소수 과점이다(LMT, RTX, NOC, GD, LHX). 고체 로켓모터는 사실상 LHX(Aerojet)와 NOC 두 곳만 대형 공급자이고, 신규 진입자(Anduril, Ursa Major, X-Bow 등)는 아직 소규모다. 이 때문에 국방부가 MSL에 10억 달러 전환우선주를 직접 투자했다(2026-04-23 종결, IPO 시 보통주 전환, 워런트 포함). 고객 협상력은 강하고, 고정가격 개발 계약에서 손실이 날 위험이 상존한다.",
+  "knowledgeApplied": [],
+  "mechanism": "미국 국방부와 동맹국 예산 → 다년 계약 수주(잔고) → 몇 년에 걸쳐 매출 인식. 이익의 원천은 세 가지. (1) Communications & Spectrum Dominance: 전술 무선과 전자전, 3분기 세그먼트 마진 25.2%. (2) Space & Mission Systems: 위성, 미사일 경보·추적 위성, ISR 기체 개조, 마진 10.9%. (3) Missile Solutions: 옛 Aerojet Rocketdyne의 고체 로켓모터(PAC-3, THAAD, GMLRS, SM 계열), 마진 12.0%. 미사일 쪽은 공급 병목 자산이라 수요가 늘면 물량 레버리지가 생기지만, 생산능력을 늘리는 데 약 30억 달러의 설비투자가 먼저 들어간다.",
+  "name": "L3Harris Technologies, Inc.",
+  "nextEvent": {
+   "date": "2027-01-29",
+   "event": "2026년 4분기 실적과 2027 가이던스 발표(날짜는 과거 관행 기준 추정, 회사 미확정)"
+  },
+  "peerComparison": "NOC(Northrop Grumman, 고체 로켓모터의 다른 대형 공급자이자 우주 미사일 경보 경쟁자): 2027 EPS 컨센서스 약 30.07달러(Yahoo, 2차)에 단순 P/E 약 18.4배(가격 약 553달러, 가격 시점 불확실, 참고치). LHX는 2027 EPS 13.65달러에 단순 P/E 19.5배로 약 1배 비싸다. LHX가 나은 점: 미사일 증산 레버리지(Missile Solutions 수주/매출 11.8배, 2027년 PAC-3 모터 2배, THAAD 3배)와 레버리지 하락(4.3배→1.9배)에 따른 이자비용 감소가 EPS 성장(2027 컨센서스 +10.7%)을 끌어올린다. LHX가 못한 점: 2028년까지 FCF가 30억 달러에서 정체되고, FAA 사건과 MSL IPO 연기 같은 실행·신뢰성 이슈가 있으며, 세그먼트 마진(약 16%)의 질을 놓고 일회성 논란(기초 마진 약 15.5%)이 있다. NOC의 EPS 성장률과 FCF 수익률은 이번 분석에서 확인하지 못했다.",
+  "priceRef": {
+   "close": 265.89,
+   "currency": "USD",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "현재 가격은 FY2027 EPS 13.65달러에 단순 P/E 약 19.5배를 반영한다(순부채 포함 약 22.2배). 연 7~9% 매출 성장, 세그먼트 마진 약 16% 유지, 이자비용 감소, 소폭 자사주 매입으로 2027~2029년 EPS가 연 8~10% 늘어난다는 컨센서스 경로를 대체로 믿되, 2028년까지 FCF가 30억 달러 수준에서 늘지 않는다는 점을 반영해 배수를 52주 고점(379달러 무렵, 단순 P/E 약 28배 수준)에서 깎은 상태다.",
+  "risks": [
+   "FCF 정체: 2028년 FCF 목표가 30억 달러로 하향돼 2026년 수준과 같음. 이익 성장이 주당 현금으로 이어지는 시점이 2029년 이후로 밀린다",
+   "증산 고정가격 계약의 실행 위험. 3분기 Missile Solutions 마진 12.0%(−30bp, 믹스 영향)",
+   "FAA 통신망 사건(2026-11-13 전국 지상정지): 교통장관이 원인 후보로 지목하고 '무능' 여부를 조사. 회사는 관여를 부인. 조사 결과에 따라 계약상 불이익이나 평판 비용 가능",
+   "MSL IPO가 2027년 중반으로 연기됐고, 회사는 상장이 의무가 아니라고 언급. 상장 시 국방부 전환과 워런트로 지분이 희석된다",
+   "국방예산 증가율 둔화, 장기 임시예산, 2027년 이후 예산 재배분 위험",
+   "EPS 정의 변경 가능성(GAAP 단일 보고 전환)으로 과거 배수와의 비교가 부정확함",
+   "자사주 매입이 자본배분 우선순위 4위라 주당 지표 개선 폭이 제한될 수 있음"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "미사일 증산 설비투자 초과, 고정가격 프로그램 손실로 세그먼트 마진이 약 15%로 하락. 2027년 이후 국방예산 증가율 둔화와 장기 임시예산. FAA 통신 계약 관련 신뢰성 비용. MSL IPO 무산 또는 저가 상장. FY2029 EPS 14.0달러(2027 컨센서스 대비 연 약 1%). 순부채 약 68억 달러 / 184백만 주. 배당은 분기 1.25~1.30달러.",
+    "cumulativeDistributionsPerShare": 10.2,
+    "horizonMonths": 24,
+    "impliedPrice": 201.0,
+    "impliedTotalReturn": -0.2057,
+    "metric": "희석 EPS(회사 기준, 순부채 포함 P/E 적용)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 14.0,
+    "multiple": 17.0,
+    "multipleBasis": "순부채 포함 P/E 17배(단순 P/E 약 14.4배). 2022~2023년 방산 배수 저점권과 증산기 고정가격 손실이 겹친 경우를 가정한 ANALYST_HYPOTHESIS. 회사가 2026년부터 EPS 정의를 바꿨을 가능성이 있어 과거 조정 EPS 배수와 정확히 비교할 수는 없다.",
+    "name": "bear",
+    "netCashPerShare": -37.0
+   },
+   {
+    "assumptions": "매출 연 약 7%(2029년 약 289억 달러), 순이익률 약 9.9% 유지, 2027 EPS 13.65(컨센서스) → 2028 약 14.8 → 2029 15.9. 2027~2028년 FCF 합계 약 61억 달러에서 배당 약 20억을 지급하고, 자사주 매입 약 25억(주식 수 약 180백만 주)과 부채 상환 약 16억에 사용. 기간 말 순부채 약 54억 달러. 배당은 2027년 분기 1.30달러, 2028년 1.33달러. MSL IPO는 2027년 중반 이후로 가정하고 숫자에 넣지 않음.",
+    "cumulativeDistributionsPerShare": 10.5,
+    "horizonMonths": 24,
+    "impliedPrice": 295.95,
+    "impliedTotalReturn": 0.1525,
+    "metric": "희석 EPS(회사 기준, 순부채 포함 P/E 적용)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 15.9,
+    "multiple": 20.5,
+    "multipleBasis": "순부채 포함 P/E 20.5배(단순 P/E 약 18.6배). 현재 22.2배보다 낮게 잡았고, 대형 방산 동종인 NOC의 2027 EPS 기준 단순 P/E 약 18.4배(가격 시점 불확실, 2차 원천)와 비슷한 수준. ANALYST_HYPOTHESIS.",
+    "name": "base",
+    "netCashPerShare": -30.0
+   },
+   {
+    "assumptions": "PAC-3와 THAAD 물량 증가에 고정비 레버리지가 더해져 Missile Solutions 마진이 14% 이상, 우주 미사일 경보·방어 트랜치 수주가 확대되고, 세그먼트 마진은 16.5% 이상. FY2029 EPS 17.0달러(연 약 11.6%). MSL IPO 대금 일부로 부채 상환. 순부채 약 40억 달러 / 178백만 주.",
+    "cumulativeDistributionsPerShare": 10.6,
+    "horizonMonths": 24,
+    "impliedPrice": 368.5,
+    "impliedTotalReturn": 0.4258,
+    "metric": "희석 EPS(회사 기준, 순부채 포함 P/E 적용)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 17.0,
+    "multiple": 23.0,
+    "multipleBasis": "순부채 포함 P/E 23배(단순 P/E 약 21.6배). 2025년 방산 재평가 구간과 52주 고점 대비 낮은 수준. MSL이 상장돼 로켓모터 희소가치가 드러나면 지주 할인이 줄어든다고 가정. ANALYST_HYPOTHESIS.",
+    "name": "bull",
+    "netCashPerShare": -22.5
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 3000000000,
+   "basis": "2026 가이던스(1차, 2026-10-29). 주당 약 16.0달러(희석 주식 약 187백만 주), 시가총액 약 497억 달러 대비 6.0%. 401(k) 주식 출연(연 약 2.5억 달러, 비현금)과 주식보상을 빼면 실질 소유주 FCF 수익률은 약 5.3~5.5%. 회사는 2027년부터 401(k)를 현금으로 출연한다. 패킷의 freeCashYield 7.4%는 TTM OCF 41.85억 달러(2025년 4분기 대규모 OCF 포함) 기준이라 전망 기준보다 높게 나온다. 배당은 분기 1.25달러(연초 이후 지급 7.04억 달러 ÷ 187.5백만 주 ÷ 3에서 도출), 수익률 약 1.9%.",
+   "metric": "2026년 회사 정의 FCF(OCF 약 36억 − 설비투자 약 6억, 자산매각 대금 제외)",
+   "unit": "USD"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-10-29",
+    "publisher": "L3Harris Investor Relations",
+    "title": "L3Harris Delivers Record Backlog and Strong Third-Quarter Results",
+    "url": "https://investors.l3harris.com/news/news-details/2026/L3Harris-Delivers-Record-Backlog-and-Strong-Third-Quarter-Results/default.aspx"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-01-13",
+    "publisher": "L3Harris via Business Wire",
+    "title": "L3Harris Accelerates 'Arsenal of Freedom' with Creation of a New Missile Solutions Company",
+    "url": "https://www.businesswire.com/news/home/20260113856220/en/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-04-23",
+    "publisher": "L3Harris",
+    "title": "L3Harris closes $1B investment from Department of War in Missile Solutions",
+    "url": "https://l3harris.com/newsroom/press-release/2026/04/l3harris-closes-1b-investment-department-war-missile-solutions"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-04-29",
+    "publisher": "L3Harris via Business Wire",
+    "title": "L3Harris Announces Confidential Submission of Draft Registration Statement for Proposed IPO of Missile Solutions Business",
+    "url": "https://secure.businesswire.com/news/home/20260429735410/en/L3Harris-Announces-Confidential-Submission-of-Draft-Registration-Statement-for-Proposed-Initial-Public-Offering-of-Missile-Solutions-Business"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-29",
+    "publisher": "TradingKey",
+    "title": "L3Harris Technologies (LHX) Q3 2026 Earnings Call: Record Backlog and Higher Guidance (transcript)",
+    "url": "https://www.tradingkey.com/news/transcripts/262254114-tradingkey"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-07",
+    "publisher": "Breaking Defense",
+    "title": "L3Harris postpones missile unit IPO until mid-2027",
+    "url": "https://breakingdefense.com/2026/07/l3harris-postpones-missile-unit-ipo-until-mid-2027/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-10",
+    "publisher": "The Motley Fool",
+    "title": "Defense Stocks Jumped 7% in a Week. 2 I'd Still Buy Before the New Congress Is Seated.",
+    "url": "https://www.fool.com/investing/2026/12/10/defense-stocks-jumped-7-week-id-still-buy-boeing-l3harris-before-new-congress/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-12 (실시간 페이지)",
+    "publisher": "Yahoo Finance",
+    "title": "L3Harris Technologies (LHX) Analyst Estimates",
+    "url": "https://finance.yahoo.com/quote/LHX/analysis/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12 (실시간 페이지)",
+    "publisher": "Yahoo Finance",
+    "title": "Northrop Grumman (NOC) Analyst Estimates",
+    "url": "https://finance.yahoo.com/quote/noc/analysis"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-14",
+    "publisher": "NPR/KUOW",
+    "title": "FAA blames Friday's ground stop on 'equipment issue' during telecoms network upgrade",
+    "url": "https://www.kuow.org/npr-news/2026-11-14/faa-blames-fridays-ground-stop-on-equipment-issue-during-telecoms-network-upgrade"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11",
+    "publisher": "Bloomberg Government",
+    "title": "Duffy Eyes Possible L3Harris 'Incompetence' in FAA Meltdown",
+    "url": "https://news.bgov.com/bloomberg-government-news/duffy-probing-possible-l3harris-incompetence-in-faa-meltdown"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "Missile Solutions 수주/매출 11.8배, PAC-3·THAAD 추진체 수주 약 110억 달러로 2027~2028년 물량이 이미 계약 백로그에 들어 있음(1차 원천)",
+   "부채 축소: 레버리지가 Aerojet 인수 후 4.3배에서 약 1.9배로 낮아졌고, 4분기 8억 달러 상환으로 이자비용이 줄어 EPS가 오른다",
+   "국방부가 MSL에 10억 달러를 직접 투자(2026-04-23 종결). 고객이 공급 병목 자산의 존속과 확대를 지지한다는 신호",
+   "우주 미사일 경보·방어 5개 트랜치 모두에 원청으로 참여, 3분기 9.55억 달러 수주",
+   "2026 매출·EPS 가이던스 상향, 국제 방산 매출 +18%",
+   "주가가 200일 이동평균보다 낮고 52주 고점 대비 약 30% 하락해 FCF 수익률이 약 6%(회사 정의)"
+  ],
+  "structuralVsCyclical": "방산 수요는 경기 순환보다 예산·지정학 주기에 따라 움직인다. 미사일·탄약 재고 재건과 우주 기반 미사일 경보 투자는 다년 구조적 수요로 본다(백로그 532억 달러, 전년 대비 +47%). 반면 의회 예산 주기, 임시예산(CR), 2027년 이후 국방예산 증가율 둔화 가능성은 순환 요인이다. 마진은 정점이 아니다. 세그먼트 마진은 16% 초반이고 CFO가 말한 일회성 제외 기초 마진은 약 15.5%이며, 회사는 2028년 목표도 16.3%에서 약 16%로 낮췄다.",
+  "ticker": "LHX",
+  "uncertainty": "(1) FY2028·FY2029 EPS 컨센서스를 찾지 못했다. 시나리오의 2028·2029 EPS는 2027 컨센서스(13.65달러, Yahoo 19명, 범위 13.14~14.08)에 회사의 유기적 성장 8%와 마진 약 16% 프레임을 적용한 분석가 추정이다. (2) 2026년부터 회사 EPS가 GAAP 기준이고 무형자산 상각 조정이 빠졌는지 확인하지 못해, 과거 조정 EPS 기반 배수 범위와 정확히 비교할 수 없다. 배수 근거는 모두 ANALYST_HYPOTHESIS. (3) 2028 FCF 30억 달러와 세그먼트 마진 약 16%는 녹취 요약(2차)으로만 확인했고 슬라이드 원문은 읽지 못했다. (4) 2026년 말 순부채 약 70억 달러는 '부채 110억 − 4분기 상환 8억 − 연말 현금 32억'(경영진 전망, 2차)으로 계산한 값이다. (5) NOC의 2027 EPS 컨센서스(약 30.07달러)는 Yahoo 추정치 페이지(2차) 값이고, 주가 약 553달러와 단순 P/E 약 18.4배는 가격 시점을 특정하지 못한 값이다. 공개일을 확인할 수 없어 기준일 규칙(asOf 이후 정보 금지)에 맞는지 보장되지 않는 원천(GuruFocus NOC 페이지)은 출처에서 뺐다. 따라서 NOC 배수는 참고치로만 쓰고, 기준 시나리오 배수(20.5배)의 근거는 ANALYST_HYPOTHESIS다. (6) FAA 사건의 책임 소재는 조사 중이다. (7) 배당 분기 1.25달러는 1차 원천의 지급 총액에서 도출했고, 선언 공시를 직접 확인하지는 않았다. (8) 패킷 peers(WAB, FERG, DAL)는 방산 동종이 아니라 비교에 쓰지 않았다.",
+  "validUntil": "2027-01-31",
+  "valueWithoutRerating": "오늘의 순부채 포함 배수 22.2배(단순 P/E 19.5배)를 그대로 두고 기준 EPS 경로(FY2029 15.9달러)와 기간 말 순부채 −30달러/주를 적용하면 기간 말 가격은 15.9 × 22.2 − 30 = 323.0달러, 배당 10.5달러를 더해 24개월 총수익 약 +25.4%로 SPY 기준 +8.4%를 크게 넘는다. 배수를 20.5배로 낮춰도 +15.3%다. 배수 확대 없이 EPS 성장(연 약 8%)과 부채 감소만으로 ETF를 앞서는 구조이며, 손익분기점은 FY2029 EPS 약 13.9달러(현재 배수 유지 시)다.",
+  "versusAlternatives": "24개월 기준 시나리오에서 LHX +15.3% 대 SPY +8.4%, QQQ +9.0%, SPMO +6.9%, 현금 +3.4%. 하방은 LHX −20.6% 대 SPY −8.9%, QQQ −11.3%. 기준 경로의 초과수익은 약 7%포인트이지만 단일 종목 하방이 SPY의 2배 이상이다. LHX는 S&P 500 시가총액 비중이 약 0.08% 수준(추정, 패킷 fundConstituentWeights 비어 있음)이라 SPY 70% 보유분을 통한 간접 노출은 포트폴리오의 약 0.06%로 미미하다. SPMO는 12-1 모멘텀이 음수(업종 20백분위)인 LHX를 담고 있을 가능성이 낮다. 따라서 직접 보유하면 사실상 전액이 새 노출이 된다. 방산 대안 대비로는 단순 P/E 19.5배로 NOC(약 18.4배, 2차 원천)보다 약간 비싸지만, 로켓모터 증산 물량 레버리지와 부채 축소에 따른 EPS 효과가 더 크다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "72e5f7c7c2d74617d248b0815c79c935fd37571ddbfbcc960cdfbdc1707c9a3e",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "SPY",
+    "QQQ",
+    "SPMO"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.08398524525354756,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.08867621440284718,
+     "bull": 0.18823653732558865,
+     "months": 24,
+     "ticker": "SPY"
+    },
+    {
+     "base": 0.09035080351646141,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.113281489789891,
+     "bull": 0.24730569051249252,
+     "months": 24,
+     "ticker": "QQQ"
+    },
+    {
+     "base": 0.0692715458264167,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.10279386035648413,
+     "bull": 0.16878315083938034,
+     "months": 24,
+     "ticker": "SPMO"
+    },
+    {
+     "base": 0.033575,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.017,
+     "bull": 0.0425,
+     "months": 24,
+     "ticker": "CASH_USD"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "US_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "operatingCashYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "GENERIC",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 265.89,
+    "currency": "USD",
+    "date": "2026-12-11",
+    "source": "yahoo chart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 30000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "SPY",
+      "weight": 0.700592
+     },
+     {
+      "ticker": "SPMO",
+      "weight": 0.199844
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "72e5f7c7c2d74617d248b0815c79c935fd37571ddbfbcc960cdfbdc1707c9a3e",
+  "industryMethod": "GENERIC",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "L3Harris Technologies, Inc.",
+  "priceRef": {
+   "close": 265.89,
+   "currency": "USD",
+   "date": "2026-12-11",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v5",
+  "ticker": "LHX"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records-noknowledge/LHX.json",
+  "fullRecordSha256": "e994945e7586b1434deda70749962fedaf6bfb66869452dac2f2e29bbecc5223",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "ca4602bef3d2e7e8b2ac8db7c4438d8411d8148d30ee70e5836d17002c4a9742",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"LHX\",\"name\":\"L3Harris Technologies, Inc.\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":265.89,\"currency\":\"USD\"},\"industryMethod\":\"GENERIC를 방산 원청 업체에 맞게 적용함. 기준 지표는 회사 기준 희석 EPS(2026년부터 회사가 GAAP EPS로 가이던스를 주고, 컨센서스 'normalized' EPS 12.33이 GAAP 가이던스 12.25~12.35와 일치)와 '순부채를 더한 P/E', 즉 (주가+순부채/주)/NTM EPS. FCF(회사 정의, 2026년 3분기부터 자산매각 대금 제외)와 수주잔고로 교차 검증함. 계약 구조(cost-plus 대 fixed-price)와 예산 주기를 함께 봄. 일률 DCF는 쓰지 않음.\",\"mechanism\":\"미국 국방부와 동맹국 예산 → 다년 계약 수주(잔고) → 몇 년에 걸쳐 매출 인식. 이익의 원천은 세 가지. (1) Communications & Spectrum Dominance: 전술 무선과 전자전, 3분기 세그먼트 마진 25.2%. (2) Space & Mission Systems: 위성, 미사일 경보·추적 위성, ISR 기체 개조, 마진 10.9%. (3) Missile Solutions: 옛 Aerojet Rocketdyne의 고체 로켓모터(PAC-3, THAAD, GMLRS, SM 계열), 마진 12.0%. 미사일 쪽은 공급 병목 자산이라 수요가 늘면 물량 레버리지가 생기지만, 생산능력을 늘리는 데 약 30억 달러의 설비투자가 먼저 들어간다.\",\"chain\":\"요격·장거리 정밀무기 재고 소진(우크라이나, 중동) → PAC-3·THAAD 증산 계약 → 로켓모터 수주(3분기 Missile Solutions 수주/매출 11.8배, PAC-3·THAAD 추진체 수주 약 110억 달러) → 2027년 PAC-3 모터 인도 두 배, THAAD 세 배(경영진) → 매출 성장 8% 내외. 다만 증산 설비투자와 401(k) 현금 지급 전환 때문에 2028년 FCF 목표가 35억 달러에서 30억 달러로 내려가 이익 성장이 FCF로 바로 이어지지 않는다. 주당 FCF는 자사주 매입으로만 늘어나는 구조.\",\"industryStructure\":\"미국 방산 원청은 소수 과점이다(LMT, RTX, NOC, GD, LHX). 고체 로켓모터는 사실상 LHX(Aerojet)와 NOC 두 곳만 대형 공급자이고, 신규 진입자(Anduril, Ursa Major, X-Bow 등)는 아직 소규모다. 이 때문에 국방부가 MSL에 10억 달러 전환우선주를 직접 투자했다(2026-04-23 종결, IPO 시 보통주 전환, 워런트 포함). 고객 협상력은 강하고, 고정가격 개발 계약에서 손실이 날 위험이 상존한다.\",\"structuralVsCyclical\":\"방산 수요는 경기 순환보다 예산·지정학 주기에 따라 움직인다. 미사일·탄약 재고 재건과 우주 기반 미사일 경보 투자는 다년 구조적 수요로 본다(백로그 532억 달러, 전년 대비 +47%). 반면 의회 예산 주기, 임시예산(CR), 2027년 이후 국방예산 증가율 둔화 가능성은 순환 요인이다. 마진은 정점이 아니다. 세그먼트 마진은 16% 초반이고 CFO가 말한 일회성 제외 기초 마진은 약 15.5%이며, 회사는 2028년 목표도 16.3%에서 약 16%로 낮췄다.\",\"currentState\":\"[1차 원천 확인] 3분기(2026-10-02 종료) 실적: 매출 60.6억 달러(+7%, 유기적 +9%), 영업이익률 13.0%, 세그먼트 마진 15.9%, GAAP EPS 3.28달러(+33%), FCF 12.6억 달러(연초 이후 18.4억), 수주 193억 달러(수주/매출 3.2배), 백로그 532억 달러. 2026년 가이던스: 매출 235~237억 달러, GAAP EPS 12.25~12.35달러(상향, 상향분의 절반은 이자비용 감소), FCF 30억 달러 유지, 설비투자 약 6억 달러. 총부채 약 110억 달러, 현금 24.7억 달러와 단기투자 5.5억 달러. 4분기에 부채 8억 달러 상환 예정. [2차 원천] 2028년 프레임워크: 유기적 성장 8% 유지, 세그먼트 마진 약 16%(종전 16.3%), FCF 30억 달러(종전 35억). MSL IPO는 2026년 7월 2027년 중반으로 연기됐고, 그 다음 날 주가가 두 자릿수 하락. 2026-11-13 FAA 전국 지상정지 사태 때 교통장관이 L3Harris를 원인 후보로 지목했고, 회사는 자사 기술자의 관여를 부인. 주가는 52주 범위 232~379달러 중 265.89달러로, 200일 이동평균 296달러보다 낮다.\",\"shareholderCash\":{\"metric\":\"2026년 회사 정의 FCF(OCF 약 36억 − 설비투자 약 6억, 자산매각 대금 제외)\",\"annualValue\":3000000000,\"unit\":\"USD\",\"basis\":\"2026 가이던스(1차, 2026-10-29). 주당 약 16.0달러(희석 주식 약 187백만 주), 시가총액 약 497억 달러 대비 6.0%. 401(k) 주식 출연(연 약 2.5억 달러, 비현금)과 주식보상을 빼면 실질 소유주 FCF 수익률은 약 5.3~5.5%. 회사는 2027년부터 401(k)를 현금으로 출연한다. 패킷의 freeCashYield 7.4%는 TTM OCF 41.85억 달러(2025년 4분기 대규모 OCF 포함) 기준이라 전망 기준보다 높게 나온다. 배당은 분기 1.25달러(연초 이후 지급 7.04억 달러 ÷ 187.5백만 주 ÷ 3에서 도출), 수익률 약 1.9%.\"},\"currentImplied\":{\"metric\":\"순부채를 더한 P/E = (주가 + 순부채/주) / 컨센서스 EPS\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":13.65,\"impliedMultiple\":22.2,\"requiredToMatchEtf\":\"24개월 SPY 기준 시나리오 수익률 +8.4%를 내려면 2028-12 주가가 약 277.7달러여야 한다(배당 누적 약 10.5달러 포함). 기간 말 순부채 −30달러/주 가정에서 EPS × 배수 = 307.7이 필요하다. 오늘의 순부채 포함 배수 22.2배를 유지하면 FY2029 EPS 13.9달러면 충분하다. 이는 2027 컨센서스 13.65달러에서 사실상 성장이 없는 수준이다. 배수가 20.5배로 내려가면 15.0달러(2027년 이후 연 약 4.9% 성장), 18배로 내려가면 17.1달러(연 약 12%)가 필요하다. 단순 P/E로는 현재 19.5배(265.89/13.65).\"},\"priceRequires\":\"현재 가격은 FY2027 EPS 13.65달러에 단순 P/E 약 19.5배를 반영한다(순부채 포함 약 22.2배). 연 7~9% 매출 성장, 세그먼트 마진 약 16% 유지, 이자비용 감소, 소폭 자사주 매입으로 2027~2029년 EPS가 연 8~10% 늘어난다는 컨센서스 경로를 대체로 믿되, 2028년까지 FCF가 30억 달러 수준에서 늘지 않는다는 점을 반영해 배수를 52주 고점(379달러 무렵, 단순 P/E 약 28배 수준)에서 깎은 상태다.\",\"expectationGap\":\"시장은 'FCF가 늘지 않는 성장'과 MSL IPO 연기, FAA 사태 같은 신뢰성 이슈로 배수를 낮췄다. 반면 미사일 수요 증거(Missile Solutions 수주/매출 11.8배, 백로그 +47%, PAC-3·THAAD 인도 증가)는 1차 원천으로 확인된다. 갭이 생길 수 있는 곳은 2029년 이후다. 2028년까지 들어가는 증산 설비투자가 끝나면 FCF가 이익 성장을 따라잡아야 하는데, 시장이 이를 할인하고 있다면 기간 말에 FY2029 NTM 기준으로 재평가될 여지가 있다. 반대로 시장이 옳다면 증산 계약(고정가격 비중) 마진이 12%대에 머물고 FCF 전환이 늦어진다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"설비투자는 2026년 약 6억 달러(매출의 약 2.5%, 3분기 3%는 경영진도 '역사적으로 높다'고 표현)이고, 미사일 생산능력 투자는 총 약 30억 달러(약 25%는 공급망 투자, 아칸소 대형 로켓모터 시설로 생산능력 6배)로 2027~2028년에 집중된다. 이것이 2028년 FCF 목표 하향의 한 원인이다. 401(k)를 신주 대신 현금 약 2.5억 달러로 출연해 희석은 줄지만 FCF가 그만큼 감소한다. MSL IPO 시 국방부 전환우선주(10억 달러)가 보통주로 전환되고 워런트가 있어 LHX의 MSL 지분은 80%를 조금 넘는 수준으로 희석된다(연결 유지, 비지배지분만큼 귀속 이익 감소). 희석 주식 수는 3분기 186.9백만 주. 경영진은 2028년까지 투자와 배당 후 초과현금이 50억 달러를 넘는다고 제시하지만, 자사주 매입은 자본배분 우선순위 4위다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"희석 EPS(회사 기준, 순부채 포함 P/E 적용)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":14.0,\"multiple\":17.0,\"multipleBasis\":\"순부채 포함 P/E 17배(단순 P/E 약 14.4배). 2022~2023년 방산 배수 저점권과 증산기 고정가격 손실이 겹친 경우를 가정한 ANALYST_HYPOTHESIS. 회사가 2026년부터 EPS 정의를 바꿨을 가능성이 있어 과거 조정 EPS 배수와 정확히 비교할 수는 없다.\",\"netCashPerShare\":-37.0,\"cumulativeDistributionsPerShare\":10.2,\"impliedPrice\":201.0,\"impliedTotalReturn\":-0.2057,\"assumptions\":\"미사일 증산 설비투자 초과, 고정가격 프로그램 손실로 세그먼트 마진이 약 15%로 하락. 2027년 이후 국방예산 증가율 둔화와 장기 임시예산. FAA 통신 계약 관련 신뢰성 비용. MSL IPO 무산 또는 저가 상장. FY2029 EPS 14.0달러(2027 컨센서스 대비 연 약 1%). 순부채 약 68억 달러 / 184백만 주. 배당은 분기 1.25~1.30달러.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"희석 EPS(회사 기준, 순부채 포함 P/E 적용)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":15.9,\"multiple\":20.5,\"multipleBasis\":\"순부채 포함 P/E 20.5배(단순 P/E 약 18.6배). 현재 22.2배보다 낮게 잡았고, 대형 방산 동종인 NOC의 2027 EPS 기준 단순 P/E 약 18.4배(가격 시점 불확실, 2차 원천)와 비슷한 수준. ANALYST_HYPOTHESIS.\",\"netCashPerShare\":-30.0,\"cumulativeDistributionsPerShare\":10.5,\"impliedPrice\":295.95,\"impliedTotalReturn\":0.1525,\"assumptions\":\"매출 연 약 7%(2029년 약 289억 달러), 순이익률 약 9.9% 유지, 2027 EPS 13.65(컨센서스) → 2028 약 14.8 → 2029 15.9. 2027~2028년 FCF 합계 약 61억 달러에서 배당 약 20억을 지급하고, 자사주 매입 약 25억(주식 수 약 180백만 주)과 부채 상환 약 16억에 사용. 기간 말 순부채 약 54억 달러. 배당은 2027년 분기 1.30달러, 2028년 1.33달러. MSL IPO는 2027년 중반 이후로 가정하고 숫자에 넣지 않음.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"희석 EPS(회사 기준, 순부채 포함 P/E 적용)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":17.0,\"multiple\":23.0,\"multipleBasis\":\"순부채 포함 P/E 23배(단순 P/E 약 21.6배). 2025년 방산 재평가 구간과 52주 고점 대비 낮은 수준. MSL이 상장돼 로켓모터 희소가치가 드러나면 지주 할인이 줄어든다고 가정. ANALYST_HYPOTHESIS.\",\"netCashPerShare\":-22.5,\"cumulativeDistributionsPerShare\":10.6,\"impliedPrice\":368.5,\"impliedTotalReturn\":0.4258,\"assumptions\":\"PAC-3와 THAAD 물량 증가에 고정비 레버리지가 더해져 Missile Solutions 마진이 14% 이상, 우주 미사일 경보·방어 트랜치 수주가 확대되고, 세그먼트 마진은 16.5% 이상. FY2029 EPS 17.0달러(연 약 11.6%). MSL IPO 대금 일부로 부채 상환. 순부채 약 40억 달러 / 178백만 주.\"}],\"horizonView\":{\"6\":\"2027년 1월 4분기 실적과 2027 가이던스, 그리고 FY2027 예산·임시예산 결과가 주가를 좌우한다. FCF 30억 달러 달성 여부와 2027 EPS 가이던스가 컨센서스 13.65달러보다 높은지가 핵심. 방향성 판단은 어렵다.\",\"12\":\"PAC-3·THAAD 인도 증가가 Missile Solutions 매출과 마진에 실제로 나타나는지, 그리고 2027년 중반 MSL IPO 재검토 결과를 확인하는 기간. 배수 회복보다는 이익 성장 확인 구간.\",\"24\":\"최적 기간. FY2029 NTM이 증산 설비투자가 끝난 뒤의 이익과 FCF를 반영하기 시작한다. 기준 시나리오 +15%로 SPY 기준(+8.4%)보다 높지만 하방 −21%(SPY −8.9%)도 더 크다.\",\"36\":\"증산 설비투자가 끝나는 2029년 이후 FCF가 30억 달러를 넘어 늘어야 논거가 완성된다. 국방예산 주기 정점 위험도 커진다.\",\"60\":\"방산 예산 주기 하나를 넘는 기간이라 예측력이 낮다. 로켓모터 과점 유지와 신규 진입자 위협이 핵심 변수.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"FY2026 FCF(회사 정의, 자산매각 대금 제외)\",\"comparator\":\"<\",\"threshold\":2800000000,\"unit\":\"USD\",\"source\":\"L3Harris 4분기 실적 발표(8-K/IR)\",\"checkAt\":\"2027-01 4분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F2\",\"metric\":\"분기 전사 세그먼트 영업이익률\",\"comparator\":\"<\",\"threshold\":15.0,\"unit\":\"%\",\"source\":\"L3Harris 분기 실적 발표\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":15.9,\"observedPeriodEnd\":\"2026-10-02\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"F3\",\"metric\":\"총 백로그\",\"comparator\":\"<\",\"threshold\":48000000000,\"unit\":\"USD\",\"source\":\"L3Harris 분기 실적 발표\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":53200000000,\"observedPeriodEnd\":\"2026-10-02\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"F4\",\"metric\":\"FY2027 EPS 가이던스 중간값\",\"comparator\":\"<\",\"threshold\":13.0,\"unit\":\"USD/주\",\"source\":\"L3Harris 4분기 실적 발표의 2027 가이던스\",\"checkAt\":\"2027-01 4분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F5\",\"metric\":\"분기 유기적 매출 성장률(전년 대비)\",\"comparator\":\"<\",\"threshold\":4.0,\"unit\":\"%\",\"source\":\"L3Harris 분기 실적 발표\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":9.0,\"observedPeriodEnd\":\"2026-10-02\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"F6\",\"metric\":\"분기 희석 가중평균 주식 수\",\"comparator\":\">\",\"threshold\":190000000,\"unit\":\"주\",\"source\":\"L3Harris 10-Q/10-K\",\"checkAt\":\"매 분기 공시\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":186900000,\"observedPeriodEnd\":\"2026-10-02\",\"observedDisclosedOn\":\"2026-10-29\"}],\"strengtheners\":[\"Missile Solutions 수주/매출 11.8배, PAC-3·THAAD 추진체 수주 약 110억 달러로 2027~2028년 물량이 이미 계약 백로그에 들어 있음(1차 원천)\",\"부채 축소: 레버리지가 Aerojet 인수 후 4.3배에서 약 1.9배로 낮아졌고, 4분기 8억 달러 상환으로 이자비용이 줄어 EPS가 오른다\",\"국방부가 MSL에 10억 달러를 직접 투자(2026-04-23 종결). 고객이 공급 병목 자산의 존속과 확대를 지지한다는 신호\",\"우주 미사일 경보·방어 5개 트랜치 모두에 원청으로 참여, 3분기 9.55억 달러 수주\",\"2026 매출·EPS 가이던스 상향, 국제 방산 매출 +18%\",\"주가가 200일 이동평균보다 낮고 52주 고점 대비 약 30% 하락해 FCF 수익률이 약 6%(회사 정의)\"],\"risks\":[\"FCF 정체: 2028년 FCF 목표가 30억 달러로 하향돼 2026년 수준과 같음. 이익 성장이 주당 현금으로 이어지는 시점이 2029년 이후로 밀린다\",\"증산 고정가격 계약의 실행 위험. 3분기 Missile Solutions 마진 12.0%(−30bp, 믹스 영향)\",\"FAA 통신망 사건(2026-11-13 전국 지상정지): 교통장관이 원인 후보로 지목하고 '무능' 여부를 조사. 회사는 관여를 부인. 조사 결과에 따라 계약상 불이익이나 평판 비용 가능\",\"MSL IPO가 2027년 중반으로 연기됐고, 회사는 상장이 의무가 아니라고 언급. 상장 시 국방부 전환과 워런트로 지분이 희석된다\",\"국방예산 증가율 둔화, 장기 임시예산, 2027년 이후 예산 재배분 위험\",\"EPS 정의 변경 가능성(GAAP 단일 보고 전환)으로 과거 배수와의 비교가 부정확함\",\"자사주 매입이 자본배분 우선순위 4위라 주당 지표 개선 폭이 제한될 수 있음\"],\"versusAlternatives\":\"24개월 기준 시나리오에서 LHX +15.3% 대 SPY +8.4%, QQQ +9.0%, SPMO +6.9%, 현금 +3.4%. 하방은 LHX −20.6% 대 SPY −8.9%, QQQ −11.3%. 기준 경로의 초과수익은 약 7%포인트이지만 단일 종목 하방이 SPY의 2배 이상이다. LHX는 S&P 500 시가총액 비중이 약 0.08% 수준(추정, 패킷 fundConstituentWeights 비어 있음)이라 SPY 70% 보유분을 통한 간접 노출은 포트폴리오의 약 0.06%로 미미하다. SPMO는 12-1 모멘텀이 음수(업종 20백분위)인 LHX를 담고 있을 가능성이 낮다. 따라서 직접 보유하면 사실상 전액이 새 노출이 된다. 방산 대안 대비로는 단순 P/E 19.5배로 NOC(약 18.4배, 2차 원천)보다 약간 비싸지만, 로켓모터 증산 물량 레버리지와 부채 축소에 따른 EPS 효과가 더 크다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"SUFFICIENT\",\"conditions\":[{\"text\":\"하방이 SPY보다 크다(bear −20.6% 대 −8.9%). 따라서 전체 비중이 아니라 축소 비중(예: 자본의 2~3% 이내)만 타당하다. 축소 비중 보유에는 사실 확인이 남아 있지 않다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-01-31\"},{\"text\":\"2028 프레임워크(FCF 30억 달러, 세그먼트 마진 약 16%)는 2차 원천(실적 발표 녹취 요약)으로만 확인했다. 3분기 투자자 슬라이드 또는 8-K 원문으로 확인한다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-01-31\"},{\"text\":\"2027 가이던스(EPS, FCF, 설비투자)가 4분기 실적에서 공개된다. 기준 시나리오의 2027 EPS 13.65달러와 비교한다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-15\"},{\"text\":\"FAA 지상정지 조사 결과와 L3Harris 책임 여부, 그에 따른 계약상 조치\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"},{\"text\":\"2027년 중반 MSL IPO 재검토 결과(가격, 국방부 전환 후 LHX 지분)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-09-30\"}],\"cluster\":\"US_DEFENSE_PRIME\",\"horizon\":\"24M\",\"validUntil\":\"2027-01-31\",\"nextEvent\":{\"date\":\"2027-01-29\",\"event\":\"2026년 4분기 실적과 2027 가이던스 발표(날짜는 과거 관행 기준 추정, 회사 미확정)\"},\"sources\":[{\"title\":\"L3Harris Delivers Record Backlog and Strong Third-Quarter Results\",\"url\":\"https://investors.l3harris.com/news/news-details/2026/L3Harris-Delivers-Record-Backlog-and-Strong-Third-Quarter-Results/default.aspx\",\"publisher\":\"L3Harris Investor Relations\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"L3Harris Accelerates 'Arsenal of Freedom' with Creation of a New Missile Solutions Company\",\"url\":\"https://www.businesswire.com/news/home/20260113856220/en/\",\"publisher\":\"L3Harris via Business Wire\",\"published\":\"2026-01-13\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"L3Harris closes $1B investment from Department of War in Missile Solutions\",\"url\":\"https://l3harris.com/newsroom/press-release/2026/04/l3harris-closes-1b-investment-department-war-missile-solutions\",\"publisher\":\"L3Harris\",\"published\":\"2026-04-23\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"L3Harris Announces Confidential Submission of Draft Registration Statement for Proposed IPO of Missile Solutions Business\",\"url\":\"https://secure.businesswire.com/news/home/20260429735410/en/L3Harris-Announces-Confidential-Submission-of-Draft-Registration-Statement-for-Proposed-Initial-Public-Offering-of-Missile-Solutions-Business\",\"publisher\":\"L3Harris via Business Wire\",\"published\":\"2026-04-29\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"L3Harris Technologies (LHX) Q3 2026 Earnings Call: Record Backlog and Higher Guidance (transcript)\",\"url\":\"https://www.tradingkey.com/news/transcripts/262254114-tradingkey\",\"publisher\":\"TradingKey\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"L3Harris postpones missile unit IPO until mid-2027\",\"url\":\"https://breakingdefense.com/2026/07/l3harris-postpones-missile-unit-ipo-until-mid-2027/\",\"publisher\":\"Breaking Defense\",\"published\":\"2026-07\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Defense Stocks Jumped 7% in a Week. 2 I'd Still Buy Before the New Congress Is Seated.\",\"url\":\"https://www.fool.com/investing/2026/12/10/defense-stocks-jumped-7-week-id-still-buy-boeing-l3harris-before-new-congress/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-12-10\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"L3Harris Technologies (LHX) Analyst Estimates\",\"url\":\"https://finance.yahoo.com/quote/LHX/analysis/\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-12-12 (실시간 페이지)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Northrop Grumman (NOC) Analyst Estimates\",\"url\":\"https://finance.yahoo.com/quote/noc/analysis\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-12 (실시간 페이지)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"NOC Forward PE Ratio / Business Description\",\"url\":\"https://www.gurufocus.com/stock/NOC\",\"publisher\":\"GuruFocus\",\"published\":\"날짜 불명\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"FAA blames Friday's ground stop on 'equipment issue' during telecoms network upgrade\",\"url\":\"https://www.kuow.org/npr-news/2026-11-14/faa-blames-fridays-ground-stop-on-equipment-issue-during-telecoms-network-upgrade\",\"publisher\":\"NPR/KUOW\",\"published\":\"2026-11-14\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Duffy Eyes Possible L3Harris 'Incompetence' in FAA Meltdown\",\"url\":\"https://news.bgov.com/bloomberg-government-news/duffy-probing-possible-l3harris-incompetence-in-faa-meltdown\",\"publisher\":\"Bloomberg Government\",\"published\":\"2026-11\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) FY2028·FY2029 EPS 컨센서스를 찾지 못했다. 시나리오의 2028·2029 EPS는 2027 컨센서스(13.65달러, Yahoo 19명, 범위 13.14~14.08)에 회사의 유기적 성장 8%와 마진 약 16% 프레임을 적용한 분석가 추정이다. (2) 2026년부터 회사 EPS가 GAAP 기준이고 무형자산 상각 조정이 빠졌는지 확인하지 못해, 과거 조정 EPS 기반 배수 범위와 정확히 비교할 수 없다. 배수 근거는 모두 ANALYST_HYPOTHESIS. (3) 2028 FCF 30억 달러와 세그먼트 마진 약 16%는 녹취 요약(2차)으로만 확인했고 슬라이드 원문은 읽지 못했다. (4) 2026년 말 순부채 약 70억 달러는 '부채 110억 − 4분기 상환 8억 − 연말 현금 32억'(경영진 전망, 2차)으로 계산한 값이다. (5) NOC의 주가와 P/E는 날짜가 맞지 않는 원천을 섞은 값이다. (6) FAA 사건의 책임 소재는 조사 중이다. (7) 배당 분기 1.25달러는 1차 원천의 지급 총액에서 도출했고, 선언 공시를 직접 확인하지는 않았다. (8) 패킷 peers(WAB, FERG, DAL)는 방산 동종이 아니라 비교에 쓰지 않았다.\",\"changesVsPrior\":\"이전 판단(priorThesis) 없음. 첫 분석.\",\"discovery\":{\"routes\":[\"US_VALUE\"],\"whyDiscovered\":\"freeCashYield 7.4%(업종 94백분위)와 operatingCashYield 8.5%(업종 86백분위)로 발견됐다. 이 값은 TTM OCF 41.85억 달러(2025년 4분기 약 19.6억 + 2026년 1~3분기 22.2억)에서 설비투자 5.44억 달러를 뺀 것이다. 2025년 4분기 OCF가 컸던 것은 계절성과 운전자본 회수 때문으로 보이며, 경상적인 연간 수준은 2026 가이던스인 OCF 약 36억, FCF 30억 달러(수익률 약 6.0%)다. 주식으로 출연한 401(k)와 주식보상을 빼면 소유주 기준은 약 5.3~5.5%다. 2025년 사업 매각 대금(CAS 등 8.31억 달러)은 투자활동으로 분류돼 OCF에는 들어가지 않는다. 즉 업종 내 순위는 실제보다 1~1.5%포인트 부풀려져 있다. 전망 기준 6%도 SPY보다는 높지만, 2028년까지 FCF가 늘지 않는다는 회사 프레임 때문에 '싼 FCF'의 절반은 성장이 없는 FCF다.\"},\"knowledgeApplied\":[],\"valueWithoutRerating\":\"오늘의 순부채 포함 배수 22.2배(단순 P/E 19.5배)를 그대로 두고 기준 EPS 경로(FY2029 15.9달러)와 기간 말 순부채 −30달러/주를 적용하면 기간 말 가격은 15.9 × 22.2 − 30 = 323.0달러, 배당 10.5달러를 더해 24개월 총수익 약 +25.4%로 SPY 기준 +8.4%를 크게 넘는다. 배수를 20.5배로 낮춰도 +15.3%다. 배수 확대 없이 EPS 성장(연 약 8%)과 부채 감소만으로 ETF를 앞서는 구조이며, 손익분기점은 FY2029 EPS 약 13.9달러(현재 배수 유지 시)다.\",\"peerComparison\":\"NOC(Northrop Grumman, 고체 로켓모터의 다른 대형 공급자이자 우주 미사일 경보 경쟁자): 2027 EPS 컨센서스 약 30.07달러에 단순 P/E 약 18.4배(가격 553달러, 날짜 불확실, 2차 원천). LHX는 2027 EPS 13.65달러에 단순 P/E 19.5배로 약 1배 비싸다. LHX가 나은 점: 미사일 증산 레버리지(Missile Solutions 수주/매출 11.8배, 2027년 PAC-3 모터 2배, THAAD 3배)와 레버리지 하락(4.3배→1.9배)에 따른 이자비용 감소가 EPS 성장(2027 컨센서스 +10.7%)을 끌어올린다. LHX가 못한 점: 2028년까지 FCF가 30억 달러에서 정체되고, FAA 사건과 MSL IPO 연기 같은 실행·신뢰성 이슈가 있으며, 세그먼트 마진(약 16%)의 질을 놓고 일회성 논란(기초 마진 약 15.5%)이 있다. NOC의 EPS 성장률과 FCF 수익률은 이번 분석에서 확인하지 못했다.\"}\n\n=== REPAIR ROUND ===\n{\"ticker\":\"LHX\",\"name\":\"L3Harris Technologies, Inc.\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":265.89,\"currency\":\"USD\"},\"industryMethod\":\"GENERIC를 방산 원청 업체에 맞게 적용함. 기준 지표는 회사 기준 희석 EPS(2026년부터 회사가 GAAP EPS로 가이던스를 주고, 컨센서스 'normalized' EPS 12.33이 GAAP 가이던스 12.25~12.35와 일치)와 '순부채를 더한 P/E', 즉 (주가+순부채/주)/NTM EPS. FCF(회사 정의, 2026년 3분기부터 자산매각 대금 제외)와 수주잔고로 교차 검증함. 계약 구조(cost-plus 대 fixed-price)와 예산 주기를 함께 봄. 일률 DCF는 쓰지 않음.\",\"mechanism\":\"미국 국방부와 동맹국 예산 → 다년 계약 수주(잔고) → 몇 년에 걸쳐 매출 인식. 이익의 원천은 세 가지. (1) Communications & Spectrum Dominance: 전술 무선과 전자전, 3분기 세그먼트 마진 25.2%. (2) Space & Mission Systems: 위성, 미사일 경보·추적 위성, ISR 기체 개조, 마진 10.9%. (3) Missile Solutions: 옛 Aerojet Rocketdyne의 고체 로켓모터(PAC-3, THAAD, GMLRS, SM 계열), 마진 12.0%. 미사일 쪽은 공급 병목 자산이라 수요가 늘면 물량 레버리지가 생기지만, 생산능력을 늘리는 데 약 30억 달러의 설비투자가 먼저 들어간다.\",\"chain\":\"요격·장거리 정밀무기 재고 소진(우크라이나, 중동) → PAC-3·THAAD 증산 계약 → 로켓모터 수주(3분기 Missile Solutions 수주/매출 11.8배, PAC-3·THAAD 추진체 수주 약 110억 달러) → 2027년 PAC-3 모터 인도 두 배, THAAD 세 배(경영진) → 매출 성장 8% 내외. 다만 증산 설비투자와 401(k) 현금 지급 전환 때문에 2028년 FCF 목표가 35억 달러에서 30억 달러로 내려가 이익 성장이 FCF로 바로 이어지지 않는다. 주당 FCF는 자사주 매입으로만 늘어나는 구조.\",\"industryStructure\":\"미국 방산 원청은 소수 과점이다(LMT, RTX, NOC, GD, LHX). 고체 로켓모터는 사실상 LHX(Aerojet)와 NOC 두 곳만 대형 공급자이고, 신규 진입자(Anduril, Ursa Major, X-Bow 등)는 아직 소규모다. 이 때문에 국방부가 MSL에 10억 달러 전환우선주를 직접 투자했다(2026-04-23 종결, IPO 시 보통주 전환, 워런트 포함). 고객 협상력은 강하고, 고정가격 개발 계약에서 손실이 날 위험이 상존한다.\",\"structuralVsCyclical\":\"방산 수요는 경기 순환보다 예산·지정학 주기에 따라 움직인다. 미사일·탄약 재고 재건과 우주 기반 미사일 경보 투자는 다년 구조적 수요로 본다(백로그 532억 달러, 전년 대비 +47%). 반면 의회 예산 주기, 임시예산(CR), 2027년 이후 국방예산 증가율 둔화 가능성은 순환 요인이다. 마진은 정점이 아니다. 세그먼트 마진은 16% 초반이고 CFO가 말한 일회성 제외 기초 마진은 약 15.5%이며, 회사는 2028년 목표도 16.3%에서 약 16%로 낮췄다.\",\"currentState\":\"[1차 원천 확인] 3분기(2026-10-02 종료) 실적: 매출 60.6억 달러(+7%, 유기적 +9%), 영업이익률 13.0%, 세그먼트 마진 15.9%, GAAP EPS 3.28달러(+33%), FCF 12.6억 달러(연초 이후 18.4억), 수주 193억 달러(수주/매출 3.2배), 백로그 532억 달러. 2026년 가이던스: 매출 235~237억 달러, GAAP EPS 12.25~12.35달러(상향, 상향분의 절반은 이자비용 감소), FCF 30억 달러 유지, 설비투자 약 6억 달러. 총부채 약 110억 달러, 현금 24.7억 달러와 단기투자 5.5억 달러. 4분기에 부채 8억 달러 상환 예정. [2차 원천] 2028년 프레임워크: 유기적 성장 8% 유지, 세그먼트 마진 약 16%(종전 16.3%), FCF 30억 달러(종전 35억). MSL IPO는 2026년 7월 2027년 중반으로 연기됐고, 그 다음 날 주가가 두 자릿수 하락. 2026-11-13 FAA 전국 지상정지 사태 때 교통장관이 L3Harris를 원인 후보로 지목했고, 회사는 자사 기술자의 관여를 부인. 주가는 52주 범위 232~379달러 중 265.89달러로, 200일 이동평균 296달러보다 낮다.\",\"shareholderCash\":{\"metric\":\"2026년 회사 정의 FCF(OCF 약 36억 − 설비투자 약 6억, 자산매각 대금 제외)\",\"annualValue\":3000000000,\"unit\":\"USD\",\"basis\":\"2026 가이던스(1차, 2026-10-29). 주당 약 16.0달러(희석 주식 약 187백만 주), 시가총액 약 497억 달러 대비 6.0%. 401(k) 주식 출연(연 약 2.5억 달러, 비현금)과 주식보상을 빼면 실질 소유주 FCF 수익률은 약 5.3~5.5%. 회사는 2027년부터 401(k)를 현금으로 출연한다. 패킷의 freeCashYield 7.4%는 TTM OCF 41.85억 달러(2025년 4분기 대규모 OCF 포함) 기준이라 전망 기준보다 높게 나온다. 배당은 분기 1.25달러(연초 이후 지급 7.04억 달러 ÷ 187.5백만 주 ÷ 3에서 도출), 수익률 약 1.9%.\"},\"currentImplied\":{\"metric\":\"순부채를 더한 P/E = (주가 + 순부채/주) / 컨센서스 EPS\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":13.65,\"impliedMultiple\":22.2,\"requiredToMatchEtf\":\"24개월 SPY 기준 시나리오 수익률 +8.4%를 내려면 2028-12 주가가 약 277.7달러여야 한다(배당 누적 약 10.5달러 포함). 기간 말 순부채 −30달러/주 가정에서 EPS × 배수 = 307.7이 필요하다. 오늘의 순부채 포함 배수 22.2배를 유지하면 FY2029 EPS 13.9달러면 충분하다. 이는 2027 컨센서스 13.65달러에서 사실상 성장이 없는 수준이다. 배수가 20.5배로 내려가면 15.0달러(2027년 이후 연 약 4.9% 성장), 18배로 내려가면 17.1달러(연 약 12%)가 필요하다. 단순 P/E로는 현재 19.5배(265.89/13.65).\"},\"priceRequires\":\"현재 가격은 FY2027 EPS 13.65달러에 단순 P/E 약 19.5배를 반영한다(순부채 포함 약 22.2배). 연 7~9% 매출 성장, 세그먼트 마진 약 16% 유지, 이자비용 감소, 소폭 자사주 매입으로 2027~2029년 EPS가 연 8~10% 늘어난다는 컨센서스 경로를 대체로 믿되, 2028년까지 FCF가 30억 달러 수준에서 늘지 않는다는 점을 반영해 배수를 52주 고점(379달러 무렵, 단순 P/E 약 28배 수준)에서 깎은 상태다.\",\"expectationGap\":\"시장은 'FCF가 늘지 않는 성장'과 MSL IPO 연기, FAA 사태 같은 신뢰성 이슈로 배수를 낮췄다. 반면 미사일 수요 증거(Missile Solutions 수주/매출 11.8배, 백로그 +47%, PAC-3·THAAD 인도 증가)는 1차 원천으로 확인된다. 갭이 생길 수 있는 곳은 2029년 이후다. 2028년까지 들어가는 증산 설비투자가 끝나면 FCF가 이익 성장을 따라잡아야 하는데, 시장이 이를 할인하고 있다면 기간 말에 FY2029 NTM 기준으로 재평가될 여지가 있다. 반대로 시장이 옳다면 증산 계약(고정가격 비중) 마진이 12%대에 머물고 FCF 전환이 늦어진다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"설비투자는 2026년 약 6억 달러(매출의 약 2.5%, 3분기 3%는 경영진도 '역사적으로 높다'고 표현)이고, 미사일 생산능력 투자는 총 약 30억 달러(약 25%는 공급망 투자, 아칸소 대형 로켓모터 시설로 생산능력 6배)로 2027~2028년에 집중된다. 이것이 2028년 FCF 목표 하향의 한 원인이다. 401(k)를 신주 대신 현금 약 2.5억 달러로 출연해 희석은 줄지만 FCF가 그만큼 감소한다. MSL IPO 시 국방부 전환우선주(10억 달러)가 보통주로 전환되고 워런트가 있어 LHX의 MSL 지분은 80%를 조금 넘는 수준으로 희석된다(연결 유지, 비지배지분만큼 귀속 이익 감소). 희석 주식 수는 3분기 186.9백만 주. 경영진은 2028년까지 투자와 배당 후 초과현금이 50억 달러를 넘는다고 제시하지만, 자사주 매입은 자본배분 우선순위 4위다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"희석 EPS(회사 기준, 순부채 포함 P/E 적용)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":14.0,\"multiple\":17.0,\"multipleBasis\":\"순부채 포함 P/E 17배(단순 P/E 약 14.4배). 2022~2023년 방산 배수 저점권과 증산기 고정가격 손실이 겹친 경우를 가정한 ANALYST_HYPOTHESIS. 회사가 2026년부터 EPS 정의를 바꿨을 가능성이 있어 과거 조정 EPS 배수와 정확히 비교할 수는 없다.\",\"netCashPerShare\":-37.0,\"cumulativeDistributionsPerShare\":10.2,\"impliedPrice\":201.0,\"impliedTotalReturn\":-0.2057,\"assumptions\":\"미사일 증산 설비투자 초과, 고정가격 프로그램 손실로 세그먼트 마진이 약 15%로 하락. 2027년 이후 국방예산 증가율 둔화와 장기 임시예산. FAA 통신 계약 관련 신뢰성 비용. MSL IPO 무산 또는 저가 상장. FY2029 EPS 14.0달러(2027 컨센서스 대비 연 약 1%). 순부채 약 68억 달러 / 184백만 주. 배당은 분기 1.25~1.30달러.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"희석 EPS(회사 기준, 순부채 포함 P/E 적용)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":15.9,\"multiple\":20.5,\"multipleBasis\":\"순부채 포함 P/E 20.5배(단순 P/E 약 18.6배). 현재 22.2배보다 낮게 잡았고, 대형 방산 동종인 NOC의 2027 EPS 기준 단순 P/E 약 18.4배(가격 시점 불확실, 2차 원천)와 비슷한 수준. ANALYST_HYPOTHESIS.\",\"netCashPerShare\":-30.0,\"cumulativeDistributionsPerShare\":10.5,\"impliedPrice\":295.95,\"impliedTotalReturn\":0.1525,\"assumptions\":\"매출 연 약 7%(2029년 약 289억 달러), 순이익률 약 9.9% 유지, 2027 EPS 13.65(컨센서스) → 2028 약 14.8 → 2029 15.9. 2027~2028년 FCF 합계 약 61억 달러에서 배당 약 20억을 지급하고, 자사주 매입 약 25억(주식 수 약 180백만 주)과 부채 상환 약 16억에 사용. 기간 말 순부채 약 54억 달러. 배당은 2027년 분기 1.30달러, 2028년 1.33달러. MSL IPO는 2027년 중반 이후로 가정하고 숫자에 넣지 않음.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"희석 EPS(회사 기준, 순부채 포함 P/E 적용)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":17.0,\"multiple\":23.0,\"multipleBasis\":\"순부채 포함 P/E 23배(단순 P/E 약 21.6배). 2025년 방산 재평가 구간과 52주 고점 대비 낮은 수준. MSL이 상장돼 로켓모터 희소가치가 드러나면 지주 할인이 줄어든다고 가정. ANALYST_HYPOTHESIS.\",\"netCashPerShare\":-22.5,\"cumulativeDistributionsPerShare\":10.6,\"impliedPrice\":368.5,\"impliedTotalReturn\":0.4258,\"assumptions\":\"PAC-3와 THAAD 물량 증가에 고정비 레버리지가 더해져 Missile Solutions 마진이 14% 이상, 우주 미사일 경보·방어 트랜치 수주가 확대되고, 세그먼트 마진은 16.5% 이상. FY2029 EPS 17.0달러(연 약 11.6%). MSL IPO 대금 일부로 부채 상환. 순부채 약 40억 달러 / 178백만 주.\"}],\"horizonView\":{\"6\":\"2027년 1월 4분기 실적과 2027 가이던스, 그리고 FY2027 예산·임시예산 결과가 주가를 좌우한다. FCF 30억 달러 달성 여부와 2027 EPS 가이던스가 컨센서스 13.65달러보다 높은지가 핵심. 방향성 판단은 어렵다.\",\"12\":\"PAC-3·THAAD 인도 증가가 Missile Solutions 매출과 마진에 실제로 나타나는지, 그리고 2027년 중반 MSL IPO 재검토 결과를 확인하는 기간. 배수 회복보다는 이익 성장 확인 구간.\",\"24\":\"최적 기간. FY2029 NTM이 증산 설비투자가 끝난 뒤의 이익과 FCF를 반영하기 시작한다. 기준 시나리오 +15%로 SPY 기준(+8.4%)보다 높지만 하방 −21%(SPY −8.9%)도 더 크다.\",\"36\":\"증산 설비투자가 끝나는 2029년 이후 FCF가 30억 달러를 넘어 늘어야 논거가 완성된다. 국방예산 주기 정점 위험도 커진다.\",\"60\":\"방산 예산 주기 하나를 넘는 기간이라 예측력이 낮다. 로켓모터 과점 유지와 신규 진입자 위협이 핵심 변수.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"FY2026 FCF(회사 정의, 자산매각 대금 제외)\",\"comparator\":\"<\",\"threshold\":2800000000,\"unit\":\"USD\",\"source\":\"L3Harris 4분기 실적 발표(8-K/IR)\",\"checkAt\":\"2027-01 4분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F2\",\"metric\":\"분기 전사 세그먼트 영업이익률\",\"comparator\":\"<\",\"threshold\":15.0,\"unit\":\"%\",\"source\":\"L3Harris 분기 실적 발표\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":15.9,\"observedPeriodEnd\":\"2026-10-02\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"F3\",\"metric\":\"총 백로그\",\"comparator\":\"<\",\"threshold\":48000000000,\"unit\":\"USD\",\"source\":\"L3Harris 분기 실적 발표\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":53200000000,\"observedPeriodEnd\":\"2026-10-02\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"F4\",\"metric\":\"FY2027 EPS 가이던스 중간값\",\"comparator\":\"<\",\"threshold\":13.0,\"unit\":\"USD/주\",\"source\":\"L3Harris 4분기 실적 발표의 2027 가이던스\",\"checkAt\":\"2027-01 4분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F5\",\"metric\":\"분기 유기적 매출 성장률(전년 대비)\",\"comparator\":\"<\",\"threshold\":4.0,\"unit\":\"%\",\"source\":\"L3Harris 분기 실적 발표\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":9.0,\"observedPeriodEnd\":\"2026-10-02\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"F6\",\"metric\":\"분기 희석 가중평균 주식 수\",\"comparator\":\">\",\"threshold\":190000000,\"unit\":\"주\",\"source\":\"L3Harris 10-Q/10-K\",\"checkAt\":\"매 분기 공시\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":186900000,\"observedPeriodEnd\":\"2026-10-02\",\"observedDisclosedOn\":\"2026-10-29\"}],\"strengtheners\":[\"Missile Solutions 수주/매출 11.8배, PAC-3·THAAD 추진체 수주 약 110억 달러로 2027~2028년 물량이 이미 계약 백로그에 들어 있음(1차 원천)\",\"부채 축소: 레버리지가 Aerojet 인수 후 4.3배에서 약 1.9배로 낮아졌고, 4분기 8억 달러 상환으로 이자비용이 줄어 EPS가 오른다\",\"국방부가 MSL에 10억 달러를 직접 투자(2026-04-23 종결). 고객이 공급 병목 자산의 존속과 확대를 지지한다는 신호\",\"우주 미사일 경보·방어 5개 트랜치 모두에 원청으로 참여, 3분기 9.55억 달러 수주\",\"2026 매출·EPS 가이던스 상향, 국제 방산 매출 +18%\",\"주가가 200일 이동평균보다 낮고 52주 고점 대비 약 30% 하락해 FCF 수익률이 약 6%(회사 정의)\"],\"risks\":[\"FCF 정체: 2028년 FCF 목표가 30억 달러로 하향돼 2026년 수준과 같음. 이익 성장이 주당 현금으로 이어지는 시점이 2029년 이후로 밀린다\",\"증산 고정가격 계약의 실행 위험. 3분기 Missile Solutions 마진 12.0%(−30bp, 믹스 영향)\",\"FAA 통신망 사건(2026-11-13 전국 지상정지): 교통장관이 원인 후보로 지목하고 '무능' 여부를 조사. 회사는 관여를 부인. 조사 결과에 따라 계약상 불이익이나 평판 비용 가능\",\"MSL IPO가 2027년 중반으로 연기됐고, 회사는 상장이 의무가 아니라고 언급. 상장 시 국방부 전환과 워런트로 지분이 희석된다\",\"국방예산 증가율 둔화, 장기 임시예산, 2027년 이후 예산 재배분 위험\",\"EPS 정의 변경 가능성(GAAP 단일 보고 전환)으로 과거 배수와의 비교가 부정확함\",\"자사주 매입이 자본배분 우선순위 4위라 주당 지표 개선 폭이 제한될 수 있음\"],\"versusAlternatives\":\"24개월 기준 시나리오에서 LHX +15.3% 대 SPY +8.4%, QQQ +9.0%, SPMO +6.9%, 현금 +3.4%. 하방은 LHX −20.6% 대 SPY −8.9%, QQQ −11.3%. 기준 경로의 초과수익은 약 7%포인트이지만 단일 종목 하방이 SPY의 2배 이상이다. LHX는 S&P 500 시가총액 비중이 약 0.08% 수준(추정, 패킷 fundConstituentWeights 비어 있음)이라 SPY 70% 보유분을 통한 간접 노출은 포트폴리오의 약 0.06%로 미미하다. SPMO는 12-1 모멘텀이 음수(업종 20백분위)인 LHX를 담고 있을 가능성이 낮다. 따라서 직접 보유하면 사실상 전액이 새 노출이 된다. 방산 대안 대비로는 단순 P/E 19.5배로 NOC(약 18.4배, 2차 원천)보다 약간 비싸지만, 로켓모터 증산 물량 레버리지와 부채 축소에 따른 EPS 효과가 더 크다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"SUFFICIENT\",\"conditions\":[{\"text\":\"하방이 SPY보다 크다(bear −20.6% 대 −8.9%). 따라서 전체 비중이 아니라 축소 비중(예: 자본의 2~3% 이내)만 타당하다. 축소 비중 보유에는 사실 확인이 남아 있지 않다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-01-31\"},{\"text\":\"2028 프레임워크(FCF 30억 달러, 세그먼트 마진 약 16%)는 2차 원천(실적 발표 녹취 요약)으로만 확인했다. 3분기 투자자 슬라이드 또는 8-K 원문으로 확인한다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-01-31\"},{\"text\":\"2027 가이던스(EPS, FCF, 설비투자)가 4분기 실적에서 공개된다. 기준 시나리오의 2027 EPS 13.65달러와 비교한다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-15\"},{\"text\":\"FAA 지상정지 조사 결과와 L3Harris 책임 여부, 그에 따른 계약상 조치\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"},{\"text\":\"2027년 중반 MSL IPO 재검토 결과(가격, 국방부 전환 후 LHX 지분)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-09-30\"}],\"cluster\":\"US_DEFENSE_PRIME\",\"horizon\":\"24M\",\"validUntil\":\"2027-01-31\",\"nextEvent\":{\"date\":\"2027-01-29\",\"event\":\"2026년 4분기 실적과 2027 가이던스 발표(날짜는 과거 관행 기준 추정, 회사 미확정)\"},\"sources\":[{\"title\":\"L3Harris Delivers Record Backlog and Strong Third-Quarter Results\",\"url\":\"https://investors.l3harris.com/news/news-details/2026/L3Harris-Delivers-Record-Backlog-and-Strong-Third-Quarter-Results/default.aspx\",\"publisher\":\"L3Harris Investor Relations\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"L3Harris Accelerates 'Arsenal of Freedom' with Creation of a New Missile Solutions Company\",\"url\":\"https://www.businesswire.com/news/home/20260113856220/en/\",\"publisher\":\"L3Harris via Business Wire\",\"published\":\"2026-01-13\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"L3Harris closes $1B investment from Department of War in Missile Solutions\",\"url\":\"https://l3harris.com/newsroom/press-release/2026/04/l3harris-closes-1b-investment-department-war-missile-solutions\",\"publisher\":\"L3Harris\",\"published\":\"2026-04-23\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"L3Harris Announces Confidential Submission of Draft Registration Statement for Proposed IPO of Missile Solutions Business\",\"url\":\"https://secure.businesswire.com/news/home/20260429735410/en/L3Harris-Announces-Confidential-Submission-of-Draft-Registration-Statement-for-Proposed-Initial-Public-Offering-of-Missile-Solutions-Business\",\"publisher\":\"L3Harris via Business Wire\",\"published\":\"2026-04-29\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"L3Harris Technologies (LHX) Q3 2026 Earnings Call: Record Backlog and Higher Guidance (transcript)\",\"url\":\"https://www.tradingkey.com/news/transcripts/262254114-tradingkey\",\"publisher\":\"TradingKey\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"L3Harris postpones missile unit IPO until mid-2027\",\"url\":\"https://breakingdefense.com/2026/07/l3harris-postpones-missile-unit-ipo-until-mid-2027/\",\"publisher\":\"Breaking Defense\",\"published\":\"2026-07\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Defense Stocks Jumped 7% in a Week. 2 I'd Still Buy Before the New Congress Is Seated.\",\"url\":\"https://www.fool.com/investing/2026/12/10/defense-stocks-jumped-7-week-id-still-buy-boeing-l3harris-before-new-congress/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-12-10\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"L3Harris Technologies (LHX) Analyst Estimates\",\"url\":\"https://finance.yahoo.com/quote/LHX/analysis/\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-12-12 (실시간 페이지)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Northrop Grumman (NOC) Analyst Estimates\",\"url\":\"https://finance.yahoo.com/quote/noc/analysis\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-12 (실시간 페이지)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"FAA blames Friday's ground stop on 'equipment issue' during telecoms network upgrade\",\"url\":\"https://www.kuow.org/npr-news/2026-11-14/faa-blames-fridays-ground-stop-on-equipment-issue-during-telecoms-network-upgrade\",\"publisher\":\"NPR/KUOW\",\"published\":\"2026-11-14\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Duffy Eyes Possible L3Harris 'Incompetence' in FAA Meltdown\",\"url\":\"https://news.bgov.com/bloomberg-government-news/duffy-probing-possible-l3harris-incompetence-in-faa-meltdown\",\"publisher\":\"Bloomberg Government\",\"published\":\"2026-11\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) FY2028·FY2029 EPS 컨센서스를 찾지 못했다. 시나리오의 2028·2029 EPS는 2027 컨센서스(13.65달러, Yahoo 19명, 범위 13.14~14.08)에 회사의 유기적 성장 8%와 마진 약 16% 프레임을 적용한 분석가 추정이다. (2) 2026년부터 회사 EPS가 GAAP 기준이고 무형자산 상각 조정이 빠졌는지 확인하지 못해, 과거 조정 EPS 기반 배수 범위와 정확히 비교할 수 없다. 배수 근거는 모두 ANALYST_HYPOTHESIS. (3) 2028 FCF 30억 달러와 세그먼트 마진 약 16%는 녹취 요약(2차)으로만 확인했고 슬라이드 원문은 읽지 못했다. (4) 2026년 말 순부채 약 70억 달러는 '부채 110억 − 4분기 상환 8억 − 연말 현금 32억'(경영진 전망, 2차)으로 계산한 값이다. (5) NOC의 2027 EPS 컨센서스(약 30.07달러)는 Yahoo 추정치 페이지(2차) 값이고, 주가 약 553달러와 단순 P/E 약 18.4배는 가격 시점을 특정하지 못한 값이다. 공개일을 확인할 수 없어 기준일 규칙(asOf 이후 정보 금지)에 맞는지 보장되지 않는 원천(GuruFocus NOC 페이지)은 출처에서 뺐다. 따라서 NOC 배수는 참고치로만 쓰고, 기준 시나리오 배수(20.5배)의 근거는 ANALYST_HYPOTHESIS다. (6) FAA 사건의 책임 소재는 조사 중이다. (7) 배당 분기 1.25달러는 1차 원천의 지급 총액에서 도출했고, 선언 공시를 직접 확인하지는 않았다. (8) 패킷 peers(WAB, FERG, DAL)는 방산 동종이 아니라 비교에 쓰지 않았다.\",\"changesVsPrior\":\"이전 판단(priorThesis) 없음. 첫 분석. 검증 오류를 고쳐 다시 낸 출력: 공개일을 확인할 수 없는 GuruFocus NOC 페이지를 출처에서 뺐고, NOC 비교 수치를 참고치로 낮춰 표시했다. 숫자, 시나리오, status는 그대로다.\",\"discovery\":{\"routes\":[\"US_VALUE\"],\"whyDiscovered\":\"freeCashYield 7.4%(업종 94백분위)와 operatingCashYield 8.5%(업종 86백분위)로 발견됐다. 이 값은 TTM OCF 41.85억 달러(2025년 4분기 약 19.6억 + 2026년 1~3분기 22.2억)에서 설비투자 5.44억 달러를 뺀 것이다. 2025년 4분기 OCF가 컸던 것은 계절성과 운전자본 회수 때문으로 보이며, 경상적인 연간 수준은 2026 가이던스인 OCF 약 36억, FCF 30억 달러(수익률 약 6.0%)다. 주식으로 출연한 401(k)와 주식보상을 빼면 소유주 기준은 약 5.3~5.5%다. 2025년 사업 매각 대금(CAS 등 8.31억 달러)은 투자활동으로 분류돼 OCF에는 들어가지 않는다. 즉 업종 내 순위는 실제보다 1~1.5%포인트 부풀려져 있다. 전망 기준 6%도 SPY보다는 높지만, 2028년까지 FCF가 늘지 않는다는 회사 프레임 때문에 '싼 FCF'의 절반은 성장이 없는 FCF다.\"},\"knowledgeApplied\":[],\"valueWithoutRerating\":\"오늘의 순부채 포함 배수 22.2배(단순 P/E 19.5배)를 그대로 두고 기준 EPS 경로(FY2029 15.9달러)와 기간 말 순부채 −30달러/주를 적용하면 기간 말 가격은 15.9 × 22.2 − 30 = 323.0달러, 배당 10.5달러를 더해 24개월 총수익 약 +25.4%로 SPY 기준 +8.4%를 크게 넘는다. 배수를 20.5배로 낮춰도 +15.3%다. 배수 확대 없이 EPS 성장(연 약 8%)과 부채 감소만으로 ETF를 앞서는 구조이며, 손익분기점은 FY2029 EPS 약 13.9달러(현재 배수 유지 시)다.\",\"peerComparison\":\"NOC(Northrop Grumman, 고체 로켓모터의 다른 대형 공급자이자 우주 미사일 경보 경쟁자): 2027 EPS 컨센서스 약 30.07달러(Yahoo, 2차)에 단순 P/E 약 18.4배(가격 약 553달러, 가격 시점 불확실, 참고치). LHX는 2027 EPS 13.65달러에 단순 P/E 19.5배로 약 1배 비싸다. LHX가 나은 점: 미사일 증산 레버리지(Missile Solutions 수주/매출 11.8배, 2027년 PAC-3 모터 2배, THAAD 3배)와 레버리지 하락(4.3배→1.9배)에 따른 이자비용 감소가 EPS 성장(2027 컨센서스 +10.7%)을 끌어올린다. LHX가 못한 점: 2028년까지 FCF가 30억 달러에서 정체되고, FAA 사건과 MSL IPO 연기 같은 실행·신뢰성 이슈가 있으며, 세그먼트 마진(약 16%)의 질을 놓고 일회성 논란(기초 마진 약 15.5%)이 있다. NOC의 EPS 성장률과 FCF 수익률은 이번 분석에서 확인하지 못했다.\"}",
+ "rawResponseSha256": "d79f04ee0aade5995ae073ffc263f470ada1d67423946b0f490801165feeba8a",
+ "runner": "claude-cli headless, web tools only, turns=13, reportedCostUsd=0.8009024; repair round turns=1, reportedCostUsd=0.4323384, prior errors=['source published after asOf: https://www.gurufocus.com/stock/NOC']",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T15:54:33+00:00",
+ "ticker": "LHX",
+ "valid": true
+}

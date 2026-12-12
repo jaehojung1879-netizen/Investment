@@ -718,7 +718,7 @@ def run_claude_cli(prompt_text: str, timeout: int = 1800, max_turns: int = 60) -
                "--output-format", "json", "--max-turns", str(max_turns)]
         res = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=timeout)
     if res.returncode != 0:
-        raise RuntimeError(f"claude-cli exit {res.returncode}: {res.stderr[-500:]}")
+        raise RuntimeError(f"claude-cli exit {res.returncode}: {res.stderr[-300:]} | {res.stdout[-300:]}")
     out = json.loads(res.stdout)
     return {"text": out.get("result", ""), "turns": out.get("num_turns"), "costUsd": out.get("total_cost_usd"),
             "isError": out.get("is_error"), "model": sorted((out.get("modelUsage") or {}).keys()) or None}
