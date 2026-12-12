@@ -68,8 +68,8 @@ def join_candidates(k: dict, u: dict, notes: dict) -> dict:
         n = notes.get(t)
         return {"name": n[0], "status": n[1], "implication": n[2]} if n else None
 
-    kr_ids = sorted(set(km) | {t for t in notes if t.endswith(".KS")})
-    us_ids = sorted(set(um) | set(sp) | set(nd) | {t for t in notes if not t.endswith(".KS")})
+    kr_ids = sorted(set(km) | {t for t in notes if DISCOVERY.market_region(t) == "KR"})
+    us_ids = sorted(set(um) | set(sp) | set(nd) | {t for t in notes if DISCOVERY.market_region(t) == "US"})
     leg_route = {"ocf_me": "K_VALUE", "ope_be": "K_PROFIT", "ret_12_1": "K_MOM"}
     kr = []
     for t in kr_ids:
@@ -450,7 +450,7 @@ def independent_rows(theses_idx: dict, seen: set) -> list:
     for t, th in sorted(theses_idx.items()):
         if t in seen:
             continue
-        rows.append({"ticker": t, "name": th.get("name", t), "region": "KR" if t.endswith(".KS") else "US",
+        rows.append({"ticker": t, "name": th.get("name", t), "region": DISCOVERY.market_region(t),
                      "groupMember": False, "groupWeight": 0.0, "legs": [], "validLegs": [], "invalidLegs": [],
                      "mom121": None, "cluster": None})
     return rows

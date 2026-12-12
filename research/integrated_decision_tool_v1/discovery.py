@@ -46,6 +46,11 @@ INDUSTRY_QUESTIONS = {
 REVIEW_LIMIT = 6
 
 
+def market_region(ticker: str) -> str:
+    """Market convention for the supported Korean and US symbols, including cash."""
+    return "KR" if ticker == "CASH_KRW" or ticker.endswith((".KS", ".KQ")) else "US"
+
+
 def finite(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 

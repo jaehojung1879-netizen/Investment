@@ -1,0 +1,259 @@
+{
+ "schema": "decision-tool-manifest-v1",
+ "asOf": "2026-12-12",
+ "inputs": {
+  "krGroupBook": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json",
+  "usGroupBook": "research/active_alpha_portfolio_v1/us-book-20261207.json",
+  "economicNotes": "research/investment_opportunities_v1/integration-inputs-20261209.json",
+  "carryover": "research/integrated_decision_tool_v1/carryover-corrections-20261209.json",
+  "theses": "research/integrated_decision_tool_v1/theses-20261209.json",
+  "policy": "research/integrated_decision_tool_v1/policy-v3.json",
+  "currentDirectBook": null,
+  "previousDecisions": "research/integrated_decision_tool_v1/out-20261210-v5/decisions.json",
+  "prices": "../outputs/investment-efficiency/prices.json",
+  "factChecks": "../outputs/investment-efficiency/common-facts.json",
+  "discoverySnapshot": "../outputs/codex-discovery-v4/snapshot.json",
+  "referenceHoldings": "research/integrated_decision_tool_v1/out-20261210-v5/model-portfolios.json",
+  "referenceFunds": "research/integrated_decision_tool_v1/codex_active_inputs_20261209.json",
+  "discoveryFactOverlay": "research/integrated_decision_tool_v1/selection-v5-verified-facts.json",
+  "analystViews": "research/integrated_decision_tool_v1/analyst-views-20261211.json",
+  "lowCostReview": "research/integrated_decision_tool_v1/low-cost-review-20261211.json",
+  "commonValuations": "../outputs/investment-efficiency/valuations.json",
+  "sensitivityPolicy": "research/integrated_decision_tool_v1/policy-v5-wide.json",
+  "archivedGeneralAI": "research/integrated_decision_tool_v1/out-20261209/general-ai-20261209.json",
+  "archivedBudgetedAI": "research/integrated_decision_tool_v1/out-20261209/general-ai-budgeted-20261209.json"
+ },
+ "reviewQueueSize": {
+  "KR": 10,
+  "US": 10
+ },
+ "output": "../outputs/investment-efficiency/run",
+ "thesisOverlays": [
+  "research/integrated_decision_tool_v1/theses-overlay-20261209.json",
+  "research/integrated_decision_tool_v1/theses-overlay-20261209-v2.json",
+  "research/integrated_decision_tool_v1/theses-overlay-20261210-v5.json",
+  "research/integrated_decision_tool_v1/theses-overlay-20261211-integrated.json",
+  "../outputs/integrated-decision-v1/candidate-theses.json",
+  "../outputs/investment-efficiency/candidate-theses.json"
+ ],
+ "previousPortfolio": {
+  "path": "research/active_alpha_portfolio_v1/orders-20261208.json",
+  "krCapital": 100000000,
+  "usCapital": 30000,
+  "note": "#419 research plan (KR 1억 primary book priced 2026-12-08; US 30k SPY80/SPMO20 priced 2026-12-07) treated as the held state; cost basis = those prices. Every #419 KR line was a research-route group-book line (no direct thesis), so none is a direct holding",
+  "directHoldings": {
+   "KR": [],
+   "US": []
+  }
+ },
+ "note": "Integrated Investment Decision System v1. December 11 closing prices with retained December 9 discovery snapshot; targeted dated official filing reviews; current comparison only.",
+ "sharedReview": {
+  "topShare": 0.2,
+  "comparisonMonths": 24,
+  "referenceCapital": {
+   "KR": 100000000,
+   "US": 30000
+  },
+  "budget": {
+   "webFetchLimit": 0,
+   "externalCalls": 0,
+   "newCompanyAnalysesPerMarket": 10
+  },
+  "events": [
+   {
+    "ticker": "CHTR",
+    "route": "INDUSTRY_SUPPLY",
+    "availableOn": "2026-11-06",
+    "source": "https://www.sec.gov/Archives/edgar/data/1091667/000109166726000073/chtr-20260930.htm",
+    "observation": "Cox 결합 이후 회선투자와 부채의 현금 전환을 검토. 공표된 순레버리지 3.93배. 가입자 감소와 설비투자가 남아 있다."
+   },
+   {
+    "ticker": "009150.KS",
+    "route": "INDUSTRY_SUPPLY",
+    "availableOn": "2026-11-16",
+    "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001915",
+    "observation": "9개월 유형투자 1.731조원, 전년 0.646조원. 투자 종결과 제품 믹스가 이익·현금으로 전환되는지 검증."
+   },
+   {
+    "ticker": "SWK",
+    "route": "EARNINGS_CHANGE",
+    "availableOn": "2026-11-04",
+    "source": "https://www.sec.gov/Archives/edgar/data/93556/000009355626000039/swk-20261003.htm",
+    "observation": "회사가 2026 FCF 전망을 $1.0–1.2B로 상향. 3Q까지 실현 관세환급이 포함되어 지속성을 분리."
+   },
+   {
+    "ticker": "000660.KS",
+    "route": "ECONOMIC_LINK",
+    "availableOn": "2026-10-28",
+    "source": "https://news.skhynix.com/en/q3-2026-business-results/",
+    "observation": "발행사가 2027–28 생산능력 50% 이상 장기계약을 공표. 상대방별 가격 하한과 배정량 미공표."
+   },
+   {
+    "ticker": "000660.KS",
+    "route": "CAPITAL_RETURN",
+    "availableOn": "2026-10-28",
+    "source": "https://news.skhynix.com/en/q3-2026-business-results/",
+    "observation": "공표된 완료 매입과 새 승인 프로그램, 실제 매입·소각의 구분."
+   },
+   {
+    "ticker": "FICO",
+    "route": "CAPITAL_RETURN",
+    "availableOn": "2026-11-06",
+    "source": "https://www.sec.gov/Archives/edgar/data/814547/000081454726000042/fico-20260930.htm",
+    "observation": "FY26 매입 $3.046B, 영업현금 $1.072B. 신규 부채와 현금 가용성을 함께 검토."
+   },
+   {
+    "ticker": "383220.KS",
+    "route": "EARNINGS_CHANGE",
+    "availableOn": "2026-11-16",
+    "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001889",
+    "observation": "9개월 영업이익 3,484억원, 유형투자 차감 영업현금 3,010억원. 배수 확장보다 중국 현지 판매와 브랜드 재고 회전, 대리점 수금이 현금 지속성을 결정한다. 12/09 사례의 해외 패션 매출 약 60%·9개월 리스 원금 415억원을 재사용한다. 9개월 CFO 개선을 전부 정상화하지 않았다."
+   },
+   {
+    "ticker": "007660.KS",
+    "route": "INDUSTRY_SUPPLY",
+    "availableOn": "2026-11-16",
+    "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001194",
+    "observation": "고다층 PCB의 AI 네트워크 믹스가 9개월 이익 증가를 설명할 수 있지만 영업현금이 음수이며 유형투자 1,114억원이 선행한다."
+   },
+   {
+    "ticker": "062040.KS",
+    "route": "INDUSTRY_SUPPLY",
+    "availableOn": "2026-11-16",
+    "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001322",
+    "observation": "변압기 수요와 인도 병목이 마진을 높일 수 있으나 9개월 영업이익 1,620억원 대비 유형투자 차감 현금 약 424억원이다. 수주와 현금전환의 간격이 중요하다."
+   },
+   {
+    "ticker": "375500.KS",
+    "route": "EARNINGS_CHANGE",
+    "availableOn": "2026-11-13",
+    "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001106",
+    "observation": "9개월 순이익 2,630억원과 영업현금 약 −80억원이 괴리한다. 준공 정산·PF 신용보증·계약자산이 수금과 주주 현금에 영향을 준다."
+   },
+   {
+    "ticker": "CRM",
+    "route": "CAPITAL_RETURN",
+    "availableOn": "2026-12-03",
+    "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm",
+    "observation": "9개월 CFO−CAPEX−SBC $6.37B. Agentforce 채택보다 반복 계약의 증분 현금과 막대한 현금·차입 환원 이후 지분당 가치가 중요하다. 자사주를 현금흐름에 별도로 더하지 않는다."
+   },
+   {
+    "ticker": "UNH",
+    "route": "EARNINGS_CHANGE",
+    "availableOn": "2026-11-03",
+    "source": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm",
+    "observation": "9개월 의료비율 88.1%→86.3% 및 순이익 $12.05B→$15.87B. 보험금 지급 시차에 좌우되는 CFO 대신 가입자당 위험보험료·누적 의료비·Optum 수익을 정규화했다."
+   },
+   {
+    "ticker": "LHX",
+    "route": "INDUSTRY_SUPPLY",
+    "availableOn": "2026-10-29",
+    "source": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000087/hrs-20261002.htm",
+    "observation": "9개월 영업현금 $1.144B→$2.223B. 자금이 배정된 계약과 미배정 운용년을 구분하고 고정가 프로그램의 원가 및 인도 후 대금 회수를 반영한다."
+   },
+   {
+    "ticker": "ZTS",
+    "route": "EARNINGS_CHANGE",
+    "availableOn": "2026-11-05",
+    "source": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000050/zts-20260930.htm",
+    "observation": "9개월 순이익 $2.05B→$1.88B. 반복 처방은 방어적이지만 Librela 매출 약화와 피부과·기생충 약품의 경쟁 및 가격 저항이 정상 이익을 제한한다."
+   }
+  ],
+  "marketContext": [
+   {
+    "availableOn": "2026-12-09",
+    "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+    "definition": "공표된 FOMC 목표금리 범위. 미국 자산의 공통 할인율 위험과 현금 대안 점검에 사용.",
+    "policyTargetLow": 0.04,
+    "policyTargetHigh": 0.0425,
+    "changePercentagePoints": 0.25,
+    "use": "금리 재평가 위험 시나리오의 맥락이며 매수 시점 차단 조건은 아니다."
+   }
+  ]
+ },
+ "requiresFullPopulation": true,
+ "dataContract": {
+  "discoverySnapshot": {
+   "path": "../outputs/codex-discovery-v4/snapshot.json",
+   "schema": "independent-opportunity-snapshot-v4",
+   "access": "access-controlled Cloud outputs (vendor-derived; never committed)",
+   "claudeBuildSha256": "307484a5f70b9ed5ae4c3106a2644c1d1ab4db615204cc2a8a2603f0472a2ce6",
+   "rebuild": "python3 -m research.integrated_decision_tool_v1.discovery_snapshot --source-dir <kr shards> --us <ledger/fundamentals/us finnhub-2023..2026.jsonl.gz> --us-windows <yahoo chart 2y> --events research/integrated_decision_tool_v1/discovery-events-20261209.json --as-of 2026-12-09 --out <path>",
+   "note": "The canonical manifest locks the preserved Codex Cloud hash. The independently built Claude archive hash belongs to the older comparison; these are different input bytes."
+  },
+  "privateOutput": "../outputs/investment-efficiency/run",
+  "missingInputPolicy": "FULL_POPULATION_INPUT_MISSING: decide.py stops; it never falls back to the in-repo partial scan"
+ },
+ "integrationOverlay": "theses-overlay-20261211-integrated.json: 10 re-judgments on the common facts ledger, no web (6 priority names + 4 tier-2 sample checks); records private, redacted copies in analyses/2026-12-11/integrated/",
+ "integratedReview": {
+  "canonical": true,
+  "comparisonMonths": 24,
+  "quoteDates": {
+   "KR": "2026-12-11",
+   "US": "2026-12-11"
+  },
+  "snapshotSha256": "6882905fe6b15a08d3b8783852881d3a44d986fafb97e1004adc8a0d2a9b14dc",
+  "universe": {
+   "KR": [
+    300,
+    282
+   ],
+   "US": [
+    518,
+    518
+   ]
+  },
+  "acceptedArchivePaths": [
+   "069500.KS",
+   "SPY",
+   "QQQ",
+   "SPMO",
+   "105560.KS",
+   "CHTR",
+   "MSFT",
+   "055550.KS",
+   "071970.KS",
+   "SWK"
+  ],
+  "valuationMethods": {
+   "BKNG": "COMMON_EPS_PE",
+   "AMZN": "COMMON_EPS_PE",
+   "META": "COMMON_EPS_PE",
+   "QCOM": "COMMON_EPS_PE",
+   "GOOGL": "COMMON_EPS_PE",
+   "009150.KS": "COMMON_EPS_PE",
+   "CHTR": "EV_PER_SHARE_TO_COMMON",
+   "UBER": "COMMON_FCF_PER_SHARE",
+   "383220.KS": "COMMON_FCF_PER_SHARE",
+   "007660.KS": "COMMON_EPS_PE",
+   "062040.KS": "COMMON_FCF_PER_SHARE",
+   "UNH": "COMMON_EPS_PE",
+   "CRM": "COMMON_FCF_PER_SHARE",
+   "DECK": "COMMON_FCF_PER_SHARE",
+   "ZTS": "COMMON_EPS_PE",
+   "LHX": "COMMON_FCF_PER_SHARE"
+  },
+  "adjudications": {
+   "GOOGL": {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/GOOGL.json",
+    "decisionInputsAsOf": "2026-12-10",
+    "reason": "10-Q Item 4 및 SEC Item 4.02 목록, 금융리스·단기부채와 의무전환 우선주를 공통 사실로 대사했다. 순이익 배수에는 기말 현금 가산을 제거한 가격 경로를 적용한다."
+   },
+   "CHTR": {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-11/integrated/CHTR.json",
+    "decisionInputsAsOf": "2026-12-10",
+    "status": "PRICE_UNATTRACTIVE",
+    "reason": "두 분석 모두 같은 최초 163.55M 보통지분을 사용한다. 9개월 FCF $3.015B·Q3 $0.674B와 공식 2027 CAPEX 가이던스 부재에서 $13B 누적 FCF 및 11.9M주의 퇴직을 기준으로 인수하지 않는다. 주식수 유지 및 상환 $7B인 보수적 경로를 기준으로, Claude 경로는 민감도로 남긴다."
+   }
+  },
+  "reviewLimit": 10,
+  "economicReview": {
+   "report": true,
+   "depositFraction": 0.1,
+   "nativeHorizon": true,
+   "correctedSizing": true,
+   "fundingEtf": true,
+   "applyDominance": true
+  }
+ }
+}

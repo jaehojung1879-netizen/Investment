@@ -10,18 +10,26 @@ from pathlib import Path
 from .portfolio import ETFS, State, cost_rates, rebalance
 
 
-def annual_irr(cash_flows):
-    """Cash flows are signed at inception and nonnegative at later annual dates."""
-    if cash_flows[0] >= 0 or any(v < 0 for v in cash_flows[1:]):
+def annual_irr(cash_flows, *, payment_months=None):
+    """Annual IRR for a single initial outflow and strictly ordered later cash flows."""
+    if len(cash_flows) < 2 or not all(isfinite(v) for v in cash_flows) or cash_flows[0] >= 0 or any(v < 0 for v in cash_flows[1:]):
         raise ValueError("Expected one initial outflow followed by nonnegative inflows")
+    if payment_months is None:
+        years = range(len(cash_flows))
+    else:
+        dates = (0, *payment_months)
+        if (len(dates) != len(cash_flows) or any(not isfinite(t) for t in dates)
+                or any(b <= a for a, b in zip(dates, dates[1:]))):
+            raise ValueError("Payment months must be strictly ordered and aligned to the cash flows")
+        years = tuple(t / 12 for t in dates)
     if not any(cash_flows[1:]):
         return -1.0
     low, high = -0.99999, 1.0
-    while fsum(v / (1 + high) ** n for n, v in enumerate(cash_flows)) > 0:
+    while fsum(v / (1 + high) ** n for n, v in zip(years, cash_flows, strict=True)) > 0:
         high = 2 * high + 1
     for _ in range(64):
         rate = (low + high) / 2
-        if fsum(v / (1 + rate) ** n for n, v in enumerate(cash_flows)) > 0:
+        if fsum(v / (1 + rate) ** n for n, v in zip(years, cash_flows, strict=True)) > 0:
             low = rate
         else:
             high = rate

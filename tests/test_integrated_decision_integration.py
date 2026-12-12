@@ -147,3 +147,63 @@ def test_triage_flags_are_arithmetic_warnings():
     assert analyze.triage_flags(df) == ["EARNINGS_CHANGE_EXCEEDS_LEVEL", "THIN_VALUE_DATA"]
     df["metrics"]["operatingCashYield"] = {"value": 0.04}
     assert analyze.triage_flags(df) == ["EARNINGS_CHANGE_EXCEEDS_LEVEL"]
+
+
+def test_fractional_month_irr_and_kosdaq_settlement():
+    from research.integrated_decision_tool_v1.codex_investment_policy import annual_irr
+    from research.integrated_decision_tool_v1.codex_paired_review import net
+
+    assert annual_irr([-100, 110], payment_months=[6]) == pytest.approx(.21)
+    assert annual_irr([-100, 0, 133.1], payment_months=[12, 18]) == pytest.approx(.21)
+    assert annual_irr([-100, 11, 108.9], payment_months=[6, 12]) == pytest.approx(.21)
+    with pytest.raises(ValueError, match="strictly ordered"):
+        annual_irr([-100, 1, 121], payment_months=[12, 12])
+    inputs = (100, 110, [2.0], "2026-12-12")
+    assert net("X.KQ", *inputs, payment_months=[6]) == net("X.KS", *inputs, payment_months=[6])
+    assert net("X.KQ", *inputs, payment_months=[6]) != net("X", *inputs, payment_months=[6])
+    assert analyze.to_thesis({"ticker": "X.KQ", "asOf": "2026-12-12", "priceRef": {"close": 100},
+                              "changesVsPrior": [], "falsifiers": []}, "record")["market"] == "KR"
+
+
+def test_distributions_use_explicit_dates_or_prorated_stub():
+    case = {"cumulativeDistributionsPerShare": 3.0}
+    assert compare.payment_schedule(case, 18) == ([12, 18], [2.0, 1.0])
+    payout = [{"month": 6, "amount": 1.0}, {"month": 18, "amount": 2.0}]
+    assert compare.payment_schedule({**case, "distributionSchedule": payout}, 18) == ([6, 18], [1.0, 2.0])
+    with pytest.raises(ValueError, match="schedule"):
+        compare.payment_schedule({**case, "distributionSchedule": payout}, 12)
+
+
+def test_native_horizon_needs_an_economic_alternative():
+    thesis = {"bestHorizonMonths": 18}
+    def path(base, bear):
+        return {"netAnnualIRR": {"base": base, "bear": bear, "bull": .35}, "basis": "NATIVE_HORIZON"}
+    assets = {"X": {"paths": {"18": path(.14, -.08), "24": path(.08, -.08)}},
+              "SPY": {"paths": {"18": path(.10, -.10), "24": path(.10, -.10)}},
+              "QQQ": {"paths": {"18": path(.17, -.20)}},
+              "CASH_USD": {"paths": {"18": path(.04, .04)}}}
+    ctx = {"theses": {"X": thesis}, "alloc": {"core": {"US": "SPY"}, "evidenceMargin": 0},
+           "matched": {"commonMonths": 24, "assets": assets}}
+    assert not allocate.investment_comparison("X", "US", ctx)["passes"]
+    ctx["economics"] = {"nativeHorizon": True, "fundingEtf": True}
+    matched = allocate.investment_comparison("X", "US", ctx)
+    assert matched["passes"] and matched["etfReferenceSource"] == "SPY" and matched["horizonMonths"] == 18
+    del assets["SPY"]["paths"]["18"]
+    assert not allocate.investment_comparison("X", "US", ctx)["passes"]
+
+
+def test_adopted_switch_reaches_whole_share_execution_and_does_not_sell_on_deposit(monkeypatch):
+    monkeypatch.setattr(allocate, "build_targets", lambda *args, **kwargs: {"targets": {"SPY": 1.0}, "notes": []})
+    before = allocate.PF.State(region="US", cash=0, positions={"SPMO": allocate.PF.Position(10, 95)})
+    ctx = {"prices": {"SPMO": 100, "SPY": 100}, "asOf": "2026-12-12", "k4": {},
+           "alloc": {"noTradeBand": .005, "cashReserve": 0}}
+    change = {"incumbent": "SPMO", "alternative": "SPY", "target": {"SPY": 1.0}}
+    result = allocate.rebalance_from(before, ctx, {"SPMO"}, selected_switch=change)
+    assert [x["side"] for x in result["orders"]] == ["SELL", "BUY"]
+    assert result["stateAfter"]["positions"]["SPY"]["qty"] == 9
+    assert result["adoptedSwitch"] == change and result["taxEstimate"] > 0
+
+    monkeypatch.setattr(allocate, "portfolio_comparison", lambda *args: {})
+    extra = allocate.deposit_only(before, 200, ctx)
+    assert [x["side"] for x in extra["orders"]] == ["BUY"]
+    assert extra["combinedState"]["positions"]["SPMO"]["qty"] == 10

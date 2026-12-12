@@ -182,6 +182,25 @@ def equity_values(thesis: dict, grid: dict, method: str | None) -> tuple[dict, l
     return out, corrections
 
 
+def payment_schedule(case: dict, horizon: int) -> tuple[list, list]:
+    """Honor recorded payout months. Otherwise prorate the cumulative amount to each interval."""
+    full = case["cumulativeDistributionsPerShare"]
+    if "distributionSchedule" in case:
+        explicit = case["distributionSchedule"]
+        months, amounts = [p["month"] for p in explicit], [p["amount"] for p in explicit]
+        if (any(not isfinite(x) or x < 0 for x in amounts)
+                or any(not isinstance(t, (int, float)) or not 0 < t <= horizon for t in months)
+                or any(b <= a for a, b in zip(months, months[1:]))
+                or not isclose(sum(amounts), full, abs_tol=1e-8)):
+            raise ValueError("Distribution schedule conflicts with declared horizon or amount")
+        if not months or months[-1] < horizon:
+            months.append(horizon)
+            amounts.append(0.0)
+        return months, amounts
+    months = [*range(12, horizon, 12), horizon]
+    return months, [full * (end - start) / horizon for start, end in zip([0, *months[:-1]], months, strict=True)]
+
+
 def matched_cases(m: dict, theses: dict, closes: dict) -> dict:
     """Price the retained cash-flow paths on shared dates and portfolio.py's research cost basis."""
     spec = m["integratedReview"]
@@ -194,16 +213,20 @@ def matched_cases(m: dict, theses: dict, closes: dict) -> dict:
     if sys_path not in sys.path:
         sys.path.insert(0, sys_path)
     from research.integrated_decision_tool_v1.codex_paired_review import net
+    from research.integrated_decision_tool_v1.discovery import market_region
     result = {}
     for t in sorted(theses.keys() | archive["netAnnualIRR24m"].keys()):
-        market = "KR" if t.endswith(".KS") or t == "CASH_KRW" else "US"
+        market = market_region(t)
         quote = closes.get(t) or {}
         quote_day = spec["quoteDates"][market]
         row = {"price": quote.get("close"), "priceDate": quote.get("date"), "currency": "KRW" if market == "KR" else "USD",
                "market": market, "paths": {}}
         result[t] = row
         if t in {"CASH_KRW", "CASH_USD"}:
-            row["paths"]["24"] = {"basis": "RETAINED_AFTER_TAX_CASH_RATE", "netAnnualIRR": archive["netAnnualIRR24m"][t]}
+            cash_horizons = (6, 12, 18, 24, 36, 48, 60) if spec.get("economicReview") else (24,)
+            for horizon in cash_horizons:
+                row["paths"][str(horizon)] = {"basis": "RETAINED_AFTER_TAX_CASH_RATE",
+                                             "netAnnualIRR": archive["netAnnualIRR24m"][t]}
             continue
         if quote.get("date") != quote_day or not quote.get("close") or quote.get("currency") != row["currency"]:
             row["unavailable"] = "NO_MATCHING_QUOTE"
@@ -213,23 +236,35 @@ def matched_cases(m: dict, theses: dict, closes: dict) -> dict:
         grid, corrections = equity_values(th, {s["name"]: s for s in th.get("scenarioGrid") or []}, method)
         if corrections:
             row["valuationCorrections"] = corrections
-        for months in (6, 12, 24, 36, 48, 60):
-            valid = all(s in grid and grid[s].get("horizonMonths") == months
-                        and isinstance(grid[s].get("impliedPrice"), (float, int))
-                        and grid[s]["impliedPrice"] >= 0
-                        and isinstance(grid[s].get("cumulativeDistributionsPerShare"), (float, int))
-                        and grid[s]["cumulativeDistributionsPerShare"] >= 0 for s in CASES)
+        for months in (6, 12, 18, 24, 36, 48, 60):
+            extra = th.get("additionalHorizonScenarios", {}).get(str(months))
+            current_grid = grid
+            if extra and not any(case.get("horizonMonths") == months for case in grid.values()):
+                current_grid, extra_corrections = equity_values(th, {s["name"]: s for s in extra}, method)
+                if extra_corrections:
+                    row.setdefault("valuationCorrections", []).extend(extra_corrections)
+            valid = all(s in current_grid and current_grid[s].get("horizonMonths") == months
+                        and isinstance(current_grid[s].get("impliedPrice"), (float, int))
+                        and current_grid[s]["impliedPrice"] >= 0
+                        and isinstance(current_grid[s].get("cumulativeDistributionsPerShare"), (float, int))
+                        and current_grid[s]["cumulativeDistributionsPerShare"] >= 0 for s in CASES)
             if valid:
-                payments = max(1, months // 12)
-                flows = {s: [grid[s]["impliedPrice"], [grid[s]["cumulativeDistributionsPerShare"] / payments]
-                             * payments] for s in CASES}
+                schedules = {s: payment_schedule(current_grid[s], months) for s in CASES}
+                flows = {s: [current_grid[s]["impliedPrice"], schedules[s][1]] for s in CASES}
                 current_multiple = (th.get("currentImplied") or {}).get("impliedMultiple")
                 if method and isinstance(current_multiple, (float, int)) and current_multiple > 0:
-                    base = grid["base"]
+                    base = current_grid["base"]
                     unchanged = base["metricValue"] * min(current_multiple, base["multiple"]) + base["netCashPerShare"]
                     if unchanged >= 0:
                         flows["noRerating"] = [unchanged, flows["base"][1]]
-                row["paths"][str(months)] = {"basis": "NATIVE_HORIZON", "cashFlows": flows}
+                        schedules["noRerating"] = schedules["base"]
+                row["paths"][str(months)] = {"basis": "NATIVE_HORIZON" if current_grid is grid else "UNDERWRITTEN_INTERIM",
+                                              "cashFlows": flows,
+                                              "paymentMonths": {s: v[0] for s, v in schedules.items()}}
+        for months, path in (archive.get("horizonPaths", {}).get(t) or {}).items():
+            if months in row["paths"]:
+                continue
+            row["paths"][months] = path
         archive_case = archive["caseInputs"].get(t)
         if archive_case:
             basis = archive["basis"][t]
@@ -253,32 +288,37 @@ def matched_cases(m: dict, theses: dict, closes: dict) -> dict:
         if "other24mPath" in row:
             cases_by_period.append(("24", row["other24mPath"]))
         for period, path in cases_by_period:
-            path["netAnnualIRR"] = {s: (1 + net(t, quote["close"], end, payouts, m["asOf"])) ** (2 if period == "6" else 1) - 1
-                                    for s, (end, payouts) in path["cashFlows"].items()}
-    months = str(spec["comparisonMonths"])
+            payment = path.get("paymentMonths", {})
+            path["netAnnualIRR"] = {
+                s: net(t, quote["close"], end, payouts, m["asOf"], payment_months=payment.get(s) or
+                       [*range(12, int(period), 12), int(period)]) for s, (end, payouts) in path["cashFlows"].items()}
     for ticker, row in result.items():
-        path = row["paths"].get(months, {})
-        flows = path.get("cashFlows", {})
-        if not flows or path["basis"] == "DIAGNOSTIC_FLAT_EXTENSION":
-            continue
         alternatives = [*ETF[row["market"]], "CASH_KRW" if row["market"] == "KR" else "CASH_USD"]
-        hurdle = max((result.get(symbol, {}).get("paths", {}).get(months, {})
-                      .get("netAnnualIRR", {}).get("base", -1) for symbol in alternatives), default=-1)
-        if hurdle <= -1 or ticker in alternatives:
+        if ticker in alternatives:
             continue
-        path["breakEvenVsBestAlternative"] = {}
-        for case in ("base", "noRerating", "alternativeEPSDenominator"):
-            if case not in flows:
+        for months, path in row["paths"].items():
+            flows = path.get("cashFlows", {})
+            if not flows or path["basis"] == "DIAGNOSTIC_FLAT_EXTENSION":
                 continue
-            exit_value, payouts = flows[case]
-            low, high = 0.0, exit_value + sum(payouts) + row["price"]
-            for _ in range(48):
-                price = (high + low) / 2
-                if net(ticker, price, exit_value, payouts, m["asOf"]) >= hurdle:
-                    low = price
-                else:
-                    high = price
-            path["breakEvenVsBestAlternative"][case] = round(low, 4)
+            period = int(months)
+            hurdle = max((result.get(symbol, {}).get("paths", {}).get(months, {})
+                          .get("netAnnualIRR", {}).get("base", -1) for symbol in alternatives), default=-1)
+            if hurdle <= -1 or (not spec.get("economicReview") and period != spec["comparisonMonths"]):
+                continue
+            path["breakEvenVsBestAlternative"] = {}
+            for case in ("base", "noRerating", "alternativeEPSDenominator"):
+                if case not in flows:
+                    continue
+                exit_value, payouts = flows[case]
+                payments = path.get("paymentMonths", {}).get(case) or [*range(12, period, 12), period]
+                low, high = 0.0, exit_value + sum(payouts) + row["price"]
+                for _ in range(48):
+                    price = (high + low) / 2
+                    if net(ticker, price, exit_value, payouts, m["asOf"], payment_months=payments) >= hurdle:
+                        low = price
+                    else:
+                        high = price
+                path["breakEvenVsBestAlternative"][case] = round(low, 4)
     return {"evidence": "AFTER_TAX_SCENARIOS_NOT_PROBABILITY_WEIGHTED", "quoteDates": spec["quoteDates"],
             "fx": "local currency; constant FX within a market; no diversification benefit assumed across KRW/USD",
             "tax": {"KR": {"capitalGains": 0, "income": .154}, "US": {"capitalGains": .22, "income": .15},

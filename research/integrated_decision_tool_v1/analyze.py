@@ -67,6 +67,9 @@ def _mod(name, path):
     return mod
 
 
+market_region = _mod("idt_market_discovery", HERE / "discovery.py").market_region
+
+
 def arm_suffix() -> str:
     return (("" if ARM["knowledge"] else "-noknowledge") + ("" if ARM.get("web", True) else "-noweb")
             + (f"-r{ARM['repeat']}" if ARM.get("repeat") else ""))
@@ -237,7 +240,7 @@ def queue(ctx: dict, limit: int | None = None) -> list[dict]:
 def packet(ctx: dict, ticker: str, reason: str = "") -> dict:
     etf = ETF_TICKERS.get(ticker)
     r = ctx["rows"].get(ticker) or {"ticker": ticker, "name": etf[0] if etf else ticker,
-                                    "region": etf[1] if etf else ("KR" if ticker.endswith(".KS") else "US")}
+                                    "region": etf[1] if etf else market_region(ticker)}
     th = ctx["theses"].get(ticker)
     kp = load_json(KNOWLEDGE)
     meth = "INDEX" if etf else industry_method({**((ctx.get("scan") or {}).get(ticker) or {}), **r}, th)
@@ -533,7 +536,7 @@ def validate_v2(a: dict, as_of: str) -> list[str]:
 
 def to_thesis(a: dict, record_path: str) -> dict:
     th = {k: a[k] for k in REQUIRED if k in a}
-    th.update({"market": "KR" if a["ticker"].endswith(".KS") else "US", "reviewDepth": "AGENT_ANALYSIS_V1",
+    th.update({"market": market_region(a["ticker"]), "reviewDepth": "AGENT_ANALYSIS_V1",
                "cluster": a.get("cluster"), "horizon": a.get("horizon"), "strengtheners": a.get("strengtheners", []),
                "referencePrice": {"value": a["priceRef"]["close"], "currency": a["priceRef"].get("currency"),
                                   "date": a["priceRef"].get("date"), "source": "agent priceRef"},

@@ -179,7 +179,8 @@ def build(manifest: Path, skip_d: bool, d_record: Path | None, d_budget_record: 
                 paths[region]["E_MINUS_KNOWLEDGE"] = {"built": False, "reason": "missing same-facts controlled analysis records"}
     return {"schema": "shadow-paths-v1", "asOf": as_of, "capital": CAPITAL,
             "evidenceClass": "PROSPECTIVE_SHADOW_NOT_RECORDED_TO_LEDGER",
-            "priceRule": "same snapshot rule for every path (KR close <= asOf, US close <= asOf-1)",
+            "priceRule": (f"same exact session marks: {integrated['quoteDates']}" if integrated else
+                          "same snapshot rule for every path (KR close <= asOf, US close <= asOf-1)"),
             "costModel": "portfolio.cost_rates (dated KR sell tax, ETF exemption, REALISTIC_COSTS)",
             "comparability": "same date, same prices, same costs. D sees no repository and no research; E sees both. "
                               "AI contamination: neither path is a historical test; only forward value is evidence.",

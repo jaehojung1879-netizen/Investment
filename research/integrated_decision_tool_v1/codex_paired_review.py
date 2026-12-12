@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 
 from .codex_investment_policy import annual_irr, case_flows
-from .portfolio import cost_rates
+from .discovery import market_region
+from .portfolio import ETFS, cost_rates
 
 ROOT = Path(__file__).resolve().parent
 RECORDS = ROOT / "analyses/2026-12-09"
@@ -22,12 +23,13 @@ def _value_fields(x):
                                   "horizonMonths", "impliedPrice", "cumulativeDistributionsPerShare")}
 
 
-def net(ticker, entry, terminal, distributions, as_of):
-    kr = ticker.endswith(".KS")
-    rates = cost_rates("KR" if kr else "US", as_of, ticker in {"069500.KS", "SPY", "SPMO", "QQQ"})
+def net(ticker, entry, terminal, distributions, as_of, *, payment_months=None):
+    region = market_region(ticker)
+    kr = region == "KR"
+    rates = cost_rates(region, as_of, ticker in ETFS)
     flows = case_flows({"terminal_equity": terminal, "cash_distributions": distributions},
                        entry, rates["buy"], rates["sell"], .154 if kr else .15, 0 if kr else .22)
-    return annual_irr(flows)
+    return annual_irr(flows, payment_months=payment_months)
 
 
 def pair(left, right):
@@ -45,12 +47,15 @@ def pair(left, right):
         same_metric = x.get("metric") == y.get("metric") and x.get("metricPeriod") == y.get("metricPeriod")
         fields.update(sameHorizon=same_period, sameMetricDefinition=same_metric)
         if same_period and same_metric and fields["samePrice"] and ap.get("close"):
-            n = x["horizonMonths"] // 12
-            if n > 0 and n * 12 == x["horizonMonths"] and x.get("impliedPrice") and y.get("impliedPrice"):
-                t = a["ticker"]
+            months = x.get("horizonMonths")
+            if isinstance(months, int) and months > 0 and x.get("impliedPrice") is not None and y.get("impliedPrice") is not None:
+                from .compare import payment_schedule
+
                 def read_net(s):
-                    return net(t, ap["close"], s["impliedPrice"], [(s.get("cumulativeDistributionsPerShare") or 0)/n]*n,
-                               a["asOf"])
+                    payment_months, amounts = payment_schedule(s, months)
+                    return net(a["ticker"], ap["close"], s["impliedPrice"], amounts, a["asOf"],
+                               payment_months=payment_months)
+
                 fields.update(matchedNetWith=read_net(x), matchedNetWithout=read_net(y))
     return fields
 

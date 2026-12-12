@@ -190,6 +190,11 @@ def investment_comparison(t: str, region: str, ctx: dict) -> dict:
         return etf_comparison(ctx["theses"].get(t), region, ctx["asOf"], ctx["alloc"], ctx["theses"])
     matched = ctx["matched"]
     months = matched["commonMonths"]
+    experiment = ctx.get("economics", {})
+    if experiment.get("nativeHorizon"):
+        thesis = ctx["theses"].get(t, {})
+        base_term = next((s.get("horizonMonths") for s in thesis.get("scenarioGrid", []) if s["name"] == "base"), None)
+        months = thesis.get("bestHorizonMonths") or base_term or months
     keys = [ctx["alloc"]["core"][region], "CASH_KRW" if region == "KR" else "CASH_USD"]
     if region == "US":
         keys += ["QQQ", "SPMO"]
@@ -205,14 +210,32 @@ def investment_comparison(t: str, region: str, ctx: dict) -> dict:
     if base is None or core not in eligible or not eligible_path:
         return {"passes": False, "horizonMonths": months, "alternatives": alternatives,
                 "basis": path.get("basis"), "reason": "no decision-eligible matched scenario"}
-    reference = max(eligible, key=eligible.get)
+    best = max(eligible, key=eligible.get)
+    reference = core if experiment.get("fundingEtf") else best
     hurdle = eligible[reference] + ctx["alloc"]["evidenceMargin"]
+    core_bear = cases[core].get("netAnnualIRR", {}).get("bear")
+    if (experiment.get("fundingEtf") and base < eligible[best]
+            and (core_bear is None or returns.get("bear", float("-inf")) < core_bear)):
+        hurdle = eligible[best] + ctx["alloc"]["evidenceMargin"]
+        reference = best
+    competing = cases[reference].get("netAnnualIRR", {})
+    relative = {k: returns[k] - competing[k] for k in ("bear", "base", "bull")
+                if returns.get(k) is not None and competing.get(k) is not None}
+    # Two-endpoint wealth sensitivity; no assigned outcome probabilities or short-term reinvestment.
+    gap = {k: (1 + returns[k]) ** (months / 12) - (1 + competing[k]) ** (months / 12)
+           for k in ("bear", "bull") if k in relative}
+    break_even = (-gap["bear"] / (gap["bull"] - gap["bear"])
+                  if gap.get("bear", 0) * gap.get("bull", 0) < 0 else None)
     return {"passes": base >= hurdle, "horizonMonths": months, "alternatives": alternatives,
             "etfReference": eligible[reference], "etfReferenceSource": reference, "hurdle": hurdle,
             "baseAnnualised": base, "bearAnnualised": returns.get("bear"), "bullAnnualised": returns.get("bull"),
             "noReratingAnnualised": returns.get("noRerating"), "excessOverHurdle": base - hurdle, "basis": path["basis"],
-            "reason": "matched after-tax scenario clears best available alternative" if base >= hurdle
-            else "matched after-tax scenario below best available alternative"}
+            "relativeScenarioIRR": relative, "highestBaseAlternative": best, "fundingEtf": core,
+            "bullProbabilityIfOnlyBearOrBull": break_even,
+            "breakEvenDirection": ("ABOVE" if gap["bull"] > gap["bear"] else "BELOW")
+            if break_even is not None else None,
+            "reason": "matched after-tax scenario clears comparison hurdle" if base >= hurdle
+            else "matched after-tax scenario below comparison hurdle"}
 
 
 def build_targets_v2(region: str, capital: float, ctx: dict, held_direct: dict, held_group: dict | None = None,
@@ -303,11 +326,16 @@ def build_targets_v2(region: str, capital: float, ctx: dict, held_direct: dict, 
             cluster_w[cl] = cluster_w.get(cl, 0.0) + w
     for t, r, th, tier, cmp in cands:
         w = alloc["activeNameMax"] * alloc["sizing"][tier]
-        rr = rerating(th)
-        if alloc.get("reratingDependentFactor") is not None and rr and rr["dependent"]:
+        if ctx.get("economics", {}).get("correctedSizing"):
+            base, same = cmp.get("baseAnnualised"), cmp.get("noReratingAnnualised")
+            penalty = same is not None and base is not None and base > 0 and same < .5 * base
+        else:
+            rr = rerating(th)
+            penalty = rr and rr["dependent"]
+        if alloc.get("reratingDependentFactor") is not None and penalty:
             w *= alloc["reratingDependentFactor"]
-            notes.append(f"{t}: more than half of the base case is multiple expansion ({rr['multipleNow']} -> "
-                         f"{rr['multipleBase']}); size x{alloc['reratingDependentFactor']}")
+            notes.append(f"{t}: more than half of the base case is multiple expansion; "
+                         f"size x{alloc['reratingDependentFactor']}")
         cl = r.get("cluster") or th.get("cluster")
         if cl:
             w = min(w, alloc["activeClusterMax"] - cluster_w.get(cl, 0.0))
@@ -492,7 +520,8 @@ def context(manifest_path: Path) -> dict:
         matched["matched"] = comparison["matched"]
     return {"manifest": m, "asOf": m["asOf"], "alloc": policy["allocation"], "policy": policy,
             "rows": {r["ticker"]: r for r in dec["rows"]}, "theses": DECIDE.load_theses(m), "prices": prices,
-            "k4": k4, "decisionsSha": DECIDE.sha256(ROOT / m["output"] / "decisions.json"), **matched}
+            "k4": k4, "decisionsSha": DECIDE.sha256(ROOT / m["output"] / "decisions.json"),
+            "economics": m.get("integratedReview", {}).get("economicReview") or {}, **matched}
 
 
 def line_detail(t: str, ctx: dict, region: str) -> dict:
@@ -525,6 +554,10 @@ def model_portfolio(region: str, capital: float, ctx: dict) -> dict:
         elif role.endswith("_SLEEVE") and t in tg["direct"]:
             ln.update(line_detail(t, ctx, region))
         lines.append(ln)
+    if ctx.get("economics") and "activeNameMax" in ctx["alloc"]:
+        cap = ctx["alloc"]["activeNameMax"]
+        tg["notes"].extend(f"{line['ticker']}: actual whole-share weight {line['weight']:.2%} exceeds the {cap:.2%} "
+                           "target cap" for line in lines if line["role"] == "DIRECT" and line["weight"] > cap + 1e-6)
     return {"region": region, "capital": capital, "asOf": ctx["asOf"], "targetsSummary": {
         "coreEtf": tg["core"], "coreWeight": round(tg["coreWeight"], 6), "strategyWeight": tg["strategyWeight"],
         "strategySleeveIntegerDeviation": tg["strategySleeveDeviation"], "directWeights": tg["direct"]},
@@ -607,7 +640,7 @@ def conditional_portfolio(region: str, capital: float, ctx: dict) -> dict:
             "notChosen": tg["rejected"], "notes": tg["notes"]}
 
 
-def rebalance_from(prev: PF.State, ctx: dict, held_direct: set) -> dict:
+def rebalance_from(prev: PF.State, ctx: dict, held_direct: set, *, selected_switch=None) -> dict:
     region = prev.region
     v = prev.value(ctx["prices"])
     w_now = prev.weights(ctx["prices"])
@@ -619,13 +652,19 @@ def rebalance_from(prev: PF.State, ctx: dict, held_direct: set) -> dict:
         if t not in tg["targets"]:
             reasons[t] = ("previous-policy holding without a direct thesis or group membership in the new policy; "
                           "sold to the new targets (KR: no capital-gains tax; sell tax applies)")
-    res = PF.rebalance(prev, tg["targets"], ctx["prices"], ctx["asOf"], band=ctx["alloc"]["noTradeBand"],
-                       reasons=reasons, cash_reserve=ctx["alloc"]["cashReserve"])
+    if selected_switch:
+        tg["targets"] = selected_switch["target"]
+        reasons = {ticker: "same-period after-tax switch improves all three joint scenarios"
+                   for ticker in (selected_switch["incumbent"], selected_switch["alternative"])}
+    res = PF.rebalance(prev, tg["targets"], ctx["prices"], ctx["asOf"],
+                       band=0 if selected_switch else ctx["alloc"]["noTradeBand"],
+                       reasons=reasons, cash_reserve=0 if selected_switch else ctx["alloc"]["cashReserve"])
     return {"region": region, "valueBefore": res["valueBefore"], "valueAfter": res["valueAfter"],
             "orders": res["orders"], "tradingCost": res["tradingCost"], "taxEstimate": res["taxEstimate"],
             "turnoverOneWay": res["turnoverOneWay"], "cashAfterPct": res["cashAfterPct"],
             "targetDeviationOneWay": res["targetDeviationOneWay"], "targets": tg["targets"], "notes": tg["notes"],
-            "stateBefore": prev.to_json(), "stateAfter": res["state"].to_json()}
+            "stateBefore": prev.to_json(), "stateAfter": res["state"].to_json(),
+            **({"adoptedSwitch": selected_switch} if selected_switch else {})}
 
 
 def state_from_orders(plan: dict, region: str) -> PF.State:
@@ -646,6 +685,7 @@ def portfolio_comparison(state: dict, initial: float, ctx: dict) -> dict:
     matched = ctx["matched"]
     assets = matched["assets"]
     months = str(matched["commonMonths"])
+    horizon = int(months)
     flows = {t: assets.get(t, {}).get("paths", {}).get(months, {}) for t in st.positions}
     missing = [t for t, p in flows.items() if not set(("bear", "base", "bull")) <= p.get("cashFlows", {}).keys()]
     income, gains = matched["tax"][market]["income"], matched["tax"][market]["capitalGains"]
@@ -657,17 +697,21 @@ def portfolio_comparison(state: dict, initial: float, ctx: dict) -> dict:
         if case == "noRerating" and any(case not in p["cashFlows"] for p in flows.values()):
             continue
         interest = cash_rates.get(case, cash_rates["base"])
-        payouts = [st.cash * interest] * (int(months) // 12)
-        payouts[-1] += st.cash
+        payout_months = [*range(12, horizon, 12), horizon]
+        payouts = {end: st.cash * interest * (end - start) / 12
+                   for start, end in zip([0, *payout_months[:-1]], payout_months, strict=True)}
+        payouts[horizon] += st.cash
         for t, p in st.positions.items():
             end, distributions = flows[t]["cashFlows"][case]
             rate = PF.cost_rates(market, ctx["asOf"], t in PF.ETFS)["sell"]
             proceeds = end * (1 - rate)
             tax = gains * max(0, proceeds - p.avg_cost)
-            for i, amount in enumerate(distributions):
-                payouts[i] += p.qty * amount * (1 - income)
-            payouts[-1] += p.qty * (proceeds - tax)
-        joint[case] = annual_irr([-initial, *payouts])
+            dates = flows[t].get("paymentMonths", {}).get(case) or payout_months
+            for month, amount in zip(dates, distributions, strict=True):
+                payouts[month] = payouts.get(month, 0.0) + p.qty * amount * (1 - income)
+            payouts[horizon] += p.qty * (proceeds - tax)
+        dates = sorted(payouts)
+        joint[case] = annual_irr([-initial, *(payouts[x] for x in dates)], payment_months=dates)
     funds = parse(ROOT / ctx["manifest"]["inputs"]["referenceFunds"])
     return {"netAnnualIRR": joint, "missingCashFlowPaths": missing, "months": int(months),
             "diagnosticPaths": [t for t, p in flows.items() if p.get("basis") == "DIAGNOSTIC_FLAT_EXTENSION"],
@@ -681,22 +725,70 @@ def incumbent_switches(prior, incumbents: set, hold: dict, ctx: dict) -> list[di
     weights = prior.weights(prices)
     from_value = prior.value(prices)
     switches = []
+    deep = ctx.get("economics", {}).get("applyDominance")
+    book_targets = build_targets(prior.region, from_value, ctx, held_direct={})["direct"] if deep else {}
+    options = {"069500.KS"} if prior.region == "KR" else {"SPY", "QQQ", "SPMO"}
+    if deep and prior.region == "US":
+        incumbents = incumbents | ({"SPMO"} & weights.keys())
     for ticker in sorted(incumbents):
         gate = investment_comparison(ticker, prior.region, ctx)
         alt = gate.get("etfReferenceSource", ctx["alloc"]["core"][prior.region])
-        if ticker not in weights or alt not in ETF_SET:
+        if ticker not in weights:
             continue
-        target = {t: w for t, w in weights.items() if t != ticker}
-        target[alt] = target.get(alt, 0) + weights[ticker]
-        proposed = PF.rebalance(prior, target, prices, ctx["asOf"], band=0.0, cash_reserve=0.0)
-        result = portfolio_comparison(proposed["state"].to_json(), from_value, ctx)
-        old, new = hold["netAnnualIRR"], result["netAnnualIRR"]
-        deltas = {case: new[case] - old[case] for case in ("bear", "base", "bull") if case in old and case in new}
-        switches.append({"incumbent": ticker, "alternative": alt, "scenarioDelta": deltas,
-                         "switchCost": proposed["tradingCost"], "switchTax": proposed["taxEstimate"],
-                         "dominatesAllMatchedCases": len(deltas) == 3 and min(deltas.values()) > 0,
-                         "scope": "Research diagnostic, subject to validity and correlated-risk review"})
+        alternatives = (options | book_targets.keys()) if deep else ({alt} if alt in ETF_SET else set())
+        for alternative in sorted(alternatives - {ticker}):
+            if alternative not in prices:
+                continue
+            # Stock replacements inherit the feasible weight of the independently constructed fresh book.
+            if alternative in book_targets and weights.get(alternative, 0) + weights[ticker] > book_targets[alternative] + 1e-9:
+                continue
+            target = {t: w for t, w in weights.items() if t != ticker}
+            target[alternative] = target.get(alternative, 0) + weights[ticker]
+            proposed = PF.rebalance(prior, target, prices, ctx["asOf"], band=0.0, cash_reserve=0.0)
+            result = portfolio_comparison(proposed["state"].to_json(), from_value, ctx)
+            deltas = switch_advantage(hold, result)
+            dominates = bool(deltas and min(deltas.values()) > 0)
+            switches.append({"incumbent": ticker, "alternative": alternative, "scenarioDelta": deltas,
+                             "switchCost": proposed["tradingCost"], "switchTax": proposed["taxEstimate"],
+                             "dominatesAllMatchedCases": dominates,
+                             **({"target": target} if deep and dominates else {}),
+                             "scope": "Paired whole-share switch under the common three scenarios"})
     return switches
+
+
+def switch_advantage(hold: dict, proposal: dict) -> dict:
+    """Compare value under the same investable scenario paths."""
+    if hold["diagnosticPaths"] or proposal["diagnosticPaths"]:
+        return {}
+    cases = ("bear", "base", "bull")
+    prior, after = hold["netAnnualIRR"], proposal["netAnnualIRR"]
+    if not all(case in prior and case in after for case in cases):
+        return {}
+    return {case: after[case] - prior[case] for case in cases}
+
+
+def deposit_only(prior, deposit: float, ctx: dict) -> dict:
+    """Apply aggregate target deficits to new cash while preserving each incumbent lot."""
+    prices, region = ctx["prices"], prior.region
+    total = prior.value(prices) + deposit
+    aggregate = build_targets(region, total, ctx, held_direct={})["targets"]
+    deficits = {t: max(0.0, w * total - (prior.positions[t].qty * prices[t] if t in prior.positions else 0.0))
+                for t, w in aggregate.items()}
+    scale = max(sum(deficits.values()), deposit)
+    targets = {t: amount / scale for t, amount in deficits.items() if amount > 0}
+    result = PF.rebalance(PF.State(region=region, cash=deposit), targets, prices, ctx["asOf"],
+                          band=0.0, cash_reserve=ctx["alloc"]["cashReserve"])
+    new = result["state"]
+    combined = PF.State.from_json(prior.to_json())
+    combined.cash += new.cash
+    combined.costs_paid += new.costs_paid
+    for ticker, lot in new.positions.items():
+        previous = combined.positions.get(ticker, PF.Position(0, 0))
+        qty = previous.qty + lot.qty
+        combined.positions[ticker] = PF.Position(qty, (previous.avg_cost * previous.qty + lot.avg_cost * lot.qty) / qty)
+    return {"deposit": deposit, "orders": result["orders"], "cost": result["tradingCost"],
+            "incrementalState": new.to_json(), "combinedState": combined.to_json(),
+            "matched": portfolio_comparison(combined.to_json(), total, ctx)}
 
 
 def allocation_output(ctx: dict) -> dict:
@@ -738,23 +830,45 @@ def allocation_output(ctx: dict) -> dict:
         reference = parse(ROOT / ctx["manifest"]["inputs"]["referenceHoldings"])["portfolios"]
         out["rebalanceFromV5"] = {}
         out["matchedPortfolioComparison"] = {}
+        if ctx.get("economics"):
+            out["depositOnly"] = {}
         for region, cap in ctx["manifest"]["sharedReview"]["referenceCapital"].items():
             old = next(b for b in reference[region] if b["capital"] == cap)
             prior = PF.State.from_json(old["state"])
             incumbents = {line["ticker"] for line in old["lines"] if line["role"] == "DIRECT"}
-            rb = rebalance_from(prior, ctx, incumbents)
+            hold = portfolio_comparison(old["state"], prior.value(ctx["prices"]), ctx)
+            switches = (incumbent_switches(prior, incumbents, hold, ctx)
+                        if ctx["manifest"]["integratedReview"].get("canonical") else [])
+            mandatory_exit = any(ctx["rows"].get(t, {}).get("directBook", {}).get("level") == 5 for t in incumbents)
+            selected = None
+            if ctx.get("economics", {}).get("applyDominance") and not mandatory_exit:
+                selected = max((s for s in switches if s["dominatesAllMatchedCases"]),
+                               key=lambda s: (min(s["scenarioDelta"].values()), s["scenarioDelta"]["base"]), default=None)
+            rb = rebalance_from(prior, ctx, incumbents, selected_switch=selected)
+            if ctx.get("economics", {}).get("applyDominance") and rb["orders"] and not (selected or mandatory_exit):
+                candidate = portfolio_comparison(rb["stateAfter"], rb["valueBefore"], ctx)
+                delta = switch_advantage(hold, candidate)
+                if not delta or min(delta.values()) <= 0:
+                    rb = {**rb, "candidateOrders": rb["orders"], "candidateScenarioDelta": delta,
+                          "orders": [], "tradingCost": 0, "taxEstimate": 0, "turnoverOneWay": 0,
+                          "targetDeviationOneWay": 0, "cashAfterPct": 100 * prior.cash / rb["valueBefore"],
+                          "stateAfter": prior.to_json(), "valueAfter": rb["valueBefore"],
+                          "targets": prior.weights(ctx["prices"]),
+                          "notes": [*rb["notes"], "Retain: discretionary trades do not improve all matched cases after costs."]}
             out["rebalanceFromV5"][region] = {**rb, "incumbents": sorted(incumbents)}
             fresh = next(b for b in out["portfolios"][region] if b["capital"] == cap)
             market = PF.rebalance(PF.State(region=region, cash=cap), {ctx["alloc"]["core"][region]: 1.0},
                                   ctx["prices"], ctx["asOf"], band=0.0, cash_reserve=ctx["alloc"]["cashReserve"])
-            hold = portfolio_comparison(old["state"], rb["valueBefore"], ctx)
             out["matchedPortfolioComparison"][region] = {
                 "market": portfolio_comparison(market["state"].to_json(), cap, ctx),
                 "fresh": portfolio_comparison(fresh["state"], cap, ctx),
                 "retainV5": hold,
                 "rebalanceV5": portfolio_comparison(rb["stateAfter"], rb["valueBefore"], ctx)}
             if ctx["manifest"]["integratedReview"].get("canonical"):
-                out["rebalanceFromV5"][region]["switchEconomics"] = incumbent_switches(prior, incumbents, hold, ctx)
+                out["rebalanceFromV5"][region]["switchEconomics"] = switches
+            if ctx.get("economics"):
+                deposit = cap * ctx["economics"].get("depositFraction", .1)
+                out["depositOnly"][region] = deposit_only(prior, deposit, ctx)
         out["fundAlternativesMatched"] = {
             r: {ticker: asset for ticker, asset in ctx["matched"]["assets"].items()
                 if ticker in ETF_SET | {"CASH_KRW", "CASH_USD"} and asset["market"] == r}
@@ -785,15 +899,36 @@ def selection_ledger(ctx: dict, out: dict) -> dict:
                              "notBought": rejected.get(ticker), "heldBefore": before.get(ticker),
                              "heldAfter": after.get(ticker), "proposedOrder": orders.get(ticker)}
                       for name, (lines, rejected, before, after, orders) in views.items()}
-            rows.append({**src, "analysis": ({"record": th.get("analysisRecord"),
-                                              "scenarioGrid": th.get("scenarioGrid"),
-                                              "mechanism": th.get("mechanism"),
-                                              "currentImplied": th.get("currentImplied"),
-                                              "horizon": th.get("horizon"),
-                                              "knowledgeApplied": th.get("knowledgeApplied")}
-                                             if th else None),
-                         "matchedCases": match, "alternativesGate": investment_comparison(ticker, region, ctx) if th else None,
-                         "modeledAllocation": detail})
+            gate = investment_comparison(ticker, region, ctx) if th else None
+            row = {**src, "analysis": ({"record": th.get("analysisRecord"), "scenarioGrid": th.get("scenarioGrid"),
+                                        "mechanism": th.get("mechanism"), "currentImplied": th.get("currentImplied"),
+                                        "horizon": th.get("horizon"), "knowledgeApplied": th.get("knowledgeApplied")}
+                                       if th else None),
+                   "matchedCases": match, "alternativesGate": gate, "modeledAllocation": detail}
+            if ctx.get("economics"):
+                decision = src["directBook"]
+                facts = src.get("discoveryFacts") or {}
+                tier = sizing_tier(th, src)
+                required = [c for c in decision.get("conditionStates", []) if c["type"] == "FACT_VERIFICATION"
+                            and c["state"] not in ("SETTLED", "RECLASSIFIED_FUTURE")]
+                standard = detail["standard"]
+                flags = {
+                    "undiscovered": not facts.get("discovery"),
+                    "noRecordedJudgment": decision.get("level") is None,
+                    "noEconomicScenario": not (th or {}).get("scenarioGrid"),
+                    "currentFactBlocks": bool(required or decision.get("reviewRequired")
+                                              or decision.get("status") == "DATA_BLOCKED"),
+                    "noMatchedAlternative": bool(gate and gate.get("etfReference") is None),
+                    "belowAlternative": bool(gate and gate.get("etfReference") is not None and not gate["passes"]),
+                    "ineligibleEvidenceTier": bool(th and tier == "OTHER"),
+                    "allocationConstraint": (standard.get("notBought") or {}).get("why")
+                    if gate and gate["passes"] and tier != "OTHER" else None,
+                    "survivesPortfolio": bool(standard["fresh"] and standard["fresh"]["qty"] > 0),
+                }
+                row["stageAssessment"] = {"inScope": facts.get("eligible"), "routes": sorted(facts.get("discovery", {})),
+                                          "lowCostReview": (decision.get("lowCostReview") or {}).get("triage"),
+                                          "evidenceTier": tier, "hypotheses": flags}
+            rows.append(row)
         results[region] = rows
     return {"schema": "integrated-selection-ledger-v1", "asOf": ctx["asOf"], "decisionsSha256": ctx["decisionsSha"],
             "referenceCapital": ctx["manifest"]["sharedReview"]["referenceCapital"],
@@ -813,6 +948,8 @@ def main(argv=None) -> None:
         alt = allocation_output(alt_ctx)
         out["sizingSensitivity"] = {key: alt[key] for key in (
             "allocationPolicy", "portfolios", "rebalanceFromV5", "rebalanceFromPrevious", "matchedPortfolioComparison")}
+        if "depositOnly" in alt:
+            out["sizingSensitivity"]["depositOnly"] = alt["depositOnly"]
         ledger = selection_ledger(ctx, out)
         (od / "selection-ledger.json").write_text(json.dumps(ledger, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     (od / "model-portfolios.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
