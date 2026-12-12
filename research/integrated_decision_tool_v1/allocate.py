@@ -767,6 +767,124 @@ def switch_advantage(hold: dict, proposal: dict) -> dict:
     return {case: after[case] - prior[case] for case in cases}
 
 
+def economic_stress(ctx: dict, event: dict) -> dict:
+    """Run the same hypothetical tape with price-only and repriced fundamentals on a held research book."""
+    from research.integrated_decision_tool_v1.compare import price_for_hurdle, stress_paths
+
+    if event["classification"] != "HYPOTHETICAL" or event["asOf"] != ctx["asOf"]:
+        raise ValueError("Stress requires a hypothetical packet anchored to the decision date")
+    references = parse(ROOT / ctx["manifest"]["inputs"]["referenceHoldings"])["portfolios"]
+    out = {"event": event["id"], "asOf": ctx["asOf"], "classification": "HYPOTHETICAL", "runs": {}}
+    for mode in ("priceOnly", "joint"):
+        matched = stress_paths(ctx["matched"], event, ctx["asOf"], price_only=mode == "priceOnly")
+        assets = matched["assets"]
+        prices = {ticker: row["price"] for ticker, row in assets.items() if row["price"] is not None}
+        sim = {**ctx, "matched": matched, "prices": prices}
+        by_market = {}
+        for region, capital in ctx["manifest"]["sharedReview"]["referenceCapital"].items():
+            book = next(b for b in references[region] if b["capital"] == capital)
+            prior = PF.State.from_json(book["state"])
+            required = set(prior.positions) | {ctx["alloc"]["core"][region]}
+            if required - prices.keys():
+                raise ValueError(f"{region}: stress omitted held or benchmark assets {sorted(required - prices.keys())}")
+            nav = prior.value(prices)
+            hold = portfolio_comparison(book["state"], nav, sim)
+            if hold["missingCashFlowPaths"]:
+                raise ValueError(f"{region}: missing scoped held valuation paths")
+            comparisons, opportunities, candidates = [], {}, []
+            core = ctx["alloc"]["core"][region]
+            for ticker, row in assets.items():
+                if row["market"] != region or ticker not in prices:
+                    continue
+                comparison = investment_comparison(ticker, region, sim)
+                h = str(comparison["horizonMonths"])
+                path = row["paths"].get(h)
+                if not path:
+                    continue
+                cash_symbol = "CASH_KRW" if region == "KR" else "CASH_USD"
+                alternatives = {t: x for t, x in comparison.get("alternatives", {}).items()
+                                if t != ticker and x is not None}
+                if ticker in ETF_SET and not alternatives:  # The core is itself the only eligible equity fund in KR.
+                    alternatives[cash_symbol] = assets[cash_symbol]["paths"][h]["netAnnualIRR"]["base"]
+                hurdle = max(alternatives.values()) if alternatives else None
+                trigger = {
+                    c: price_for_hurdle(ticker, row["price"], *path["cashFlows"][c], ctx["asOf"],
+                                        path["paymentMonths"][c], hurdle)
+                    for c in ("bear", "base", "bull") if hurdle is not None}
+                tier = sizing_tier(ctx["theses"].get(ticker), ctx["rows"].get(ticker))
+                needs_review = mode == "joint" and event["assets"][ticker]["review"] == "UNRESOLVED"
+                impaired = mode == "joint" and path["priceValueState"] == "VALUE_FELL_MORE"
+                opportunities[ticker] = {**comparison, "entryPrice": row["price"], "evidenceTier": tier,
+                                         "valueVsPrice": path["priceValueState"], "valueChanges": path["entryValueChangeAtOriginalHurdle"],
+                                         "triggerAtHighestBaseAlternative": trigger, "needsReview": needs_review,
+                                         "scenarioIRR": path["netAnnualIRR"]}
+                if (ticker not in ETF_SET and tier != "OTHER" and comparison["passes"]
+                        and not (needs_review or impaired) and str(matched["commonMonths"]) in row["paths"]):
+                    candidates.append((ticker, ctx["alloc"]["activeNameMax"] * ctx["alloc"]["sizing"][tier]))
+            weights = prior.weights(prices)
+
+            def try_trade(ticker, funding, target, starting, locked):
+                initial = starting.value(prices)
+                reb = PF.rebalance(starting, target, prices, ctx["asOf"], band=0, cash_reserve=0)
+                state = reb["state"].to_json()
+                result = portfolio_comparison(state, initial, sim)
+                delta = switch_advantage(locked, result)
+                hit = (reb["state"].cash > starting.cash if ticker == "CASH" else
+                       any(x["ticker"] == ticker and x["side"] == "BUY" for x in reb["orders"]))
+                funded_as_named = funding in {"CASH", "NEW_DEPOSIT"} or any(
+                    x["ticker"] == funding and x["side"] == "SELL" for x in reb["orders"])
+                comparisons.append({"buy": ticker, "funding": funding, "orders": reb["orders"],
+                                    "cost": reb["tradingCost"], "immediateTax": reb["taxEstimate"],
+                                    "delta": delta, "joint": result["netAnnualIRR"], "risk": result["lookThrough"]["riskBuckets"],
+                                    "state": state, "dominates": bool(hit and funded_as_named and delta and min(delta.values()) > 0)})
+
+            for ticker, cap in sorted(candidates):
+                cluster = ctx["rows"].get(ticker, {}).get("cluster")
+                cluster_room = ctx["alloc"]["activeClusterMax"] - sum(
+                    w for t, w in weights.items() if t not in ETF_SET and cluster
+                    and ctx["rows"].get(t, {}).get("cluster") == cluster)
+                available_cap = min(cap - weights.get(ticker, 0), cluster_room, ctx["alloc"]["activeBudget"] -
+                                    sum(w for t, w in weights.items() if t not in ETF_SET))
+                if available_cap <= 0:
+                    continue
+                for funding, amount in sorted({**weights, "CASH": prior.cash / nav}.items()):
+                    if funding == ticker or amount <= 0:
+                        continue
+                    transfer = min(amount, available_cap)
+                    target = {**weights, ticker: weights.get(ticker, 0) + transfer}
+                    if funding != "CASH":
+                        target[funding] -= transfer
+                    try_trade(ticker, funding, target, prior, hold)
+                deposit = capital * ctx["economics"].get("depositFraction", .1)
+                funded = PF.State.from_json(book["state"])
+                funded.cash += deposit
+                total = funded.value(prices)
+                target = {t: w * nav / total for t, w in weights.items()}
+                target[ticker] = target.get(ticker, 0) + min(deposit / total, available_cap)
+                locked = portfolio_comparison(funded.to_json(), total, sim)
+                try_trade(ticker, "NEW_DEPOSIT", target, funded, locked)
+            if mode == "joint":
+                for ticker in sorted(weights.keys() - ETF_SET):
+                    if opportunities.get(ticker, {}).get("valueVsPrice") != "VALUE_FELL_MORE":
+                        continue
+                    reduction = weights[ticker] * ctx["alloc"]["reduceFraction"]
+                    target = {**weights, ticker: weights[ticker] - reduction}
+                    try_trade("CASH", ticker, target, prior, hold)
+                    target[core] += reduction
+                    try_trade(core, ticker, target, prior, hold)
+            if "SPMO" in weights and core != "SPMO":
+                target = {t: w for t, w in weights.items() if t != "SPMO"}
+                target[core] += weights["SPMO"]
+                try_trade(core, "SPMO", target, prior, hold)
+            best = max((x for x in comparisons if x["dominates"] and x["funding"] != "NEW_DEPOSIT"),
+                       key=lambda x: min(x["delta"].values()), default=None)
+            by_market[region] = {"markMove": nav / prior.value(ctx["prices"]) - 1,
+                                 "hold": hold["netAnnualIRR"], "holdRisk": hold["lookThrough"]["riskBuckets"],
+                                 "opportunities": opportunities, "comparisons": comparisons, "preferredSwitch": best}
+        out["runs"][mode] = by_market
+    return out
+
+
 def deposit_only(prior, deposit: float, ctx: dict) -> dict:
     """Apply aggregate target deficits to new cash while preserving each incumbent lot."""
     prices, region = ctx["prices"], prior.region
@@ -938,8 +1056,18 @@ def selection_ledger(ctx: dict, out: dict) -> dict:
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
+    ap.add_argument("--economic-stress", type=Path, help="hypothetical event packet; report only")
+    ap.add_argument("--stress-output", type=Path, help="new private JSON path for the hypothetical output")
     a = ap.parse_args(argv)
+    if bool(a.economic_stress) != bool(a.stress_output):
+        ap.error("--economic-stress and --stress-output are required together")
     ctx = context(Path(a.manifest).resolve())
+    if a.economic_stress:
+        events = parse(a.economic_stress)
+        reports = [economic_stress(ctx, event) for event in events["events"]]
+        with a.stress_output.open("x") as stream:
+            json.dump({"cases": reports}, stream, ensure_ascii=False, indent=1, allow_nan=False)
+        return
     od = ROOT / ctx["manifest"]["output"]
     out = allocation_output(ctx)
     if "matched" in ctx:

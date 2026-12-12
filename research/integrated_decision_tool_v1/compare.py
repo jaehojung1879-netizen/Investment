@@ -201,6 +201,91 @@ def payment_schedule(case: dict, horizon: int) -> tuple[list, list]:
     return months, [full * (end - start) / horizon for start, end in zip([0, *months[:-1]], months, strict=True)]
 
 
+def price_for_hurdle(ticker, price, end, payouts, as_of, months, hurdle):
+    """Entry price equating this dated cash-flow path to a same-horizon after-tax return."""
+    from research.integrated_decision_tool_v1.codex_paired_review import net
+
+    if not isfinite(hurdle) or hurdle <= -1:
+        raise ValueError("Hurdle must be a finite return above total loss")
+    low, high = 0.0, price + end + sum(payouts)
+    if end == 0 and not any(payouts):
+        return 0.0
+    while net(ticker, high, end, payouts, as_of, payment_months=months) >= hurdle:
+        high *= 2
+    for _ in range(48):
+        middle = (high + low) / 2
+        if net(ticker, middle, end, payouts, as_of, payment_months=months) >= hurdle:
+            low = middle
+        else:
+            high = middle
+    return round(low, 4)
+
+
+def stress_paths(matched: dict, event: dict, as_of: str, *, price_only: bool = False) -> dict:
+    """Reprice one dated, hypothetical joint event, applying revisions to the original base once."""
+    from research.integrated_decision_tool_v1.codex_paired_review import net
+
+    out = {**matched, "assets": {}}
+    for ticker, revision in event["assets"].items():
+        original = matched["assets"][ticker]
+        move = revision["quoteMove"]
+        if not isfinite(move) or move <= -1:
+            raise ValueError(f"{ticker}: invalid stressed quote")
+        entry = original["price"] * (1 + move)
+        paths = {}
+        for horizon, path in original["paths"].items():
+            if path["basis"] == "DIAGNOSTIC_FLAT_EXTENSION" or "base" not in path.get("cashFlows", {}):
+                continue
+            end, payouts = path["cashFlows"]["base"]
+            months = (path.get("paymentMonths", {}).get("base")
+                      or [*range(12, int(horizon), 12), int(horizon)])
+            flows, irr, value_change = {}, {}, {}
+            old_return = path["netAnnualIRR"]["base"]
+            for case in CASES:
+                row = revision["revisions"][case]
+                metric, multiple, payout = (row[k] for k in ("metric", "multiple", "payout"))
+                if any(not isfinite(x) or x <= -1 for x in (metric, multiple, payout)):
+                    raise ValueError(f"{ticker}: invalid stressed revision")
+                if price_only:
+                    metric = multiple = payout = 0
+                changed = [end * (1 + metric) * (1 + multiple), [x * (1 + payout) for x in payouts]]
+                flows[case] = changed
+                irr[case] = net(ticker, entry, *changed, as_of, payment_months=months)
+                value_change[case] = (price_for_hurdle(ticker, original["price"], *changed, as_of, months, old_return)
+                                      / original["price"] - 1)
+            if not irr["bear"] <= irr["base"] <= irr["bull"] or revision["review"] not in {"SCOPED", "UNRESOLVED"}:
+                raise ValueError(f"{ticker}: joint cash-flow cases must be ordered and review status explicit")
+            lo, hi = value_change["bear"], value_change["bull"]
+            if revision["review"] == "UNRESOLVED":
+                classification = "UNRESOLVED"
+            elif move >= 0:
+                classification = "NOT_A_PRICE_DECLINE"
+            elif lo >= -1e-8:
+                classification = "VALUE_MAINTAINED_OR_UP"
+            elif lo > move:
+                classification = "PRICE_FELL_MORE"
+            elif hi < move:
+                classification = "VALUE_FELL_MORE"
+            else:
+                classification = "UNRESOLVED"
+            paths[horizon] = {"basis": "HYPOTHETICAL_EVENT", "cashFlows": flows,
+                              "paymentMonths": dict.fromkeys(CASES, months), "netAnnualIRR": irr,
+                              "entryValueChangeAtOriginalHurdle": value_change, "priceValueState": classification}
+        if not paths:
+            raise ValueError(f"{ticker}: event requires an eligible starting valuation path")
+        out["assets"][ticker] = {**original, "price": entry, "paths": paths}
+    for ticker, changes in event["cashRateChange"].items():
+        original = matched["assets"][ticker]
+        if ticker not in {"CASH_KRW", "CASH_USD"} or set(changes) != set(CASES) or not all(map(isfinite, changes.values())):
+            raise ValueError("Invalid event cash rate revisions")
+        out["assets"][ticker] = {**original, "paths": {
+            h: {**path, "netAnnualIRR": {
+                c: path["netAnnualIRR"]["base"] + (0 if price_only else changes[c]) for c in CASES}}
+            for h, path in original["paths"].items()
+        }}
+    return out
+
+
 def matched_cases(m: dict, theses: dict, closes: dict) -> dict:
     """Price the retained cash-flow paths on shared dates and portfolio.py's research cost basis."""
     spec = m["integratedReview"]
@@ -311,14 +396,8 @@ def matched_cases(m: dict, theses: dict, closes: dict) -> dict:
                     continue
                 exit_value, payouts = flows[case]
                 payments = path.get("paymentMonths", {}).get(case) or [*range(12, period, 12), period]
-                low, high = 0.0, exit_value + sum(payouts) + row["price"]
-                for _ in range(48):
-                    price = (high + low) / 2
-                    if net(ticker, price, exit_value, payouts, m["asOf"], payment_months=payments) >= hurdle:
-                        low = price
-                    else:
-                        high = price
-                path["breakEvenVsBestAlternative"][case] = round(low, 4)
+                path["breakEvenVsBestAlternative"][case] = price_for_hurdle(
+                    ticker, row["price"], exit_value, payouts, m["asOf"], payments, hurdle)
     return {"evidence": "AFTER_TAX_SCENARIOS_NOT_PROBABILITY_WEIGHTED", "quoteDates": spec["quoteDates"],
             "fx": "local currency; constant FX within a market; no diversification benefit assumed across KRW/USD",
             "tax": {"KR": {"capitalGains": 0, "income": .154}, "US": {"capitalGains": .22, "income": .15},

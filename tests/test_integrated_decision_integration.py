@@ -207,3 +207,37 @@ def test_adopted_switch_reaches_whole_share_execution_and_does_not_sell_on_depos
     extra = allocate.deposit_only(before, 200, ctx)
     assert [x["side"] for x in extra["orders"]] == ["BUY"]
     assert extra["combinedState"]["positions"]["SPMO"]["qty"] == 10
+
+
+def test_economic_stress_separates_prices_and_value_and_preserves_original_cash_flows():
+    path = {"basis": "NATIVE_HORIZON", "cashFlows": {"base": [130, [1, 2]]},
+            "paymentMonths": {"base": [6, 18]}}
+    from research.integrated_decision_tool_v1.codex_paired_review import net
+    path["netAnnualIRR"] = {"base": net("X", 100, 130, [1, 2], "2026-12-12", payment_months=[6, 18])}
+    assets = {ticker: {"price": 100, "paths": {"18": path}} for ticker in ("X", "Y", "Z", "U")}
+    event = {"cashRateChange": {}, "assets": {
+        t: {"quoteMove": -.2, "review": "UNRESOLVED" if t == "U" else "SCOPED",
+            "revisions": {case: {"metric": change, "multiple": change, "payout": 0}
+                          for case in ("bear", "base", "bull")}}
+        for t, change in (("X", 0), ("Y", -.05), ("Z", -.25), ("U", 0))}}
+    result = compare.stress_paths({"assets": assets}, event, "2026-12-12")["assets"]
+    price_only = compare.stress_paths({"assets": assets}, event, "2026-12-12", price_only=True)["assets"]
+    assert result["X"]["paths"]["18"]["priceValueState"] == "VALUE_MAINTAINED_OR_UP"
+    assert result["Y"]["paths"]["18"]["priceValueState"] == "PRICE_FELL_MORE"
+    assert result["Z"]["paths"]["18"]["priceValueState"] == "VALUE_FELL_MORE"
+    assert result["U"]["paths"]["18"]["priceValueState"] == "UNRESOLVED"
+    assert result["Y"]["paths"]["18"]["cashFlows"]["base"][0] == pytest.approx(130 * .95 ** 2)
+    assert result["Y"]["paths"]["18"]["paymentMonths"]["base"] == [6, 18]
+    assert price_only["Z"]["price"] == 80 and assets["Z"]["price"] == 100
+    assert price_only["Z"]["paths"]["18"]["cashFlows"]["base"] == path["cashFlows"]["base"]
+    event["assets"]["Y"]["revisions"]["bear"]["metric"] = .9
+    with pytest.raises(ValueError, match="ordered"):
+        compare.stress_paths({"assets": assets}, event, "2026-12-12")
+
+
+def test_event_entry_price_solves_after_tax_comparison():
+    from research.integrated_decision_tool_v1.codex_paired_review import net
+    price = compare.price_for_hurdle("X", 90, 137, [2, 3], "2026-12-12", [6, 18], .12)
+    assert net("X", price, 137, [2, 3], "2026-12-12", payment_months=[6, 18]) == pytest.approx(.12, abs=1e-6)
+    with pytest.raises(ValueError, match="hypothetical"):
+        allocate.economic_stress({"asOf": "2026-12-12"}, {"classification": "OBSERVED"})
