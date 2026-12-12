@@ -107,10 +107,29 @@ def buy(region, weights, prices, as_of, reserve):
             "namesHeld": sum(1 for p in s.positions.values() if p.qty), "state": s.to_json()}
 
 
+def execution_marks(snapshot: dict, decision_quotes: dict, finalized_at: str) -> dict:
+    """First executable price after the decision is final: the close of the first regular session whose closing
+    auction is still ahead when the decision is finalised (a market-on-close order). Never a mark on or before
+    the analysis quote date of that market, so no path is filled retroactively at the analysis price."""
+    final_day = date.fromisoformat(finalized_at[:10])
+    out = {}
+    for ticker, row in snapshot["closes"].items():
+        day = date.fromisoformat(row["date"])
+        region = "KR" if ticker.endswith((".KS", ".KQ")) else "US"
+        quoted = date.fromisoformat(decision_quotes[region])
+        if day <= quoted or day < final_day:
+            raise ValueError(f"Execution mark for {ticker} ({day}) is not after the decision ({quoted}, final {final_day})")
+        out[ticker] = row["close"]
+    return out
+
+
 def build(manifest: Path, skip_d: bool, d_record: Path | None, d_budget_record: Path | None = None,
-          noknowledge_manifest: Path | None = None) -> dict:
+          noknowledge_manifest: Path | None = None, execution: dict | None = None) -> dict:
+    """`execution` = {"snapshot": price-snapshot, "finalizedAt": ISO time, "decisionQuotes": {"KR": d, "US": d}}.
+    Targets are decided on the analysis prices; quantities are bought at the execution marks when given."""
     ctx = AL.context(manifest)
     as_of, prices = ctx["asOf"], dict(ctx["prices"])
+    fill = execution_marks(execution["snapshot"], execution["decisionQuotes"], execution["finalizedAt"]) if execution else None
     reserve = ctx["alloc"]["cashReserve"]
     integrated = ctx["manifest"].get("integratedReview")
     canonical = integrated and integrated.get("canonical")
@@ -141,21 +160,21 @@ def build(manifest: Path, skip_d: bool, d_record: Path | None, d_budget_record: 
         paths[region] = {}
         for key, w in (("A_MARKET_ETF", path_a(region)), ("B_STRATEGY_ETF", path_b(region)),
                        ("C_QUANT_ONLY", path_c(region, ctx)), ("E_INTEGRATED", path_e(region, ctx))):
-            paths[region][key] = buy(region, w, prices, as_of, reserve) if w else {
+            paths[region][key] = buy(region, w, fill or prices, as_of, reserve) if w else {
                 "built": False, "reason": "no strategy ETF with research evidence in this market"}
         if d and d.get("parsed"):
             w = {x["ticker"]: float(x["weight"]) for x in d["parsed"].get(region, []) if float(x["weight"]) > 0}
-            paths[region]["D_GENERAL_AI"] = buy(region, w, prices, as_of, reserve)
+            paths[region]["D_GENERAL_AI"] = buy(region, w, fill or prices, as_of, reserve)
             paths[region]["D_GENERAL_AI"]["reasons"] = {x["ticker"]: x.get("reason") for x in d["parsed"].get(region, [])}
         else:
             paths[region]["D_GENERAL_AI"] = {"built": False, "reason": "general-AI run not performed"}
         if d2 and d2.get("parsed"):
             w = {x["ticker"]: float(x["weight"]) for x in d2["parsed"].get(region, []) if float(x["weight"]) > 0}
-            paths[region]["D_GENERAL_AI_BUDGETED"] = buy(region, w, prices, as_of, reserve)
+            paths[region]["D_GENERAL_AI_BUDGETED"] = buy(region, w, fill or prices, as_of, reserve)
             paths[region]["D_GENERAL_AI_BUDGETED"]["reasons"] = {x["ticker"]: x.get("reason")
                                                                  for x in d2["parsed"].get(region, [])}
         if ctx_nk:  # research-knowledge increment: same pipeline, prompt, tickers, policy; packets without research
-            paths[region]["E_MINUS_KNOWLEDGE"] = buy(region, path_e(region, ctx_nk), prices, as_of, reserve)
+            paths[region]["E_MINUS_KNOWLEDGE"] = buy(region, path_e(region, ctx_nk), fill or prices, as_of, reserve)
         if integrated:
             m = ctx["manifest"]
             model = json.loads((ROOT / m["output"] / "model-portfolios.json").read_text())
@@ -164,13 +183,13 @@ def build(manifest: Path, skip_d: bool, d_record: Path | None, d_budget_record: 
             paths[region]["E_INTEGRATED_WIDE"] = buy(
                 region, AL.build_targets(region, CAPITAL[region], {
                     **ctx, "alloc": model["sizingSensitivity"]["allocationPolicy"]}, held_direct={})["targets"],
-                prices, as_of, reserve)
-            if paths[region]["E_INTEGRATED_WIDE"]["state"] != adopted["state"]:
+                fill or prices, as_of, reserve)
+            if fill is None and paths[region]["E_INTEGRATED_WIDE"]["state"] != adopted["state"]:
                 raise ValueError(f"Shadow state differs from the integrated allocation for {region}")
         if canonical:
             if region == "US":
                 for key, weights in (("B_QQQ", {"QQQ": 1.0}), ("B_SPY_SPMO", {"SPY": .8, "SPMO": .2})):
-                    paths[region][key] = buy(region, weights, prices, as_of, reserve)
+                    paths[region][key] = buy(region, weights, fill or prices, as_of, reserve)
             for key, record in (("D_GENERAL_AI", d), ("D_GENERAL_AI_BUDGETED", d2)):
                 mode = paths[region][key]
                 if mode.get("built"):
@@ -189,6 +208,11 @@ def build(manifest: Path, skip_d: bool, d_record: Path | None, d_budget_record: 
                             "knowledgeIncrement": "E vs E_MINUS_KNOWLEDGE: same tickers, prompt, validator, allocation "
                                                   "policy and budget per asset; only the research packet differs"},
             "generalAiRecord": d, "generalAiBudgetedRecord": d2, "pricesUsed": prices, "paths": paths,
+            "execution": ({"rule": "targets on the analysis prices; quantities at the first executable close after "
+                                    "the decision was finalised (market-on-close); never at the analysis price",
+                           "finalizedAt": execution["finalizedAt"], "decisionQuotes": execution["decisionQuotes"],
+                           "fillPrices": fill} if execution else
+                          {"rule": "NOT_EXECUTED: quantities at the analysis prices are a decision book, not a start book"}),
             **({"monitoring": {"horizonsMonths": list(HORIZONS) if canonical else [6, 12, 24, 36, 60],
                               "start": "PENDING_OWNER_PROSPECTIVE_ACTIVATION",
                               "priceDates": integrated["quoteDates"],
@@ -324,6 +348,18 @@ def evaluate(shadow: dict, later_prices: dict) -> dict:
     return out
 
 
+def _execution(manifest: Path, snapshot: str | None, finalized_at: str | None) -> dict | None:
+    if not snapshot:
+        return None
+    if not finalized_at:
+        raise SystemExit("--finalized-at is required with --execution-prices")
+    m = json.loads(manifest.read_text())
+    quotes = (m.get("integratedReview") or {}).get("quoteDates") or m.get("quoteDates")
+    if not quotes:
+        raise SystemExit("the manifest does not state the analysis quote date per market")
+    return {"snapshot": json.loads(Path(snapshot).read_text()), "finalizedAt": finalized_at, "decisionQuotes": quotes}
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -333,6 +369,8 @@ def main(argv=None) -> None:
     b.add_argument("--d-record", default=None, help="reuse a stored general-AI record instead of a new run")
     b.add_argument("--d-budget-record", default=None, help="stored budgeted general-AI record")
     b.add_argument("--noknowledge-manifest", default=None, help="manifest whose overlay is the no-knowledge arm")
+    b.add_argument("--execution-prices", default=None, help="price snapshot of the first executable session")
+    b.add_argument("--finalized-at", default=None, help="ISO time the decision was finalised")
     e = sub.add_parser("evaluate")
     e.add_argument("--shadow", required=True)
     feed = e.add_mutually_exclusive_group(required=True)
@@ -343,7 +381,8 @@ def main(argv=None) -> None:
         man = Path(a.manifest).resolve()
         out = build(man, a.skip_d, Path(a.d_record) if a.d_record else None,
                     Path(a.d_budget_record) if a.d_budget_record else None,
-                    Path(a.noknowledge_manifest).resolve() if a.noknowledge_manifest else None)
+                    Path(a.noknowledge_manifest).resolve() if a.noknowledge_manifest else None,
+                    _execution(man, a.execution_prices, a.finalized_at))
         od = ROOT / json.loads(man.read_text())["output"]
         (od / f"shadow-paths-{out['asOf'].replace('-', '')}.json").write_text(
             json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
