@@ -25,7 +25,7 @@
     "lastSignalDate": "2026-12-11",
     "maturedSignals": 2,
     "maturedByHorizon": {
-      "21": 35750,
+      "21": 35861,
       "63": 11284,
       "126": 2,
       "252": 2
@@ -42,13 +42,13 @@
   },
   "horizons": {
     "21": {
-      "n": 1725,
+      "n": 1836,
       "horizon": 21,
-      "rankIC": 0.054,
-      "rankICMedian": 0.003,
-      "rankICHitRatio": 0.6,
-      "crossSections": 5,
-      "eligibleDates": 5,
+      "rankIC": 0.024,
+      "rankICMedian": -0.0,
+      "rankICHitRatio": 0.5,
+      "crossSections": 6,
+      "eligibleDates": 6,
       "regionIC": {
         "US": {
           "mean": 0.045,
@@ -58,30 +58,30 @@
           "nSignals": 1486
         },
         "KR": {
-          "mean": 0.068,
-          "median": 0.068,
-          "hitRatio": 0.5,
-          "nDates": 2,
-          "nSignals": 236
+          "mean": 0.003,
+          "median": -0.087,
+          "hitRatio": 0.333,
+          "nDates": 3,
+          "nSignals": 347
         }
       },
-      "meanExcess": 0.0101,
-      "meanExcessAfterCost": 0.0091,
-      "positiveHitRate": 0.473,
+      "meanExcess": 0.0152,
+      "meanExcessAfterCost": 0.0142,
+      "positiveHitRate": 0.476,
       "mdd": -0.0637,
       "cvar95": -0.0345,
       "byView": {
         "POSITIVE": {
-          "n": 602,
-          "meanFwd": -0.0107
+          "n": 641,
+          "meanFwd": -0.0089
         },
         "NEUTRAL": {
-          "n": 552,
-          "meanFwd": -0.01
+          "n": 588,
+          "meanFwd": -0.0084
         },
         "NEGATIVE": {
-          "n": 571,
-          "meanFwd": -0.0242
+          "n": 607,
+          "meanFwd": -0.0194
         }
       }
     },
@@ -155,16 +155,16 @@
   },
   "portfolioHorizons": {
     "21": {
-      "n": 3,
+      "n": 4,
       "horizon": 21,
-      "nonOverlappingDates": 3,
-      "meanPortfolioReturn": -0.005737,
-      "meanExcessReturn": 0.009584,
-      "meanCostAdjustedExcessReturn": 0.009337,
-      "meanVolatility": 0.144937,
-      "meanSharpe": 0.2452,
+      "nonOverlappingDates": 4,
+      "meanPortfolioReturn": -0.008853,
+      "meanExcessReturn": 0.023884,
+      "meanCostAdjustedExcessReturn": 0.023539,
+      "meanVolatility": 0.131218,
+      "meanSharpe": -0.417025,
       "worstMaxDrawdown": -0.067555,
-      "meanTurnoverPct": 12.75,
+      "meanTurnoverPct": 14.555,
       "meanVsRiskWeightedReturn": 0.0,
       "meanVsKellyReturn": null
     },
@@ -172,7 +172,7 @@
       "n": 1,
       "horizon": 63,
       "nonOverlappingDates": 1,
-      "meanPortfolioReturn": -0.01578,
+      "meanPortfolioReturn": -0.015779,
       "meanExcessReturn": null,
       "meanCostAdjustedExcessReturn": null,
       "meanVolatility": 0.132277,
