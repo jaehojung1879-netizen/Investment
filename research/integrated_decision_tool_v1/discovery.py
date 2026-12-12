@@ -19,7 +19,9 @@ RULES = {
     "INDUSTRY_SUPPLY": (),
     "RECOVERY": ("earningsChangeToCap",),
     "ECONOMIC_LINK": (),
+    "CAPITAL_RETURN": (),
 }
+DATED_ROUTES = {"INDUSTRY_SUPPLY", "ECONOMIC_LINK", "EARNINGS_CHANGE", "CAPITAL_RETURN"}
 ROUTE_LEDGER = {
     "VALUE": ("VALUE_PRICE_VS_CASH_EARNINGS_BOOK", "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"),
     "MOMENTUM": ("PRICE_MOMENTUM_12_1",),
@@ -28,6 +30,7 @@ ROUTE_LEDGER = {
     "INDUSTRY_SUPPLY": ("STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS",),
     "RECOVERY": ("VALUE_PRICE_VS_CASH_EARNINGS_BOOK", "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"),
     "ECONOMIC_LINK": ("STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS", "DATA_RELIABILITY_AND_SOURCES"),
+    "CAPITAL_RETURN": ("VALUE_PRICE_VS_CASH_EARNINGS_BOOK", "DATA_RELIABILITY_AND_SOURCES"),
 }
 INDUSTRY_QUESTIONS = {
     "BANK": ("보통주 귀속 이익과 ROE", "CET1·대손비용·환원 가능 자본", "현재 P/B를 정당화할 지속 ROE"),
@@ -115,7 +118,7 @@ def routes(row, top_share=0.20):
             signals[route] = {
                 "triggers": sorted(hits, key=lambda h: (-h["percentile"], -h["n"], h["metric"])),
                 "events": facts,
-                "status": "EXPLORATORY" if route in {"EARNINGS_CHANGE", "INDUSTRY_SUPPLY", "RECOVERY", "ECONOMIC_LINK"}
+                "status": "EXPLORATORY" if route in DATED_ROUTES | {"RECOVERY"}
                 else "REVIEW_SIGNAL",
             }
     return signals
@@ -172,7 +175,7 @@ def admissible_events(notes, as_of, allowed):
         if any(not isinstance(event.get(k), str) or not event[k].strip() for k in required):
             raise ValueError("discovery event requires ticker, route, availability, official source and observation")
         date.fromisoformat(event["availableOn"])
-        if (event["ticker"] in allowed and event["route"] in {"INDUSTRY_SUPPLY", "ECONOMIC_LINK", "EARNINGS_CHANGE"}
+        if (event["ticker"] in allowed and event["route"] in DATED_ROUTES
                 and event["availableOn"] <= as_of):
             out[event["ticker"]].append({k: event[k] for k in required})
     return out

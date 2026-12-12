@@ -19,12 +19,16 @@ import argparse
 import importlib.util
 import json
 import sys
-from datetime import datetime, timezone
+from calendar import monthrange
+from datetime import date, datetime, timezone
+from math import isfinite
 from pathlib import Path
+from statistics import mean, stdev
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CAPITAL = {"KR": 100_000_000, "US": 30_000}
+HORIZONS = (6, 12, 24, 36, 48, 60)
 
 
 def _load(name, path):
@@ -86,7 +90,7 @@ def general_ai(as_of: str, budgeted: bool = False) -> dict:
     rec = {"prompt": prompt, "promptSha256": AN.sha256_bytes(prompt.encode()), "rawResponse": res["text"],
            "turns": res["turns"], "reportedCostUsd": res["costUsd"],
            "runner": "claude-cli headless in an empty directory, WebSearch/WebFetch only, no repository, no MCP",
-           "startedAt": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+           "startedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "decisionAsOf": as_of}
     rec["parsed"] = AN.extract_json(res["text"])
     return rec
 
@@ -109,16 +113,22 @@ def build(manifest: Path, skip_d: bool, d_record: Path | None, d_budget_record: 
     as_of, prices = ctx["asOf"], dict(ctx["prices"])
     reserve = ctx["alloc"]["cashReserve"]
     integrated = ctx["manifest"].get("integratedReview")
+    canonical = integrated and integrated.get("canonical")
+    inputs = ctx["manifest"]["inputs"]
     paths = {}
     d = None
     if integrated and not d_record and ctx["manifest"]["inputs"].get("archivedGeneralAI"):
         d_record = ROOT / ctx["manifest"]["inputs"]["archivedGeneralAI"]
+    if canonical and not d_budget_record and inputs.get("archivedBudgetedAI"):
+        d_budget_record = ROOT / inputs["archivedBudgetedAI"]
     if d_record and d_record.exists():
         d = json.loads(d_record.read_text())
     elif not skip_d and not integrated:
         d = general_ai(as_of)
     d2 = json.loads(d_budget_record.read_text()) if d_budget_record and d_budget_record.exists() else None
     ctx_nk = AL.context(noknowledge_manifest) if noknowledge_manifest else None
+    if canonical and ctx_nk:
+        verify_control(ctx, ctx_nk)
     extra = []
     for rec in (d, d2):
         if rec and rec.get("parsed"):
@@ -157,6 +167,16 @@ def build(manifest: Path, skip_d: bool, d_record: Path | None, d_budget_record: 
                 prices, as_of, reserve)
             if paths[region]["E_INTEGRATED_WIDE"]["state"] != adopted["state"]:
                 raise ValueError(f"Shadow state differs from the integrated allocation for {region}")
+        if canonical:
+            if region == "US":
+                for key, weights in (("B_QQQ", {"QQQ": 1.0}), ("B_SPY_SPMO", {"SPY": .8, "SPMO": .2})):
+                    paths[region][key] = buy(region, weights, prices, as_of, reserve)
+            for key, record in (("D_GENERAL_AI", d), ("D_GENERAL_AI_BUDGETED", d2)):
+                mode = paths[region][key]
+                if mode.get("built"):
+                    mode["evidence"] = "SAME_DAY_AUTONOMOUS" if record.get("decisionAsOf") == as_of else "ARCHIVED_REPRICED"
+            if "E_MINUS_KNOWLEDGE" not in paths[region]:
+                paths[region]["E_MINUS_KNOWLEDGE"] = {"built": False, "reason": "missing same-facts controlled analysis records"}
     return {"schema": "shadow-paths-v1", "asOf": as_of, "capital": CAPITAL,
             "evidenceClass": "PROSPECTIVE_SHADOW_NOT_RECORDED_TO_LEDGER",
             "priceRule": "same snapshot rule for every path (KR close <= asOf, US close <= asOf-1)",
@@ -168,7 +188,7 @@ def build(manifest: Path, skip_d: bool, d_record: Path | None, d_budget_record: 
                             "knowledgeIncrement": "E vs E_MINUS_KNOWLEDGE: same tickers, prompt, validator, allocation "
                                                   "policy and budget per asset; only the research packet differs"},
             "generalAiRecord": d, "generalAiBudgetedRecord": d2, "pricesUsed": prices, "paths": paths,
-            **({"monitoring": {"horizonsMonths": [6, 12, 24, 36, 60],
+            **({"monitoring": {"horizonsMonths": list(HORIZONS) if canonical else [6, 12, 24, 36, 60],
                               "start": "PENDING_OWNER_PROSPECTIVE_ACTIVATION",
                               "priceDates": integrated["quoteDates"],
                               "valuation": "Future after-tax total return requires distribution, action and FX records. "
@@ -179,6 +199,111 @@ def build(manifest: Path, skip_d: bool, d_record: Path | None, d_budget_record: 
                               "reviewTriggers": ["new primary disclosure", "price threshold", "thesis falsifier",
                                                  "industry economics changed", "monthly check of changed inputs"]}}
                if integrated else {})}
+
+
+def verify_control(treatment: dict, control: dict) -> None:
+    """Reject an E−K claim that changes the decision cut, allocation, or frozen analysis inputs."""
+    tm, cm = treatment["manifest"], control["manifest"]
+    if any(treatment[k] != control[k] for k in ("asOf", "prices", "alloc")) or treatment["rows"].keys() != control["rows"].keys():
+        raise ValueError("Knowledge control changed the snapshot, roster, or allocation")
+    inputs = ("discoverySnapshot", "factChecks", "referenceFunds", "referenceHoldings", "commonValuations", "policy")
+    if any(tm["inputs"].get(k) != cm["inputs"].get(k) for k in inputs):
+        raise ValueError("Knowledge control changed the common inputs")
+    trials = tm.get("knowledgeTrial")
+    if not trials or trials != cm.get("knowledgeTrial"):
+        raise ValueError("Missing shared preregistered knowledge trial")
+    for ticker in trials["tickers"]:
+        records = []
+        for ctx in (treatment, control):
+            thesis = ctx["theses"].get(ticker) or {}
+            records.append(json.loads((ROOT / thesis["analysisRecord"]).read_text()))
+        first, second = records
+        fields = ("commonFactsSha256", "model", "analysisBudget", "pairedPromptSha256")
+        if (not all(first.get(k) and first[k] == second.get(k) for k in fields)
+                or (first.get("knowledgeEnabled"), second.get("knowledgeEnabled")) != (True, False)):
+            raise ValueError(f"Knowledge control packet differs or provenance is missing: {ticker}")
+    outside = treatment["theses"].keys() | control["theses"].keys()
+    if any(treatment["theses"].get(t) != control["theses"].get(t) for t in outside - set(trials["tickers"])):
+        raise ValueError("Knowledge control changed an asset outside the trial roster")
+
+
+def evaluate_accounting_tape(shadow: dict, tape: dict) -> dict:
+    """Measure only actual post-activation, reconciled accounting marks; never generate history."""
+    if tape.get("schema") != "shadow-accounting-tape-v1" or tape.get("shadowAsOf") != shadow["asOf"]:
+        raise ValueError("A reconciled accounting tape tied to the shadow baseline is required")
+    if tape.get("state") != "OWNER_ACTIVATED" or not tape.get("sources"):
+        raise ValueError("Missing activation and source lineage for the measurement tape")
+    start = date.fromisoformat(tape["activatedOn"])
+    if start <= date.fromisoformat(shadow["asOf"]):
+        raise ValueError("Activation must follow the frozen decision date")
+    horizons = {}
+    for m in HORIZONS:
+        year, month = divmod(start.year * 12 + start.month - 1 + m, 12)
+        horizons[m] = date(year, month + 1, min(start.day, monthrange(year, month + 1)[1]))
+    results = {}
+    for market, sessions in tape["sessions"].items():
+        arm_names = {k for k, p in shadow["paths"][market].items()
+                     if p.get("built") and p.get("evidence") != "ARCHIVED_REPRICED"}
+        if not sessions or "A_MARKET_ETF" not in arm_names:
+            raise ValueError(f"No common measurement rows for {market}")
+        days = [date.fromisoformat(s["date"]) for s in sessions]
+        if days[0] != start or days != sorted(set(days)):
+            raise ValueError(f"Unordered or unequal evaluation calendar in {market}")
+        for session in sessions:
+            if set(session["arms"]) != arm_names:
+                raise ValueError(f"Missing or ineligible arm on {session['date']}")
+            if not isfinite(session["homeFx"]) or session["homeFx"] <= 0:
+                raise ValueError("Invalid as-traded FX mark")
+            for row in session["arms"].values():
+                if any(not isfinite(row[k]) or row[k] <= 0 for k in ("grossNav", "preTaxNav", "netNav")):
+                    raise ValueError("Missing positive, reconciled NAV state")
+        cap = shadow["capital"][market]
+        results[market] = report_market_tape(sessions, days, cap, horizons)
+    return {"state": "OBSERVED_PROSPECTIVE", "sourceCoverage": tape["sources"], "results": results}
+
+
+def report_market_tape(sessions, days, capital, horizons):
+    origin_fx = sessions[0]["homeFx"]
+    out = {}
+    arm_rows = sessions[0]["arms"]
+    for arm in sorted(arm_rows):
+        out[arm] = {}
+        for months, due in horizons.items():
+            if days[-1] < due:
+                out[arm][months] = {"status": "NOT_MATURED", "due": str(due)}
+                continue
+            stop = next(i for i, day in enumerate(days) if day >= due)
+            block = sessions[:stop + 1]
+            portfolio = [r["arms"][arm]["netNav"] * r["homeFx"] / origin_fx for r in block]
+            benchmark = block[-1]["arms"]["A_MARKET_ETF"]["netNav"] * block[-1]["homeFx"] / origin_fx
+            peak, underwater = capital, 0.0
+            for value in portfolio:
+                peak = max(peak, value)
+                underwater = min(underwater, value / peak - 1)
+            daily = [b / a - 1 for a, b in zip(portfolio, portfolio[1:])]
+            relative_regime = {}
+            for a, b in zip(block, block[1:]):
+                state = b["regime"]
+                rr = b["arms"][arm]["netNav"] / a["arms"][arm]["netNav"] - 1
+                entry = relative_regime.setdefault(state, {"sessions": 0, "wealth": 1.0})
+                entry["sessions"] += 1
+                entry["wealth"] *= 1 + rr
+            end = block[-1]["arms"][arm]
+            fx = block[-1]["homeFx"] / origin_fx
+            years = (days[stop] - days[0]).days / 365.2425
+            out[arm][months] = {"date": str(days[stop]), "observations": len(block),
+                                "netReturn": portfolio[-1] / capital - 1,
+                                "preTaxReturn": end["preTaxNav"] * fx / capital - 1,
+                                "grossReturn": end["grossNav"] * fx / capital - 1,
+                                "cagr": (portfolio[-1] / capital) ** (1 / years) - 1,
+                                "benchmarkReturnGap": (portfolio[-1] - benchmark) / capital,
+                                "maximumDrawdown": underwater,
+                                "zeroRfSharpe": mean(daily) / stdev(daily) * 252**.5 if len(daily) > 1 and stdev(daily) else None,
+                                "turnover": sum(r["arms"][arm]["turnover"] for r in block),
+                                "analysisCost": sum(r["arms"][arm]["analysisCost"] for r in block),
+                                "coveredRegimes": relative_regime,
+                                "attribution": end.get("cumulativeAttribution")}
+    return out
 
 
 def evaluate(shadow: dict, later_prices: dict) -> dict:
@@ -209,7 +334,9 @@ def main(argv=None) -> None:
     b.add_argument("--noknowledge-manifest", default=None, help="manifest whose overlay is the no-knowledge arm")
     e = sub.add_parser("evaluate")
     e.add_argument("--shadow", required=True)
-    e.add_argument("--prices", required=True)
+    feed = e.add_mutually_exclusive_group(required=True)
+    feed.add_argument("--prices")
+    feed.add_argument("--accounting-tape")
     a = ap.parse_args(argv)
     if a.cmd == "build":
         man = Path(a.manifest).resolve()
@@ -223,8 +350,12 @@ def main(argv=None) -> None:
                           for r, ps in out["paths"].items()}, ensure_ascii=False))
     else:
         sh = json.loads(Path(a.shadow).read_text())
-        pr = {t: v["close"] for t, v in json.loads(Path(a.prices).read_text())["closes"].items()}
-        print(json.dumps(evaluate(sh, pr), ensure_ascii=False, indent=1))
+        if a.accounting_tape:
+            result = evaluate_accounting_tape(sh, json.loads(Path(a.accounting_tape).read_text()))
+        else:
+            pr = {t: v["close"] for t, v in json.loads(Path(a.prices).read_text())["closes"].items()}
+            result = evaluate(sh, pr)
+        print(json.dumps(result, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

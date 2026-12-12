@@ -173,7 +173,7 @@ def sizing_tier(th: dict | None, row: dict | None) -> str:
         return "OTHER"
     types = [ty if ty is not None or c is None else "VERIFIED" for ty, _, c in oc]
     facts_open = "FACT_VERIFICATION" in types
-    if "factReconciliation" in th and facts_open:
+    if facts_open and ("factReconciliation" in th or d.get("strictCommonFacts")):
         return "OTHER"
     typed = all(types)
     if st == "CONDITIONAL" and typed and not facts_open and not any(t == "FUTURE_EVENT" for t in types):
@@ -478,7 +478,8 @@ def context(manifest_path: Path) -> dict:
     k4 = {h["ticker"]: h for h in parse(ROOT / m["inputs"]["krGroupBook"])["holdings"]}
     FACT_CHECKS.clear()
     DECIDE.FACTS.clear()
-    DECIDE.FACTS.update(DECIDE.load_facts(ROOT / m["inputs"]["factChecks"] if m["inputs"].get("factChecks") else None))
+    facts_day = m["asOf"] if m.get("integratedReview", {}).get("canonical") else None
+    DECIDE.FACTS.update(DECIDE.load_facts(ROOT / m["inputs"]["factChecks"] if m["inputs"].get("factChecks") else None, facts_day))
     FACT_CHECKS.update(DECIDE.FACTS["checks"])
     matched = {}
     if m.get("integratedReview"):
@@ -674,6 +675,30 @@ def portfolio_comparison(state: dict, initial: float, ctx: dict) -> dict:
             "lookThroughAsOf": funds["asOf"], "lookThrough": exposure(st.weights(ctx["prices"]), funds)}
 
 
+def incumbent_switches(prior, incumbents: set, hold: dict, ctx: dict) -> list[dict]:
+    """Measure whole-share switches at the existing cost basis, under the same three scenarios."""
+    prices = ctx["prices"]
+    weights = prior.weights(prices)
+    from_value = prior.value(prices)
+    switches = []
+    for ticker in sorted(incumbents):
+        gate = investment_comparison(ticker, prior.region, ctx)
+        alt = gate.get("etfReferenceSource", ctx["alloc"]["core"][prior.region])
+        if ticker not in weights or alt not in ETF_SET:
+            continue
+        target = {t: w for t, w in weights.items() if t != ticker}
+        target[alt] = target.get(alt, 0) + weights[ticker]
+        proposed = PF.rebalance(prior, target, prices, ctx["asOf"], band=0.0, cash_reserve=0.0)
+        result = portfolio_comparison(proposed["state"].to_json(), from_value, ctx)
+        old, new = hold["netAnnualIRR"], result["netAnnualIRR"]
+        deltas = {case: new[case] - old[case] for case in ("bear", "base", "bull") if case in old and case in new}
+        switches.append({"incumbent": ticker, "alternative": alt, "scenarioDelta": deltas,
+                         "switchCost": proposed["tradingCost"], "switchTax": proposed["taxEstimate"],
+                         "dominatesAllMatchedCases": len(deltas) == 3 and min(deltas.values()) > 0,
+                         "scope": "Research diagnostic, subject to validity and correlated-risk review"})
+    return switches
+
+
 def allocation_output(ctx: dict) -> dict:
     out = {"schema": "model-portfolios-v1", "asOf": ctx["asOf"], "decisionsSha256": ctx["decisionsSha"],
            "evidenceClass": "RESEARCH_MODEL_PORTFOLIO_NOT_AN_ORDER_NOT_A_BACKTEST",
@@ -722,11 +747,14 @@ def allocation_output(ctx: dict) -> dict:
             fresh = next(b for b in out["portfolios"][region] if b["capital"] == cap)
             market = PF.rebalance(PF.State(region=region, cash=cap), {ctx["alloc"]["core"][region]: 1.0},
                                   ctx["prices"], ctx["asOf"], band=0.0, cash_reserve=ctx["alloc"]["cashReserve"])
+            hold = portfolio_comparison(old["state"], rb["valueBefore"], ctx)
             out["matchedPortfolioComparison"][region] = {
                 "market": portfolio_comparison(market["state"].to_json(), cap, ctx),
                 "fresh": portfolio_comparison(fresh["state"], cap, ctx),
-                "retainV5": portfolio_comparison(old["state"], rb["valueBefore"], ctx),
+                "retainV5": hold,
                 "rebalanceV5": portfolio_comparison(rb["stateAfter"], rb["valueBefore"], ctx)}
+            if ctx["manifest"]["integratedReview"].get("canonical"):
+                out["rebalanceFromV5"][region]["switchEconomics"] = incumbent_switches(prior, incumbents, hold, ctx)
         out["fundAlternativesMatched"] = {
             r: {ticker: asset for ticker, asset in ctx["matched"]["assets"].items()
                 if ticker in ETF_SET | {"CASH_KRW", "CASH_USD"} and asset["market"] == r}

@@ -1,6 +1,6 @@
 # Investment Lab — 현재 연구 방향 (Current Direction)
 
-2026-12-08 KST · 사용자와 GPT의 최신 전략 논의 및 확인된 GitHub 인계에 근거한 연구용 스냅샷. 새 실행·병합·운용 승인이 아니다. 작업 전 [Control Tower #292](https://github.com/jaehojung1879-netizen/Investment/issues/292)와 해당 PR의 최신 HEAD를 확인한다. [철학](RESEARCH-PHILOSOPHY.md) / [지적 여정](INTELLECTUAL-JOURNAL.md) / [Evidence Registry](../../research/next_alpha_program_v1/EVIDENCE-MAP-ko.md). [정리 전 전체 방향·상태 기록](https://github.com/jaehojung1879-netizen/Investment/blob/683a6d86bc0a7b9934f1ce22f4397d24def42e71/docs/research-memory/CURRENT-DIRECTION.md)은 정확한 커밋에 보존되어 있다.
+2026-12-12 KST · 사용자와 GPT의 최신 전략 논의 및 확인된 GitHub 인계에 근거한 연구용 스냅샷. 새 실행·병합·운용 승인이 아니다. 작업 전 [Control Tower #292](https://github.com/jaehojung1879-netizen/Investment/issues/292)와 해당 PR의 최신 HEAD를 확인한다. [철학](RESEARCH-PHILOSOPHY.md) / [지적 여정](INTELLECTUAL-JOURNAL.md) / [Evidence Registry](../../research/next_alpha_program_v1/EVIDENCE-MAP-ko.md). [정리 전 전체 방향·상태 기록](https://github.com/jaehojung1879-netizen/Investment/blob/683a6d86bc0a7b9934f1ce22f4397d24def42e71/docs/research-memory/CURRENT-DIRECTION.md)은 정확한 커밋에 보존되어 있다.
 
 ## 1. 현재 목표
 
@@ -22,13 +22,10 @@
 
 ## 3. 현재 작업
 
-- **#416 Active Alpha:** [현재 단면 보고](https://github.com/jaehojung1879-netizen/Investment/blob/683a6d86bc0a7b9934f1ce22f4397d24def42e71/research/active_alpha_portfolio_v1/REPORT-ko.md)의 한국 MULTI_EVIDENCE 29종목, K4 전체 165종목, 미국 100종목, Nasdaq Momentum 30을 보존. 이는 백테스트가 아니다. 미국 시총 상한이 사실상 동일가중을 만들었으며, 교집합·기업 분석의 사후 설명·ETF 고정 배분을 최종 정책으로 간주하지 않는다.
-- **Claude:** 서로 다른 정량 후보 경로와 기업별 경제적 분석을 통합하여 실제 종목·비중·반증·교체 정책을 개선한다. 기존 지식을 활용하며 새로운 대규모 팩터 탐색은 하지 않는다.
-- **Codex:** [독립 기업 분석 인계](https://github.com/jaehojung1879-netizen/Investment/issues/292#issuecomment-7514481423)와 기존 자료를 재사용. 후보 중심 미국 재무상태표 누락·가격·회계·기업 논거 검증 및 PIT 역사 자료 적격성 확인. 비공개 상세 자료는 접근 가능한 환경에서만 활용.
-- **GPT:** 경제적 투자 논거와 자본배분의 일관성, 증거 수준, 기존 연구와의 연결을 검토한다.
-- **하네스 개선 #417:** [별도 파일럿](https://github.com/jaehojung1879-netizen/Investment/pull/417). 기존 투자 연구를 중단하거나 대체하지 않는다. 설치·실행·Hook의 상태와 승인 여부는 해당 PR과 #292를 확인한다.
-
-완료 기준: 양국 실제 기업 후보와 비교 대안, 투자 논거에 맞는 목표 비중·실행 가능 수량·기간·위험·반증 조건, 실제 정보 변화에 따른 매수/유지/축소/교체/재진입 판단, 증거 수준과 핵심 불확실성. 종목 수나 ETF 비중 자체는 완료 기준이 아니다.
+- **#425 통합 투자 판단:** [공통 manifest와 실행](../../research/integrated_decision_tool_v1/INTEGRATED-V1-FINAL-ko.md)을 사용한다. 적격 한국 282개·미국 518개, 공동 공시 사실 원장, 두 분석자의 이견, 같은 기간 세후 대안, 정수주 및 교체 비용이 연결됐다. 보존된 별도 구현 결과는 원 커밋에서 조회한다.
+- **투자 판단:** KB금융의 보통주 ROE·대손·환원 여력과 Alphabet의 AI 투자 후 주주 현금이 우선이다. 삼성전자·SK하이닉스는 KODEX 200 내 공통 이익 원천과 미래 정상화 경로를 함께 검토한다. Booking의 배수·현금정의, Charter의 부채상환·현금화, Uber의 보험 충당부채를 같은 사실 위에서 재평가했다. 두 연구 상한은 비교용이다.
+- **반복 갱신:** 새 공시·정정 또는 반증을 받은 기업만 재분석하고 가격 변경은 재가격한다. 인덱스 산술에 같은 기간과 단위를 적용해 커버리지 손실을 명시한다. 이미 획득한 공시 자료를 다시 수집할 필요가 없다.
+- **성과:** 전향 시작 장부는 생성했다. 동일 날짜의 독립 일반 AI 및 동일 사실의 E−K, 실제 체결·분배금·기업행동·FX 대사가 남았다. 현재 결과의 초과수익은 시나리오이며 실제 성과 승격 근거는 전향 관측에서 얻는다.
 
 ## 4. 재개·승인 경계
 

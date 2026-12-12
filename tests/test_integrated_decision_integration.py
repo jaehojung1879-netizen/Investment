@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from research.integrated_decision_tool_v1 import allocate, analyze, compare, decide
+from research.integrated_decision_tool_v1 import allocate, analyze, compare, decide, shadow_paths
 
 HERE = Path(decide.__file__).resolve().parent
 
@@ -98,6 +98,47 @@ def test_valuation_flag_catches_net_debt_after_an_equity_multiple():
     grid = {"base": {"metric": "조정 EPS", "netCashPerShare": -9.0}, "bear": {"metric": "EV/EBITDA", "netCashPerShare": -9.0}}
     flags = compare.valuation_flags(grid)
     assert len(flags) == 1 and flags[0].startswith("base:")
+
+
+def test_ev_bridge_keeps_senior_claim_and_eps_multiples_remove_duplicate_adjustments():
+    grid = {"base": {"metricValue": 10.0, "multiple": 20.0, "netCashPerShare": -30.0, "impliedPrice": 170.0}}
+    adjusted, revisions = compare.equity_values({"ticker": "X"}, grid, "COMMON_EPS_PE")
+    ev, _ = compare.equity_values({"ticker": "X"}, grid, "EV_PER_SHARE_TO_COMMON")
+    assert adjusted["base"]["impliedPrice"] == 200 and revisions[0]["original"] == 170
+    assert ev["base"]["impliedPrice"] == 170 and grid["base"]["netCashPerShare"] == -30
+    with pytest.raises(ValueError, match="arithmetic mismatch"):
+        compare.equity_values({"ticker": "X"}, {"base": {**grid["base"], "impliedPrice": 80}}, "COMMON_EPS_PE")
+
+
+def test_same_day_fact_change_requeues_only_affected_thesis():
+    fact = {"factId": "X:NC", "ticker": "X.KS", "status": "VERIFIED", "value": 10,
+            "checkedOn": "2026-12-10", "availableOn": "2026-12-10"}
+    th = {**_thesis([], []), "reviewedFactDigests": {"X:NC": decide.fact_digest(fact)}}
+    assert decide.facts_after_thesis(th, _facts([fact], [])) == []
+    assert decide.facts_after_thesis(th, _facts([{**fact, "value": 8}], [])) == ["X:NC"]
+    assert decide.facts_after_thesis(th, _facts([{**fact, "ticker": "Y.KS", "value": 8}], [])) == []
+
+
+def test_prospective_tape_keeps_unmatured_horizons_and_refuses_unequal_arms():
+    arm = {"built": True}
+    shadow = {"asOf": "2026-12-10", "capital": {"KR": 100},
+              "paths": {"KR": {"A_MARKET_ETF": arm, "E_INTEGRATED": arm,
+                                "D_GENERAL_AI": {**arm, "evidence": "ARCHIVED_REPRICED"}}}}
+    def row(value):
+        return {"grossNav": value, "preTaxNav": value, "netNav": value, "turnover": 0, "analysisCost": 0}
+
+    left = {"date": "2027-01-01", "homeFx": 1, "regime": "FLAT",
+            "arms": {"A_MARKET_ETF": row(100), "E_INTEGRATED": row(100)}}
+    right = {**left, "date": "2027-07-01", "regime": "UP",
+             "arms": {"A_MARKET_ETF": row(105), "E_INTEGRATED": row(108)}}
+    tape = {"schema": "shadow-accounting-tape-v1", "shadowAsOf": "2026-12-10", "state": "OWNER_ACTIVATED",
+            "activatedOn": "2027-01-01", "sources": ["synthetic unit test"], "sessions": {"KR": [left, right]}}
+    result = shadow_paths.evaluate_accounting_tape(shadow, tape)["results"]["KR"]["E_INTEGRATED"]
+    assert result[6]["benchmarkReturnGap"] == pytest.approx(.03)
+    assert result[48]["status"] == "NOT_MATURED"
+    del right["arms"]["A_MARKET_ETF"]
+    with pytest.raises(ValueError, match="Missing or ineligible arm"):
+        shadow_paths.evaluate_accounting_tape(shadow, tape)
 
 
 def test_triage_flags_are_arithmetic_warnings():

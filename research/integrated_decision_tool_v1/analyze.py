@@ -144,7 +144,7 @@ def context(manifest_path: Path) -> dict:
             ctx["routesOf"][t] = [{"route": "CODEX_" + rt, "status": x["status"], "triggers": x["triggers"],
                                    "events": x["events"]} for rt, x in row.get("discovery", {}).items()]
     if m["inputs"].get("factChecks"):
-        for c in load_json(ROOT / m["inputs"]["factChecks"])["checks"]:
+        for c in load_json(ROOT / m["inputs"]["factChecks"]).get("checks", []):
             ctx["factChecks"].setdefault(c["ticker"], []).append(
                 {k: c.get(k) for k in ("conditionPrefix", "status", "value", "source", "checkedOn")})
     return ctx
@@ -179,7 +179,7 @@ def queue(ctx: dict, limit: int | None = None) -> list[dict]:
     v4 = bool(inputs.get("discoverySnapshot"))
     new_checks = {}
     if v4 and inputs.get("factChecks"):
-        for check in load_json(ROOT / inputs["factChecks"])["checks"]:
+        for check in load_json(ROOT / inputs["factChecks"]).get("checks", []):
             day = check["checkedOn"]
             if day <= as_of:
                 t = check["ticker"]
@@ -194,12 +194,15 @@ def queue(ctx: dict, limit: int | None = None) -> list[dict]:
 
     for t, r in rows.items():
         d = r["directBook"]
+        if d.get("factsAfterThesis"):
+            add(t, "changed primary facts: " + ", ".join(d["factsAfterThesis"]), 0)
         for f in d.get("falsifiers") or []:
             if f.get("state") == "TRIGGERED" and f.get("onCross", "REVIEW") == "REVIEW":
                 add(t, f"falsifier {f['id']} crossed (review)", 0)
         th = theses.get(t) or {}
         prior_date = th.get("asOf") or ""
-        event = (th.get("nextEvent") or {}).get("date") or ""
+        event_note = th.get("nextEvent")
+        event = event_note.get("date", "") if isinstance(event_note, dict) else ""
         day_changed = new_checks.get(t, "") > prior_date or bool(prior_date < event <= as_of)
         if d.get("level") == 2 and (not v4 or day_changed):
             add(t, "conditional: verify conditions for promotion or demotion", 1)
@@ -215,7 +218,8 @@ def queue(ctx: dict, limit: int | None = None) -> list[dict]:
             discoveries = ctx["decisions"]["reviewQueue"].get(region, [])
             existing = sorted((x for t, x in tasks.items() if rows[t]["region"] == region),
                               key=lambda x: (x["priority"], x["ticker"]))
-            cap = min(ctx["manifest"]["reviewQueueSize"][region], ctx["discovery"].REVIEW_LIMIT)
+            ceiling = ctx["manifest"].get("integratedReview", {}).get("reviewLimit", ctx["discovery"].REVIEW_LIMIT)
+            cap = min(ctx["manifest"]["reviewQueueSize"][region], ceiling)
             new = [{"ticker": q["ticker"], "name": q["name"], "reason": q["route"], "priority": 3}
                    for q in discoveries]
             if cap > 0:
@@ -406,7 +410,13 @@ def discovery_packet(ctx, r, price, method, alternatives, etf, reason, *, includ
              "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
              "industryMethod": method}
     if ctx["manifest"].get("integratedReview"):
-        facts["reconciledFacts"] = (r.get("directBook", {}).get("factReconciliation") or {}).get("facts", [])
+        if ctx["manifest"]["integratedReview"].get("canonical"):
+            facts.pop("verifiedAdditions")
+            decide = _mod("idt_decide_fact_digests", HERE / "decide.py")
+            facts["reviewedFactDigests"] = {f["factId"]: decide.fact_digest(f) for f in units}
+            facts["marketContext"] = ctx["decisions"].get("marketContext", [])
+        else:
+            facts["reconciledFacts"] = (r.get("directBook", {}).get("factReconciliation") or {}).get("facts", [])
         facts["economicTriage"] = r.get("economicTriage")
     packet = {"schema": "analysis-packet-discovery-v4", "asOf": ctx["asOf"], "ticker": ticker,
               "name": r["name"], "region": r["region"], "assetType": "ETF" if etf else "STOCK",
@@ -561,7 +571,7 @@ def extract_json(text: str) -> dict:
     return json.loads(text[start:end + 1])
 
 
-def ingest(ctx: dict, analysis: dict, *, raw: str, pkt: dict, runner: str, started: str) -> dict:
+def ingest(ctx: dict, analysis: dict, *, raw: str, pkt: dict, runner: str, started: str, model=None) -> dict:
     as_of = ctx["asOf"]
     errs = validate_full(analysis, as_of, pkt)
     if pkt.get("schema") == "analysis-packet-discovery-v4":
@@ -585,6 +595,15 @@ def ingest(ctx: dict, analysis: dict, *, raw: str, pkt: dict, runner: str, start
               "diffVsPrior": diff_vs_prior(analysis, ctx["theses"].get(pkt["ticker"]))}
     if pkt.get("schema") == "analysis-packet-v5":
         record["commonFactsSha256"] = pkt["commonFactsSha256"]
+        if ctx["manifest"].get("integratedReview", {}).get("canonical"):
+            record.update({"model": model, "pairedPromptSha256": sha256(PROMPT),
+                           "knowledgeEnabled": ARM["knowledge"],
+                           "analysisBudget": {"maxTurnsPerCall": 60, "web": ARM["web"],
+                                              "declared": pkt["commonFacts"]["comparativeBudget"]}})
+            if destination.exists():
+                archived = rec_dir / "prior-inputs"
+                archived.mkdir(exist_ok=True)
+                (archived / f"{pkt['ticker']}-{sha256(destination)}.json").write_bytes(destination.read_bytes())
     if pkt.get("schema") == "analysis-packet-discovery-v4":
         record["commonFactsSha256"] = pkt["commonFactsSha256"]
         record["researchApplied"] = analysis.get("researchApplied", [])
@@ -602,6 +621,9 @@ def build_overlay(as_of: str, ctx=None) -> Path:
             th = to_thesis(rec["analysis"], os.path.relpath(p, ROOT))
             if rec.get("startedAt"):
                 th["analysedOn"] = rec["startedAt"][:10]  # facts checked after this date send the name back
+            digests = (rec.get("packet", {}).get("commonFacts") or {}).get("reviewedFactDigests")
+            if digests is not None:
+                th["reviewedFactDigests"] = digests
             theses.append(th)
     tag = "" if PROMPT_VERSION == "v1" else f"-{PROMPT_VERSION}{arm_suffix()}"
     out = HERE / f"theses-overlay-{as_of.replace('-', '')}{tag}.json"
@@ -625,7 +647,7 @@ def run_claude_cli(prompt_text: str, timeout: int = 1800, max_turns: int = 60) -
         raise RuntimeError(f"claude-cli exit {res.returncode}: {res.stderr[-500:]}")
     out = json.loads(res.stdout)
     return {"text": out.get("result", ""), "turns": out.get("num_turns"), "costUsd": out.get("total_cost_usd"),
-            "isError": out.get("is_error")}
+            "isError": out.get("is_error"), "model": sorted((out.get("modelUsage") or {}).keys()) or None}
 
 
 def run(ctx: dict, tickers: list[str], reasons: dict, runner: str, workers: int, repair: bool = True) -> list[dict]:
@@ -643,10 +665,14 @@ def run(ctx: dict, tickers: list[str], reasons: dict, runner: str, workers: int,
     def one(t):
         pkt = packet(ctx, t, reasons.get(t, ""))
         prior = run_record_dir(ctx) / f"{t}.json"
-        if prior.exists() and load_json(prior)["valid"]:
+        previous = load_json(prior) if prior.exists() else None
+        if (previous and ctx["manifest"].get("integratedReview", {}).get("canonical")
+                and previous.get("commonFactsSha256") != pkt.get("commonFactsSha256")):
+            previous = None
+        if previous and previous["valid"]:
             return {"ticker": t, "skipped": "valid record already stored"}
-        if repair and prior.exists() and not load_json(prior)["valid"]:
-            rec = load_json(prior)  # repair an invalid stored run instead of starting over
+        if repair and previous and not previous["valid"]:
+            rec = previous
             raw, errs = rec["rawResponse"], rec["errors"]
             fix = (prompt + "\n\n## 패킷\n" + json.dumps(pkt, ensure_ascii=False, indent=1)
                    + "\n\n## 이전 출력의 검증 오류 (수정한 JSON 전체를 다시 출력)\n" + json.dumps(errs, ensure_ascii=False)
@@ -657,11 +683,12 @@ def run(ctx: dict, tickers: list[str], reasons: dict, runner: str, workers: int,
             except (ValueError, json.JSONDecodeError) as e:
                 analysis = {"ticker": t, "parseError": str(e)}
             return ingest(ctx, analysis, raw=raw + "\n\n=== REPAIR ROUND ===\n" + res2["text"], pkt=pkt,
-                          started=rec["startedAt"], runner=rec["runner"] + f"; repair round turns={res2['turns']}, "
+                          started=rec["startedAt"], model=res2.get("model"), runner=rec["runner"] + f"; repair round turns={res2['turns']}, "
                           f"reportedCostUsd={res2['costUsd']}, prior errors={errs}")
         started = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
         text = prompt + "\n\n## 패킷\n" + json.dumps(pkt, ensure_ascii=False, indent=1)
         res = run_claude_cli(text)
+        model = res.get("model")
         raw = res["text"]
         try:
             analysis = extract_json(raw)
@@ -675,13 +702,15 @@ def run(ctx: dict, tickers: list[str], reasons: dict, runner: str, workers: int,
                    + "\n\n## 이전 출력의 검증 오류 (수정한 JSON 전체를 다시 출력)\n" + json.dumps(errs, ensure_ascii=False)
                    + "\n\n## 이전 출력\n" + raw)
             res2 = run_claude_cli(fix)
+            if res2.get("model") != model:
+                model = None
             raw = raw + "\n\n=== REPAIR ROUND ===\n" + res2["text"]
             try:
                 analysis = extract_json(res2["text"])
             except (ValueError, json.JSONDecodeError) as e:
                 analysis = {"ticker": t, "parseError": str(e)}
             runner += f"; repair round turns={res2['turns']}, reportedCostUsd={res2['costUsd']}, prior errors={errs}"
-        return ingest(ctx, analysis, raw=raw, pkt=pkt, started=started, runner=runner)
+        return ingest(ctx, analysis, raw=raw, pkt=pkt, started=started, runner=runner, model=model)
 
     def guarded(t):
         try:

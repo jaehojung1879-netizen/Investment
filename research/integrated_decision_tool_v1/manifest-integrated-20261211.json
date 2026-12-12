@@ -10,25 +10,30 @@
   "policy": "research/integrated_decision_tool_v1/policy-v3.json",
   "currentDirectBook": null,
   "previousDecisions": "research/integrated_decision_tool_v1/out-20261210-v5/decisions.json",
-  "prices": "research/integrated_decision_tool_v1/prices-20261210-v5.json",
+  "prices": "../outputs/integrated-decision-v1/prices.json",
   "factChecks": "research/integrated_decision_tool_v1/common-facts-20261211.json",
   "discoverySnapshot": "../outputs/codex-discovery-v4/snapshot.json",
-  "referenceHoldings": "research/integrated_decision_tool_v1/out-20261210-v4/model-portfolios.json",
+  "referenceHoldings": "research/integrated_decision_tool_v1/out-20261210-v5/model-portfolios.json",
   "referenceFunds": "research/integrated_decision_tool_v1/codex_active_inputs_20261209.json",
   "discoveryFactOverlay": "research/integrated_decision_tool_v1/selection-v5-verified-facts.json",
   "analystViews": "research/integrated_decision_tool_v1/analyst-views-20261211.json",
-  "lowCostReview": "research/integrated_decision_tool_v1/low-cost-review-20261211.json"
+  "lowCostReview": "research/integrated_decision_tool_v1/low-cost-review-20261211.json",
+  "commonValuations": "../outputs/codex-selection-v5/valuation-and-paper-comparison.json",
+  "sensitivityPolicy": "research/integrated_decision_tool_v1/policy-v5-wide.json",
+  "archivedGeneralAI": "research/integrated_decision_tool_v1/out-20261209/general-ai-20261209.json",
+  "archivedBudgetedAI": "research/integrated_decision_tool_v1/out-20261209/general-ai-budgeted-20261209.json"
  },
  "reviewQueueSize": {
-  "KR": 6,
-  "US": 6
+  "KR": 10,
+  "US": 10
  },
- "output": "../outputs/integrated-20261211",
+ "output": "../outputs/integrated-decision-v1/run",
  "thesisOverlays": [
   "research/integrated_decision_tool_v1/theses-overlay-20261209.json",
   "research/integrated_decision_tool_v1/theses-overlay-20261209-v2.json",
   "research/integrated_decision_tool_v1/theses-overlay-20261210-v5.json",
-  "research/integrated_decision_tool_v1/theses-overlay-20261211-integrated.json"
+  "research/integrated_decision_tool_v1/theses-overlay-20261211-integrated.json",
+  "../outputs/integrated-decision-v1/candidate-theses.json"
  ],
  "previousPortfolio": {
   "path": "research/active_alpha_portfolio_v1/orders-20261208.json",
@@ -40,7 +45,7 @@
    "US": []
   }
  },
- "note": "ONE manifest for Claude and Codex (integration 2026-12-11): full KR Top300 + S&P 500 ∪ Nasdaq-100 snapshot, Codex shared review (top 20% routes), every Claude and Codex judgment (theses overlays + analyst views), one common facts ledger. Supersedes manifest-selection-v5 and manifest-20261210-v5 for decisions; both stay as records.",
+ "note": "Canonical Integrated Investment Decision System v1 research run. Archived analyses are preserved; current common facts, one comparison and allocation path.",
  "sharedReview": {
   "topShare": 0.2,
   "comparisonMonths": 24,
@@ -51,7 +56,7 @@
   "budget": {
    "webFetchLimit": 0,
    "externalCalls": 0,
-   "newCompanyAnalysesPerMarket": 6
+   "newCompanyAnalysesPerMarket": 10
   },
   "events": [
    {
@@ -81,10 +86,34 @@
     "availableOn": "2026-10-28",
     "source": "https://news.skhynix.com/en/q3-2026-business-results/",
     "observation": "발행사가 2027–28 생산능력 50% 이상 장기계약을 공표. 상대방별 가격 하한과 배정량 미공표."
+   },
+   {
+    "ticker": "000660.KS",
+    "route": "CAPITAL_RETURN",
+    "availableOn": "2026-10-28",
+    "source": "https://news.skhynix.com/en/q3-2026-business-results/",
+    "observation": "공표된 완료 매입과 새 승인 프로그램, 실제 매입·소각의 구분."
+   },
+   {
+    "ticker": "FICO",
+    "route": "CAPITAL_RETURN",
+    "availableOn": "2026-11-06",
+    "source": "https://www.sec.gov/Archives/edgar/data/814547/000081454726000042/fico-20260930.htm",
+    "observation": "FY26 매입 $3.046B, 영업현금 $1.072B. 신규 부채와 현금 가용성을 함께 검토."
+   }
+  ],
+  "marketContext": [
+   {
+    "availableOn": "2026-12-09",
+    "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+    "definition": "공표된 FOMC 목표금리 범위. 미국 자산의 공통 할인율 위험과 현금 대안 점검에 사용.",
+    "policyTargetLow": 0.04,
+    "policyTargetHigh": 0.0425,
+    "changePercentagePoints": 0.25,
+    "use": "금리 재평가 위험 시나리오의 맥락이며 매수 시점 차단 조건은 아니다."
    }
   ]
  },
- "publicOutput": "research/integrated_decision_tool_v1/out-integrated-20261211",
  "requiresFullPopulation": true,
  "dataContract": {
   "discoverySnapshot": {
@@ -93,10 +122,65 @@
    "access": "access-controlled Cloud outputs (vendor-derived; never committed)",
    "claudeBuildSha256": "307484a5f70b9ed5ae4c3106a2644c1d1ab4db615204cc2a8a2603f0472a2ce6",
    "rebuild": "python3 -m research.integrated_decision_tool_v1.discovery_snapshot --source-dir <kr shards> --us <ledger/fundamentals/us finnhub-2023..2026.jsonl.gz> --us-windows <yahoo chart 2y> --events research/integrated_decision_tool_v1/discovery-events-20261209.json --as-of 2026-12-09 --out <path>",
-   "note": "Claude's rebuild differs from Codex's by 1-2 US names per metric (E/P 412 vs 414). Both sides record the sha256 they ran on; deterministic outputs are compared only between runs on the same sha256."
+   "note": "The canonical manifest locks the preserved Codex Cloud hash. The independently built Claude archive hash belongs to the older comparison; these are different input bytes."
   },
-  "privateOutput": "../outputs/integrated-20261211 holds the full ledger and analysis records; publicOutput holds the redacted view (decide.public_view)",
+  "privateOutput": "../outputs/integrated-decision-v1/run",
   "missingInputPolicy": "FULL_POPULATION_INPUT_MISSING: decide.py stops; it never falls back to the in-repo partial scan"
  },
- "integrationOverlay": "theses-overlay-20261211-integrated.json: 10 re-judgments on the common facts ledger, no web (6 priority names + 4 tier-2 sample checks); records private, redacted copies in analyses/2026-12-11/integrated/"
+ "integrationOverlay": "theses-overlay-20261211-integrated.json: 10 re-judgments on the common facts ledger, no web (6 priority names + 4 tier-2 sample checks); records private, redacted copies in analyses/2026-12-11/integrated/",
+ "integratedReview": {
+  "canonical": true,
+  "comparisonMonths": 24,
+  "quoteDates": {
+   "KR": "2026-12-10",
+   "US": "2026-12-09"
+  },
+  "snapshotSha256": "6882905fe6b15a08d3b8783852881d3a44d986fafb97e1004adc8a0d2a9b14dc",
+  "universe": {
+   "KR": [
+    300,
+    282
+   ],
+   "US": [
+    518,
+    518
+   ]
+  },
+  "acceptedArchivePaths": [
+   "069500.KS",
+   "SPY",
+   "QQQ",
+   "SPMO",
+   "105560.KS",
+   "CHTR",
+   "MSFT",
+   "055550.KS",
+   "071970.KS",
+   "SWK"
+  ],
+  "valuationMethods": {
+   "BKNG": "COMMON_EPS_PE",
+   "AMZN": "COMMON_EPS_PE",
+   "META": "COMMON_EPS_PE",
+   "QCOM": "COMMON_EPS_PE",
+   "GOOGL": "COMMON_EPS_PE",
+   "009150.KS": "COMMON_EPS_PE",
+   "CHTR": "EV_PER_SHARE_TO_COMMON",
+   "UBER": "COMMON_FCF_PER_SHARE"
+  },
+  "adjudications": {
+   "GOOGL": {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/v2/GOOGL.json",
+    "decisionInputsAsOf": "2026-12-10",
+    "reason": "10-Q Item 4 및 SEC Item 4.02 목록, 금융리스·단기부채와 의무전환 우선주를 공통 사실로 대사했다. 순이익 배수에는 기말 현금 가산을 제거한 가격 경로를 적용한다."
+   },
+   "CHTR": {
+    "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-11/integrated/CHTR.json",
+    "decisionInputsAsOf": "2026-12-10",
+    "status": "PRICE_UNATTRACTIVE",
+    "reason": "두 분석 모두 같은 최초 163.55M 보통지분을 사용한다. 9개월 FCF $3.015B·Q3 $0.674B와 공식 2027 CAPEX 가이던스 부재에서 $13B 누적 FCF 및 11.9M주의 퇴직을 기준으로 인수하지 않는다. 주식수 유지 및 상환 $7B인 보수적 경로를 기준으로, Claude 경로는 민감도로 남긴다."
+   }
+  },
+  "reviewLimit": 10
+ }
 }

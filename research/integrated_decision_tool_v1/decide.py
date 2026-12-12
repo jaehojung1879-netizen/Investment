@@ -25,6 +25,7 @@ import importlib.util
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -164,6 +165,14 @@ def load_theses(m: dict) -> dict:
         for th in json.loads((ROOT / rel).read_text())["theses"]:
             prior = idx.get(th["ticker"])
             idx[th["ticker"]] = {**th, "priorStatus": (prior or {}).get("status")}
+    for ticker, resolution in m.get("integratedReview", {}).get("adjudications", {}).items():
+        thesis = idx[ticker]
+        if (thesis.get("analysisRecord") != resolution["analysisRecord"]
+                or resolution["decisionInputsAsOf"] > m["asOf"]):
+            raise ValueError(f"Adjudication uses a different thesis or future information: {ticker}")
+        idx[ticker] = {**thesis, "analysedOn": resolution["decisionInputsAsOf"],
+                       "status": resolution.get("status", thesis["status"]),
+                       "adjudication": resolution["reason"]}
     reconciliation = m["inputs"].get("factReconciliation")
     if reconciliation:
         apply_fact_reconciliation(idx, parse(ROOT / reconciliation), m["asOf"])
@@ -184,6 +193,11 @@ def load_theses(m: dict) -> dict:
 
 def condition_digest(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
+
+
+def fact_digest(fact: dict) -> str:
+    fields = ("factId", "status", "definition", "value", "unit", "period", "availableOn", "source")
+    return condition_digest(json.dumps({k: fact.get(k) for k in fields}, sort_keys=True))
 
 
 def apply_fact_reconciliation(idx: dict, bundle: dict, as_of: str) -> None:
@@ -292,12 +306,20 @@ def condition_id(ticker: str, text: str) -> str:
     return f"{ticker}:{hashlib.sha256(text.encode()).hexdigest()[:10]}"
 
 
-def load_facts(path: Path | None) -> dict:
+def load_facts(path: Path | None, as_of: str | None = None) -> dict:
     out = {"facts": {}, "settles": {}, "checks": {}}
     if not path:
         return out
     doc = json.loads(path.read_text())
     for f in doc.get("facts", []):
+        if f["factId"] in out["facts"]:
+            raise ValueError(f"Duplicate fact ID: {f['factId']}")
+        if as_of and f["status"] in {"VERIFIED", "PARTIAL", "CONTRADICTED"}:
+            if (not f.get("availableOn") or not f.get("source") or not f.get("period")
+                    or not f.get("unit") or f.get("value") is None):
+                raise ValueError(f"Incomplete sourced fact: {f['factId']}")
+            if f["availableOn"] > as_of:
+                continue
         out["facts"][f["factId"]] = f
     for s in doc.get("settles", []):
         out["settles"][s["conditionId"]] = s
@@ -316,7 +338,8 @@ def condition_states(th: dict, facts: dict | None = None) -> list[dict]:
     conds = th.get("conditions") or []
     types = th.get("conditionTypes") or [None] * len(conds)
     out = []
-    for ty, text in zip(types, conds):
+    for i, text in enumerate(conds):
+        ty = types[i] if i < len(types) else None
         cid = condition_id(t, text)
         st = {"id": cid, "type": ty, "text": text, "state": "OPEN" if ty == "FACT_VERIFICATION" else ty,
               "factIds": [], "note": None}
@@ -346,6 +369,13 @@ def facts_after_thesis(th: dict, facts: dict | None = None) -> list[str]:
     A new fact is never an automatic buy; it sends the name back for re-judgment."""
     facts = facts if facts is not None else FACTS
     t, as_of = th.get("ticker"), th.get("analysedOn") or th.get("asOf") or ""  # the day the judgment was made
+    if not as_of and not th.get("scenarioGrid"):
+        return []
+    reviewed = th.get("reviewedFactDigests")
+    if reviewed is not None:
+        return sorted(f["factId"] for f in facts["facts"].values()
+                      if f["ticker"] == t and f["status"] in {"VERIFIED", "CONTRADICTED"}
+                      and reviewed.get(f["factId"]) != fact_digest(f))
     return sorted(f["factId"] for f in facts["facts"].values()
                   if f["ticker"] == t and f["status"] == "VERIFIED" and (f.get("checkedOn") or "") > as_of)
 
@@ -393,6 +423,8 @@ def decide_row(rec: dict, th: dict | None, policy: dict, held: set, exited: set,
         if EXTENDED["on"]:
             direct.update({"conditionStates": cstates, "factsAfterThesis": pending, "thesisAsOf": th.get("asOf"),
                            "analysisRecord": th.get("analysisRecord")})
+        if th.get("adjudication"):
+            direct["adjudication"] = th["adjudication"]
         if "factReconciliation" in th:
             direct["factReconciliation"] = th["factReconciliation"]
     cluster = (th or {}).get("cluster") or rec.get("cluster")
@@ -549,15 +581,25 @@ def economic_triage(fact: dict, thesis: dict | None) -> dict:
 def run(manifest_path: Path) -> dict:
     m = json.loads(manifest_path.read_text())
     inp = {k: (ROOT / v if v else None) for k, v in m["inputs"].items()}
+    source = inp.get("discoverySnapshot")
+    shared = m.get("sharedReview")
+    if (shared or m.get("requiresFullPopulation")) and (not source or not source.exists()):
+        raise SystemExit(f"FULL_POPULATION_INPUT_MISSING: {m['inputs'].get('discoverySnapshot')} is not present here; "
+                         "the decision ledger needs the full snapshot and is not produced from a partial roster")
     policy = json.loads(inp["policy"].read_text())
     k, u = parse(inp["krGroupBook"]), parse(inp["usGroupBook"])
     notes = json.loads(inp["economicNotes"].read_text())["notes"]
     book = json.loads(inp["currentDirectBook"].read_text()) if inp.get("currentDirectBook") else {"held": [], "exited": []}
     held, exited = set(book.get("held", [])), set(book.get("exited", []))
+    if m.get("integratedReview", {}).get("canonical") and not inp.get("currentDirectBook"):
+        refs = parse(inp["referenceHoldings"])["portfolios"]
+        for region, capital in m["sharedReview"]["referenceCapital"].items():
+            ref = next(b for b in refs[region] if b["capital"] == capital)
+            held.update(line["ticker"] for line in ref["lines"] if line["role"] == "DIRECT")
 
     EXTENDED["on"] = bool(m.get("requiresFullPopulation"))
     FACTS.clear()
-    FACTS.update(load_facts(inp.get("factChecks")))
+    FACTS.update(load_facts(inp.get("factChecks"), m["asOf"] if m.get("integratedReview", {}).get("canonical") else None))
     TRIAGE.clear()
     if inp.get("lowCostReview"):
         TRIAGE.update({e["ticker"]: e for e in json.loads(inp["lowCostReview"].read_text())["entries"]})
@@ -573,17 +615,13 @@ def run(manifest_path: Path) -> dict:
     seen = {r["ticker"] for r in kr + us}
     extra = independent_rows(idx, seen)
     records = kr + us + extra
-    source = inp.get("discoverySnapshot")
-    shared = m.get("sharedReview")
-    if (shared or m.get("requiresFullPopulation")) and (not source or not source.exists()):
-        # never fall back to a partial roster silently: the full KR Top300 / S&P 500 + Nasdaq-100 snapshot is
-        # an access-controlled input (see dataContract in the manifest)
-        raise SystemExit(f"FULL_POPULATION_INPUT_MISSING: {m['inputs'].get('discoverySnapshot')} is not present here; "
-                         "the decision ledger needs the full snapshot and is not produced from a partial roster")
     if m.get("integratedReview") and not (source and shared):
         raise ValueError("Integrated review requires the full discovery snapshot and shared review")
     if source:
         snapshot = parse(source)
+        snapshot_sha = m.get("integratedReview", {}).get("snapshotSha256")
+        if snapshot_sha and sha256(source) != snapshot_sha:
+            raise ValueError("Full discovery snapshot SHA-256 differs from the canonical decision input")
         target = m.get("integratedReview", {}).get("universe")
         if target:
             observed = {r: [sum(f["region"] == r for f in snapshot["rows"]),
@@ -602,6 +640,9 @@ def run(manifest_path: Path) -> dict:
                 r["discovery"] = DISCOVERY.routes(r, top_share)
         records = merge_opportunity_snapshot(records, snapshot, m["asOf"], retain_earlier=bool(shared))
     rows = [decide_row(r, idx.get(r["ticker"]), policy, held, exited, m["asOf"]) for r in records]
+    if m.get("integratedReview", {}).get("canonical"):
+        for row in rows:
+            row["directBook"]["strictCommonFacts"] = True
     if m.get("integratedReview"):
         for row in rows:
             if "discoveryFacts" in row:
@@ -622,7 +663,8 @@ def run(manifest_path: Path) -> dict:
     for region in (() if scan else ("KR", "US")):
         if source:
             pool = [r["discoveryFacts"] for r in rows if r["region"] == region and "discoveryFacts" in r]
-            q[region] = DISCOVERY.review_order(pool, idx, min(m["reviewQueueSize"][region], DISCOVERY.REVIEW_LIMIT))
+            cap = m.get("integratedReview", {}).get("reviewLimit", DISCOVERY.REVIEW_LIMIT)
+            q[region] = DISCOVERY.review_order(pool, idx, min(m["reviewQueueSize"][region], cap))
             if shared:
                 regional = [r for r in rows if r["region"] == region and "discoveryFacts" in r]
                 ledger[region] = {
@@ -684,6 +726,8 @@ def run(manifest_path: Path) -> dict:
                    "reJudgmentPending": sorted(r["ticker"] for r in rows if r["directBook"].get("factsAfterThesis"))})},
         "clusterOverlapAmongLevel1And2": {c: ts for c, ts in sorted(clusters.items()) if len(ts) > 1},
         "reviewQueue": q, "recheck": recheck, "diffVsPrevious": diff, "rows": rows,
+        **({"marketContext": [p for p in shared.get("marketContext", []) if p["availableOn"] <= m["asOf"]]}
+           if m.get("integratedReview", {}).get("canonical") else {}),
         **({"selectionLedger": ledger} if ledger is not None else {}),
     }
 
@@ -730,11 +774,18 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--complete", action="store_true", help="run the integrated research comparison, allocation and shadow build")
+    ap.add_argument("--reanalyze-changed", action="store_true",
+                    help="use the configured agent for bounded reanalysis of changed facts or falsifiers")
     a = ap.parse_args(argv)
     mp = Path(a.manifest).resolve()
     m = parse(mp)
     if a.complete and not m.get("integratedReview"):
         ap.error("--complete needs an integrated research manifest")
+    if a.reanalyze_changed:
+        if not a.complete or not m.get("integratedReview", {}).get("canonical"):
+            ap.error("--reanalyze-changed needs the complete canonical research path")
+        if not shutil.which("claude"):
+            ap.error("The bounded reanalysis path needs an available Claude CLI")
     out = run(mp)
     od = ROOT / m["output"]
     od.mkdir(parents=True, exist_ok=True)
@@ -751,6 +802,24 @@ def main(argv=None) -> None:
     if a.complete:
         for file, args in (("compare.py", []), ("allocate.py", []), ("shadow_paths.py", ["build", "--skip-d"])):
             subprocess.run([sys.executable, "-I", str(HERE / file), *args, "--manifest", str(mp)], check=True)
+        if m["integratedReview"].get("canonical"):
+            with (od / "update-queue.json").open("w") as queue:
+                subprocess.run([sys.executable, "-I", str(HERE / "analyze.py"), "queue",
+                                "--manifest", str(mp)], stdout=queue, check=True)
+        if a.reanalyze_changed:
+            queue = [q for q in parse(od / "update-queue.json") if q["priority"] == 0]
+            if queue:
+                agent = [sys.executable, "-I", str(HERE / "analyze.py")]
+                flags = ["--manifest", str(mp), "--prompt-version", "v3", "--no-web"]
+                subprocess.run([*agent, "run", *flags, "--workers", "2",
+                                "--tickers", ",".join(q["ticker"] for q in queue)], check=True)
+                response = subprocess.run([*agent, "overlay", *flags], check=True, capture_output=True, text=True)
+                overlay = Path(response.stdout.strip())
+                refreshed = {**m, "thesisOverlays": [*m.get("thesisOverlays", []), str(overlay)]}
+                refreshed_manifest = od / "effective-manifest.json"
+                refreshed_manifest.write_text(json.dumps(refreshed, ensure_ascii=False, indent=1) + "\n")
+                subprocess.run([sys.executable, "-I", str(HERE / "decide.py"), "--manifest",
+                                str(refreshed_manifest), "--complete"], check=True)
 
 
 PRIVATE_ROW_KEYS = ("discoveryFacts",)
@@ -763,11 +832,13 @@ def public_view(out: dict) -> dict:
     po = json.loads(json.dumps(out))
     for r in po["rows"]:
         df = r.pop("discoveryFacts", None)
+        r.pop("economicTriage", None)
         if df is not None:
             r["discoveryRoutes"] = {k: v.get("status") for k, v in (df.get("discovery") or {}).items()}
             r["eligible"] = df.get("eligible")
     for led in (po.get("selectionLedger") or {}).values():
         for e in led["rows"]:
+            e.pop("economicTriage", None)
             e["routes"] = [{"route": x["route"], "status": x.get("status")} for x in e["routes"]]
     for reg, items in (po.get("reviewQueue") or {}).items():
         po["reviewQueue"][reg] = [{k: v for k, v in x.items() if k in ("ticker", "name", "routes", "reason", "region")}

@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+from math import isclose, isfinite
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -159,6 +160,28 @@ def summary(ticker: str, th: dict | None, row: dict | None, closes: dict) -> dic
     return out
 
 
+def equity_values(thesis: dict, grid: dict, method: str | None) -> tuple[dict, list]:
+    """Apply the reviewed valuation basis to terminal marks, preserving the original calculation."""
+    if method is None:
+        return grid, []
+    out, corrections = {}, []
+    for name, case in grid.items():
+        metric, multiple, reported = (case.get(k) for k in ("metricValue", "multiple", "impliedPrice"))
+        adjustments = case.get("netCashPerShare") or 0
+        if not all(isinstance(x, (int, float)) and isfinite(x) for x in (metric, multiple, reported, adjustments)):
+            raise ValueError(f"Missing valuation arithmetic: {thesis['ticker']} {name}")
+        if not isclose(metric * multiple + adjustments, reported, rel_tol=.003, abs_tol=.05):
+            raise ValueError(f"Valuation arithmetic mismatch: {thesis['ticker']} {name}")
+        if method not in {"COMMON_EPS_PE", "COMMON_FCF_PER_SHARE", "EV_PER_SHARE_TO_COMMON"}:
+            raise ValueError(f"Unknown valuation method: {method}")
+        terminal = metric * multiple if method != "EV_PER_SHARE_TO_COMMON" else reported
+        corrections.append({"case": name, "original": reported, "corrected": terminal,
+                            "method": method, "originalAdjustment": adjustments})
+        out[name] = {**case, "impliedPrice": terminal,
+                     "netCashPerShare": adjustments if method == "EV_PER_SHARE_TO_COMMON" else 0.0}
+    return out, corrections
+
+
 def matched_cases(m: dict, theses: dict, closes: dict) -> dict:
     """Price the retained cash-flow paths on shared dates and portfolio.py's research cost basis."""
     spec = m["integratedReview"]
@@ -186,16 +209,26 @@ def matched_cases(m: dict, theses: dict, closes: dict) -> dict:
             row["unavailable"] = "NO_MATCHING_QUOTE"
             continue
         th = theses.get(t) or {}
-        grid = {s["name"]: s for s in th.get("scenarioGrid") or []}
-        for months in (12, 24, 36, 48, 60):
+        method = spec.get("valuationMethods", {}).get(t)
+        grid, corrections = equity_values(th, {s["name"]: s for s in th.get("scenarioGrid") or []}, method)
+        if corrections:
+            row["valuationCorrections"] = corrections
+        for months in (6, 12, 24, 36, 48, 60):
             valid = all(s in grid and grid[s].get("horizonMonths") == months
                         and isinstance(grid[s].get("impliedPrice"), (float, int))
                         and grid[s]["impliedPrice"] >= 0
                         and isinstance(grid[s].get("cumulativeDistributionsPerShare"), (float, int))
                         and grid[s]["cumulativeDistributionsPerShare"] >= 0 for s in CASES)
             if valid:
-                flows = {s: [grid[s]["impliedPrice"], [grid[s]["cumulativeDistributionsPerShare"] / (months / 12)]
-                             * (months // 12)] for s in CASES}
+                payments = max(1, months // 12)
+                flows = {s: [grid[s]["impliedPrice"], [grid[s]["cumulativeDistributionsPerShare"] / payments]
+                             * payments] for s in CASES}
+                current_multiple = (th.get("currentImplied") or {}).get("impliedMultiple")
+                if method and isinstance(current_multiple, (float, int)) and current_multiple > 0:
+                    base = grid["base"]
+                    unchanged = base["metricValue"] * min(current_multiple, base["multiple"]) + base["netCashPerShare"]
+                    if unchanged >= 0:
+                        flows["noRerating"] = [unchanged, flows["base"][1]]
                 row["paths"][str(months)] = {"basis": "NATIVE_HORIZON", "cashFlows": flows}
         archive_case = archive["caseInputs"].get(t)
         if archive_case:
@@ -203,11 +236,24 @@ def matched_cases(m: dict, theses: dict, closes: dict) -> dict:
             bridge = basis.get("horizonBridge", "")
             quality = ("DIAGNOSTIC_FLAT_EXTENSION" if bridge.startswith("Held the old 12-month") else
                        "RECONCILED_MATCHED_PATH" if not bridge or bridge == "Original 24-month path" else "EXPLICIT_BRIDGE")
-            row["paths"]["24"] = {"basis": quality, "provenance": basis,
-                                  "cashFlows": {s: v for s, v in archive_case.items()
-                                                if len(v[1]) == 2 and v[0] >= 0}}
-        for path in row["paths"].values():
-            path["netAnnualIRR"] = {s: net(t, quote["close"], end, payouts, m["asOf"])
+            kept = {"basis": quality, "provenance": basis,
+                    "cashFlows": {s: v for s, v in archive_case.items() if len(v[1]) == 2 and v[0] >= 0}}
+            use_archive = (not spec.get("canonical") or not row["paths"].get("24")
+                           or t in spec.get("acceptedArchivePaths", []))
+            if use_archive:
+                if spec.get("canonical") and "24" in row["paths"]:
+                    row["other24mPath"] = row["paths"]["24"]
+                row["paths"]["24"] = kept
+            else:
+                row["other24mPath"] = kept
+                if t == "BKNG" and "alternativeEPSDenominator" in kept["cashFlows"]:
+                    term = grid["base"]["metricValue"] * 12.6
+                    row["paths"]["24"]["cashFlows"]["alternativeEPSDenominator"] = [term, kept["cashFlows"]["base"][1]]
+        cases_by_period = list(row["paths"].items())
+        if "other24mPath" in row:
+            cases_by_period.append(("24", row["other24mPath"]))
+        for period, path in cases_by_period:
+            path["netAnnualIRR"] = {s: (1 + net(t, quote["close"], end, payouts, m["asOf"])) ** (2 if period == "6" else 1) - 1
                                     for s, (end, payouts) in path["cashFlows"].items()}
     months = str(spec["comparisonMonths"])
     for ticker, row in result.items():
@@ -240,13 +286,53 @@ def matched_cases(m: dict, theses: dict, closes: dict) -> dict:
             "commonMonths": spec["comparisonMonths"], "assets": result}
 
 
+def matched_etf_consistency(matched: dict, funds: dict) -> list[dict]:
+    """Compare pre-investor-tax, same-period total wealth under each common scenario label."""
+    months = str(matched["commonMonths"])
+    assets = matched["assets"]
+    aliases = funds.get("issuerAliases", {})
+
+    def eligible(ticker):
+        issuer = aliases.get(ticker, ticker)
+        asset = assets.get(ticker) or assets.get(issuer) or {}
+        path = asset.get("paths", {}).get(months, {})
+        if not asset.get("price") or path.get("basis") == "DIAGNOSTIC_FLAT_EXTENSION":
+            return None
+        flows = path.get("cashFlows", {})
+        return ({case: (flows[case][0] + sum(flows[case][1])) / asset["price"] - 1 for case in CASES}
+                if all(case in flows for case in CASES) else None)
+
+    out = []
+    for ticker in (*ETF["KR"], *ETF["US"]):
+        fund = funds.get("funds", {}).get(ticker, {})
+        reference = eligible(ticker)
+        if not reference:
+            continue
+        holdings = [{"ticker": t, "weight": w, "return": path}
+                    for t, w in sorted(fund.get("issuerWeights", {}).items()) if (path := eligible(t))]
+        coverage = sum(line["weight"] for line in holdings)
+        contributions = {case: sum(line["weight"] * line["return"][case] for line in holdings) for case in CASES}
+        out.append({"ticker": ticker, "months": int(months), "holdingsDate": fund.get("holdingsDate"),
+                    "coveredWeight": coverage, "fundReturns": reference, "coveredContributions": contributions,
+                    "unmodeledWeight": 1 - coverage, "constituents": holdings,
+                    "requiredRemainderReturn": ({c: (reference[c] - contributions[c]) / (1 - coverage) for c in CASES}
+                                                if coverage and coverage < 1 else None),
+                    "fundAnnualisedIfRemainder": {str(rate): (1 + contributions["base"] +
+                        (1 - coverage) * ((1 + rate) ** (int(months) / 12) - 1)) ** (12 / int(months)) - 1
+                        for rate in (0, .06, .12)} if coverage else None,
+                    "method": "initial weights, gross terminal wealth plus distributions held in cash; "
+                              "unknown composition and future index changes remain in the remainder"})
+    return out
+
+
 def run(manifest: Path) -> dict:
     m = json.loads(manifest.read_text())
     global DEC
     dec = _load("idt_decide_cmp", HERE / "decide.py")
     DEC = dec
     dec.FACTS.clear()
-    dec.FACTS.update(dec.load_facts(ROOT / m["inputs"]["factChecks"] if m["inputs"].get("factChecks") else None))
+    facts_day = m["asOf"] if m.get("integratedReview", {}).get("canonical") else None
+    dec.FACTS.update(dec.load_facts(ROOT / m["inputs"]["factChecks"] if m["inputs"].get("factChecks") else None, facts_day))
     idx = dec.load_theses(m)
     rows = {r["ticker"]: r for r in json.loads((ROOT / m["output"] / "decisions.json").read_text())["rows"]}
     closes = json.loads((ROOT / m["inputs"]["prices"]).read_text())["closes"]
@@ -261,11 +347,13 @@ def run(manifest: Path) -> dict:
           if (x := look_through(e, summary(e, idx.get(e), rows.get(e), closes), idx, rows, closes, funds))]
     flags = {t: f for t, th in idx.items() if th.get("scenarioGrid")
              and (f := valuation_flags({g["name"]: g for g in th["scenarioGrid"]}))}
+    matched = matched_cases(m, idx, closes) if m.get("integratedReview") else None
     return {"schema": "peer-comparison-v2", "asOf": m["asOf"], "unit": "ANNUAL_RATE",
             "commonHorizonMonths": COMMON_HORIZON,
             "evidenceClass": "ANALYST_SCENARIOS_RESTATED_NOT_EXPECTED_RETURNS", "groups": groups,
             "etfLookThroughConsistency": lt, "valuationFlags": flags,
-            **({"matched": matched_cases(m, idx, closes)} if m.get("integratedReview") else {})}
+            **({"matched": matched} if matched else {}),
+            **({"matchedEtfConsistency": matched_etf_consistency(matched, funds)} if facts_day else {})}
 
 
 def report(out: dict) -> str:
