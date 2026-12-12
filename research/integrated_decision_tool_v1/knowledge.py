@@ -27,7 +27,8 @@ def _load(p: Path) -> dict:
     return json.loads(p.read_text())
 
 
-def applicable(row: dict, method: str, routes: list[dict], look_through: float | None, asset_type: str) -> list[dict]:
+def applicable(row: dict, method: str, routes: list[dict], look_through: float | None, asset_type: str,
+               *, contract_evidence: bool = False) -> list[tuple[str, str]]:
     """(ledger id, reason) pairs that apply to this asset, in ledger order. ETFs get the product/benchmark entries."""
     rids = {r["route"] for r in routes}
     # Codex snapshot routes (CODEX_<ROUTE>) mean the same information as the in-repo scan's routes
@@ -50,9 +51,15 @@ def applicable(row: dict, method: str, routes: list[dict], look_through: float |
         out.append(("PRICE_MOMENTUM_12_1", "found by the momentum route"))
     elif mom is not None and mom < 0:
         out.append(("PRICE_MOMENTUM_12_1", f"12-1 return {mom:+.1%}: the price may know something the filings do not"))
-    if method in STRUCTURAL_METHODS or rids & {"KR_EARNINGS_CHANGE", "KR_CONTRARIAN", "US_EARNINGS_CHANGE", "US_CONTRARIAN"}:
+    earnings_routes = {"KR_EARNINGS_CHANGE", "KR_CONTRARIAN", "US_EARNINGS_CHANGE", "US_CONTRARIAN"}
+    if contract_evidence:
+        earnings_routes |= {"KR_INDUSTRY_SUPPLY", "US_INDUSTRY_SUPPLY"}
+    if method in STRUCTURAL_METHODS or rids & earnings_routes:
         out.append(("STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS",
                     f"industry method {method}" if method in STRUCTURAL_METHODS else "found by an earnings-path route"))
+    if contract_evidence and rids & {"KR_ECONOMIC_LINK", "US_ECONOMIC_LINK", "KR_INDUSTRY_SUPPLY", "US_INDUSTRY_SUPPLY"}:
+        out.append(("CONTRACT_TO_CASH_VS_RETURN_TRANSMISSION",
+                    "dated economic-link or industry-supply evidence; test quantity, terms and collections"))
     if "KR_VALUE" in rids or "KR_CONTRARIAN" in rids:
         out.append(("INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION",
                     "Korean value candidate: the past edge was industry allocation, not the rank inside the industry"))
@@ -63,11 +70,12 @@ def applicable(row: dict, method: str, routes: list[dict], look_through: float |
     return out
 
 
-def packet_items(row: dict, method: str, routes: list[dict], look_through: float | None, asset_type: str) -> list[dict]:
+def packet_items(row: dict, method: str, routes: list[dict], look_through: float | None, asset_type: str,
+                 *, contract_evidence: bool = False) -> list[dict]:
     led = {e["id"]: e for e in _load(LEDGER)["entries"]}
     codex = _load(CODEX)["information"]
     items = []
-    for lid, why in applicable(row, method, routes, look_through, asset_type):
+    for lid, why in applicable(row, method, routes, look_through, asset_type, contract_evidence=contract_evidence):
         e = led[lid]
         cx = [c for c in codex if lid in c.get("claudeLedgerEntries", [])]
         items.append({

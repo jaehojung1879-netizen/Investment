@@ -241,3 +241,66 @@ def test_event_entry_price_solves_after_tax_comparison():
     assert net("X", price, 137, [2, 3], "2026-12-12", payment_months=[6, 18]) == pytest.approx(.12, abs=1e-6)
     with pytest.raises(ValueError, match="hypothetical"):
         allocate.economic_stress({"asOf": "2026-12-12"}, {"classification": "OBSERVED"})
+
+
+def test_reasoning_review_alters_only_research_routing_and_preserves_common_facts(monkeypatch, tmp_path):
+    from research.integrated_decision_tool_v1 import knowledge
+
+    settings = {"referenceCapital": {"US": 30000}, "comparisonMonths": 24, "budget": {"webFetchLimit": 0}}
+    unit = {"status": "VERIFIED", "route": "ECONOMIC_LINK", "factId": "T:END_CUSTOMER"}
+    ctx = {"referenceHoldings": {"US": [{"capital": 30000, "asOf": "2026-12-12", "lines": []}]},
+           "referenceFunds": {"asOf": "2026-12-12", "funds": {}},
+           "manifest": {"sharedReview": settings, "output": str(tmp_path), "inputs": {"discoverySnapshot": "snapshot"}},
+           "discovery": analyze._mod("reasoning_test_discovery", HERE / "discovery.py")}
+    monkeypatch.setattr(analyze, "discovery_packet", lambda *a, **kw: {
+        "industryMethod": "GENERIC", "assetType": "STOCK", "commonFacts": {"commonFactUnits": [unit]}, "instructions": ""})
+    row = {"ticker": "T", "region": "US", "discoveryFacts": {"discovery": {"CAPITAL_RETURN": {"events": [{}]}}}}
+    monkeypatch.setitem(analyze.ARM, "knowledge", True)
+    args = (ctx, row, None, {"close": 100}, "GENERIC", ["SPY"], None, "")
+    old = analyze.shared_packet(*args)
+    default_record_dir = analyze.run_record_dir(ctx)
+    assert "economicReasoningReview" not in old
+    settings["economicReasoningReview"] = True
+    e = analyze.shared_packet(*args)
+    assert e["commonFactsSha256"] == old["commonFactsSha256"]
+    assert analyze.run_record_dir(ctx).name == default_record_dir.name + "-reasoning"
+    assert analyze.build_overlay("2026-12-12", ctx).stem.endswith("-reasoning")
+    actual = {k["id"] for k in e["applicableKnowledge"]}
+    assert "CONTRACT_TO_CASH_VS_RETURN_TRANSMISSION" in actual
+    assert "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS" not in actual
+    monkeypatch.setitem(analyze.ARM, "knowledge", False)
+    control = analyze.shared_packet(*args)
+    assert {k for k, v in e.items() if control[k] != v} == {"applicableKnowledge"}
+    assert not control["applicableKnowledge"]
+    assert all(lid != "CONTRACT_TO_CASH_VS_RETURN_TRANSMISSION"
+               for lid, _ in knowledge.applicable(row, "GENERIC", [{"route": "US_CAPITAL_RETURN"}], None, "STOCK"))
+
+
+def test_reasoning_evidence_accepts_time_bound_forecast_and_rejects_untraceable_claims():
+    forecast = {"metric": "cash", "period": "FY27 Q1", "unit": "USD", "source": "Issuer 10-Q",
+                "reviewBy": "2027-05-15", "point": 110, "range": [100, 120], "falsifier": "Cash below 100"}
+    reasoning = {"ordinaryInference": "A", "incrementalInference": "B", "alternativeExplanation": "C",
+                 "decisionImpact": "Keep", "forecasts": [forecast]}
+    is_valid = analyze.validate_reasoning_evidence
+    assert not is_valid(reasoning, as_of="2026-12-12", has_knowledge=True)
+    assert is_valid(reasoning, as_of="2026-12-12", has_knowledge=False)
+    forecast["point"] = 130
+    forecast["reviewBy"] = "2026-12-12"
+    errors = is_valid(reasoning, as_of="2026-12-12", has_knowledge=True)
+    assert any("within its range" in e for e in errors)
+    assert any("must follow asOf" in e for e in errors)
+
+
+def test_analysis_context_loads_earlier_fact_overlay_but_rejects_future(tmp_path):
+    facts, manifest = tmp_path / "facts.json", tmp_path / "manifest.json"
+    (tmp_path / "decisions.json").write_text('{"rows": []}')
+    facts.write_text('{"asOf": "2026-12-10"}')
+    empty = tmp_path / "empty-theses.json"
+    empty.write_text('{"notes": {}, "theses": []}')
+    manifest.write_text(json.dumps({"asOf": "2026-12-12", "output": str(tmp_path), "inputs": {
+        "discoveryFactOverlay": str(facts), "economicNotes": str(empty), "theses": str(empty),
+        "carryover": str(empty)}}))
+    assert analyze.context(manifest)["verified"]["asOf"] == "2026-12-10"
+    facts.write_text('{"asOf": "2026-12-13"}')
+    with pytest.raises(ValueError, match="cannot be later"):
+        analyze.context(manifest)

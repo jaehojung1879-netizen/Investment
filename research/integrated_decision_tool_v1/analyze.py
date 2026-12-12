@@ -19,6 +19,7 @@ import concurrent.futures as cf
 import datetime as dt
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -106,8 +107,8 @@ def context(manifest_path: Path) -> dict:
     theses = mod.load_theses(m)
     observed = m["inputs"].get("discoveryFactOverlay")
     facts = load_json(ROOT / observed) if observed else {}
-    if facts and facts["asOf"] != m["asOf"]:
-        raise ValueError("Company fact overlay and discovery dates must match")
+    if facts and dt.date.fromisoformat(facts["asOf"]) > dt.date.fromisoformat(m["asOf"]):
+        raise ValueError("Company fact overlay cannot be later than the analysis date")
     ctx = {"manifest": m, "decisions": dec, "rows": {r["ticker"]: r for r in dec["rows"]}, "prices": prices,
            "theses": theses, "asOf": m["asOf"], "discovery": mod.DISCOVERY, "verified": facts,
            "scan": None, "routesOf": {}, "factChecks": {}}
@@ -319,6 +320,49 @@ def validate_v3(a: dict, pkt: dict) -> list[str]:
     return errs
 
 
+def validate_reasoning_evidence(evidence, *, as_of: str, has_knowledge: bool) -> list[str]:
+    """Check the shape of a prospective reasoning record, independent of investment eligibility."""
+    if not isinstance(evidence, dict):
+        return ["missing economicReasoning"]
+    errs = []
+    for key in ("ordinaryInference", "alternativeExplanation", "decisionImpact"):
+        if not isinstance(evidence.get(key), str) or not evidence[key].strip():
+            errs.append(f"economicReasoning.{key} is required")
+    increment = evidence.get("incrementalInference")
+    if increment is not None and (not has_knowledge or not isinstance(increment, str) or not increment.strip()):
+        errs.append("economicReasoning.incrementalInference requires supplied research or must be null")
+    forecasts = evidence.get("forecasts")
+    if not isinstance(forecasts, list) or not 1 <= len(forecasts) <= 4:
+        return [*errs, "economicReasoning.forecasts requires one to four observations"]
+    for i, f in enumerate(forecasts):
+        label = f"economicReasoning.forecasts[{i}]"
+        required = ("metric", "period", "unit", "source", "reviewBy", "falsifier")
+        if not isinstance(f, dict) or any(not isinstance(f.get(k), str) or not f[k].strip() for k in required):
+            errs.append(f"{label} needs metric, period, unit, source, reviewBy and falsifier")
+            continue
+        try:
+            review = dt.date.fromisoformat(f["reviewBy"])
+        except ValueError:
+            errs.append(f"{label}.reviewBy must be an ISO date")
+        else:
+            if review <= dt.date.fromisoformat(as_of):
+                errs.append(f"{label}.reviewBy must follow asOf")
+        point, bounds = f.get("point"), f.get("range")
+        point_ok = _num(point) and math.isfinite(point)
+        bounds_ok = (isinstance(bounds, list) and len(bounds) == 2
+                     and all(_num(v) and math.isfinite(v) for v in bounds) and bounds[0] <= bounds[1])
+        if (point is not None and not point_ok) or (bounds is not None and not bounds_ok):
+            errs.append(f"{label} must use a finite point or ordered finite range")
+        elif point_ok and bounds_ok and not bounds[0] <= point <= bounds[1]:
+            errs.append(f"{label}.point must be within its range")
+        if not point_ok and not bounds_ok and not f.get("conditional"):
+            errs.append(f"{label} requires a point, range, or explicit conditional forecast")
+        if f.get("conditional") is not None and (
+                not isinstance(f["conditional"], str) or not f["conditional"].strip()):
+            errs.append(f"{label}.conditional must be text")
+    return errs
+
+
 def validate_full(a: dict, as_of: str, pkt: dict) -> list[str]:
     if "parseError" in a:
         return [a["parseError"]]
@@ -326,6 +370,9 @@ def validate_full(a: dict, as_of: str, pkt: dict) -> list[str]:
     if (PROMPT_VERSION == "v3" or pkt.get("schema") == "analysis-packet-v5") and not any(
             e.startswith("missing ") for e in errs):
         errs += validate_v3(a, pkt)
+    if pkt.get("economicReasoningReview"):
+        errs += validate_reasoning_evidence(a.get("economicReasoning"), as_of=as_of,
+                                            has_knowledge=bool(pkt.get("applicableKnowledge")))
     return errs
 
 
@@ -380,8 +427,29 @@ def shared_packet(ctx, row, thesis, price, method, alternatives, etf, reason):
                           "FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance "
                           "to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.")
     know = _mod("idt_shared_knowledge", HERE / "knowledge.py")
-    packet["applicableKnowledge"] = know.packet_items(row, method, routes,
-        max(fund_exposures.values(), default=0) or None, packet["assetType"]) if ARM["knowledge"] else []
+    research_routes = routes
+    economics_review = settings.get("economicReasoningReview", False)
+    if economics_review:
+        # Only the new review uses a specific link/contract topic and omits unmatched route aliases.
+        research_routes = [{"route": row["region"] + "_" + {
+            "RECOVERY": "CONTRARIAN"}.get(r["discoveryKey"], r["discoveryKey"])}
+            for r in routes]
+        # Out-of-universe discoveries can carry an explicit topic on a verified, dated ledger unit.
+        research_routes.extend({"route": row["region"] + "_" + f["route"]}
+                               for f in facts["commonFactUnits"]
+                               if f["status"] == "VERIFIED" and f.get("route") in {"ECONOMIC_LINK", "INDUSTRY_SUPPLY"})
+        packet["economicReasoningReview"] = (
+            "Return economicReasoning in addition to the ordinary output. State ordinaryInference, "
+            "incrementalInference (null when supplied research adds nothing), an alternativeExplanation, "
+            "and decisionImpact (including why a small model advantage may not justify a trade). "
+            "Report one to four forecasts: metric, period, unit, official source, reviewBy (YYYY-MM-DD), "
+            "falsifier, and a finite point, range [low, high], or conditional explanation. "
+            "Name the comparable ordinary baseline or issuer guidance if available. "
+            "Keep issuer guidance, model estimates and conditions separate. Do not invent consensus or probabilities. "
+            "This is evidence for later review, not an investment gate.")
+    packet["applicableKnowledge"] = know.packet_items(row, method, research_routes,
+        max(fund_exposures.values(), default=0) or None, packet["assetType"],
+        contract_evidence=economics_review) if ARM["knowledge"] else []
     return packet
 
 
@@ -438,8 +506,10 @@ def discovery_packet(ctx, r, price, method, alternatives, etf, reason, *, includ
 
 
 def run_record_dir(ctx):
-    if ctx.get("manifest", {}).get("inputs", {}).get("discoverySnapshot"):
-        return ROOT / ctx["manifest"]["output"] / ("analysis-records" + arm_suffix())
+    manifest = ctx.get("manifest", {})
+    if manifest.get("inputs", {}).get("discoverySnapshot"):
+        review_suffix = "-reasoning" if (manifest.get("sharedReview") or {}).get("economicReasoningReview") else ""
+        return ROOT / manifest["output"] / ("analysis-records" + arm_suffix() + review_suffix)
     return record_dir(ctx["asOf"])
 
 
@@ -549,7 +619,7 @@ def to_thesis(a: dict, record_path: str) -> dict:
         th["conditions"] = [f"[{c.get('type')}] {c.get('text')}" + (f" (by {c['by']})" if c.get("by") else "")
                             for c in typed]
     for k in ("assetType", "currentImplied", "cyclePosition", "dilutionAndReinvestment", "bestHorizonMonths",
-              "discovery", "knowledgeApplied", "valueWithoutRerating", "peerComparison"):
+              "discovery", "knowledgeApplied", "valueWithoutRerating", "peerComparison", "economicReasoning"):
         if k in a:
             th[k] = a[k]
     if PROMPT_VERSION != "v1":
@@ -631,7 +701,8 @@ def build_overlay(as_of: str, ctx=None) -> Path:
     tag = "" if PROMPT_VERSION == "v1" else f"-{PROMPT_VERSION}{arm_suffix()}"
     out = HERE / f"theses-overlay-{as_of.replace('-', '')}{tag}.json"
     if ctx and ctx["manifest"]["inputs"].get("discoverySnapshot"):
-        out = directory.parent / f"theses-overlay-discovery-v4{arm_suffix()}.json"
+        output_suffix = directory.name.removeprefix("analysis-records")
+        out = directory.parent / f"theses-overlay-discovery-v4{output_suffix}.json"
     out.write_text(json.dumps({"schema": "thesis-overlay-v1", "asOf": as_of, "theses": theses},
                               ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     return out

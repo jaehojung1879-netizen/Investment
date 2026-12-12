@@ -182,6 +182,21 @@
    "decisionHooks": ["policy-v3.json#markets.separateBooks"]
   },
   {
+   "id": "CONTRACT_TO_CASH_VS_RETURN_TRANSMISSION",
+   "introducedOn": "2026-12-12",
+   "information": "a contract or end-customer exposure may change unit volume, pricing, collections and shareholder cash",
+   "basis": {"level": "ECONOMIC_REASONING", "text": "Separate quantity, price, delivery and collection from a tradable customer-return signal."},
+   "ownEvidence": [
+    {"level": "OWN_HISTORICAL", "text": "Phase 6B (#411): dated facts on contracts, capacity and deliveries corrected economic descriptions in known cases; these were not independent forecasts and did not establish a return edge."},
+    {"level": "OWN_EXPLORATORY", "text": "Mission 08 (#292 comment 7469120589): 11 of 30 suppliers had a current named listed direct link; none had a complete executable historical relation and return series."}
+   ],
+   "netInvestableValidated": false,
+   "conditions": "a dated industry-supply or economic-link observation supports a measurable volume, price, cost or cash exposure",
+   "failureConditions": ["assigning an identity to an anonymous customer", "treating capacity or backlog as guaranteed price, deliveries or cash", "turning observed economic exposure into a customer-momentum trading signal"],
+   "decisionUse": "ANALYSIS ONLY: record competing explanations and measurable contract-to-cash observations; compare the valuation impact with the same-horizon alternative.",
+   "decisionHooks": ["analyze.py:shared_packet", "knowledge.py:applicable"]
+  },
+  {
    "id": "NOT_USED_EXHAUSTED_INFORMATION_SETS",
    "information": "the 31-feature price/fundamental matrix, four-factor sleeves, Atlas 106 features, ML tournaments",
    "basis": {"level": "OWN_HISTORICAL", "text": "regional-alpha-model NO_MODEL_EVIDENCE; #145 no sleeve clears Holm; Atlas 0 nominated; tournament blocked"},
