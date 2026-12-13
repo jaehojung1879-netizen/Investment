@@ -115,6 +115,8 @@ def context(manifest_path: Path) -> dict:
     if m.get("sharedReview"):
         ctx["referenceHoldings"] = load_json(ROOT / m["inputs"]["referenceHoldings"])["portfolios"]
         ctx["referenceFunds"] = load_json(ROOT / m["inputs"]["referenceFunds"])
+        if m["inputs"].get("quantCandidates"):
+            ctx["quantCandidates"] = load_quant_candidates(ROOT / m["inputs"]["quantCandidates"], m["asOf"])
     if m["inputs"].get("discoveryScan"):
         disc = _mod("idt_discovery_for_analyze", HERE / "discovery_scan.py")
         import pandas as pd
@@ -447,10 +449,51 @@ def shared_packet(ctx, row, thesis, price, method, alternatives, etf, reason):
             "Name the comparable ordinary baseline or issuer guidance if available. "
             "Keep issuer guidance, model estimates and conditions separate. Do not invent consensus or probabilities. "
             "This is evidence for later review, not an investment gate.")
+    if settings.get("priorConclusions") == "WITHHELD":
+        withhold_prior_conclusions(packet, ctx, issuer)
     packet["applicableKnowledge"] = know.packet_items(row, method, research_routes,
         max(fund_exposures.values(), default=0) or None, packet["assetType"],
         contract_evidence=economics_review) if ARM["knowledge"] else []
     return packet
+
+
+# A fact unit keeps what was disclosed; an Investment note or a past verdict is not a fact.
+FACT_UNIT_FIELDS = ("factId", "ticker", "kind", "definition", "value", "unit", "period", "availableOn",
+                    "source", "status")
+
+
+def withhold_prior_conclusions(packet: dict, ctx: dict, ticker: str) -> None:
+    """Q/G/K: both AI arms see the same disclosed facts and the quant model's own output, and neither sees an
+    earlier Investment thesis, verdict, peer idea, ETF scenario or analyst note. Only applicableKnowledge (added
+    after this, in the K arm alone) may differ between them."""
+    facts = packet["commonFacts"]
+    for key in ("priorThesis", "priorDecision", "verifiedAdditions", "businessPeerIdeas", "comparatorScenarios"):
+        facts.pop(key, None)
+    facts["commonFactUnits"] = [{k: u[k] for k in FACT_UNIT_FIELDS if k in u} for u in facts["commonFactUnits"]]
+    facts["factChecks"] = [{k: c[k] for k in ("ticker", "conditionPrefix", "status", "value", "source", "checkedOn")
+                            if k in c} for c in facts.get("factChecks", [])]
+    facts["peers"] = [{k: v for k, v in peer.items() if k != "hasPriorAnalysis"} for peer in facts.get("peers", [])]
+    quant = ctx.get("quantCandidates", {}).get(ticker)
+    facts["quantModel"] = quant or {"status": "NOT_IN_QUANT_CANDIDATE_FILE"}
+    packet["priorConclusions"] = "WITHHELD"
+    packet["commonFactsSha256"] = ctx["discovery"].stamp(facts)
+
+
+def load_quant_candidates(path: Path, as_of: str) -> dict:
+    """The quant model's output as handed over (ticker, status, rank, weight, reason); never recomputed here."""
+    doc = load_json(path)
+    if dt.date.fromisoformat(doc["asOf"]) > dt.date.fromisoformat(as_of):
+        raise ValueError("Quant candidates cannot be later than the analysis date")
+    allowed = {"SELECTED", "BOUNDARY_IN", "BOUNDARY_OUT", "NOT_SELECTED", "EXCLUDED_DATA"}
+    out = {}
+    for c in doc["candidates"]:
+        if c["status"] not in allowed:
+            raise ValueError(f"{c['ticker']}: unknown quant status {c['status']}")
+        if c["ticker"] in out:
+            raise ValueError(f"{c['ticker']}: duplicate quant candidate")
+        out[c["ticker"]] = {k: c[k] for k in ("status", "industry", "rankInIndustry", "activeWeight", "reason") if k in c}
+        out[c["ticker"]]["model"] = doc["model"]
+    return out
 
 
 def discovery_packet(ctx, r, price, method, alternatives, etf, reason, *, include_research=True):
