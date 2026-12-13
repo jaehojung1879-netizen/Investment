@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "studyId": "reasoning-primitives-v1",
+  "created": "2026-11-29",
+  "baseCommit": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+  "status": "AUTHOR_SYNTHESIS_ONLY",
+  "productionAuthorized": false,
+  "forecastAuthorized": false,
+  "alphaValidated": false,
+  "sources": {
+    "E": {
+      "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+      "path": "research/next_alpha_program_v1/EVIDENCE-MAP-ko.md"
+    },
+    "ER": {
+      "ref": "ee08a21fbcfc81c971c0cf9e283f0a04f35da2b6",
+      "path": "research/narrative_intelligence/expectation_revision/REPORT-ko.md",
+      "blob": "65aa7f24bc08b7f04a84e2388bcec9614b06a918"
+    },
+    "SUE": {
+      "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+      "path": "research/kr_us_earnings_expectations_v1/REPORT-ko.md",
+      "blob": "3178caefa96637980a69b5a17c92f9499a5c6443"
+    },
+    "CAP": {
+      "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+      "path": "research/investment_decision_alpha_v1/REPORT-ko.md",
+      "blob": "e93073294d8cbb677ceac97b20dbb331f937f63c"
+    },
+    "EXPORT": {
+      "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+      "path": "research/industry_alpha_discovery_v1/REPORT-ko.md"
+    },
+    "RISK": {
+      "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+      "path": "research/market_risk_discovery_v1/REPORT-EXP1-ko.md"
+    },
+    "S2": {
+      "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+      "path": "research/kr_s2_rank_ladder_v1/REPORT-ko.md"
+    },
+    "SW": {
+      "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+      "path": "docs/results/switch-hurdle-report.md",
+      "blob": "2074fde554abd35af4c9ee329eb37705b2c63a18"
+    },
+    "KR": {
+      "ref": "b4fde0acd22cf9f54ebf52a1a1885c9c42ba7cc0",
+      "path": "docs/kr-model-overlay-portfolio-v1-data-audit.md"
+    },
+    "SCE": {
+      "ref": "5567e9e7acb3f3ecb85d1de257ddcf46086bab55",
+      "path": "research/narrative_intelligence/SCE-MARKET-LINK-ko.md",
+      "blob": "74cd7fb2834b51ff91b13f788b3f15e531cd7896"
+    },
+    "BUFF": {
+      "url": "https://www.aqr.com/Insights/Research/Journal-Article/Buffetts-Alpha",
+      "access": "publisher summary checked 2026-11-29; not independent replication"
+    },
+    "CG": {
+      "url": "https://www.aeaweb.org/articles?id=10.1257/aer.20110306",
+      "access": "publication listing checked 2026-11-29; no full replication"
+    }
+  },
+  "cards": [
+    {
+      "id": "RP-001",
+      "domain": "expectations",
+      "input": "SPF 초기 전망 IQR",
+      "output": "다음 설문의 동일 ID 평균 절대 수정량",
+      "state": "DESCRIPTIVE",
+      "use": "CONTEXT_ONLY",
+      "scope": "ER-G1; 미국 GDP 동일 목표 1993Q1–2026Q2, T−3→T−2",
+      "horizon": "1분기",
+      "measurement": "134개 목표; Spearman 0.586, 4Q block CI [0.440,0.705]",
+      "conditions": "동일 목표·동일 정의·공표 시점 필요",
+      "limitations": "공개 역사/작성자 검증; 원인 및 실제 GDP 오차 미검증; 의견 차이는 불확실성 대용이지 확률이 아님",
+      "prohibited": "경기침체 확률 또는 주가 하락 신호로 변환 금지",
+      "nextTest": "미래 GDP 오차·전망 수정의 전향적 관계를 별도 평가",
+      "sourceIds": [
+        "ER"
+      ],
+      "lineage": "SPF-ER-G1",
+      "causalVerified": false,
+      "liveAuthorized": false
+    },
+    {
+      "id": "RP-002",
+      "domain": "expectations",
+      "input": "SPF 제출자 구성 변화",
+      "output": "전체 평균 성장률 전망 수정의 왜곡",
+      "state": "STOP_PATH",
+      "use": "CONSTRAINT_ONLY",
+      "scope": "ER-G1; 동일 표본의 산술평균 분해",
+      "horizon": "1분기",
+      "measurement": "|구성 효과| 중앙값 0.051%p, CI [0.039,0.070]; 사전 0.25%p 기준; 5/134가 기준 이상; 전체와 동일 ID 수정 r=0.982",
+      "conditions": "평균과 공식 수준 중앙값 구분",
+      "limitations": "M2 예측력 시험 아님; 구성효과는 특정 목표에서 방향을 바꿀 수 있음",
+      "prohibited": "M2 재포장 금지; 공식 SPF 중앙값의 정확성으로 일반화 금지",
+      "nextTest": "새 표본 또는 사전 승인한 다른 집계 메커니즘만",
+      "sourceIds": [
+        "ER"
+      ],
+      "lineage": "SPF-ER-G1",
+      "causalVerified": false,
+      "liveAuthorized": false
+    },
+    {
+      "id": "RP-003",
+      "domain": "expectations",
+      "input": "동일 ID의 상대 전망 수정 방향",
+      "output": "2분기 후 상대 수정 방향",
+      "state": "NOT_SUPPORTED",
+      "use": "CONSTRAINT_ONLY",
+      "scope": "ER-G1; 목표 내 차감, 비공유 설문",
+      "horizon": "lag2",
+      "measurement": "r=0.009, 순열 p=0.64; 3204쌍은 독립 목표가 아님",
+      "conditions": "동일 ID와 동일 자연인 구별",
+      "limitations": "두 빈티지로 선후행 식별 불가",
+      "prohibited": "지속적 선행 전문가 선정 또는 능력 순위 금지",
+      "nextTest": "다중 빈티지/제출 시각의 신규 적격성",
+      "sourceIds": [
+        "ER"
+      ],
+      "lineage": "SPF-ER-G1",
+      "causalVerified": false,
+      "liveAuthorized": false
+    },
+    {
+      "id": "RP-004",
+      "domain": "fundamentals",
+      "input": "KR 정기공시 시계열 SUE",
+      "output": "다음 분기 SUE",
+      "state": "CONDITIONAL_ASSOCIATION",
+      "use": "CANDIDATE_ONLY",
+      "scope": "한국 연구 #354 E-A; 공개된 원 보고서의 정기공시 경로",
+      "horizon": "다음 분기",
+      "measurement": "분기별 순위상관 0.44, 원 보고서 CI [0.40,0.47]; ETF 경제성 미지지",
+      "conditions": "SUE 정의와 당시 공시일; 가격과 실적 분리",
+      "limitations": "원 Holm 가족에 격리된 US E-H3 포함; 조정 유의성 재사용 금지; 미국 원판 보존 전용",
+      "prohibited": "미래 실적 수준의 확정 예측 또는 주식 선택 신호로 사용 금지",
+      "nextTest": "신규 전향 실적 예측 vs 단순 계절 기준",
+      "sourceIds": [
+        "SUE",
+        "E"
+      ],
+      "lineage": "EARNINGS-354",
+      "causalVerified": false,
+      "liveAuthorized": false
+    },
+    {
+      "id": "RP-005",
+      "domain": "industry",
+      "input": "미국 산업 CAPEX 급증",
+      "output": "이후 산업 매출 성장 둔화",
+      "state": "QUARANTINED_DIRECTION",
+      "use": "CONSTRAINT_ONLY",
+      "scope": "#355 S1 역사적 원 보고서",
+      "horizon": "52주",
+      "measurement": "원 보고서 상·하위 3분위 차이 -6.2%p; 등록 주장 Holm 통과 0",
+      "conditions": "당시 산업/경쟁 공급·제품가격·재고 필요",
+      "limitations": "현재 SIC, 미국 시총·분할 계보 및 모멘텀 혼입; 원 방향성만 보존",
+      "prohibited": "새 산업 예측의 보정계수, 타이밍 규칙으로 재사용 금지",
+      "nextTest": "신규 경쟁 공급/당시 업종/제품 원천이 생길 때만 적격성",
+      "sourceIds": [
+        "CAP",
+        "E"
+      ],
+      "lineage": "INDUSTRY-355",
+      "causalVerified": false,
+      "liveAuthorized": false
+    },
+    {
+      "id": "RP-006",
+      "domain": "measurement",
+      "input": "한국 반도체 월간 수출 최초값",
+      "output": "수출 추세 개정 안정성",
+      "state": "MEASUREMENT_ONLY",
+      "use": "CONTEXT_ONLY",
+      "scope": "#360; 원 보고서 2013–2026",
+      "horizon": "월간",
+      "measurement": "130쌍 개정 절대 중앙값 0.023%, 최대 1.51%; G3/가속 부호 변경 0",
+      "conditions": "최초 공표 날짜와 동일 품목 정의",
+      "limitations": "금액은 물량·단가·환율·믹스가 혼재; 원천 안정성이지 예측력 아님",
+      "prohibited": "기업 매출·이익·주가 신호로 직접 변환 금지",
+      "nextTest": "제품별 물량·단가·기업 노출 검증",
+      "sourceIds": [
+        "EXPORT",
+        "E"
+      ],
+      "lineage": "EXPORT-360",
+      "causalVerified": false,
+      "liveAuthorized": false
+    },
+    {
+      "id": "RP-007",
+      "domain": "industry",
+      "input": "반도체 수출 가속도",
+      "output": "다음 분기 삼성전자+SK하이닉스 TTM 영업이익 증가율",
+      "state": "NOT_SUPPORTED",
+      "use": "CONSTRAINT_ONLY",
+      "scope": "#360 서술 이익 연결",
+      "horizon": "다음 분기",
+      "measurement": "상관 -0.17, n=22; 동분기 G3 상관 0.09",
+      "conditions": "세그먼트·제품믹스 분리 필요",
+      "limitations": "소표본, 메모리 외 사업 혼재; 실패는 보편 무효과 증명 아님",
+      "prohibited": "수출에서 이익으로 양의 계수 자동 연결 금지",
+      "nextTest": "새 세그먼트·제품 단위 자료가 있을 때 재설계",
+      "sourceIds": [
+        "EXPORT",
+        "E"
+      ],
+      "lineage": "EXPORT-360",
+      "causalVerified": false,
+      "liveAuthorized": false
+    },
+    {
+      "id": "RP-008",
+      "domain": "market",
+      "input": "수출 가속도/속보",
+      "output": "6–12개월 업종 초과수익",
+      "state": "NOT_SUPPORTED",
+      "use": "CONSTRAINT_ONLY",
+      "scope": "#360; 원 주 가설 4개",
+      "horizon": "H126/H252 및 속보 H21",
+      "measurement": "Holm 통과 0/4; 가속도 vs 가격 모멘텀 CAGR 차이 아닌 일별차 연율 +0.6%p CI [-1.1,+2.6]",
+      "conditions": "동일 노출·가격 기준·공표 시각 필요",
+      "limitations": "반도체 상시 노출 및 특정 국면 기여; 짧은 지평은 보조",
+      "prohibited": "사후 21일 관측을 6–12개월 알파로 승격 금지",
+      "nextTest": "기존 전향 후보 상태 확인; 새 역사 튜닝 금지",
+      "sourceIds": [
+        "EXPORT",
+        "E"
+      ],
+      "lineage": "EXPORT-360",
+      "causalVerified": false,
+      "liveAuthorized": false
+    },
+    {
+      "id": "RP-009",
+      "domain": "risk",
+      "input": "정상 FAST 월말의 신용/VIX 추가",
+      "output": "첫 -15% 하락 진입 확률 개선",
+      "state": "NOT_SUPPORTED",
+      "use": "CONSTRAINT_ONLY",
+      "scope": "#367 2001–2026 역사 1회",
+      "horizon": "등록된 사건 지평",
+      "measurement": "128 평가행, 5 평가 사건; 기저율 Brier 0.1619 vs M1 0.2132, M3 0.2119; 기저율 승리",
+      "conditions": "같은 사건 정의·위험 시작 상태",
+      "limitations": "p값 없음, 소수 사건/초기 과신; M5 DATA_INSUFFICIENT",
+      "prohibited": "신용/VIX 경보를 검증된 확률·회피 신호로 표현 금지",
+      "nextTest": "독립 전향 사건, 기존 등록 범위만",
+      "sourceIds": [
+        "RISK",
+        "E"
+      ],
+      "lineage": "RISK-367",
+      "causalVerified": false,
+      "liveAuthorized": false
+    },
+    {
+      "id": "RP-010",
+      "domain": "allocation",
+      "input": "KR S2 점수 순위 앞 k 종목",
+      "output": "ETF 대체 순기여",
+      "state": "NOT_SUPPORTED",
+      "use": "CONSTRAINT_ONLY",
+      "scope": "2018–2026, 각 슬롯 20%, 0–5개",
+      "horizon": "6/12개월",
+      "measurement": "6개월 N5−ETF -1.58%p; 5번째 +1.18%p CI [-0.41,+3.50]; 79% 두 반도체; 업종·시총 대조 +0.42 CI [-1.97,+2.82]",
+      "conditions": "동일 노출·비용·유니버스 필요",
+      "limitations": "427/400 만기 중첩, 조건부 주식 TR; 선택력과 포트폴리오 수익 구분",
+      "prohibited": "집중 자체를 알파로 보거나 사후 5위 선택 금지",
+      "nextTest": "기존 전향 경로 보존; 새 독립 선택정보부터",
+      "sourceIds": [
+        "S2",
+        "E"
+      ],
+      "lineage": "KR-S2",
+      "causalVerified": false,
+      "liveAuthorized": false
+    },
+    {
+      "id": "RP-011",
+      "domain": "execution",
+      "input": "기대알파 차이 기반 거래비용 교체 문턱",
+      "output": "동일 루프 대비 역사 순성과",
+      "state": "CONDITIONAL_ASSOCIATION",
+      "use": "CANDIDATE_ONLY",
+      "scope": "replay-v16 switch-hurdle 탐색",
+      "horizon": "연율",
+      "measurement": "대조군 대비 +2.757%p CI [0.122,5.732]; 비용절감 0.270, 산술 선택 2.157%p",
+      "conditions": "동일 루프 대조·지역 비용·동일 신호",
+      "limitations": "여러 rung, 노출 역사, 다중보정 없음; 원래 비용 메커니즘과 관측 기여 다름",
+      "prohibited": "검증된 운용 정책·버핏 장기 복리 증명으로 사용 금지",
+      "nextTest": "기존 사양의 별도 전향 증거 확인",
+      "sourceIds": [
+        "SW",
+        "E"
+      ],
+      "lineage": "SWITCH-HURDLE",
+      "causalVerified": false,
+      "liveAuthorized": false
+    },
+    {
+      "id": "RP-012",
+      "domain": "expectations",
+      "input": "가계 주가상승 기대 변화",
+      "output": "동월 및 직전월 SPX 가격수익",
+      "state": "DESCRIPTIVE",
+      "use": "CONTEXT_ONLY",
+      "scope": "SCE 2025-01–2026-10, 21 변화",
+      "horizon": "동월/직전월",
+      "measurement": "동월 r=0.485, 직전월 r=-0.090",
+      "conditions": "설문월/공표일/가격기간 분리",
+      "limitations": "짧은 회전 패널, 가격수익(총수익 아님), 인과 및 선행 미식별",
+      "prohibited": "미래 주가 예측력으로 읽거나 12개월 독립 표본 21개 주장 금지",
+      "nextTest": "독립 적격 데이터·미래기간 설계가 필요",
+      "sourceIds": [
+        "SCE"
+      ],
+      "lineage": "SCE-22",
+      "causalVerified": false,
+      "liveAuthorized": false
+    },
+    {
+      "id": "RP-013",
+      "domain": "valuation",
+      "input": "싼 가격·안전성·높은 품질 및 자금조달",
+      "output": "버크셔 장기 역사 수익 설명",
+      "state": "EXTERNAL_EVIDENCE",
+      "use": "CONTEXT_ONLY",
+      "scope": "Frazzini/Kabiller/Pedersen 2018 출판 요약",
+      "horizon": "장기 역사",
+      "measurement": "저렴·안전·고품질 주식 성향 및 레버리지로 성과 상당 부분 설명; 약 1.7배 평균 레버리지",
+      "conditions": "장기·자금구조·리스크 구분",
+      "limitations": "외부 분석, 우리 유니버스 재현 아님; KR ROIC/FCF 등 원천 한계",
+      "prohibited": "개인 레버리지 권고·상위 K 6개월 초과수익 보장 금지",
+      "nextTest": "경쟁우위·재투자 수익률의 실적 예측력 별도 평가",
+      "sourceIds": [
+        "BUFF",
+        "KR",
+        "E"
+      ],
+      "lineage": "BUFFETT-ALPHA",
+      "causalVerified": false,
+      "liveAuthorized": false
+    },
+    {
+      "id": "RP-014",
+      "domain": "expectations",
+      "input": "전망 수정",
+      "output": "향후 전망 오차",
+      "state": "EXTERNAL_HYPOTHESIS",
+      "use": "CANDIDATE_ONLY",
+      "scope": "Coibion/Gorodnichenko AER 2015; ER M0/M1 설계와 구분",
+      "horizon": "동일 목표",
+      "measurement": "외부 정보 경직성 연구; 로컬 경제 실현치 결합 0",
+      "conditions": "최초 공표 실현치·동일 목표·가용 날짜",
+      "limitations": "출판 목록 확인 수준, 로컬 계수와 효과 미측정",
+      "prohibited": "ER-G1 STOP을 뒤집거나 새로운 M2 변수 선택 금지",
+      "nextTest": "M0 vs 보정만 vs M1, 별도 승인·사전등록",
+      "sourceIds": [
+        "CG",
+        "ER"
+      ],
+      "lineage": "EXPECTATION-ERROR",
+      "causalVerified": false,
+      "liveAuthorized": false
+    },
+    {
+      "id": "RP-015",
+      "domain": "valuation",
+      "input": "당시 기업 가격·미래 현금흐름 가정",
+      "output": "조건부 내재 성장 기대",
+      "state": "DESIGN_ONLY",
+      "use": "CANDIDATE_ONLY",
+      "scope": "기업별 reverse DCF 후보; KR 회계 감사 및 전망 원천 차단",
+      "horizon": "6–12개월 촉매와 장기 가치 분리",
+      "measurement": "측정 효과 없음; 가격은 복수 가정의 함수",
+      "conditions": "FCF 정의·주식수·순부채·할인율·말기가치·당시 컨센서스 필요",
+      "limitations": "역산은 단일 시장 기대의 식별이 아님; 시점별 컨센서스 원천 차단",
+      "prohibited": "근거 없는 기대수익·종목 추천 금지",
+      "nextTest": "먼저 가정 민감도와 원천 적격성; 전향 사례는 별도 승인",
+      "sourceIds": [
+        "KR",
+        "E"
+      ],
+      "lineage": "VALUATION-GAP",
+      "causalVerified": false,
+      "liveAuthorized": false
+    }
+  ]
+}
