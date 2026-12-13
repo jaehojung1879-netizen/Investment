@@ -38,3 +38,17 @@ def test_execution_never_fills_on_or_before_the_analysis_quote():
         shadow_paths.execution_marks(_snap("2026-12-14", "2026-12-14"), quotes, "2026-12-15T09:00:00+09:00")
     fill = shadow_paths.execution_marks(_snap("2026-12-14", "2026-12-14"), quotes, "2026-12-13T09:00:00+09:00")
     assert fill == {"069500.KS": 80000.0, "SPY": 700.0}
+
+
+def test_first_common_auction_rejects_later_session_and_after_cutoff_fill():
+    quotes = {"KR": "2026-12-11", "US": "2026-12-11"}
+    with pytest.raises(ValueError, match="first common session"):
+        shadow_paths.execution_marks(_snap("2026-12-15", "2026-12-15"), quotes, "2026-12-13T12:00:00Z")
+    # Seoul's same-day closing call has already begun, even though New York has not opened.
+    at_korean_cutoff = "2026-12-14T15:20:00+09:00"
+    with pytest.raises(ValueError, match="first common session"):
+        shadow_paths.execution_marks(_snap("2026-12-14", "2026-12-14"), quotes, at_korean_cutoff)
+    fill = shadow_paths.execution_marks(_snap("2026-12-15", "2026-12-15"), quotes, at_korean_cutoff)
+    assert fill == {"069500.KS": 80000.0, "SPY": 700.0}
+    with pytest.raises(ValueError, match="timezone-aware"):
+        shadow_paths.execution_marks(_snap("2026-12-14", "2026-12-14"), quotes, "2026-12-13T12:00:00")

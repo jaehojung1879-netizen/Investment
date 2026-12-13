@@ -324,8 +324,13 @@ def matched_cases(m: dict, theses: dict, closes: dict) -> dict:
         for months in (6, 12, 18, 24, 36, 48, 60):
             extra = th.get("additionalHorizonScenarios", {}).get(str(months))
             current_grid = grid
+            current_method = method
+            current_multiple = (th.get("currentImplied") or {}).get("impliedMultiple")
             if extra and not any(case.get("horizonMonths") == months for case in grid.values()):
-                current_grid, extra_corrections = equity_values(th, {s["name"]: s for s in extra}, method)
+                basis = th.get("additionalHorizonBases", {}).get(str(months), {})
+                current_method = basis.get("valuationMethod", method)
+                current_multiple = basis.get("currentMultiple", current_multiple)
+                current_grid, extra_corrections = equity_values(th, {s["name"]: s for s in extra}, current_method)
                 if extra_corrections:
                     row.setdefault("valuationCorrections", []).extend(extra_corrections)
             valid = all(s in current_grid and current_grid[s].get("horizonMonths") == months
@@ -336,8 +341,7 @@ def matched_cases(m: dict, theses: dict, closes: dict) -> dict:
             if valid:
                 schedules = {s: payment_schedule(current_grid[s], months) for s in CASES}
                 flows = {s: [current_grid[s]["impliedPrice"], schedules[s][1]] for s in CASES}
-                current_multiple = (th.get("currentImplied") or {}).get("impliedMultiple")
-                if method and isinstance(current_multiple, (float, int)) and current_multiple > 0:
+                if current_method and isinstance(current_multiple, (float, int)) and current_multiple > 0:
                     base = current_grid["base"]
                     unchanged = base["metricValue"] * min(current_multiple, base["multiple"]) + base["netCashPerShare"]
                     if unchanged >= 0:

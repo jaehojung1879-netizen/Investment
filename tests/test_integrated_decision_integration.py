@@ -304,3 +304,24 @@ def test_analysis_context_loads_earlier_fact_overlay_but_rejects_future(tmp_path
     facts.write_text('{"asOf": "2026-12-13"}')
     with pytest.raises(ValueError, match="cannot be later"):
         analyze.context(manifest)
+
+
+def test_separate_horizons_use_their_own_current_multiple_and_equity_convention(tmp_path):
+    archive = tmp_path / "archive.json"
+    archive.write_text('{"asOf":"2026-12-12","netAnnualIRR24m":{},"caseInputs":{}}')
+
+    def grid(months, adjustment):
+        return [{"name": name, "horizonMonths": months, "metricValue": 10.0, "multiple": 10.0,
+                 "netCashPerShare": adjustment, "impliedPrice": 100.0 + adjustment,
+                 "cumulativeDistributionsPerShare": 0.0} for name in ("bear", "base", "bull")]
+
+    manifest = {"asOf": "2026-12-12", "inputs": {"commonValuations": str(archive)},
+                "integratedReview": {"quoteDates": {"US": "2026-12-11"}, "comparisonMonths": 24,
+                                     "valuationMethods": {"X": "EV_PER_SHARE_TO_COMMON"}}}
+    theses = {"X": {"ticker": "X", "scenarioGrid": grid(24, 20.0), "currentImplied": {"impliedMultiple": 9.0},
+                    "additionalHorizonScenarios": {"18": grid(18, 20.0)},
+                    "additionalHorizonBases": {"18": {"currentMultiple": 8.0, "valuationMethod": "COMMON_FCF_PER_SHARE"}}}}
+    paths = compare.matched_cases(manifest, theses, {"X": {"date": "2026-12-11", "currency": "USD", "close": 80.0}})
+    marks = paths["assets"]["X"]["paths"]
+    assert marks["24"]["cashFlows"]["noRerating"][0] == 110.0
+    assert marks["18"]["cashFlows"]["noRerating"][0] == 80.0

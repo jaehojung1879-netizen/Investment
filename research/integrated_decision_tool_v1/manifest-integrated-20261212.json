@@ -10,8 +10,8 @@
   "policy": "research/integrated_decision_tool_v1/policy-v3.json",
   "currentDirectBook": null,
   "previousDecisions": "research/integrated_decision_tool_v1/out-20261210-v5/decisions.json",
-  "prices": "../outputs/investment-efficiency/prices.json",
-  "factChecks": "research/integrated_decision_tool_v1/common-facts-20261212.json",
+  "prices": "../outputs/deep-economics/quotes-extended.json",
+  "factChecks": "../outputs/final-transition/common-facts-final-20261212.json",
   "discoverySnapshot": "../outputs/codex-discovery-v4/snapshot.json",
   "referenceHoldings": "research/integrated_decision_tool_v1/out-20261210-v5/model-portfolios.json",
   "referenceFunds": "research/integrated_decision_tool_v1/codex_active_inputs_20261209.json",
@@ -27,14 +27,18 @@
   "KR": 10,
   "US": 10
  },
- "output": "../outputs/investment-efficiency/run",
+ "output": "../outputs/final-transition/final",
  "thesisOverlays": [
   "research/integrated_decision_tool_v1/theses-overlay-20261209.json",
   "research/integrated_decision_tool_v1/theses-overlay-20261209-v2.json",
   "research/integrated_decision_tool_v1/theses-overlay-20261210-v5.json",
   "research/integrated_decision_tool_v1/theses-overlay-20261211-integrated.json",
   "../outputs/integrated-decision-v1/candidate-theses.json",
-  "../outputs/investment-efficiency/candidate-theses.json"
+  "../outputs/investment-efficiency/candidate-theses.json",
+  "../outputs/deep-economics/theses-B.json",
+  "../outputs/deep-economics/theses-C.json",
+  "research/integrated_decision_tool_v1/theses-overlay-20261212-claude-E.json",
+  "../outputs/final-transition/theses-overlay-20261212-final-review.json"
  ],
  "previousPortfolio": {
   "path": "research/active_alpha_portfolio_v1/orders-20261208.json",
@@ -46,7 +50,7 @@
    "US": []
   }
  },
- "note": "Integrated Investment Decision System v1. December 11 closing prices with retained December 9 discovery snapshot; targeted dated official filing reviews; current comparison only.",
+ "note": "Final current-decision integration; 12/11 closing marks are analytical only. Current policy and frozen sample projections are separate.",
  "sharedReview": {
   "topShare": 0.2,
   "comparisonMonths": 24,
@@ -169,7 +173,8 @@
     "changePercentagePoints": 0.25,
     "use": "금리 재평가 위험 시나리오의 맥락이며 매수 시점 차단 조건은 아니다."
    }
-  ]
+  ],
+  "economicReasoningReview": true
  },
  "requiresFullPopulation": true,
  "dataContract": {
@@ -181,7 +186,7 @@
    "rebuild": "python3 -m research.integrated_decision_tool_v1.discovery_snapshot --source-dir <kr shards> --us <ledger/fundamentals/us finnhub-2023..2026.jsonl.gz> --us-windows <yahoo chart 2y> --events research/integrated_decision_tool_v1/discovery-events-20261209.json --as-of 2026-12-09 --out <path>",
    "note": "The canonical manifest locks the preserved Codex Cloud hash. The independently built Claude archive hash belongs to the older comparison; these are different input bytes."
   },
-  "privateOutput": "../outputs/investment-efficiency/run",
+  "privateOutput": "../outputs/final-transition/final",
   "missingInputPolicy": "FULL_POPULATION_INPUT_MISSING: decide.py stops; it never falls back to the in-repo partial scan"
  },
  "integrationOverlay": "theses-overlay-20261211-integrated.json: 10 re-judgments on the common facts ledger, no web (6 priority names + 4 tier-2 sample checks); records private, redacted copies in analyses/2026-12-11/integrated/",
@@ -224,14 +229,34 @@
    "009150.KS": "COMMON_EPS_PE",
    "CHTR": "EV_PER_SHARE_TO_COMMON",
    "UBER": "COMMON_FCF_PER_SHARE",
-   "383220.KS": "COMMON_FCF_PER_SHARE",
+   "383220.KS": "COMMON_EPS_PE",
    "007660.KS": "COMMON_EPS_PE",
-   "062040.KS": "COMMON_FCF_PER_SHARE",
+   "062040.KS": "COMMON_EPS_PE",
    "UNH": "COMMON_EPS_PE",
-   "CRM": "COMMON_FCF_PER_SHARE",
-   "DECK": "COMMON_FCF_PER_SHARE",
+   "CRM": "EV_PER_SHARE_TO_COMMON",
+   "DECK": "EV_PER_SHARE_TO_COMMON",
    "ZTS": "COMMON_EPS_PE",
-   "LHX": "COMMON_FCF_PER_SHARE"
+   "LHX": "COMMON_EPS_PE",
+   "AVGO": "COMMON_FCF_PER_SHARE",
+   "CRDO": "COMMON_EPS_PE",
+   "MRVL": "COMMON_EPS_PE",
+   "POWL": "COMMON_EPS_PE",
+   "VRT": "COMMON_EPS_PE",
+   "000990.KS": "EV_PER_SHARE_TO_COMMON",
+   "011070.KS": "COMMON_EPS_PE",
+   "011780.KS": "COMMON_EPS_PE",
+   "032640.KS": "COMMON_EPS_PE",
+   "051900.KS": "EV_PER_SHARE_TO_COMMON",
+   "120110.KS": "COMMON_EPS_PE",
+   "259960.KS": "EV_PER_SHARE_TO_COMMON",
+   "326030.KS": "EV_PER_SHARE_TO_COMMON",
+   "375500.KS": "COMMON_EPS_PE",
+   "ACN": "COMMON_EPS_PE",
+   "EME": "COMMON_EPS_PE",
+   "FICO": "COMMON_FCF_PER_SHARE",
+   "NFLX": "COMMON_EPS_PE",
+   "RMD": "EV_PER_SHARE_TO_COMMON",
+   "SNA": "COMMON_EPS_PE"
   },
   "adjudications": {
    "GOOGL": {
@@ -255,5 +280,31 @@
    "fundingEtf": true,
    "applyDominance": true
   }
+ },
+ "knowledgeTrial": {
+  "tickers": [
+   "000990.KS",
+   "007660.KS",
+   "011070.KS",
+   "011780.KS",
+   "032640.KS",
+   "062040.KS",
+   "259960.KS",
+   "326030.KS",
+   "375500.KS",
+   "383220.KS",
+   "ACN",
+   "CRM",
+   "DECK",
+   "EME",
+   "FICO",
+   "LHX",
+   "NFLX",
+   "RMD",
+   "UNH",
+   "ZTS"
+  ],
+  "publicFreeze": "research/integrated_decision_tool_v1/out-claude-20261212/FROZEN-20261212.json",
+  "publicFreezeSha256": "719d1839a110bbd3ac839b62bf91c78e8243ea827f24ab9364126432aaf9a7e0"
  }
 }
