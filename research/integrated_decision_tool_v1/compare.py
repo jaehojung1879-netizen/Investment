@@ -511,6 +511,9 @@ def hold_multiple_return(case: dict, company: dict) -> dict:
             return {"status": "NOT_COMPARABLE", "basisMetric": mid, "reason": "case adds net cash but the basis has "
                     "no verified net cash for an ex-cash multiple"}
         hold = (case["metricValue"] * ref + bridge + dist) / price - 1
+        nc = (company.get("netCash") or {}).get("value")
+        if isinstance(nc, (int, float)) and nc <= 0 < bridge:
+            kind = "EX_CASH_PE_BRIDGE_SIGN_CONFLICT"  # adds net cash to a company that has net debt
     else:
         ref, kind = today["pe"], "PE"
         hold = (case["metricValue"] * ref + dist) / price - 1
@@ -627,6 +630,97 @@ def explain_pair(g: dict, k: dict, company: dict | None = None, repeats: dict | 
     return out
 
 
+def run_state(record: dict | None) -> dict:
+    """NOT_RUN (no record), RUN_FAILED (unparsed, invalid or erroring record) or VALID; never a judgment."""
+    if record is None:
+        return {"state": "NOT_RUN"}
+    a = record.get("analysis") or {}
+    if "parseError" in a or record.get("errors") or not record.get("valid", False):
+        return {"state": "RUN_FAILED", "errors": (record.get("errors") or [a.get("parseError")])[:5]}
+    return {"state": "VALID"}
+
+
+def _packet_without_knowledge(record: dict) -> str:
+    pkt = {k: v for k, v in (record.get("packet") or {}).items() if k != "applicableKnowledge"}
+    return json.dumps(pkt, sort_keys=True, ensure_ascii=False)
+
+
+def pair_eligibility(g: dict | None, k: dict | None) -> dict:
+    """A pair enters the research-knowledge comparison only if both runs are valid and were made on the same date,
+    common facts, prompt, model, budget and price, with the research cards as the only packet difference."""
+    reasons = []
+    states = {"G": run_state(g)["state"], "K": run_state(k)["state"]}
+    for arm, st in states.items():
+        if st != "VALID":
+            reasons.append(f"{arm}_{st}")
+    if reasons:
+        return {"eligible": False, "reasons": reasons, "runStates": states}
+    checks = {
+        "asOf": (g.get("asOf"), k.get("asOf")),
+        "commonFactsSha256": (g.get("commonFactsSha256"), k.get("commonFactsSha256")),
+        "promptSha256": (g.get("promptSha256"), k.get("promptSha256")),
+        "promptVersion": (g.get("promptVersion"), k.get("promptVersion")),
+        "model": (g.get("model"), k.get("model")),
+        "budget": tuple(json.dumps(((r.get("packet") or {}).get("commonFacts") or {}).get("comparativeBudget"),
+                                   sort_keys=True) for r in (g, k)),
+        "price": tuple(((r.get("analysis") or {}).get("priceRef") or {}).get("close") for r in (g, k)),
+    }
+    for name, (a, b) in checks.items():
+        if a is None or b is None:
+            reasons.append(f"{name.upper()}_UNRECORDED")
+        elif a != b:
+            reasons.append(f"{name.upper()}_DIFFERS")
+    if _packet_without_knowledge(g) != _packet_without_knowledge(k):
+        reasons.append("PACKET_DIFFERS_BEYOND_RESEARCH_CARDS")
+    if (g.get("packet") or {}).get("applicableKnowledge"):
+        reasons.append("G_PACKET_CARRIES_RESEARCH_CARDS")
+    if not (k.get("packet") or {}).get("applicableKnowledge"):
+        reasons.append("K_PACKET_HAS_NO_RESEARCH_CARDS")
+    return {"eligible": not reasons, "reasons": reasons, "runStates": states}
+
+
+def forecast_accuracy(g_case: dict, k_case: dict, realised: float | None) -> dict:
+    """Accuracy is scored only against a realised basis metric for the scenario's own period, never against the
+    other arm. Until the period closes the answer is UNSCORED_UNTIL_REALISED."""
+    if realised is None:
+        return {"status": "UNSCORED_UNTIL_REALISED"}
+    if g_case.get("basisMetric") != k_case.get("basisMetric") or g_case.get("basisMetric") is None:
+        return {"status": "NOT_SCORABLE", "reason": "arms forecast different basis metrics"}
+    eg, ek = abs(g_case["metricValue"] - realised), abs(k_case["metricValue"] - realised)
+    return {"status": "SCORED", "realised": realised, "absErrorG": eg, "absErrorK": ek,
+            "closer": "K" if ek < eg else "G" if eg < ek else "TIE"}
+
+
+def repeat_sample(tickers: list[str], fraction: float, salt: str) -> list[str]:
+    """A fixed subset for repeated runs, chosen by a salted hash before any result is seen (not by disagreement)."""
+    import hashlib
+    if not 0 < fraction <= 1:
+        raise ValueError("fraction must lie in (0, 1]")
+    ranked = sorted(tickers, key=lambda t: hashlib.sha256(f"{salt}:{t}".encode()).hexdigest())
+    n = max(1, round(len(ranked) * fraction)) if ranked else 0
+    return sorted(ranked[:n])
+
+
+def collect_repeats(records: dict, ticker: str, n: int) -> dict:
+    """Base-case returns of the main run and of repeat folders <dir>-r1..rn, valid runs only."""
+    out = {}
+    for arm, d in records.items():
+        vals = []
+        for folder in [d] + [d.parent / f"{d.name}-r{i}" for i in range(1, n + 1)]:
+            f = folder / f"{ticker}.json"
+            if not f.exists():
+                continue
+            rec = json.loads(f.read_text())
+            if run_state(rec)["state"] != "VALID":
+                continue
+            base = _cases(rec["analysis"]).get("base")
+            price = (rec["analysis"].get("priceRef") or {}).get("close")
+            if base and price:
+                vals.append(case_return(base["metricValue"], base["multiple"], case_other(base), price))
+        out[arm] = vals
+    return out
+
+
 def _arm_view(a: dict, company: dict | None) -> dict:
     price = (a.get("priceRef") or {}).get("close")
     cases = {}
@@ -641,7 +735,14 @@ def _arm_view(a: dict, company: dict | None) -> dict:
             row["holdMultiple"] = hold_multiple_return(c, company)
         cases[name] = row
     conds = a.get("conditions") or []
-    return {"status": a.get("status"), "horizon": a.get("horizon"), "bestHorizonMonths": a.get("bestHorizonMonths"),
+    base_hold = (cases.get("base") or {}).get("holdMultiple") or {}
+    comparable = base_hold.get("status") == "COMPUTED" and not base_hold.get("todayMultipleKind", "").endswith(
+        "CONFLICT")
+    if not comparable:  # the analyst's own scenario numbers stay, labelled; no common-basis return is produced
+        for row in cases.values():
+            row["returnLabel"] = "ANALYST_SCENARIO_ONLY_NOT_ON_COMMON_BASIS"
+    return {"runState": "VALID", "comparableOnCommonBasis": comparable,
+            "status": a.get("status"), "horizon": a.get("horizon"), "bestHorizonMonths": a.get("bestHorizonMonths"),
             "cyclePosition": a.get("cyclePosition"), "cases": cases,
             "openFactChecks": sum(1 for c in conds if isinstance(c, dict) and c.get("type") == "FACT_VERIFICATION"),
             "futureEvents": sum(1 for c in conds if isinstance(c, dict) and c.get("type") == "FUTURE_EVENT"),
@@ -651,42 +752,80 @@ def _arm_view(a: dict, company: dict | None) -> dict:
 
 def qgk_report(cfg: dict) -> dict:
     """Per-name Q/G/K decisions, the cause of every G-K difference, research credit by channel, and the three
-    books under one fixed allocation rule. cfg is the manifest's "qgk" block with paths resolved from ROOT."""
+    books under one fixed allocation rule. cfg is the manifest's "qgk" block with paths resolved from ROOT.
+
+    Only ELIGIBLE pairs (both runs valid, same date, facts, prompt, model, budget and price, research cards the only
+    packet difference) enter the research-knowledge comparison. A name whose AI run is missing or failed keeps the
+    quant decision in that arm and is reported as AI_NOT_AVAILABLE, never as a judgment."""
     alloc = _load("idt_allocate_for_qgk", HERE / "allocate.py")
     know = _load("idt_knowledge_for_qgk", HERE / "knowledge.py")
     basis = json.loads((ROOT / cfg["valuationBasis"]).read_text()) if cfg.get("valuationBasis") else None
     quant = json.loads((ROOT / cfg["quantCandidates"]).read_text())
-    rec = {arm: ROOT / cfg["records"][arm] for arm in ("G", "K")}
-    names, books_in = [], {}
+    rec_dir = {arm: ROOT / cfg["records"][arm] for arm in ("G", "K")}
+    plan = cfg.get("repeatPlan") or {}
+    sample = repeat_sample([c["ticker"] for c in quant["candidates"]], plan["fraction"], plan["salt"]) \
+        if plan.get("fraction") else []
+    names, books_in, industries = [], {}, {}
     for c in quant["candidates"]:
         t = c["ticker"]
-        arms = {}
-        for arm, d in rec.items():
+        industries[t] = c.get("industry")
+        recs = {}
+        for arm, d in rec_dir.items():
             f = d / f"{t}.json"
-            arms[arm] = json.loads(f.read_text())["analysis"] if f.exists() else None
+            recs[arm] = json.loads(f.read_text()) if f.exists() else None
         company = basis_company(basis, t)
+        verified = company and any(v.get("pe") for v in basis_multiples(company).values())
         row = {"ticker": t, "region": "KR" if t.endswith(".KS") else "US", "quant": c,
-               "G": _arm_view(arms["G"], company) if arms["G"] else None,
-               "K": _arm_view(arms["K"], company) if arms["K"] else None}
-        row["actions"] = {arm: alloc.qgk_action(c["status"], None if arm == "Q" else (row[arm] or {}).get("status"))
-                          for arm in ("Q", "G", "K")}
-        if arms["G"] and arms["K"]:
-            ex = explain_pair(arms["G"], arms["K"], company, cfg.get("repeats", {}).get(t))
+               "valuationBasis": "VERIFIED" if verified else ("NO_VERIFIED_METRIC" if company else "ABSENT")}
+        gates = {}
+        for arm in ("G", "K"):
+            st = run_state(recs[arm])
+            row[arm] = (_arm_view(recs[arm]["analysis"], company) if st["state"] == "VALID"
+                        else {"runState": st["state"], **({"errors": st["errors"]} if "errors" in st else {})})
+            gates[arm] = alloc.inclusion_gate(row[arm])
+        row["actions"] = {"Q": alloc.qgk_action(c["status"], None)}
+        for arm in ("G", "K"):
+            row["actions"][arm] = alloc.qgk_action(c["status"], row[arm].get("status"),
+                                                   run_state=row[arm]["runState"], gate=gates[arm])
+        elig = pair_eligibility(recs["G"], recs["K"])
+        row["pair"] = elig
+        if elig["eligible"]:
+            reps = collect_repeats(rec_dir, t, plan.get("repeats", 0)) if t in sample else None
+            ex = explain_pair(recs["G"]["analysis"], recs["K"]["analysis"], company, reps)
             row["difference"] = ex
-            row["knowledgeCredit"] = know.credit(arms["K"].get("knowledgeApplied"), ex)
+            row["knowledgeEffect"] = {
+                "outlookChange": know.credit(recs["K"]["analysis"].get("knowledgeApplied"), ex),
+                "accuracy": {name: forecast_accuracy(*(_cases(recs[a]["analysis"]).get(name, {}) for a in ("G", "K")),
+                                                     None) for name in ("bear", "base", "bull")},
+                "note": "outlookChange says which research channel moved the forecast; accuracy is scored only when "
+                        "the forecast period has a realised basis metric"}
         names.append(row)
         books_in.setdefault(row["region"], []).append(
-            {"ticker": t, "quantStatus": c["status"], "G": (row["G"] or {}).get("status"),
-             "K": (row["K"] or {}).get("status")})
+            {"ticker": t, "quantStatus": c["status"],
+             **{arm: row[arm].get("status") for arm in ("G", "K")},
+             **{arm + "Run": row[arm]["runState"] for arm in ("G", "K")},
+             **{arm + "Gate": gates[arm] for arm in ("G", "K")}})
     prices = {t: v["close"] for t, v in json.loads((ROOT / cfg["prices"]).read_text())["closes"].items()}
+    funds = json.loads((ROOT / cfg["fundWeights"]).read_text()) if cfg.get("fundWeights") else None
+    if funds and "funds" in funds:  # the shared reference-fund file: issuer weights of the known holdings
+        funds = {etf: v.get("issuerWeights") or {} for etf, v in funds["funds"].items()}
+    cov = json.loads((ROOT / cfg["covariance"]).read_text()) if cfg.get("covariance") else None
     books = {reg: alloc.qgk_books(rows, etf=cfg["etf"][reg], active_share=cfg["activeShare"][reg],
-                                  capital=cfg["capital"][reg], prices=prices, as_of=cfg["asOf"], region=reg)
+                                  capital=cfg["capital"][reg], prices=prices, as_of=cfg["asOf"], region=reg,
+                                  industries=industries, fund_weights=funds, cov=(cov or {}).get(reg))
              for reg, rows in books_in.items() if cfg.get("activeShare", {}).get(reg) is not None}
-    return {"schema": "qgk-report-v1", "asOf": cfg["asOf"], "quantModel": quant.get("model"),
-            "quantSource": quant.get("source"), "names": names, "books": books,
+    count = {"names": len(names), "eligiblePairs": sum(r["pair"]["eligible"] for r in names),
+             "runStates": {arm: {st: sum(r[arm]["runState"] == st for r in names)
+                                 for st in ("VALID", "RUN_FAILED", "NOT_RUN")} for arm in ("G", "K")},
+             "withoutVerifiedValuationBasis": sorted(r["ticker"] for r in names if r["valuationBasis"] != "VERIFIED")}
+    return {"schema": "qgk-report-v2", "asOf": cfg["asOf"], "quantModel": quant.get("model"),
+            "quantSource": quant.get("source"), "summary": count, "repeatSample": sample, "names": names,
+            "books": books,
             "rule": "Q follows the quant model; G and K revise it only on a decisive verdict (allocate.qgk_action); "
-                    "one fixed ETF/direct split per region for all arms; research is credited only where its channel "
-                    "moved, and only as a candidate until run variance is measured"}
+                    "a SUPPORT outside the quant selection is held only when allocate.inclusion_gate passes; "
+                    "DATA_BLOCKED holds the name back as a data issue, not an economic exclusion; one fixed "
+                    "ETF/direct split per region for all arms; research is credited only where its channel moved, "
+                    "only on eligible pairs, and only as a candidate until run variance is measured"}
 
 
 def run(manifest: Path) -> dict:

@@ -915,29 +915,60 @@ def deposit_only(prior, deposit: float, ctx: dict) -> dict:
 # The active share is an input (manifest qgk.activeShare), never chosen here from past results.
 QUANT_IN = {"SELECTED", "BOUNDARY_IN"}
 REMOVE_STATUSES = {"AVOID_ECONOMIC", "AVOID_RELIABILITY", "PRICE_UNATTRACTIVE"}
-ACTION_LABEL = {"INCLUDE_REVIEW": "편입 검토", "HOLD": "유지", "EXCLUDE": "제외", "OBSERVE": "관찰"}
+ACTION_LABEL = {"INCLUDE_REVIEW": "편입 검토", "HOLD": "유지", "EXCLUDE": "제외", "OBSERVE": "관찰",
+                "DATA_HOLD": "데이터 확인 보류"}
 
 
-def qgk_action(quant_status: str | None, ai_status: str | None) -> dict:
+def inclusion_gate(view: dict | None) -> dict:
+    """When an AI arm's SUPPORT for a name the quant model left out becomes a research holding.
+
+    All four must hold: a valid run, SUPPORT, no open FACT_VERIFICATION condition, and a base case that is comparable
+    on the common valuation basis (a return the basis cannot reproduce is not a reason to buy)."""
+    reasons = []
+    if not view or view.get("runState") != "VALID":
+        reasons.append("AI_NOT_AVAILABLE")
+    else:
+        if view.get("status") != "SUPPORT":
+            reasons.append("NOT_SUPPORT")
+        if view.get("openFactChecks"):
+            reasons.append("OPEN_FACT_VERIFICATION")
+        if not view.get("comparableOnCommonBasis"):
+            reasons.append("NO_COMMON_VALUATION_BASIS")
+    return {"pass": not reasons, "reasons": reasons}
+
+
+def qgk_action(quant_status: str | None, ai_status: str | None, *, run_state: str = "VALID",
+               gate: dict | None = None) -> dict:
     """What an arm does with one name. Q follows the model; an AI arm revises it only on a decisive verdict.
 
-    A DATA_BLOCKED verdict is a fact problem for the common ledger, never an economic revision: the quant decision
-    stands and the name is flagged for the fact path."""
+    - AI not run or failed: the quant decision stands and the arm is marked AI_NOT_AVAILABLE.
+    - DATA_BLOCKED (the analysis could not establish the facts): not an economic exclusion; the name is held back
+      from the arm's research book (DATA_HOLD) and sent to the common fact ledger.
+    - SUPPORT for a name outside the quant selection is INCLUDE_REVIEW; it is held only when inclusion_gate passes."""
     in_q = quant_status in QUANT_IN
-    if ai_status is None:
-        action, change = ("HOLD", None) if in_q else ("EXCLUDE", None)
+    if ai_status is None and run_state == "VALID":  # the quant arm itself
+        action, change, held = ("HOLD", None, True) if in_q else ("EXCLUDE", None, False)
+    elif run_state != "VALID":
+        action, change, held = ("HOLD" if in_q else "EXCLUDE"), "AI_NOT_AVAILABLE", in_q
     elif ai_status == "DATA_BLOCKED":
-        action, change = ("HOLD" if in_q else "EXCLUDE"), "TO_FACT_LEDGER"
+        action, change, held = "DATA_HOLD", "TO_FACT_LEDGER", False
     elif in_q:
-        action, change = ("EXCLUDE", "REMOVE") if ai_status in REMOVE_STATUSES else ("HOLD", None)
+        if ai_status in REMOVE_STATUSES:
+            action, change, held = "EXCLUDE", "REMOVE", False
+        else:
+            action, change, held = "HOLD", None, True
     elif ai_status == "SUPPORT":
-        action, change = "INCLUDE_REVIEW", "ADD"
+        gate = gate if gate is not None else {"pass": True, "reasons": []}
+        action, change, held = "INCLUDE_REVIEW", ("ADD" if gate["pass"] else "ADD_PENDING"), gate["pass"]
     elif ai_status in {"CONDITIONAL", "OBSERVE"}:
-        action, change = "OBSERVE", None
+        action, change, held = "OBSERVE", None, False
     else:
-        action, change = "EXCLUDE", None
-    return {"action": action, "label": ACTION_LABEL[action], "revision": change,
-            "held": action in {"HOLD", "INCLUDE_REVIEW"}}
+        action, change, held = "EXCLUDE", None, False
+    out = {"action": action, "label": ACTION_LABEL[action], "revision": change, "held": held,
+           "revisionKind": ("DATA" if action == "DATA_HOLD" else "ECONOMIC" if change in {"REMOVE", "ADD"} else None)}
+    if action == "INCLUDE_REVIEW":
+        out["gate"] = gate
+    return out
 
 
 def fixed_mix_targets(etf: str, names: list[str], active_share: float) -> dict:
@@ -950,17 +981,72 @@ def fixed_mix_targets(etf: str, names: list[str], active_share: float) -> dict:
     return {etf: 1 - active_share, **{t: active_share / len(names) for t in names}}
 
 
+def book_diagnostics(targets: dict, etf: str, *, prices: dict, state, capital: float,
+                     industries: dict | None = None, fund_weights: dict | None = None,
+                     cov: dict | None = None) -> dict:
+    """Descriptive facts about one built book; nothing here changes a weight.
+
+    Look-through: a name's exposure is ETF weight x its weight in the ETF plus any direct weight. Tracking error
+    against the ETF uses active = direct - activeShare x ETF weight, and is computed only when every name in that
+    vector has a covariance row (annualised, supplied from the return data); otherwise it says what is missing."""
+    direct = {t: w for t, w in targets.items() if t != etf}
+    a = sum(direct.values())
+    fund = (fund_weights or {}).get(etf)
+    ind = {}
+    for t, w in direct.items():
+        k = (industries or {}).get(t) or "UNKNOWN"
+        ind[k] = ind.get(k, 0.0) + w / a
+    look = {}
+    if fund is not None:
+        etf_w = targets.get(etf, 0.0)
+        for t in set(fund) | set(direct):
+            look[t] = etf_w * fund.get(t, 0.0) + direct.get(t, 0.0)
+    te = {"status": "NOT_COMPUTED", "reason": "no covariance supplied"}
+    if fund is not None and cov:
+        active = {t: direct.get(t, 0.0) - a * fund.get(t, 0.0) for t in set(fund) | set(direct)}
+        active = {t: x for t, x in active.items() if abs(x) > 1e-12}
+        missing = sorted(t for t in active if t not in cov or any(u not in cov[t] for u in active))
+        if missing:
+            te = {"status": "NOT_COMPUTED", "reason": "covariance missing", "missing": missing[:20],
+                  "missingCount": len(missing)}
+        else:
+            var = sum(active[i] * active[j] * cov[i][j] for i in active for j in active)
+            te = {"status": "COMPUTED", "annualTrackingError": max(var, 0.0) ** 0.5}
+    elif fund is None:
+        te = {"status": "NOT_COMPUTED", "reason": "no ETF constituent weights supplied"}
+    realised = {t: p.qty * prices[t] / capital for t, p in state.positions.items() if p.qty}
+    return {"names": len(direct), "activeShareTarget": a,
+            "activeShareRealised": sum(w for t, w in realised.items() if t != etf),
+            "industryShareOfDirect": dict(sorted(ind.items(), key=lambda kv: -kv[1])),
+            "topIndustryShare": max(ind.values(), default=0.0),
+            "industryHHI": sum(v * v for v in ind.values()),
+            "lookThroughTop": dict(sorted(look.items(), key=lambda kv: -kv[1])[:10]) if look else None,
+            "etfWeightCoveredByKnownHoldings": sum(fund.values()) if fund is not None else None,
+            "directAlsoInEtf": {t: (fund or {}).get(t, 0.0) for t in direct} if fund is not None else None,
+            "trackingError": te,
+            "targetVsRealised": {t: {"target": targets.get(t, 0.0), "realised": realised.get(t, 0.0),
+                                     "gap": realised.get(t, 0.0) - targets.get(t, 0.0)}
+                                 for t in sorted(set(targets) | set(realised))},
+            "cashRealised": state.cash / capital}
+
+
 def qgk_books(rows: list[dict], *, etf: str, active_share: float, capital: float, prices: dict, as_of: str,
-              region: str) -> dict:
+              region: str, industries: dict | None = None, fund_weights: dict | None = None,
+              cov: dict | None = None) -> dict:
     """The three research books from one quant candidate list and two AI verdict sets, under one rule.
 
-    rows: [{"ticker", "quantStatus", "G": status or None, "K": status or None}]. Integer shares and dated
-    costs come from portfolio.rebalance, the same engine every other book here uses."""
+    rows: [{"ticker", "quantStatus", "G": status or None, "K": status or None, optional "GRun"/"KRun" run states
+    and "GGate"/"KGate" inclusion gates}]. Integer shares and dated costs come from portfolio.rebalance, the same
+    engine every other book here uses. The active share is identical for every arm."""
     out = {}
     for arm in ("Q", "G", "K"):
         names, actions = [], {}
         for r in rows:
-            a = qgk_action(r.get("quantStatus"), None if arm == "Q" else r.get(arm))
+            if arm == "Q":
+                a = qgk_action(r.get("quantStatus"), None)
+            else:
+                a = qgk_action(r.get("quantStatus"), r.get(arm), run_state=r.get(arm + "Run", "VALID"),
+                               gate=r.get(arm + "Gate"))
             actions[r["ticker"]] = a
             if a["held"]:
                 names.append(r["ticker"])
@@ -972,13 +1058,16 @@ def qgk_books(rows: list[dict], *, etf: str, active_share: float, capital: float
         res = PF.rebalance(PF.State(region=region, cash=capital), targets, prices, as_of, band=0, reasons={})
         out[arm] = {"status": "BUILT", "targets": targets, "actions": actions,
                     "orders": res["orders"], "tradingCost": res["tradingCost"],
-                    "cashAfterPct": res["cashAfterPct"], "targetDeviationOneWay": res["targetDeviationOneWay"]}
+                    "cashAfterPct": res["cashAfterPct"], "targetDeviationOneWay": res["targetDeviationOneWay"],
+                    "diagnostics": book_diagnostics(targets, etf, prices=prices, state=res["state"], capital=capital,
+                                                    industries=industries, fund_weights=fund_weights, cov=cov)}
     q, g, k = (set(out[a].get("targets", {})) for a in ("Q", "G", "K"))
     out["differences"] = {"GvsQ": {"added": sorted(g - q), "removed": sorted(q - g)},
                           "KvsQ": {"added": sorted(k - q), "removed": sorted(q - k)},
                           "KvsG": {"onlyK": sorted(k - g), "onlyG": sorted(g - k)}}
     out["rule"] = {"etf": etf, "activeShare": active_share, "weighting": "equal weight inside the direct sleeve",
-                   "capital": capital, "asOf": as_of}
+                   "capital": capital, "asOf": as_of,
+                   "note": "an arm with no held names keeps the whole active share in the ETF"}
     return out
 
 

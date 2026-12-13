@@ -1,8 +1,30 @@
 {
- "schema": "qgk-report-v1",
+ "schema": "qgk-report-v2",
  "asOf": "2026-12-12",
  "quantModel": "PROVISIONAL_NOT_QUANT_OUTPUT",
  "quantSource": "STEP 2 preparation set named by the research lead (Astra final settlement review list); not the latest quant selection",
+ "summary": {
+  "names": 6,
+  "eligiblePairs": 0,
+  "runStates": {
+   "G": {
+    "VALID": 2,
+    "RUN_FAILED": 0,
+    "NOT_RUN": 4
+   },
+   "K": {
+    "VALID": 2,
+    "RUN_FAILED": 0,
+    "NOT_RUN": 4
+   }
+  },
+  "withoutVerifiedValuationBasis": [
+   "002380.KS"
+  ]
+ },
+ "repeatSample": [
+  "NVDA"
+ ],
  "names": [
   {
    "ticker": "005930.KS",
@@ -12,7 +34,10 @@
     "status": "PENDING_QUANT",
     "reason": "provisional preparation name; quant status not yet delivered"
    },
+   "valuationBasis": "VERIFIED",
    "G": {
+    "runState": "VALID",
+    "comparableOnCommonBasis": true,
     "status": "CONDITIONAL",
     "horizon": "24M (2026-12 → 2028-12; 기간 말 지표는 FY2028 TTM EPS)",
     "bestHorizonMonths": 24,
@@ -154,6 +179,8 @@
     "economicForecasts": null
    },
    "K": {
+    "runState": "VALID",
+    "comparableOnCommonBasis": true,
     "status": "CONDITIONAL",
     "horizon": "24M",
     "bestHorizonMonths": 24,
@@ -299,315 +326,34 @@
      "action": "EXCLUDE",
      "label": "제외",
      "revision": null,
-     "held": false
+     "held": false,
+     "revisionKind": null
     },
     "G": {
      "action": "OBSERVE",
      "label": "관찰",
      "revision": null,
-     "held": false
+     "held": false,
+     "revisionKind": null
     },
     "K": {
      "action": "OBSERVE",
      "label": "관찰",
      "revision": null,
-     "held": false
+     "held": false,
+     "revisionKind": null
     }
    },
-   "difference": {
-    "ticker": "005930.KS",
-    "status": {
-     "G": "CONDITIONAL",
-     "K": "CONDITIONAL"
-    },
-    "statusDiffers": false,
-    "cases": {
-     "bear": {
-      "returnG": -0.23676880222841223,
-      "returnK": -0.2674094707520891,
-      "difference": -0.03064066852367686,
-      "definition": "SAME_BASIS_METRIC",
-      "definitionG": [
-       "EPS_GAAP_DILUTED_TTM",
-       24
-      ],
-      "definitionK": [
-       "EPS_GAAP_DILUTED_TTM",
-       24
-      ],
-      "periodText": {
-       "G": "TTM 2028-01~2028-12 (FY2028)",
-       "K": "12 months ending 2028-12 (FY2028)"
-      },
-      "components": {
-       "metric": 0.0,
-       "multiple": 0.06685236768802227,
-       "other": -0.09749303621169915
-      },
-      "holdMultiple": {
-       "G": {
-        "status": "COMPUTED",
-        "basisMetric": "EPS_GAAP_DILUTED_TTM",
-        "todayMultipleKind": "EX_CASH_PE",
-        "todayMultiple": 4.683893682902927,
-        "multipleChangeVsToday": 0.4944831103983607,
-        "terminalBridge": 40000.0,
-        "holdMultipleReturn": -0.39160599334353685,
-        "caseReturn": -0.23676880222841223,
-        "reratingReturn": 0.15483719111512462
-       },
-       "K": {
-        "status": "COMPUTED",
-        "basisMetric": "EPS_GAAP_DILUTED_TTM",
-        "todayMultipleKind": "EX_CASH_PE",
-        "todayMultiple": 4.683893682902927,
-        "multipleChangeVsToday": 0.7079806975981264,
-        "terminalBridge": 28000,
-        "holdMultipleReturn": -0.4890990295552361,
-        "caseReturn": -0.2674094707520891,
-        "reratingReturn": 0.221689558803147
-       }
-      }
-     },
-     "base": {
-      "returnG": 0.40389972144846786,
-      "returnK": 0.40445682451253484,
-      "difference": 0.0005571030640669772,
-      "definition": "SAME_BASIS_METRIC",
-      "definitionG": [
-       "EPS_GAAP_DILUTED_TTM",
-       24
-      ],
-      "definitionK": [
-       "EPS_GAAP_DILUTED_TTM",
-       24
-      ],
-      "periodText": {
-       "G": "TTM 2028-01~2028-12 (FY2028)",
-       "K": "12 months ending 2028-12 (FY2028)"
-      },
-      "components": {
-       "metric": 0.13370473537604466,
-       "multiple": 0.0,
-       "other": -0.13314763231197768
-      },
-      "holdMultiple": {
-       "G": {
-        "status": "COMPUTED",
-        "basisMetric": "EPS_GAAP_DILUTED_TTM",
-        "todayMultipleKind": "EX_CASH_PE",
-        "todayMultiple": 4.683893682902927,
-        "multipleChangeVsToday": 0.28098552319859493,
-        "terminalBridge": 55000.0,
-        "holdMultipleReturn": 0.18393766288071212,
-        "caseReturn": 0.40389972144846786,
-        "reratingReturn": 0.21996205856775575
-       },
-       "K": {
-        "status": "COMPUTED",
-        "basisMetric": "EPS_GAAP_DILUTED_TTM",
-        "todayMultipleKind": "EX_CASH_PE",
-        "todayMultiple": 4.683893682902927,
-        "multipleChangeVsToday": 0.28098552319859493,
-        "terminalBridge": 35000,
-        "holdMultipleReturn": 0.15516649146907802,
-        "caseReturn": 0.40445682451253484,
-        "reratingReturn": 0.24929033304345682
-       }
-      }
-     },
-     "bull": {
-      "returnG": 1.4958217270194987,
-      "returnK": 1.3582172701949862,
-      "difference": -0.1376044568245125,
-      "definition": "SAME_BASIS_METRIC",
-      "definitionG": [
-       "EPS_GAAP_DILUTED_TTM",
-       24
-      ],
-      "definitionK": [
-       "EPS_GAAP_DILUTED_TTM",
-       24
-      ],
-      "periodText": {
-       "G": "TTM 2028-01~2028-12 (FY2028)",
-       "K": "12 months ending 2028-12 (FY2028)"
-      },
-      "components": {
-       "metric": -0.06406685236768803,
-       "multiple": 0.16991643454039,
-       "other": -0.24345403899721452
-      },
-      "holdMultiple": {
-       "G": {
-        "status": "COMPUTED",
-        "basisMetric": "EPS_GAAP_DILUTED_TTM",
-        "todayMultipleKind": "EX_CASH_PE",
-        "todayMultiple": 4.683893682902927,
-        "multipleChangeVsToday": 0.17423672959871195,
-        "terminalBridge": 85000.0,
-        "holdMultipleReturn": 1.2139354225068608,
-        "caseReturn": 1.4958217270194987,
-        "reratingReturn": 0.28188630451263785
-       },
-       "K": {
-        "status": "COMPUTED",
-        "basisMetric": "EPS_GAAP_DILUTED_TTM",
-        "todayMultipleKind": "EX_CASH_PE",
-        "todayMultiple": 4.683893682902927,
-        "multipleChangeVsToday": 0.28098552319859493,
-        "terminalBridge": 45000,
-        "holdMultipleReturn": 0.9182931530594742,
-        "caseReturn": 1.3582172701949862,
-        "reratingReturn": 0.43992411713551194
-       }
-      }
-     }
-    },
-    "drivers": [
-     {
-      "cause": "EARNINGS_OUTLOOK",
-      "return": 0.13370473537604466
-     },
-     {
-      "cause": "CASH_BRIDGE_AND_DISTRIBUTIONS",
-      "return": -0.13314763231197768
-     },
-     {
-      "cause": "DOWNSIDE_RISK_VIEW",
-      "return": -0.03064066852367686
-     },
-     {
-      "cause": "DIFFERENT_FACTS_READ",
-      "detail": {
-       "sourcesOnlyG": 9,
-       "sourcesOnlyK": 11,
-       "sharedSources": 3
-      },
-      "note": "a source read by one arm only; whether it moved a number is read from the components"
-     }
+   "pair": {
+    "eligible": false,
+    "reasons": [
+     "MODEL_UNRECORDED"
     ],
-    "facts": {
-     "sourcesOnlyG": 9,
-     "sourcesOnlyK": 11,
-     "sharedSources": 3
-    },
-    "falsifiers": {
-     "G": 5,
-     "K": 5
-    },
-    "runVariance": {
-     "status": "UNMEASURED",
-     "detail": "one run per arm; a difference may be run variance"
+    "runStates": {
+     "G": "VALID",
+     "K": "VALID"
     }
-   },
-   "knowledgeCredit": [
-    {
-     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
-     "claimedEffect": "CHANGED_JUDGMENT",
-     "channels": [
-      "CASH_BRIDGE_AND_DISTRIBUTIONS",
-      "STATUS",
-      "VALUATION_MULTIPLE"
-     ],
-     "channelsMoved": [
-      "CASH_BRIDGE_AND_DISTRIBUTIONS"
-     ],
-     "verdict": "CREDIT_CANDIDATE_RUN_VARIANCE_UNMEASURED"
-    },
-    {
-     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
-     "claimedEffect": "CHANGED_JUDGMENT",
-     "channels": [
-      "DURATION_OR_CYCLE_VIEW",
-      "EARNINGS_OUTLOOK"
-     ],
-     "channelsMoved": [
-      "EARNINGS_OUTLOOK"
-     ],
-     "verdict": "CREDIT_CANDIDATE_RUN_VARIANCE_UNMEASURED"
-    },
-    {
-     "id": "PRICE_MOMENTUM_12_1",
-     "claimedEffect": "CHANGED_JUDGMENT",
-     "channels": [
-      "DOWNSIDE_RISK_VIEW",
-      "STATUS"
-     ],
-     "channelsMoved": [
-      "DOWNSIDE_RISK_VIEW"
-     ],
-     "verdict": "CREDIT_CANDIDATE_RUN_VARIANCE_UNMEASURED"
-    },
-    {
-     "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS",
-     "claimedEffect": "CHANGED_JUDGMENT",
-     "channels": [
-      "DOWNSIDE_RISK_VIEW",
-      "DURATION_OR_CYCLE_VIEW",
-      "EARNINGS_OUTLOOK"
-     ],
-     "channelsMoved": [
-      "DOWNSIDE_RISK_VIEW",
-      "EARNINGS_OUTLOOK"
-     ],
-     "verdict": "CREDIT_CANDIDATE_RUN_VARIANCE_UNMEASURED"
-    },
-    {
-     "id": "CONTRACT_TO_CASH_VS_RETURN_TRANSMISSION",
-     "claimedEffect": "CHANGED_JUDGMENT",
-     "channels": [
-      "DIFFERENT_FACTS_READ",
-      "DURATION_OR_CYCLE_VIEW",
-      "EARNINGS_OUTLOOK"
-     ],
-     "channelsMoved": [
-      "DIFFERENT_FACTS_READ",
-      "EARNINGS_OUTLOOK"
-     ],
-     "verdict": "CREDIT_CANDIDATE_RUN_VARIANCE_UNMEASURED"
-    },
-    {
-     "id": "CAP_WEIGHT_CONCENTRATION_AND_BENCHMARK",
-     "claimedEffect": "CHANGED_JUDGMENT",
-     "channels": [
-      "STATUS"
-     ],
-     "channelsMoved": [],
-     "verdict": "CLAIM_WITHOUT_CHANNEL_DIFFERENCE"
-    },
-    {
-     "id": "MARKET_RISK_AND_TIMING",
-     "claimedEffect": "NOT_DECISIVE",
-     "channels": [
-      "DOWNSIDE_RISK_VIEW",
-      "STATUS"
-     ],
-     "channelsMoved": [
-      "DOWNSIDE_RISK_VIEW"
-     ],
-     "verdict": "NOT_CLAIMED"
-    },
-    {
-     "id": "QUANT_MODEL_OVERRIDE_DISCIPLINE",
-     "claimedEffect": "NOT_DECISIVE",
-     "channels": [
-      "STATUS"
-     ],
-     "channelsMoved": [],
-     "verdict": "NOT_CLAIMED"
-    },
-    {
-     "id": "SCENARIO_VALUATION_BY_AGENT",
-     "claimedEffect": "CONFIRMED",
-     "channels": [
-      "STATUS",
-      "VALUATION_MULTIPLE"
-     ],
-     "channelsMoved": [],
-     "verdict": "NOT_CLAIMED"
-    }
-   ]
+   }
   },
   {
    "ticker": "000660.KS",
@@ -617,26 +363,45 @@
     "status": "PENDING_QUANT",
     "reason": "provisional preparation name; quant status not yet delivered"
    },
-   "G": null,
-   "K": null,
+   "valuationBasis": "VERIFIED",
+   "G": {
+    "runState": "NOT_RUN"
+   },
+   "K": {
+    "runState": "NOT_RUN"
+   },
    "actions": {
     "Q": {
      "action": "EXCLUDE",
      "label": "제외",
      "revision": null,
-     "held": false
+     "held": false,
+     "revisionKind": null
     },
     "G": {
      "action": "EXCLUDE",
      "label": "제외",
-     "revision": null,
-     "held": false
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
     },
     "K": {
      "action": "EXCLUDE",
      "label": "제외",
-     "revision": null,
-     "held": false
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
+    }
+   },
+   "pair": {
+    "eligible": false,
+    "reasons": [
+     "G_NOT_RUN",
+     "K_NOT_RUN"
+    ],
+    "runStates": {
+     "G": "NOT_RUN",
+     "K": "NOT_RUN"
     }
    }
   },
@@ -648,26 +413,45 @@
     "status": "PENDING_QUANT",
     "reason": "provisional preparation name; quant status not yet delivered"
    },
-   "G": null,
-   "K": null,
+   "valuationBasis": "NO_VERIFIED_METRIC",
+   "G": {
+    "runState": "NOT_RUN"
+   },
+   "K": {
+    "runState": "NOT_RUN"
+   },
    "actions": {
     "Q": {
      "action": "EXCLUDE",
      "label": "제외",
      "revision": null,
-     "held": false
+     "held": false,
+     "revisionKind": null
     },
     "G": {
      "action": "EXCLUDE",
      "label": "제외",
-     "revision": null,
-     "held": false
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
     },
     "K": {
      "action": "EXCLUDE",
      "label": "제외",
-     "revision": null,
-     "held": false
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
+    }
+   },
+   "pair": {
+    "eligible": false,
+    "reasons": [
+     "G_NOT_RUN",
+     "K_NOT_RUN"
+    ],
+    "runStates": {
+     "G": "NOT_RUN",
+     "K": "NOT_RUN"
     }
    }
   },
@@ -679,7 +463,10 @@
     "status": "PENDING_QUANT",
     "reason": "provisional preparation name; quant status not yet delivered"
    },
+   "valuationBasis": "VERIFIED",
    "G": {
+    "runState": "VALID",
+    "comparableOnCommonBasis": true,
     "status": "CONDITIONAL",
     "horizon": "24개월 (2026-12 ~ 2028-12)",
     "bestHorizonMonths": 24,
@@ -849,6 +636,8 @@
     "economicForecasts": null
    },
    "K": {
+    "runState": "VALID",
+    "comparableOnCommonBasis": true,
     "status": "CONDITIONAL",
     "horizon": "24개월 (2026-12 ~ 2028-12)",
     "bestHorizonMonths": 24,
@@ -1022,309 +811,34 @@
      "action": "EXCLUDE",
      "label": "제외",
      "revision": null,
-     "held": false
+     "held": false,
+     "revisionKind": null
     },
     "G": {
      "action": "OBSERVE",
      "label": "관찰",
      "revision": null,
-     "held": false
+     "held": false,
+     "revisionKind": null
     },
     "K": {
      "action": "OBSERVE",
      "label": "관찰",
      "revision": null,
-     "held": false
+     "held": false,
+     "revisionKind": null
     }
    },
-   "difference": {
-    "ticker": "NVDA",
-    "status": {
-     "G": "CONDITIONAL",
-     "K": "CONDITIONAL"
-    },
-    "statusDiffers": false,
-    "cases": {
-     "bear": {
-      "returnG": -0.35387751901513365,
-      "returnK": -0.3883792048929664,
-      "difference": -0.034501685877832755,
-      "definition": "SAME_BASIS_METRIC",
-      "definitionG": [
-       "EPS_GAAP_DILUTED_TTM",
-       24
-      ],
-      "definitionK": [
-       "EPS_GAAP_DILUTED_TTM",
-       24
-      ],
-      "periodText": {
-       "G": "TTM to ~2028-10 (FY29 Q3 말, 기간 말까지 12개월)",
-       "K": "12개월 to 2028-12 (기간 말 종료 12개월, valuationContract 규약)"
-      },
-      "components": {
-       "metric": -0.06821924253116912,
-       "multiple": 0.04155884889829847,
-       "other": -0.007841292244962106
-      },
-      "holdMultiple": {
-       "G": {
-        "status": "COMPUTED",
-        "basisMetric": "EPS_GAAP_DILUTED_TTM",
-        "todayMultipleKind": "EX_CASH_PE",
-        "todayMultiple": 13.604285637011335,
-        "multipleChangeVsToday": 0.029087478280527934,
-        "terminalBridge": 2.000000000000014,
-        "holdMultipleReturn": -0.3712538260231829,
-        "caseReturn": -0.35387751901513365,
-        "reratingReturn": 0.017376307008049263
-       },
-       "K": {
-        "status": "COMPUTED",
-        "basisMetric": "EPS_GAAP_DILUTED_TTM",
-        "todayMultipleKind": "EX_CASH_PE",
-        "todayMultiple": 13.604285637011335,
-        "multipleChangeVsToday": 0.10259372672913702,
-        "terminalBridge": 1.0,
-        "holdMultipleReturn": -0.44310022594639165,
-        "caseReturn": -0.3883792048929664,
-        "reratingReturn": 0.054721021053425245
-       }
-      }
-     },
-     "base": {
-      "returnG": 0.41143260409315463,
-      "returnK": 0.35654355837842067,
-      "difference": -0.054889045714733964,
-      "definition": "SAME_BASIS_METRIC",
-      "definitionG": [
-       "EPS_GAAP_DILUTED_TTM",
-       24
-      ],
-      "definitionK": [
-       "EPS_GAAP_DILUTED_TTM",
-       24
-      ],
-      "periodText": {
-       "G": "TTM to ~2028-10 (FY29 Q3 말, 기간 말까지 12개월)",
-       "K": "12개월 to 2028-12 (기간 말 종료 12개월, valuationContract 규약)"
-      },
-      "components": {
-       "metric": -0.04704775346977197,
-       "multiple": 0.0,
-       "other": -0.007841292244961995
-      },
-      "holdMultiple": {
-       "G": {
-        "status": "COMPUTED",
-        "basisMetric": "EPS_GAAP_DILUTED_TTM",
-        "todayMultipleKind": "EX_CASH_PE",
-        "todayMultiple": 13.604285637011335,
-        "multipleChangeVsToday": 0.10259372672913702,
-        "terminalBridge": 4.0,
-        "holdMultipleReturn": 0.28447983524920795,
-        "caseReturn": 0.41143260409315463,
-        "reratingReturn": 0.12695276884394668
-       },
-       "K": {
-        "status": "COMPUTED",
-        "basisMetric": "EPS_GAAP_DILUTED_TTM",
-        "todayMultipleKind": "EX_CASH_PE",
-        "todayMultiple": 13.604285637011335,
-        "multipleChangeVsToday": 0.10259372672913702,
-        "terminalBridge": 3.0,
-        "holdMultipleReturn": 0.23396847121874798,
-        "caseReturn": 0.35654355837842067,
-        "reratingReturn": 0.12257508715967269
-       }
-      }
-     },
-     "bull": {
-      "returnG": 1.9295067827177914,
-      "returnK": 1.352387673488591,
-      "difference": -0.5771191092292005,
-      "definition": "SAME_BASIS_METRIC",
-      "definitionG": [
-       "EPS_GAAP_DILUTED_TTM",
-       24
-      ],
-      "definitionK": [
-       "EPS_GAAP_DILUTED_TTM",
-       24
-      ],
-      "periodText": {
-       "G": "TTM to ~2028-10 (FY29 Q3 말, 기간 말까지 12개월)",
-       "K": "12개월 to 2028-12 (기간 말 종료 12개월, valuationContract 규약)"
-      },
-      "components": {
-       "metric": -0.3128675605739828,
-       "multiple": -0.2454324472673097,
-       "other": -0.018819101387907988
-      },
-      "holdMultiple": {
-       "G": {
-        "status": "COMPUTED",
-        "basisMetric": "EPS_GAAP_DILUTED_TTM",
-        "todayMultipleKind": "EX_CASH_PE",
-        "todayMultiple": 13.604285637011335,
-        "multipleChangeVsToday": 0.6171374658694009,
-        "terminalBridge": 5.999999999999943,
-        "holdMultipleReturn": 0.8366748339558387,
-        "caseReturn": 1.9295067827177914,
-        "reratingReturn": 1.0928319487619527
-       },
-       "K": {
-        "status": "COMPUTED",
-        "basisMetric": "EPS_GAAP_DILUTED_TTM",
-        "todayMultipleKind": "EX_CASH_PE",
-        "todayMultiple": 13.604285637011335,
-        "multipleChangeVsToday": 0.4701249689721827,
-        "terminalBridge": 4.0,
-        "holdMultipleReturn": 0.6151728915868158,
-        "caseReturn": 1.352387673488591,
-        "reratingReturn": 0.7372147819017751
-       }
-      }
-     }
-    },
-    "drivers": [
-     {
-      "cause": "EARNINGS_OUTLOOK",
-      "return": -0.04704775346977197
-     },
-     {
-      "cause": "DOWNSIDE_RISK_VIEW",
-      "return": -0.034501685877832755
-     },
-     {
-      "cause": "DIFFERENT_FACTS_READ",
-      "detail": {
-       "sourcesOnlyG": 7,
-       "sourcesOnlyK": 6,
-       "sharedSources": 4
-      },
-      "note": "a source read by one arm only; whether it moved a number is read from the components"
-     }
+   "pair": {
+    "eligible": false,
+    "reasons": [
+     "MODEL_UNRECORDED"
     ],
-    "facts": {
-     "sourcesOnlyG": 7,
-     "sourcesOnlyK": 6,
-     "sharedSources": 4
-    },
-    "falsifiers": {
-     "G": 7,
-     "K": 7
-    },
-    "runVariance": {
-     "status": "UNMEASURED",
-     "detail": "one run per arm; a difference may be run variance"
+    "runStates": {
+     "G": "VALID",
+     "K": "VALID"
     }
-   },
-   "knowledgeCredit": [
-    {
-     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
-     "claimedEffect": "CHANGED_JUDGMENT",
-     "channels": [
-      "CASH_BRIDGE_AND_DISTRIBUTIONS",
-      "STATUS",
-      "VALUATION_MULTIPLE"
-     ],
-     "channelsMoved": [],
-     "verdict": "CLAIM_WITHOUT_CHANNEL_DIFFERENCE"
-    },
-    {
-     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
-     "claimedEffect": "CHANGED_JUDGMENT",
-     "channels": [
-      "DURATION_OR_CYCLE_VIEW",
-      "EARNINGS_OUTLOOK"
-     ],
-     "channelsMoved": [
-      "EARNINGS_OUTLOOK"
-     ],
-     "verdict": "CREDIT_CANDIDATE_RUN_VARIANCE_UNMEASURED"
-    },
-    {
-     "id": "PRICE_MOMENTUM_12_1",
-     "claimedEffect": "CHANGED_JUDGMENT",
-     "channels": [
-      "DOWNSIDE_RISK_VIEW",
-      "STATUS"
-     ],
-     "channelsMoved": [
-      "DOWNSIDE_RISK_VIEW"
-     ],
-     "verdict": "CREDIT_CANDIDATE_RUN_VARIANCE_UNMEASURED"
-    },
-    {
-     "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS",
-     "claimedEffect": "CHANGED_JUDGMENT",
-     "channels": [
-      "DOWNSIDE_RISK_VIEW",
-      "DURATION_OR_CYCLE_VIEW",
-      "EARNINGS_OUTLOOK"
-     ],
-     "channelsMoved": [
-      "DOWNSIDE_RISK_VIEW",
-      "EARNINGS_OUTLOOK"
-     ],
-     "verdict": "CREDIT_CANDIDATE_RUN_VARIANCE_UNMEASURED"
-    },
-    {
-     "id": "CONTRACT_TO_CASH_VS_RETURN_TRANSMISSION",
-     "claimedEffect": "CHANGED_JUDGMENT",
-     "channels": [
-      "DIFFERENT_FACTS_READ",
-      "DURATION_OR_CYCLE_VIEW",
-      "EARNINGS_OUTLOOK"
-     ],
-     "channelsMoved": [
-      "DIFFERENT_FACTS_READ",
-      "EARNINGS_OUTLOOK"
-     ],
-     "verdict": "CREDIT_CANDIDATE_RUN_VARIANCE_UNMEASURED"
-    },
-    {
-     "id": "CAP_WEIGHT_CONCENTRATION_AND_BENCHMARK",
-     "claimedEffect": "CHANGED_JUDGMENT",
-     "channels": [
-      "STATUS"
-     ],
-     "channelsMoved": [],
-     "verdict": "CLAIM_WITHOUT_CHANNEL_DIFFERENCE"
-    },
-    {
-     "id": "MARKET_RISK_AND_TIMING",
-     "claimedEffect": "NOT_DECISIVE",
-     "channels": [
-      "DOWNSIDE_RISK_VIEW",
-      "STATUS"
-     ],
-     "channelsMoved": [
-      "DOWNSIDE_RISK_VIEW"
-     ],
-     "verdict": "NOT_CLAIMED"
-    },
-    {
-     "id": "QUANT_MODEL_OVERRIDE_DISCIPLINE",
-     "claimedEffect": "CHANGED_JUDGMENT",
-     "channels": [
-      "STATUS"
-     ],
-     "channelsMoved": [],
-     "verdict": "CLAIM_WITHOUT_CHANNEL_DIFFERENCE"
-    },
-    {
-     "id": "SCENARIO_VALUATION_BY_AGENT",
-     "claimedEffect": "CONFIRMED",
-     "channels": [
-      "STATUS",
-      "VALUATION_MULTIPLE"
-     ],
-     "channelsMoved": [],
-     "verdict": "NOT_CLAIMED"
-    }
-   ]
+   }
   },
   {
    "ticker": "AMZN",
@@ -1334,26 +848,45 @@
     "status": "PENDING_QUANT",
     "reason": "provisional preparation name; quant status not yet delivered"
    },
-   "G": null,
-   "K": null,
+   "valuationBasis": "VERIFIED",
+   "G": {
+    "runState": "NOT_RUN"
+   },
+   "K": {
+    "runState": "NOT_RUN"
+   },
    "actions": {
     "Q": {
      "action": "EXCLUDE",
      "label": "제외",
      "revision": null,
-     "held": false
+     "held": false,
+     "revisionKind": null
     },
     "G": {
      "action": "EXCLUDE",
      "label": "제외",
-     "revision": null,
-     "held": false
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
     },
     "K": {
      "action": "EXCLUDE",
      "label": "제외",
-     "revision": null,
-     "held": false
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
+    }
+   },
+   "pair": {
+    "eligible": false,
+    "reasons": [
+     "G_NOT_RUN",
+     "K_NOT_RUN"
+    ],
+    "runStates": {
+     "G": "NOT_RUN",
+     "K": "NOT_RUN"
     }
    }
   },
@@ -1365,41 +898,60 @@
     "status": "PENDING_QUANT",
     "reason": "provisional preparation name; quant status not yet delivered"
    },
-   "G": null,
-   "K": null,
+   "valuationBasis": "VERIFIED",
+   "G": {
+    "runState": "NOT_RUN"
+   },
+   "K": {
+    "runState": "NOT_RUN"
+   },
    "actions": {
     "Q": {
      "action": "EXCLUDE",
      "label": "제외",
      "revision": null,
-     "held": false
+     "held": false,
+     "revisionKind": null
     },
     "G": {
      "action": "EXCLUDE",
      "label": "제외",
-     "revision": null,
-     "held": false
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
     },
     "K": {
      "action": "EXCLUDE",
      "label": "제외",
-     "revision": null,
-     "held": false
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
+    }
+   },
+   "pair": {
+    "eligible": false,
+    "reasons": [
+     "G_NOT_RUN",
+     "K_NOT_RUN"
+    ],
+    "runStates": {
+     "G": "NOT_RUN",
+     "K": "NOT_RUN"
     }
    }
   }
  ],
  "books": {},
- "rule": "Q follows the quant model; G and K revise it only on a decisive verdict (allocate.qgk_action); one fixed ETF/direct split per region for all arms; research is credited only where its channel moved, and only as a candidate until run variance is measured",
+ "rule": "Q follows the quant model; G and K revise it only on a decisive verdict (allocate.qgk_action); a SUPPORT outside the quant selection is held only when allocate.inclusion_gate passes; DATA_BLOCKED holds the name back as a data issue, not an economic exclusion; one fixed ETF/direct split per region for all arms; research is credited only where its channel moved, only on eligible pairs, and only as a candidate until run variance is measured",
  "provenance": {
-  "run": "2026-12-13 engine check, 2 names x 2 arms, one run each",
+  "run": "2026-12-13 engine check, 2 names x 2 arms, one run each; regenerated with qgk-report-v2 rules",
   "quantFile": "PROVISIONAL_NOT_QUANT_OUTPUT (all PENDING_QUANT)",
+  "eligibility": "both check pairs are INELIGIBLE (MODEL_UNRECORDED): the run records predate model recording, so they do not enter the research-knowledge comparison",
   "pilotForComparison": {
    "NVDA": {
     "G_base": 0.333,
     "K_base": 0.49,
-    "gap": 0.157,
-    "cause": "same NTM-2029 non-GAAP metric and same multiples; gap was the earnings path; the prose 'hold multiple' returns used 7.7x vs about 9x for today's multiple"
+    "gap": 0.157
    }
   },
   "costUsd": {

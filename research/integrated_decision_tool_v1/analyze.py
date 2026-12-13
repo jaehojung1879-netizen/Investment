@@ -756,7 +756,8 @@ def ingest(ctx: dict, analysis: dict, *, raw: str, pkt: dict, runner: str, start
               "packetSha256": sha256_bytes(json.dumps(pkt, sort_keys=True, ensure_ascii=False).encode()),
               "packet": pkt, "rawResponseSha256": sha256_bytes(raw.encode()), "rawResponse": raw,
               "valid": not errs, "errors": errs, "analysis": analysis,
-              "diffVsPrior": diff_vs_prior(analysis, ctx["theses"].get(pkt["ticker"]))}
+              "diffVsPrior": diff_vs_prior(analysis, ctx["theses"].get(pkt["ticker"])),
+              "model": model}  # None when unknown; a paired comparison then refuses the pair (compare.pair_eligibility)
     if pkt.get("schema") == "analysis-packet-v5":
         record["commonFactsSha256"] = pkt["commonFactsSha256"]
         if ctx["manifest"].get("integratedReview", {}).get("canonical"):

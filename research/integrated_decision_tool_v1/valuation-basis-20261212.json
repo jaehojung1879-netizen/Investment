@@ -48,7 +48,8 @@
        "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx"
       }
      ],
-     "hazard": "GAAP net income includes gains on marketable equity securities; 9M FY27 GAAP EPS 7.55 vs non-GAAP 6.77"
+     "hazard": "GAAP net income includes gains on marketable equity securities; 9M FY27 GAAP EPS 7.55 vs non-GAAP 6.77",
+     "attribution": "COMPANY_NET_INCOME_PER_DILUTED_SHARE (no non-controlling interests reported)"
     },
     {
      "id": "EPS_NONGAAP_DILUTED_TTM",
@@ -75,7 +76,8 @@
        "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx"
       }
      ],
-     "hazard": "From Q1 FY27 NVIDIA includes stock-based compensation in non-GAAP measures; a TTM mixing the two definitions is not computed"
+     "hazard": "From Q1 FY27 NVIDIA includes stock-based compensation in non-GAAP measures; a TTM mixing the two definitions is not computed",
+     "attribution": "COMPANY_NON_GAAP_PER_DILUTED_SHARE"
     }
    ],
    "netCash": {
@@ -147,7 +149,8 @@
        "source": "https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm"
       }
      ],
-     "hazard": "TTM net income 134,779 includes non-operating gains on investments (Anthropic); operating earnings are lower. The release prints TTM net income, not TTM EPS"
+     "hazard": "TTM net income 134,779 includes non-operating gains on investments (Anthropic); operating earnings are lower. The release prints TTM net income, not TTM EPS",
+     "attribution": "COMPANY_NET_INCOME_PER_DILUTED_SHARE (no non-controlling interests reported)"
     }
    ],
    "netCash": {
@@ -210,7 +213,8 @@
        "period": "FY ended 2026-09-03",
        "source": "http://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results"
       }
-     ]
+     ],
+     "attribution": "COMPANY_NET_INCOME_PER_DILUTED_SHARE (no non-controlling interests reported)"
     },
     {
      "id": "EPS_NONGAAP_DILUTED_TTM",
@@ -224,7 +228,8 @@
        "period": "FY ended 2026-09-03",
        "source": "http://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results"
       }
-     ]
+     ],
+     "attribution": "COMPANY_NON_GAAP_PER_DILUTED_SHARE"
     }
    ],
    "netCash": {
@@ -290,7 +295,8 @@
        "source": "https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter03_all.pdf"
       }
      ],
-     "hazard": "owners' profit TTM 212,870,846 (44,260,956 + 193,578,792 - 24,968,902) is split between ordinary and preferred shares"
+     "hazard": "owners' profit TTM 212,870,846 (44,260,956 + 193,578,792 - 24,968,902) is split between ordinary and preferred shares",
+     "attribution": "OWNERS_OF_PARENT_PER_DILUTED_ORDINARY_SHARE (non-controlling interests excluded; preferred shares carry their own EPS)"
     }
    ],
    "netCash": {
@@ -361,7 +367,8 @@
        "source": "https://www.sec.gov/Archives/edgar/data/0002120882/000119312526461909/d166755d6k.htm"
       }
      ],
-     "hazard": "total profit including non-controlling interests (owners' share 99.8% in 9M26); per outstanding, not weighted diluted, share"
+     "hazard": "total profit including non-controlling interests (owners' share 99.8% in 9M26); per outstanding, not weighted diluted, share",
+     "attribution": "TOTAL_PROFIT_INCLUDING_NON_CONTROLLING_INTERESTS (owners 99.8% of 9M26)"
     },
     {
      "id": "EPS_GAAP_DILUTED_TTM",
@@ -382,7 +389,8 @@
        "source": "https://www.sec.gov/Archives/edgar/data/0002120882/000119312526461909/d166755d6k.htm"
       }
      ],
-     "hazard": "FY2025 diluted EPS not read from a primary page; becomes a FACT_VERIFICATION condition"
+     "hazard": "FY2025 diluted EPS not read from a primary page; becomes a FACT_VERIFICATION condition",
+     "attribution": "OWNERS_OF_PARENT_PER_DILUTED_SHARE"
     }
    ],
    "netCash": {
@@ -424,7 +432,8 @@
      "value": null,
      "period": "TTM to 2026-09-30",
      "status": "UNVERIFIED",
-     "hazard": "3Q26 consolidated net loss of about 1.67 trillion KRW includes discontinued operations (secondary reports of the provisional disclosure); owners' profit and EPS must be read from the 3Q26 quarterly report before any multiple"
+     "hazard": "3Q26 consolidated net loss of about 1.67 trillion KRW includes discontinued operations (secondary reports of the provisional disclosure); owners' profit and EPS must be read from the 3Q26 quarterly report before any multiple",
+     "attribution": "OWNERS_OF_PARENT_PER_DILUTED_SHARE (continuing and discontinued must be separated)"
     }
    ],
    "netCash": {
@@ -446,5 +455,6 @@
    ]
   }
  },
- "industryMethodRule": "A reviewed business classification (what drives revenue), shared by every arm; absent means the scan's sector rule applies."
+ "industryMethodRule": "A reviewed business classification (what drives revenue), shared by every arm; absent means the scan's sector rule applies.",
+ "netCashRule": "A scenario that values the metric with an ex-cash multiple adds terminal net cash once; one that uses a plain P/E adds nothing (the P/E already prices the cash and its interest). compare.hold_multiple_return reads which one a case used from its own arithmetic, and flags a case that adds net cash to a company with net debt."
 }

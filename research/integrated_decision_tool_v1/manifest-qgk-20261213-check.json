@@ -123,6 +123,15 @@
    "KR": null,
    "US": null
   },
-  "activeShareNote": "not set: the fixed ETF/direct split comes with the quant candidate file (Codex) and is declared before any outcome"
+  "activeShareNote": "not set: the fixed ETF/direct split comes with the quant candidate file (Codex) and is declared before any outcome",
+  "fundWeights": "research/integrated_decision_tool_v1/codex_active_inputs_20261209.json",
+  "repeatPlan": {
+   "fraction": 0.2,
+   "repeats": 2,
+   "salt": "qgk-formal-1",
+   "note": "fixed before any result: about one name in five is rerun twice per arm (analyze.py --repeat 1/2) to measure run variance"
+  },
+  "covariance": null,
+  "covarianceNote": "annualised daily-return covariance by region (Codex return data); without it tracking error is NOT_COMPUTED"
  }
 }
