@@ -448,6 +448,247 @@ def matched_etf_consistency(matched: dict, funds: dict) -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------- common valuation basis and arm attribution
+# Observable inputs are fixed once (valuation-basis-*.json); every arm's view of the future is its own. A multiple is
+# computed from the basis, never restated by an analysis, so "today's multiple" cannot differ between two arms.
+MATERIAL_RETURN = 0.02  # 2pp of horizon total return: below this a component difference is not a driver
+FACTORS = ("metric", "multiple", "other")
+
+
+def basis_company(basis: dict, ticker: str) -> dict | None:
+    return (basis or {}).get("companies", {}).get(ticker)
+
+
+def net_cash_per_share(company: dict) -> float | None:
+    nc, shares = company.get("netCash", {}), company.get("netCash", {}).get("perShareShares") or company.get("shares", {})
+    if nc.get("status") != "VERIFIED" or not isinstance(nc.get("value"), (int, float)) or not shares.get("value"):
+        return None
+    return nc["value"] / shares["value"]
+
+
+def basis_multiples(company: dict) -> dict:
+    """Today's multiples on each VERIFIED basis metric: P/E on the price, and ex-cash P/E on price less net cash."""
+    price = company["price"]["close"]
+    ncps = net_cash_per_share(company)
+    out = {}
+    for m in company.get("metrics", []):
+        if m.get("status") != "VERIFIED" or not isinstance(m.get("value"), (int, float)) or m["value"] <= 0:
+            out[m["id"]] = {"status": m.get("status"), "pe": None, "exCashPe": None, "period": m.get("period")}
+            continue
+        out[m["id"]] = {"status": "VERIFIED", "metricValue": m["value"], "period": m["period"],
+                        "pe": price / m["value"],
+                        "exCashPe": (price - ncps) / m["value"] if ncps is not None else None,
+                        "netCashPerShare": ncps}
+    return out
+
+
+def case_other(case: dict) -> float:
+    """Everything in a scenario's terminal value that is not metric x multiple: bridge plus distributions."""
+    return (case["impliedPrice"] - case["metricValue"] * case["multiple"]
+            + (case.get("cumulativeDistributionsPerShare") or 0))
+
+
+def case_return(metric: float, multiple: float, other: float, price: float) -> float:
+    return (metric * multiple + other) / price - 1
+
+
+def hold_multiple_return(case: dict, company: dict) -> dict:
+    """The case's own terminal metric at TODAY's multiple on the same definition (no re-rating), plus its
+    distributions. Requires the case to name a VERIFIED basis metric; anything else is not comparable."""
+    mid = case.get("basisMetric")
+    today = basis_multiples(company).get(mid) if mid else None
+    if not today or today.get("pe") is None:
+        return {"status": "NOT_COMPARABLE", "basisMetric": mid,
+                "reason": "no VERIFIED basis metric named" if not today else f"basis metric {today.get('status')}"}
+    price = company["price"]["close"]
+    dist = case.get("cumulativeDistributionsPerShare") or 0
+    bridge = case["impliedPrice"] - case["metricValue"] * case["multiple"]
+    # A case that adds terminal net cash to metric x multiple is using an ex-cash multiple; holding "today's
+    # multiple" then means today's EX-CASH multiple. Adding net cash to a plain P/E would count the cash twice.
+    if abs(bridge) > 1e-9 * max(1.0, abs(case["impliedPrice"])):
+        ref, kind = today.get("exCashPe"), "EX_CASH_PE"
+        if ref is None:
+            return {"status": "NOT_COMPARABLE", "basisMetric": mid, "reason": "case adds net cash but the basis has "
+                    "no verified net cash for an ex-cash multiple"}
+        hold = (case["metricValue"] * ref + bridge + dist) / price - 1
+    else:
+        ref, kind = today["pe"], "PE"
+        hold = (case["metricValue"] * ref + dist) / price - 1
+    full = case_return(case["metricValue"], case["multiple"], case_other(case), price)
+    return {"status": "COMPUTED", "basisMetric": mid, "todayMultipleKind": kind, "todayMultiple": ref,
+            "multipleChangeVsToday": case["multiple"] / ref - 1, "terminalBridge": bridge,
+            "holdMultipleReturn": hold, "caseReturn": full, "reratingReturn": full - hold}
+
+
+def shapley(g: dict, k: dict, price: float) -> dict:
+    """Exact Shapley split of r(K) - r(G) over metric, multiple and other (bridge + distributions)."""
+    from itertools import permutations
+    contrib = dict.fromkeys(FACTORS, 0.0)
+    orders = list(permutations(FACTORS))
+    for order in orders:
+        cur = dict(g)
+        before = case_return(cur["metric"], cur["multiple"], cur["other"], price)
+        for f in order:
+            cur[f] = k[f]
+            after = case_return(cur["metric"], cur["multiple"], cur["other"], price)
+            contrib[f] += (after - before) / len(orders)
+            before = after
+    return contrib
+
+
+def _cases(analysis: dict) -> dict:
+    return {c["name"]: c for c in analysis.get("scenarioGrid") or [] if isinstance(c, dict) and "name" in c}
+
+
+def _definition(case: dict) -> tuple:
+    """Same basis metric over the 12 months ending at the same horizon end. The contract fixes the period, so the
+    horizon is compared, not the wording of metricPeriod (which is kept beside the result for review)."""
+    if case.get("basisMetricBy") == "REVIEWER":
+        return (case.get("basisMetric"),)
+    return (case.get("basisMetric"), case.get("horizonMonths"))
+
+
+def explain_pair(g: dict, k: dict, company: dict | None = None, repeats: dict | None = None,
+                 reviewed_basis: dict | None = None) -> dict:
+    """Why two arms differ, split into the causes STEP 2 separates. Figures, not the arms' own account of them.
+
+    g, k: analysis dicts of the same ticker, date and price. repeats: optional {"G": [base returns], "K": [...]} from
+    repeated runs of the same arm; without them run variance is UNMEASURED and no difference is attributed to research.
+    """
+    price = (k.get("priceRef") or {}).get("close")
+    if price is None or price != (g.get("priceRef") or {}).get("close"):
+        raise ValueError("arms must be priced on the same close")
+    gc, kc = _cases(g), _cases(k)
+    if reviewed_basis:  # records written before basisMetric existed: a reviewer reads the definition from the text
+        for cases in (gc, kc):
+            for name, case in cases.items():
+                if name in reviewed_basis and case.get("basisMetric") is None:
+                    cases[name] = {**case, "basisMetric": reviewed_basis[name], "basisMetricBy": "REVIEWER"}
+    out = {"ticker": k.get("ticker"), "status": {"G": g.get("status"), "K": k.get("status")},
+           "statusDiffers": g.get("status") != k.get("status"), "cases": {}, "drivers": []}
+    for name in ("bear", "base", "bull"):
+        if name not in gc or name not in kc:
+            continue
+        a, b = gc[name], kc[name]
+        rg = case_return(a["metricValue"], a["multiple"], case_other(a), price)
+        rk = case_return(b["metricValue"], b["multiple"], case_other(b), price)
+        same_def = _definition(a) == _definition(b) and a.get("basisMetric") is not None
+        row = {"returnG": rg, "returnK": rk, "difference": rk - rg,
+               "definition": "SAME_BASIS_METRIC" if same_def else (
+                   "DIFFERENT_BASIS_METRIC" if a.get("basisMetric") and b.get("basisMetric") else "UNDECLARED"),
+               "definitionG": _definition(a), "definitionK": _definition(b),
+               "periodText": {"G": a.get("metricPeriod"), "K": b.get("metricPeriod")}}
+        if same_def:
+            row["components"] = shapley({"metric": a["metricValue"], "multiple": a["multiple"], "other": case_other(a)},
+                                        {"metric": b["metricValue"], "multiple": b["multiple"], "other": case_other(b)},
+                                        price)
+        if company:
+            row["holdMultiple"] = {"G": hold_multiple_return(a, company), "K": hold_multiple_return(b, company)}
+        out["cases"][name] = row
+    base = out["cases"].get("base")
+    drivers = out["drivers"]
+    if base:
+        if base["definition"] != "SAME_BASIS_METRIC":
+            drivers.append({"cause": "DEFINITION_MISMATCH", "detail": "terminal metrics are not on one declared basis "
+                            "metric; the return gap cannot be split into earnings and multiple"})
+        else:
+            comp = base["components"]
+            if abs(comp["metric"]) >= MATERIAL_RETURN:
+                drivers.append({"cause": "EARNINGS_OUTLOOK", "return": comp["metric"]})
+            if abs(comp["multiple"]) >= MATERIAL_RETURN:
+                drivers.append({"cause": "VALUATION_MULTIPLE", "return": comp["multiple"]})
+            if abs(comp["other"]) >= MATERIAL_RETURN:
+                drivers.append({"cause": "CASH_BRIDGE_AND_DISTRIBUTIONS", "return": comp["other"]})
+    bear = out["cases"].get("bear")
+    if bear and abs(bear["difference"]) >= MATERIAL_RETURN:
+        drivers.append({"cause": "DOWNSIDE_RISK_VIEW", "return": bear["difference"]})
+    if (g.get("bestHorizonMonths") != k.get("bestHorizonMonths")
+            or g.get("cyclePosition") != k.get("cyclePosition")):
+        drivers.append({"cause": "DURATION_OR_CYCLE_VIEW",
+                        "detail": {"bestHorizonMonths": [g.get("bestHorizonMonths"), k.get("bestHorizonMonths")],
+                                   "cyclePosition": [g.get("cyclePosition"), k.get("cyclePosition")]}})
+    src = {arm: {s.get("url") for s in a.get("sources") or [] if isinstance(s, dict) and s.get("url")}
+           for arm, a in (("G", g), ("K", k))}
+    out["facts"] = {"sourcesOnlyG": len(src["G"] - src["K"]), "sourcesOnlyK": len(src["K"] - src["G"]),
+                    "sharedSources": len(src["G"] & src["K"])}
+    if src["G"] ^ src["K"]:
+        drivers.append({"cause": "DIFFERENT_FACTS_READ", "detail": out["facts"],
+                        "note": "a source read by one arm only; whether it moved a number is read from the components"})
+    fal = {arm: len(a.get("falsifiers") or []) for arm, a in (("G", g), ("K", k))}
+    out["falsifiers"] = fal
+    if repeats and all(len(repeats.get(arm) or []) >= 2 for arm in ("G", "K")):
+        spread = max(max(v) - min(v) for v in (repeats["G"], repeats["K"]))
+        out["runVariance"] = {"status": "MEASURED", "maxWithinArmRange": spread}
+        if base and abs(base["difference"]) <= spread:
+            drivers.append({"cause": "WITHIN_RUN_VARIANCE", "detail": "the G-K gap is inside the spread of repeated "
+                            "runs of one arm; no cause is assigned"})
+    else:
+        out["runVariance"] = {"status": "UNMEASURED", "detail": "one run per arm; a difference may be run variance"}
+    return out
+
+
+def _arm_view(a: dict, company: dict | None) -> dict:
+    price = (a.get("priceRef") or {}).get("close")
+    cases = {}
+    for name, c in _cases(a).items():
+        try:
+            row = {"return": case_return(c["metricValue"], c["multiple"], case_other(c), price),
+                   "metricValue": c["metricValue"], "multiple": c["multiple"], "basisMetric": c.get("basisMetric"),
+                   "metricPeriod": c.get("metricPeriod")}
+        except (KeyError, TypeError):
+            row = {"return": None}
+        if company:
+            row["holdMultiple"] = hold_multiple_return(c, company)
+        cases[name] = row
+    conds = a.get("conditions") or []
+    return {"status": a.get("status"), "horizon": a.get("horizon"), "bestHorizonMonths": a.get("bestHorizonMonths"),
+            "cyclePosition": a.get("cyclePosition"), "cases": cases,
+            "openFactChecks": sum(1 for c in conds if isinstance(c, dict) and c.get("type") == "FACT_VERIFICATION"),
+            "futureEvents": sum(1 for c in conds if isinstance(c, dict) and c.get("type") == "FUTURE_EVENT"),
+            "falsifiers": a.get("falsifiers"), "nextEvent": a.get("nextEvent"),
+            "economicForecasts": (a.get("economicReasoning") or {}).get("forecasts")}
+
+
+def qgk_report(cfg: dict) -> dict:
+    """Per-name Q/G/K decisions, the cause of every G-K difference, research credit by channel, and the three
+    books under one fixed allocation rule. cfg is the manifest's "qgk" block with paths resolved from ROOT."""
+    alloc = _load("idt_allocate_for_qgk", HERE / "allocate.py")
+    know = _load("idt_knowledge_for_qgk", HERE / "knowledge.py")
+    basis = json.loads((ROOT / cfg["valuationBasis"]).read_text()) if cfg.get("valuationBasis") else None
+    quant = json.loads((ROOT / cfg["quantCandidates"]).read_text())
+    rec = {arm: ROOT / cfg["records"][arm] for arm in ("G", "K")}
+    names, books_in = [], {}
+    for c in quant["candidates"]:
+        t = c["ticker"]
+        arms = {}
+        for arm, d in rec.items():
+            f = d / f"{t}.json"
+            arms[arm] = json.loads(f.read_text())["analysis"] if f.exists() else None
+        company = basis_company(basis, t)
+        row = {"ticker": t, "region": "KR" if t.endswith(".KS") else "US", "quant": c,
+               "G": _arm_view(arms["G"], company) if arms["G"] else None,
+               "K": _arm_view(arms["K"], company) if arms["K"] else None}
+        row["actions"] = {arm: alloc.qgk_action(c["status"], None if arm == "Q" else (row[arm] or {}).get("status"))
+                          for arm in ("Q", "G", "K")}
+        if arms["G"] and arms["K"]:
+            ex = explain_pair(arms["G"], arms["K"], company, cfg.get("repeats", {}).get(t))
+            row["difference"] = ex
+            row["knowledgeCredit"] = know.credit(arms["K"].get("knowledgeApplied"), ex)
+        names.append(row)
+        books_in.setdefault(row["region"], []).append(
+            {"ticker": t, "quantStatus": c["status"], "G": (row["G"] or {}).get("status"),
+             "K": (row["K"] or {}).get("status")})
+    prices = {t: v["close"] for t, v in json.loads((ROOT / cfg["prices"]).read_text())["closes"].items()}
+    books = {reg: alloc.qgk_books(rows, etf=cfg["etf"][reg], active_share=cfg["activeShare"][reg],
+                                  capital=cfg["capital"][reg], prices=prices, as_of=cfg["asOf"], region=reg)
+             for reg, rows in books_in.items() if cfg.get("activeShare", {}).get(reg) is not None}
+    return {"schema": "qgk-report-v1", "asOf": cfg["asOf"], "quantModel": quant.get("model"),
+            "quantSource": quant.get("source"), "names": names, "books": books,
+            "rule": "Q follows the quant model; G and K revise it only on a decisive verdict (allocate.qgk_action); "
+                    "one fixed ETF/direct split per region for all arms; research is credited only where its channel "
+                    "moved, and only as a candidate until run variance is measured"}
+
+
 def run(manifest: Path) -> dict:
     m = json.loads(manifest.read_text())
     global DEC
@@ -534,7 +775,16 @@ def report(out: dict) -> str:
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
+    ap.add_argument("--qgk", action="store_true", help="STEP 2 Q/G/K report from the manifest's qgk block")
     a = ap.parse_args(argv)
+    if a.qgk:
+        m = json.loads(Path(a.manifest).read_text())
+        out = qgk_report({**m["qgk"], "asOf": m["asOf"]})
+        od = ROOT / m["output"]
+        od.mkdir(parents=True, exist_ok=True)
+        (od / "qgk-report.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str) + "\n")
+        print(od / "qgk-report.json")
+        return
     out = run(Path(a.manifest).resolve())
     od = ROOT / json.loads(Path(a.manifest).read_text())["output"]
     od.mkdir(parents=True, exist_ok=True)

@@ -206,6 +206,33 @@
    "failureConditions": ["re-running a closed information set"],
    "decisionUse": "NOT USED: no composite score, no per-name quant ranking inside a group.",
    "decisionHooks": ["policy-v3.json#forbidden.compositeScore", "policy-v3.json#forbidden.perNameQuantScoreWithinGroup"]
+  },
+  {
+   "id": "QUANT_MODEL_OVERRIDE_DISCIPLINE",
+   "introducedOn": "2026-12-13",
+   "information": "when a judgmental revision of a statistical model's output improves it and when it does not",
+   "basis": {
+    "level": "ACADEMIC",
+    "text": "Fildes, Goodwin, Lawrence, Nikolopoulos (2009, IJF 25(1)): over 60,000 forecasts, large adjustments based on specific information improved accuracy; small adjustments often hurt; unsupported upward adjustments were frequently wrong in direction (optimism bias). Harvey et al. (2017) and Abis (2022): discretionary and systematic funds differ in where they add value (research/external_knowledge_v1, finding 7)."
+   },
+   "ownEvidence": [
+    {
+     "level": "OWN_EXPLORATORY",
+     "text": "#425 E/E-K and the 2026-12-13 NVIDIA G/K pilot: arms disagreed mainly through the earnings path and through how today's multiple was read, not through new facts; no realised outcome yet"
+    }
+   ],
+   "netInvestableValidated": false,
+   "conditions": "a revision of the quant model's selection names the specific information the model does not hold (a one-off in reported earnings, a data or definition error, a dated contract or capacity fact, a governance or legal event) and is large enough to change the selection",
+   "failureConditions": [
+    "small adjustments that do not change the selection",
+    "an upward revision supported only by a more optimistic scenario than the observed facts allow",
+    "treating a historical LLM analysis as an independent test (look-ahead and memorisation)"
+   ],
+   "decisionUse": "ANALYSIS: both directions are allowed; each revision states its information category and size, and is scored later against the quant-only book. Data gaps and arithmetic errors go to the fact ledger, not into a revision.",
+   "decisionHooks": [
+    "knowledge.py:applicable",
+    "compare.py:explain_pair"
+   ]
   }
- ]
+]
 }

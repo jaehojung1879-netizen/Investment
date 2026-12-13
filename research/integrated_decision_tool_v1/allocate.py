@@ -909,6 +909,79 @@ def deposit_only(prior, deposit: float, ctx: dict) -> dict:
             "matched": portfolio_comparison(combined.to_json(), total, ctx)}
 
 
+# ------------------------------------------------------------------ STEP 2: quant (Q), general AI (G), research AI (K)
+# One fixed allocation rule for all three arms, declared before any outcome; the arms differ only in WHICH names.
+# Equal weight inside the direct sleeve (alpha-reliability: calibrated alphas do not separate names; Astra v2 S).
+# The active share is an input (manifest qgk.activeShare), never chosen here from past results.
+QUANT_IN = {"SELECTED", "BOUNDARY_IN"}
+REMOVE_STATUSES = {"AVOID_ECONOMIC", "AVOID_RELIABILITY", "PRICE_UNATTRACTIVE"}
+ACTION_LABEL = {"INCLUDE_REVIEW": "편입 검토", "HOLD": "유지", "EXCLUDE": "제외", "OBSERVE": "관찰"}
+
+
+def qgk_action(quant_status: str | None, ai_status: str | None) -> dict:
+    """What an arm does with one name. Q follows the model; an AI arm revises it only on a decisive verdict.
+
+    A DATA_BLOCKED verdict is a fact problem for the common ledger, never an economic revision: the quant decision
+    stands and the name is flagged for the fact path."""
+    in_q = quant_status in QUANT_IN
+    if ai_status is None:
+        action, change = ("HOLD", None) if in_q else ("EXCLUDE", None)
+    elif ai_status == "DATA_BLOCKED":
+        action, change = ("HOLD" if in_q else "EXCLUDE"), "TO_FACT_LEDGER"
+    elif in_q:
+        action, change = ("EXCLUDE", "REMOVE") if ai_status in REMOVE_STATUSES else ("HOLD", None)
+    elif ai_status == "SUPPORT":
+        action, change = "INCLUDE_REVIEW", "ADD"
+    elif ai_status in {"CONDITIONAL", "OBSERVE"}:
+        action, change = "OBSERVE", None
+    else:
+        action, change = "EXCLUDE", None
+    return {"action": action, "label": ACTION_LABEL[action], "revision": change,
+            "held": action in {"HOLD", "INCLUDE_REVIEW"}}
+
+
+def fixed_mix_targets(etf: str, names: list[str], active_share: float) -> dict:
+    """ETF (1 - a) plus names equally weighted in a; no names means the ETF holds everything."""
+    if not 0 <= active_share <= 1:
+        raise ValueError("activeShare must lie in [0, 1]")
+    names = sorted(set(names) - {etf})
+    if not names or active_share == 0:
+        return {etf: 1.0}
+    return {etf: 1 - active_share, **{t: active_share / len(names) for t in names}}
+
+
+def qgk_books(rows: list[dict], *, etf: str, active_share: float, capital: float, prices: dict, as_of: str,
+              region: str) -> dict:
+    """The three research books from one quant candidate list and two AI verdict sets, under one rule.
+
+    rows: [{"ticker", "quantStatus", "G": status or None, "K": status or None}]. Integer shares and dated
+    costs come from portfolio.rebalance, the same engine every other book here uses."""
+    out = {}
+    for arm in ("Q", "G", "K"):
+        names, actions = [], {}
+        for r in rows:
+            a = qgk_action(r.get("quantStatus"), None if arm == "Q" else r.get(arm))
+            actions[r["ticker"]] = a
+            if a["held"]:
+                names.append(r["ticker"])
+        targets = fixed_mix_targets(etf, names, active_share)
+        missing = [t for t in targets if not prices.get(t)]
+        if missing:
+            out[arm] = {"status": "NOT_PRICED", "missing": missing, "actions": actions}
+            continue
+        res = PF.rebalance(PF.State(region=region, cash=capital), targets, prices, as_of, band=0, reasons={})
+        out[arm] = {"status": "BUILT", "targets": targets, "actions": actions,
+                    "orders": res["orders"], "tradingCost": res["tradingCost"],
+                    "cashAfterPct": res["cashAfterPct"], "targetDeviationOneWay": res["targetDeviationOneWay"]}
+    q, g, k = (set(out[a].get("targets", {})) for a in ("Q", "G", "K"))
+    out["differences"] = {"GvsQ": {"added": sorted(g - q), "removed": sorted(q - g)},
+                          "KvsQ": {"added": sorted(k - q), "removed": sorted(q - k)},
+                          "KvsG": {"onlyK": sorted(k - g), "onlyG": sorted(g - k)}}
+    out["rule"] = {"etf": etf, "activeShare": active_share, "weighting": "equal weight inside the direct sleeve",
+                   "capital": capital, "asOf": as_of}
+    return out
+
+
 def allocation_output(ctx: dict) -> dict:
     out = {"schema": "model-portfolios-v1", "asOf": ctx["asOf"], "decisionsSha256": ctx["decisionsSha"],
            "evidenceClass": "RESEARCH_MODEL_PORTFOLIO_NOT_AN_ORDER_NOT_A_BACKTEST",

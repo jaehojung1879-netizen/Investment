@@ -19,7 +19,58 @@ HERE = Path(__file__).resolve().parent
 LEDGER = HERE / "information-ledger-v1.json"
 CODEX = HERE / "codex_decision_evidence_20261210.json"
 
-STRUCTURAL_METHODS = {"MEMORY", "POWER_EQUIPMENT", "SHIPBUILDING", "PLATFORM_SOFTWARE", "REFINING_CHEM", "AUTO"}
+STRUCTURAL_METHODS = {"MEMORY", "POWER_EQUIPMENT", "SHIPBUILDING", "PLATFORM_SOFTWARE", "REFINING_CHEM", "AUTO",
+                      "SEMICONDUCTORS"}
+# Industries whose revenue is a customer's capital spending: the contract-to-cash question applies without a route.
+CAPEX_DRIVEN_METHODS = {"MEMORY", "SEMICONDUCTORS", "POWER_EQUIPMENT", "SHIPBUILDING"}
+# Cyclical industries: the downside case carries the risk; market-direction timing failed (#415, C0/C1).
+CYCLICAL_METHODS = {"MEMORY", "SEMICONDUCTORS", "SHIPBUILDING", "REFINING_CHEM", "AUTO", "ENERGY_E&P"}
+KNOWN_METHODS = {"MEMORY", "BANK", "INSURANCE", "SHIPBUILDING", "AUTO", "ENERGY_E&P", "REFINING_CHEM", "PHARMA",
+                 "PLATFORM_SOFTWARE", "POWER_EQUIPMENT", "TELECOM_UTILITY", "CONSUMER", "GENERIC", "INDEX",
+                 "SEMICONDUCTORS", "HOLDING", "FINANCIALS"}
+# Which part of an analysis a piece of information can legitimately move. A K-arm claim that it "changed the
+# judgment" is credited only when the G-K difference shows up in one of these channels (compare.explain_pair).
+CHANNELS = {
+    "VALUE_PRICE_VS_CASH_EARNINGS_BOOK": ("VALUATION_MULTIPLE", "CASH_BRIDGE_AND_DISTRIBUTIONS", "STATUS"),
+    "PROFITABILITY_LEVEL_AND_PERSISTENCE": ("EARNINGS_OUTLOOK", "DURATION_OR_CYCLE_VIEW"),
+    "PRICE_MOMENTUM_12_1": ("STATUS", "DOWNSIDE_RISK_VIEW"),
+    "FACTOR_MIX_NOT_INTERSECTION": ("STATUS",),
+    "CAP_WEIGHT_CONCENTRATION_AND_BENCHMARK": ("STATUS",),
+    "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION": ("STATUS",),
+    "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS": ("EARNINGS_OUTLOOK", "DURATION_OR_CYCLE_VIEW", "DOWNSIDE_RISK_VIEW"),
+    "SCENARIO_VALUATION_BY_AGENT": ("VALUATION_MULTIPLE", "STATUS"),
+    "HOLDING_PERIOD_TURNOVER_REPLACEMENT": ("STATUS",),
+    "MARKET_RISK_AND_TIMING": ("DOWNSIDE_RISK_VIEW", "STATUS"),
+    "ETF_PRODUCT_RECORDS": ("STATUS",),
+    "DATA_RELIABILITY_AND_SOURCES": ("DIFFERENT_FACTS_READ", "STATUS"),
+    "REGION_ALLOCATION": ("STATUS",),
+    "CONTRACT_TO_CASH_VS_RETURN_TRANSMISSION": ("EARNINGS_OUTLOOK", "DURATION_OR_CYCLE_VIEW", "DIFFERENT_FACTS_READ"),
+    "NOT_USED_EXHAUSTED_INFORMATION_SETS": ("STATUS",),
+    "QUANT_MODEL_OVERRIDE_DISCIPLINE": ("STATUS",),
+}
+
+
+def method_code(method: str | None) -> str:
+    """The industry method as a code. Older theses stored a paragraph here; routing on that text silently failed
+    (a MEMORY name missed the structural-change card), and passing the paragraph on carried an earlier view."""
+    import re
+    head = re.match(r"\s*([A-Z][A-Z_&]*)", method or "")
+    code = head.group(1) if head else "GENERIC"
+    if code.startswith("SEMICONDUCTOR"):
+        return "SEMICONDUCTORS"
+    return code if code in KNOWN_METHODS else "GENERIC"
+
+
+def evidence_status(entry: dict) -> str:
+    """How far the information is established, read from the ledger fields; refuted uses stay in failureConditions."""
+    if entry.get("netInvestableValidated") is True:
+        return "NET_INVESTABLE_SUPPORTED"
+    if isinstance(entry.get("netInvestableValidated"), str):
+        return "NET_SUPPORTED_IN_SCOPE_ONLY"
+    level = entry["basis"]["level"]
+    if level in {"ACADEMIC", "OWN_HISTORICAL", "LIVE_PRODUCT"}:
+        return "GROSS_OR_HISTORICAL_ONLY"
+    return "MECHANISM_UNTESTED"
 LOOK_THROUGH_MIN = 0.02  # a benchmark weight above this makes the benchmark comparison part of the thesis
 
 
@@ -28,8 +79,9 @@ def _load(p: Path) -> dict:
 
 
 def applicable(row: dict, method: str, routes: list[dict], look_through: float | None, asset_type: str,
-               *, contract_evidence: bool = False) -> list[tuple[str, str]]:
+               *, contract_evidence: bool = False, quant_status: str | None = None) -> list[tuple[str, str]]:
     """(ledger id, reason) pairs that apply to this asset, in ledger order. ETFs get the product/benchmark entries."""
+    method = method_code(method)
     rids = {r["route"] for r in routes}
     # Codex snapshot routes (CODEX_<ROUTE>) mean the same information as the in-repo scan's routes
     codex = {r[len("CODEX_"):] for r in rids if r.startswith("CODEX_")}
@@ -60,26 +112,38 @@ def applicable(row: dict, method: str, routes: list[dict], look_through: float |
     if contract_evidence and rids & {"KR_ECONOMIC_LINK", "US_ECONOMIC_LINK", "KR_INDUSTRY_SUPPLY", "US_INDUSTRY_SUPPLY"}:
         out.append(("CONTRACT_TO_CASH_VS_RETURN_TRANSMISSION",
                     "dated economic-link or industry-supply evidence; test quantity, terms and collections"))
+    elif method in CAPEX_DRIVEN_METHODS:
+        out.append(("CONTRACT_TO_CASH_VS_RETURN_TRANSMISSION",
+                    f"industry method {method}: revenue is customers' capital spending; test volume, terms, capacity "
+                    "and collections rather than the customers' own momentum"))
     if "KR_VALUE" in rids or "KR_CONTRARIAN" in rids:
         out.append(("INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION",
                     "Korean value candidate: the past edge was industry allocation, not the rank inside the industry"))
     if look_through is not None and look_through >= LOOK_THROUGH_MIN:
         out.append(("CAP_WEIGHT_CONCENTRATION_AND_BENCHMARK",
                     f"benchmark already holds {look_through:.1%}: a direct position is an overweight on top of it"))
+    if method in CYCLICAL_METHODS or (mom is not None and mom < 0):
+        out.append(("MARKET_RISK_AND_TIMING", "cyclical or falling price: the bear case and the position size carry "
+                    "the risk; market direction is not a reason to buy or sell"))
+    if quant_status and quant_status != "NOT_IN_QUANT_CANDIDATE_FILE":
+        out.append(("QUANT_MODEL_OVERRIDE_DISCIPLINE", f"the quant model's status is {quant_status}: a revision in "
+                    "either direction names the specific information the model lacks"))
     out.append(("SCENARIO_VALUATION_BY_AGENT", "every analysis: a base case is a scenario, never an expected return"))
     return out
 
 
 def packet_items(row: dict, method: str, routes: list[dict], look_through: float | None, asset_type: str,
-                 *, contract_evidence: bool = False) -> list[dict]:
+                 *, contract_evidence: bool = False, quant_status: str | None = None) -> list[dict]:
     led = {e["id"]: e for e in _load(LEDGER)["entries"]}
     codex = _load(CODEX)["information"]
     items = []
-    for lid, why in applicable(row, method, routes, look_through, asset_type, contract_evidence=contract_evidence):
+    for lid, why in applicable(row, method, routes, look_through, asset_type, contract_evidence=contract_evidence,
+                               quant_status=quant_status):
         e = led[lid]
         cx = [c for c in codex if lid in c.get("claudeLedgerEntries", [])]
         items.append({
             "id": lid, "information": e["information"], "applicableBecause": why,
+            "evidenceStatus": evidence_status(e), "canMove": list(CHANNELS.get(lid, ())),
             "basis": e["basis"], "ownEvidence": [o["text"] for o in e["ownEvidence"]],
             "netInvestableValidated": e["netInvestableValidated"], "scope": e["conditions"],
             "failureConditions": e["failureConditions"], "decisionUse": e["decisionUse"],
@@ -109,3 +173,27 @@ def validate_knowledge_applied(analysis: dict, packet: dict) -> list[str]:
         if not (g.get("how") or "").strip():
             errs.append(f"knowledgeApplied {g.get('id')} without how")
     return errs
+
+
+def credit(knowledge_applied: list[dict], explanation: dict) -> list[dict]:
+    """Credit a research card only where its channel moved between the arms; the arm's own word is not enough.
+
+    CREDIT_CANDIDATE still means one run per arm: until run variance is measured it is a candidate, not a finding."""
+    moved = {d["cause"] for d in explanation.get("drivers", [])}
+    if explanation.get("statusDiffers"):
+        moved.add("STATUS")
+    noise = "WITHIN_RUN_VARIANCE" in moved or explanation.get("runVariance", {}).get("status") != "MEASURED"
+    out = []
+    for item in knowledge_applied or []:
+        lid = item.get("id")
+        channels = set(CHANNELS.get(lid, ()))
+        hit = sorted(channels & moved)
+        if item.get("effect") != "CHANGED_JUDGMENT":
+            verdict = "NOT_CLAIMED"
+        elif not hit:
+            verdict = "CLAIM_WITHOUT_CHANNEL_DIFFERENCE"
+        else:
+            verdict = "CREDIT_CANDIDATE_RUN_VARIANCE_UNMEASURED" if noise else "CREDITED"
+        out.append({"id": lid, "claimedEffect": item.get("effect"), "channels": sorted(channels),
+                    "channelsMoved": hit, "verdict": verdict})
+    return out

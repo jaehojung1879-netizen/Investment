@@ -115,6 +115,10 @@ def context(manifest_path: Path) -> dict:
     if m.get("sharedReview"):
         ctx["referenceHoldings"] = load_json(ROOT / m["inputs"]["referenceHoldings"])["portfolios"]
         ctx["referenceFunds"] = load_json(ROOT / m["inputs"]["referenceFunds"])
+        if m["inputs"].get("valuationBasis"):
+            ctx["valuationBasis"] = load_json(ROOT / m["inputs"]["valuationBasis"])
+            if dt.date.fromisoformat(ctx["valuationBasis"]["asOf"]) > dt.date.fromisoformat(m["asOf"]):
+                raise ValueError("Valuation basis cannot be later than the analysis date")
         if m["inputs"].get("quantCandidates"):
             ctx["quantCandidates"] = load_quant_candidates(ROOT / m["inputs"]["quantCandidates"], m["asOf"])
     if m["inputs"].get("discoveryScan"):
@@ -372,6 +376,7 @@ def validate_full(a: dict, as_of: str, pkt: dict) -> list[str]:
     if (PROMPT_VERSION == "v3" or pkt.get("schema") == "analysis-packet-v5") and not any(
             e.startswith("missing ") for e in errs):
         errs += validate_v3(a, pkt)
+    errs += validate_basis_metric(a, pkt)
     if pkt.get("economicReasoningReview"):
         errs += validate_reasoning_evidence(a.get("economicReasoning"), as_of=as_of,
                                             has_knowledge=bool(pkt.get("applicableKnowledge")))
@@ -407,7 +412,10 @@ def shared_packet(ctx, row, thesis, price, method, alternatives, etf, reason):
         route = {"VALUE": "VALUE", "MOMENTUM": "MOMENTUM", "PROFITABILITY": "PROFITABILITY",
                  "RECOVERY": "CONTRARIAN"}.get(key, "EARNINGS_CHANGE")
         routes.append({"route": row["region"] + "_" + route, "discoveryKey": key, **val})
-    method = packet["industryMethod"]
+    know = _mod("idt_shared_knowledge", HERE / "knowledge.py")
+    reviewed = (_mod("idt_compare_for_analyze", HERE / "compare.py").basis_company(
+        ctx.get("valuationBasis"), issuer) or {}).get("industryMethod")
+    method = reviewed or know.method_code(packet["industryMethod"])
     prior = row.get("directBook") or {}
     facts = {**packet["commonFacts"], "referenceHoldings": {"capital": capital, "bookAsOf": book["asOf"],
                             "direct": [{"ticker": v["ticker"], "qty": v["qty"], "weight": v["weight"], "price": v["price"]}
@@ -428,7 +436,6 @@ def shared_packet(ctx, row, thesis, price, method, alternatives, etf, reason):
                           "fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a "
                           "FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance "
                           "to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.")
-    know = _mod("idt_shared_knowledge", HERE / "knowledge.py")
     research_routes = routes
     economics_review = settings.get("economicReasoningReview", False)
     if economics_review:
@@ -449,12 +456,53 @@ def shared_packet(ctx, row, thesis, price, method, alternatives, etf, reason):
             "Name the comparable ordinary baseline or issuer guidance if available. "
             "Keep issuer guidance, model estimates and conditions separate. Do not invent consensus or probabilities. "
             "This is evidence for later review, not an investment gate.")
+    attach_valuation_basis(packet, ctx, issuer)
+    quant_status = None
     if settings.get("priorConclusions") == "WITHHELD":
+        # The method travels as a code: an older thesis's method paragraph carries that thesis's view.
+        packet["industryMethod"] = packet["commonFacts"]["industryMethod"] = method
         withhold_prior_conclusions(packet, ctx, issuer)
+        quant_status = packet["commonFacts"]["quantModel"]["status"]
     packet["applicableKnowledge"] = know.packet_items(row, method, research_routes,
         max(fund_exposures.values(), default=0) or None, packet["assetType"],
-        contract_evidence=economics_review) if ARM["knowledge"] else []
+        contract_evidence=economics_review, quant_status=quant_status) if ARM["knowledge"] else []
     return packet
+
+
+VALUATION_CONTRACT = (
+    "commonFacts.valuationBasis holds the observable starting point every analysis shares: price, share basis, "
+    "trailing per-share metrics rebuilt from printed components, net cash, and today's multiples computed from them "
+    "(todayMultiples). Do not restate today's multiple, share count or net cash. In every scenarioGrid case set "
+    "basisMetric to one VERIFIED metric id in valuationBasis.metrics and give metricValue on that same definition "
+    "for the 12 months ending at the horizon end. Your future earnings, growth, duration and terminal multiple are "
+    "your own judgment; the multiple-hold return is computed from your metricValue at today's multiple. A metric "
+    "marked DEFINITION_MIXED or UNVERIFIED has no value: do not construct one, and do not invent consensus figures.")
+
+
+def attach_valuation_basis(packet: dict, ctx: dict, ticker: str) -> None:
+    """Both arms get the same observable valuation facts and the multiples computed from them."""
+    comp = _mod("idt_compare_for_analyze", HERE / "compare.py")
+    company = comp.basis_company(ctx.get("valuationBasis"), ticker)
+    if not company:
+        return
+    packet["commonFacts"]["valuationBasis"] = {**company, "todayMultiples": comp.basis_multiples(company),
+                                               "contract": ctx["valuationBasis"]["contract"]}
+    packet["valuationContract"] = VALUATION_CONTRACT
+    packet["commonFactsSha256"] = ctx["discovery"].stamp(packet["commonFacts"])
+
+
+def validate_basis_metric(a: dict, pkt: dict) -> list[str]:
+    basis = (pkt.get("commonFacts") or {}).get("valuationBasis")
+    if not basis:
+        return []
+    verified = {k for k, v in basis["todayMultiples"].items() if v.get("status") == "VERIFIED"}
+    if not verified:
+        return []
+    errs = []
+    for case in a.get("scenarioGrid") or []:
+        if isinstance(case, dict) and case.get("basisMetric") not in verified:
+            errs.append(f"scenarioGrid {case.get('name')}: basisMetric must be one of {sorted(verified)}")
+    return errs
 
 
 # A fact unit keeps what was disclosed; an Investment note or a past verdict is not a fact.
@@ -484,7 +532,7 @@ def load_quant_candidates(path: Path, as_of: str) -> dict:
     doc = load_json(path)
     if dt.date.fromisoformat(doc["asOf"]) > dt.date.fromisoformat(as_of):
         raise ValueError("Quant candidates cannot be later than the analysis date")
-    allowed = {"SELECTED", "BOUNDARY_IN", "BOUNDARY_OUT", "NOT_SELECTED", "EXCLUDED_DATA"}
+    allowed = {"SELECTED", "BOUNDARY_IN", "BOUNDARY_OUT", "NOT_SELECTED", "EXCLUDED_DATA", "PENDING_QUANT"}
     out = {}
     for c in doc["candidates"]:
         if c["status"] not in allowed:
