@@ -51,7 +51,28 @@ def annualised(total_return: float, months: float) -> float:
     return (1 + total_return) ** (12 / months) - 1 if total_return > -1 else -1.0
 
 
-def scenario_annualised(th: dict | None) -> dict | None:
+def repriced(th: dict | None, closes: dict | None) -> tuple[dict | None, str]:
+    """The thesis with each scenario's total return recomputed at today's close instead of the analysis-date
+    priceRef.close: (impliedPrice + distributions) / close - 1, the same identity analyze.py validates.
+    The target prices are unchanged; only the entry price moves. Without a close the thesis is returned as is."""
+    close = (closes or {}).get((th or {}).get("ticker"))
+    grid = (th or {}).get("scenarioGrid") or []
+    if not close or not grid or any(s.get("impliedPrice") is None for s in grid):
+        return th, "ANALYSIS_DATE_PRICE"
+    new = [{**s, "impliedTotalReturn": (s["impliedPrice"] + (s.get("cumulativeDistributionsPerShare") or 0)) / close - 1}
+           for s in grid]
+    return {**th, "scenarioGrid": new, "repricedFrom": (th.get("priceRef") or {}).get("close"), "repricedAt": close}, \
+        "CURRENT_CLOSE"
+
+
+def gate_closes(ctx: dict) -> dict | None:
+    """Current closes for the ETF gate when the policy asks for it (allocation.priceBasis = CURRENT_CLOSE);
+    older policies keep the analysis-date gate so their recorded outputs replay unchanged."""
+    return ctx.get("prices") if ctx["alloc"].get("priceBasis") == "CURRENT_CLOSE" else None
+
+
+def scenario_annualised(th: dict | None, closes: dict | None = None) -> dict | None:
+    th, _ = repriced(th, closes)
     grid = {s["name"]: s for s in (th or {}).get("scenarioGrid") or []}
     if not {"bear", "base", "bull"} <= set(grid):
         return None
@@ -59,23 +80,26 @@ def scenario_annualised(th: dict | None) -> dict | None:
         "horizonMonths": grid["base"]["horizonMonths"]}
 
 
-def etf_reference(region: str, alloc: dict, theses: dict | None) -> tuple[float, str]:
+def etf_reference(region: str, alloc: dict, theses: dict | None, closes: dict | None = None) -> tuple[float, str]:
     """v2: the core ETF's own analysed base case (annualised); v1 or no ETF analysis: the stated assumption."""
     if "etfReference" in alloc:
         if alloc["etfReference"].get("forceFixed"):
             return alloc["etfReference"]["fallback"][region], "fixed (sensitivity)"
         core = alloc["core"][region]
-        sa = scenario_annualised((theses or {}).get(core))
+        sa = scenario_annualised((theses or {}).get(core), closes)
         if sa is not None:
             return sa["base"], f"{core} agent analysis base case"
         return alloc["etfReference"]["fallback"][region], "fallback assumption"
     return alloc["etfReferenceReturn"][region], "fixed assumption (v1)"
 
 
-def etf_comparison(th: dict | None, region: str, as_of: str, alloc: dict, theses: dict | None = None) -> dict:
+def etf_comparison(th: dict | None, region: str, as_of: str, alloc: dict, theses: dict | None = None,
+                   closes: dict | None = None) -> dict:
     """Base-case annualised return from the thesis's own computed scenarios against the ETF reference.
-    A thesis without computed scenarios cannot pass (text scenarios are not arithmetic)."""
-    ref, ref_src = etf_reference(region, alloc, theses)
+    A thesis without computed scenarios cannot pass (text scenarios are not arithmetic).
+    With closes, the candidate and the ETF are both repriced at those closes, so both sides share one date."""
+    ref, ref_src = etf_reference(region, alloc, theses, closes)
+    th, basis = repriced(th, closes)
     grid = {s["name"]: s for s in (th or {}).get("scenarioGrid") or []}
     if not {"bear", "base", "bull"} <= set(grid):
         return {"passes": False, "reason": "no computed scenario grid", "etfReference": ref, "etfReferenceSource": ref_src}
@@ -86,7 +110,7 @@ def etf_comparison(th: dict | None, region: str, as_of: str, alloc: dict, theses
     bear = annualised(grid["bear"]["impliedTotalReturn"], grid["bear"]["horizonMonths"])
     bull = annualised(grid["bull"]["impliedTotalReturn"], grid["bull"]["horizonMonths"])
     hurdle = ref + alloc["evidenceMargin"] + cost_pa
-    return {"passes": base >= hurdle, "etfReferenceSource": ref_src, "baseAnnualised": round(base, 4), "bearAnnualised": round(bear, 4),
+    return {"passes": base >= hurdle, "priceBasis": basis, "etfReferenceSource": ref_src, "baseAnnualised": round(base, 4), "bearAnnualised": round(bear, 4),
             "bullAnnualised": round(bull, 4), "horizonMonths": h, "etfReference": ref, "hurdle": round(hurdle, 4),
             "excessOverHurdle": round(base - hurdle, 4),
             "reason": "base case clears ETF reference + margin + amortised round trip" if base >= hurdle
@@ -187,7 +211,7 @@ def sizing_tier(th: dict | None, row: dict | None) -> str:
 
 def investment_comparison(t: str, region: str, ctx: dict) -> dict:
     if "matched" not in ctx:
-        return etf_comparison(ctx["theses"].get(t), region, ctx["asOf"], ctx["alloc"], ctx["theses"])
+        return etf_comparison(ctx["theses"].get(t), region, ctx["asOf"], ctx["alloc"], ctx["theses"], gate_closes(ctx))
     matched = ctx["matched"]
     months = matched["commonMonths"]
     experiment = ctx.get("economics", {})
@@ -457,7 +481,7 @@ def build_targets(region: str, capital: float, ctx: dict, held_direct: dict, pro
         promoted = t in promote and d.get("level") == 2
         if not promoted and (d.get("level") != 1 or d.get("action") not in ("BUY_ADD", "REENTER")):
             continue
-        cmp = etf_comparison(theses.get(t), region, ctx["asOf"], alloc, theses)
+        cmp = etf_comparison(theses.get(t), region, ctx["asOf"], alloc, theses, gate_closes(ctx))
         if not cmp["passes"]:
             rejected.append({"ticker": t, "action": "NOT_BOUGHT", "why": cmp["reason"], "etfComparison": cmp})
             continue
@@ -598,7 +622,7 @@ def etf_alternatives(region: str, ctx: dict) -> list[dict]:
         out = []
         for t in (["069500.KS"] if region == "KR" else ["SPY", "QQQ", "SPMO"]):
             th = ctx["theses"].get(t) or {}
-            sa = scenario_annualised(th)
+            sa = scenario_annualised(th, gate_closes(ctx))
             role = ("CORE" if t == a["core"][region] else "STRATEGY_SLEEVE" if t == "SPMO" else "ALTERNATIVE_NOT_HELD")
             out.append({"ticker": t, "role": role, "annualised": {k: round(v, 4) for k, v in sa.items()
                                                                 if k != "horizonMonths"} if sa else None,
