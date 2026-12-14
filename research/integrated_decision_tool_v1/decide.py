@@ -32,6 +32,18 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+# Inputs written outside the repository are named "../outputs/..." in manifests (the folder beside the clone).
+# INVESTMENT_PRIVATE_ROOT points those at a private folder instead, so private inputs never enter the public repo.
+PRIVATE_ROOT_ENV = "INVESTMENT_PRIVATE_ROOT"
+
+
+def resolve(rel) -> Path:
+    """A manifest path: repository-relative, or '../x' under $INVESTMENT_PRIVATE_ROOT when it is set."""
+    rel = str(rel)
+    private = os.environ.get(PRIVATE_ROOT_ENV)
+    if rel.startswith("../") and private:
+        return Path(private) / rel[3:]
+    return ROOT / rel
 
 _spec = importlib.util.spec_from_file_location(
     "apply_research_routes", ROOT / "research/investment_opportunities_v1/apply_research_routes.py")
@@ -158,11 +170,11 @@ def thesis_index(theses: dict, carry: dict, notes: dict) -> dict:
 def load_theses(m: dict) -> dict:
     """Thesis index for one manifest: prior reviews + corrections, then dated theses, then agent overlays
     (later overlays replace earlier entries for the same ticker)."""
-    inp = {k: (ROOT / v if v else None) for k, v in m["inputs"].items()}
+    inp = {k: (resolve(v) if v else None) for k, v in m["inputs"].items()}
     notes = json.loads(inp["economicNotes"].read_text())["notes"]
     idx = thesis_index(json.loads(inp["theses"].read_text()), json.loads(inp["carryover"].read_text()), notes)
     for rel in m.get("thesisOverlays", []):
-        for th in json.loads((ROOT / rel).read_text())["theses"]:
+        for th in json.loads(resolve(rel).read_text())["theses"]:
             prior = idx.get(th["ticker"])
             idx[th["ticker"]] = {**th, "priorStatus": (prior or {}).get("status")}
     for ticker, resolution in m.get("integratedReview", {}).get("adjudications", {}).items():
@@ -175,7 +187,7 @@ def load_theses(m: dict) -> dict:
                        "adjudication": resolution["reason"]}
     reconciliation = m["inputs"].get("factReconciliation")
     if reconciliation:
-        apply_fact_reconciliation(idx, parse(ROOT / reconciliation), m["asOf"])
+        apply_fact_reconciliation(idx, parse(resolve(reconciliation)), m["asOf"])
         if m.get("integratedReview"):
             for th in idx.values():
                 if "factReconciliation" not in th and th.get("scenarioGrid"):
@@ -241,7 +253,7 @@ def apply_fact_reconciliation(idx: dict, bundle: dict, as_of: str) -> None:
             raise ValueError(f"Unknown legacy condition: {ticker}")
         updated = old
         if review.get("revisedThesis"):
-            path = ROOT / review["revisedThesis"]
+            path = resolve(review["revisedThesis"])
             revised = next(th for th in parse(path)["theses"] if th["ticker"] == ticker)
             updated = {**old, **revised, "priorStatus": old.get("status"),
                        "revisedInputSha256": sha256(path)}
@@ -580,7 +592,7 @@ def economic_triage(fact: dict, thesis: dict | None) -> dict:
 
 def run(manifest_path: Path) -> dict:
     m = json.loads(manifest_path.read_text())
-    inp = {k: (ROOT / v if v else None) for k, v in m["inputs"].items()}
+    inp = {k: (resolve(v) if v else None) for k, v in m["inputs"].items()}
     source = inp.get("discoverySnapshot")
     shared = m.get("sharedReview")
     if (shared or m.get("requiresFullPopulation")) and (not source or not source.exists()):
@@ -712,7 +724,7 @@ def run(manifest_path: Path) -> dict:
         "schema": "integrated-decisions-v1", "asOf": m["asOf"],
         "evidenceClass": "RESEARCH_DECISIONS_NOT_TARGET_WEIGHTS_NOT_A_BACKTEST",
         "inputs": {**{key: {"path": os.path.relpath(p, ROOT), "sha256": sha256(p)} for key, p in inp.items() if p},
-                   **{f"thesisOverlay{i}": {"path": rel, "sha256": sha256(ROOT / rel)}
+                   **{f"thesisOverlay{i}": {"path": rel, "sha256": sha256(resolve(rel))}
                       for i, rel in enumerate(m.get("thesisOverlays", []))}},
         "signalDates": {"kr": k["signalDate"], "us": u["asOf"]},
         "counts": {"rows": len(rows), "kr": sum(r["region"] == "KR" for r in rows),

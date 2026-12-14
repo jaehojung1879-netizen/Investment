@@ -60,7 +60,8 @@ def test_missing_inputs_finds_nested_paths_outside_the_repository():
 def test_check_dates_and_due_falsifiers():
     assert RC.check_date("2027-01 (4Q26)") == "2027-01-01"
     assert RC.check_date("2026-12-17, 2027-03") == "2026-12-17"
-    assert RC.check_date("1Q27 실적 발표") is None
+    assert RC.check_date("1Q27 실적 발표") == "2027-05-15"
+    assert RC.check_date("매 분기") is None
     th = {"falsifiers": [
         {"id": "due", "checkAt": "2026-12-10", "observed": None, "threshold": 1, "comparator": "<"},
         {"id": "seen", "checkAt": "2026-12-10", "observed": 5, "observedDisclosedOn": "2026-12-11", "threshold": 1,
@@ -104,3 +105,34 @@ def test_refresh_manifest_runs_and_flags_the_crossed_falsifier(tmp_path):
     res2 = json.loads(out2.read_text())
     assert not any("PUBLIC_FACTS_CHANGED" in r["reasons"] for r in res2["rows"])
     assert res2["counts"] == res["counts"]
+
+
+def test_free_text_check_dates_become_schedules():
+    cases = {"매 분기 실적": ("QUARTERLY", None), "event-driven": ("EVENT", None), "매월 초": ("MONTHLY", None),
+             "2027년 1월 말": ("DATE", "2027-01-31"), "4Q26 실적": ("DATE", "2027-02-14"),
+             "매 분기 실적(다음은 2027년 2월 초)": ("QUARTERLY_FROM", "2027-02-01"),
+             "2027 1분기 실적발표부터 매 분기": ("QUARTERLY_FROM", "2027-05-15"), "추후": ("UNSCHEDULED", None)}
+    for text, (rule, on) in cases.items():
+        assert RC.check_schedule(text) == {"rule": rule, "on": on}, text
+    # a quarterly check written after the last results day is not due yet; one written before it is
+    after = RC.falsifier_schedule({"id": "a", "checkAt": "매 분기", "ruleEffectiveFrom": "2026-12-09"}, "2026-12-14")
+    before = RC.falsifier_schedule({"id": "b", "checkAt": "매 분기", "ruleEffectiveFrom": "2026-10-01"}, "2026-12-14")
+    assert (after["due"], after["lastDue"], after["nextDue"]) == (False, "2026-11-14", "2027-02-14")
+    assert before["due"] is True
+    seen = RC.falsifier_schedule({"id": "c", "checkAt": "매 분기", "ruleEffectiveFrom": "2026-10-01",
+                                  "observedDisclosedOn": "2026-11-20"}, "2026-12-14")
+    assert seen["due"] is False
+
+
+def test_private_inputs_resolve_outside_the_repository(tmp_path, monkeypatch):
+    rel = "../outputs/final-transition/theses-overlay-20261212-final-review.json"
+    monkeypatch.delenv(RC.DECIDE.PRIVATE_ROOT_ENV, raising=False)
+    assert RC.DECIDE.resolve(rel) == RC.DECIDE.ROOT / rel
+    monkeypatch.setenv(RC.DECIDE.PRIVATE_ROOT_ENV, str(tmp_path))
+    assert RC.DECIDE.resolve(rel) == tmp_path / "outputs/final-transition/theses-overlay-20261212-final-review.json"
+    assert RC.DECIDE.resolve("research/x.json") == RC.DECIDE.ROOT / "research/x.json"
+    target = tmp_path / "outputs/final-transition/theses-overlay-20261212-final-review.json"
+    target.parent.mkdir(parents=True)
+    target.write_text("{}")
+    m = {"thesisOverlays": [rel, "../outputs/missing.json"]}
+    assert [x["path"] for x in RC.missing_inputs(m)] == ["../outputs/missing.json"]

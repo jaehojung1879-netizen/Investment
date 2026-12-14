@@ -524,20 +524,20 @@ def build_targets(region: str, capital: float, ctx: dict, held_direct: dict, pro
 # ------------------------------------------------------------------------------------------ context & outputs
 def context(manifest_path: Path) -> dict:
     m = json.loads(manifest_path.read_text())
-    policy = json.loads((ROOT / m["inputs"]["policy"]).read_text())
+    policy = json.loads(DECIDE.resolve(m["inputs"]["policy"]).read_text())
     dec = json.loads((ROOT / m["output"] / "decisions.json").read_text())
-    prices = {t: v["close"] for t, v in json.loads((ROOT / m["inputs"]["prices"]).read_text())["closes"].items()}
-    k4 = {h["ticker"]: h for h in parse(ROOT / m["inputs"]["krGroupBook"])["holdings"]}
+    prices = {t: v["close"] for t, v in json.loads(DECIDE.resolve(m["inputs"]["prices"]).read_text())["closes"].items()}
+    k4 = {h["ticker"]: h for h in parse(DECIDE.resolve(m["inputs"]["krGroupBook"]))["holdings"]}
     FACT_CHECKS.clear()
     DECIDE.FACTS.clear()
     facts_day = m["asOf"] if m.get("integratedReview", {}).get("canonical") else None
-    DECIDE.FACTS.update(DECIDE.load_facts(ROOT / m["inputs"]["factChecks"] if m["inputs"].get("factChecks") else None, facts_day))
+    DECIDE.FACTS.update(DECIDE.load_facts(DECIDE.resolve(m["inputs"]["factChecks"]) if m["inputs"].get("factChecks") else None, facts_day))
     FACT_CHECKS.update(DECIDE.FACTS["checks"])
     matched = {}
     if m.get("integratedReview"):
         od = ROOT / m["output"]
         compare = _load("idt_matched_alloc", HERE / "compare.py")
-        closes = parse(ROOT / m["inputs"]["prices"])["closes"]
+        closes = parse(DECIDE.resolve(m["inputs"]["prices"]))["closes"]
         comparison = parse(od / "peer-comparison.json")
         if comparison["matched"] != compare.matched_cases(m, DECIDE.load_theses(m), closes):
             raise ValueError("Comparison output does not match the current input manifest")
@@ -736,7 +736,7 @@ def portfolio_comparison(state: dict, initial: float, ctx: dict) -> dict:
             payouts[horizon] += p.qty * (proceeds - tax)
         dates = sorted(payouts)
         joint[case] = annual_irr([-initial, *(payouts[x] for x in dates)], payment_months=dates)
-    funds = parse(ROOT / ctx["manifest"]["inputs"]["referenceFunds"])
+    funds = parse(DECIDE.resolve(ctx["manifest"]["inputs"]["referenceFunds"]))
     return {"netAnnualIRR": joint, "missingCashFlowPaths": missing, "months": int(months),
             "diagnosticPaths": [t for t, p in flows.items() if p.get("basis") == "DIAGNOSTIC_FLAT_EXTENSION"],
             "condition": "aligned shocks by scenario label; no estimated correlation, probability or drawdown",
@@ -797,7 +797,7 @@ def economic_stress(ctx: dict, event: dict) -> dict:
 
     if event["classification"] != "HYPOTHETICAL" or event["asOf"] != ctx["asOf"]:
         raise ValueError("Stress requires a hypothetical packet anchored to the decision date")
-    references = parse(ROOT / ctx["manifest"]["inputs"]["referenceHoldings"])["portfolios"]
+    references = parse(DECIDE.resolve(ctx["manifest"]["inputs"]["referenceHoldings"]))["portfolios"]
     out = {"event": event["id"], "asOf": ctx["asOf"], "classification": "HYPOTHETICAL", "runs": {}}
     for mode in ("priceOnly", "joint"):
         matched = stress_paths(ctx["matched"], event, ctx["asOf"], price_only=mode == "priceOnly")
@@ -1121,7 +1121,7 @@ def allocation_output(ctx: dict) -> dict:
             "stateAfter": res["state"].to_json()}
     prev = ctx["manifest"].get("previousPortfolio")
     if prev:
-        orders = json.loads((ROOT / prev["path"]).read_text())
+        orders = json.loads(DECIDE.resolve(prev["path"]).read_text())
         rb = {}
         for region, key, cap in (("KR", "krPrimaryPlans", prev["krCapital"]), ("US", "usEtfPlans", prev["usCapital"])):
             plan = next(p for p in orders[key] if p["capital"] == cap)
@@ -1131,7 +1131,7 @@ def allocation_output(ctx: dict) -> dict:
             rb[region] = rebalance_from(st, ctx, held_direct=kept)
         out["rebalanceFromPrevious"] = {"source": prev["path"], "note": prev["note"], **rb}
     if "matched" in ctx:
-        reference = parse(ROOT / ctx["manifest"]["inputs"]["referenceHoldings"])["portfolios"]
+        reference = parse(DECIDE.resolve(ctx["manifest"]["inputs"]["referenceHoldings"]))["portfolios"]
         out["rebalanceFromV5"] = {}
         out["matchedPortfolioComparison"] = {}
         if ctx.get("economics"):
@@ -1257,7 +1257,7 @@ def main(argv=None) -> None:
     od = ROOT / ctx["manifest"]["output"]
     out = allocation_output(ctx)
     if "matched" in ctx:
-        wide = parse(ROOT / ctx["manifest"]["inputs"]["sensitivityPolicy"])
+        wide = parse(DECIDE.resolve(ctx["manifest"]["inputs"]["sensitivityPolicy"]))
         alt_ctx = {**ctx, "policy": wide, "alloc": wide["allocation"]}
         alt = allocation_output(alt_ctx)
         out["sizingSensitivity"] = {key: alt[key] for key in (
