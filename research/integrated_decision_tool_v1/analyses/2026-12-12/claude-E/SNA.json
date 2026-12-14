@@ -1,0 +1,595 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "차량 정비 수요(차량 노후화, 복잡해지는 차량)와 기술자의 소득·신용 → 프랜차이즈 밴 판매(sell-through) → 프랜차이즈가 재고를 쌓거나 줄이는 결정(sell-in, Tools Group 매출) → Tools 마진(2026년 3분기 18.0%, 전년 21.7%) → 할부채권 증가와 금융이익 → 연결 EPS → 배당(분기 2.75달러)과 자사주 매입(2026년 1~3분기 2.784억 달러) → 주주. 2026년 3분기에는 이 사슬의 셋째 고리가 끊겼다. 경유 가격이 약 40% 급등하자 프랜차이즈가 현금을 지키려고 재고를 줄였고, Tools 매출이 4.715억 달러로 전년 5.06억 달러보다 6.8% 줄었다. 경영진은 밴에서 기술자에게 파는 매출은 전년보다 소폭 늘었다고 했다.",
+  "changesVsPrior": "이전 판단(priorThesis) 없음. 첫 분석이다.",
+  "cluster": "US industrial tools / auto repair aftermarket (consumer credit-linked)",
+  "conditions": [
+   {
+    "by": "2027-01-15",
+    "text": "Tools Group 3분기 유기적 매출 −7.0%는 2차 원천(실적 요약)에서 가져왔다. 보도자료 원문의 세그먼트 유기적 증감 표에서 이 수치를 확인해야 한다. 총매출 감소 −6.8%는 primary 원천으로 확인했다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02-10",
+    "text": "Q4 2026 실적(2027년 2월 초 예상): Tools Group 유기적 매출이 −5%보다 나은지, 금융 제외 영업이익률이 20% 이상인지 확인한다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02-28",
+    "text": "Financial Services 할부채권의 연체·대손 추이를 확인한다. 2026 10-K 공시가 대상이다.",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 17.0,
+   "metric": "희석 EPS (연결, Financial Services 포함)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 20.3,
+   "requiredToMatchEtf": "SPY 24개월 기준 시나리오 +8.4%를 따라잡으려면 2028년 말 가격과 누적 배당 23.3달러의 합이 374.0달러가 돼야 한다. 2028년 말 NTM(FY2029) EPS가 필요한 수준은 배수에 따라 다르다. forward 16배면 21.9달러(FY2026 19.4달러 대비 연 4.2% 성장), 오늘 배수 17배를 유지하면 20.6달러(연 약 2%), 15배로 낮아지면 23.4달러(연 약 6.4%)가 필요하다. 최근 3년 EPS 성장률은 거의 0%였다(FY2024 19.51 → FY2025 19.19 → FY2026E 19.42). 따라서 지금 가격은 성장 재개를 일부 반영하고 있다."
+  },
+  "currentState": "2026년 3분기(2026-10-03 종료): 매출 11.837억 달러(−0.6%, 유기적 −2.8%, 인수 효과 +2,560만 달러), 희석 EPS 4.64달러, 금융 제외 영업이익률 21.0%. RS&I 마진은 25.5%로, 전년 30.4%에는 법적 합의금 효과 480bp가 들어 있었다. Financial Services 영업이익은 6,830만 달러였다. 1~3분기 누적 EPS는 14.30달러로 전년 14.24달러와 비슷하다. TTM EPS는 14.30+4.94(2025년 4분기)=약 19.24달러다. 1~3분기 OCF는 8.879억 달러로 전년 8.136억 달러보다 늘었다. 현금은 16.70억 달러, 총차입은 12.05억 달러다. 2026-11-06에 배당을 12.7% 올려 분기 2.75달러로 정했다(2026-12-10 지급). 실적 발표 뒤 주가는 하락했고 경영진은 가이던스를 내지 않았다. 컨센서스 FY2026 EPS는 약 19.42달러(2026-11-14, 14명)다.",
+  "cyclePosition": "MID",
+  "dilutionAndReinvestment": "희석 주식 수는 2026년 3분기 52.4M(전년 52.9M)으로, 자사주 매입이 연 약 1% 순감을 만든다. 주식보상은 크지 않다. capex는 2026년 약 1억 달러(가이던스)로 매출의 약 2%다. 성장을 위한 재투자는 주로 할부채권 확대(금융 부문 자본)와 소규모 인수(2026년 3분기 인수 효과 +2,560만 달러)다. 시나리오 EPS의 주식 수 감소 효과는 연 약 1%만 반영했고, 자사주 매입 금액은 분배금에 넣지 않았다.",
+  "discovery": {
+   "routes": [
+    "US_PROFITABILITY",
+    "US_VALUE"
+   ],
+   "whyDiscovered": "수익성 경로: 영업이익률 24.9%(산업 내 84 백분위)는 영업이익 13.11억 달러를 매출 52.65억 달러로 나눈 값이다. 여기에는 마진이 높은 Financial Services(분기 영업이익 약 6,800만 달러, 연 약 2.7억 달러, 영업이익의 약 20%)가 들어 있어, 순수 제조 마진보다 높게 나온다. 회사 기준 금융 제외 영업이익률은 21.0%(2026년 3분기)다. TTM은 2025년 3분기의 법적 합의금(0.31달러/주)이 빠진 기간이라 일회성 왜곡은 작다. 가치 경로: 이익수익률 5.49%(산업 내 82 백분위)는 순이익 10.11억 달러를 시가총액 184억 달러(2026-12-07 가격 357.18달러)로 나눈 값이다. 12-11 가격 345.05달러로 다시 계산하면 약 5.7%다. FCF 수익률 5.8%(80 백분위)는 OCF−capex 기준이다. 할부채권 증가가 투자활동에 있어서 주주에게 돌아가는 현금보다 약간 높게 측정될 수 있다. 이익변화/시가총액이 −0.02%(16 백분위)라는 점은 이익이 3년째 정체됐다는 뜻이다. 즉 이 종목은 '수익성은 높지만 이익이 자라지 않는 회사'로 발견됐다. 순위는 분석할 이유이지 매수할 이유가 아니다."
+  },
+  "evidenceSufficiency": "SUFFICIENT",
+  "expectationGap": "시장은 3분기 미스 뒤 'turbulence'라는 경영진 표현과 가이던스 부재에 반응해 주가를 낮췄다(2026-12-07 357.18달러 → 12-11 345.05달러). 그래도 배수는 역사 평균보다 높은 17배 근처다. 경영진 설명대로 기술자 수요(밴 sell-through)가 유지되고 재고만 줄인 것이라면, 2027년 상반기 Tools 반등이 기대 차이를 만든다. 반대로 재고 조정이 기술자의 신용 악화로 번지면 금융 손실과 Tools 하락이 겹친다. 이 위험은 지금 가격에 충분히 들어 있지 않다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02 (Q4 2026 실적)",
+    "comparator": "<",
+    "id": "SNA-F1",
+    "metric": "Tools Group 유기적 매출 증가율(분기, 전년 대비)",
+    "observed": -7.0,
+    "observedDisclosedOn": "2026-10-22",
+    "observedPeriodEnd": "2026-10-03",
+    "onCross": "REVIEW",
+    "source": "Snap-on 분기 실적 보도자료(8-K)",
+    "threshold": -5.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02 (Q4 2026 실적)",
+    "comparator": "<",
+    "id": "SNA-F2",
+    "metric": "금융 제외 영업이익률(분기)",
+    "observed": 21.0,
+    "observedDisclosedOn": "2026-10-22",
+    "observedPeriodEnd": "2026-10-03",
+    "onCross": "REVIEW",
+    "source": "Snap-on 분기 실적 보도자료(8-K)",
+    "threshold": 20.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02 (Q4 2026 실적)",
+    "comparator": "<",
+    "id": "SNA-F3",
+    "metric": "Financial Services 영업이익(분기)",
+    "observed": 68.3,
+    "observedDisclosedOn": "2026-10-22",
+    "observedPeriodEnd": "2026-10-03",
+    "onCross": "REVIEW",
+    "source": "Snap-on 분기 실적 보도자료(8-K)",
+    "threshold": 60.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD millions"
+   },
+   {
+    "checkAt": "2028-02",
+    "comparator": "<",
+    "id": "SNA-F4",
+    "metric": "FY2027 희석 EPS",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Snap-on 연간 실적(8-K/10-K)",
+    "threshold": 18.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "재고 조정이 끝나면 2027년 Tools 매출이 낮은 기저 덕분에 반등한다. EPS 20달러대를 확인하면 지금 배수가 유지될 수 있다.",
+   "24": "기준 시나리오는 총수익 +10.2%로 SPY 기준(+8.4%)보다 약 1.8%p 높다. 하방은 −21.9%로 SPY 하방(−8.9%)보다 13%p 나쁘다. 위험 대비 우위가 얇다.",
+   "36": "배당이 연 8~13% 늘고 자사주 매입이 이어져 주주 현금 흐름은 안정적이다. 다만 매출 성장이 연 2~3%를 넘지 못하면 배수가 15배 쪽으로 돌아가 수익이 지수와 비슷해진다.",
+   "6": "2027년 2월 4분기 실적과 4월 1분기 실적에서 Tools 재고 조정이 끝나는지가 주가를 좌우한다. 방향은 판단하기 어렵다. 배당 수익률은 약 3.2%다.",
+   "60": "브랜드, 밴 채널, 진단 데이터라는 해자는 유지될 가능성이 높다. 차량 전동화로 공구와 진단 수요가 바뀌는 것이 장기 변수다. 장기 보유 근거는 있지만, 지수 대비 초과 수익은 진입 배수에 크게 좌우된다."
+  },
+  "industryMethod": "GENERIC를 산업재(공구·진단장비)와 금융 자회사가 결합한 구조에 맞게 조정했다. 연결 희석 EPS에 forward P/E를 곱한다. 이 EPS에는 Financial Services 영업이익(분기 약 6,800만 달러)이 들어 있다. 금융 자회사 차입금(총차입 12.05억 달러)은 할부채권 18.58억 달러와 계약채권 5.35억 달러를 조달하는 영업 부채로 본다. 그래서 순현금을 따로 더하지 않고 netCashPerShare=null로 둔다. 금융이익을 이미 EPS에 넣었으므로, 현금에서 차입을 뺀 약 4.65억 달러(주당 약 8.9달러)를 더하면 금융 부문을 두 번 세게 된다. 잉여현금은 OCF−capex로 보되, 할부채권 순증가분이 투자활동에 있다는 점을 함께 적었다.",
+  "industryStructure": "전문가용 공구 시장은 과점이다. Snap-on, Matco(Fortive에서 분할된 Vontier 계열), Mac Tools(SWK), Cornwell이 밴 채널을 나눠 갖는다. 대형 소매점과 인터넷 채널은 가격 경쟁을 하지만, 밴 채널은 신용 공급과 방문 서비스로 차별화된다. 진단·수리정보는 OEM 데이터 접근이 진입장벽이다. C&I는 경쟁이 더 치열하지만 2026년 3분기 마진이 18.5%로 개선됐다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "산업 내 E/P와 FCF/P가 80 백분위권이지만, #406에 따르면 같은 산업 안에서 싼 종목을 고르는 것은 수익을 정렬하지 못했다(−0.20pp). 그래서 이 순위를 매수 근거로 쓰지 않았고, 상태를 SUPPORT가 아닌 OBSERVE로 두는 데 반영했다. codex PRICE_REQUIRED_OPERATING_CASH에 따라 가격이 요구하는 이익을 역산했다. 2028년 말 NTM EPS 21.9달러(16배 기준, 연 4.2% 성장)가 필요한데, 최근 3년 실적 성장률 약 0%와 비교했다. FCF 수익률은 금융 할부채권 증가를 빼야 한다는 단서를 shareholderCash에 적었다. 실패 조건 '가치 함정(현금 감소)'은 해당하지 않는다고 판단했다. 1~3분기 OCF가 8.879억 달러로 전년 8.136억 달러보다 늘었기 때문이다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "'현재 수준은 미래 수준이 아니다'라는 원칙을 적용했다. 패킷의 24.9% 영업이익률을 그대로 쓰지 않고, 금융을 제외한 21.0%로 사슬(밴 sell-through → 프랜차이즈 재고 → Tools 매출 → 마진 → 금융이익 → 배당·자사주)을 다시 그렸다. 그 결과 cyclePosition을 ABOVE_MID가 아닌 MID로 두었다. 약세 시나리오는 마진 19~20%로 정상화했고, 기준 시나리오는 22% 회복만 가정해 2025년 3분기 23.4%로의 완전 회복은 넣지 않았다. 반증 조건 F2(금융 제외 마진 20% 미만)와 F3(금융이익)을 추가했다. '이익이 주주에게 도달하는가'도 확인했다. capex는 매출의 약 2%이고, 배당과 자사주 매입이 FCF의 약 88%다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "기준 시나리오는 확률 기대값이 아니라 가장 가능성 높은 경로로 썼다. 배수는 17배에서 16배로 낮췄기 때문에 기준 수익(+10.2%) 가운데 배수 확대로 나온 부분은 0이다. 이로써 실패 조건 '수익 대부분이 배수 확대'는 피했다. 2차 원천 EPS 4.96달러는 공시 원문 4.64달러로 바로잡아, 실패 조건 '2차 언론 수치를 공시가 반박'에도 대응했다. 기준 수익이 SPY보다 1.8%p 높을 뿐이고 하방은 13%p 더 깊다. 이 ETF 비교 기준을 넘기에 충분하지 않아 비중 단계는 0(관찰)으로 정했다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "Snap-on은 프랜차이즈 밴(Tools Group)으로 정비 기술자에게 고가 공구를 팔고, 그 구매를 자체 금융(Financial Services, 할부 이자율이 높음)으로 지원한다. 진단기, 정보 소프트웨어, 정비소 장비(RS&I)와 항공·국방·에너지 같은 critical industries 공구(C&I)도 판다. 기술자에게 매주 직접 방문하는 판매·신용 관계, 브랜드, 그리고 공구·진단·데이터를 묶은 판매 구조가 높은 마진을 만든다. 영업이익률(금융 제외)은 2025년 3분기 23.4%, 2026년 3분기 21.0%였다.",
+  "name": "Snap-on Incorporated",
+  "nextEvent": {
+   "date": "2027-02-04",
+   "event": "Q4·FY2026 실적 발표(예상일, 미확정)"
+  },
+  "peerComparison": "같은 공구 산업의 Stanley Black & Decker(SWK)와 비교했다. SWK는 약 101.55달러(2026-12-10, 2차 원천)이고, 2026년 조정 EPS 가이던스는 5.95~6.25달러(중간 6.10달러)다. 이 가이던스에는 3분기 관세 환급 약 0.67달러가 들어 있다. 환급을 넣으면 P/E는 약 16.6배, 빼면(약 5.43달러) 약 18.7배다. SNA는 FY2026E 19.42달러 기준 17.8배다. 관세 환급을 뺀 경상 기준으로 보면 SNA가 약간 싸거나 비슷하다. 영업 품질은 SNA가 분명히 낫다. SNA는 금융 제외 영업이익률 21%, 순현금성 자산(현금이 차입을 넘음), 17년 연속 배당 인상을 갖췄다. SWK는 마진이 한 자릿수 후반에서 10%대 초반이고, 부채가 많으며 구조조정 중이다. 반면 SWK는 유기적 성장 +4%(2026년 3분기)로 SNA(−2.8%)보다 앞서고 자체 개선 여지가 크다. 패킷 동종 NDSN(E/P 3.0%)과 ROL(2.9%)에 비해 SNA의 E/P 5.5%는 높다. 하지만 이들은 산업이 달라 같은 산업 비교로 쓰지 않았다. 결론적으로 SNA는 품질 대비 합리적인 가격이지만 성장이 약해, 같은 산업 안에서도 '싸서 사는' 근거는 약하다.",
+  "priceRef": {
+   "close": 345.05,
+   "currency": "USD",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "345.05달러는 FY2026E EPS 19.42달러의 17.8배, FY2027 추정 20.3달러의 약 17배다. 이 회사의 장기 평균 P/E는 약 15배(trailing, 10년)다. 지금 가격이 정당하려면 Tools Group 재고 조정이 2027년 상반기에 끝나야 한다. 그 뒤 금융 제외 영업이익률이 22~23%로 돌아오고, EPS가 연 4~5%씩 늘어야 한다(자사주 매입 효과 약 1%p 포함). 평균 배수로 돌아가지 않는다는 가정도 함께 들어 있다.",
+  "risks": [
+   "기술자 신용 악화: 할부채권 18.58억 달러와 계약채권 5.35억 달러에서 대손이 늘 수 있다. 이 경우 금융이익과 Tools 판매가 함께 줄어든다.",
+   "프랜차이즈 재고 조정이 길어지거나 프랜차이즈 재무 상태가 나빠지는 경우. 경유·운영비 충격이 다시 올 수 있다.",
+   "2024~2026년 매출 정체가 구조적일 가능성이 있다. 경쟁 밴(Matco, Mac)과 온라인 채널의 압력, 차량 전동화에 따른 공구 수요 변화가 원인일 수 있다.",
+   "역사 평균보다 높은 배수(17배)가 평균(15배)으로 돌아가는 위험이 있다. 이것만으로 주가가 약 −12% 움직인다.",
+   "경영진이 가이던스를 주지 않아 분기 실적 미스가 생기면 변동성이 크다(2026년 3분기 EPS 4.64달러, 컨센서스 약 4.91달러)."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "경유와 기술자 신용 부담이 이어져 프랜차이즈 재고 조정이 2027년 내내 계속된다고 본다. 금융 부문 대손이 늘고 금융 제외 영업이익률이 19~20%로 낮아진다. EPS는 TTM 19.24달러 근처에서 정체한다. 배당은 작은 인상만 한다(분기 2.75 → 2.85달러).",
+    "cumulativeDistributionsPerShare": 22.5,
+    "horizonMonths": 24,
+    "impliedPrice": 247.0,
+    "impliedTotalReturn": -0.219,
+    "metric": "희석 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 19.0,
+    "multiple": 13.0,
+    "multipleBasis": "trailing 10년 평균 약 15배(FullRatio, 2025-07) 범위의 하단이다. 신용 위기·경기 침체기의 forward P/E 12~13배를 근거로 했다. forward 정의와 같은 이력은 확보하지 못했다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "Tools 재고 조정은 2027년 상반기에 끝난다. 금융 제외 영업이익률은 22%대로 회복한다. EPS는 FY2026 19.4 → FY2027 20.2 → FY2028 21.2 → FY2029 22.3달러로 연 약 4.7% 늘며, 이 중 자사주 매입 효과가 약 1%다. 배당은 2027년 3회 2.75달러, 2027-11 인상 후 2.97달러 4회, 2028-11 인상 후 3.21달러 1회로 합계 23.3달러다.",
+    "cumulativeDistributionsPerShare": 23.3,
+    "horizonMonths": 24,
+    "impliedPrice": 356.8,
+    "impliedTotalReturn": 0.102,
+    "metric": "희석 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 22.3,
+    "multiple": 16.0,
+    "multipleBasis": "지금 forward 약 17배(345.05/FY2027E 20.3달러)와 trailing 5년 평균 15.6배(Public.com, 2026-04) 사이다. 배수를 높이지 않고 1배 낮췄다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "Tools가 반등하면서 기저효과로 강한 성장이 나온다. C&I의 critical industries(2026년 3분기 유기적 +7.4%)가 계속 성장한다. 금융 제외 영업이익률은 23.5%로 오른다. EPS는 연 약 8% 늘며, 이는 WallStreetZen의 2028 컨센서스 24.03달러를 1년 늦춘 수준이다.",
+    "cumulativeDistributionsPerShare": 24.0,
+    "horizonMonths": 24,
+    "impliedPrice": 441.0,
+    "impliedTotalReturn": 0.348,
+    "metric": "희석 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 24.5,
+    "multiple": 18.0,
+    "multipleBasis": "2024~2026년 실제 forward 범위의 상단(약 17~18배)을 썼다. Chartmill의 현재 forward 17.26배도 참고했다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 1073.5,
+   "basis": "패킷 ocfTtm 1,156.0 − capex 82.5. 주식보상 차감 전 값이다. Snap-on의 할부채권 증가는 투자활동에 잡혀 이 값에서 빠져 있다. 최근 할부채권이 거의 늘지 않아 차이는 작지만, 대출이 늘어나는 해에는 주주에게 돌아가는 현금이 이보다 적다. 배당은 연 11.0달러×약 52.2백만 주=약 5.7억 달러, 자사주 매입은 연 환산 약 3.7억 달러다.",
+   "metric": "OCF − capex (TTM)",
+   "unit": "USD millions"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-10-22",
+    "publisher": "Snap-on / SEC EDGAR",
+    "title": "Snap-on Announces Third Quarter 2026 Results (8-K Ex.99)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000091440/000009144026000169/q32026pressreleaseforpress.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-10-22",
+    "publisher": "Snap-on / SEC EDGAR",
+    "title": "Snap-on Form 10-Q for period ended 2026-10-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000091440/000009144026000172/sna-20261003.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-02-05",
+    "publisher": "Snap-on / SEC EDGAR",
+    "title": "Snap-on Announces Fourth Quarter and Full Year 2025 Results (8-K Ex.99)",
+    "url": "https://www.sec.gov/Archives/edgar/data/91440/000009144026000008/q42025pressreleaseforpress.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-06",
+    "publisher": "Business Wire (company release)",
+    "title": "Snap-on Raises Dividend 12.7%",
+    "url": "https://www.morningstar.com/news/business-wire/20261106146262/snap-on-raises-dividend-127"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-04",
+    "publisher": "Stanley Black & Decker / SEC EDGAR",
+    "title": "Stanley Black & Decker Reports 3Q 2026 Results (8-K Ex.99.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000093556/000009355626000036/ex991q32026.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-22",
+    "publisher": "24/7 Wall St.",
+    "title": "Snap-on Q3 2026: Diesel prices dent Tools Group, both metrics miss",
+    "url": "https://247wallst.com/cards/snap-on-q3-2026-earnings-sna-01m5hk4f7tzbar5xzgf0jtqn3m"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-22",
+    "publisher": "Longbridge",
+    "title": "Snap-on Q3 2026 Earnings Call Transcript",
+    "url": "https://longbridge.com/en/news/302746302"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026 (스냅샷 날짜 불명)",
+    "publisher": "Yahoo Finance",
+    "title": "SNA Analysis (EPS estimates)",
+    "url": "https://finance.yahoo.com/quote/SNA/analysis/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-14",
+    "publisher": "Chartmill",
+    "title": "SNAP-ON INC (SNA) Earnings & Revenue Estimates",
+    "url": "https://www.chartmill.com/stock/quote/SNA/estimates"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026 (날짜 불명)",
+    "publisher": "WallStreetZen",
+    "title": "SNA stock forecast",
+    "url": "https://www.wallstreetzen.com/stocks/us/nyse/sna/stock-forecast"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2025-07",
+    "publisher": "FullRatio",
+    "title": "Snap-on PE ratio (10-year average)",
+    "url": "https://fullratio.com/stocks/nyse-sna/pe-ratio"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-04",
+    "publisher": "Public.com",
+    "title": "Snap-on P/E ratio (5-year average)",
+    "url": "https://public.com/stocks/sna/pe-ratio"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-10",
+    "publisher": "FinancialContent",
+    "title": "Stanley Black & Decker quote",
+    "url": "https://markets.financialcontent.com/newsok/quote?Symbol=NY%3ASWK"
+   }
+  ],
+  "status": "OBSERVE",
+  "strengtheners": [
+   "4분기 또는 2027년 1분기에 Tools Group 유기적 성장률이 0% 이상으로 돌아오고, 경영진이 프랜차이즈 재고 조정이 끝났다고 확인하는 경우.",
+   "금융 제외 영업이익률이 22% 이상으로 회복하는 경우(RS&I의 일회성 제외 마진 회복 포함).",
+   "C&I critical industries의 성장이 이어지고 C&I 마진이 18% 이상으로 유지되는 경우.",
+   "주가가 300달러 아래로 내려 FY2027E 대비 15배 근처가 되는 경우. 그러면 지금 이익만으로도 ETF 대비 우위가 커진다."
+  ],
+  "structuralVsCyclical": "구조적 요인: 2020년 이후 금융 제외 영업이익률이 20~23%대로 오른 것은 RCI(가격·원가 개선)와 제품 믹스 때문이고, 대부분 구조적으로 본다. 경기적 요인: 기술자의 신용과 소비 여력, 프랜차이즈 재고 사이클, 경유 같은 운영비 충격이 Tools 매출을 분기 단위로 흔든다. 2026년 3분기 이익 하락(희석 EPS 4.64달러, 전년 5.02달러에서 일회성 0.31달러를 빼면 4.71달러)은 주로 경기·재고 요인이다. 다만 2024~2026년 3년 동안 매출이 거의 늘지 않았다(2025년 +0.8%). 성장 둔화가 구조적일 가능성도 배제할 수 없다.",
+  "ticker": "SNA",
+  "uncertainty": "1) FY2027 컨센서스 EPS 20.3달러는 내 추정이다. 3분기 미스 이전 컨센서스는 21.07~21.50달러였고(Yahoo, Barchart, WallStreetZen, 일부 날짜 불명), 미스 뒤 하향폭을 원천으로 확인하지 못했다. 그래서 현재 forward 배수 17.0배에는 ±0.5배 오차가 있다. 2) forward P/E의 역사 범위는 trailing 평균(10년 약 15배, 5년 15.6배)으로 대신했다. 같은 정의의 forward 이력은 없다. 3) Tools Group 유기적 −7.0%는 2차 원천 수치다. 4) 할부채권 연체율과 대손충당금 추이는 이번에 확인하지 않았다. 5) 자사주 매입 주식 수와 잔여 한도는 보도자료에 없다. 6) 2차 원천 일부가 3분기 EPS를 4.96달러로 보도했으나, 공시 원문(4.64달러)으로 바로잡았다. 7) SWK 가격(101.55달러, 2026-12-10)은 2차 원천이다. 2026년 SWK 관세 환급 효과는 3분기 0.67달러만 확인했다. 8) 패킷 매출 52.65억 달러와 영업이익 13.11억 달러는 Financial Services 수익과 이익을 포함한 값으로 보인다. 금융 제외 매출(FY2025 47.43억 달러)과는 정의가 다르다.",
+  "validUntil": "2027-02-15",
+  "valueWithoutRerating": "오늘의 forward 배수 17.0배를 유지하면, 기준 EPS 22.3달러×17=379.1달러와 배당 23.3달러를 더해 24개월 총수익이 +16.6%다. SPY 기준 +8.4%보다 약 8.2%p 높다. 반대로 이익이 TTM 19.24달러에 머물고 배수만 유지되면, 19.24×17=327.1달러와 배당 23.3달러로 +1.6%가 되어 SPY보다 낮다. 배수 확대 없이 ETF를 이기려면 EPS가 연 약 2% 이상 다시 자라야 한다. 이 회사의 매력은 배수가 아니라 이익 성장 재개에 달려 있다.",
+  "versusAlternatives": "SPY(+8.4% / −8.9% / +18.8%), QQQ(+9.0% / −11.3% / +24.7%), SPMO(+6.9% / −10.3% / +16.9%)와 같은 24개월로 비교했다. SNA는 기준 +10.2%로 SPY보다 약 1.8%p 높지만, 하방은 −21.9%로 훨씬 깊고 상방(+34.8%)은 넓다. 이 사용자는 SPY 70%와 SPMO 20%를 이미 갖고 있어 SNA를 간접적으로 약 0.03%(시가총액 184억 달러 비중) 보유한다. 직접 편입하면 공구·정비 애프터마켓과 소비자 신용 위험에 따로 노출된다. 같은 산업에서 SNA는 SWK보다 마진과 재무 품질이 우월하다. 하지만 배수가 비슷하거나 약간 낮을 뿐이고, 성장은 3년째 거의 없다. 기준 시나리오의 작은 초과 수익은 단일 종목 위험을 보상하기에 부족하다. Tools 회복이나 가격 하락이 확인될 때 다시 판단할 대상이다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "7efce0d6d011a21e3499971ef4c20cd66949134b3b5c1ec719f0afee5dcbafb7",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires; found by the value route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level; found by the profitability route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "SPY",
+    "QQQ",
+    "SPMO"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.08398524525354756,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.08867621440284718,
+     "bull": 0.18823653732558865,
+     "months": 24,
+     "ticker": "SPY"
+    },
+    {
+     "base": 0.09035080351646141,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.113281489789891,
+     "bull": 0.24730569051249252,
+     "months": 24,
+     "ticker": "QQQ"
+    },
+    {
+     "base": 0.0692715458264167,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.10279386035648413,
+     "bull": 0.16878315083938034,
+     "months": 24,
+     "ticker": "SPMO"
+    },
+    {
+     "base": 0.033575,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.017,
+     "bull": 0.0425,
+     "months": 24,
+     "ticker": "CASH_USD"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "PROFITABILITY",
+     "events": [],
+     "route": "US_PROFITABILITY",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "operatingMargin",
+       "scope": "industry"
+      }
+     ]
+    },
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "US_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "earningsYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "GENERIC",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 345.05,
+    "currency": "USD",
+    "date": "2026-12-11",
+    "source": "yahoo chart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 30000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "SPY",
+      "weight": 0.700592
+     },
+     {
+      "ticker": "SPMO",
+      "weight": 0.199844
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "7efce0d6d011a21e3499971ef4c20cd66949134b3b5c1ec719f0afee5dcbafb7",
+  "industryMethod": "GENERIC",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "Snap-on Incorporated",
+  "priceRef": {
+   "close": 345.05,
+   "currency": "USD",
+   "date": "2026-12-11",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v5",
+  "ticker": "SNA"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records/SNA.json",
+  "fullRecordSha256": "58b82f2c423f4e9cab057bf9b94836b4de2c2ba989bf3da77e760abe603a5f5e",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "8170fc2b9d9f21890d069683980507110e7df00d1f1f2b9ecf80476774077dd6",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\n \"ticker\": \"SNA\",\n \"name\": \"Snap-on Incorporated\",\n \"asOf\": \"2026-12-12\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-11\", \"close\": 345.05, \"currency\": \"USD\"},\n \"industryMethod\": \"GENERIC를 산업재(공구·진단장비)와 금융 자회사가 결합한 구조에 맞게 조정했다. 연결 희석 EPS에 forward P/E를 곱한다. 이 EPS에는 Financial Services 영업이익(분기 약 6,800만 달러)이 들어 있다. 금융 자회사 차입금(총차입 12.05억 달러)은 할부채권 18.58억 달러와 계약채권 5.35억 달러를 조달하는 영업 부채로 본다. 그래서 순현금을 따로 더하지 않고 netCashPerShare=null로 둔다. 금융이익을 이미 EPS에 넣었으므로, 현금에서 차입을 뺀 약 4.65억 달러(주당 약 8.9달러)를 더하면 금융 부문을 두 번 세게 된다. 잉여현금은 OCF−capex로 보되, 할부채권 순증가분이 투자활동에 있다는 점을 함께 적었다.\",\n \"mechanism\": \"Snap-on은 프랜차이즈 밴(Tools Group)으로 정비 기술자에게 고가 공구를 팔고, 그 구매를 자체 금융(Financial Services, 할부 이자율이 높음)으로 지원한다. 진단기, 정보 소프트웨어, 정비소 장비(RS&I)와 항공·국방·에너지 같은 critical industries 공구(C&I)도 판다. 기술자에게 매주 직접 방문하는 판매·신용 관계, 브랜드, 그리고 공구·진단·데이터를 묶은 판매 구조가 높은 마진을 만든다. 영업이익률(금융 제외)은 2025년 3분기 23.4%, 2026년 3분기 21.0%였다.\",\n \"chain\": \"차량 정비 수요(차량 노후화, 복잡해지는 차량)와 기술자의 소득·신용 → 프랜차이즈 밴 판매(sell-through) → 프랜차이즈가 재고를 쌓거나 줄이는 결정(sell-in, Tools Group 매출) → Tools 마진(2026년 3분기 18.0%, 전년 21.7%) → 할부채권 증가와 금융이익 → 연결 EPS → 배당(분기 2.75달러)과 자사주 매입(2026년 1~3분기 2.784억 달러) → 주주. 2026년 3분기에는 이 사슬의 셋째 고리가 끊겼다. 경유 가격이 약 40% 급등하자 프랜차이즈가 현금을 지키려고 재고를 줄였고, Tools 매출이 4.715억 달러로 전년 5.06억 달러보다 6.8% 줄었다. 경영진은 밴에서 기술자에게 파는 매출은 전년보다 소폭 늘었다고 했다.\",\n \"industryStructure\": \"전문가용 공구 시장은 과점이다. Snap-on, Matco(Fortive에서 분할된 Vontier 계열), Mac Tools(SWK), Cornwell이 밴 채널을 나눠 갖는다. 대형 소매점과 인터넷 채널은 가격 경쟁을 하지만, 밴 채널은 신용 공급과 방문 서비스로 차별화된다. 진단·수리정보는 OEM 데이터 접근이 진입장벽이다. C&I는 경쟁이 더 치열하지만 2026년 3분기 마진이 18.5%로 개선됐다.\",\n \"structuralVsCyclical\": \"구조적 요인: 2020년 이후 금융 제외 영업이익률이 20~23%대로 오른 것은 RCI(가격·원가 개선)와 제품 믹스 때문이고, 대부분 구조적으로 본다. 경기적 요인: 기술자의 신용과 소비 여력, 프랜차이즈 재고 사이클, 경유 같은 운영비 충격이 Tools 매출을 분기 단위로 흔든다. 2026년 3분기 이익 하락(희석 EPS 4.64달러, 전년 5.02달러에서 일회성 0.31달러를 빼면 4.71달러)은 주로 경기·재고 요인이다. 다만 2024~2026년 3년 동안 매출이 거의 늘지 않았다(2025년 +0.8%). 성장 둔화가 구조적일 가능성도 배제할 수 없다.\",\n \"currentState\": \"2026년 3분기(2026-10-03 종료): 매출 11.837억 달러(−0.6%, 유기적 −2.8%, 인수 효과 +2,560만 달러), 희석 EPS 4.64달러, 금융 제외 영업이익률 21.0%. RS&I 마진은 25.5%로, 전년 30.4%에는 법적 합의금 효과 480bp가 들어 있었다. Financial Services 영업이익은 6,830만 달러였다. 1~3분기 누적 EPS는 14.30달러로 전년 14.24달러와 비슷하다. TTM EPS는 14.30+4.94(2025년 4분기)=약 19.24달러다. 1~3분기 OCF는 8.879억 달러로 전년 8.136억 달러보다 늘었다. 현금은 16.70억 달러, 총차입은 12.05억 달러다. 2026-11-06에 배당을 12.7% 올려 분기 2.75달러로 정했다(2026-12-10 지급). 실적 발표 뒤 주가는 하락했고 경영진은 가이던스를 내지 않았다. 컨센서스 FY2026 EPS는 약 19.42달러(2026-11-14, 14명)다.\",\n \"shareholderCash\": {\"metric\": \"OCF − capex (TTM)\", \"annualValue\": 1073.5, \"unit\": \"USD millions\", \"basis\": \"패킷 ocfTtm 1,156.0 − capex 82.5. 주식보상 차감 전 값이다. Snap-on의 할부채권 증가는 투자활동에 잡혀 이 값에서 빠져 있다. 최근 할부채권이 거의 늘지 않아 차이는 작지만, 대출이 늘어나는 해에는 주주에게 돌아가는 현금이 이보다 적다. 배당은 연 11.0달러×약 52.2백만 주=약 5.7억 달러, 자사주 매입은 연 환산 약 3.7억 달러다.\"},\n \"currentImplied\": {\"metric\": \"희석 EPS (연결, Financial Services 포함)\", \"metricPeriod\": \"FY2027 (NTM 2027-01~12)\", \"metricValue\": 20.3, \"impliedMultiple\": 17.0,\n   \"requiredToMatchEtf\": \"SPY 24개월 기준 시나리오 +8.4%를 따라잡으려면 2028년 말 가격과 누적 배당 23.3달러의 합이 374.0달러가 돼야 한다. 2028년 말 NTM(FY2029) EPS가 필요한 수준은 배수에 따라 다르다. forward 16배면 21.9달러(FY2026 19.4달러 대비 연 4.2% 성장), 오늘 배수 17배를 유지하면 20.6달러(연 약 2%), 15배로 낮아지면 23.4달러(연 약 6.4%)가 필요하다. 최근 3년 EPS 성장률은 거의 0%였다(FY2024 19.51 → FY2025 19.19 → FY2026E 19.42). 따라서 지금 가격은 성장 재개를 일부 반영하고 있다.\"},\n \"priceRequires\": \"345.05달러는 FY2026E EPS 19.42달러의 17.8배, FY2027 추정 20.3달러의 약 17배다. 이 회사의 장기 평균 P/E는 약 15배(trailing, 10년)다. 지금 가격이 정당하려면 Tools Group 재고 조정이 2027년 상반기에 끝나야 한다. 그 뒤 금융 제외 영업이익률이 22~23%로 돌아오고, EPS가 연 4~5%씩 늘어야 한다(자사주 매입 효과 약 1%p 포함). 평균 배수로 돌아가지 않는다는 가정도 함께 들어 있다.\",\n \"expectationGap\": \"시장은 3분기 미스 뒤 'turbulence'라는 경영진 표현과 가이던스 부재에 반응해 주가를 낮췄다(2026-12-07 357.18달러 → 12-11 345.05달러). 그래도 배수는 역사 평균보다 높은 17배 근처다. 경영진 설명대로 기술자 수요(밴 sell-through)가 유지되고 재고만 줄인 것이라면, 2027년 상반기 Tools 반등이 기대 차이를 만든다. 반대로 재고 조정이 기술자의 신용 악화로 번지면 금융 손실과 Tools 하락이 겹친다. 이 위험은 지금 가격에 충분히 들어 있지 않다.\",\n \"cyclePosition\": \"MID\",\n \"dilutionAndReinvestment\": \"희석 주식 수는 2026년 3분기 52.4M(전년 52.9M)으로, 자사주 매입이 연 약 1% 순감을 만든다. 주식보상은 크지 않다. capex는 2026년 약 1억 달러(가이던스)로 매출의 약 2%다. 성장을 위한 재투자는 주로 할부채권 확대(금융 부문 자본)와 소규모 인수(2026년 3분기 인수 효과 +2,560만 달러)다. 시나리오 EPS의 주식 수 감소 효과는 연 약 1%만 반영했고, 자사주 매입 금액은 분배금에 넣지 않았다.\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 24, \"metric\": \"희석 EPS\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 19.0, \"multiple\": 13.0, \"multipleBasis\": \"trailing 10년 평균 약 15배(FullRatio, 2025-07) 범위의 하단이다. 신용 위기·경기 침체기의 forward P/E 12~13배를 근거로 했다. forward 정의와 같은 이력은 확보하지 못했다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 22.5, \"impliedPrice\": 247.0, \"impliedTotalReturn\": -0.219, \"assumptions\": \"경유와 기술자 신용 부담이 이어져 프랜차이즈 재고 조정이 2027년 내내 계속된다고 본다. 금융 부문 대손이 늘고 금융 제외 영업이익률이 19~20%로 낮아진다. EPS는 TTM 19.24달러 근처에서 정체한다. 배당은 작은 인상만 한다(분기 2.75 → 2.85달러).\"},\n  {\"name\": \"base\", \"horizonMonths\": 24, \"metric\": \"희석 EPS\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 22.3, \"multiple\": 16.0, \"multipleBasis\": \"지금 forward 약 17배(345.05/FY2027E 20.3달러)와 trailing 5년 평균 15.6배(Public.com, 2026-04) 사이다. 배수를 높이지 않고 1배 낮췄다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 23.3, \"impliedPrice\": 356.8, \"impliedTotalReturn\": 0.102, \"assumptions\": \"Tools 재고 조정은 2027년 상반기에 끝난다. 금융 제외 영업이익률은 22%대로 회복한다. EPS는 FY2026 19.4 → FY2027 20.2 → FY2028 21.2 → FY2029 22.3달러로 연 약 4.7% 늘며, 이 중 자사주 매입 효과가 약 1%다. 배당은 2027년 3회 2.75달러, 2027-11 인상 후 2.97달러 4회, 2028-11 인상 후 3.21달러 1회로 합계 23.3달러다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 24, \"metric\": \"희석 EPS\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 24.5, \"multiple\": 18.0, \"multipleBasis\": \"2024~2026년 실제 forward 범위의 상단(약 17~18배)을 썼다. Chartmill의 현재 forward 17.26배도 참고했다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 24.0, \"impliedPrice\": 441.0, \"impliedTotalReturn\": 0.348, \"assumptions\": \"Tools가 반등하면서 기저효과로 강한 성장이 나온다. C&I의 critical industries(2026년 3분기 유기적 +7.4%)가 계속 성장한다. 금융 제외 영업이익률은 23.5%로 오른다. EPS는 연 약 8% 늘며, 이는 WallStreetZen의 2028 컨센서스 24.03달러를 1년 늦춘 수준이다.\"}\n ],\n \"horizonView\": {\n  \"6\": \"2027년 2월 4분기 실적과 4월 1분기 실적에서 Tools 재고 조정이 끝나는지가 주가를 좌우한다. 방향은 판단하기 어렵다. 배당 수익률은 약 3.2%다.\",\n  \"12\": \"재고 조정이 끝나면 2027년 Tools 매출이 낮은 기저 덕분에 반등한다. EPS 20달러대를 확인하면 지금 배수가 유지될 수 있다.\",\n  \"24\": \"기준 시나리오는 총수익 +10.2%로 SPY 기준(+8.4%)보다 약 1.8%p 높다. 하방은 −21.9%로 SPY 하방(−8.9%)보다 13%p 나쁘다. 위험 대비 우위가 얇다.\",\n  \"36\": \"배당이 연 8~13% 늘고 자사주 매입이 이어져 주주 현금 흐름은 안정적이다. 다만 매출 성장이 연 2~3%를 넘지 못하면 배수가 15배 쪽으로 돌아가 수익이 지수와 비슷해진다.\",\n  \"60\": \"브랜드, 밴 채널, 진단 데이터라는 해자는 유지될 가능성이 높다. 차량 전동화로 공구와 진단 수요가 바뀌는 것이 장기 변수다. 장기 보유 근거는 있지만, 지수 대비 초과 수익은 진입 배수에 크게 좌우된다.\"\n },\n \"falsifiers\": [\n  {\"id\": \"SNA-F1\", \"metric\": \"Tools Group 유기적 매출 증가율(분기, 전년 대비)\", \"comparator\": \"<\", \"threshold\": -5.0, \"unit\": \"%\", \"source\": \"Snap-on 분기 실적 보도자료(8-K)\", \"checkAt\": \"2027-02 (Q4 2026 실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": -7.0, \"observedPeriodEnd\": \"2026-10-03\", \"observedDisclosedOn\": \"2026-10-22\"},\n  {\"id\": \"SNA-F2\", \"metric\": \"금융 제외 영업이익률(분기)\", \"comparator\": \"<\", \"threshold\": 20.0, \"unit\": \"%\", \"source\": \"Snap-on 분기 실적 보도자료(8-K)\", \"checkAt\": \"2027-02 (Q4 2026 실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 21.0, \"observedPeriodEnd\": \"2026-10-03\", \"observedDisclosedOn\": \"2026-10-22\"},\n  {\"id\": \"SNA-F3\", \"metric\": \"Financial Services 영업이익(분기)\", \"comparator\": \"<\", \"threshold\": 60.0, \"unit\": \"USD millions\", \"source\": \"Snap-on 분기 실적 보도자료(8-K)\", \"checkAt\": \"2027-02 (Q4 2026 실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 68.3, \"observedPeriodEnd\": \"2026-10-03\", \"observedDisclosedOn\": \"2026-10-22\"},\n  {\"id\": \"SNA-F4\", \"metric\": \"FY2027 희석 EPS\", \"comparator\": \"<\", \"threshold\": 18.5, \"unit\": \"USD\", \"source\": \"Snap-on 연간 실적(8-K/10-K)\", \"checkAt\": \"2028-02\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null}\n ],\n \"strengtheners\": [\n  \"4분기 또는 2027년 1분기에 Tools Group 유기적 성장률이 0% 이상으로 돌아오고, 경영진이 프랜차이즈 재고 조정이 끝났다고 확인하는 경우.\",\n  \"금융 제외 영업이익률이 22% 이상으로 회복하는 경우(RS&I의 일회성 제외 마진 회복 포함).\",\n  \"C&I critical industries의 성장이 이어지고 C&I 마진이 18% 이상으로 유지되는 경우.\",\n  \"주가가 300달러 아래로 내려 FY2027E 대비 15배 근처가 되는 경우. 그러면 지금 이익만으로도 ETF 대비 우위가 커진다.\"\n ],\n \"risks\": [\n  \"기술자 신용 악화: 할부채권 18.58억 달러와 계약채권 5.35억 달러에서 대손이 늘 수 있다. 이 경우 금융이익과 Tools 판매가 함께 줄어든다.\",\n  \"프랜차이즈 재고 조정이 길어지거나 프랜차이즈 재무 상태가 나빠지는 경우. 경유·운영비 충격이 다시 올 수 있다.\",\n  \"2024~2026년 매출 정체가 구조적일 가능성이 있다. 경쟁 밴(Matco, Mac)과 온라인 채널의 압력, 차량 전동화에 따른 공구 수요 변화가 원인일 수 있다.\",\n  \"역사 평균보다 높은 배수(17배)가 평균(15배)으로 돌아가는 위험이 있다. 이것만으로 주가가 약 −12% 움직인다.\",\n  \"경영진이 가이던스를 주지 않아 분기 실적 미스가 생기면 변동성이 크다(2026년 3분기 EPS 4.64달러, 컨센서스 약 4.91달러).\"\n ],\n \"versusAlternatives\": \"SPY(+8.4% / −8.9% / +18.8%), QQQ(+9.0% / −11.3% / +24.7%), SPMO(+6.9% / −10.3% / +16.9%)와 같은 24개월로 비교했다. SNA는 기준 +10.2%로 SPY보다 약 1.8%p 높지만, 하방은 −21.9%로 훨씬 깊고 상방(+34.8%)은 넓다. 이 사용자는 SPY 70%와 SPMO 20%를 이미 갖고 있어 SNA를 간접적으로 약 0.03%(시가총액 184억 달러 비중) 보유한다. 직접 편입하면 공구·정비 애프터마켓과 소비자 신용 위험에 따로 노출된다. 같은 산업에서 SNA는 SWK보다 마진과 재무 품질이 우월하다. 하지만 배수가 비슷하거나 약간 낮을 뿐이고, 성장은 3년째 거의 없다. 기준 시나리오의 작은 초과 수익은 단일 종목 위험을 보상하기에 부족하다. Tools 회복이나 가격 하락이 확인될 때 다시 판단할 대상이다.\",\n \"status\": \"OBSERVE\",\n \"evidenceSufficiency\": \"SUFFICIENT\",\n \"conditions\": [\n  {\"text\": \"Tools Group 3분기 유기적 매출 −7.0%는 2차 원천(실적 요약)에서 가져왔다. 보도자료 원문의 세그먼트 유기적 증감 표에서 이 수치를 확인해야 한다. 총매출 감소 −6.8%는 primary 원천으로 확인했다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2027-01-15\"},\n  {\"text\": \"Q4 2026 실적(2027년 2월 초 예상): Tools Group 유기적 매출이 −5%보다 나은지, 금융 제외 영업이익률이 20% 이상인지 확인한다.\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-02-10\"},\n  {\"text\": \"Financial Services 할부채권의 연체·대손 추이를 확인한다. 2026 10-K 공시가 대상이다.\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-02-28\"}\n ],\n \"cluster\": \"US industrial tools / auto repair aftermarket (consumer credit-linked)\",\n \"horizon\": \"24M\",\n \"validUntil\": \"2027-02-15\",\n \"nextEvent\": {\"date\": \"2027-02-04\", \"event\": \"Q4·FY2026 실적 발표(예상일, 미확정)\"},\n \"sources\": [\n  {\"title\": \"Snap-on Announces Third Quarter 2026 Results (8-K Ex.99)\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0000091440/000009144026000169/q32026pressreleaseforpress.htm\", \"publisher\": \"Snap-on / SEC EDGAR\", \"published\": \"2026-10-22\", \"accessed\": \"2026-12-12\", \"primary\": true},\n  {\"title\": \"Snap-on Form 10-Q for period ended 2026-10-03\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0000091440/000009144026000172/sna-20261003.htm\", \"publisher\": \"Snap-on / SEC EDGAR\", \"published\": \"2026-10-22\", \"accessed\": \"2026-12-12\", \"primary\": true},\n  {\"title\": \"Snap-on Announces Fourth Quarter and Full Year 2025 Results (8-K Ex.99)\", \"url\": \"https://www.sec.gov/Archives/edgar/data/91440/000009144026000008/q42025pressreleaseforpress.htm\", \"publisher\": \"Snap-on / SEC EDGAR\", \"published\": \"2026-02-05\", \"accessed\": \"2026-12-12\", \"primary\": true},\n  {\"title\": \"Snap-on Raises Dividend 12.7%\", \"url\": \"https://www.morningstar.com/news/business-wire/20261106146262/snap-on-raises-dividend-127\", \"publisher\": \"Business Wire (company release)\", \"published\": \"2026-11-06\", \"accessed\": \"2026-12-12\", \"primary\": true},\n  {\"title\": \"Stanley Black & Decker Reports 3Q 2026 Results (8-K Ex.99.1)\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0000093556/000009355626000036/ex991q32026.htm\", \"publisher\": \"Stanley Black & Decker / SEC EDGAR\", \"published\": \"2026-11-04\", \"accessed\": \"2026-12-12\", \"primary\": true},\n  {\"title\": \"Snap-on Q3 2026: Diesel prices dent Tools Group, both metrics miss\", \"url\": \"https://247wallst.com/cards/snap-on-q3-2026-earnings-sna-01m5hk4f7tzbar5xzgf0jtqn3m\", \"publisher\": \"24/7 Wall St.\", \"published\": \"2026-10-22\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"Snap-on Q3 2026 Earnings Call Transcript\", \"url\": \"https://longbridge.com/en/news/302746302\", \"publisher\": \"Longbridge\", \"published\": \"2026-10-22\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"SNA Analysis (EPS estimates)\", \"url\": \"https://finance.yahoo.com/quote/SNA/analysis/\", \"publisher\": \"Yahoo Finance\", \"published\": \"2026 (스냅샷 날짜 불명)\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"SNAP-ON INC (SNA) Earnings & Revenue Estimates\", \"url\": \"https://www.chartmill.com/stock/quote/SNA/estimates\", \"publisher\": \"Chartmill\", \"published\": \"2026-11-14\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"SNA stock forecast\", \"url\": \"https://www.wallstreetzen.com/stocks/us/nyse/sna/stock-forecast\", \"publisher\": \"WallStreetZen\", \"published\": \"2026 (날짜 불명)\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"Snap-on PE ratio (10-year average)\", \"url\": \"https://fullratio.com/stocks/nyse-sna/pe-ratio\", \"publisher\": \"FullRatio\", \"published\": \"2025-07\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"Snap-on P/E ratio (5-year average)\", \"url\": \"https://public.com/stocks/sna/pe-ratio\", \"publisher\": \"Public.com\", \"published\": \"2026-04\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"Stanley Black & Decker quote\", \"url\": \"https://markets.financialcontent.com/newsok/quote?Symbol=NY%3ASWK\", \"publisher\": \"FinancialContent\", \"published\": \"2026-12-10\", \"accessed\": \"2026-12-12\", \"primary\": false}\n ],\n \"uncertainty\": \"1) FY2027 컨센서스 EPS 20.3달러는 내 추정이다. 3분기 미스 이전 컨센서스는 21.07~21.50달러였고(Yahoo, Barchart, WallStreetZen, 일부 날짜 불명), 미스 뒤 하향폭을 원천으로 확인하지 못했다. 그래서 현재 forward 배수 17.0배에는 ±0.5배 오차가 있다. 2) forward P/E의 역사 범위는 trailing 평균(10년 약 15배, 5년 15.6배)으로 대신했다. 같은 정의의 forward 이력은 없다. 3) Tools Group 유기적 −7.0%는 2차 원천 수치다. 4) 할부채권 연체율과 대손충당금 추이는 이번에 확인하지 않았다. 5) 자사주 매입 주식 수와 잔여 한도는 보도자료에 없다. 6) 2차 원천 일부가 3분기 EPS를 4.96달러로 보도했으나, 공시 원문(4.64달러)으로 바로잡았다. 7) SWK 가격(101.55달러, 2026-12-10)은 2차 원천이다. 2026년 SWK 관세 환급 효과는 3분기 0.67달러만 확인했다. 8) 패킷 매출 52.65억 달러와 영업이익 13.11억 달러는 Financial Services 수익과 이익을 포함한 값으로 보인다. 금융 제외 매출(FY2025 47.43억 달러)과는 정의가 다르다.\",\n \"changesVsPrior\": \"이전 판단(priorThesis) 없음. 첫 분석이다.\",\n \"discovery\": {\n  \"routes\": [\"US_PROFITABILITY\", \"US_VALUE\"],\n  \"whyDiscovered\": \"수익성 경로: 영업이익률 24.9%(산업 내 84 백분위)는 영업이익 13.11억 달러를 매출 52.65억 달러로 나눈 값이다. 여기에는 마진이 높은 Financial Services(분기 영업이익 약 6,800만 달러, 연 약 2.7억 달러, 영업이익의 약 20%)가 들어 있어, 순수 제조 마진보다 높게 나온다. 회사 기준 금융 제외 영업이익률은 21.0%(2026년 3분기)다. TTM은 2025년 3분기의 법적 합의금(0.31달러/주)이 빠진 기간이라 일회성 왜곡은 작다. 가치 경로: 이익수익률 5.49%(산업 내 82 백분위)는 순이익 10.11억 달러를 시가총액 184억 달러(2026-12-07 가격 357.18달러)로 나눈 값이다. 12-11 가격 345.05달러로 다시 계산하면 약 5.7%다. FCF 수익률 5.8%(80 백분위)는 OCF−capex 기준이다. 할부채권 증가가 투자활동에 있어서 주주에게 돌아가는 현금보다 약간 높게 측정될 수 있다. 이익변화/시가총액이 −0.02%(16 백분위)라는 점은 이익이 3년째 정체됐다는 뜻이다. 즉 이 종목은 '수익성은 높지만 이익이 자라지 않는 회사'로 발견됐다. 순위는 분석할 이유이지 매수할 이유가 아니다.\"\n },\n \"knowledgeApplied\": [\n  {\"id\": \"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"산업 내 E/P와 FCF/P가 80 백분위권이지만, #406에 따르면 같은 산업 안에서 싼 종목을 고르는 것은 수익을 정렬하지 못했다(−0.20pp). 그래서 이 순위를 매수 근거로 쓰지 않았고, 상태를 SUPPORT가 아닌 OBSERVE로 두는 데 반영했다. codex PRICE_REQUIRED_OPERATING_CASH에 따라 가격이 요구하는 이익을 역산했다. 2028년 말 NTM EPS 21.9달러(16배 기준, 연 4.2% 성장)가 필요한데, 최근 3년 실적 성장률 약 0%와 비교했다. FCF 수익률은 금융 할부채권 증가를 빼야 한다는 단서를 shareholderCash에 적었다. 실패 조건 '가치 함정(현금 감소)'은 해당하지 않는다고 판단했다. 1~3분기 OCF가 8.879억 달러로 전년 8.136억 달러보다 늘었기 때문이다.\"},\n  {\"id\": \"PROFITABILITY_LEVEL_AND_PERSISTENCE\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"'현재 수준은 미래 수준이 아니다'라는 원칙을 적용했다. 패킷의 24.9% 영업이익률을 그대로 쓰지 않고, 금융을 제외한 21.0%로 사슬(밴 sell-through → 프랜차이즈 재고 → Tools 매출 → 마진 → 금융이익 → 배당·자사주)을 다시 그렸다. 그 결과 cyclePosition을 ABOVE_MID가 아닌 MID로 두었다. 약세 시나리오는 마진 19~20%로 정상화했고, 기준 시나리오는 22% 회복만 가정해 2025년 3분기 23.4%로의 완전 회복은 넣지 않았다. 반증 조건 F2(금융 제외 마진 20% 미만)와 F3(금융이익)을 추가했다. '이익이 주주에게 도달하는가'도 확인했다. capex는 매출의 약 2%이고, 배당과 자사주 매입이 FCF의 약 88%다.\"},\n  {\"id\": \"SCENARIO_VALUATION_BY_AGENT\", \"effect\": \"CONFIRMED\", \"how\": \"기준 시나리오는 확률 기대값이 아니라 가장 가능성 높은 경로로 썼다. 배수는 17배에서 16배로 낮췄기 때문에 기준 수익(+10.2%) 가운데 배수 확대로 나온 부분은 0이다. 이로써 실패 조건 '수익 대부분이 배수 확대'는 피했다. 2차 원천 EPS 4.96달러는 공시 원문 4.64달러로 바로잡아, 실패 조건 '2차 언론 수치를 공시가 반박'에도 대응했다. 기준 수익이 SPY보다 1.8%p 높을 뿐이고 하방은 13%p 더 깊다. 이 ETF 비교 기준을 넘기에 충분하지 않아 비중 단계는 0(관찰)으로 정했다.\"}\n ],\n \"valueWithoutRerating\": \"오늘의 forward 배수 17.0배를 유지하면, 기준 EPS 22.3달러×17=379.1달러와 배당 23.3달러를 더해 24개월 총수익이 +16.6%다. SPY 기준 +8.4%보다 약 8.2%p 높다. 반대로 이익이 TTM 19.24달러에 머물고 배수만 유지되면, 19.24×17=327.1달러와 배당 23.3달러로 +1.6%가 되어 SPY보다 낮다. 배수 확대 없이 ETF를 이기려면 EPS가 연 약 2% 이상 다시 자라야 한다. 이 회사의 매력은 배수가 아니라 이익 성장 재개에 달려 있다.\",\n \"peerComparison\": \"같은 공구 산업의 Stanley Black & Decker(SWK)와 비교했다. SWK는 약 101.55달러(2026-12-10, 2차 원천)이고, 2026년 조정 EPS 가이던스는 5.95~6.25달러(중간 6.10달러)다. 이 가이던스에는 3분기 관세 환급 약 0.67달러가 들어 있다. 환급을 넣으면 P/E는 약 16.6배, 빼면(약 5.43달러) 약 18.7배다. SNA는 FY2026E 19.42달러 기준 17.8배다. 관세 환급을 뺀 경상 기준으로 보면 SNA가 약간 싸거나 비슷하다. 영업 품질은 SNA가 분명히 낫다. SNA는 금융 제외 영업이익률 21%, 순현금성 자산(현금이 차입을 넘음), 17년 연속 배당 인상을 갖췄다. SWK는 마진이 한 자릿수 후반에서 10%대 초반이고, 부채가 많으며 구조조정 중이다. 반면 SWK는 유기적 성장 +4%(2026년 3분기)로 SNA(−2.8%)보다 앞서고 자체 개선 여지가 크다. 패킷 동종 NDSN(E/P 3.0%)과 ROL(2.9%)에 비해 SNA의 E/P 5.5%는 높다. 하지만 이들은 산업이 달라 같은 산업 비교로 쓰지 않았다. 결론적으로 SNA는 품질 대비 합리적인 가격이지만 성장이 약해, 같은 산업 안에서도 '싸서 사는' 근거는 약하다.\"\n}",
+ "rawResponseSha256": "3fe48db3a11c87933ddbbe1537380518543d5694fc6130f98357b186f893ceb6",
+ "runner": "claude-cli headless, web tools only, turns=10, reportedCostUsd=0.7057715",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T11:09:22+00:00",
+ "ticker": "SNA",
+ "valid": true
+}

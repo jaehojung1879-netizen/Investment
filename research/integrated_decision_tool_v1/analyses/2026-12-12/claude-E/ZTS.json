@@ -1,0 +1,664 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "수의사 내원과 처방 점유율 → 프랜차이즈 매출(3분기 피부과 -16%, Simparica +1%, 미국 골관절염 통증 -12%, 가축 +7%) → 매출총이익률(71%, 순매출 할인 투자로 -60bp)과 비용 절감 프로그램 → 조정 순이익(2026년 가이던스 26.0~26.4억 달러, 유기적 -7%~-5%) → FCF(TTM 영업현금흐름 27.73억 달러 - 설비투자 4.95억 달러 ≈ 22.8억 달러) → 배당(분기 0.55달러)과 자사주 매입(2026년 1~9월 16.6억 달러, 1,770만 주). 주식 수가 줄어 조정 EPS가 순이익보다 덜 떨어진다(3분기 순이익 -5%, 조정 EPS +3%).",
+  "changesVsPrior": "이전 판단 없음(priorThesis=null). 최초 분석이다. 검증 오류 수정: 공개일을 확인할 수 없는 ZTS P/E 이력 원천(Wisesheets)을 빼고, 그 원천에 기댄 과거 평균 배수 수치를 본문에서 지웠다. 시나리오 숫자와 판단은 바뀌지 않았다(그 수치는 원래도 배수 근거로 쓰지 않았다).",
+  "cluster": "US_ANIMAL_HEALTH / HEALTHCARE_VALUE_RECOVERY",
+  "conditions": [
+   {
+    "by": "2027-02",
+    "text": "FY2027 가이던스(2027년 2월)가 조정 EPS 5.90달러 이상인지. 미만이면 bear 경로로 보고 F3에 따라 재분석한다. 비중 판단 재료이지 매수 차단 조건이 아니다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02",
+    "text": "장기지속형 Cytopoint와 Simparica Duo의 미국 승인(경영진 예상 2026년 4분기)",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-11",
+    "text": "피부과 점유율 안정: 두 분기 연속 점유율 손실 2pt 이하",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-03",
+    "text": "Neogen 동물 유전체 사업 인수가와 자금 조달 방식(10-K, 2027년 초 종결 공시)",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 12.94,
+   "metric": "조정 희석 EPS (non-GAAP)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 6.29,
+   "requiredToMatchEtf": "24개월 SPY 기준 시나리오(+8.40%)와 같은 수익을 내려면, 배수 12.94배 유지와 배당 4.52달러를 전제로 2028-12 주가가 83.7달러 이상이어야 한다. 이는 FY2029 조정 EPS 6.47달러 이상을 뜻한다(2026년 약 6.30달러 대비 연 0.9% 성장). EPS가 6.29달러에 머물면 배수가 13.3배로 조금만 올라도 된다. QQQ(+9.0%)와 SPMO(+6.9%)도 거의 같은 문턱이다. 다시 말해 지금 가격은 이익이 사실상 정체하거나 줄어드는 경로를 반영한다."
+  },
+  "currentState": "5월 1분기 실적에서 가이던스를 내려 주가가 하루 -21% 빠졌고, 52주 저점은 68.77달러였다. 3분기(11/5)에는 매출 23.91억 달러(-1%), 조정 EPS 1.75달러(+3%)를 냈다. 2026년 조정 EPS 가이던스는 6.25~6.35달러로 올렸지만 GAAP EPS 가이던스는 5.50~5.60달러로 내렸다(특수항목 약 2.1억 달러, PetMedix 손상 8,900만 달러 포함). 경영진은 2027년 계획에 경쟁 지속과 거시 개선 없음을 가정하며, 신제품 기여는 2028년부터 커진다고 했다. 2027년 1분기 배당은 0.55달러로 3.8% 올렸다(12/10). 2027 컨센서스 EPS는 90일 사이 6.53에서 6.29달러로 내려갔다.",
+  "cyclePosition": "BELOW_MID",
+  "dilutionAndReinvestment": "희석: 주식보상은 연 약 1억 달러(시가총액의 0.3%)다. 0.25% 전환사채 20억 달러(2029-06 만기)는 전환가 148.20달러이고, 캡드콜(상한 211.72달러, 약 1,350만 주)이 있어 148.20~211.72달러 구간의 희석을 막는다. 현재 주가에서는 희석이 없다. 발행주식은 4.063억 주(2026-10-30)이고, 3분기 희석주식은 4.116억 주였다(전년 4.432억). 재투자: 설비투자 연 약 4.8~5억 달러, R&D 연 약 7억 달러(3분기 1.74억)를 유지한다. 볼트온 M&A로 Neogen 동물 유전체 사업 인수가 2027년 초 종결 예정이다(인수가는 확인하지 못함). 레버리지: 9/30 기준 총차입 90.49억 달러(유동 7.5억), 현금과 단기투자 15.33억 달러로 순부채 약 75.2억 달러(주당 약 -18.5달러)다. 2025년 말 65.9억 달러에서 자사주 매입으로 늘었다.",
+  "discovery": {
+   "routes": [
+    "US_PROFITABILITY",
+    "US_VALUE"
+   ],
+   "whyDiscovered": "영업이익률 32.75%(산업 52개 중 94백분위)는 TTM GAAP 영업이익 31.14억 달러 / 매출 95.08억 달러다. 구조조정비와 PetMedix 손상 같은 특수항목이 들어간 뒤의 값이라 일회성으로 부풀려진 숫자는 아니다. 다만 피부과 가격 인하가 진행 중이라 미래 수준은 아니다. 이익수익률 7.34%(94백분위)는 TTM GAAP 순이익 24.86억 / 시가총액 338.5억 달러이고, 조정 기준 수익률은 약 7.7%다. 전년 대비 순이익은 -1.65억 달러(earningsChangeToCap 17백분위)로 이익이 줄고 있다. FCF 수익률 6.73%는 주식보상 차감 전 값이다. 'Health Care' 산업 52개는 의료기기·장비·바이오가 섞인 넓은 분류라, 그 안의 순위는 비교 근거가 약하다(#406). 결론: 높은 수익률은 독점 상실에 따른 이익 감소 기대가 가격에 반영된 결과다. 분석할 이유이지 매수 이유가 아니다."
+  },
+  "evidenceSufficiency": "SUFFICIENT",
+  "expectationGap": "컨센서스는 2027년 EPS -0.7%, 매출 -0.45%를 예상한다. 차이가 생길 수 있는 곳: (1) 매년 FCF에서 배당을 뺀 약 13~14억 달러를 81달러에 매입하면 주식 수가 연 약 4% 줄어든다. 이자 증가를 빼도 주당 이익을 연 2~3% 지지한다. (2) 장기지속형 Cytopoint(2027년 상반기 출시), Simparica Duo, Convenia RTU, 미국 Lenivia(2027년 승인 예상)가 2028년부터 매출을 더한다. (3) 피부과 점유율 손실 속도가 이미 반으로 줄었다(-7pt → -4pt). 반대 방향의 차이: Jefferies는 2027년 EPS -2%(컨센서스 대비 -8%)를 예상하며 가격 결정력 훼손을 지적했다. 경영진의 보수적 2027 계획을 보면 2월 가이던스가 컨센서스를 밑돌 위험이 있다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-05 (2027년 1분기 실적)",
+    "comparator": "<",
+    "id": "F1_US_CA_DECLINE",
+    "metric": "미국 반려동물 분기 매출 전년 대비 증감률(보고 기준)",
+    "observed": -8,
+    "observedDisclosedOn": "2026-11-05",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Zoetis 분기 실적 8-K Exhibit 99",
+    "threshold": -10,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-11 (2027년 3분기 실적, 경영진이 말한 12~18개월 안정화 기간의 중간)",
+    "comparator": "<",
+    "id": "F2_DERM_STABILIZATION",
+    "metric": "글로벌 핵심 피부과(Apoquel·Cytopoint) 분기 매출 전년 대비 증감률",
+    "observed": -16,
+    "observedDisclosedOn": "2026-11-05",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Zoetis 실적 발표 콜·보충자료",
+    "threshold": -8,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02 (4분기 실적 발표)",
+    "comparator": "<",
+    "id": "F3_FY27_GUIDE",
+    "metric": "FY2027 조정 EPS 가이던스 중간값",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Zoetis 4분기 2026 실적 8-K",
+    "threshold": 5.9,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD/share"
+   },
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": "<",
+    "id": "F4_GROSS_MARGIN",
+    "metric": "분기 조정 매출총이익률",
+    "observed": 71,
+    "observedDisclosedOn": "2026-11-05",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Zoetis 분기 실적 8-K, 콜",
+    "threshold": 68,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02 (FY2026 10-K)",
+    "comparator": "<",
+    "id": "F5_OCF_DECLINE",
+    "metric": "연간 영업현금흐름",
+    "observed": 2773,
+    "observedDisclosedOn": "2026-11-05",
+    "observedPeriodEnd": "2026-09-30 (TTM)",
+    "onCross": "REVIEW",
+    "source": "Zoetis 10-K 현금흐름표",
+    "threshold": 2300,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD million"
+   }
+  ],
+  "horizon": "24개월 (2026-12 ~ 2028-12)",
+  "horizonView": {
+   "12": "중립이다. 장기지속형 Cytopoint 출시(2027년 상반기)와 피부과 점유율 안정 여부가 처음 관측되는 기간이다. 다만 경영진이 말한 이익 회복은 2028년이다.",
+   "24": "가장 적합한 기간이다. 신제품 매출이 FY2028~2029 이익에 들어가고, 자사주 매입이 누적된다. 재평가 없이도 기준 시나리오(+16.9%)가 SPY 기준(+8.4%)보다 높다.",
+   "36": "양호하다. 경영진이 말한 '획기적' 파이프라인(만성 신장질환, 종양, 비만 등)의 효과가 2028~2029년에 나타난다. 전환사채 만기(2029-06)는 재차입이나 현금으로 상환 가능한 규모다.",
+   "6": "불리하다. 12-1 모멘텀 -30%이고 컨센서스 하향(90일 사이 6.53 → 6.29)이 진행 중이다. 2월 FY2027 가이던스가 컨센서스를 밑돌 가능성이 커 6개월 안에 재평가를 기대할 근거는 약하다.",
+   "60": "불확실하다. 독점 상실 이후의 지속 성장은 파이프라인 성공에 달려 있다. 지금 숫자로는 5년 수익의 근거를 만들 수 없다."
+  },
+  "industryMethod": "PHARMA (동물의약품): 제품 프랜차이즈별 수명·경쟁 진입과 파이프라인으로 조정 EPS 경로를 만든다. forward 조정 P/E에 동종사(Elanco)와 자기 역사를 교차 확인하고, FCF 수익률로 보조 확인한다. 조정 EPS는 이자비용을 차감한 뒤의 값이라 순부채를 따로 더하지 않는다(netCashPerShare=null).",
+  "industryStructure": "동물의약품은 과점(Zoetis·Merck Animal Health·Elanco·Boehringer)이다. 사람 의약품보다 가격 규제와 보험 지급 위험이 작고 현금 결제다. 2025~2026년에 독점이 깨졌다. 피부과에는 Elanco Zenrelia와 신규 주사제가 들어왔고, 구충제에는 Credelio Quattro가, Convenia·Cerenia에는 제네릭이 들어왔다. Elanco의 3분기 유기적 성장 +9%는 Zoetis 점유율을 가져온 결과로 읽힌다. 미국 Simparica Trio 점유율은 22.5%로 2위의 약 2배를 유지하고 있다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "currentImplied를 같은 정의로 구성했다(NTM 조정 EPS 12.94배, FCF 수익률 6.9%, 비교 문턱 FY2029 EPS 6.47달러). 기준 배수는 근거 배수 약 17배로의 확대분을 절반만 반영해 15배로 정했다(재평가 × 0.5). 이 때문에 기준 수익률이 약 +50%에서 +34.5%로 낮아졌다. 실패 조건 '현금이 줄어드는 가치 함정'을 점검했다. 1~9월 영업현금흐름이 18.80억 달러로 전년 20.56억 대비 -8.6%라 일부 해당하며, 그래서 F5(연간 영업현금흐름 < 23억 달러)를 추가했다. 산업 내 저평가 순위는 매수 근거로 쓰지 않았다(#406).",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "현재 영업이익률 32.8%와 매출총이익률 71%를 미래 수준으로 외삽하지 않았다. 기준 시나리오는 조정 순이익을 2026년 약 26억에서 2029년 약 27.5억 달러로 거의 정체로 두고, EPS 성장은 주로 주식 수 감소에서 나오게 했다. 점유율 → 가격 → 마진 → 현금 연결고리를 프랜차이즈 숫자(피부과 -16%, 순매출 할인 투자로 매출총이익률 -60bp)로 확인하고 F2·F4로 감시한다. OP/BE 0.96은 자사주 매입으로 자기자본이 줄어 왜곡된 값이므로 쓰지 않았다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "12-1 수익률 -30.3%(산업 3백분위)를 반증 정보로 설명했다. 1분기 가이던스 하향(5월 -21%)과 FY2027 컨센서스 하향(90일 사이 6.53 → 6.29)이 진행 중이라 가격이 추가 악화를 먼저 반영하고 있을 수 있다. 적용 범위(대형주, 6~12개월)에 맞춰 6·12개월 horizonView를 불리·중립으로 두었다. 같은 이유로 재평가 없는 기준 수익률이 SPY보다 높은데도 status를 SUPPORT가 아닌 CONDITIONAL(절반 비중)로 낮추고, F3(FY2027 가이던스)를 추가했다. 음수 모멘텀을 매수 금지로 쓰지는 않았다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "세 시나리오를 같은 규약으로 계산하고 확률을 붙이지 않았다. 기준 시나리오에서 배수 확대 몫은 7.00 × (15 - 12.94) = 14.4달러, 약 17.7pp로 전체 34.5pp의 약 절반이다. '대부분이 배수 확대'라는 실패 조건에는 해당하지 않는다. 입력 사실(매출, EPS, 가이던스, 주식 수, 부채, 배당)은 8-K·10-Q·10-K primary로 확인해 2차 자료와의 충돌은 없다(2차 자료의 구 가이던스 6.15~6.25는 3분기 8-K의 6.25~6.35로 대체).",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "반려동물(2026년 3분기 매출 비중 약 65%)과 가축용 의약품·백신·진단 제품을 수의사 채널로 판다. 경제적 해자는 특허 신약(Apoquel·Cytopoint 피부과, Simparica Trio 구충제, Librela·Solensia 골관절염 통증), 수의사 관계, 제조 규모에서 나온다. 조정 매출총이익률은 71%다(3분기).",
+  "name": "Zoetis Inc.",
+  "nextEvent": {
+   "date": "2027-02 (정확한 날짜 미공시, 2026년은 2월 12일)",
+   "event": "4분기·FY2026 실적과 FY2027 가이던스. 그 전 2027년 1월 J.P. Morgan 헬스케어 컨퍼런스에서 파이프라인 업데이트 예정."
+  },
+  "peerComparison": "Elanco(ELAN)와 비교했다. 같은 동물의약품이고 직접 경쟁 제품(Zenrelia 대 Apoquel, Credelio Quattro 대 Simparica Trio)이 있다. 3분기 유기적 매출: Elanco +9%, Zoetis -1%(반려동물 -5%). 조정 매출총이익률: Elanco 56.1%(+300bp), Zoetis 71%(-30bp). EPS 전망: Elanco는 2026년 1.17~1.20달러를 가이던스로 냈고 2027년 낮은 두 자릿수 성장을 약속했다. Zoetis 2027 컨센서스는 -0.7%다. forward 조정 P/E: Elanco 약 19배(추정, 약 25달러 / 2027 EPS 약 1.32달러), Zoetis 12.9배. 결론: Elanco는 점유율을 얻는 쪽이고, Zoetis는 잃는 쪽이지만 더 높은 마진과 더 큰 FCF로 매년 시가총액의 약 4%를 자사주 매입에 쓸 수 있다. 배수 격차 약 6배는 성장 격차(약 +11% 대 0%)를 대부분 반영한다. Zoetis가 낫다고 할 근거는 '점유율 손실 둔화'가 확인될 때 생긴다. 패킷 peers(MTD 실험장비, RMD 의료기기, ILMN 유전체)는 사업 경제가 달라 같은 지표 비교에 쓰지 않았다. 참고로 RMD 이익수익률은 4.5%로 ZTS 7.3%보다 낮다.",
+  "priceRef": {
+   "close": 81.4,
+   "currency": "USD",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "81.40달러는 컨센서스 NTM 조정 EPS 6.29달러의 12.9배, GAAP 가이던스 중간값 5.55달러의 14.7배, FCF 수익률 약 6.9%다. 자기자본비용 8.5~9%를 가정하면 장기 성장률 약 0~2%와 일치하는 가격이다. 즉 반려동물 프랜차이즈 잠식이 자사주 매입 효과를 대부분 상쇄한다는 전망이 가격에 들어 있다. 과거 고성장기(연 8~10% 성장)의 높은 배수는 이번 분석에서 같은 정의의 시계열을 원천으로 확인하지 못했고, 성장 조건도 달라 근거로 쓰지 않는다.",
+  "risks": [
+   "Elanco(Zenrelia, Credelio Quattro)와 Merck 등 신규 진입자가 가격 경쟁을 구충제로 넓힌다. Jefferies가 지적한 가격 결정력 훼손 경로다.",
+   "Librela 라벨이나 규제 조치가 강화될 수 있다(사건형). 미국 정부 분석에서 근골격계 이상반응 보고가 많았다는 이력이 있다.",
+   "Convenia·Cerenia 제네릭 잠식이 이어진다.",
+   "FCF보다 큰 자사주 매입으로 순부채가 늘었다(65.9억 → 75.2억 달러). 이익이 줄면 매입 여력이 줄어 EPS 방어가 약해진다.",
+   "Neogen 유전체 인수 등 M&A로 자본이 배분되고, 인수가를 확인하지 못했다.",
+   "GAAP와 조정 이익의 차이가 커졌다(2026년 특수항목 약 2.1억 달러, 손상 8,900만 달러). 구조조정이 반복되면 조정 EPS의 질이 떨어진다.",
+   "가격 모멘텀 -30%: 컨센서스 하향이 진행 중이며, 가격이 공시보다 먼저 추가 악화를 반영하고 있을 수 있다."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "피부과 점유율 손실이 2027년에도 분기 3~5pt씩 이어지고, 가격 인하가 넓어진다(구충제로 번짐). Credelio Quattro가 Simparica Trio 점유율을 잠식한다. Librela는 Lenivia 자기잠식과 안전성 인식으로 줄어든다. 신제품은 손실을 메우지 못한다. 조정 순이익이 2026년 26억 달러에서 2029년 약 21억 달러로 연 -7% 줄고, 주식 수는 연 3% 감소한다(차입 여력이 줄어 매입이 축소됨). 배당은 0.55달러로 동결, 8회 지급.",
+    "cumulativeDistributionsPerShare": 4.4,
+    "horizonMonths": 24,
+    "impliedPrice": 61.6,
+    "impliedTotalReturn": -0.1892,
+    "metric": "조정 희석 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 5.6,
+    "multiple": 11.0,
+    "multipleBasis": "성장이 사라진 대형 제약(독점 상실을 겪는 사람 의약품 기업, forward 8~11배)의 상단이다. Zoetis의 현재 12.9배에서 이익 감소가 확인될 때의 할인을 반영했다. 같은 정의(forward 조정 P/E)다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "2027년 EPS는 약 6.20달러로 컨센서스 아래다(경쟁 지속, 매출 정체). 2028년부터 장기지속형 Cytopoint·Simparica Duo·Lenivia 미국 출시와 피부과 점유율 안정(경영진이 말한 12~18개월)으로 매출이 낮은 한 자릿수 성장으로 돌아선다. 조정 순이익은 2029년 약 27.5억 달러로 2026년보다 조금 늘지만, 마진 회복은 넣지 않는다. 주식 수는 연 약 3.5% 줄어 2029년 약 3.7억 주가 된다. 순부채/EBITDA는 약 2~2.5배를 유지한다. 배당은 2027년 0.55달러 × 4, 2028년 0.58달러 × 4. 재평가 없이 12.94배를 유지하면 90.6달러, 총수익 +16.9%다.",
+    "cumulativeDistributionsPerShare": 4.52,
+    "horizonMonths": 24,
+    "impliedPrice": 105.0,
+    "impliedTotalReturn": 0.3455,
+    "metric": "조정 희석 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 7.0,
+    "multiple": 15.0,
+    "multipleBasis": "현재 12.9배에서 이익 성장이 재개됐을 때 근거 있는 배수(약 17배: Elanco forward 약 19배와 S&P 500 약 21배 아래, 저성장 대형 제약 14~16배 위)까지의 확대분을 절반만 반영했다(연구 지식의 rerating × 0.5 규약). 과거 고성장기 배수는 쓰지 않았다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "2027년 하반기 피부과가 두 분기 연속 안정되고, 장기지속형 Cytopoint가 Apoquel 이탈 환자를 되찾는다. 내원 수가 회복되고, 신제품 매출이 2028~2029년 연 5억 달러 이상 늘어난다. 비용 프로그램으로 조정 영업이익률이 확대된다. 조정 순이익은 약 29억 달러, 주식 수는 약 3.65억 주다. 배당은 연 5% 인상.",
+    "cumulativeDistributionsPerShare": 4.6,
+    "horizonMonths": 24,
+    "impliedPrice": 144.0,
+    "impliedTotalReturn": 0.8256,
+    "metric": "조정 희석 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 8.0,
+    "multiple": 18.0,
+    "multipleBasis": "Elanco의 현재 forward 약 19배 아래, S&P 500 forward 약 21배 아래다. 중간 한 자릿수 성장으로 돌아온 고마진(매출총이익률 70% 이상) 동물의약품에 붙는 배수다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 2278,
+   "basis": "패킷 ocfTtm 27.73억 - capex 4.95억 달러(10-Q 기준 2026-09-30 TTM). 주식보상(1~9월 7,800만 달러, 연 약 1억 달러)을 빼면 약 21.8억 달러다. 시가총액 약 331억 달러(81.40달러 × 4.063억 주) 대비 6.6~6.9%. 배당은 연 2.20달러 × 4.06억 주 ≈ 8.9억 달러다. 2026년 자사주 매입은 FCF를 넘어 현금 감소(24.5억 → 13.3억 달러)와 2025년 12월 전환사채로 일부 충당했다.",
+   "metric": "FCF = 영업현금흐름 - 설비투자 (TTM, 주식보상 차감 전)",
+   "unit": "USD million"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-05",
+    "publisher": "Zoetis / SEC",
+    "title": "Zoetis Q3 2026 Results (8-K Exhibit 99)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000048/exhibit99q32026.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-05",
+    "publisher": "Zoetis / SEC",
+    "title": "Zoetis Form 10-Q for quarter ended 2026-09-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000050/zts-20260930.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-12-10",
+    "publisher": "Zoetis / SEC",
+    "title": "Zoetis 8-K: First Quarter 2027 Dividend",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000052/exhibit9911q2027dividendpr.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-10-08",
+    "publisher": "Zoetis IR",
+    "title": "Zoetis Declares Fourth Quarter 2026 Dividend",
+    "url": "https://investor.zoetis.com/news/news-details/2026/Zoetis-Declares-Fourth-Quarter-2026-Dividend/default.aspx"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-02",
+    "publisher": "Zoetis / SEC",
+    "title": "Zoetis Form 10-K FY2025 (convertible notes, capped call)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000011/zts-20251231.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-05",
+    "publisher": "StockAnalysis",
+    "title": "Zoetis Q3 2026 Earnings Call Transcript",
+    "url": "https://stockanalysis.com/stocks/zts/transcripts/726225-q3-2026/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-05",
+    "publisher": "Earnings Whispers via Finviz",
+    "title": "Zoetis clears a lowered bar and lifts EPS guidance...",
+    "url": "https://finviz.com/news/417294/zoetis-clears-a-lowered-bar-and-lifts-eps-guidance-but-shrinking-companion-animal-sales-make-this-a-stabilization-quarter-not-a-recovery"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-12 (live page)",
+    "publisher": "Yahoo Finance",
+    "title": "ZTS Analyst Estimates",
+    "url": "https://finance.yahoo.com/quote/ZTS/analysis/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "StockAnalysis (S&P Global data)",
+    "title": "ZTS Stock Forecast",
+    "url": "https://stockanalysis.com/stocks/zts/forecast/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-05-07",
+    "publisher": "MarketScreener",
+    "title": "Zoetis plunges on earnings miss and lowered guidance",
+    "url": "https://in.marketscreener.com/news/zoetis-plunges-on-earnings-miss-and-lowered-guidance-ce7f5bdada81f620"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10 (약 2026-10-21, 정확한 날짜 미확인)",
+    "publisher": "Investing.com",
+    "title": "Why is Zoetis stock sliding today? (Jefferies downgrade)",
+    "url": "https://www.investing.com/news/stock-market-news/why-is-zoetis-stock-sliding-today-93CH-4960240"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-06",
+    "publisher": "Elanco / SEC",
+    "title": "Elanco Q3 2026 Results (8-K Exhibit 99.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001739104/000173910426000054/elanco-20260930exhibit991.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "Wisesheets",
+    "title": "ELAN P/E ratio",
+    "url": "https://www.wisesheets.io/pe-ratio/ELAN"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "피부과 점유율 손실이 두 분기 연속 2pt 이하로 줄어든다(경영진 기준).",
+   "장기지속형 Cytopoint와 Simparica Duo가 예정대로 2026년 4분기에 미국 승인을 받고 2027년 상반기에 출시된다.",
+   "FY2027 가이던스에 조정 EPS 증가(6.30달러 이상)가 제시된다.",
+   "미국 반려동물 내원 수가 전년 대비 증가로 돌아선다.",
+   "가축(+7%)과 진단(+13%)이 반려동물 감소를 계속 상쇄한다."
+  ],
+  "structuralVsCyclical": "두 요인이 섞여 있다. 경기 요인: 미국 내원 수가 연초 대비 -3%, 개 내원 -5%, 구충 관련 내원은 두 자릿수 감소했다. 수의 서비스 비용이 2022년 이후 약 50% 올라 수요를 누른다. 구조 요인: 피부과 독점 상실로 점유율이 2분기 -7pt, 3분기 -4pt 빠졌고 가격 인하(순매출 할인)가 진행 중이다. 제네릭 진입도 있다. Librela는 안전성 인식 문제를 안고 있다. 구조 요인은 되돌아오지 않는다고 보고, 기준 시나리오에는 마진 회복을 넣지 않는다.",
+  "ticker": "ZTS",
+  "uncertainty": "(1) FY2027 컨센서스 EPS 6.29달러는 Yahoo 실시간 페이지 값(15명)이고 범위는 5.96~6.69달러다. Jefferies는 컨센서스보다 약 8% 낮다. (2) 프랜차이즈별 매출(피부과 -16%, Simparica +1%, 미국 골관절염 통증 -12%)은 실적 콜 녹취(2차 게시)에서 가져왔고, 8-K 본문에는 프랜차이즈 분해가 없다. (3) Elanco 가격(약 25달러, 11/4)과 forward 배수(약 19배)는 2차 자료와 추정이다. 2027 EPS는 2026 가이던스 1.17~1.20달러에 회사의 '낮은 두 자릿수 성장' 알고리즘을 적용한 추정이다. (4) ZTS의 역사적 forward P/E 시계열은 asOf 이전 공개일이 확인되는 원천으로 확인하지 못했다. 그래서 자기 역사 배수를 근거로 쓰지 않고, 배수 근거는 동종사와 대형 제약 범위에만 두었다. (5) Neogen 유전체 인수가는 미확인이다. (6) 조정 EBITDA를 primary로 확인하지 못해 레버리지 비율은 추정이다. (7) 시나리오 EPS 경로는 분석가 가정이며 확률이 아니다. (8) 3분기 실적일 주가 반응은 출처마다 다르다(-8% 대 상승 후 89.20달러).",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "오늘의 12.94배를 유지하고 기준 FY2029 EPS 7.00달러를 쓰면 90.6달러에 배당 4.52달러를 더해 24개월 총수익 +16.9%다. SPY +8.4%, QQQ +9.0%, SPMO +6.9%보다 약 8~10pp 높다. 이 우위는 주로 연 약 3.5% 주식 수 감소와 2028년 신제품의 완만한 기여에서 나온다. 문턱은 FY2029 EPS 6.47달러로, 2026년 대비 연 0.9% 성장이면 된다. 반대로 EPS가 bear 경로(5.60달러)를 따르면 배수가 유지돼도 72.5달러, 총수익 -5.5%가 된다.",
+  "versusAlternatives": "24개월 기준 시나리오는 ZTS +34.5%(재평가 없이 +16.9%), SPY +8.4%, QQQ +9.0%, SPMO +6.9%다. 하방은 ZTS -18.9%로 SPY -8.9%, QQQ -11.3%보다 깊다. 같은 산업에서 Elanco는 성장과 점유율을 얻고 있지만 forward 약 19배다. ZTS는 매출총이익률 71%(Elanco 56%)에 12.9배로 '싼 이유'가 분명한 쪽이다. 간접 보유: ZTS의 S&P 500 내 비중은 시가총액 기준 약 0.05%로 추정되고, SPY 70% 보유를 감안한 포트폴리오 간접 비중은 약 0.04%다. SPMO는 모멘텀이 음수라 편입 가능성이 낮다(패킷 indirectWeights는 비어 있어 추정치). 따라서 직접 보유는 거의 순수한 추가 노출이다. 결론: 재평가 없이도 ETF 기준보다 낫지만, 하방이 ETF의 약 2배이고 이익 하향이 진행 중이다. 축소(절반) 비중만 타당하다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "131a096ed26536bd28aa99b8686689bf510ca56afc87681815f767287da43de3",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires; found by the value route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level; found by the profitability route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "12-1 return -30.3%: the price may know something the filings do not",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "SPY",
+    "QQQ",
+    "SPMO"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.08398524525354756,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.08867621440284718,
+     "bull": 0.18823653732558865,
+     "months": 24,
+     "ticker": "SPY"
+    },
+    {
+     "base": 0.09035080351646141,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.113281489789891,
+     "bull": 0.24730569051249252,
+     "months": 24,
+     "ticker": "QQQ"
+    },
+    {
+     "base": 0.0692715458264167,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.10279386035648413,
+     "bull": 0.16878315083938034,
+     "months": 24,
+     "ticker": "SPMO"
+    },
+    {
+     "base": 0.033575,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.017,
+     "bull": 0.0425,
+     "months": 24,
+     "ticker": "CASH_USD"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "PROFITABILITY",
+     "events": [],
+     "route": "US_PROFITABILITY",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "operatingMargin",
+       "scope": "industry"
+      }
+     ]
+    },
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "US_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "earningsYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "operatingCashYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "PHARMA",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 81.4,
+    "currency": "USD",
+    "date": "2026-12-11",
+    "source": "yahoo chart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 30000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "SPY",
+      "weight": 0.700592
+     },
+     {
+      "ticker": "SPMO",
+      "weight": 0.199844
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "131a096ed26536bd28aa99b8686689bf510ca56afc87681815f767287da43de3",
+  "industryMethod": "PHARMA",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "Zoetis Inc.",
+  "priceRef": {
+   "close": 81.4,
+   "currency": "USD",
+   "date": "2026-12-11",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v5",
+  "ticker": "ZTS"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records/ZTS.json",
+  "fullRecordSha256": "b756652dd7b5df99a5725c316f85cc22fb0e0716950dcd4be7ecad5890aefc81",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "1eef69df85f6c5779f61c7f528f3b55b3fa2aa84e7ece916c8b0a5cfe5b35a71",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"ZTS\",\"name\":\"Zoetis Inc.\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":81.4,\"currency\":\"USD\"},\"industryMethod\":\"PHARMA (동물의약품): 제품 프랜차이즈별 수명·경쟁 진입과 파이프라인으로 조정 EPS 경로를 만든다. forward 조정 P/E에 동종사(Elanco)와 자기 역사를 교차 확인하고, FCF 수익률로 보조 확인한다. 조정 EPS는 이자비용을 차감한 뒤의 값이라 순부채를 따로 더하지 않는다(netCashPerShare=null).\",\"mechanism\":\"반려동물(2026년 3분기 매출 비중 약 65%)과 가축용 의약품·백신·진단 제품을 수의사 채널로 판다. 경제적 해자는 특허 신약(Apoquel·Cytopoint 피부과, Simparica Trio 구충제, Librela·Solensia 골관절염 통증), 수의사 관계, 제조 규모에서 나온다. 조정 매출총이익률은 71%다(3분기).\",\"chain\":\"수의사 내원과 처방 점유율 → 프랜차이즈 매출(3분기 피부과 -16%, Simparica +1%, 미국 골관절염 통증 -12%, 가축 +7%) → 매출총이익률(71%, 순매출 할인 투자로 -60bp)과 비용 절감 프로그램 → 조정 순이익(2026년 가이던스 26.0~26.4억 달러, 유기적 -7%~-5%) → FCF(TTM 영업현금흐름 27.73억 달러 - 설비투자 4.95억 달러 ≈ 22.8억 달러) → 배당(분기 0.55달러)과 자사주 매입(2026년 1~9월 16.6억 달러, 1,770만 주). 주식 수가 줄어 조정 EPS가 순이익보다 덜 떨어진다(3분기 순이익 -5%, 조정 EPS +3%).\",\"industryStructure\":\"동물의약품은 과점(Zoetis·Merck Animal Health·Elanco·Boehringer)이다. 사람 의약품보다 가격 규제와 보험 지급 위험이 작고 현금 결제다. 2025~2026년에 독점이 깨졌다. 피부과에는 Elanco Zenrelia와 신규 주사제가 들어왔고, 구충제에는 Credelio Quattro가, Convenia·Cerenia에는 제네릭이 들어왔다. Elanco의 3분기 유기적 성장 +9%는 Zoetis 점유율을 가져온 결과로 읽힌다. 미국 Simparica Trio 점유율은 22.5%로 2위의 약 2배를 유지하고 있다.\",\"structuralVsCyclical\":\"두 요인이 섞여 있다. 경기 요인: 미국 내원 수가 연초 대비 -3%, 개 내원 -5%, 구충 관련 내원은 두 자릿수 감소했다. 수의 서비스 비용이 2022년 이후 약 50% 올라 수요를 누른다. 구조 요인: 피부과 독점 상실로 점유율이 2분기 -7pt, 3분기 -4pt 빠졌고 가격 인하(순매출 할인)가 진행 중이다. 제네릭 진입도 있다. Librela는 안전성 인식 문제를 안고 있다. 구조 요인은 되돌아오지 않는다고 보고, 기준 시나리오에는 마진 회복을 넣지 않는다.\",\"currentState\":\"5월 1분기 실적에서 가이던스를 내려 주가가 하루 -21% 빠졌고, 52주 저점은 68.77달러였다. 3분기(11/5)에는 매출 23.91억 달러(-1%), 조정 EPS 1.75달러(+3%)를 냈다. 2026년 조정 EPS 가이던스는 6.25~6.35달러로 올렸지만 GAAP EPS 가이던스는 5.50~5.60달러로 내렸다(특수항목 약 2.1억 달러, PetMedix 손상 8,900만 달러 포함). 경영진은 2027년 계획에 경쟁 지속과 거시 개선 없음을 가정하며, 신제품 기여는 2028년부터 커진다고 했다. 2027년 1분기 배당은 0.55달러로 3.8% 올렸다(12/10). 2027 컨센서스 EPS는 90일 사이 6.53에서 6.29달러로 내려갔다.\",\"shareholderCash\":{\"metric\":\"FCF = 영업현금흐름 - 설비투자 (TTM, 주식보상 차감 전)\",\"annualValue\":2278,\"unit\":\"USD million\",\"basis\":\"패킷 ocfTtm 27.73억 - capex 4.95억 달러(10-Q 기준 2026-09-30 TTM). 주식보상(1~9월 7,800만 달러, 연 약 1억 달러)을 빼면 약 21.8억 달러다. 시가총액 약 331억 달러(81.40달러 × 4.063억 주) 대비 6.6~6.9%. 배당은 연 2.20달러 × 4.06억 주 ≈ 8.9억 달러다. 2026년 자사주 매입은 FCF를 넘어 현금 감소(24.5억 → 13.3억 달러)와 2025년 12월 전환사채로 일부 충당했다.\"},\"currentImplied\":{\"metric\":\"조정 희석 EPS (non-GAAP)\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":6.29,\"impliedMultiple\":12.94,\"requiredToMatchEtf\":\"24개월 SPY 기준 시나리오(+8.40%)와 같은 수익을 내려면, 배수 12.94배 유지와 배당 4.52달러를 전제로 2028-12 주가가 83.7달러 이상이어야 한다. 이는 FY2029 조정 EPS 6.47달러 이상을 뜻한다(2026년 약 6.30달러 대비 연 0.9% 성장). EPS가 6.29달러에 머물면 배수가 13.3배로 조금만 올라도 된다. QQQ(+9.0%)와 SPMO(+6.9%)도 거의 같은 문턱이다. 다시 말해 지금 가격은 이익이 사실상 정체하거나 줄어드는 경로를 반영한다.\"},\"priceRequires\":\"81.40달러는 컨센서스 NTM 조정 EPS 6.29달러의 12.9배, GAAP 가이던스 중간값 5.55달러의 14.7배, FCF 수익률 약 6.9%다. 자기자본비용 8.5~9%를 가정하면 장기 성장률 약 0~2%와 일치하는 가격이다. 즉 반려동물 프랜차이즈 잠식이 자사주 매입 효과를 대부분 상쇄한다는 전망이 가격에 들어 있다. 2016~2025년 평균 P/E(후행 GAAP 약 37배)는 연 8~10% 성장하던 시기의 값이므로 근거로 쓰지 않는다.\",\"expectationGap\":\"컨센서스는 2027년 EPS -0.7%, 매출 -0.45%를 예상한다. 차이가 생길 수 있는 곳: (1) 매년 FCF에서 배당을 뺀 약 13~14억 달러를 81달러에 매입하면 주식 수가 연 약 4% 줄어든다. 이자 증가를 빼도 주당 이익을 연 2~3% 지지한다. (2) 장기지속형 Cytopoint(2027년 상반기 출시), Simparica Duo, Convenia RTU, 미국 Lenivia(2027년 승인 예상)가 2028년부터 매출을 더한다. (3) 피부과 점유율 손실 속도가 이미 반으로 줄었다(-7pt → -4pt). 반대 방향의 차이: Jefferies는 2027년 EPS -2%(컨센서스 대비 -8%)를 예상하며 가격 결정력 훼손을 지적했다. 경영진의 보수적 2027 계획을 보면 2월 가이던스가 컨센서스를 밑돌 위험이 있다.\",\"cyclePosition\":\"BELOW_MID\",\"dilutionAndReinvestment\":\"희석: 주식보상은 연 약 1억 달러(시가총액의 0.3%)다. 0.25% 전환사채 20억 달러(2029-06 만기)는 전환가 148.20달러이고, 캡드콜(상한 211.72달러, 약 1,350만 주)이 있어 148.20~211.72달러 구간의 희석을 막는다. 현재 주가에서는 희석이 없다. 발행주식은 4.063억 주(2026-10-30)이고, 3분기 희석주식은 4.116억 주였다(전년 4.432억). 재투자: 설비투자 연 약 4.8~5억 달러, R&D 연 약 7억 달러(3분기 1.74억)를 유지한다. 볼트온 M&A로 Neogen 동물 유전체 사업 인수가 2027년 초 종결 예정이다(인수가는 확인하지 못함). 레버리지: 9/30 기준 총차입 90.49억 달러(유동 7.5억), 현금과 단기투자 15.33억 달러로 순부채 약 75.2억 달러(주당 약 -18.5달러)다. 2025년 말 65.9억 달러에서 자사주 매입으로 늘었다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":5.6,\"multiple\":11.0,\"multipleBasis\":\"성장이 사라진 대형 제약(독점 상실을 겪는 사람 의약품 기업, forward 8~11배)의 상단이다. Zoetis의 현재 12.9배에서 이익 감소가 확인될 때의 할인을 반영했다. 같은 정의(forward 조정 P/E)다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":4.4,\"impliedPrice\":61.6,\"impliedTotalReturn\":-0.1892,\"assumptions\":\"피부과 점유율 손실이 2027년에도 분기 3~5pt씩 이어지고, 가격 인하가 넓어진다(구충제로 번짐). Credelio Quattro가 Simparica Trio 점유율을 잠식한다. Librela는 Lenivia 자기잠식과 안전성 인식으로 줄어든다. 신제품은 손실을 메우지 못한다. 조정 순이익이 2026년 26억 달러에서 2029년 약 21억 달러로 연 -7% 줄고, 주식 수는 연 3% 감소한다(차입 여력이 줄어 매입이 축소됨). 배당은 0.55달러로 동결, 8회 지급.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":7.0,\"multiple\":15.0,\"multipleBasis\":\"현재 12.9배에서 이익 성장이 재개됐을 때 근거 있는 배수(약 17배: Elanco forward 약 19배와 S&P 500 약 21배 아래, 저성장 대형 제약 14~16배 위)까지의 확대분을 절반만 반영했다(연구 지식의 rerating × 0.5 규약). 과거 25~35배는 쓰지 않았다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":4.52,\"impliedPrice\":105.0,\"impliedTotalReturn\":0.3455,\"assumptions\":\"2027년 EPS는 약 6.20달러로 컨센서스 아래다(경쟁 지속, 매출 정체). 2028년부터 장기지속형 Cytopoint·Simparica Duo·Lenivia 미국 출시와 피부과 점유율 안정(경영진이 말한 12~18개월)으로 매출이 낮은 한 자릿수 성장으로 돌아선다. 조정 순이익은 2029년 약 27.5억 달러로 2026년보다 조금 늘지만, 마진 회복은 넣지 않는다. 주식 수는 연 약 3.5% 줄어 2029년 약 3.7억 주가 된다. 순부채/EBITDA는 약 2~2.5배를 유지한다. 배당은 2027년 0.55달러 × 4, 2028년 0.58달러 × 4. 재평가 없이 12.94배를 유지하면 90.6달러, 총수익 +16.9%다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":8.0,\"multiple\":18.0,\"multipleBasis\":\"Elanco의 현재 forward 약 19배 아래, S&P 500 forward 약 21배 아래다. 중간 한 자릿수 성장으로 돌아온 고마진(매출총이익률 70% 이상) 동물의약품에 붙는 배수이며, 과거 평균의 약 절반이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":4.6,\"impliedPrice\":144.0,\"impliedTotalReturn\":0.8256,\"assumptions\":\"2027년 하반기 피부과가 두 분기 연속 안정되고, 장기지속형 Cytopoint가 Apoquel 이탈 환자를 되찾는다. 내원 수가 회복되고, 신제품 매출이 2028~2029년 연 5억 달러 이상 늘어난다. 비용 프로그램으로 조정 영업이익률이 확대된다. 조정 순이익은 약 29억 달러, 주식 수는 약 3.65억 주다. 배당은 연 5% 인상.\"}],\"horizonView\":{\"6\":\"불리하다. 12-1 모멘텀 -30%이고 컨센서스 하향(90일 사이 6.53 → 6.29)이 진행 중이다. 2월 FY2027 가이던스가 컨센서스를 밑돌 가능성이 커 6개월 안에 재평가를 기대할 근거는 약하다.\",\"12\":\"중립이다. 장기지속형 Cytopoint 출시(2027년 상반기)와 피부과 점유율 안정 여부가 처음 관측되는 기간이다. 다만 경영진이 말한 이익 회복은 2028년이다.\",\"24\":\"가장 적합한 기간이다. 신제품 매출이 FY2028~2029 이익에 들어가고, 자사주 매입이 누적된다. 재평가 없이도 기준 시나리오(+16.9%)가 SPY 기준(+8.4%)보다 높다.\",\"36\":\"양호하다. 경영진이 말한 '획기적' 파이프라인(만성 신장질환, 종양, 비만 등)의 효과가 2028~2029년에 나타난다. 전환사채 만기(2029-06)는 재차입이나 현금으로 상환 가능한 규모다.\",\"60\":\"불확실하다. 독점 상실 이후의 지속 성장은 파이프라인 성공에 달려 있다. 지금 숫자로는 5년 수익의 근거를 만들 수 없다.\"},\"falsifiers\":[{\"id\":\"F1_US_CA_DECLINE\",\"metric\":\"미국 반려동물 분기 매출 전년 대비 증감률(보고 기준)\",\"comparator\":\"<\",\"threshold\":-10,\"unit\":\"%\",\"source\":\"Zoetis 분기 실적 8-K Exhibit 99\",\"checkAt\":\"2027-05 (2027년 1분기 실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":-8,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-05\"},{\"id\":\"F2_DERM_STABILIZATION\",\"metric\":\"글로벌 핵심 피부과(Apoquel·Cytopoint) 분기 매출 전년 대비 증감률\",\"comparator\":\"<\",\"threshold\":-8,\"unit\":\"%\",\"source\":\"Zoetis 실적 발표 콜·보충자료\",\"checkAt\":\"2027-11 (2027년 3분기 실적, 경영진이 말한 12~18개월 안정화 기간의 중간)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":-16,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-05\"},{\"id\":\"F3_FY27_GUIDE\",\"metric\":\"FY2027 조정 EPS 가이던스 중간값\",\"comparator\":\"<\",\"threshold\":5.9,\"unit\":\"USD/share\",\"source\":\"Zoetis 4분기 2026 실적 8-K\",\"checkAt\":\"2027-02 (4분기 실적 발표)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F4_GROSS_MARGIN\",\"metric\":\"분기 조정 매출총이익률\",\"comparator\":\"<\",\"threshold\":68,\"unit\":\"%\",\"source\":\"Zoetis 분기 실적 8-K, 콜\",\"checkAt\":\"매 분기 실적\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":71,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-05\"},{\"id\":\"F5_OCF_DECLINE\",\"metric\":\"연간 영업현금흐름\",\"comparator\":\"<\",\"threshold\":2300,\"unit\":\"USD million\",\"source\":\"Zoetis 10-K 현금흐름표\",\"checkAt\":\"2027-02 (FY2026 10-K)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":2773,\"observedPeriodEnd\":\"2026-09-30 (TTM)\",\"observedDisclosedOn\":\"2026-11-05\"}],\"strengtheners\":[\"피부과 점유율 손실이 두 분기 연속 2pt 이하로 줄어든다(경영진 기준).\",\"장기지속형 Cytopoint와 Simparica Duo가 예정대로 2026년 4분기에 미국 승인을 받고 2027년 상반기에 출시된다.\",\"FY2027 가이던스에 조정 EPS 증가(6.30달러 이상)가 제시된다.\",\"미국 반려동물 내원 수가 전년 대비 증가로 돌아선다.\",\"가축(+7%)과 진단(+13%)이 반려동물 감소를 계속 상쇄한다.\"],\"risks\":[\"Elanco(Zenrelia, Credelio Quattro)와 Merck 등 신규 진입자가 가격 경쟁을 구충제로 넓힌다. Jefferies가 지적한 가격 결정력 훼손 경로다.\",\"Librela 라벨이나 규제 조치가 강화될 수 있다(사건형). 미국 정부 분석에서 근골격계 이상반응 보고가 많았다는 이력이 있다.\",\"Convenia·Cerenia 제네릭 잠식이 이어진다.\",\"FCF보다 큰 자사주 매입으로 순부채가 늘었다(65.9억 → 75.2억 달러). 이익이 줄면 매입 여력이 줄어 EPS 방어가 약해진다.\",\"Neogen 유전체 인수 등 M&A로 자본이 배분되고, 인수가를 확인하지 못했다.\",\"GAAP와 조정 이익의 차이가 커졌다(2026년 특수항목 약 2.1억 달러, 손상 8,900만 달러). 구조조정이 반복되면 조정 EPS의 질이 떨어진다.\",\"가격 모멘텀 -30%: 컨센서스 하향이 진행 중이며, 가격이 공시보다 먼저 추가 악화를 반영하고 있을 수 있다.\"],\"versusAlternatives\":\"24개월 기준 시나리오는 ZTS +34.5%(재평가 없이 +16.9%), SPY +8.4%, QQQ +9.0%, SPMO +6.9%다. 하방은 ZTS -18.9%로 SPY -8.9%, QQQ -11.3%보다 깊다. 같은 산업에서 Elanco는 성장과 점유율을 얻고 있지만 forward 약 19배다. ZTS는 매출총이익률 71%(Elanco 56%)에 12.9배로 '싼 이유'가 분명한 쪽이다. 간접 보유: ZTS의 S&P 500 내 비중은 시가총액 기준 약 0.05%로 추정되고, SPY 70% 보유를 감안한 포트폴리오 간접 비중은 약 0.04%다. SPMO는 모멘텀이 음수라 편입 가능성이 낮다(패킷 indirectWeights는 비어 있어 추정치). 따라서 직접 보유는 거의 순수한 추가 노출이다. 결론: 재평가 없이도 ETF 기준보다 낫지만, 하방이 ETF의 약 2배이고 이익 하향이 진행 중이다. 축소(절반) 비중만 타당하다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"SUFFICIENT\",\"conditions\":[{\"text\":\"FY2027 가이던스(2027년 2월)가 조정 EPS 5.90달러 이상인지. 미만이면 bear 경로로 보고 F3에 따라 재분석한다. 비중 판단 재료이지 매수 차단 조건이 아니다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"},{\"text\":\"장기지속형 Cytopoint와 Simparica Duo의 미국 승인(경영진 예상 2026년 4분기)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"},{\"text\":\"피부과 점유율 안정: 두 분기 연속 점유율 손실 2pt 이하\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-11\"},{\"text\":\"Neogen 동물 유전체 사업 인수가와 자금 조달 방식(10-K, 2027년 초 종결 공시)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-03\"}],\"cluster\":\"US_ANIMAL_HEALTH / HEALTHCARE_VALUE_RECOVERY\",\"horizon\":\"24개월 (2026-12 ~ 2028-12)\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02 (정확한 날짜 미공시, 2026년은 2월 12일)\",\"event\":\"4분기·FY2026 실적과 FY2027 가이던스. 그 전 2027년 1월 J.P. Morgan 헬스케어 컨퍼런스에서 파이프라인 업데이트 예정.\"},\"sources\":[{\"title\":\"Zoetis Q3 2026 Results (8-K Exhibit 99)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000048/exhibit99q32026.htm\",\"publisher\":\"Zoetis / SEC\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis Form 10-Q for quarter ended 2026-09-30\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000050/zts-20260930.htm\",\"publisher\":\"Zoetis / SEC\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis 8-K: First Quarter 2027 Dividend\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000052/exhibit9911q2027dividendpr.htm\",\"publisher\":\"Zoetis / SEC\",\"published\":\"2026-12-10\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis Declares Fourth Quarter 2026 Dividend\",\"url\":\"https://investor.zoetis.com/news/news-details/2026/Zoetis-Declares-Fourth-Quarter-2026-Dividend/default.aspx\",\"publisher\":\"Zoetis IR\",\"published\":\"2026-10-08\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis Form 10-K FY2025 (convertible notes, capped call)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/1555280/000155528026000011/zts-20251231.htm\",\"publisher\":\"Zoetis / SEC\",\"published\":\"2026-02\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis Q3 2026 Earnings Call Transcript\",\"url\":\"https://stockanalysis.com/stocks/zts/transcripts/726225-q3-2026/\",\"publisher\":\"StockAnalysis\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Zoetis clears a lowered bar and lifts EPS guidance...\",\"url\":\"https://finviz.com/news/417294/zoetis-clears-a-lowered-bar-and-lifts-eps-guidance-but-shrinking-companion-animal-sales-make-this-a-stabilization-quarter-not-a-recovery\",\"publisher\":\"Earnings Whispers via Finviz\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"ZTS Analyst Estimates\",\"url\":\"https://finance.yahoo.com/quote/ZTS/analysis/\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-12-12 (live page)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"ZTS Stock Forecast\",\"url\":\"https://stockanalysis.com/stocks/zts/forecast/\",\"publisher\":\"StockAnalysis (S&P Global data)\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Zoetis plunges on earnings miss and lowered guidance\",\"url\":\"https://in.marketscreener.com/news/zoetis-plunges-on-earnings-miss-and-lowered-guidance-ce7f5bdada81f620\",\"publisher\":\"MarketScreener\",\"published\":\"2026-05-07\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Why is Zoetis stock sliding today? (Jefferies downgrade)\",\"url\":\"https://www.investing.com/news/stock-market-news/why-is-zoetis-stock-sliding-today-93CH-4960240\",\"publisher\":\"Investing.com\",\"published\":\"2026-10 (약 2026-10-21, 정확한 날짜 미확인)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Elanco Q3 2026 Results (8-K Exhibit 99.1)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0001739104/000173910426000054/elanco-20260930exhibit991.htm\",\"publisher\":\"Elanco / SEC\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"ELAN P/E ratio\",\"url\":\"https://www.wisesheets.io/pe-ratio/ELAN\",\"publisher\":\"Wisesheets\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"ZTS P/E history\",\"url\":\"https://www.wisesheets.io/pe-ratio/ZTS\",\"publisher\":\"Wisesheets\",\"published\":\"unknown\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) FY2027 컨센서스 EPS 6.29달러는 Yahoo 실시간 페이지 값(15명)이고 범위는 5.96~6.69달러다. Jefferies는 컨센서스보다 약 8% 낮다. (2) 프랜차이즈별 매출(피부과 -16%, Simparica +1%, 미국 골관절염 통증 -12%)은 실적 콜 녹취(2차 게시)에서 가져왔고, 8-K 본문에는 프랜차이즈 분해가 없다. (3) Elanco 가격(약 25달러, 11/4)과 forward 배수(약 19배)는 2차 자료와 추정이다. 2027 EPS는 2026 가이던스 1.17~1.20달러에 회사의 '낮은 두 자릿수 성장' 알고리즘을 적용한 추정이다. (4) ZTS의 역사적 forward P/E 시계열은 확인하지 못했다. 37배는 후행 GAAP 10년 평균이라 근거로 쓰지 않았다. (5) Neogen 유전체 인수가는 미확인이다. (6) 조정 EBITDA를 primary로 확인하지 못해 레버리지 비율은 추정이다. (7) 시나리오 EPS 경로는 분석가 가정이며 확률이 아니다. (8) 3분기 실적일 주가 반응은 출처마다 다르다(-8% 대 상승 후 89.20달러).\",\"changesVsPrior\":\"이전 판단 없음(priorThesis=null). 최초 분석이다.\",\"discovery\":{\"routes\":[\"US_PROFITABILITY\",\"US_VALUE\"],\"whyDiscovered\":\"영업이익률 32.75%(산업 52개 중 94백분위)는 TTM GAAP 영업이익 31.14억 달러 / 매출 95.08억 달러다. 구조조정비와 PetMedix 손상 같은 특수항목이 들어간 뒤의 값이라 일회성으로 부풀려진 숫자는 아니다. 다만 피부과 가격 인하가 진행 중이라 미래 수준은 아니다. 이익수익률 7.34%(94백분위)는 TTM GAAP 순이익 24.86억 / 시가총액 338.5억 달러이고, 조정 기준 수익률은 약 7.7%다. 전년 대비 순이익은 -1.65억 달러(earningsChangeToCap 17백분위)로 이익이 줄고 있다. FCF 수익률 6.73%는 주식보상 차감 전 값이다. 'Health Care' 산업 52개는 의료기기·장비·바이오가 섞인 넓은 분류라, 그 안의 순위는 비교 근거가 약하다(#406). 결론: 높은 수익률은 독점 상실에 따른 이익 감소 기대가 가격에 반영된 결과다. 분석할 이유이지 매수 이유가 아니다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"currentImplied를 같은 정의로 구성했다(NTM 조정 EPS 12.94배, FCF 수익률 6.9%, 비교 문턱 FY2029 EPS 6.47달러). 기준 배수는 근거 배수 약 17배로의 확대분을 절반만 반영해 15배로 정했다(재평가 × 0.5). 이 때문에 기준 수익률이 약 +50%에서 +34.5%로 낮아졌다. 실패 조건 '현금이 줄어드는 가치 함정'을 점검했다. 1~9월 영업현금흐름이 18.80억 달러로 전년 20.56억 대비 -8.6%라 일부 해당하며, 그래서 F5(연간 영업현금흐름 < 23억 달러)를 추가했다. 산업 내 저평가 순위는 매수 근거로 쓰지 않았다(#406).\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"현재 영업이익률 32.8%와 매출총이익률 71%를 미래 수준으로 외삽하지 않았다. 기준 시나리오는 조정 순이익을 2026년 약 26억에서 2029년 약 27.5억 달러로 거의 정체로 두고, EPS 성장은 주로 주식 수 감소에서 나오게 했다. 점유율 → 가격 → 마진 → 현금 연결고리를 프랜차이즈 숫자(피부과 -16%, 순매출 할인 투자로 매출총이익률 -60bp)로 확인하고 F2·F4로 감시한다. OP/BE 0.96은 자사주 매입으로 자기자본이 줄어 왜곡된 값이므로 쓰지 않았다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"12-1 수익률 -30.3%(산업 3백분위)를 반증 정보로 설명했다. 1분기 가이던스 하향(5월 -21%)과 FY2027 컨센서스 하향(90일 사이 6.53 → 6.29)이 진행 중이라 가격이 추가 악화를 먼저 반영하고 있을 수 있다. 적용 범위(대형주, 6~12개월)에 맞춰 6·12개월 horizonView를 불리·중립으로 두었다. 같은 이유로 재평가 없는 기준 수익률이 SPY보다 높은데도 status를 SUPPORT가 아닌 CONDITIONAL(절반 비중)로 낮추고, F3(FY2027 가이던스)를 추가했다. 음수 모멘텀을 매수 금지로 쓰지는 않았다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CONFIRMED\",\"how\":\"세 시나리오를 같은 규약으로 계산하고 확률을 붙이지 않았다. 기준 시나리오에서 배수 확대 몫은 7.00 × (15 - 12.94) = 14.4달러, 약 17.7pp로 전체 34.5pp의 약 절반이다. '대부분이 배수 확대'라는 실패 조건에는 해당하지 않는다. 입력 사실(매출, EPS, 가이던스, 주식 수, 부채, 배당)은 8-K·10-Q·10-K primary로 확인해 2차 자료와의 충돌은 없다(2차 자료의 구 가이던스 6.15~6.25는 3분기 8-K의 6.25~6.35로 대체).\"}],\"valueWithoutRerating\":\"오늘의 12.94배를 유지하고 기준 FY2029 EPS 7.00달러를 쓰면 90.6달러에 배당 4.52달러를 더해 24개월 총수익 +16.9%다. SPY +8.4%, QQQ +9.0%, SPMO +6.9%보다 약 8~10pp 높다. 이 우위는 주로 연 약 3.5% 주식 수 감소와 2028년 신제품의 완만한 기여에서 나온다. 문턱은 FY2029 EPS 6.47달러로, 2026년 대비 연 0.9% 성장이면 된다. 반대로 EPS가 bear 경로(5.60달러)를 따르면 배수가 유지돼도 72.5달러, 총수익 -5.5%가 된다.\",\"peerComparison\":\"Elanco(ELAN)와 비교했다. 같은 동물의약품이고 직접 경쟁 제품(Zenrelia 대 Apoquel, Credelio Quattro 대 Simparica Trio)이 있다. 3분기 유기적 매출: Elanco +9%, Zoetis -1%(반려동물 -5%). 조정 매출총이익률: Elanco 56.1%(+300bp), Zoetis 71%(-30bp). EPS 전망: Elanco는 2026년 1.17~1.20달러를 가이던스로 냈고 2027년 낮은 두 자릿수 성장을 약속했다. Zoetis 2027 컨센서스는 -0.7%다. forward 조정 P/E: Elanco 약 19배(추정, 약 25달러 / 2027 EPS 약 1.32달러), Zoetis 12.9배. 결론: Elanco는 점유율을 얻는 쪽이고, Zoetis는 잃는 쪽이지만 더 높은 마진과 더 큰 FCF로 매년 시가총액의 약 4%를 자사주 매입에 쓸 수 있다. 배수 격차 약 6배는 성장 격차(약 +11% 대 0%)를 대부분 반영한다. Zoetis가 낫다고 할 근거는 '점유율 손실 둔화'가 확인될 때 생긴다. 패킷 peers(MTD 실험장비, RMD 의료기기, ILMN 유전체)는 사업 경제가 달라 같은 지표 비교에 쓰지 않았다. 참고로 RMD 이익수익률은 4.5%로 ZTS 7.3%보다 낮다.\"}\n\n=== REPAIR ROUND ===\n{\"ticker\":\"ZTS\",\"name\":\"Zoetis Inc.\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":81.4,\"currency\":\"USD\"},\"industryMethod\":\"PHARMA (동물의약품): 제품 프랜차이즈별 수명·경쟁 진입과 파이프라인으로 조정 EPS 경로를 만든다. forward 조정 P/E에 동종사(Elanco)와 자기 역사를 교차 확인하고, FCF 수익률로 보조 확인한다. 조정 EPS는 이자비용을 차감한 뒤의 값이라 순부채를 따로 더하지 않는다(netCashPerShare=null).\",\"mechanism\":\"반려동물(2026년 3분기 매출 비중 약 65%)과 가축용 의약품·백신·진단 제품을 수의사 채널로 판다. 경제적 해자는 특허 신약(Apoquel·Cytopoint 피부과, Simparica Trio 구충제, Librela·Solensia 골관절염 통증), 수의사 관계, 제조 규모에서 나온다. 조정 매출총이익률은 71%다(3분기).\",\"chain\":\"수의사 내원과 처방 점유율 → 프랜차이즈 매출(3분기 피부과 -16%, Simparica +1%, 미국 골관절염 통증 -12%, 가축 +7%) → 매출총이익률(71%, 순매출 할인 투자로 -60bp)과 비용 절감 프로그램 → 조정 순이익(2026년 가이던스 26.0~26.4억 달러, 유기적 -7%~-5%) → FCF(TTM 영업현금흐름 27.73억 달러 - 설비투자 4.95억 달러 ≈ 22.8억 달러) → 배당(분기 0.55달러)과 자사주 매입(2026년 1~9월 16.6억 달러, 1,770만 주). 주식 수가 줄어 조정 EPS가 순이익보다 덜 떨어진다(3분기 순이익 -5%, 조정 EPS +3%).\",\"industryStructure\":\"동물의약품은 과점(Zoetis·Merck Animal Health·Elanco·Boehringer)이다. 사람 의약품보다 가격 규제와 보험 지급 위험이 작고 현금 결제다. 2025~2026년에 독점이 깨졌다. 피부과에는 Elanco Zenrelia와 신규 주사제가 들어왔고, 구충제에는 Credelio Quattro가, Convenia·Cerenia에는 제네릭이 들어왔다. Elanco의 3분기 유기적 성장 +9%는 Zoetis 점유율을 가져온 결과로 읽힌다. 미국 Simparica Trio 점유율은 22.5%로 2위의 약 2배를 유지하고 있다.\",\"structuralVsCyclical\":\"두 요인이 섞여 있다. 경기 요인: 미국 내원 수가 연초 대비 -3%, 개 내원 -5%, 구충 관련 내원은 두 자릿수 감소했다. 수의 서비스 비용이 2022년 이후 약 50% 올라 수요를 누른다. 구조 요인: 피부과 독점 상실로 점유율이 2분기 -7pt, 3분기 -4pt 빠졌고 가격 인하(순매출 할인)가 진행 중이다. 제네릭 진입도 있다. Librela는 안전성 인식 문제를 안고 있다. 구조 요인은 되돌아오지 않는다고 보고, 기준 시나리오에는 마진 회복을 넣지 않는다.\",\"currentState\":\"5월 1분기 실적에서 가이던스를 내려 주가가 하루 -21% 빠졌고, 52주 저점은 68.77달러였다. 3분기(11/5)에는 매출 23.91억 달러(-1%), 조정 EPS 1.75달러(+3%)를 냈다. 2026년 조정 EPS 가이던스는 6.25~6.35달러로 올렸지만 GAAP EPS 가이던스는 5.50~5.60달러로 내렸다(특수항목 약 2.1억 달러, PetMedix 손상 8,900만 달러 포함). 경영진은 2027년 계획에 경쟁 지속과 거시 개선 없음을 가정하며, 신제품 기여는 2028년부터 커진다고 했다. 2027년 1분기 배당은 0.55달러로 3.8% 올렸다(12/10). 2027 컨센서스 EPS는 90일 사이 6.53에서 6.29달러로 내려갔다.\",\"shareholderCash\":{\"metric\":\"FCF = 영업현금흐름 - 설비투자 (TTM, 주식보상 차감 전)\",\"annualValue\":2278,\"unit\":\"USD million\",\"basis\":\"패킷 ocfTtm 27.73억 - capex 4.95억 달러(10-Q 기준 2026-09-30 TTM). 주식보상(1~9월 7,800만 달러, 연 약 1억 달러)을 빼면 약 21.8억 달러다. 시가총액 약 331억 달러(81.40달러 × 4.063억 주) 대비 6.6~6.9%. 배당은 연 2.20달러 × 4.06억 주 ≈ 8.9억 달러다. 2026년 자사주 매입은 FCF를 넘어 현금 감소(24.5억 → 13.3억 달러)와 2025년 12월 전환사채로 일부 충당했다.\"},\"currentImplied\":{\"metric\":\"조정 희석 EPS (non-GAAP)\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":6.29,\"impliedMultiple\":12.94,\"requiredToMatchEtf\":\"24개월 SPY 기준 시나리오(+8.40%)와 같은 수익을 내려면, 배수 12.94배 유지와 배당 4.52달러를 전제로 2028-12 주가가 83.7달러 이상이어야 한다. 이는 FY2029 조정 EPS 6.47달러 이상을 뜻한다(2026년 약 6.30달러 대비 연 0.9% 성장). EPS가 6.29달러에 머물면 배수가 13.3배로 조금만 올라도 된다. QQQ(+9.0%)와 SPMO(+6.9%)도 거의 같은 문턱이다. 다시 말해 지금 가격은 이익이 사실상 정체하거나 줄어드는 경로를 반영한다.\"},\"priceRequires\":\"81.40달러는 컨센서스 NTM 조정 EPS 6.29달러의 12.9배, GAAP 가이던스 중간값 5.55달러의 14.7배, FCF 수익률 약 6.9%다. 자기자본비용 8.5~9%를 가정하면 장기 성장률 약 0~2%와 일치하는 가격이다. 즉 반려동물 프랜차이즈 잠식이 자사주 매입 효과를 대부분 상쇄한다는 전망이 가격에 들어 있다. 과거 고성장기(연 8~10% 성장)의 높은 배수는 이번 분석에서 같은 정의의 시계열을 원천으로 확인하지 못했고, 성장 조건도 달라 근거로 쓰지 않는다.\",\"expectationGap\":\"컨센서스는 2027년 EPS -0.7%, 매출 -0.45%를 예상한다. 차이가 생길 수 있는 곳: (1) 매년 FCF에서 배당을 뺀 약 13~14억 달러를 81달러에 매입하면 주식 수가 연 약 4% 줄어든다. 이자 증가를 빼도 주당 이익을 연 2~3% 지지한다. (2) 장기지속형 Cytopoint(2027년 상반기 출시), Simparica Duo, Convenia RTU, 미국 Lenivia(2027년 승인 예상)가 2028년부터 매출을 더한다. (3) 피부과 점유율 손실 속도가 이미 반으로 줄었다(-7pt → -4pt). 반대 방향의 차이: Jefferies는 2027년 EPS -2%(컨센서스 대비 -8%)를 예상하며 가격 결정력 훼손을 지적했다. 경영진의 보수적 2027 계획을 보면 2월 가이던스가 컨센서스를 밑돌 위험이 있다.\",\"cyclePosition\":\"BELOW_MID\",\"dilutionAndReinvestment\":\"희석: 주식보상은 연 약 1억 달러(시가총액의 0.3%)다. 0.25% 전환사채 20억 달러(2029-06 만기)는 전환가 148.20달러이고, 캡드콜(상한 211.72달러, 약 1,350만 주)이 있어 148.20~211.72달러 구간의 희석을 막는다. 현재 주가에서는 희석이 없다. 발행주식은 4.063억 주(2026-10-30)이고, 3분기 희석주식은 4.116억 주였다(전년 4.432억). 재투자: 설비투자 연 약 4.8~5억 달러, R&D 연 약 7억 달러(3분기 1.74억)를 유지한다. 볼트온 M&A로 Neogen 동물 유전체 사업 인수가 2027년 초 종결 예정이다(인수가는 확인하지 못함). 레버리지: 9/30 기준 총차입 90.49억 달러(유동 7.5억), 현금과 단기투자 15.33억 달러로 순부채 약 75.2억 달러(주당 약 -18.5달러)다. 2025년 말 65.9억 달러에서 자사주 매입으로 늘었다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":5.6,\"multiple\":11.0,\"multipleBasis\":\"성장이 사라진 대형 제약(독점 상실을 겪는 사람 의약품 기업, forward 8~11배)의 상단이다. Zoetis의 현재 12.9배에서 이익 감소가 확인될 때의 할인을 반영했다. 같은 정의(forward 조정 P/E)다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":4.4,\"impliedPrice\":61.6,\"impliedTotalReturn\":-0.1892,\"assumptions\":\"피부과 점유율 손실이 2027년에도 분기 3~5pt씩 이어지고, 가격 인하가 넓어진다(구충제로 번짐). Credelio Quattro가 Simparica Trio 점유율을 잠식한다. Librela는 Lenivia 자기잠식과 안전성 인식으로 줄어든다. 신제품은 손실을 메우지 못한다. 조정 순이익이 2026년 26억 달러에서 2029년 약 21억 달러로 연 -7% 줄고, 주식 수는 연 3% 감소한다(차입 여력이 줄어 매입이 축소됨). 배당은 0.55달러로 동결, 8회 지급.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":7.0,\"multiple\":15.0,\"multipleBasis\":\"현재 12.9배에서 이익 성장이 재개됐을 때 근거 있는 배수(약 17배: Elanco forward 약 19배와 S&P 500 약 21배 아래, 저성장 대형 제약 14~16배 위)까지의 확대분을 절반만 반영했다(연구 지식의 rerating × 0.5 규약). 과거 고성장기 배수는 쓰지 않았다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":4.52,\"impliedPrice\":105.0,\"impliedTotalReturn\":0.3455,\"assumptions\":\"2027년 EPS는 약 6.20달러로 컨센서스 아래다(경쟁 지속, 매출 정체). 2028년부터 장기지속형 Cytopoint·Simparica Duo·Lenivia 미국 출시와 피부과 점유율 안정(경영진이 말한 12~18개월)으로 매출이 낮은 한 자릿수 성장으로 돌아선다. 조정 순이익은 2029년 약 27.5억 달러로 2026년보다 조금 늘지만, 마진 회복은 넣지 않는다. 주식 수는 연 약 3.5% 줄어 2029년 약 3.7억 주가 된다. 순부채/EBITDA는 약 2~2.5배를 유지한다. 배당은 2027년 0.55달러 × 4, 2028년 0.58달러 × 4. 재평가 없이 12.94배를 유지하면 90.6달러, 총수익 +16.9%다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":8.0,\"multiple\":18.0,\"multipleBasis\":\"Elanco의 현재 forward 약 19배 아래, S&P 500 forward 약 21배 아래다. 중간 한 자릿수 성장으로 돌아온 고마진(매출총이익률 70% 이상) 동물의약품에 붙는 배수다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":4.6,\"impliedPrice\":144.0,\"impliedTotalReturn\":0.8256,\"assumptions\":\"2027년 하반기 피부과가 두 분기 연속 안정되고, 장기지속형 Cytopoint가 Apoquel 이탈 환자를 되찾는다. 내원 수가 회복되고, 신제품 매출이 2028~2029년 연 5억 달러 이상 늘어난다. 비용 프로그램으로 조정 영업이익률이 확대된다. 조정 순이익은 약 29억 달러, 주식 수는 약 3.65억 주다. 배당은 연 5% 인상.\"}],\"horizonView\":{\"6\":\"불리하다. 12-1 모멘텀 -30%이고 컨센서스 하향(90일 사이 6.53 → 6.29)이 진행 중이다. 2월 FY2027 가이던스가 컨센서스를 밑돌 가능성이 커 6개월 안에 재평가를 기대할 근거는 약하다.\",\"12\":\"중립이다. 장기지속형 Cytopoint 출시(2027년 상반기)와 피부과 점유율 안정 여부가 처음 관측되는 기간이다. 다만 경영진이 말한 이익 회복은 2028년이다.\",\"24\":\"가장 적합한 기간이다. 신제품 매출이 FY2028~2029 이익에 들어가고, 자사주 매입이 누적된다. 재평가 없이도 기준 시나리오(+16.9%)가 SPY 기준(+8.4%)보다 높다.\",\"36\":\"양호하다. 경영진이 말한 '획기적' 파이프라인(만성 신장질환, 종양, 비만 등)의 효과가 2028~2029년에 나타난다. 전환사채 만기(2029-06)는 재차입이나 현금으로 상환 가능한 규모다.\",\"60\":\"불확실하다. 독점 상실 이후의 지속 성장은 파이프라인 성공에 달려 있다. 지금 숫자로는 5년 수익의 근거를 만들 수 없다.\"},\"falsifiers\":[{\"id\":\"F1_US_CA_DECLINE\",\"metric\":\"미국 반려동물 분기 매출 전년 대비 증감률(보고 기준)\",\"comparator\":\"<\",\"threshold\":-10,\"unit\":\"%\",\"source\":\"Zoetis 분기 실적 8-K Exhibit 99\",\"checkAt\":\"2027-05 (2027년 1분기 실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":-8,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-05\"},{\"id\":\"F2_DERM_STABILIZATION\",\"metric\":\"글로벌 핵심 피부과(Apoquel·Cytopoint) 분기 매출 전년 대비 증감률\",\"comparator\":\"<\",\"threshold\":-8,\"unit\":\"%\",\"source\":\"Zoetis 실적 발표 콜·보충자료\",\"checkAt\":\"2027-11 (2027년 3분기 실적, 경영진이 말한 12~18개월 안정화 기간의 중간)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":-16,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-05\"},{\"id\":\"F3_FY27_GUIDE\",\"metric\":\"FY2027 조정 EPS 가이던스 중간값\",\"comparator\":\"<\",\"threshold\":5.9,\"unit\":\"USD/share\",\"source\":\"Zoetis 4분기 2026 실적 8-K\",\"checkAt\":\"2027-02 (4분기 실적 발표)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F4_GROSS_MARGIN\",\"metric\":\"분기 조정 매출총이익률\",\"comparator\":\"<\",\"threshold\":68,\"unit\":\"%\",\"source\":\"Zoetis 분기 실적 8-K, 콜\",\"checkAt\":\"매 분기 실적\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":71,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-05\"},{\"id\":\"F5_OCF_DECLINE\",\"metric\":\"연간 영업현금흐름\",\"comparator\":\"<\",\"threshold\":2300,\"unit\":\"USD million\",\"source\":\"Zoetis 10-K 현금흐름표\",\"checkAt\":\"2027-02 (FY2026 10-K)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":2773,\"observedPeriodEnd\":\"2026-09-30 (TTM)\",\"observedDisclosedOn\":\"2026-11-05\"}],\"strengtheners\":[\"피부과 점유율 손실이 두 분기 연속 2pt 이하로 줄어든다(경영진 기준).\",\"장기지속형 Cytopoint와 Simparica Duo가 예정대로 2026년 4분기에 미국 승인을 받고 2027년 상반기에 출시된다.\",\"FY2027 가이던스에 조정 EPS 증가(6.30달러 이상)가 제시된다.\",\"미국 반려동물 내원 수가 전년 대비 증가로 돌아선다.\",\"가축(+7%)과 진단(+13%)이 반려동물 감소를 계속 상쇄한다.\"],\"risks\":[\"Elanco(Zenrelia, Credelio Quattro)와 Merck 등 신규 진입자가 가격 경쟁을 구충제로 넓힌다. Jefferies가 지적한 가격 결정력 훼손 경로다.\",\"Librela 라벨이나 규제 조치가 강화될 수 있다(사건형). 미국 정부 분석에서 근골격계 이상반응 보고가 많았다는 이력이 있다.\",\"Convenia·Cerenia 제네릭 잠식이 이어진다.\",\"FCF보다 큰 자사주 매입으로 순부채가 늘었다(65.9억 → 75.2억 달러). 이익이 줄면 매입 여력이 줄어 EPS 방어가 약해진다.\",\"Neogen 유전체 인수 등 M&A로 자본이 배분되고, 인수가를 확인하지 못했다.\",\"GAAP와 조정 이익의 차이가 커졌다(2026년 특수항목 약 2.1억 달러, 손상 8,900만 달러). 구조조정이 반복되면 조정 EPS의 질이 떨어진다.\",\"가격 모멘텀 -30%: 컨센서스 하향이 진행 중이며, 가격이 공시보다 먼저 추가 악화를 반영하고 있을 수 있다.\"],\"versusAlternatives\":\"24개월 기준 시나리오는 ZTS +34.5%(재평가 없이 +16.9%), SPY +8.4%, QQQ +9.0%, SPMO +6.9%다. 하방은 ZTS -18.9%로 SPY -8.9%, QQQ -11.3%보다 깊다. 같은 산업에서 Elanco는 성장과 점유율을 얻고 있지만 forward 약 19배다. ZTS는 매출총이익률 71%(Elanco 56%)에 12.9배로 '싼 이유'가 분명한 쪽이다. 간접 보유: ZTS의 S&P 500 내 비중은 시가총액 기준 약 0.05%로 추정되고, SPY 70% 보유를 감안한 포트폴리오 간접 비중은 약 0.04%다. SPMO는 모멘텀이 음수라 편입 가능성이 낮다(패킷 indirectWeights는 비어 있어 추정치). 따라서 직접 보유는 거의 순수한 추가 노출이다. 결론: 재평가 없이도 ETF 기준보다 낫지만, 하방이 ETF의 약 2배이고 이익 하향이 진행 중이다. 축소(절반) 비중만 타당하다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"SUFFICIENT\",\"conditions\":[{\"text\":\"FY2027 가이던스(2027년 2월)가 조정 EPS 5.90달러 이상인지. 미만이면 bear 경로로 보고 F3에 따라 재분석한다. 비중 판단 재료이지 매수 차단 조건이 아니다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"},{\"text\":\"장기지속형 Cytopoint와 Simparica Duo의 미국 승인(경영진 예상 2026년 4분기)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"},{\"text\":\"피부과 점유율 안정: 두 분기 연속 점유율 손실 2pt 이하\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-11\"},{\"text\":\"Neogen 동물 유전체 사업 인수가와 자금 조달 방식(10-K, 2027년 초 종결 공시)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-03\"}],\"cluster\":\"US_ANIMAL_HEALTH / HEALTHCARE_VALUE_RECOVERY\",\"horizon\":\"24개월 (2026-12 ~ 2028-12)\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02 (정확한 날짜 미공시, 2026년은 2월 12일)\",\"event\":\"4분기·FY2026 실적과 FY2027 가이던스. 그 전 2027년 1월 J.P. Morgan 헬스케어 컨퍼런스에서 파이프라인 업데이트 예정.\"},\"sources\":[{\"title\":\"Zoetis Q3 2026 Results (8-K Exhibit 99)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000048/exhibit99q32026.htm\",\"publisher\":\"Zoetis / SEC\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis Form 10-Q for quarter ended 2026-09-30\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000050/zts-20260930.htm\",\"publisher\":\"Zoetis / SEC\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis 8-K: First Quarter 2027 Dividend\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0001555280/000155528026000052/exhibit9911q2027dividendpr.htm\",\"publisher\":\"Zoetis / SEC\",\"published\":\"2026-12-10\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis Declares Fourth Quarter 2026 Dividend\",\"url\":\"https://investor.zoetis.com/news/news-details/2026/Zoetis-Declares-Fourth-Quarter-2026-Dividend/default.aspx\",\"publisher\":\"Zoetis IR\",\"published\":\"2026-10-08\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis Form 10-K FY2025 (convertible notes, capped call)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/1555280/000155528026000011/zts-20251231.htm\",\"publisher\":\"Zoetis / SEC\",\"published\":\"2026-02\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Zoetis Q3 2026 Earnings Call Transcript\",\"url\":\"https://stockanalysis.com/stocks/zts/transcripts/726225-q3-2026/\",\"publisher\":\"StockAnalysis\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Zoetis clears a lowered bar and lifts EPS guidance...\",\"url\":\"https://finviz.com/news/417294/zoetis-clears-a-lowered-bar-and-lifts-eps-guidance-but-shrinking-companion-animal-sales-make-this-a-stabilization-quarter-not-a-recovery\",\"publisher\":\"Earnings Whispers via Finviz\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"ZTS Analyst Estimates\",\"url\":\"https://finance.yahoo.com/quote/ZTS/analysis/\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-12-12 (live page)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"ZTS Stock Forecast\",\"url\":\"https://stockanalysis.com/stocks/zts/forecast/\",\"publisher\":\"StockAnalysis (S&P Global data)\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Zoetis plunges on earnings miss and lowered guidance\",\"url\":\"https://in.marketscreener.com/news/zoetis-plunges-on-earnings-miss-and-lowered-guidance-ce7f5bdada81f620\",\"publisher\":\"MarketScreener\",\"published\":\"2026-05-07\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Why is Zoetis stock sliding today? (Jefferies downgrade)\",\"url\":\"https://www.investing.com/news/stock-market-news/why-is-zoetis-stock-sliding-today-93CH-4960240\",\"publisher\":\"Investing.com\",\"published\":\"2026-10 (약 2026-10-21, 정확한 날짜 미확인)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Elanco Q3 2026 Results (8-K Exhibit 99.1)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0001739104/000173910426000054/elanco-20260930exhibit991.htm\",\"publisher\":\"Elanco / SEC\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"ELAN P/E ratio\",\"url\":\"https://www.wisesheets.io/pe-ratio/ELAN\",\"publisher\":\"Wisesheets\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) FY2027 컨센서스 EPS 6.29달러는 Yahoo 실시간 페이지 값(15명)이고 범위는 5.96~6.69달러다. Jefferies는 컨센서스보다 약 8% 낮다. (2) 프랜차이즈별 매출(피부과 -16%, Simparica +1%, 미국 골관절염 통증 -12%)은 실적 콜 녹취(2차 게시)에서 가져왔고, 8-K 본문에는 프랜차이즈 분해가 없다. (3) Elanco 가격(약 25달러, 11/4)과 forward 배수(약 19배)는 2차 자료와 추정이다. 2027 EPS는 2026 가이던스 1.17~1.20달러에 회사의 '낮은 두 자릿수 성장' 알고리즘을 적용한 추정이다. (4) ZTS의 역사적 forward P/E 시계열은 asOf 이전 공개일이 확인되는 원천으로 확인하지 못했다. 그래서 자기 역사 배수를 근거로 쓰지 않고, 배수 근거는 동종사와 대형 제약 범위에만 두었다. (5) Neogen 유전체 인수가는 미확인이다. (6) 조정 EBITDA를 primary로 확인하지 못해 레버리지 비율은 추정이다. (7) 시나리오 EPS 경로는 분석가 가정이며 확률이 아니다. (8) 3분기 실적일 주가 반응은 출처마다 다르다(-8% 대 상승 후 89.20달러).\",\"changesVsPrior\":\"이전 판단 없음(priorThesis=null). 최초 분석이다. 검증 오류 수정: 공개일을 확인할 수 없는 ZTS P/E 이력 원천(Wisesheets)을 빼고, 그 원천에 기댄 과거 평균 배수 수치를 본문에서 지웠다. 시나리오 숫자와 판단은 바뀌지 않았다(그 수치는 원래도 배수 근거로 쓰지 않았다).\",\"discovery\":{\"routes\":[\"US_PROFITABILITY\",\"US_VALUE\"],\"whyDiscovered\":\"영업이익률 32.75%(산업 52개 중 94백분위)는 TTM GAAP 영업이익 31.14억 달러 / 매출 95.08억 달러다. 구조조정비와 PetMedix 손상 같은 특수항목이 들어간 뒤의 값이라 일회성으로 부풀려진 숫자는 아니다. 다만 피부과 가격 인하가 진행 중이라 미래 수준은 아니다. 이익수익률 7.34%(94백분위)는 TTM GAAP 순이익 24.86억 / 시가총액 338.5억 달러이고, 조정 기준 수익률은 약 7.7%다. 전년 대비 순이익은 -1.65억 달러(earningsChangeToCap 17백분위)로 이익이 줄고 있다. FCF 수익률 6.73%는 주식보상 차감 전 값이다. 'Health Care' 산업 52개는 의료기기·장비·바이오가 섞인 넓은 분류라, 그 안의 순위는 비교 근거가 약하다(#406). 결론: 높은 수익률은 독점 상실에 따른 이익 감소 기대가 가격에 반영된 결과다. 분석할 이유이지 매수 이유가 아니다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"currentImplied를 같은 정의로 구성했다(NTM 조정 EPS 12.94배, FCF 수익률 6.9%, 비교 문턱 FY2029 EPS 6.47달러). 기준 배수는 근거 배수 약 17배로의 확대분을 절반만 반영해 15배로 정했다(재평가 × 0.5). 이 때문에 기준 수익률이 약 +50%에서 +34.5%로 낮아졌다. 실패 조건 '현금이 줄어드는 가치 함정'을 점검했다. 1~9월 영업현금흐름이 18.80억 달러로 전년 20.56억 대비 -8.6%라 일부 해당하며, 그래서 F5(연간 영업현금흐름 < 23억 달러)를 추가했다. 산업 내 저평가 순위는 매수 근거로 쓰지 않았다(#406).\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"현재 영업이익률 32.8%와 매출총이익률 71%를 미래 수준으로 외삽하지 않았다. 기준 시나리오는 조정 순이익을 2026년 약 26억에서 2029년 약 27.5억 달러로 거의 정체로 두고, EPS 성장은 주로 주식 수 감소에서 나오게 했다. 점유율 → 가격 → 마진 → 현금 연결고리를 프랜차이즈 숫자(피부과 -16%, 순매출 할인 투자로 매출총이익률 -60bp)로 확인하고 F2·F4로 감시한다. OP/BE 0.96은 자사주 매입으로 자기자본이 줄어 왜곡된 값이므로 쓰지 않았다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"12-1 수익률 -30.3%(산업 3백분위)를 반증 정보로 설명했다. 1분기 가이던스 하향(5월 -21%)과 FY2027 컨센서스 하향(90일 사이 6.53 → 6.29)이 진행 중이라 가격이 추가 악화를 먼저 반영하고 있을 수 있다. 적용 범위(대형주, 6~12개월)에 맞춰 6·12개월 horizonView를 불리·중립으로 두었다. 같은 이유로 재평가 없는 기준 수익률이 SPY보다 높은데도 status를 SUPPORT가 아닌 CONDITIONAL(절반 비중)로 낮추고, F3(FY2027 가이던스)를 추가했다. 음수 모멘텀을 매수 금지로 쓰지는 않았다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CONFIRMED\",\"how\":\"세 시나리오를 같은 규약으로 계산하고 확률을 붙이지 않았다. 기준 시나리오에서 배수 확대 몫은 7.00 × (15 - 12.94) = 14.4달러, 약 17.7pp로 전체 34.5pp의 약 절반이다. '대부분이 배수 확대'라는 실패 조건에는 해당하지 않는다. 입력 사실(매출, EPS, 가이던스, 주식 수, 부채, 배당)은 8-K·10-Q·10-K primary로 확인해 2차 자료와의 충돌은 없다(2차 자료의 구 가이던스 6.15~6.25는 3분기 8-K의 6.25~6.35로 대체).\"}],\"valueWithoutRerating\":\"오늘의 12.94배를 유지하고 기준 FY2029 EPS 7.00달러를 쓰면 90.6달러에 배당 4.52달러를 더해 24개월 총수익 +16.9%다. SPY +8.4%, QQQ +9.0%, SPMO +6.9%보다 약 8~10pp 높다. 이 우위는 주로 연 약 3.5% 주식 수 감소와 2028년 신제품의 완만한 기여에서 나온다. 문턱은 FY2029 EPS 6.47달러로, 2026년 대비 연 0.9% 성장이면 된다. 반대로 EPS가 bear 경로(5.60달러)를 따르면 배수가 유지돼도 72.5달러, 총수익 -5.5%가 된다.\",\"peerComparison\":\"Elanco(ELAN)와 비교했다. 같은 동물의약품이고 직접 경쟁 제품(Zenrelia 대 Apoquel, Credelio Quattro 대 Simparica Trio)이 있다. 3분기 유기적 매출: Elanco +9%, Zoetis -1%(반려동물 -5%). 조정 매출총이익률: Elanco 56.1%(+300bp), Zoetis 71%(-30bp). EPS 전망: Elanco는 2026년 1.17~1.20달러를 가이던스로 냈고 2027년 낮은 두 자릿수 성장을 약속했다. Zoetis 2027 컨센서스는 -0.7%다. forward 조정 P/E: Elanco 약 19배(추정, 약 25달러 / 2027 EPS 약 1.32달러), Zoetis 12.9배. 결론: Elanco는 점유율을 얻는 쪽이고, Zoetis는 잃는 쪽이지만 더 높은 마진과 더 큰 FCF로 매년 시가총액의 약 4%를 자사주 매입에 쓸 수 있다. 배수 격차 약 6배는 성장 격차(약 +11% 대 0%)를 대부분 반영한다. Zoetis가 낫다고 할 근거는 '점유율 손실 둔화'가 확인될 때 생긴다. 패킷 peers(MTD 실험장비, RMD 의료기기, ILMN 유전체)는 사업 경제가 달라 같은 지표 비교에 쓰지 않았다. 참고로 RMD 이익수익률은 4.5%로 ZTS 7.3%보다 낮다.\"}",
+ "rawResponseSha256": "62f08f1e0dc943ac16516adff8b49c5ac369f4352784b9f4a512b4bc9a1683ae",
+ "runner": "claude-cli headless, web tools only, turns=18, reportedCostUsd=0.9422870000000001; repair round turns=1, reportedCostUsd=0.4814624, prior errors=['source published after asOf: https://www.wisesheets.io/pe-ratio/ZTS']",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T10:55:58+00:00",
+ "ticker": "ZTS",
+ "valid": true
+}

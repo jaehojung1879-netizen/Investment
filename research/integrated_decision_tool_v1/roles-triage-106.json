@@ -1,0 +1,1317 @@
+{
+ "schema": "research-role-triage-v1",
+ "asOf": "2026-12-09",
+ "categories": [
+  "DISCOVERY",
+  "ECONOMIC_ANALYSIS",
+  "PRICE_EXPECTATION",
+  "MARKET_RISK_ENTRY_EXIT",
+  "ALLOCATION_CONCENTRATION",
+  "HOLDING_REPLACEMENT",
+  "COUNTER_EVIDENCE_DATA_RELIABILITY",
+  "PRESERVE_ONLY"
+ ],
+ "question": "해당 연구가 없었을 경우와 비교해 실제 투자 판단이 무엇 때문에 달라지는가?",
+ "reviewDepth": "결과 파일 머리말·PR 제목의 판정과 메모리 요약 수준. 연구를 재실행하거나 수치를 재검증하지 않았다",
+ "entries": [
+  {
+   "unitId": "docs/results/alpha-data-foundation-v2",
+   "prs": [
+    151,
+    152
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "MORE_DATA_FOUNDATION_REQUIRED",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "데이터 기반 점검. 투자 판단 입력이 아니며 그 결론(새 정보축 필요)은 #316·#329 이후 연구가 대체",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-inference-calibration-v1",
+   "prs": [
+    165
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "circular interval superseded",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "v5가 대체한 구간 방법",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-inference-calibration-v2",
+   "prs": [
+    166
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "SN fixed-b; v3 FAIL",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "v5가 대체",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-inference-calibration-v3",
+   "prs": [
+    167
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "3/16 cells FAIL",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "v5가 대체",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-inference-calibration-v4",
+   "prs": [
+    168
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "22 PASS / 2 INCONCLUSIVE",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "v5가 대체",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-inference-calibration-v4-development-diagnostics",
+   "prs": [
+    167
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "development diagnostic",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "v4 진단 부속",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-inference-calibration-v5-precision-diagnostics",
+   "prs": [
+    168
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "calendar-time SN interval calibrated (R=8000)",
+   "decisionEffect": "전향 그림자 경로(E 대 A)의 성과 차이 구간을 이 방법으로만 계산한다. 이 연구가 없으면 중첩 수익률에 보통 t구간을 써서 유의성을 과대평가한다",
+   "appliedAt": "backtest-protocol-v1.json#multipleComparisons",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-opportunity-model-v1-input-audit",
+   "prs": [
+    154
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-opportunity-model-v1-readiness",
+   "prs": [
+    154
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-opportunity-model-v2-input-audit",
+   "prs": [
+    155
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-opportunity-model-v2-readiness",
+   "prs": [
+    155
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-opportunity-model-v3-readiness",
+   "prs": [
+    156
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-opportunity-model-v3-survivorship-audit",
+   "prs": [
+    156
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "US 212/324 departed identities unpriced; survivor-only sample",
+   "decisionEffect": "미국 개별주 역사 백테스트를 NOT_READY로 둔다. 이 연구가 없으면 생존 종목만으로 미국 개별주 정책 성과를 과대평가한다",
+   "appliedAt": "backtest-protocol-v1.json#cells.US_DIRECT_STOCKS",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-opportunity-model-v4-eligibility-policy",
+   "prs": [
+    159
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "label eligibility from completeness evidence, no identity input",
+   "decisionEffect": "상장폐지 종목의 누락 수익률을 0으로 채우지 않고 경로를 차단한다(종목 식별·미래 상폐 여부를 입력으로 쓰지 않음)",
+   "appliedAt": "backtest_runner.py:replay",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-opportunity-model-v4-execution",
+   "prs": [
+    160
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "BLOCKED_BY_DATA_INTEGRITY (coverage gate)",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "모델 실행이 데이터 게이트에서 멈춤. 종목선정 입력 없음; 회계 커버리지 한계는 KR 회계 다리 차단 규칙이 이미 반영",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-opportunity-model-v4-execution-run1-defective",
+   "prs": [
+    160
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "defective run kept for record",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "결함 기록 보존",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/alpha-opportunity-model-v4-execution-run2-region-year-mismatch",
+   "prs": [
+    160
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "defective run kept for record",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "결함 기록 보존",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/guru-decision-atlas-data-v1",
+   "prs": [
+    151,
+    152
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "13F BLOCKED by SEC egress",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "원천 차단. 기관 보유 정보는 판단에 쓰지 않음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-alpha-atlas-phase-b-phase-c-manifest",
+   "prs": [
+    212
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-alpha-atlas-phase-b-source-feasibility",
+   "prs": [
+    212
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "investor flow SOURCE_BLOCKED; DART 5% holdings prospective-only",
+   "decisionEffect": "한국 수급(투자자별 매매)·공매도 발견 경로를 만들지 않는다. 대용 OHLCV로 대체하지 않는다",
+   "appliedAt": "policy-v1.json#routes",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-alpha-atlas-phase-b-weekly-dry-run-example",
+   "prs": [
+    212
+   ],
+   "category": "DISCOVERY",
+   "originalVerdict": "NOT_READY/BLOCKED only",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "Phase C 미실행이라 신호 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-alpha-atlas-phase-c-preoutcome-audit",
+   "prs": [
+    213
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "preregistered, not executed",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "Phase C 결과 없음. 실행 승인 전에는 판단 입력이 될 수 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-dividend-amount-lineage-v2",
+   "prs": [
+    158
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "continuing names 224/226 Yahoo dividend match; 22 terminated have none",
+   "decisionEffect": "한국 역사 백테스트의 수익률 기준을 '양쪽 가격수익률(A)'을 진단용으로만 허용하고 총수익 결론을 내지 않는다",
+   "appliedAt": "backtest-protocol-v1.json#dataEligibility.returnBasis",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-integrated-alpha-portfolio-v1-postoutcome-concentration-audit",
+   "prs": [
+    203
+   ],
+   "category": "ALLOCATION_CONCENTRATION",
+   "originalVerdict": "D beat A only after 2024; industry-concentrated; KODEX accrual anomaly",
+   "decisionEffect": "시총 상위 2종목과 단일 산업 집중을 종목 상한·간접보유(look-through) 15% 상한으로 통제하고, KODEX 200 수익을 비교 기준으로 쓸 때 분배금 이중계상을 하지 않는다",
+   "appliedAt": "allocate.py:look_through",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-integrated-alpha-portfolio-v1-prelock-availability-profile",
+   "prs": [
+    202
+   ],
+   "category": "HOLDING_REPLACEMENT",
+   "originalVerdict": "signal unavailable → hold previous book",
+   "decisionEffect": "신호(분석)가 없는 기존 보유 종목은 매도하지 않고 유지하며 재분석 대기열에 올린다. 이 연구가 없으면 정보 부재를 매도 신호로 오인한다",
+   "appliedAt": "allocate.py:build_targets",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-integrated-alpha-portfolio-v1-readiness",
+   "prs": [
+    201,
+    202
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-market-risk-anatomy-v1-readiness",
+   "prs": [
+    196
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-market-risk-anatomy-v1-source-provenance",
+   "prs": [
+    196
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-market-risk-anatomy-v2",
+   "prs": [
+    198
+   ],
+   "category": "MARKET_RISK_ENTRY_EXIT",
+   "originalVerdict": "fast volatility clearest; overlay either/both trade-off",
+   "decisionEffect": "시장 조기경보로 비중을 기계적으로 줄이지 않는다(일일 위험은 서술 전용). #415와 같은 방향",
+   "appliedAt": "policy-v1.json#dailyRiskObservation.descriptiveOnly",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-market-risk-anatomy-v2-execution-started",
+   "prs": [
+    198
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-market-risk-anatomy-v2-manifest",
+   "prs": [
+    198
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-market-risk-anatomy-v2-provenance",
+   "prs": [
+    197
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-market-risk-anatomy-v2-readiness",
+   "prs": [
+    197
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-market-risk-anatomy-v2-seal-provenance",
+   "prs": [
+    198
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-model-overlay-portfolio-v1",
+   "prs": [
+    182
+   ],
+   "category": "DISCOVERY",
+   "originalVerdict": "DEVELOPMENT_REJECT",
+   "decisionEffect": "ML 오버레이 점수를 발견 경로에 쓰지 않는다",
+   "appliedAt": "policy-v1.json#forbidden.compositeScore",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-model-overlay-portfolio-v1-execution-started",
+   "prs": [
+    182
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-model-overlay-portfolio-v1-machine-audit",
+   "prs": [
+    178
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "machine frozen",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 기계 점검",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-model-overlay-portfolio-v1-result.sha256",
+   "prs": [
+    182
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-model-overlay-portfolio-v1-seal-provenance",
+   "prs": [
+    182
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-original-xbrl-presentation-evidence-diagnostic-v1",
+   "prs": [
+    171
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "XBRL presentation diagnostic",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "원천 검증 부속. 판단 입력 아님",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-original-xbrl-value-validation-v1",
+   "prs": [
+    169
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "fixed-sample value validation",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "KR 회계 원천 신뢰도 확인용. 별도 판단 효과 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-original-xbrl-value-validation-v2",
+   "prs": [
+    170
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "entity identity",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "위와 같음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-original-xbrl-value-validation-v3",
+   "prs": [
+    172
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "concept identity",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "위와 같음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-stock-within-industry-anatomy-v1",
+   "prs": [
+    195
+   ],
+   "category": "ECONOMIC_ANALYSIS",
+   "originalVerdict": "industry-level relations clearer than within-industry selection",
+   "decisionEffect": "AI 분석은 기업 순위보다 산업의 수급·가격·가동률을 먼저 판단하게 한다(산업별 분석 방법)",
+   "appliedAt": "analyze.py:CLUSTER_METHOD",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-stock-within-industry-anatomy-v1-execution-started",
+   "prs": [
+    195
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-stock-within-industry-anatomy-v1-manifest",
+   "prs": [
+    195
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-stock-within-industry-anatomy-v1-readiness",
+   "prs": [
+    194
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-stock-within-industry-anatomy-v1-seal-provenance",
+   "prs": [
+    195
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "study artifact",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 연구의 준비·출처·매니페스트 파일. 연구 단위 판단은 해당 연구 항목에서 함",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-terminal-document-parsing",
+   "prs": [
+    158
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "terminal docs parsed, terms unresolved",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "상장폐지 대가 미해결. 역사 경로 차단 근거로만 쓰임(kr-termination-inventory 항목)",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/kr-termination-inventory",
+   "prs": [
+    157
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "22 terminated; terminationType UNRESOLVED",
+   "decisionEffect": "보유 중 상장폐지된 종목이 있는 역사 경로는 완료로 표시하지 않는다",
+   "appliedAt": "backtest_runner.py:replay",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "docs/results/regional-rotation",
+   "prs": [
+    130
+   ],
+   "category": "ALLOCATION_CONCENTRATION",
+   "originalVerdict": "rotation not better than static regional controls",
+   "decisionEffect": "한국·미국 비중을 시장 판단으로 바꾸지 않는다. 지역별 자본은 소유자 입력으로 고정",
+   "appliedAt": "policy-v1.json#markets.separateBooks",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/a1b1_economic_inputs_v1",
+   "prs": [
+    324
+   ],
+   "category": "ECONOMIC_ANALYSIS",
+   "originalVerdict": "inputs qualified, outcome SOURCE_BLOCKED",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "결과 미실행. 판단 효과 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/adaptive_cocktail_v1",
+   "prs": [
+    329
+   ],
+   "category": "MARKET_RISK_ENTRY_EXIT",
+   "originalVerdict": "state-based strategy selection: no predictive or economic value",
+   "decisionEffect": "시장 국면에 따라 전략(가치↔모멘텀)을 바꾸지 않는다",
+   "appliedAt": "policy-v1.json#forbidden.marketDirectionAsBasis",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/alpha_evidence_sprint_v2",
+   "prs": [
+    316,
+    325
+   ],
+   "category": "DISCOVERY",
+   "originalVerdict": "NO_EVIDENCE KR 0 / US 0",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "지지 0건. 반증으로만 보존",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/alpha_mechanism_sprint_v1",
+   "prs": [
+    308,
+    316
+   ],
+   "category": "PRICE_EXPECTATION",
+   "originalVerdict": "KR preliminary earnings: timing-only for 6-12M",
+   "decisionEffect": "잠정실적 공시는 투자 근거가 아니라 재분석 사건으로만 쓴다",
+   "appliedAt": "policy-v1.json#cadence.eventDriven",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/alpha_search_round6_v1",
+   "prs": [
+    346,
+    376
+   ],
+   "category": "ALLOCATION_CONCENTRATION",
+   "originalVerdict": "S2 result depends on semiconductor exposure and leader periods",
+   "decisionEffect": "같은 반도체 노출은 하나의 군집으로 묶어 직접 보유를 1종목으로 제한한다",
+   "appliedAt": "policy-v1.json#hypothesisChoices.onePerCluster",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/broad_alpha_screen_v1",
+   "prs": [
+    327,
+    328
+   ],
+   "category": "DISCOVERY",
+   "originalVerdict": "KR event books: 0 support",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "지지 0건",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/c2_aggregate_evidence_v1",
+   "prs": [
+    286
+   ],
+   "category": "DISCOVERY",
+   "originalVerdict": "intraday/aggregate evidence",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "장중 알파는 월간 투자 판단과 무관",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/c2_closure",
+   "prs": [
+    322,
+    328
+   ],
+   "category": "DISCOVERY",
+   "originalVerdict": "C2 closed",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "종결",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/corporate_event_outcome_v1",
+   "prs": [
+    322,
+    328
+   ],
+   "category": "ECONOMIC_ANALYSIS",
+   "originalVerdict": "corporate events: no supported outcome",
+   "decisionEffect": "기업 사건(자사주·배당 공시 등)은 재분석 사건으로만 쓰고 매수 신호로 쓰지 않는다",
+   "appliedAt": "policy-v1.json#cadence.eventDriven",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/corporate_event_readiness_v1",
+   "prs": [
+    320,
+    322,
+    328
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "parsers ready",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "원천 준비 기록",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/corporate_receipt_continuity_v1",
+   "prs": [
+    374,
+    382
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "missed receipt windows audit",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "전향 기록 운영 점검. 판단 효과 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/cross_market_foundation_v1",
+   "prs": [
+    317
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "KODEX 200 official NAV 5,918 rows + distributions PASS",
+   "decisionEffect": "KODEX 200 비교 기준을 공식 분배금 기록으로 만들 수 있음을 확인. 총수익 기준(C안)의 원천",
+   "appliedAt": "backtest-protocol-v1.json#dataEligibility.returnBasis",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/decision_desk_v1",
+   "prs": [
+    334
+   ],
+   "category": "HOLDING_REPLACEMENT",
+   "originalVerdict": "prospective 4 comparison groups",
+   "decisionEffect": "전향 비교를 같은 날짜·같은 비용의 여러 경로(A~E)로 기록한다",
+   "appliedAt": "backtest-protocol-v1.json#cells.AI_LAYER_PROSPECTIVE",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/economic_feasible_set_s4b",
+   "prs": [
+    388
+   ],
+   "category": "ECONOMIC_ANALYSIS",
+   "originalVerdict": "physical constraint vs market-implied feasible set",
+   "decisionEffect": "정유·화학 분석에서 실물 공급 제약과 시장 내재 기대를 분리한다(산업별 분석 방법)",
+   "appliedAt": "analyze.py:CLUSTER_METHOD",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/economic_path_readout_v1",
+   "prs": [
+    305,
+    306,
+    314
+   ],
+   "category": "HOLDING_REPLACEMENT",
+   "originalVerdict": "ETF-relative economic path readout",
+   "decisionEffect": "보유 판단을 ETF 대비 경로로 읽는다(그림자 스냅숏)",
+   "appliedAt": "backtest_runner.py:shadow",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/entry_state_role_etf_residual_v1",
+   "prs": [
+    304,
+    306,
+    314
+   ],
+   "category": "HOLDING_REPLACEMENT",
+   "originalVerdict": "entry state rank-vs-weight: no reliable gain",
+   "decisionEffect": "진입 상태(눌림 대기 등)로 매수를 미루지 않는다",
+   "appliedAt": "policy-v1.json#forbidden.positiveMomentumRequirement",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/entry_state_shadow_v1",
+   "prs": [
+    304,
+    306,
+    314
+   ],
+   "category": "HOLDING_REPLACEMENT",
+   "originalVerdict": "shadow ledger",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "위 항목의 기록 부속",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/evidence_first_v2",
+   "prs": [
+    334
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "data-integrity gate before prospective comparison",
+   "decisionEffect": "분석 결과는 원천·공시일·가격 기준일이 검증되어야 판단에 들어간다",
+   "appliedAt": "analyze.py:validate",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/exp_c_recovery_oracle_v1",
+   "prs": [
+    312
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "sealed, gated",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "봉인 보존",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/exp_c_recovery_validation_v1",
+   "prs": [
+    313
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "NOT_EXECUTED",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "미실행",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/followup_round8_v1",
+   "prs": [
+    348,
+    376
+   ],
+   "category": "ALLOCATION_CONCENTRATION",
+   "originalVerdict": "US disclosure effect corrected; KR K2 not better than fixed ETF mix",
+   "decisionEffect": "개별 전략은 같은 노출의 고정 ETF 혼합과 비교해야 한다 → ETF 관문",
+   "appliedAt": "allocate.py:etf_comparison",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/gab_investability_gap_v1",
+   "prs": [
+    403,
+    414
+   ],
+   "category": "ALLOCATION_CONCENTRATION",
+   "originalVerdict": "US momentum: direct replica HOLD; momentum ETF KEEP_AS_RESEARCH_CANDIDATE",
+   "decisionEffect": "미국 전략 슬리브를 직접 복제가 아닌 SPMO ETF로 구현한다",
+   "appliedAt": "policy-v1.json#routes.US_MOMENTUM_ETF",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/guidance_source_pilot_v1",
+   "prs": [
+    372
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "source pilot, no outcomes",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "원천 시범. 판단 효과 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/historical_alpha_discovery_v1",
+   "prs": [
+    286
+   ],
+   "category": "DISCOVERY",
+   "originalVerdict": "intraday discovery",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "월간 판단과 무관",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/independent_audit_c2_marketc_v1",
+   "prs": [
+    300
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "OCF conditional NO_GO + audit",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "검정력 부족. 단독 발견 경로로 쓰지 않음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/industry_alpha_next_v1",
+   "prs": [
+    290
+   ],
+   "category": "ECONOMIC_ANALYSIS",
+   "originalVerdict": "next-study design",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "설계 문서",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/industry_first_release_v1",
+   "prs": [
+    356
+   ],
+   "category": "ECONOMIC_ANALYSIS",
+   "originalVerdict": "semiconductor export first print ≈ final (max revision 0.2%)",
+   "decisionEffect": "메모리 분석에 반도체 수출 속보치를 시점 오염 없이 쓸 수 있다",
+   "appliedAt": "prompts/knowledge-pack-v2.json#researchNotes.industry_first_release",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/industry_ocfyield_conditional_v1",
+   "prs": [
+    300
+   ],
+   "category": "ECONOMIC_ANALYSIS",
+   "originalVerdict": "power gate NO_GO",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "검정력 부족",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/kr22_source_acquisition_v1",
+   "prs": [
+    294
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "172 originals, no eligibility change",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "상장폐지 22종목 원천 수집. 판단 효과 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/kr_capital_event_prospective_v1",
+   "prs": [
+    327
+   ],
+   "category": "ECONOMIC_ANALYSIS",
+   "originalVerdict": "prospective event books",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "전향 기록 중. 아직 결과 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/kr_market_risk_model_v1_prospective",
+   "prs": [
+    322
+   ],
+   "category": "MARKET_RISK_ENTRY_EXIT",
+   "originalVerdict": "prospective receipts",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "전향 기록 중. 결과 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/kr_us_exposure_preserving_v1",
+   "prs": [
+    351
+   ],
+   "category": "ALLOCATION_CONCENTRATION",
+   "originalVerdict": "stock selection vs index exposure",
+   "decisionEffect": "개별주는 같은 지수 노출을 유지하는 ETF 대비 초과기대가 있어야 편입 → ETF 관문",
+   "appliedAt": "allocate.py:etf_comparison",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/kr_us_replica_filter_v1",
+   "prs": [
+    352
+   ],
+   "category": "DISCOVERY",
+   "originalVerdict": "replica attribution; KR business filter",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "후속 연구로 대체(#403·#409)",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/kr_wc68_collection_receipt_v1",
+   "prs": [
+    294
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "collection receipt",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "수집 기록",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/m3_backlog_v1",
+   "prs": [
+    302
+   ],
+   "category": "ECONOMIC_ANALYSIS",
+   "originalVerdict": "real backlog forecast fails to improve persistence",
+   "decisionEffect": "수주잔고만으로 이익 지속을 주장하지 않는다. 수주 선가·원가·인식 시점을 함께 요구",
+   "appliedAt": "prompts/knowledge-pack-v2.json#researchNotes.m3_backlog",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/market_implied_future_s5",
+   "prs": [
+    389
+   ],
+   "category": "MARKET_RISK_ENTRY_EXIT",
+   "originalVerdict": "source admission, no outcomes",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "결과 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/market_industry_alpha_decomposition_v1",
+   "prs": [
+    311
+   ],
+   "category": "ALLOCATION_CONCENTRATION",
+   "originalVerdict": "saved results driven by market sensitivity and industry concentration",
+   "decisionEffect": "통합 정책 성과를 시장 노출·산업 노출·선택으로 나눠 보고한다",
+   "appliedAt": "backtest-protocol-v1.json#metrics.attribution",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/market_prebreak_onset_v1",
+   "prs": [
+    362
+   ],
+   "category": "MARKET_RISK_ENTRY_EXIT",
+   "originalVerdict": "DESIGN_ONLY",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "미실행",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/market_structure_discovery_s2",
+   "prs": [
+    384
+   ],
+   "category": "MARKET_RISK_ENTRY_EXIT",
+   "originalVerdict": "source admission",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "결과 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/market_structure_discovery_s4",
+   "prs": [
+    385
+   ],
+   "category": "ECONOMIC_ANALYSIS",
+   "originalVerdict": "refining supply constraint identifiability",
+   "decisionEffect": "정유 분석 방법(공급 제약·마진) 근거",
+   "appliedAt": "analyze.py:CLUSTER_METHOD",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/master_integration_preflight_v1",
+   "prs": [
+    318
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "preflight",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "운영 점검",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/ml_strategy_tournament_independent_audit_v1",
+   "prs": [
+    330,
+    332
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "source/accounting FAIL",
+   "decisionEffect": "ML 토너먼트 결과를 발견 근거로 쓰지 않는다",
+   "appliedAt": "policy-v1.json#forbidden.compositeScore",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/ml_strategy_tournament_v2",
+   "prs": [
+    332
+   ],
+   "category": "DISCOVERY",
+   "originalVerdict": "repaired, no supported strategy",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "지지 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/new_information_g0_v1",
+   "prs": [
+    373
+   ],
+   "category": "DISCOVERY",
+   "originalVerdict": "pre-screen of new axes",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "설계",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/next_alpha_research_direction_v1",
+   "prs": [
+    319
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "direction memo",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "설계",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/portfolio_edge_forensics_v1",
+   "prs": [
+    309
+   ],
+   "category": "ALLOCATION_CONCENTRATION",
+   "originalVerdict": "edge concentrated in few names/compounding",
+   "decisionEffect": "실효 보유 종목 수와 집중도를 성과와 함께 보고한다",
+   "appliedAt": "backtest_runner.py:metrics",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/portfolio_realignment",
+   "prs": [
+    322
+   ],
+   "category": "ALLOCATION_CONCENTRATION",
+   "originalVerdict": "realignment note under SOURCE_BLOCKED harness",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "결과 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/research_integration_audit_20261111",
+   "prs": [
+    333
+   ],
+   "category": "PRESERVE_ONLY",
+   "originalVerdict": "lineage audit",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "계보 기록",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/s2_decomposition_us_cocktail_v1",
+   "prs": [
+    346
+   ],
+   "category": "ALLOCATION_CONCENTRATION",
+   "originalVerdict": "S2 6/12M depends on semis; US fixed-weight cocktail",
+   "decisionEffect": "같은 반도체 군집 직접 보유 1종목 제한과 간접보유 상한의 근거",
+   "appliedAt": "allocate.py:look_through",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/stock_working_capital_v1",
+   "prs": [
+    286
+   ],
+   "category": "DISCOVERY",
+   "originalVerdict": "working-capital signal",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "지지 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/us_historical_market_recovery_v1",
+   "prs": [
+    337,
+    338,
+    339,
+    340,
+    342
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "US departed-name prices partly recovered",
+   "decisionEffect": "미국 개별주 역사 경로는 여전히 NOT_READY(퇴출 종목 가격 일부만 복원)",
+   "appliedAt": "backtest-protocol-v1.json#cells.US_DIRECT_STOCKS",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/us_nonreliance_source_pilot_v1",
+   "prs": [
+    375
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "SEC Item 4.02 source readable",
+   "decisionEffect": "회계 비신뢰(재작성·통제 취약) 공시는 정보 신뢰성 회피 판정 근거",
+   "appliedAt": "policy-v1.json#directBook.statusToLevel.AVOID_RELIABILITY",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/us_rank_independent_check_v1",
+   "prs": [
+    343
+   ],
+   "category": "DISCOVERY",
+   "originalVerdict": "baseline snapshot; Codex outputs unpublished",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "독립 검증 미완",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/us_sec_fundamentals_v1",
+   "prs": [
+    336
+   ],
+   "category": "COUNTER_EVIDENCE_DATA_RELIABILITY",
+   "originalVerdict": "619 SEC asset facts",
+   "decisionEffect": null,
+   "appliedAt": null,
+   "unusedReason": "미국 수익성 입력 보강. 직접 판단 효과 없음",
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  },
+  {
+   "unitId": "research/us_selection_value_v1",
+   "prs": [
+    343,
+    345,
+    346
+   ],
+   "category": "ALLOCATION_CONCENTRATION",
+   "originalVerdict": "US selection value small vs random controls",
+   "decisionEffect": "미국 개별주 직접 보유는 SUPPORT+원문 확인 후에만, 나머지는 SPY/SPMO",
+   "appliedAt": "policy-v1.json#allocation.why.direct",
+   "unusedReason": null,
+   "reviewBasis": "TITLE_VERDICT_AND_RESULT_FILE_HEADER"
+  }
+ ]
+}

@@ -1,0 +1,841 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 12,
+  "chain": "하이퍼스케일러·프런티어 랩의 AI 설비투자에서 시작한다. 고객은 OpenAI 6GW 계약과 Anthropic·Meta·Microsoft·OpenAI·Oracle의 Helios 초기 가동이다 → MI450/Helios 랙 출하(4Q26 데이터센터 +50% QoQ 가이던스) → 데이터센터 매출 → 비GAAP 매출총이익률 약 55%. 가속기 비중이 커지면 비율은 희석되지만 이익 금액은 늘어난다 → OpEx 레버리지(4Q OpEx 가이던스 $3.75bn) → 비GAAP EPS → 워런트 베스팅에 따른 주식 수 증가가 주당 가치를 희석한다. 이 사슬이 끊길 수 있는 지점은 세 곳이다. (1) 핵심 고객 OpenAI의 지불·자금조달 능력, (2) 재고 $11.5bn과 구매약정 $48.8bn(2027년분 $22.2bn)이 매출과 현금으로 바뀌는 속도, (3) 2028년에도 성장이 이어지는지다",
+  "changesVsPrior": "상태를 CONDITIONAL에서 PRICE_UNATTRACTIVE로 바꿨다. 직접 매수하지 않는다는 행동은 사실상 같다. (a) v2 규약에 맞게 평가 시점을 고쳤다. 이전 판단은 기간 말(12개월) 가격을 CY2027 EPS × 28배로 계산해, 기간 말 시점에서 이미 지난 이익에 배수를 곱했다. 이번에는 2027-12 시점의 NTM인 CY2028 EPS × forward 배수에 기간 말 순현금을 더했다. 기준 결과는 +5.0%로 이전(+4.8%)과 비슷하다. bear는 −47%(이전 −41%), bull은 +52%(이전 +46%)로 분포가 넓어졌다. 2028 이익이 정점 이후 둔화할 위험을 반영한 결과다. (b) 상태 변경 이유: v2는 미래 사건이 불확실하다는 이유만으로 CONDITIONAL을 두지 못하게 한다. 남은 FACT_VERIFICATION(10-Q Item 4, 2027 가이던스 원문, 워런트 트랜치)은 논거를 뒤집을 공개 사실이 아니다. 경제적 판단의 핵심은 기준 시나리오가 2027 가이던스를 전부 믿어도 ETF 대비 우위가 없다는 점이다. 그래서 PRICE_UNATTRACTIVE가 맞다. 사업 자체를 피할 이유(AVOID_ECONOMIC)는 없다. (c) F1 재검토: 10-Q로 재고 구성을 확인했다. 재공품 $7.4bn이 대부분이다. 구매약정 2027년분 $22.2bn과 콜의 '데이터센터 수요 충족' 발언이 회사 설명과 맞는다. 따라서 F1은 REVIEW로 유지하고 철회하지 않는다. (d) F3 관측값을 실제 매출원가 $5,910m로 다시 계산했다. 이전에는 GM 반올림 추정으로 약 170일이었고, 이번 값은 176.5일이다. 숫자 형식으로 고쳤다. (e) F6 관측값 1,661m는 10-Q 주석 13에 따라 베스팅 전 워런트 주식을 제외한 값이다. 그 의미를 dilutionAndReinvestment에 적었다. (f) 사건형인 F5(고객 배치 변경)와 F7(재작성·중대한 취약점)은 v2 규칙 14에 따라 falsifiers에서 risks로 옮겼다. F4 관측값은 숫자 80으로 바꿨다. (g) 4Q 데이터센터 매출(F8)과 분기 비GAAP 매출총이익률(F9) 반증 조건을 새로 넣었다. (h) 새 1차 근거: 10-Q의 재고 구성, 매출원가, 구매약정 $48.8bn, 워런트 회계. 콜 전사본의 4Q OpEx $3.75bn, 세율 13%. 주가 하락 자체는 근거로 쓰지 않았다(#415, #408)",
+  "cluster": "AI_COMPUTE",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "3Q26 10-Q Item 4(통제 및 절차)의 결론 문구를 원문에서 확인한다. IR 페이지 변환본이 Item 4 전에서 잘려 이번에는 확인하지 못했다. SEC EDGAR 원문 또는 전체 PDF로 확인한다",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "2027 가이던스 원문을 확인한다(매출 +80% 이상, 데이터센터 비중 80% 이상, OpEx 증가율 < 매출 증가율, 2027 주식 수는 추후 안내). AMD IR 웹캐스트나 공식 전사본으로 확인한다. 현재는 자동 전사본(2차)으로만 확인했다",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "OpenAI 워런트의 트랜치별 주식 수와 주가 목표, 첫 트랜치(1GW) 베스팅 여부를 2025-10 8-K 원문으로 확인한다",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02",
+    "text": "4Q26 실적: 매출 $16.49bn 이상, 데이터센터 $12bn 이상, 재고일수 150일 이하(AMD-F2/F8/F3)",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02",
+    "text": "2027 가이던스 유지(+60% 이상)와 워런트 반영 주식 수 1.76bn주 이하(AMD-F4/F6)",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02",
+    "text": "OpenAI 배치 일정 변경 여부와 OpenAI 외 고객의 배치 규모 공개",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 25.1,
+   "metric": "NTM 비GAAP EPS (워런트 일부 희석 반영)",
+   "metricPeriod": "NTM 2026-12~2027-11 ≈ CY2027",
+   "metricValue": 16.5,
+   "requiredToMatchEtf": "계산은 이렇다. (418.96 − 순현금 5.24) / 16.5 = 약 25.1배다. EPS 16.5는 다음 가정으로 만들었다: 2026 매출 약 $52bn(분석자 추정) × 1.8, 매출총이익률 55%, OpEx 약 $18.5~19.5bn, 세율 13%, 주식 수 1.67~1.75bn주. 대안 ETF(SPY/QQQ/SPMO)의 12개월 수익을 가정상 +8%로 두면(예측 아님) 2027-12 AMD 가격이 약 $452여야 한다. 기간 말 순현금 주당 약 $11을 빼면 약 $441이다. 그러려면 다음 둘 중 하나가 사실이어야 한다. (a) 22배 기준이면 CY2028 희석 EPS가 약 $20.1 이상이어야 한다. 2027 매출 +80%가 달성되고 2028 매출이 +22~25% 늘며 워런트 희석이 1.75bn주 안팎에 그쳐야 한다. (b) EPS가 기준 $19.5이면 시장이 2027년 말에도 forward 약 22.6배를 줘야 한다. 즉 지금 가격은 2027 가이던스 달성을 거의 다 반영하고 있다. ETF를 이기려면 2028년에도 20%대 성장이 이어진다는 믿음이 필요하다"
+  },
+  "currentState": "3Q26(2026-09-26 종료) 실적: 매출 $13,377m(+45% YoY, +16% QoQ), GAAP 매출총이익률 54%, 비GAAP 56%, GAAP EPS $1.46(워런트 부채 공정가치 변동 비현금 비용 $1,097m 포함), 비GAAP EPS $2.09. 영업현금흐름은 $1,202m, FCF는 $554m이며 '운전자본 투자 증가'가 원인이다. 재고는 $11,463m로 2025년 말 $7,920m에서 늘었고 QoQ로는 약 $3bn 늘었다. 회사 설명은 '강한 데이터센터 수요 충족'이다. 재고 구성은 재공품 $7,416m, 원재료 $2,212m, 완제품 $1,835m다. 매출원가는 $5,910m(무형상각 제외)이고 재고일수는 약 176.5일이다. 구매약정은 총 $48,761m이고 그중 2027년분이 $22,206m다. 현금과 단기투자는 $15,776m, 총부채는 $7,079m다. 4Q26 가이던스는 매출 약 $17.0bn ±3%, 비GAAP 매출총이익률 약 55%, OpEx 약 $3.75bn, 세율 13%, 주식 수 약 1.67bn주다. 이를 적용하면 4Q 비GAAP EPS는 약 $2.95~3.0이다(분석자 계산). 주가는 10월 고점 약 $649에서 12/8 $418.96까지 약 −35% 내렸다. OpenAI 매출 부진 보도(12/4) 이후 AI 반도체가 동반 하락했다. 3Q 실적 이후 회사의 새 공시는 확인되지 않았다",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "희석 요인은 둘이다. (1) SBC가 9개월 $1,513m(연 약 $2bn)다. (2) OpenAI 워런트는 최대 160m주, 행사가 $0.01이다. 첫 트랜치는 초기 1GW 배치에, 이후 트랜치는 배치 규모 확대와 주가 목표(최종 $600)에 연동된다(AMD 2025-10-06 발표). 10-Q 주석 13에 따르면 베스팅 조건이 충족되기 전 워런트 주식은 조건부 발행 주식이어서 희석 EPS 주식 수에 들어가지 않는다. 따라서 3Q 희석 주식 수 1,661m에는 워런트가 반영돼 있지 않다. 회사는 2027 주식 수 안내를 2027 가이던스 때 제시하겠다고 했다. 시나리오의 주식 수는 bear 약 1.72bn(1GW 트랜치만 반영), base 약 1.75bn, bull 약 1.83bn(전량 베스팅, 주가 $600 도달 전제)이다. 재투자 요인도 있다. 재고는 2025년 말 대비 +$3.5bn이다. 구매약정은 2027년 $22.2bn, 총 $48.8bn이다. 설비투자는 9개월 $1.85bn이다. 랙 스케일 제품은 HBM 등 고가 부품을 선매입해야 해서 운전자본 집약도가 높아졌다. 기간 말 순현금은 이 재투자를 뺀 값으로 잡았다(base 주당 약 $11)",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "회사는 수요가 공급을 넘는다는 입장이다. 2027 +80% 이상 가이던스를 냈고, 재고 증가는 수요 충족용이며, 구매약정도 $22bn에 이른다. 반면 시장은 실적 발표 후 시간외 약 $520에서 약 −20% 내려 가이던스를 할인했다. 그 사이 회사의 새 공시는 없었다. 변화는 OpenAI 매출 미달 보도와 업종 동반 하락뿐이다. 쟁점은 공급이 아니라 고객 신용·집중도와 2028년 지속성이다. 회사 가이던스를 그대로 믿으면 지금 가격은 NTM 약 25배다. 이는 성장률이 80%에서 20%대로 떨어질 때 기대할 만한 배수(약 22배, 분석자 가설)보다 약간 높다. 따라서 가이던스 달성만으로는 초과수익이 거의 남지 않는다. 시장이 고객 위험을 과대평가했다는 기대 격차는 4Q26 실적(2027년 2월)에서 가이던스가 유지되고 고객 구성이 언급될 때만 확인된다. 업종 가격 방향은 #408에 따라 맥락일 뿐이다",
+  "falsifiers": [
+   {
+    "checkAt": "each quarter (다음 2027-02 10-K)",
+    "comparator": ">",
+    "id": "AMD-F1",
+    "metric": "재고 QoQ 증가율 (%)",
+    "observed": 35.37,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-26",
+    "onCross": "REVIEW",
+    "source": "AMD 10-Q / 10-K balance sheet",
+    "threshold": 25,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "AMD-F2",
+    "metric": "4Q26 매출",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "AMD 4Q26 실적 8-K",
+    "threshold": 16490,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD m"
+   },
+   {
+    "checkAt": "2027-02 (FY2026 10-K)",
+    "comparator": ">",
+    "id": "AMD-F3",
+    "metric": "재고일수 = 기말 재고 / 분기 매출원가(무형상각 제외) × 91",
+    "observed": 176.5,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-26",
+    "onCross": "REVIEW",
+    "source": "AMD 10-Q / 10-K",
+    "threshold": 150,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "days"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "AMD-F4",
+    "metric": "회사 제시 2027 매출 성장률 가이던스",
+    "observed": 80,
+    "observedDisclosedOn": "2026-11-03",
+    "observedPeriodEnd": "2026-09-26",
+    "onCross": "REVIEW",
+    "source": "AMD 4Q26 실적 발표·콜",
+    "threshold": 60,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "% YoY"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": ">",
+    "id": "AMD-F6",
+    "metric": "2027 희석 주식 수 가이던스(워런트 반영)",
+    "observed": 1661,
+    "observedDisclosedOn": "2026-11-03",
+    "observedPeriodEnd": "2026-09-26",
+    "onCross": "REVIEW",
+    "source": "AMD 4Q26 실적 발표·콜 / 10-K",
+    "threshold": 1760,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "million shares"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "AMD-F8",
+    "metric": "4Q26 데이터센터 부문 매출",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "AMD 4Q26 실적 8-K",
+    "threshold": 12000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD m"
+   },
+   {
+    "checkAt": "each quarter",
+    "comparator": "<",
+    "id": "AMD-F9",
+    "metric": "분기 비GAAP 매출총이익률",
+    "observed": 56,
+    "observedDisclosedOn": "2026-11-03",
+    "observedPeriodEnd": "2026-09-26",
+    "onCross": "REVIEW",
+    "source": "AMD 분기 실적 8-K",
+    "threshold": 53,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "12개월",
+  "horizonView": {
+   "12": "기준 시나리오 총수익은 약 +5%로, 현재가는 2027 가이던스 달성을 거의 다 반영하고 있다. 손익 분포가 넓고 하방이 깊다(bear −47%, bull +52%). 기준 경로로는 ETF 대안을 분명히 이기기 어렵다",
+   "24": "MI500 계약과 OpenAI 6GW 중 후반부 이행이 2028~29 이익을 정한다. 맞춤형 ASIC 확산과 NVIDIA 차세대 제품이 점유율에 상한을 둘 수 있다. 숫자 시나리오는 내지 않는다",
+   "36": "GW 단위 다년 계약이 이어지면 데이터센터 중심 이익 구조가 자리 잡는다. AI 인프라 자금조달이 조정되면 매출 기반이 크게 되돌아갈 위험이 있다. 근거가 약해 숫자를 내지 않는다",
+   "6": "4Q26 실적과 2027 가이던스(2027년 2월)가 좌우한다. 확인할 것은 가이던스 유지 여부, 워런트 반영 주식 수 안내, 재고일수 하락 여부, OpenAI 자금조달 뉴스다. 방향성 판단보다 사건 확인이 우선이다. 이 구간의 가치평가는 하지 않는다",
+   "60": "서버 CPU 점유율과 가속기 2위 지위는 구조적이다. 다만 이익의 크기는 AI 수요 총량, 고객 집중도, 워런트 희석에 달려 있다. 숫자는 내지 않는다"
+  },
+  "industryMethod": "SEMICONDUCTOR_AI_ACCELERATOR_FORWARD_EPS. AMD는 팹리스 반도체 회사이므로 패킷 안내 중 맞는 항목만 썼다: 매출 동인, 마진 구조, 자본집약도(재고·구매약정), 주주 FCF, 재무상태표. 평가는 기간 말(2027-12) 시점의 forward NTM 지표인 CY2028 비GAAP EPS에 희석 조정과 forward P/E를 적용한다. 희석 주식 수에는 OpenAI 워런트 베스팅을 반영한다. #410/#411에 따라 과거 정상 마진으로 이익에 상한을 두지 않았다. 다만 2028 이익은 회사 가이던스가 없는 분석자 가정이다",
+  "industryStructure": "AI 가속기 시장은 NVIDIA가 지배하고 AMD가 2위 GPU 공급자다. 하이퍼스케일러 맞춤형 ASIC(Broadcom 등 설계)도 커지고 있다. 서버 CPU는 Intel과 양분하는데 AMD 점유율이 오르는 추세다. 공급은 TSMC 첨단 공정·CoWoS 패키징·HBM(SK하이닉스·Samsung·Micron)에 묶여 있다. 구매약정 $48.8bn이 공급 확보 의지를 보여준다. 고객은 소수 대형 구매자에 집중돼 있고 협상력이 크다. AMD는 OpenAI 계약을 따내면서 최대 160m주 워런트를 행사가 $0.01로 내줬다. 고객에게 지분으로 할인해 준 셈이다",
+  "mechanism": "AI 가속기(Instinct MI450 계열, Helios 랙)와 서버 CPU(EPYC Turin/Venice)가 데이터센터 매출을 끌어올린다. 3Q26 데이터센터 매출은 $8,546m(+97% YoY)로 전체의 64%다. 클라이언트+게이밍은 $3,722m(−8% YoY), 임베디드는 $1,109m다. 성장은 인수가 아니라 내부 제품 램프에서 나온다. 회사(콜)는 2027 매출 +80% 이상, 데이터센터 비중 80% 이상을 제시했고, OpEx 증가율이 매출 증가율보다 낮을 것이라 했다. 2027 PC 출하는 두 자릿수 감소를 계획한다",
+  "name": "Advanced Micro Devices",
+  "nextEvent": {
+   "date": "2027-02",
+   "event": "4Q26·FY2026 실적 발표, 2027 가이던스, 워런트 반영 2027 주식 수 안내, FY2026 10-K(Item 9A 내부통제). 정확한 날짜 미정"
+  },
+  "priceRef": {
+   "close": 418.96,
+   "currency": "USD",
+   "date": "2026-12-08"
+  },
+  "priceRequires": "희석 주식 약 1,661m주 기준 시가총액은 약 $696bn이고, 순현금 약 $8.7bn을 빼면 EV는 약 $687bn이다. 현재가를 정당화하려면 세 가지가 필요하다. (1) 2027 매출 +80% 안팎(약 $92~94bn)과 비GAAP 매출총이익률 55% 수준이 유지되고, (2) 2028년에도 매출이 +20% 이상 늘며, (3) OpenAI 워런트 희석(최대 160m주, 현재 희석 주식 수의 약 9.6%)이 주가 조건부 트랜치 위주라서 주가가 오를 때만 커져야 한다. 2027 매출이 +50% 안팎에 그치면 CY2027 EPS는 약 $11~12다. 이 경우 현재가는 NTM 약 35배가 되어 성장 둔화 국면의 배수로 정당화되기 어렵다",
+  "risks": [
+   "고객 집중·신용: OpenAI 6GW 계약이 2027 성장의 큰 부분을 차지한다. 12/4 WSJ 인용 보도(2차)에 따르면 OpenAI 연환산 매출은 약 $50bn에서 정체했고 내부 목표보다 약 20% 낮다. AMD가 배치 지연·축소·계약 변경을 공시하면 즉시 재분석한다(사건형, 구 AMD-F5)",
+   "신뢰성: 재무제표 재작성(8-K Item 4.02)이나 내부통제 중대한 취약점이 공시되면 논거를 철회(WITHDRAW)한다(사건형, 구 AMD-F7). 기준일까지 해당 공시는 찾지 못했다",
+   "운전자본: 재고 $11.5bn(재공품 $7.4bn)과 구매약정 $48.8bn(2027년분 $22.2bn)이 있다. 수요가 꺾이면 재고 평가손과 약정 손실로 번진다",
+   "워런트 희석: 최대 160m주가 행사가 $0.01로 발행될 수 있다. GAAP 공정가치 변동 비용(3Q $1,097m)은 주가와 함께 커진다",
+   "매출총이익률: 가속기 비중 확대와 HBM·부품 원가 상승을 고객에게 얼마나 전가할 수 있을지 불확실하다",
+   "클라이언트·게이밍: 4Q는 전분기 대비 20% 이상 감소하고, 2027 PC 출하는 두 자릿수 감소할 계획이다",
+   "경쟁: NVIDIA 차세대 제품과 하이퍼스케일러 맞춤형 ASIC(OpenAI 자체 가속기 포함. OpenAI는 그 호스트 CPU로 EPYC를 선택했다)",
+   "공급: TSMC 패키징, HBM, 기판 병목"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "OpenAI 자금조달 문제로 배치가 지연·축소되어 2027 매출 성장이 +45~50%에 그친다. 2028 매출은 정체한다. 재고 $11.5bn과 구매약정 소진이 늦어져 매출총이익률이 52~53%로 내려가고 재고 평가손이 생긴다. PC는 두 자릿수 감소한다. 순현금은 운전자본 소모로 약 $10bn에 머문다(주당 약 $6)",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 12,
+    "impliedPrice": 222.0,
+    "impliedTotalReturn": -0.4701,
+    "metric": "비GAAP 희석 EPS (워런트 1GW 트랜치 반영)",
+    "metricPeriod": "CY2028 (2027-12 시점 NTM)",
+    "metricValue": 12.0,
+    "multiple": 18,
+    "multipleBasis": "forward P/E. 성장이 꺾이고 AI 설비투자가 소화 국면에 들어갈 때의 반도체 forward 배수를 분석자 가설로 정했다. AMD forward P/E의 역사 범위는 이번에 원천으로 확인하지 못했다",
+    "name": "bear",
+    "netCashPerShare": 6.0
+   },
+   {
+    "assumptions": "2027 매출 +75~80%(약 $92bn), 비GAAP 매출총이익률 약 55%, OpEx는 매출 증가율의 절반 이하로 늘어 2027 EPS 약 $16을 가정했다. 2028 매출 +22%(약 $112bn), 영업이익률 약 36%, 세율 13%, 주식 수 약 1.75bn주이면 2028 EPS는 약 $19.5다. 배당은 없다. 자사주는 SBC 상쇄 수준이다. 2027년 순이익 약 $28bn 중 상당 부분을 재고·구매약정·설비투자에 써서 기간 말 순현금은 약 $19bn(주당 약 $11)으로 본다",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 12,
+    "impliedPrice": 440.0,
+    "impliedTotalReturn": 0.0502,
+    "metric": "비GAAP 희석 EPS (워런트 부분 베스팅 반영)",
+    "metricPeriod": "CY2028 (2027-12 시점 NTM)",
+    "metricValue": 19.5,
+    "multiple": 22,
+    "multipleBasis": "forward P/E. 현재 NTM 약 25배(가이던스 기반 CY2027 EPS 약 $16.5)에서 출발했다. 2027-12에는 성장률이 +80%에서 +20%대로 둔화하므로 배수 소폭 하락을 가정했다(분석자 가설). 역사 범위와 동종 배수는 원천으로 확인하지 못했다",
+    "name": "base",
+    "netCashPerShare": 11.0
+   },
+   {
+    "assumptions": "2027 매출이 가이던스를 넘어 +90% 이상 늘고, 2028 매출도 +35% 늘어 약 $134bn에 이른다. MI455X/Venice 램프에 MI500 다중 GW 계약이 더해지고, 고객이 OpenAI 밖(Anthropic, Meta, Microsoft, Oracle)으로 넓어진다. 주가 $600 도달로 워런트가 전량 베스팅되면 주식 수는 약 1.83bn주가 된다. 순현금은 약 $25bn이다",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 12,
+    "impliedPrice": 638.0,
+    "impliedTotalReturn": 0.5228,
+    "metric": "비GAAP 희석 EPS (워런트 전량 베스팅 반영)",
+    "metricPeriod": "CY2028 (2027-12 시점 NTM)",
+    "metricValue": 24.0,
+    "multiple": 26,
+    "multipleBasis": "forward P/E. 현재 NTM 약 25배와 비슷하고 10월 고점 배수(약 39배 수준, 분석자 추정)보다는 낮다. MI500 다년 계약 가시성이 있을 때를 가정한 분석자 가설이다",
+    "name": "bull",
+    "netCashPerShare": 14.0
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 3165,
+   "basis": "8-K 기준 9개월 영업현금흐름 $6,523m에서 설비투자 $1,845m를 빼면 FCF $4,678m이고, 여기서 SBC $1,513m를 뺐다. 배당은 없다. 자사주 매입은 9개월 $221m에 그치고, 세금 원천징수용 주식 회수가 $1,836m다. 워런트 비용은 비현금이라 FCF에는 영향이 없지만, 베스팅되면 주식 수가 늘어 주당 가치가 희석된다. 시가총액 약 $696bn 대비 약 0.45%다. 3Q FCF가 $554m로 줄었고 2027년 구매약정이 $22.2bn이어서 운전자본이 FCF를 계속 깎을 것이다. 주주 현금은 미미하고, 논거는 전적으로 이익 성장에 달려 있다",
+   "metric": "FCF − SBC (2026년 1~3분기 누적, 연환산하지 않음)",
+   "unit": "USD m (9개월 누적)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-03",
+    "publisher": "AMD / SEC EDGAR",
+    "title": "AMD Reports Third Quarter 2026 Financial Results (Form 8-K Ex.99.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000188/q32026991.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-03",
+    "publisher": "AMD",
+    "title": "AMD Reports Third Quarter 2026 Financial Results (IR press release)",
+    "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-04",
+    "publisher": "AMD / SEC",
+    "title": "AMD Form 10-Q for quarter ended 2026-09-26 (재고 구성, 매출원가, 구매약정, 워런트 회계, 희석 주식 수)",
+    "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000191/amd-20260926.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2025-10-06",
+    "publisher": "AMD",
+    "title": "AMD and OpenAI Announce Strategic Partnership to Deploy 6 Gigawatts of AMD GPUs",
+    "url": "https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-03",
+    "publisher": "Webull",
+    "title": "Advanced Micro Devices Q3 2026 Earnings Call Transcript (자동 전사)",
+    "url": "https://www.webull.com/news/15862351870583809"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11 (정확한 날짜 미확인)",
+    "publisher": "Tech Insider",
+    "title": "AMD Q3 2026 earnings: $17B Q4 forecast, data center +97%",
+    "url": "https://tech-insider.org/amd-q3-2026-earnings-17b-q4-forecast-data-center-97-percent-2026"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "The Motley Fool",
+    "title": "Why Advanced Micro Devices Stock Is Down Today",
+    "url": "https://www.fool.com/investing/2026/12/04/why-advanced-micro-devices-stock-is-down-today/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "Benzinga",
+    "title": "AMD Stock Sinks as OpenAI Misses Q4 Targets",
+    "url": "https://www.benzinga.com/trading-ideas/movers/26/12/63878024/amd-stock-sinks-as-openai-misses-q4-targets"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-03",
+    "publisher": "Constellation Research",
+    "title": "AMD Q3 shines: data center revenue nearly doubles",
+    "url": "https://www.constellationr.com/insights/news/amd-q3-shines-data-center-revenue-nearly-doubles"
+   }
+  ],
+  "status": "PRICE_UNATTRACTIVE",
+  "strengtheners": [
+   "4Q26 매출 $17.0bn 이상, 데이터센터 $12.8bn 안팎(+50% QoQ) 달성과 함께 재고일수가 150일 아래로 내려가 3Q 재고 증가가 출하 대비였음이 확인되는 경우",
+   "2027 매출 +80% 이상 가이던스가 유지 또는 상향되고, 2027 희석 주식 수 안내가 1.76bn주 이하인 경우",
+   "OpenAI 외 Helios 고객(Anthropic, Meta, Microsoft, Oracle)의 배치 규모가 공개되어 고객 집중도가 낮아지는 경우",
+   "분기 FCF가 1Q26 수준인 $2.5bn 이상으로 회복해 운전자본이 현금으로 바뀌고 있음이 확인되는 경우",
+   "2028년 이후 MI500 계열 다년 계약이 공시되어 2028 성장 가정에 1차 근거가 생기는 경우"
+  ],
+  "structuralVsCyclical": "구조적인 부분은 데이터센터 CPU 점유율과 랙 스케일 가속기 제품군(MI450→MI500)이다. 다년 GW 단위 계약도 #410/#411이 말하는 계약·가이던스 정보에 해당한다. 경기적인 부분도 있다. AI 설비투자 자체가 고객 자금조달(OpenAI 매출이 내부 목표 대비 약 20% 미달이라는 12/4 보도)에 민감한 투자 사이클이다. 성장률은 2027년 +80%에서 2028년에는 크게 둔화할 수밖에 없다. PC·게이밍은 경기 하강 국면이다. 따라서 2027년 이익 수준은 구조적이라 볼 근거가 있지만, 그 수준이 2028년 이후에도 이어질지는 경기적 불확실성이 크다",
+  "ticker": "AMD",
+  "uncertainty": "(1) 2027 가이던스와 4Q OpEx·세율·주식 수 가이던스는 자동 전사본(2차)으로만 확인했고, 보도자료 본문에는 2027 수치가 없다. (2) 2026 연간 매출 약 $52bn은 1~2Q 실적을 직접 열람하지 않은 분석자 추정이다. CY2027 EPS 약 $16.5와 CY2028 EPS(시나리오 전체)는 분석자 가정이다. 특히 2028 값은 회사 가이던스가 없어 근거가 약하다. (3) forward P/E 18/22/26배는 분석자 가설이다. AMD와 동종의 forward 배수 역사 범위는 원천으로 확인하지 못했다. (4) 기간 말 순현금(주당 6/11/14)은 운전자본과 구매약정 소진을 가정한 추정이다. (5) 워런트의 트랜치별 주식 수, 주가 목표, 첫 트랜치 베스팅 여부는 회사 발표 요약과 언론 보도로만 확인했다. 10-Q는 회계 처리(매출 차감, 공정가치 재측정, 베스팅 전 희석 제외)만 확인했다. (6) 10-Q Item 4 결론 문구는 이번에도 확인하지 못했다. IR 변환본이 잘렸다. (7) OpenAI 매출 정체는 WSJ 보도의 2차 인용이며, AMD 계약에 미치는 영향은 공시된 바 없다. (8) 2Q26 재고는 직접 열람하지 않았다. 다만 콜에서 'QoQ 약 $3bn 증가'라고 해 F1 관측값 35.37%와 대체로 맞는다. (9) 4Q 주식 수 1.67bn주는 전사본에서 'undiluted'로 표기돼 정의가 모호하다",
+  "validUntil": "2027-02-28",
+  "versusAlternatives": "그룹 장부: AMD는 US 모멘텀 그룹의 구성원(비중 4.86%)이므로 #409에 따라 그룹 리밸런싱을 그대로 따른다. 이 판단은 직접 장부에만 적용된다. 팩터 구성원이라는 사실이 이 종목의 알파를 검증해 주지는 않는다(#400/#403). ETF 비교: SPY에는 1.02%, QQQ에는 1.83%, SPMO 대용(NDX 모멘텀)에는 약 9%가 이미 들어 있다. 그룹에 4.86%가 더해져 있어, 직접 매수하면 AI_COMPUTE 군집(MU, SK하이닉스와 겹침)의 집중도만 높아진다. 기준 시나리오 +5%로는 같은 노출의 ETF 혼합 대비 우위가 보이지 않는다(#348/#351). QQQ는 NVDA, AVGO, MSFT 등 AI 수요의 여러 지점에 분산돼 있어, OpenAI 한 고객에 대한 신용 위험을 희석한다. 동종 비교: NVDA는 시장 지배력과 현금 창출력이 우월하다. AVGO는 ASIC으로 고객이 더 분산돼 있다. MU는 HBM으로 같은 군집이다. AMD가 이들보다 낫다는 증거상 우위가 분명하지 않아 교체·추가 기준(switch-hurdle)을 넘지 못한다"
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "priorStatus": "CONDITIONAL",
+  "priorSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "status": "PRICE_UNATTRACTIVE",
+  "statusChanged": true,
+  "sufficiency": "PARTIAL_SECONDARY_SOURCES"
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "industryMethod": "SEMICONDUCTOR_AI_ACCELERATOR_FORWARD_EPS. 패킷이 지정한 PLATFORM_SOFTWARE는 AMD에 맞지 않는다(AMD는 팹리스 반도체 회사다). 패킷 안내 중 맞는 항목인 SBC와 워런트 희석, 내부 성장 대 인수 성장, AI 순풍만 가져왔다. 평가는 회사 가이던스로 만든 2027 비GAAP EPS에 희석 조정과 배수를 적용하는 방식이다. #410/#411에 따라 과거 정상 마진으로 이익에 상한을 두지 않았다. 대신 수주·가이던스·공급 확보 발언을 우선 근거로 썼다",
+  "industryMethodGuide": "revenue drivers, margin structure, capital intensity, FCF to shareholders, balance sheet",
+  "lookThrough": {
+   "groupWeight": 0.04859785902216984,
+   "ndxMomentumWeight": 0.09,
+   "qqqWeight": 0.018257602516540593,
+   "spyWeight": 0.01021320001141252
+  },
+  "name": "Advanced Micro Devices",
+  "priceRef": {
+   "close": 418.96,
+   "currency": "USD",
+   "date": "2026-12-08",
+   "source": "yahoo chart daily"
+  },
+  "priorDecision": {
+   "action": "REVIEW_BEFORE_BUY",
+   "conditions": [
+    "4Q26 실적(2027년 2월)에서 매출이 $16.49bn(가이던스 하단) 이상이고 재고일수가 3Q보다 낮을 것(AMD-F2, AMD-F3 미발동)",
+    "2027 매출 성장 가이던스 60% 이상 유지(AMD-F4 미발동)와 워런트 반영 희석 주식 수 1.76bn주 이하(AMD-F6 미발동)",
+    "핵심 고객의 배치 지연·축소를 AMD가 공시하지 않을 것(AMD-F5 미발동)",
+    "위 조건을 확인하기 전에는 직접 장부에 매수하지 않는다. 그룹 장부는 그룹 리밸런싱을 따른다(#409)"
+   ],
+   "falsifiers": [
+    {
+     "id": "AMD-F1",
+     "knownBeforeRule": true,
+     "observed": 35.37,
+     "observedDisclosedOn": "2026-11-04",
+     "observedPeriodEnd": "2026-09-26",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "state": "TRIGGERED",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    },
+    {
+     "id": "AMD-F2",
+     "onCross": "REVIEW",
+     "state": "UNKNOWN",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    },
+    {
+     "id": "AMD-F3",
+     "kind": "UNPARSED_OBSERVATION",
+     "observedDisclosedOn": "2026-11-03",
+     "observedText": "약 170 (3Q26: 재고 11,463 / 매출원가 약 6,150 × 91, 매출원가는 반올림된 GAAP 매출총이익률 54%로 추정)",
+     "onCross": "REVIEW",
+     "state": "UNKNOWN",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    },
+    {
+     "id": "AMD-F4",
+     "kind": "UNPARSED_OBSERVATION",
+     "observedDisclosedOn": "2026-11-03",
+     "observedText": "80% 이상 (3Q26 콜)",
+     "onCross": "REVIEW",
+     "state": "UNKNOWN",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    },
+    {
+     "id": "AMD-F5",
+     "onCross": "REVIEW",
+     "state": "UNKNOWN",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    },
+    {
+     "id": "AMD-F6",
+     "knownBeforeRule": true,
+     "observed": 1661,
+     "observedDisclosedOn": "2026-11-03",
+     "observedPeriodEnd": "2026-09-26",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "state": "NOT_TRIGGERED",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    },
+    {
+     "id": "AMD-F7",
+     "onCross": "WITHDRAW",
+     "state": "UNKNOWN",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    }
+   ],
+   "level": 2,
+   "status": "CONDITIONAL"
+  },
+  "priorThesis": {
+   "aiChange": "상태를 OBSERVE에서 CONDITIONAL로 바꿨다. 근거는 세 가지다. (a) AMD-F1(재고 +35.37% QoQ)을 재분석한 결과, 증가는 4Q 데이터센터 +50% QoQ와 매출 +27% QoQ 램프, 그리고 Helios 랙(HBM 포함) 출하 준비로 설명된다. 회사도 '데이터센터 수요 충족'을 위한 증가라고 명시했다. 4Q 가이던스대로라면 재고일수는 약 170일에서 약 140일 안팎으로 자연히 내려간다. 그래서 수요 부진 신호로 보지 않았고, F1은 REVIEW 상태로 두되 관측값을 채웠다(임계값은 바꾸지 않음). 원인 검증은 4Q 재고일수를 보는 AMD-F3로 넘겼다. (b) 이전 판단의 2027 EPS $12~14는 11/3에 상향된 2027 가이던스(+80% 이상)를 반영하지 않았다. 가이던스 기반으로 다시 계산하면 약 $15.5~17이고, 현재 PER은 31~36배가 아니라 약 25~27배다. (c) 반대로 이전 판단에 없던 새 위험이 생겼다. 핵심 고객 OpenAI의 매출 정체 보도(12/4)와 워런트 희석이다. 이에 맞춰 AMD-F5와 AMD-F6를 추가했다. 신뢰성 사건에 대비한 WITHDRAW 조건 AMD-F7도 추가했다. F5와 F7은 사건형이고 공시일이 있는 관측값이 없어 observed를 null로 둔다(직전 출력의 검증 오류를 수정함). 주가 하락(10월 고점 대비 약 −35%) 자체는 근거로 쓰지 않았다(#415, #408). 조건은 모두 2027년 2월 4Q 실적에서만 확인할 수 있으므로, 그 전까지 직접 매수하지 않는다는 이전 행동(REVIEW_BEFORE_BUY)은 실질적으로 유지된다. 기본 시나리오 기대수익이 약 +5%에 그쳐 SUPPORT로 올리지 않았다. 산업 방법은 패킷의 PLATFORM_SOFTWARE 대신 반도체 선행 EPS 방식을 썼다. 이전 판단의 원천은 언론(2차) 하나뿐이었는데, 이번에는 8-K, 10-Q, IR 원천으로 핵심 숫자를 보강했다",
+   "analysisRecord": "research/integrated_decision_tool_v1/analyses/2026-12-09/AMD.json",
+   "asOf": "2026-12-09",
+   "chain": "하이퍼스케일러·프런티어 랩의 AI 설비투자(OpenAI 6GW 계약, Meta·Microsoft·Oracle·Anthropic의 Helios 초기 가동) → MI450 계열 랙 출하(4Q부터 본격화) → 데이터센터 매출 → 비GAAP 매출총이익률 약 55%(가속기 비중이 높아지면 비율은 다소 희석되지만 이익 금액은 늘어남). OpEx는 매출 성장률의 절반 미만으로 늘어 영업 레버리지가 생긴다 → 비GAAP EPS. 이 사슬을 끊을 수 있는 고리는 두 가지다. 핵심 고객의 지불 능력(OpenAI)과, 재고·운전자본이 현금으로 바뀌는 속도다",
+   "changesVsPrior": "상태를 OBSERVE에서 CONDITIONAL로 바꿨다. 근거는 세 가지다. (a) AMD-F1(재고 +35.37% QoQ)을 재분석한 결과, 증가는 4Q 데이터센터 +50% QoQ와 매출 +27% QoQ 램프, 그리고 Helios 랙(HBM 포함) 출하 준비로 설명된다. 회사도 '데이터센터 수요 충족'을 위한 증가라고 명시했다. 4Q 가이던스대로라면 재고일수는 약 170일에서 약 140일 안팎으로 자연히 내려간다. 그래서 수요 부진 신호로 보지 않았고, F1은 REVIEW 상태로 두되 관측값을 채웠다(임계값은 바꾸지 않음). 원인 검증은 4Q 재고일수를 보는 AMD-F3로 넘겼다. (b) 이전 판단의 2027 EPS $12~14는 11/3에 상향된 2027 가이던스(+80% 이상)를 반영하지 않았다. 가이던스 기반으로 다시 계산하면 약 $15.5~17이고, 현재 PER은 31~36배가 아니라 약 25~27배다. (c) 반대로 이전 판단에 없던 새 위험이 생겼다. 핵심 고객 OpenAI의 매출 정체 보도(12/4)와 워런트 희석이다. 이에 맞춰 AMD-F5와 AMD-F6를 추가했다. 신뢰성 사건에 대비한 WITHDRAW 조건 AMD-F7도 추가했다. F5와 F7은 사건형이고 공시일이 있는 관측값이 없어 observed를 null로 둔다(직전 출력의 검증 오류를 수정함). 주가 하락(10월 고점 대비 약 −35%) 자체는 근거로 쓰지 않았다(#415, #408). 조건은 모두 2027년 2월 4Q 실적에서만 확인할 수 있으므로, 그 전까지 직접 매수하지 않는다는 이전 행동(REVIEW_BEFORE_BUY)은 실질적으로 유지된다. 기본 시나리오 기대수익이 약 +5%에 그쳐 SUPPORT로 올리지 않았다. 산업 방법은 패킷의 PLATFORM_SOFTWARE 대신 반도체 선행 EPS 방식을 썼다. 이전 판단의 원천은 언론(2차) 하나뿐이었는데, 이번에는 8-K, 10-Q, IR 원천으로 핵심 숫자를 보강했다",
+   "cluster": "AI_COMPUTE",
+   "conditions": [
+    "4Q26 실적(2027년 2월)에서 매출이 $16.49bn(가이던스 하단) 이상이고 재고일수가 3Q보다 낮을 것(AMD-F2, AMD-F3 미발동)",
+    "2027 매출 성장 가이던스 60% 이상 유지(AMD-F4 미발동)와 워런트 반영 희석 주식 수 1.76bn주 이하(AMD-F6 미발동)",
+    "핵심 고객의 배치 지연·축소를 AMD가 공시하지 않을 것(AMD-F5 미발동)",
+    "위 조건을 확인하기 전에는 직접 장부에 매수하지 않는다. 그룹 장부는 그룹 리밸런싱을 따른다(#409)"
+   ],
+   "currentState": "3Q26(2026-09-26 종료): 매출 $13,377m(+45% YoY, +16% QoQ). 매출총이익률 GAAP 54%, 비GAAP 56%. 영업이익 GAAP $2,832m, 비GAAP $3,923m. EPS GAAP $1.46(워런트 공정가치 변동에 따른 비현금 비용 $1,097m 포함), 비GAAP $2.09. 영업현금흐름 $1,202m, 설비투자 $648m, FCF $554m으로 1Q $2.6bn, 2Q $1.6bn보다 줄었다. 재고는 $8,468m에서 $11,463m로 늘었다(+35.37% QoQ). 현금과 단기투자 $15,776m, 총부채 $7,079m(채권 $4.7bn 발행). 4Q26 가이던스: 매출 약 $17.0bn ±3%(+66% YoY), 비GAAP 매출총이익률 약 55%, 데이터센터 +50% QoQ, 클라이언트+게이밍 −20% 이상 QoQ. 2027년(실적 발표 콜 발언): 매출 +80% 이상, 데이터센터 비중 80% 이상, 서버 매출 약 2배, OpEx 증가율은 매출 증가율의 절반 미만. 주가는 10/6 종가 고점 약 $649와 실적 발표 다음 날 시간외 약 $520을 거쳐 12/8 $418.96까지 내렸다. 12/4 OpenAI 매출 부진 보도와 12/7 NVIDIA 10-Q 지연이 겹친 AI 반도체 동반 하락이다",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "expectationGap": "이전 판단(2027 EPS $12~14, PER 31~36배)은 11/3에 상향된 2027 가이던스(+80% 이상)를 반영하지 않아 이익을 낮게 잡았다. 가이던스를 그대로 믿으면 지금 주가는 가이던스가 상당 부분 할인돼 실현되리라 본다는 뜻이다. 주가는 실적 발표 다음 날 시간외 약 $520에서 약 20% 떨어졌다. 같은 기간 회사의 새 공시는 없었고, 변화는 핵심 고객 OpenAI의 지불 능력에 대한 외부 보도와 업종 전체 하락뿐이다. 즉 시장과 회사 사이의 쟁점은 공급(회사는 수요가 공급보다 많다고 말함)이 아니라 고객 신용과 집중도다. 이 쟁점은 4Q26 실적 발표(2027년 2월)에서 2027 가이던스를 유지하는지, 고객 구성에 대한 언급이 나오는지로만 해소된다. 업종 가격 방향은 #408에 따라 맥락일 뿐이며, 이 판단의 전제가 아니다",
+   "falsifiers": [
+    {
+     "checkAt": "each quarter",
+     "comparator": ">",
+     "id": "AMD-F1",
+     "metric": "inventory QoQ growth (%)",
+     "observed": 35.37,
+     "observedDisclosedOn": "2026-11-04",
+     "observedPeriodEnd": "2026-09-26",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "AMD 10-Q / 10-K balance sheet",
+     "threshold": 25,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02 (4Q26 실적 발표)",
+     "comparator": "<",
+     "id": "AMD-F2",
+     "metric": "4Q26 매출 (USD m)",
+     "observed": null,
+     "observedDisclosedOn": null,
+     "observedPeriodEnd": null,
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "AMD 4Q26 실적 8-K",
+     "threshold": 16490,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD m"
+    },
+    {
+     "checkAt": "2027-02 (FY2026 연말 기준)",
+     "comparator": ">",
+     "id": "AMD-F3",
+     "metric": "재고일수 = 기말 재고 / 분기 GAAP 매출원가 × 91",
+     "observed": "약 170 (3Q26: 재고 11,463 / 매출원가 약 6,150 × 91, 매출원가는 반올림된 GAAP 매출총이익률 54%로 추정)",
+     "observedDisclosedOn": "2026-11-03",
+     "observedPeriodEnd": "2026-09-26",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "AMD 10-K FY2026 balance sheet·income statement",
+     "threshold": 150,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "days"
+    },
+    {
+     "checkAt": "2027-02",
+     "comparator": "<",
+     "id": "AMD-F4",
+     "metric": "회사가 제시한 2027 매출 성장률 가이던스",
+     "observed": "80% 이상 (3Q26 콜)",
+     "observedDisclosedOn": "2026-11-03",
+     "observedPeriodEnd": "2026-09-26",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "AMD 4Q26 실적 발표·콜",
+     "threshold": 60,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "% YoY"
+    },
+    {
+     "checkAt": "수시, 그리고 2027-02",
+     "comparator": "==",
+     "id": "AMD-F5",
+     "metric": "핵심 AI 고객(OpenAI 등) 배치 지연·축소·계약 변경을 회사가 공시하거나 확인했는가",
+     "observed": null,
+     "observedDisclosedOn": null,
+     "observedPeriodEnd": null,
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "AMD 8-K / 10-K / 실적 콜",
+     "threshold": "true",
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "event"
+    },
+    {
+     "checkAt": "2027-02",
+     "comparator": ">",
+     "id": "AMD-F6",
+     "metric": "2027 희석 주식 수 가이던스(워런트 반영)",
+     "observed": 1661,
+     "observedDisclosedOn": "2026-11-03",
+     "observedPeriodEnd": "2026-09-26",
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "AMD 4Q26 실적 발표·콜",
+     "threshold": 1760,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "million shares"
+    },
+    {
+     "checkAt": "수시",
+     "comparator": "==",
+     "id": "AMD-F7",
+     "metric": "재무제표 재작성 또는 내부통제 중대한 취약점 공시",
+     "observed": null,
+     "observedDisclosedOn": null,
+     "observedPeriodEnd": null,
+     "onCross": "WITHDRAW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "SEC 공시 (10-K Item 9A, 8-K Item 4.02)",
+     "threshold": "true",
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "event"
+    }
+   ],
+   "horizon": "12~24개월",
+   "horizonView": {
+    "12": "기준 시나리오 총수익은 약 0~+5%로, 현재가는 가이던스 달성을 상당 부분 반영하고 있다. 위험과 보상이 비대칭이다(bear −41%, bull +46%). 핵심 고객 신용 위험이 해소되기 전에는 직접 매수할 만큼 우위가 있다고 보기 어렵다",
+    "24": "2028년 성장의 지속성, 즉 MI500 계약과 OpenAI 6GW 중 후반부 이행 여부가 가치를 결정한다. 맞춤형 ASIC 확산과 NVIDIA의 차세대 제품이 점유율을 제한할 수 있다",
+    "36": "AI 설비투자가 GW 단위 다년 계약으로 이어지면 데이터센터 중심 이익 구조가 자리 잡는다. 반대로 AI 인프라 자금조달이 조정되면 매출 기반이 2026년 수준으로 되돌아갈 위험이 있다. 이 구간은 시나리오 숫자를 내지 않는다",
+    "6": "4Q26 실적(2027년 2월)과 2027 가이던스 유지 여부, 워런트 희석에 대한 2027 안내, OpenAI 자금조달 관련 뉴스에 좌우되는 구간이다. 매출이 가이던스 하단 $16.49bn에 못 미치거나 2027 가이던스가 하향되면 bear 경로로 간다. 방향성 판단보다 사건 확인이 우선이다",
+    "60": "서버 CPU 점유율과 가속기 2위 지위는 구조적이지만, 이익의 크기는 AI 수요 총량과 고객 집중도에 달려 있다. 5년 시계의 숫자는 근거가 약해 제시하지 않는다"
+   },
+   "industryMethod": "SEMICONDUCTOR_AI_ACCELERATOR_FORWARD_EPS. 패킷이 지정한 PLATFORM_SOFTWARE는 AMD에 맞지 않는다(AMD는 팹리스 반도체 회사다). 패킷 안내 중 맞는 항목인 SBC와 워런트 희석, 내부 성장 대 인수 성장, AI 순풍만 가져왔다. 평가는 회사 가이던스로 만든 2027 비GAAP EPS에 희석 조정과 배수를 적용하는 방식이다. #410/#411에 따라 과거 정상 마진으로 이익에 상한을 두지 않았다. 대신 수주·가이던스·공급 확보 발언을 우선 근거로 썼다",
+   "market": "US",
+   "mechanism": "AI 가속기(Instinct MI450/MI455X, Helios 랙 스케일)와 서버 CPU(EPYC)가 데이터센터 매출을 끌어올린다. 3Q26 데이터센터 매출은 $8,546m(+97% YoY)로 전체의 64%다. 4Q 데이터센터 매출 가이던스는 전분기 대비 +50%이고, 4Q부터 데이터센터 AI 매출이 서버 CPU 매출을 넘는다. 클라이언트(+7%)와 게이밍(−40%)은 둔화하고 있으며, 회사는 2027년 PC 출하가 두 자릿수 감소할 것으로 계획한다. 성장은 내부 성장(제품 램프)이며 인수 효과는 아니다",
+   "name": "Advanced Micro Devices",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26·FY2026 실적 발표와 2027 가이던스(워런트 희석 안내 포함). 정확한 날짜 미정"
+   },
+   "priceRef": {
+    "close": 418.96,
+    "currency": "USD",
+    "date": "2026-12-08"
+   },
+   "priceRequires": "희석 주식 1,661m주 기준 시가총액은 약 $696bn이고, 순현금 약 $8.7bn(주당 약 $5.24)을 빼면 EV는 약 $687bn이다. 회사 가이던스에서 나오는 2027 매출은 약 $94bn 이상(2026년 추정 약 $52bn × 1.8)이다. 매출총이익률 약 55%, OpEx 약 $19~20bn, 세율 약 13%를 가정하면 비GAAP 순이익은 약 $28bn이다. 주식 수는 1.66bn~1.75bn주(워런트 희석 반영 범위)로 잡았다. 이렇게 하면 2027 비GAAP EPS는 약 $15.5~17이고, 현재가는 2027 PER 약 25~27배에 해당한다. 증권사 추정은 $16.6(Bryson), $17.5(Rosenblatt), $18.3(RBC)이다. 따라서 현재가가 정당화되려면 두 가지가 필요하다. (1) 2027 매출 +80%가 대체로 달성되고 (2) 2028년에도 의미 있는 성장(+20% 이상)이 이어진다는 믿음이다. 2027년 매출이 +50% 안팎에 그치면 EPS는 약 $11~12이고, 현재가는 PER 35배 이상이 된다",
+   "priorStatus": "OBSERVE",
+   "referencePrice": {
+    "currency": "USD",
+    "date": "2026-12-08",
+    "source": "agent priceRef",
+    "value": 418.96
+   },
+   "reviewDepth": "AGENT_ANALYSIS_V1",
+   "risks": [
+    "고객 집중과 신용 위험: OpenAI 6GW 계약이 2027 성장의 상당 부분을 차지한다. 2026-12-04 보도에 따르면 OpenAI의 연환산 매출은 약 $50bn에서 정체했고 내부 목표보다 약 20% 낮다",
+    "운전자본: 재고는 $11.5bn(+35% QoQ)이고 3Q FCF는 $554m(매출 대비 4%)다. 회사는 2027년에도 재고와 생산능력 투자를 계속하겠다고 밝혔다",
+    "워런트 희석: 비현금 비용이 주가에 따라 커지며, 베스팅과 행사가 이뤄지면 주식 수가 늘어난다. 2027 안내는 아직 없다",
+    "매출총이익률: 가속기 비중이 커지면 비율이 희석되고, HBM과 부품 원가가 오르면 고객에게 얼마나 전가할 수 있는지가 불확실하다",
+    "클라이언트·게이밍 하락: 4Q는 전분기 대비 20% 이상 감소하고, 2027년 PC 출하는 두 자릿수 감소할 것으로 계획돼 있다",
+    "경쟁: NVIDIA 차세대 제품과 하이퍼스케일러 맞춤형 ASIC",
+    "공급: TSMC 패키징, HBM, 기판 병목"
+   ],
+   "scenarioGrid": [
+    {
+     "assumptions": "OpenAI 배치 지연이나 축소로 2027 매출 성장이 약 +45~50%에 그친다. 재고가 계획만큼 소진되지 않아 매출총이익률이 52~53%로 내려가고 재고 평가손이 생긴다. PC는 두 자릿수 감소한다. 성장 기대가 꺾여 배수가 22배로 내려간다. 순현금은 3Q26 값이며 운전자본 소모로 줄어들 수 있다",
+     "cumulativeDistributionsPerShare": 0,
+     "horizonMonths": 12,
+     "impliedPrice": 247.24,
+     "impliedTotalReturn": -0.4099,
+     "metric": "CY2027 비GAAP EPS (워런트 희석 반영)",
+     "metricValue": 11.0,
+     "multiple": 22,
+     "name": "bear",
+     "netCashPerShare": 5.24
+    },
+    {
+     "assumptions": "2027 매출 +75~80%(가이던스 하단 근처), 비GAAP 매출총이익률 약 55%, OpEx 증가율은 매출 증가율의 절반 미만. 주식 수는 워런트 일부 행사로 약 1.72~1.75bn주. 2027년 말에는 시장이 2028 이익을 보고 가격을 매기므로, 2027 EPS 기준 배수 28배는 2028년 +20%대 성장이 보일 때를 전제한다",
+     "cumulativeDistributionsPerShare": 0,
+     "horizonMonths": 12,
+     "impliedPrice": 439.24,
+     "impliedTotalReturn": 0.0484,
+     "metric": "CY2027 비GAAP EPS (워런트 희석 반영)",
+     "metricValue": 15.5,
+     "multiple": 28,
+     "name": "base",
+     "netCashPerShare": 5.24
+    },
+    {
+     "assumptions": "2027 매출이 가이던스를 넘고(+90% 이상), MI455X와 Venice 램프에 MI500 다중 GW 계약 가시성이 더해진다. 고객이 OpenAI 밖으로 넓어진다(Meta, Microsoft, Oracle, Anthropic). 배수는 32배로, 10월 고점 수준보다는 낮다",
+     "cumulativeDistributionsPerShare": 0,
+     "horizonMonths": 12,
+     "impliedPrice": 613.24,
+     "impliedTotalReturn": 0.4637,
+     "metric": "CY2027 비GAAP EPS (워런트 희석 반영)",
+     "metricValue": 19.0,
+     "multiple": 32,
+     "name": "bull",
+     "netCashPerShare": 5.24
+    }
+   ],
+   "shareholderCash": {
+    "annualValue": 3165,
+    "basis": "8-K 기준 9개월 FCF $4,678m(영업현금흐름 $6,523m − 설비투자 $1,845m)에서 SBC $1,513m를 뺐다. 배당은 없다. 자사주 매입은 9개월에 $221m뿐이고, 세금 원천징수용 주식 회수가 $1,836m(이 중 3Q $1,495m)다. 워런트 비용은 비현금이어서 FCF에는 영향이 없다. 다만 베스팅과 행사가 이뤄지면 주식 수가 늘어 주당 가치가 희석된다. 9개월 FCF−SBC를 시가총액 약 $696bn에 견주면 약 0.45%(연환산 전)다. 주주에게 돌아가는 현금은 당분간 미미하며, 논거는 전적으로 이익 성장에 달려 있다. 재고와 설비 투자가 2027년에도 이어진다고 회사가 밝혀 운전자본이 FCF를 계속 깎을 것이다",
+    "metric": "FCF − SBC (2026년 1~3분기 누적, 연환산하지 않음)",
+    "unit": "USD m (9개월 누적)"
+   },
+   "sources": [
+    {
+     "accessed": "2026-12-09",
+     "primary": true,
+     "published": "2026-11-03",
+     "publisher": "AMD / SEC EDGAR",
+     "title": "AMD Reports Third Quarter 2026 Financial Results (Form 8-K Ex.99.1)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000188/q32026991.htm"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": true,
+     "published": "2026-11-03",
+     "publisher": "AMD",
+     "title": "AMD Reports Third Quarter 2026 Financial Results (IR press release)",
+     "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": true,
+     "published": "2026-11-04",
+     "publisher": "AMD / SEC",
+     "title": "AMD Form 10-Q for quarter ended 2026-09-26",
+     "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000191/amd-20260926.htm"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11-03",
+     "publisher": "Investing.com",
+     "title": "Earnings call transcript: AMD tops Q3 2026 estimates as stock jumps after hours",
+     "url": "https://ng.investing.com/news/stock-market-news/earnings-call-transcript-amd-tops-q3-2026-estimates-as-stock-jumps-after-hours-93CH-2779854"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11-03",
+     "publisher": "Earnings Whispers via Finviz",
+     "title": "AMD's modest beat gives way to a much bigger 2027 outlook while PC weakness and thin free cash flow test the story",
+     "url": "https://finviz.com/news/415034/amds-modest-beat-gives-way-to-a-much-bigger-2027-outlook-while-pc-weakness-and-thin-free-cash-flow-test-the-story"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11 (정확한 날짜 미확인)",
+     "publisher": "Longbridge",
+     "title": "AMD Sets the Bar High for 2027, Analysts Say It Can Clear It",
+     "url": "https://longbridge.com/news/304326690"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-04",
+     "publisher": "The Motley Fool",
+     "title": "Why Advanced Micro Devices Stock Is Down Today",
+     "url": "https://www.fool.com/investing/2026/12/04/why-advanced-micro-devices-stock-is-down-today/"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-12-08",
+     "publisher": "Gotrade",
+     "title": "AMD Stock Falls 5.0% as AI Chip Stocks Slide (Dec 7)",
+     "url": "https://www.heygotrade.com/en/news/amd-amd-stock-news-december-8-2026/"
+    },
+    {
+     "accessed": "2026-12-09",
+     "primary": false,
+     "published": "2026-11-03",
+     "publisher": "Constellation Research",
+     "title": "AMD Q3 shines: data center revenue nearly doubles",
+     "url": "https://www.constellationr.com/insights/news/amd-q3-shines-data-center-revenue-nearly-doubles"
+    }
+   ],
+   "status": "CONDITIONAL",
+   "strengtheners": [
+    "4Q26 매출이 $17.0bn 이상이고 데이터센터가 전분기 대비 +50%를 달성. 이와 함께 재고일수가 150일 아래로 내려가 3Q 재고 증가가 출하 대비였음이 확인되는 경우",
+    "2027 매출 +80% 이상 가이던스가 유지되거나 상향되고, 2027 희석 주식 수 안내가 1.76bn주 이하인 경우",
+    "OpenAI 외 고객(Meta, Microsoft, Oracle, Anthropic)의 Helios 배치 규모가 공개되어 고객 집중도가 낮아지는 경우",
+    "영업현금흐름이 회복해 분기 FCF가 1Q26 수준인 $2.5bn 이상으로 돌아오는 경우"
+   ],
+   "ticker": "AMD",
+   "uncertainty": "(1) 2027 가이던스(+80% 이상, 데이터센터 비중 80% 이상, OpEx 증가율 매출 증가율의 절반 미만)는 실적 콜 발언을 2차 전사본으로만 확인했다. 보도자료 본문에는 2027 수치가 없다. (2) 2027 EPS $15.5~17은 가이던스에 분석자 가정(매출총이익률 55%, 세율 약 13%, 주식 수 1.66~1.75bn주)을 더한 추정치다. 사후 컨센서스는 개별 증권사 값($16.6~18.3)만 확인했다. (3) 2Q26 재고 $8,468m는 패킷의 감사 기록(10-Q)에서 가져왔고 직접 열람하지 않았다. 3Q 재고 $11,463m는 8-K로 확인했다. (4) 재고일수 약 170일은 반올림된 GAAP 매출총이익률로 매출원가를 추정한 근사치다. (5) 워런트의 상대방, 수량, 베스팅 조건과 2027 희석 규모는 회사가 2027 가이던스에서 안내할 예정이라 아직 모른다. (6) OpenAI 매출 정체는 WSJ 보도를 2차 인용한 것이며, AMD 계약에 미치는 영향은 공시된 바 없다. (7) 4Q26 FCF와 연간 FCF는 아직 미공개다. (8) 주가 지표값은 매체마다 다르므로(12/7 종가 $428.69 대 $421.66) 패킷 priceRef를 기준으로 썼다. (9) AMD-F5(핵심 고객 배치 변경 공시)와 AMD-F7(재작성·중대한 취약점 공시)은 사건형 반증 조건이다. 기준일까지 해당 사건을 다룬 AMD 공시는 찾지 못했다. 다만 이것은 '사건이 없었음'을 공시한 날짜가 있는 관측값이 아니어서 observed를 null로 두었다. 특히 3Q26 10-Q Item 4(통제 및 절차)의 결론 문구는 직접 열람해 확인하지 않았다. 다음 점검 때 그 문구를 확인하면 F7 관측값(periodEnd 2026-09-26, disclosed 2026-11-04)을 채울 수 있다",
+   "validUntil": "2027-02-28",
+   "versusAlternatives": "그룹 장부: AMD는 US 모멘텀 그룹의 구성원(비중 4.86%)이므로 #409에 따라 그룹 리밸런싱을 그대로 따른다. 이 판단은 직접 장부에만 적용된다. 그룹 팩터에 속한다는 사실이 이 종목의 알파를 검증해 주지는 않는다(#400/#403). ETF 비교: SPY에는 1.02%, QQQ에는 1.83%, NDX 모멘텀(SPMO 대용)에는 약 9%가 이미 들어 있다. 그룹에 4.86%가 더해져 있어, 직접 매수하면 AI_COMPUTE 군집(MU, SK하이닉스와 겹침)의 집중도만 높아진다. QQQ는 NVDA, AVGO, MSFT 등 AI 수요의 여러 지점을 분산해 담고 있어, OpenAI 한 고객에 대한 집중 위험을 희석한다. 동종 비교: NVDA는 시장 지배력과 현금 창출력이 우월하지만, 이전 판단에서 공시 신뢰성 문제를 지적했고 12/7 10-Q 지연 보도도 있었다. AVGO는 맞춤형 ASIC 쪽에서 AI 수요를 얻으며 고객이 더 분산돼 있다. MU는 HBM으로 같은 군집에 속한다. 현재 AMD가 이들보다 낫다는 증거상 우위가 분명하지 않으므로, 교체·추가 기준(switch-hurdle)을 넘지 못한다. 직접 장부에 편입하려면 4Q 실적에서 고객 집중·재고 쟁점이 해소돼야 한다"
+  },
+  "quant": {
+   "cluster": "AI_COMPUTE",
+   "groupBook": {
+    "action": "FOLLOW_GROUP_REBALANCE",
+    "member": true,
+    "researchSetOnly": null,
+    "route": "US_MOMENTUM_ETF"
+   },
+   "invalidLegs": [],
+   "legs": [
+    "U_MOM(S&P500 대용)",
+    "U_MOM(NDX 대용, 별도 미검증)"
+   ],
+   "mom121": null,
+   "validLegs": [
+    "U_MOM(S&P500 대용)"
+   ]
+  },
+  "region": "US",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "researchNotes": {
+   "concentration": {
+    "scope": "KR",
+    "source": "kr-integrated-alpha-portfolio-v1 post-outcome audit (#203, #206)",
+    "text": "통합 KR 포트폴리오의 초과성과는 2025-26년과 전기전자 산업에 집중됐다. KODEX 200은 삼성전자·SK하이닉스 비중이 크므로 같은 군집 종목의 직접 보유는 간접 노출과 합산해 판단"
+   },
+   "etf_same_exposure": {
+    "scope": "all",
+    "source": "followup_round8_v1 (#348), kr_us_exposure_preserving_v1 (#351)",
+    "text": "개별 종목·전략은 같은 노출의 ETF 혼합과 비교해야 한다. 산업 노출로 설명되는 수익은 종목 선택 우위가 아니다"
+   },
+   "event_as_trigger": {
+    "scope": "KR",
+    "source": "broad_alpha_screen_v1 (#327), corporate_event_outcome_v1, alpha_mechanism_sprint_v1 (#308)",
+    "text": "자사주·배당·잠정실적 등 기업 사건 단독으로는 지지된 초과수익이 없었다. 사건은 재분석 계기이며 매수 근거가 아니다"
+   },
+   "hold_on_missing": {
+    "scope": "held names",
+    "source": "kr-integrated-alpha-portfolio-v1 prelock availability (#202)",
+    "text": "정보 부재는 매도 근거가 아니다. 분석이 갱신되지 않은 보유 종목은 유지하고 재분석 대상으로 표시"
+   },
+   "industry_first_release": {
+    "scope": "MEMORY, semiconductors",
+    "source": "research/industry_first_release_v1 (#356)",
+    "text": "한국 반도체 수출액 최초 공표값은 사실상 최종값(개정 최대 0.2%). 수출 속보치를 그 시점 정보로 써도 개정 누출이 거의 없다. 단가·물량 구분 없이 금액만으로 이익을 추정하지 말 것"
+   },
+   "m3_backlog": {
+    "scope": "POWER_EQUIPMENT, SHIPBUILDING, 수주산업",
+    "source": "research/m3_backlog_v1 (#302)",
+    "text": "실제 수주잔고 예측이 이익 지속성 예측을 개선하지 못했다. 수주잔고 규모만으로 이익 지속을 주장하지 말고 수주 선가·원가·인식 시점·수금 조건을 함께 제시할 것"
+   },
+   "nonreliance": {
+    "scope": "US",
+    "source": "research/us_nonreliance_source_pilot_v1 (#375)",
+    "text": "SEC 8-K Item 4.02(과거 재무제표 비신뢰)·내부통제 중대한 취약점은 정보 신뢰성 문제다. 확인되면 AVOID_RELIABILITY 후보. 보도만 있고 원문이 없으면 원문 확인 전 판정 보류"
+   },
+   "within_industry": {
+    "scope": "KR",
+    "source": "kr-stock-within-industry-anatomy-v1 (#195)",
+    "text": "산업 수준 관계가 산업 내 종목 선택보다 뚜렷했다. 기업 우위를 주장하기 전에 산업의 수급·가격 국면을 먼저 판단"
+   }
+  },
+  "schema": "analysis-packet-v1",
+  "ticker": "AMD",
+  "trigger": "falsifier AMD-F1 crossed (review); conditional: verify conditions for promotion or demotion"
+ },
+ "packetSha256": "756dbe77c62ac291f1e7ccdd8fee862ecdd2733a12d69f35012bce1eff40412c",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\"ticker\":\"AMD\",\"name\":\"Advanced Micro Devices\",\"asOf\":\"2026-12-09\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-08\",\"close\":418.96,\"currency\":\"USD\"},\"industryMethod\":\"SEMICONDUCTOR_AI_ACCELERATOR_FORWARD_EPS. AMD는 팹리스 반도체 회사이므로 패킷 안내 중 맞는 항목만 썼다: 매출 동인, 마진 구조, 자본집약도(재고·구매약정), 주주 FCF, 재무상태표. 평가는 기간 말(2027-12) 시점의 forward NTM 지표인 CY2028 비GAAP EPS에 희석 조정과 forward P/E를 적용한다. 희석 주식 수에는 OpenAI 워런트 베스팅을 반영한다. #410/#411에 따라 과거 정상 마진으로 이익에 상한을 두지 않았다. 다만 2028 이익은 회사 가이던스가 없는 분석자 가정이다\",\"mechanism\":\"AI 가속기(Instinct MI450 계열, Helios 랙)와 서버 CPU(EPYC Turin/Venice)가 데이터센터 매출을 끌어올린다. 3Q26 데이터센터 매출은 $8,546m(+97% YoY)로 전체의 64%다. 클라이언트+게이밍은 $3,722m(−8% YoY), 임베디드는 $1,109m다. 성장은 인수가 아니라 내부 제품 램프에서 나온다. 회사(콜)는 2027 매출 +80% 이상, 데이터센터 비중 80% 이상을 제시했고, OpEx 증가율이 매출 증가율보다 낮을 것이라 했다. 2027 PC 출하는 두 자릿수 감소를 계획한다\",\"chain\":\"하이퍼스케일러·프런티어 랩의 AI 설비투자에서 시작한다. 고객은 OpenAI 6GW 계약과 Anthropic·Meta·Microsoft·OpenAI·Oracle의 Helios 초기 가동이다 → MI450/Helios 랙 출하(4Q26 데이터센터 +50% QoQ 가이던스) → 데이터센터 매출 → 비GAAP 매출총이익률 약 55%. 가속기 비중이 커지면 비율은 희석되지만 이익 금액은 늘어난다 → OpEx 레버리지(4Q OpEx 가이던스 $3.75bn) → 비GAAP EPS → 워런트 베스팅에 따른 주식 수 증가가 주당 가치를 희석한다. 이 사슬이 끊길 수 있는 지점은 세 곳이다. (1) 핵심 고객 OpenAI의 지불·자금조달 능력, (2) 재고 $11.5bn과 구매약정 $48.8bn(2027년분 $22.2bn)이 매출과 현금으로 바뀌는 속도, (3) 2028년에도 성장이 이어지는지다\",\"industryStructure\":\"AI 가속기 시장은 NVIDIA가 지배하고 AMD가 2위 GPU 공급자다. 하이퍼스케일러 맞춤형 ASIC(Broadcom 등 설계)도 커지고 있다. 서버 CPU는 Intel과 양분하는데 AMD 점유율이 오르는 추세다. 공급은 TSMC 첨단 공정·CoWoS 패키징·HBM(SK하이닉스·Samsung·Micron)에 묶여 있다. 구매약정 $48.8bn이 공급 확보 의지를 보여준다. 고객은 소수 대형 구매자에 집중돼 있고 협상력이 크다. AMD는 OpenAI 계약을 따내면서 최대 160m주 워런트를 행사가 $0.01로 내줬다. 고객에게 지분으로 할인해 준 셈이다\",\"structuralVsCyclical\":\"구조적인 부분은 데이터센터 CPU 점유율과 랙 스케일 가속기 제품군(MI450→MI500)이다. 다년 GW 단위 계약도 #410/#411이 말하는 계약·가이던스 정보에 해당한다. 경기적인 부분도 있다. AI 설비투자 자체가 고객 자금조달(OpenAI 매출이 내부 목표 대비 약 20% 미달이라는 12/4 보도)에 민감한 투자 사이클이다. 성장률은 2027년 +80%에서 2028년에는 크게 둔화할 수밖에 없다. PC·게이밍은 경기 하강 국면이다. 따라서 2027년 이익 수준은 구조적이라 볼 근거가 있지만, 그 수준이 2028년 이후에도 이어질지는 경기적 불확실성이 크다\",\"currentState\":\"3Q26(2026-09-26 종료) 실적: 매출 $13,377m(+45% YoY, +16% QoQ), GAAP 매출총이익률 54%, 비GAAP 56%, GAAP EPS $1.46(워런트 부채 공정가치 변동 비현금 비용 $1,097m 포함), 비GAAP EPS $2.09. 영업현금흐름은 $1,202m, FCF는 $554m이며 '운전자본 투자 증가'가 원인이다. 재고는 $11,463m로 2025년 말 $7,920m에서 늘었고 QoQ로는 약 $3bn 늘었다. 회사 설명은 '강한 데이터센터 수요 충족'이다. 재고 구성은 재공품 $7,416m, 원재료 $2,212m, 완제품 $1,835m다. 매출원가는 $5,910m(무형상각 제외)이고 재고일수는 약 176.5일이다. 구매약정은 총 $48,761m이고 그중 2027년분이 $22,206m다. 현금과 단기투자는 $15,776m, 총부채는 $7,079m다. 4Q26 가이던스는 매출 약 $17.0bn ±3%, 비GAAP 매출총이익률 약 55%, OpEx 약 $3.75bn, 세율 13%, 주식 수 약 1.67bn주다. 이를 적용하면 4Q 비GAAP EPS는 약 $2.95~3.0이다(분석자 계산). 주가는 10월 고점 약 $649에서 12/8 $418.96까지 약 −35% 내렸다. OpenAI 매출 부진 보도(12/4) 이후 AI 반도체가 동반 하락했다. 3Q 실적 이후 회사의 새 공시는 확인되지 않았다\",\"shareholderCash\":{\"metric\":\"FCF − SBC (2026년 1~3분기 누적, 연환산하지 않음)\",\"annualValue\":3165,\"unit\":\"USD m (9개월 누적)\",\"basis\":\"8-K 기준 9개월 영업현금흐름 $6,523m에서 설비투자 $1,845m를 빼면 FCF $4,678m이고, 여기서 SBC $1,513m를 뺐다. 배당은 없다. 자사주 매입은 9개월 $221m에 그치고, 세금 원천징수용 주식 회수가 $1,836m다. 워런트 비용은 비현금이라 FCF에는 영향이 없지만, 베스팅되면 주식 수가 늘어 주당 가치가 희석된다. 시가총액 약 $696bn 대비 약 0.45%다. 3Q FCF가 $554m로 줄었고 2027년 구매약정이 $22.2bn이어서 운전자본이 FCF를 계속 깎을 것이다. 주주 현금은 미미하고, 논거는 전적으로 이익 성장에 달려 있다\"},\"currentImplied\":{\"metric\":\"NTM 비GAAP EPS (워런트 일부 희석 반영)\",\"metricPeriod\":\"NTM 2026-12~2027-11 ≈ CY2027\",\"metricValue\":16.5,\"impliedMultiple\":25.1,\"requiredToMatchEtf\":\"계산은 이렇다. (418.96 − 순현금 5.24) / 16.5 = 약 25.1배다. EPS 16.5는 다음 가정으로 만들었다: 2026 매출 약 $52bn(분석자 추정) × 1.8, 매출총이익률 55%, OpEx 약 $18.5~19.5bn, 세율 13%, 주식 수 1.67~1.75bn주. 대안 ETF(SPY/QQQ/SPMO)의 12개월 수익을 가정상 +8%로 두면(예측 아님) 2027-12 AMD 가격이 약 $452여야 한다. 기간 말 순현금 주당 약 $11을 빼면 약 $441이다. 그러려면 다음 둘 중 하나가 사실이어야 한다. (a) 22배 기준이면 CY2028 희석 EPS가 약 $20.1 이상이어야 한다. 2027 매출 +80%가 달성되고 2028 매출이 +22~25% 늘며 워런트 희석이 1.75bn주 안팎에 그쳐야 한다. (b) EPS가 기준 $19.5이면 시장이 2027년 말에도 forward 약 22.6배를 줘야 한다. 즉 지금 가격은 2027 가이던스 달성을 거의 다 반영하고 있다. ETF를 이기려면 2028년에도 20%대 성장이 이어진다는 믿음이 필요하다\"},\"priceRequires\":\"희석 주식 약 1,661m주 기준 시가총액은 약 $696bn이고, 순현금 약 $8.7bn을 빼면 EV는 약 $687bn이다. 현재가를 정당화하려면 세 가지가 필요하다. (1) 2027 매출 +80% 안팎(약 $92~94bn)과 비GAAP 매출총이익률 55% 수준이 유지되고, (2) 2028년에도 매출이 +20% 이상 늘며, (3) OpenAI 워런트 희석(최대 160m주, 현재 희석 주식 수의 약 9.6%)이 주가 조건부 트랜치 위주라서 주가가 오를 때만 커져야 한다. 2027 매출이 +50% 안팎에 그치면 CY2027 EPS는 약 $11~12다. 이 경우 현재가는 NTM 약 35배가 되어 성장 둔화 국면의 배수로 정당화되기 어렵다\",\"expectationGap\":\"회사는 수요가 공급을 넘는다는 입장이다. 2027 +80% 이상 가이던스를 냈고, 재고 증가는 수요 충족용이며, 구매약정도 $22bn에 이른다. 반면 시장은 실적 발표 후 시간외 약 $520에서 약 −20% 내려 가이던스를 할인했다. 그 사이 회사의 새 공시는 없었다. 변화는 OpenAI 매출 미달 보도와 업종 동반 하락뿐이다. 쟁점은 공급이 아니라 고객 신용·집중도와 2028년 지속성이다. 회사 가이던스를 그대로 믿으면 지금 가격은 NTM 약 25배다. 이는 성장률이 80%에서 20%대로 떨어질 때 기대할 만한 배수(약 22배, 분석자 가설)보다 약간 높다. 따라서 가이던스 달성만으로는 초과수익이 거의 남지 않는다. 시장이 고객 위험을 과대평가했다는 기대 격차는 4Q26 실적(2027년 2월)에서 가이던스가 유지되고 고객 구성이 언급될 때만 확인된다. 업종 가격 방향은 #408에 따라 맥락일 뿐이다\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"희석 요인은 둘이다. (1) SBC가 9개월 $1,513m(연 약 $2bn)다. (2) OpenAI 워런트는 최대 160m주, 행사가 $0.01이다. 첫 트랜치는 초기 1GW 배치에, 이후 트랜치는 배치 규모 확대와 주가 목표(최종 $600)에 연동된다(AMD 2025-10-06 발표). 10-Q 주석 13에 따르면 베스팅 조건이 충족되기 전 워런트 주식은 조건부 발행 주식이어서 희석 EPS 주식 수에 들어가지 않는다. 따라서 3Q 희석 주식 수 1,661m에는 워런트가 반영돼 있지 않다. 회사는 2027 주식 수 안내를 2027 가이던스 때 제시하겠다고 했다. 시나리오의 주식 수는 bear 약 1.72bn(1GW 트랜치만 반영), base 약 1.75bn, bull 약 1.83bn(전량 베스팅, 주가 $600 도달 전제)이다. 재투자 요인도 있다. 재고는 2025년 말 대비 +$3.5bn이다. 구매약정은 2027년 $22.2bn, 총 $48.8bn이다. 설비투자는 9개월 $1.85bn이다. 랙 스케일 제품은 HBM 등 고가 부품을 선매입해야 해서 운전자본 집약도가 높아졌다. 기간 말 순현금은 이 재투자를 뺀 값으로 잡았다(base 주당 약 $11)\",\"bestHorizonMonths\":12,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":12,\"metric\":\"비GAAP 희석 EPS (워런트 1GW 트랜치 반영)\",\"metricPeriod\":\"CY2028 (2027-12 시점 NTM)\",\"metricValue\":12.0,\"multiple\":18,\"multipleBasis\":\"forward P/E. 성장이 꺾이고 AI 설비투자가 소화 국면에 들어갈 때의 반도체 forward 배수를 분석자 가설로 정했다. AMD forward P/E의 역사 범위는 이번에 원천으로 확인하지 못했다\",\"netCashPerShare\":6.0,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":222.0,\"impliedTotalReturn\":-0.4701,\"assumptions\":\"OpenAI 자금조달 문제로 배치가 지연·축소되어 2027 매출 성장이 +45~50%에 그친다. 2028 매출은 정체한다. 재고 $11.5bn과 구매약정 소진이 늦어져 매출총이익률이 52~53%로 내려가고 재고 평가손이 생긴다. PC는 두 자릿수 감소한다. 순현금은 운전자본 소모로 약 $10bn에 머문다(주당 약 $6)\"},{\"name\":\"base\",\"horizonMonths\":12,\"metric\":\"비GAAP 희석 EPS (워런트 부분 베스팅 반영)\",\"metricPeriod\":\"CY2028 (2027-12 시점 NTM)\",\"metricValue\":19.5,\"multiple\":22,\"multipleBasis\":\"forward P/E. 현재 NTM 약 25배(가이던스 기반 CY2027 EPS 약 $16.5)에서 출발했다. 2027-12에는 성장률이 +80%에서 +20%대로 둔화하므로 배수 소폭 하락을 가정했다(분석자 가설). 역사 범위와 동종 배수는 원천으로 확인하지 못했다\",\"netCashPerShare\":11.0,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":440.0,\"impliedTotalReturn\":0.0502,\"assumptions\":\"2027 매출 +75~80%(약 $92bn), 비GAAP 매출총이익률 약 55%, OpEx는 매출 증가율의 절반 이하로 늘어 2027 EPS 약 $16을 가정했다. 2028 매출 +22%(약 $112bn), 영업이익률 약 36%, 세율 13%, 주식 수 약 1.75bn주이면 2028 EPS는 약 $19.5다. 배당은 없다. 자사주는 SBC 상쇄 수준이다. 2027년 순이익 약 $28bn 중 상당 부분을 재고·구매약정·설비투자에 써서 기간 말 순현금은 약 $19bn(주당 약 $11)으로 본다\"},{\"name\":\"bull\",\"horizonMonths\":12,\"metric\":\"비GAAP 희석 EPS (워런트 전량 베스팅 반영)\",\"metricPeriod\":\"CY2028 (2027-12 시점 NTM)\",\"metricValue\":24.0,\"multiple\":26,\"multipleBasis\":\"forward P/E. 현재 NTM 약 25배와 비슷하고 10월 고점 배수(약 39배 수준, 분석자 추정)보다는 낮다. MI500 다년 계약 가시성이 있을 때를 가정한 분석자 가설이다\",\"netCashPerShare\":14.0,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":638.0,\"impliedTotalReturn\":0.5228,\"assumptions\":\"2027 매출이 가이던스를 넘어 +90% 이상 늘고, 2028 매출도 +35% 늘어 약 $134bn에 이른다. MI455X/Venice 램프에 MI500 다중 GW 계약이 더해지고, 고객이 OpenAI 밖(Anthropic, Meta, Microsoft, Oracle)으로 넓어진다. 주가 $600 도달로 워런트가 전량 베스팅되면 주식 수는 약 1.83bn주가 된다. 순현금은 약 $25bn이다\"}],\"horizonView\":{\"6\":\"4Q26 실적과 2027 가이던스(2027년 2월)가 좌우한다. 확인할 것은 가이던스 유지 여부, 워런트 반영 주식 수 안내, 재고일수 하락 여부, OpenAI 자금조달 뉴스다. 방향성 판단보다 사건 확인이 우선이다. 이 구간의 가치평가는 하지 않는다\",\"12\":\"기준 시나리오 총수익은 약 +5%로, 현재가는 2027 가이던스 달성을 거의 다 반영하고 있다. 손익 분포가 넓고 하방이 깊다(bear −47%, bull +52%). 기준 경로로는 ETF 대안을 분명히 이기기 어렵다\",\"24\":\"MI500 계약과 OpenAI 6GW 중 후반부 이행이 2028~29 이익을 정한다. 맞춤형 ASIC 확산과 NVIDIA 차세대 제품이 점유율에 상한을 둘 수 있다. 숫자 시나리오는 내지 않는다\",\"36\":\"GW 단위 다년 계약이 이어지면 데이터센터 중심 이익 구조가 자리 잡는다. AI 인프라 자금조달이 조정되면 매출 기반이 크게 되돌아갈 위험이 있다. 근거가 약해 숫자를 내지 않는다\",\"60\":\"서버 CPU 점유율과 가속기 2위 지위는 구조적이다. 다만 이익의 크기는 AI 수요 총량, 고객 집중도, 워런트 희석에 달려 있다. 숫자는 내지 않는다\"},\"falsifiers\":[{\"id\":\"AMD-F1\",\"metric\":\"재고 QoQ 증가율 (%)\",\"comparator\":\">\",\"threshold\":25,\"unit\":\"%\",\"source\":\"AMD 10-Q / 10-K balance sheet\",\"checkAt\":\"each quarter (다음 2027-02 10-K)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":35.37,\"observedPeriodEnd\":\"2026-09-26\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"AMD-F2\",\"metric\":\"4Q26 매출\",\"comparator\":\"<\",\"threshold\":16490,\"unit\":\"USD m\",\"source\":\"AMD 4Q26 실적 8-K\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"AMD-F3\",\"metric\":\"재고일수 = 기말 재고 / 분기 매출원가(무형상각 제외) × 91\",\"comparator\":\">\",\"threshold\":150,\"unit\":\"days\",\"source\":\"AMD 10-Q / 10-K\",\"checkAt\":\"2027-02 (FY2026 10-K)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":176.5,\"observedPeriodEnd\":\"2026-09-26\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"AMD-F4\",\"metric\":\"회사 제시 2027 매출 성장률 가이던스\",\"comparator\":\"<\",\"threshold\":60,\"unit\":\"% YoY\",\"source\":\"AMD 4Q26 실적 발표·콜\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":80,\"observedPeriodEnd\":\"2026-09-26\",\"observedDisclosedOn\":\"2026-11-03\"},{\"id\":\"AMD-F6\",\"metric\":\"2027 희석 주식 수 가이던스(워런트 반영)\",\"comparator\":\">\",\"threshold\":1760,\"unit\":\"million shares\",\"source\":\"AMD 4Q26 실적 발표·콜 / 10-K\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1661,\"observedPeriodEnd\":\"2026-09-26\",\"observedDisclosedOn\":\"2026-11-03\"},{\"id\":\"AMD-F8\",\"metric\":\"4Q26 데이터센터 부문 매출\",\"comparator\":\"<\",\"threshold\":12000,\"unit\":\"USD m\",\"source\":\"AMD 4Q26 실적 8-K\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"AMD-F9\",\"metric\":\"분기 비GAAP 매출총이익률\",\"comparator\":\"<\",\"threshold\":53,\"unit\":\"%\",\"source\":\"AMD 분기 실적 8-K\",\"checkAt\":\"each quarter\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":56,\"observedPeriodEnd\":\"2026-09-26\",\"observedDisclosedOn\":\"2026-11-03\"}],\"strengtheners\":[\"4Q26 매출 $17.0bn 이상, 데이터센터 $12.8bn 안팎(+50% QoQ) 달성과 함께 재고일수가 150일 아래로 내려가 3Q 재고 증가가 출하 대비였음이 확인되는 경우\",\"2027 매출 +80% 이상 가이던스가 유지 또는 상향되고, 2027 희석 주식 수 안내가 1.76bn주 이하인 경우\",\"OpenAI 외 Helios 고객(Anthropic, Meta, Microsoft, Oracle)의 배치 규모가 공개되어 고객 집중도가 낮아지는 경우\",\"분기 FCF가 1Q26 수준인 $2.5bn 이상으로 회복해 운전자본이 현금으로 바뀌고 있음이 확인되는 경우\",\"2028년 이후 MI500 계열 다년 계약이 공시되어 2028 성장 가정에 1차 근거가 생기는 경우\"],\"risks\":[\"고객 집중·신용: OpenAI 6GW 계약이 2027 성장의 큰 부분을 차지한다. 12/4 WSJ 인용 보도(2차)에 따르면 OpenAI 연환산 매출은 약 $50bn에서 정체했고 내부 목표보다 약 20% 낮다. AMD가 배치 지연·축소·계약 변경을 공시하면 즉시 재분석한다(사건형, 구 AMD-F5)\",\"신뢰성: 재무제표 재작성(8-K Item 4.02)이나 내부통제 중대한 취약점이 공시되면 논거를 철회(WITHDRAW)한다(사건형, 구 AMD-F7). 기준일까지 해당 공시는 찾지 못했다\",\"운전자본: 재고 $11.5bn(재공품 $7.4bn)과 구매약정 $48.8bn(2027년분 $22.2bn)이 있다. 수요가 꺾이면 재고 평가손과 약정 손실로 번진다\",\"워런트 희석: 최대 160m주가 행사가 $0.01로 발행될 수 있다. GAAP 공정가치 변동 비용(3Q $1,097m)은 주가와 함께 커진다\",\"매출총이익률: 가속기 비중 확대와 HBM·부품 원가 상승을 고객에게 얼마나 전가할 수 있을지 불확실하다\",\"클라이언트·게이밍: 4Q는 전분기 대비 20% 이상 감소하고, 2027 PC 출하는 두 자릿수 감소할 계획이다\",\"경쟁: NVIDIA 차세대 제품과 하이퍼스케일러 맞춤형 ASIC(OpenAI 자체 가속기 포함. OpenAI는 그 호스트 CPU로 EPYC를 선택했다)\",\"공급: TSMC 패키징, HBM, 기판 병목\"],\"versusAlternatives\":\"그룹 장부: AMD는 US 모멘텀 그룹의 구성원(비중 4.86%)이므로 #409에 따라 그룹 리밸런싱을 그대로 따른다. 이 판단은 직접 장부에만 적용된다. 팩터 구성원이라는 사실이 이 종목의 알파를 검증해 주지는 않는다(#400/#403). ETF 비교: SPY에는 1.02%, QQQ에는 1.83%, SPMO 대용(NDX 모멘텀)에는 약 9%가 이미 들어 있다. 그룹에 4.86%가 더해져 있어, 직접 매수하면 AI_COMPUTE 군집(MU, SK하이닉스와 겹침)의 집중도만 높아진다. 기준 시나리오 +5%로는 같은 노출의 ETF 혼합 대비 우위가 보이지 않는다(#348/#351). QQQ는 NVDA, AVGO, MSFT 등 AI 수요의 여러 지점에 분산돼 있어, OpenAI 한 고객에 대한 신용 위험을 희석한다. 동종 비교: NVDA는 시장 지배력과 현금 창출력이 우월하다. AVGO는 ASIC으로 고객이 더 분산돼 있다. MU는 HBM으로 같은 군집이다. AMD가 이들보다 낫다는 증거상 우위가 분명하지 않아 교체·추가 기준(switch-hurdle)을 넘지 못한다\",\"status\":\"PRICE_UNATTRACTIVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"3Q26 10-Q Item 4(통제 및 절차)의 결론 문구를 원문에서 확인한다. IR 페이지 변환본이 Item 4 전에서 잘려 이번에는 확인하지 못했다. SEC EDGAR 원문 또는 전체 PDF로 확인한다\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"2027 가이던스 원문을 확인한다(매출 +80% 이상, 데이터센터 비중 80% 이상, OpEx 증가율 < 매출 증가율, 2027 주식 수는 추후 안내). AMD IR 웹캐스트나 공식 전사본으로 확인한다. 현재는 자동 전사본(2차)으로만 확인했다\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"OpenAI 워런트의 트랜치별 주식 수와 주가 목표, 첫 트랜치(1GW) 베스팅 여부를 2025-10 8-K 원문으로 확인한다\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"4Q26 실적: 매출 $16.49bn 이상, 데이터센터 $12bn 이상, 재고일수 150일 이하(AMD-F2/F8/F3)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"},{\"text\":\"2027 가이던스 유지(+60% 이상)와 워런트 반영 주식 수 1.76bn주 이하(AMD-F4/F6)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"},{\"text\":\"OpenAI 배치 일정 변경 여부와 OpenAI 외 고객의 배치 규모 공개\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"}],\"cluster\":\"AI_COMPUTE\",\"horizon\":\"12개월\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02\",\"event\":\"4Q26·FY2026 실적 발표, 2027 가이던스, 워런트 반영 2027 주식 수 안내, FY2026 10-K(Item 9A 내부통제). 정확한 날짜 미정\"},\"sources\":[{\"title\":\"AMD Reports Third Quarter 2026 Financial Results (Form 8-K Ex.99.1)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000188/q32026991.htm\",\"publisher\":\"AMD / SEC EDGAR\",\"published\":\"2026-11-03\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"AMD Reports Third Quarter 2026 Financial Results (IR press release)\",\"url\":\"https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results\",\"publisher\":\"AMD\",\"published\":\"2026-11-03\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"AMD Form 10-Q for quarter ended 2026-09-26 (재고 구성, 매출원가, 구매약정, 워런트 회계, 희석 주식 수)\",\"url\":\"https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000191/amd-20260926.htm\",\"publisher\":\"AMD / SEC\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"AMD and OpenAI Announce Strategic Partnership to Deploy 6 Gigawatts of AMD GPUs\",\"url\":\"https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership\",\"publisher\":\"AMD\",\"published\":\"2025-10-06\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Advanced Micro Devices Q3 2026 Earnings Call Transcript (자동 전사)\",\"url\":\"https://www.webull.com/news/15862351870583809\",\"publisher\":\"Webull\",\"published\":\"2026-11-03\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"AMD Q3 2026 earnings: $17B Q4 forecast, data center +97%\",\"url\":\"https://tech-insider.org/amd-q3-2026-earnings-17b-q4-forecast-data-center-97-percent-2026\",\"publisher\":\"Tech Insider\",\"published\":\"2026-11 (정확한 날짜 미확인)\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Why Advanced Micro Devices Stock Is Down Today\",\"url\":\"https://www.fool.com/investing/2026/12/04/why-advanced-micro-devices-stock-is-down-today/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"AMD Stock Sinks as OpenAI Misses Q4 Targets\",\"url\":\"https://www.benzinga.com/trading-ideas/movers/26/12/63878024/amd-stock-sinks-as-openai-misses-q4-targets\",\"publisher\":\"Benzinga\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"AMD Q3 shines: data center revenue nearly doubles\",\"url\":\"https://www.constellationr.com/insights/news/amd-q3-shines-data-center-revenue-nearly-doubles\",\"publisher\":\"Constellation Research\",\"published\":\"2026-11-03\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"(1) 2027 가이던스와 4Q OpEx·세율·주식 수 가이던스는 자동 전사본(2차)으로만 확인했고, 보도자료 본문에는 2027 수치가 없다. (2) 2026 연간 매출 약 $52bn은 1~2Q 실적을 직접 열람하지 않은 분석자 추정이다. CY2027 EPS 약 $16.5와 CY2028 EPS(시나리오 전체)는 분석자 가정이다. 특히 2028 값은 회사 가이던스가 없어 근거가 약하다. (3) forward P/E 18/22/26배는 분석자 가설이다. AMD와 동종의 forward 배수 역사 범위는 원천으로 확인하지 못했다. (4) 기간 말 순현금(주당 6/11/14)은 운전자본과 구매약정 소진을 가정한 추정이다. (5) 워런트의 트랜치별 주식 수, 주가 목표, 첫 트랜치 베스팅 여부는 회사 발표 요약과 언론 보도로만 확인했다. 10-Q는 회계 처리(매출 차감, 공정가치 재측정, 베스팅 전 희석 제외)만 확인했다. (6) 10-Q Item 4 결론 문구는 이번에도 확인하지 못했다. IR 변환본이 잘렸다. (7) OpenAI 매출 정체는 WSJ 보도의 2차 인용이며, AMD 계약에 미치는 영향은 공시된 바 없다. (8) 2Q26 재고는 직접 열람하지 않았다. 다만 콜에서 'QoQ 약 $3bn 증가'라고 해 F1 관측값 35.37%와 대체로 맞는다. (9) 4Q 주식 수 1.67bn주는 전사본에서 'undiluted'로 표기돼 정의가 모호하다\",\"changesVsPrior\":\"상태를 CONDITIONAL에서 PRICE_UNATTRACTIVE로 바꿨다. 직접 매수하지 않는다는 행동은 사실상 같다. (a) v2 규약에 맞게 평가 시점을 고쳤다. 이전 판단은 기간 말(12개월) 가격을 CY2027 EPS × 28배로 계산해, 기간 말 시점에서 이미 지난 이익에 배수를 곱했다. 이번에는 2027-12 시점의 NTM인 CY2028 EPS × forward 배수에 기간 말 순현금을 더했다. 기준 결과는 +5.0%로 이전(+4.8%)과 비슷하다. bear는 −47%(이전 −41%), bull은 +52%(이전 +46%)로 분포가 넓어졌다. 2028 이익이 정점 이후 둔화할 위험을 반영한 결과다. (b) 상태 변경 이유: v2는 미래 사건이 불확실하다는 이유만으로 CONDITIONAL을 두지 못하게 한다. 남은 FACT_VERIFICATION(10-Q Item 4, 2027 가이던스 원문, 워런트 트랜치)은 논거를 뒤집을 공개 사실이 아니다. 경제적 판단의 핵심은 기준 시나리오가 2027 가이던스를 전부 믿어도 ETF 대비 우위가 없다는 점이다. 그래서 PRICE_UNATTRACTIVE가 맞다. 사업 자체를 피할 이유(AVOID_ECONOMIC)는 없다. (c) F1 재검토: 10-Q로 재고 구성을 확인했다. 재공품 $7.4bn이 대부분이다. 구매약정 2027년분 $22.2bn과 콜의 '데이터센터 수요 충족' 발언이 회사 설명과 맞는다. 따라서 F1은 REVIEW로 유지하고 철회하지 않는다. (d) F3 관측값을 실제 매출원가 $5,910m로 다시 계산했다. 이전에는 GM 반올림 추정으로 약 170일이었고, 이번 값은 176.5일이다. 숫자 형식으로 고쳤다. (e) F6 관측값 1,661m는 10-Q 주석 13에 따라 베스팅 전 워런트 주식을 제외한 값이다. 그 의미를 dilutionAndReinvestment에 적었다. (f) 사건형인 F5(고객 배치 변경)와 F7(재작성·중대한 취약점)은 v2 규칙 14에 따라 falsifiers에서 risks로 옮겼다. F4 관측값은 숫자 80으로 바꿨다. (g) 4Q 데이터센터 매출(F8)과 분기 비GAAP 매출총이익률(F9) 반증 조건을 새로 넣었다. (h) 새 1차 근거: 10-Q의 재고 구성, 매출원가, 구매약정 $48.8bn, 워런트 회계. 콜 전사본의 4Q OpEx $3.75bn, 세율 13%. 주가 하락 자체는 근거로 쓰지 않았다(#415, #408)\"}",
+ "rawResponseSha256": "759f956a85fc48363114f5c94344ebd88daef022e73d2b607f9a6edd77819054",
+ "runner": "claude-cli headless, web tools only, turns=13, reportedCostUsd=0.7991998",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T15:27:50+00:00",
+ "ticker": "AMD",
+ "valid": true
+}

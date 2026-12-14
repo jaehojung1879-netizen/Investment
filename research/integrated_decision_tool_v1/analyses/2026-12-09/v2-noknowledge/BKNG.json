@@ -1,0 +1,319 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "글로벌 여행 수요(room nights) → 객실 단가(ADR, 3분기 고정환율 기준 약 +3%) → gross bookings(3분기 $54.5B, +10%) → adjusted revenue(3분기 $9.79B, +9%; GB 대비 비율은 전년보다 약 15bp 하락) → 조정 EBITDA(3분기 $4.61B, 마진 47.0%) → FCF(FY2025 $9.1B) → 자사주 매입(2026년 1~9월 $9.9B 현금 지급, 희석 주식 수 814M→753M) → 조정 EPS(3분기 $4.66, +17%).",
+  "changesVsPrior": "이전 판단(priorThesis)과 연구 지식이 패킷에 없어 첫 분석이다. 이번 수정본은 검증 오류를 고쳤다. 공개일을 확인할 수 없는 출처 4개(WallStreetZen, TIKR, Investing.com, GNG Research)를 뺐고, 그 출처에 기대던 값을 고쳤다. 과거 배수 범위, '10년 최저', 4분기 컨센서스, 실적 발표일은 분석가 가설이나 미확정으로 바꿨다. 시나리오 숫자, status, 결론은 바뀌지 않았다.",
+  "cluster": "consumer-internet-travel / AI-disintermediation-risk",
+  "conditions": [
+   {
+    "by": "2027-01-15",
+    "text": "Q3 2026 10-Q 주석의 FTC 건 세부 사항(배상·벌금 청구가 $1B를 넘을 수 있다는 문구, 이미 반영한 부채 금액, 지급 시점)을 원문으로 확인한다. 이번에는 2차 출처(Skift)로만 확인했고, 8-K는 $900M 매출 차감과 $100M 비용 반영까지만 확인했다. 결론에는 영향을 주지 않는 세부 확인이다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "FTC 합의 또는 소송 제기, 그리고 최종 금액",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02-28",
+    "text": "2027년 가이던스(2027년 2월 4분기 실적 발표)가 조정 EPS 두 자릿수 증가를 제시하는지",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2028-12-31",
+    "text": "주요 LLM·에이전트 플랫폼이 OTA를 거치지 않고 호텔과 직접 예약을 연결하는 상용 서비스를 내고, 그것이 BKNG 수수료율에 미치는 영향",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 12.3,
+   "metric": "Adjusted diluted EPS (forward NTM)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 12.3,
+   "requiredToMatchEtf": "FY2027 EPS $12.3은 FY2026 약 $10.45에 약 +18%를 더한 분석가 추정이며 컨센서스 확인값은 아니다. ETF 기대수익은 분석가 가설로 SPY 연 약 8%(24개월 약 +16.6%), QQQ 연 약 10%(약 +21%)를 놓았다. 누적 배당 약 $4.2를 감안하면 BKNG가 SPY와 같은 수익을 내려면 2028년 말 주가가 약 $172여야 한다. 기준 시나리오의 FY2029 EPS $15.2라면 forward P/E가 약 11.3배만 돼도 충분하다. 반대로 배수가 지금의 약 12.3배로 유지되면 FY2029 EPS가 약 $14.0(FY2026 $10.45 대비 연 약 10%)이면 된다. QQQ와 맞추려면 기간 말 주가 약 $179, 즉 EPS $15.2에 11.8배 또는 12.3배에 EPS $14.5가 필요하다. 정리하면 배수가 지금보다 더 내려가지 않고 EPS가 연 10% 이상 늘면 ETF와 비슷하거나 더 낫다. 손해를 보는 경로는 이익 성장이 연 5% 안팎으로 꺾이면서 배수가 동시에 11배 아래로 내려가는 경우다."
+  },
+  "currentState": "2026년 1~9월 조정 EPS는 $8.25로 전년 $7.17보다 15% 늘었다. 회사의 FY2026 가이던스는 조정 EPS 저~중 10%대 증가다. FY2025 $9.12(분할 전 $228.06/25) 기준으로 약 $10.3~10.5이며, 이번 분석은 중간값 약 $10.45를 쓴다(4분기 약 $2.2 함의, 분석가 추정). 4분기 가이던스는 조정 EBITDA 보합, 조정 매출 0~2%다. AI와 비숙박 부문에 투자를 늘리고 환율이 약 2%p 역풍을 준다. 2026-09-30 기준 현금 $15.8B와 장기투자 $0.4B, 부채 $20.1B로 순부채는 약 $3.8B이고 자본은 −$10.4B 결손이다. 3분기 FCF는 운전자본 계절 유출 때문에 $1.07B에 그쳤다. FTC 건(Priceline·B2B 제휴사)은 회계상 $1.0B를 반영했지만 합의는 되지 않았다. 2차 보도(Skift)에 따르면 FTC는 $1B를 넘는 배상·벌금을 청구할 수 있다. 주가는 연초 대비 약 30% 떨어져 52주 최저가 부근이다. forward P/E는 약 12~13배(FY2027 EPS 분석가 추정 약 $12.3 기준)로, 회사의 과거 통상 범위보다 낮은 것으로 판단한다(과거 범위는 날짜가 확인된 출처로 검증하지 못했다).",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "희석 주식 수는 3분기 평균 753M으로 전년 814M에서 7.5% 줄었다. 매입은 SBC 희석을 크게 웃돈다(SBC 금액은 이번에 미확인). 남은 매입 한도는 $12.4B(2026-09-30)다. 재투자 측면에서는 생성형·에이전트 AI, Connected Trip, 로열티, 핀테크 투자를 늘리고 있으며, 4분기에는 이 투자가 조정 EBITDA 성장을 보합으로 누른다. 설비투자는 연 약 $0.3~0.4B로 OCF의 약 3%다. 구조조정(transformation)은 2027년 연 $650M 절감 런레이트를 목표로 하며 관련 비용은 조정 지표에서 빠진다. 성장을 유지하려면 마케팅 효율(3분기 마케팅비 +11%로 매출보다 빠름)과 AI 투자가 이어져야 한다. 이 지출이 늘어나는 정도가 마진 상방을 일부 상쇄한다. 기준 시나리오는 순이익 연 약 8~9%와 주식 수 연 약 5% 감소를 가정한다.",
+  "evidenceSufficiency": "SUFFICIENT",
+  "expectationGap": "시장은 AI 중개 위험과 4분기 둔화를 영구적인 성장 훼손으로 반영한다. 반면 관측된 데이터에는 아직 훼손이 보이지 않는다. 3분기 room nights 가속(+7%), B2C 직접 비중 60%대 중반 유지, 앱 비중 상승, LLM 유입 1%에 한참 못 미침, AI 이용자 전환율이 더 높다는 회사 주장이 그렇다. 2027년 상반기 예약 현황도 '건전하다'고 했다. 차이는 2027년 조정 EPS가 약 13~15% 늘고 배수가 14~16배로 정상화되는지에서 나온다. 반대로 4분기 가이던스(1~3%)가 일시적 지정학 영향이 아니라 추세 둔화의 시작이라면 시장이 옳다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-04 말(2027년 1분기 실적)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "분기 room nights 전년 대비 증가율",
+    "observed": 7.0,
+    "observedDisclosedOn": "2026-11-03",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "BKNG 분기 실적 발표(8-K)",
+    "threshold": 2.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "% YoY (2027년 1분기, 중동 직접 영향 제외 해석 병행)"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "B2C 직접 유입 비중(Booking.com B2C room nights 중 direct)",
+    "observed": 65.0,
+    "observedDisclosedOn": "2026-11-03",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "BKNG 실적 발표 컨퍼런스콜",
+    "threshold": 60.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "adjusted revenue / gross bookings 비율의 전년 대비 변화",
+    "observed": -15.0,
+    "observedDisclosedOn": "2026-11-03",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "BKNG 분기 실적 발표·컨퍼런스콜",
+    "threshold": -40.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "bp YoY (분기)"
+   },
+   {
+    "checkAt": "2027-02 (4분기 실적)",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "FY2027 조정 EPS 전년 대비 증가율(회사 가이던스 또는 실적)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "BKNG 2026년 4분기 실적 발표(2027년 가이던스), 이후 분기 실적",
+    "threshold": 8.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "% YoY"
+   },
+   {
+    "checkAt": "2027-02 (FY2026), 2028-02 (FY2027)",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "FY 조정 EBITDA 마진",
+    "observed": 36.9,
+    "observedDisclosedOn": "2026-02-18",
+    "observedPeriodEnd": "2025-12-31",
+    "onCross": "REVIEW",
+    "source": "BKNG 연간 실적 발표",
+    "threshold": 34.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "% (연간)"
+   }
+  ],
+  "horizon": "24개월 (2026-12 ~ 2028-12, 기간 말 지표 FY2029 조정 EPS)",
+  "horizonView": {
+   "12": "2027년 EPS 증가율이 실제 약 13~15%인지, B2C 직접 비중과 수수료율이 유지되는지가 확인되는 기간이다. 배수가 그대로여도 EPS 증가와 배당으로 약 +10~15%를 기대할 수 있다. 배수가 회복되면 그 이상이다.",
+   "24": "기준 투자기간이다. AI 중개 위험이 데이터로 판가름 나고(LLM 유입 비중, 직접 비중, 수수료율 추세), 비용절감 효과가 온전히 반영된다. 기준 +63%, 하방 −10%, 상방 +125%로 비대칭이 유리하다.",
+   "36": "AI 에이전트가 주된 예약 경로로 자리잡는지가 판가름 나는 시점이다. 공급(숙소 재고)과 결제·고객서비스 역량을 가진 플랫폼이 에이전트의 백엔드로서 수수료를 지키는지가 핵심이다. 자사주 매입 복리(누적 주식 수 −15% 안팎) 효과가 커진다.",
+   "6": "2027년 2월 4분기 실적과 2027년 가이던스, FTC 합의 여부, 중동 상황에 달려 있다. 4분기 가이던스(room nights +1~3%)가 낮게 잡혀 있어 결과가 이를 넘으면 반등할 수 있다. 다만 AI 관련 헤드라인(경쟁사·에이전트 제휴 발표)에 따른 변동성이 크다. 방향성을 판단하기 어렵다.",
+   "60": "장기 성과는 여행 시장 성장(명목 연 5~7%)과 점유율·수수료율 유지 여부에 달렸다. AI 구조 변화의 결과에 따라 결과 분포가 넓다. 단일 종목 비중을 제한하는 것이 맞다."
+  },
+  "industryMethod": "온라인 여행 플랫폼에 맞춘 GENERIC 방식이다. 매출 동인(room nights·gross bookings·adjusted revenue/GB 비율), 조정 EBITDA 마진, 자본 집약도(capex는 OCF의 약 3%), 주주현금(FCF)과 자사주 매입에 따른 주식 수 감소를 본다. 밸류에이션은 기간 말 forward 조정 EPS × forward P/E에 누적 배당을 더한다. 조정 EPS에는 순이자손익이 이미 들어 있어 순현금(순부채)을 따로 더하지 않았다(netCashPerShare=null). 조정 지표는 FTC 관련 일회성 항목($900M 매출 차감, $100M 비용)과 구조조정 비용을 뺀 회사 정의를 따른다. 모든 주당 수치는 2026-04-02 25:1 액면분할 이후 기준이다.",
+  "industryStructure": "상위권 과점이다. 유럽 숙박 OTA에서는 Booking.com이 지배적이고 미국에서는 Expedia와 경쟁한다. 대체숙소에서는 Airbnb와 겹치고(Booking.com room nights의 약 37%가 대체숙소), 메타서치·광고 채널에서는 Google과 겹친다. 방대한 숙소 공급, 리뷰 데이터, 앱 직접 유입(B2C 직접 비중 60%대 중반 유지, 앱 비중 50%대 후반)이 해자다. 위협은 세 가지다. ① LLM·에이전트(OpenAI, Google, Anthropic, Meta 등)가 검색 단계를 가져가 OTA를 공급 백엔드로 격하시킬 수 있다. ② EU DMA와 각국 규제(가격 동등성 조항, 수수료 공시)가 강해지고 있다. ③ 호텔 체인이 직접 예약을 유도한다. 회사는 같은 AI 업체들과 제휴하는 전략을 쓰고 있다. 3분기 LLM 유입은 Booking.com room nights의 1%에 크게 못 미친다.",
+  "mechanism": "숙박 공급자(호텔·대체숙소)와 여행자를 잇는 양면 마켓플레이스다. Booking.com이 이익 대부분을 내고 Priceline, Agoda, Kayak, OpenTable이 뒤를 받친다. 예약액(gross bookings) 중 일부를 수수료(agency)나 마진(merchant)으로 매출로 인식한다. 2026년 3분기 merchant 비중은 약 75%로 1년 전보다 약 3%p 높아졌다. 결제 부가수익(fintech)이 붙고 직접 유입이 늘어 B2C 마케팅 레버리지가 생기며, 이것이 마진을 끌어올린다. 고정비는 낮고 설비투자는 작아서 매출 증가가 대부분 FCF로 이어진다. FCF 대부분은 자사주 매입에 쓰여 주식 수가 연 5~7.5% 줄어든다. 그래서 EPS 증가율이 순이익 증가율보다 높다.",
+  "name": "Booking Holdings Inc.",
+  "nextEvent": {
+   "date": "2027-02",
+   "event": "2026년 4분기·연간 실적 발표 및 2027년 가이던스(예년 일정상 2월 중순으로 예상, 회사 공지 전이라 날짜 미확정)"
+  },
+  "priceRef": {
+   "close": 151.32,
+   "currency": "USD",
+   "date": "2026-12-08"
+  },
+  "priceRequires": "지금 주가($151.32, 추정 NTM EPS 약 $12.3의 약 12.3배)는 다음을 가정한다. AI 에이전트가 OTA의 수수료와 유입을 상당 부분 잠식해 장기 성장률이 회사의 장기 목표(고정환율 매출 ≥8%, EPS ≥15%)보다 상당히 낮아진다. 또는 지금 이익이 여행 사이클 정점이라 앞으로 떨어진다. 이 배수는 시장 전체 forward P/E(분석가 가정 약 20배 이상)보다 크게 할인된 수준이다. 주당 성장 기준으로 보면 자사주 매입만으로 EPS가 연 5~7% 늘어나므로, 지금 가격은 순이익이 거의 늘지 않는 상황과 양립한다.",
+  "risks": [
+   "AI 에이전트(Google, OpenAI, Anthropic, Meta 등)가 여행 검색·예약의 첫 접점을 가져가 OTA가 수수료를 낮추거나 광고비를 더 써야 하는 위험. 경쟁사의 AI 에이전트 제휴 발표 뒤 업종 주가가 하락한 선례가 있다",
+   "FTC 소송 또는 합의 규모가 $1B를 크게 넘고, Priceline B2B 제휴 사업 구조를 바꾸도록 요구받을 위험. Skift 보도에 따르면 B2B 사업부에서 Priceline이 제외됐다",
+   "EU DMA와 각국 수수료·가격 표시 규제, 플랫폼 내 가짜 숙소·피싱 대응 관련 규제 압력",
+   "중동 분쟁, 유가·항공료 상승에 따른 국제 여행 수요 둔화. 2026년 4분기 가이던스 둔화의 원인이다",
+   "2023~2025년 여행 붐 이후의 수요 정상화로 정점 마진(EBITDA 마진 FY2025 36.9%)이 유지되지 못할 위험",
+   "B2B 제휴 마케팅비가 매출보다 빨리 늘어 마케팅 레버리지가 악화될 위험",
+   "달러 강세에 따른 환산 역풍(매출 대부분이 유럽 통화)",
+   "순부채가 늘어나는 매입 정책(자본 결손 −$10.4B)으로 금리 상승기에 재무 유연성이 떨어질 위험"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "2027~2028년 room nights 연 0~3%, ADR 정체를 가정한다. AI 에이전트 경로에서 수수료율이 연 20~30bp 낮아지고 마케팅 레버리지는 사라진다. 비용절감은 재투자로 상쇄된다. FTC 합의금은 약 $1B를 웃돈다. 순이익은 거의 정체하고 EPS는 자사주 매입만으로 FY2026 $10.45에서 연 약 5% 늘어 FY2029 약 $12.0이 된다. 배당은 분기 $0.42~0.45로 동결에 가깝다.",
+    "cumulativeDistributionsPerShare": 4.0,
+    "horizonMonths": 24,
+    "impliedPrice": 132.0,
+    "impliedTotalReturn": -0.101,
+    "metric": "Adjusted diluted EPS (forward NTM)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 12.0,
+    "multiple": 11.0,
+    "multipleBasis": "지금 forward P/E 약 12.3배(분석가 추정 EPS 기준)보다 한 단계 낮다. AI 중개가 실제로 확인되면 마진이 낮은 OTA 동종사 수준의 한 자릿수 후반~11배로 재평가된다고 가정했다(ANALYST_HYPOTHESIS, 동종 배수 primary 미확인).",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "2027~2028년 room nights 연 약 5%, gross bookings와 조정 매출은 고정환율 기준 연 약 7%(장기 목표 8%보다 약간 낮음)를 가정한다. 비용절감 $650M 런레이트로 조정 EBITDA 마진은 소폭 오르고, 순이익은 연 약 8~9% 늘어난다. 주식 수는 연 약 5% 줄어 EPS는 연 약 13~14%씩 FY2027 약 $11.9, FY2028 약 $13.5, FY2029 약 $15.2가 된다. FTC 약 $1B는 2027년에 일회성으로 지급한다. 배당은 2026년 12월 $0.42에 2027년 분기 약 $0.46, 2028년 분기 약 $0.50을 더해 약 $4.2다. 중동 영향은 2027년 중 정상화된다고 본다.",
+    "cumulativeDistributionsPerShare": 4.2,
+    "horizonMonths": 24,
+    "impliedPrice": 243.2,
+    "impliedTotalReturn": 0.635,
+    "metric": "Adjusted diluted EPS (forward NTM)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 15.2,
+    "multiple": 16.0,
+    "multipleBasis": "EPS가 연 13~14% 늘어나는 우량 플랫폼에 대해 PEG 약 1.2배 수준이다. 지금 약 12.3배에서 일부 회복하되, AI 위험 할인이 남아 회사의 과거 통상 forward 배수(20배 안팎으로 알려졌으나 날짜가 확인된 출처로는 미검증)보다는 낮게 잡았다. ANALYST_HYPOTHESIS.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "회사의 장기 목표(고정환율 매출 ≥8%, EPS ≥15%)를 달성한다. Connected Trip·항공·결제와 대체숙소가 빨리 늘어나 수수료율이 유지되고, 비용절감이 그대로 마진 상승으로 이어진다. 매입은 주가가 낮을 때 가속한다. FY2029 EPS 약 $16.8(연 약 17%).",
+    "cumulativeDistributionsPerShare": 4.4,
+    "horizonMonths": 24,
+    "impliedPrice": 336.0,
+    "impliedTotalReturn": 1.25,
+    "metric": "Adjusted diluted EPS (forward NTM)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 16.8,
+    "multiple": 20.0,
+    "multipleBasis": "AI 채널이 대체가 아니라 증분 유입원임이 확인되어 AI 할인이 거의 사라지고, EPS 15% 이상 성장 플랫폼에 시장 평균 수준의 forward 배수가 붙는다고 가정했다. ANALYST_HYPOTHESIS.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 9.1,
+   "basis": "FY2025 8-K 기준 FCF $9.1B이고 2026년 1~9월 FCF는 $7.82B(전년 $7.67B)다. SBC는 이번 분석에서 primary 수치를 확인하지 못했다. 주주 몫 현금으로는 SBC를 빼야 하며 희석은 희석 주식 수로 반영했다. FTC 합의금(≥$0.9~1.0B 추정, 시점 미정)이 2027년 일회성 현금 유출로 예상된다. FCF에는 merchant 예약 선수금의 계절 변동이 크게 섞여 있다.",
+   "metric": "Free cash flow (OCF − capex, SBC 미차감)",
+   "unit": "USD bn (FY2025)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-03",
+    "publisher": "Booking Holdings / SEC EDGAR",
+    "title": "Booking Holdings Reports Third Quarter 2026 Financial Results (Form 8-K Exhibit)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001075531/000107553126000044/q3-26bkngearningsrelease.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-02-18",
+    "publisher": "Booking Holdings / SEC EDGAR",
+    "title": "Booking Holdings Reports Fourth Quarter and Full-Year 2025 Financial Results (Form 8-K Exhibit)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000008/q4-25bkngearningsrelease.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-03",
+    "publisher": "Booking Holdings IR",
+    "title": "Booking Holdings Q3 2026 Earnings Release PDF",
+    "url": "https://s25.q4cdn.com/383369491/files/content_files/BKNG-Q3-2026-Earnings-Release.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "The Motley Fool",
+    "title": "Booking Holdings (BKNG) Q3 2026 Earnings Call Transcript",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/11/04/booking-holdings-bkng-q3-2026-earnings-call-transcript/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-03",
+    "publisher": "Skift",
+    "title": "Booking takes $1 billion hit over possible FTC settlement, sees mixed travel market",
+    "url": "https://skift.com/2026/11/03/booking-takes-1-billion-hit-over-possible-ftc-settlement-sees-mixed-travel-market/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-18",
+    "publisher": "Skift",
+    "title": "Booking Holdings leaves Priceline out of B2B unit amid FTC scrutiny",
+    "url": "https://skift.com/es/2026/11/18/booking-holdings-leaves-priceline-out-of-b2b-unit-amid-ftc-scrutiny/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "CNBC",
+    "title": "AI agents are disrupting the travel industry. Guggenheim says they could boost this stock",
+    "url": "https://www.cnbc.com/2026/12/08/booking-holdings-guggenheim-ai-travel.html"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-09-22",
+    "publisher": "MarketBeat",
+    "title": "FY2027 EPS Estimates for Booking Cut by Erste Group Bank",
+    "url": "https://www.marketbeat.com/instant-alerts/estimates-fy2027-eps-estimates-for-booking-cut-by-erste-group-bank-2026-09-22/"
+   }
+  ],
+  "status": "SUPPORT",
+  "strengtheners": [
+   "2026년 4분기 room nights가 가이던스 +1~3%를 웃돌고, 2027년 가이던스가 장기 목표(고정환율 매출 ≥8%, EPS ≥15%)에 가깝게 나옴",
+   "FTC 건이 이미 반영한 약 $1.0B 안팎에서 합의되어 불확실성 해소",
+   "LLM·에이전트 채널의 예약이 늘어나면서도 adjusted revenue/GB 비율과 B2C 직접 비중이 유지됨(AI 채널이 대체가 아니라 증분임을 확인)",
+   "2027년 $650M 비용절감 런레이트가 달성되어 조정 EBITDA 마진이 오름",
+   "주가가 낮은 동안 분기 $2B 이상 자사주 매입이 이어져 주식 수가 연 6% 이상 줄어듦",
+   "중동 분쟁이 완화되고 항공료·유가가 안정되어 국제 여행이 회복됨"
+  ],
+  "structuralVsCyclical": "구조적 요인과 경기적 요인이 섞여 있다. 구조적 측면: merchant 전환, 결제 수익, Connected Trip(약 +20%), 항공권 +19%·액티비티 +24% 같은 비숙박 확장, 2027년 연 $650M 비용절감 런레이트가 마진을 올리는 구조적 요인이다. 반대로 AI 중개 위험과 규제는 구조적 하방 요인이다. 경기적 측면: 2026년 4분기 room nights 가이던스가 3분기 +7%에서 +1~3%로 둔화했다. 중동 분쟁, 항공료 상승, 국제 여행 둔화 때문이며 이는 경기·지정학적 요인이다. 2023~2025년 여행 붐 이후의 정상화도 포함된다.",
+  "ticker": "BKNG",
+  "uncertainty": "날짜를 확인할 수 없는 2차 출처(WallStreetZen, TIKR, Investing.com, GNG Research)는 기준일 규칙에 따라 근거에서 뺐다. 그 결과 다음 항목은 분석가 추정이거나 미검증이다. (1) FY2027 EPS 약 $12.3: 날짜가 확인된 컨센서스가 아니라 FY2026 가이던스 중간값(약 $10.45)에 기준 경로를 적용한 분석가 추정이다. MarketBeat(2026-09-22)는 4분기 가이던스 하향 전 자료다. currentImplied의 12.3배도 이 값에 의존한다. (2) 과거 forward P/E 범위(5년 평균·저점, '10년 최저' 여부): 날짜가 확인된 출처로 검증하지 못했다. 그래서 모든 시나리오 배수는 ANALYST_HYPOTHESIS다. (3) 4분기 EPS(약 $2.2)는 연간 가이던스에서 역산한 값이다. (4) 다음 실적 발표일은 회사 공지 전이다. (5) SBC 금액과 연말 희석 주식 수(약 745M는 추정). (6) FTC 최종 금액과 지급 시점: 10-Q 주석 원문을 확인하지 못했다. (7) Q3 컨퍼런스콜은 Motley Fool 녹취록으로 대신했다. (8) ETF 내 BKNG 비중(SPY·QQQ·SPMO)은 시가총액으로 추정했다. (9) 2027~2029 EPS 경로, 배수, ETF 기대수익은 모두 분석가 가설이다. 조정 EPS는 회사 정의(FTC·구조조정 비용 제외)이며, FTC 현금 유출(약 $1B, 주당 약 $1.3)은 EPS가 아니라 현금으로 빠져나간다. P/E 방식이라 순부채(약 −$5/주)는 따로 더하지 않았다. 순부채가 계속 늘어나면 기준 가격이 다소 과대평가될 수 있다. 중동 분쟁의 전개와 4분기 실제 수요는 알 수 없다.",
+  "validUntil": "2027-02-28",
+  "versusAlternatives": "경쟁사 대비: Booking은 유럽 숙박과 대체숙소 공급, merchant·결제 역량, 마진(조정 EBITDA 마진 FY2025 36.9%)에서 Expedia보다 질적으로 앞선다. 고객서비스·결제·재고를 갖춘 공급 백엔드여서 AI 에이전트 시대에도 상대적으로 유리하다는 평가가 있다(Guggenheim, CNBC 2026-12-08, 2차 출처). Airbnb는 대체숙소 브랜드가 강하지만 성장 둔화를 겪고 있고, BKNG가 더 낮은 배수와 더 큰 매입 수익률을 제공한다고 판단한다(정확한 동종 배수는 이번에 primary로 확인하지 않음). ETF 대비: 시가총액은 약 $113B(약 745M주 × $151.32, 추정)다. SPY 비중은 약 0.2%, QQQ는 약 0.4~0.5%로 추정하며 미확인이다. SPMO는 주가가 약 30% 떨어져 모멘텀 기준상 편입되지 않았을 가능성이 높다(미확인). 따라서 ETF 보유자는 사실상 BKNG에 노출되어 있지 않다. 별도로 담는 것은 'AI 공포로 깎인 우량 플랫폼의 배수 회복 + 연 5~7% 주식 수 감소'에 대한 독립적인 베팅이다. 기준 시나리오의 24개월 기대수익(약 +63%)은 SPY·QQQ 가정(+17~21%)보다 높다. 다만 하방 시나리오(−10%)는 ETF보다 나쁘고, AI 위험은 분산되지 않는 개별 위험이다. 그래서 핵심 ETF 위에 얹는 중간 비중(포트폴리오 2~4%)이 타당하다."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "priorStatus": "CONDITIONAL",
+  "priorSufficiency": "SUFFICIENT",
+  "status": "SUPPORT",
+  "statusChanged": true,
+  "sufficiency": "SUFFICIENT"
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "industryMethod": "GENERIC (온라인 여행 플랫폼). 근거는 매출 동인(room nights·gross bookings·take rate), 마진 구조(조정 EBITDA 마진), 자본 집약도(capex는 OCF의 약 3%), 주주현금 흐름(운전자본·SBC·FTC 현금유출을 조정한 FCF), 재무구조(순부채)다. 밸류에이션은 조정 EPS × 배수에 누적 배당을 더한다. 2026-04-02 25:1 액면분할 이후 기준.",
+  "name": "Booking",
+  "priceRef": {
+   "close": 151.32,
+   "currency": "USD",
+   "date": "2026-12-08",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v1-noknowledge",
+  "ticker": "BKNG",
+  "trigger": ""
+ },
+ "packetSha256": "4ec3585f29c74cc33c3125d9676022b79c1cff9b54bb94fa617da3367baf4727",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\n \"ticker\": \"BKNG\",\n \"name\": \"Booking Holdings Inc.\",\n \"asOf\": \"2026-12-09\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-08\", \"close\": 151.32, \"currency\": \"USD\"},\n \"industryMethod\": \"온라인 여행 플랫폼에 맞춘 GENERIC 방식이다. 매출 동인(room nights·gross bookings·adjusted revenue/GB 비율), 조정 EBITDA 마진, 자본 집약도(capex는 OCF의 약 3%), 주주현금(FCF)과 자사주 매입에 따른 주식 수 감소를 본다. 밸류에이션은 기간 말 forward 조정 EPS × forward P/E에 누적 배당을 더한다. 조정 EPS에는 순이자손익이 이미 들어 있어 순현금(순부채)을 따로 더하지 않았다(netCashPerShare=null). 조정 지표는 FTC 관련 일회성 항목($900M 매출 차감, $100M 비용)과 구조조정 비용을 뺀 회사 정의를 따른다. 모든 주당 수치는 2026-04-02 25:1 액면분할 이후 기준이다.\",\n \"mechanism\": \"숙박 공급자(호텔·대체숙소)와 여행자를 잇는 양면 마켓플레이스다. Booking.com이 이익 대부분을 내고 Priceline, Agoda, Kayak, OpenTable이 뒤를 받친다. 예약액(gross bookings) 중 일부를 수수료(agency)나 마진(merchant)으로 매출로 인식한다. 2026년 3분기 merchant 비중은 약 75%로 1년 전보다 약 3%p 높아졌다. 결제 부가수익(fintech)이 붙고 직접 유입이 늘어 B2C 마케팅 레버리지가 생기며, 이것이 마진을 끌어올린다. 고정비는 낮고 설비투자는 작아서 매출 증가가 대부분 FCF로 이어진다. FCF 대부분은 자사주 매입에 쓰여 주식 수가 연 5~7.5% 줄어든다. 그래서 EPS 증가율이 순이익 증가율보다 높다.\",\n \"chain\": \"글로벌 여행 수요(room nights) → 객실 단가(ADR, 3분기 고정환율 기준 약 +3%) → gross bookings(3분기 $54.5B, +10%) → adjusted revenue(3분기 $9.79B, +9%; GB 대비 비율은 전년보다 약 15bp 하락) → 조정 EBITDA(3분기 $4.61B, 마진 47.0%) → FCF(FY2025 $9.1B) → 자사주 매입(2026년 1~9월 $9.9B 현금 지급, 희석 주식 수 814M→753M) → 조정 EPS(3분기 $4.66, +17%).\",\n \"industryStructure\": \"상위권 과점이다. 유럽 숙박 OTA에서는 Booking.com이 지배적이고 미국에서는 Expedia와 경쟁한다. 대체숙소에서는 Airbnb와 겹치고(Booking.com room nights의 약 37%가 대체숙소), 메타서치·광고 채널에서는 Google과 겹친다. 2만 개가 넘는 숙소 공급, 리뷰 데이터, 앱 직접 유입(B2C 직접 비중 60%대 중반 유지, 앱 비중 50%대 후반)이 해자다. 위협은 세 가지다. ① LLM·에이전트(OpenAI, Google, Anthropic, Meta Muse)가 검색 단계를 가져가 OTA를 공급 백엔드로 격하시킬 수 있다. ② EU DMA와 각국 규제(가격 동등성 조항, 수수료 공시)가 강해지고 있다. ③ 호텔 체인이 직접 예약을 유도한다. 회사는 같은 AI 업체들과 제휴하는 전략을 쓰고 있다. 3분기 LLM 유입은 Booking.com room nights의 1%에 크게 못 미친다.\",\n \"structuralVsCyclical\": \"구조적 요인과 경기적 요인이 섞여 있다. 구조적 측면: merchant 전환, 결제 수익, Connected Trip(약 +20%), 항공권 +19%·액티비티 +24% 같은 비숙박 확장, 2027년 연 $650M 비용절감 런레이트가 마진을 올리는 구조적 요인이다. 반대로 AI 중개 위험과 규제는 구조적 하방 요인이다. 경기적 측면: 2026년 4분기 room nights 가이던스가 3분기 +7%에서 +1~3%로 둔화했다. 중동 분쟁, 항공료 상승(유가가 9월 배럴당 $100 초과로 보도), 국제 여행 둔화 때문이며 이는 경기·지정학적 요인이다. 2023~2025년 여행 붐 이후의 정상화도 포함된다.\",\n \"currentState\": \"2026년 1~9월 조정 EPS는 $8.25로 전년 $7.17보다 15% 늘었다. 회사의 FY2026 가이던스는 조정 EPS 저~중 10%대 증가다. FY2025 $9.12(분할 전 $228.06/25) 기준으로 약 $10.4~10.5다(4분기 컨센서스 $2.22를 더하면 약 $10.47). 4분기 가이던스는 조정 EBITDA 보합, 조정 매출 0~2%다. AI와 비숙박 부문에 투자를 늘리고 환율이 약 2%p 역풍을 준다. 2026-09-30 기준 현금 $15.8B와 장기투자 $0.4B, 부채 $20.1B로 순부채는 약 $3.8B이고 자본은 −$10.4B 결손이다. 3분기 FCF는 운전자본 계절 유출 $3.6B 때문에 $1.07B에 그쳤다. FTC 건(Priceline·B2B 제휴사)은 회계상 $1.0B를 반영했지만 합의는 되지 않았다. 10-Q는 FTC가 $1B를 넘는 배상·벌금을 청구할 수 있다고 적었다. 주가는 연초 대비 약 27~31% 떨어져 52주 최저가 부근이다. forward P/E는 약 12~14배로 5년 평균 약 21배를 크게 밑돈다.\",\n \"shareholderCash\": {\"metric\": \"Free cash flow (OCF − capex, SBC 미차감)\", \"annualValue\": 9.1, \"unit\": \"USD bn (FY2025)\", \"basis\": \"FY2025 8-K 기준 FCF $9.1B이고 2026년 1~9월 FCF는 $7.82B(전년 $7.67B)다. SBC는 이번 분석에서 primary 수치를 확인하지 못했다. 주주 몫 현금으로는 SBC를 빼야 하며 희석은 희석 주식 수로 반영했다. FTC 합의금(≥$0.9~1.0B 추정, 시점 미정)이 2027년 일회성 현금 유출로 예상된다. FCF에는 merchant 예약 선수금의 계절 변동이 크게 섞여 있다.\"},\n \"currentImplied\": {\"metric\": \"Adjusted diluted EPS (forward NTM)\", \"metricPeriod\": \"FY2027 (NTM 2027-01~12)\", \"metricValue\": 12.3, \"impliedMultiple\": 12.3,\n   \"requiredToMatchEtf\": \"ETF 기대수익은 분석가 가설로 SPY 연 약 8%(24개월 약 +16.6%), QQQ 연 약 10%(약 +21%)를 놓았다. 누적 배당 약 $4.2를 감안하면 BKNG가 SPY와 같은 수익을 내려면 2028년 말 주가가 약 $172여야 한다. 기준 시나리오의 FY2029 EPS $15.2라면 forward P/E가 약 11.3배만 돼도 충분하다. 반대로 배수가 지금의 약 12.3배로 유지되면 FY2029 EPS가 약 $14.0(FY2026 $10.45 대비 연 약 10%)이면 된다. QQQ와 맞추려면 기간 말 주가 약 $179, 즉 EPS $15.2에 11.8배 또는 12.3배에 EPS $14.5가 필요하다. 정리하면 배수가 지금보다 더 내려가지 않고 EPS가 연 10% 이상 늘면 ETF와 비슷하거나 더 낫다. 손해를 보는 경로는 이익 성장이 연 5% 안팎으로 꺾이면서 배수가 동시에 11배 아래로 내려가는 경우다.\"},\n \"priceRequires\": \"지금 주가($151.32, NTM EPS 약 $12.3의 12.3배)는 다음을 가정한다. AI 에이전트가 OTA의 수수료와 유입을 상당 부분 잠식해 장기 성장률이 회사의 장기 목표(고정환율 매출 ≥8%, EPS ≥15%)보다 상당히 낮아진다. 또는 지금 이익이 여행 사이클 정점이라 앞으로 떨어진다. 이 배수는 회사 역사상 최저권으로 2020년 팬데믹 때를 빼면 10년 내 최저 수준으로 보도된다. 시장 전체(SPY 약 22배) 대비 할인도 깊다. 주당 성장 기준으로 보면 자사주 매입만으로 EPS가 연 5~7% 늘어나므로, 지금 가격은 순이익이 거의 늘지 않는 상황과 양립한다.\",\n \"expectationGap\": \"시장은 AI 중개 위험과 4분기 둔화를 영구적인 성장 훼손으로 반영한다. 반면 관측된 데이터에는 아직 훼손이 보이지 않는다. 3분기 room nights 가속(+7%), B2C 직접 비중 60%대 중반 유지, 앱 비중 상승, LLM 유입 1%에 한참 못 미침, AI 이용자 전환율 약 2배라는 회사 주장이 그렇다. 2027년 상반기 예약 현황도 '건전하다'고 했다. 차이는 2027년 조정 EPS가 약 15% 늘고 배수가 동종·역사 대비 정상화되는지(14~16배)에서 나온다. 반대로 4분기 가이던스(1~3%)가 일시적 지정학 영향이 아니라 추세 둔화의 시작이라면 시장이 옳다.\",\n \"cyclePosition\": \"ABOVE_MID\",\n \"dilutionAndReinvestment\": \"희석 주식 수는 3분기 평균 753M으로 전년 814M에서 7.5% 줄었다. 매입은 SBC 희석을 크게 웃돈다(SBC 금액은 이번에 미확인). 남은 매입 한도는 $12.4B(2026-09-30)다. 재투자 측면에서는 2026년 생성형·에이전트 AI, Connected Trip, 로열티, 핀테크에 약 $700M를 투자한다(2차 출처). 4분기에는 투자를 더 늘려 조정 EBITDA 성장을 보합으로 누른다. 설비투자는 연 약 $0.3~0.4B로 OCF의 약 3%다. 구조조정(transformation)은 2027년 연 $650M 절감 런레이트를 목표로 하며 관련 비용은 조정 지표에서 빠진다. 성장을 유지하려면 마케팅 효율(B2B 제휴 마케팅이 매출보다 빨리 증가: 3분기 마케팅비 +11%)과 AI 투자가 이어져야 한다. 이 지출이 늘어나는 정도가 마진 상방을 일부 상쇄한다. 기준 시나리오는 순이익 연 약 8~9%와 주식 수 연 약 5% 감소를 가정한다.\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 24, \"metric\": \"Adjusted diluted EPS (forward NTM)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 12.0, \"multiple\": 11.0, \"multipleBasis\": \"지금 forward P/E 약 12~14배(10년 최저권)보다 한 단계 낮다. AI 중개가 실제로 확인되면 Expedia 수준(forward 약 10~11배, 2차 출처 추정)으로 재평가된다고 가정했다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 4.0, \"impliedPrice\": 132.0, \"impliedTotalReturn\": -0.101, \"assumptions\": \"2027~2028년 room nights 연 0~3%, ADR 정체를 가정한다. AI 에이전트 경로에서 수수료율이 연 20~30bp 낮아지고 마케팅 레버리지는 사라진다. 비용절감은 재투자로 상쇄된다. FTC 합의금은 약 $1B를 웃돈다. 순이익은 거의 정체하고 EPS는 자사주 매입만으로 FY2026 $10.45에서 연 약 5% 늘어 FY2029 약 $12.0이 된다. 배당은 분기 $0.42~0.45로 동결에 가깝다.\"},\n  {\"name\": \"base\", \"horizonMonths\": 24, \"metric\": \"Adjusted diluted EPS (forward NTM)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 15.2, \"multiple\": 16.0, \"multipleBasis\": \"forward P/E 5년 평균은 약 21배, 5년 저점은 약 13배다(TIKR, 2차 출처). AI 위험이 완전히 사라지지 않는다고 보고 평균에서 약 25% 할인하되 지금 저점보다는 회복한다고 가정했다. 2015~2019년 성장이 비슷했던 시기의 forward 15~20배 범위에서 아래쪽이다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 4.2, \"impliedPrice\": 243.2, \"impliedTotalReturn\": 0.635, \"assumptions\": \"2027~2028년 room nights 연 약 5%, gross bookings와 조정 매출은 고정환율 기준 연 약 7%(장기 목표 8%보다 약간 낮음)를 가정한다. 비용절감 $650M 런레이트로 조정 EBITDA 마진은 소폭 오르고, 순이익은 연 약 8~9% 늘어난다. 주식 수는 연 약 5% 줄어 EPS는 연 약 13~14%씩 FY2027 약 $11.9, FY2028 약 $13.5, FY2029 약 $15.2가 된다. FTC 약 $1B는 2027년에 일회성으로 지급한다. 배당은 2026년 12월 $0.42에 2027년 분기 약 $0.46, 2028년 분기 약 $0.50을 더해 약 $4.2다. 중동 영향은 2027년 중 정상화된다고 본다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 24, \"metric\": \"Adjusted diluted EPS (forward NTM)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 16.8, \"multiple\": 20.0, \"multipleBasis\": \"forward P/E 5년 평균 약 21배를 약간 밑도는 수준이다. AI 채널이 증분 유입원(전환율 2배)임이 확인되어 AI 할인이 거의 사라진다고 가정했다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 4.4, \"impliedPrice\": 336.0, \"impliedTotalReturn\": 1.250, \"assumptions\": \"회사의 장기 목표(고정환율 매출 ≥8%, EPS ≥15%)를 달성한다. Connected Trip·항공·결제와 대체숙소가 빨리 늘어나 수수료율이 유지되고, 비용절감이 그대로 마진 상승으로 이어진다. 매입은 주가가 낮을 때 가속한다. FY2029 EPS 약 $16.8(연 약 17%).\"}\n ],\n \"horizonView\": {\"6\": \"2027년 2월 4분기 실적과 2027년 가이던스, FTC 합의 여부, 중동 상황에 달려 있다. 4분기 가이던스(room nights +1~3%)가 낮게 잡혀 있어 결과가 이를 넘으면 반등할 수 있다. 다만 AI 관련 헤드라인(경쟁사·에이전트 제휴 발표)에 따른 변동성이 크다. 방향성을 판단하기 어렵다.\", \"12\": \"2027년 EPS 증가율이 실제 약 13~15%인지, B2C 직접 비중과 수수료율이 유지되는지가 확인되는 기간이다. 배수가 그대로여도 EPS 증가와 배당으로 약 +10~15%를 기대할 수 있다. 배수가 회복되면 그 이상이다.\", \"24\": \"기준 투자기간이다. AI 중개 위험이 데이터로 판가름 나고(LLM 유입 비중, 직접 비중, 수수료율 추세), 비용절감 효과가 온전히 반영된다. 기준 +63%, 하방 −10%, 상방 +125%로 비대칭이 유리하다.\", \"36\": \"AI 에이전트가 주된 예약 경로로 자리잡는지가 판가름 나는 시점이다. 공급(숙소 재고)과 결제·고객서비스 역량을 가진 플랫폼이 에이전트의 백엔드로서 수수료를 지키는지가 핵심이다. 자사주 매입 복리(누적 주식 수 −15% 안팎) 효과가 커진다.\", \"60\": \"장기 성과는 여행 시장 성장(명목 연 5~7%)과 점유율·수수료율 유지 여부에 달렸다. AI 구조 변화의 결과에 따라 결과 분포가 넓다. 단일 종목 비중을 제한하는 것이 맞다.\"},\n \"falsifiers\": [\n  {\"id\": \"F1\", \"metric\": \"분기 room nights 전년 대비 증가율\", \"comparator\": \"<\", \"threshold\": 2.0, \"unit\": \"% YoY (2027년 1분기, 중동 직접 영향 제외 해석 병행)\", \"source\": \"BKNG 분기 실적 발표(8-K)\", \"checkAt\": \"2027-04 말(2027년 1분기 실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 7.0, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-03\"},\n  {\"id\": \"F2\", \"metric\": \"B2C 직접 유입 비중(Booking.com B2C room nights 중 direct)\", \"comparator\": \"<\", \"threshold\": 60.0, \"unit\": \"%\", \"source\": \"BKNG 실적 발표 컨퍼런스콜\", \"checkAt\": \"매 분기 실적 발표\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 65.0, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-03\"},\n  {\"id\": \"F3\", \"metric\": \"adjusted revenue / gross bookings 비율의 전년 대비 변화\", \"comparator\": \"<\", \"threshold\": -40.0, \"unit\": \"bp YoY (분기)\", \"source\": \"BKNG 분기 실적 발표·컨퍼런스콜\", \"checkAt\": \"매 분기 실적 발표\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": -15.0, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-03\"},\n  {\"id\": \"F4\", \"metric\": \"FY2027 조정 EPS 전년 대비 증가율(회사 가이던스 또는 실적)\", \"comparator\": \"<\", \"threshold\": 8.0, \"unit\": \"% YoY\", \"source\": \"BKNG 2026년 4분기 실적 발표(2027년 가이던스), 이후 분기 실적\", \"checkAt\": \"2027-02 (4분기 실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F5\", \"metric\": \"FY 조정 EBITDA 마진\", \"comparator\": \"<\", \"threshold\": 34.0, \"unit\": \"% (연간)\", \"source\": \"BKNG 연간 실적 발표\", \"checkAt\": \"2027-02 (FY2026), 2028-02 (FY2027)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 36.9, \"observedPeriodEnd\": \"2025-12-31\", \"observedDisclosedOn\": \"2026-02-18\"}\n ],\n \"strengtheners\": [\n  \"2026년 4분기 room nights가 가이던스 +1~3%를 웃돌고, 2027년 가이던스가 장기 목표(고정환율 매출 ≥8%, EPS ≥15%)에 가깝게 나옴\",\n  \"FTC 건이 이미 반영한 약 $1.0B 안팎에서 합의되어 불확실성 해소\",\n  \"LLM·에이전트 채널의 예약이 늘어나면서도 adjusted revenue/GB 비율과 B2C 직접 비중이 유지됨(AI 채널이 대체가 아니라 증분임을 확인)\",\n  \"2027년 $650M 비용절감 런레이트가 달성되어 조정 EBITDA 마진이 오름\",\n  \"주가가 낮은 동안 분기 $2B 이상 자사주 매입이 이어져 주식 수가 연 6% 이상 줄어듦\",\n  \"중동 분쟁이 완화되고 항공료·유가가 안정되어 국제 여행이 회복됨\"\n ],\n \"risks\": [\n  \"AI 에이전트(Google, OpenAI, Anthropic, Meta Muse 등)가 여행 검색·예약의 첫 접점을 가져가 OTA가 수수료를 낮추거나 광고비를 더 써야 하는 위험. 2026-09-23 Expedia의 AI 에이전트 제휴 발표 뒤 업종 주가가 하락한 선례가 있다\",\n  \"FTC 소송 또는 합의 규모가 $1B를 크게 넘고, Priceline B2B 제휴 사업 구조를 바꾸도록 요구받을 위험. Skift 보도에 따르면 B2B 사업부에서 Priceline이 제외됐다\",\n  \"EU DMA, 유럽위원회의 가짜 숙소·피싱 대응 '미흡' 평가, 각국 수수료·가격 표시 규제\",\n  \"중동 분쟁, 유가·항공료 상승, 유럽 일부 도시의 소요에 따른 국제 여행 수요 둔화. 2026년 4분기 가이던스 둔화의 원인이다\",\n  \"2023~2025년 여행 붐 이후의 수요 정상화로 정점 마진(EBITDA 마진 FY2025 36.9%)이 유지되지 못할 위험\",\n  \"B2B 제휴 마케팅비가 매출보다 빨리 늘어 마케팅 레버리지가 악화될 위험\",\n  \"달러 강세에 따른 환산 역풍(매출 대부분이 유럽 통화)\",\n  \"순부채가 늘어나는 매입 정책(자본 결손 −$10.4B)으로 금리 상승기에 재무 유연성이 떨어질 위험\"\n ],\n \"versusAlternatives\": \"경쟁사 대비: Booking은 유럽 숙박과 대체숙소 공급, merchant·결제 역량, 마진(조정 EBITDA 마진 FY2025 36.9%)에서 Expedia보다 질적으로 앞선다. 고객서비스·결제·재고를 갖춘 공급 백엔드여서 AI 에이전트 시대에도 상대적으로 유리하다는 평가가 있다(Guggenheim, 2차 출처). Airbnb는 대체숙소 브랜드가 강하지만 성장 둔화를 겪고 있고, BKNG가 더 낮은 배수와 더 큰 매입 수익률을 제공한다(정확한 동종 배수는 이번에 primary로 확인하지 않음). ETF 대비: 시가총액은 약 $113B(약 745M주 × $151.32, 추정)다. SPY 비중은 약 0.2%, QQQ는 약 0.4~0.5%로 추정하며 미확인이다. SPMO는 주가가 약 30% 떨어져 모멘텀 기준상 편입되지 않았을 가능성이 높다(미확인). 따라서 ETF 보유자는 사실상 BKNG에 노출되어 있지 않다. 별도로 담는 것은 'AI 공포로 깎인 우량 플랫폼의 배수 회복 + 연 5~7% 주식 수 감소'에 대한 독립적인 베팅이다. 기준 시나리오의 24개월 기대수익(약 +63%)은 SPY·QQQ 가정(+17~21%)보다 높다. 다만 하방 시나리오(−10%)는 ETF보다 나쁘고, AI 위험은 분산되지 않는 개별 위험이다. 그래서 핵심 ETF 위에 얹는 중간 비중(포트폴리오 2~4%)이 타당하다.\",\n \"status\": \"SUPPORT\",\n \"evidenceSufficiency\": \"SUFFICIENT\",\n \"conditions\": [\n  {\"text\": \"Q3 2026 10-Q 주석 13의 FTC 건 세부 사항(배상·벌금 청구가 $1B를 넘을 수 있다는 문구, 이미 반영한 부채 금액, 지급 시점)을 원문으로 확인한다. 이번에는 2차 출처(Skift)로만 확인했고, 8-K는 $900M 매출 차감과 $100M 비용 반영까지만 확인했다. 결론에는 영향을 주지 않는 세부 확인이다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2027-01-15\"},\n  {\"text\": \"FTC 합의 또는 소송 제기, 그리고 최종 금액\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-06-30\"},\n  {\"text\": \"2027년 가이던스(2027년 2월 4분기 실적 발표)가 조정 EPS 두 자릿수 증가를 제시하는지\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-02-28\"},\n  {\"text\": \"주요 LLM·에이전트 플랫폼이 OTA를 거치지 않고 호텔과 직접 예약을 연결하는 상용 서비스를 내고, 그것이 BKNG 수수료율에 미치는 영향\", \"type\": \"FUTURE_EVENT\", \"by\": \"2028-12-31\"}\n ],\n \"cluster\": \"consumer-internet-travel / AI-disintermediation-risk\",\n \"horizon\": \"24개월 (2026-12 ~ 2028-12, 기간 말 지표 FY2029 조정 EPS)\",\n \"validUntil\": \"2027-02-17\",\n \"nextEvent\": {\"date\": \"2027-02-16\", \"event\": \"2026년 4분기·연간 실적 발표 및 2027년 가이던스(날짜는 2차 출처 추정)\"},\n \"sources\": [\n  {\"title\": \"Booking Holdings Reports Third Quarter 2026 Financial Results (Form 8-K Exhibit)\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001075531/000107553126000044/q3-26bkngearningsrelease.htm\", \"publisher\": \"Booking Holdings / SEC EDGAR\", \"published\": \"2026-11-03\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Booking Holdings Reports Fourth Quarter and Full-Year 2025 Financial Results (Form 8-K Exhibit)\", \"url\": \"https://www.sec.gov/Archives/edgar/data/1075531/000107553126000008/q4-25bkngearningsrelease.htm\", \"publisher\": \"Booking Holdings / SEC EDGAR\", \"published\": \"2026-02-18\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Booking Holdings Q3 2026 Earnings Release PDF\", \"url\": \"https://s25.q4cdn.com/383369491/files/content_files/BKNG-Q3-2026-Earnings-Release.pdf\", \"publisher\": \"Booking Holdings IR\", \"published\": \"2026-11-03\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Booking Holdings (BKNG) Q3 2026 Earnings Call Transcript\", \"url\": \"https://www.fool.com/earnings/call-transcripts/2026/11/04/booking-holdings-bkng-q3-2026-earnings-call-transcript/\", \"publisher\": \"The Motley Fool\", \"published\": \"2026-11-04\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Booking takes $1 billion hit over possible FTC settlement, sees mixed travel market\", \"url\": \"https://skift.com/2026/11/03/booking-takes-1-billion-hit-over-possible-ftc-settlement-sees-mixed-travel-market/\", \"publisher\": \"Skift\", \"published\": \"2026-11-03\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Booking Holdings leaves Priceline out of B2B unit amid FTC scrutiny\", \"url\": \"https://skift.com/es/2026/11/18/booking-holdings-leaves-priceline-out-of-b2b-unit-amid-ftc-scrutiny/\", \"publisher\": \"Skift\", \"published\": \"2026-11-18\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"AI agents are disrupting the travel industry. Guggenheim says they could boost this stock\", \"url\": \"https://www.cnbc.com/2026/12/08/booking-holdings-guggenheim-ai-travel.html\", \"publisher\": \"CNBC\", \"published\": \"2026-12-08\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Booking Holdings Stock Forecast & Predictions\", \"url\": \"https://www.wallstreetzen.com/stocks/us/nasdaq/bkng/stock-forecast\", \"publisher\": \"WallStreetZen\", \"published\": \"unknown\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"FY2027 EPS Estimates for Booking Cut by Erste Group Bank\", \"url\": \"https://www.marketbeat.com/instant-alerts/estimates-fy2027-eps-estimates-for-booking-cut-by-erste-group-bank-2026-09-22/\", \"publisher\": \"MarketBeat\", \"published\": \"2026-09-22\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Booking Holdings Is Down 27% This Year. Four of Five Recent Analyst Calls Still Say Buy\", \"url\": \"https://www.tikr.com/blog/booking-holdings-is-down-27-this-year-four-of-five-recent-analyst-calls-still-say-buy\", \"publisher\": \"TIKR\", \"published\": \"unknown (2026 Q4)\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Booking Holdings Tests Decade-Low Valuation After Post-Earnings Selloff\", \"url\": \"https://www.investing.com/analysis/booking-holdings-tests-decadelow-valuation-after-postearnings-selloff-200675648\", \"publisher\": \"Investing.com\", \"published\": \"unknown (2026)\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Booking Holdings (BKNG) Earnings Date, Results & Estimates\", \"url\": \"https://www.gngresearch.com/stock/BKNG/earnings/\", \"publisher\": \"GNG Research\", \"published\": \"unknown (2026-11)\", \"accessed\": \"2026-12-09\", \"primary\": false}\n ],\n \"uncertainty\": \"다음 항목은 primary 원천으로 확인하지 못했다. (1) FY2027 컨센서스 EPS 약 $12.3~12.6: 2차 집계라 날짜가 섞여 있고, 4분기 가이던스 하향 뒤에 반영됐는지 불확실하다. currentImplied의 12.3배도 이 값에 의존한다. (2) 과거 forward P/E 범위(5년 평균 약 21배, 저점 약 13배, '10년 최저'): 2차 출처마다 12~17배로 다르다. (3) SBC 금액과 연말 희석 주식 수(약 745M는 추정). (4) FTC 최종 금액과 지급 시점: 10-Q 주석 원문 미확인. (5) Q3 컨퍼런스콜 공식 녹취록 PDF는 내려받았지만 바이너리라 읽지 못해 Motley Fool 녹취록으로 대신했다. (6) ETF 내 BKNG 비중(SPY·QQQ·SPMO)은 시가총액으로 추정했다. (7) 2027~2029 EPS 경로, 배수, ETF 기대수익은 모두 분석가 가설이다. 조정 EPS는 회사 정의(FTC·구조조정 비용 제외)이며, FTC 현금 유출(약 $1B, 주당 약 $1.3)은 EPS가 아니라 현금으로 빠져나간다. P/E 방식이라 순부채(약 −$5/주)는 따로 더하지 않았다. 순부채가 계속 늘어나면 기준 가격이 다소 과대평가될 수 있다. 중동 분쟁의 전개와 4분기 실제 수요는 알 수 없다.\",\n \"changesVsPrior\": \"이전 판단(priorThesis)과 연구 지식이 패킷에 없어 첫 분석이다. 비교할 변경 사항이 없다.\"\n}\n\n=== REPAIR ROUND ===\n{\n \"ticker\": \"BKNG\",\n \"name\": \"Booking Holdings Inc.\",\n \"asOf\": \"2026-12-09\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-08\", \"close\": 151.32, \"currency\": \"USD\"},\n \"industryMethod\": \"온라인 여행 플랫폼에 맞춘 GENERIC 방식이다. 매출 동인(room nights·gross bookings·adjusted revenue/GB 비율), 조정 EBITDA 마진, 자본 집약도(capex는 OCF의 약 3%), 주주현금(FCF)과 자사주 매입에 따른 주식 수 감소를 본다. 밸류에이션은 기간 말 forward 조정 EPS × forward P/E에 누적 배당을 더한다. 조정 EPS에는 순이자손익이 이미 들어 있어 순현금(순부채)을 따로 더하지 않았다(netCashPerShare=null). 조정 지표는 FTC 관련 일회성 항목($900M 매출 차감, $100M 비용)과 구조조정 비용을 뺀 회사 정의를 따른다. 모든 주당 수치는 2026-04-02 25:1 액면분할 이후 기준이다.\",\n \"mechanism\": \"숙박 공급자(호텔·대체숙소)와 여행자를 잇는 양면 마켓플레이스다. Booking.com이 이익 대부분을 내고 Priceline, Agoda, Kayak, OpenTable이 뒤를 받친다. 예약액(gross bookings) 중 일부를 수수료(agency)나 마진(merchant)으로 매출로 인식한다. 2026년 3분기 merchant 비중은 약 75%로 1년 전보다 약 3%p 높아졌다. 결제 부가수익(fintech)이 붙고 직접 유입이 늘어 B2C 마케팅 레버리지가 생기며, 이것이 마진을 끌어올린다. 고정비는 낮고 설비투자는 작아서 매출 증가가 대부분 FCF로 이어진다. FCF 대부분은 자사주 매입에 쓰여 주식 수가 연 5~7.5% 줄어든다. 그래서 EPS 증가율이 순이익 증가율보다 높다.\",\n \"chain\": \"글로벌 여행 수요(room nights) → 객실 단가(ADR, 3분기 고정환율 기준 약 +3%) → gross bookings(3분기 $54.5B, +10%) → adjusted revenue(3분기 $9.79B, +9%; GB 대비 비율은 전년보다 약 15bp 하락) → 조정 EBITDA(3분기 $4.61B, 마진 47.0%) → FCF(FY2025 $9.1B) → 자사주 매입(2026년 1~9월 $9.9B 현금 지급, 희석 주식 수 814M→753M) → 조정 EPS(3분기 $4.66, +17%).\",\n \"industryStructure\": \"상위권 과점이다. 유럽 숙박 OTA에서는 Booking.com이 지배적이고 미국에서는 Expedia와 경쟁한다. 대체숙소에서는 Airbnb와 겹치고(Booking.com room nights의 약 37%가 대체숙소), 메타서치·광고 채널에서는 Google과 겹친다. 방대한 숙소 공급, 리뷰 데이터, 앱 직접 유입(B2C 직접 비중 60%대 중반 유지, 앱 비중 50%대 후반)이 해자다. 위협은 세 가지다. ① LLM·에이전트(OpenAI, Google, Anthropic, Meta 등)가 검색 단계를 가져가 OTA를 공급 백엔드로 격하시킬 수 있다. ② EU DMA와 각국 규제(가격 동등성 조항, 수수료 공시)가 강해지고 있다. ③ 호텔 체인이 직접 예약을 유도한다. 회사는 같은 AI 업체들과 제휴하는 전략을 쓰고 있다. 3분기 LLM 유입은 Booking.com room nights의 1%에 크게 못 미친다.\",\n \"structuralVsCyclical\": \"구조적 요인과 경기적 요인이 섞여 있다. 구조적 측면: merchant 전환, 결제 수익, Connected Trip(약 +20%), 항공권 +19%·액티비티 +24% 같은 비숙박 확장, 2027년 연 $650M 비용절감 런레이트가 마진을 올리는 구조적 요인이다. 반대로 AI 중개 위험과 규제는 구조적 하방 요인이다. 경기적 측면: 2026년 4분기 room nights 가이던스가 3분기 +7%에서 +1~3%로 둔화했다. 중동 분쟁, 항공료 상승, 국제 여행 둔화 때문이며 이는 경기·지정학적 요인이다. 2023~2025년 여행 붐 이후의 정상화도 포함된다.\",\n \"currentState\": \"2026년 1~9월 조정 EPS는 $8.25로 전년 $7.17보다 15% 늘었다. 회사의 FY2026 가이던스는 조정 EPS 저~중 10%대 증가다. FY2025 $9.12(분할 전 $228.06/25) 기준으로 약 $10.3~10.5이며, 이번 분석은 중간값 약 $10.45를 쓴다(4분기 약 $2.2 함의, 분석가 추정). 4분기 가이던스는 조정 EBITDA 보합, 조정 매출 0~2%다. AI와 비숙박 부문에 투자를 늘리고 환율이 약 2%p 역풍을 준다. 2026-09-30 기준 현금 $15.8B와 장기투자 $0.4B, 부채 $20.1B로 순부채는 약 $3.8B이고 자본은 −$10.4B 결손이다. 3분기 FCF는 운전자본 계절 유출 때문에 $1.07B에 그쳤다. FTC 건(Priceline·B2B 제휴사)은 회계상 $1.0B를 반영했지만 합의는 되지 않았다. 2차 보도(Skift)에 따르면 FTC는 $1B를 넘는 배상·벌금을 청구할 수 있다. 주가는 연초 대비 약 30% 떨어져 52주 최저가 부근이다. forward P/E는 약 12~13배(FY2027 EPS 분석가 추정 약 $12.3 기준)로, 회사의 과거 통상 범위보다 낮은 것으로 판단한다(과거 범위는 날짜가 확인된 출처로 검증하지 못했다).\",\n \"shareholderCash\": {\"metric\": \"Free cash flow (OCF − capex, SBC 미차감)\", \"annualValue\": 9.1, \"unit\": \"USD bn (FY2025)\", \"basis\": \"FY2025 8-K 기준 FCF $9.1B이고 2026년 1~9월 FCF는 $7.82B(전년 $7.67B)다. SBC는 이번 분석에서 primary 수치를 확인하지 못했다. 주주 몫 현금으로는 SBC를 빼야 하며 희석은 희석 주식 수로 반영했다. FTC 합의금(≥$0.9~1.0B 추정, 시점 미정)이 2027년 일회성 현금 유출로 예상된다. FCF에는 merchant 예약 선수금의 계절 변동이 크게 섞여 있다.\"},\n \"currentImplied\": {\"metric\": \"Adjusted diluted EPS (forward NTM)\", \"metricPeriod\": \"FY2027 (NTM 2027-01~12)\", \"metricValue\": 12.3, \"impliedMultiple\": 12.3,\n   \"requiredToMatchEtf\": \"FY2027 EPS $12.3은 FY2026 약 $10.45에 약 +18%를 더한 분석가 추정이며 컨센서스 확인값은 아니다. ETF 기대수익은 분석가 가설로 SPY 연 약 8%(24개월 약 +16.6%), QQQ 연 약 10%(약 +21%)를 놓았다. 누적 배당 약 $4.2를 감안하면 BKNG가 SPY와 같은 수익을 내려면 2028년 말 주가가 약 $172여야 한다. 기준 시나리오의 FY2029 EPS $15.2라면 forward P/E가 약 11.3배만 돼도 충분하다. 반대로 배수가 지금의 약 12.3배로 유지되면 FY2029 EPS가 약 $14.0(FY2026 $10.45 대비 연 약 10%)이면 된다. QQQ와 맞추려면 기간 말 주가 약 $179, 즉 EPS $15.2에 11.8배 또는 12.3배에 EPS $14.5가 필요하다. 정리하면 배수가 지금보다 더 내려가지 않고 EPS가 연 10% 이상 늘면 ETF와 비슷하거나 더 낫다. 손해를 보는 경로는 이익 성장이 연 5% 안팎으로 꺾이면서 배수가 동시에 11배 아래로 내려가는 경우다.\"},\n \"priceRequires\": \"지금 주가($151.32, 추정 NTM EPS 약 $12.3의 약 12.3배)는 다음을 가정한다. AI 에이전트가 OTA의 수수료와 유입을 상당 부분 잠식해 장기 성장률이 회사의 장기 목표(고정환율 매출 ≥8%, EPS ≥15%)보다 상당히 낮아진다. 또는 지금 이익이 여행 사이클 정점이라 앞으로 떨어진다. 이 배수는 시장 전체 forward P/E(분석가 가정 약 20배 이상)보다 크게 할인된 수준이다. 주당 성장 기준으로 보면 자사주 매입만으로 EPS가 연 5~7% 늘어나므로, 지금 가격은 순이익이 거의 늘지 않는 상황과 양립한다.\",\n \"expectationGap\": \"시장은 AI 중개 위험과 4분기 둔화를 영구적인 성장 훼손으로 반영한다. 반면 관측된 데이터에는 아직 훼손이 보이지 않는다. 3분기 room nights 가속(+7%), B2C 직접 비중 60%대 중반 유지, 앱 비중 상승, LLM 유입 1%에 한참 못 미침, AI 이용자 전환율이 더 높다는 회사 주장이 그렇다. 2027년 상반기 예약 현황도 '건전하다'고 했다. 차이는 2027년 조정 EPS가 약 13~15% 늘고 배수가 14~16배로 정상화되는지에서 나온다. 반대로 4분기 가이던스(1~3%)가 일시적 지정학 영향이 아니라 추세 둔화의 시작이라면 시장이 옳다.\",\n \"cyclePosition\": \"ABOVE_MID\",\n \"dilutionAndReinvestment\": \"희석 주식 수는 3분기 평균 753M으로 전년 814M에서 7.5% 줄었다. 매입은 SBC 희석을 크게 웃돈다(SBC 금액은 이번에 미확인). 남은 매입 한도는 $12.4B(2026-09-30)다. 재투자 측면에서는 생성형·에이전트 AI, Connected Trip, 로열티, 핀테크 투자를 늘리고 있으며, 4분기에는 이 투자가 조정 EBITDA 성장을 보합으로 누른다. 설비투자는 연 약 $0.3~0.4B로 OCF의 약 3%다. 구조조정(transformation)은 2027년 연 $650M 절감 런레이트를 목표로 하며 관련 비용은 조정 지표에서 빠진다. 성장을 유지하려면 마케팅 효율(3분기 마케팅비 +11%로 매출보다 빠름)과 AI 투자가 이어져야 한다. 이 지출이 늘어나는 정도가 마진 상방을 일부 상쇄한다. 기준 시나리오는 순이익 연 약 8~9%와 주식 수 연 약 5% 감소를 가정한다.\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 24, \"metric\": \"Adjusted diluted EPS (forward NTM)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 12.0, \"multiple\": 11.0, \"multipleBasis\": \"지금 forward P/E 약 12.3배(분석가 추정 EPS 기준)보다 한 단계 낮다. AI 중개가 실제로 확인되면 마진이 낮은 OTA 동종사 수준의 한 자릿수 후반~11배로 재평가된다고 가정했다(ANALYST_HYPOTHESIS, 동종 배수 primary 미확인).\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 4.0, \"impliedPrice\": 132.0, \"impliedTotalReturn\": -0.101, \"assumptions\": \"2027~2028년 room nights 연 0~3%, ADR 정체를 가정한다. AI 에이전트 경로에서 수수료율이 연 20~30bp 낮아지고 마케팅 레버리지는 사라진다. 비용절감은 재투자로 상쇄된다. FTC 합의금은 약 $1B를 웃돈다. 순이익은 거의 정체하고 EPS는 자사주 매입만으로 FY2026 $10.45에서 연 약 5% 늘어 FY2029 약 $12.0이 된다. 배당은 분기 $0.42~0.45로 동결에 가깝다.\"},\n  {\"name\": \"base\", \"horizonMonths\": 24, \"metric\": \"Adjusted diluted EPS (forward NTM)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 15.2, \"multiple\": 16.0, \"multipleBasis\": \"EPS가 연 13~14% 늘어나는 우량 플랫폼에 대해 PEG 약 1.2배 수준이다. 지금 약 12.3배에서 일부 회복하되, AI 위험 할인이 남아 회사의 과거 통상 forward 배수(20배 안팎으로 알려졌으나 날짜가 확인된 출처로는 미검증)보다는 낮게 잡았다. ANALYST_HYPOTHESIS.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 4.2, \"impliedPrice\": 243.2, \"impliedTotalReturn\": 0.635, \"assumptions\": \"2027~2028년 room nights 연 약 5%, gross bookings와 조정 매출은 고정환율 기준 연 약 7%(장기 목표 8%보다 약간 낮음)를 가정한다. 비용절감 $650M 런레이트로 조정 EBITDA 마진은 소폭 오르고, 순이익은 연 약 8~9% 늘어난다. 주식 수는 연 약 5% 줄어 EPS는 연 약 13~14%씩 FY2027 약 $11.9, FY2028 약 $13.5, FY2029 약 $15.2가 된다. FTC 약 $1B는 2027년에 일회성으로 지급한다. 배당은 2026년 12월 $0.42에 2027년 분기 약 $0.46, 2028년 분기 약 $0.50을 더해 약 $4.2다. 중동 영향은 2027년 중 정상화된다고 본다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 24, \"metric\": \"Adjusted diluted EPS (forward NTM)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 16.8, \"multiple\": 20.0, \"multipleBasis\": \"AI 채널이 대체가 아니라 증분 유입원임이 확인되어 AI 할인이 거의 사라지고, EPS 15% 이상 성장 플랫폼에 시장 평균 수준의 forward 배수가 붙는다고 가정했다. ANALYST_HYPOTHESIS.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 4.4, \"impliedPrice\": 336.0, \"impliedTotalReturn\": 1.250, \"assumptions\": \"회사의 장기 목표(고정환율 매출 ≥8%, EPS ≥15%)를 달성한다. Connected Trip·항공·결제와 대체숙소가 빨리 늘어나 수수료율이 유지되고, 비용절감이 그대로 마진 상승으로 이어진다. 매입은 주가가 낮을 때 가속한다. FY2029 EPS 약 $16.8(연 약 17%).\"}\n ],\n \"horizonView\": {\"6\": \"2027년 2월 4분기 실적과 2027년 가이던스, FTC 합의 여부, 중동 상황에 달려 있다. 4분기 가이던스(room nights +1~3%)가 낮게 잡혀 있어 결과가 이를 넘으면 반등할 수 있다. 다만 AI 관련 헤드라인(경쟁사·에이전트 제휴 발표)에 따른 변동성이 크다. 방향성을 판단하기 어렵다.\", \"12\": \"2027년 EPS 증가율이 실제 약 13~15%인지, B2C 직접 비중과 수수료율이 유지되는지가 확인되는 기간이다. 배수가 그대로여도 EPS 증가와 배당으로 약 +10~15%를 기대할 수 있다. 배수가 회복되면 그 이상이다.\", \"24\": \"기준 투자기간이다. AI 중개 위험이 데이터로 판가름 나고(LLM 유입 비중, 직접 비중, 수수료율 추세), 비용절감 효과가 온전히 반영된다. 기준 +63%, 하방 −10%, 상방 +125%로 비대칭이 유리하다.\", \"36\": \"AI 에이전트가 주된 예약 경로로 자리잡는지가 판가름 나는 시점이다. 공급(숙소 재고)과 결제·고객서비스 역량을 가진 플랫폼이 에이전트의 백엔드로서 수수료를 지키는지가 핵심이다. 자사주 매입 복리(누적 주식 수 −15% 안팎) 효과가 커진다.\", \"60\": \"장기 성과는 여행 시장 성장(명목 연 5~7%)과 점유율·수수료율 유지 여부에 달렸다. AI 구조 변화의 결과에 따라 결과 분포가 넓다. 단일 종목 비중을 제한하는 것이 맞다.\"},\n \"falsifiers\": [\n  {\"id\": \"F1\", \"metric\": \"분기 room nights 전년 대비 증가율\", \"comparator\": \"<\", \"threshold\": 2.0, \"unit\": \"% YoY (2027년 1분기, 중동 직접 영향 제외 해석 병행)\", \"source\": \"BKNG 분기 실적 발표(8-K)\", \"checkAt\": \"2027-04 말(2027년 1분기 실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 7.0, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-03\"},\n  {\"id\": \"F2\", \"metric\": \"B2C 직접 유입 비중(Booking.com B2C room nights 중 direct)\", \"comparator\": \"<\", \"threshold\": 60.0, \"unit\": \"%\", \"source\": \"BKNG 실적 발표 컨퍼런스콜\", \"checkAt\": \"매 분기 실적 발표\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 65.0, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-03\"},\n  {\"id\": \"F3\", \"metric\": \"adjusted revenue / gross bookings 비율의 전년 대비 변화\", \"comparator\": \"<\", \"threshold\": -40.0, \"unit\": \"bp YoY (분기)\", \"source\": \"BKNG 분기 실적 발표·컨퍼런스콜\", \"checkAt\": \"매 분기 실적 발표\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": -15.0, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-03\"},\n  {\"id\": \"F4\", \"metric\": \"FY2027 조정 EPS 전년 대비 증가율(회사 가이던스 또는 실적)\", \"comparator\": \"<\", \"threshold\": 8.0, \"unit\": \"% YoY\", \"source\": \"BKNG 2026년 4분기 실적 발표(2027년 가이던스), 이후 분기 실적\", \"checkAt\": \"2027-02 (4분기 실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F5\", \"metric\": \"FY 조정 EBITDA 마진\", \"comparator\": \"<\", \"threshold\": 34.0, \"unit\": \"% (연간)\", \"source\": \"BKNG 연간 실적 발표\", \"checkAt\": \"2027-02 (FY2026), 2028-02 (FY2027)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 36.9, \"observedPeriodEnd\": \"2025-12-31\", \"observedDisclosedOn\": \"2026-02-18\"}\n ],\n \"strengtheners\": [\n  \"2026년 4분기 room nights가 가이던스 +1~3%를 웃돌고, 2027년 가이던스가 장기 목표(고정환율 매출 ≥8%, EPS ≥15%)에 가깝게 나옴\",\n  \"FTC 건이 이미 반영한 약 $1.0B 안팎에서 합의되어 불확실성 해소\",\n  \"LLM·에이전트 채널의 예약이 늘어나면서도 adjusted revenue/GB 비율과 B2C 직접 비중이 유지됨(AI 채널이 대체가 아니라 증분임을 확인)\",\n  \"2027년 $650M 비용절감 런레이트가 달성되어 조정 EBITDA 마진이 오름\",\n  \"주가가 낮은 동안 분기 $2B 이상 자사주 매입이 이어져 주식 수가 연 6% 이상 줄어듦\",\n  \"중동 분쟁이 완화되고 항공료·유가가 안정되어 국제 여행이 회복됨\"\n ],\n \"risks\": [\n  \"AI 에이전트(Google, OpenAI, Anthropic, Meta 등)가 여행 검색·예약의 첫 접점을 가져가 OTA가 수수료를 낮추거나 광고비를 더 써야 하는 위험. 경쟁사의 AI 에이전트 제휴 발표 뒤 업종 주가가 하락한 선례가 있다\",\n  \"FTC 소송 또는 합의 규모가 $1B를 크게 넘고, Priceline B2B 제휴 사업 구조를 바꾸도록 요구받을 위험. Skift 보도에 따르면 B2B 사업부에서 Priceline이 제외됐다\",\n  \"EU DMA와 각국 수수료·가격 표시 규제, 플랫폼 내 가짜 숙소·피싱 대응 관련 규제 압력\",\n  \"중동 분쟁, 유가·항공료 상승에 따른 국제 여행 수요 둔화. 2026년 4분기 가이던스 둔화의 원인이다\",\n  \"2023~2025년 여행 붐 이후의 수요 정상화로 정점 마진(EBITDA 마진 FY2025 36.9%)이 유지되지 못할 위험\",\n  \"B2B 제휴 마케팅비가 매출보다 빨리 늘어 마케팅 레버리지가 악화될 위험\",\n  \"달러 강세에 따른 환산 역풍(매출 대부분이 유럽 통화)\",\n  \"순부채가 늘어나는 매입 정책(자본 결손 −$10.4B)으로 금리 상승기에 재무 유연성이 떨어질 위험\"\n ],\n \"versusAlternatives\": \"경쟁사 대비: Booking은 유럽 숙박과 대체숙소 공급, merchant·결제 역량, 마진(조정 EBITDA 마진 FY2025 36.9%)에서 Expedia보다 질적으로 앞선다. 고객서비스·결제·재고를 갖춘 공급 백엔드여서 AI 에이전트 시대에도 상대적으로 유리하다는 평가가 있다(Guggenheim, CNBC 2026-12-08, 2차 출처). Airbnb는 대체숙소 브랜드가 강하지만 성장 둔화를 겪고 있고, BKNG가 더 낮은 배수와 더 큰 매입 수익률을 제공한다고 판단한다(정확한 동종 배수는 이번에 primary로 확인하지 않음). ETF 대비: 시가총액은 약 $113B(약 745M주 × $151.32, 추정)다. SPY 비중은 약 0.2%, QQQ는 약 0.4~0.5%로 추정하며 미확인이다. SPMO는 주가가 약 30% 떨어져 모멘텀 기준상 편입되지 않았을 가능성이 높다(미확인). 따라서 ETF 보유자는 사실상 BKNG에 노출되어 있지 않다. 별도로 담는 것은 'AI 공포로 깎인 우량 플랫폼의 배수 회복 + 연 5~7% 주식 수 감소'에 대한 독립적인 베팅이다. 기준 시나리오의 24개월 기대수익(약 +63%)은 SPY·QQQ 가정(+17~21%)보다 높다. 다만 하방 시나리오(−10%)는 ETF보다 나쁘고, AI 위험은 분산되지 않는 개별 위험이다. 그래서 핵심 ETF 위에 얹는 중간 비중(포트폴리오 2~4%)이 타당하다.\",\n \"status\": \"SUPPORT\",\n \"evidenceSufficiency\": \"SUFFICIENT\",\n \"conditions\": [\n  {\"text\": \"Q3 2026 10-Q 주석의 FTC 건 세부 사항(배상·벌금 청구가 $1B를 넘을 수 있다는 문구, 이미 반영한 부채 금액, 지급 시점)을 원문으로 확인한다. 이번에는 2차 출처(Skift)로만 확인했고, 8-K는 $900M 매출 차감과 $100M 비용 반영까지만 확인했다. 결론에는 영향을 주지 않는 세부 확인이다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2027-01-15\"},\n  {\"text\": \"FTC 합의 또는 소송 제기, 그리고 최종 금액\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-06-30\"},\n  {\"text\": \"2027년 가이던스(2027년 2월 4분기 실적 발표)가 조정 EPS 두 자릿수 증가를 제시하는지\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-02-28\"},\n  {\"text\": \"주요 LLM·에이전트 플랫폼이 OTA를 거치지 않고 호텔과 직접 예약을 연결하는 상용 서비스를 내고, 그것이 BKNG 수수료율에 미치는 영향\", \"type\": \"FUTURE_EVENT\", \"by\": \"2028-12-31\"}\n ],\n \"cluster\": \"consumer-internet-travel / AI-disintermediation-risk\",\n \"horizon\": \"24개월 (2026-12 ~ 2028-12, 기간 말 지표 FY2029 조정 EPS)\",\n \"validUntil\": \"2027-02-28\",\n \"nextEvent\": {\"date\": \"2027-02\", \"event\": \"2026년 4분기·연간 실적 발표 및 2027년 가이던스(예년 일정상 2월 중순으로 예상, 회사 공지 전이라 날짜 미확정)\"},\n \"sources\": [\n  {\"title\": \"Booking Holdings Reports Third Quarter 2026 Financial Results (Form 8-K Exhibit)\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001075531/000107553126000044/q3-26bkngearningsrelease.htm\", \"publisher\": \"Booking Holdings / SEC EDGAR\", \"published\": \"2026-11-03\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Booking Holdings Reports Fourth Quarter and Full-Year 2025 Financial Results (Form 8-K Exhibit)\", \"url\": \"https://www.sec.gov/Archives/edgar/data/1075531/000107553126000008/q4-25bkngearningsrelease.htm\", \"publisher\": \"Booking Holdings / SEC EDGAR\", \"published\": \"2026-02-18\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Booking Holdings Q3 2026 Earnings Release PDF\", \"url\": \"https://s25.q4cdn.com/383369491/files/content_files/BKNG-Q3-2026-Earnings-Release.pdf\", \"publisher\": \"Booking Holdings IR\", \"published\": \"2026-11-03\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Booking Holdings (BKNG) Q3 2026 Earnings Call Transcript\", \"url\": \"https://www.fool.com/earnings/call-transcripts/2026/11/04/booking-holdings-bkng-q3-2026-earnings-call-transcript/\", \"publisher\": \"The Motley Fool\", \"published\": \"2026-11-04\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Booking takes $1 billion hit over possible FTC settlement, sees mixed travel market\", \"url\": \"https://skift.com/2026/11/03/booking-takes-1-billion-hit-over-possible-ftc-settlement-sees-mixed-travel-market/\", \"publisher\": \"Skift\", \"published\": \"2026-11-03\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Booking Holdings leaves Priceline out of B2B unit amid FTC scrutiny\", \"url\": \"https://skift.com/es/2026/11/18/booking-holdings-leaves-priceline-out-of-b2b-unit-amid-ftc-scrutiny/\", \"publisher\": \"Skift\", \"published\": \"2026-11-18\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"AI agents are disrupting the travel industry. Guggenheim says they could boost this stock\", \"url\": \"https://www.cnbc.com/2026/12/08/booking-holdings-guggenheim-ai-travel.html\", \"publisher\": \"CNBC\", \"published\": \"2026-12-08\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"FY2027 EPS Estimates for Booking Cut by Erste Group Bank\", \"url\": \"https://www.marketbeat.com/instant-alerts/estimates-fy2027-eps-estimates-for-booking-cut-by-erste-group-bank-2026-09-22/\", \"publisher\": \"MarketBeat\", \"published\": \"2026-09-22\", \"accessed\": \"2026-12-09\", \"primary\": false}\n ],\n \"uncertainty\": \"날짜를 확인할 수 없는 2차 출처(WallStreetZen, TIKR, Investing.com, GNG Research)는 기준일 규칙에 따라 근거에서 뺐다. 그 결과 다음 항목은 분석가 추정이거나 미검증이다. (1) FY2027 EPS 약 $12.3: 날짜가 확인된 컨센서스가 아니라 FY2026 가이던스 중간값(약 $10.45)에 기준 경로를 적용한 분석가 추정이다. MarketBeat(2026-09-22)는 4분기 가이던스 하향 전 자료다. currentImplied의 12.3배도 이 값에 의존한다. (2) 과거 forward P/E 범위(5년 평균·저점, '10년 최저' 여부): 날짜가 확인된 출처로 검증하지 못했다. 그래서 모든 시나리오 배수는 ANALYST_HYPOTHESIS다. (3) 4분기 EPS(약 $2.2)는 연간 가이던스에서 역산한 값이다. (4) 다음 실적 발표일은 회사 공지 전이다. (5) SBC 금액과 연말 희석 주식 수(약 745M는 추정). (6) FTC 최종 금액과 지급 시점: 10-Q 주석 원문을 확인하지 못했다. (7) Q3 컨퍼런스콜은 Motley Fool 녹취록으로 대신했다. (8) ETF 내 BKNG 비중(SPY·QQQ·SPMO)은 시가총액으로 추정했다. (9) 2027~2029 EPS 경로, 배수, ETF 기대수익은 모두 분석가 가설이다. 조정 EPS는 회사 정의(FTC·구조조정 비용 제외)이며, FTC 현금 유출(약 $1B, 주당 약 $1.3)은 EPS가 아니라 현금으로 빠져나간다. P/E 방식이라 순부채(약 −$5/주)는 따로 더하지 않았다. 순부채가 계속 늘어나면 기준 가격이 다소 과대평가될 수 있다. 중동 분쟁의 전개와 4분기 실제 수요는 알 수 없다.\",\n \"changesVsPrior\": \"이전 판단(priorThesis)과 연구 지식이 패킷에 없어 첫 분석이다. 이번 수정본은 검증 오류를 고쳤다. 공개일을 확인할 수 없는 출처 4개(WallStreetZen, TIKR, Investing.com, GNG Research)를 뺐고, 그 출처에 기대던 값을 고쳤다. 과거 배수 범위, '10년 최저', 4분기 컨센서스, 실적 발표일은 분석가 가설이나 미확정으로 바꿨다. 시나리오 숫자, status, 결론은 바뀌지 않았다.\"\n}",
+ "rawResponseSha256": "c51babf920ed493391ab016fcb3fdd8b92deb283a713a1d21fb11dbbf39f94f8",
+ "runner": "claude-cli headless, web tools only, turns=13, reportedCostUsd=0.6742345999999999; repair round turns=1, reportedCostUsd=0.3976264, prior errors=['source published after asOf: https://www.wallstreetzen.com/stocks/us/nasdaq/bkng/stock-forecast', 'source published after asOf: https://www.tikr.com/blog/booking-holdings-is-down-27-this-year-four-of-five-recent-analyst-calls-still-say-buy', 'source published after asOf: https://www.investing.com/analysis/booking-holdings-tests-decadelow-valuation-after-postearnings-selloff-200675648', 'source published after asOf: https://www.gngresearch.com/stock/BKNG/earnings/']",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T22:16:54+00:00",
+ "ticker": "BKNG",
+ "valid": true
+}

@@ -1,0 +1,524 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 12,
+  "chain": "해외 판매량(2026년 3분기 해외 매출 7,229억원, 전년 대비 +135%, 북미+유럽 비중 69%) → 매출(3분기 7,731억원, +100%) → 마진(3분기 영업이익률 20.8%(IFRS18 기준), 환율 영향 −3.6%p 제외 시 22.9%) → 현금(9개월 연결 영업현금흐름 537억원 vs 지배순이익 3,690억원. 재고가 1,655억원에서 4,980억원으로, 매출채권이 780억원에서 1,621억원으로 늘어 현금 전환이 끊겨 있음) → 주주(2026년 현금배당 지급 1,498억원, 주당 4,000원). 사슬의 마지막 두 고리(현금→주주)가 2026년에는 영업현금이 아니라 기존 현금에서 지급되고 있다.",
+  "changesVsPrior": "이전 판단 없음(priorThesis null, priorDecision GROUP_ONLY). 첫 분석이며, ETF를 통한 간접 보유를 넘는 개별 비중은 아직 근거가 없다고 판단함.",
+  "cluster": "K-뷰티 수출 브랜드",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "2026년 3분기 분기보고서 원문(DART)에서 연결 재고 4,980억원, 매출채권 1,621억원, 9개월 영업현금흐름 537억원, 배당 지급 1,498억원을 확인. 이번에는 공시 요약 사이트(samara.kr)로만 읽었고 DART 원문을 직접 열지 못함.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-03",
+    "text": "4분기 재고 감축과 영업현금 회복 여부(F2, F3).",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02",
+    "text": "2027년 가이던스와 2027~2029년 주주환원 정책 발표.",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 15.5,
+   "metric": "지배주주 EPS(희석 주식 수 약 3,744만 주)",
+   "metricPeriod": "NTM ≈ FY2027",
+   "metricValue": 19500,
+   "requiredToMatchEtf": "KODEX 200의 12개월 기대수익은 패킷에 없다. KOSPI 순이익 2026년 689조원 → 2027년 853조원(하나증권, 2차 인용, 발간일 미확인)에 배수를 유지하고 배당 약 1.5%를 더하면 ETF 총수익은 약 +15~20%다. 다만 메모리 이익 정점 위험을 감안해 +15%를 기준선으로 둔다. 에이피알이 12개월에 +15%를 내려면 2027-12 가격이 약 343,400원(=302,500×1.15−분배금 4,500)이어야 한다. 순현금 10,000원/주를 빼고 15배를 적용하면 FY2028 EPS 약 22,200원, 즉 지배순이익 약 8,300억원과 영업이익 약 1.1조원이 2027-12 시점의 NTM 컨센서스로 받아들여져야 한다. 이는 NH의 2027년 영업이익 추정 9,860억원 대비 2028년 +12% 이상 성장에 해당한다."
+  },
+  "currentState": "2026년 3분기 매출은 사상 최대지만 영업이익(1,606억원)은 컨센서스(약 1,742억원)를 약 8% 밑돌았다. 회사는 2026년 영업이익 가이던스 7,300억~7,500억원을 유지했고, 이는 4분기 약 2,270억~2,470억원을 뜻한다. 주가는 52주 고점 464,500원 대비 약 35% 낮은 302,500원이고, 미래에셋에 따르면 12개월 선행 PER은 13배 수준까지 내려갔다(2026년 11월 말 보도). 재고가 9개월 만에 3배로 늘어 현금 전환이 핵심 쟁점이다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "주식선택권 잔액은 2026년 9월 말 0으로 희석은 미미하다(가중평균 희석 효과 897주). 자기주식 0주, 보통주 37,438,155주. 성장 재투자는 설비가 아니라 운전자본이다. 9개월 설비투자는 241억원(유형자산 223억원, 무형자산 18억원)인 반면, 재고는 3,326억원, 매출채권은 841억원 늘었다. 리스부채 2,280억원(유동 216억원, 비유동 2,065억원)이 있다. 리스 비용은 영업비용에 이미 들어가 있어 순현금 계산에서는 리스를 빼지 않았다(현금+단기금융자산 1,466억원 − 기타 금융부채 175억원 ≈ 1,290억원, 주당 약 3,450원). 리스를 포함하면 주당 약 −2,650원이다.",
+  "discovery": {
+   "routes": [
+    "KR_PROFITABILITY"
+   ],
+   "whyDiscovered": "OP/BE 0.954(시장·산업 백분위 1.0)는 일회성이 아닌 경상 영업이익에서 나온다. 3분기 관세 환급 약 100억원은 소액이다. 다만 분모인 자기자본이 6,640억원으로 작은 것이 큰 몫을 한다. 상장 후 약 4,000억원을 배당과 자사주 소각으로 돌려줬고 설비 없는 외주 생산 구조라서다. 그래서 OP/BE는 이익의 질보다 '자본을 적게 쓰는 구조와 높은 환원'을 보여준다. 2026년 성장은 재고와 매출채권(9개월간 +약 4,170억원)이라는 새 자본을 필요로 하고 있어, 증분 자본수익률은 OP/BE가 보여주는 것보다 훨씬 낮다. 높은 순위는 분석할 이유일 뿐 매수 이유가 아니다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장은 3분기 이익 미달과 원화 강세, 물류비 때문에 배수를 13~16배로 낮췄다. 반면 증권사 2027년 영업이익 추정치는 약 9,000억~1조원으로 크게 내리지 않았다. 증권사가 놓칠 수 있는 부분은 운전자본이다. 9개월 동안 재고와 매출채권이 약 4,170억원 늘어 같은 기간 영업이익(약 5,030억원)의 약 83%를 흡수했다. 이것이 오프라인 신규 입점에 따른 일시적 재고 비축이라면 2027년에 현금이 풀려 상방 요인이 된다. 판매 둔화에 따른 재고 누적이라면 이익 추정치 하향보다 먼저 나타나는 경고 신호다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02 (4분기 잠정실적)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "분기 연결 영업이익률(IFRS18 보고 기준)",
+    "observed": 20.8,
+    "observedDisclosedOn": "2026-10-30",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기·사업보고서, 잠정실적 공시",
+    "threshold": 18,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-03 (FY2026 사업보고서)",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "누적 연결 영업현금흐름 / 지배주주 순이익",
+    "observed": 0.146,
+    "observedDisclosedOn": "2026-11-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 연결 현금흐름표",
+    "threshold": 0.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "배"
+   },
+   {
+    "checkAt": "2027-03 (FY2026 사업보고서)",
+    "comparator": ">",
+    "id": "F3",
+    "metric": "연결 재고자산",
+    "observed": 498019182000,
+    "observedDisclosedOn": "2026-11-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 연결 재무상태표",
+    "threshold": 600000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "분기마다(다음 2027-02)",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "분기 해외 매출 전년 대비 성장률",
+    "observed": 135,
+    "observedDisclosedOn": "2026-10-30",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "회사 잠정실적·IR 자료",
+    "threshold": 20,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "2026년 4분기 연결 영업이익",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "잠정실적 공시",
+    "threshold": 180000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   }
+  ],
+  "horizon": "12M",
+  "horizonView": {
+   "12": "기준 시나리오는 배수 유지 시 총수익 약 +16%로 ETF 기준선(+15% 가정)과 비슷하다. 하방은 −47%로 비대칭이 불리하다.",
+   "24": "2028년 이익 성장의 지속은 medicube 단일 브랜드의 수명에 달려 있다. 상위 10개 품목 비중 40%와 디바이스 역성장이 경고 신호다. 새 브랜드나 사업의 성과가 확인되지 않아 추정 신뢰도가 낮다.",
+   "36": "뷰티 브랜드가 3년 이상 고성장하는 사례는 드물다. 이 기간의 가치는 성장보다 현금 창출과 환원(배당, 소각)에 달려 있다.",
+   "6": "2027년 2월 4분기 실적과 2027년 가이던스, 새 주주환원 정책 발표가 핵심이다. 4분기 영업이익이 가이던스가 함의한 약 2,300억원을 넘고 재고가 줄면 배수 회복 여지가 있다. 반대로 재고가 늘면 하방이다.",
+   "60": "추정 불가. 브랜드 포트폴리오 확장 여부가 핵심이다."
+  },
+  "industryMethod": "GENERIC (패킷 분류는 CHEMICALS지만 실제 사업은 화장품 브랜드(medicube)와 뷰티 디바이스다. 제조는 외주에 가까운 자산경량 소비재 브랜드로 보고 매출 동인, 마진 구조, 운전자본, 주주 FCF, 재무구조 순으로 분석함)",
+  "industryStructure": "K-뷰티 브랜드는 진입장벽이 낮다. ODM(코스맥스, 한국콜마)이 제조를 맡아 신규 브랜드가 쉽게 생긴다. 경쟁력은 브랜드 인지도, 아마존 순위, 오프라인 입점 지위에서 나오고 지속 기간이 짧을 수 있다. 미국과 유럽에서 K-뷰티 수요는 구조적으로 커지고 있지만 개별 브랜드의 점유는 유행에 따라 흔들린다. 상위 10개 품목이 화장품 매출의 약 40%(회사 설명)로 제품 집중도가 높다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "OCF/P 1.7%와 E/P 3.8%의 큰 차이를 보고 가격이 요구하는 것을 현금 기준으로 다시 계산함. 9개월 영업현금/순이익이 0.15로, 기준 시나리오의 기간 말 순현금을 이익 전액이 아닌 전환율 55%로 낮춤(주당 약 10,000원). 하방 시나리오는 5,000원. 이 현금 전환 비율을 반증 조건 F2로 만들었고, 관측값 0.146으로 이미 기준을 넘어 OBSERVE 판단의 근거가 됨. 산업 안에서 싼 종목을 고르는 용도로는 검증되지 않았으므로(#406) 순위를 비중에 쓰지 않음.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "현재 수익성 수준을 미래 수준으로 외삽하지 않고 사슬(판매량→매출→마진→현금→주주)을 검증함. 판매량, 매출, 마진은 확인했지만 현금 고리가 운전자본에 막혀 사슬이 미검증 상태라 비중을 0(ETF 간접 보유만)으로 둠. 마진은 기준 시나리오에서 2024~2026년 반복된 20%대를 유지하되, 하방에서는 약 20%로 정상화함. 디바이스 역성장을 정점 마진의 위험 사례로 반영함.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "기준 시나리오 배수를 현재 선행 배수(약 15.5배) 이하인 15배로 두어 수익이 배수 확대에서 나오지 않게 함(배수 기여 0). 핵심 입력(2027~2028년 이익)이 2차 출처라 evidenceSufficiency를 PARTIAL로 두고, 공시 원문 확인을 FACT_VERIFICATION 조건으로 남김. 기준 시나리오는 기대수익이 아닌 시나리오로 서술함.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "자체 브랜드(medicube 등)를 아마존 같은 온라인 채널과 해외 유통(Ulta, Costco, Walmart, Target, CVS)에 판다. 마케팅비 약 20%, 판매수수료 약 17%, 운반비 약 9%(매출 대비, 2026년 3분기)를 쓰고도 영업이익률 20%대를 낸다. 제조 설비가 거의 없어서 이익은 대부분 운전자본(재고, 매출채권)과 마케팅으로 다시 들어가고, 나머지는 배당과 자사주 소각으로 주주에게 간다.",
+  "name": "에이피알",
+  "nextEvent": {
+   "date": "2027-02",
+   "event": "2026년 4분기 잠정실적, 2027년 가이던스(회사가 4분기 실적 때 공식 제시한다고 밝힘)"
+  },
+  "peerComparison": "아모레퍼시픽(090430)과 같은 지표로 비교함(2026년 3분기 연결). 아모레퍼시픽은 매출 1조1,295억원(+11.1%), 영업이익 1,152억원(+25.4%), 영업이익률 약 10.2%. 에이피알은 매출 7,731억원(+100.3%), 영업이익 1,606억원(+68.9%), 영업이익률 20.8%. 에이피알이 성장률은 약 9배, 마진은 2배이고 자본 효율도 높다(외주 생산, 온라인 중심). 대신 단일 브랜드 집중, 재고 급증, 짧을 수 있는 브랜드 수명이라는 위험이 아모레퍼시픽보다 훨씬 크다. 아모레퍼시픽은 다수 브랜드와 국내 이익 기반이 있다. 아모레퍼시픽의 선행 PER은 확인하지 못해 배수 비교는 하지 못함.",
+  "priceRef": {
+   "close": 302500,
+   "currency": "KRW",
+   "date": "2026-12-10"
+  },
+  "priceRequires": "현재 가격 302,500원은 FY2027 EPS 약 19,500원(NH 2027년 영업이익 9,860억원 × 순이익/영업이익 약 0.74, 2차 추정)에 약 15.5배다. 바꿔 말하면 2027년 영업이익이 2026년 대비 약 +35% 늘고 영업이익률 약 23%가 유지되며, 그 이후에도 성장이 이어진다는 기대가 반영돼 있다. 영업현금 기준으로 OCF/P는 1.7%에 불과해, 가격은 현금이 아니라 재고가 현금으로 바뀐다는 전제 위에 있다.",
+  "risks": [
+   "재고가 9개월 만에 3배인 4,980억원(총자산의 39%). 판매가 둔화하면 평가손과 할인 판매로 마진과 현금이 동시에 훼손",
+   "medicube 단일 브랜드와 상위 10개 품목 약 40%에 집중. 아마존 순위 하락은 빠르게 매출에 반영됨",
+   "뷰티 디바이스 매출 −18%로 한 제품군의 유행이 꺾이는 중",
+   "원화 강세가 영업이익에 직접 영향(IFRS18에서 외화 평가손익이 영업이익에 포함됨)",
+   "미국 관세 정책 변화(관세 환급 약 100억원이 이익에 들어갔으며 일회성)",
+   "2027년 이후 주주환원 정책 미정. 현 정책(순이익의 25% 이상)은 2026년까지"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "미국 아마존 순위가 하락하고 유럽 확장비가 늘며 원화 강세가 이어진다. 2027년 영업이익 약 8,000억원, 2028년 약 7,600억원(영업이익률 약 20%로 정상화)에 순이익/영업이익 0.74, 지배순이익 약 5,620억원. 재고 평가손과 현금 전환 부진으로 순현금은 주당 5,000원 수준. 배당은 FY2026 결산과 2027년 중간배당 합계 4,000원.",
+    "cumulativeDistributionsPerShare": 4000,
+    "horizonMonths": 12,
+    "impliedPrice": 155000,
+    "impliedTotalReturn": -0.4744,
+    "metric": "지배주주 EPS",
+    "metricPeriod": "FY2028 (2027-12 시점 NTM)",
+    "metricValue": 15000,
+    "multiple": 10,
+    "multipleBasis": "성장이 멈춘 단일 브랜드 소비재 기준. 에이피알 자신의 선행 PER 범위(2026년 4월 19.6배, 5월 목표 PER 33배, 11월 말 약 13배)의 하단 아래. 성장이 꺾인 K-뷰티 브랜드사는 10배 안팎에서 거래되는 사례가 있다(동종 배수 미검증).",
+    "name": "bear",
+    "netCashPerShare": 5000
+   },
+   {
+    "assumptions": "2027년 매출 약 4.0조원, 영업이익 약 9,500억원(NH 9,860억원보다 소폭 낮게). 2028년 영업이익 약 1.12조원(+18%, 영업이익률 약 23~24% 유지. 외주 생산과 온라인 직판 구조 덕분에 2024~2026년 20%대 마진이 반복됨)에 순이익/영업이익 0.75, 지배순이익 약 8,400억원, 주식 수 3,744만 주. 2027년 이익의 현금 전환율 약 55%를 가정해 순현금 주당 약 10,000원. 배당은 FY2026 결산 약 1,500원과 2027년 중간배당 약 3,000원.",
+    "cumulativeDistributionsPerShare": 4500,
+    "horizonMonths": 12,
+    "impliedPrice": 346000,
+    "impliedTotalReturn": 0.1587,
+    "metric": "지배주주 EPS",
+    "metricPeriod": "FY2028 (2027-12 시점 NTM)",
+    "metricValue": 22400,
+    "multiple": 15,
+    "multipleBasis": "오늘의 선행 PER 약 15.5배를 유지한 수준(배수 확대 없음). 에이피알 선행 PER 범위 약 13~25배의 하단부.",
+    "name": "base",
+    "netCashPerShare": 10000
+   },
+   {
+    "assumptions": "유럽과 미국 오프라인 입점이 자리 잡고 재고가 현금으로 바뀐다. 2027년 영업이익 약 1.05조원, 2028년 약 1.35조원에 순이익/영업이익 0.76, 지배순이익 약 1.03조원. 순현금 주당 15,000원, 배당 5,000원.",
+    "cumulativeDistributionsPerShare": 5000,
+    "horizonMonths": 12,
+    "impliedPrice": 563000,
+    "impliedTotalReturn": 0.8777,
+    "metric": "지배주주 EPS",
+    "metricPeriod": "FY2028 (2027-12 시점 NTM)",
+    "metricValue": 27400,
+    "multiple": 20,
+    "multipleBasis": "2026년 4월 NH 기준 선행 PER 19.6배와 비슷한 수준. 성장이 확인되면 붙었던 배수다.",
+    "name": "bull",
+    "netCashPerShare": 15000
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 149752620000,
+   "basis": "FY2025 결산배당 주당 1,500원(2026년 4월 지급, 약 562억원)과 2026년 중간배당 주당 2,500원(2026년 8월 지급, 936억원)의 합이며 주당 4,000원. 2024~2026 정책은 연결 조정 순이익의 25% 이상을 배당과 자사주 소각으로 환원하는 것. 2026년 자사주 매입은 확인되지 않았고 자기주식은 0주. 2027년 이후 정책은 아직 미발표.",
+   "metric": "현금배당 지급액(2026년 1~9월 현금흐름표)",
+   "unit": "KRW"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-13",
+    "publisher": "samara.kr (DART 공시 요약)",
+    "title": "에이피알 분기보고서 (2026.09) 요약",
+    "url": "https://samara.kr/disclosure/20261113001366"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-30",
+    "publisher": "머니투데이",
+    "title": "북미·유럽 뚫은 에이피알 날았다...3분기 영업이익 1606억원",
+    "url": "https://www.mt.co.kr/living/2026/10/30/2026103009414075536"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-01",
+    "publisher": "Investing.com",
+    "title": "Earnings call transcript: APR Q3 2026 profit miss clouds record revenue",
+    "url": "https://in.investing.com/news/stock-market-news/earnings-call-transcript-apr-q3-2026-profit-miss-clouds-record-revenue-93CH-5669896"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-30",
+    "publisher": "Korea JoongAng Daily",
+    "title": "APR Q3 net income rises 47.6% as Medicube revenue doubles",
+    "url": "https://www.koreajoongangdaily.com/business/apr-q3-net-income-rises-476-as-medicube-revenue-doubles/12947092"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-13",
+    "publisher": "EBN/Investing.com",
+    "title": "에이피알, 매출 두 배 전망에도 목표가 줄하향…'수익성 부담'",
+    "url": "https://kr.investing.com/news/stock-market-news/article-2124427"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-19",
+    "publisher": "네이트 뉴스",
+    "title": "[리포트 브리핑]에이피알, 'One More Chance' 목표가 460,000원 - NH투자증권",
+    "url": "https://news.nate.com/view/20261119n07017"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-25",
+    "publisher": "경제타임스",
+    "title": "'해외서 역대급 실적' 에이피알, 내년 마진 반등 온다",
+    "url": "https://www.ket.kr/news/article.html?no=42365"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12-07",
+    "publisher": "IBK투자증권",
+    "title": "IBK투자증권 에이피알 리포트(12/4 종가 307,500원, 목표가 500,000원)",
+    "url": "https://file.alphasquare.co.kr/media/pdfs/market-report/%EC%97%90%EC%9D%B4%ED%94%BC%EC%95%8C%EC%99%B8%ED%98%9520261207IBK%ED%88%AC%EC%9E%90%EC%A6%9D%EA%B6%8C.pdf"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-02-27",
+    "publisher": "디지털데일리",
+    "title": "에이피알, 주당 1500원 결산 배당 결정",
+    "url": "https://www.ddaily.co.kr/page/view/2026022714162144888"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-07-16",
+    "publisher": "코스인코리아",
+    "title": "에이피알, 936억 원 규모 중간배당 결정",
+    "url": "https://www.cosinkorea.com/mobile/article.html?no=57883"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-29",
+    "publisher": "딜사이트",
+    "title": "아모레퍼시픽 2026년 3분기 실적",
+    "url": "https://dealsite.co.kr/articles/171695"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12",
+    "publisher": "thesmileinfo (블로그)",
+    "title": "2027년 한국 증시 전망 (하나증권 순이익 전망 인용)",
+    "url": "https://finance.thesmileinfo.com/2026/12/2027-korea-stock.html"
+   }
+  ],
+  "status": "OBSERVE",
+  "strengtheners": [
+   "4분기에 재고가 감소하고 영업현금흐름이 순이익의 70% 이상으로 회복",
+   "2027년 영업이익 가이던스 1조원 이상과 함께 2027~2029년 환원율 상향(자사주 소각 포함) 발표",
+   "미국 오프라인(Ulta, Costco, Walmart) 재주문으로 유통 재고가 판매로 이어졌다는 확인",
+   "원화 약세 전환(3분기 환율 영향 −280억원의 반전)"
+  ],
+  "structuralVsCyclical": "거시경기 순환주는 아니다. 다만 브랜드와 제품 유행의 주기가 있다. 미국·유럽 채널 확장(오프라인 신규 입점, 유럽 매출 급증)은 2027년까지 구조적 성장 요인이다. 반면 뷰티 디바이스 매출은 3분기 −18%로 꺾여, 한 제품군의 유행이 정점을 지났을 수 있다는 사례다. 원화 강세와 물류비는 순환적 역풍이다.",
+  "ticker": "278470.KS",
+  "uncertainty": "(1) 2027년과 2028년 이익은 증권사 추정의 2차 인용(NH 2027년 영업이익 9,860억원)이고, 전체 컨센서스는 확인하지 못함. 순이익/영업이익 비율 0.74~0.76은 2026년 9개월 실적(지배순이익 3,690억원 / 영업이익 5,034억원 ≈ 0.73)에서 가정함. (2) IBK 리포트 PDF의 추정표는 텍스트 추출이 불가능해 읽지 못함. (3) 재무 수치는 DART 원문이 아니라 공시 요약 사이트에서 읽음. (4) 기간 말 순현금은 현금 전환율 가정(약 55%)에 크게 좌우됨. (5) KODEX 200의 12개월 기준선은 2차 출처 추정. 한 블로그가 인용한 'KOSPI 선행 PER 3.4배'는 비현실적이라 쓰지 않음. (6) 11월 18일 종가 242,000원이라는 자료는 미확인. (7) IFRS18 도입으로 영업이익 정의가 바뀌어(외화 평가손익 포함) 과거 마진과 바로 비교하기 어려움. (8) 패킷 filing.period '2026-11014'의 형식이 이상함(2026년 3분기 보고서로 해석). (9) FY2026 결산배당과 2027년 이후 환원 정책은 미정. (10) 아모레퍼시픽의 선행 PER은 확인하지 못함.",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "오늘 배수(선행 PER 약 15.5배)를 유지해 15배를 적용하면, FY2028 EPS 22,400원 기준 12개월 총수익은 약 +15.9%(가격 346,000원, 분배금 4,500원)다. KODEX 200의 배수 유지 기준선 약 +15~20%(2차 추정)와 비슷하거나 낮아, 배수 확대 없이 ETF보다 분명히 낫다고 할 수 없다. ETF보다 나으려면 2028년 영업이익이 약 1.1조원을 넘고 현금 전환이 회복돼야 한다.",
+  "versusAlternatives": "KODEX 200 대비: 기준 시나리오 +16%는 배수 유지 시 ETF 기준선(+15~20%, 2차 추정)과 비슷할 뿐이고, 하방 −47%는 분산된 ETF보다 훨씬 크다. KODEX 200에 이미 약 0.78%(lookThrough groupWeight)가 담겨 있어, 개별 비중을 추가하려면 ETF보다 분명히 나은 기준 시나리오가 필요한데 아직 아니다. 동종 대비: 아모레퍼시픽보다 성장과 마진은 크게 앞서지만, 브랜드 집중과 운전자본 위험은 더 크다."
+ },
+ "asOf": "2026-12-10",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level; found by the profitability route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "facts": {
+   "discovery": [
+    {
+     "evidenceLevel": "ACADEMIC",
+     "indPct": 1.0,
+     "meaning": "operating profit on book equity (ROE for financials)",
+     "metric": "profitMetric",
+     "mktPct": 1.0,
+     "route": "KR_PROFITABILITY",
+     "value": 0.9544165855
+    }
+   ],
+   "quantPosition": {
+    "accountingClass": null,
+    "adv60": 106671620541.66667,
+    "bm": 0.0541558522,
+    "close": 327500.0,
+    "ep": 0.0381495659,
+    "filing": {
+     "availableFrom": "2026-11-13",
+     "basis": "CFS",
+     "period": "2026-11014"
+    },
+    "financial": false,
+    "industry": "CHEMICALS",
+    "marketCap": 12260995762500.0,
+    "name": "에이피알",
+    "ocf_me": 0.0171083853,
+    "opChangeToPrice": 0.0139069367,
+    "opGrowth6m": 0.3681001519,
+    "ope_be": 0.9544165855,
+    "profitMetric": 0.9544165855,
+    "profitMetricName": "OP/BE",
+    "ret_12_1": 0.0215264188,
+    "roe": 0.7044403211,
+    "ticker": "278470.KS",
+    "valueMetric": 0.0171083853,
+    "valueMetricName": "OCF/P"
+   },
+   "verifiedFacts": []
+  },
+  "industryMethod": "GENERIC",
+  "industryMethodGuide": "revenue drivers, margin structure, capital intensity, FCF to shareholders, balance sheet",
+  "lookThrough": {
+   "groupWeight": 0.007837269123658758
+  },
+  "name": "에이피알",
+  "priceRef": {
+   "close": 302500.0,
+   "currency": "KRW",
+   "date": "2026-12-10",
+   "source": "naver fchart daily"
+  },
+  "priorDecision": {
+   "action": "GROUP_ONLY",
+   "conditions": null,
+   "falsifiers": null,
+   "level": null,
+   "status": null
+  },
+  "priorThesis": null,
+  "region": "KR",
+  "schema": "analysis-packet-v3",
+  "ticker": "278470.KS",
+  "trigger": "new research-selected candidate without analysis"
+ },
+ "packetSha256": "cf36711a6fc8534e2c2e77029eac8c3ae1e2e930061103af696aa147178c57f8",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"278470.KS\",\"name\":\"에이피알\",\"asOf\":\"2026-12-10\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-10\",\"close\":302500,\"currency\":\"KRW\"},\"industryMethod\":\"GENERIC (패킷 분류는 CHEMICALS지만 실제 사업은 화장품 브랜드(medicube)와 뷰티 디바이스다. 제조는 외주에 가까운 자산경량 소비재 브랜드로 보고 매출 동인, 마진 구조, 운전자본, 주주 FCF, 재무구조 순으로 분석함)\",\"mechanism\":\"자체 브랜드(medicube 등)를 아마존 같은 온라인 채널과 해외 유통(Ulta, Costco, Walmart, Target, CVS)에 판다. 마케팅비 약 20%, 판매수수료 약 17%, 운반비 약 9%(매출 대비, 2026년 3분기)를 쓰고도 영업이익률 20%대를 낸다. 제조 설비가 거의 없어서 이익은 대부분 운전자본(재고, 매출채권)과 마케팅으로 다시 들어가고, 나머지는 배당과 자사주 소각으로 주주에게 간다.\",\"chain\":\"해외 판매량(2026년 3분기 해외 매출 7,229억원, 전년 대비 +135%, 북미+유럽 비중 69%) → 매출(3분기 7,731억원, +100%) → 마진(3분기 영업이익률 20.8%(IFRS18 기준), 환율 영향 −3.6%p 제외 시 22.9%) → 현금(9개월 연결 영업현금흐름 537억원 vs 지배순이익 3,690억원. 재고가 1,655억원에서 4,980억원으로, 매출채권이 780억원에서 1,621억원으로 늘어 현금 전환이 끊겨 있음) → 주주(2026년 현금배당 지급 1,498억원, 주당 4,000원). 사슬의 마지막 두 고리(현금→주주)가 2026년에는 영업현금이 아니라 기존 현금에서 지급되고 있다.\",\"industryStructure\":\"K-뷰티 브랜드는 진입장벽이 낮다. ODM(코스맥스, 한국콜마)이 제조를 맡아 신규 브랜드가 쉽게 생긴다. 경쟁력은 브랜드 인지도, 아마존 순위, 오프라인 입점 지위에서 나오고 지속 기간이 짧을 수 있다. 미국과 유럽에서 K-뷰티 수요는 구조적으로 커지고 있지만 개별 브랜드의 점유는 유행에 따라 흔들린다. 상위 10개 품목이 화장품 매출의 약 40%(회사 설명)로 제품 집중도가 높다.\",\"structuralVsCyclical\":\"거시경기 순환주는 아니다. 다만 브랜드와 제품 유행의 주기가 있다. 미국·유럽 채널 확장(오프라인 신규 입점, 유럽 매출 급증)은 2027년까지 구조적 성장 요인이다. 반면 뷰티 디바이스 매출은 3분기 −18%로 꺾여, 한 제품군의 유행이 정점을 지났을 수 있다는 사례다. 원화 강세와 물류비는 순환적 역풍이다.\",\"currentState\":\"2026년 3분기 매출은 사상 최대지만 영업이익(1,606억원)은 컨센서스(약 1,742억원)를 약 8% 밑돌았다. 회사는 2026년 영업이익 가이던스 7,300억~7,500억원을 유지했고, 이는 4분기 약 2,270억~2,470억원을 뜻한다. 주가는 52주 고점 464,500원 대비 약 35% 낮은 302,500원이고, 미래에셋에 따르면 12개월 선행 PER은 13배 수준까지 내려갔다(2026년 11월 말 보도). 재고가 9개월 만에 3배로 늘어 현금 전환이 핵심 쟁점이다.\",\"shareholderCash\":{\"metric\":\"현금배당 지급액(2026년 1~9월 현금흐름표)\",\"annualValue\":149752620000,\"unit\":\"KRW\",\"basis\":\"FY2025 결산배당 주당 1,500원(2026년 4월 지급, 약 562억원)과 2026년 중간배당 주당 2,500원(2026년 8월 지급, 936억원)의 합이며 주당 4,000원. 2024~2026 정책은 연결 조정 순이익의 25% 이상을 배당과 자사주 소각으로 환원하는 것. 2026년 자사주 매입은 확인되지 않았고 자기주식은 0주. 2027년 이후 정책은 아직 미발표.\"},\"currentImplied\":{\"metric\":\"지배주주 EPS(희석 주식 수 약 3,744만 주)\",\"metricPeriod\":\"NTM ≈ FY2027\",\"metricValue\":19500,\"impliedMultiple\":15.5,\"requiredToMatchEtf\":\"KODEX 200의 12개월 기대수익은 패킷에 없다. KOSPI 순이익 2026년 689조원 → 2027년 853조원(하나증권, 2차 인용, 발간일 미확인)에 배수를 유지하고 배당 약 1.5%를 더하면 ETF 총수익은 약 +15~20%다. 다만 메모리 이익 정점 위험을 감안해 +15%를 기준선으로 둔다. 에이피알이 12개월에 +15%를 내려면 2027-12 가격이 약 343,400원(=302,500×1.15−분배금 4,500)이어야 한다. 순현금 10,000원/주를 빼고 15배를 적용하면 FY2028 EPS 약 22,200원, 즉 지배순이익 약 8,300억원과 영업이익 약 1.1조원이 2027-12 시점의 NTM 컨센서스로 받아들여져야 한다. 이는 NH의 2027년 영업이익 추정 9,860억원 대비 2028년 +12% 이상 성장에 해당한다.\"},\"priceRequires\":\"현재 가격 302,500원은 FY2027 EPS 약 19,500원(NH 2027년 영업이익 9,860억원 × 순이익/영업이익 약 0.74, 2차 추정)에 약 15.5배다. 바꿔 말하면 2027년 영업이익이 2026년 대비 약 +35% 늘고 영업이익률 약 23%가 유지되며, 그 이후에도 성장이 이어진다는 기대가 반영돼 있다. 영업현금 기준으로 OCF/P는 1.7%에 불과해, 가격은 현금이 아니라 재고가 현금으로 바뀐다는 전제 위에 있다.\",\"expectationGap\":\"시장은 3분기 이익 미달과 원화 강세, 물류비 때문에 배수를 13~16배로 낮췄다. 반면 증권사 2027년 영업이익 추정치는 약 9,000억~1조원으로 크게 내리지 않았다. 증권사가 놓칠 수 있는 부분은 운전자본이다. 9개월 동안 재고와 매출채권이 약 4,170억원 늘어 같은 기간 영업이익(약 5,030억원)의 약 83%를 흡수했다. 이것이 오프라인 신규 입점에 따른 일시적 재고 비축이라면 2027년에 현금이 풀려 상방 요인이 된다. 판매 둔화에 따른 재고 누적이라면 이익 추정치 하향보다 먼저 나타나는 경고 신호다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"주식선택권 잔액은 2026년 9월 말 0으로 희석은 미미하다(가중평균 희석 효과 897주). 자기주식 0주, 보통주 37,438,155주. 성장 재투자는 설비가 아니라 운전자본이다. 9개월 설비투자는 241억원(유형자산 223억원, 무형자산 18억원)인 반면, 재고는 3,326억원, 매출채권은 841억원 늘었다. 리스부채 2,280억원(유동 216억원, 비유동 2,065억원)이 있다. 리스 비용은 영업비용에 이미 들어가 있어 순현금 계산에서는 리스를 빼지 않았다(현금+단기금융자산 1,466억원 − 기타 금융부채 175억원 ≈ 1,290억원, 주당 약 3,450원). 리스를 포함하면 주당 약 −2,650원이다.\",\"bestHorizonMonths\":12,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":12,\"metric\":\"지배주주 EPS\",\"metricPeriod\":\"FY2028 (2027-12 시점 NTM)\",\"metricValue\":15000,\"multiple\":10,\"multipleBasis\":\"성장이 멈춘 단일 브랜드 소비재 기준. 에이피알 자신의 선행 PER 범위(2026년 4월 19.6배, 5월 목표 PER 33배, 11월 말 약 13배)의 하단 아래. 성장이 꺾인 K-뷰티 브랜드사는 10배 안팎에서 거래되는 사례가 있다(동종 배수 미검증).\",\"netCashPerShare\":5000,\"cumulativeDistributionsPerShare\":4000,\"impliedPrice\":155000,\"impliedTotalReturn\":-0.4744,\"assumptions\":\"미국 아마존 순위가 하락하고 유럽 확장비가 늘며 원화 강세가 이어진다. 2027년 영업이익 약 8,000억원, 2028년 약 7,600억원(영업이익률 약 20%로 정상화)에 순이익/영업이익 0.74, 지배순이익 약 5,620억원. 재고 평가손과 현금 전환 부진으로 순현금은 주당 5,000원 수준. 배당은 FY2026 결산과 2027년 중간배당 합계 4,000원.\"},{\"name\":\"base\",\"horizonMonths\":12,\"metric\":\"지배주주 EPS\",\"metricPeriod\":\"FY2028 (2027-12 시점 NTM)\",\"metricValue\":22400,\"multiple\":15,\"multipleBasis\":\"오늘의 선행 PER 약 15.5배를 유지한 수준(배수 확대 없음). 에이피알 선행 PER 범위 약 13~25배의 하단부.\",\"netCashPerShare\":10000,\"cumulativeDistributionsPerShare\":4500,\"impliedPrice\":346000,\"impliedTotalReturn\":0.1587,\"assumptions\":\"2027년 매출 약 4.0조원, 영업이익 약 9,500억원(NH 9,860억원보다 소폭 낮게). 2028년 영업이익 약 1.12조원(+18%, 영업이익률 약 23~24% 유지. 외주 생산과 온라인 직판 구조 덕분에 2024~2026년 20%대 마진이 반복됨)에 순이익/영업이익 0.75, 지배순이익 약 8,400억원, 주식 수 3,744만 주. 2027년 이익의 현금 전환율 약 55%를 가정해 순현금 주당 약 10,000원. 배당은 FY2026 결산 약 1,500원과 2027년 중간배당 약 3,000원.\"},{\"name\":\"bull\",\"horizonMonths\":12,\"metric\":\"지배주주 EPS\",\"metricPeriod\":\"FY2028 (2027-12 시점 NTM)\",\"metricValue\":27400,\"multiple\":20,\"multipleBasis\":\"2026년 4월 NH 기준 선행 PER 19.6배와 비슷한 수준. 성장이 확인되면 붙었던 배수다.\",\"netCashPerShare\":15000,\"cumulativeDistributionsPerShare\":5000,\"impliedPrice\":563000,\"impliedTotalReturn\":0.8777,\"assumptions\":\"유럽과 미국 오프라인 입점이 자리 잡고 재고가 현금으로 바뀐다. 2027년 영업이익 약 1.05조원, 2028년 약 1.35조원에 순이익/영업이익 0.76, 지배순이익 약 1.03조원. 순현금 주당 15,000원, 배당 5,000원.\"}],\"horizonView\":{\"6\":\"2027년 2월 4분기 실적과 2027년 가이던스, 새 주주환원 정책 발표가 핵심이다. 4분기 영업이익이 가이던스가 함의한 약 2,300억원을 넘고 재고가 줄면 배수 회복 여지가 있다. 반대로 재고가 늘면 하방이다.\",\"12\":\"기준 시나리오는 배수 유지 시 총수익 약 +16%로 ETF 기준선(+15% 가정)과 비슷하다. 하방은 −47%로 비대칭이 불리하다.\",\"24\":\"2028년 이익 성장의 지속은 medicube 단일 브랜드의 수명에 달려 있다. 상위 10개 품목 비중 40%와 디바이스 역성장이 경고 신호다. 새 브랜드나 사업의 성과가 확인되지 않아 추정 신뢰도가 낮다.\",\"36\":\"뷰티 브랜드가 3년 이상 고성장하는 사례는 드물다. 이 기간의 가치는 성장보다 현금 창출과 환원(배당, 소각)에 달려 있다.\",\"60\":\"추정 불가. 브랜드 포트폴리오 확장 여부가 핵심이다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"분기 연결 영업이익률(IFRS18 보고 기준)\",\"comparator\":\"<\",\"threshold\":18,\"unit\":\"%\",\"source\":\"DART 분기·사업보고서, 잠정실적 공시\",\"checkAt\":\"2027-02 (4분기 잠정실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":20.8,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-30\"},{\"id\":\"F2\",\"metric\":\"누적 연결 영업현금흐름 / 지배주주 순이익\",\"comparator\":\"<\",\"threshold\":0.5,\"unit\":\"배\",\"source\":\"DART 연결 현금흐름표\",\"checkAt\":\"2027-03 (FY2026 사업보고서)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":0.146,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-13\"},{\"id\":\"F3\",\"metric\":\"연결 재고자산\",\"comparator\":\">\",\"threshold\":600000000000,\"unit\":\"KRW\",\"source\":\"DART 연결 재무상태표\",\"checkAt\":\"2027-03 (FY2026 사업보고서)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":498019182000,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-13\"},{\"id\":\"F4\",\"metric\":\"분기 해외 매출 전년 대비 성장률\",\"comparator\":\"<\",\"threshold\":20,\"unit\":\"%\",\"source\":\"회사 잠정실적·IR 자료\",\"checkAt\":\"분기마다(다음 2027-02)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":135,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-30\"},{\"id\":\"F5\",\"metric\":\"2026년 4분기 연결 영업이익\",\"comparator\":\"<\",\"threshold\":180000000000,\"unit\":\"KRW\",\"source\":\"잠정실적 공시\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"4분기에 재고가 감소하고 영업현금흐름이 순이익의 70% 이상으로 회복\",\"2027년 영업이익 가이던스 1조원 이상과 함께 2027~2029년 환원율 상향(자사주 소각 포함) 발표\",\"미국 오프라인(Ulta, Costco, Walmart) 재주문으로 유통 재고가 판매로 이어졌다는 확인\",\"원화 약세 전환(3분기 환율 영향 −280억원의 반전)\"],\"risks\":[\"재고가 9개월 만에 3배인 4,980억원(총자산의 39%). 판매가 둔화하면 평가손과 할인 판매로 마진과 현금이 동시에 훼손\",\"medicube 단일 브랜드와 상위 10개 품목 약 40%에 집중. 아마존 순위 하락은 빠르게 매출에 반영됨\",\"뷰티 디바이스 매출 −18%로 한 제품군의 유행이 꺾이는 중\",\"원화 강세가 영업이익에 직접 영향(IFRS18에서 외화 평가손익이 영업이익에 포함됨)\",\"미국 관세 정책 변화(관세 환급 약 100억원이 이익에 들어갔으며 일회성)\",\"2027년 이후 주주환원 정책 미정. 현 정책(순이익의 25% 이상)은 2026년까지\"],\"versusAlternatives\":\"KODEX 200 대비: 기준 시나리오 +16%는 배수 유지 시 ETF 기준선(+15~20%, 2차 추정)과 비슷할 뿐이고, 하방 −47%는 분산된 ETF보다 훨씬 크다. KODEX 200에 이미 약 0.78%(lookThrough groupWeight)가 담겨 있어, 개별 비중을 추가하려면 ETF보다 분명히 나은 기준 시나리오가 필요한데 아직 아니다. 동종 대비: 아모레퍼시픽보다 성장과 마진은 크게 앞서지만, 브랜드 집중과 운전자본 위험은 더 크다.\",\"status\":\"OBSERVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"2026년 3분기 분기보고서 원문(DART)에서 연결 재고 4,980억원, 매출채권 1,621억원, 9개월 영업현금흐름 537억원, 배당 지급 1,498억원을 확인. 이번에는 공시 요약 사이트(samara.kr)로만 읽었고 DART 원문을 직접 열지 못함.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"4분기 재고 감축과 영업현금 회복 여부(F2, F3).\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-03\"},{\"text\":\"2027년 가이던스와 2027~2029년 주주환원 정책 발표.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"}],\"cluster\":\"K-뷰티 수출 브랜드\",\"horizon\":\"12M\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02\",\"event\":\"2026년 4분기 잠정실적, 2027년 가이던스(회사가 4분기 실적 때 공식 제시한다고 밝힘)\"},\"sources\":[{\"title\":\"에이피알 분기보고서 (2026.09) 요약\",\"url\":\"https://samara.kr/disclosure/20261113001366\",\"publisher\":\"samara.kr (DART 공시 요약)\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"북미·유럽 뚫은 에이피알 날았다...3분기 영업이익 1606억원\",\"url\":\"https://www.mt.co.kr/living/2026/10/30/2026103009414075536\",\"publisher\":\"머니투데이\",\"published\":\"2026-10-30\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Earnings call transcript: APR Q3 2026 profit miss clouds record revenue\",\"url\":\"https://in.investing.com/news/stock-market-news/earnings-call-transcript-apr-q3-2026-profit-miss-clouds-record-revenue-93CH-5669896\",\"publisher\":\"Investing.com\",\"published\":\"2026-11-01\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"APR Q3 net income rises 47.6% as Medicube revenue doubles\",\"url\":\"https://www.koreajoongangdaily.com/business/apr-q3-net-income-rises-476-as-medicube-revenue-doubles/12947092\",\"publisher\":\"Korea JoongAng Daily\",\"published\":\"2026-10-30\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"에이피알, 매출 두 배 전망에도 목표가 줄하향…'수익성 부담'\",\"url\":\"https://kr.investing.com/news/stock-market-news/article-2124427\",\"publisher\":\"EBN/Investing.com\",\"published\":\"2026-10-13\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"[리포트 브리핑]에이피알, 'One More Chance' 목표가 460,000원 - NH투자증권\",\"url\":\"https://news.nate.com/view/20261119n07017\",\"publisher\":\"네이트 뉴스\",\"published\":\"2026-11-19\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"'해외서 역대급 실적' 에이피알, 내년 마진 반등 온다\",\"url\":\"https://www.ket.kr/news/article.html?no=42365\",\"publisher\":\"경제타임스\",\"published\":\"2026-11-25\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"IBK투자증권 에이피알 리포트(12/4 종가 307,500원, 목표가 500,000원)\",\"url\":\"https://file.alphasquare.co.kr/media/pdfs/market-report/%EC%97%90%EC%9D%B4%ED%94%BC%EC%95%8C%EC%99%B8%ED%98%9520261207IBK%ED%88%AC%EC%9E%90%EC%A6%9D%EA%B6%8C.pdf\",\"publisher\":\"IBK투자증권\",\"published\":\"2026-12-07\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"에이피알, 주당 1500원 결산 배당 결정\",\"url\":\"https://www.ddaily.co.kr/page/view/2026022714162144888\",\"publisher\":\"디지털데일리\",\"published\":\"2026-02-27\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"에이피알, 936억 원 규모 중간배당 결정\",\"url\":\"https://www.cosinkorea.com/mobile/article.html?no=57883\",\"publisher\":\"코스인코리아\",\"published\":\"2026-07-16\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"아모레퍼시픽 2026년 3분기 실적\",\"url\":\"https://dealsite.co.kr/articles/171695\",\"publisher\":\"딜사이트\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"2027년 한국 증시 전망 (하나증권 순이익 전망 인용)\",\"url\":\"https://finance.thesmileinfo.com/2026/12/2027-korea-stock.html\",\"publisher\":\"thesmileinfo (블로그)\",\"published\":\"2026-12\",\"accessed\":\"2026-12-10\",\"primary\":false}],\"uncertainty\":\"(1) 2027년과 2028년 이익은 증권사 추정의 2차 인용(NH 2027년 영업이익 9,860억원)이고, 전체 컨센서스는 확인하지 못함. 순이익/영업이익 비율 0.74~0.76은 2026년 9개월 실적(지배순이익 3,690억원 / 영업이익 5,034억원 ≈ 0.73)에서 가정함. (2) IBK 리포트 PDF의 추정표는 텍스트 추출이 불가능해 읽지 못함. (3) 재무 수치는 DART 원문이 아니라 공시 요약 사이트에서 읽음. (4) 기간 말 순현금은 현금 전환율 가정(약 55%)에 크게 좌우됨. (5) KODEX 200의 12개월 기준선은 2차 출처 추정. 한 블로그가 인용한 'KOSPI 선행 PER 3.4배'는 비현실적이라 쓰지 않음. (6) 11월 18일 종가 242,000원이라는 자료는 미확인. (7) IFRS18 도입으로 영업이익 정의가 바뀌어(외화 평가손익 포함) 과거 마진과 바로 비교하기 어려움. (8) 패킷 filing.period '2026-11014'의 형식이 이상함(2026년 3분기 보고서로 해석). (9) FY2026 결산배당과 2027년 이후 환원 정책은 미정. (10) 아모레퍼시픽의 선행 PER은 확인하지 못함.\",\"changesVsPrior\":\"이전 판단 없음(priorThesis null, priorDecision GROUP_ONLY). 첫 분석이며, ETF를 통한 간접 보유를 넘는 개별 비중은 아직 근거가 없다고 판단함.\",\"discovery\":{\"routes\":[\"KR_PROFITABILITY\"],\"whyDiscovered\":\"OP/BE 0.954(시장·산업 백분위 1.0)는 일회성이 아닌 경상 영업이익에서 나온다. 3분기 관세 환급 약 100억원은 소액이다. 다만 분모인 자기자본이 6,640억원으로 작은 것이 큰 몫을 한다. 상장 후 약 4,000억원을 배당과 자사주 소각으로 돌려줬고 설비 없는 외주 생산 구조라서다. 그래서 OP/BE는 이익의 질보다 '자본을 적게 쓰는 구조와 높은 환원'을 보여준다. 2026년 성장은 재고와 매출채권(9개월간 +약 4,170억원)이라는 새 자본을 필요로 하고 있어, 증분 자본수익률은 OP/BE가 보여주는 것보다 훨씬 낮다. 높은 순위는 분석할 이유일 뿐 매수 이유가 아니다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"OCF/P 1.7%와 E/P 3.8%의 큰 차이를 보고 가격이 요구하는 것을 현금 기준으로 다시 계산함. 9개월 영업현금/순이익이 0.15로, 기준 시나리오의 기간 말 순현금을 이익 전액이 아닌 전환율 55%로 낮춤(주당 약 10,000원). 하방 시나리오는 5,000원. 이 현금 전환 비율을 반증 조건 F2로 만들었고, 관측값 0.146으로 이미 기준을 넘어 OBSERVE 판단의 근거가 됨. 산업 안에서 싼 종목을 고르는 용도로는 검증되지 않았으므로(#406) 순위를 비중에 쓰지 않음.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"현재 수익성 수준을 미래 수준으로 외삽하지 않고 사슬(판매량→매출→마진→현금→주주)을 검증함. 판매량, 매출, 마진은 확인했지만 현금 고리가 운전자본에 막혀 사슬이 미검증 상태라 비중을 0(ETF 간접 보유만)으로 둠. 마진은 기준 시나리오에서 2024~2026년 반복된 20%대를 유지하되, 하방에서는 약 20%로 정상화함. 디바이스 역성장을 정점 마진의 위험 사례로 반영함.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"기준 시나리오 배수를 현재 선행 배수(약 15.5배) 이하인 15배로 두어 수익이 배수 확대에서 나오지 않게 함(배수 기여 0). 핵심 입력(2027~2028년 이익)이 2차 출처라 evidenceSufficiency를 PARTIAL로 두고, 공시 원문 확인을 FACT_VERIFICATION 조건으로 남김. 기준 시나리오는 기대수익이 아닌 시나리오로 서술함.\"}],\"valueWithoutRerating\":\"오늘 배수(선행 PER 약 15.5배)를 유지해 15배를 적용하면, FY2028 EPS 22,400원 기준 12개월 총수익은 약 +15.9%(가격 346,000원, 분배금 4,500원)다. KODEX 200의 배수 유지 기준선 약 +15~20%(2차 추정)와 비슷하거나 낮아, 배수 확대 없이 ETF보다 분명히 낫다고 할 수 없다. ETF보다 나으려면 2028년 영업이익이 약 1.1조원을 넘고 현금 전환이 회복돼야 한다.\",\"peerComparison\":\"아모레퍼시픽(090430)과 같은 지표로 비교함(2026년 3분기 연결). 아모레퍼시픽은 매출 1조1,295억원(+11.1%), 영업이익 1,152억원(+25.4%), 영업이익률 약 10.2%. 에이피알은 매출 7,731억원(+100.3%), 영업이익 1,606억원(+68.9%), 영업이익률 20.8%. 에이피알이 성장률은 약 9배, 마진은 2배이고 자본 효율도 높다(외주 생산, 온라인 중심). 대신 단일 브랜드 집중, 재고 급증, 짧을 수 있는 브랜드 수명이라는 위험이 아모레퍼시픽보다 훨씬 크다. 아모레퍼시픽은 다수 브랜드와 국내 이익 기반이 있다. 아모레퍼시픽의 선행 PER은 확인하지 못해 배수 비교는 하지 못함.\"}",
+ "rawResponseSha256": "237e3bbfc0207696f6455aed682f20c1f5202e0103ecc544ab36c7d0f1e02ee3",
+ "runner": "claude-cli headless, web tools only, turns=17, reportedCostUsd=0.9092705999999999",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-10T22:31:13+00:00",
+ "ticker": "278470.KS",
+ "valid": true
+}

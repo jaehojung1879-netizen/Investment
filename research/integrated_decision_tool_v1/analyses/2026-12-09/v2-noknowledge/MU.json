@@ -1,0 +1,333 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 12,
+  "chain": "Hyperscaler and AI accelerator capex → HBM and server DRAM/eSSD orders → multi-year SCA (take-or-pay, floor and ceiling price bands, cash deposits) and quarterly contract prices → DRAM ASP (FQ4 +high-teens% q/q) and NAND ASP (+~30%) → GM 87%, EPS $33.42/quarter → adjusted FCF $33.2B/quarter → buybacks under the $35.16B authorization from 2026-12-09 (structure: 100% of adjusted FCF). Reverse path: new cleanrooms from all three makers (Micron ID1 mid-2027, Tongluo mid-2027, ID2 and Japan late 2028) plus next-generation nodes in 2H27 → bit growth exceeds demand → falling contract prices pull margins down sharply.",
+  "changesVsPrior": "The packet has no priorThesis, researchKnowledge or researchNotes, so there is nothing to compare. This is a first analysis. The packet's industryMethod rule (peak EPS × low multiple + net cash, no historical average-margin cap) is followed. Instead of a margin cap, the downturn risk is reflected through the bear scenario (lower EPS and multiple) and through the CONDITIONAL status (position below a full weight).",
+  "cluster": "AI_MEMORY_SEMICONDUCTOR",
+  "conditions": [
+   {
+    "by": "2026-12-17",
+    "text": "Confirm the SCA details (26 agreements, estimated >35% of revenue, RPO about $150B, about three-quarters with a price framework, customer commitments $32B) and the >75% of 2027 output already committed against Micron's primary prepared remarks or the 10-K. I tried the prepared-remarks PDF in this analysis, but the text could not be extracted, so these figures rely on a secondary transcript (Investing.com).",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-17",
+    "text": "FQ1 FY27 results and FQ2 guidance (revenue, GM, DIO, buyback execution, FY27 capex)",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-03-31",
+    "text": "Actual TrendForce 1Q27 DRAM and NAND contract prices (forecast DRAM +3~8%)",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "Whether the Taiwan plant dispute is resolved and whether ID1, Tongluo and Singapore HBM packaging ramp on schedule (mid-2027 / early 2027)",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 3.8,
+   "metric": "Non-GAAP diluted EPS (consensus FY27, approximating NTM 2026-12~2027-11)",
+   "metricPeriod": "FY27 (2026-09~2027-08), approximating NTM",
+   "metricValue": 175,
+   "requiredToMatchEtf": "Assume SPY/QQQ return about 10% over 12 months (analyst assumption), so MU needs about $732 by 2026-12 + 12 months. With net cash about $50/share, NTM CY2028 EPS × multiple ≈ $682 is required. At 4.5x, that needs CY2028 EPS ≥ about $152 (about −13% vs FY27 consensus $175, or about −26% vs FY28 consensus $205). At 4.0x it needs ≥ $170. In other words, matching the ETF only requires that the downturn is not severe through end-2027. The test is whether 2028 prices fall less than about 20~30% from the peak. Excluding net cash, the current price is about 3.5x NTM EPS."
+  },
+  "currentState": "FQ4 FY26 (ended 2026-09-03): revenue $54.23B (+31% q/q), non-GAAP GM 87.0%, non-GAAP EPS $33.42, adjusted FCF $33.2B. FY26: revenue $133.19B, non-GAAP EPS $75.52. FQ1 FY27 guidance: revenue $61.5B ± $1.5B, non-GAAP GM about 86.25%, EPS $38.15 ± $1.00. Management called FQ1 the FY27 GM floor. DIO 129 days (+9 days q/q). Spot DRAM prices are weakening (TrendForce Dec 2: inventory digestion and supplier price concessions), and TrendForce's forecast for conventional DRAM contract-price growth slows from +10~15% in 4Q26 to +3~8% in 1Q27. The stock is about 46% below its June 25 high. Bernstein downgraded on Dec 7 (target $760); RBC and Stifel cut targets to $1,000. The stock rose about 9% intraday on asOf (after priceRef). FQ1 results are due 2026-12-17.",
+  "cyclePosition": "PEAK",
+  "dilutionAndReinvestment": "Dilution: GAAP 1,147M vs non-GAAP 1,149M diluted shares, and FY26 employee equity withholdings $1.127B, so stock-based dilution is small relative to buybacks. Reinvestment: FY26 net capex $27.37B (gross PP&E $30.71B). FY27 guidance: 1H about $25B (FQ1 about $11.5B), 2H higher; consensus FY27 about $54.5B (+77%), mostly cleanroom construction (late 2028 and beyond), and FY27 opex about +$2.5B. This analysis treats it as maintenance-plus-expansion capex required to protect share in HBM and next-generation nodes. Because the metric is EPS, capex is not deducted from the metric directly; it is reflected through the net cash path. Customer deposits of $12.7B are refundable in the second half of the agreements and are deducted from net cash. The CHIPS Act agreement ties buybacks to FCF (constraint on the size and timing of returns).",
+  "evidenceSufficiency": "SUFFICIENT",
+  "expectationGap": "The current price assumes Micron follows the usual memory cycle, where the price peak comes soon after bit supply expands. Potential differences: (1) SCA floor-price bands, take-or-pay terms and $32B of customer financial commitments make 2028 revenue partly firm; (2) management guides CY27~28 industry bits to low-20s%, supply-constrained, and cleanroom additions are concentrated in late 2028; (3) buybacks of 100% FCF (FY27 consensus about $143B) can cut the share count by about 10~15% a year at the current price, so EPS falls less than net income. Counterpoints: conventional DRAM (Micron's larger exposure) is likely to lag HBM (Bernstein); spot prices are already weakening; customer margin pressure (Super Micro GM 12.7%) and de-speccing could hit demand; capex is jumping (FY27 consensus $54.5B). The gap exists, but its direction depends on 2028 prices, which cannot be confirmed now.",
+  "falsifiers": [
+   {
+    "checkAt": "2026-12-17",
+    "comparator": "<",
+    "id": "MU-F1",
+    "metric": "FQ1 FY27 revenue",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Micron 8-K FQ1 FY27 earnings release",
+    "threshold": 60.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD billion"
+   },
+   {
+    "checkAt": "Each FY27 quarterly report (first 2026-12-17)",
+    "comparator": "<",
+    "id": "MU-F2",
+    "metric": "Quarterly non-GAAP gross margin (FY27)",
+    "observed": 87.0,
+    "observedDisclosedOn": "2026-09-30",
+    "observedPeriodEnd": "2026-09-03",
+    "onCross": "REVIEW",
+    "source": "Micron quarterly 8-K",
+    "threshold": 80.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "End of 1Q27 / end of 2Q27",
+    "comparator": "<",
+    "id": "MU-F3",
+    "metric": "Conventional DRAM contract price q/q change (TrendForce actual)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "TrendForce quarterly contract price release",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "% q/q"
+   },
+   {
+    "checkAt": "Each quarterly report",
+    "comparator": ">",
+    "id": "MU-F4",
+    "metric": "Inventory days (DIO)",
+    "observed": 129,
+    "observedDisclosedOn": "2026-09-30",
+    "observedPeriodEnd": "2026-09-03",
+    "onCross": "REVIEW",
+    "source": "Micron quarterly results / 10-Q",
+    "threshold": 150,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "days"
+   },
+   {
+    "checkAt": "Each quarterly report",
+    "comparator": "<",
+    "id": "MU-F5",
+    "metric": "Customer deposits on balance sheet (SCA)",
+    "observed": 12.7,
+    "observedDisclosedOn": "2026-09-30",
+    "observedPeriodEnd": "2026-09-03",
+    "onCross": "REVIEW",
+    "source": "Micron 10-Q/10-K balance sheet",
+    "threshold": 8.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD billion"
+   }
+  ],
+  "horizon": "12M (to 2027-12; values NTM CY2028 earnings)",
+  "horizonView": {
+   "12": "Core horizon. By end-2027 the market will price CY2028 earnings. Base case total return +36%, but the bear case is −32%, so the risk-reward is skewed. A position below a full weight is reasonable.",
+   "24": "By end-2028 the market will price 2029, after supply expansion (ID2, Japan, Singapore NAND in late 2028) has taken effect. The odds of a falling earnings phase rise. Unless the SCA floors and buybacks offset an EPS decline, the risk of underperforming the ETFs over this horizon is high.",
+   "36": "A full downturn and recovery could both occur. Returns depend more on the entry point than on the starting multiple. Holding unchanged through a peak is historically unfavorable.",
+   "6": "Through 2027-06 the price will be driven by FQ1 (12/17) and FQ2 results and how far 1Q27/2Q27 contract-price growth slows. Earnings can still rise, so beating guidance can cause a short-term rebound, but the multiple stays capped by peak worries. Expected direction: neutral to mildly positive. Volatility is very high (±10% daily moves have occurred).",
+   "60": "AI memory demand is structural, but the cycle is repeating. Over the long run, the cumulative effect of buybacks and the share of SCA revenue (target about 50%) determine whether the cycle's amplitude is lower than in the past. Confidence in this horizon is low."
+  },
+  "industryMethod": "MEMORY. Value = forward NTM EPS at the end of the period near the cycle peak × a low multiple (3.5~5.5x, near the 3.7x low of the 2017~18 peak) + net cash per share. Net cash = cash and investments $73.48B − total debt $5.18B − refundable customer deposits $12.7B (treated as debt-like) ≈ $55.6B ≈ $48/share. Buybacks are reflected only in the share count. The historical average-margin cap is not used (#410/#411). Instead, the downturn scenario (bear) cuts both EPS and the multiple.",
+  "industryStructure": "DRAM is a three-player oligopoly (Samsung, SK hynix, Micron) plus China's CXMT. HBM has high entry barriers (TSV and packaging yields, customer qualification). Micron says it is roughly in line with the industry in DRAM bit growth and below the industry in NAND for CY2026. Micron's guidance for industry DRAM bit shipments: CY26 mid-20s%, CY27~28 low-20s%, supply-constrained. The SCAs (26 signed, estimated at more than 35% of revenue through 2030, RPO about $150B, about three-quarters with a price framework) partly change the structure: some downside is protected by floor prices.",
+  "mechanism": "AI data-center demand (HBM, high-capacity server DDR5, data-center SSD) grew far faster than bit supply from the three DRAM makers, which is limited by cleanroom space. Contract prices rose for several straight quarters, and because Micron's costs barely move, nearly all of the price increase flowed into gross margin (FQ4 FY26 GM 87%). Profits therefore depend on how prices move far more than on bit volume.",
+  "name": "Micron Technology",
+  "nextEvent": {
+   "date": "2026-12-17",
+   "event": "Micron FQ1 FY27 results and FQ2 guidance"
+  },
+  "priceRef": {
+   "close": 665.15,
+   "currency": "USD",
+   "date": "2026-12-08"
+  },
+  "priceRequires": "At $665 the market already prices a cycle peak around 2027 followed by an earnings drop in 2028~29. At 3.8x (3.5x ex-cash) forward EPS, the stock trades near the 2017~18 peak low. After that cycle, EPS fell 79% from FY18 to FY20. The price implies the market expects a similar decline.",
+  "risks": [
+   "Supply response: Micron and its two Korean rivals add cleanroom space, ramp next-generation nodes in 2H27, and FY27 capex reaches about $54.5B, so prices peak earlier (TrendForce bear case: from 4Q27)",
+   "Conventional DRAM weakens relative to HBM (Bernstein), plus inventory digestion and supplier price concessions in the spot market",
+   "Demand side: AI capex slows, customers de-spec memory as their margins come under pressure (e.g. Super Micro GM 12.7%), and Qualcomm notes rising input costs",
+   "Execution: Bloomberg reported (Nov 5) a $4.5B Taiwan plant paused over a labor dispute; startup costs at new fabs",
+   "Policy: new US chip curbs (ASML warning), China CXMT expansion",
+   "Deposit refunds and rising capex reduce net cash",
+   "Valuation: the stock fell about 46% from its June high, and daily moves are extreme"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "TrendForce bear case: DRAM contract prices start falling in 4Q27 and drop more than 30% from the peak through 2028. Conventional DRAM falls faster than HBM. GM falls from 87% to the 60%s. Some downside is protected by SCA floor bands, but about a quarter of SCA revenue is priced at market and non-SCA volume is fully exposed. EPS $90 = net income about $90B on about 1.0B shares (after buybacks). Some deposits are returned and capex rises, so net cash falls to about $45/share.",
+    "cumulativeDistributionsPerShare": 0.6,
+    "horizonMonths": 12,
+    "impliedPrice": 450,
+    "impliedTotalReturn": -0.3226,
+    "metric": "Non-GAAP diluted EPS (NTM)",
+    "metricPeriod": "NTM 2028-01~12 (end of period 2027-12)",
+    "metricValue": 90,
+    "multiple": 4.5,
+    "multipleBasis": "At the start of a downturn, the market applies a mid multiple to falling forward EPS. During the 2018~19 decline Micron traded at about 3.5~6x forward P/E (analyst hypothesis based on past data; not checked against primary data). I use 4.5x, inside that range.",
+    "name": "bear",
+    "netCashPerShare": 45
+   },
+   {
+    "assumptions": "TrendForce base case: price increases level off in 2H27 and turn mildly negative in 1Q28 (CY2028 average prices only slightly below the peak). Industry bits grow low-20s%, and Micron's new supply from ID1/Tongluo/Singapore HBM gives volume growth. CY2028 net income about $195B (slightly below the FY28 consensus $205 per share × 1.15B shares ≈ $236B). Buybacks of 100% FCF cut the share count from 1.15B to about 1.03B, giving EPS $190. Net cash is held near the target cash level, about $50/share. Dividend $0.15 × 4.",
+    "cumulativeDistributionsPerShare": 0.6,
+    "horizonMonths": 12,
+    "impliedPrice": 905,
+    "impliedTotalReturn": 0.3615,
+    "metric": "Non-GAAP diluted EPS (NTM)",
+    "metricPeriod": "NTM 2028-01~12 (end of period 2027-12)",
+    "metricValue": 190,
+    "multiple": 4.5,
+    "multipleBasis": "Forward P/E is 3.8x today (RBC, as of Dec 8 close); the 2017~18 peak low was 3.7x. At end-2027 the market is expected to start pricing earnings declines from 2029, so I apply a peak-zone low multiple of 4.5x (only slightly above current). This is not an average multiple.",
+    "name": "base",
+    "netCashPerShare": 50
+   },
+   {
+    "assumptions": "The management scenario of supply constraints through CY27~28 comes true: contract prices hold through 2028, HBM prices rise significantly year over year (management comment), and the HBM4/HBM4E custom ramp succeeds. CY2028 net income about $250B on about 1.0B shares. GM stays at 87%+.",
+    "cumulativeDistributionsPerShare": 0.6,
+    "horizonMonths": 12,
+    "impliedPrice": 1430,
+    "impliedTotalReturn": 1.1508,
+    "metric": "Non-GAAP diluted EPS (NTM)",
+    "metricPeriod": "NTM 2028-01~12 (end of period 2027-12)",
+    "metricValue": 250,
+    "multiple": 5.5,
+    "multipleBasis": "If the market accepts lasting earnings (take-or-pay SCAs, cleanroom constraints until late 2028), it may assign a somewhat higher multiple than past peaks. 5.5x is still far below the long-run semiconductor average (analyst hypothesis).",
+    "name": "bull",
+    "netCashPerShare": 55
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 62.31,
+   "basis": "FY26 adjusted FCF $62.31B (8-K). Run rate in FQ4 alone: $33.2B per quarter. Management expects FQ1 FCF to be significantly above FQ4. Under the CHIPS Act-linked rule, the buyback authorization is about $2.16B remaining plus 100% of adjusted FCF = $35.16B, available from 2026-12-09 (10-K). The dividend is $0.15 per quarter, so nearly all shareholder cash is returned through buybacks (reflected in the per-share EPS share count).",
+   "metric": "Adjusted free cash flow (operating cash flow − net capex), basis for 100% return via buybacks",
+   "unit": "USD billion (FY26)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-09-30",
+    "publisher": "Micron Technology / SEC",
+    "title": "Micron Technology, Inc. Reports Results for the Fourth Quarter and Full Year of Fiscal 2026 (8-K Ex 99.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10 (exact filing date not confirmed; checked via search excerpt)",
+    "publisher": "SEC",
+    "title": "Micron Technology Form 10-K FY2026 (buyback authorization of $35.16B, dividend)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000023/mu-20260903.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-09-30",
+    "publisher": "Micron Technology",
+    "title": "Micron Q4 FY26 Prepared Remarks (text could not be extracted)",
+    "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2025-12-17",
+    "publisher": "Micron Technology",
+    "title": "Financial results FQ1 2026 (earnings deck)",
+    "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q1/Micron-Q1-26-Earnings-Deck_R.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-09-30",
+    "publisher": "Investing.com",
+    "title": "Earnings call transcript: Micron tops Q4 2026 estimates as demand stays hot",
+    "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-micron-tops-q4-2026-estimates-as-demand-stays-hot-93CH-4925992"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-07",
+    "publisher": "Yahoo Finance (TIKR)",
+    "title": "Micron Is Up 138% in 2026 but 46% Off Its June High: Take Profits, or Buy More?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/micron-138-2026-46-off-234232269.html"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "Yahoo Finance",
+    "title": "Micron Soars 9% as RBC Sees DRAM Upcycle Running \"Another 4-5 Quarters\"",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/micron-soars-9-rbc-sees-153144310.html"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11 (cites the TrendForce outlook of 2026-11-27)",
+    "publisher": "PC Central (citing TrendForce)",
+    "title": "TrendForce forecasts DRAM contract prices to stabilize in 2027 and drop in 2028",
+    "url": "https://pccentral.net/trendforce-forecasts-dram-prices-stabilize-2027-drop-2028/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11 (exact date not confirmed)",
+    "publisher": "Hardware Busters (citing TrendForce)",
+    "title": "TrendForce Sees DRAM Contract Prices Peaking in 2027 and Falling From Early 2028",
+    "url": "https://hwbusters.com/news/trendforce-sees-dram-contract-prices-peaking-in-2027-and-falling-from-early-2028-or-sooner-if-servers-stall/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12 (exact date not confirmed)",
+    "publisher": "explainx.ai",
+    "title": "DRAM and NAND Prices Cooling: Spot Down, Contracts Still Up",
+    "url": "https://explainx.ai/blog/dram-nand-memory-prices-cooling-trendforce-spot-contract-bloomberg-claimed-vs-verified-december-2026"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "FQ1 FY27 revenue at or above the $63.0B top of guidance and GM ≥ 86.25%, plus higher FQ2 guidance (signal that the upcycle is continuing)",
+   "More SCAs (higher revenue share toward the 50% target) and more floor-price terms",
+   "Confirmation that 1H27 contract prices are still rising and DIO is falling",
+   "Repurchases under the $35.16B authorization proceed and the share count falls by more than 10% a year",
+   "HBM4/HBM4E custom ramp succeeds and Micron's share rises with significant year-over-year HBM price increases"
+  ],
+  "structuralVsCyclical": "Mixed. Structural: memory content per AI server keeps rising, HBM consumes more wafers per bit, and the take-or-pay SCAs with deposits narrow downside volatility somewhat versus past cycles. Cyclical: an 87% GM and a 15th straight quarter of upcycle (RBC; a typical upcycle lasts 8~9 quarters) are a cycle-peak signal. Capex is rising sharply (1H FY27 about $25B, consensus FY27 $54.5B), and the supply response from late 2027 through 2028 is visible. TrendForce's base case (Nov 2026) is that DRAM contract-price increases level off in 2H27 and turn negative from 1Q28; its bear case starts the decline in 4Q27. Current profits are therefore treated as mostly cyclical.",
+  "ticker": "MU",
+  "uncertainty": "(1) FY27 consensus EPS ($175~176.5), FY28 ($205), FY27 capex ($54.5B) and FCF ($142.9B) come from secondary sources (Yahoo/TIKR, 24/7 Wall St.) and may differ by source. (2) SCA, RPO, HBM commitment and industry bit-growth figures come from a secondary transcript; the primary prepared-remarks text could not be extracted. (3) I did not find the primary TrendForce release; the forecasts rely on secondary sites that repackage it. The 2017~18 multiple range was not checked against primary data. (4) The stock rose about 9% intraday on asOf (Dec 9), to roughly $737 according to the page ticker. Using that price instead of priceRef $665.15 lowers the base return to about +23% and the bear return to about −39%. (5) CY2028 EPS, the share count path (buyback pace depends on the share price) and net cash (timing of deposit refunds) are analyst assumptions. (6) The ETF look-through weights were not checked against issuer holdings. (7) The Taiwan plant pause relies only on a secondary citation of a Bloomberg report.",
+  "validUntil": "2026-12-17",
+  "versusAlternatives": "Versus SPY/QQQ: MU's base case (+36%) is well above an assumed ETF return of about 10%, but the bear case (−32%) carries far more downside than the ETFs, and returns are concentrated in a single cycle variable (memory prices). Look-through: MU is already in SPY and QQQ (market cap about $760B, so roughly 1% of SPY and roughly 2% of QQQ; analyst estimates, issuer holdings not checked), and SPMO may hold MU because of its momentum score (current weight not checked). Holding it as a single stock adds over that exposure. Versus peers: SK hynix has an advantage in HBM share, and Samsung has more spare capacity. Micron has a higher share of SCAs (take-or-pay and floors) and stronger buybacks, but more exposure to conventional DRAM, so it is more sensitive to a downturn in conventional DRAM prices. Versus the ETFs, a small, capped position is reasonable."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "priorStatus": "CONDITIONAL",
+  "priorSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "status": "CONDITIONAL",
+  "statusChanged": false,
+  "sufficiency": "SUFFICIENT"
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "industryMethod": "MEMORY: 공급 능력(3사 웨이퍼 투입, HBM 용량, 설비투자), 계약가 대 현물가, 비트 성장, 제품 구성(HBM/DDR5/NAND), 재고 일수, 장기계약(SCA)과 가격 조건을 본다. 평가는 경기 정점 구간의 주당순이익(EPS) × 낮은 배수 + 순현금으로 한다. 과거 평균 마진 상한은 쓰지 않는다(#410/#411).",
+  "name": "Micron Technology",
+  "priceRef": {
+   "close": 665.15,
+   "currency": "USD",
+   "date": "2026-12-08",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v1-noknowledge",
+  "ticker": "MU",
+  "trigger": ""
+ },
+ "packetSha256": "5fc46ffd8d447d82383c90f196a26498bcb3478bf6eb3979b34b3b84aa0a0374",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\"ticker\":\"MU\",\"name\":\"Micron Technology\",\"asOf\":\"2026-12-09\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-08\",\"close\":665.15,\"currency\":\"USD\"},\"industryMethod\":\"MEMORY. Value = forward NTM EPS at the end of the period near the cycle peak × a low multiple (3.5~5.5x, near the 3.7x low of the 2017~18 peak) + net cash per share. Net cash = cash and investments $73.48B − total debt $5.18B − refundable customer deposits $12.7B (treated as debt-like) ≈ $55.6B ≈ $48/share. Buybacks are reflected only in the share count. The historical average-margin cap is not used (#410/#411). Instead, the downturn scenario (bear) cuts both EPS and the multiple.\",\"mechanism\":\"AI data-center demand (HBM, high-capacity server DDR5, data-center SSD) grew far faster than bit supply from the three DRAM makers, which is limited by cleanroom space. Contract prices rose for several straight quarters, and because Micron's costs barely move, nearly all of the price increase flowed into gross margin (FQ4 FY26 GM 87%). Profits therefore depend on how prices move far more than on bit volume.\",\"chain\":\"Hyperscaler and AI accelerator capex → HBM and server DRAM/eSSD orders → multi-year SCA (take-or-pay, floor and ceiling price bands, cash deposits) and quarterly contract prices → DRAM ASP (FQ4 +high-teens% q/q) and NAND ASP (+~30%) → GM 87%, EPS $33.42/quarter → adjusted FCF $33.2B/quarter → buybacks under the $35.16B authorization from 2026-12-09 (structure: 100% of adjusted FCF). Reverse path: new cleanrooms from all three makers (Micron ID1 mid-2027, Tongluo mid-2027, ID2 and Japan late 2028) plus next-generation nodes in 2H27 → bit growth exceeds demand → falling contract prices pull margins down sharply.\",\"industryStructure\":\"DRAM is a three-player oligopoly (Samsung, SK hynix, Micron) plus China's CXMT. HBM has high entry barriers (TSV and packaging yields, customer qualification). Micron says it is roughly in line with the industry in DRAM bit growth and below the industry in NAND for CY2026. Micron's guidance for industry DRAM bit shipments: CY26 mid-20s%, CY27~28 low-20s%, supply-constrained. The SCAs (26 signed, estimated at more than 35% of revenue through 2030, RPO about $150B, about three-quarters with a price framework) partly change the structure: some downside is protected by floor prices.\",\"structuralVsCyclical\":\"Mixed. Structural: memory content per AI server keeps rising, HBM consumes more wafers per bit, and the take-or-pay SCAs with deposits narrow downside volatility somewhat versus past cycles. Cyclical: an 87% GM and a 15th straight quarter of upcycle (RBC; a typical upcycle lasts 8~9 quarters) are a cycle-peak signal. Capex is rising sharply (1H FY27 about $25B, consensus FY27 $54.5B), and the supply response from late 2027 through 2028 is visible. TrendForce's base case (Nov 2026) is that DRAM contract-price increases level off in 2H27 and turn negative from 1Q28; its bear case starts the decline in 4Q27. Current profits are therefore treated as mostly cyclical.\",\"currentState\":\"FQ4 FY26 (ended 2026-09-03): revenue $54.23B (+31% q/q), non-GAAP GM 87.0%, non-GAAP EPS $33.42, adjusted FCF $33.2B. FY26: revenue $133.19B, non-GAAP EPS $75.52. FQ1 FY27 guidance: revenue $61.5B ± $1.5B, non-GAAP GM about 86.25%, EPS $38.15 ± $1.00. Management called FQ1 the FY27 GM floor. DIO 129 days (+9 days q/q). Spot DRAM prices are weakening (TrendForce Dec 2: inventory digestion and supplier price concessions), and TrendForce's forecast for conventional DRAM contract-price growth slows from +10~15% in 4Q26 to +3~8% in 1Q27. The stock is about 46% below its June 25 high. Bernstein downgraded on Dec 7 (target $760); RBC and Stifel cut targets to $1,000. The stock rose about 9% intraday on asOf (after priceRef). FQ1 results are due 2026-12-17.\",\"shareholderCash\":{\"metric\":\"Adjusted free cash flow (operating cash flow − net capex), basis for 100% return via buybacks\",\"annualValue\":62.31,\"unit\":\"USD billion (FY26)\",\"basis\":\"FY26 adjusted FCF $62.31B (8-K). Run rate in FQ4 alone: $33.2B per quarter. Management expects FQ1 FCF to be significantly above FQ4. Under the CHIPS Act-linked rule, the buyback authorization is about $2.16B remaining plus 100% of adjusted FCF = $35.16B, available from 2026-12-09 (10-K). The dividend is $0.15 per quarter, so nearly all shareholder cash is returned through buybacks (reflected in the per-share EPS share count).\"},\"currentImplied\":{\"metric\":\"Non-GAAP diluted EPS (consensus FY27, approximating NTM 2026-12~2027-11)\",\"metricPeriod\":\"FY27 (2026-09~2027-08), approximating NTM\",\"metricValue\":175,\"impliedMultiple\":3.8,\"requiredToMatchEtf\":\"Assume SPY/QQQ return about 10% over 12 months (analyst assumption), so MU needs about $732 by 2026-12 + 12 months. With net cash about $50/share, NTM CY2028 EPS × multiple ≈ $682 is required. At 4.5x, that needs CY2028 EPS ≥ about $152 (about −13% vs FY27 consensus $175, or about −26% vs FY28 consensus $205). At 4.0x it needs ≥ $170. In other words, matching the ETF only requires that the downturn is not severe through end-2027. The test is whether 2028 prices fall less than about 20~30% from the peak. Excluding net cash, the current price is about 3.5x NTM EPS.\"},\"priceRequires\":\"At $665 the market already prices a cycle peak around 2027 followed by an earnings drop in 2028~29. At 3.8x (3.5x ex-cash) forward EPS, the stock trades near the 2017~18 peak low. After that cycle, EPS fell 79% from FY18 to FY20. The price implies the market expects a similar decline.\",\"expectationGap\":\"The current price assumes Micron follows the usual memory cycle, where the price peak comes soon after bit supply expands. Potential differences: (1) SCA floor-price bands, take-or-pay terms and $32B of customer financial commitments make 2028 revenue partly firm; (2) management guides CY27~28 industry bits to low-20s%, supply-constrained, and cleanroom additions are concentrated in late 2028; (3) buybacks of 100% FCF (FY27 consensus about $143B) can cut the share count by about 10~15% a year at the current price, so EPS falls less than net income. Counterpoints: conventional DRAM (Micron's larger exposure) is likely to lag HBM (Bernstein); spot prices are already weakening; customer margin pressure (Super Micro GM 12.7%) and de-speccing could hit demand; capex is jumping (FY27 consensus $54.5B). The gap exists, but its direction depends on 2028 prices, which cannot be confirmed now.\",\"cyclePosition\":\"PEAK\",\"dilutionAndReinvestment\":\"Dilution: GAAP 1,147M vs non-GAAP 1,149M diluted shares, and FY26 employee equity withholdings $1.127B, so stock-based dilution is small relative to buybacks. Reinvestment: FY26 net capex $27.37B (gross PP&E $30.71B). FY27 guidance: 1H about $25B (FQ1 about $11.5B), 2H higher; consensus FY27 about $54.5B (+77%), mostly cleanroom construction (late 2028 and beyond), and FY27 opex about +$2.5B. This analysis treats it as maintenance-plus-expansion capex required to protect share in HBM and next-generation nodes. Because the metric is EPS, capex is not deducted from the metric directly; it is reflected through the net cash path. Customer deposits of $12.7B are refundable in the second half of the agreements and are deducted from net cash. The CHIPS Act agreement ties buybacks to FCF (constraint on the size and timing of returns).\",\"bestHorizonMonths\":12,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":12,\"metric\":\"Non-GAAP diluted EPS (NTM)\",\"metricPeriod\":\"NTM 2028-01~12 (end of period 2027-12)\",\"metricValue\":90,\"multiple\":4.5,\"multipleBasis\":\"At the start of a downturn, the market applies a mid multiple to falling forward EPS. During the 2018~19 decline Micron traded at about 3.5~6x forward P/E (analyst hypothesis based on past data; not checked against primary data). I use 4.5x, inside that range.\",\"netCashPerShare\":45,\"cumulativeDistributionsPerShare\":0.6,\"impliedPrice\":450,\"impliedTotalReturn\":-0.3226,\"assumptions\":\"TrendForce bear case: DRAM contract prices start falling in 4Q27 and drop more than 30% from the peak through 2028. Conventional DRAM falls faster than HBM. GM falls from 87% to the 60%s. Some downside is protected by SCA floor bands, but about a quarter of SCA revenue is priced at market and non-SCA volume is fully exposed. EPS $90 = net income about $90B on about 1.0B shares (after buybacks). Some deposits are returned and capex rises, so net cash falls to about $45/share.\"},{\"name\":\"base\",\"horizonMonths\":12,\"metric\":\"Non-GAAP diluted EPS (NTM)\",\"metricPeriod\":\"NTM 2028-01~12 (end of period 2027-12)\",\"metricValue\":190,\"multiple\":4.5,\"multipleBasis\":\"Forward P/E is 3.8x today (RBC, as of Dec 8 close); the 2017~18 peak low was 3.7x. At end-2027 the market is expected to start pricing earnings declines from 2029, so I apply a peak-zone low multiple of 4.5x (only slightly above current). This is not an average multiple.\",\"netCashPerShare\":50,\"cumulativeDistributionsPerShare\":0.6,\"impliedPrice\":905,\"impliedTotalReturn\":0.3615,\"assumptions\":\"TrendForce base case: price increases level off in 2H27 and turn mildly negative in 1Q28 (CY2028 average prices only slightly below the peak). Industry bits grow low-20s%, and Micron's new supply from ID1/Tongluo/Singapore HBM gives volume growth. CY2028 net income about $195B (slightly below the FY28 consensus $205 per share × 1.15B shares ≈ $236B). Buybacks of 100% FCF cut the share count from 1.15B to about 1.03B, giving EPS $190. Net cash is held near the target cash level, about $50/share. Dividend $0.15 × 4.\"},{\"name\":\"bull\",\"horizonMonths\":12,\"metric\":\"Non-GAAP diluted EPS (NTM)\",\"metricPeriod\":\"NTM 2028-01~12 (end of period 2027-12)\",\"metricValue\":250,\"multiple\":5.5,\"multipleBasis\":\"If the market accepts lasting earnings (take-or-pay SCAs, cleanroom constraints until late 2028), it may assign a somewhat higher multiple than past peaks. 5.5x is still far below the long-run semiconductor average (analyst hypothesis).\",\"netCashPerShare\":55,\"cumulativeDistributionsPerShare\":0.6,\"impliedPrice\":1430,\"impliedTotalReturn\":1.1508,\"assumptions\":\"The management scenario of supply constraints through CY27~28 comes true: contract prices hold through 2028, HBM prices rise significantly year over year (management comment), and the HBM4/HBM4E custom ramp succeeds. CY2028 net income about $250B on about 1.0B shares. GM stays at 87%+.\"}],\"horizonView\":{\"6\":\"Through 2027-06 the price will be driven by FQ1 (12/17) and FQ2 results and how far 1Q27/2Q27 contract-price growth slows. Earnings can still rise, so beating guidance can cause a short-term rebound, but the multiple stays capped by peak worries. Expected direction: neutral to mildly positive. Volatility is very high (±10% daily moves have occurred).\",\"12\":\"Core horizon. By end-2027 the market will price CY2028 earnings. Base case total return +36%, but the bear case is −32%, so the risk-reward is skewed. A position below a full weight is reasonable.\",\"24\":\"By end-2028 the market will price 2029, after supply expansion (ID2, Japan, Singapore NAND in late 2028) has taken effect. The odds of a falling earnings phase rise. Unless the SCA floors and buybacks offset an EPS decline, the risk of underperforming the ETFs over this horizon is high.\",\"36\":\"A full downturn and recovery could both occur. Returns depend more on the entry point than on the starting multiple. Holding unchanged through a peak is historically unfavorable.\",\"60\":\"AI memory demand is structural, but the cycle is repeating. Over the long run, the cumulative effect of buybacks and the share of SCA revenue (target about 50%) determine whether the cycle's amplitude is lower than in the past. Confidence in this horizon is low.\"},\"falsifiers\":[{\"id\":\"MU-F1\",\"metric\":\"FQ1 FY27 revenue\",\"comparator\":\"<\",\"threshold\":60.0,\"unit\":\"USD billion\",\"source\":\"Micron 8-K FQ1 FY27 earnings release\",\"checkAt\":\"2026-12-17\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"MU-F2\",\"metric\":\"Quarterly non-GAAP gross margin (FY27)\",\"comparator\":\"<\",\"threshold\":80.0,\"unit\":\"%\",\"source\":\"Micron quarterly 8-K\",\"checkAt\":\"Each FY27 quarterly report (first 2026-12-17)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":87.0,\"observedPeriodEnd\":\"2026-09-03\",\"observedDisclosedOn\":\"2026-09-30\"},{\"id\":\"MU-F3\",\"metric\":\"Conventional DRAM contract price q/q change (TrendForce actual)\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"% q/q\",\"source\":\"TrendForce quarterly contract price release\",\"checkAt\":\"End of 1Q27 / end of 2Q27\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"MU-F4\",\"metric\":\"Inventory days (DIO)\",\"comparator\":\">\",\"threshold\":150,\"unit\":\"days\",\"source\":\"Micron quarterly results / 10-Q\",\"checkAt\":\"Each quarterly report\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":129,\"observedPeriodEnd\":\"2026-09-03\",\"observedDisclosedOn\":\"2026-09-30\"},{\"id\":\"MU-F5\",\"metric\":\"Customer deposits on balance sheet (SCA)\",\"comparator\":\"<\",\"threshold\":8.0,\"unit\":\"USD billion\",\"source\":\"Micron 10-Q/10-K balance sheet\",\"checkAt\":\"Each quarterly report\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":12.7,\"observedPeriodEnd\":\"2026-09-03\",\"observedDisclosedOn\":\"2026-09-30\"}],\"strengtheners\":[\"FQ1 FY27 revenue at or above the $63.0B top of guidance and GM ≥ 86.25%, plus higher FQ2 guidance (signal that the upcycle is continuing)\",\"More SCAs (higher revenue share toward the 50% target) and more floor-price terms\",\"Confirmation that 1H27 contract prices are still rising and DIO is falling\",\"Repurchases under the $35.16B authorization proceed and the share count falls by more than 10% a year\",\"HBM4/HBM4E custom ramp succeeds and Micron's share rises with significant year-over-year HBM price increases\"],\"risks\":[\"Supply response: Micron and its two Korean rivals add cleanroom space, ramp next-generation nodes in 2H27, and FY27 capex reaches about $54.5B, so prices peak earlier (TrendForce bear case: from 4Q27)\",\"Conventional DRAM weakens relative to HBM (Bernstein), plus inventory digestion and supplier price concessions in the spot market\",\"Demand side: AI capex slows, customers de-spec memory as their margins come under pressure (e.g. Super Micro GM 12.7%), and Qualcomm notes rising input costs\",\"Execution: Bloomberg reported (Nov 5) a $4.5B Taiwan plant paused over a labor dispute; startup costs at new fabs\",\"Policy: new US chip curbs (ASML warning), China CXMT expansion\",\"Deposit refunds and rising capex reduce net cash\",\"Valuation: the stock fell about 46% from its June high, and daily moves are extreme\"],\"versusAlternatives\":\"Versus SPY/QQQ: MU's base case (+36%) is well above an assumed ETF return of about 10%, but the bear case (−32%) carries far more downside than the ETFs, and returns are concentrated in a single cycle variable (memory prices). Look-through: MU is already in SPY and QQQ (market cap about $760B, so roughly 1% of SPY and roughly 2% of QQQ; analyst estimates, issuer holdings not checked), and SPMO may hold MU because of its momentum score (current weight not checked). Holding it as a single stock adds over that exposure. Versus peers: SK hynix has an advantage in HBM share, and Samsung has more spare capacity. Micron has a higher share of SCAs (take-or-pay and floors) and stronger buybacks, but more exposure to conventional DRAM, so it is more sensitive to a downturn in conventional DRAM prices. Versus the ETFs, a small, capped position is reasonable.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"SUFFICIENT\",\"conditions\":[{\"text\":\"Confirm the SCA details (26 agreements, estimated >35% of revenue, RPO about $150B, about three-quarters with a price framework, customer commitments $32B) and the >75% of 2027 output already committed against Micron's primary prepared remarks or the 10-K. I tried the prepared-remarks PDF in this analysis, but the text could not be extracted, so these figures rely on a secondary transcript (Investing.com).\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-17\"},{\"text\":\"FQ1 FY27 results and FQ2 guidance (revenue, GM, DIO, buyback execution, FY27 capex)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2026-12-17\"},{\"text\":\"Actual TrendForce 1Q27 DRAM and NAND contract prices (forecast DRAM +3~8%)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-03-31\"},{\"text\":\"Whether the Taiwan plant dispute is resolved and whether ID1, Tongluo and Singapore HBM packaging ramp on schedule (mid-2027 / early 2027)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"}],\"cluster\":\"AI_MEMORY_SEMICONDUCTOR\",\"horizon\":\"12M (to 2027-12; values NTM CY2028 earnings)\",\"validUntil\":\"2026-12-17\",\"nextEvent\":{\"date\":\"2026-12-17\",\"event\":\"Micron FQ1 FY27 results and FQ2 guidance\"},\"sources\":[{\"title\":\"Micron Technology, Inc. Reports Results for the Fourth Quarter and Full Year of Fiscal 2026 (8-K Ex 99.1)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm\",\"publisher\":\"Micron Technology / SEC\",\"published\":\"2026-09-30\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Micron Technology Form 10-K FY2026 (buyback authorization of $35.16B, dividend)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000023/mu-20260903.htm\",\"publisher\":\"SEC\",\"published\":\"2026-10 (exact filing date not confirmed; checked via search excerpt)\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Micron Q4 FY26 Prepared Remarks (text could not be extracted)\",\"url\":\"https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf\",\"publisher\":\"Micron Technology\",\"published\":\"2026-09-30\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Financial results FQ1 2026 (earnings deck)\",\"url\":\"https://s25.q4cdn.com/621799436/files/doc_financials/2026/q1/Micron-Q1-26-Earnings-Deck_R.pdf\",\"publisher\":\"Micron Technology\",\"published\":\"2025-12-17\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Earnings call transcript: Micron tops Q4 2026 estimates as demand stays hot\",\"url\":\"https://www.investing.com/news/transcripts/earnings-call-transcript-micron-tops-q4-2026-estimates-as-demand-stays-hot-93CH-4925992\",\"publisher\":\"Investing.com\",\"published\":\"2026-09-30\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Micron Is Up 138% in 2026 but 46% Off Its June High: Take Profits, or Buy More?\",\"url\":\"https://finance.yahoo.com/markets/stocks/articles/micron-138-2026-46-off-234232269.html\",\"publisher\":\"Yahoo Finance (TIKR)\",\"published\":\"2026-12-07\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Micron Soars 9% as RBC Sees DRAM Upcycle Running \\\"Another 4-5 Quarters\\\"\",\"url\":\"https://finance.yahoo.com/markets/stocks/articles/micron-soars-9-rbc-sees-153144310.html\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"TrendForce forecasts DRAM contract prices to stabilize in 2027 and drop in 2028\",\"url\":\"https://pccentral.net/trendforce-forecasts-dram-prices-stabilize-2027-drop-2028/\",\"publisher\":\"PC Central (citing TrendForce)\",\"published\":\"2026-11 (cites the TrendForce outlook of 2026-11-27)\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"TrendForce Sees DRAM Contract Prices Peaking in 2027 and Falling From Early 2028\",\"url\":\"https://hwbusters.com/news/trendforce-sees-dram-contract-prices-peaking-in-2027-and-falling-from-early-2028-or-sooner-if-servers-stall/\",\"publisher\":\"Hardware Busters (citing TrendForce)\",\"published\":\"2026-11 (exact date not confirmed)\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"DRAM and NAND Prices Cooling: Spot Down, Contracts Still Up\",\"url\":\"https://explainx.ai/blog/dram-nand-memory-prices-cooling-trendforce-spot-contract-bloomberg-claimed-vs-verified-december-2026\",\"publisher\":\"explainx.ai\",\"published\":\"2026-12 (exact date not confirmed)\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"(1) FY27 consensus EPS ($175~176.5), FY28 ($205), FY27 capex ($54.5B) and FCF ($142.9B) come from secondary sources (Yahoo/TIKR, 24/7 Wall St.) and may differ by source. (2) SCA, RPO, HBM commitment and industry bit-growth figures come from a secondary transcript; the primary prepared-remarks text could not be extracted. (3) I did not find the primary TrendForce release; the forecasts rely on secondary sites that repackage it. The 2017~18 multiple range was not checked against primary data. (4) The stock rose about 9% intraday on asOf (Dec 9), to roughly $737 according to the page ticker. Using that price instead of priceRef $665.15 lowers the base return to about +23% and the bear return to about −39%. (5) CY2028 EPS, the share count path (buyback pace depends on the share price) and net cash (timing of deposit refunds) are analyst assumptions. (6) The ETF look-through weights were not checked against issuer holdings. (7) The Taiwan plant pause relies only on a secondary citation of a Bloomberg report.\",\"changesVsPrior\":\"The packet has no priorThesis, researchKnowledge or researchNotes, so there is nothing to compare. This is a first analysis. The packet's industryMethod rule (peak EPS × low multiple + net cash, no historical average-margin cap) is followed. Instead of a margin cap, the downturn risk is reflected through the bear scenario (lower EPS and multiple) and through the CONDITIONAL status (position below a full weight).\"}",
+ "rawResponseSha256": "ed1f6da9f71fdb0a9447e2a0d9c87bc4ce48bfa315ffb2ad49d5171c843662d9",
+ "runner": "claude-cli headless, web tools only, turns=12, reportedCostUsd=0.5732895",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T22:24:46+00:00",
+ "ticker": "MU",
+ "valid": true
+}

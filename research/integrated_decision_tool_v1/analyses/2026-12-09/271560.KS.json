@@ -1,0 +1,447 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "chain": "Overseas volume and channel growth (China snack stores and e-commerce, Russian chain stores) → capacity bottlenecks (Russian plant running above 100%) → ₩1.153tn of capacity expansion in 2025–2028, funded with no borrowing → sales and OP growth from 2027 → cash from overseas subsidiaries flows to the parent as dividends → payout ratio raised (36.2% in 2025, first interim dividend in 2026) → net cash keeps building. Cost leg: cocoa, oil, energy and logistics prices plus FX (KRW, RUB, CNY, VND) → margins in Korea and Vietnam.",
+  "changesVsPrior": "Status stays CONDITIONAL and evidence remains PARTIAL_SECONDARY_SOURCES. The prior condition ('confirm net cash and overseas growth from the filings themselves') has moved forward only through secondary sources. Net cash was quantified at about ₩1.07tn (3Q26) with zero borrowings. Overseas growth was quantified: 3Q26 China +13.8%, Russia +22%, 9M OP +14.9%.\n\nThe priorThesis had no falsifiers, so we added F1–F7 as observable thresholds. Current observations do not cross any threshold.\n\nNew evidence: the investment plan (₩1.153tn, about ₩830bn remaining) and higher shareholder returns (payout ratio 36%, first interim dividend).\n\nNew main risk: capital allocation to LigaChem Bio and group M&A. This was not explicit in the prior thesis.\n\nPer #400/#403, the case does not claim validated factor alpha. It is not a market-timing view (#415).\n\nThe conditions are narrowed to three items: DART balance-sheet text, IR regional figures, and LigaChem investment status. If these are confirmed from primary sources and F1–F7 hold, the name can move to SUPPORT.",
+  "cluster": null,
+  "conditions": [
+   "Confirm 2026-09 consolidated cash, short-term financial assets, borrowings and lease liabilities from the DART 3Q26 report (the secondary aggregator shows ₩1.0661tn and zero borrowings).",
+   "Confirm 3Q26 and 9M26 regional sales and OP and controlling-shareholder net income from Orion's own earnings release.",
+   "Confirm from filings whether the extra LigaChem Bio investment (reported ₩125bn) was made, its amount, and the equity-method loss."
+  ],
+  "currentState": "3Q26 consolidated: sales ₩922.7bn (+11.3% YoY), OP ₩150.9bn (+9.4%), OP margin about 16.4%. 9M26 cumulative: sales ₩2.7467tn (+14.1%), OP ₩448.9bn (+14.9%). By country in 3Q26:\n- China: sales ₩384.0bn (+13.8%), OP ₩73.2bn (+9.3%)\n- Russia: sales ₩109.2bn (+22%), OP ₩17.3bn (+47.9%)\n- Vietnam: sales ₩130.6bn (+8.4%), OP ₩21.1bn (−0.8%)\n- Korea: sales ₩296.6bn (+4.9%), OP ₩40.3bn (−4.3%)\nKorea and Vietnam margins were squeezed by energy, raw-material and logistics costs. 2025 full year: sales ₩3.3324tn, OP ₩558.2bn. Controlling-shareholder net income was about ₩383bn per a secondary broker table, below 2024. The LigaChem Bio equity-method loss is a likely cause but this is unconfirmed. Balance sheet at 2026-09 (consolidated, via a secondary aggregator of filed data):\n- cash ₩355.9bn + short-term financial assets ₩710.2bn = about ₩1.0661tn\n- short- and long-term borrowings and bonds: 0\n- So net cash is about ₩1.07tn, roughly 22% of market cap (about ₩4.78tn).\nIt was ₩1.3124tn at end-2025. The decrease reflects capex (₩168.6bn of PP&E acquisitions in 1H26 alone) and dividends. Lease liabilities were not confirmed.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "Brokers' 6-month average target is about ₩176,000 (Shinhan ₩160,000, Kiwoom ₩155,000, the lowest). The market appears to discount:\n(1) country risk in Russia (sanctions, RUB, repatriation) and China;\n(2) the capex cycle depressing FCF;\n(3) a capital-allocation discount from non-core spending such as LigaChem Bio and the group's bid for JoongAng Ilbo;\n(4) KRW strength.\nWe see the gap as follows. Capex is funded with no borrowing, and net cash is still about ₩1.07tn while capex is high. Cocoa costs fall from 4Q26, and new lines start in 2027, so OP can grow again. If both happen, the 7–8x EV/NOPAT is likely an overly large discount. However, capital allocation (bio investment) is the key variable that can keep the discount in place.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-03 (FY2026 annual report), then each quarterly report",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "Consolidated net cash (cash and equivalents + short-term financial assets − borrowings − bonds)",
+    "observed": 1066110000000,
+    "observedDisclosedOn": "2026-11-16",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART quarterly/annual report, consolidated statement of financial position",
+    "threshold": 800000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "2027-02 (4Q26)",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "Consolidated quarterly operating profit growth YoY",
+    "observed": 9.4,
+    "observedDisclosedOn": "2026-11-16",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Orion consolidated earnings disclosure (DART fair-disclosure filing)",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02 (4Q26), then quarterly",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "Combined China + Russia subsidiary quarterly sales growth YoY (KRW basis)",
+    "observed": "China +13.8%, Russia +22.0% (combined about +15.6%, our calculation)",
+    "observedDisclosedOn": "2026-11-16",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Orion earnings disclosure, regional figures",
+    "threshold": 5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02 (4Q26)",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "Consolidated quarterly operating margin",
+    "observed": 16.35,
+    "observedDisclosedOn": "2026-11-16",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Orion consolidated earnings disclosure",
+    "threshold": 14,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "Every filing; full review 2027-03",
+    "comparator": ">",
+    "id": "F5",
+    "metric": "Cumulative new outlay on non-core assets (bio, media and other M&A/equity investments) over 12 months",
+    "observed": "Media reported a planned additional ₩125bn investment in LigaChem Bio in 2026; the company is also quoted as having no further plan. Not confirmed from filings.",
+    "observedDisclosedOn": "2026-06-29",
+    "observedPeriodEnd": "2026-06-30",
+    "onCross": "REVIEW",
+    "source": "DART filings (equity acquisition decisions, capital increases), cash-flow statement",
+    "threshold": 200000000000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "F6",
+    "metric": "FY2026 total DPS (interim + year-end)",
+    "observed": "Interim ₩1,750 paid; year-end not yet announced",
+    "observedDisclosedOn": "2026-07-06",
+    "observedPeriodEnd": "2026-06-30",
+    "onCross": "REVIEW",
+    "source": "DART cash dividend decision filing",
+    "threshold": 3500,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW/share"
+   },
+   {
+    "checkAt": "2027-03 (FY2026 audit report)",
+    "comparator": "==",
+    "id": "F7",
+    "metric": "Non-unqualified audit opinion, restatement of results, or accounting/governance reliability event",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "WITHDRAW",
+    "source": "DART audit report, restatement and inquiry filings",
+    "threshold": "occurs",
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "event"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "New lines start in 2027: the Chinese snack plant in 1H27 and Vietnam's Hanoi plant 3. Whether 2027 OP of about ₩694bn (+9.7%) is achievable will be checked. We also check whether capex peaks while net cash stays above ₩1tn.",
+   "24": "Base case: the integrated Jincheon plant and Russian plant 3 are completed (end-2027) and drive 2028 OP growth. Total return about +25%, with distributions about 8% of the current price.",
+   "36": "Investment cycle ends (the plan runs to 2028) → capex normalizes → FCF increases → room to raise the payout or buy back shares. Whether bio and M&A spending absorbs that room is the biggest swing variable.",
+   "6": "4Q26 results and the 2026 year-end DPS (Feb 2027) are the first check. The question is whether lower cocoa costs show up as margin recovery in Korea and Vietnam. Price direction is used only as context (#408) and not for timing.",
+   "60": "Long-run value depends on (1) whether overseas growth in China, Russia, Vietnam and India continues and (2) whether net cash goes to shareholders or to non-core assets. Russia country risk is a constant tail risk."
+  },
+  "industryMethod": "GENERIC (packaged food/confectionery). The method: regional volume and price drivers, raw-material and energy cost structure, maintenance capex vs. growth capex, FCF to shareholders after dividends, and net cash. Valuation uses EV/NOPAT, i.e. NOPAT per share × multiple + net cash per share. No simple PER comparison.",
+  "industryStructure": "Branded confectionery in each country is an oligopoly built on shelf space, distribution and brand. Orion is the No.1 or No.2 maker of pies and snacks in its markets. Overseas subsidiaries are about 60% of sales by our estimate from the 3Q26 regional figures. Competitors include local and global players (Mondelez, Lotte Wellfood, Nongshim and others). Growth comes from channel shifts (China snack stores and e-commerce, modern trade in Russia and Vietnam) rather than from industry growth.",
+  "mechanism": "Orion sells snacks, pies and biscuits under branded mass-market products such as Choco Pie, Oh!Gamja and Swing Chips, through a self-run sales network in four countries: Korea, China, Vietnam and Russia. Brand strength plus scale in local production keeps price pass-through high and the operating margin around 16%. Overseas subsidiaries generate cash that comes back to the Korean parent as dividends (₩253.4bn in 2025). The parent uses it for domestic capex and shareholder returns.",
+  "name": "오리온",
+  "nextEvent": {
+   "date": "2027-02",
+   "event": "4Q26/FY2026 results, year-end dividend decision, year-end net cash"
+  },
+  "priceRef": {
+   "close": 120900,
+   "currency": "KRW",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "At ₩120,900, market cap is about ₩4.78tn and EV after net cash is about ₩3.71tn. Using broker 2026E OP of ₩632.7bn and an assumed 25% tax rate, NOPAT is about ₩474.5bn. EV/NOPAT is therefore about 7.8x, a NOPAT yield of about 12.8%. That is about 7.1x on 2027E OP of ₩694bn. The price is justified if OP merely stays at today's level and stops growing, and net cash is not wasted. It does not require growth from overseas capacity expansion.",
+  "risks": [
+   "Capital allocation: the operating company's cash keeps flowing to the loss-making LigaChem Bio (stake bought for ₩548.5bn, reported 2025 net loss ₩91.6bn) or to group-level M&A (JoongAng Ilbo). Shareholders, including activists, have demanded disclosure of investment criteria.",
+   "Russia: sanctions, RUB depreciation, and limits on repatriating dividends or capital. ₩250bn is being invested in Russian plant 3.",
+   "China: price competition in snack-store and e-commerce channels and weaker consumption could slow growth.",
+   "FX translation: KRW strength reduces overseas earnings in KRW (Kiwoom names this as a headwind).",
+   "Capex peak (about ₩830bn remaining through 2028) depresses FCF, and new capacity may run at low utilization early.",
+   "Raw materials and energy: a rebound in cocoa, sugar, oils or energy, including from a prolonged Middle East war, would squeeze Korean and Vietnamese margins again."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "2028E OP ₩600bn, below the 2026E level. Causes: price competition in China channels, RUB depreciation or sanctions, energy and raw-material costs persisting in Korea and Vietnam. EV/NOPAT falls to 6.5x as the capital-allocation discount widens with more bio and M&A spending. Net cash is held at the 3Q26 level, with capex and cash generation assumed to offset each other. Distributions cover four payments: 2026 final ₩2,750 + 2027 interim ₩1,750 + 2027 final ₩2,750 + 2028 interim ₩1,750.",
+    "cumulativeDistributionsPerShare": 9000,
+    "horizonMonths": 24,
+    "impliedPrice": 100966,
+    "impliedTotalReturn": -0.0904,
+    "metric": "2028E NOPAT per share (consolidated OP × (1−25%) / 39.53m shares; excludes minority interests and equity-method gains/losses)",
+    "metricValue": 11384,
+    "multiple": 6.5,
+    "name": "bear",
+    "netCashPerShare": 26970
+   },
+   {
+    "assumptions": "2028E OP ₩750bn, about +8% on Shinhan's 2027E ₩694bn. Russian and Chinese capacity comes online in 2027, and cocoa costs normalize. The multiple stays near today's 7.8x on 2026E, with no rerating. Net cash is held at the 3Q26 level. Distributions: 2026 final ₩3,000 + 2027 interim ₩2,000 + 2027 final ₩3,000 + 2028 interim ₩2,000. This is consistent with the stated plan to raise the payout gradually, about 40% in 2027.",
+    "cumulativeDistributionsPerShare": 10000,
+    "horizonMonths": 24,
+    "impliedPrice": 140810,
+    "impliedTotalReturn": 0.2474,
+    "metric": "2028E NOPAT per share (consolidated OP × (1−25%) / 39.53m shares; excludes minority interests and equity-method gains/losses)",
+    "metricValue": 14230,
+    "multiple": 8.0,
+    "name": "base",
+    "netCashPerShare": 26970
+   },
+   {
+    "assumptions": "2028E OP ₩830bn. Russia keeps growing above 20%, China grows in the low teens, new Vietnamese plants run at full capacity, and Korea's integrated plant improves efficiency. Non-core investment stops and the payout ratio goes above 40%. That easing of the capital-allocation discount lifts EV/NOPAT to 10x. Distributions: 2026 final ₩3,500 + 2027 interim ₩2,250 + 2027 final ₩3,500 + 2028 interim ₩2,250.",
+    "cumulativeDistributionsPerShare": 11500,
+    "horizonMonths": 24,
+    "impliedPrice": 184450,
+    "impliedTotalReturn": 0.6207,
+    "metric": "2028E NOPAT per share (consolidated OP × (1−25%) / 39.53m shares; excludes minority interests and equity-method gains/losses)",
+    "metricValue": 15748,
+    "multiple": 10.0,
+    "name": "bull",
+    "netCashPerShare": 26970
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 5250,
+   "basis": "The 2025 year-end dividend was ₩3,500 (total ₩138.4bn, consolidated payout ratio 36%). The 2026 first interim dividend was ₩1,750 (total ₩69.18bn, paid 2026-08-06). Because the interim dividend is new, the last 12 months include an extra payment. The underlying annual run-rate is likely ₩4,500–5,500 for FY2026, but the year-end DPS is not yet announced. OCF is not shareholder cash (#413): OCF was ₩820.9bn from 2025 to 1H26, but ₩320.0bn of that went to asset purchases, and about ₩830bn of the investment plan remains through 2028. Separately, the LigaChem stake (₩548.5bn, 25.73%, held via HK subsidiary PAN ORION) and reports of a further ₩125bn in 2026 compete with dividends for the same cash. Minority interests are small: ₩102.6bn of equity.",
+   "metric": "Cash dividends per common share paid in the last 12 months (2025 year-end DPS ₩3,500 + 2026 interim DPS ₩1,750)",
+   "unit": "KRW/share"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-16",
+    "publisher": "딜사이트",
+    "title": "오리온, 3분기 매출·영업익 동반 성장…중국·러시아 선전 견인",
+    "url": "https://dealsite.co.kr/articles/172907"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-16",
+    "publisher": "ZDNet Korea",
+    "title": "오리온, 3분기 해외 성장세 힘입어 매출·영업익 동반 상승",
+    "url": "https://zdnet.co.kr/view/?no=20261116160815"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-16",
+    "publisher": "서울파이낸스",
+    "title": "오리온, 3분기 영업익 1509억원···전년比 9.4%↑",
+    "url": "https://www.seoulfn.com/news/articleView.html?idxno=642987"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-29",
+    "publisher": "딜사이트",
+    "title": "[오리온 톺아보기] 1.2조 투자 본궤도…해외서 번 돈으로 '무차입' 증설",
+    "url": "https://dealsite.co.kr/articles/171010"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11",
+    "publisher": "밸류라인",
+    "title": "오리온(271560) 재무상태표 (DART 기반 집계)",
+    "url": "https://www.valueline.co.kr/finance/balancesheet/271560"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-23",
+    "publisher": "파이낸셜뉴스",
+    "title": "오리온, 글로벌 수요 힘입어 전 지역 증설…목표가 16만원",
+    "url": "https://www.fnnews.com/news/202611230837509904"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-18",
+    "publisher": "네이트뉴스(키움증권 리포트 요약)",
+    "title": "[리포트 브리핑] 오리온, '탄탄한 펀더멘탈' 목표가 155,000원 - 키움증권",
+    "url": "https://news.nate.com/view/20261118n17259"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-17",
+    "publisher": "네이트뉴스",
+    "title": "오리온, 해외서 벌어 7000억 국내 환류…진천 투자·주주환원 힘 보탠다",
+    "url": "https://news.nate.com/view/20261117n02507"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-16",
+    "publisher": "라이센스뉴스",
+    "title": "오리온 3분기 실적 개선…해외 법인 성장·생산시설 투자 병행",
+    "url": "https://www.lcnews.co.kr/news/articleView.html?idxno=211477"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-07-07",
+    "publisher": "CEO스코어데일리",
+    "title": "오리온·오리온홀딩스, 창사 이래 첫 중간배당",
+    "url": "https://m.ceoscoredaily.com/page/view/2026070716550701535"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-02-11",
+    "publisher": "CEO스코어데일리",
+    "title": "오리온홀딩스, 1100원 현금배당…전년比 37% 증가 (오리온 주당 3,500원 포함)",
+    "url": "https://www.ceoscoredaily.com/page/view/2026021117334500479"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-02-05",
+    "publisher": "데일리안",
+    "title": "오리온, 지난해 영업이익 2.7% 증가…해외 법인 고성장",
+    "url": "https://www.dailian.co.kr/news/view/1607107"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026",
+    "publisher": "IB토마토",
+    "title": "오리온, 제과 현금으로 바이오 키워…자본 배분 시험대",
+    "url": "https://newstomato.com/ReadNews.aspx?no=1296200"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-06-29",
+    "publisher": "CEO스코어데일리",
+    "title": "2024년 인수 이어 내달 1250억원 추가 투자…바이오 육성 속도",
+    "url": "https://www.ceoscoredaily.com/page/view/2026062914022530117"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "Overseas capacity expansion is funded by internal cash, with no borrowing, while net cash stays around ₩1.07tn even in the high-capex phase.",
+   "Russia's 3Q26 OP rose 47.9% (high-utilization plant plus wider product range) and China grew double digits across channels. The engine is overseas growth, not dependence on Korea.",
+   "Cocoa fell from above $10,000/t to about $5,200/t, so cost relief is expected from 4Q26, especially in Korea and Vietnam where margins shrank.",
+   "Shareholder returns are becoming institutional: payout ratio up from 26% to 36% in 2025, first interim dividend in 2026, all treasury shares cancelled, and high-dividend-company status for separate dividend taxation.",
+   "Valuation: EV/NOPAT about 7.8x (2026E) and a trailing-12-month dividend yield of about 4.3%. The price does not demand growth."
+  ],
+  "structuralVsCyclical": "Mostly structural. Food demand is defensive and Orion keeps growing volume overseas. The cyclical part is input costs (cocoa above $10,000/t in 1H25, now about $5,200) and FX, which mainly hit margins. Following #410/#411 we do not cap margins at a historical median. Capacity expansion and channel growth are the evidence for the next 1–3 years.",
+  "ticker": "271560.KS",
+  "uncertainty": "No primary source could be accessed: the Orion IR site returned connection errors or 404s, and we could not retrieve the DART report text. Every figure is from the press or a secondary aggregator. The 3Q26 regional figures match across several outlets (one outlet's China OP growth of 0.3% is treated as a typo).\n\nNet cash of ₩1.0661tn is the secondary aggregator's cash + short-term financial assets. Lease liabilities (other financial liabilities: ₩25.2bn current, ₩115.9bn non-current, nature unconfirmed) are not deducted.\n\nControlling-shareholder net income (2025 about ₩383bn, from a broker table) and 3Q26 net income were not confirmed. The size of the LigaChem equity-method loss and whether the extra ₩125bn investment was made are also unconfirmed, with reports conflicting.\n\nThe share count of 39.53m is derived from total dividends ÷ DPS (₩138.4bn/₩3,500, ₩69.18bn/₩1,750). Treasury shares are reported as fully cancelled.\n\nThe 25% tax rate, 2028E OP, multiples and future DPS are analyst assumptions. The 2026E and 2027E OP are Shinhan estimates. Net cash per share is held at the 3Q26 level, which ignores capex, cash build-up and FX.\n\nNOPAT excludes the minority share and the LigaChem stake, so it is neither added to nor subtracted from value. Overseas earnings converted to KRW are FX-sensitive.",
+  "validUntil": "2027-02-28",
+  "versusAlternatives": "vs. KODEX 200 (069500): lookThrough groupWeight is 0.0. Orion's weight in the ETF is small (exact weight not checked), so holding it directly adds new exposure, not overlap. KODEX 200 is heavy in semiconductors, finance and other cyclicals and has high market beta. Orion is a defensive consumer stock with overseas growth and net cash, at about 7–8x EV/NOPAT and a 4%+ yield, so it diversifies the index.\n\nPer #406, being cheap is not enough; it needs an industry reason. Here the reason is overseas structural growth (China, Russia, Vietnam) plus a balance-sheet discount. It is not a value-factor effect.\n\nAgainst Korean food peers (Lotte Wellfood, Nongshim, CJ CheilJedang, etc.), Orion has a mid-teens OP margin, no borrowings, and a higher overseas share. Its higher quality is likely not reflected in its multiple, but peer multiples were not checked from primary sources.\n\nThe downsides versus the ETF are single-name risk, Russia country risk and non-core investment risk. Per the switch-hurdle rule (sell tax 0.20%), the case only beats the ETF if the evidence clearly differs. The fundamentals currently clear that bar, but some core figures are secondary-sourced, so we stay CONDITIONAL."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "priorStatus": "CONDITIONAL",
+  "priorSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "status": "CONDITIONAL",
+  "statusChanged": false,
+  "sufficiency": "PARTIAL_SECONDARY_SOURCES"
+ },
+ "errors": [],
+ "knowledgePackSha256": "5ea2240d466d75229078845d7c376b784ec1f14a88df1de075df03cb2f2094d1",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "asOf": "2026-12-09",
+  "industryMethod": "GENERIC",
+  "industryMethodGuide": "revenue drivers, margin structure, capital intensity, FCF to shareholders, balance sheet",
+  "lookThrough": {
+   "groupWeight": 0.0
+  },
+  "name": "오리온",
+  "priceRef": {
+   "close": 120900.0,
+   "currency": "KRW",
+   "date": "2026-12-09",
+   "source": "naver fchart daily"
+  },
+  "priorDecision": {
+   "action": "OBSERVE_UNTIL_CONDITIONS",
+   "conditions": [
+    "순현금·해외 성장의 공시 원문 확인"
+   ],
+   "falsifiers": [],
+   "level": 2,
+   "status": "CONDITIONAL"
+  },
+  "priorThesis": {
+   "cluster": null,
+   "conditions": [
+    "순현금·해외 성장의 공시 원문 확인"
+   ],
+   "correction": "#424 독립 가설 상한(관찰) 제거. 증거 충분성으로만 판정",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "falsifiers": [],
+   "name": "오리온",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적·순현금"
+   },
+   "priorImplication": "Codex 독립 발견. 해외 성장·순현금 가설; #416 장부에 없음은 모든 신호 탈락을 뜻하지 않음. 기존 실증 기여를 주장하지 않음.",
+   "priorStatus": "THESIS_ONLY",
+   "reviewDepth": "CARRYOVER",
+   "status": "CONDITIONAL",
+   "ticker": "271560.KS",
+   "validUntil": "2027-02-28"
+  },
+  "quant": {
+   "cluster": null,
+   "groupBook": {
+    "action": null,
+    "member": false,
+    "researchSetOnly": null,
+    "route": null
+   },
+   "invalidLegs": [],
+   "legs": [],
+   "mom121": null,
+   "validLegs": []
+  },
+  "region": "KR",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "schema": "analysis-packet-v1",
+  "ticker": "271560.KS",
+  "trigger": "conditional: verify conditions for promotion or demotion"
+ },
+ "packetSha256": "310d5889c5532402b95a22ad3cebd08d041cec6f6da618b007614905dfc35570",
+ "promptSha256": "e275171bd1cd79883a52719a8d41dea3d949c8572357646ed3b2794e4552e45d",
+ "rawResponse": "{\"ticker\":\"271560.KS\",\"name\":\"오리온\",\"asOf\":\"2026-12-09\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":120900,\"currency\":\"KRW\"},\"industryMethod\":\"GENERIC (packaged food/confectionery). The method: regional volume and price drivers, raw-material and energy cost structure, maintenance capex vs. growth capex, FCF to shareholders after dividends, and net cash. Valuation uses EV/NOPAT, i.e. NOPAT per share × multiple + net cash per share. No simple PER comparison.\",\"mechanism\":\"Orion sells snacks, pies and biscuits under branded mass-market products such as Choco Pie, Oh!Gamja and Swing Chips, through a self-run sales network in four countries: Korea, China, Vietnam and Russia. Brand strength plus scale in local production keeps price pass-through high and the operating margin around 16%. Overseas subsidiaries generate cash that comes back to the Korean parent as dividends (₩253.4bn in 2025). The parent uses it for domestic capex and shareholder returns.\",\"chain\":\"Overseas volume and channel growth (China snack stores and e-commerce, Russian chain stores) → capacity bottlenecks (Russian plant running above 100%) → ₩1.153tn of capacity expansion in 2025–2028, funded with no borrowing → sales and OP growth from 2027 → cash from overseas subsidiaries flows to the parent as dividends → payout ratio raised (36.2% in 2025, first interim dividend in 2026) → net cash keeps building. Cost leg: cocoa, oil, energy and logistics prices plus FX (KRW, RUB, CNY, VND) → margins in Korea and Vietnam.\",\"industryStructure\":\"Branded confectionery in each country is an oligopoly built on shelf space, distribution and brand. Orion is the No.1 or No.2 maker of pies and snacks in its markets. Overseas subsidiaries are about 60% of sales by our estimate from the 3Q26 regional figures. Competitors include local and global players (Mondelez, Lotte Wellfood, Nongshim and others). Growth comes from channel shifts (China snack stores and e-commerce, modern trade in Russia and Vietnam) rather than from industry growth.\",\"structuralVsCyclical\":\"Mostly structural. Food demand is defensive and Orion keeps growing volume overseas. The cyclical part is input costs (cocoa above $10,000/t in 1H25, now about $5,200) and FX, which mainly hit margins. Following #410/#411 we do not cap margins at a historical median. Capacity expansion and channel growth are the evidence for the next 1–3 years.\",\"currentState\":\"3Q26 consolidated: sales ₩922.7bn (+11.3% YoY), OP ₩150.9bn (+9.4%), OP margin about 16.4%. 9M26 cumulative: sales ₩2.7467tn (+14.1%), OP ₩448.9bn (+14.9%). By country in 3Q26:\\n- China: sales ₩384.0bn (+13.8%), OP ₩73.2bn (+9.3%)\\n- Russia: sales ₩109.2bn (+22%), OP ₩17.3bn (+47.9%)\\n- Vietnam: sales ₩130.6bn (+8.4%), OP ₩21.1bn (−0.8%)\\n- Korea: sales ₩296.6bn (+4.9%), OP ₩40.3bn (−4.3%)\\nKorea and Vietnam margins were squeezed by energy, raw-material and logistics costs. 2025 full year: sales ₩3.3324tn, OP ₩558.2bn. Controlling-shareholder net income was about ₩383bn per a secondary broker table, below 2024. The LigaChem Bio equity-method loss is a likely cause but this is unconfirmed. Balance sheet at 2026-09 (consolidated, via a secondary aggregator of filed data):\\n- cash ₩355.9bn + short-term financial assets ₩710.2bn = about ₩1.0661tn\\n- short- and long-term borrowings and bonds: 0\\n- So net cash is about ₩1.07tn, roughly 22% of market cap (about ₩4.78tn).\\nIt was ₩1.3124tn at end-2025. The decrease reflects capex (₩168.6bn of PP&E acquisitions in 1H26 alone) and dividends. Lease liabilities were not confirmed.\",\"shareholderCash\":{\"metric\":\"Cash dividends per common share paid in the last 12 months (2025 year-end DPS ₩3,500 + 2026 interim DPS ₩1,750)\",\"annualValue\":5250,\"unit\":\"KRW/share\",\"basis\":\"The 2025 year-end dividend was ₩3,500 (total ₩138.4bn, consolidated payout ratio 36%). The 2026 first interim dividend was ₩1,750 (total ₩69.18bn, paid 2026-08-06). Because the interim dividend is new, the last 12 months include an extra payment. The underlying annual run-rate is likely ₩4,500–5,500 for FY2026, but the year-end DPS is not yet announced. OCF is not shareholder cash (#413): OCF was ₩820.9bn from 2025 to 1H26, but ₩320.0bn of that went to asset purchases, and about ₩830bn of the investment plan remains through 2028. Separately, the LigaChem stake (₩548.5bn, 25.73%, held via HK subsidiary PAN ORION) and reports of a further ₩125bn in 2026 compete with dividends for the same cash. Minority interests are small: ₩102.6bn of equity.\"},\"priceRequires\":\"At ₩120,900, market cap is about ₩4.78tn and EV after net cash is about ₩3.71tn. Using broker 2026E OP of ₩632.7bn and an assumed 25% tax rate, NOPAT is about ₩474.5bn. EV/NOPAT is therefore about 7.8x, a NOPAT yield of about 12.8%. That is about 7.1x on 2027E OP of ₩694bn. The price is justified if OP merely stays at today's level and stops growing, and net cash is not wasted. It does not require growth from overseas capacity expansion.\",\"expectationGap\":\"Brokers' 6-month average target is about ₩176,000 (Shinhan ₩160,000, Kiwoom ₩155,000, the lowest). The market appears to discount:\\n(1) country risk in Russia (sanctions, RUB, repatriation) and China;\\n(2) the capex cycle depressing FCF;\\n(3) a capital-allocation discount from non-core spending such as LigaChem Bio and the group's bid for JoongAng Ilbo;\\n(4) KRW strength.\\nWe see the gap as follows. Capex is funded with no borrowing, and net cash is still about ₩1.07tn while capex is high. Cocoa costs fall from 4Q26, and new lines start in 2027, so OP can grow again. If both happen, the 7–8x EV/NOPAT is likely an overly large discount. However, capital allocation (bio investment) is the key variable that can keep the discount in place.\",\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"2028E NOPAT per share (consolidated OP × (1−25%) / 39.53m shares; excludes minority interests and equity-method gains/losses)\",\"metricValue\":11384,\"multiple\":6.5,\"netCashPerShare\":26970,\"cumulativeDistributionsPerShare\":9000,\"impliedPrice\":100966,\"impliedTotalReturn\":-0.0904,\"assumptions\":\"2028E OP ₩600bn, below the 2026E level. Causes: price competition in China channels, RUB depreciation or sanctions, energy and raw-material costs persisting in Korea and Vietnam. EV/NOPAT falls to 6.5x as the capital-allocation discount widens with more bio and M&A spending. Net cash is held at the 3Q26 level, with capex and cash generation assumed to offset each other. Distributions cover four payments: 2026 final ₩2,750 + 2027 interim ₩1,750 + 2027 final ₩2,750 + 2028 interim ₩1,750.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"2028E NOPAT per share (consolidated OP × (1−25%) / 39.53m shares; excludes minority interests and equity-method gains/losses)\",\"metricValue\":14230,\"multiple\":8.0,\"netCashPerShare\":26970,\"cumulativeDistributionsPerShare\":10000,\"impliedPrice\":140810,\"impliedTotalReturn\":0.2474,\"assumptions\":\"2028E OP ₩750bn, about +8% on Shinhan's 2027E ₩694bn. Russian and Chinese capacity comes online in 2027, and cocoa costs normalize. The multiple stays near today's 7.8x on 2026E, with no rerating. Net cash is held at the 3Q26 level. Distributions: 2026 final ₩3,000 + 2027 interim ₩2,000 + 2027 final ₩3,000 + 2028 interim ₩2,000. This is consistent with the stated plan to raise the payout gradually, about 40% in 2027.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"2028E NOPAT per share (consolidated OP × (1−25%) / 39.53m shares; excludes minority interests and equity-method gains/losses)\",\"metricValue\":15748,\"multiple\":10.0,\"netCashPerShare\":26970,\"cumulativeDistributionsPerShare\":11500,\"impliedPrice\":184450,\"impliedTotalReturn\":0.6207,\"assumptions\":\"2028E OP ₩830bn. Russia keeps growing above 20%, China grows in the low teens, new Vietnamese plants run at full capacity, and Korea's integrated plant improves efficiency. Non-core investment stops and the payout ratio goes above 40%. That easing of the capital-allocation discount lifts EV/NOPAT to 10x. Distributions: 2026 final ₩3,500 + 2027 interim ₩2,250 + 2027 final ₩3,500 + 2028 interim ₩2,250.\"}],\"horizonView\":{\"6\":\"4Q26 results and the 2026 year-end DPS (Feb 2027) are the first check. The question is whether lower cocoa costs show up as margin recovery in Korea and Vietnam. Price direction is used only as context (#408) and not for timing.\",\"12\":\"New lines start in 2027: the Chinese snack plant in 1H27 and Vietnam's Hanoi plant 3. Whether 2027 OP of about ₩694bn (+9.7%) is achievable will be checked. We also check whether capex peaks while net cash stays above ₩1tn.\",\"24\":\"Base case: the integrated Jincheon plant and Russian plant 3 are completed (end-2027) and drive 2028 OP growth. Total return about +25%, with distributions about 8% of the current price.\",\"36\":\"Investment cycle ends (the plan runs to 2028) → capex normalizes → FCF increases → room to raise the payout or buy back shares. Whether bio and M&A spending absorbs that room is the biggest swing variable.\",\"60\":\"Long-run value depends on (1) whether overseas growth in China, Russia, Vietnam and India continues and (2) whether net cash goes to shareholders or to non-core assets. Russia country risk is a constant tail risk.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"Consolidated net cash (cash and equivalents + short-term financial assets − borrowings − bonds)\",\"comparator\":\"<\",\"threshold\":800000000000,\"unit\":\"KRW\",\"source\":\"DART quarterly/annual report, consolidated statement of financial position\",\"checkAt\":\"2027-03 (FY2026 annual report), then each quarterly report\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1066110000000,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-16\"},{\"id\":\"F2\",\"metric\":\"Consolidated quarterly operating profit growth YoY\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"%\",\"source\":\"Orion consolidated earnings disclosure (DART fair-disclosure filing)\",\"checkAt\":\"2027-02 (4Q26)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":9.4,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-16\"},{\"id\":\"F3\",\"metric\":\"Combined China + Russia subsidiary quarterly sales growth YoY (KRW basis)\",\"comparator\":\"<\",\"threshold\":5,\"unit\":\"%\",\"source\":\"Orion earnings disclosure, regional figures\",\"checkAt\":\"2027-02 (4Q26), then quarterly\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":\"China +13.8%, Russia +22.0% (combined about +15.6%, our calculation)\",\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-16\"},{\"id\":\"F4\",\"metric\":\"Consolidated quarterly operating margin\",\"comparator\":\"<\",\"threshold\":14,\"unit\":\"%\",\"source\":\"Orion consolidated earnings disclosure\",\"checkAt\":\"2027-02 (4Q26)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":16.35,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-16\"},{\"id\":\"F5\",\"metric\":\"Cumulative new outlay on non-core assets (bio, media and other M&A/equity investments) over 12 months\",\"comparator\":\">\",\"threshold\":200000000000,\"unit\":\"KRW\",\"source\":\"DART filings (equity acquisition decisions, capital increases), cash-flow statement\",\"checkAt\":\"Every filing; full review 2027-03\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":\"Media reported a planned additional ₩125bn investment in LigaChem Bio in 2026; the company is also quoted as having no further plan. Not confirmed from filings.\",\"observedPeriodEnd\":\"2026-06-30\",\"observedDisclosedOn\":\"2026-06-29\"},{\"id\":\"F6\",\"metric\":\"FY2026 total DPS (interim + year-end)\",\"comparator\":\"<\",\"threshold\":3500,\"unit\":\"KRW/share\",\"source\":\"DART cash dividend decision filing\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":\"Interim ₩1,750 paid; year-end not yet announced\",\"observedPeriodEnd\":\"2026-06-30\",\"observedDisclosedOn\":\"2026-07-06\"},{\"id\":\"F7\",\"metric\":\"Non-unqualified audit opinion, restatement of results, or accounting/governance reliability event\",\"comparator\":\"==\",\"threshold\":\"occurs\",\"unit\":\"event\",\"source\":\"DART audit report, restatement and inquiry filings\",\"checkAt\":\"2027-03 (FY2026 audit report)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"WITHDRAW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"Overseas capacity expansion is funded by internal cash, with no borrowing, while net cash stays around ₩1.07tn even in the high-capex phase.\",\"Russia's 3Q26 OP rose 47.9% (high-utilization plant plus wider product range) and China grew double digits across channels. The engine is overseas growth, not dependence on Korea.\",\"Cocoa fell from above $10,000/t to about $5,200/t, so cost relief is expected from 4Q26, especially in Korea and Vietnam where margins shrank.\",\"Shareholder returns are becoming institutional: payout ratio up from 26% to 36% in 2025, first interim dividend in 2026, all treasury shares cancelled, and high-dividend-company status for separate dividend taxation.\",\"Valuation: EV/NOPAT about 7.8x (2026E) and a trailing-12-month dividend yield of about 4.3%. The price does not demand growth.\"],\"risks\":[\"Capital allocation: the operating company's cash keeps flowing to the loss-making LigaChem Bio (stake bought for ₩548.5bn, reported 2025 net loss ₩91.6bn) or to group-level M&A (JoongAng Ilbo). Shareholders, including activists, have demanded disclosure of investment criteria.\",\"Russia: sanctions, RUB depreciation, and limits on repatriating dividends or capital. ₩250bn is being invested in Russian plant 3.\",\"China: price competition in snack-store and e-commerce channels and weaker consumption could slow growth.\",\"FX translation: KRW strength reduces overseas earnings in KRW (Kiwoom names this as a headwind).\",\"Capex peak (about ₩830bn remaining through 2028) depresses FCF, and new capacity may run at low utilization early.\",\"Raw materials and energy: a rebound in cocoa, sugar, oils or energy, including from a prolonged Middle East war, would squeeze Korean and Vietnamese margins again.\"],\"versusAlternatives\":\"vs. KODEX 200 (069500): lookThrough groupWeight is 0.0. Orion's weight in the ETF is small (exact weight not checked), so holding it directly adds new exposure, not overlap. KODEX 200 is heavy in semiconductors, finance and other cyclicals and has high market beta. Orion is a defensive consumer stock with overseas growth and net cash, at about 7–8x EV/NOPAT and a 4%+ yield, so it diversifies the index.\\n\\nPer #406, being cheap is not enough; it needs an industry reason. Here the reason is overseas structural growth (China, Russia, Vietnam) plus a balance-sheet discount. It is not a value-factor effect.\\n\\nAgainst Korean food peers (Lotte Wellfood, Nongshim, CJ CheilJedang, etc.), Orion has a mid-teens OP margin, no borrowings, and a higher overseas share. Its higher quality is likely not reflected in its multiple, but peer multiples were not checked from primary sources.\\n\\nThe downsides versus the ETF are single-name risk, Russia country risk and non-core investment risk. Per the switch-hurdle rule (sell tax 0.20%), the case only beats the ETF if the evidence clearly differs. The fundamentals currently clear that bar, but some core figures are secondary-sourced, so we stay CONDITIONAL.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[\"Confirm 2026-09 consolidated cash, short-term financial assets, borrowings and lease liabilities from the DART 3Q26 report (the secondary aggregator shows ₩1.0661tn and zero borrowings).\",\"Confirm 3Q26 and 9M26 regional sales and OP and controlling-shareholder net income from Orion's own earnings release.\",\"Confirm from filings whether the extra LigaChem Bio investment (reported ₩125bn) was made, its amount, and the equity-method loss.\"],\"cluster\":null,\"horizon\":\"24M\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02\",\"event\":\"4Q26/FY2026 results, year-end dividend decision, year-end net cash\"},\"sources\":[{\"title\":\"오리온, 3분기 매출·영업익 동반 성장…중국·러시아 선전 견인\",\"url\":\"https://dealsite.co.kr/articles/172907\",\"publisher\":\"딜사이트\",\"published\":\"2026-11-16\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"오리온, 3분기 해외 성장세 힘입어 매출·영업익 동반 상승\",\"url\":\"https://zdnet.co.kr/view/?no=20261116160815\",\"publisher\":\"ZDNet Korea\",\"published\":\"2026-11-16\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"오리온, 3분기 영업익 1509억원···전년比 9.4%↑\",\"url\":\"https://www.seoulfn.com/news/articleView.html?idxno=642987\",\"publisher\":\"서울파이낸스\",\"published\":\"2026-11-16\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[오리온 톺아보기] 1.2조 투자 본궤도…해외서 번 돈으로 '무차입' 증설\",\"url\":\"https://dealsite.co.kr/articles/171010\",\"publisher\":\"딜사이트\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"오리온(271560) 재무상태표 (DART 기반 집계)\",\"url\":\"https://www.valueline.co.kr/finance/balancesheet/271560\",\"publisher\":\"밸류라인\",\"published\":\"2026-11\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"오리온, 글로벌 수요 힘입어 전 지역 증설…목표가 16만원\",\"url\":\"https://www.fnnews.com/news/202611230837509904\",\"publisher\":\"파이낸셜뉴스\",\"published\":\"2026-11-23\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"[리포트 브리핑] 오리온, '탄탄한 펀더멘탈' 목표가 155,000원 - 키움증권\",\"url\":\"https://news.nate.com/view/20261118n17259\",\"publisher\":\"네이트뉴스(키움증권 리포트 요약)\",\"published\":\"2026-11-18\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"오리온, 해외서 벌어 7000억 국내 환류…진천 투자·주주환원 힘 보탠다\",\"url\":\"https://news.nate.com/view/20261117n02507\",\"publisher\":\"네이트뉴스\",\"published\":\"2026-11-17\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"오리온 3분기 실적 개선…해외 법인 성장·생산시설 투자 병행\",\"url\":\"https://www.lcnews.co.kr/news/articleView.html?idxno=211477\",\"publisher\":\"라이센스뉴스\",\"published\":\"2026-11-16\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"오리온·오리온홀딩스, 창사 이래 첫 중간배당\",\"url\":\"https://m.ceoscoredaily.com/page/view/2026070716550701535\",\"publisher\":\"CEO스코어데일리\",\"published\":\"2026-07-07\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"오리온홀딩스, 1100원 현금배당…전년比 37% 증가 (오리온 주당 3,500원 포함)\",\"url\":\"https://www.ceoscoredaily.com/page/view/2026021117334500479\",\"publisher\":\"CEO스코어데일리\",\"published\":\"2026-02-11\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"오리온, 지난해 영업이익 2.7% 증가…해외 법인 고성장\",\"url\":\"https://www.dailian.co.kr/news/view/1607107\",\"publisher\":\"데일리안\",\"published\":\"2026-02-05\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"오리온, 제과 현금으로 바이오 키워…자본 배분 시험대\",\"url\":\"https://newstomato.com/ReadNews.aspx?no=1296200\",\"publisher\":\"IB토마토\",\"published\":\"2026\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"2024년 인수 이어 내달 1250억원 추가 투자…바이오 육성 속도\",\"url\":\"https://www.ceoscoredaily.com/page/view/2026062914022530117\",\"publisher\":\"CEO스코어데일리\",\"published\":\"2026-06-29\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"No primary source could be accessed: the Orion IR site returned connection errors or 404s, and we could not retrieve the DART report text. Every figure is from the press or a secondary aggregator. The 3Q26 regional figures match across several outlets (one outlet's China OP growth of 0.3% is treated as a typo).\\n\\nNet cash of ₩1.0661tn is the secondary aggregator's cash + short-term financial assets. Lease liabilities (other financial liabilities: ₩25.2bn current, ₩115.9bn non-current, nature unconfirmed) are not deducted.\\n\\nControlling-shareholder net income (2025 about ₩383bn, from a broker table) and 3Q26 net income were not confirmed. The size of the LigaChem equity-method loss and whether the extra ₩125bn investment was made are also unconfirmed, with reports conflicting.\\n\\nThe share count of 39.53m is derived from total dividends ÷ DPS (₩138.4bn/₩3,500, ₩69.18bn/₩1,750). Treasury shares are reported as fully cancelled.\\n\\nThe 25% tax rate, 2028E OP, multiples and future DPS are analyst assumptions. The 2026E and 2027E OP are Shinhan estimates. Net cash per share is held at the 3Q26 level, which ignores capex, cash build-up and FX.\\n\\nNOPAT excludes the minority share and the LigaChem stake, so it is neither added to nor subtracted from value. Overseas earnings converted to KRW are FX-sensitive.\",\"changesVsPrior\":\"Status stays CONDITIONAL and evidence remains PARTIAL_SECONDARY_SOURCES. The prior condition ('confirm net cash and overseas growth from the filings themselves') has moved forward only through secondary sources. Net cash was quantified at about ₩1.07tn (3Q26) with zero borrowings. Overseas growth was quantified: 3Q26 China +13.8%, Russia +22%, 9M OP +14.9%.\\n\\nThe priorThesis had no falsifiers, so we added F1–F7 as observable thresholds. Current observations do not cross any threshold.\\n\\nNew evidence: the investment plan (₩1.153tn, about ₩830bn remaining) and higher shareholder returns (payout ratio 36%, first interim dividend).\\n\\nNew main risk: capital allocation to LigaChem Bio and group M&A. This was not explicit in the prior thesis.\\n\\nPer #400/#403, the case does not claim validated factor alpha. It is not a market-timing view (#415).\\n\\nThe conditions are narrowed to three items: DART balance-sheet text, IR regional figures, and LigaChem investment status. If these are confirmed from primary sources and F1–F7 hold, the name can move to SUPPORT.\"}",
+ "rawResponseSha256": "1ac09bc723f610fae04e699c25f0240685c331a374ce47fec40bc6a32c69d1c4",
+ "runner": "claude-cli headless, web tools only, turns=18, reportedCostUsd=0.7320032",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T10:19:02+00:00",
+ "ticker": "271560.KS",
+ "valid": true
+}

@@ -1,0 +1,557 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "세트 출시와 협업 IP → Magic 판매량·채널 확대(Q3 Magic 매출 $616.1M, +34%) → Wizards 매출 +31%(Q3) → 부문 영업이익 $367.4M(마진 49.2%) → 9M 영업현금흐름 $907.3M(+85%). 여기서 설비투자 $70.7M과 소프트웨어 개발 $77.8M을 빼면 9M FCF는 약 $758.8M이다 → 배당 $296.1M + 자사주 $149.3M(2026 목표를 $200M에서 $400M으로 상향) + 부채 감축 $226M. 사슬의 각 단계는 8-K·10-Q로 확인했다.",
+  "changesVsPrior": "이전 판단은 없다(priorThesis null, priorDecision GROUP_ONLY). 새 분석의 결론은 GROUP_ONLY 유지다. SPMO·복제 바스켓으로 간접 보유하는 것을 넘어서 단독 비중을 둘 근거가 없다(PRICE_UNATTRACTIVE). 이번 수정에서 바뀐 것: 날짜를 확정할 수 없는 Seeking Alpha 원천을 뺐고, 그 원천의 14.65배가 HAS 5년 평균이 아니라 섹터 중앙값이었던 오독을 바로잡았다. 이에 따라 base 배수를 15배에서 16배로 올렸다. EPS가 이미 정상화돼 있으므로 배수를 크게 깎으면 사이클을 두 번 반영하게 된다. 그 결과 base 수익은 +7.0%에서 +13.8%로 바뀌었다. 여전히 SPY 가정치(+17%)보다 낮고 하방(-35%)이 크므로 status는 유지한다.",
+  "cluster": "US_CONSUMER_GAMING_IP",
+  "conditions": [
+   {
+    "by": "2027-02",
+    "text": "FY2025 연간 수치(조정 EPS $5.54, OCF $893M, 조정 영업이익 $1,140M)는 Hasbro 보도자료를 인용한 검색 요약으로만 확인했다. 원문 페이지는 403으로 막혔다. FY2025 10-K로 다시 확인해야 한다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02",
+    "text": "2026년 만기 채권의 정확한 만기월과 단기투자 $576.2M의 상환 매칭은 10-Q 발췌에서 확인하지 못했다. 경영진 발언(11월 만기 매칭)은 2차 원천이다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02",
+    "text": "Q4 2026 실적과 2027 가이던스(조정 EPS·Wizards 마진·자사주 계획) 발표",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-08",
+    "text": "Exodus 출시(2027-04-07)와 초기 판매 및 상각 규모",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 17.2,
+   "metric": "조정 희석 EPS (forward NTM)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 7.0,
+   "requiredToMatchEtf": "SPY가 24개월간 연 8% 안팎(누적 약 17%)을 낸다는 것은 분석가 가정이다. 그만큼 벌려면 2028-12 주가가 약 $135(= 120.2 × 1.17 − 누적배당 5.60)여야 한다. 기준 시나리오 배수 16배라면 FY2029 조정 EPS가 약 $8.45여야 하고, 이는 FY2027 $7.0에서 연 약 10% 성장이다. 지금 배수 17.2배가 유지되면 약 $7.85(연 약 6%)면 된다. 즉 지금 가격은 배수가 크게 줄지 않는다는 전제를 깔고 있고, 배수가 조금만 줄어도 Magic이 2027~29년 두 자릿수 가까이 성장해야 SPY와 같아진다."
+  },
+  "currentState": "Q3 2026(2026-10-20 발표): 매출 $1,595.3M(+15%), 조정 영업이익 $541.2M(+52%), 조정 EPS $2.90. 9M 조정 EPS는 $5.65다. FY2026 가이던스는 고정환율 매출 +7~9%, 조정 영업이익률 27~28%, 조정 EBITDA $1.575~1.625B로 상향됐다. 9월 말 현금 $850.7M과 단기투자 $576.2M, 총부채 $3,510.3M으로 순부채는 약 $2.08B, 조정 EBITDA 대비 약 1.3배다. 보통주는 139.86M주(2026-10-23), Q3 희석 주식 수는 142.5M이다. 분기 배당은 $0.70이다. 2025년에는 영업권 손상 $1,021.9M으로 GAAP 순손실을 냈고, 그 결과 자기자본이 줄어 있다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "9M 주식보상은 $68.5M(전년 $55.5M)이다. 희석 주식 수 142.5M과 보통주 139.86M의 차이(약 2%)가 희석분이다. 2026 자사주 $400M을 $120에 사면 약 3.3M주, 2.4%를 줄여 희석을 상쇄하고 남는다. 재투자는 설비투자와 디지털 게임 개발 자본화(9M $77.8M)다. 2027년에는 Exodus 자본화 비용이 상각돼 매출원가로 들어가고 조정 EBITDA에서 가산되지 않는다. 경영진은 2028년까지 디지털 개발 설비투자를 20~25% 줄인다고 했다. 2026년 Q3에 2028년 이후 타이틀을 취소하면서 $56.4M을 손상 처리했다. 부채 만기는 2026~2044년에 분산돼 있고, 단기투자 $576.2M은 가까운 만기 상환용으로 보인다.",
+  "discovery": {
+   "routes": [
+    "US_MOMENTUM",
+    "US_PROFITABILITY"
+   ],
+   "whyDiscovered": "모멘텀: 12-1 수익률 49.4%(시장 78백분위, 산업 93백분위)는 대부분 Q2·Q3 연속 실적 상회와 가이던스 상향에 대한 공시 후 반응이다(Q3 발표일 +8.7~11%). Q3 상회에는 관세 환급(일회성)과 Magic 출하 앞당김(타이밍)이 섞여 있다. 수익성: OP/BE 1.98(시장·산업 100백분위)은 자기자본이 작아서 생긴 숫자다. 2025년 영업권 손상 $1,021.9M과 GAAP 순손실로 장부 자기자본이 줄어 분모가 작아졌다. 영업이익 수준 자체는 높지만(조정 영업이익률 27~28% 가이던스), 이 비율을 다른 회사와 비교 가능한 수익성 순위로 읽으면 안 된다. 정량 순위는 분석할 이유일 뿐이다."
+  },
+  "evidenceSufficiency": "SUFFICIENT",
+  "expectationGap": "시장과 다르게 볼 근거는 작다. 상방은 Magic이 2027년에도 두 자릿수로 성장하거나 Exodus가 흥행하는 경우다. 하방은 협업 세트 수요가 정상화되면서 Wizards 매출이 줄고 마진이 high-30s 아래로 떨어지는 경우다. consensus FY2027 EPS(약 $6.9~7.0)가 FY2026 추정치(약 $7.0, 관세 환급 약 $0.3 포함)와 비슷하므로, 시장은 이미 2027년 이익 정체를 예상하고 있다. 우리 판단과 시장 사이에 체계적인 차이는 확인하지 못했다.",
+  "falsifiers": [
+   {
+    "checkAt": "2028-02",
+    "comparator": "<",
+    "id": "F1_WIZARDS_REV_FY2027",
+    "metric": "Wizards of the Coast & Digital Gaming 부문 매출 전년 대비 증감률 (FY2027)",
+    "observed": 28,
+    "observedDisclosedOn": "2026-10-20",
+    "observedPeriodEnd": "2026-09-27",
+    "onCross": "REVIEW",
+    "source": "Hasbro FY2027 10-K / Q4 2027 8-K",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2028-02",
+    "comparator": "<",
+    "id": "F2_WIZARDS_MARGIN_FY2027",
+    "metric": "Wizards of the Coast & Digital Gaming 부문 영업이익률 (FY2027)",
+    "observed": 46.9,
+    "observedDisclosedOn": "2026-10-20",
+    "observedPeriodEnd": "2026-09-27",
+    "onCross": "REVIEW",
+    "source": "Hasbro 10-K 부문 공시",
+    "threshold": 35,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2028-02",
+    "comparator": "<",
+    "id": "F3_ADJ_EPS_FY2027",
+    "metric": "조정 희석 EPS (FY2027)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Hasbro Q4 2027 8-K",
+    "threshold": 6.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD/share"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": ">",
+    "id": "F4_NET_LEVERAGE",
+    "metric": "순부채 / 조정 EBITDA (연말)",
+    "observed": 1.3,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-27",
+    "onCross": "REVIEW",
+    "source": "Hasbro 10-Q/10-K 재무상태표 + 조정 EBITDA 공시",
+    "threshold": 2.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "x"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "F5_CP_MARGIN_FY2026",
+    "metric": "Consumer Products 조정 영업이익률 (FY2026, 관세 환급 포함)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Hasbro Q4 2026 8-K",
+    "threshold": 8,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "Exodus 출시(2027-04-07)와 Q2 2027 상각 집중(약 65%)을 거쳐 이익의 질이 드러난다. Magic이 1Q 2027에 반등하는지가 핵심이다.",
+   "24": "기준 기간이다. 기준 시나리오는 누적 +13.8%로 SPY 가정치(누적 약 17%)에 못 미친다. 현재 배수가 유지될 때만 SPY를 조금 넘는다.",
+   "36": "디지털 설비투자 감소로 FCF가 개선되고 레버리지가 1배 수준으로 내려가면 배당 인상 여력이 생긴다. 다만 기간이 길수록 Magic 협업 사이클이 꺾일 위험도 커진다.",
+   "6": "Q4 2026에는 Magic 출하 앞당김(약 $40M)이 되돌려지고, Consumer Products는 판촉 탓에 약하다. 2027 가이던스(2027-02 예정)에 Exodus 상각과 관세 환급 소멸이 반영되면 EPS가 정체돼 보일 수 있다. 모멘텀 외에는 기대 수익의 근거가 약하다.",
+   "60": "Magic 플레이어 기반이 구조적으로 넓어졌다면 복리 성장이 가능하다. 그러나 완구 부문의 저성장과 디지털 히트 의존 때문에 장기 판단의 신뢰도는 낮다."
+  },
+  "industryMethod": "CONSUMER: 부문별로 나눠 본다. Wizards of the Coast & Digital Gaming은 고마진 IP·수집형 카드게임이고, Consumer Products는 저마진 완구, Entertainment는 라이선스다. 각 부문의 수량 대 가격, 마진, 정상화 마진, 배당·자사주, 순부채를 본다. 평가는 forward 조정 희석 EPS × forward P/E로 한다. 레버리지는 EPS에 이자비용으로 이미 들어가 있으므로 순현금/주를 따로 더하지 않는다.",
+  "industryStructure": "수집형 카드게임 시장에서 Magic은 Pokémon TCG와 함께 과점 IP다. 장기 플레이어 기반, 백리스트 판매, 조직 플레이 네트워크가 진입장벽이다. 완구(Consumer Products)는 Mattel 등과 경쟁하는 소매 주도 산업이고, 소매 재고·관세·판촉에 노출돼 마진이 한 자릿수다. 디지털 게임은 Monopoly GO! 로열티가 안정적이지만, 자체 개발(Exodus 2027-04-07, Warlock 2027 하반기)은 히트 의존 투자다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "currentImplied를 NTM(FY2027) 조정 EPS $7.0 기준 17.2배로 계산했고, SPY와 같은 수익에 필요한 FY2029 EPS를 배수별로 역산했다(16배 $8.45, 17.2배 $7.85). 같은 정의의 역사 범위는 asOf 이전 원천으로 확인하지 못해, 배수는 가설로 두고 그 사실을 표시했다. OCF/P 8.2%에는 운전자본 개선(9M OCF +85%)과 관세 환급이 섞여 있어 경상 현금 수익률로 쓰지 않았다. B/M은 손상 후 자기자본이라 의미가 없어 쓰지 않았다. 동일 산업 안에서 싸 보이는 순위로 고르지 말라는 실패 조건(#406)에 따라 가치 지표만으로 비중을 주지 않았다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "현재 수준이 미래 수준이 아니라는 범위 조건을 적용했다. 2026년 Wizards 마진(9M 46.9%)이 경영진이 말한 지속 가능 범위(high-30s~low-40s)보다 높으므로 cyclePosition을 ABOVE_MID로 두고, 2027~29년 EPS를 정상화 마진으로 잡았다. 수익성 사슬(세트·채널 → 매출 → 마진 → OCF → 배당·자사주·부채 감축)은 8-K·10-Q로 확인했다. OP/BE 1.98은 손상으로 줄어든 분모 효과라 근거에서 뺐다. falsifier F2(Wizards 마진 < 35%)를 추가했다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "NOT_DECISIVE",
+    "how": "12-1 수익률 +49%는 공시 이후의 반응(Q2·Q3 beat)으로 설명된다. 공시되지 않은 정보를 가격이 먼저 반영했다는 증거는 찾지 못했다. 근거가 검증된 범위는 시가총액 가중 SPMO 형태이고, HAS는 이미 복제 바스켓에 0.13% 들어 있다. 그래서 모멘텀을 단독 보유 근거로 쓰지 않았다. Q4 출하 되돌림과 2027 상각 때문에 6개월 전망을 낮게 봤다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "기준 시나리오 수익(+13.8%)이 배수 확대에서 나오는지 점검했다. 기준 시나리오는 17.2배에서 16배로 배수가 줄어든다고 가정하므로, 수익은 전부 EPS 성장과 배당에서 나오고 배수 확대분(rerating ×0.5 할인 대상)은 0이다. 입력 사실은 8-K·10-Q 원문으로 확인했다. 2차 원천의 배수 수치(14.65배)가 실제로는 섹터 중앙값이었음을 찾아 이번 수정에서 바로잡았는데, 이는 이 항목의 실패 조건('2차 원천 입력 사실 오류')에 해당한다. 확인하지 못한 FY2025 수치와 채권 만기는 FACT_VERIFICATION 조건으로 남겼다. 기준 시나리오는 기대값이 아니라 가장 가능성 높은 경로의 서술이다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "이익 증가는 거의 전부 Magic: The Gathering에서 나온다. 출시 세트 수와 Universes Beyond 협업(The Hobbit, Marvel, Star Trek)이 신규 플레이어와 판매 채널을 넓혔다(WPN 매장 약 +38%, 대형 유통 매장 수 약 +28%, 조직 플레이 참여 +40% 이상). 그 결과 Wizards 매출이 늘었다(9M 2026 $1,993.0M, +28%). Wizards는 영업이익률이 매우 높아(9M 46.9%, Q3 49.2%) 매출 증가가 그대로 이익으로 이어진다. Consumer Products는 매출 +3%로 정체돼 있고, 9M 조정 영업이익률 7.7%도 관세 환급 $48M이 포함된 값이다.",
+  "name": "Hasbro",
+  "nextEvent": {
+   "date": "2027-02",
+   "event": "Q4·FY2026 실적과 2027 가이던스 발표(정확한 날짜는 미확정, 2차 원천은 2/9 또는 2/16)"
+  },
+  "peerComparison": "Mattel(MAT)과 같은 지표로 비교했다. 2026 가이던스 기준 매출 성장은 Hasbro 고정환율 +7~9%, Mattel +1~4%다. 조정 영업이익률은 Hasbro 27~28%, Mattel 약 10%(조정 영업이익 $500~570M, 관세 환급 제외)다. 두 회사 모두 관세 환급을 받았다(HAS 약 $55M, MAT $88M). 완구만 비교하면 Hasbro Consumer Products 마진(8~10% 가이던스, 환급 포함)은 Mattel과 비슷하거나 낮다. Hasbro가 나은 이유는 전적으로 Wizards(Magic)의 고마진 IP 사업이다. Mattel은 Q3에 POS 둔화로 가이던스를 낮췄다. 이는 Hasbro 완구 부문에도 위험 신호지만, Hasbro 이익의 대부분은 Wizards에서 나온다. Mattel의 현재 forward P/E는 확인하지 못해 배수 비교는 하지 않았다.",
+  "priceRef": {
+   "close": 120.2,
+   "currency": "USD",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "$120.2는 2027년 consensus 조정 EPS 약 $7.0의 17.2배다. 이 consensus에는 관세 환급이 없고 Exodus 상각이 들어 있다. 따라서 가격은 2026년의 Magic 매출 수준이 꺼지지 않고 2027년에도 성장한다는 것(경영진 안내: Magic 한 자릿수 중후반 성장)과, 2028년 디지털 개발 설비투자가 20~25% 줄어 FCF가 개선된다는 것을 이미 반영하고 있다. 이 배수가 HAS의 역사적 forward 배수 범위에서 어디인지는 asOf 이전 날짜가 확정된 원천으로 확인하지 못했다(uncertainty 참조).",
+  "risks": [
+   "협업 세트 중심의 수집 수요가 꺾이는 것. 2022~23년 과잉 출하 뒤 조정이 있었다.",
+   "2026년 이익에 관세 환급(약 $54.5M)과 출하 앞당김이 섞여 있어, 2026년을 기준으로 보면 이익이 실제보다 높아 보인다.",
+   "Exodus·Warlock은 히트 의존 투자다. 2026년에 $56.4M 손상을 낸 전례가 있다.",
+   "Mattel이 Q3에 POS 둔화로 가이던스를 낮췄다. 완구 소매 수요 둔화가 Hasbro Consumer Products에도 번질 수 있다.",
+   "관세 정책이 바뀔 수 있다. 현재 가이던스는 중국 관세율 12.5%를 가정한다.",
+   "네트워크 침입 사고 비용 $11.8M이 발생했고 보험 회수가 없다(10-Q).",
+   "Wizards 사장이 교체됐다(Dan Ayoub, 2026-11-02 취임)."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "협업 세트 수요가 정상화돼(2022~23년 전례) Magic 매출이 2026년 대비 10~15% 줄고, Wizards 마진이 30%대 중반으로 내려간다. Exodus 흥행에 실패하고, Consumer Products는 소매 둔화(Mattel의 Q3 가이던스 하향과 같은 신호)로 마진이 한 자릿수 초중반이다. 자사주 매입이 주식 수를 줄여 일부 상쇄한다. 배당 $0.70 × 8회는 유지한다.",
+    "cumulativeDistributionsPerShare": 5.6,
+    "horizonMonths": 24,
+    "impliedPrice": 72.0,
+    "impliedTotalReturn": -0.354,
+    "metric": "조정 희석 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 6.0,
+    "multiple": 12.0,
+    "multipleBasis": "ANALYST_HYPOTHESIS: 이익이 줄어드는 소비재·완구 기업에 붙는 forward P/E 하단으로 잡았고, 현재 17.2배보다 약 30% 낮다. Mattel의 성장 둔화기 배수(한 자릿수 후반~10배 초반)를 참고했지만, 날짜가 확정된 원천으로는 확인하지 못했다. 이익이 감소하는 국면에는 할인이 붙는다고 봤다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "FY2027 조정 EPS는 약 $7.0(consensus, 관세 환급 소멸과 Exodus 상각 반영)이다. 2028~29년은 연 약 8% 성장한다. 근거는 Magic의 한 자릿수 중후반 성장, Wizards 마진 high-30s~low-40s 유지, Consumer Products 매출 0~3%, 디지털 설비투자 감소, 자사주로 주식 수 연 약 2% 감소, 부채 감축에 따른 이자 절감이다. 배당 $0.70 × 8회.",
+    "cumulativeDistributionsPerShare": 5.6,
+    "horizonMonths": 24,
+    "impliedPrice": 131.2,
+    "impliedTotalReturn": 0.138,
+    "metric": "조정 희석 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 8.2,
+    "multiple": 16.0,
+    "multipleBasis": "ANALYST_HYPOTHESIS: 현재 forward 17.2배에서 약 7% 낮췄다. EPS는 이미 정상화 마진(Wizards high-30s~low-40s)으로 잡았으므로 배수를 크게 깎으면 사이클을 두 번 반영하게 된다. 다만 2026년 Magic 협업 효과가 끝나는 2029년에는 성장 프리미엄이 일부 줄 것으로 봤다. HAS의 역사적 forward 배수 범위는 asOf 이전 날짜가 확정된 원천으로 확인하지 못했다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "Magic이 2027~29년에 연 10% 이상 성장하고, Exodus가 흥행해 디지털 수익이 더해진다. Wizards 마진은 low-40s를 유지하고, Consumer Products 마진이 10%를 넘는다. 자사주를 늘려 주식 수가 연 3% 줄어든다. 배당은 보수적으로 $0.70 × 8회로 둔다.",
+    "cumulativeDistributionsPerShare": 5.6,
+    "horizonMonths": 24,
+    "impliedPrice": 171.0,
+    "impliedTotalReturn": 0.469,
+    "metric": "조정 희석 EPS",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 9.5,
+    "multiple": 18.0,
+    "multipleBasis": "현재 forward 17.2배보다 약간 높다. 반복 매출형 게임 IP로 재평가된 경우를 가정했다. Fullratio 기준 10년 trailing 평균은 이보다 높지만, 정의가 달라 참고만 한다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 795,
+   "basis": "배당 $2.80/주 × 약 141M주 ≈ $395M에 Q3에 상향한 2026 자사주 목표 $400M을 더했다. 9M 실적은 배당 $296.1M과 자사주 $149.3M이다(8-K). 9M FCF는 $758.8M(OCF $907.3M − PP&E $70.7M − 소프트웨어 $77.8M)이고, 그 밖에 부채 감축에 $226M을 썼다.",
+   "metric": "2026년 계획 주주환원(배당 + 자사주)",
+   "unit": "USD million"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-10",
+    "primary": true,
+    "published": "2026-10-20",
+    "publisher": "Hasbro / SEC EDGAR",
+    "title": "Hasbro Form 8-K Exhibit 99.1 – Third Quarter 2026 Financial Results",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000046080/000004608026000058/exhibit991q32026.htm"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": true,
+    "published": "2026-10-29",
+    "publisher": "Hasbro / SEC EDGAR",
+    "title": "Hasbro Form 10-Q for quarter ended 2026-09-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000046080/000004608026000065/has-20260927.htm"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": true,
+    "published": "2026-02-10",
+    "publisher": "Hasbro via Business Wire",
+    "title": "Hasbro Reports Fourth Quarter and Full Year 2025 Financial Results",
+    "url": "https://www.businesswire.com/news/home/20260209085774/en"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-20",
+    "publisher": "Investing.com",
+    "title": "Earnings call transcript: Hasbro tops Q3 2026 estimates and lifts outlook",
+    "url": "https://uk.investing.com/news/stock-market-news/earnings-call-transcript-hasbro-tops-q3-2026-estimates-and-lifts-outlook-93CH-4920228"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-12",
+    "publisher": "MarketBeat",
+    "title": "Hasbro Stock Gets Stronger EPS Forecast from Zacks Research",
+    "url": "https://www.marketbeat.com/instant-alerts/estimates-hasbro-stock-gets-stronger-eps-forecast-from-zacks-research-2026-11-12/"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-11",
+    "publisher": "Fullratio",
+    "title": "Hasbro P/E ratio",
+    "url": "https://fullratio.com/stocks/nasdaq-has/pe-ratio"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-05",
+    "publisher": "Zacks",
+    "title": "MAT Q3 earnings beat on tariff refunds, revenues miss estimates",
+    "url": "https://zacks.com/stock/news/3025703/mat-q3-earnings-beat-on-tariff-refunds-revenues-miss-estimates"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-20",
+    "publisher": "The Motley Fool",
+    "title": "Why Hasbro Stock Jumped Today",
+    "url": "https://www.fool.com/investing/2026/10/20/why-hasbro-stock-jumped-today/"
+   }
+  ],
+  "status": "PRICE_UNATTRACTIVE",
+  "strengtheners": [
+   "Q1 2027 Magic 매출이 전년 대비 한 자릿수 중반 이상 성장하면, Q4 감소가 출하 시점 문제였다는 경영진 설명이 확인된다.",
+   "Exodus 출시 후 첫 2개 분기에 매출이 자본화 비용을 회수하는 흐름이 보이는 경우",
+   "2027 가이던스의 조정 EPS가 consensus $7.0를 넘는 경우",
+   "자사주 매입을 연 $400M 이상으로 유지하면서 순레버리지가 1배 수준으로 내려가는 경우"
+  ],
+  "structuralVsCyclical": "구조적 요인: Magic의 신규 플레이어 유입, 채널 확대, 연 6개 주요 세트 체제, 백리스트 판매가 이미 2025년 연간을 넘은 점. 경기·일회성 요인: (1) 협업 세트에 따른 수집 수요 정점 효과. 2022~23년 과잉 출하 뒤 조정을 겪은 전례가 있다. (2) Q3 관세 환급 약 $54.5M(10-Q 기준)은 비경상 이익이다. (3) 약 $40M의 Q3 출하 앞당김이 Q4 Magic 감소(경영진: 한 자릿수 초중반 감소)로 되돌려진다. (4) 2027년에는 Exodus 상각으로 Wizards 마진이 high-30s%로 내려간다는 경영진 안내가 있다. 결론적으로 2026년 Wizards 마진 44~45%는 경영진이 말한 지속 가능 범위(high-30s~low-40s)보다 높다.",
+  "ticker": "HAS",
+  "uncertainty": "(1) FY2027 consensus EPS가 원천마다 $6.34~7.01로 갈린다. 날짜가 섞여 있어 $7.0을 썼다. (2) 역사적 forward P/E: 이전 출력은 Seeking Alpha의 '5년 평균 forward P/E 14.65배'를 썼다. 다시 확인해 보니 14.65는 섹터 중앙값이었고, 같은 페이지의 HAS 5년 평균 non-GAAP forward P/E는 약 16.6배(2026-04 시점 스냅샷)로 보였다. 이 페이지는 공개일을 asOf 이전으로 확정할 수 없어 출처에서 뺐다. 그래서 base·bear 배수는 ANALYST_HYPOTHESIS다. 역사 평균이 약 16~17배라면 현재 17.2배는 평균 부근이고, 크게 할증된 상태는 아니다. (3) Q4 2026 조정 EPS(추정 약 $1.35~1.45)와 FY2026 조정 EPS(추정 약 $7.0)는 가이던스에서 역산한 분석가 추정이다. (4) 관세 환급 금액이 원천마다 다르다(8-K 약 $55M, 10-Q $54.5M, 컨퍼런스콜 CP $48M + Wizards $7M). (5) FY2025 수치와 2026년 만기 채권의 만기월은 primary로 확인하지 못했다. (6) Mattel의 현재 주가·배수를 확인하지 못해 동종 비교에는 성장률·마진만 썼다. (7) SPY 기대 수익 연 8%는 분석가 가정이다. (8) 정확한 4분기 설비투자를 확인하지 못해 TTM FCF 대신 9M 값만 썼다.",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "오늘의 forward 17.2배를 유지하면 FY2029 EPS $8.2 × 17.2 = $141.0에 배당 $5.60을 더해 24개월 누적 약 +22.0%(연 약 10.5%)다. SPY 가정치(연 약 8%)를 조금 넘는다. 다만 이 경로는 2026년 정점 마진 국면의 배수가 유지된다는 전제가 필요하고, 하방(-35%)이 ETF보다 훨씬 크다. 그래서 배수 확대 없이 ETF보다 확실히 낫다고 보지 않는다.",
+  "versusAlternatives": "SPY: 기준 시나리오의 24개월 누적 +13.8%는 SPY 가정치(약 +17%)에 못 미치고, 단일 종목 하방(-35%)이 크다. QQQ: 이익 성장의 폭과 질에서 뒤진다. SPMO: HAS는 모멘텀 경로로 이미 SPMO 복제 바스켓에 약 0.13%(lookThrough groupWeight 0.00129), SPY에 약 0.02% 들어 있다. 모멘텀 증거는 시가총액 가중 ETF 형태로만 검증돼 있으므로 따로 보유할 이유가 없다. 동종 Mattel보다는 이익 구조(Wizards)에서 낫지만, 그 차이는 이미 배수에 반영돼 있다."
+ },
+ "asOf": "2026-12-10",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level; found by the profitability route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "found by the momentum route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "facts": {
+   "discovery": [
+    {
+     "evidenceLevel": "ACADEMIC_AND_LIVE_PRODUCT",
+     "indPct": 0.9333,
+     "meaning": "12-1 price return (SPMO evidence)",
+     "metric": "mom121",
+     "mktPct": 0.78,
+     "route": "US_MOMENTUM",
+     "value": 0.4937142525
+    },
+    {
+     "evidenceLevel": "ACADEMIC",
+     "indPct": 1.0,
+     "meaning": "operating profit on book equity",
+     "metric": "opBeMeaningful",
+     "mktPct": 1.0,
+     "route": "US_PROFITABILITY",
+     "value": 1.9839810145
+    }
+   ],
+   "quantPosition": {
+    "close": 114.0400009155,
+    "epTtm": 0.0598999507,
+    "families": [
+     "PROFIT",
+     "MOMENTUM"
+    ],
+    "fcfMe": 0.0768718124,
+    "filing": {
+     "availableFrom": "2026-10-29",
+     "equityFrom": "2026-Q1",
+     "filing": "2026-Q3",
+     "form": "10-Q",
+     "ocfBasis": "TTM_ROLLFORWARD",
+     "opBasis": "TTM_ROLLFORWARD",
+     "periodEnd": "2026-09-27"
+    },
+    "financial": false,
+    "industry": "Consumer Discretionary",
+    "marketCap": 15949.92965,
+    "mom121": 0.4937142525,
+    "name": "Hasbro",
+    "ocfMe": 0.0821633718,
+    "opBe": 1.9839810145,
+    "opBeMeaningful": 1.9839810145,
+    "spmoReplicaWeight": 0.0012859539,
+    "spyWeight": 0.0002293838,
+    "ticker": "HAS"
+   },
+   "verifiedFacts": []
+  },
+  "industryMethod": "CONSUMER",
+  "industryMethodGuide": "volume vs price growth, overseas growth, margin, net cash, payout",
+  "lookThrough": {
+   "groupWeight": 0.001285953894346145,
+   "ndxMomentumWeight": 0.0,
+   "spyWeight": 0.0002293838057023495
+  },
+  "name": "Hasbro",
+  "priceRef": {
+   "close": 120.2,
+   "currency": "USD",
+   "date": "2026-12-09",
+   "source": "yahoo chart daily"
+  },
+  "priorDecision": {
+   "action": "GROUP_ONLY",
+   "conditions": null,
+   "falsifiers": null,
+   "level": null,
+   "status": null
+  },
+  "priorThesis": null,
+  "region": "US",
+  "schema": "analysis-packet-v3",
+  "ticker": "HAS",
+  "trigger": "new research-selected candidate without analysis"
+ },
+ "packetSha256": "595f569ec15659822eac6e8e3b99b18e2d8afefc008073f708dd8d9ef53c47de",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"HAS\",\"name\":\"Hasbro\",\"asOf\":\"2026-12-10\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":120.2,\"currency\":\"USD\"},\"industryMethod\":\"CONSUMER: 부문별로 나눠 본다. Wizards of the Coast & Digital Gaming은 고마진 IP·수집형 카드게임이고, Consumer Products는 저마진 완구, Entertainment는 라이선스다. 각 부문의 수량 대 가격, 마진, 정상화 마진, 배당·자사주, 순부채를 본다. 평가는 forward 조정 희석 EPS × forward P/E로 한다. 레버리지는 EPS에 이자비용으로 이미 들어가 있으므로 순현금/주를 따로 더하지 않는다.\",\"mechanism\":\"이익 증가는 거의 전부 Magic: The Gathering에서 나온다. 출시 세트 수와 Universes Beyond 협업(The Hobbit, Marvel, Star Trek)이 신규 플레이어와 판매 채널을 넓혔다(WPN 매장 약 +38%, 대형 유통 매장 수 약 +28%, 조직 플레이 참여 +40% 이상). 그 결과 Wizards 매출이 늘었다(9M 2026 $1,993.0M, +28%). Wizards는 영업이익률이 매우 높아(9M 46.9%, Q3 49.2%) 매출 증가가 그대로 이익으로 이어진다. Consumer Products는 매출 +3%로 정체돼 있고, 9M 조정 영업이익률 7.7%도 관세 환급 $48M이 포함된 값이다.\",\"chain\":\"세트 출시와 협업 IP → Magic 판매량·채널 확대(Q3 Magic 매출 $616.1M, +34%) → Wizards 매출 +31%(Q3) → 부문 영업이익 $367.4M(마진 49.2%) → 9M 영업현금흐름 $907.3M(+85%). 여기서 설비투자 $70.7M과 소프트웨어 개발 $77.8M을 빼면 9M FCF는 약 $758.8M이다 → 배당 $296.1M + 자사주 $149.3M(2026 목표를 $200M에서 $400M으로 상향) + 부채 감축 $226M. 사슬의 각 단계는 8-K·10-Q로 확인했다.\",\"industryStructure\":\"수집형 카드게임 시장에서 Magic은 Pokémon TCG와 함께 과점 IP다. 장기 플레이어 기반, 백리스트 판매, 조직 플레이 네트워크가 진입장벽이다. 완구(Consumer Products)는 Mattel 등과 경쟁하는 소매 주도 산업이고, 소매 재고·관세·판촉에 노출돼 마진이 한 자릿수다. 디지털 게임은 Monopoly GO! 로열티가 안정적이지만, 자체 개발(Exodus 2027-04-07, Warlock 2027 하반기)은 히트 의존 투자다.\",\"structuralVsCyclical\":\"구조적 요인: Magic의 신규 플레이어 유입, 채널 확대, 연 6개 주요 세트 체제, 백리스트 판매가 이미 2025년 연간을 넘은 점. 경기·일회성 요인: (1) 협업 세트에 따른 수집 수요 정점 효과. 2022~23년 과잉 출하 뒤 조정을 겪은 전례가 있다. (2) Q3 관세 환급 약 $54.5M(10-Q 기준)은 비경상 이익이다. (3) 약 $40M의 Q3 출하 앞당김이 Q4 Magic 감소(경영진: 한 자릿수 초중반 감소)로 되돌려진다. (4) 2027년에는 Exodus 상각으로 Wizards 마진이 high-30s%로 내려간다는 경영진 안내가 있다. 결론적으로 2026년 Wizards 마진 44~45%는 경영진이 말한 지속 가능 범위(high-30s~low-40s)보다 높다.\",\"currentState\":\"Q3 2026(2026-10-20 발표): 매출 $1,595.3M(+15%), 조정 영업이익 $541.2M(+52%), 조정 EPS $2.90. 9M 조정 EPS는 $5.65다. FY2026 가이던스는 고정환율 매출 +7~9%, 조정 영업이익률 27~28%, 조정 EBITDA $1.575~1.625B로 상향됐다. 9월 말 현금 $850.7M과 단기투자 $576.2M, 총부채 $3,510.3M으로 순부채는 약 $2.08B, 조정 EBITDA 대비 약 1.3배다. 보통주는 139.86M주(2026-10-23), Q3 희석 주식 수는 142.5M이다. 분기 배당은 $0.70이다. 2025년에는 영업권 손상 $1,021.9M으로 GAAP 순손실을 냈고, 그 결과 자기자본이 줄어 있다.\",\"shareholderCash\":{\"metric\":\"2026년 계획 주주환원(배당 + 자사주)\",\"annualValue\":795,\"unit\":\"USD million\",\"basis\":\"배당 $2.80/주 × 약 141M주 ≈ $395M에 Q3에 상향한 2026 자사주 목표 $400M을 더했다. 9M 실적은 배당 $296.1M과 자사주 $149.3M이다(8-K). 9M FCF는 $758.8M(OCF $907.3M − PP&E $70.7M − 소프트웨어 $77.8M)이고, 그 밖에 부채 감축에 $226M을 썼다.\"},\"currentImplied\":{\"metric\":\"조정 희석 EPS (forward NTM)\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":7.0,\"impliedMultiple\":17.2,\"requiredToMatchEtf\":\"SPY가 24개월간 연 8% 안팎(누적 약 17%)을 낸다는 것은 분석가 가정이다. 그만큼 벌려면 2028-12 주가가 약 $135(= 120.2 × 1.17 − 누적배당 5.60)여야 한다. 15배로 재평가되면 FY2029 조정 EPS가 약 $9.0이어야 하고, 이는 FY2027 $7.0에서 연 약 13% 성장이다. 지금 배수 17.2배가 유지되면 약 $7.85(연 약 6%)면 된다. 즉 지금 가격은 배수 축소가 없다는 전제를 깔고 있고, 그 전제를 빼면 Magic이 2027~29년 두 자릿수로 성장해야 SPY와 같아진다.\"},\"priceRequires\":\"$120.2는 2027년 consensus 조정 EPS 약 $7.0의 17.2배다. 이 consensus에는 관세 환급이 없고 Exodus 상각이 들어 있다. 이 배수는 Seeking Alpha가 제시한 5년 평균 forward P/E 14.65배보다 약 2.5배 높다. 따라서 가격은 2026년의 Magic 매출 수준이 꺼지지 않고 2027년에도 성장한다는 것(경영진 안내: Magic 한 자릿수 중후반 성장)과, 2028년 디지털 개발 설비투자가 20~25% 줄어 FCF가 개선된다는 것을 이미 반영하고 있다.\",\"expectationGap\":\"시장과 다르게 볼 근거는 작다. 상방은 Magic이 2027년에도 두 자릿수로 성장하거나 Exodus가 흥행하는 경우다. 하방은 협업 세트 수요가 정상화되면서 Wizards 매출이 줄고 마진이 high-30s 아래로 떨어지는 경우다. consensus FY2027 EPS(약 $6.9~7.0)가 FY2026 추정치(약 $7.0, 관세 환급 약 $0.3 포함)와 비슷하므로, 시장은 이미 2027년 이익 정체를 예상하고 있다. 우리 판단과 시장 사이에 체계적인 차이는 확인하지 못했다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"9M 주식보상은 $68.5M(전년 $55.5M)이다. 희석 주식 수 142.5M과 보통주 139.86M의 차이(약 2%)가 희석분이다. 2026 자사주 $400M을 $120에 사면 약 3.3M주, 2.4%를 줄여 희석을 상쇄하고 남는다. 재투자는 설비투자와 디지털 게임 개발 자본화(9M $77.8M)다. 2027년에는 Exodus 자본화 비용이 상각돼 매출원가로 들어가고 조정 EBITDA에서 가산되지 않는다. 경영진은 2028년까지 디지털 개발 설비투자를 20~25% 줄인다고 했다. 2026년 Q3에 2028년 이후 타이틀을 취소하면서 $56.4M을 손상 처리했다. 부채 만기는 2026~2044년에 분산돼 있고, 단기투자 $576.2M은 가까운 만기 상환용으로 보인다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":6.0,\"multiple\":12.0,\"multipleBasis\":\"완구·소비재가 이익 감소 국면에서 받는 forward P/E 하단이다. HAS의 5년 평균 forward 14.65배(Seeking Alpha)보다 낮고, Mattel이 성장 둔화기에 받은 한 자릿수 후반~10배 초반 수준에 가깝다. 이익 감소 사이클에는 할인이 붙는다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5.6,\"impliedPrice\":72.0,\"impliedTotalReturn\":-0.354,\"assumptions\":\"협업 세트 수요가 정상화돼(2022~23년 전례) Magic 매출이 2026년 대비 10~15% 줄고, Wizards 마진이 30%대 중반으로 내려간다. Exodus 흥행에 실패하고, Consumer Products는 소매 둔화(Mattel의 Q3 가이던스 하향과 같은 신호)로 마진이 한 자릿수 초중반이다. 자사주 매입이 주식 수를 줄여 일부 상쇄한다. 배당 $0.70 × 8회는 유지한다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":8.2,\"multiple\":15.0,\"multipleBasis\":\"HAS 5년 평균 non-GAAP forward P/E 14.65배(Seeking Alpha)와 현재 17.2배 사이에서 평균 쪽에 가깝게 잡았다. 2026년 Wizards 마진이 정상 범위보다 높은 국면이므로 현재 배수를 유지한다고 가정하지 않는다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5.6,\"impliedPrice\":123.0,\"impliedTotalReturn\":0.07,\"assumptions\":\"FY2027 조정 EPS는 약 $7.0(consensus, 관세 환급 소멸과 Exodus 상각 반영)이다. 2028~29년은 연 약 8% 성장한다. 근거는 Magic의 한 자릿수 중후반 성장, Wizards 마진 high-30s~low-40s 유지, Consumer Products 매출 0~3%, 디지털 설비투자 감소, 자사주로 주식 수 연 약 2% 감소, 부채 감축에 따른 이자 절감이다. 배당 $0.70 × 8회.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":9.5,\"multiple\":18.0,\"multipleBasis\":\"현재 forward 17.2배보다 약간 높다. 반복 매출형 게임 IP로 재평가된 경우를 가정했고, Fullratio 기준 10년 trailing 평균은 이보다 높다(정의가 달라 참고만 한다).\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5.6,\"impliedPrice\":171.0,\"impliedTotalReturn\":0.469,\"assumptions\":\"Magic이 2027~29년에 연 10% 이상 성장하고, Exodus가 흥행해 디지털 수익이 더해진다. Wizards 마진은 low-40s를 유지하고, Consumer Products 마진이 10%를 넘는다. 자사주를 늘려 주식 수가 연 3% 줄어든다. 배당은 보수적으로 $0.70 × 8회로 둔다.\"}],\"horizonView\":{\"6\":\"Q4 2026에는 Magic 출하 앞당김(약 $40M)이 되돌려지고, Consumer Products는 판촉 탓에 약하다. 2027 가이던스(2027-02 예정)에 Exodus 상각과 관세 환급 소멸이 반영되면 EPS가 정체돼 보일 수 있다. 모멘텀 외에 기대 수익 근거는 약하다.\",\"12\":\"Exodus 출시(2027-04-07)와 Q2 2027 상각 집중(약 65%)을 거쳐 이익의 질이 드러난다. Magic이 1Q 2027에 반등하는지가 핵심이다.\",\"24\":\"기준 기간이다. 기준 시나리오는 누적 +7.0%로 SPY 가정치(누적 약 17%)에 못 미친다. 배수가 유지될 때만 SPY와 비슷하다.\",\"36\":\"디지털 설비투자 감소로 FCF가 개선되고 레버리지가 1배 수준으로 내려가면 배당 인상 여력이 생긴다. 다만 Magic 협업 사이클이 꺾일 위험이 기간이 길수록 커진다.\",\"60\":\"Magic 플레이어 기반이 구조적으로 넓어졌다면 복리 성장이 가능하다. 그러나 완구 부문의 저성장과 디지털 히트 의존 때문에 장기 판단의 신뢰도는 낮다.\"},\"falsifiers\":[{\"id\":\"F1_WIZARDS_REV_FY2027\",\"metric\":\"Wizards of the Coast & Digital Gaming 부문 매출 전년 대비 증감률 (FY2027)\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"%\",\"source\":\"Hasbro FY2027 10-K / Q4 2027 8-K\",\"checkAt\":\"2028-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":28,\"observedPeriodEnd\":\"2026-09-27\",\"observedDisclosedOn\":\"2026-10-20\"},{\"id\":\"F2_WIZARDS_MARGIN_FY2027\",\"metric\":\"Wizards of the Coast & Digital Gaming 부문 영업이익률 (FY2027)\",\"comparator\":\"<\",\"threshold\":35,\"unit\":\"%\",\"source\":\"Hasbro 10-K 부문 공시\",\"checkAt\":\"2028-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":46.9,\"observedPeriodEnd\":\"2026-09-27\",\"observedDisclosedOn\":\"2026-10-20\"},{\"id\":\"F3_ADJ_EPS_FY2027\",\"metric\":\"조정 희석 EPS (FY2027)\",\"comparator\":\"<\",\"threshold\":6.0,\"unit\":\"USD/share\",\"source\":\"Hasbro Q4 2027 8-K\",\"checkAt\":\"2028-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F4_NET_LEVERAGE\",\"metric\":\"순부채 / 조정 EBITDA (연말)\",\"comparator\":\">\",\"threshold\":2.0,\"unit\":\"x\",\"source\":\"Hasbro 10-Q/10-K 재무상태표 + 조정 EBITDA 공시\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1.3,\"observedPeriodEnd\":\"2026-09-27\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"F5_CP_MARGIN_FY2026\",\"metric\":\"Consumer Products 조정 영업이익률 (FY2026, 관세 환급 포함)\",\"comparator\":\"<\",\"threshold\":8,\"unit\":\"%\",\"source\":\"Hasbro Q4 2026 8-K\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"Q1 2027 Magic 매출이 전년 대비 한 자릿수 중반 이상 성장하면, Q4 감소가 출하 시점 문제였다는 경영진 설명이 확인된다.\",\"Exodus 출시 첫 2개 분기 동안 자본화 비용 대비 매출이 회수되는 흐름이 보이는 경우\",\"2027 가이던스의 조정 EPS가 consensus $7.0를 넘는 경우\",\"자사주 매입을 연 $400M 이상으로 유지하면서 순레버리지가 1배 수준으로 내려가는 경우\"],\"risks\":[\"협업 세트 중심의 수집 수요가 꺾이는 것. 2022~23년 과잉 출하 뒤 조정이 있었다.\",\"2026년 이익에 관세 환급(약 $54.5M)과 출하 앞당김이 섞여 있어, 2026년을 기준으로 보면 이익이 실제보다 높아 보인다.\",\"Exodus·Warlock은 히트 의존 투자다. 2026년에 $56.4M 손상을 낸 전례가 있다.\",\"Mattel이 Q3에 POS 둔화로 가이던스를 낮췄다. 완구 소매 수요 둔화가 Hasbro Consumer Products에도 번질 수 있다.\",\"관세 정책이 바뀔 수 있다. 현재 가이던스는 중국 관세율 12.5%를 가정한다.\",\"네트워크 침입 사고 비용 $11.8M이 발생했고 보험 회수가 없다(10-Q).\",\"Wizards 사장이 교체됐다(Dan Ayoub, 2026-11-02 취임).\"],\"versusAlternatives\":\"SPY: 기준 시나리오 기준 24개월 누적 +7.0%로, SPY 가정치(약 +17%)에 못 미치고 단일 종목 하방(-35%)이 크다. QQQ: 이익 성장의 폭과 질에서 열위다. SPMO: HAS는 모멘텀 경로로 이미 SPMO 복제 바스켓에 약 0.13%(lookThrough groupWeight 0.00129), SPY에 약 0.02% 들어 있다. 모멘텀 증거가 시가총액 가중 ETF 형태로만 검증돼 있으므로, 따로 들고 갈 이유가 없다. 동종 Mattel보다는 이익 구조(Wizards)에서 낫지만, 그 차이는 이미 배수에 반영돼 있다.\",\"status\":\"PRICE_UNATTRACTIVE\",\"evidenceSufficiency\":\"SUFFICIENT\",\"conditions\":[{\"text\":\"FY2025 연간 수치(조정 EPS $5.54, OCF $893M, 조정 영업이익 $1,140M)는 Hasbro 보도자료를 인용한 검색 요약으로만 확인했다. 원문 페이지는 403으로 막혔다. FY2025 10-K로 다시 확인해야 한다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-02\"},{\"text\":\"2026년 만기 채권의 정확한 만기월과 단기투자 $576.2M 상환 매칭은 10-Q 발췌에서 확인하지 못했다. 경영진 발언(11월 만기 매칭)은 2차 원천이다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-02\"},{\"text\":\"Q4 2026 실적과 2027 가이던스(조정 EPS·Wizards 마진·자사주 계획) 발표\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"},{\"text\":\"Exodus 출시(2027-04-07)와 초기 판매 및 상각 규모\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-08\"}],\"cluster\":\"US_CONSUMER_GAMING_IP\",\"horizon\":\"24M\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02\",\"event\":\"Q4·FY2026 실적과 2027 가이던스 발표(정확한 날짜는 미확정, 2차 원천은 2/9 또는 2/16)\"},\"sources\":[{\"title\":\"Hasbro Form 8-K Exhibit 99.1 – Third Quarter 2026 Financial Results\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000046080/000004608026000058/exhibit991q32026.htm\",\"publisher\":\"Hasbro / SEC EDGAR\",\"published\":\"2026-10-20\",\"accessed\":\"2026-12-10\",\"primary\":true},{\"title\":\"Hasbro Form 10-Q for quarter ended 2026-09-27\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000046080/000004608026000065/has-20260927.htm\",\"publisher\":\"Hasbro / SEC EDGAR\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-10\",\"primary\":true},{\"title\":\"Hasbro Reports Fourth Quarter and Full Year 2025 Financial Results\",\"url\":\"https://www.businesswire.com/news/home/20260209085774/en\",\"publisher\":\"Hasbro via Business Wire\",\"published\":\"2026-02-10\",\"accessed\":\"2026-12-10\",\"primary\":true},{\"title\":\"Earnings call transcript: Hasbro tops Q3 2026 estimates and lifts outlook\",\"url\":\"https://uk.investing.com/news/stock-market-news/earnings-call-transcript-hasbro-tops-q3-2026-estimates-and-lifts-outlook-93CH-4920228\",\"publisher\":\"Investing.com\",\"published\":\"2026-10-20\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Hasbro Stock Gets Stronger EPS Forecast from Zacks Research\",\"url\":\"https://www.marketbeat.com/instant-alerts/estimates-hasbro-stock-gets-stronger-eps-forecast-from-zacks-research-2026-11-12/\",\"publisher\":\"MarketBeat\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Hasbro valuation metrics (forward P/E, 5Y average)\",\"url\":\"https://seekingalpha.com/symbol/HAS/valuation/metrics\",\"publisher\":\"Seeking Alpha\",\"published\":\"unknown\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Hasbro P/E ratio\",\"url\":\"https://fullratio.com/stocks/nasdaq-has/pe-ratio\",\"publisher\":\"Fullratio\",\"published\":\"2026-11-11\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"MAT Q3 earnings beat on tariff refunds, revenues miss estimates\",\"url\":\"https://zacks.com/stock/news/3025703/mat-q3-earnings-beat-on-tariff-refunds-revenues-miss-estimates\",\"publisher\":\"Zacks\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Why Hasbro Stock Jumped Today\",\"url\":\"https://www.fool.com/investing/2026/10/20/why-hasbro-stock-jumped-today/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-10-20\",\"accessed\":\"2026-12-10\",\"primary\":false}],\"uncertainty\":\"(1) FY2027 consensus EPS가 원천마다 $6.34~7.01로 갈린다. 날짜가 섞여 있어 $7.0을 썼다. (2) 5년 평균 forward P/E 14.65배는 날짜가 없는 2차 원천이다. 10년 forward 평균은 확인하지 못했다. (3) Q4 2026 조정 EPS(추정 약 $1.35~1.45)와 FY2026 조정 EPS(추정 약 $7.0)는 가이던스에서 역산한 분석가 추정이다. (4) 관세 환급 금액이 원천마다 다르다(8-K 약 $55M, 10-Q $54.5M, 컨퍼런스콜 CP $48M + Wizards $7M). (5) FY2025 수치와 2026년 만기 채권의 만기월은 primary로 확인하지 못했다. (6) Mattel의 현재 주가·배수를 확인하지 못해 동종 비교는 성장률·마진만 썼다. (7) SPY 기대 수익 연 8%는 분석가 가정이다. (8) TTM FCF는 정확한 4분기 설비투자를 확인하지 못해 9M 값만 썼다.\",\"changesVsPrior\":\"이전 판단은 없다(priorThesis null, priorDecision GROUP_ONLY). 새 분석의 결론은 GROUP_ONLY 유지다. SPMO·복제 바스켓으로 간접 보유하는 것을 넘어서 단독 비중을 둘 근거가 없다(PRICE_UNATTRACTIVE).\",\"discovery\":{\"routes\":[\"US_MOMENTUM\",\"US_PROFITABILITY\"],\"whyDiscovered\":\"모멘텀: 12-1 수익률 49.4%(시장 78백분위, 산업 93백분위)는 Q2·Q3 연속 실적 상회와 가이던스 상향에 대한 공시 후 반응이 대부분이다(Q3 발표일 +8.7~11%). Q3 상회에는 관세 환급(일회성)과 Magic 출하 앞당김(타이밍)이 섞여 있다. 수익성: OP/BE 1.98(시장·산업 100백분위)은 자기자본이 작아서 생긴 숫자다. 2025년 영업권 손상 $1,021.9M과 GAAP 순손실로 장부 자기자본이 줄었고, 그 결과 분모가 작아졌다. 영업이익 수준 자체는 높지만(조정 영업이익률 27~28% 가이던스), 이 비율을 다른 회사와 비교 가능한 수익성 순위로 읽으면 안 된다. 정량 순위는 분석할 이유일 뿐이다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"currentImplied를 NTM(FY2027) 조정 EPS $7.0 기준 17.2배로 계산했고, 이를 같은 정의의 5년 평균 14.65배와 비교했다. 그 결과 기준 시나리오 배수를 현재보다 낮은 15배로 잡았다. OCF/P 8.2%에는 운전자본 개선(9M OCF +85%)과 관세 환급이 섞여 있어 경상 현금 수익률로 쓰지 않았다. B/M은 손상 후 자기자본이라 의미가 없어 쓰지 않았다. 동일 산업 안에서 싸 보이는 순위로 고르지 말라는 실패 조건(#406)에 따라, 가치 지표만으로 비중을 주지 않았다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"현재 수준이 미래 수준이 아니라는 범위 조건을 적용했다. 2026년 Wizards 마진(9M 46.9%)이 경영진이 말한 지속 가능 범위(high-30s~low-40s)보다 높으므로 cyclePosition을 ABOVE_MID로 두고, 2027~29년 EPS를 정상화 마진으로 잡았다. 수익성 사슬(세트·채널 → 매출 → 마진 → OCF → 배당·자사주·부채 감축)은 8-K·10-Q로 확인했다. OP/BE 1.98은 손상으로 줄어든 분모 효과라 근거에서 뺐다. falsifier F2(Wizards 마진 < 35%)를 추가했다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"NOT_DECISIVE\",\"how\":\"12-1 수익률 +49%는 공시 이후의 반응(Q2·Q3 beat)으로 설명된다. 공시되지 않은 정보를 가격이 먼저 반영했다는 증거는 찾지 못했다. 근거가 검증된 범위는 시가총액 가중 SPMO 형태이고, HAS는 이미 복제 바스켓에 0.13% 들어 있다. 그래서 모멘텀은 단독 보유 근거로 쓰지 않았다. Q4 출하 되돌림과 2027 상각 때문에 6개월 전망을 낮게 봤다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"기준 시나리오 수익(+7.0%)이 배수 확대에서 나오는지 점검했다. 기준 시나리오는 17.2배에서 15배로 배수가 줄어드는 것을 가정하므로, 수익은 전부 EPS 성장과 배당에서 나오고 배수 확대분(rerating ×0.5 할인 대상)은 0이다. 입력 사실은 8-K·10-Q 원문으로 확인했다. 확인하지 못한 FY2025 수치와 채권 만기는 FACT_VERIFICATION 조건으로 남겼다. 기준 시나리오는 기대값이 아니라 가장 가능성 높은 경로의 서술이다.\"}],\"valueWithoutRerating\":\"오늘의 forward 17.2배를 유지하면 FY2029 EPS $8.2 × 17.2 = $141.0에 배당 $5.60을 더해 24개월 누적 약 +22.0%(연 약 10.5%)다. SPY 가정치(연 약 8%)를 조금 넘는 수준이다. 다만 이 경로는 2026년 정점 마진 국면의 배수가 유지된다는 전제가 필요하고, 하방(-35%)이 ETF보다 훨씬 크다. 그래서 배수 확대 없이 ETF보다 확실히 낫다고 보지 않는다.\",\"peerComparison\":\"Mattel(MAT)과 같은 지표로 비교했다. 2026 가이던스 기준 매출 성장은 Hasbro 고정환율 +7~9%, Mattel +1~4%다. 조정 영업이익률은 Hasbro 27~28%, Mattel 약 10%(조정 영업이익 $500~570M, 관세 환급 제외)다. 두 회사 모두 관세 환급을 받았다(HAS 약 $55M, MAT $88M). 완구만 비교하면 Hasbro Consumer Products 마진(8~10% 가이던스, 환급 포함)은 Mattel과 비슷하거나 낮다. Hasbro가 나은 이유는 전적으로 Wizards(Magic)의 고마진 IP 사업이다. Mattel은 Q3에 POS 둔화로 가이던스를 낮췄다. 이는 Hasbro 완구 부문에도 위험 신호지만, Hasbro 이익의 대부분은 Wizards에서 나온다. Mattel의 현재 forward P/E는 확인하지 못해 배수 비교는 하지 않았다.\"}\n\n=== REPAIR ROUND ===\n{\"ticker\":\"HAS\",\"name\":\"Hasbro\",\"asOf\":\"2026-12-10\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":120.2,\"currency\":\"USD\"},\"industryMethod\":\"CONSUMER: 부문별로 나눠 본다. Wizards of the Coast & Digital Gaming은 고마진 IP·수집형 카드게임이고, Consumer Products는 저마진 완구, Entertainment는 라이선스다. 각 부문의 수량 대 가격, 마진, 정상화 마진, 배당·자사주, 순부채를 본다. 평가는 forward 조정 희석 EPS × forward P/E로 한다. 레버리지는 EPS에 이자비용으로 이미 들어가 있으므로 순현금/주를 따로 더하지 않는다.\",\"mechanism\":\"이익 증가는 거의 전부 Magic: The Gathering에서 나온다. 출시 세트 수와 Universes Beyond 협업(The Hobbit, Marvel, Star Trek)이 신규 플레이어와 판매 채널을 넓혔다(WPN 매장 약 +38%, 대형 유통 매장 수 약 +28%, 조직 플레이 참여 +40% 이상). 그 결과 Wizards 매출이 늘었다(9M 2026 $1,993.0M, +28%). Wizards는 영업이익률이 매우 높아(9M 46.9%, Q3 49.2%) 매출 증가가 그대로 이익으로 이어진다. Consumer Products는 매출 +3%로 정체돼 있고, 9M 조정 영업이익률 7.7%도 관세 환급 $48M이 포함된 값이다.\",\"chain\":\"세트 출시와 협업 IP → Magic 판매량·채널 확대(Q3 Magic 매출 $616.1M, +34%) → Wizards 매출 +31%(Q3) → 부문 영업이익 $367.4M(마진 49.2%) → 9M 영업현금흐름 $907.3M(+85%). 여기서 설비투자 $70.7M과 소프트웨어 개발 $77.8M을 빼면 9M FCF는 약 $758.8M이다 → 배당 $296.1M + 자사주 $149.3M(2026 목표를 $200M에서 $400M으로 상향) + 부채 감축 $226M. 사슬의 각 단계는 8-K·10-Q로 확인했다.\",\"industryStructure\":\"수집형 카드게임 시장에서 Magic은 Pokémon TCG와 함께 과점 IP다. 장기 플레이어 기반, 백리스트 판매, 조직 플레이 네트워크가 진입장벽이다. 완구(Consumer Products)는 Mattel 등과 경쟁하는 소매 주도 산업이고, 소매 재고·관세·판촉에 노출돼 마진이 한 자릿수다. 디지털 게임은 Monopoly GO! 로열티가 안정적이지만, 자체 개발(Exodus 2027-04-07, Warlock 2027 하반기)은 히트 의존 투자다.\",\"structuralVsCyclical\":\"구조적 요인: Magic의 신규 플레이어 유입, 채널 확대, 연 6개 주요 세트 체제, 백리스트 판매가 이미 2025년 연간을 넘은 점. 경기·일회성 요인: (1) 협업 세트에 따른 수집 수요 정점 효과. 2022~23년 과잉 출하 뒤 조정을 겪은 전례가 있다. (2) Q3 관세 환급 약 $54.5M(10-Q 기준)은 비경상 이익이다. (3) 약 $40M의 Q3 출하 앞당김이 Q4 Magic 감소(경영진: 한 자릿수 초중반 감소)로 되돌려진다. (4) 2027년에는 Exodus 상각으로 Wizards 마진이 high-30s%로 내려간다는 경영진 안내가 있다. 결론적으로 2026년 Wizards 마진 44~45%는 경영진이 말한 지속 가능 범위(high-30s~low-40s)보다 높다.\",\"currentState\":\"Q3 2026(2026-10-20 발표): 매출 $1,595.3M(+15%), 조정 영업이익 $541.2M(+52%), 조정 EPS $2.90. 9M 조정 EPS는 $5.65다. FY2026 가이던스는 고정환율 매출 +7~9%, 조정 영업이익률 27~28%, 조정 EBITDA $1.575~1.625B로 상향됐다. 9월 말 현금 $850.7M과 단기투자 $576.2M, 총부채 $3,510.3M으로 순부채는 약 $2.08B, 조정 EBITDA 대비 약 1.3배다. 보통주는 139.86M주(2026-10-23), Q3 희석 주식 수는 142.5M이다. 분기 배당은 $0.70이다. 2025년에는 영업권 손상 $1,021.9M으로 GAAP 순손실을 냈고, 그 결과 자기자본이 줄어 있다.\",\"shareholderCash\":{\"metric\":\"2026년 계획 주주환원(배당 + 자사주)\",\"annualValue\":795,\"unit\":\"USD million\",\"basis\":\"배당 $2.80/주 × 약 141M주 ≈ $395M에 Q3에 상향한 2026 자사주 목표 $400M을 더했다. 9M 실적은 배당 $296.1M과 자사주 $149.3M이다(8-K). 9M FCF는 $758.8M(OCF $907.3M − PP&E $70.7M − 소프트웨어 $77.8M)이고, 그 밖에 부채 감축에 $226M을 썼다.\"},\"currentImplied\":{\"metric\":\"조정 희석 EPS (forward NTM)\",\"metricPeriod\":\"FY2027 (NTM 2027-01~12)\",\"metricValue\":7.0,\"impliedMultiple\":17.2,\"requiredToMatchEtf\":\"SPY가 24개월간 연 8% 안팎(누적 약 17%)을 낸다는 것은 분석가 가정이다. 그만큼 벌려면 2028-12 주가가 약 $135(= 120.2 × 1.17 − 누적배당 5.60)여야 한다. 기준 시나리오 배수 16배라면 FY2029 조정 EPS가 약 $8.45여야 하고, 이는 FY2027 $7.0에서 연 약 10% 성장이다. 지금 배수 17.2배가 유지되면 약 $7.85(연 약 6%)면 된다. 즉 지금 가격은 배수가 크게 줄지 않는다는 전제를 깔고 있고, 배수가 조금만 줄어도 Magic이 2027~29년 두 자릿수 가까이 성장해야 SPY와 같아진다.\"},\"priceRequires\":\"$120.2는 2027년 consensus 조정 EPS 약 $7.0의 17.2배다. 이 consensus에는 관세 환급이 없고 Exodus 상각이 들어 있다. 따라서 가격은 2026년의 Magic 매출 수준이 꺼지지 않고 2027년에도 성장한다는 것(경영진 안내: Magic 한 자릿수 중후반 성장)과, 2028년 디지털 개발 설비투자가 20~25% 줄어 FCF가 개선된다는 것을 이미 반영하고 있다. 이 배수가 HAS의 역사적 forward 배수 범위에서 어디인지는 asOf 이전 날짜가 확정된 원천으로 확인하지 못했다(uncertainty 참조).\",\"expectationGap\":\"시장과 다르게 볼 근거는 작다. 상방은 Magic이 2027년에도 두 자릿수로 성장하거나 Exodus가 흥행하는 경우다. 하방은 협업 세트 수요가 정상화되면서 Wizards 매출이 줄고 마진이 high-30s 아래로 떨어지는 경우다. consensus FY2027 EPS(약 $6.9~7.0)가 FY2026 추정치(약 $7.0, 관세 환급 약 $0.3 포함)와 비슷하므로, 시장은 이미 2027년 이익 정체를 예상하고 있다. 우리 판단과 시장 사이에 체계적인 차이는 확인하지 못했다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"9M 주식보상은 $68.5M(전년 $55.5M)이다. 희석 주식 수 142.5M과 보통주 139.86M의 차이(약 2%)가 희석분이다. 2026 자사주 $400M을 $120에 사면 약 3.3M주, 2.4%를 줄여 희석을 상쇄하고 남는다. 재투자는 설비투자와 디지털 게임 개발 자본화(9M $77.8M)다. 2027년에는 Exodus 자본화 비용이 상각돼 매출원가로 들어가고 조정 EBITDA에서 가산되지 않는다. 경영진은 2028년까지 디지털 개발 설비투자를 20~25% 줄인다고 했다. 2026년 Q3에 2028년 이후 타이틀을 취소하면서 $56.4M을 손상 처리했다. 부채 만기는 2026~2044년에 분산돼 있고, 단기투자 $576.2M은 가까운 만기 상환용으로 보인다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":6.0,\"multiple\":12.0,\"multipleBasis\":\"ANALYST_HYPOTHESIS: 이익이 줄어드는 소비재·완구 기업에 붙는 forward P/E 하단으로 잡았고, 현재 17.2배보다 약 30% 낮다. Mattel의 성장 둔화기 배수(한 자릿수 후반~10배 초반)를 참고했지만, 날짜가 확정된 원천으로는 확인하지 못했다. 이익이 감소하는 국면에는 할인이 붙는다고 봤다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5.6,\"impliedPrice\":72.0,\"impliedTotalReturn\":-0.354,\"assumptions\":\"협업 세트 수요가 정상화돼(2022~23년 전례) Magic 매출이 2026년 대비 10~15% 줄고, Wizards 마진이 30%대 중반으로 내려간다. Exodus 흥행에 실패하고, Consumer Products는 소매 둔화(Mattel의 Q3 가이던스 하향과 같은 신호)로 마진이 한 자릿수 초중반이다. 자사주 매입이 주식 수를 줄여 일부 상쇄한다. 배당 $0.70 × 8회는 유지한다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":8.2,\"multiple\":16.0,\"multipleBasis\":\"ANALYST_HYPOTHESIS: 현재 forward 17.2배에서 약 7% 낮췄다. EPS는 이미 정상화 마진(Wizards high-30s~low-40s)으로 잡았으므로 배수를 크게 깎으면 사이클을 두 번 반영하게 된다. 다만 2026년 Magic 협업 효과가 끝나는 2029년에는 성장 프리미엄이 일부 줄 것으로 봤다. HAS의 역사적 forward 배수 범위는 asOf 이전 날짜가 확정된 원천으로 확인하지 못했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5.6,\"impliedPrice\":131.2,\"impliedTotalReturn\":0.138,\"assumptions\":\"FY2027 조정 EPS는 약 $7.0(consensus, 관세 환급 소멸과 Exodus 상각 반영)이다. 2028~29년은 연 약 8% 성장한다. 근거는 Magic의 한 자릿수 중후반 성장, Wizards 마진 high-30s~low-40s 유지, Consumer Products 매출 0~3%, 디지털 설비투자 감소, 자사주로 주식 수 연 약 2% 감소, 부채 감축에 따른 이자 절감이다. 배당 $0.70 × 8회.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"조정 희석 EPS\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12)\",\"metricValue\":9.5,\"multiple\":18.0,\"multipleBasis\":\"현재 forward 17.2배보다 약간 높다. 반복 매출형 게임 IP로 재평가된 경우를 가정했다. Fullratio 기준 10년 trailing 평균은 이보다 높지만, 정의가 달라 참고만 한다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":5.6,\"impliedPrice\":171.0,\"impliedTotalReturn\":0.469,\"assumptions\":\"Magic이 2027~29년에 연 10% 이상 성장하고, Exodus가 흥행해 디지털 수익이 더해진다. Wizards 마진은 low-40s를 유지하고, Consumer Products 마진이 10%를 넘는다. 자사주를 늘려 주식 수가 연 3% 줄어든다. 배당은 보수적으로 $0.70 × 8회로 둔다.\"}],\"horizonView\":{\"6\":\"Q4 2026에는 Magic 출하 앞당김(약 $40M)이 되돌려지고, Consumer Products는 판촉 탓에 약하다. 2027 가이던스(2027-02 예정)에 Exodus 상각과 관세 환급 소멸이 반영되면 EPS가 정체돼 보일 수 있다. 모멘텀 외에는 기대 수익의 근거가 약하다.\",\"12\":\"Exodus 출시(2027-04-07)와 Q2 2027 상각 집중(약 65%)을 거쳐 이익의 질이 드러난다. Magic이 1Q 2027에 반등하는지가 핵심이다.\",\"24\":\"기준 기간이다. 기준 시나리오는 누적 +13.8%로 SPY 가정치(누적 약 17%)에 못 미친다. 현재 배수가 유지될 때만 SPY를 조금 넘는다.\",\"36\":\"디지털 설비투자 감소로 FCF가 개선되고 레버리지가 1배 수준으로 내려가면 배당 인상 여력이 생긴다. 다만 기간이 길수록 Magic 협업 사이클이 꺾일 위험도 커진다.\",\"60\":\"Magic 플레이어 기반이 구조적으로 넓어졌다면 복리 성장이 가능하다. 그러나 완구 부문의 저성장과 디지털 히트 의존 때문에 장기 판단의 신뢰도는 낮다.\"},\"falsifiers\":[{\"id\":\"F1_WIZARDS_REV_FY2027\",\"metric\":\"Wizards of the Coast & Digital Gaming 부문 매출 전년 대비 증감률 (FY2027)\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"%\",\"source\":\"Hasbro FY2027 10-K / Q4 2027 8-K\",\"checkAt\":\"2028-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":28,\"observedPeriodEnd\":\"2026-09-27\",\"observedDisclosedOn\":\"2026-10-20\"},{\"id\":\"F2_WIZARDS_MARGIN_FY2027\",\"metric\":\"Wizards of the Coast & Digital Gaming 부문 영업이익률 (FY2027)\",\"comparator\":\"<\",\"threshold\":35,\"unit\":\"%\",\"source\":\"Hasbro 10-K 부문 공시\",\"checkAt\":\"2028-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":46.9,\"observedPeriodEnd\":\"2026-09-27\",\"observedDisclosedOn\":\"2026-10-20\"},{\"id\":\"F3_ADJ_EPS_FY2027\",\"metric\":\"조정 희석 EPS (FY2027)\",\"comparator\":\"<\",\"threshold\":6.0,\"unit\":\"USD/share\",\"source\":\"Hasbro Q4 2027 8-K\",\"checkAt\":\"2028-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F4_NET_LEVERAGE\",\"metric\":\"순부채 / 조정 EBITDA (연말)\",\"comparator\":\">\",\"threshold\":2.0,\"unit\":\"x\",\"source\":\"Hasbro 10-Q/10-K 재무상태표 + 조정 EBITDA 공시\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1.3,\"observedPeriodEnd\":\"2026-09-27\",\"observedDisclosedOn\":\"2026-10-29\"},{\"id\":\"F5_CP_MARGIN_FY2026\",\"metric\":\"Consumer Products 조정 영업이익률 (FY2026, 관세 환급 포함)\",\"comparator\":\"<\",\"threshold\":8,\"unit\":\"%\",\"source\":\"Hasbro Q4 2026 8-K\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"Q1 2027 Magic 매출이 전년 대비 한 자릿수 중반 이상 성장하면, Q4 감소가 출하 시점 문제였다는 경영진 설명이 확인된다.\",\"Exodus 출시 후 첫 2개 분기에 매출이 자본화 비용을 회수하는 흐름이 보이는 경우\",\"2027 가이던스의 조정 EPS가 consensus $7.0를 넘는 경우\",\"자사주 매입을 연 $400M 이상으로 유지하면서 순레버리지가 1배 수준으로 내려가는 경우\"],\"risks\":[\"협업 세트 중심의 수집 수요가 꺾이는 것. 2022~23년 과잉 출하 뒤 조정이 있었다.\",\"2026년 이익에 관세 환급(약 $54.5M)과 출하 앞당김이 섞여 있어, 2026년을 기준으로 보면 이익이 실제보다 높아 보인다.\",\"Exodus·Warlock은 히트 의존 투자다. 2026년에 $56.4M 손상을 낸 전례가 있다.\",\"Mattel이 Q3에 POS 둔화로 가이던스를 낮췄다. 완구 소매 수요 둔화가 Hasbro Consumer Products에도 번질 수 있다.\",\"관세 정책이 바뀔 수 있다. 현재 가이던스는 중국 관세율 12.5%를 가정한다.\",\"네트워크 침입 사고 비용 $11.8M이 발생했고 보험 회수가 없다(10-Q).\",\"Wizards 사장이 교체됐다(Dan Ayoub, 2026-11-02 취임).\"],\"versusAlternatives\":\"SPY: 기준 시나리오의 24개월 누적 +13.8%는 SPY 가정치(약 +17%)에 못 미치고, 단일 종목 하방(-35%)이 크다. QQQ: 이익 성장의 폭과 질에서 뒤진다. SPMO: HAS는 모멘텀 경로로 이미 SPMO 복제 바스켓에 약 0.13%(lookThrough groupWeight 0.00129), SPY에 약 0.02% 들어 있다. 모멘텀 증거는 시가총액 가중 ETF 형태로만 검증돼 있으므로 따로 보유할 이유가 없다. 동종 Mattel보다는 이익 구조(Wizards)에서 낫지만, 그 차이는 이미 배수에 반영돼 있다.\",\"status\":\"PRICE_UNATTRACTIVE\",\"evidenceSufficiency\":\"SUFFICIENT\",\"conditions\":[{\"text\":\"FY2025 연간 수치(조정 EPS $5.54, OCF $893M, 조정 영업이익 $1,140M)는 Hasbro 보도자료를 인용한 검색 요약으로만 확인했다. 원문 페이지는 403으로 막혔다. FY2025 10-K로 다시 확인해야 한다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-02\"},{\"text\":\"2026년 만기 채권의 정확한 만기월과 단기투자 $576.2M의 상환 매칭은 10-Q 발췌에서 확인하지 못했다. 경영진 발언(11월 만기 매칭)은 2차 원천이다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-02\"},{\"text\":\"Q4 2026 실적과 2027 가이던스(조정 EPS·Wizards 마진·자사주 계획) 발표\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"},{\"text\":\"Exodus 출시(2027-04-07)와 초기 판매 및 상각 규모\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-08\"}],\"cluster\":\"US_CONSUMER_GAMING_IP\",\"horizon\":\"24M\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02\",\"event\":\"Q4·FY2026 실적과 2027 가이던스 발표(정확한 날짜는 미확정, 2차 원천은 2/9 또는 2/16)\"},\"sources\":[{\"title\":\"Hasbro Form 8-K Exhibit 99.1 – Third Quarter 2026 Financial Results\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000046080/000004608026000058/exhibit991q32026.htm\",\"publisher\":\"Hasbro / SEC EDGAR\",\"published\":\"2026-10-20\",\"accessed\":\"2026-12-10\",\"primary\":true},{\"title\":\"Hasbro Form 10-Q for quarter ended 2026-09-27\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000046080/000004608026000065/has-20260927.htm\",\"publisher\":\"Hasbro / SEC EDGAR\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-10\",\"primary\":true},{\"title\":\"Hasbro Reports Fourth Quarter and Full Year 2025 Financial Results\",\"url\":\"https://www.businesswire.com/news/home/20260209085774/en\",\"publisher\":\"Hasbro via Business Wire\",\"published\":\"2026-02-10\",\"accessed\":\"2026-12-10\",\"primary\":true},{\"title\":\"Earnings call transcript: Hasbro tops Q3 2026 estimates and lifts outlook\",\"url\":\"https://uk.investing.com/news/stock-market-news/earnings-call-transcript-hasbro-tops-q3-2026-estimates-and-lifts-outlook-93CH-4920228\",\"publisher\":\"Investing.com\",\"published\":\"2026-10-20\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Hasbro Stock Gets Stronger EPS Forecast from Zacks Research\",\"url\":\"https://www.marketbeat.com/instant-alerts/estimates-hasbro-stock-gets-stronger-eps-forecast-from-zacks-research-2026-11-12/\",\"publisher\":\"MarketBeat\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Hasbro P/E ratio\",\"url\":\"https://fullratio.com/stocks/nasdaq-has/pe-ratio\",\"publisher\":\"Fullratio\",\"published\":\"2026-11-11\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"MAT Q3 earnings beat on tariff refunds, revenues miss estimates\",\"url\":\"https://zacks.com/stock/news/3025703/mat-q3-earnings-beat-on-tariff-refunds-revenues-miss-estimates\",\"publisher\":\"Zacks\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-10\",\"primary\":false},{\"title\":\"Why Hasbro Stock Jumped Today\",\"url\":\"https://www.fool.com/investing/2026/10/20/why-hasbro-stock-jumped-today/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-10-20\",\"accessed\":\"2026-12-10\",\"primary\":false}],\"uncertainty\":\"(1) FY2027 consensus EPS가 원천마다 $6.34~7.01로 갈린다. 날짜가 섞여 있어 $7.0을 썼다. (2) 역사적 forward P/E: 이전 출력은 Seeking Alpha의 '5년 평균 forward P/E 14.65배'를 썼다. 다시 확인해 보니 14.65는 섹터 중앙값이었고, 같은 페이지의 HAS 5년 평균 non-GAAP forward P/E는 약 16.6배(2026-04 시점 스냅샷)로 보였다. 이 페이지는 공개일을 asOf 이전으로 확정할 수 없어 출처에서 뺐다. 그래서 base·bear 배수는 ANALYST_HYPOTHESIS다. 역사 평균이 약 16~17배라면 현재 17.2배는 평균 부근이고, 크게 할증된 상태는 아니다. (3) Q4 2026 조정 EPS(추정 약 $1.35~1.45)와 FY2026 조정 EPS(추정 약 $7.0)는 가이던스에서 역산한 분석가 추정이다. (4) 관세 환급 금액이 원천마다 다르다(8-K 약 $55M, 10-Q $54.5M, 컨퍼런스콜 CP $48M + Wizards $7M). (5) FY2025 수치와 2026년 만기 채권의 만기월은 primary로 확인하지 못했다. (6) Mattel의 현재 주가·배수를 확인하지 못해 동종 비교에는 성장률·마진만 썼다. (7) SPY 기대 수익 연 8%는 분석가 가정이다. (8) 정확한 4분기 설비투자를 확인하지 못해 TTM FCF 대신 9M 값만 썼다.\",\"changesVsPrior\":\"이전 판단은 없다(priorThesis null, priorDecision GROUP_ONLY). 새 분석의 결론은 GROUP_ONLY 유지다. SPMO·복제 바스켓으로 간접 보유하는 것을 넘어서 단독 비중을 둘 근거가 없다(PRICE_UNATTRACTIVE). 이번 수정에서 바뀐 것: 날짜를 확정할 수 없는 Seeking Alpha 원천을 뺐고, 그 원천의 14.65배가 HAS 5년 평균이 아니라 섹터 중앙값이었던 오독을 바로잡았다. 이에 따라 base 배수를 15배에서 16배로 올렸다. EPS가 이미 정상화돼 있으므로 배수를 크게 깎으면 사이클을 두 번 반영하게 된다. 그 결과 base 수익은 +7.0%에서 +13.8%로 바뀌었다. 여전히 SPY 가정치(+17%)보다 낮고 하방(-35%)이 크므로 status는 유지한다.\",\"discovery\":{\"routes\":[\"US_MOMENTUM\",\"US_PROFITABILITY\"],\"whyDiscovered\":\"모멘텀: 12-1 수익률 49.4%(시장 78백분위, 산업 93백분위)는 대부분 Q2·Q3 연속 실적 상회와 가이던스 상향에 대한 공시 후 반응이다(Q3 발표일 +8.7~11%). Q3 상회에는 관세 환급(일회성)과 Magic 출하 앞당김(타이밍)이 섞여 있다. 수익성: OP/BE 1.98(시장·산업 100백분위)은 자기자본이 작아서 생긴 숫자다. 2025년 영업권 손상 $1,021.9M과 GAAP 순손실로 장부 자기자본이 줄어 분모가 작아졌다. 영업이익 수준 자체는 높지만(조정 영업이익률 27~28% 가이던스), 이 비율을 다른 회사와 비교 가능한 수익성 순위로 읽으면 안 된다. 정량 순위는 분석할 이유일 뿐이다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"currentImplied를 NTM(FY2027) 조정 EPS $7.0 기준 17.2배로 계산했고, SPY와 같은 수익에 필요한 FY2029 EPS를 배수별로 역산했다(16배 $8.45, 17.2배 $7.85). 같은 정의의 역사 범위는 asOf 이전 원천으로 확인하지 못해, 배수는 가설로 두고 그 사실을 표시했다. OCF/P 8.2%에는 운전자본 개선(9M OCF +85%)과 관세 환급이 섞여 있어 경상 현금 수익률로 쓰지 않았다. B/M은 손상 후 자기자본이라 의미가 없어 쓰지 않았다. 동일 산업 안에서 싸 보이는 순위로 고르지 말라는 실패 조건(#406)에 따라 가치 지표만으로 비중을 주지 않았다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"현재 수준이 미래 수준이 아니라는 범위 조건을 적용했다. 2026년 Wizards 마진(9M 46.9%)이 경영진이 말한 지속 가능 범위(high-30s~low-40s)보다 높으므로 cyclePosition을 ABOVE_MID로 두고, 2027~29년 EPS를 정상화 마진으로 잡았다. 수익성 사슬(세트·채널 → 매출 → 마진 → OCF → 배당·자사주·부채 감축)은 8-K·10-Q로 확인했다. OP/BE 1.98은 손상으로 줄어든 분모 효과라 근거에서 뺐다. falsifier F2(Wizards 마진 < 35%)를 추가했다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"NOT_DECISIVE\",\"how\":\"12-1 수익률 +49%는 공시 이후의 반응(Q2·Q3 beat)으로 설명된다. 공시되지 않은 정보를 가격이 먼저 반영했다는 증거는 찾지 못했다. 근거가 검증된 범위는 시가총액 가중 SPMO 형태이고, HAS는 이미 복제 바스켓에 0.13% 들어 있다. 그래서 모멘텀을 단독 보유 근거로 쓰지 않았다. Q4 출하 되돌림과 2027 상각 때문에 6개월 전망을 낮게 봤다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"기준 시나리오 수익(+13.8%)이 배수 확대에서 나오는지 점검했다. 기준 시나리오는 17.2배에서 16배로 배수가 줄어든다고 가정하므로, 수익은 전부 EPS 성장과 배당에서 나오고 배수 확대분(rerating ×0.5 할인 대상)은 0이다. 입력 사실은 8-K·10-Q 원문으로 확인했다. 2차 원천의 배수 수치(14.65배)가 실제로는 섹터 중앙값이었음을 찾아 이번 수정에서 바로잡았는데, 이는 이 항목의 실패 조건('2차 원천 입력 사실 오류')에 해당한다. 확인하지 못한 FY2025 수치와 채권 만기는 FACT_VERIFICATION 조건으로 남겼다. 기준 시나리오는 기대값이 아니라 가장 가능성 높은 경로의 서술이다.\"}],\"valueWithoutRerating\":\"오늘의 forward 17.2배를 유지하면 FY2029 EPS $8.2 × 17.2 = $141.0에 배당 $5.60을 더해 24개월 누적 약 +22.0%(연 약 10.5%)다. SPY 가정치(연 약 8%)를 조금 넘는다. 다만 이 경로는 2026년 정점 마진 국면의 배수가 유지된다는 전제가 필요하고, 하방(-35%)이 ETF보다 훨씬 크다. 그래서 배수 확대 없이 ETF보다 확실히 낫다고 보지 않는다.\",\"peerComparison\":\"Mattel(MAT)과 같은 지표로 비교했다. 2026 가이던스 기준 매출 성장은 Hasbro 고정환율 +7~9%, Mattel +1~4%다. 조정 영업이익률은 Hasbro 27~28%, Mattel 약 10%(조정 영업이익 $500~570M, 관세 환급 제외)다. 두 회사 모두 관세 환급을 받았다(HAS 약 $55M, MAT $88M). 완구만 비교하면 Hasbro Consumer Products 마진(8~10% 가이던스, 환급 포함)은 Mattel과 비슷하거나 낮다. Hasbro가 나은 이유는 전적으로 Wizards(Magic)의 고마진 IP 사업이다. Mattel은 Q3에 POS 둔화로 가이던스를 낮췄다. 이는 Hasbro 완구 부문에도 위험 신호지만, Hasbro 이익의 대부분은 Wizards에서 나온다. Mattel의 현재 forward P/E는 확인하지 못해 배수 비교는 하지 않았다.\"}",
+ "rawResponseSha256": "b0c39672adf1674547a94beeb9b646669bf66bcae3d7635e9a13d781dc62d8b5",
+ "runner": "claude-cli headless, web tools only, turns=14, reportedCostUsd=0.7186889; repair round turns=2, reportedCostUsd=0.4772424, prior errors=['source published after asOf: https://seekingalpha.com/symbol/HAS/valuation/metrics']",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-10T22:38:07+00:00",
+ "ticker": "HAS",
+ "valid": true
+}

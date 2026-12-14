@@ -1,0 +1,584 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "클라우드·AI 데이터 생성 → 하이퍼스케일러 니어라인 주문, 장기계약과 build-to-order → 엑사바이트 출하 × TB당 가격 → 매출 → 믹스(고용량·HAMR)와 낮은 증설 투자 → 영업이익률 → OCF − 설비투자 → 배당과 자사주 매입. FY2026(2026-07-03 종료) 실적: 매출 121.95억$, 영업이익 40.94억$(마진 33.6%), 순이익 31.84억$, OCF 36.74억$, 설비투자 5.69억$, FCF 31.05억$(SBC 차감 전). 패킷 값이며 10-K 원문은 이번에 읽지 않았다.",
+  "changesVsPrior": "이전 판단(priorThesis) 없음. 첫 분석이다.",
+  "cluster": "AI_MEMORY_STORAGE",
+  "conditions": [
+   {
+    "by": "다음 분석 회차 (2027-01 실적 전)",
+    "text": "FQ1 FY2027 10-Q(2026-10월 말경 공시로 추정)에서 희석 주식 수, 교환사채 조건, 순부채를 확인하고 TTM EPS를 갱신한다. 이미 공개된 사실이지만 동결 예산으로 확인하지 못했다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "다음 분석 회차",
+    "text": "현행 분기 배당액(0.72$ 가정)과 FY2026 10-K의 장기계약·고객 집중 공시를 원문으로 확인한다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01 (실적 발표)",
+    "text": "FQ2 FY2027 실적과 가이던스. 이익률이 유지되는지, 장기계약 연장 여부를 본다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027 전반",
+    "text": "WDC HAMR 양산 시점과 업계 설비투자 방향",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 38.8,
+   "metric": "GAAP 희석 EPS (지배주주 순이익 ÷ 시총 역산 주식 수 2.296억)",
+   "metricPeriod": "FY2026 TTM (2025-07~2026-07-03). 정의상 forward NTM을 써야 하지만, 동결 예산으로 NTM 컨센서스를 확인하지 못해 trailing 값을 대신 적음",
+   "metricValue": 13.87,
+   "requiredToMatchEtf": "SPY 기준 시나리오는 24개월 +8.4%다. 같은 수익을 내려면 2028-12 시점 주가가 약 577$여야 한다(누적배당 5.76$ 차감 후). 이 주가가 나오려면 NTM 2029 EPS가 forward 17배에서 약 34.0$, 20배에서 약 28.9$, 15배에서 약 38.5$여야 한다. 모두 FY2026 GAAP EPS의 2.1~2.8배다. QQQ(+9.0%) 기준으로는 기간 말 주가 약 581$가 필요하다. 요약하면, 이익이 3년간 두 배 이상 되고, 그 시점에도 시장이 HDD 이익에 약 20배를 계속 주어야 ETF와 같은 수익이 난다."
+  },
+  "currentState": "패킷 기준 시가총액은 1,170억$(2026-12-07, 종가 509.63$)이다. 2026-12-09 종가 537.92$에서는 약 1,235억$다. 시총으로 역산한 주식 수는 약 2.296억 주다. 내가 기억하는 기본주식 약 2.1억 주보다 많아 교환사채 희석이 포함됐을 수 있다. 미검증이므로 보수적으로 2.296억 주를 썼다. 지표: 이익수익률 2.7%(시장 26백분위), OCF 수익률 3.1%(시장 14백분위), 영업이익률 33.6%(시장 90백분위), 12-1 모멘텀 +76.7%(산업 93백분위). 12-1 모멘텀은 한 달 전 +224%에서 급락했다. 이것이 기준 창 이동 효과인지 최근 주가 하락인지는 가격 경로를 받지 못해 판별하지 못했다. 패킷의 회계값은 FY2026 10-K 기준이다. 2026-10월 말경 공시됐을 FQ1 FY2027 실적은 반영되지 않았다. 따라서 실제 TTM 이익은 이보다 높을 가능성이 있다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "주식 수는 시총 역산값 2.296억 주를 썼다. 교환사채와 SBC 희석이 포함됐을 수 있으며, 원천 미검증이다. 시나리오에서는 자사주 매입이 SBC를 상쇄해 기간 말 희석 주식 수를 약 2.25억 주로 가정했다. 자사주 매입은 주당 지표에만 반영했고 분배금에는 넣지 않았다. 설비투자는 FY2026 기준 매출의 4.7%(5.69억$)로 낮다. HAMR 양산 확대에 필요한 헤드·미디어 투자가 늘면 FCF 전환율이 떨어진다. 업계 설비투자/매출이 10%를 넘으면 공급 규율이 무너지는 신호로 본다. 이자비용은 연 약 2.5~3억$로 가정했다(부채 약 50억$, 기억에 의존하며 미검증). 배수는 지분 기준 P/E이므로 순현금 항목은 따로 넣지 않았다.",
+  "discovery": {
+   "routes": [
+    "US_MOMENTUM"
+   ],
+   "whyDiscovered": "12-1 모멘텀 +76.7%로 산업 93백분위(73개 중 6위), 시장 97백분위다. 이는 회계 지표가 아닌 가격 지표이며, 2025~26년 AI 저장 수요에 따른 HDD 업황 개선과 이익 급증이 주가에 반영된 결과다. 한 달 전 값 +224%에서 급락했으므로 추세가 약화됐을 가능성이 있다. 반면 가치 지표는 하위권이다. 이익수익률은 시장 26백분위, OCF 수익률은 14백분위, FCF 수익률은 27백분위(SBC 차감 전)다. 수익성(영업이익률 33.6%, 시장 90백분위)은 경상 영업이익 기준이지만 경기 상단의 값이다. 모멘텀 순위는 분석할 이유이지 매수 이유가 아니다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장은 이미 이익 증가를 상당히 가격에 넣었다. 지금 가격은 trailing 38.8배이고 FCF 수익률은 2.5%다. 기준 경로에서 이익은 두 배 이상 늘지만, forward 배수가 경기순환 하드웨어의 상단(17배)으로 수렴하면 총수익은 마이너스다. 이 주식이 이기려면 이익 경로가 기준보다 더 좋아야 하고, 동시에 배수 축소가 제한돼야 한다. 둘 중 하나만으로는 ETF를 넘기 어렵다.",
+  "falsifiers": [
+   {
+    "checkAt": "분기 실적 공시마다 (다음: 2027-01 FQ2 FY27)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "TTM GAAP 영업이익률",
+    "observed": 33.57,
+    "observedDisclosedOn": "2026-08-04",
+    "observedPeriodEnd": "2026-07-03",
+    "onCross": "REVIEW",
+    "source": "Seagate 10-Q/10-K (SEC EDGAR)",
+    "threshold": 28,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "분기 실적 공시마다",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "TTM FCF (OCF − 설비투자)",
+    "observed": 3105,
+    "observedDisclosedOn": "2026-08-04",
+    "observedPeriodEnd": "2026-07-03",
+    "onCross": "REVIEW",
+    "source": "Seagate 10-Q/10-K 현금흐름표",
+    "threshold": 2500,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD 백만"
+   },
+   {
+    "checkAt": "분기 실적 공시마다",
+    "comparator": ">",
+    "id": "F3",
+    "metric": "TTM 설비투자 / 매출 (공급 규율)",
+    "observed": 4.67,
+    "observedDisclosedOn": "2026-08-04",
+    "observedPeriodEnd": "2026-07-03",
+    "onCross": "REVIEW",
+    "source": "Seagate 10-Q/10-K",
+    "threshold": 10,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-08 (FY2027 10-K)",
+    "comparator": ">",
+    "id": "F4",
+    "metric": "TTM GAAP 희석 EPS (가격 비매력 판단의 반증: 이익이 기준 경로보다 빠름)",
+    "observed": 13.87,
+    "observedDisclosedOn": "2026-08-04",
+    "observedPeriodEnd": "2026-07-03",
+    "onCross": "REVIEW",
+    "source": "Seagate 10-K FY2027",
+    "threshold": 25,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD/주"
+   }
+  ],
+  "horizon": "24개월 (2026-12 ~ 2028-12, 기간 말 NTM 2029)",
+  "horizonView": {
+   "12": "2027년 장기계약 커버리지와 2028년 계약 가격이 드러나는 구간이다. 이익은 늘 가능성이 높지만 배수가 축소될 위험이 이를 상쇄한다. ETF 대비 우위가 불분명하다.",
+   "24": "기준 시나리오 −6.7%, SPY 기준 +8.4%로 약 15%p 열위다. 하방(−64%)은 ETF 하방(−9%)보다 훨씬 깊다. 가격 매력이 없다.",
+   "36": "2029년 전후 업황 하강 가능성이 커지는 구간이다. 정점 이익에 높은 배수를 얹는 위험이 더 커진다.",
+   "6": "다음 2개 분기 실적과 가이던스가 주가를 좌우한다. 예측 가능한 실적 상회는 이미 가격에 반영됐을 가능성이 크다(#354). 12-1 모멘텀이 한 달 새 +224%에서 +77%로 급락한 점은 반대 신호로 붙인다. 6개월 기준으로 단독 매수할 근거는 없다.",
+   "60": "HAMR 원가 곡선과 QLC SSD 대체 속도에 달렸다. 한 번의 하강 국면을 통과하는 기간이라 정상화 이익 기준으로 봐야 한다. 지금 가격은 정상화 이익 대비 비싸다."
+  },
+  "industryMethod": "패킷 지정은 PLATFORM_SOFTWARE이나, Seagate는 HDD(하드디스크) 제조사다. 경기순환 하드웨어 방법을 적용했다. 핵심 변수는 엑사바이트 출하량, TB당 가격, 공급(설비투자) 규율, 장기공급계약(LTA)이다. 가치평가는 정상화 여부를 명시한 forward 지배주주 EPS에 경기 위치를 반영한 forward P/E를 곱해 계산했다. SaaS식 매출 배수나 영구 성장 DCF는 쓰지 않았다.",
+  "industryStructure": "니어라인 HDD는 사실상 Seagate·WDC 2강 구조이고 Toshiba가 3위다. 2022~23년 재고조정을 겪은 뒤 업체들은 증설 대신 용량 전환(면적밀도 향상)으로 공급을 늘려 왔다. 고객 수는 소수의 하이퍼스케일러에 집중돼 있어 구매자 협상력이 크다. WDC의 HAMR 양산 시점은 Seagate의 기술 우위 기간을 정한다. 대용량 QLC SSD는 장기적으로 HDD를 대체할 위험이 있다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "같은 정의의 이익(GAAP EPS)으로 현재 가격이 요구하는 수준을 역산했다. trailing 38.8배이고, ETF와 같은 수익을 내려면 NTM 2029 EPS가 FY26의 2.1~2.8배여야 한다. 이 역산이 PRICE_UNATTRACTIVE 판정의 핵심 근거다. 산업 내 저평가 순위는 쓰지 않았다(#406 실패 조건). 장부 자본이 자사주 매입으로 왜곡돼 B/M은 적용하지 않았다. 배수 단독으로 비중을 정하지 않았다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "현재 영업이익률 33.6%를 그대로 연장하지도, 과거 중앙값으로 낮추지도 않았다. 기준 40%, 하방 27%, 상방 45%로 나눴다. 계약/물량 → 매출 → 마진 → 현금 → 주주 사슬 중 FCF 31억$와 배당까지는 패킷 값으로 확인했다. 계약 단계(장기계약 가격·기간)는 원천으로 확인하지 못했다. 사슬이 검증되지 않았으므로 비중 단계를 높이지 않았다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "NOT_DECISIVE",
+    "how": "발견 경로다(산업 93백분위). 적용 범위(대형주, 시총가중, 6~12개월)에 STX가 해당하지만, 이 연구의 자본 경로는 SPMO 상품이며 개별 종목 모멘텀은 검증되지 않았다. STX는 이미 SPMO 안에 1.52%(장부 간접 0.30%)로 담겨 있다. 12-1 값이 한 달 새 2.24에서 0.77로 급락한 점은 반대 증거로 currentState와 risks에 붙였다. 판단 자체는 가치평가로 정했다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "#410·#413 경고를 반영했다. 기준 시나리오에서 마진을 과거 정상(10~20%대)으로 낮추지 않고 40%로 두어, 이익이 FY26의 2.1배가 되는 경로를 기준으로 삼았다. 메모리 계열 약세 판단이 틀렸던 기록(#413)이 있으므로, 경제적 회피(AVOID_ECONOMIC)가 아닌 가격 비매력(PRICE_UNATTRACTIVE)으로 판정했고 하방을 기준으로 쓰지 않았다. 정점과 새 정상 수준을 가르는 관측지표로 장기계약 연장, 설비투자/매출(F3), 영업이익률(F1)을 지정했다. 예측 가능한 실적 상회가 이미 가격에 반영됐을 가능성(#354)도 반영했다.",
+    "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "기준 시나리오는 배수 확대가 아니라 축소(trailing 38.8배 → forward 17배)를 가정한다. 따라서 재평가 의존 할인(×0.5)이 필요 없고, 그런데도 ETF에 미달한다. 기준은 확률 가중 기대값이 아닌 서술적 경로로 표시했다. 미검증 사실(희석 주식 수, 순부채, 배당액)은 FACT_VERIFICATION 조건으로 남겼다. 비중은 0이다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "하이퍼스케일러와 AI 데이터센터는 데이터 저장량을 늘리고 있다. 대용량 니어라인 저장의 TB당 원가는 HDD가 SSD보다 낮다. 이 수요가 HDD 엑사바이트 수요를 끌어올린다. HDD 산업은 Seagate, WDC, Toshiba의 3사 과점이고, 헤드와 미디어 증설에 시간이 오래 걸린다. 그래서 수요가 공급을 앞서는 구간에서는 TB당 가격과 마진이 오른다. Seagate는 HAMR(Mozaic) 기술로 드라이브당 용량을 높여 TB당 원가를 낮추려 한다. 이것이 마진 확대의 2차 동력이다.",
+  "name": "Seagate Technology",
+  "nextEvent": {
+   "date": "2027-01 하순 (정확한 일자 미확인)",
+   "event": "Seagate FQ2 FY2027 실적 발표 및 FQ3 가이던스"
+  },
+  "peerComparison": "패킷의 같은 지표(TTM 순이익/시총)로 비교했다. STX 2.7%, WDC 8.4%, SNDK 9.8%다. 같은 HDD 과점 상대인 WDC가 trailing 기준 3배 이상 싸다. 다만 WDC의 TTM 순이익에는 SanDisk 지분 처분 관련 일회성 이익이 포함됐을 가능성이 있어(미검증) 경상 기준 격차는 이보다 작을 것이다. 12-1 모멘텀은 STX 0.77, WDC 0.66으로 비슷하다. SNDK(2.78)는 NAND로 다른 경기 국면에 있다. STX의 프리미엄 근거는 HAMR 선도와 마진 우위인데, 이 우위의 지속 기간은 WDC HAMR 양산 시점에 달렸다. 같은 업황 노출을 원한다면 일회성을 걷어낸 WDC 경상 이익수익률을 먼저 확인할 가치가 있다(WDC는 이전 분석 있음).",
+  "priceRef": {
+   "close": 537.92,
+   "currency": "USD",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "AI 저장 수요가 2029년까지 꺾이지 않아야 한다. 매출은 FY2026의 122억$에서 NTM 2029에 약 195억$ 이상으로 늘고, 영업이익률은 40% 이상이어야 한다. 그리고 2028년 말 시장이 이것을 경기 정점이 아닌 구조적 수준으로 보아 약 20배를 계속 지불해야 한다.",
+  "risks": [
+   "하이퍼스케일러 설비투자 감속과 재고 소화: HDD는 역사적으로 정점 뒤 이익 급감이 반복됐다.",
+   "WDC HAMR 진입과 업계 증설로 인한 TB당 가격 하락",
+   "대용량 QLC SSD의 니어라인 대체 가속",
+   "고객 집중: 소수 하이퍼스케일러가 큰 협상력을 가진다.",
+   "교환사채 희석과 순부채가 미확인이다. 주식 수와 순현금이 패킷 역산값과 다를 수 있다.",
+   "12-1 모멘텀 급락: 가격이 공시보다 먼저 무언가를 반영하고 있을 가능성(PRICE_LEADS_DISCLOSURE)",
+   "모멘텀 반전 국면의 급락 위험"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "2027~28년에 하이퍼스케일러가 재고 소화에 들어가 TB당 가격이 하락한다. 동시에 WDC HAMR이 진입하고 공급이 늘어난다. 매출 약 130억$, 영업이익률 27%, 이자 3억$, 세율 12%를 가정하면 순이익 약 28억$, 주식 수 2.25억 주로 EPS 12.6$다. 배당 0.72$/분기를 유지한다. 2022~23년형 하강이 재발하는 경로다.",
+    "cumulativeDistributionsPerShare": 5.76,
+    "horizonMonths": 24,
+    "impliedPrice": 189.0,
+    "impliedTotalReturn": -0.6379,
+    "metric": "GAAP 희석 EPS (지배주주)",
+    "metricPeriod": "NTM 2029-01~12 (기간 말 2028-12)",
+    "metricValue": 12.6,
+    "multiple": 15,
+    "multipleBasis": "하강 국면에서는 이익이 줄어든 상태에서도 배수가 과거 forward P/E 범위 중단(약 8~15배, 기억에 의존하며 미검증)에 머무는 경향이 있다. 그 범위의 상단을 썼다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "AI 저장 수요가 이어지고 HAMR 믹스가 확대된다. 매출은 FY27 약 155억$, FY28 약 180억$, NTM 2029 약 195억$로 늘어난다. 영업이익률은 40%로, 과거 중앙값으로 낮추지 않았다. 이자 2.5억$, 세율 13%를 가정하면 순이익 약 65.7억$, 주식 수 2.25억 주로 EPS 29.2$다. 이익은 FY26 대비 2.1배가 된다.",
+    "cumulativeDistributionsPerShare": 5.76,
+    "horizonMonths": 24,
+    "impliedPrice": 496.4,
+    "impliedTotalReturn": -0.0665,
+    "metric": "GAAP 희석 EPS (지배주주)",
+    "metricPeriod": "NTM 2029-01~12 (기간 말 2028-12)",
+    "metricValue": 29.2,
+    "multiple": 17,
+    "multipleBasis": "과거 STX forward P/E는 대체로 8~15배였고 20배를 넘은 적은 드물다(기억에 의존하며 미검증). 장기계약 가시성과 과점 규율을 반영해 과거 범위 상단을 약간 넘는 17배를 썼다. 기간 말 NTM 이익은 이미 높은 수준이므로, 정점 근처 이익에 정상 이상의 배수를 곱하지 않았다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "니어라인 수요가 공급을 계속 초과하고 장기계약 가격이 오른다. HAMR 원가 우위가 2028년까지 유지된다. 매출 약 225억$, 영업이익률 45%, 이자 2억$, 세율 13%를 가정하면 순이익 약 86억$, 주식 수 2.25억 주로 EPS 38.4$다.",
+    "cumulativeDistributionsPerShare": 5.76,
+    "horizonMonths": 24,
+    "impliedPrice": 768.0,
+    "impliedTotalReturn": 0.4384,
+    "metric": "GAAP 희석 EPS (지배주주)",
+    "metricPeriod": "NTM 2029-01~12 (기간 말 2028-12)",
+    "metricValue": 38.4,
+    "multiple": 20,
+    "multipleBasis": "시장이 HDD를 AI 인프라의 구조적 성장주로 재분류해 S&P 500 forward 배수 근처(약 20배)를 유지하는 경우다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 3105000000,
+   "basis": "FY2026(2026-07-03 종료) 10-K 기준 패킷 값: OCF 36.74억$ − 설비투자 5.69억$. 주당 약 13.5$, 537.92$ 기준 수익률 2.5%. 배당은 분기 0.72$(연 2.88$)로 알고 있다. 이 배당액은 기억에 의존한 값이며 이번에 재확인하지 않았다.",
+   "metric": "FCF = OCF − 설비투자 (SBC·리스 원금 차감 전)",
+   "unit": "USD"
+  },
+  "sources": [
+   {
+    "accessed": "이번에 직접 열람하지 않음. 동결 예산(webFetchLimit 0) 때문이며, 값은 패킷의 Finnhub 보고서 아카이브를 경유함",
+    "primary": true,
+    "published": "2026-08-04",
+    "publisher": "SEC EDGAR / Seagate",
+    "title": "Seagate Technology Holdings plc Form 10-K, 회계연도 종료 2026-07-03 (accession 0001137789-26-000159)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778926000159/"
+   },
+   {
+    "accessed": "2026-12-11",
+    "primary": false,
+    "published": "2026-12-07",
+    "publisher": "Investment Lab (Finnhub, Yahoo 경유)",
+    "title": "Analysis packet commonFacts: 회계값, 시총, 지표 백분위, 비교 ETF 시나리오",
+    "url": "internal://analysis-packet-v5/STX/d8d09046dded24b64afcfff1f7d00c4159a57e13bb85f695aabba86808521a95"
+   }
+  ],
+  "status": "PRICE_UNATTRACTIVE",
+  "strengtheners": [
+   "장기계약(LTA)이 2028년 이후까지 연장되고 TB당 가격 하한이 공시될 경우: 정점이 아닌 새 정상 수준이라는 근거가 된다.",
+   "HAMR 양산 확대로 매출총이익률이 확대되고, WDC HAMR 양산이 2028년 이후로 늦어질 경우",
+   "주가가 약 400$ 이하로 조정될 경우: 기준 시나리오 기준 24개월 수익률이 약 +25%가 되어 ETF를 넘는다.",
+   "FQ1·FQ2 FY27 실적에서 TTM EPS가 기준 경로보다 빠르게 오를 경우(F4)"
+  ],
+  "structuralVsCyclical": "구조적 요소와 경기적 요소가 섞여 있다. 구조적 요소: AI·클라우드 저장 수요, 과점 공급 규율, HAMR 원가 곡선. 경기적 요소: 하이퍼스케일러 설비투자 사이클, 재고 축적 후 소화 국면, TB당 가격. HDD는 역사적으로 정점 뒤 이익이 50% 이상 줄어든 사례가 반복됐다(예: 2022~23년). 현재 마진 33.6%는 과거 정상 범위(대략 10~20%대, 기억에 의존하며 이번에 미검증)보다 훨씬 높다. 이 수준이 새 정상인지 경기 정점인지 가르는 관측지표는 세 가지다. ① 장기계약의 가격과 커버리지 기간, ② 업계 설비투자/매출, ③ 고객 재고 소화 신호.",
+  "ticker": "STX",
+  "uncertainty": "1) 동결 예산 때문에 웹 원천을 하나도 읽지 않았다. 모든 회계값은 패킷 값이고, 배당 0.72$/분기, 부채 약 50억$, 과거 forward P/E 범위, 장기계약 관행은 2026-06 이전 지식에 의존한 미검증 값이다. 2) 주식 수는 시총 역산값 2.296억 주를 썼다. 기억하는 기본주식(약 2.1억 주)보다 많다. 실제 희석 주식 수가 더 적으면 EPS와 시나리오 가격이 약 5~8% 높아진다. 3) 패킷 TTM은 FY2026 10-K 기준이다. FQ1 FY27이 반영되지 않아 trailing P/E 38.8배는 실제보다 높게 계산됐을 수 있다. 4) forward NTM 컨센서스가 없어 currentImplied를 trailing 값으로 적었다. 5) 시나리오의 매출·마진 경로는 분석가 가정이다. 6) 12-1 모멘텀 급락(2.24 → 0.77)의 원인이 기준 창 효과인지 주가 하락인지 판별하지 못했다. 7) WDC 이익수익률 8.4%는 SanDisk 지분 처분 등 일회성 이익을 포함했을 가능성이 있어 직접 비교하기 어렵다. 8) 장부 자본 10.95억$는 누적 자사주 매입 탓에 작고, 측정 시점도 손익과 다르다. B/M과 OP/BE는 의미가 없다.",
+  "validUntil": "2027-02-15",
+  "valueWithoutRerating": "오늘의 trailing 배수 38.8배를 기간 말까지 유지하면, 기준 경로의 FY2028 TTM EPS 약 26.5$에서 주가는 약 1,028$로 +92%가 된다. 이 경우 ETF를 크게 앞선다. 따라서 결론은 오로지 배수가 유지되느냐에 달렸다. 그러나 경기순환 HDD 이익이 정점 근처일 때 약 39배 trailing(추정 forward 20배대)이 2년 뒤에도 유지된다는 근거를 찾지 못했다. 과거 범위는 대체로 8~15배 forward다(미검증). 규칙 8에 따라 정점 근처 이익에 오늘의 배수를 곱하는 경로를 기준으로 쓰지 않았다. 배수가 forward 17배로 축소되면 −6.7%다. ETF와 같아지는 forward 배수는 약 19.8배다.",
+  "versusAlternatives": "ETF 대비: 기준 시나리오 기준 STX는 24개월 −6.7%다. 같은 시점·통화·비용 기준 비교 대상은 SPY +8.4%, QQQ +9.0%, SPMO +6.9%, 현금 +3.4%로, STX가 모두 열위다. 하방도 −64%로 SPY −8.9%, QQQ −11.3%보다 훨씬 깊다. 상방 +44%는 QQQ 상방 +24.7%보다 크지만, 상방은 배수 유지와 이익 초과가 동시에 일어나야 가능하다. 이미 보유한 비중: SPMO를 통한 간접 비중이 약 0.30%(SPMO 내 1.52% × 장부 비중 20%)다. SPY 보유분(STX는 S&P 500 편입)도 추정 약 0.1~0.2%로 있으나 패킷에 없어 미확인이다. 모멘텀 노출은 이미 SPMO로 보유 중이며, 연구 지식상 미국 모멘텀의 자본 경로도 SPMO다. 직접 편입으로 더할 이득이 없다. 경쟁사 대비: WDC, SNDK와 비교했다(peerComparison 참조)."
+ },
+ "asOf": "2026-12-10",
+ "commonFactsSha256": "d8d09046dded24b64afcfff1f7d00c4159a57e13bb85f695aabba86808521a95",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "found by the momentum route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "industry method PLATFORM_SOFTWARE",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "contracts, capacity additions and pricing terms decide the next earnings path"
+    },
+    "codex": [
+     {
+      "failed": "Do not treat industry growth, receivables or planned orders as transportable owner returns.",
+      "id": "DEMAND_SUPPLY_AND_OWNER_ECONOMICS",
+      "liveInputs": [
+       "public timestamp",
+       "confirmed vs announced activity",
+       "normal volume and margins",
+       "next falsifier"
+      ],
+      "localEvidence": "Phase 6B and 409–413 contribute timing, contractual and price-implied facts; outcomes were known and standalone forecast rules were unproven.",
+      "netEvidence": "Client/supplier links and analyst historical revisions remain source-limited for investable tests.",
+      "use": "Map delivery dates and actual contracting to owner cash. Semis: volume, mix, capex, competition and customer deposits. Shipbuilding: enforceable orders, cash advances and real capacity. Chemicals: new supply, margin and leverage. Consumer/software: repeat demand, price, maintenance and capital return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: #410 note attaches to AI memory / AI infra / shipbuilding theses; a group member is never removed on a normal-earnings view; rerating-dependent bases sized at half.",
+    "failureConditions": [
+     "capping margins at a past median",
+     "assuming a forecastable earnings beat is not already in the price (#354)"
+    ],
+    "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS",
+    "information": "whether today's earnings are a cycle peak or a new level",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "#409: excluding group members by past-normal expectation -7.04pp [-26.1, +2.2]",
+     "#413: price-implied requirements for 8 companies; bearish memory calls were wrong (24m +35.5%)",
+     "#354: next earnings are forecastable, but large-cap 6-month drift after surprises is not"
+    ],
+    "scope": "the thesis states which observable (contract price floor, capacity, inventory) separates peak from new level"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "SPY",
+    "QQQ",
+    "SPMO"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 0,
+    "newCompanyAnalysesPerMarket": 6,
+    "webFetchLimit": 0
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.08398524525354756,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.08867621440284718,
+     "bull": 0.18823653732558865,
+     "months": 24,
+     "ticker": "SPY"
+    },
+    {
+     "base": 0.09035080351646141,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.113281489789891,
+     "bull": 0.24730569051249252,
+     "months": 24,
+     "ticker": "QQQ"
+    },
+    {
+     "base": 0.0692715458264167,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.10279386035648413,
+     "bull": 0.16878315083938034,
+     "months": 24,
+     "ticker": "SPMO"
+    },
+    {
+     "base": 0.033575,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.017,
+     "bull": 0.0425,
+     "months": 24,
+     "ticker": "CASH_USD"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "MOMENTUM",
+     "events": [],
+     "route": "US_MOMENTUM",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "momentum121",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {
+    "SPMO": 0.01522405
+   },
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {
+    "SPMO": 0.0030424350482
+   },
+   "industryMethod": "PLATFORM_SOFTWARE",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 537.92,
+    "currency": "USD",
+    "date": "2026-12-09",
+    "source": "yahoo chart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 30000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "SPY",
+      "weight": 0.700592
+     },
+     {
+      "ticker": "SPMO",
+      "weight": 0.199844
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "d8d09046dded24b64afcfff1f7d00c4159a57e13bb85f695aabba86808521a95",
+  "industryMethod": "PLATFORM_SOFTWARE",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "Seagate Technology",
+  "priceRef": {
+   "close": 537.92,
+   "currency": "USD",
+   "date": "2026-12-09",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v5",
+  "ticker": "STX"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261211/analysis-records-noweb/STX.json",
+  "fullRecordSha256": "f68c9fe1f60afb055c615ea9aa78b3dbd08b88da4317e6ec26b52bd76a77e60c",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "1035d7a82995247e13768af3cd12fcae78247d0ea8ec6e51cf89d81ab2a7bd41",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\n \"ticker\": \"STX\",\n \"name\": \"Seagate Technology\",\n \"asOf\": \"2026-12-10\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-09\", \"close\": 537.92, \"currency\": \"USD\"},\n \"industryMethod\": \"패킷 지정은 PLATFORM_SOFTWARE이나, Seagate는 HDD(하드디스크) 제조사다. 경기순환 하드웨어 방법을 적용했다. 핵심 변수는 엑사바이트 출하량, TB당 가격, 공급(설비투자) 규율, 장기공급계약(LTA)이다. 가치평가는 정상화 여부를 명시한 forward 지배주주 EPS에 경기 위치를 반영한 forward P/E를 곱해 계산했다. SaaS식 매출 배수나 영구 성장 DCF는 쓰지 않았다.\",\n \"mechanism\": \"하이퍼스케일러와 AI 데이터센터는 데이터 저장량을 늘리고 있다. 대용량 니어라인 저장의 TB당 원가는 HDD가 SSD보다 낮다. 이 수요가 HDD 엑사바이트 수요를 끌어올린다. HDD 산업은 Seagate, WDC, Toshiba의 3사 과점이고, 헤드와 미디어 증설에 시간이 오래 걸린다. 그래서 수요가 공급을 앞서는 구간에서는 TB당 가격과 마진이 오른다. Seagate는 HAMR(Mozaic) 기술로 드라이브당 용량을 높여 TB당 원가를 낮추려 한다. 이것이 마진 확대의 2차 동력이다.\",\n \"chain\": \"클라우드·AI 데이터 생성 → 하이퍼스케일러 니어라인 주문, 장기계약과 build-to-order → 엑사바이트 출하 × TB당 가격 → 매출 → 믹스(고용량·HAMR)와 낮은 증설 투자 → 영업이익률 → OCF − 설비투자 → 배당과 자사주 매입. FY2026(2026-07-03 종료) 실적: 매출 121.95억$, 영업이익 40.94억$(마진 33.6%), 순이익 31.84억$, OCF 36.74억$, 설비투자 5.69억$, FCF 31.05억$(SBC 차감 전). 패킷 값이며 10-K 원문은 이번에 읽지 않았다.\",\n \"industryStructure\": \"니어라인 HDD는 사실상 Seagate·WDC 2강 구조이고 Toshiba가 3위다. 2022~23년 재고조정을 겪은 뒤 업체들은 증설 대신 용량 전환(면적밀도 향상)으로 공급을 늘려 왔다. 고객 수는 소수의 하이퍼스케일러에 집중돼 있어 구매자 협상력이 크다. WDC의 HAMR 양산 시점은 Seagate의 기술 우위 기간을 정한다. 대용량 QLC SSD는 장기적으로 HDD를 대체할 위험이 있다.\",\n \"structuralVsCyclical\": \"구조적 요소와 경기적 요소가 섞여 있다. 구조적 요소: AI·클라우드 저장 수요, 과점 공급 규율, HAMR 원가 곡선. 경기적 요소: 하이퍼스케일러 설비투자 사이클, 재고 축적 후 소화 국면, TB당 가격. HDD는 역사적으로 정점 뒤 이익이 50% 이상 줄어든 사례가 반복됐다(예: 2022~23년). 현재 마진 33.6%는 과거 정상 범위(대략 10~20%대, 기억에 의존하며 이번에 미검증)보다 훨씬 높다. 이 수준이 새 정상인지 경기 정점인지 가르는 관측지표는 세 가지다. ① 장기계약의 가격과 커버리지 기간, ② 업계 설비투자/매출, ③ 고객 재고 소화 신호.\",\n \"currentState\": \"패킷 기준 시가총액은 1,170억$(2026-12-07, 종가 509.63$)이다. 2026-12-09 종가 537.92$에서는 약 1,235억$다. 시총으로 역산한 주식 수는 약 2.296억 주다. 내가 기억하는 기본주식 약 2.1억 주보다 많아 교환사채 희석이 포함됐을 수 있다. 미검증이므로 보수적으로 2.296억 주를 썼다. 지표: 이익수익률 2.7%(시장 26백분위), OCF 수익률 3.1%(시장 14백분위), 영업이익률 33.6%(시장 90백분위), 12-1 모멘텀 +76.7%(산업 93백분위). 12-1 모멘텀은 한 달 전 +224%에서 급락했다. 이것이 기준 창 이동 효과인지 최근 주가 하락인지는 가격 경로를 받지 못해 판별하지 못했다. 패킷의 회계값은 FY2026 10-K 기준이다. 2026-10월 말경 공시됐을 FQ1 FY2027 실적은 반영되지 않았다. 따라서 실제 TTM 이익은 이보다 높을 가능성이 있다.\",\n \"shareholderCash\": {\"metric\": \"FCF = OCF − 설비투자 (SBC·리스 원금 차감 전)\", \"annualValue\": 3105000000, \"unit\": \"USD\", \"basis\": \"FY2026(2026-07-03 종료) 10-K 기준 패킷 값: OCF 36.74억$ − 설비투자 5.69억$. 주당 약 13.5$, 537.92$ 기준 수익률 2.5%. 배당은 분기 0.72$(연 2.88$)로 알고 있다. 이 배당액은 기억에 의존한 값이며 이번에 재확인하지 않았다.\"},\n \"currentImplied\": {\"metric\": \"GAAP 희석 EPS (지배주주 순이익 ÷ 시총 역산 주식 수 2.296억)\", \"metricPeriod\": \"FY2026 TTM (2025-07~2026-07-03). 정의상 forward NTM을 써야 하지만, 동결 예산으로 NTM 컨센서스를 확인하지 못해 trailing 값을 대신 적음\", \"metricValue\": 13.87, \"impliedMultiple\": 38.8, \"requiredToMatchEtf\": \"SPY 기준 시나리오는 24개월 +8.4%다. 같은 수익을 내려면 2028-12 시점 주가가 약 577$여야 한다(누적배당 5.76$ 차감 후). 이 주가가 나오려면 NTM 2029 EPS가 forward 17배에서 약 34.0$, 20배에서 약 28.9$, 15배에서 약 38.5$여야 한다. 모두 FY2026 GAAP EPS의 2.1~2.8배다. QQQ(+9.0%) 기준으로는 기간 말 주가 약 581$가 필요하다. 요약하면, 이익이 3년간 두 배 이상 되고, 그 시점에도 시장이 HDD 이익에 약 20배를 계속 주어야 ETF와 같은 수익이 난다.\"},\n \"priceRequires\": \"AI 저장 수요가 2029년까지 꺾이지 않아야 한다. 매출은 FY2026의 122억$에서 NTM 2029에 약 195억$ 이상으로 늘고, 영업이익률은 40% 이상이어야 한다. 그리고 2028년 말 시장이 이것을 경기 정점이 아닌 구조적 수준으로 보아 약 20배를 계속 지불해야 한다.\",\n \"expectationGap\": \"시장은 이미 이익 증가를 상당히 가격에 넣었다. 지금 가격은 trailing 38.8배이고 FCF 수익률은 2.5%다. 기준 경로에서 이익은 두 배 이상 늘지만, forward 배수가 경기순환 하드웨어의 상단(17배)으로 수렴하면 총수익은 마이너스다. 이 주식이 이기려면 이익 경로가 기준보다 더 좋아야 하고, 동시에 배수 축소가 제한돼야 한다. 둘 중 하나만으로는 ETF를 넘기 어렵다.\",\n \"cyclePosition\": \"ABOVE_MID\",\n \"dilutionAndReinvestment\": \"주식 수는 시총 역산값 2.296억 주를 썼다. 교환사채와 SBC 희석이 포함됐을 수 있으며, 원천 미검증이다. 시나리오에서는 자사주 매입이 SBC를 상쇄해 기간 말 희석 주식 수를 약 2.25억 주로 가정했다. 자사주 매입은 주당 지표에만 반영했고 분배금에는 넣지 않았다. 설비투자는 FY2026 기준 매출의 4.7%(5.69억$)로 낮다. HAMR 양산 확대에 필요한 헤드·미디어 투자가 늘면 FCF 전환율이 떨어진다. 업계 설비투자/매출이 10%를 넘으면 공급 규율이 무너지는 신호로 본다. 이자비용은 연 약 2.5~3억$로 가정했다(부채 약 50억$, 기억에 의존하며 미검증). 배수는 지분 기준 P/E이므로 순현금 항목은 따로 넣지 않았다.\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 24, \"metric\": \"GAAP 희석 EPS (지배주주)\", \"metricPeriod\": \"NTM 2029-01~12 (기간 말 2028-12)\", \"metricValue\": 12.6, \"multiple\": 15, \"multipleBasis\": \"하강 국면에서는 이익이 줄어든 상태에서도 배수가 과거 forward P/E 범위 중단(약 8~15배, 기억에 의존하며 미검증)에 머무는 경향이 있다. 그 범위의 상단을 썼다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 5.76, \"impliedPrice\": 189.0, \"impliedTotalReturn\": -0.6379, \"assumptions\": \"2027~28년에 하이퍼스케일러가 재고 소화에 들어가 TB당 가격이 하락한다. 동시에 WDC HAMR이 진입하고 공급이 늘어난다. 매출 약 130억$, 영업이익률 27%, 이자 3억$, 세율 12%를 가정하면 순이익 약 28억$, 주식 수 2.25억 주로 EPS 12.6$다. 배당 0.72$/분기를 유지한다. 2022~23년형 하강이 재발하는 경로다.\"},\n  {\"name\": \"base\", \"horizonMonths\": 24, \"metric\": \"GAAP 희석 EPS (지배주주)\", \"metricPeriod\": \"NTM 2029-01~12 (기간 말 2028-12)\", \"metricValue\": 29.2, \"multiple\": 17, \"multipleBasis\": \"과거 STX forward P/E는 대체로 8~15배였고 20배를 넘은 적은 드물다(기억에 의존하며 미검증). 장기계약 가시성과 과점 규율을 반영해 과거 범위 상단을 약간 넘는 17배를 썼다. 기간 말 NTM 이익은 이미 높은 수준이므로, 정점 근처 이익에 정상 이상의 배수를 곱하지 않았다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 5.76, \"impliedPrice\": 496.4, \"impliedTotalReturn\": -0.0665, \"assumptions\": \"AI 저장 수요가 이어지고 HAMR 믹스가 확대된다. 매출은 FY27 약 155억$, FY28 약 180억$, NTM 2029 약 195억$로 늘어난다. 영업이익률은 40%로, 과거 중앙값으로 낮추지 않았다. 이자 2.5억$, 세율 13%를 가정하면 순이익 약 65.7억$, 주식 수 2.25억 주로 EPS 29.2$다. 이익은 FY26 대비 2.1배가 된다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 24, \"metric\": \"GAAP 희석 EPS (지배주주)\", \"metricPeriod\": \"NTM 2029-01~12 (기간 말 2028-12)\", \"metricValue\": 38.4, \"multiple\": 20, \"multipleBasis\": \"시장이 HDD를 AI 인프라의 구조적 성장주로 재분류해 S&P 500 forward 배수 근처(약 20배)를 유지하는 경우다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 5.76, \"impliedPrice\": 768.0, \"impliedTotalReturn\": 0.4384, \"assumptions\": \"니어라인 수요가 공급을 계속 초과하고 장기계약 가격이 오른다. HAMR 원가 우위가 2028년까지 유지된다. 매출 약 225억$, 영업이익률 45%, 이자 2억$, 세율 13%를 가정하면 순이익 약 86억$, 주식 수 2.25억 주로 EPS 38.4$다.\"}\n ],\n \"horizonView\": {\n  \"6\": \"다음 2개 분기 실적과 가이던스가 주가를 좌우한다. 예측 가능한 실적 상회는 이미 가격에 반영됐을 가능성이 크다(#354). 12-1 모멘텀이 한 달 새 +224%에서 +77%로 급락한 점은 반대 신호로 붙인다. 6개월 기준으로 단독 매수할 근거는 없다.\",\n  \"12\": \"2027년 장기계약 커버리지와 2028년 계약 가격이 드러나는 구간이다. 이익은 늘 가능성이 높지만 배수가 축소될 위험이 이를 상쇄한다. ETF 대비 우위가 불분명하다.\",\n  \"24\": \"기준 시나리오 −6.7%, SPY 기준 +8.4%로 약 15%p 열위다. 하방(−64%)은 ETF 하방(−9%)보다 훨씬 깊다. 가격 매력이 없다.\",\n  \"36\": \"2029년 전후 업황 하강 가능성이 커지는 구간이다. 정점 이익에 높은 배수를 얹는 위험이 더 커진다.\",\n  \"60\": \"HAMR 원가 곡선과 QLC SSD 대체 속도에 달렸다. 한 번의 하강 국면을 통과하는 기간이라 정상화 이익 기준으로 봐야 한다. 지금 가격은 정상화 이익 대비 비싸다.\"\n },\n \"falsifiers\": [\n  {\"id\": \"F1\", \"metric\": \"TTM GAAP 영업이익률\", \"comparator\": \"<\", \"threshold\": 28, \"unit\": \"%\", \"source\": \"Seagate 10-Q/10-K (SEC EDGAR)\", \"checkAt\": \"분기 실적 공시마다 (다음: 2027-01 FQ2 FY27)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 33.57, \"observedPeriodEnd\": \"2026-07-03\", \"observedDisclosedOn\": \"2026-08-04\"},\n  {\"id\": \"F2\", \"metric\": \"TTM FCF (OCF − 설비투자)\", \"comparator\": \"<\", \"threshold\": 2500, \"unit\": \"USD 백만\", \"source\": \"Seagate 10-Q/10-K 현금흐름표\", \"checkAt\": \"분기 실적 공시마다\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 3105, \"observedPeriodEnd\": \"2026-07-03\", \"observedDisclosedOn\": \"2026-08-04\"},\n  {\"id\": \"F3\", \"metric\": \"TTM 설비투자 / 매출 (공급 규율)\", \"comparator\": \">\", \"threshold\": 10, \"unit\": \"%\", \"source\": \"Seagate 10-Q/10-K\", \"checkAt\": \"분기 실적 공시마다\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 4.67, \"observedPeriodEnd\": \"2026-07-03\", \"observedDisclosedOn\": \"2026-08-04\"},\n  {\"id\": \"F4\", \"metric\": \"TTM GAAP 희석 EPS (가격 비매력 판단의 반증: 이익이 기준 경로보다 빠름)\", \"comparator\": \">\", \"threshold\": 25, \"unit\": \"USD/주\", \"source\": \"Seagate 10-K FY2027\", \"checkAt\": \"2027-08 (FY2027 10-K)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 13.87, \"observedPeriodEnd\": \"2026-07-03\", \"observedDisclosedOn\": \"2026-08-04\"}\n ],\n \"strengtheners\": [\n  \"장기계약(LTA)이 2028년 이후까지 연장되고 TB당 가격 하한이 공시될 경우: 정점이 아닌 새 정상 수준이라는 근거가 된다.\",\n  \"HAMR 양산 확대로 매출총이익률이 확대되고, WDC HAMR 양산이 2028년 이후로 늦어질 경우\",\n  \"주가가 약 400$ 이하로 조정될 경우: 기준 시나리오 기준 24개월 수익률이 약 +25%가 되어 ETF를 넘는다.\",\n  \"FQ1·FQ2 FY27 실적에서 TTM EPS가 기준 경로보다 빠르게 오를 경우(F4)\"\n ],\n \"risks\": [\n  \"하이퍼스케일러 설비투자 감속과 재고 소화: HDD는 역사적으로 정점 뒤 이익 급감이 반복됐다.\",\n  \"WDC HAMR 진입과 업계 증설로 인한 TB당 가격 하락\",\n  \"대용량 QLC SSD의 니어라인 대체 가속\",\n  \"고객 집중: 소수 하이퍼스케일러가 큰 협상력을 가진다.\",\n  \"교환사채 희석과 순부채가 미확인이다. 주식 수와 순현금이 패킷 역산값과 다를 수 있다.\",\n  \"12-1 모멘텀 급락: 가격이 공시보다 먼저 무언가를 반영하고 있을 가능성(PRICE_LEADS_DISCLOSURE)\",\n  \"모멘텀 반전 국면의 급락 위험\"\n ],\n \"versusAlternatives\": \"ETF 대비: 기준 시나리오 기준 STX는 24개월 −6.7%다. 같은 시점·통화·비용 기준 비교 대상은 SPY +8.4%, QQQ +9.0%, SPMO +6.9%, 현금 +3.4%로, STX가 모두 열위다. 하방도 −64%로 SPY −8.9%, QQQ −11.3%보다 훨씬 깊다. 상방 +44%는 QQQ 상방 +24.7%보다 크지만, 상방은 배수 유지와 이익 초과가 동시에 일어나야 가능하다. 이미 보유한 비중: SPMO를 통한 간접 비중이 약 0.30%(SPMO 내 1.52% × 장부 비중 20%)다. SPY 보유분(STX는 S&P 500 편입)도 추정 약 0.1~0.2%로 있으나 패킷에 없어 미확인이다. 모멘텀 노출은 이미 SPMO로 보유 중이며, 연구 지식상 미국 모멘텀의 자본 경로도 SPMO다. 직접 편입으로 더할 이득이 없다. 경쟁사 대비: WDC, SNDK와 비교했다(peerComparison 참조).\",\n \"status\": \"PRICE_UNATTRACTIVE\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\"text\": \"FQ1 FY2027 10-Q(2026-10월 말경 공시로 추정)에서 희석 주식 수, 교환사채 조건, 순부채를 확인하고 TTM EPS를 갱신한다. 이미 공개된 사실이지만 동결 예산으로 확인하지 못했다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"다음 분석 회차 (2027-01 실적 전)\"},\n  {\"text\": \"현행 분기 배당액(0.72$ 가정)과 FY2026 10-K의 장기계약·고객 집중 공시를 원문으로 확인한다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"다음 분석 회차\"},\n  {\"text\": \"FQ2 FY2027 실적과 가이던스. 이익률이 유지되는지, 장기계약 연장 여부를 본다.\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-01 (실적 발표)\"},\n  {\"text\": \"WDC HAMR 양산 시점과 업계 설비투자 방향\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027 전반\"}\n ],\n \"cluster\": \"AI_MEMORY_STORAGE\",\n \"horizon\": \"24개월 (2026-12 ~ 2028-12, 기간 말 NTM 2029)\",\n \"validUntil\": \"2027-02-15\",\n \"nextEvent\": {\"date\": \"2027-01 하순 (정확한 일자 미확인)\", \"event\": \"Seagate FQ2 FY2027 실적 발표 및 FQ3 가이던스\"},\n \"sources\": [\n  {\"title\": \"Seagate Technology Holdings plc Form 10-K, 회계연도 종료 2026-07-03 (accession 0001137789-26-000159)\", \"url\": \"https://www.sec.gov/Archives/edgar/data/1137789/000113778926000159/\", \"publisher\": \"SEC EDGAR / Seagate\", \"published\": \"2026-08-04\", \"accessed\": \"이번에 직접 열람하지 않음. 동결 예산(webFetchLimit 0) 때문이며, 값은 패킷의 Finnhub 보고서 아카이브를 경유함\", \"primary\": true},\n  {\"title\": \"Analysis packet commonFacts: 회계값, 시총, 지표 백분위, 비교 ETF 시나리오\", \"url\": \"internal://analysis-packet-v5/STX/d8d09046dded24b64afcfff1f7d00c4159a57e13bb85f695aabba86808521a95\", \"publisher\": \"Investment Lab (Finnhub, Yahoo 경유)\", \"published\": \"2026-12-07\", \"accessed\": \"2026-12-11\", \"primary\": false}\n ],\n \"uncertainty\": \"1) 동결 예산 때문에 웹 원천을 하나도 읽지 않았다. 모든 회계값은 패킷 값이고, 배당 0.72$/분기, 부채 약 50억$, 과거 forward P/E 범위, 장기계약 관행은 2026-06 이전 지식에 의존한 미검증 값이다. 2) 주식 수는 시총 역산값 2.296억 주를 썼다. 기억하는 기본주식(약 2.1억 주)보다 많다. 실제 희석 주식 수가 더 적으면 EPS와 시나리오 가격이 약 5~8% 높아진다. 3) 패킷 TTM은 FY2026 10-K 기준이다. FQ1 FY27이 반영되지 않아 trailing P/E 38.8배는 실제보다 높게 계산됐을 수 있다. 4) forward NTM 컨센서스가 없어 currentImplied를 trailing 값으로 적었다. 5) 시나리오의 매출·마진 경로는 분석가 가정이다. 6) 12-1 모멘텀 급락(2.24 → 0.77)의 원인이 기준 창 효과인지 주가 하락인지 판별하지 못했다. 7) WDC 이익수익률 8.4%는 SanDisk 지분 처분 등 일회성 이익을 포함했을 가능성이 있어 직접 비교하기 어렵다. 8) 장부 자본 10.95억$는 누적 자사주 매입 탓에 작고, 측정 시점도 손익과 다르다. B/M과 OP/BE는 의미가 없다.\",\n \"changesVsPrior\": \"이전 판단(priorThesis) 없음. 첫 분석이다.\",\n \"discovery\": {\"routes\": [\"US_MOMENTUM\"], \"whyDiscovered\": \"12-1 모멘텀 +76.7%로 산업 93백분위(73개 중 6위), 시장 97백분위다. 이는 회계 지표가 아닌 가격 지표이며, 2025~26년 AI 저장 수요에 따른 HDD 업황 개선과 이익 급증이 주가에 반영된 결과다. 한 달 전 값 +224%에서 급락했으므로 추세가 약화됐을 가능성이 있다. 반면 가치 지표는 하위권이다. 이익수익률은 시장 26백분위, OCF 수익률은 14백분위, FCF 수익률은 27백분위(SBC 차감 전)다. 수익성(영업이익률 33.6%, 시장 90백분위)은 경상 영업이익 기준이지만 경기 상단의 값이다. 모멘텀 순위는 분석할 이유이지 매수 이유가 아니다.\"},\n \"knowledgeApplied\": [\n  {\"id\": \"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"같은 정의의 이익(GAAP EPS)으로 현재 가격이 요구하는 수준을 역산했다. trailing 38.8배이고, ETF와 같은 수익을 내려면 NTM 2029 EPS가 FY26의 2.1~2.8배여야 한다. 이 역산이 PRICE_UNATTRACTIVE 판정의 핵심 근거다. 산업 내 저평가 순위는 쓰지 않았다(#406 실패 조건). 장부 자본이 자사주 매입으로 왜곡돼 B/M은 적용하지 않았다. 배수 단독으로 비중을 정하지 않았다.\"},\n  {\"id\": \"PROFITABILITY_LEVEL_AND_PERSISTENCE\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"현재 영업이익률 33.6%를 그대로 연장하지도, 과거 중앙값으로 낮추지도 않았다. 기준 40%, 하방 27%, 상방 45%로 나눴다. 계약/물량 → 매출 → 마진 → 현금 → 주주 사슬 중 FCF 31억$와 배당까지는 패킷 값으로 확인했다. 계약 단계(장기계약 가격·기간)는 원천으로 확인하지 못했다. 사슬이 검증되지 않았으므로 비중 단계를 높이지 않았다.\"},\n  {\"id\": \"PRICE_MOMENTUM_12_1\", \"effect\": \"NOT_DECISIVE\", \"how\": \"발견 경로다(산업 93백분위). 적용 범위(대형주, 시총가중, 6~12개월)에 STX가 해당하지만, 이 연구의 자본 경로는 SPMO 상품이며 개별 종목 모멘텀은 검증되지 않았다. STX는 이미 SPMO 안에 1.52%(장부 간접 0.30%)로 담겨 있다. 12-1 값이 한 달 새 2.24에서 0.77로 급락한 점은 반대 증거로 currentState와 risks에 붙였다. 판단 자체는 가치평가로 정했다.\"},\n  {\"id\": \"STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"#410·#413 경고를 반영했다. 기준 시나리오에서 마진을 과거 정상(10~20%대)으로 낮추지 않고 40%로 두어, 이익이 FY26의 2.1배가 되는 경로를 기준으로 삼았다. 메모리 계열 약세 판단이 틀렸던 기록(#413)이 있으므로, 경제적 회피(AVOID_ECONOMIC)가 아닌 가격 비매력(PRICE_UNATTRACTIVE)으로 판정했고 하방을 기준으로 쓰지 않았다. 정점과 새 정상 수준을 가르는 관측지표로 장기계약 연장, 설비투자/매출(F3), 영업이익률(F1)을 지정했다. 예측 가능한 실적 상회가 이미 가격에 반영됐을 가능성(#354)도 반영했다.\"},\n  {\"id\": \"SCENARIO_VALUATION_BY_AGENT\", \"effect\": \"CONFIRMED\", \"how\": \"기준 시나리오는 배수 확대가 아니라 축소(trailing 38.8배 → forward 17배)를 가정한다. 따라서 재평가 의존 할인(×0.5)이 필요 없고, 그런데도 ETF에 미달한다. 기준은 확률 가중 기대값이 아닌 서술적 경로로 표시했다. 미검증 사실(희석 주식 수, 순부채, 배당액)은 FACT_VERIFICATION 조건으로 남겼다. 비중은 0이다.\"}\n ],\n \"valueWithoutRerating\": \"오늘의 trailing 배수 38.8배를 기간 말까지 유지하면, 기준 경로의 FY2028 TTM EPS 약 26.5$에서 주가는 약 1,028$로 +92%가 된다. 이 경우 ETF를 크게 앞선다. 따라서 결론은 오로지 배수가 유지되느냐에 달렸다. 그러나 경기순환 HDD 이익이 정점 근처일 때 약 39배 trailing(추정 forward 20배대)이 2년 뒤에도 유지된다는 근거를 찾지 못했다. 과거 범위는 대체로 8~15배 forward다(미검증). 규칙 8에 따라 정점 근처 이익에 오늘의 배수를 곱하는 경로를 기준으로 쓰지 않았다. 배수가 forward 17배로 축소되면 −6.7%다. ETF와 같아지는 forward 배수는 약 19.8배다.\",\n \"peerComparison\": \"패킷의 같은 지표(TTM 순이익/시총)로 비교했다. STX 2.7%, WDC 8.4%, SNDK 9.8%다. 같은 HDD 과점 상대인 WDC가 trailing 기준 3배 이상 싸다. 다만 WDC의 TTM 순이익에는 SanDisk 지분 처분 관련 일회성 이익이 포함됐을 가능성이 있어(미검증) 경상 기준 격차는 이보다 작을 것이다. 12-1 모멘텀은 STX 0.77, WDC 0.66으로 비슷하다. SNDK(2.78)는 NAND로 다른 경기 국면에 있다. STX의 프리미엄 근거는 HAMR 선도와 마진 우위인데, 이 우위의 지속 기간은 WDC HAMR 양산 시점에 달렸다. 같은 업황 노출을 원한다면 일회성을 걷어낸 WDC 경상 이익수익률을 먼저 확인할 가치가 있다(WDC는 이전 분석 있음).\"\n}",
+ "rawResponseSha256": "6441291873433ac0a265a82e1b54ede1c0f382c7dacf0ac644e0d057e193f23e",
+ "runner": "claude-cli headless, web tools only, turns=1, reportedCostUsd=0.5298038",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-11T23:05:08+00:00",
+ "ticker": "STX",
+ "valid": true
+}

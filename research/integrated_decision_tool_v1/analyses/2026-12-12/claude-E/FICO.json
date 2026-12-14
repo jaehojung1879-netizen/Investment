@@ -1,0 +1,807 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "계약(재판매사 직접 라이선스가 재판매 물량의 약 73%, 2027년 Preferred Program) → 물량(Q4 모기지 실행 물량 전년비 한 자릿수 후반 감소) × 단가(2026년 tri-merge 단가 $4.95→$10, 2차 출처) → 모기지 실행 매출 +72%(Q4, Zacks), Scores 매출의 58%, B2B의 67% → Scores 부문 마진이 매우 높아 Non-GAAP 영업이익률 61%(Q4) → FY26 FCF $1,034M, SBC $185M을 빼면 $849M → 주주환원: FY26 자사주 매입 $3,046M(FCF를 넘어서 부채로 충당), Q4부터 부채 상환을 위해 매입 중단, 배당 없음. 이 사슬의 가장 약한 고리는 '단가'다. 규제기관(FHFA)이 경쟁 점수(VantageScore)를 같은 조건에 놓으면서 단가 결정력이 처음으로 실제 시험을 받고 있다.",
+  "changesVsPrior": "이전 판단 없음(priorThesis null). 이전 출력 대비 수정 사항: F3 반증 조건의 관측값(KBW 5.6%)은 공개일이 확인되지 않아 observed와 observedPeriodEnd를 null로 바꿨다. 그 값의 확인은 FACT_VERIFICATION 조건으로 옮겼다. 판단(OBSERVE)과 시나리오 숫자는 바뀌지 않았다.",
+  "cluster": "US_CREDIT_SCORING_MORTGAGE_REGULATION",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "FY2026 10-K에서 모기지 실행 매출의 연간 금액과 비중 확인. 지금은 Q4 58%(Scores 대비), Q3 62%를 Zacks·Nasdaq 요약에서 얻었고, 연간 약 $950M은 추정치다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "VantageScore 단독 사용 GSE 대출 비중의 현재 값과 공개일을 1차 원천(FHFA/GSE 공시)으로 확인. 지금은 KBW 집계 5.6%(2026-08 기준)를 공개일이 없는 2차 요약에서만 봤다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02 Q1 FY27 실적",
+    "text": "2027년 맞춤 가격과 Preferred Program 체결 결과(상위 대출기관 참여, 평균 단가의 방향)",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-06",
+    "text": "FHFA 통합 가격 그리드 시행일과 10T 도입 일정",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-05",
+    "text": "FY27 가이던스 재개와 매입 재개",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 16.4,
+   "metric": "SBC 차감 FCF/희석주(이자 지급 후)",
+   "metricPeriod": "FY2027(2026-10~2027-09) ≈ NTM",
+   "metricValue": 37.3,
+   "requiredToMatchEtf": "24개월 뒤 SPY 기준 시나리오(+8.4%)를 따라잡으려면 2028-12 주가가 약 $663이어야 한다. 배수 16배를 유지하면 FY2029 SBC 차감 FCF/주가 $41.4 이상이어야 한다. QQQ(+9.0%)는 $667, 곧 $41.7이 필요하다. 사업으로 바꿔 말하면, 모기지 실행 매출(FY26 약 $950M, 2차 출처로 추정)이 약 $750~760M(−20%) 아래로 떨어지지 않고, 비모기지 점수와 소프트웨어 매출이 연 7% 성장하며, 비모기지 마진이 약 42%로 오르고, 2028년에 매입이 재개돼야 한다. 현재 가격은 Non-GAAP 기준 FY27 EPS 컨센서스(약 $45, BMO $44.87) 대비 약 13.6배다."
+  },
+  "currentState": "FY26(2026-09 결산) 실적: 매출 $2,535M(+27%), GAAP EPS $36.32, Non-GAAP EPS $42.99, FCF $1,034M. Q4에 일회성 항목이 있었다: 반독점 집단소송 합의 충당금 −$65M, 구조조정 −$27M, 지분 매각 이익 +$48M(영업외). FY27 가이던스는 내지 않았다(맞춤형 모기지 가격으로 전환 중). Preferred Program은 2027년 도매가를 동결하고 Classic과 10T를 묶어 $10에 판다. 평균 단가가 오를지 내릴지 경영진은 답하지 않았다. 순레버리지 3.29배, 총부채 $5.26B, 현금 $218M. 주가는 2025년 말 대비 약 −61%, 고점 $2,382 대비 −73%다. 12월 2일 FHFA 국장 Pulte가 FICO 가격을 다시 비판했다(2차 출처). 애널리스트 목표가는 $650~$925로 낮아졌다.",
+  "cyclePosition": "BELOW_MID",
+  "dilutionAndReinvestment": "SBC는 연 $185M으로 매출의 7.3%이며, 지표에서 비용으로 뺐다. 설비투자는 미미하다(FY26 $2.1M). 다만 회사 FCF($1,034M)와 OCF−capex($1,070M)의 차이 약 $36M은 자본화된 소프트웨어 등으로 보이며, 작은 쪽을 썼다. 성장에 필요한 재투자는 플랫폼 R&D와 구조조정 비용 정도다. 희석 주식은 21.6M(Q4)이고, 매입 중단 중에는 SBC로 주식 수가 줄지 않을 수 있다. 시나리오에서 2028년 매입 재개를 가정해 FY29 희석주를 기준 20.8M, 약세 21.2M, 강세 20.3M으로 뒀다. 부채 $5.26B(이자 연 약 $270~280M, 추정)를 갚는 데 FCF가 먼저 쓰인다.",
+  "discovery": {
+   "routes": [
+    "US_PROFITABILITY",
+    "US_VALUE"
+   ],
+   "whyDiscovered": "수익성 경로: GAAP 영업이익률 49.9%(산업 93.7 백분위)는 모기지 점수 단가를 2배로 올린 효과다. 물량은 오히려 줄었다. Q4 일회성 비용(소송 −$65M, 구조조정 −$27M)이 포함돼 있어 경상 마진은 더 높지만(Non-GAAP 61%), 그 단가는 지금 규제로 경쟁을 받고 있어 미래 수준으로 볼 수 없다. 가치 경로: FCF 수익률 7.66%(85.5 백분위)는 OCF−capex 값이라 SBC $185M을 빼기 전이다. SBC를 빼고 611.59달러로 다시 계산하면 6.5%다. 이익 수익률 5.98%의 분자인 NI $835M에는 Q4 지분 매각 이익 +$48M과 일회성 비용 −$92M이 섞여 있다. 이 순위들이 높은 이유는 현금이 늘었는데 시장이 놓쳐서가 아니다. 규제로 경쟁이 생기면서 주가가 60% 떨어졌기 때문이다(모멘텀 0 백분위). 분석할 이유는 되지만 매수 이유는 아니다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장(목표가 $650~$925, 선행 P/E 약 13.6~15배)과 내 기준 시나리오는 크게 다르지 않다. 차이가 생길 수 있는 곳은 둘이다. (1) 1분기 실적에는 단가 인상의 연환산 효과(FY26 1분기는 $4.95 단가)가 들어가 성장률이 높게 나올 수 있는데, 이는 공개된 단가로 예측 가능해 이미 가격에 들어 있을 가능성이 높다(#354). (2) 2027년 맞춤 가격 협상 결과와 VantageScore의 GSE 점유율은 아직 공개되지 않았다. 내가 시장보다 더 아는 것은 없다.",
+  "falsifiers": [
+   {
+    "checkAt": "Q1 FY2027 실적(2027-02 예상)",
+    "comparator": "<",
+    "id": "F1_MORT_REV_GROWTH_Q1FY27",
+    "metric": "모기지 실행 점수 매출 YoY 성장률(분기)",
+    "observed": 72,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "FICO 분기 실적 발표·컨퍼런스콜",
+    "threshold": 30,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "Q2 FY2027 실적(2027-05 예상)",
+    "comparator": "<",
+    "id": "F2_SCORES_REV_YOY_Q2FY27",
+    "metric": "Scores 부문 매출 YoY 성장률(단가 연환산 효과가 사라진 첫 분기)",
+    "observed": 33,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "FICO 10-Q / 8-K",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "분기별",
+    "comparator": ">",
+    "id": "F3_VS_GSE_SHARE",
+    "metric": "VantageScore 단독 사용 GSE 대출 비중",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "FHFA/GSE 공시, KBW·VantageScore 집계",
+    "threshold": 25,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기",
+    "comparator": ">",
+    "id": "F4_NET_LEVERAGE",
+    "metric": "순부채/EBITDA",
+    "observed": 3.29,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "FICO 분기 실적 발표",
+    "threshold": 3.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "x"
+   },
+   {
+    "checkAt": "매 분기",
+    "comparator": "<",
+    "id": "F5_PLATFORM_ARR",
+    "metric": "플랫폼 ARR YoY 성장률",
+    "observed": 72,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "FICO 분기 실적 발표",
+    "threshold": 30,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "24m",
+  "horizonView": {
+   "12": "달력 2027 가격과 점유율이 실적에 처음 온전히 나타난다. 가이던스 재개 여부, 통합 그리드 시행일, 매입 재개 여부가 판단 재료다.",
+   "24": "기준 기간. 기준 시나리오 +7.3%로 SPY +8.4%, QQQ +9.0%와 비슷하거나 약간 낮다. 반면 약세 −50%가 ETF 약세(−9~−11%)보다 훨씬 깊다.",
+   "36": "2028년 12월 VantageScore $0.99 가격 보장이 끝나고, 10T 전환과 Classic 은퇴(2028-09 예정, 2차 출처) 이후의 단가가 확인된다. 소프트웨어 플랫폼 비중이 커진다.",
+   "6": "Q1·Q2 FY27 실적과 2027년 Preferred Program 채택 결과가 나온다. Q1에는 FY26 Q1($4.95)과 달리 $10 단가가 연환산으로 들어가 성장률이 높게 보이기 쉬우므로 그것만으로 판단하지 않는다. FHFA 발언으로 주가 변동이 크다.",
+   "60": "모기지 독점 지대가 사라지더라도 비모기지 점수와 플랫폼 소프트웨어의 현금이 가치를 지배하게 된다. 그 가치가 현재 시가총액 일부를 받치지만, 부채 $5B가 지분 가치를 줄인다."
+  },
+  "industryMethod": "PLATFORM_SOFTWARE: 이익 대부분이 신용점수 사용료(Scores)에서 나오고, 그 위에 소프트웨어 플랫폼이 붙은 구조. 주주 현금 지표는 주식보상(SBC)을 뺀 FCF를 희석 주식 수로 나눈 값이다. 이자를 낸 뒤의 지표라 배수는 자기자본 배수(P/FCF)이고, 순부채는 지표 안에 이미 들어 있어 따로 더하지 않는다. 사업은 모기지 점수, 비모기지 점수, 소프트웨어로 나눠 따로 추정한다.",
+  "industryStructure": "그동안 GSE(Fannie Mae, Freddie Mac) 모기지는 Classic FICO를 의무로 써야 해서 FICO가 사실상 독점했다. 2026년 FHFA 조치로 이 구조가 바뀌었다. 9월에는 모든 GSE 대출기관이 VantageScore 4.0을 쓸 수 있게 했고, 9월 29일에는 FICO와 VantageScore를 하나의 가격 그리드로 묶겠다고 발표했다(시행일 미정). VantageScore는 신용평가 3사 공동 소유다. TransUnion은 VantageScore 4.0을 2028년 12월까지 건당 $0.99에 공급한다. 대출기관 쪽에서는 Rocket(VantageScore를 우선 모델로 지정), UWM, Pennymac이 VantageScore를 쓰고 있고, 3대 대출기관 모두 VantageScore를 제공한다. 반면 비모기지 영역(카드, 자동차 대출, 은행 내부 심사)에서 FICO의 표준 지위는 이번 조치의 직접 대상이 아니다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "산업 내 FCF 수익률 85 백분위라는 순위는 매수 근거로 쓰지 않았다(#406: 같은 산업 안에서 싼 종목 고르기 실패). 대신 SBC를 뺀 FCF로 현재 가격을 역산했다. 결과는 FY27 16.4배, ETF와 같은 수익을 내려면 FY29 $41.4/주가 필요하다는 것이다. B/M은 자본잠식이라 적용 범위 밖이다. 실패 조건 '현금이 줄어드는 저가 함정'에 해당할 수 있어서(모기지 지대 감소) 기준 시나리오의 모기지 매출을 −20%로 낮췄고, 배수 확대가 없는 16배를 썼다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "계약 → 물량 → 단가 → 마진 → 현금 → 주주의 사슬을 확인했다. 물량은 줄고 단가가 2배가 되면서 매출 +72%가 나왔고, 현금은 FY26에 부채로 충당한 매입으로 주주에게 갔다가 지금은 매입이 중단됐다. 49.9%라는 현재 마진을 미래 수준으로 쓰지 않았다. 모기지와 비모기지를 나눠 추정했고(비모기지 마진 38%에서 42%로), 소프트웨어 지표로는 SBC를 뺀 현금을 썼다. 사슬의 단가 고리가 검증되지 않아서 비중은 0(OBSERVE)이다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "12-1 수익률 −60%는 공시보다 가격이 먼저 반영한 정보가 있다는 신호다. 원인을 공개 사건으로 설명할 수 있었다(9월 VantageScore 허용, 9월 29일 통합 그리드, 10월 26일 '추가 조치' 예고, 12월 2일 가격 비판). 이 정보가 아직 실적(Q4 매출 +27%)에는 나타나지 않았다는 점이 하방 위험이 실재한다는 판단을 지지한다. 그래서 SUPPORT가 아닌 OBSERVE로 두고 F2, F3 반증 조건을 넣었다. 이 연구는 대형주 시가가중 6~12개월 범위라서 단일 종목의 하락을 매수 금지 조건으로 쓰지는 않았다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "여기서 구조 변화는 하방 방향이다. 규제로 독점이 끝나는 것이다. 그래서 FY26의 2배 단가를 새 정상 수준으로 보지 않고, 과거 중간값 마진에 묶지도 않았다. 대신 정점과 새 수준을 가를 관측 지표를 정했다: 2027년 가격 계약 결과, VantageScore 단독 GSE 비중(F3), 단가 연환산 효과가 빠진 Q2 FY27 Scores 성장률(F2). #354에 따라 Q1 FY27의 높은 성장률은 공개된 단가로 예측 가능하므로 이미 가격에 반영됐다고 보고 기대 차이에서 뺐다.",
+    "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "기준 시나리오는 배수 확대 없이(16배, 현재 16.4배) +7.3%로, ETF 기준(SPY +8.4%)에 못 미친다. 강세 +114%는 대부분 배수 확대(24배)에서 나오므로 근거로 삼지 않았다. 2차 출처로만 확인된 모기지 매출 규모와 VantageScore GSE 비중은 FACT_VERIFICATION 조건으로 남겼다. 그 결과 비중 단계는 0(OBSERVE)이다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "FICO Score는 미국 신용 심사의 사실상 표준 점수다. FICO는 신용평가 3사(Equifax, Experian, TransUnion)와 재판매사를 통해 점수 한 건마다 사용료를 받는다. 비용이 거의 늘지 않아 가격 인상분이 대부분 이익으로 남는다. FY26 Scores 매출은 $1,652M(전년 $1,169M)이고, Q4 B2B 성장 +39%는 모기지 실행 점수 단가 인상 덕분이며 물량 감소가 일부를 상쇄했다(8-K). 소프트웨어 매출은 약 $883M이다. 플랫폼 ARR은 +72%($453M), 비플랫폼 ARR은 −18%, 전체 ARR은 +14%, NRR은 112%다.",
+  "name": "Fair Isaac Corporation",
+  "nextEvent": {
+   "date": "2027-02 (날짜 미확정)",
+   "event": "Q1 FY2027 실적 발표: 2027년 모기지 가격 계약 결과와 가이던스 재개 여부"
+  },
+  "peerComparison": "패킷 지표(이익 수익률 = 순이익/시가총액, 같은 정의)로 비교하면 FICO 5.98%, AKAM 2.51%, ZBRA 3.93%, SMCI 14.68%다. 12-1 모멘텀은 FICO −60.1%, AKAM −10.1%, ZBRA +22.3%, SMCI −20.9%다. FICO는 AKAM, ZBRA보다 이익 대비 싸고 영업이익률(49.9%, 산업 5위)이 압도적이다. 다만 이 세 회사는 같은 IT 분류일 뿐 사업 경쟁사가 아니다. FICO의 실제 경쟁 상대는 VantageScore와 그 공동 소유자(TransUnion, Equifax, Experian)다. 신용평가 3사는 모기지 점수 경쟁에서 이득을 보는 쪽이고 FICO는 지대를 잃는 쪽이다. 3사의 같은 정의 수치는 이번 예산에서 확인하지 않았다. FICO가 싼 것은 이익의 약 3분의 1 이상을 차지하는 모기지 점수의 미래가 불확실하기 때문이고, 그 불확실성이 풀리기 전에는 싸다는 것만으로 동종 기업보다 낫다고 할 수 없다.",
+  "priceRef": {
+   "close": 611.59,
+   "currency": "USD",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "현재 가격 $611.59는 모기지 실행 점수 매출이 FY26 수준에서 완만하게 줄어드는 정도를 반영한다(약 −15~20%, 반토막은 아님). 이 경우 ETF와 비슷한 수익이다. 모기지 단가가 절반으로 내려가거나 점유율을 크게 잃으면 지금 가격도 비싸고, 단가와 점유율을 지키면 싸다.",
+  "risks": [
+   "FHFA의 추가 조치(Pulte 국장이 10월 26일 '추가 조치'를 예고하고 12월 2일 가격 비판, 10T 일정 지연 경고)",
+   "VantageScore 4.0 $0.99(2028년 12월까지) 대 FICO $10의 가격 차이. 대형 대출기관 이탈(Rocket이 Q4부터 VantageScore 우선)",
+   "맞춤 가격 전환으로 평균 단가 하락. 경영진이 방향을 공개하지 않았고 앞으로 공시도 줄이겠다고 함",
+   "반독점 집단소송(합의 충당금 $65M) 및 추가 규제·소송",
+   "부채 $5.26B, 자본잠식 $3.87B. 매입 중단으로 주당 지표 성장이 둔화",
+   "주택담보대출 시장이 계속 부진",
+   "비모기지 점수 영역으로 경쟁이 번질 가능성(신용평가 3사가 VantageScore를 확대)"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "통합 그리드가 시행되고 대형 대출기관이 VantageScore로 옮긴다. FICO가 맞춤 가격으로 단가를 약 절반으로 내리고 점유율도 잃어, 모기지 실행 매출이 $950M에서 $450M으로 준다. 비모기지 매출은 연 5% 성장, 마진 40%. Non-GAAP EBIT 약 $1,162M, SBC $200M, 이자 $260M, 세율 23%, 희석주 21.2M.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 306.0,
+    "impliedTotalReturn": -0.4997,
+    "metric": "SBC 차감 FCF/희석주",
+    "metricPeriod": "FY2029(2028-10~2029-09) ≈ NTM 2029",
+    "metricValue": 25.5,
+    "multiple": 12,
+    "multipleBasis": "독점 지대를 잃고 핵심 매출이 줄어드는 데이터·라이선스 사업에 붙는 P/FCF 하단. 현재 16.4배보다 낮다. 레버리지 3배 이상인 이익 감소 기업의 배수.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "모기지 실행 매출이 FY26 약 $950M에서 FY29 $750M으로 준다. 2027년은 단가 동결에 할인과 점유율 손실이 겹치고, 2028년에 단가가 낮아지며, 물량 일부 회복이 이를 조금 상쇄한다. 비모기지 점수는 $700M에서 $860M으로, 소프트웨어는 $883M에서 $1,100M으로 연 약 7.5% 성장하고, 비모기지 마진은 38%에서 42%로 오른다. Non-GAAP EBIT 약 $1,535M, SBC $210M, 이자 $240M, 세율 23%. 2028년 매입 재개로 희석주 20.8M.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 656.0,
+    "impliedTotalReturn": 0.0726,
+    "metric": "SBC 차감 FCF/희석주",
+    "metricPeriod": "FY2029(2028-10~2029-09) ≈ NTM 2029",
+    "metricValue": 41.0,
+    "multiple": 16,
+    "multipleBasis": "현재 FY27 기준 P/FCF(SBC 차감) 16.4배를 거의 유지. 배수 확대는 없고, 2020~2025년 FICO의 35~50배 Non-GAAP P/E 범위는 독점 지위가 전제여서 쓰지 않는다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "FICO가 점유율을 지키고(그리드 시행 이후에도 GSE 대출의 80% 이상이 FICO 사용), 금리 하락으로 모기지 물량이 회복되며, 10T 번들로 모기지 매출이 $1,050M에 이른다. 비모기지 매출은 연 8.5% 성장, 마진 43%. Non-GAAP EBIT 약 $1,870M, SBC $210M, 이자 $220M, 희석주 20.3M.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 1310.4,
+    "impliedTotalReturn": 1.1426,
+    "metric": "SBC 차감 FCF/희석주",
+    "metricPeriod": "FY2029(2028-10~2029-09) ≈ NTM 2029",
+    "metricValue": 54.6,
+    "multiple": 24,
+    "multipleBasis": "독점이 부분적으로 회복된 것으로 확인될 때의 P/FCF. 과거 범위보다 낮지만 현재보다 크게 높아서, 이 시나리오 수익의 대부분은 배수 확대에서 나온다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 848.9,
+   "basis": "FY2026 8-K·10-K. 주당 $39.3(희석 21.6M주 기준). 현재 시가총액 $13.08B(611.59×21.38M주) 대비 6.5%. 패킷의 freeCashYield 7.66%는 SBC를 빼기 전이고 653.25달러 기준이다. 배당 없음. FY26 매입 $3.05B는 FCF를 넘어 부채로 충당했고 현재 중단 상태다.",
+   "metric": "SBC 차감 FCF(회사 정의 FCF $1,034.4M − SBC $185.5M)",
+   "unit": "USD million (FY2026)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-04",
+    "publisher": "SEC / Fair Isaac",
+    "title": "FICO Q4 FY2026 earnings release (8-K Ex.99.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000814547/000081454726000037/exhibit991erq42026.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-06",
+    "publisher": "SEC / Fair Isaac",
+    "title": "Fair Isaac 10-K FY2026 (패킷 검증 사실)",
+    "url": "https://www.sec.gov/Archives/edgar/data/814547/000081454726000042/fico-20260930.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-07",
+    "publisher": "MarketBeat via Yahoo Finance",
+    "title": "What Fair Isaac (FICO) Said on Its Q4 Earnings Call",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/fair-isaac-fico-said-q4-101525052.html"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11 (페이지에 날짜 없음)",
+    "publisher": "Zacks via TradingView",
+    "title": "FICO Q4'26 Earnings Call Highlights Pricing Uncertainty for FY27",
+    "url": "https://www.tradingview.com/news/zacks:70cd72dd7094b:0-fico-q4-26-earnings-call-highlights-pricing-uncertainty-for-fy27/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11 (검색 요약)",
+    "publisher": "Zacks",
+    "title": "FICO Q4 Earnings Beat on Scores, Pricing and Software Growth",
+    "url": "https://zacks.com/stock/news/3024757/fico-q4-earnings-beat-on-scores-pricing-and-software-growth"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-07/08 (검색 요약)",
+    "publisher": "Nasdaq",
+    "title": "Fair Isaac Q3 earnings call highlights",
+    "url": "https://www.nasdaq.com/articles/fair-isaac-q3-earnings-call-highlights"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-27",
+    "publisher": "American Banker",
+    "title": "FICO seeks to fend off VantageScore with $10 bundle",
+    "url": "https://asreport.americanbanker.com/news/fico-seeks-to-fend-off-vantagescore-with-10-bundle"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-07",
+    "publisher": "GazeWire (AI 합성 기사, 24/7 Wall St. 인용)",
+    "title": "FICO Falls 61% as VantageScore Reshapes Mortgage Scores",
+    "url": "https://gazewire.com/economy/capital-markets/fico-shares-fall-61-as-mortgage-score-competition-reshapes-pricing"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11 (날짜 미표기)",
+    "publisher": "The Inference",
+    "title": "Fair Isaac pulled 2027 guidance, and six banks cut price targets",
+    "url": "https://theinference.org/article/fair-isaac-fico-pulled-2027-guidance-as-six-banks-cut-price-targets-from-650-to-925"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-26",
+    "publisher": "Investing.com",
+    "title": "BMO cuts Fair Isaac stock price target on flat pricing outlook",
+    "url": "https://www.investing.com/news/analyst-ratings/bmo-cuts-fair-isaac-stock-price-target-on-flat-pricing-outlook-93CH-4971902"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-24",
+    "publisher": "MarketBeat",
+    "title": "Fair Isaac Stock Price Target Cut by UBS Group",
+    "url": "https://www.marketbeat.com/instant-alerts/analyst-fair-isaac-nyse-fico-stock-price-target-cut-by-ubs-group-2026-11-24/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-09-29",
+    "publisher": "Forbes",
+    "title": "FICO Stock Crashes 27% After Trump's Housing Chief Roils Credit Reporting Industry",
+    "url": "https://www.forbes.com/sites/fionariley/2026/09/29/fico-stock-crashes-27-after-trumps-housing-chief-roils-credit-reporting-industry/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-27",
+    "publisher": "Yahoo Finance",
+    "title": "FICO stock falls 14% after Pulte pledges 'more action' on credit score competition",
+    "url": "https://finance.yahoo.com/markets/stocks/article/fico-stock-falls-14-after-pulte-pledges-more-action-on-credit-score-competition-194328661.html"
+   }
+  ],
+  "status": "OBSERVE",
+  "strengtheners": [
+   "Preferred Program이나 맞춤 계약으로 상위 대출기관(Rocket, UWM 포함)이 2027년 FICO 사용을 약속하고, 평균 단가가 유지된다는 공시",
+   "통합 그리드 시행 뒤에도 VantageScore 단독 사용 GSE 비중이 10% 아래에 머묾",
+   "금리 하락으로 모기지 실행 물량 회복(물량 감소에서 증가로 전환)",
+   "플랫폼 ARR 30% 이상 성장이 이어져 소프트웨어 비중 증가",
+   "레버리지 3배 아래로 내려간 뒤 매입 재개와 가이던스 재개"
+  ],
+  "structuralVsCyclical": "구조 변화와 경기 요인이 겹쳐 있다. 구조 변화는 규제로 모기지 점수의 독점 지대가 줄어드는 것이고, 이것은 영구적인 가격 결정력 하락일 수 있다. 경기 요인은 모기지 실행 물량이 역사적 평균보다 낮다는 것(고금리, 주택 구입 여력 악화)이며, 이것은 회복될 수 있다. FY26 이익은 물량으로 보면 저점 부근, 단가로 보면 정점(2배 인상)이다. 그래서 FY26 마진을 정상 수준으로 보지 않는다.",
+  "ticker": "FICO",
+  "uncertainty": "(1) 모기지 실행 매출의 연간 금액은 확인하지 못했다. Q4 58%, Q3 62% 비중은 2차 요약이고, 연간 약 $950M은 내 추정이다. (2) 2027년 평균 단가는 경영진이 공개하지 않았고, 앞으로 개별 가격 공시도 줄이겠다고 했다. (3) FHFA 그리드 시행일이 미정이다. 10T 2027-12 파일럿, 2028-09 Classic 은퇴 일정은 AI 합성 기사(GazeWire)에서만 확인했다. (4) VantageScore 점유율 수치가 출처마다 다르다(KBW 5.6%는 2026-08 기준 GSE 대출, TransUnion 35%는 조회 기준). KBW 5.6%는 공개일을 확인하지 못해 F3의 observed를 null로 두고 FACT_VERIFICATION 조건으로 옮겼다. (5) FY27 EPS 컨센서스는 BMO $44.87, 집계 사이트 $45.76, MarketBeat 40.32로 기준이 섞여 있다. (6) 이자율 약 5.3%, 세율 23%, 부문별 마진은 가정이다. 회사 공시 FCF와 OCF−capex의 차이 원인도 확인하지 못했다. (7) 패킷 bookEquity −$2.10B(equityFrom 2026-Q2)는 8-K의 2026-09-30 자기자본 −$3.87B와 시점이 다르다. 8-K 값을 썼다. (8) 컨퍼런스콜 원문(Benzinga)은 접근이 차단돼 요약 기사로 대신했다.",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "오늘 배수 16.4배를 FY29 기준 지표 $41.0에 그대로 적용하면 $672, 24개월 수익 +9.9%다. SPY +8.4%, QQQ +9.0%, SPMO +6.9%보다 0.9~3.0%p 높지만, 이 차이는 모기지 매출 추정 오차(±$100M이면 주당 약 ±$3.6, 곧 ±10%) 안에 있다. 같은 조건에서 약세는 −50%로 ETF 약세보다 40%p 가량 깊다. 배수 확대 없이 ETF보다 확실히 낫다고 말할 수 없다.",
+  "versusAlternatives": "24개월 기준 시나리오 +7.3%는 SPY(+8.4%), QQQ(+9.0%), SPMO(+6.9%)와 같은 수준이다. 반면 약세 시나리오 −50%는 SPY −8.9%, QQQ −11.3%보다 훨씬 깊고, 강세 +114%는 대부분 배수 확대에서 나온다. 기준 수익이 ETF를 넘지 못하는데 분산은 훨씬 크므로, 지금 ETF 대신 담을 근거가 없다. 패킷 indirectWeights는 비어 있다. FICO 시가총액 약 $13B는 S&P 500 안에서 극히 작은 비중이고(추정 0.03% 미만), 12-1 모멘텀이 −60%라 SPMO에 들어 있을 가능성도 낮다. 그래서 기존 보유분과 겹치는 문제는 없다. 같은 산업 안에서 보면 이번 경쟁 구도에서 이득을 보는 쪽은 VantageScore를 공동 소유한 신용평가 3사(TransUnion, Equifax)다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "e322621d9e2aec22e84e3b1c1e450097c16a926441694be942dddd41d96f047e",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires; found by the value route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level; found by the profitability route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "12-1 return -60.1%: the price may know something the filings do not",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "industry method PLATFORM_SOFTWARE",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "contracts, capacity additions and pricing terms decide the next earnings path"
+    },
+    "codex": [
+     {
+      "failed": "Do not treat industry growth, receivables or planned orders as transportable owner returns.",
+      "id": "DEMAND_SUPPLY_AND_OWNER_ECONOMICS",
+      "liveInputs": [
+       "public timestamp",
+       "confirmed vs announced activity",
+       "normal volume and margins",
+       "next falsifier"
+      ],
+      "localEvidence": "Phase 6B and 409–413 contribute timing, contractual and price-implied facts; outcomes were known and standalone forecast rules were unproven.",
+      "netEvidence": "Client/supplier links and analyst historical revisions remain source-limited for investable tests.",
+      "use": "Map delivery dates and actual contracting to owner cash. Semis: volume, mix, capex, competition and customer deposits. Shipbuilding: enforceable orders, cash advances and real capacity. Chemicals: new supply, margin and leverage. Consumer/software: repeat demand, price, maintenance and capital return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: #410 note attaches to AI memory / AI infra / shipbuilding theses; a group member is never removed on a normal-earnings view; rerating-dependent bases sized at half.",
+    "failureConditions": [
+     "capping margins at a past median",
+     "assuming a forecastable earnings beat is not already in the price (#354)"
+    ],
+    "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS",
+    "information": "whether today's earnings are a cycle peak or a new level",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "#409: excluding group members by past-normal expectation -7.04pp [-26.1, +2.2]",
+     "#413: price-implied requirements for 8 companies; bearish memory calls were wrong (24m +35.5%)",
+     "#354: next earnings are forecastable, but large-cap 6-month drift after surprises is not"
+    ],
+    "scope": "the thesis states which observable (contract price floor, capacity, inventory) separates peak from new level"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "SPY",
+    "QQQ",
+    "SPMO"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [
+    {
+     "availableOn": "2026-11-06",
+     "checkedBy": "Codex SEC iXBRL",
+     "checkedOn": "2026-11-06",
+     "definition": "동일 연결 공시 기간의 매출, 영업이익, 현금흐름 및 명시 항목. 필드별 비교기간과 항목 정의 포함.",
+     "factId": "FICO:SEC_REVIEW:2026",
+     "kind": "CURRENT_FACT",
+     "period": "2026-09-30",
+     "source": "https://www.sec.gov/Archives/edgar/data/814547/000081454726000042/fico-20260930.htm",
+     "status": "VERIFIED",
+     "ticker": "FICO",
+     "unit": "USD unless per-share EPS or shares",
+     "value": {
+      "buybacks": {
+       "end": "2026-09-30",
+       "prior": 1414502000.0,
+       "start": "2025-10-01",
+       "tag": "PaymentsForRepurchaseOfCommonStock",
+       "value": 3045991000.0
+      },
+      "capex": {
+       "end": "2026-09-30",
+       "prior": 8922000.0,
+       "start": "2025-10-01",
+       "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "value": 2140000.0
+      },
+      "cash": {
+       "end": "2026-09-30",
+       "prior": null,
+       "start": null,
+       "tag": "CashAndCashEquivalentsAtCarryingValue",
+       "value": 217599000.0
+      },
+      "cfo": {
+       "end": "2026-09-30",
+       "prior": 778807000.0,
+       "start": "2025-10-01",
+       "tag": "NetCashProvidedByUsedInOperatingActivities",
+       "value": 1072065000.0
+      },
+      "debtCurrent": {
+       "end": "2026-09-30",
+       "prior": null,
+       "start": null,
+       "tag": "LongTermDebtCurrent",
+       "value": 337500000.0
+      },
+      "debtLong": {
+       "end": "2026-09-30",
+       "prior": null,
+       "start": null,
+       "tag": "LongTermDebtNoncurrent",
+       "value": 4921604000.0
+      },
+      "dilutedEPS": {
+       "end": "2026-09-30",
+       "prior": 26.54,
+       "start": "2025-10-01",
+       "tag": "EarningsPerShareDiluted",
+       "value": 36.32
+      },
+      "ebit": {
+       "end": "2026-09-30",
+       "prior": 924850000.0,
+       "start": "2025-10-01",
+       "tag": "OperatingIncomeLoss",
+       "value": 1265694000.0
+      },
+      "netIncome": {
+       "end": "2026-09-30",
+       "prior": 651946000.0,
+       "start": "2025-10-01",
+       "tag": "NetIncomeLoss",
+       "value": 834967000.0
+      },
+      "sales": {
+       "end": "2026-09-30",
+       "prior": 1990869000.0,
+       "start": "2025-10-01",
+       "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "value": 2534873000.0
+      },
+      "shares": {
+       "end": "2026-10-23",
+       "value": 21380929.0
+      },
+      "stockComp": {
+       "end": "2026-09-30",
+       "prior": 156667000.0,
+       "start": "2025-10-01",
+       "tag": "ShareBasedCompensation",
+       "value": 185457000.0
+      }
+     }
+    }
+   ],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.08398524525354756,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.08867621440284718,
+     "bull": 0.18823653732558865,
+     "months": 24,
+     "ticker": "SPY"
+    },
+    {
+     "base": 0.09035080351646141,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.113281489789891,
+     "bull": 0.24730569051249252,
+     "months": 24,
+     "ticker": "QQQ"
+    },
+    {
+     "base": 0.0692715458264167,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.10279386035648413,
+     "bull": 0.16878315083938034,
+     "months": 24,
+     "ticker": "SPMO"
+    },
+    {
+     "base": 0.033575,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.017,
+     "bull": 0.0425,
+     "months": 24,
+     "ticker": "CASH_USD"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "PROFITABILITY",
+     "events": [],
+     "route": "US_PROFITABILITY",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "operatingMargin",
+       "scope": "industry"
+      }
+     ]
+    },
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "US_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "earningsYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "operatingCashYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "PLATFORM_SOFTWARE",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 611.59,
+    "currency": "USD",
+    "date": "2026-12-11",
+    "source": "yahoo chart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 30000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "SPY",
+      "weight": 0.700592
+     },
+     {
+      "ticker": "SPMO",
+      "weight": 0.199844
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "e322621d9e2aec22e84e3b1c1e450097c16a926441694be942dddd41d96f047e",
+  "industryMethod": "PLATFORM_SOFTWARE",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "Fair Isaac Corporation",
+  "priceRef": {
+   "close": 611.59,
+   "currency": "USD",
+   "date": "2026-12-11",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v5",
+  "ticker": "FICO"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records/FICO.json",
+  "fullRecordSha256": "86cae331f2d0c58b28e0b447af1405001657d7a88d71e852d8fb016290e1cfc1",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "4c0cfe40e28666e450990607c3d84b9b32638a10023546298d20f0e4c9851b5d",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"FICO\",\"name\":\"Fair Isaac Corporation\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":611.59,\"currency\":\"USD\"},\"industryMethod\":\"PLATFORM_SOFTWARE: 이익 대부분이 신용점수 사용료(Scores)에서 나오고, 그 위에 소프트웨어 플랫폼이 붙은 구조. 주주 현금 지표는 주식보상(SBC)을 뺀 FCF를 희석 주식 수로 나눈 값이다. 이자를 낸 뒤의 지표라 배수는 자기자본 배수(P/FCF)이고, 순부채는 지표 안에 이미 들어 있어 따로 더하지 않는다. 사업은 모기지 점수, 비모기지 점수, 소프트웨어로 나눠 따로 추정한다.\",\"mechanism\":\"FICO Score는 미국 신용 심사의 사실상 표준 점수다. FICO는 신용평가 3사(Equifax, Experian, TransUnion)와 재판매사를 통해 점수 한 건마다 사용료를 받는다. 비용이 거의 늘지 않아 가격 인상분이 대부분 이익으로 남는다. FY26 Scores 매출은 $1,652M(전년 $1,169M)이고, Q4 B2B 성장 +39%는 모기지 실행 점수 단가 인상 덕분이며 물량 감소가 일부를 상쇄했다(8-K). 소프트웨어 매출은 약 $883M이다. 플랫폼 ARR은 +72%($453M), 비플랫폼 ARR은 −18%, 전체 ARR은 +14%, NRR은 112%다.\",\"chain\":\"계약(재판매사 직접 라이선스가 재판매 물량의 약 73%, 2027년 Preferred Program) → 물량(Q4 모기지 실행 물량 전년비 한 자릿수 후반 감소) × 단가(2026년 tri-merge 단가 $4.95→$10, 2차 출처) → 모기지 실행 매출 +72%(Q4, Zacks), Scores 매출의 58%, B2B의 67% → Scores 부문 마진이 매우 높아 Non-GAAP 영업이익률 61%(Q4) → FY26 FCF $1,034M, SBC $185M을 빼면 $849M → 주주환원: FY26 자사주 매입 $3,046M(FCF를 넘어서 부채로 충당), Q4부터 부채 상환을 위해 매입 중단, 배당 없음. 이 사슬의 가장 약한 고리는 '단가'다. 규제기관(FHFA)이 경쟁 점수(VantageScore)를 같은 조건에 놓으면서 단가 결정력이 처음으로 실제 시험을 받고 있다.\",\"industryStructure\":\"그동안 GSE(Fannie Mae, Freddie Mac) 모기지는 Classic FICO를 의무로 써야 해서 FICO가 사실상 독점했다. 2026년 FHFA 조치로 이 구조가 바뀌었다. 9월에는 모든 GSE 대출기관이 VantageScore 4.0을 쓸 수 있게 했고, 9월 29일에는 FICO와 VantageScore를 하나의 가격 그리드로 묶겠다고 발표했다(시행일 미정). VantageScore는 신용평가 3사 공동 소유다. TransUnion은 VantageScore 4.0을 2028년 12월까지 건당 $0.99에 공급한다. 대출기관 쪽에서는 Rocket(VantageScore를 우선 모델로 지정), UWM, Pennymac이 VantageScore를 쓰고 있고, 3대 대출기관 모두 VantageScore를 제공한다. 반면 비모기지 영역(카드, 자동차 대출, 은행 내부 심사)에서 FICO의 표준 지위는 이번 조치의 직접 대상이 아니다.\",\"structuralVsCyclical\":\"구조 변화와 경기 요인이 겹쳐 있다. 구조 변화는 규제로 모기지 점수의 독점 지대가 줄어드는 것이고, 이것은 영구적인 가격 결정력 하락일 수 있다. 경기 요인은 모기지 실행 물량이 역사적 평균보다 낮다는 것(고금리, 주택 구입 여력 악화)이며, 이것은 회복될 수 있다. FY26 이익은 물량으로 보면 저점 부근, 단가로 보면 정점(2배 인상)이다. 그래서 FY26 마진을 정상 수준으로 보지 않는다.\",\"currentState\":\"FY26(2026-09 결산) 실적: 매출 $2,535M(+27%), GAAP EPS $36.32, Non-GAAP EPS $42.99, FCF $1,034M. Q4에 일회성 항목이 있었다: 반독점 집단소송 합의 충당금 −$65M, 구조조정 −$27M, 지분 매각 이익 +$48M(영업외). FY27 가이던스는 내지 않았다(맞춤형 모기지 가격으로 전환 중). Preferred Program은 2027년 도매가를 동결하고 Classic과 10T를 묶어 $10에 판다. 평균 단가가 오를지 내릴지 경영진은 답하지 않았다. 순레버리지 3.29배, 총부채 $5.26B, 현금 $218M. 주가는 2025년 말 대비 약 −61%, 고점 $2,382 대비 −73%다. 12월 2일 FHFA 국장 Pulte가 FICO 가격을 다시 비판했다(2차 출처). 애널리스트 목표가는 $650~$925로 낮아졌다.\",\"shareholderCash\":{\"metric\":\"SBC 차감 FCF(회사 정의 FCF $1,034.4M − SBC $185.5M)\",\"annualValue\":848.9,\"unit\":\"USD million (FY2026)\",\"basis\":\"FY2026 8-K·10-K. 주당 $39.3(희석 21.6M주 기준). 현재 시가총액 $13.08B(611.59×21.38M주) 대비 6.5%. 패킷의 freeCashYield 7.66%는 SBC를 빼기 전이고 653.25달러 기준이다. 배당 없음. FY26 매입 $3.05B는 FCF를 넘어 부채로 충당했고 현재 중단 상태다.\"},\"currentImplied\":{\"metric\":\"SBC 차감 FCF/희석주(이자 지급 후)\",\"metricPeriod\":\"FY2027(2026-10~2027-09) ≈ NTM\",\"metricValue\":37.3,\"impliedMultiple\":16.4,\"requiredToMatchEtf\":\"24개월 뒤 SPY 기준 시나리오(+8.4%)를 따라잡으려면 2028-12 주가가 약 $663이어야 한다. 배수 16배를 유지하면 FY2029 SBC 차감 FCF/주가 $41.4 이상이어야 한다. QQQ(+9.0%)는 $667, 곧 $41.7이 필요하다. 사업으로 바꿔 말하면, 모기지 실행 매출(FY26 약 $950M, 2차 출처로 추정)이 약 $750~760M(−20%) 아래로 떨어지지 않고, 비모기지 점수와 소프트웨어 매출이 연 7% 성장하며, 비모기지 마진이 약 42%로 오르고, 2028년에 매입이 재개돼야 한다. 현재 가격은 Non-GAAP 기준 FY27 EPS 컨센서스(약 $45, BMO $44.87) 대비 약 13.6배다.\"},\"priceRequires\":\"현재 가격 $611.59는 모기지 실행 점수 매출이 FY26 수준에서 완만하게 줄어드는 정도를 반영한다(약 −15~20%, 반토막은 아님). 이 경우 ETF와 비슷한 수익이다. 모기지 단가가 절반으로 내려가거나 점유율을 크게 잃으면 지금 가격도 비싸고, 단가와 점유율을 지키면 싸다.\",\"expectationGap\":\"시장(목표가 $650~$925, 선행 P/E 약 13.6~15배)과 내 기준 시나리오는 크게 다르지 않다. 차이가 생길 수 있는 곳은 둘이다. (1) 1분기 실적에는 단가 인상의 연환산 효과(FY26 1분기는 $4.95 단가)가 들어가 성장률이 높게 나올 수 있는데, 이는 공개된 단가로 예측 가능해 이미 가격에 들어 있을 가능성이 높다(#354). (2) 2027년 맞춤 가격 협상 결과와 VantageScore의 GSE 점유율은 아직 공개되지 않았다. 내가 시장보다 더 아는 것은 없다.\",\"cyclePosition\":\"BELOW_MID\",\"dilutionAndReinvestment\":\"SBC는 연 $185M으로 매출의 7.3%이며, 지표에서 비용으로 뺐다. 설비투자는 미미하다(FY26 $2.1M). 다만 회사 FCF($1,034M)와 OCF−capex($1,070M)의 차이 약 $36M은 자본화된 소프트웨어 등으로 보이며, 작은 쪽을 썼다. 성장에 필요한 재투자는 플랫폼 R&D와 구조조정 비용 정도다. 희석 주식은 21.6M(Q4)이고, 매입 중단 중에는 SBC로 주식 수가 줄지 않을 수 있다. 시나리오에서 2028년 매입 재개를 가정해 FY29 희석주를 기준 20.8M, 약세 21.2M, 강세 20.3M으로 뒀다. 부채 $5.26B(이자 연 약 $270~280M, 추정)를 갚는 데 FCF가 먼저 쓰인다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"SBC 차감 FCF/희석주\",\"metricPeriod\":\"FY2029(2028-10~2029-09) ≈ NTM 2029\",\"metricValue\":25.5,\"multiple\":12,\"multipleBasis\":\"독점 지대를 잃고 핵심 매출이 줄어드는 데이터·라이선스 사업에 붙는 P/FCF 하단. 현재 16.4배보다 낮다. 레버리지 3배 이상인 이익 감소 기업의 배수.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":306.0,\"impliedTotalReturn\":-0.4997,\"assumptions\":\"통합 그리드가 시행되고 대형 대출기관이 VantageScore로 옮긴다. FICO가 맞춤 가격으로 단가를 약 절반으로 내리고 점유율도 잃어, 모기지 실행 매출이 $950M에서 $450M으로 준다. 비모기지 매출은 연 5% 성장, 마진 40%. Non-GAAP EBIT 약 $1,162M, SBC $200M, 이자 $260M, 세율 23%, 희석주 21.2M.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"SBC 차감 FCF/희석주\",\"metricPeriod\":\"FY2029(2028-10~2029-09) ≈ NTM 2029\",\"metricValue\":41.0,\"multiple\":16,\"multipleBasis\":\"현재 FY27 기준 P/FCF(SBC 차감) 16.4배를 거의 유지. 배수 확대는 없고, 2020~2025년 FICO의 35~50배 Non-GAAP P/E 범위는 독점 지위가 전제여서 쓰지 않는다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":656.0,\"impliedTotalReturn\":0.0726,\"assumptions\":\"모기지 실행 매출이 FY26 약 $950M에서 FY29 $750M으로 준다. 2027년은 단가 동결에 할인과 점유율 손실이 겹치고, 2028년에 단가가 낮아지며, 물량 일부 회복이 이를 조금 상쇄한다. 비모기지 점수는 $700M에서 $860M으로, 소프트웨어는 $883M에서 $1,100M으로 연 약 7.5% 성장하고, 비모기지 마진은 38%에서 42%로 오른다. Non-GAAP EBIT 약 $1,535M, SBC $210M, 이자 $240M, 세율 23%. 2028년 매입 재개로 희석주 20.8M.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"SBC 차감 FCF/희석주\",\"metricPeriod\":\"FY2029(2028-10~2029-09) ≈ NTM 2029\",\"metricValue\":54.6,\"multiple\":24,\"multipleBasis\":\"독점이 부분적으로 회복된 것으로 확인될 때의 P/FCF. 과거 범위보다 낮지만 현재보다 크게 높아서, 이 시나리오 수익의 대부분은 배수 확대에서 나온다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":1310.4,\"impliedTotalReturn\":1.1426,\"assumptions\":\"FICO가 점유율을 지키고(그리드 시행 이후에도 GSE 대출의 80% 이상이 FICO 사용), 금리 하락으로 모기지 물량이 회복되며, 10T 번들로 모기지 매출이 $1,050M에 이른다. 비모기지 매출은 연 8.5% 성장, 마진 43%. Non-GAAP EBIT 약 $1,870M, SBC $210M, 이자 $220M, 희석주 20.3M.\"}],\"horizonView\":{\"6\":\"Q1·Q2 FY27 실적과 2027년 Preferred Program 채택 결과가 나온다. Q1에는 FY26 Q1($4.95)과 달리 $10 단가가 연환산으로 들어가 성장률이 높게 보이기 쉬우므로 그것만으로 판단하지 않는다. FHFA 발언으로 주가 변동이 크다.\",\"12\":\"달력 2027 가격과 점유율이 실적에 처음 온전히 나타난다. 가이던스 재개 여부, 통합 그리드 시행일, 매입 재개 여부가 판단 재료다.\",\"24\":\"기준 기간. 기준 시나리오 +7.3%로 SPY +8.4%, QQQ +9.0%와 비슷하거나 약간 낮다. 반면 약세 −50%가 ETF 약세(−9~−11%)보다 훨씬 깊다.\",\"36\":\"2028년 12월 VantageScore $0.99 가격 보장이 끝나고, 10T 전환과 Classic 은퇴(2028-09 예정, 2차 출처) 이후의 단가가 확인된다. 소프트웨어 플랫폼 비중이 커진다.\",\"60\":\"모기지 독점 지대가 사라지더라도 비모기지 점수와 플랫폼 소프트웨어의 현금이 가치를 지배하게 된다. 그 가치가 현재 시가총액 일부를 받치지만, 부채 $5B가 지분 가치를 줄인다.\"},\"falsifiers\":[{\"id\":\"F1_MORT_REV_GROWTH_Q1FY27\",\"metric\":\"모기지 실행 점수 매출 YoY 성장률(분기)\",\"comparator\":\"<\",\"threshold\":30,\"unit\":\"%\",\"source\":\"FICO 분기 실적 발표·컨퍼런스콜\",\"checkAt\":\"Q1 FY2027 실적(2027-02 예상)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":72,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F2_SCORES_REV_YOY_Q2FY27\",\"metric\":\"Scores 부문 매출 YoY 성장률(단가 연환산 효과가 사라진 첫 분기)\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"%\",\"source\":\"FICO 10-Q / 8-K\",\"checkAt\":\"Q2 FY2027 실적(2027-05 예상)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":33,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F3_VS_GSE_SHARE\",\"metric\":\"VantageScore 단독 사용 GSE 대출 비중\",\"comparator\":\">\",\"threshold\":25,\"unit\":\"%\",\"source\":\"FHFA/GSE 공시, KBW·VantageScore 집계\",\"checkAt\":\"분기별\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":5.6,\"observedPeriodEnd\":\"2026-08-31\",\"observedDisclosedOn\":null},{\"id\":\"F4_NET_LEVERAGE\",\"metric\":\"순부채/EBITDA\",\"comparator\":\">\",\"threshold\":3.5,\"unit\":\"x\",\"source\":\"FICO 분기 실적 발표\",\"checkAt\":\"매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":3.29,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F5_PLATFORM_ARR\",\"metric\":\"플랫폼 ARR YoY 성장률\",\"comparator\":\"<\",\"threshold\":30,\"unit\":\"%\",\"source\":\"FICO 분기 실적 발표\",\"checkAt\":\"매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":72,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"}],\"strengtheners\":[\"Preferred Program이나 맞춤 계약으로 상위 대출기관(Rocket, UWM 포함)이 2027년 FICO 사용을 약속하고, 평균 단가가 유지된다는 공시\",\"통합 그리드 시행 뒤에도 VantageScore 단독 사용 GSE 비중이 10% 아래에 머묾\",\"금리 하락으로 모기지 실행 물량 회복(물량 감소에서 증가로 전환)\",\"플랫폼 ARR 30% 이상 성장이 이어져 소프트웨어 비중 증가\",\"레버리지 3배 아래로 내려간 뒤 매입 재개와 가이던스 재개\"],\"risks\":[\"FHFA의 추가 조치(Pulte 국장이 10월 26일 '추가 조치'를 예고하고 12월 2일 가격 비판, 10T 일정 지연 경고)\",\"VantageScore 4.0 $0.99(2028년 12월까지) 대 FICO $10의 가격 차이. 대형 대출기관 이탈(Rocket이 Q4부터 VantageScore 우선)\",\"맞춤 가격 전환으로 평균 단가 하락. 경영진이 방향을 공개하지 않았고 앞으로 공시도 줄이겠다고 함\",\"반독점 집단소송(합의 충당금 $65M) 및 추가 규제·소송\",\"부채 $5.26B, 자본잠식 $3.87B. 매입 중단으로 주당 지표 성장이 둔화\",\"주택담보대출 시장이 계속 부진\",\"비모기지 점수 영역으로 경쟁이 번질 가능성(신용평가 3사가 VantageScore를 확대)\"],\"versusAlternatives\":\"24개월 기준 시나리오 +7.3%는 SPY(+8.4%), QQQ(+9.0%), SPMO(+6.9%)와 같은 수준이다. 반면 약세 시나리오 −50%는 SPY −8.9%, QQQ −11.3%보다 훨씬 깊고, 강세 +114%는 대부분 배수 확대에서 나온다. 기준 수익이 ETF를 넘지 못하는데 분산은 훨씬 크므로, 지금 ETF 대신 담을 근거가 없다. 패킷 indirectWeights는 비어 있다. FICO 시가총액 약 $13B는 S&P 500 안에서 극히 작은 비중이고(추정 0.03% 미만), 12-1 모멘텀이 −60%라 SPMO에 들어 있을 가능성도 낮다. 그래서 기존 보유분과 겹치는 문제는 없다. 같은 산업 안에서 보면 이번 경쟁 구도에서 이득을 보는 쪽은 VantageScore를 공동 소유한 신용평가 3사(TransUnion, Equifax)다.\",\"status\":\"OBSERVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"FY2026 10-K에서 모기지 실행 매출의 연간 금액과 비중 확인. 지금은 Q4 58%(Scores 대비), Q3 62%를 Zacks·Nasdaq 요약에서 얻었고, 연간 약 $950M은 추정치다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"2027년 맞춤 가격과 Preferred Program 체결 결과(상위 대출기관 참여, 평균 단가의 방향)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02 Q1 FY27 실적\"},{\"text\":\"FHFA 통합 가격 그리드 시행일과 10T 도입 일정\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06\"},{\"text\":\"FY27 가이던스 재개와 매입 재개\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-05\"}],\"cluster\":\"US_CREDIT_SCORING_MORTGAGE_REGULATION\",\"horizon\":\"24m\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02 (날짜 미확정)\",\"event\":\"Q1 FY2027 실적 발표: 2027년 모기지 가격 계약 결과와 가이던스 재개 여부\"},\"sources\":[{\"title\":\"FICO Q4 FY2026 earnings release (8-K Ex.99.1)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000814547/000081454726000037/exhibit991erq42026.htm\",\"publisher\":\"SEC / Fair Isaac\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Fair Isaac 10-K FY2026 (패킷 검증 사실)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/814547/000081454726000042/fico-20260930.htm\",\"publisher\":\"SEC / Fair Isaac\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"What Fair Isaac (FICO) Said on Its Q4 Earnings Call\",\"url\":\"https://finance.yahoo.com/markets/stocks/articles/fair-isaac-fico-said-q4-101525052.html\",\"publisher\":\"MarketBeat via Yahoo Finance\",\"published\":\"2026-11-07\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"FICO Q4'26 Earnings Call Highlights Pricing Uncertainty for FY27\",\"url\":\"https://www.tradingview.com/news/zacks:70cd72dd7094b:0-fico-q4-26-earnings-call-highlights-pricing-uncertainty-for-fy27/\",\"publisher\":\"Zacks via TradingView\",\"published\":\"2026-11 (페이지에 날짜 없음)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"FICO Q4 Earnings Beat on Scores, Pricing and Software Growth\",\"url\":\"https://zacks.com/stock/news/3024757/fico-q4-earnings-beat-on-scores-pricing-and-software-growth\",\"publisher\":\"Zacks\",\"published\":\"2026-11 (검색 요약)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Fair Isaac Q3 earnings call highlights\",\"url\":\"https://www.nasdaq.com/articles/fair-isaac-q3-earnings-call-highlights\",\"publisher\":\"Nasdaq\",\"published\":\"2026-07/08 (검색 요약)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"FICO seeks to fend off VantageScore with $10 bundle\",\"url\":\"https://asreport.americanbanker.com/news/fico-seeks-to-fend-off-vantagescore-with-10-bundle\",\"publisher\":\"American Banker\",\"published\":\"2026-10-27\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"FICO Falls 61% as VantageScore Reshapes Mortgage Scores\",\"url\":\"https://gazewire.com/economy/capital-markets/fico-shares-fall-61-as-mortgage-score-competition-reshapes-pricing\",\"publisher\":\"GazeWire (AI 합성 기사, 24/7 Wall St. 인용)\",\"published\":\"2026-12-07\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Fair Isaac pulled 2027 guidance, and six banks cut price targets\",\"url\":\"https://theinference.org/article/fair-isaac-fico-pulled-2027-guidance-as-six-banks-cut-price-targets-from-650-to-925\",\"publisher\":\"The Inference\",\"published\":\"2026-11 (날짜 미표기)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"BMO cuts Fair Isaac stock price target on flat pricing outlook\",\"url\":\"https://www.investing.com/news/analyst-ratings/bmo-cuts-fair-isaac-stock-price-target-on-flat-pricing-outlook-93CH-4971902\",\"publisher\":\"Investing.com\",\"published\":\"2026-10-26\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Fair Isaac Stock Price Target Cut by UBS Group\",\"url\":\"https://www.marketbeat.com/instant-alerts/analyst-fair-isaac-nyse-fico-stock-price-target-cut-by-ubs-group-2026-11-24/\",\"publisher\":\"MarketBeat\",\"published\":\"2026-11-24\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"FICO Stock Crashes 27% After Trump's Housing Chief Roils Credit Reporting Industry\",\"url\":\"https://www.forbes.com/sites/fionariley/2026/09/29/fico-stock-crashes-27-after-trumps-housing-chief-roils-credit-reporting-industry/\",\"publisher\":\"Forbes\",\"published\":\"2026-09-29\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"FICO stock falls 14% after Pulte pledges 'more action' on credit score competition\",\"url\":\"https://finance.yahoo.com/markets/stocks/article/fico-stock-falls-14-after-pulte-pledges-more-action-on-credit-score-competition-194328661.html\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-10-27\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) 모기지 실행 매출의 연간 금액은 확인하지 못했다. Q4 58%, Q3 62% 비중은 2차 요약이고, 연간 약 $950M은 내 추정이다. (2) 2027년 평균 단가는 경영진이 공개하지 않았고, 앞으로 개별 가격 공시도 줄이겠다고 했다. (3) FHFA 그리드 시행일이 미정이다. 10T 2027-12 파일럿, 2028-09 Classic 은퇴 일정은 AI 합성 기사(GazeWire)에서만 확인했다. (4) VantageScore 점유율 수치가 출처마다 다르다(KBW 5.6%는 GSE 대출 기준, TransUnion 35%는 조회 기준). (5) FY27 EPS 컨센서스는 BMO $44.87, 집계 사이트 $45.76, MarketBeat 40.32로 기준이 섞여 있다. (6) 이자율 약 5.3%, 세율 23%, 부문별 마진은 가정이다. 회사 공시 FCF와 OCF−capex의 차이 원인도 확인하지 못했다. (7) 패킷 bookEquity −$2.10B(equityFrom 2026-Q2)는 8-K의 2026-09-30 자기자본 −$3.87B와 시점이 다르다. 8-K 값을 썼다. (8) 컨퍼런스콜 원문(Benzinga)은 접근이 차단돼 요약 기사로 대신했다.\",\"changesVsPrior\":\"이전 판단 없음(priorThesis null).\",\"discovery\":{\"routes\":[\"US_PROFITABILITY\",\"US_VALUE\"],\"whyDiscovered\":\"수익성 경로: GAAP 영업이익률 49.9%(산업 93.7 백분위)는 모기지 점수 단가를 2배로 올린 효과다. 물량은 오히려 줄었다. Q4 일회성 비용(소송 −$65M, 구조조정 −$27M)이 포함돼 있어 경상 마진은 더 높지만(Non-GAAP 61%), 그 단가는 지금 규제로 경쟁을 받고 있어 미래 수준으로 볼 수 없다. 가치 경로: FCF 수익률 7.66%(85.5 백분위)는 OCF−capex 값이라 SBC $185M을 빼기 전이다. SBC를 빼고 611.59달러로 다시 계산하면 6.5%다. 이익 수익률 5.98%의 분자인 NI $835M에는 Q4 지분 매각 이익 +$48M과 일회성 비용 −$92M이 섞여 있다. 이 순위들이 높은 이유는 현금이 늘었는데 시장이 놓쳐서가 아니다. 규제로 경쟁이 생기면서 주가가 60% 떨어졌기 때문이다(모멘텀 0 백분위). 분석할 이유는 되지만 매수 이유는 아니다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"산업 내 FCF 수익률 85 백분위라는 순위는 매수 근거로 쓰지 않았다(#406: 같은 산업 안에서 싼 종목 고르기 실패). 대신 SBC를 뺀 FCF로 현재 가격을 역산했다. 결과는 FY27 16.4배, ETF와 같은 수익을 내려면 FY29 $41.4/주가 필요하다는 것이다. B/M은 자본잠식이라 적용 범위 밖이다. 실패 조건 '현금이 줄어드는 저가 함정'에 해당할 수 있어서(모기지 지대 감소) 기준 시나리오의 모기지 매출을 −20%로 낮췄고, 배수 확대가 없는 16배를 썼다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"계약 → 물량 → 단가 → 마진 → 현금 → 주주의 사슬을 확인했다. 물량은 줄고 단가가 2배가 되면서 매출 +72%가 나왔고, 현금은 FY26에 부채로 충당한 매입으로 주주에게 갔다가 지금은 매입이 중단됐다. 49.9%라는 현재 마진을 미래 수준으로 쓰지 않았다. 모기지와 비모기지를 나눠 추정했고(비모기지 마진 38%에서 42%로), 소프트웨어 지표로는 SBC를 뺀 현금을 썼다. 사슬의 단가 고리가 검증되지 않아서 비중은 0(OBSERVE)이다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"CONFIRMED\",\"how\":\"12-1 수익률 −60%는 공시보다 가격이 먼저 반영한 정보가 있다는 신호다. 원인을 공개 사건으로 설명할 수 있었다(9월 4일 VantageScore 허용, 9월 29일 통합 그리드, 10월 26일 '추가 조치' 예고, 12월 2일 가격 비판). 이 정보가 아직 실적(Q4 매출 +27%)에는 나타나지 않았다는 점이 하방 위험이 실재한다는 판단을 지지한다. 그래서 SUPPORT가 아닌 OBSERVE로 두고 F2, F3 반증 조건을 넣었다. 이 연구는 대형주 시가가중 6~12개월 범위라서 단일 종목의 하락을 매수 금지 조건으로 쓰지는 않았다.\"},{\"id\":\"STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"여기서 구조 변화는 하방 방향이다. 규제로 독점이 끝나는 것이다. 그래서 FY26의 2배 단가를 새 정상 수준으로 보지 않고, 과거 중간값 마진에 묶지도 않았다. 대신 정점과 새 수준을 가를 관측 지표를 정했다: 2027년 가격 계약 결과, VantageScore 단독 GSE 비중(F3), 단가 연환산 효과가 빠진 Q2 FY27 Scores 성장률(F2). #354에 따라 Q1 FY27의 높은 성장률은 공개된 단가로 예측 가능하므로 이미 가격에 반영됐다고 보고 기대 차이에서 뺐다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"기준 시나리오는 배수 확대 없이(16배, 현재 16.4배) +7.3%로, ETF 기준(SPY +8.4%)에 못 미친다. 강세 +114%는 대부분 배수 확대(24배)에서 나오므로 근거로 삼지 않았다. 2차 출처로만 확인된 모기지 매출 규모는 FACT_VERIFICATION 조건으로 남겼다. 그 결과 비중 단계는 0(OBSERVE)이다.\"}],\"valueWithoutRerating\":\"오늘 배수 16.4배를 FY29 기준 지표 $41.0에 그대로 적용하면 $672, 24개월 수익 +9.9%다. SPY +8.4%, QQQ +9.0%, SPMO +6.9%보다 0.9~3.0%p 높지만, 이 차이는 모기지 매출 추정 오차(±$100M이면 주당 약 ±$3.6, 곧 ±10%) 안에 있다. 같은 조건에서 약세는 −50%로 ETF 약세보다 40%p 가량 깊다. 배수 확대 없이 ETF보다 확실히 낫다고 말할 수 없다.\",\"peerComparison\":\"패킷 지표(이익 수익률 = 순이익/시가총액, 같은 정의)로 비교하면 FICO 5.98%, AKAM 2.51%, ZBRA 3.93%, SMCI 14.68%다. 12-1 모멘텀은 FICO −60.1%, AKAM −10.1%, ZBRA +22.3%, SMCI −20.9%다. FICO는 AKAM, ZBRA보다 이익 대비 싸고 영업이익률(49.9%, 산업 5위)이 압도적이다. 다만 이 세 회사는 같은 IT 분류일 뿐 사업 경쟁사가 아니다. FICO의 실제 경쟁 상대는 VantageScore와 그 공동 소유자(TransUnion, Equifax, Experian)다. 신용평가 3사는 모기지 점수 경쟁에서 이득을 보는 쪽이고 FICO는 지대를 잃는 쪽이다. 3사의 같은 정의 수치는 이번 예산에서 확인하지 않았다. FICO가 싼 것은 이익의 약 3분의 1 이상을 차지하는 모기지 점수의 미래가 불확실하기 때문이고, 그 불확실성이 풀리기 전에는 싸다는 것만으로 동종 기업보다 낫다고 할 수 없다.\"}\n\n=== REPAIR ROUND ===\n{\"ticker\":\"FICO\",\"name\":\"Fair Isaac Corporation\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":611.59,\"currency\":\"USD\"},\"industryMethod\":\"PLATFORM_SOFTWARE: 이익 대부분이 신용점수 사용료(Scores)에서 나오고, 그 위에 소프트웨어 플랫폼이 붙은 구조. 주주 현금 지표는 주식보상(SBC)을 뺀 FCF를 희석 주식 수로 나눈 값이다. 이자를 낸 뒤의 지표라 배수는 자기자본 배수(P/FCF)이고, 순부채는 지표 안에 이미 들어 있어 따로 더하지 않는다. 사업은 모기지 점수, 비모기지 점수, 소프트웨어로 나눠 따로 추정한다.\",\"mechanism\":\"FICO Score는 미국 신용 심사의 사실상 표준 점수다. FICO는 신용평가 3사(Equifax, Experian, TransUnion)와 재판매사를 통해 점수 한 건마다 사용료를 받는다. 비용이 거의 늘지 않아 가격 인상분이 대부분 이익으로 남는다. FY26 Scores 매출은 $1,652M(전년 $1,169M)이고, Q4 B2B 성장 +39%는 모기지 실행 점수 단가 인상 덕분이며 물량 감소가 일부를 상쇄했다(8-K). 소프트웨어 매출은 약 $883M이다. 플랫폼 ARR은 +72%($453M), 비플랫폼 ARR은 −18%, 전체 ARR은 +14%, NRR은 112%다.\",\"chain\":\"계약(재판매사 직접 라이선스가 재판매 물량의 약 73%, 2027년 Preferred Program) → 물량(Q4 모기지 실행 물량 전년비 한 자릿수 후반 감소) × 단가(2026년 tri-merge 단가 $4.95→$10, 2차 출처) → 모기지 실행 매출 +72%(Q4, Zacks), Scores 매출의 58%, B2B의 67% → Scores 부문 마진이 매우 높아 Non-GAAP 영업이익률 61%(Q4) → FY26 FCF $1,034M, SBC $185M을 빼면 $849M → 주주환원: FY26 자사주 매입 $3,046M(FCF를 넘어서 부채로 충당), Q4부터 부채 상환을 위해 매입 중단, 배당 없음. 이 사슬의 가장 약한 고리는 '단가'다. 규제기관(FHFA)이 경쟁 점수(VantageScore)를 같은 조건에 놓으면서 단가 결정력이 처음으로 실제 시험을 받고 있다.\",\"industryStructure\":\"그동안 GSE(Fannie Mae, Freddie Mac) 모기지는 Classic FICO를 의무로 써야 해서 FICO가 사실상 독점했다. 2026년 FHFA 조치로 이 구조가 바뀌었다. 9월에는 모든 GSE 대출기관이 VantageScore 4.0을 쓸 수 있게 했고, 9월 29일에는 FICO와 VantageScore를 하나의 가격 그리드로 묶겠다고 발표했다(시행일 미정). VantageScore는 신용평가 3사 공동 소유다. TransUnion은 VantageScore 4.0을 2028년 12월까지 건당 $0.99에 공급한다. 대출기관 쪽에서는 Rocket(VantageScore를 우선 모델로 지정), UWM, Pennymac이 VantageScore를 쓰고 있고, 3대 대출기관 모두 VantageScore를 제공한다. 반면 비모기지 영역(카드, 자동차 대출, 은행 내부 심사)에서 FICO의 표준 지위는 이번 조치의 직접 대상이 아니다.\",\"structuralVsCyclical\":\"구조 변화와 경기 요인이 겹쳐 있다. 구조 변화는 규제로 모기지 점수의 독점 지대가 줄어드는 것이고, 이것은 영구적인 가격 결정력 하락일 수 있다. 경기 요인은 모기지 실행 물량이 역사적 평균보다 낮다는 것(고금리, 주택 구입 여력 악화)이며, 이것은 회복될 수 있다. FY26 이익은 물량으로 보면 저점 부근, 단가로 보면 정점(2배 인상)이다. 그래서 FY26 마진을 정상 수준으로 보지 않는다.\",\"currentState\":\"FY26(2026-09 결산) 실적: 매출 $2,535M(+27%), GAAP EPS $36.32, Non-GAAP EPS $42.99, FCF $1,034M. Q4에 일회성 항목이 있었다: 반독점 집단소송 합의 충당금 −$65M, 구조조정 −$27M, 지분 매각 이익 +$48M(영업외). FY27 가이던스는 내지 않았다(맞춤형 모기지 가격으로 전환 중). Preferred Program은 2027년 도매가를 동결하고 Classic과 10T를 묶어 $10에 판다. 평균 단가가 오를지 내릴지 경영진은 답하지 않았다. 순레버리지 3.29배, 총부채 $5.26B, 현금 $218M. 주가는 2025년 말 대비 약 −61%, 고점 $2,382 대비 −73%다. 12월 2일 FHFA 국장 Pulte가 FICO 가격을 다시 비판했다(2차 출처). 애널리스트 목표가는 $650~$925로 낮아졌다.\",\"shareholderCash\":{\"metric\":\"SBC 차감 FCF(회사 정의 FCF $1,034.4M − SBC $185.5M)\",\"annualValue\":848.9,\"unit\":\"USD million (FY2026)\",\"basis\":\"FY2026 8-K·10-K. 주당 $39.3(희석 21.6M주 기준). 현재 시가총액 $13.08B(611.59×21.38M주) 대비 6.5%. 패킷의 freeCashYield 7.66%는 SBC를 빼기 전이고 653.25달러 기준이다. 배당 없음. FY26 매입 $3.05B는 FCF를 넘어 부채로 충당했고 현재 중단 상태다.\"},\"currentImplied\":{\"metric\":\"SBC 차감 FCF/희석주(이자 지급 후)\",\"metricPeriod\":\"FY2027(2026-10~2027-09) ≈ NTM\",\"metricValue\":37.3,\"impliedMultiple\":16.4,\"requiredToMatchEtf\":\"24개월 뒤 SPY 기준 시나리오(+8.4%)를 따라잡으려면 2028-12 주가가 약 $663이어야 한다. 배수 16배를 유지하면 FY2029 SBC 차감 FCF/주가 $41.4 이상이어야 한다. QQQ(+9.0%)는 $667, 곧 $41.7이 필요하다. 사업으로 바꿔 말하면, 모기지 실행 매출(FY26 약 $950M, 2차 출처로 추정)이 약 $750~760M(−20%) 아래로 떨어지지 않고, 비모기지 점수와 소프트웨어 매출이 연 7% 성장하며, 비모기지 마진이 약 42%로 오르고, 2028년에 매입이 재개돼야 한다. 현재 가격은 Non-GAAP 기준 FY27 EPS 컨센서스(약 $45, BMO $44.87) 대비 약 13.6배다.\"},\"priceRequires\":\"현재 가격 $611.59는 모기지 실행 점수 매출이 FY26 수준에서 완만하게 줄어드는 정도를 반영한다(약 −15~20%, 반토막은 아님). 이 경우 ETF와 비슷한 수익이다. 모기지 단가가 절반으로 내려가거나 점유율을 크게 잃으면 지금 가격도 비싸고, 단가와 점유율을 지키면 싸다.\",\"expectationGap\":\"시장(목표가 $650~$925, 선행 P/E 약 13.6~15배)과 내 기준 시나리오는 크게 다르지 않다. 차이가 생길 수 있는 곳은 둘이다. (1) 1분기 실적에는 단가 인상의 연환산 효과(FY26 1분기는 $4.95 단가)가 들어가 성장률이 높게 나올 수 있는데, 이는 공개된 단가로 예측 가능해 이미 가격에 들어 있을 가능성이 높다(#354). (2) 2027년 맞춤 가격 협상 결과와 VantageScore의 GSE 점유율은 아직 공개되지 않았다. 내가 시장보다 더 아는 것은 없다.\",\"cyclePosition\":\"BELOW_MID\",\"dilutionAndReinvestment\":\"SBC는 연 $185M으로 매출의 7.3%이며, 지표에서 비용으로 뺐다. 설비투자는 미미하다(FY26 $2.1M). 다만 회사 FCF($1,034M)와 OCF−capex($1,070M)의 차이 약 $36M은 자본화된 소프트웨어 등으로 보이며, 작은 쪽을 썼다. 성장에 필요한 재투자는 플랫폼 R&D와 구조조정 비용 정도다. 희석 주식은 21.6M(Q4)이고, 매입 중단 중에는 SBC로 주식 수가 줄지 않을 수 있다. 시나리오에서 2028년 매입 재개를 가정해 FY29 희석주를 기준 20.8M, 약세 21.2M, 강세 20.3M으로 뒀다. 부채 $5.26B(이자 연 약 $270~280M, 추정)를 갚는 데 FCF가 먼저 쓰인다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"SBC 차감 FCF/희석주\",\"metricPeriod\":\"FY2029(2028-10~2029-09) ≈ NTM 2029\",\"metricValue\":25.5,\"multiple\":12,\"multipleBasis\":\"독점 지대를 잃고 핵심 매출이 줄어드는 데이터·라이선스 사업에 붙는 P/FCF 하단. 현재 16.4배보다 낮다. 레버리지 3배 이상인 이익 감소 기업의 배수.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":306.0,\"impliedTotalReturn\":-0.4997,\"assumptions\":\"통합 그리드가 시행되고 대형 대출기관이 VantageScore로 옮긴다. FICO가 맞춤 가격으로 단가를 약 절반으로 내리고 점유율도 잃어, 모기지 실행 매출이 $950M에서 $450M으로 준다. 비모기지 매출은 연 5% 성장, 마진 40%. Non-GAAP EBIT 약 $1,162M, SBC $200M, 이자 $260M, 세율 23%, 희석주 21.2M.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"SBC 차감 FCF/희석주\",\"metricPeriod\":\"FY2029(2028-10~2029-09) ≈ NTM 2029\",\"metricValue\":41.0,\"multiple\":16,\"multipleBasis\":\"현재 FY27 기준 P/FCF(SBC 차감) 16.4배를 거의 유지. 배수 확대는 없고, 2020~2025년 FICO의 35~50배 Non-GAAP P/E 범위는 독점 지위가 전제여서 쓰지 않는다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":656.0,\"impliedTotalReturn\":0.0726,\"assumptions\":\"모기지 실행 매출이 FY26 약 $950M에서 FY29 $750M으로 준다. 2027년은 단가 동결에 할인과 점유율 손실이 겹치고, 2028년에 단가가 낮아지며, 물량 일부 회복이 이를 조금 상쇄한다. 비모기지 점수는 $700M에서 $860M으로, 소프트웨어는 $883M에서 $1,100M으로 연 약 7.5% 성장하고, 비모기지 마진은 38%에서 42%로 오른다. Non-GAAP EBIT 약 $1,535M, SBC $210M, 이자 $240M, 세율 23%. 2028년 매입 재개로 희석주 20.8M.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"SBC 차감 FCF/희석주\",\"metricPeriod\":\"FY2029(2028-10~2029-09) ≈ NTM 2029\",\"metricValue\":54.6,\"multiple\":24,\"multipleBasis\":\"독점이 부분적으로 회복된 것으로 확인될 때의 P/FCF. 과거 범위보다 낮지만 현재보다 크게 높아서, 이 시나리오 수익의 대부분은 배수 확대에서 나온다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":1310.4,\"impliedTotalReturn\":1.1426,\"assumptions\":\"FICO가 점유율을 지키고(그리드 시행 이후에도 GSE 대출의 80% 이상이 FICO 사용), 금리 하락으로 모기지 물량이 회복되며, 10T 번들로 모기지 매출이 $1,050M에 이른다. 비모기지 매출은 연 8.5% 성장, 마진 43%. Non-GAAP EBIT 약 $1,870M, SBC $210M, 이자 $220M, 희석주 20.3M.\"}],\"horizonView\":{\"6\":\"Q1·Q2 FY27 실적과 2027년 Preferred Program 채택 결과가 나온다. Q1에는 FY26 Q1($4.95)과 달리 $10 단가가 연환산으로 들어가 성장률이 높게 보이기 쉬우므로 그것만으로 판단하지 않는다. FHFA 발언으로 주가 변동이 크다.\",\"12\":\"달력 2027 가격과 점유율이 실적에 처음 온전히 나타난다. 가이던스 재개 여부, 통합 그리드 시행일, 매입 재개 여부가 판단 재료다.\",\"24\":\"기준 기간. 기준 시나리오 +7.3%로 SPY +8.4%, QQQ +9.0%와 비슷하거나 약간 낮다. 반면 약세 −50%가 ETF 약세(−9~−11%)보다 훨씬 깊다.\",\"36\":\"2028년 12월 VantageScore $0.99 가격 보장이 끝나고, 10T 전환과 Classic 은퇴(2028-09 예정, 2차 출처) 이후의 단가가 확인된다. 소프트웨어 플랫폼 비중이 커진다.\",\"60\":\"모기지 독점 지대가 사라지더라도 비모기지 점수와 플랫폼 소프트웨어의 현금이 가치를 지배하게 된다. 그 가치가 현재 시가총액 일부를 받치지만, 부채 $5B가 지분 가치를 줄인다.\"},\"falsifiers\":[{\"id\":\"F1_MORT_REV_GROWTH_Q1FY27\",\"metric\":\"모기지 실행 점수 매출 YoY 성장률(분기)\",\"comparator\":\"<\",\"threshold\":30,\"unit\":\"%\",\"source\":\"FICO 분기 실적 발표·컨퍼런스콜\",\"checkAt\":\"Q1 FY2027 실적(2027-02 예상)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":72,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F2_SCORES_REV_YOY_Q2FY27\",\"metric\":\"Scores 부문 매출 YoY 성장률(단가 연환산 효과가 사라진 첫 분기)\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"%\",\"source\":\"FICO 10-Q / 8-K\",\"checkAt\":\"Q2 FY2027 실적(2027-05 예상)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":33,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F3_VS_GSE_SHARE\",\"metric\":\"VantageScore 단독 사용 GSE 대출 비중\",\"comparator\":\">\",\"threshold\":25,\"unit\":\"%\",\"source\":\"FHFA/GSE 공시, KBW·VantageScore 집계\",\"checkAt\":\"분기별\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F4_NET_LEVERAGE\",\"metric\":\"순부채/EBITDA\",\"comparator\":\">\",\"threshold\":3.5,\"unit\":\"x\",\"source\":\"FICO 분기 실적 발표\",\"checkAt\":\"매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":3.29,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F5_PLATFORM_ARR\",\"metric\":\"플랫폼 ARR YoY 성장률\",\"comparator\":\"<\",\"threshold\":30,\"unit\":\"%\",\"source\":\"FICO 분기 실적 발표\",\"checkAt\":\"매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":72,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"}],\"strengtheners\":[\"Preferred Program이나 맞춤 계약으로 상위 대출기관(Rocket, UWM 포함)이 2027년 FICO 사용을 약속하고, 평균 단가가 유지된다는 공시\",\"통합 그리드 시행 뒤에도 VantageScore 단독 사용 GSE 비중이 10% 아래에 머묾\",\"금리 하락으로 모기지 실행 물량 회복(물량 감소에서 증가로 전환)\",\"플랫폼 ARR 30% 이상 성장이 이어져 소프트웨어 비중 증가\",\"레버리지 3배 아래로 내려간 뒤 매입 재개와 가이던스 재개\"],\"risks\":[\"FHFA의 추가 조치(Pulte 국장이 10월 26일 '추가 조치'를 예고하고 12월 2일 가격 비판, 10T 일정 지연 경고)\",\"VantageScore 4.0 $0.99(2028년 12월까지) 대 FICO $10의 가격 차이. 대형 대출기관 이탈(Rocket이 Q4부터 VantageScore 우선)\",\"맞춤 가격 전환으로 평균 단가 하락. 경영진이 방향을 공개하지 않았고 앞으로 공시도 줄이겠다고 함\",\"반독점 집단소송(합의 충당금 $65M) 및 추가 규제·소송\",\"부채 $5.26B, 자본잠식 $3.87B. 매입 중단으로 주당 지표 성장이 둔화\",\"주택담보대출 시장이 계속 부진\",\"비모기지 점수 영역으로 경쟁이 번질 가능성(신용평가 3사가 VantageScore를 확대)\"],\"versusAlternatives\":\"24개월 기준 시나리오 +7.3%는 SPY(+8.4%), QQQ(+9.0%), SPMO(+6.9%)와 같은 수준이다. 반면 약세 시나리오 −50%는 SPY −8.9%, QQQ −11.3%보다 훨씬 깊고, 강세 +114%는 대부분 배수 확대에서 나온다. 기준 수익이 ETF를 넘지 못하는데 분산은 훨씬 크므로, 지금 ETF 대신 담을 근거가 없다. 패킷 indirectWeights는 비어 있다. FICO 시가총액 약 $13B는 S&P 500 안에서 극히 작은 비중이고(추정 0.03% 미만), 12-1 모멘텀이 −60%라 SPMO에 들어 있을 가능성도 낮다. 그래서 기존 보유분과 겹치는 문제는 없다. 같은 산업 안에서 보면 이번 경쟁 구도에서 이득을 보는 쪽은 VantageScore를 공동 소유한 신용평가 3사(TransUnion, Equifax)다.\",\"status\":\"OBSERVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"FY2026 10-K에서 모기지 실행 매출의 연간 금액과 비중 확인. 지금은 Q4 58%(Scores 대비), Q3 62%를 Zacks·Nasdaq 요약에서 얻었고, 연간 약 $950M은 추정치다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"VantageScore 단독 사용 GSE 대출 비중의 현재 값과 공개일을 1차 원천(FHFA/GSE 공시)으로 확인. 지금은 KBW 집계 5.6%(2026-08 기준)를 공개일이 없는 2차 요약에서만 봤다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"2027년 맞춤 가격과 Preferred Program 체결 결과(상위 대출기관 참여, 평균 단가의 방향)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02 Q1 FY27 실적\"},{\"text\":\"FHFA 통합 가격 그리드 시행일과 10T 도입 일정\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06\"},{\"text\":\"FY27 가이던스 재개와 매입 재개\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-05\"}],\"cluster\":\"US_CREDIT_SCORING_MORTGAGE_REGULATION\",\"horizon\":\"24m\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02 (날짜 미확정)\",\"event\":\"Q1 FY2027 실적 발표: 2027년 모기지 가격 계약 결과와 가이던스 재개 여부\"},\"sources\":[{\"title\":\"FICO Q4 FY2026 earnings release (8-K Ex.99.1)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000814547/000081454726000037/exhibit991erq42026.htm\",\"publisher\":\"SEC / Fair Isaac\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Fair Isaac 10-K FY2026 (패킷 검증 사실)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/814547/000081454726000042/fico-20260930.htm\",\"publisher\":\"SEC / Fair Isaac\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"What Fair Isaac (FICO) Said on Its Q4 Earnings Call\",\"url\":\"https://finance.yahoo.com/markets/stocks/articles/fair-isaac-fico-said-q4-101525052.html\",\"publisher\":\"MarketBeat via Yahoo Finance\",\"published\":\"2026-11-07\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"FICO Q4'26 Earnings Call Highlights Pricing Uncertainty for FY27\",\"url\":\"https://www.tradingview.com/news/zacks:70cd72dd7094b:0-fico-q4-26-earnings-call-highlights-pricing-uncertainty-for-fy27/\",\"publisher\":\"Zacks via TradingView\",\"published\":\"2026-11 (페이지에 날짜 없음)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"FICO Q4 Earnings Beat on Scores, Pricing and Software Growth\",\"url\":\"https://zacks.com/stock/news/3024757/fico-q4-earnings-beat-on-scores-pricing-and-software-growth\",\"publisher\":\"Zacks\",\"published\":\"2026-11 (검색 요약)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Fair Isaac Q3 earnings call highlights\",\"url\":\"https://www.nasdaq.com/articles/fair-isaac-q3-earnings-call-highlights\",\"publisher\":\"Nasdaq\",\"published\":\"2026-07/08 (검색 요약)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"FICO seeks to fend off VantageScore with $10 bundle\",\"url\":\"https://asreport.americanbanker.com/news/fico-seeks-to-fend-off-vantagescore-with-10-bundle\",\"publisher\":\"American Banker\",\"published\":\"2026-10-27\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"FICO Falls 61% as VantageScore Reshapes Mortgage Scores\",\"url\":\"https://gazewire.com/economy/capital-markets/fico-shares-fall-61-as-mortgage-score-competition-reshapes-pricing\",\"publisher\":\"GazeWire (AI 합성 기사, 24/7 Wall St. 인용)\",\"published\":\"2026-12-07\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Fair Isaac pulled 2027 guidance, and six banks cut price targets\",\"url\":\"https://theinference.org/article/fair-isaac-fico-pulled-2027-guidance-as-six-banks-cut-price-targets-from-650-to-925\",\"publisher\":\"The Inference\",\"published\":\"2026-11 (날짜 미표기)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"BMO cuts Fair Isaac stock price target on flat pricing outlook\",\"url\":\"https://www.investing.com/news/analyst-ratings/bmo-cuts-fair-isaac-stock-price-target-on-flat-pricing-outlook-93CH-4971902\",\"publisher\":\"Investing.com\",\"published\":\"2026-10-26\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Fair Isaac Stock Price Target Cut by UBS Group\",\"url\":\"https://www.marketbeat.com/instant-alerts/analyst-fair-isaac-nyse-fico-stock-price-target-cut-by-ubs-group-2026-11-24/\",\"publisher\":\"MarketBeat\",\"published\":\"2026-11-24\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"FICO Stock Crashes 27% After Trump's Housing Chief Roils Credit Reporting Industry\",\"url\":\"https://www.forbes.com/sites/fionariley/2026/09/29/fico-stock-crashes-27-after-trumps-housing-chief-roils-credit-reporting-industry/\",\"publisher\":\"Forbes\",\"published\":\"2026-09-29\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"FICO stock falls 14% after Pulte pledges 'more action' on credit score competition\",\"url\":\"https://finance.yahoo.com/markets/stocks/article/fico-stock-falls-14-after-pulte-pledges-more-action-on-credit-score-competition-194328661.html\",\"publisher\":\"Yahoo Finance\",\"published\":\"2026-10-27\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) 모기지 실행 매출의 연간 금액은 확인하지 못했다. Q4 58%, Q3 62% 비중은 2차 요약이고, 연간 약 $950M은 내 추정이다. (2) 2027년 평균 단가는 경영진이 공개하지 않았고, 앞으로 개별 가격 공시도 줄이겠다고 했다. (3) FHFA 그리드 시행일이 미정이다. 10T 2027-12 파일럿, 2028-09 Classic 은퇴 일정은 AI 합성 기사(GazeWire)에서만 확인했다. (4) VantageScore 점유율 수치가 출처마다 다르다(KBW 5.6%는 2026-08 기준 GSE 대출, TransUnion 35%는 조회 기준). KBW 5.6%는 공개일을 확인하지 못해 F3의 observed를 null로 두고 FACT_VERIFICATION 조건으로 옮겼다. (5) FY27 EPS 컨센서스는 BMO $44.87, 집계 사이트 $45.76, MarketBeat 40.32로 기준이 섞여 있다. (6) 이자율 약 5.3%, 세율 23%, 부문별 마진은 가정이다. 회사 공시 FCF와 OCF−capex의 차이 원인도 확인하지 못했다. (7) 패킷 bookEquity −$2.10B(equityFrom 2026-Q2)는 8-K의 2026-09-30 자기자본 −$3.87B와 시점이 다르다. 8-K 값을 썼다. (8) 컨퍼런스콜 원문(Benzinga)은 접근이 차단돼 요약 기사로 대신했다.\",\"changesVsPrior\":\"이전 판단 없음(priorThesis null). 이전 출력 대비 수정 사항: F3 반증 조건의 관측값(KBW 5.6%)은 공개일이 확인되지 않아 observed와 observedPeriodEnd를 null로 바꿨다. 그 값의 확인은 FACT_VERIFICATION 조건으로 옮겼다. 판단(OBSERVE)과 시나리오 숫자는 바뀌지 않았다.\",\"discovery\":{\"routes\":[\"US_PROFITABILITY\",\"US_VALUE\"],\"whyDiscovered\":\"수익성 경로: GAAP 영업이익률 49.9%(산업 93.7 백분위)는 모기지 점수 단가를 2배로 올린 효과다. 물량은 오히려 줄었다. Q4 일회성 비용(소송 −$65M, 구조조정 −$27M)이 포함돼 있어 경상 마진은 더 높지만(Non-GAAP 61%), 그 단가는 지금 규제로 경쟁을 받고 있어 미래 수준으로 볼 수 없다. 가치 경로: FCF 수익률 7.66%(85.5 백분위)는 OCF−capex 값이라 SBC $185M을 빼기 전이다. SBC를 빼고 611.59달러로 다시 계산하면 6.5%다. 이익 수익률 5.98%의 분자인 NI $835M에는 Q4 지분 매각 이익 +$48M과 일회성 비용 −$92M이 섞여 있다. 이 순위들이 높은 이유는 현금이 늘었는데 시장이 놓쳐서가 아니다. 규제로 경쟁이 생기면서 주가가 60% 떨어졌기 때문이다(모멘텀 0 백분위). 분석할 이유는 되지만 매수 이유는 아니다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"산업 내 FCF 수익률 85 백분위라는 순위는 매수 근거로 쓰지 않았다(#406: 같은 산업 안에서 싼 종목 고르기 실패). 대신 SBC를 뺀 FCF로 현재 가격을 역산했다. 결과는 FY27 16.4배, ETF와 같은 수익을 내려면 FY29 $41.4/주가 필요하다는 것이다. B/M은 자본잠식이라 적용 범위 밖이다. 실패 조건 '현금이 줄어드는 저가 함정'에 해당할 수 있어서(모기지 지대 감소) 기준 시나리오의 모기지 매출을 −20%로 낮췄고, 배수 확대가 없는 16배를 썼다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"계약 → 물량 → 단가 → 마진 → 현금 → 주주의 사슬을 확인했다. 물량은 줄고 단가가 2배가 되면서 매출 +72%가 나왔고, 현금은 FY26에 부채로 충당한 매입으로 주주에게 갔다가 지금은 매입이 중단됐다. 49.9%라는 현재 마진을 미래 수준으로 쓰지 않았다. 모기지와 비모기지를 나눠 추정했고(비모기지 마진 38%에서 42%로), 소프트웨어 지표로는 SBC를 뺀 현금을 썼다. 사슬의 단가 고리가 검증되지 않아서 비중은 0(OBSERVE)이다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"CONFIRMED\",\"how\":\"12-1 수익률 −60%는 공시보다 가격이 먼저 반영한 정보가 있다는 신호다. 원인을 공개 사건으로 설명할 수 있었다(9월 VantageScore 허용, 9월 29일 통합 그리드, 10월 26일 '추가 조치' 예고, 12월 2일 가격 비판). 이 정보가 아직 실적(Q4 매출 +27%)에는 나타나지 않았다는 점이 하방 위험이 실재한다는 판단을 지지한다. 그래서 SUPPORT가 아닌 OBSERVE로 두고 F2, F3 반증 조건을 넣었다. 이 연구는 대형주 시가가중 6~12개월 범위라서 단일 종목의 하락을 매수 금지 조건으로 쓰지는 않았다.\"},{\"id\":\"STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"여기서 구조 변화는 하방 방향이다. 규제로 독점이 끝나는 것이다. 그래서 FY26의 2배 단가를 새 정상 수준으로 보지 않고, 과거 중간값 마진에 묶지도 않았다. 대신 정점과 새 수준을 가를 관측 지표를 정했다: 2027년 가격 계약 결과, VantageScore 단독 GSE 비중(F3), 단가 연환산 효과가 빠진 Q2 FY27 Scores 성장률(F2). #354에 따라 Q1 FY27의 높은 성장률은 공개된 단가로 예측 가능하므로 이미 가격에 반영됐다고 보고 기대 차이에서 뺐다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"기준 시나리오는 배수 확대 없이(16배, 현재 16.4배) +7.3%로, ETF 기준(SPY +8.4%)에 못 미친다. 강세 +114%는 대부분 배수 확대(24배)에서 나오므로 근거로 삼지 않았다. 2차 출처로만 확인된 모기지 매출 규모와 VantageScore GSE 비중은 FACT_VERIFICATION 조건으로 남겼다. 그 결과 비중 단계는 0(OBSERVE)이다.\"}],\"valueWithoutRerating\":\"오늘 배수 16.4배를 FY29 기준 지표 $41.0에 그대로 적용하면 $672, 24개월 수익 +9.9%다. SPY +8.4%, QQQ +9.0%, SPMO +6.9%보다 0.9~3.0%p 높지만, 이 차이는 모기지 매출 추정 오차(±$100M이면 주당 약 ±$3.6, 곧 ±10%) 안에 있다. 같은 조건에서 약세는 −50%로 ETF 약세보다 40%p 가량 깊다. 배수 확대 없이 ETF보다 확실히 낫다고 말할 수 없다.\",\"peerComparison\":\"패킷 지표(이익 수익률 = 순이익/시가총액, 같은 정의)로 비교하면 FICO 5.98%, AKAM 2.51%, ZBRA 3.93%, SMCI 14.68%다. 12-1 모멘텀은 FICO −60.1%, AKAM −10.1%, ZBRA +22.3%, SMCI −20.9%다. FICO는 AKAM, ZBRA보다 이익 대비 싸고 영업이익률(49.9%, 산업 5위)이 압도적이다. 다만 이 세 회사는 같은 IT 분류일 뿐 사업 경쟁사가 아니다. FICO의 실제 경쟁 상대는 VantageScore와 그 공동 소유자(TransUnion, Equifax, Experian)다. 신용평가 3사는 모기지 점수 경쟁에서 이득을 보는 쪽이고 FICO는 지대를 잃는 쪽이다. 3사의 같은 정의 수치는 이번 예산에서 확인하지 않았다. FICO가 싼 것은 이익의 약 3분의 1 이상을 차지하는 모기지 점수의 미래가 불확실하기 때문이고, 그 불확실성이 풀리기 전에는 싸다는 것만으로 동종 기업보다 낫다고 할 수 없다.\"}",
+ "rawResponseSha256": "eaf42967854e2b0314aaf47010b5c4d764d421b24b452a819d3eda0c72a70400",
+ "runner": "claude-cli headless, web tools only, turns=13, reportedCostUsd=0.8587455000000002; repair round turns=1, reportedCostUsd=0.4952984, prior errors=['falsifier F3_VS_GSE_SHARE observed without disclosure date']",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T10:48:38+00:00",
+ "ticker": "FICO",
+ "valid": true
+}

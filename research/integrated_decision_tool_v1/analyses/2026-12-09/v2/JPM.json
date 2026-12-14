@@ -1,0 +1,420 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "금리 경로와 예금 베타 → NII, 자본시장 활동 → IB·Markets 수익, 소비자 신용(카드 NCO) → 충당금, 비용 증가(2026년 조정 비용 약 $108.6B, 2027년 컨센서스 약 $114B) → 순이익 → ROTCE × TBV 성장 → 자본 규칙(Basel III 재제안, G-SIB 추가자본) → 초과자본 → 자사주 매입과 주당 지표",
+  "changesVsPrior": "이전 판단(priorThesis, priorDecision)이 없어 최초 분석이다. 연구 지식 적용: #400/#403에 따라 팩터 소속을 근거로 쓰지 않았다. #415에 따라 최근 주가 하락(고점 대비 −15%)을 타이밍 근거로 쓰지 않았다. #327에 따라 배당 인상과 $50B 매입 승인을 매수 근거가 아닌 재분석 계기로만 취급했다. #348/#351에 따라 SPY와 금융 섹터 노출 대비 종목 고유 우위를 요구했고, 확인되지 않아 OBSERVE로 판정했다. #413 원칙을 은행업에 맞게 적용해 OCF 대신 RWA 성장 후 남는 자본을 주주 현금으로 봤다.",
+  "cluster": null,
+  "conditions": [
+   {
+    "by": "2027-01-14",
+    "text": "2026년 4분기 실적과 2027 가이던스 발표: NII ex-Markets 약 $107B 중심 시나리오 유지 여부, 비용 가이던스, 매입 계획",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "Basel III endgame 재제안과 G-SIB 추가자본 개정 최종 규칙 확정, 그리고 JPM 요구 CET1 변화",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-01-14",
+    "text": "10-Q(2026-09-30) 원문에서 희석 평균 주식 수, 연초 이후 매입 주식 수, Item 4 내부통제 결론을 확인. 이번 분석에서는 문서 용량 초과로 원문을 읽지 못했다.",
+    "type": "FACT_VERIFICATION"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 12.14,
+   "metric": "희석 EPS(지배주주 보통주 귀속)",
+   "metricPeriod": "FY2027(NTM 2027-01~12 근사)",
+   "metricValue": 25.67,
+   "requiredToMatchEtf": "$311.53 / FY2027 컨센서스 EPS $25.67 = 12.1배. P/TBV는 $311.53 / $112.64 = 2.77배로, ROTCE 약 20%가 지속된다는 가격이다. 24개월 기준 비교: SPY가 지수 이익 성장 연 약 11~12%에 배수 유지로 24개월 약 25%의 총수익을 낸다고 가정하자(분석가 가설, 확률 아님). 같은 수익을 내려면 JPM은 2028년 말 주가가 약 $377이어야 한다(누적 배당 약 $14 별도). 배수가 12.1배로 유지되면 FY2029 EPS 약 $31.1, 즉 2027 컨센서스 대비 EPS 연 약 10% 성장이 필요하다. 이는 ROTCE 21% 이상 유지와 초과자본의 자사주 매입 재개가 모두 일어날 때만 가능한 경로다. QQQ와 SPMO(모멘텀)는 AI와 대형 기술주 노출이 커서 JPM과 수익 동인이 다르다. 비교 기준으로는 SPY가 적절하다."
+  },
+  "currentState": "Q3 2026(2026-10-13 공표): 순이익 $15.3B, 희석 EPS $5.57(유가증권 손실 $658M 제외 시 $5.75), 매출 $50.2B(+8%), ROTCE 20%(조정 21%), 표준 CET1 13.9%(전 분기 대비 −30bp), BVPS $132.30, TBVPS $112.64(+7% YoY). 순 자사주 매입은 $664M로 크게 줄었다. Dimon은 초과자본(약 $30B 추정)을 유기적 성장에 재배치하겠다고 했다. 배당은 분기 $1.65(2026년 9월 인상). NCO $2.2B, 적립금 순증 $539M(도매 중심). 컨센서스 EPS 대비 미달($5.75 vs $5.93). 주가는 8월 고점 $365.18에서 약 15% 내려 $311.53이다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "주식보상 희석은 연 약 0.5% 미만으로 작다. 평균 희석 주식 수는 약 26.9억 주로 추정했다(3Q26 순이익 $15.3B에서 우선주 배당 약 $0.3B를 빼고 EPS $5.57로 나눈 값; 10-Q 원문 미확인). 재투자의 핵심은 RWA 성장이다. 표준 RWA 약 $2.2T, CET1 13.9%라서 RWA가 연 5% 늘면 매년 약 $15B의 CET1을 유보해야 한다. 기술과 AI 투자, 지점과 인력 확대로 비용은 2026년 약 $108.6B에서 2027년 약 $114B 수준이 예상된다. 시나리오는 이 재투자 뒤의 주당 이익(자사주 매입 효과는 주식 수 감소로만 반영)을 쓴다.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장(2027 EPS 상향 9건, 하향 1건)은 2027 NII 증가(Markets 제외 중심 시나리오 약 $107B; Q4 2026 가이던스 $25.5B × 4 = $102B 대비 +$5B, 그중 약 1/4이 금리 인상 경로)를 반영하고 있다. 반면 비용 2027년 약 $114B(+5% 내외), 자사주 매입 축소, CET1 하락이 주가를 짓누른다. 기대 차이의 핵심은 두 가지다. (1) 금리 인상 경로가 실제로 실현되는지, 그리고 예금 이탈 없이 NII에 반영되는지. (2) Basel III 재제안과 G-SIB 추가자본 개정이 확정되어 초과자본 약 $30B를 매입으로 돌릴 수 있게 되는지. 이 둘이 함께 실현되면 bull, 신용과 자본시장이 꺾이면 bear다. 이번 분석에서는 시장 기대와 다른 독자적 정보 우위를 찾지 못했다.",
+  "falsifiers": [
+   {
+    "checkAt": "매 분기 실적 발표(다음 2027-01-14 예정)",
+    "comparator": ">",
+    "id": "F1",
+    "metric": "Card Services 순손실률(NCO rate, 분기)",
+    "observed": 2.91,
+    "observedDisclosedOn": "2026-10-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "JPM 분기 실적 발표 8-K Exhibit 99.1",
+    "threshold": 4.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "보고 ROTCE(분기)",
+    "observed": 20.0,
+    "observedDisclosedOn": "2026-10-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "JPM 분기 실적 발표 8-K Exhibit 99.1",
+    "threshold": 15.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "표준 CET1 비율",
+    "observed": 13.9,
+    "observedDisclosedOn": "2026-10-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "JPM 분기 실적 발표, 10-Q/10-K",
+    "threshold": 12.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-01-14",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "FY2027 NII ex-Markets 회사 가이던스",
+    "observed": 107.0,
+    "observedDisclosedOn": "2026-10-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "JPM 4Q26 실적 발표 프레젠테이션과 컨퍼런스콜",
+    "threshold": 103.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "2027년 NII 실현 여부와 매입 재개 여부가 핵심이다. 12.1배 → 12.5배에 EPS 성장을 더해도 기대 총수익은 한 자릿수 후반이다. 같은 기간 SPY 대비 명확한 우위의 근거는 없다.",
+   "24": "기본 기간이다. base 총수익 약 +17%(연 약 8%), bear −28%, bull +46%로 하방과 상방이 비대칭으로 크다. 이익이 경기 평균보다 높은 위치에서 출발하므로 하방을 무겁게 봐야 한다.",
+   "36": "한 번의 신용 사이클을 포함할 가능성이 높다. 경기 평균 ROTCE 17% × TBV 복리(연 7~8%)와 배당 약 2%를 더한 연 9~10%가 장기 기대의 중심이다.",
+   "6": "2027-01-14 Q4 실적과 2027 가이던스(NII, 비용 확정치), 그리고 Basel III와 G-SIB 최종 규칙 발표가 단기 주가를 움직인다. 단기 방향은 예측하지 않는다(#415: 시장 타이밍으로 포지션을 정당화하지 않는다).",
+   "60": "구조적 우위(예금, 규모, 기술)가 유지되면 TBV 복리와 배당으로 연 9~11%를 기대할 수 있다. 경영진 승계(Dimon 이후)와 AI 결제·예금 경쟁, 규제 사이클이 장기 변수다."
+  },
+  "industryMethod": "GENERIC 지침을 은행업에 맞게 바꿔 적용했다. 은행의 FCF는 정의가 성립하지 않으므로 다음을 쓴다: 주당 순이익(forward EPS) × forward P/E, 교차 검증용 ROTCE × 주당 유형자산가치(TBVPS), 주주 현금으로는 배당과 RWA 성장 후 남는 초과자본의 자사주 매입. 순현금/주 항목은 은행에 적용하지 않는다(null). 예금과 부채는 영업 원재료이고, 자본 여력은 CET1으로 판단한다.",
+  "industryStructure": "미국 대형 은행은 과점 구조다. JPM은 미국 예금 점유율 1위, 글로벌 IB 수수료 1위권이며 카드 발행 규모도 최상위다. 경쟁사는 BAC, C, WFC, GS, MS다. Basel·G-SIB 자본 규제가 진입장벽이자 수익률 상한으로 함께 작용한다. 핀테크와 AI 에이전트가 결제와 예금 접점에서 장기 경쟁 변수다.",
+  "mechanism": "수익은 예대 마진(NII, 2026년 약 $106.2B, Markets 제외 약 $97.2B)과 수수료(IB, 자산관리, 카드, 결제), 트레이딩(Markets)에서 나온다. 규모의 경제(예금 조달 원가, 기술 투자, 결제망)로 비용 대비 수익률이 동종사보다 높다. 이익은 RWA 성장에 필요한 자본을 먼저 채우고, 그 뒤 배당과 자사주 매입으로 주주에게 간다.",
+  "name": "JPMorgan Chase & Co.",
+  "nextEvent": {
+   "date": "2027-01-14",
+   "event": "JPMorgan Chase 4Q26 실적 발표 및 2027 가이던스(일정은 secondary 출처 기준)"
+  },
+  "priceRef": {
+   "close": 311.53,
+   "currency": "USD",
+   "date": "2026-12-08"
+  },
+  "priceRequires": "현재 가격은 ROTCE 약 19~20%가 2027~2028년에 유지되는 것을 반영한다. FY2027 EPS 약 $25.7, 이후 연 4~6% 주당 성장(TBV 성장 7~8% 대비 ROTCE 소폭 하락), 배수 12배 내외 유지가 전제다. 반대로 정상화 ROTCE 17%로 내려가면서 신용비용이 함께 오르는 경로는 가격에 충분히 반영되지 않았다.",
+  "risks": [
+   "경기 평균보다 높은 위치의 이익(ROTCE 20~21% vs 목표 17%): 신용과 자본시장이 정상화하면 EPS가 15~25% 줄어들 수 있다.",
+   "금리 경로가 반대로 가는 경우: 2027 NII 가이던스는 금리 인상 경로를 전제한다(성장분의 약 1/4). 인상이 없거나 인하로 돌아서면 NII가 하향된다. 예금이 고금리 CD로 옮겨 가는 이동도 경영진이 언급한 위험이다.",
+   "비용 증가(2027년 약 $114B)가 매출 성장을 앞지르는 경우. 3Q26에는 비용 +12% vs 매출 +8%였다.",
+   "자본 규칙 최종안이 제안보다 엄격해지거나 지연되는 경우 매입 재개가 늦어진다.",
+   "신뢰성 사건(SEC 8-K Item 4.02, 내부통제 중대한 취약점)이 발생하면 AVOID_RELIABILITY로 재판정한다. 현재 확인된 사례는 없다.",
+   "경영진 승계 불확실성, AI 에이전트와 핀테크의 결제·예금 접점 잠식, 대형 소송과 규제 제재"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "2028년에 경기가 둔화하고 금리 인하로 되돌아가 NII ex-Markets가 2027년 수준 아래로 내려간다. 카드 NCO가 4%를 넘고 도매 신용 손실도 늘며, IB와 Markets 수익이 정상화한다. ROTCE 약 15% × 2029년 평균 TBVPS 약 $135 → EPS 약 $20. 배당은 분기 $1.65로 동결(8회, $13.2)하고 자사주 매입은 없다고 가정했다.",
+    "cumulativeDistributionsPerShare": 13.2,
+    "horizonMonths": 24,
+    "impliedPrice": 210.0,
+    "impliedTotalReturn": -0.284,
+    "metric": "희석 EPS(지배주주 보통주)",
+    "metricPeriod": "FY2029(NTM 2029-01~12)",
+    "metricValue": 20.0,
+    "multiple": 10.5,
+    "multipleBasis": "JPM forward P/E 저점 구간 약 9~11배(2020년, 2023년 은행 위기 때)의 중간값. 정상화 이익에 저점 배수를 그대로 곱해 이중으로 깎는 것을 피하려고 최저점보다 높게 잡았다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "FY2027 EPS는 컨센서스 약 $25.7, 이후 연 약 4.5% 성장해 FY2029에 $28이 된다. ROTCE가 19% 근처로 완만하게 내려가는 가운데 TBVPS가 연 7~8% 성장하고, 자사주 매입이 일부 재개된다. 카드 NCO는 3.2~3.6%, 비용은 연 4~5% 증가로 본다. 배당은 연 1회 인상(1.65 → 약 1.80 → 약 1.95)을 가정해 24개월 누적 약 $14.",
+    "cumulativeDistributionsPerShare": 14.0,
+    "horizonMonths": 24,
+    "impliedPrice": 350.0,
+    "impliedTotalReturn": 0.168,
+    "metric": "희석 EPS(지배주주 보통주)",
+    "metricPeriod": "FY2029(NTM 2029-01~12)",
+    "metricValue": 28.0,
+    "multiple": 12.5,
+    "multipleBasis": "JPM forward P/E의 10년 범위 약 9~15배 중 중앙값 근처(현재 12.1배, 2026-12 Zacks 12~13배, 2026년 8월 고점 때 약 14배). 동종 대형 은행 forward 평균 약 11.8배에 프리미엄을 소폭 유지했다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "금리 인상 경로가 실현되어 2027 NII ex-Markets가 약 $107B 이상 나오고, 낮은 예금 베타가 유지된다. Basel III와 G-SIB 개정이 확정되어 요구 CET1이 내려가고, 초과자본 약 $30B 이상이 매입과 성장에 쓰인다. ROTCE 21~22%가 유지되고 신용비용은 정상 범위에 머문다. EPS 연 약 10.8% 성장, 배당 인상 폭은 base보다 조금 크다.",
+    "cumulativeDistributionsPerShare": 14.6,
+    "horizonMonths": 24,
+    "impliedPrice": 441.0,
+    "impliedTotalReturn": 0.462,
+    "metric": "희석 EPS(지배주주 보통주)",
+    "metricPeriod": "FY2029(NTM 2029-01~12)",
+    "metricValue": 31.5,
+    "multiple": 14.0,
+    "multipleBasis": "JPM forward P/E 상단 구간(2024~2026년 고점 14~15배)의 하단. 자본 규칙 완화와 매입 재개가 확인될 때 나타난 수준이다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 6.6,
+   "basis": "분기 배당 $1.65 × 4(primary, 2026-09 배당 인상 공시와 3Q26 실적 발표). 순 자사주 매입은 3Q26에 $664M로 이전 분기들의 수십억 달러 대비 축소됐다. 경영진은 성장 투자 우선, 매입은 후순위라고 했다. 연간 순이익 약 $60B 중 배당 약 $18B를 빼고 RWA 성장(CET1 13.9%로 하락)에 쓰는 부분이 크다. 그래서 주주에게 실제로 가는 현금은 당분간 배당 중심이다. 은행이라 OCF에서 설비투자를 빼는 FCF 정의는 쓰지 않았다(#413 원칙: 영업현금흐름은 주주 현금이 아니다).",
+   "metric": "보통주 배당(연환산) + 순 자사주 매입",
+   "unit": "USD/주(배당만; 자사주 매입은 주당 지표에 반영)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-13",
+    "publisher": "SEC / JPMorgan Chase",
+    "title": "JPMorgan Chase 3Q26 Earnings Release (Form 8-K Exhibit 99.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000019617/000162828026065582/a3q26erfexhibit991narrative.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11",
+    "publisher": "SEC / JPMorgan Chase",
+    "title": "JPMorgan Chase Form 10-Q for quarter ended 2026-09-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000019617/000162828026069523/jpm-20260930.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-13",
+    "publisher": "JPMorgan Chase",
+    "title": "3Q26 Earnings Presentation",
+    "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/2b5b9a7e-a968-4985-94ad-5fa949a08d1c.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-09-15",
+    "publisher": "JPMorgan Chase",
+    "title": "JPMC Declares Increased Common Stock Dividend",
+    "url": "https://www.jpmorganchase.com/ir/news/2026/jpmc-declares-increased-common-stock-dividend-9-15"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-06",
+    "publisher": "JPMorgan Chase",
+    "title": "JPMC dividend increase and common share repurchase ($50B program effective 2026-07-01)",
+    "url": "https://www.jpmorganchase.com/ir/news/2026/jpmc-dividend-increase-common-share-repurchase"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-13",
+    "publisher": "The Motley Fool",
+    "title": "JPMorgan Chase (JPM) Q3 2026 Earnings Call Transcript",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/10/13/jpmorgan-chase-jpm-q3-2026-earnings-call-transcript/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-13",
+    "publisher": "Investing.com",
+    "title": "Earnings call transcript: JPMorgan Chase misses Q3 2026 forecasts as profits stay strong",
+    "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-jpmorgan-chase-misses-q3-2026-forecasts-as-profits-stay-strong-93CH-4946956"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "24/7 Wall St.",
+    "title": "JPMorgan Stock Has Stalled While the Bank Keeps Winning. Buy, Sell or Hold?",
+    "url": "https://247wallst.com/investing/2026/12/08/jpmorgan-stock-has-stalled-while-the-bank-keeps-winning-buy-sell-or-hold/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-03",
+    "publisher": "Zacks",
+    "title": "JPMorgan Chase & Co. (JPM) Stock Dips While Market Gains: Key Facts",
+    "url": "https://www.zacks.com/stock/news/3039763/jpmorgan-chase-co-jpm-stock-dips-while-market-gains-key-facts"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "StockAnalysis",
+    "title": "JPMorgan Chase (JPM) Stock Price History",
+    "url": "https://stockanalysis.com/stocks/jpm/history/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-03-20",
+    "publisher": "Simpson Thacher",
+    "title": "Basel III Endgame Evolution: Banking Agencies Propose Major Capital Overhaul (Again)",
+    "url": "https://www.stblaw.com/about-us/publications/view/2026/03/20/basel-iii-endgame-evolution-banking-agencies-propose-major-capital-overhaul-again"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-03-12",
+    "publisher": "Federal Reserve Board",
+    "title": "Speech by Vice Chair for Supervision Bowman on Basel III and bank capital rules",
+    "url": "https://www.federalreserve.gov/newsevents/speech/bowman20260312a.htm"
+   }
+  ],
+  "status": "OBSERVE",
+  "strengtheners": [
+   "Basel III 재제안과 G-SIB 추가자본 개정 최종안이 2026년 3월 제안대로 확정되는 경우. 감독당국 추산으로 Category I·II 은행의 요구 CET1이 순감소한다. 그러면 초과자본 약 $30B 이상을 매입으로 돌릴 여지가 생긴다.",
+   "4Q26 실적 발표에서 2027 NII ex-Markets 가이던스가 $107B 이상으로 확인되고, 비용 가이던스가 $114B 이하로 나오는 경우",
+   "순 자사주 매입이 분기 수십억 달러 수준으로 재개되는 경우(주당 지표 성장 가속)",
+   "카드 NCO가 3.2% 근처에서 안정되고 도매 적립금 증가가 일회성으로 끝나는 경우"
+  ],
+  "structuralVsCyclical": "구조적 요소: 예금 프랜차이즈, 비용 규모의 우위, 상위 2~3개 은행으로의 점유율 집중. 이 덕분에 경기 전반에 걸친 ROTCE 17% 목표가 동종사(약 12~15%)보다 높다. 경기적 요소: Q3 2026 ROTCE 20~21%는 경영진의 경기 평균 목표 17%보다 높다. 정상 수준의 신용비용(카드 NCO 약 3.2% 가이던스), 금리 인상 경로(forward 커브: 2026년 12월 1회, 2027년 상반기 2회)의 NII 순풍, 활발한 자본시장이 함께 만든 결과다. 신용과 자본시장이 정상화하면 ROTCE는 17% 근처로 내려간다.",
+  "ticker": "JPM",
+  "uncertainty": "(1) 2027 NII와 비용 가이던스는 컨퍼런스콜 녹취(secondary)에서 확인했다. 실적 발표 슬라이드 PDF는 텍스트를 추출하지 못했다. Q4 2026 NII ex-Markets는 약 $25.5B로 판단했다. 녹취의 '27.5'는 비용 가이던스와 혼동된 것으로 봤다. 근거: FY2026 ex-Markets $97.2B와 정합하고, $25.5B × 4 = $102B에 +$5B를 더하면 $107B로 일치한다. (2) FY2027 컨센서스 EPS $25.67은 집계 사이트 값으로 출처마다 $25.0~25.9로 다르다. (3) 희석 주식 수(약 26.9억 주)는 추정이다. 10-Q 원문은 용량 초과로 읽지 못했고, 내부통제 결론도 미확인이다. (4) 기준 가격은 2026-12-08 종가 $311.53이다(기준일 12-09 장중값 $313.11은 종가가 아님). (5) Card NCO 3Q26 2.91%는 발표문 추출값이다. 연간 약 3.2%는 경영진 가이던스다. (6) 2026년 12월 중 회사 투자자 컨퍼런스 발언이나 자본 규칙 최종안 공표 여부는 확인하지 못했다. (7) SPY 기대수익 약 연 12%는 비교용 분석가 가설이다. (8) 모든 시나리오 수치는 분석가 가정이며 확률을 붙이지 않았다.",
+  "validUntil": "2027-01-14",
+  "versusAlternatives": "동종사 대비: JPM은 ROTCE 20%로 BAC, C, WFC(대체로 12~16%)보다 수익성이 확실히 높다. 그 우위가 P/TBV 2.8배와 forward P/E 프리미엄(동종 약 11.8배 대비 12.1~13배)에 이미 반영되어 있어 가격상 우위는 없다. ETF 대비: SPY에서 JPM은 상위 비중 종목 중 하나다(약 1.5% 내외 추정, 패킷 lookThrough는 비어 있음). 따라서 SPY 보유자는 이미 간접 노출이 있다. QQQ에는 거의 없고 SPMO에는 모멘텀 조건에 따라 편입 여부가 바뀐다. #348/#351 원칙상 JPM 직접 보유의 초과성과는 금융업 노출(예: 금융 섹터 ETF)과 비교해야 한다. 이번 분석에서 산업 노출을 넘는 종목 고유의 정보 우위나 가격 괴리는 확인되지 않았다. base 연 약 8%는 SPY의 합리적 기대와 비슷하거나 낮고, 하방은 더 깊다. 교체·편입 근거로는 증거 차이가 불충분하다(switch-hurdle)."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "industryMethod": "GENERIC",
+  "industryMethodGuide": "revenue drivers, margin structure, capital intensity, FCF to shareholders, balance sheet",
+  "lookThrough": {},
+  "name": "JPM",
+  "priceRef": null,
+  "priorDecision": null,
+  "priorThesis": null,
+  "quant": {
+   "cluster": null,
+   "groupBook": null,
+   "invalidLegs": null,
+   "legs": null,
+   "mom121": null,
+   "validLegs": null
+  },
+  "region": "US",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "researchNotes": {
+   "concentration": {
+    "scope": "KR",
+    "source": "kr-integrated-alpha-portfolio-v1 post-outcome audit (#203, #206)",
+    "text": "통합 KR 포트폴리오의 초과성과는 2025-26년과 전기전자 산업에 집중됐다. KODEX 200은 삼성전자·SK하이닉스 비중이 크므로 같은 군집 종목의 직접 보유는 간접 노출과 합산해 판단"
+   },
+   "etf_same_exposure": {
+    "scope": "all",
+    "source": "followup_round8_v1 (#348), kr_us_exposure_preserving_v1 (#351)",
+    "text": "개별 종목·전략은 같은 노출의 ETF 혼합과 비교해야 한다. 산업 노출로 설명되는 수익은 종목 선택 우위가 아니다"
+   },
+   "event_as_trigger": {
+    "scope": "KR",
+    "source": "broad_alpha_screen_v1 (#327), corporate_event_outcome_v1, alpha_mechanism_sprint_v1 (#308)",
+    "text": "자사주·배당·잠정실적 등 기업 사건 단독으로는 지지된 초과수익이 없었다. 사건은 재분석 계기이며 매수 근거가 아니다"
+   },
+   "hold_on_missing": {
+    "scope": "held names",
+    "source": "kr-integrated-alpha-portfolio-v1 prelock availability (#202)",
+    "text": "정보 부재는 매도 근거가 아니다. 분석이 갱신되지 않은 보유 종목은 유지하고 재분석 대상으로 표시"
+   },
+   "industry_first_release": {
+    "scope": "MEMORY, semiconductors",
+    "source": "research/industry_first_release_v1 (#356)",
+    "text": "한국 반도체 수출액 최초 공표값은 사실상 최종값(개정 최대 0.2%). 수출 속보치를 그 시점 정보로 써도 개정 누출이 거의 없다. 단가·물량 구분 없이 금액만으로 이익을 추정하지 말 것"
+   },
+   "m3_backlog": {
+    "scope": "POWER_EQUIPMENT, SHIPBUILDING, 수주산업",
+    "source": "research/m3_backlog_v1 (#302)",
+    "text": "실제 수주잔고 예측이 이익 지속성 예측을 개선하지 못했다. 수주잔고 규모만으로 이익 지속을 주장하지 말고 수주 선가·원가·인식 시점·수금 조건을 함께 제시할 것"
+   },
+   "nonreliance": {
+    "scope": "US",
+    "source": "research/us_nonreliance_source_pilot_v1 (#375)",
+    "text": "SEC 8-K Item 4.02(과거 재무제표 비신뢰)·내부통제 중대한 취약점은 정보 신뢰성 문제다. 확인되면 AVOID_RELIABILITY 후보. 보도만 있고 원문이 없으면 원문 확인 전 판정 보류"
+   },
+   "within_industry": {
+    "scope": "KR",
+    "source": "kr-stock-within-industry-anatomy-v1 (#195)",
+    "text": "산업 수준 관계가 산업 내 종목 선택보다 뚜렷했다. 기업 우위를 주장하기 전에 산업의 수급·가격 국면을 먼저 판단"
+   }
+  },
+  "schema": "analysis-packet-v1",
+  "ticker": "JPM",
+  "trigger": ""
+ },
+ "packetSha256": "981e07bc041ff592a16e2796bcdb1f94da503368ff6457fd46cef91bb4604675",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\"ticker\":\"JPM\",\"name\":\"JPMorgan Chase & Co.\",\"asOf\":\"2026-12-09\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-08\",\"close\":311.53,\"currency\":\"USD\"},\"industryMethod\":\"GENERIC 지침을 은행업에 맞게 바꿔 적용했다. 은행의 FCF는 정의가 성립하지 않으므로 다음을 쓴다: 주당 순이익(forward EPS) × forward P/E, 교차 검증용 ROTCE × 주당 유형자산가치(TBVPS), 주주 현금으로는 배당과 RWA 성장 후 남는 초과자본의 자사주 매입. 순현금/주 항목은 은행에 적용하지 않는다(null). 예금과 부채는 영업 원재료이고, 자본 여력은 CET1으로 판단한다.\",\"mechanism\":\"수익은 예대 마진(NII, 2026년 약 $106.2B, Markets 제외 약 $97.2B)과 수수료(IB, 자산관리, 카드, 결제), 트레이딩(Markets)에서 나온다. 규모의 경제(예금 조달 원가, 기술 투자, 결제망)로 비용 대비 수익률이 동종사보다 높다. 이익은 RWA 성장에 필요한 자본을 먼저 채우고, 그 뒤 배당과 자사주 매입으로 주주에게 간다.\",\"chain\":\"금리 경로와 예금 베타 → NII, 자본시장 활동 → IB·Markets 수익, 소비자 신용(카드 NCO) → 충당금, 비용 증가(2026년 조정 비용 약 $108.6B, 2027년 컨센서스 약 $114B) → 순이익 → ROTCE × TBV 성장 → 자본 규칙(Basel III 재제안, G-SIB 추가자본) → 초과자본 → 자사주 매입과 주당 지표\",\"industryStructure\":\"미국 대형 은행은 과점 구조다. JPM은 미국 예금 점유율 1위, 글로벌 IB 수수료 1위권이며 카드 발행 규모도 최상위다. 경쟁사는 BAC, C, WFC, GS, MS다. Basel·G-SIB 자본 규제가 진입장벽이자 수익률 상한으로 함께 작용한다. 핀테크와 AI 에이전트가 결제와 예금 접점에서 장기 경쟁 변수다.\",\"structuralVsCyclical\":\"구조적 요소: 예금 프랜차이즈, 비용 규모의 우위, 상위 2~3개 은행으로의 점유율 집중. 이 덕분에 경기 전반에 걸친 ROTCE 17% 목표가 동종사(약 12~15%)보다 높다. 경기적 요소: Q3 2026 ROTCE 20~21%는 경영진의 경기 평균 목표 17%보다 높다. 정상 수준의 신용비용(카드 NCO 약 3.2% 가이던스), 금리 인상 경로(forward 커브: 2026년 12월 1회, 2027년 상반기 2회)의 NII 순풍, 활발한 자본시장이 함께 만든 결과다. 신용과 자본시장이 정상화하면 ROTCE는 17% 근처로 내려간다.\",\"currentState\":\"Q3 2026(2026-10-13 공표): 순이익 $15.3B, 희석 EPS $5.57(유가증권 손실 $658M 제외 시 $5.75), 매출 $50.2B(+8%), ROTCE 20%(조정 21%), 표준 CET1 13.9%(전 분기 대비 −30bp), BVPS $132.30, TBVPS $112.64(+7% YoY). 순 자사주 매입은 $664M로 크게 줄었다. Dimon은 초과자본(약 $30B 추정)을 유기적 성장에 재배치하겠다고 했다. 배당은 분기 $1.65(2026년 9월 인상). NCO $2.2B, 적립금 순증 $539M(도매 중심). 컨센서스 EPS 대비 미달($5.75 vs $5.93). 주가는 8월 고점 $365.18에서 약 15% 내려 $311.53이다.\",\"shareholderCash\":{\"metric\":\"보통주 배당(연환산) + 순 자사주 매입\",\"annualValue\":6.6,\"unit\":\"USD/주(배당만; 자사주 매입은 주당 지표에 반영)\",\"basis\":\"분기 배당 $1.65 × 4(primary, 2026-09 배당 인상 공시와 3Q26 실적 발표). 순 자사주 매입은 3Q26에 $664M로 이전 분기들의 수십억 달러 대비 축소됐다. 경영진은 성장 투자 우선, 매입은 후순위라고 했다. 연간 순이익 약 $60B 중 배당 약 $18B를 빼고 RWA 성장(CET1 13.9%로 하락)에 쓰는 부분이 크다. 그래서 주주에게 실제로 가는 현금은 당분간 배당 중심이다. 은행이라 OCF에서 설비투자를 빼는 FCF 정의는 쓰지 않았다(#413 원칙: 영업현금흐름은 주주 현금이 아니다).\"},\"currentImplied\":{\"metric\":\"희석 EPS(지배주주 보통주 귀속)\",\"metricPeriod\":\"FY2027(NTM 2027-01~12 근사)\",\"metricValue\":25.67,\"impliedMultiple\":12.14,\"requiredToMatchEtf\":\"$311.53 / FY2027 컨센서스 EPS $25.67 = 12.1배. P/TBV는 $311.53 / $112.64 = 2.77배로, ROTCE 약 20%가 지속된다는 가격이다. 24개월 기준 비교: SPY가 지수 이익 성장 연 약 11~12%에 배수 유지로 24개월 약 25%의 총수익을 낸다고 가정하자(분석가 가설, 확률 아님). 같은 수익을 내려면 JPM은 2028년 말 주가가 약 $377이어야 한다(누적 배당 약 $14 별도). 배수가 12.1배로 유지되면 FY2029 EPS 약 $31.1, 즉 2027 컨센서스 대비 EPS 연 약 10% 성장이 필요하다. 이는 ROTCE 21% 이상 유지와 초과자본의 자사주 매입 재개가 모두 일어날 때만 가능한 경로다. QQQ와 SPMO(모멘텀)는 AI와 대형 기술주 노출이 커서 JPM과 수익 동인이 다르다. 비교 기준으로는 SPY가 적절하다.\"},\"priceRequires\":\"현재 가격은 ROTCE 약 19~20%가 2027~2028년에 유지되는 것을 반영한다. FY2027 EPS 약 $25.7, 이후 연 4~6% 주당 성장(TBV 성장 7~8% 대비 ROTCE 소폭 하락), 배수 12배 내외 유지가 전제다. 반대로 정상화 ROTCE 17%로 내려가면서 신용비용이 함께 오르는 경로는 가격에 충분히 반영되지 않았다.\",\"expectationGap\":\"시장(2027 EPS 상향 9건, 하향 1건)은 2027 NII 증가(Markets 제외 중심 시나리오 약 $107B; Q4 2026 가이던스 $25.5B × 4 = $102B 대비 +$5B, 그중 약 1/4이 금리 인상 경로)를 반영하고 있다. 반면 비용 2027년 약 $114B(+5% 내외), 자사주 매입 축소, CET1 하락이 주가를 짓누른다. 기대 차이의 핵심은 두 가지다. (1) 금리 인상 경로가 실제로 실현되는지, 그리고 예금 이탈 없이 NII에 반영되는지. (2) Basel III 재제안과 G-SIB 추가자본 개정이 확정되어 초과자본 약 $30B를 매입으로 돌릴 수 있게 되는지. 이 둘이 함께 실현되면 bull, 신용과 자본시장이 꺾이면 bear다. 이번 분석에서는 시장 기대와 다른 독자적 정보 우위를 찾지 못했다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"주식보상 희석은 연 약 0.5% 미만으로 작다. 평균 희석 주식 수는 약 26.9억 주로 추정했다(3Q26 순이익 $15.3B에서 우선주 배당 약 $0.3B를 빼고 EPS $5.57로 나눈 값; 10-Q 원문 미확인). 재투자의 핵심은 RWA 성장이다. 표준 RWA 약 $2.2T, CET1 13.9%라서 RWA가 연 5% 늘면 매년 약 $15B의 CET1을 유보해야 한다. 기술과 AI 투자, 지점과 인력 확대로 비용은 2026년 약 $108.6B에서 2027년 약 $114B 수준이 예상된다. 시나리오는 이 재투자 뒤의 주당 이익(자사주 매입 효과는 주식 수 감소로만 반영)을 쓴다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"희석 EPS(지배주주 보통주)\",\"metricPeriod\":\"FY2029(NTM 2029-01~12)\",\"metricValue\":20.0,\"multiple\":10.5,\"multipleBasis\":\"JPM forward P/E 저점 구간 약 9~11배(2020년, 2023년 은행 위기 때)의 중간값. 정상화 이익에 저점 배수를 그대로 곱해 이중으로 깎는 것을 피하려고 최저점보다 높게 잡았다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":13.2,\"impliedPrice\":210.0,\"impliedTotalReturn\":-0.284,\"assumptions\":\"2028년에 경기가 둔화하고 금리 인하로 되돌아가 NII ex-Markets가 2027년 수준 아래로 내려간다. 카드 NCO가 4%를 넘고 도매 신용 손실도 늘며, IB와 Markets 수익이 정상화한다. ROTCE 약 15% × 2029년 평균 TBVPS 약 $135 → EPS 약 $20. 배당은 분기 $1.65로 동결(8회, $13.2)하고 자사주 매입은 없다고 가정했다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"희석 EPS(지배주주 보통주)\",\"metricPeriod\":\"FY2029(NTM 2029-01~12)\",\"metricValue\":28.0,\"multiple\":12.5,\"multipleBasis\":\"JPM forward P/E의 10년 범위 약 9~15배 중 중앙값 근처(현재 12.1배, 2026-12 Zacks 12~13배, 2026년 8월 고점 때 약 14배). 동종 대형 은행 forward 평균 약 11.8배에 프리미엄을 소폭 유지했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":14.0,\"impliedPrice\":350.0,\"impliedTotalReturn\":0.168,\"assumptions\":\"FY2027 EPS는 컨센서스 약 $25.7, 이후 연 약 4.5% 성장해 FY2029에 $28이 된다. ROTCE가 19% 근처로 완만하게 내려가는 가운데 TBVPS가 연 7~8% 성장하고, 자사주 매입이 일부 재개된다. 카드 NCO는 3.2~3.6%, 비용은 연 4~5% 증가로 본다. 배당은 연 1회 인상(1.65 → 약 1.80 → 약 1.95)을 가정해 24개월 누적 약 $14.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"희석 EPS(지배주주 보통주)\",\"metricPeriod\":\"FY2029(NTM 2029-01~12)\",\"metricValue\":31.5,\"multiple\":14.0,\"multipleBasis\":\"JPM forward P/E 상단 구간(2024~2026년 고점 14~15배)의 하단. 자본 규칙 완화와 매입 재개가 확인될 때 나타난 수준이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":14.6,\"impliedPrice\":441.0,\"impliedTotalReturn\":0.462,\"assumptions\":\"금리 인상 경로가 실현되어 2027 NII ex-Markets가 약 $107B 이상 나오고, 낮은 예금 베타가 유지된다. Basel III와 G-SIB 개정이 확정되어 요구 CET1이 내려가고, 초과자본 약 $30B 이상이 매입과 성장에 쓰인다. ROTCE 21~22%가 유지되고 신용비용은 정상 범위에 머문다. EPS 연 약 10.8% 성장, 배당 인상 폭은 base보다 조금 크다.\"}],\"horizonView\":{\"6\":\"2027-01-14 Q4 실적과 2027 가이던스(NII, 비용 확정치), 그리고 Basel III와 G-SIB 최종 규칙 발표가 단기 주가를 움직인다. 단기 방향은 예측하지 않는다(#415: 시장 타이밍으로 포지션을 정당화하지 않는다).\",\"12\":\"2027년 NII 실현 여부와 매입 재개 여부가 핵심이다. 12.1배 → 12.5배에 EPS 성장을 더해도 기대 총수익은 한 자릿수 후반이다. 같은 기간 SPY 대비 명확한 우위의 근거는 없다.\",\"24\":\"기본 기간이다. base 총수익 약 +17%(연 약 8%), bear −28%, bull +46%로 하방과 상방이 비대칭으로 크다. 이익이 경기 평균보다 높은 위치에서 출발하므로 하방을 무겁게 봐야 한다.\",\"36\":\"한 번의 신용 사이클을 포함할 가능성이 높다. 경기 평균 ROTCE 17% × TBV 복리(연 7~8%)와 배당 약 2%를 더한 연 9~10%가 장기 기대의 중심이다.\",\"60\":\"구조적 우위(예금, 규모, 기술)가 유지되면 TBV 복리와 배당으로 연 9~11%를 기대할 수 있다. 경영진 승계(Dimon 이후)와 AI 결제·예금 경쟁, 규제 사이클이 장기 변수다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"Card Services 순손실률(NCO rate, 분기)\",\"comparator\":\">\",\"threshold\":4.0,\"unit\":\"%\",\"source\":\"JPM 분기 실적 발표 8-K Exhibit 99.1\",\"checkAt\":\"매 분기 실적 발표(다음 2027-01-14 예정)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":2.91,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-13\"},{\"id\":\"F2\",\"metric\":\"보고 ROTCE(분기)\",\"comparator\":\"<\",\"threshold\":15.0,\"unit\":\"%\",\"source\":\"JPM 분기 실적 발표 8-K Exhibit 99.1\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":20.0,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-13\"},{\"id\":\"F3\",\"metric\":\"표준 CET1 비율\",\"comparator\":\"<\",\"threshold\":12.5,\"unit\":\"%\",\"source\":\"JPM 분기 실적 발표, 10-Q/10-K\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":13.9,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-13\"},{\"id\":\"F4\",\"metric\":\"FY2027 NII ex-Markets 회사 가이던스\",\"comparator\":\"<\",\"threshold\":103.0,\"unit\":\"USD bn\",\"source\":\"JPM 4Q26 실적 발표 프레젠테이션과 컨퍼런스콜\",\"checkAt\":\"2027-01-14\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":107.0,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-13\"}],\"strengtheners\":[\"Basel III 재제안과 G-SIB 추가자본 개정 최종안이 2026년 3월 제안대로 확정되는 경우. 감독당국 추산으로 Category I·II 은행의 요구 CET1이 순감소한다. 그러면 초과자본 약 $30B 이상을 매입으로 돌릴 여지가 생긴다.\",\"4Q26 실적 발표에서 2027 NII ex-Markets 가이던스가 $107B 이상으로 확인되고, 비용 가이던스가 $114B 이하로 나오는 경우\",\"순 자사주 매입이 분기 수십억 달러 수준으로 재개되는 경우(주당 지표 성장 가속)\",\"카드 NCO가 3.2% 근처에서 안정되고 도매 적립금 증가가 일회성으로 끝나는 경우\"],\"risks\":[\"경기 평균보다 높은 위치의 이익(ROTCE 20~21% vs 목표 17%): 신용과 자본시장이 정상화하면 EPS가 15~25% 줄어들 수 있다.\",\"금리 경로가 반대로 가는 경우: 2027 NII 가이던스는 금리 인상 경로를 전제한다(성장분의 약 1/4). 인상이 없거나 인하로 돌아서면 NII가 하향된다. 예금이 고금리 CD로 옮겨 가는 이동도 경영진이 언급한 위험이다.\",\"비용 증가(2027년 약 $114B)가 매출 성장을 앞지르는 경우. 3Q26에는 비용 +12% vs 매출 +8%였다.\",\"자본 규칙 최종안이 제안보다 엄격해지거나 지연되는 경우 매입 재개가 늦어진다.\",\"신뢰성 사건(SEC 8-K Item 4.02, 내부통제 중대한 취약점)이 발생하면 AVOID_RELIABILITY로 재판정한다. 현재 확인된 사례는 없다.\",\"경영진 승계 불확실성, AI 에이전트와 핀테크의 결제·예금 접점 잠식, 대형 소송과 규제 제재\"],\"versusAlternatives\":\"동종사 대비: JPM은 ROTCE 20%로 BAC, C, WFC(대체로 12~16%)보다 수익성이 확실히 높다. 그 우위가 P/TBV 2.8배와 forward P/E 프리미엄(동종 약 11.8배 대비 12.1~13배)에 이미 반영되어 있어 가격상 우위는 없다. ETF 대비: SPY에서 JPM은 상위 비중 종목 중 하나다(약 1.5% 내외 추정, 패킷 lookThrough는 비어 있음). 따라서 SPY 보유자는 이미 간접 노출이 있다. QQQ에는 거의 없고 SPMO에는 모멘텀 조건에 따라 편입 여부가 바뀐다. #348/#351 원칙상 JPM 직접 보유의 초과성과는 금융업 노출(예: 금융 섹터 ETF)과 비교해야 한다. 이번 분석에서 산업 노출을 넘는 종목 고유의 정보 우위나 가격 괴리는 확인되지 않았다. base 연 약 8%는 SPY의 합리적 기대와 비슷하거나 낮고, 하방은 더 깊다. 교체·편입 근거로는 증거 차이가 불충분하다(switch-hurdle).\",\"status\":\"OBSERVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"2026년 4분기 실적과 2027 가이던스 발표: NII ex-Markets 약 $107B 중심 시나리오 유지 여부, 비용 가이던스, 매입 계획\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-01-14\"},{\"text\":\"Basel III endgame 재제안과 G-SIB 추가자본 개정 최종 규칙 확정, 그리고 JPM 요구 CET1 변화\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"},{\"text\":\"10-Q(2026-09-30) 원문에서 희석 평균 주식 수, 연초 이후 매입 주식 수, Item 4 내부통제 결론을 확인. 이번 분석에서는 문서 용량 초과로 원문을 읽지 못했다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-01-14\"}],\"cluster\":null,\"horizon\":\"24M\",\"validUntil\":\"2027-01-14\",\"nextEvent\":{\"date\":\"2027-01-14\",\"event\":\"JPMorgan Chase 4Q26 실적 발표 및 2027 가이던스(일정은 secondary 출처 기준)\"},\"sources\":[{\"title\":\"JPMorgan Chase 3Q26 Earnings Release (Form 8-K Exhibit 99.1)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000019617/000162828026065582/a3q26erfexhibit991narrative.htm\",\"publisher\":\"SEC / JPMorgan Chase\",\"published\":\"2026-10-13\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"JPMorgan Chase Form 10-Q for quarter ended 2026-09-30\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000019617/000162828026069523/jpm-20260930.htm\",\"publisher\":\"SEC / JPMorgan Chase\",\"published\":\"2026-11\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"3Q26 Earnings Presentation\",\"url\":\"https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/2b5b9a7e-a968-4985-94ad-5fa949a08d1c.pdf\",\"publisher\":\"JPMorgan Chase\",\"published\":\"2026-10-13\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"JPMC Declares Increased Common Stock Dividend\",\"url\":\"https://www.jpmorganchase.com/ir/news/2026/jpmc-declares-increased-common-stock-dividend-9-15\",\"publisher\":\"JPMorgan Chase\",\"published\":\"2026-09-15\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"JPMC dividend increase and common share repurchase ($50B program effective 2026-07-01)\",\"url\":\"https://www.jpmorganchase.com/ir/news/2026/jpmc-dividend-increase-common-share-repurchase\",\"publisher\":\"JPMorgan Chase\",\"published\":\"2026-06\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"JPMorgan Chase (JPM) Q3 2026 Earnings Call Transcript\",\"url\":\"https://www.fool.com/earnings/call-transcripts/2026/10/13/jpmorgan-chase-jpm-q3-2026-earnings-call-transcript/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-10-13\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Earnings call transcript: JPMorgan Chase misses Q3 2026 forecasts as profits stay strong\",\"url\":\"https://www.investing.com/news/transcripts/earnings-call-transcript-jpmorgan-chase-misses-q3-2026-forecasts-as-profits-stay-strong-93CH-4946956\",\"publisher\":\"Investing.com\",\"published\":\"2026-10-13\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"JPMorgan Stock Has Stalled While the Bank Keeps Winning. Buy, Sell or Hold?\",\"url\":\"https://247wallst.com/investing/2026/12/08/jpmorgan-stock-has-stalled-while-the-bank-keeps-winning-buy-sell-or-hold/\",\"publisher\":\"24/7 Wall St.\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"JPMorgan Chase & Co. (JPM) Stock Dips While Market Gains: Key Facts\",\"url\":\"https://www.zacks.com/stock/news/3039763/jpmorgan-chase-co-jpm-stock-dips-while-market-gains-key-facts\",\"publisher\":\"Zacks\",\"published\":\"2026-12-03\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"JPMorgan Chase (JPM) Stock Price History\",\"url\":\"https://stockanalysis.com/stocks/jpm/history/\",\"publisher\":\"StockAnalysis\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Basel III Endgame Evolution: Banking Agencies Propose Major Capital Overhaul (Again)\",\"url\":\"https://www.stblaw.com/about-us/publications/view/2026/03/20/basel-iii-endgame-evolution-banking-agencies-propose-major-capital-overhaul-again\",\"publisher\":\"Simpson Thacher\",\"published\":\"2026-03-20\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Speech by Vice Chair for Supervision Bowman on Basel III and bank capital rules\",\"url\":\"https://www.federalreserve.gov/newsevents/speech/bowman20260312a.htm\",\"publisher\":\"Federal Reserve Board\",\"published\":\"2026-03-12\",\"accessed\":\"2026-12-09\",\"primary\":true}],\"uncertainty\":\"(1) 2027 NII와 비용 가이던스는 컨퍼런스콜 녹취(secondary)에서 확인했다. 실적 발표 슬라이드 PDF는 텍스트를 추출하지 못했다. Q4 2026 NII ex-Markets는 약 $25.5B로 판단했다. 녹취의 '27.5'는 비용 가이던스와 혼동된 것으로 봤다. 근거: FY2026 ex-Markets $97.2B와 정합하고, $25.5B × 4 = $102B에 +$5B를 더하면 $107B로 일치한다. (2) FY2027 컨센서스 EPS $25.67은 집계 사이트 값으로 출처마다 $25.0~25.9로 다르다. (3) 희석 주식 수(약 26.9억 주)는 추정이다. 10-Q 원문은 용량 초과로 읽지 못했고, 내부통제 결론도 미확인이다. (4) 기준 가격은 2026-12-08 종가 $311.53이다(기준일 12-09 장중값 $313.11은 종가가 아님). (5) Card NCO 3Q26 2.91%는 발표문 추출값이다. 연간 약 3.2%는 경영진 가이던스다. (6) 2026년 12월 중 회사 투자자 컨퍼런스 발언이나 자본 규칙 최종안 공표 여부는 확인하지 못했다. (7) SPY 기대수익 약 연 12%는 비교용 분석가 가설이다. (8) 모든 시나리오 수치는 분석가 가정이며 확률을 붙이지 않았다.\",\"changesVsPrior\":\"이전 판단(priorThesis, priorDecision)이 없어 최초 분석이다. 연구 지식 적용: #400/#403에 따라 팩터 소속을 근거로 쓰지 않았다. #415에 따라 최근 주가 하락(고점 대비 −15%)을 타이밍 근거로 쓰지 않았다. #327에 따라 배당 인상과 $50B 매입 승인을 매수 근거가 아닌 재분석 계기로만 취급했다. #348/#351에 따라 SPY와 금융 섹터 노출 대비 종목 고유 우위를 요구했고, 확인되지 않아 OBSERVE로 판정했다. #413 원칙을 은행업에 맞게 적용해 OCF 대신 RWA 성장 후 남는 자본을 주주 현금으로 봤다.\"}\n\nSources:\n- [JPM 3Q26 Earnings Release (SEC 8-K)](https://www.sec.gov/Archives/edgar/data/0000019617/000162828026065582/a3q26erfexhibit991narrative.htm)\n- [JPM 10-Q Q3 2026](https://www.sec.gov/Archives/edgar/data/0000019617/000162828026069523/jpm-20260930.htm)\n- [3Q26 Earnings Presentation](https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/2b5b9a7e-a968-4985-94ad-5fa949a08d1c.pdf)\n- [JPMC Increased Common Dividend](https://www.jpmorganchase.com/ir/news/2026/jpmc-declares-increased-common-stock-dividend-9-15)\n- [JPMC Dividend Increase & Repurchase](https://www.jpmorganchase.com/ir/news/2026/jpmc-dividend-increase-common-share-repurchase)\n- [Motley Fool Q3 2026 transcript](https://www.fool.com/earnings/call-transcripts/2026/10/13/jpmorgan-chase-jpm-q3-2026-earnings-call-transcript/)\n- [Investing.com Q3 2026 transcript](https://www.investing.com/news/transcripts/earnings-call-transcript-jpmorgan-chase-misses-q3-2026-forecasts-as-profits-stay-strong-93CH-4946956)\n- [24/7 Wall St. (2026-12-08)](https://247wallst.com/investing/2026/12/08/jpmorgan-stock-has-stalled-while-the-bank-keeps-winning-buy-sell-or-hold/)\n- [Zacks (2026-12-03)](https://www.zacks.com/stock/news/3039763/jpmorgan-chase-co-jpm-stock-dips-while-market-gains-key-facts)\n- [StockAnalysis price history](https://stockanalysis.com/stocks/jpm/history/)\n- [Simpson Thacher on Basel III re-proposal](https://www.stblaw.com/about-us/publications/view/2026/03/20/basel-iii-endgame-evolution-banking-agencies-propose-major-capital-overhaul-again)\n- [Fed VC Bowman speech](https://www.federalreserve.gov/newsevents/speech/bowman20260312a.htm)",
+ "rawResponseSha256": "1ef1b4587d147141275be5824aaf2e4001cb11b8a97e3d418b46868ce1707e29",
+ "runner": "claude-cli headless, web tools only, turns=14, reportedCostUsd=0.6569395",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T15:19:14+00:00",
+ "ticker": "JPM",
+ "valid": true
+}

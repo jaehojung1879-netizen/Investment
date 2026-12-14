@@ -1,0 +1,417 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "하이퍼스케일러 AI 설비투자 → 자체 ASIC·스위치 보드 발주 → 층수 증가와 다중적층 채택으로 기판당 ASP가 일반품의 2배 이상 → 이수페타시스 수주잔고 증가(2분기 말 6,222억 → 3분기 말 7,849억원, 다층 비중 11%→23%→33%) → 6공장 증설 물량으로 2027년 매출·이익 인식 → 지배주주 순이익과 EPS. 그 사이 CCL 원가(2026년 4분기부터 반영), 원화 강세, 다층 수율이 마진을 갉아먹는다.",
+  "changesVsPrior": "이전 판단(priorThesis) 없음. 최초 분석이다.",
+  "cluster": "AI 서버·네트워크용 고다층 PCB/기판",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "3Q26 분기보고서 본문에서 순차입금, 전환사채·신주인수권 잔액(희석 주식 수), 매출채권·재고 증가 내역(OCF 부진 원인)을 원천으로 확인한다. 이번 분석에서는 DART 뷰어 본문이 로드되지 않아 확인하지 못했다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02-28",
+    "text": "4Q26 실적에서 영업이익 약 1,100억원 수준과 CCL 원가 전가 여부를 확인한다. 매수를 막는 조건은 아니고 비중 조절 재료다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-05-31",
+    "text": "6공장 가동으로 본사 생산능력이 월 1,550억원 이상에 도달하고 다층 비중이 늘어난다. 하방 시나리오 판단 재료다.",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 13.9,
+   "metric": "지배주주 EPS(희석 전, 주식 수 약 7,341만 주)",
+   "metricPeriod": "FY2027(NTM 2027-01~12)",
+   "metricValue": 5470,
+   "requiredToMatchEtf": "KODEX 200의 24개월 기준 수익률 +5.87%를 맞추려면 기간 말(2028-12) 가격이 약 80,000원이어야 한다(누적 배당 약 650원 차감). 오늘의 forward 배수 13.9배를 유지하면 FY2029 EPS 약 5,760원(지배순이익 약 4,260억원, 순이익/영업이익 0.73 가정 시 영업이익 약 5,840억원)이 필요하다. 배수가 12배로 내려가면 EPS 약 6,670원(영업이익 약 6,760억원)이 필요하다. 즉 2027년 컨센서스 수준 이익(영업이익 5,400~6,300억원)이 2029년까지 줄지 않고 유지돼야 ETF와 비긴다."
+  },
+  "currentState": "3Q26(2026-11-16 분기보고서): 매출 3,892억원(+31.4% YoY, 컨센서스 4,315억원 대비 -9.8%), 영업이익 949억원(+62.4%, OPM 24.4%), 순이익 약 650억원(컨센서스 761억원 하회 보도). 9M26 누적: 매출 1조 1,094억원, 영업이익 2,392억원, 순이익 1,752억원. 패킷 DART 사실: TTM 영업이익 2,957억원, TTM 순이익 2,188억원(직전 1,368억원), TTM OCF 454억원, 설비투자 1,623억원, 자본 9,082억원. 이익은 빠르게 늘지만 현금 전환이 약해 FCF는 마이너스(약 -1,169억원)다. 주가는 2026년 최고 종가 161,400원(4/22)에서 약 53% 하락했다. 12-1 모멘텀은 -41.5%로 시장 하위 10%다. 실적 발표 뒤 증권사들은 글로벌 동종 업체 주가 하락을 이유로 목표 멀티플을 낮췄다(키움 19→13만원, 메리츠 16→13만원, DB 13.5만원, 하나 15만원). 다만 2027년 영업이익 전망은 5,350~6,340억원으로 유지·상향됐다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "TTM 설비투자 1,623억원이 TTM OCF 454억원을 크게 넘는다. 운전자본(매출채권·재고)이 늘면서 이익의 현금화가 늦어지고 있다. 6공장 증설(본사 월 1,200억 → 1,550억원 이상)에는 추가 설비투자가 필요하다. 이 회사는 과거 증설 자금을 유상증자로 조달한 이력이 있다. 그래서 기준 시나리오는 FY2029 주식 수를 약 7,400만 주(+0.8%)로 잡았고, 하방에서는 추가 증자 가능성을 열어 둔다. 전환사채 잔액과 순차입금은 분기보고서 본문을 열지 못해 확인하지 못했다(uncertainty). 성장에는 매년 수천억원 단위의 재투자가 필요하므로 FCF 수익률은 단기간 마이너스(패킷 -2.0%)로 남을 수 있다.",
+  "discovery": {
+   "routes": [
+    "KR_PROFITABILITY"
+   ],
+   "whyDiscovered": "영업이익/장부자본 32.6%(산업 내 82백분위, 시장 91백분위)와 ROA 14.5%(산업 82백분위, 시장 91백분위)로 수익성 경로에서 걸렸다. 이 수치는 연결(비지배 포함, owner=false) TTM 영업이익 2,957억원과 순이익 2,188억원으로 계산됐다. 일회성 이익이 아니라 AI용 고다층 PCB의 판가·믹스 개선에서 나온 경상 영업이익이다. 다만 이 이익은 경기 상단의 타이트한 수급에서 나온 것이다. 또 같은 패킷의 OCF 수익률(시장 21백분위)과 FCF 수익률(-2.0%, 시장 28백분위)이 보여주듯 회계 이익이 현금으로 전환되지 않고 있다. 높은 수익성 순위는 분석할 이유이지 매수 근거는 아니다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장(주가)은 동종 업체의 디레이팅과 공급과잉·CCL 원가·구글 집중을 이유로 배수를 깎고 있다. 증권사 이익 추정은 내려가지 않았다. 따라서 갭은 이익이 아니라 배수와 지속기간에 있다. 기대를 웃돌 여지는 2027년 1분기 생산능력 1,550억원/월 이상 가동과 다층 매출 비중 60% 달성(키움)이다. 기대를 밑돌 위험은 3분기 매출 미달(-9.8%)이 보여준 수율·환율 민감도, 그리고 OCF가 이익을 따라오지 못하는 점이다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02 (4Q26 잠정실적)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "분기 연결 영업이익률",
+    "observed": 24.4,
+    "observedDisclosedOn": "2026-11-16",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기·사업보고서",
+    "threshold": 18,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02 (4Q26 IR)",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "분기 말 수주잔고",
+    "observed": 7849,
+    "observedDisclosedOn": "2026-11-16",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "회사 IR 실적 발표 자료",
+    "threshold": 6000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "억원"
+   },
+   {
+    "checkAt": "2027-05 (1Q27)",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "분기 연결 매출액",
+    "observed": 3892,
+    "observedDisclosedOn": "2026-11-16",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기·사업보고서",
+    "threshold": 3500,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "억원"
+   },
+   {
+    "checkAt": "2027-02 (4Q26 IR)",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "수주잔고 중 다중적층(다층) 제품 비중",
+    "observed": 33,
+    "observedDisclosedOn": "2026-11-16",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "회사 IR·증권사 인용",
+    "threshold": 25,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2028-03",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "FY2027 연결 영업활동현금흐름",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 2027 사업보고서",
+    "threshold": 2500,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "억원"
+   }
+  ],
+  "horizon": "24개월 (2026-12 ~ 2028-12, 지표 FY2029)",
+  "horizonView": {
+   "12": "6공장 가동(2027년 1분기 월 1,550억원 이상)과 다층 수율이 2027년 상반기 실적으로 확인되는 구간이다. 영업이익 연 5,400억원 이상의 런레이트가 보이면 현재 13.9배는 낮은 배수가 된다.",
+   "24": "선택한 기간이다. 기준 +16.8%는 KODEX 200 기준 +5.9%를 웃돈다. 하방 -49%는 ETF 하방 -11%보다 훨씬 깊다. 수익 분포가 넓어서 축소 비중만 타당하다.",
+   "36": "2029년 이후 AI 설비투자 사이클의 지속 여부와 경쟁사 증설이 이익 정상화 폭을 정한다. 확인할 수 없는 영역이라 이 기간의 판단은 유보한다.",
+   "6": "2026년 4분기 실적(메리츠 영업이익 1,132억원 전망)과 CCL 원가 전가가 핵심이다. 동종 기판주 변동성과 AI 반도체 심리에 크게 휘둘린다. 모멘텀이 시장 하위 10%라 단기 방향은 예측할 수 없다.",
+   "60": "층수 증가라는 구조적 추세는 남겠지만 고객 집중과 증설 사이클 때문에 이익 변동이 크다. 5년 보유 논거로는 근거가 부족하다."
+  },
+  "industryMethod": "GENERIC(전자부품·고다층 PCB). 지배주주 순이익 기준 forward P/E를 쓰고, 경기 위치에 맞춰 마진을 정상화한 EPS로 계산한다. 현금 전환율(OCF/영업이익)은 별도로 점검한다. P/E가 이자비용 이후 이익을 쓰므로 순현금/주는 더하지 않았다(null). 순차입은 이익과 희석 위험에만 반영했다.",
+  "industryStructure": "AI·네트워크용 고다층 PCB 공급사는 손에 꼽는다(이수페타시스, 대만·중국 업체 일부, 일본 업체). 고객 인증과 수율 노하우가 진입장벽이고 고객 집중도가 높다(구글 의존 큼, 메리츠는 구글 관련 매출을 2026년 6,979억 → 2027년 9,753억원으로 추정). 경쟁사 증설에 따른 공급과잉 우려와 CCL(소재) 가격 결정력이 이익 배분의 핵심 변수다.",
+  "knowledgeApplied": [],
+  "mechanism": "AI 가속기(구글 TPU 등 하이퍼스케일러 자체 ASIC)와 800G 이상 네트워크 스위치에는 고다층 MLB가 들어가고, 이제는 다중적층(멀티라미) 기판 수요가 커지고 있다. 이 수요가 생산능력과 수율 제약을 넘어서면서 판가 인상과 믹스 개선이 함께 일어났다. 결과로 2026년 3분기 영업이익률은 24.4%(전년 19.7%)가 됐다. 이익은 가동 가능한 생산능력(본사 월 매출 기준 1,200억원, 2027년 1분기 1,550억원 이상 목표)에 다층 비중과 판가를 곱한 값에서 CCL 원가와 수율 손실을 뺀 구조다.",
+  "name": "이수페타시스",
+  "nextEvent": {
+   "date": "2027-02-24",
+   "event": "2026년 4분기·연간 실적 발표 및 2027년 전망 IR(전년 IR 일정 2026-02-24 기준 추정일)"
+  },
+  "peerComparison": "대덕전자(353200)와 같은 지표로 비교했다(패킷 기준). 이익수익률은 대덕전자 4.47%, 이수페타시스 3.82%로 대덕전자가 조금 싸다. 12-1 모멘텀은 대덕전자 +142.7%, 이수페타시스 -41.5%로 정반대다. 이수페타시스의 강점은 수익성(ROA 14.5%, 산업 82백분위)과 2027년 이익 성장 가시성(수주잔고 +26% QoQ)이다. 약점은 구글 집중과 현금 전환 부진이다. 대덕전자는 FC-BGA와 메모리 패키지 기판 위주로 AI 노출 경로가 다르고 시장이 그 회복에 더 높은 가격을 주고 있다. 이수페타시스는 같은 지표에서 이익수익률이 비슷하거나 낮지만 forward 기준 이익 성장이 더 커서 forward P/E가 낮다. LG이노텍(011070)은 이익수익률 8.59%로 훨씬 싸지만 카메라모듈 중심이라 AI 기판 노출이 작아 직접 비교에는 한계가 있다. 000500(가온전선)은 이익수익률 1.03%로 산업 분류상 동종이지만 사업이 달라 비교에서 뺐다.",
+  "priceRef": {
+   "close": 76200,
+   "currency": "KRW",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "현재 76,200원은 2027년 컨센서스 하단(영업이익 약 5,400억원 → EPS 약 5,470원)의 13.9배이고, TTM 순이익 기준으로는 약 25.6배다. 이 가격은 2027년 이익 도약은 대체로 받아들이되 그 이익이 정점에 가깝다고, 즉 2028년 이후 증설 경쟁과 원가 상승으로 마진이 정상화된다고 보고 있다.",
+  "risks": [
+   "현금 전환 약화: TTM OCF 454억원은 TTM 영업이익 2,957억원의 15%에 불과하다. 설비투자 1,623억원을 더하면 FCF는 약 -1,169억원이다. 매출채권·재고 증가의 원인이 확인되지 않았다.",
+   "고객 집중: 구글 관련 매출 의존도가 높아 단일 고객의 ASIC 세대 교체나 공급사 다변화가 바로 타격이 된다.",
+   "CCL 등 원자재 가격 상승(4Q26부터 반영)과 다층 제품의 낮은 수율이 마진 확대를 제한한다.",
+   "경쟁사 증설에 따른 공급과잉 우려와 글로벌 기판주 디레이팅. 2026-11-20 하루 -16.1%를 기록했다.",
+   "원화 강세: 달러 매출 비중이 높아 3Q26 매출이 컨센서스를 9.8% 밑돈 요인으로 지목됐다.",
+   "증설 자금 조달을 위한 유상증자·전환사채에 따른 희석 가능성(과거 증자 이력 있음).",
+   "AI 설비투자 사이클이 꺾이면 정점 근처 마진과 배수가 동시에 하락한다(하방 -49%)."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "2028~29년 AI 설비투자 소화, 경쟁사 증설로 공급과잉, CCL 원가 전가 실패, 구글 물량 일부 이탈을 가정했다. 매출은 약 2.0조원으로 정체하고 OPM은 약 16%로 정상화돼 영업이익 약 3,300억원(2026년 수준), 순이익 약 2,350억원이다. 배당은 230~270원 수준이다.",
+    "cumulativeDistributionsPerShare": 500,
+    "horizonMonths": 24,
+    "impliedPrice": 38160,
+    "impliedTotalReturn": -0.493,
+    "metric": "지배주주 EPS(희석, 7,400만 주)",
+    "metricPeriod": "FY2029(NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 3180,
+    "multiple": 12,
+    "multipleBasis": "경기 하강기 PCB·기판 업체 forward P/E 하단(국내 PCB 업종의 AI 이전 역사 범위 8~15배). 현재 forward 13.9배보다 낮다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "영업이익은 2027년 약 5,500억원(컨센서스 하단), 2028년 약 6,200억원, 2029년 약 6,400억원을 가정했다. 매출은 약 2.6조원이고 OPM은 27%에서 약 24.5%로 소폭 정상화된다. 순이익/영업이익은 0.73(9M26 실적 0.732)으로 순이익 약 4,670억원이다. 다층 비중 확대와 6공장 가동이 CCL 원가 상승을 상쇄한다고 본다. FY2026·FY2027 배당은 각각 약 300원, 350원이다.",
+    "cumulativeDistributionsPerShare": 650,
+    "horizonMonths": 24,
+    "impliedPrice": 88354,
+    "impliedTotalReturn": 0.168,
+    "metric": "지배주주 EPS(희석, 7,400만 주)",
+    "metricPeriod": "FY2029(NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 6311,
+    "multiple": 14,
+    "multipleBasis": "현재 FY2027 기준 forward P/E 13.9배를 유지했다. 증권사 목표 배수(SK 20배, 하나 5년 평균 PER, 메리츠의 과거 12MF 2년 평균 27.8배)보다 낮게 잡았는데, 정점 근처 마진에는 정상 이상 배수를 주지 않는다는 원칙 때문이다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "신규 하이퍼스케일러(MS 등) 양산, 다층 매출 비중 60% 이상, 7공장 착수를 가정했다. 매출 약 3.2조원, OPM 약 27%로 영업이익 약 8,500억원, 순이익 약 6,200억원이다. 원화 약세 또는 안정을 전제로 한다.",
+    "cumulativeDistributionsPerShare": 800,
+    "horizonMonths": 24,
+    "impliedPrice": 150840,
+    "impliedTotalReturn": 0.99,
+    "metric": "지배주주 EPS(희석, 7,400만 주)",
+    "metricPeriod": "FY2029(NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 8380,
+    "multiple": 18,
+    "multipleBasis": "AI 기판 성장주로 재평가된 2025~26년 forward 배수(20~35배)보다는 낮고, 현재 배수보다는 높은 수준이다. 고객 다변화가 확인될 때만 정당화된다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 230,
+   "basis": "FY2025 결산배당 230원, 총액 168.84억원, 기준일 2026-03-31, 지급 2026-04-22(딜사이트 보도). 시가 기준 배당률 약 0.3%. 자사주 매입 공시는 확인하지 못했다. 이익은 대부분 증설 재투자에 쓰인다.",
+   "metric": "보통주 주당 현금배당(DPS)",
+   "unit": "KRW/주"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-16",
+    "publisher": "금융감독원 DART",
+    "title": "이수페타시스 분기보고서(2026.11.16) 공시 목차",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001194"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-21",
+    "publisher": "뉴스웨이",
+    "title": "이수페타시스, 호실적에도 주가 '반토막'···생산수율 개선 주목",
+    "url": "https://newsway.co.kr/news/view?ud=2026112015585723025"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-20",
+    "publisher": "스페셜타임스",
+    "title": "이수페타시스, 실적 발표 뒤 목표가 하향 잇따라 주가 16% 급락",
+    "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=488245"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-18",
+    "publisher": "톱스타뉴스",
+    "title": "이수페타시스 4.65% 하락 마감…영업익 63% 뛰었는데 목표주가는 15만원으로 하향",
+    "url": "https://www.topstarnews.net/news/articleView.html?idxno=16279916"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-23",
+    "publisher": "네이트 뉴스",
+    "title": "[리포트 브리핑]이수페타시스, '2027년 전망' 목표가 150,000원 - 하나증권",
+    "url": "https://m.news.nate.com/view/20261123n05148"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-20",
+    "publisher": "머니투데이(재게재)",
+    "title": "\"이수페타시스, 글로벌 동종 기업 주가 하락 반영해 목표가↓\"-키움",
+    "url": "https://supple.kr/news/cmwo7d65mzqj5kwp80i8p2w6m"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11",
+    "publisher": "잡포스트",
+    "title": "이수페타시스 3분기 영업이익 949억원(순이익 650억원, 9M 순이익 1,752억원)",
+    "url": "https://www.job-post.co.kr/news/articleView.html?idxno=241831"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026",
+    "publisher": "딜사이트(다음 재게재)",
+    "title": "[밸류업 점검] 이수페타시스, 실적 성장세 뚜렷…배당 확대",
+    "url": "https://v.daum.net/v/794UNI710w"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-03-02",
+    "publisher": "메리츠증권",
+    "title": "이수페타시스 Company Brief(메리츠증권, 2026-03-02)",
+    "url": "https://file.alphasquare.co.kr/media/pdfs/company-report/20260302134512657K_02.pdf"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "4Q26 영업이익 1,100억원 이상과 CCL 원가의 판가 전가가 확인되는 경우",
+   "2027년 1분기 본사 생산능력이 월 1,550억원 이상으로 가동되고 다층 수율이 개선되는 경우",
+   "구글 외 하이퍼스케일러(MS 등) 다층 기판 양산 수주로 고객 집중이 완화되는 경우",
+   "운전자본 정상화로 분기 OCF가 영업이익의 60% 이상으로 회복되는 경우"
+  ],
+  "structuralVsCyclical": "층수 증가와 다중적층 전환은 구조적 변화이고 수주잔고·판가로 확인된다. 반면 수요의 원천인 AI 설비투자는 순환적이고 고객 집중도가 높다. 지금 24%대 영업이익률은 과거 PCB 업종의 정상 수준(한 자릿수 후반~10%대)을 크게 웃돈다. 그래서 이익의 일부는 수급 타이트에서 나온 경기 이익으로 본다.",
+  "ticker": "007660.KS",
+  "uncertainty": "(1) 분기보고서 본문(DART)이 로드되지 않아 순차입금, CB 잔액, 희석 주식 수, 운전자본 내역을 확인하지 못했다. 주식 수 7,341만 주는 FY2025 배당 총액 168.84억원을 DPS 230원으로 나눈 값이며, 패킷 시가총액/종가와 일치한다. (2) 3Q26 순이익 650억원과 9M 1,752억원은 언론 보도 수치다. 3Q 영업이익은 보도마다 949억원(분기보고서)과 951억원(IR)으로 다르다. (3) 증권사별 2027년 순이익·EPS는 대부분 확인하지 못했다(SK의 2027~28 평균 EPS 6,397원 × 20배는 검색 요약 인용이고 원문은 미확인). 그래서 EPS는 영업이익 전망에 순이익/영업이익 0.73을 곱해 직접 추정했다. (4) FY2029 이익은 어느 증권사도 추정하지 않은 구간이라 시나리오 가정에 크게 의존한다. (5) KODEX 200 안의 이 종목 비중은 확인하지 못했다. (6) 하나증권 기사 본문의 일부 인코딩이 깨져 있어 그 부분은 다른 기사와 교차 확인한 수치만 썼다.",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "오늘의 forward 배수 13.9배(FY2027 EPS 약 5,470원 기준)를 기간 말에도 그대로 FY2029 기준 EPS 6,311원에 적용하면 약 87,700원이고, 배당 650원을 더하면 24개월 총수익은 약 +16%다. KODEX 200 기준 +5.9%보다 약 10%p 높다. 따라서 배수가 오르지 않아도 기준 경로에서는 ETF보다 낫다. 단 이 결론은 이익이 2027년 수준에서 2029년까지 소폭 더 늘어난다는 가정에 기대고 있다. 2029년 EPS가 약 5,760원 아래(2027년 대비 정체·감소)로 떨어지면 배수를 유지해도 ETF에 진다.",
+  "versusAlternatives": "KODEX 200(24개월: 기준 +5.9%, 하방 -11.4%, 상방 +18.5%) 대비 기준 시나리오 +16.8%로 약 11%p 앞서고 상방은 +99%다. 대신 하방은 -49%로 ETF보다 약 38%p 깊다. 참조 포트폴리오는 자본의 93.4%를 KODEX 200에 두고 있다. 이 종목은 KOSPI200 구성 종목이라 이미 간접 보유 중일 가능성이 높지만, 패킷 indirectWeights가 비어 있어 비중은 확인하지 못했다(시가총액상 1% 미만으로 추정). 이 종목을 따로 담는 것은 AI 기판 이익 사이클에 대한 집중 베팅이다. 따라서 ETF를 대체하지 말고 소규모 위성 비중(예: 자본의 1~2%)으로만 정당화된다. 동종 업체 중 대덕전자는 모멘텀이 강하지만 수익성(ROA)이 낮다. LG이노텍은 이익수익률이 높지만 AI 기판 노출이 작다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "7bfbfbb64357c9f46579286d6aee5d71028cbd38f9feca05b03d66c54493ce8e",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "KODEX 200 (069500)"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.058716886692585235,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.11411165714506638,
+     "bull": 0.18534625964502982,
+     "months": 24,
+     "ticker": "069500.KS"
+    },
+    {
+     "base": 0.023265,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.01692,
+     "bull": 0.02961,
+     "months": 24,
+     "ticker": "CASH_KRW"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "PROFITABILITY",
+     "events": [],
+     "route": "KR_PROFITABILITY",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "operatingProfitToBook",
+       "scope": "industry"
+      },
+      {
+       "metric": "returnOnAssets",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "GENERIC",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 76200.0,
+    "currency": "KRW",
+    "date": "2026-12-11",
+    "source": "naver fchart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 100000000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "069500.KS",
+      "weight": 0.934036
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "7bfbfbb64357c9f46579286d6aee5d71028cbd38f9feca05b03d66c54493ce8e",
+  "industryMethod": "GENERIC",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "이수페타시스",
+  "priceRef": {
+   "close": 76200.0,
+   "currency": "KRW",
+   "date": "2026-12-11",
+   "source": "naver fchart daily"
+  },
+  "region": "KR",
+  "schema": "analysis-packet-v5",
+  "ticker": "007660.KS"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records-noknowledge/007660.KS.json",
+  "fullRecordSha256": "d16fde7fd3f950efd5c5c22410adb3cf6ff2c299edd3ec71eaf02ed11e1f0a4c",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "36c3365fdf4abd27226f31d343bbf14d69bbc4351263d5af95a61d2f3bccab26",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"007660.KS\",\"name\":\"이수페타시스\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":76200,\"currency\":\"KRW\"},\"industryMethod\":\"GENERIC(전자부품·고다층 PCB). 지배주주 순이익 기준 forward P/E를 쓰고, 경기 위치에 맞춰 마진을 정상화한 EPS로 계산한다. 현금 전환율(OCF/영업이익)은 별도로 점검한다. P/E가 이자비용 이후 이익을 쓰므로 순현금/주는 더하지 않았다(null). 순차입은 이익과 희석 위험에만 반영했다.\",\"mechanism\":\"AI 가속기(구글 TPU 등 하이퍼스케일러 자체 ASIC)와 800G 이상 네트워크 스위치에는 고다층 MLB가 들어가고, 이제는 다중적층(멀티라미) 기판 수요가 커지고 있다. 이 수요가 생산능력과 수율 제약을 넘어서면서 판가 인상과 믹스 개선이 함께 일어났다. 결과로 2026년 3분기 영업이익률은 24.4%(전년 19.7%)가 됐다. 이익은 가동 가능한 생산능력(본사 월 매출 기준 1,200억원, 2027년 1분기 1,550억원 이상 목표)에 다층 비중과 판가를 곱한 값에서 CCL 원가와 수율 손실을 뺀 구조다.\",\"chain\":\"하이퍼스케일러 AI 설비투자 → 자체 ASIC·스위치 보드 발주 → 층수 증가와 다중적층 채택으로 기판당 ASP가 일반품의 2배 이상 → 이수페타시스 수주잔고 증가(2분기 말 6,222억 → 3분기 말 7,849억원, 다층 비중 11%→23%→33%) → 6공장 증설 물량으로 2027년 매출·이익 인식 → 지배주주 순이익과 EPS. 그 사이 CCL 원가(2026년 4분기부터 반영), 원화 강세, 다층 수율이 마진을 갉아먹는다.\",\"industryStructure\":\"AI·네트워크용 고다층 PCB 공급사는 손에 꼽는다(이수페타시스, 대만·중국 업체 일부, 일본 업체). 고객 인증과 수율 노하우가 진입장벽이고 고객 집중도가 높다(구글 의존 큼, 메리츠는 구글 관련 매출을 2026년 6,979억 → 2027년 9,753억원으로 추정). 경쟁사 증설에 따른 공급과잉 우려와 CCL(소재) 가격 결정력이 이익 배분의 핵심 변수다.\",\"structuralVsCyclical\":\"층수 증가와 다중적층 전환은 구조적 변화이고 수주잔고·판가로 확인된다. 반면 수요의 원천인 AI 설비투자는 순환적이고 고객 집중도가 높다. 지금 24%대 영업이익률은 과거 PCB 업종의 정상 수준(한 자릿수 후반~10%대)을 크게 웃돈다. 그래서 이익의 일부는 수급 타이트에서 나온 경기 이익으로 본다.\",\"currentState\":\"3Q26(2026-11-16 분기보고서): 매출 3,892억원(+31.4% YoY, 컨센서스 4,315억원 대비 -9.8%), 영업이익 949억원(+62.4%, OPM 24.4%), 순이익 약 650억원(컨센서스 761억원 하회 보도). 9M26 누적: 매출 1조 1,094억원, 영업이익 2,392억원, 순이익 1,752억원. 패킷 DART 사실: TTM 영업이익 2,957억원, TTM 순이익 2,188억원(직전 1,368억원), TTM OCF 454억원, 설비투자 1,623억원, 자본 9,082억원. 이익은 빠르게 늘지만 현금 전환이 약해 FCF는 마이너스(약 -1,169억원)다. 주가는 2026년 최고 종가 161,400원(4/22)에서 약 53% 하락했다. 12-1 모멘텀은 -41.5%로 시장 하위 10%다. 실적 발표 뒤 증권사들은 글로벌 동종 업체 주가 하락을 이유로 목표 멀티플을 낮췄다(키움 19→13만원, 메리츠 16→13만원, DB 13.5만원, 하나 15만원). 다만 2027년 영업이익 전망은 5,350~6,340억원으로 유지·상향됐다.\",\"shareholderCash\":{\"metric\":\"보통주 주당 현금배당(DPS)\",\"annualValue\":230,\"unit\":\"KRW/주\",\"basis\":\"FY2025 결산배당 230원, 총액 168.84억원, 기준일 2026-03-31, 지급 2026-04-22(딜사이트 보도). 시가 기준 배당률 약 0.3%. 자사주 매입 공시는 확인하지 못했다. 이익은 대부분 증설 재투자에 쓰인다.\"},\"currentImplied\":{\"metric\":\"지배주주 EPS(희석 전, 주식 수 약 7,341만 주)\",\"metricPeriod\":\"FY2027(NTM 2027-01~12)\",\"metricValue\":5470,\"impliedMultiple\":13.9,\"requiredToMatchEtf\":\"KODEX 200의 24개월 기준 수익률 +5.87%를 맞추려면 기간 말(2028-12) 가격이 약 80,000원이어야 한다(누적 배당 약 650원 차감). 오늘의 forward 배수 13.9배를 유지하면 FY2029 EPS 약 5,760원(지배순이익 약 4,260억원, 순이익/영업이익 0.73 가정 시 영업이익 약 5,840억원)이 필요하다. 배수가 12배로 내려가면 EPS 약 6,670원(영업이익 약 6,760억원)이 필요하다. 즉 2027년 컨센서스 수준 이익(영업이익 5,400~6,300억원)이 2029년까지 줄지 않고 유지돼야 ETF와 비긴다.\"},\"priceRequires\":\"현재 76,200원은 2027년 컨센서스 하단(영업이익 약 5,400억원 → EPS 약 5,470원)의 13.9배이고, TTM 순이익 기준으로는 약 25.6배다. 이 가격은 2027년 이익 도약은 대체로 받아들이되 그 이익이 정점에 가깝다고, 즉 2028년 이후 증설 경쟁과 원가 상승으로 마진이 정상화된다고 보고 있다.\",\"expectationGap\":\"시장(주가)은 동종 업체의 디레이팅과 공급과잉·CCL 원가·구글 집중을 이유로 배수를 깎고 있다. 증권사 이익 추정은 내려가지 않았다. 따라서 갭은 이익이 아니라 배수와 지속기간에 있다. 기대를 웃돌 여지는 2027년 1분기 생산능력 1,550억원/월 이상 가동과 다층 매출 비중 60% 달성(키움)이다. 기대를 밑돌 위험은 3분기 매출 미달(-9.8%)이 보여준 수율·환율 민감도, 그리고 OCF가 이익을 따라오지 못하는 점이다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"TTM 설비투자 1,623억원이 TTM OCF 454억원을 크게 넘는다. 운전자본(매출채권·재고)이 늘면서 이익의 현금화가 늦어지고 있다. 6공장 증설(본사 월 1,200억 → 1,550억원 이상)에는 추가 설비투자가 필요하다. 이 회사는 과거 증설 자금을 유상증자로 조달한 이력이 있다. 그래서 기준 시나리오는 FY2029 주식 수를 약 7,400만 주(+0.8%)로 잡았고, 하방에서는 추가 증자 가능성을 열어 둔다. 전환사채 잔액과 순차입금은 분기보고서 본문을 열지 못해 확인하지 못했다(uncertainty). 성장에는 매년 수천억원 단위의 재투자가 필요하므로 FCF 수익률은 단기간 마이너스(패킷 -2.0%)로 남을 수 있다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS(희석, 7,400만 주)\",\"metricPeriod\":\"FY2029(NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":3180,\"multiple\":12,\"multipleBasis\":\"경기 하강기 PCB·기판 업체 forward P/E 하단(국내 PCB 업종의 AI 이전 역사 범위 8~15배). 현재 forward 13.9배보다 낮다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":500,\"impliedPrice\":38160,\"impliedTotalReturn\":-0.493,\"assumptions\":\"2028~29년 AI 설비투자 소화, 경쟁사 증설로 공급과잉, CCL 원가 전가 실패, 구글 물량 일부 이탈을 가정했다. 매출은 약 2.0조원으로 정체하고 OPM은 약 16%로 정상화돼 영업이익 약 3,300억원(2026년 수준), 순이익 약 2,350억원이다. 배당은 230~270원 수준이다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS(희석, 7,400만 주)\",\"metricPeriod\":\"FY2029(NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":6311,\"multiple\":14,\"multipleBasis\":\"현재 FY2027 기준 forward P/E 13.9배를 유지했다. 증권사 목표 배수(SK 20배, 하나 5년 평균 PER, 메리츠의 과거 12MF 2년 평균 27.8배)보다 낮게 잡았는데, 정점 근처 마진에는 정상 이상 배수를 주지 않는다는 원칙 때문이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":650,\"impliedPrice\":88354,\"impliedTotalReturn\":0.168,\"assumptions\":\"영업이익은 2027년 약 5,500억원(컨센서스 하단), 2028년 약 6,200억원, 2029년 약 6,400억원을 가정했다. 매출은 약 2.6조원이고 OPM은 27%에서 약 24.5%로 소폭 정상화된다. 순이익/영업이익은 0.73(9M26 실적 0.732)으로 순이익 약 4,670억원이다. 다층 비중 확대와 6공장 가동이 CCL 원가 상승을 상쇄한다고 본다. FY2026·FY2027 배당은 각각 약 300원, 350원이다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS(희석, 7,400만 주)\",\"metricPeriod\":\"FY2029(NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":8380,\"multiple\":18,\"multipleBasis\":\"AI 기판 성장주로 재평가된 2025~26년 forward 배수(20~35배)보다는 낮고, 현재 배수보다는 높은 수준이다. 고객 다변화가 확인될 때만 정당화된다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":800,\"impliedPrice\":150840,\"impliedTotalReturn\":0.99,\"assumptions\":\"신규 하이퍼스케일러(MS 등) 양산, 다층 매출 비중 60% 이상, 7공장 착수를 가정했다. 매출 약 3.2조원, OPM 약 27%로 영업이익 약 8,500억원, 순이익 약 6,200억원이다. 원화 약세 또는 안정을 전제로 한다.\"}],\"horizonView\":{\"6\":\"2026년 4분기 실적(메리츠 영업이익 1,132억원 전망)과 CCL 원가 전가가 핵심이다. 동종 기판주 변동성과 AI 반도체 심리에 크게 휘둘린다. 모멘텀이 시장 하위 10%라 단기 방향은 예측할 수 없다.\",\"12\":\"6공장 가동(2027년 1분기 월 1,550억원 이상)과 다층 수율이 2027년 상반기 실적으로 확인되는 구간이다. 영업이익 연 5,400억원 이상의 런레이트가 보이면 현재 13.9배는 낮은 배수가 된다.\",\"24\":\"선택한 기간이다. 기준 +16.8%는 KODEX 200 기준 +5.9%를 웃돈다. 하방 -49%는 ETF 하방 -11%보다 훨씬 깊다. 수익 분포가 넓어서 축소 비중만 타당하다.\",\"36\":\"2029년 이후 AI 설비투자 사이클의 지속 여부와 경쟁사 증설이 이익 정상화 폭을 정한다. 확인할 수 없는 영역이라 이 기간의 판단은 유보한다.\",\"60\":\"층수 증가라는 구조적 추세는 남겠지만 고객 집중과 증설 사이클 때문에 이익 변동이 크다. 5년 보유 논거로는 근거가 부족하다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"분기 연결 영업이익률\",\"comparator\":\"<\",\"threshold\":18,\"unit\":\"%\",\"source\":\"DART 분기·사업보고서\",\"checkAt\":\"2027-02 (4Q26 잠정실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":24.4,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-16\"},{\"id\":\"F2\",\"metric\":\"분기 말 수주잔고\",\"comparator\":\"<\",\"threshold\":6000,\"unit\":\"억원\",\"source\":\"회사 IR 실적 발표 자료\",\"checkAt\":\"2027-02 (4Q26 IR)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":7849,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-16\"},{\"id\":\"F3\",\"metric\":\"분기 연결 매출액\",\"comparator\":\"<\",\"threshold\":3500,\"unit\":\"억원\",\"source\":\"DART 분기·사업보고서\",\"checkAt\":\"2027-05 (1Q27)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":3892,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-16\"},{\"id\":\"F4\",\"metric\":\"수주잔고 중 다중적층(다층) 제품 비중\",\"comparator\":\"<\",\"threshold\":25,\"unit\":\"%\",\"source\":\"회사 IR·증권사 인용\",\"checkAt\":\"2027-02 (4Q26 IR)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":33,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-16\"},{\"id\":\"F5\",\"metric\":\"FY2027 연결 영업활동현금흐름\",\"comparator\":\"<\",\"threshold\":2500,\"unit\":\"억원\",\"source\":\"DART 2027 사업보고서\",\"checkAt\":\"2028-03\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"4Q26 영업이익 1,100억원 이상과 CCL 원가의 판가 전가가 확인되는 경우\",\"2027년 1분기 본사 생산능력이 월 1,550억원 이상으로 가동되고 다층 수율이 개선되는 경우\",\"구글 외 하이퍼스케일러(MS 등) 다층 기판 양산 수주로 고객 집중이 완화되는 경우\",\"운전자본 정상화로 분기 OCF가 영업이익의 60% 이상으로 회복되는 경우\"],\"risks\":[\"현금 전환 약화: TTM OCF 454억원은 TTM 영업이익 2,957억원의 15%에 불과하다. 설비투자 1,623억원을 더하면 FCF는 약 -1,169억원이다. 매출채권·재고 증가의 원인이 확인되지 않았다.\",\"고객 집중: 구글 관련 매출 의존도가 높아 단일 고객의 ASIC 세대 교체나 공급사 다변화가 바로 타격이 된다.\",\"CCL 등 원자재 가격 상승(4Q26부터 반영)과 다층 제품의 낮은 수율이 마진 확대를 제한한다.\",\"경쟁사 증설에 따른 공급과잉 우려와 글로벌 기판주 디레이팅. 2026-11-20 하루 -16.1%를 기록했다.\",\"원화 강세: 달러 매출 비중이 높아 3Q26 매출이 컨센서스를 9.8% 밑돈 요인으로 지목됐다.\",\"증설 자금 조달을 위한 유상증자·전환사채에 따른 희석 가능성(과거 증자 이력 있음).\",\"AI 설비투자 사이클이 꺾이면 정점 근처 마진과 배수가 동시에 하락한다(하방 -49%).\"],\"versusAlternatives\":\"KODEX 200(24개월: 기준 +5.9%, 하방 -11.4%, 상방 +18.5%) 대비 기준 시나리오 +16.8%로 약 11%p 앞서고 상방은 +99%다. 대신 하방은 -49%로 ETF보다 약 38%p 깊다. 참조 포트폴리오는 자본의 93.4%를 KODEX 200에 두고 있다. 이 종목은 KOSPI200 구성 종목이라 이미 간접 보유 중일 가능성이 높지만, 패킷 indirectWeights가 비어 있어 비중은 확인하지 못했다(시가총액상 1% 미만으로 추정). 이 종목을 따로 담는 것은 AI 기판 이익 사이클에 대한 집중 베팅이다. 따라서 ETF를 대체하지 말고 소규모 위성 비중(예: 자본의 1~2%)으로만 정당화된다. 동종 업체 중 대덕전자는 모멘텀이 강하지만 수익성(ROA)이 낮다. LG이노텍은 이익수익률이 높지만 AI 기판 노출이 작다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"3Q26 분기보고서 본문에서 순차입금, 전환사채·신주인수권 잔액(희석 주식 수), 매출채권·재고 증가 내역(OCF 부진 원인)을 원천으로 확인한다. 이번 분석에서는 DART 뷰어 본문이 로드되지 않아 확인하지 못했다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"4Q26 실적에서 영업이익 약 1,100억원 수준과 CCL 원가 전가 여부를 확인한다. 매수를 막는 조건은 아니고 비중 조절 재료다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-28\"},{\"text\":\"6공장 가동으로 본사 생산능력이 월 1,550억원 이상에 도달하고 다층 비중이 늘어난다. 하방 시나리오 판단 재료다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-05-31\"}],\"cluster\":\"AI 서버·네트워크용 고다층 PCB/기판\",\"horizon\":\"24개월 (2026-12 ~ 2028-12, 지표 FY2029)\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02-24\",\"event\":\"2026년 4분기·연간 실적 발표 및 2027년 전망 IR(전년 IR 일정 2026-02-24 기준 추정일)\"},\"sources\":[{\"title\":\"이수페타시스 분기보고서(2026.11.16) 공시 목차\",\"url\":\"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001194\",\"publisher\":\"금융감독원 DART\",\"published\":\"2026-11-16\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"이수페타시스, 호실적에도 주가 '반토막'···생산수율 개선 주목\",\"url\":\"https://newsway.co.kr/news/view?ud=2026112015585723025\",\"publisher\":\"뉴스웨이\",\"published\":\"2026-11-21\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"이수페타시스, 실적 발표 뒤 목표가 하향 잇따라 주가 16% 급락\",\"url\":\"https://www.specialtimes.co.kr/news/articleView.html?idxno=488245\",\"publisher\":\"스페셜타임스\",\"published\":\"2026-11-20\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"이수페타시스 4.65% 하락 마감…영업익 63% 뛰었는데 목표주가는 15만원으로 하향\",\"url\":\"https://www.topstarnews.net/news/articleView.html?idxno=16279916\",\"publisher\":\"톱스타뉴스\",\"published\":\"2026-11-18\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"[리포트 브리핑]이수페타시스, '2027년 전망' 목표가 150,000원 - 하나증권\",\"url\":\"https://m.news.nate.com/view/20261123n05148\",\"publisher\":\"네이트 뉴스\",\"published\":\"2026-11-23\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"\\\"이수페타시스, 글로벌 동종 기업 주가 하락 반영해 목표가↓\\\"-키움\",\"url\":\"https://supple.kr/news/cmwo7d65mzqj5kwp80i8p2w6m\",\"publisher\":\"머니투데이(재게재)\",\"published\":\"2026-11-20\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"이수페타시스 3분기 영업이익 949억원(순이익 650억원, 9M 순이익 1,752억원)\",\"url\":\"https://www.job-post.co.kr/news/articleView.html?idxno=241831\",\"publisher\":\"잡포스트\",\"published\":\"2026-11\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"[밸류업 점검] 이수페타시스, 실적 성장세 뚜렷…배당 확대\",\"url\":\"https://v.daum.net/v/794UNI710w\",\"publisher\":\"딜사이트(다음 재게재)\",\"published\":\"2026\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"이수페타시스 Company Brief(메리츠증권, 2026-03-02)\",\"url\":\"https://file.alphasquare.co.kr/media/pdfs/company-report/20260302134512657K_02.pdf\",\"publisher\":\"메리츠증권\",\"published\":\"2026-03-02\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) 분기보고서 본문(DART)이 로드되지 않아 순차입금, CB 잔액, 희석 주식 수, 운전자본 내역을 확인하지 못했다. 주식 수 7,341만 주는 FY2025 배당 총액 168.84억원을 DPS 230원으로 나눈 값이며, 패킷 시가총액/종가와 일치한다. (2) 3Q26 순이익 650억원과 9M 1,752억원은 언론 보도 수치다. 3Q 영업이익은 보도마다 949억원(분기보고서)과 951억원(IR)으로 다르다. (3) 증권사별 2027년 순이익·EPS는 대부분 확인하지 못했다(SK의 2027~28 평균 EPS 6,397원 × 20배는 검색 요약 인용이고 원문은 미확인). 그래서 EPS는 영업이익 전망에 순이익/영업이익 0.73을 곱해 직접 추정했다. (4) FY2029 이익은 어느 증권사도 추정하지 않은 구간이라 시나리오 가정에 크게 의존한다. (5) KODEX 200 안의 이 종목 비중은 확인하지 못했다. (6) 하나증권 기사 본문의 일부 인코딩이 깨져 있어 그 부분은 다른 기사와 교차 확인한 수치만 썼다.\",\"changesVsPrior\":\"이전 판단(priorThesis) 없음. 최초 분석이다.\",\"discovery\":{\"routes\":[\"KR_PROFITABILITY\"],\"whyDiscovered\":\"영업이익/장부자본 32.6%(산업 내 82백분위, 시장 91백분위)와 ROA 14.5%(산업 82백분위, 시장 91백분위)로 수익성 경로에서 걸렸다. 이 수치는 연결(비지배 포함, owner=false) TTM 영업이익 2,957억원과 순이익 2,188억원으로 계산됐다. 일회성 이익이 아니라 AI용 고다층 PCB의 판가·믹스 개선에서 나온 경상 영업이익이다. 다만 이 이익은 경기 상단의 타이트한 수급에서 나온 것이다. 또 같은 패킷의 OCF 수익률(시장 21백분위)과 FCF 수익률(-2.0%, 시장 28백분위)이 보여주듯 회계 이익이 현금으로 전환되지 않고 있다. 높은 수익성 순위는 분석할 이유이지 매수 근거는 아니다.\"},\"knowledgeApplied\":[],\"valueWithoutRerating\":\"오늘의 forward 배수 13.9배(FY2027 EPS 약 5,470원 기준)를 기간 말에도 그대로 FY2029 기준 EPS 6,311원에 적용하면 약 87,700원이고, 배당 650원을 더하면 24개월 총수익은 약 +16%다. KODEX 200 기준 +5.9%보다 약 10%p 높다. 따라서 배수가 오르지 않아도 기준 경로에서는 ETF보다 낫다. 단 이 결론은 이익이 2027년 수준에서 2029년까지 소폭 더 늘어난다는 가정에 기대고 있다. 2029년 EPS가 약 5,760원 아래(2027년 대비 정체·감소)로 떨어지면 배수를 유지해도 ETF에 진다.\",\"peerComparison\":\"대덕전자(353200)와 같은 지표로 비교했다(패킷 기준). 이익수익률은 대덕전자 4.47%, 이수페타시스 3.82%로 대덕전자가 조금 싸다. 12-1 모멘텀은 대덕전자 +142.7%, 이수페타시스 -41.5%로 정반대다. 이수페타시스의 강점은 수익성(ROA 14.5%, 산업 82백분위)과 2027년 이익 성장 가시성(수주잔고 +26% QoQ)이다. 약점은 구글 집중과 현금 전환 부진이다. 대덕전자는 FC-BGA와 메모리 패키지 기판 위주로 AI 노출 경로가 다르고 시장이 그 회복에 더 높은 가격을 주고 있다. 이수페타시스는 같은 지표에서 이익수익률이 비슷하거나 낮지만 forward 기준 이익 성장이 더 커서 forward P/E가 낮다. LG이노텍(011070)은 이익수익률 8.59%로 훨씬 싸지만 카메라모듈 중심이라 AI 기판 노출이 작아 직접 비교에는 한계가 있다. 000500(가온전선)은 이익수익률 1.03%로 산업 분류상 동종이지만 사업이 달라 비교에서 뺐다.\"}",
+ "rawResponseSha256": "e3b928631cbdb9b706ca2e9225f37fd521c4c81a15c8db73d218c66259087895",
+ "runner": "claude-cli headless, web tools only, turns=21, reportedCostUsd=0.8995956",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T15:32:03+00:00",
+ "ticker": "007660.KS",
+ "valid": true
+}

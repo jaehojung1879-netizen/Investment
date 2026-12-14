@@ -1,0 +1,36 @@
+{
+ "schema": "decision-tool-manifest-v1",
+ "asOf": "2026-12-09",
+ "inputs": {
+  "krGroupBook": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json",
+  "usGroupBook": "research/active_alpha_portfolio_v1/us-book-20261207.json",
+  "economicNotes": "research/investment_opportunities_v1/integration-inputs-20261209.json",
+  "carryover": "research/integrated_decision_tool_v1/carryover-corrections-20261209.json",
+  "theses": "research/integrated_decision_tool_v1/theses-20261209.json",
+  "policy": "research/integrated_decision_tool_v1/policy-v2.json",
+  "currentDirectBook": null,
+  "previousDecisions": "research/investment_opportunities_v1/research-decisions-20261209.json",
+  "prices": "research/integrated_decision_tool_v1/prices-20261209-v2.json",
+  "factChecks": "research/integrated_decision_tool_v1/fact-checks-20261209.json"
+ },
+ "reviewQueueSize": {
+  "KR": 15,
+  "US": 15
+ },
+ "output": "research/integrated_decision_tool_v1/out-20261209-v2",
+ "thesisOverlays": [
+  "research/integrated_decision_tool_v1/theses-overlay-20261209.json",
+  "research/integrated_decision_tool_v1/theses-overlay-20261209-v2.json"
+ ],
+ "previousPortfolio": {
+  "path": "research/active_alpha_portfolio_v1/orders-20261208.json",
+  "krCapital": 100000000,
+  "usCapital": 30000,
+  "note": "#419 research plan (KR 1억 primary book priced 2026-12-08; US 30k SPY80/SPMO20 priced 2026-12-07) treated as the held state; cost basis = those prices. Every #419 KR line was a research-route group-book line (no direct thesis), so none is a direct holding",
+  "directHoldings": {
+   "KR": [],
+   "US": []
+  }
+ },
+ "note": "v2 run of the same date: policy v2 (allocation hypotheses revised), prompt-v2 re-analyses overlay v1 theses for the same tickers, prices extended for new names. The v1 manifest and out-20261209/ are kept unchanged as the comparison."
+}

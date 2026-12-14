@@ -1,0 +1,124 @@
+{
+ "schema": "forward-protocol-v1",
+ "state": "READY_FOR_OWNER_APPROVAL",
+ "decisionDate": "2026-12-12",
+ "analysisQuoteDate": {
+  "KR": "2026-12-11",
+  "US": "2026-12-11"
+ },
+ "frozenExperiment": "research/integrated_decision_tool_v1/out-claude-20261212/FROZEN-20261212.json",
+ "arms": {
+  "A_MARKET_ETF": {
+   "KR": "069500.KS",
+   "US": "SPY",
+   "role": "benchmark"
+  },
+  "B_STRATEGY_ETF": {
+   "US": [
+    "SPMO",
+    "QQQ",
+    "SPY 80 / SPMO 20"
+   ],
+   "KR": "none with research evidence",
+   "role": "investable alternatives"
+  },
+  "C_QUANT_ONLY": {
+   "role": "preserved quant books in their original construction; implementation result, not the academic premium"
+  },
+  "D_GENERAL_AI": {
+   "role": "REFERENCE_ONLY unless SAME_DAY_AUTONOMOUS",
+   "rule": "a general-AI book decided on another date and repriced is ARCHIVED_REPRICED: kept, shown, never scored against E. It is scored only if run on the same decision date, with web only, no repository, and its budget class stated (free-form or budgeted)."
+  },
+  "E_MINUS_KNOWLEDGE": {
+   "role": "Control projection of the same frozen 20; the public records pin archived original input hashes, but inaccessible private model metadata is not independently verified"
+  },
+  "E_INTEGRATED": {
+   "role": "the policy under test (research knowledge + quant discovery + AI analysis + allocation + rebalancing)"
+  },
+  "E_INTEGRATED_WIDE": {
+   "role": "sizing sensitivity (10% per name / 40% direct), not a separate claim"
+  },
+  "E_FROZEN_MATCHED": {
+   "role": "Treatment projection of the valid common 20, kept separate from the integrated policy; public fact corrections are symmetric"
+  }
+ },
+ "comparisons": {
+  "systemValue": "E vs A and E vs B (is the system worth running over the ETF)",
+  "aiLayer": "E vs C",
+  "generalAi": "E vs D only when D is SAME_DAY_AUTONOMOUS",
+  "knowledgeIncrement": "E_FROZEN_MATCHED vs E_MINUS_KNOWLEDGE as a frozen public-provenance paired comparison; no causal claim from one run per arm"
+ },
+ "accounting": {
+  "capital": {
+   "KR": 100000000,
+   "US": 30000,
+   "note": "1천만/5천만/3억원 and $10k/$100k books test integer-share feasibility only; they are not scored"
+  },
+  "currency": "Score each market in its own currency with homeFx=1. For a combined KRW view use one dated common FX series normalized to start; report FX overlay separately.",
+  "execution": "Same initial capital and first common KRX/NYSE regular session at which finalization precedes both ten-minute modeled closing-auction submission cutoffs. Fill whole shares at that session close using execution-date costs; the analysis quote is a decision mark.",
+  "marks": "official daily close of each session, same source for every arm",
+  "costs": "portfolio.cost_rates: REALISTIC_COSTS commission + half spread, dated Korean securities transaction tax on sells, Korean ETFs exempt",
+  "taxes": {
+   "KR_dividend_withholding": 0.154,
+   "US_dividend_withholding": 0.15,
+   "US_realised_gain": 0.22,
+   "KR_listed_equity_gain": 0.0,
+   "note": "the annual KRW 2.5m overseas-gain deduction is ignored (overstates tax, equally across US arms)"
+  },
+  "dividends": "Eligible quantity at ex-date, withholding-adjusted cash at payment, cash until portfolio redeployment; a reconciled accounting tape supplies marks and corporate actions.",
+  "corporateActions": "splits and bonus issues adjust quantity; a merger or exchange uses the cited disclosed terms; a delisting without cited consideration blocks that market's path (no zero fill, no last-price exit)",
+  "missingMark": "a held name without a mark stops that arm on that date; it is never filled with zero or carried silently",
+  "analysisCosts": "Record incurred inference cost separately in local currency; the frozen analysis expense was USD 26.89 with knowledge and USD 18.27 without, one time, as reported by Claude."
+ },
+ "symmetry": [
+  "the 2026-12-11 analyses of E and E-K are frozen; neither is re-run to improve it",
+  "a fact verified later (DART, SEC) enters common facts and applies to both arms at once",
+  "a correction is a new overlay naming the frozen file and field it corrects; the original stays and is reported beside it",
+  "re-analysis is triggered by the same events for both arms (new primary disclosure, falsifier crossed, price threshold) and uses the same budget",
+  "rebalancing uses policy v3 for every AI arm: no switch for a better candidate alone; the switch gain must exceed cost, tax and uncertainty"
+ ],
+ "evaluation": {
+  "netExcessReturn": {
+   "horizonsMonths": [
+    6,
+    12,
+    24,
+    36,
+    48,
+    60
+   ],
+   "metrics": [
+    "net, pre-tax and gross return",
+    "CAGR",
+    "gap to A",
+    "maximum drawdown",
+    "Sharpe (zero rf)",
+    "turnover",
+    "regime-split relative wealth",
+    "name and industry attribution",
+    "analysis cost charged to the arm"
+   ],
+   "tool": "shadow_paths.evaluate --accounting-tape (OWNER_ACTIVATED tape; activation must follow the decision date)"
+  },
+  "forecastAccuracy": {
+   "register": "research/integrated_decision_tool_v1/out-claude-20261212/forecast-register.json",
+   "rule": "when a forecast metric for its period is disclosed, record realised vs bear/base/bull per arm and each falsifier's realised side; scored separately from returns",
+   "supplement": "Protected Codex observation register contains 13 precommitted checks. Score guidance, analyst points, conditional bounds and returns separately."
+  },
+  "knowledgeContribution": "for every inference the knowledge packet changed (knowledgeEffects CHANGED_JUDGMENT), record whether E ended closer to the realised value than E-K; a changed judgment is not counted as a better one",
+  "earlyResults": "first 6-12 months are exploratory observations, not alpha"
+ },
+ "notApproved": [
+  "real trades",
+  "real asset weights",
+  "production",
+  "main merge",
+  "operating-ledger registration",
+  "new historical tests"
+ ],
+ "pending": [
+  "Explicit owner approval to register the forward shadow ledger",
+  "Official closing marks from the first common eligible session after owner approval and strategy finalization"
+ ],
+ "canonicalManifest": "research/integrated_decision_tool_v1/manifest-integrated-20261212.json"
+}

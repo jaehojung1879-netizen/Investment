@@ -1,0 +1,631 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "타이어·장갑·가전·자동차 수요가 합성고무·NB라텍스·ABS 판매량과 가격을 정한다. 부타디엔 원가가 제품 가격으로 얼마나 넘어가는지가 스프레드를 정하고, 이것이 부문 영업이익이 된다. 여기에 지분법 이익(금호미쓰이화학 MDI 등)이 더해져 연결 순이익이 된다. 영업현금흐름에서 설비투자(SSBR·CNT·EPDM 증설)를 빼면 FCF가 되고, 이것이 배당(2025년 결산 보통주 1,700원)과 자사주 소각으로 주주에게 간다. 2026년 2분기에는 미국-이란 분쟁으로 역내 NB라텍스 공급이 막혀 합성고무 OP가 1,898억원까지 올랐다. 3분기에는 고가 원료 재고(역래깅), 고객의 재고 축소, NB라텍스 가격 경쟁이 겹쳐 같은 부문 OP가 23억원으로 무너졌다.",
+  "changesVsPrior": "이전 판단(priorThesis)이 없어 첫 분석이다.",
+  "cluster": "KR_CHEMICALS_SYNTHETIC_RUBBER_PHENOL",
+  "conditions": [
+   {
+    "by": "2027-02~03",
+    "text": "2027~2029년 주주환원 정책 발표(환원율, 남은 자사주 소각 여부)",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02",
+    "text": "4Q26 잠정실적에서 합성고무 스프레드 회복과 페놀 적자 축소 확인",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "보통주·우선주 발행주식 수와 남은 자사주 수(2026년 9월 29일 소각 반영)를 DART 원문으로 확인. 주당 지표 분모에 쓰인다",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "3Q26 부문 실적과 순현금(현금 7,210억원, 차입금 6,974억원)을 DART 분기보고서(접수 20261116001188) 원문으로 확인",
+    "type": "FACT_VERIFICATION"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 11.1,
+   "metric": "연결 순이익 기준 EPS(보통주+우선주 합산 약 27.9백만주 추정)",
+   "metricPeriod": "NTM 2027-01~12 (FY2027)",
+   "metricValue": 9000,
+   "requiredToMatchEtf": "KODEX 200의 24개월 기준 시나리오는 +5.87%다. 따라잡으려면 2028-12 주가가 약 102,300원이어야 한다(99,800 × 1.0587 − 2년 배당 3,400). forward P/E 8.5배와 기간 말 순현금 주당 5,000원을 가정하면 FY2029 EPS 약 11,450원, 즉 연결 순이익 약 3,200억원이 필요하다. 이는 2026년(일회성 포함 약 3,700억~4,000억원 OP)보다는 낮고 2024~2025년 OP 2,718억원 수준보다는 높다. PBR 0.4배를 유지한다고 보면 BPS가 약 255,000원으로 커져야 하므로 2년간 ROE 약 4~5%를 내고 배당 후에도 장부가가 쌓여야 한다."
+  },
+  "currentState": "2026년 3분기 잠정 실적은 매출 1조9,215억원(전년 대비 +16.9%), 영업손실 208억원, 순손실 220억원이다. 11년 만의 분기 적자이고 컨센서스(약 640억~830억원 흑자)를 크게 밑돌았다. 부문별 OP는 합성고무 23억원, 합성수지 -139억원, 페놀유도체 -625억원, EPDM/TPV·기타 243억원이다. 4분기 OP 전망은 -72억원(미래에셋)에서 +530억원(유진)까지 갈린다. 9월 말 기준 현금 7,210억원, 차입금 6,974억원으로 순현금 약 236억원이다(IBK). 11월 6일 주가는 52주 최저 92,500원을 찍었고, 증권사 목표가는 12.4만~15.3만원으로 낮아졌다. 2027~2029년 주주환원 정책은 2027년 초에 발표될 예정이다.",
+  "cyclePosition": "BELOW_MID",
+  "dilutionAndReinvestment": "주식보상과 전환증권은 확인되지 않았고 희석은 사실상 없다. 자사주는 2024~2026년 3개년 계획대로 보유분의 절반인 262만주를 소각했다(2026년 3월 약 87만주, 2026년 9월 23.8만주 포함). 3차 상법 개정 이후 남은 자사주의 처분이나 소각에는 주총 승인이 필요하다. 남은 자사주 약 260만주(추정)를 소각하면 주식 수가 약 9% 줄어 주당 지표가 오를 수 있지만, 정관상 경영 목적 보유도 허용돼 있어 기준 시나리오에는 연 1~2% 감소만 반영했다. 재투자로는 SSBR 증설(3.5만톤), CNT, EPDM, 친환경·배터리 소재 설비투자가 연 1,200억~2,000억원 지속된다. 이를 FCF 정상화에서 차감했다.",
+  "discovery": {
+   "routes": [
+    "KR_VALUE (freeCashYield 업종 내 94.7 백분위, 20개 중 2위)"
+   ],
+   "whyDiscovered": "freeCashYield 12.7%는 TTM(4Q25~3Q26) 연결 OCF 4,278억원에서 capex 1,249억원을 뺀 값을 시총 2.38조원으로 나눈 것이다. 이 TTM에는 2026년 2분기 OP 3,390억원이 들어 있다. 이 이익은 미국-이란 분쟁에 따른 역내 NB라텍스 공급 차질에서 나온 일회성 스프레드로, 회사와 증권사 모두 일시적이라고 평가했다. 3분기에는 바로 영업손실로 돌아섰다. 따라서 이 높은 순위는 상당 부분 일회성 이익이 만든 값이고, 정상화하면 FCF 수익률은 약 7%다. earningsYield 15.8%도 같은 이유로 부풀려져 있다. 순위는 분석할 이유일 뿐, 매수 근거는 되지 못한다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "하향 후에도 셀사이드 목표가(12.4만~15.3만원, 모두 매수)는 PBR 회복을 전제한다. 이 분석은 페놀·ABS의 구조적 과잉 때문에 PBR 회복 없이 이익 정상화만 반영하므로 셀사이드보다 보수적이다. 위로 갈 여지는 NB라텍스 수급이 빡빡해지는 것과 2027년 초 주주환원 정책 상향(자사주 잔여분 소각)에 있다. 아래로는 페놀 적자가 2027년까지 지속되는 위험이 있다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02 (4Q26 잠정실적)",
+    "comparator": "<",
+    "id": "KKPC-F1",
+    "metric": "합성고무 부문 분기 영업이익",
+    "observed": 2.3,
+    "observedDisclosedOn": "2026-11-06",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "금호석유화학 분기 잠정실적/IR 자료",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW bn"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "KKPC-F2",
+    "metric": "연결 분기 영업이익(4Q26)",
+    "observed": -20.8,
+    "observedDisclosedOn": "2026-11-06",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 잠정실적 공시",
+    "threshold": -30,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW bn"
+   },
+   {
+    "checkAt": "2027-05 (1Q27 분기보고서)",
+    "comparator": "<",
+    "id": "KKPC-F3",
+    "metric": "연결 순현금(현금성자산 − 차입금)",
+    "observed": 23.6,
+    "observedDisclosedOn": "2026-11-16",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기/사업보고서",
+    "threshold": -500,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW bn"
+   },
+   {
+    "checkAt": "2028-02",
+    "comparator": "<",
+    "id": "KKPC-F4",
+    "metric": "FY2027 연결 당기순이익",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 사업보고서/잠정실적",
+    "threshold": 150,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW bn"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "2027년 이익이 2,200억~3,000억원 OP로 확인되는지가 관건이다. PBR 0.4배 근처라 하방은 있지만 제한적이고, 페놀 적자가 이어지면 이익 정상화가 늦어진다.",
+   "24": "기준 시나리오 총수익 +2.1%로 KODEX 200 기준(+5.9%)보다 낮다. 하방(-24.9%)은 ETF 하방(-11.4%)보다 깊다. 상방(+44.7%)은 ETF 상방(+18.5%)보다 크지만 공급 측 사건에 기대야 한다.",
+   "36": "중국 페놀·ABS 구조조정과 NB라텍스 공급 정상화 경로에 따라 이익 정상 수준(3,000억원 안팎)이 확인될 수 있다. 장부가 누적과 소각으로 주당 가치가 완만하게 오른다.",
+   "6": "2026년 4분기와 2027년 1분기 실적은 원료 시차와 NB라텍스 가격에 달려 있고, 증권사 전망(-72억~+530억원)이 넓게 갈린다. 2027년 초 주주환원 정책이 단기 주가 재료다. 방향성 우위는 없다.",
+   "60": "순현금 장부와 다운스트림 포지션(SSBR, EPDM, 지분법 MDI)으로 한 사이클 전체 평균 ROE 5~7%를 기대할 수 있다. 다만 구조적 과잉 품목의 비중을 줄이지 못하면 저PBR이 고착될 수 있다."
+  },
+  "industryMethod": "GENERIC를 따르되 경기순환 화학 업종에 맞게 조정했다. 기준 지표는 정상화된 연결 순이익을 보통주와 우선주 합산 주식 수로 나눈 EPS에 forward P/E를 곱한 값이고, PBR(장부가 약 6.67조원)로 교차 확인했다. 연결 순이익에는 금호미쓰이화학 등 지분법 이익과 이자수익이 포함돼 OP와 NI가 비슷한 구조다. 2분기 일회성 스프레드는 정상화했다.",
+  "industryStructure": "합성고무는 국내 1위이고 글로벌 상위권이다. NB라텍스는 세계 최대 생산자 중 하나지만 말레이시아·중국과 경쟁하며 가격 경쟁이 심해졌다. 페놀·BPA는 중국 증설로 구조적 공급 과잉이다. ABS도 중국 증설 부담이 크다. EPDM/TPV와 에너지는 상대적으로 안정적이다. NCC(나프타 분해) 기반 업체(롯데케미칼 등)보다는 원료 구매자 위치라 구조조정 압력이 덜하지만, 부타디엔 가격 변동을 그대로 받는다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "OCF/P·FCF/P 순위(업종 2위)를 기계적으로 쓰지 않았다. TTM에서 2Q26 일회성 이익을 빼 FCF를 3,029억원에서 약 1,750억원으로 정상화했고, 시총 대비 수익률을 12.7%에서 약 7%로 낮췄다. 그만큼 기준 시나리오 이익을 2026년 수준(약 3,700억원 OP)이 아니라 약 3,000억원 순이익으로 잡았다. #406(업종 안에서 고르는 효과 -0.20pp)을 반영해, 업종 내 순위만으로는 매수 근거가 되지 않는다고 봤다. 가치 함정 점검: 현금 창출이 줄어드는 국면(3Q 적자)이라 B/M이 낮다는 것만으로 SUPPORT를 줄 수 없고, 이것이 OBSERVE 판단으로 이어졌다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "2Q26 마진(합성고무 OP 1,898억원)을 정상으로 읽지 않았다. 계약·물량 → 매출 → 마진 → 현금 → 주주의 사슬을 점검한 결과, 물량(SSBR·EPDM 증설)은 확인되지만 마진(스프레드)은 3Q에 무너졌다. 그래서 cyclePosition을 BELOW_MID로 두고, 기준 시나리오 EPS를 11,000원으로 셀사이드의 하향 전 2027E(16,000원대)보다 낮게 잡았다. 사슬의 마진 단계가 검증되지 않아 비중을 정당화할 수 없다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "10/30 기준 12-1 수익률 -8.7%(9/30 기준 -0.6%에서 악화)는 11/6 3Q 적자 발표 전에 이미 나빠지고 있었다. 가격이 공시보다 먼저 이익 피크아웃을 반영했다는 #408과 맞는다. 이를 반대 증거로 붙여, 하향된 이익 경로를 기준 시나리오로 삼는 판단을 지지했다. 다만 이것만으로 회피 근거는 아니다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "과거 성과는 업종 배분에서 나왔다(#406/#407). 따라서 이 종목을 보유하려면 한국 화학 업종에 대한 공급·수요·가격 논거가 필요하다. 그러나 페놀·ABS는 중국 증설에 따른 구조적 과잉이고, NB라텍스 수급이 빡빡해진다는 전망은 아직 가격으로 확인되지 않았다. 산업 논거가 서지 않아 SUPPORT 대신 OBSERVE를 줬다. 같은 경제 클러스터(KR 화학) 액티브 비중의 근거도 없다고 판단했다.",
+    "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "기준 시나리오는 배수를 확대하지 않는다(현재 NTM P/E 약 11배에서 정상 이익 8.5배로, PBR 약 0.39배를 유지). 따라서 rerating ×0.5 조정이 필요 없고, 수익률 +2.1%는 이익 정상화와 배당만으로 나온다. 핵심 사실(주식 수, 순현금)이 2차 원천이라 FACT_VERIFICATION 조건으로 남겼다. 이 조건이 열려 있는 동안은 비중을 정하지 않는다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "부타디엔·SM·벤젠 같은 원료를 사서 합성고무(SBR/BR/SSBR, NB라텍스), 합성수지(ABS/PS), 페놀유도체(페놀·아세톤·BPA), EPDM/TPV, 에너지(열병합)로 가공하는 다운스트림 소재 회사다. 이익은 제품 가격과 원료 가격의 차이(스프레드)와 판매량으로 정해진다. 원료 가격 시차 때문에 원료가 급등하면 처음에는 재고 이익이, 반대 방향에서는 손실(역래깅)이 난다.",
+  "name": "금호석유화학",
+  "nextEvent": {
+   "date": "2027-02 (예상)",
+   "event": "4Q26·FY2026 잠정실적과 2027~2029 주주환원 정책 발표 예상"
+  },
+  "peerComparison": "롯데케미칼(011170)과 비교했다. 패킷 지표로 earningsYield는 금호석화 +15.8%, 롯데케미칼 -86.4%이고, 12-1 모멘텀은 -8.7% 대 -36.1%다. 롯데케미칼은 NCC 기반으로 에틸렌 체인의 구조적 과잉과 대규모 순차입금 부담을 직접 받는다. 금호석화는 원료를 사는 다운스트림 업체이고 순현금(약 236억원)이며 지분법 MDI 이익이 있어 이익의 질과 재무 안정성이 확실히 낫다. 다만 이것은 업종 안에서의 상대 우위다. #406에 따르면 업종 내 순위는 수익을 정렬하지 못했으므로 매수 근거는 아니다. 한솔케미칼(014680, E/P 7.3%)은 반도체 소재로 사업 경제성이 달라 같은 지표 비교의 의미가 제한적이다. 패킷 peer인 002790(아모레퍼시픽홀딩스 계열)은 화학 업종 비교에 맞지 않아 제외했다.",
+  "priceRef": {
+   "close": 99800,
+   "currency": "KRW",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "현재 가격(PBR 약 0.4배, 2027E 이익 기준 P/E 약 11배)은 2027년 OP가 2,200억~3,000억원(미래에셋 2,240억원, NH는 2027 OP를 14.6% 하향)으로 2026년보다 줄고 그 뒤 완만하게 정상화되는 경로를 반영한다. 2분기 같은 초과이익이 반복된다는 기대는 가격에 들어 있지 않다.",
+  "risks": [
+   "페놀·BPA·ABS의 구조적 공급 과잉(중국 증설)으로 적자가 장기화될 위험",
+   "NB라텍스 가격 경쟁: 말레이시아·중국 경쟁사 가동률 회복",
+   "부타디엔 가격 급변에 따른 원료 시차 손익",
+   "타이어 수요 부진(키움 지적)과 고객 재고 조정",
+   "높은 해상운임",
+   "오너가 지배구조 분쟁 재발 가능성과 자사주 활용(정관상 경영 목적 보유) 관련 주주가치 희석 우려",
+   "SSBR·CNT 등 증설 capex가 FCF를 흡수할 위험",
+   "우선주(011785) 존재로 보통주 귀속 이익 배분이 다소 불확실"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "중국 증설로 페놀·ABS 적자가 2028년까지 이어진다. NB라텍스 가격 경쟁이 계속되고, 타이어 수요 부진으로 합성고무 스프레드가 낮게 머문다. 연결 순이익은 약 1,650억원이다. 증설 capex와 배당으로 순현금은 0으로 줄고, 주당 배당은 1,500원×2회다.",
+    "cumulativeDistributionsPerShare": 3000,
+    "horizonMonths": 24,
+    "impliedPrice": 72000,
+    "impliedTotalReturn": -0.2485,
+    "metric": "연결 순이익/주(보통+우선 합산)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 6000,
+    "multiple": 12,
+    "multipleBasis": "저점 이익에는 P/E가 높아진다. 2023~2025년 저이익 구간의 forward P/E는 10~14배였다. 이때 PBR은 약 0.29배로 역사 저점(약 0.35배)보다 낮다",
+    "name": "bear",
+    "netCashPerShare": 0
+   },
+   {
+    "assumptions": "2027년에는 원료 시차 해소와 NB라텍스 판매량 회복으로 OP가 2,500억원 안팎으로 돌아온다. 2028년 OP는 약 2,800억원이고, 지분법 이익과 이자를 더한 연결 순이익은 약 3,000억원이다. 주식 수는 연 1.5% 감소한다. 페놀 적자는 축소되지만 흑자 전환은 하지 못한다. 순현금은 약 1,400억원으로 늘고, 주당 배당은 1,700원×2회다.",
+    "cumulativeDistributionsPerShare": 3400,
+    "horizonMonths": 24,
+    "impliedPrice": 98500,
+    "impliedTotalReturn": 0.021,
+    "metric": "연결 순이익/주(보통+우선 합산)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 11000,
+    "multiple": 8.5,
+    "multipleBasis": "금호석화의 정상 이익 구간 forward P/E 중간값은 7~9배다. 오늘의 2027E 기준 11배보다 낮아 배수 확대가 없는 가정이다. PBR은 약 0.39배로 현재와 같다",
+    "name": "base",
+    "netCashPerShare": 5000
+   },
+   {
+    "assumptions": "신규 증설이 없어 NB라텍스 수급이 빡빡해지고, SSBR·EPDM 증설분이 판매로 이어지며, 중국 구조조정으로 페놀 스프레드가 회복된다. 연결 순이익은 약 4,500억원이다. 2027~2029년 주주환원 정책 상향으로 남은 자사주를 소각하고, 주당 배당은 2,200원×2회다.",
+    "cumulativeDistributionsPerShare": 4400,
+    "horizonMonths": 24,
+    "impliedPrice": 140000,
+    "impliedTotalReturn": 0.4469,
+    "metric": "연결 순이익/주(보통+우선 합산)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 16500,
+    "multiple": 8,
+    "multipleBasis": "높은 이익에는 P/E가 낮아진다(2022~2023년 상단 이익 구간 6~8배). 셀사이드의 2027E EPS(하향 전 16,000원대)와 같은 수준이다. PBR은 약 0.53배",
+    "name": "bull",
+    "netCashPerShare": 8000
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 175000000000,
+   "basis": "패킷 TTM OCF 4,278억원 − capex 1,249억원 = 3,029억원(시총 대비 12.7%)이다. 다만 TTM에는 2026년 2분기 일회성 OP 3,390억원이 들어 있다. 정상 분기 OP를 600억~700억원으로 보고 초과분 약 2,500억원 중 운전자본 효과를 감안해 FCF를 1,500억~2,000억원으로 정상화하고 중간값을 썼다(시총 대비 약 7%). 증설 투자가 늘면 더 낮아진다. 이 값은 분석가 추정이다.",
+   "metric": "정상화 FCF(OCF − capex). 배당과 소각 전 값이다",
+   "unit": "KRW/yr"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-06",
+    "publisher": "SBS Biz",
+    "title": "금호석화, 3분기 영업손실 208억 '적자 전환'…\"원가 부담·수요 부진\"",
+    "url": "https://biz.sbs.co.kr/amp/article/20000344782"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-10",
+    "publisher": "뉴스웨이",
+    "title": "10만원선 무너진 금호석유화학···주가 반등 위한 세 가지 조건",
+    "url": "https://www.newsway.co.kr/news/view?ud=2026111011342948126"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-09",
+    "publisher": "아시아경제(IBK투자증권 인용)",
+    "title": "금호석유화학, 적자 전환에 목표가 19.5% 하향 [클릭 e종목]",
+    "url": "https://view.asiae.co.kr/article/2026110917453037220"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11 (검색 요약 기준)",
+    "publisher": "이투데이",
+    "title": "NH투자증권 \"금호석유화학, 단기 실적 변동성에도 중장기 펀더멘털 견조\"",
+    "url": "https://www.etoday.co.kr/news/view/2645558"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11 (검색 요약 기준)",
+    "publisher": "비건뉴스",
+    "title": "[비건뉴스] KB증권, 금호석유화학 목표주가 31% 낮춰",
+    "url": "https://www.vegannews.co.kr/news/article.html?no=402274"
+   },
+   {
+    "accessed": "2026-12-12 (PDF 본문 판독 실패, 검색 요약 수치)",
+    "primary": false,
+    "published": "2026-11-09",
+    "publisher": "미래에셋증권",
+    "title": "미래에셋증권 금호석유화학 리포트(목표가 14만원, 2027 OP 2,240억원)",
+    "url": "https://securities.miraeasset.com/bbs/download/2148374.pdf?attachmentId=2148374"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-08-03",
+    "publisher": "다음뉴스",
+    "title": "“석화 한파 넘는다”…금호석유화학, 배터리·친환경으로 ‘질적 성장’ (2Q26 매출 2.27조, OP 3,390억)",
+    "url": "https://v.daum.net/v/20260803133613120"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-03-21",
+    "publisher": "한국경제",
+    "title": "[한경ESG] 밸류업 리포트 금호석유화학",
+    "url": "https://www.hankyung.com/article/202603217123i"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-03-26",
+    "publisher": "뉴데일리",
+    "title": "자사주 소각 의무화한 3차 상법개정 따른 정관 일부 변경 가결",
+    "url": "https://biz.newdaily.co.kr/site/data/html/2026/03/26/2026032600339.html"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-09-15",
+    "publisher": "knowingasset(집계)",
+    "title": "자기주식 소각 결정(237,628주, 2026-09-29 소각 예정)",
+    "url": "https://www.knowingasset.com/app/calendar/11933"
+   },
+   {
+    "accessed": "2026-12-12 (패킷 값 사용, 직접 열람하지 않음)",
+    "primary": true,
+    "published": "2026-11-16",
+    "publisher": "금융감독원 DART",
+    "title": "DART 분기보고서(접수 20261116001188), 패킷 commonFacts 경유",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001188"
+   }
+  ],
+  "status": "OBSERVE",
+  "strengtheners": [
+   "4Q26 또는 1Q27에 합성고무 부문 OP가 분기 600억원 이상으로 회복(부타디엔 원가가 제품가로 넘어간다는 확인)",
+   "NB라텍스 가격 인상 공지와 판매량 회복(신규 증설 없는 수급)",
+   "2027~2029년 주주환원 정책에서 남은 자사주 전량 소각 또는 환원율 50% 이상",
+   "페놀유도체 분기 적자 축소(-625억원에서 -200억원 이내로)",
+   "중국 페놀·BPA 설비 폐쇄 등 구조조정 확인"
+  ],
+  "structuralVsCyclical": "2026년 2분기의 높은 이익은 경기 요인이자 일회성(공급 차질)이다. 페놀·ABS 부진은 중국 증설에 따른 구조적 성격이 강하다. 합성고무와 NB라텍스는 순환적이다. NH투자증권은 NB라텍스에 신규 증설이 없어 수급이 점차 빡빡해진다고 보지만, 아직 가격 반등으로 확인되지 않았다.",
+  "ticker": "011780.KS",
+  "uncertainty": "(1) 주식 수: 패킷 시총 2.38조원 ÷ 95,500원 = 약 24.9백만주(보통주)다. 우선주 수(약 300만주 추정)와 남은 자사주 수는 확인하지 못해, EPS 분모 27.9백만주는 추정이다. (2) 2027 컨센서스 EPS는 11월 하향 후 원문을 확인하지 못했다. 미래에셋 2027 OP 2,240억원과 NH의 14.6% 하향만 확인했고, NTM EPS 9,000원은 추정이다. (3) 3Q26 수치는 잠정실적 보도 기준이고, DART 원문 부문 수치와 순현금은 IBK 보도로 대신했다. (4) 2025년 결산배당 보통주 1,700원은 보도로 확인했고, 우선주 배당액은 미확인이다. (5) FY2029 이익은 분석가 가정이다. 역사 P/E 범위는 기억에 의존했다. (6) 정상화 FCF 1,750억원은 추정이다. (7) 패킷 period 표기 '2026-11014'는 3분기 보고서로 해석했다.",
+  "validUntil": "2027-02-15",
+  "valueWithoutRerating": "오늘 배수(PBR 약 0.4배)를 유지하고 2년간 ROE 약 4.5%에서 배당을 뺀 만큼 장부가가 쌓인다고 보면, BPS는 약 239,000원(6.67조원 ÷ 27.9백만주 추정)에서 약 255,000원으로 늘어 주가 약 102,000원, 배당 포함 총수익 약 +5.6%가 된다. KODEX 200 기준 +5.87%와 거의 같고 넘지 못한다. P/E 기준으로는 정상 이익(EPS 11,000원)에 8.5배를 적용해 +2.1%로 ETF보다 낮다. 배수 확대 없이는 ETF를 확실히 이기지 못한다.",
+  "versusAlternatives": "KODEX 200 24개월 시나리오(기준 +5.87%, 하방 -11.41%, 상방 +18.53%)와 비교하면 기준 +2.1%로 낮고 하방 -24.9%는 더 깊다. 상방 +44.7%만 우위다. 상방은 NB라텍스 수급이나 중국 구조조정 같은 공급 측 사건에 기대고, 기준 경로에서는 ETF를 이기지 못한다. referenceHoldings에서 KODEX 200이 93.4%이고 금호석화의 지수 내 비중은 패킷에 없지만 KOSPI200 시총 비중으로 볼 때 0.1~0.2% 수준으로 추정되므로, 간접 노출은 미미하다. 동종 국내 화학주(롯데케미칼 등)보다 재무와 이익의 질은 낫다. 다만 한국 화학 업종 비중을 늘릴 산업 논거(공급·수요·가격)가 서지 않아 ETF 대비 액티브 비중의 근거가 약하다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "bf6f406a4695d883b6e2711cb92069426f440e90e863e6f9eb712644007af217",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires; found by the value route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "12-1 return -8.7%: the price may know something the filings do not",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "Korean value candidate: the past edge was industry allocation, not the rank inside the industry",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "industry demand, supply and price cycles move all members together"
+    },
+    "codex": [
+     {
+      "failed": "No arbitrary K4, ETF or semiconductor quota, no fully invested target after unusable quotes, no proof by concentrated realized top winners.",
+      "id": "WRAPPER_AND_LOOK_THROUGH",
+      "liveInputs": [
+       "indirect holdings",
+       "scenario common shocks",
+       "time horizon",
+       "tax lots",
+       "currency",
+       "minimum lot and liquidity"
+      ],
+      "localEvidence": "405–406: equal/cap weighting and sector attribution substantially change answers. 425 K4 cap changes the same-name semiconductor exposure. Execution research shows turnover control alone need not add value.",
+      "netEvidence": "KR active candidate policy is a prospective experiment. IAR actual products retain their own evidence only.",
+      "use": "Compare ETFs, direct holdings, current baskets and cash at the same horizon/tax/cost. Disclose look-through sectors, issuer siblings and linked earnings drivers. Use the incremental return after sale taxes and executable costs versus continuing the prior holding."
+     }
+    ],
+    "decisionUse": "ANALYSIS: #406/#407 attach as counter-evidence when a thesis rests only on an industry rank or rule; the cluster cap limits active weight per economic cluster.",
+    "failureConditions": [
+     "mechanical industry rules (#407)",
+     "ranking value inside an industry (#406)"
+    ],
+    "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION",
+    "information": "which industry a name is in explains more of a long-only book's excess than which name inside the industry",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "#406 (above); #407: independent industry rules 0/7, 2025+ -8.79pp; alpha-mechanism decomposition: KR allocation loss, ETF-relative contains 0"
+    ],
+    "scope": "an industry over- or underweight needs an industry thesis (supply, demand, price, capacity), not a factor rank"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "KODEX 200 (069500)"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.058716886692585235,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.11411165714506638,
+     "bull": 0.18534625964502982,
+     "months": 24,
+     "ticker": "069500.KS"
+    },
+    {
+     "base": 0.023265,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.01692,
+     "bull": 0.02961,
+     "months": 24,
+     "ticker": "CASH_KRW"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "KR_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "GENERIC",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 99800.0,
+    "currency": "KRW",
+    "date": "2026-12-11",
+    "source": "naver fchart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 100000000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "069500.KS",
+      "weight": 0.934036
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "bf6f406a4695d883b6e2711cb92069426f440e90e863e6f9eb712644007af217",
+  "industryMethod": "GENERIC",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "금호석유화학",
+  "priceRef": {
+   "close": 99800.0,
+   "currency": "KRW",
+   "date": "2026-12-11",
+   "source": "naver fchart daily"
+  },
+  "region": "KR",
+  "schema": "analysis-packet-v5",
+  "ticker": "011780.KS"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records/011780.KS.json",
+  "fullRecordSha256": "0ba75a8a1059dc7c79a01ccb032b0f5dfb104cc5ad90b4ed1bea06ee8367a8ac",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "9d421c14cc98a3f2d65d3132b0f450ec3bd0354ffedda2f8b5ceeef1ce3e72c2",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"011780.KS\",\"name\":\"금호석유화학\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":99800,\"currency\":\"KRW\"},\"industryMethod\":\"GENERIC를 따르되 경기순환 화학 업종에 맞게 조정했다. 기준 지표는 정상화된 연결 순이익을 보통주와 우선주 합산 주식 수로 나눈 EPS에 forward P/E를 곱한 값이고, PBR(장부가 약 6.67조원)로 교차 확인했다. 연결 순이익에는 금호미쓰이화학 등 지분법 이익과 이자수익이 포함돼 OP와 NI가 비슷한 구조다. 2분기 일회성 스프레드는 정상화했다.\",\"mechanism\":\"부타디엔·SM·벤젠 같은 원료를 사서 합성고무(SBR/BR/SSBR, NB라텍스), 합성수지(ABS/PS), 페놀유도체(페놀·아세톤·BPA), EPDM/TPV, 에너지(열병합)로 가공하는 다운스트림 소재 회사다. 이익은 제품 가격과 원료 가격의 차이(스프레드)와 판매량으로 정해진다. 원료 가격 시차 때문에 원료가 급등하면 처음에는 재고 이익이, 반대 방향에서는 손실(역래깅)이 난다.\",\"chain\":\"타이어·장갑·가전·자동차 수요가 합성고무·NB라텍스·ABS 판매량과 가격을 정한다. 부타디엔 원가가 제품 가격으로 얼마나 넘어가는지가 스프레드를 정하고, 이것이 부문 영업이익이 된다. 여기에 지분법 이익(금호미쓰이화학 MDI 등)이 더해져 연결 순이익이 된다. 영업현금흐름에서 설비투자(SSBR·CNT·EPDM 증설)를 빼면 FCF가 되고, 이것이 배당(2025년 결산 보통주 1,700원)과 자사주 소각으로 주주에게 간다. 2026년 2분기에는 미국-이란 분쟁으로 역내 NB라텍스 공급이 막혀 합성고무 OP가 1,898억원까지 올랐다. 3분기에는 고가 원료 재고(역래깅), 고객의 재고 축소, NB라텍스 가격 경쟁이 겹쳐 같은 부문 OP가 23억원으로 무너졌다.\",\"industryStructure\":\"합성고무는 국내 1위이고 글로벌 상위권이다. NB라텍스는 세계 최대 생산자 중 하나지만 말레이시아·중국과 경쟁하며 가격 경쟁이 심해졌다. 페놀·BPA는 중국 증설로 구조적 공급 과잉이다. ABS도 중국 증설 부담이 크다. EPDM/TPV와 에너지는 상대적으로 안정적이다. NCC(나프타 분해) 기반 업체(롯데케미칼 등)보다는 원료 구매자 위치라 구조조정 압력이 덜하지만, 부타디엔 가격 변동을 그대로 받는다.\",\"structuralVsCyclical\":\"2026년 2분기의 높은 이익은 경기 요인이자 일회성(공급 차질)이다. 페놀·ABS 부진은 중국 증설에 따른 구조적 성격이 강하다. 합성고무와 NB라텍스는 순환적이다. NH투자증권은 NB라텍스에 신규 증설이 없어 수급이 점차 빡빡해진다고 보지만, 아직 가격 반등으로 확인되지 않았다.\",\"currentState\":\"2026년 3분기 잠정 실적은 매출 1조9,215억원(전년 대비 +16.9%), 영업손실 208억원, 순손실 220억원이다. 11년 만의 분기 적자이고 컨센서스(약 640억~830억원 흑자)를 크게 밑돌았다. 부문별 OP는 합성고무 23억원, 합성수지 -139억원, 페놀유도체 -625억원, EPDM/TPV·기타 243억원이다. 4분기 OP 전망은 -72억원(미래에셋)에서 +530억원(유진)까지 갈린다. 9월 말 기준 현금 7,210억원, 차입금 6,974억원으로 순현금 약 236억원이다(IBK). 11월 6일 주가는 52주 최저 92,500원을 찍었고, 증권사 목표가는 12.4만~15.3만원으로 낮아졌다. 2027~2029년 주주환원 정책은 2027년 초에 발표될 예정이다.\",\"shareholderCash\":{\"metric\":\"정상화 FCF(OCF − capex). 배당과 소각 전 값이다\",\"annualValue\":175000000000,\"unit\":\"KRW/yr\",\"basis\":\"패킷 TTM OCF 4,278억원 − capex 1,249억원 = 3,029억원(시총 대비 12.7%)이다. 다만 TTM에는 2026년 2분기 일회성 OP 3,390억원이 들어 있다. 정상 분기 OP를 600억~700억원으로 보고 초과분 약 2,500억원 중 운전자본 효과를 감안해 FCF를 1,500억~2,000억원으로 정상화하고 중간값을 썼다(시총 대비 약 7%). 증설 투자가 늘면 더 낮아진다. 이 값은 분석가 추정이다.\"},\"currentImplied\":{\"metric\":\"연결 순이익 기준 EPS(보통주+우선주 합산 약 27.9백만주 추정)\",\"metricPeriod\":\"NTM 2027-01~12 (FY2027)\",\"metricValue\":9000,\"impliedMultiple\":11.1,\"requiredToMatchEtf\":\"KODEX 200의 24개월 기준 시나리오는 +5.87%다. 따라잡으려면 2028-12 주가가 약 102,300원이어야 한다(99,800 × 1.0587 − 2년 배당 3,400). forward P/E 8.5배와 기간 말 순현금 주당 5,000원을 가정하면 FY2029 EPS 약 11,450원, 즉 연결 순이익 약 3,200억원이 필요하다. 이는 2026년(일회성 포함 약 3,700억~4,000억원 OP)보다는 낮고 2024~2025년 OP 2,718억원 수준보다는 높다. PBR 0.4배를 유지한다고 보면 BPS가 약 255,000원으로 커져야 하므로 2년간 ROE 약 4~5%를 내고 배당 후에도 장부가가 쌓여야 한다.\"},\"priceRequires\":\"현재 가격(PBR 약 0.4배, 2027E 이익 기준 P/E 약 11배)은 2027년 OP가 2,200억~3,000억원(미래에셋 2,240억원, NH는 2027 OP를 14.6% 하향)으로 2026년보다 줄고 그 뒤 완만하게 정상화되는 경로를 반영한다. 2분기 같은 초과이익이 반복된다는 기대는 가격에 들어 있지 않다.\",\"expectationGap\":\"하향 후에도 셀사이드 목표가(12.4만~15.3만원, 모두 매수)는 PBR 회복을 전제한다. 이 분석은 페놀·ABS의 구조적 과잉 때문에 PBR 회복 없이 이익 정상화만 반영하므로 셀사이드보다 보수적이다. 위로 갈 여지는 NB라텍스 수급이 빡빡해지는 것과 2027년 초 주주환원 정책 상향(자사주 잔여분 소각)에 있다. 아래로는 페놀 적자가 2027년까지 지속되는 위험이 있다.\",\"cyclePosition\":\"BELOW_MID\",\"dilutionAndReinvestment\":\"주식보상과 전환증권은 확인되지 않았고 희석은 사실상 없다. 자사주는 2024~2026년 3개년 계획대로 보유분의 절반인 262만주를 소각했다(2026년 3월 약 87만주, 2026년 9월 23.8만주 포함). 3차 상법 개정 이후 남은 자사주의 처분이나 소각에는 주총 승인이 필요하다. 남은 자사주 약 260만주(추정)를 소각하면 주식 수가 약 9% 줄어 주당 지표가 오를 수 있지만, 정관상 경영 목적 보유도 허용돼 있어 기준 시나리오에는 연 1~2% 감소만 반영했다. 재투자로는 SSBR 증설(3.5만톤), CNT, EPDM, 친환경·배터리 소재 설비투자가 연 1,200억~2,000억원 지속된다. 이를 FCF 정상화에서 차감했다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"연결 순이익/주(보통+우선 합산)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":6000,\"multiple\":12,\"multipleBasis\":\"저점 이익에는 P/E가 높아진다. 2023~2025년 저이익 구간의 forward P/E는 10~14배였다. 이때 PBR은 약 0.29배로 역사 저점(약 0.35배)보다 낮다\",\"netCashPerShare\":0,\"cumulativeDistributionsPerShare\":3000,\"impliedPrice\":72000,\"impliedTotalReturn\":-0.2485,\"assumptions\":\"중국 증설로 페놀·ABS 적자가 2028년까지 이어진다. NB라텍스 가격 경쟁이 계속되고, 타이어 수요 부진으로 합성고무 스프레드가 낮게 머문다. 연결 순이익은 약 1,650억원이다. 증설 capex와 배당으로 순현금은 0으로 줄고, 주당 배당은 1,500원×2회다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"연결 순이익/주(보통+우선 합산)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":11000,\"multiple\":8.5,\"multipleBasis\":\"금호석화의 정상 이익 구간 forward P/E 중간값은 7~9배다. 오늘의 2027E 기준 11배보다 낮아 배수 확대가 없는 가정이다. PBR은 약 0.39배로 현재와 같다\",\"netCashPerShare\":5000,\"cumulativeDistributionsPerShare\":3400,\"impliedPrice\":98500,\"impliedTotalReturn\":0.021,\"assumptions\":\"2027년에는 원료 시차 해소와 NB라텍스 판매량 회복으로 OP가 2,500억원 안팎으로 돌아온다. 2028년 OP는 약 2,800억원이고, 지분법 이익과 이자를 더한 연결 순이익은 약 3,000억원이다. 주식 수는 연 1.5% 감소한다. 페놀 적자는 축소되지만 흑자 전환은 하지 못한다. 순현금은 약 1,400억원으로 늘고, 주당 배당은 1,700원×2회다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"연결 순이익/주(보통+우선 합산)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":16500,\"multiple\":8,\"multipleBasis\":\"높은 이익에는 P/E가 낮아진다(2022~2023년 상단 이익 구간 6~8배). 셀사이드의 2027E EPS(하향 전 16,000원대)와 같은 수준이다. PBR은 약 0.53배\",\"netCashPerShare\":8000,\"cumulativeDistributionsPerShare\":4400,\"impliedPrice\":140000,\"impliedTotalReturn\":0.4469,\"assumptions\":\"신규 증설이 없어 NB라텍스 수급이 빡빡해지고, SSBR·EPDM 증설분이 판매로 이어지며, 중국 구조조정으로 페놀 스프레드가 회복된다. 연결 순이익은 약 4,500억원이다. 2027~2029년 주주환원 정책 상향으로 남은 자사주를 소각하고, 주당 배당은 2,200원×2회다.\"}],\"horizonView\":{\"6\":\"2026년 4분기와 2027년 1분기 실적은 원료 시차와 NB라텍스 가격에 달려 있고, 증권사 전망(-72억~+530억원)이 넓게 갈린다. 2027년 초 주주환원 정책이 단기 주가 재료다. 방향성 우위는 없다.\",\"12\":\"2027년 이익이 2,200억~3,000억원 OP로 확인되는지가 관건이다. PBR 0.4배 근처라 하방은 있지만 제한적이고, 페놀 적자가 이어지면 이익 정상화가 늦어진다.\",\"24\":\"기준 시나리오 총수익 +2.1%로 KODEX 200 기준(+5.9%)보다 낮다. 하방(-24.9%)은 ETF 하방(-11.4%)보다 깊다. 상방(+44.7%)은 ETF 상방(+18.5%)보다 크지만 공급 측 사건에 기대야 한다.\",\"36\":\"중국 페놀·ABS 구조조정과 NB라텍스 공급 정상화 경로에 따라 이익 정상 수준(3,000억원 안팎)이 확인될 수 있다. 장부가 누적과 소각으로 주당 가치가 완만하게 오른다.\",\"60\":\"순현금 장부와 다운스트림 포지션(SSBR, EPDM, 지분법 MDI)으로 한 사이클 전체 평균 ROE 5~7%를 기대할 수 있다. 다만 구조적 과잉 품목의 비중을 줄이지 못하면 저PBR이 고착될 수 있다.\"},\"falsifiers\":[{\"id\":\"KKPC-F1\",\"metric\":\"합성고무 부문 분기 영업이익\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"KRW bn\",\"source\":\"금호석유화학 분기 잠정실적/IR 자료\",\"checkAt\":\"2027-02 (4Q26 잠정실적)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":2.3,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-06\"},{\"id\":\"KKPC-F2\",\"metric\":\"연결 분기 영업이익(4Q26)\",\"comparator\":\"<\",\"threshold\":-30,\"unit\":\"KRW bn\",\"source\":\"DART 잠정실적 공시\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":-20.8,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-06\"},{\"id\":\"KKPC-F3\",\"metric\":\"연결 순현금(현금성자산 − 차입금)\",\"comparator\":\"<\",\"threshold\":-500,\"unit\":\"KRW bn\",\"source\":\"DART 분기/사업보고서\",\"checkAt\":\"2027-05 (1Q27 분기보고서)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":23.6,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-16\"},{\"id\":\"KKPC-F4\",\"metric\":\"FY2027 연결 당기순이익\",\"comparator\":\"<\",\"threshold\":150,\"unit\":\"KRW bn\",\"source\":\"DART 사업보고서/잠정실적\",\"checkAt\":\"2028-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"4Q26 또는 1Q27에 합성고무 부문 OP가 분기 600억원 이상으로 회복(부타디엔 원가가 제품가로 넘어간다는 확인)\",\"NB라텍스 가격 인상 공지와 판매량 회복(신규 증설 없는 수급)\",\"2027~2029년 주주환원 정책에서 남은 자사주 전량 소각 또는 환원율 50% 이상\",\"페놀유도체 분기 적자 축소(-625억원에서 -200억원 이내로)\",\"중국 페놀·BPA 설비 폐쇄 등 구조조정 확인\"],\"risks\":[\"페놀·BPA·ABS의 구조적 공급 과잉(중국 증설)으로 적자가 장기화될 위험\",\"NB라텍스 가격 경쟁: 말레이시아·중국 경쟁사 가동률 회복\",\"부타디엔 가격 급변에 따른 원료 시차 손익\",\"타이어 수요 부진(키움 지적)과 고객 재고 조정\",\"높은 해상운임\",\"오너가 지배구조 분쟁 재발 가능성과 자사주 활용(정관상 경영 목적 보유) 관련 주주가치 희석 우려\",\"SSBR·CNT 등 증설 capex가 FCF를 흡수할 위험\",\"우선주(011785) 존재로 보통주 귀속 이익 배분이 다소 불확실\"],\"versusAlternatives\":\"KODEX 200 24개월 시나리오(기준 +5.87%, 하방 -11.41%, 상방 +18.53%)와 비교하면 기준 +2.1%로 낮고 하방 -24.9%는 더 깊다. 상방 +44.7%만 우위다. 상방은 NB라텍스 수급이나 중국 구조조정 같은 공급 측 사건에 기대고, 기준 경로에서는 ETF를 이기지 못한다. referenceHoldings에서 KODEX 200이 93.4%이고 금호석화의 지수 내 비중은 패킷에 없지만 KOSPI200 시총 비중으로 볼 때 0.1~0.2% 수준으로 추정되므로, 간접 노출은 미미하다. 동종 국내 화학주(롯데케미칼 등)보다 재무와 이익의 질은 낫다. 다만 한국 화학 업종 비중을 늘릴 산업 논거(공급·수요·가격)가 서지 않아 ETF 대비 액티브 비중의 근거가 약하다.\",\"status\":\"OBSERVE\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"2027~2029년 주주환원 정책 발표(환원율, 남은 자사주 소각 여부)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02~03\"},{\"text\":\"4Q26 잠정실적에서 합성고무 스프레드 회복과 페놀 적자 축소 확인\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"},{\"text\":\"보통주·우선주 발행주식 수와 남은 자사주 수(2026년 9월 29일 소각 반영)를 DART 원문으로 확인. 주당 지표 분모에 쓰인다\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"3Q26 부문 실적과 순현금(현금 7,210억원, 차입금 6,974억원)을 DART 분기보고서(접수 20261116001188) 원문으로 확인\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"}],\"cluster\":\"KR_CHEMICALS_SYNTHETIC_RUBBER_PHENOL\",\"horizon\":\"24M\",\"validUntil\":\"2027-02-15\",\"nextEvent\":{\"date\":\"2027-02 (예상)\",\"event\":\"4Q26·FY2026 잠정실적과 2027~2029 주주환원 정책 발표 예상\"},\"sources\":[{\"title\":\"금호석화, 3분기 영업손실 208억 '적자 전환'…\\\"원가 부담·수요 부진\\\"\",\"url\":\"https://biz.sbs.co.kr/amp/article/20000344782\",\"publisher\":\"SBS Biz\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"10만원선 무너진 금호석유화학···주가 반등 위한 세 가지 조건\",\"url\":\"https://www.newsway.co.kr/news/view?ud=2026111011342948126\",\"publisher\":\"뉴스웨이\",\"published\":\"2026-11-10\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"금호석유화학, 적자 전환에 목표가 19.5% 하향 [클릭 e종목]\",\"url\":\"https://view.asiae.co.kr/article/2026110917453037220\",\"publisher\":\"아시아경제(IBK투자증권 인용)\",\"published\":\"2026-11-09\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"NH투자증권 \\\"금호석유화학, 단기 실적 변동성에도 중장기 펀더멘털 견조\\\"\",\"url\":\"https://www.etoday.co.kr/news/view/2645558\",\"publisher\":\"이투데이\",\"published\":\"2026-11 (검색 요약 기준)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"[비건뉴스] KB증권, 금호석유화학 목표주가 31% 낮춰\",\"url\":\"https://www.vegannews.co.kr/news/article.html?no=402274\",\"publisher\":\"비건뉴스\",\"published\":\"2026-11 (검색 요약 기준)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"미래에셋증권 금호석유화학 리포트(목표가 14만원, 2027 OP 2,240억원)\",\"url\":\"https://securities.miraeasset.com/bbs/download/2148374.pdf?attachmentId=2148374\",\"publisher\":\"미래에셋증권\",\"published\":\"2026-11-09\",\"accessed\":\"2026-12-12 (PDF 본문 판독 실패, 검색 요약 수치)\",\"primary\":false},{\"title\":\"“석화 한파 넘는다”…금호석유화학, 배터리·친환경으로 ‘질적 성장’ (2Q26 매출 2.27조, OP 3,390억)\",\"url\":\"https://v.daum.net/v/20260803133613120\",\"publisher\":\"다음뉴스\",\"published\":\"2026-08-03\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"[한경ESG] 밸류업 리포트 금호석유화학\",\"url\":\"https://www.hankyung.com/article/202603217123i\",\"publisher\":\"한국경제\",\"published\":\"2026-03-21\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"자사주 소각 의무화한 3차 상법개정 따른 정관 일부 변경 가결\",\"url\":\"https://biz.newdaily.co.kr/site/data/html/2026/03/26/2026032600339.html\",\"publisher\":\"뉴데일리\",\"published\":\"2026-03-26\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"자기주식 소각 결정(237,628주, 2026-09-29 소각 예정)\",\"url\":\"https://www.knowingasset.com/app/calendar/11933\",\"publisher\":\"knowingasset(집계)\",\"published\":\"2026-09-15\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DART 분기보고서(접수 20261116001188), 패킷 commonFacts 경유\",\"url\":\"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001188\",\"publisher\":\"금융감독원 DART\",\"published\":\"2026-11-16\",\"accessed\":\"2026-12-12 (패킷 값 사용, 직접 열람하지 않음)\",\"primary\":true}],\"uncertainty\":\"(1) 주식 수: 패킷 시총 2.38조원 ÷ 95,500원 = 약 24.9백만주(보통주)다. 우선주 수(약 300만주 추정)와 남은 자사주 수는 확인하지 못해, EPS 분모 27.9백만주는 추정이다. (2) 2027 컨센서스 EPS는 11월 하향 후 원문을 확인하지 못했다. 미래에셋 2027 OP 2,240억원과 NH의 14.6% 하향만 확인했고, NTM EPS 9,000원은 추정이다. (3) 3Q26 수치는 잠정실적 보도 기준이고, DART 원문 부문 수치와 순현금은 IBK 보도로 대신했다. (4) 2025년 결산배당 보통주 1,700원은 보도로 확인했고, 우선주 배당액은 미확인이다. (5) FY2029 이익은 분석가 가정이다. 역사 P/E 범위는 기억에 의존했다. (6) 정상화 FCF 1,750억원은 추정이다. (7) 패킷 period 표기 '2026-11014'는 3분기 보고서로 해석했다.\",\"changesVsPrior\":\"이전 판단(priorThesis)이 없어 첫 분석이다.\",\"discovery\":{\"routes\":[\"KR_VALUE (freeCashYield 업종 내 94.7 백분위, 20개 중 2위)\"],\"whyDiscovered\":\"freeCashYield 12.7%는 TTM(4Q25~3Q26) 연결 OCF 4,278억원에서 capex 1,249억원을 뺀 값을 시총 2.38조원으로 나눈 것이다. 이 TTM에는 2026년 2분기 OP 3,390억원이 들어 있다. 이 이익은 미국-이란 분쟁에 따른 역내 NB라텍스 공급 차질에서 나온 일회성 스프레드로, 회사와 증권사 모두 일시적이라고 평가했다. 3분기에는 바로 영업손실로 돌아섰다. 따라서 이 높은 순위는 상당 부분 일회성 이익이 만든 값이고, 정상화하면 FCF 수익률은 약 7%다. earningsYield 15.8%도 같은 이유로 부풀려져 있다. 순위는 분석할 이유일 뿐, 매수 근거는 되지 못한다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"OCF/P·FCF/P 순위(업종 2위)를 기계적으로 쓰지 않았다. TTM에서 2Q26 일회성 이익을 빼 FCF를 3,029억원에서 약 1,750억원으로 정상화했고, 시총 대비 수익률을 12.7%에서 약 7%로 낮췄다. 그만큼 기준 시나리오 이익을 2026년 수준(약 3,700억원 OP)이 아니라 약 3,000억원 순이익으로 잡았다. #406(업종 안에서 고르는 효과 -0.20pp)을 반영해, 업종 내 순위만으로는 매수 근거가 되지 않는다고 봤다. 가치 함정 점검: 현금 창출이 줄어드는 국면(3Q 적자)이라 B/M이 낮다는 것만으로 SUPPORT를 줄 수 없고, 이것이 OBSERVE 판단으로 이어졌다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"2Q26 마진(합성고무 OP 1,898억원)을 정상으로 읽지 않았다. 계약·물량 → 매출 → 마진 → 현금 → 주주의 사슬을 점검한 결과, 물량(SSBR·EPDM 증설)은 확인되지만 마진(스프레드)은 3Q에 무너졌다. 그래서 cyclePosition을 BELOW_MID로 두고, 기준 시나리오 EPS를 11,000원으로 셀사이드의 하향 전 2027E(16,000원대)보다 낮게 잡았다. 사슬의 마진 단계가 검증되지 않아 비중을 정당화할 수 없다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"CONFIRMED\",\"how\":\"10/30 기준 12-1 수익률 -8.7%(9/30 기준 -0.6%에서 악화)는 11/6 3Q 적자 발표 전에 이미 나빠지고 있었다. 가격이 공시보다 먼저 이익 피크아웃을 반영했다는 #408과 맞는다. 이를 반대 증거로 붙여, 하향된 이익 경로를 기준 시나리오로 삼는 판단을 지지했다. 다만 이것만으로 회피 근거는 아니다.\"},{\"id\":\"INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"과거 성과는 업종 배분에서 나왔다(#406/#407). 따라서 이 종목을 보유하려면 한국 화학 업종에 대한 공급·수요·가격 논거가 필요하다. 그러나 페놀·ABS는 중국 증설에 따른 구조적 과잉이고, NB라텍스 수급이 빡빡해진다는 전망은 아직 가격으로 확인되지 않았다. 산업 논거가 서지 않아 SUPPORT 대신 OBSERVE를 줬다. 같은 경제 클러스터(KR 화학) 액티브 비중의 근거도 없다고 판단했다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CONFIRMED\",\"how\":\"기준 시나리오는 배수를 확대하지 않는다(현재 NTM P/E 약 11배에서 정상 이익 8.5배로, PBR 약 0.39배를 유지). 따라서 rerating ×0.5 조정이 필요 없고, 수익률 +2.1%는 이익 정상화와 배당만으로 나온다. 핵심 사실(주식 수, 순현금)이 2차 원천이라 FACT_VERIFICATION 조건으로 남겼다. 이 조건이 열려 있는 동안은 비중을 정하지 않는다.\"}],\"valueWithoutRerating\":\"오늘 배수(PBR 약 0.4배)를 유지하고 2년간 ROE 약 4.5%에서 배당을 뺀 만큼 장부가가 쌓인다고 보면, BPS는 약 239,000원(6.67조원 ÷ 27.9백만주 추정)에서 약 255,000원으로 늘어 주가 약 102,000원, 배당 포함 총수익 약 +5.6%가 된다. KODEX 200 기준 +5.87%와 거의 같고 넘지 못한다. P/E 기준으로는 정상 이익(EPS 11,000원)에 8.5배를 적용해 +2.1%로 ETF보다 낮다. 배수 확대 없이는 ETF를 확실히 이기지 못한다.\",\"peerComparison\":\"롯데케미칼(011170)과 비교했다. 패킷 지표로 earningsYield는 금호석화 +15.8%, 롯데케미칼 -86.4%이고, 12-1 모멘텀은 -8.7% 대 -36.1%다. 롯데케미칼은 NCC 기반으로 에틸렌 체인의 구조적 과잉과 대규모 순차입금 부담을 직접 받는다. 금호석화는 원료를 사는 다운스트림 업체이고 순현금(약 236억원)이며 지분법 MDI 이익이 있어 이익의 질과 재무 안정성이 확실히 낫다. 다만 이것은 업종 안에서의 상대 우위다. #406에 따르면 업종 내 순위는 수익을 정렬하지 못했으므로 매수 근거는 아니다. 한솔케미칼(014680, E/P 7.3%)은 반도체 소재로 사업 경제성이 달라 같은 지표 비교의 의미가 제한적이다. 패킷 peer인 002790(아모레퍼시픽홀딩스 계열)은 화학 업종 비교에 맞지 않아 제외했다.\"}",
+ "rawResponseSha256": "0b460e36f568196b6de06a86d5b4fead11eaba954bd6affd2368057723e0fed0",
+ "runner": "claude-cli headless, web tools only, turns=12, reportedCostUsd=0.8266768",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T10:32:54+00:00",
+ "ticker": "011780.KS",
+ "valid": true
+}

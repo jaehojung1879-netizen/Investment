@@ -1,0 +1,585 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 12,
+  "chain": "빅테크 장기공급계약(약 50개 고객과 체결했거나 협상 중이며, 2027년 MLCC 매출의 절반 이상이 장기계약 물량이 될 것으로 회사가 예상) → 컴포넌트 매출 1조 8,830억(전년 대비 +36%)과 패키지솔루션 매출 9,390억(+58%) → 3분기 영업이익률 18.4%(9개월 누적 13.5%) → 9개월 누적 영업현금흐름 2조 2,676억, 설비투자 1조 7,314억 → 고객 선수금을 빼면 FCF 1,136억 → 배당 1,795억. 이익은 늘고 있지만 주주에게 실제로 남는 현금은 아직 얇다. 증설(필리핀 MLCC는 2027년, 세종·베트남·부산 FC-BGA는 2027년 단계적 양산 후 2028년 본격 매출)을 끝내고 설비투자가 정상화될 때 비로소 FCF가 커진다.",
+  "changesVsPrior": "이전 논거는 없다(priorThesis null). 이전 결정은 GROUP_ONLY였다. 이번 분석에서는 직접 보유를 축소 비중 조건부(CONDITIONAL)로 판단한다. 기준 시나리오가 ETF 기준선을 근소하게 넘지만 약세 하방이 깊고, 순현금과 주식 수 확인이 남았기 때문이다.",
+  "cluster": "AI_DATACENTER_COMPONENTS",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "3분기 말 순현금/순부채 확인. 언론 보도는 현금 4조 1,137억, 차입금 3조 4,263억이면서 순차입금비율 9.12%라고 해 서로 맞지 않는다. 희석 주식 수(보통주와 우선주)도 DART 3분기 분기보고서로 확인해야 한다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "FY2026 결산 배당(DPS)과 주주환원 정책 확인",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-07-31",
+    "text": "2027년 MLCC 매출에서 장기계약 비중이 50%를 넘고 계약 단가가 유지되는지",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-12-31",
+    "text": "FC-BGA 신규 설비(세종·베트남·부산)가 2027년에 단계적으로 양산에 들어가는지, 2028년 매출이 본격화되는지",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02-28",
+    "text": "미국 AI 데이터센터 규제나 빅테크 설비투자 가이던스가 하향되는지",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 21.4,
+   "metric": "지배주주 EPS(희석, 보통주+우선주 약 7,670만 주 가정)",
+   "metricPeriod": "FY2027 (NTM 2027-01~12)",
+   "metricValue": 45060,
+   "requiredToMatchEtf": "KODEX 200을 12개월 성과 기준선으로 쓴다. 코스피의 12개월 선행 PER은 약 3.75배(11월 13일)로, 메모리 이익이 극단적으로 집중된 상태다. ETF의 12개월 기대수익은 확인하지 못했다. 분석가 가정으로 약 10%를 기준선으로 둔다. 이 기준선을 맞추려면 2027년 12월 주가가 약 105.9만 원(배당 차감 후)이어야 한다. 그러려면 FY2028 영업이익이 21배 유지 시 약 5.4조(EPS 50,400원), 고점을 반영해 18배로 낮아지면 약 6.3조, 15배면 약 7.5조여야 한다."
+  },
+  "currentState": "3분기 매출 3조 7,633억(+30%)과 영업이익 6,910억(+165%)이 모두 분기 최대였고, FnGuide 컨센서스 6,214억을 웃돌았다. 4분기 KB 추정치는 매출 4.0조, 영업이익 9,024억이다. 주가는 6월 19일 장중 227만 원으로 최고가를 찍고, 11월 13일 86만 2천 원, 11월 21일 전후 약 77만 원까지 내려갔다가 12월 10일 96만 5천 원이다. 하락 원인으로는 미국 중간선거 뒤 AI 데이터센터 규제 우려, AI 투자 수익성 의문, 차익실현이 꼽힌다. 실적 전망은 오히려 올라갔다. 하나증권은 목표가를 300만 원에서 200만 원으로 낮췄지만 2027년 영업이익 추정치는 5.03조로 제시했다. 9월 이후 증권사들의 2027년 영업이익 추정 범위는 4.5조~5.8조다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "주식보상과 전환증권은 중요하지 않다(확인 범위 내). 재투자 부담은 크다. 9개월 설비투자는 1조 7,314억으로 전년 대비 +168%였고 영업현금흐름의 76%다. 차입금은 연초 2조 1,918억에서 3분기 말 3조 4,263억으로 늘었다. 선수금 잔액 1조 1,146억은 고객에게 갚아야 할 공급 의무다. 1.5조 원 Si-Cap 공급계약은 2028년 풀가동을 목표로 한다. 회사는 2026년 투자가 당초 계획을 넘는다고 밝혔다. 따라서 2027년에도 설비투자가 영업현금흐름의 상당 부분을 흡수할 것으로 보고, 시나리오의 순현금은 0(기준·강세) 또는 순부채(약세)로 잡았다.",
+  "discovery": {
+   "routes": [
+    "KR_MOMENTUM"
+   ],
+   "whyDiscovered": "12-1 수익률 +376%로 시장과 산업 모두에서 1위 백분위다. 이 숫자는 2025년 말 약 20만 원대(연초 27만 원)에서 2026년 6월 최고 227만 원까지 오른 랠리가 대부분이다. 이후 11월 저점까지 -62~-66% 급락한 구간이 측정 창 안에 섞여 있다. 따라서 현재 추세가 아니라, 이미 지나간 재평가와 그 반락을 합친 값이다. 회계상 일회성 이익은 없다. 3분기 이익은 사업부 매출 증가와 단가 인상에서 나온 경상 이익이다. 정량 순위는 분석할 이유일 뿐 매수 이유가 아니다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "증권사 목표가(200만~300만 원)는 FY2027~2028 EPS에 55~80배를 준 값이어서 경기 고점 이익에 성장주 배수를 곱한 구조다. 이 분석은 그 배수를 받아들이지 않는다. 시장은 6월 고점 대비 이미 배수를 크게 낮췄다(110배 이상에서 FY2027 기준 21배). 남은 차이는 FY2028 이익 수준에 대한 판단이다. 증설 전에는 공급 부족이 이어진다는 점이 상방 요인이고, 2028년 공급 증가와 AI 설비투자 둔화가 하방 요인이다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-01 4분기 실적",
+    "comparator": "<",
+    "id": "SEMCO-F1",
+    "metric": "컴포넌트 사업부 분기 매출 전년 대비 증가율",
+    "observed": 36,
+    "observedDisclosedOn": "2026-10-28",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "삼성전기 분기 실적 보도자료",
+    "threshold": 15,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-04 1분기 실적(회사는 1분기부터 전 분기 대비 강한 성장을 예상)",
+    "comparator": "<",
+    "id": "SEMCO-F2",
+    "metric": "연결 분기 영업이익",
+    "observed": 691,
+    "observedDisclosedOn": "2026-10-28",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "삼성전기 분기 실적 보도자료",
+    "threshold": 691,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "십억원"
+   },
+   {
+    "checkAt": "2027-01 4분기 실적",
+    "comparator": "<",
+    "id": "SEMCO-F3",
+    "metric": "패키지솔루션 사업부 분기 매출",
+    "observed": 939,
+    "observedDisclosedOn": "2026-10-28",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "삼성전기 분기 실적 보도자료",
+    "threshold": 900,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "십억원"
+   },
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": "<",
+    "id": "SEMCO-F4",
+    "metric": "연결 분기 영업이익률",
+    "observed": 18.4,
+    "observedDisclosedOn": "2026-10-28",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "삼성전기 분기 실적 보도자료(영업이익/매출)",
+    "threshold": 15,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-03 FY2026 사업보고서",
+    "comparator": "<",
+    "id": "SEMCO-F5",
+    "metric": "연간 누적 FCF(선수금 유입 제외)",
+    "observed": 113.6,
+    "observedDisclosedOn": "2026-11-14",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기·사업보고서 현금흐름표",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "십억원"
+   }
+  ],
+  "horizon": "12M (2027-12 기간 말, FY2028 NTM 평가)",
+  "horizonView": {
+   "12": "기준 시나리오는 +13%로 가정한 ETF 기준선(약 10%)을 조금 넘는다. 약세 -55%, 강세 +83%로 비대칭이 크고 폭이 넓다. 축소 비중만 타당하다.",
+   "24": "2028년 증설이 가동되면 공급 부족이 풀릴지가 관건이다. 2029년 이익이 정점보다 낮아질 위험이 커서, 24개월로 늘려도 기대가 나아지지 않는다.",
+   "36": "증설이 끝나고 설비투자가 정상화되면 FCF가 생긴다. 하지만 이익률이 정상(약 15%)으로 돌아가면 현재 가격을 정당화하기 어렵다.",
+   "6": "4분기와 2027년 1분기 실적은 강할 가능성이 높다(회사는 1분기부터 전 분기 대비 강한 성장을 예상). 다만 주가는 AI 데이터센터 투자와 규제 뉴스에 이익보다 더 크게 반응한다. 최근 한 달 변동폭이 ±10%를 넘었다.",
+   "60": "AI 서버당 부품 탑재량 증가라는 구조는 남는다. 다만 경기 한 바퀴를 포함하므로 정상화 이익 기준으로 평가해야 하며, 지금 가격에서 우위는 불분명하다."
+  },
+  "industryMethod": "GENERIC: 전자부품(MLCC·FC-BGA 기판·카메라모듈). 매출 동인(AI 서버·전장 부품 탑재량, 판매단가(ASP)), 마진(고부가 제품 비중, 가동률), 자본집약도(설비투자, 고객 선수금), 주주 FCF(선수금 제외), 재무구조(차입 증가)를 보고, 경기 고점을 반영한 forward PER로 평가한다.",
+  "industryStructure": "MLCC는 무라타·삼성전기·TDK·다이요유덴·야게오가 나누는 과점 구조다. 고용량 AI 서버용에서는 무라타와 삼성전기 두 회사가 앞서 있다(삼성전기의 AI 서버 MLCC 점유율 40% 이상이라는 보도가 있으나 미검증). FC-BGA는 이비덴·유니마이크론·신코·삼성전기 등이 공급한다. 하나증권은 MLCC와 FC-BGA를 모두 만드는 곳이 전 세계에서 삼성전기 하나뿐이라고 본다. 공급 대응도 커지고 있다. 무라타는 FY2026~2030 MLCC 설비에 약 1조 엔을 투자해 생산능력을 2배로 늘릴 계획이고, 삼성전기도 MLCC와 FC-BGA를 증설 중이다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "OCF/P 3.6%, E/P 1.8%, B/M 0.15로 후행 기준으로는 비싸다. 코덱스의 PRICE_REQUIRED_OPERATING_CASH를 적용해 FCF에서 선수금 유입 3,834억을 빼니 9개월 FCF가 4,970억에서 1,136억으로 줄었다. 그 결과 주주에게 돌아가는 현금 평가를 낮추고 순현금을 0 또는 순부채로 잡았다. 현재가가 요구하는 이익(FY2027 영업이익 약 4.8조, 21배)을 currentImplied에 명시했다. 기준 시나리오의 배수(20배)는 현재(21.4배)보다 낮게 잡아 배수 확대가 들어가지 않게 했다. 산업 안에서 싼 종목을 고르는 용도로는 쓰지 않았다(#406 범위).",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "현재 이익 수준을 미래 수준으로 보지 않았다. 장기계약→매출→마진→현금→주주로 이어지는 연결 고리를 보니 현금→주주 단계가 끊겨 있다(설비투자가 영업현금흐름의 76%). 2027년 이익률 25% 전망은 과거 정점을 넘는 경기 고점으로 보고 cyclePosition을 ABOVE_MID로 정했다. 약세 시나리오에는 영업이익 3.0조와 16배를 넣었다. 과거 중간값 이익률로 기계적으로 정상화하지는 않았다(#410 실패조건). AI 탑재량 증가라는 구조 변화를 인정해 기준 시나리오에서는 이익 성장을 유지했다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "NOT_DECISIVE",
+    "how": "12-1 수익률은 1위 백분위다. 하지만 측정 창 안에서 6월 이후 -60%대 급반전이 이미 일어났다. 이는 실패조건 '급반전 시 모멘텀 붕괴'에 해당한다. 한국 모멘텀은 순투자 가능성이 검증되지 않았다(netInvestableValidated KR no). 그래서 비중이나 시나리오 숫자에는 반영하지 않았다. 다만 '가격이 공시보다 먼저 안다'는 관점(PRICE_LEADS_DISCLOSURE)에서, 실적이 상향되는 중에도 가격이 떨어진 것을 AI 설비투자 둔화 위험의 반대 증거로 읽고 약세 시나리오에 반영했다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "기준 시나리오는 기대값이 아니라 하나의 경로로 제시했다. 배수 확대 없이(20배 < 현재 21.4배) 이익만으로 +13%가 나온다. 순현금·주식 수·배당 같은 공개 사실이 확인되지 않아 SUPPORT가 아닌 CONDITIONAL로 두고 축소 비중으로 제한했다. 2차 언론 보도의 수치 불일치(순현금)는 공시로 확인할 조건으로 남겼다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "AI 가속기·서버 CPU·네트워크 스위치는 보드 한 장에 고용량·고전압 MLCC를 일반 서버의 몇 배 쓰고, 대면적·다층 FC-BGA 기판이 필요하다. 이 고부가 제품은 공급이 부족하다(ABF 기판 리드타임 48~56주, MLCC 최장 40주라는 하나증권 언급). 그래서 단가 인상과 제품 믹스 개선이 함께 일어나고, 고정비 레버리지 때문에 영업이익이 매출보다 훨씬 빠르게 늘어난다. 3분기 매출은 30% 늘었고 영업이익은 165% 늘었다.",
+  "name": "삼성전기",
+  "nextEvent": {
+   "date": "2027-01-28",
+   "event": "2026년 4분기 실적 발표(예상일, 미확정)"
+  },
+  "peerComparison": "무라타(FY3/2027 가이던스, 2026-10-30 상향): 매출 2.26조 엔, 영업이익 5,200억 엔으로 영업이익률 약 23.0%, 순이익 3,960억 엔이다. MLCC에 약 1조 엔(FY2026~2030)을 투자해 생산능력 2배를 계획한다. 삼성전기: 3분기 영업이익률 18.4%, 9개월 누적 13.5%다. 같은 지표(연간 영업이익률)로 보면 무라타가 더 높다. 순수 MLCC 비중이 높고 저마진 카메라모듈이 없기 때문이다. 삼성전기가 나은 점은 MLCC와 FC-BGA라는 두 개의 공급 부족 품목을 함께 가진 유일한 회사라는 것(하나증권)이다. 그래서 2027년 영업이익 성장률(+100% 이상)이 무라타의 이번 회계연도(+85%)보다 높다. 무라타의 대규모 증설은 2028년 이후 삼성전기 MLCC 단가의 하방 위험이 된다. 무라타의 P/E는 확인하지 못해 배수는 비교하지 못했다.",
+  "priceRef": {
+   "close": 965000,
+   "currency": "KRW",
+   "date": "2026-12-10"
+  },
+  "priceRequires": "현재가 96.5만 원은 증권사 FY2027 영업이익 추정 중간값(약 4.8조, 순이익 전환율 0.72, 7,670만 주로 EPS 약 45,000원)에 21배를 주고 있다. 이 가격은 2027년 이익이 2026년 추정치(약 2.3조)의 두 배 이상이 된다는 것을 이미 상당 부분 반영한다. 2028년에도 이익이 유지되거나 더 늘어야 주가가 의미 있게 오를 수 있다.",
+  "risks": [
+   "AI 데이터센터 투자 둔화나 미국의 데이터센터 건설 규제 강화. 6월 이후 주가 하락의 주된 이유로 거론된다.",
+   "2027~2028년 무라타(약 1조 엔)와 삼성전기의 증설이 가동되면서 MLCC 단가가 반락할 위험",
+   "이익률 25%대는 과거 정점(약 15%)을 크게 넘는다. 경기 고점 이익을 정상 이익으로 잘못 읽을 위험",
+   "설비투자를 차입으로 조달하고 있다(차입금 +56%). 선수금이 붙은 공급 의무가 있어 수요가 꺾이면 고정비 부담이 커진다.",
+   "주가 변동성이 극단적이다(하루 -7~-9%가 반복됨). 모멘텀이 급반전한 구간이다.",
+   "광학솔루션(카메라모듈) 매출이 전 분기 대비 -9%로 줄었다. 저마진 사업이 전사 이익률을 희석한다."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "2028년 AI 데이터센터 투자가 둔화(규제·수익성 문제)하고, 무라타·삼성전기 증설이 가동되면서 MLCC 단가가 반락한다. FY2028 영업이익은 3.0조로 2026년보다는 높지만 2027년 추정치보다 낮다. 순이익 전환율은 0.72다. 설비투자는 차입으로 채워져 순부채가 주당 약 1.5만 원이 된다. 배당은 FY2025 수준인 2,350원이다.",
+    "cumulativeDistributionsPerShare": 2350,
+    "horizonMonths": 12,
+    "impliedPrice": 435580,
+    "impliedTotalReturn": -0.546,
+    "metric": "지배주주 EPS(희석)",
+    "metricPeriod": "FY2028 (NTM 2028-01~12)",
+    "metricValue": 28161,
+    "multiple": 16,
+    "multipleBasis": "가정은 다음과 같다. 삼성전기의 과거 forward PER은 대략 10~25배였다(2018년 MLCC 고점 이익에서는 10배대, 미검증). 이익 정점이 지나간 것으로 보이는 시점에는 하단에 가까운 배수를 적용한다(ANALYST_HYPOTHESIS).",
+    "name": "bear",
+    "netCashPerShare": -15000
+   },
+   {
+    "assumptions": "FY2027 영업이익이 약 5.0조로 증권사 범위의 중간에 놓인다. FY2028은 FC-BGA 신규 설비(2028년 본격 매출), 필리핀 MLCC, Si-Cap 계약 덕분에 5.8조(+15%)가 된다. 단가 상승률은 둔화한다. 순이익 전환율은 0.72(3분기 실적 0.68), 주식 수는 7,670만 주다. 설비투자가 영업현금흐름을 흡수해 순현금은 0 근처다.",
+    "cumulativeDistributionsPerShare": 2350,
+    "horizonMonths": 12,
+    "impliedPrice": 1088920,
+    "impliedTotalReturn": 0.131,
+    "metric": "지배주주 EPS(희석)",
+    "metricPeriod": "FY2028 (NTM 2028-01~12)",
+    "metricValue": 54446,
+    "multiple": 20,
+    "multipleBasis": "현재 FY2027 기준 21.4배에서 조금 낮춘 값이다. 2028년이 이익 정점에 가까울 수 있으므로 배수 확대를 넣지 않았다. 과거 범위 10~25배의 상단 쪽이다(ANALYST_HYPOTHESIS).",
+    "name": "base",
+    "netCashPerShare": 0
+   },
+   {
+    "assumptions": "2028년까지 공급 부족이 이어진다. 1005 47μF 제품 수요가 8배로 늘고 장기계약 단가가 유지된다. 임베디드·멀티코어 FC-BGA 가격 협상에 성공하고 수율이 개선된다. FY2028 영업이익은 7.5조, 영업이익률은 약 30%다.",
+    "cumulativeDistributionsPerShare": 2350,
+    "horizonMonths": 12,
+    "impliedPrice": 1760100,
+    "impliedTotalReturn": 0.826,
+    "metric": "지배주주 EPS(희석)",
+    "metricPeriod": "FY2028 (NTM 2028-01~12)",
+    "metricValue": 70404,
+    "multiple": 25,
+    "multipleBasis": "과거 범위의 상단이다. 이비덴 등 FC-BGA 동종사가 받는 높은 배수(증권사 언급 30~40배, 미검증)보다는 낮게 잡았다(ANALYST_HYPOTHESIS).",
+    "name": "bull",
+    "netCashPerShare": 0
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 179.5,
+   "basis": "FY2025 보통주 배당 2,350원, 우선주 2,400원(2026년 3월 주총). 9개월 누적 FCF는 보고 기준 4,970억이지만 선수금 유입 3,834억을 빼면 1,136억이다. 자사주 매입은 확인되지 않았다. 주주에게 돌아가는 현금은 매출 대비 작다.",
+   "metric": "현금배당(2026년 9개월 지급액)과 선수금을 뺀 FCF",
+   "unit": "십억원(배당 지급액, 2026년 1~9월)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-10",
+    "primary": true,
+    "published": "2026-10-28",
+    "publisher": "삼성전기",
+    "title": "삼성전기, 2026년 3분기 경영실적",
+    "url": "https://www.samsungsem.com/kr/newsroom/news/view.do?id=10627"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-28",
+    "publisher": "디일렉",
+    "title": "삼성전기 2026년 3분기 실적발표 컨퍼런스콜 전문",
+    "url": "https://www.thelec.kr/news/articleView.html?idxno=64447"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-28",
+    "publisher": "Seoul Economic Daily",
+    "title": "Samsung Electro-Mechanics Q3 Operating Profit Jumps 166% on AI Demand",
+    "url": "https://en.sedaily.com/finance/2026/10/28/samsung-electro-mechanics-q3-operating-profit-jumps-166"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-03",
+    "publisher": "파이낸셜뉴스",
+    "title": "삼성전기, MLCC·FCBGA 폭발적 수요 지속...목표가 300만원 -KB證",
+    "url": "https://www.fnnews.com/news/202611021903560750"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-05",
+    "publisher": "헤럴드경제",
+    "title": "삼성전기, 5개월 반만에 100만원선 붕괴…증권가 목표주가는 300만원",
+    "url": "https://biz.heraldcorp.com/article/10926831"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-15",
+    "publisher": "아시아경제",
+    "title": "삼성전기 주가 62% 급락…삼성전자·SK하이닉스보다 낙폭 컸다",
+    "url": "https://view.asiae.co.kr/article/2026111511094655140"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-23",
+    "publisher": "뉴스핌",
+    "title": "[리포트 브리핑]삼성전기, '2027년 전망' 목표가 2,000,000원 - 하나증권",
+    "url": "https://www.newspim.com/news/view/20261123000142"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-24",
+    "publisher": "뉴스토마토",
+    "title": "[IB토마토]삼성전기, 번 돈보다 빠른 AI 투자…선수금·차입으로 메운 자금",
+    "url": "http://www.newstomato.com/ReadNews.aspx?no=1321597"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12-05",
+    "publisher": "중앙이코노미뉴스",
+    "title": "최근 5거래일 삼성전기 주가 변동성 확대",
+    "url": "https://www.joongangenews.com/news/articleView.html?idxno=569033"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "잡포스트",
+    "title": "삼성전기 94만6,000원…3분기 최대 실적 이후 주가 조정",
+    "url": "https://www.job-post.co.kr/news/articleView.html?idxno=244091"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-07-10",
+    "publisher": "톱스타뉴스",
+    "title": "[종목분석] 삼성전기 목표주가 105만~300만원 가른 2027년 이익 전망",
+    "url": "https://www.topstarnews.net/news/articleView.html?idxno=16130794"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-30",
+    "publisher": "BigGo Finance",
+    "title": "Murata Manufacturing Raises Full-Year Guidance, to Spend ¥1 Trillion Over Five Years Expanding MLCC Capacity",
+    "url": "https://finance.biggo.com/news/3f921620-c799-4449-a236-8857d5f49d83"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-16",
+    "publisher": "헤럴드경제",
+    "title": "코스피 ‘역대급 저평가’라지만 ‘박스피’ 벗어날 동력이 없다",
+    "url": "https://biz.heraldcorp.com/article/10938464"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "장기공급계약 물량이 2027년 MLCC 매출의 50%를 넘고, 계약 단가가 공시나 컨퍼런스콜에서 확인되는 경우",
+   "FC-BGA 가격 협상 결과 단가가 인상되고, 임베디드·멀티코어 서버 CPU 기판 물량이 4분기에 실제로 2배가 되는 경우",
+   "설비투자가 정점을 지나고 선수금을 뺀 FCF가 영업이익의 50% 이상으로 돌아서는 경우",
+   "무라타의 MLCC 증설 속도가 계획보다 늦어지는 경우"
+  ],
+  "structuralVsCyclical": "AI 서버 한 대당 부품 탑재량이 늘어난 것은 구조적 변화다. 반면 지금의 단가 인상과 25%대 영업이익률 전망(2027년, 하나증권)은 공급 부족이 만든 경기적 이익이다. 과거 이익률 정점은 2018년과 2021년의 약 14~15%(사업보고서 기준 추정, 미검증)였다. 2027~2028년 이익률은 과거 정점을 크게 넘는 수준으로 추정되므로, 회사 전체를 구조적 성장으로만 볼 수 없다. 무라타와 삼성전기의 증설이 2027~2028년에 가동되면 단가 상승률은 꺾일 가능성이 높다.",
+  "ticker": "009150.KS",
+  "uncertainty": "(1) FY2027·FY2028 EPS는 증권사 영업이익 추정치에 내가 가정한 순이익 전환율 0.72(3분기 실적 0.68)와 희석 주식 수 7,670만 주(보통주 약 7,469만 주는 시가총액÷주가로 역산, 우선주는 추정)를 적용해 계산했다. 증권사 EPS 원문과 FnGuide 컨센서스는 확인하지 못했다. (2) 순현금/순부채는 보도 수치끼리 맞지 않아 확인하지 못했다. (3) FY2026 배당은 확인하지 못해 FY2025 DPS 2,350원을 썼다. (4) 과거 forward PER 범위(10~25배)와 과거 정점 이익률(약 14~15%)은 원천으로 확인하지 못한 분석가 가정이다. (5) KODEX 200의 12개월 기대수익 약 10%는 가정이다. 코스피 선행 PER 3.75배는 기사 자체가 오류 가능성을 지적했다. (6) 52주 최고가가 원천마다 241.7만 원과 227만 원(장중)으로 다르다. (7) 무라타 P/E를 확인하지 못해 동종사 비교는 이익률 중심이다. (8) KB의 12월 1일 보고서(약세 180만 원 등)는 원문을 확인하지 못해 쓰지 않았다.",
+  "validUntil": "2027-01-31",
+  "valueWithoutRerating": "오늘의 배수 21.4배(FY2027 기준)를 2027년 말 FY2028 기준 이익에 그대로 적용하면, 기준 시나리오 EPS 54,446원 × 21.4배 ≈ 116.5만 원이다. 배당을 더하면 총수익은 약 +21%로, 가정한 ETF 기준선(약 10%)을 넘는다. 기준 시나리오의 20배를 적용해도 +13%다. 그러나 FY2028 영업이익이 약 5.4조에 못 미치면 21배를 유지하더라도 ETF 기준선에 미달한다. 2028년이 이익 정점으로 인식돼 배수가 15배로 내려가면 영업이익 7.5조가 필요하다. 결국 배수 확대 없이 이기는 길은 있지만, 공급 부족이 2028년까지 이어진다는 전제에 달려 있다.",
+  "versusAlternatives": "KODEX 200 안에 삼성전기 비중은 그룹 기준 1.44%로 작아서, 직접 보유하면 사실상 새로운 노출이 된다. 코스피는 선행 PER 약 3.75배로, 메모리 이익 집중 때문에 지수 자체가 매우 싸 보인다. 그만큼 같은 AI 경기에 대한 노출을 ETF가 훨씬 낮은 배수로 이미 제공한다. 삼성전기의 21배는 이익 성장률이 높아서(FY2027 +100% 이상) 정당화되는 부분이 있다. 하지만 같은 AI 설비투자 사이클 위험을 공유하는 상태에서 하방이 -55%로 깊다. 그래서 ETF 대비 우위는 기준 시나리오에서만 근소하다. 동종사 무라타는 영업이익률이 더 높고 MLCC 순수 노출이다. 삼성전기는 FC-BGA라는 두 번째 공급 부족 품목이 있다는 점이 차별점이다."
+ },
+ "asOf": "2026-12-10",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "found by the momentum route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "facts": {
+   "discovery": [
+    {
+     "evidenceLevel": "ACADEMIC",
+     "indPct": 1.0,
+     "meaning": "12-1 price return: information the price already carries",
+     "metric": "ret_12_1",
+     "mktPct": 1.0,
+     "route": "KR_MOMENTUM",
+     "value": 3.764940239
+    }
+   ],
+   "quantPosition": {
+    "accountingClass": null,
+    "adv60": 875965359433.3334,
+    "bm": 0.1493714061,
+    "close": 941000.0,
+    "ep": 0.01840065,
+    "filing": {
+     "availableFrom": "2026-11-16",
+     "basis": "CFS",
+     "period": "2026-11014"
+    },
+    "financial": false,
+    "industry": "ELECTRONICS_ELECTRICAL",
+    "marketCap": 70286767936000.0,
+    "name": "삼성전기",
+    "ocf_me": 0.0364506551,
+    "opChangeToPrice": 0.0093622257,
+    "opGrowth6m": 0.6624431215,
+    "ope_be": 0.1572931598,
+    "profitMetric": 0.1572931598,
+    "profitMetricName": "OP/BE",
+    "ret_12_1": 3.764940239,
+    "roe": 0.1231872315,
+    "ticker": "009150.KS",
+    "valueMetric": 0.0364506551,
+    "valueMetricName": "OCF/P"
+   },
+   "verifiedFacts": []
+  },
+  "industryMethod": "GENERIC",
+  "industryMethodGuide": "revenue drivers, margin structure, capital intensity, FCF to shareholders, balance sheet",
+  "lookThrough": {
+   "groupWeight": 0.014380585080483009
+  },
+  "name": "삼성전기",
+  "priceRef": {
+   "close": 965000.0,
+   "currency": "KRW",
+   "date": "2026-12-10",
+   "source": "naver fchart daily"
+  },
+  "priorDecision": {
+   "action": "GROUP_ONLY",
+   "conditions": null,
+   "falsifiers": null,
+   "level": null,
+   "status": null
+  },
+  "priorThesis": null,
+  "region": "KR",
+  "schema": "analysis-packet-v3",
+  "ticker": "009150.KS",
+  "trigger": "new research-selected candidate without analysis"
+ },
+ "packetSha256": "65615d88280e66e62a75edace9f9d108d1f46f90de55f9265f98d20deef3a795",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\n \"ticker\": \"009150.KS\",\n \"name\": \"삼성전기\",\n \"asOf\": \"2026-12-10\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-10\", \"close\": 965000, \"currency\": \"KRW\"},\n \"industryMethod\": \"GENERIC: 전자부품(MLCC·FC-BGA 기판·카메라모듈). 매출 동인(AI 서버·전장 부품 탑재량, 판매단가(ASP)), 마진(고부가 제품 비중, 가동률), 자본집약도(설비투자, 고객 선수금), 주주 FCF(선수금 제외), 재무구조(차입 증가)를 보고, 경기 고점을 반영한 forward PER로 평가한다.\",\n \"mechanism\": \"AI 가속기·서버 CPU·네트워크 스위치는 보드 한 장에 고용량·고전압 MLCC를 일반 서버의 몇 배 쓰고, 대면적·다층 FC-BGA 기판이 필요하다. 이 고부가 제품은 공급이 부족하다(ABF 기판 리드타임 48~56주, MLCC 최장 40주라는 하나증권 언급). 그래서 단가 인상과 제품 믹스 개선이 함께 일어나고, 고정비 레버리지 때문에 영업이익이 매출보다 훨씬 빠르게 늘어난다. 3분기 매출은 30% 늘었고 영업이익은 165% 늘었다.\",\n \"chain\": \"빅테크 장기공급계약(약 50개 고객과 체결했거나 협상 중이며, 2027년 MLCC 매출의 절반 이상이 장기계약 물량이 될 것으로 회사가 예상) → 컴포넌트 매출 1조 8,830억(전년 대비 +36%)과 패키지솔루션 매출 9,390억(+58%) → 3분기 영업이익률 18.4%(9개월 누적 13.5%) → 9개월 누적 영업현금흐름 2조 2,676억, 설비투자 1조 7,314억 → 고객 선수금을 빼면 FCF 1,136억 → 배당 1,795억. 이익은 늘고 있지만 주주에게 실제로 남는 현금은 아직 얇다. 증설(필리핀 MLCC는 2027년, 세종·베트남·부산 FC-BGA는 2027년 단계적 양산 후 2028년 본격 매출)을 끝내고 설비투자가 정상화될 때 비로소 FCF가 커진다.\",\n \"industryStructure\": \"MLCC는 무라타·삼성전기·TDK·다이요유덴·야게오가 나누는 과점 구조다. 고용량 AI 서버용에서는 무라타와 삼성전기 두 회사가 앞서 있다(삼성전기의 AI 서버 MLCC 점유율 40% 이상이라는 보도가 있으나 미검증). FC-BGA는 이비덴·유니마이크론·신코·삼성전기 등이 공급한다. 하나증권은 MLCC와 FC-BGA를 모두 만드는 곳이 전 세계에서 삼성전기 하나뿐이라고 본다. 공급 대응도 커지고 있다. 무라타는 FY2026~2030 MLCC 설비에 약 1조 엔을 투자해 생산능력을 2배로 늘릴 계획이고, 삼성전기도 MLCC와 FC-BGA를 증설 중이다.\",\n \"structuralVsCyclical\": \"AI 서버 한 대당 부품 탑재량이 늘어난 것은 구조적 변화다. 반면 지금의 단가 인상과 25%대 영업이익률 전망(2027년, 하나증권)은 공급 부족이 만든 경기적 이익이다. 과거 이익률 정점은 2018년과 2021년의 약 14~15%(사업보고서 기준 추정, 미검증)였다. 2027~2028년 이익률은 과거 정점을 크게 넘는 수준으로 추정되므로, 회사 전체를 구조적 성장으로만 볼 수 없다. 무라타와 삼성전기의 증설이 2027~2028년에 가동되면 단가 상승률은 꺾일 가능성이 높다.\",\n \"currentState\": \"3분기 매출 3조 7,633억(+30%)과 영업이익 6,910억(+165%)이 모두 분기 최대였고, FnGuide 컨센서스 6,214억을 웃돌았다. 4분기 KB 추정치는 매출 4.0조, 영업이익 9,024억이다. 주가는 6월 19일 장중 227만 원으로 최고가를 찍고, 11월 13일 86만 2천 원, 11월 21일 전후 약 77만 원까지 내려갔다가 12월 10일 96만 5천 원이다. 하락 원인으로는 미국 중간선거 뒤 AI 데이터센터 규제 우려, AI 투자 수익성 의문, 차익실현이 꼽힌다. 실적 전망은 오히려 올라갔다. 하나증권은 목표가를 300만 원에서 200만 원으로 낮췄지만 2027년 영업이익 추정치는 5.03조로 제시했다. 9월 이후 증권사들의 2027년 영업이익 추정 범위는 4.5조~5.8조다.\",\n \"shareholderCash\": {\"metric\": \"현금배당(2026년 9개월 지급액)과 선수금을 뺀 FCF\", \"annualValue\": 179.5, \"unit\": \"십억원(배당 지급액, 2026년 1~9월)\", \"basis\": \"FY2025 보통주 배당 2,350원, 우선주 2,400원(2026년 3월 주총). 9개월 누적 FCF는 보고 기준 4,970억이지만 선수금 유입 3,834억을 빼면 1,136억이다. 자사주 매입은 확인되지 않았다. 주주에게 돌아가는 현금은 매출 대비 작다.\"},\n \"currentImplied\": {\"metric\": \"지배주주 EPS(희석, 보통주+우선주 약 7,670만 주 가정)\", \"metricPeriod\": \"FY2027 (NTM 2027-01~12)\", \"metricValue\": 45060, \"impliedMultiple\": 21.4,\n   \"requiredToMatchEtf\": \"KODEX 200을 12개월 성과 기준선으로 쓴다. 코스피의 12개월 선행 PER은 약 3.75배(11월 13일)로, 메모리 이익이 극단적으로 집중된 상태다. ETF의 12개월 기대수익은 확인하지 못했다. 분석가 가정으로 약 10%를 기준선으로 둔다. 이 기준선을 맞추려면 2027년 12월 주가가 약 105.9만 원(배당 차감 후)이어야 한다. 그러려면 FY2028 영업이익이 21배 유지 시 약 5.4조(EPS 50,400원), 고점을 반영해 18배로 낮아지면 약 6.3조, 15배면 약 7.5조여야 한다.\"},\n \"priceRequires\": \"현재가 96.5만 원은 증권사 FY2027 영업이익 추정 중간값(약 4.8조, 순이익 전환율 0.72, 7,670만 주로 EPS 약 45,000원)에 21배를 주고 있다. 이 가격은 2027년 이익이 2026년 추정치(약 2.3조)의 두 배 이상이 된다는 것을 이미 상당 부분 반영한다. 2028년에도 이익이 유지되거나 더 늘어야 주가가 의미 있게 오를 수 있다.\",\n \"expectationGap\": \"증권사 목표가(200만~300만 원)는 FY2027~2028 EPS에 55~80배를 준 값이어서 경기 고점 이익에 성장주 배수를 곱한 구조다. 이 분석은 그 배수를 받아들이지 않는다. 시장은 6월 고점 대비 이미 배수를 크게 낮췄다(110배 이상에서 FY2027 기준 21배). 남은 차이는 FY2028 이익 수준에 대한 판단이다. 증설 전에는 공급 부족이 이어진다는 점이 상방 요인이고, 2028년 공급 증가와 AI 설비투자 둔화가 하방 요인이다.\",\n \"cyclePosition\": \"ABOVE_MID\",\n \"dilutionAndReinvestment\": \"주식보상과 전환증권은 중요하지 않다(확인 범위 내). 재투자 부담은 크다. 9개월 설비투자는 1조 7,314억으로 전년 대비 +168%였고 영업현금흐름의 76%다. 차입금은 연초 2조 1,918억에서 3분기 말 3조 4,263억으로 늘었다. 선수금 잔액 1조 1,146억은 고객에게 갚아야 할 공급 의무다. 1.5조 원 Si-Cap 공급계약은 2028년 풀가동을 목표로 한다. 회사는 2026년 투자가 당초 계획을 넘는다고 밝혔다. 따라서 2027년에도 설비투자가 영업현금흐름의 상당 부분을 흡수할 것으로 보고, 시나리오의 순현금은 0(기준·강세) 또는 순부채(약세)로 잡았다.\",\n \"bestHorizonMonths\": 12,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 12, \"metric\": \"지배주주 EPS(희석)\", \"metricPeriod\": \"FY2028 (NTM 2028-01~12)\", \"metricValue\": 28161, \"multiple\": 16, \"multipleBasis\": \"가정은 다음과 같다. 삼성전기의 과거 forward PER은 대략 10~25배였다(2018년 MLCC 고점 이익에서는 10배대, 미검증). 이익 정점이 지나간 것으로 보이는 시점에는 하단에 가까운 배수를 적용한다(ANALYST_HYPOTHESIS).\", \"netCashPerShare\": -15000, \"cumulativeDistributionsPerShare\": 2350, \"impliedPrice\": 435580, \"impliedTotalReturn\": -0.546, \"assumptions\": \"2028년 AI 데이터센터 투자가 둔화(규제·수익성 문제)하고, 무라타·삼성전기 증설이 가동되면서 MLCC 단가가 반락한다. FY2028 영업이익은 3.0조로 2026년보다는 높지만 2027년 추정치보다 낮다. 순이익 전환율은 0.72다. 설비투자는 차입으로 채워져 순부채가 주당 약 1.5만 원이 된다. 배당은 FY2025 수준인 2,350원이다.\"},\n  {\"name\": \"base\", \"horizonMonths\": 12, \"metric\": \"지배주주 EPS(희석)\", \"metricPeriod\": \"FY2028 (NTM 2028-01~12)\", \"metricValue\": 54446, \"multiple\": 20, \"multipleBasis\": \"현재 FY2027 기준 21.4배에서 조금 낮춘 값이다. 2028년이 이익 정점에 가까울 수 있으므로 배수 확대를 넣지 않았다. 과거 범위 10~25배의 상단 쪽이다(ANALYST_HYPOTHESIS).\", \"netCashPerShare\": 0, \"cumulativeDistributionsPerShare\": 2350, \"impliedPrice\": 1088920, \"impliedTotalReturn\": 0.131, \"assumptions\": \"FY2027 영업이익이 약 5.0조로 증권사 범위의 중간에 놓인다. FY2028은 FC-BGA 신규 설비(2028년 본격 매출), 필리핀 MLCC, Si-Cap 계약 덕분에 5.8조(+15%)가 된다. 단가 상승률은 둔화한다. 순이익 전환율은 0.72(3분기 실적 0.68), 주식 수는 7,670만 주다. 설비투자가 영업현금흐름을 흡수해 순현금은 0 근처다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 12, \"metric\": \"지배주주 EPS(희석)\", \"metricPeriod\": \"FY2028 (NTM 2028-01~12)\", \"metricValue\": 70404, \"multiple\": 25, \"multipleBasis\": \"과거 범위의 상단이다. 이비덴 등 FC-BGA 동종사가 받는 높은 배수(증권사 언급 30~40배, 미검증)보다는 낮게 잡았다(ANALYST_HYPOTHESIS).\", \"netCashPerShare\": 0, \"cumulativeDistributionsPerShare\": 2350, \"impliedPrice\": 1760100, \"impliedTotalReturn\": 0.826, \"assumptions\": \"2028년까지 공급 부족이 이어진다. 1005 47μF 제품 수요가 8배로 늘고 장기계약 단가가 유지된다. 임베디드·멀티코어 FC-BGA 가격 협상에 성공하고 수율이 개선된다. FY2028 영업이익은 7.5조, 영업이익률은 약 30%다.\"}\n ],\n \"horizonView\": {\"6\": \"4분기와 2027년 1분기 실적은 강할 가능성이 높다(회사는 1분기부터 전 분기 대비 강한 성장을 예상). 다만 주가는 AI 데이터센터 투자와 규제 뉴스에 이익보다 더 크게 반응한다. 최근 한 달 변동폭이 ±10%를 넘었다.\", \"12\": \"기준 시나리오는 +13%로 가정한 ETF 기준선(약 10%)을 조금 넘는다. 약세 -55%, 강세 +83%로 비대칭이 크고 폭이 넓다. 축소 비중만 타당하다.\", \"24\": \"2028년 증설이 가동되면 공급 부족이 풀릴지가 관건이다. 2029년 이익이 정점보다 낮아질 위험이 커서, 24개월로 늘려도 기대가 나아지지 않는다.\", \"36\": \"증설이 끝나고 설비투자가 정상화되면 FCF가 생긴다. 하지만 이익률이 정상(약 15%)으로 돌아가면 현재 가격을 정당화하기 어렵다.\", \"60\": \"AI 서버당 부품 탑재량 증가라는 구조는 남는다. 다만 경기 한 바퀴를 포함하므로 정상화 이익 기준으로 평가해야 하며, 지금 가격에서 우위는 불분명하다.\"},\n \"falsifiers\": [\n  {\"id\": \"SEMCO-F1\", \"metric\": \"컴포넌트 사업부 분기 매출 전년 대비 증가율\", \"comparator\": \"<\", \"threshold\": 15, \"unit\": \"%\", \"source\": \"삼성전기 분기 실적 보도자료\", \"checkAt\": \"2027-01 4분기 실적\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 36, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-28\"},\n  {\"id\": \"SEMCO-F2\", \"metric\": \"연결 분기 영업이익\", \"comparator\": \"<\", \"threshold\": 691, \"unit\": \"십억원\", \"source\": \"삼성전기 분기 실적 보도자료\", \"checkAt\": \"2027-04 1분기 실적(회사는 1분기부터 전 분기 대비 강한 성장을 예상)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 691, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-28\"},\n  {\"id\": \"SEMCO-F3\", \"metric\": \"패키지솔루션 사업부 분기 매출\", \"comparator\": \"<\", \"threshold\": 900, \"unit\": \"십억원\", \"source\": \"삼성전기 분기 실적 보도자료\", \"checkAt\": \"2027-01 4분기 실적\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 939, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-28\"},\n  {\"id\": \"SEMCO-F4\", \"metric\": \"연결 분기 영업이익률\", \"comparator\": \"<\", \"threshold\": 15, \"unit\": \"%\", \"source\": \"삼성전기 분기 실적 보도자료(영업이익/매출)\", \"checkAt\": \"매 분기 실적\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 18.4, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-28\"},\n  {\"id\": \"SEMCO-F5\", \"metric\": \"연간 누적 FCF(선수금 유입 제외)\", \"comparator\": \"<\", \"threshold\": 0, \"unit\": \"십억원\", \"source\": \"DART 분기·사업보고서 현금흐름표\", \"checkAt\": \"2027-03 FY2026 사업보고서\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 113.6, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-14\"}\n ],\n \"strengtheners\": [\n  \"장기공급계약 물량이 2027년 MLCC 매출의 50%를 넘고, 계약 단가가 공시나 컨퍼런스콜에서 확인되는 경우\",\n  \"FC-BGA 가격 협상 결과 단가가 인상되고, 임베디드·멀티코어 서버 CPU 기판 물량이 4분기에 실제로 2배가 되는 경우\",\n  \"설비투자가 정점을 지나고 선수금을 뺀 FCF가 영업이익의 50% 이상으로 돌아서는 경우\",\n  \"무라타의 MLCC 증설 속도가 계획보다 늦어지는 경우\"\n ],\n \"risks\": [\n  \"AI 데이터센터 투자 둔화나 미국의 데이터센터 건설 규제 강화. 6월 이후 주가 하락의 주된 이유로 거론된다.\",\n  \"2027~2028년 무라타(약 1조 엔)와 삼성전기의 증설이 가동되면서 MLCC 단가가 반락할 위험\",\n  \"이익률 25%대는 과거 정점(약 15%)을 크게 넘는다. 경기 고점 이익을 정상 이익으로 잘못 읽을 위험\",\n  \"설비투자를 차입으로 조달하고 있다(차입금 +56%). 선수금이 붙은 공급 의무가 있어 수요가 꺾이면 고정비 부담이 커진다.\",\n  \"주가 변동성이 극단적이다(하루 -7~-9%가 반복됨). 모멘텀이 급반전한 구간이다.\",\n  \"광학솔루션(카메라모듈) 매출이 전 분기 대비 -9%로 줄었다. 저마진 사업이 전사 이익률을 희석한다.\"\n ],\n \"versusAlternatives\": \"KODEX 200 안에 삼성전기 비중은 그룹 기준 1.44%로 작아서, 직접 보유하면 사실상 새로운 노출이 된다. 코스피는 선행 PER 약 3.75배로, 메모리 이익 집중 때문에 지수 자체가 매우 싸 보인다. 그만큼 같은 AI 경기에 대한 노출을 ETF가 훨씬 낮은 배수로 이미 제공한다. 삼성전기의 21배는 이익 성장률이 높아서(FY2027 +100% 이상) 정당화되는 부분이 있다. 하지만 같은 AI 설비투자 사이클 위험을 공유하는 상태에서 하방이 -55%로 깊다. 그래서 ETF 대비 우위는 기준 시나리오에서만 근소하다. 동종사 무라타는 영업이익률이 더 높고 MLCC 순수 노출이다. 삼성전기는 FC-BGA라는 두 번째 공급 부족 품목이 있다는 점이 차별점이다.\",\n \"status\": \"CONDITIONAL\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\"text\": \"3분기 말 순현금/순부채 확인. 언론 보도는 현금 4조 1,137억, 차입금 3조 4,263억이면서 순차입금비율 9.12%라고 해 서로 맞지 않는다. 희석 주식 수(보통주와 우선주)도 DART 3분기 분기보고서로 확인해야 한다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2026-12-31\"},\n  {\"text\": \"FY2026 결산 배당(DPS)과 주주환원 정책 확인\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2027-01-31\"},\n  {\"text\": \"2027년 MLCC 매출에서 장기계약 비중이 50%를 넘고 계약 단가가 유지되는지\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-07-31\"},\n  {\"text\": \"FC-BGA 신규 설비(세종·베트남·부산)가 2027년에 단계적으로 양산에 들어가는지, 2028년 매출이 본격화되는지\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-12-31\"},\n  {\"text\": \"미국 AI 데이터센터 규제나 빅테크 설비투자 가이던스가 하향되는지\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-02-28\"}\n ],\n \"cluster\": \"AI_DATACENTER_COMPONENTS\",\n \"horizon\": \"12M (2027-12 기간 말, FY2028 NTM 평가)\",\n \"validUntil\": \"2027-01-31\",\n \"nextEvent\": {\"date\": \"2027-01-28\", \"event\": \"2026년 4분기 실적 발표(예상일, 미확정)\"},\n \"sources\": [\n  {\"title\": \"삼성전기, 2026년 3분기 경영실적\", \"url\": \"https://www.samsungsem.com/kr/newsroom/news/view.do?id=10627\", \"publisher\": \"삼성전기\", \"published\": \"2026-10-28\", \"accessed\": \"2026-12-10\", \"primary\": true},\n  {\"title\": \"삼성전기 2026년 3분기 실적발표 컨퍼런스콜 전문\", \"url\": \"https://www.thelec.kr/news/articleView.html?idxno=64447\", \"publisher\": \"디일렉\", \"published\": \"2026-10-28\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"Samsung Electro-Mechanics Q3 Operating Profit Jumps 166% on AI Demand\", \"url\": \"https://en.sedaily.com/finance/2026/10/28/samsung-electro-mechanics-q3-operating-profit-jumps-166\", \"publisher\": \"Seoul Economic Daily\", \"published\": \"2026-10-28\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"삼성전기, MLCC·FCBGA 폭발적 수요 지속...목표가 300만원 -KB證\", \"url\": \"https://www.fnnews.com/news/202611021903560750\", \"publisher\": \"파이낸셜뉴스\", \"published\": \"2026-11-03\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"삼성전기, 5개월 반만에 100만원선 붕괴…증권가 목표주가는 300만원\", \"url\": \"https://biz.heraldcorp.com/article/10926831\", \"publisher\": \"헤럴드경제\", \"published\": \"2026-11-05\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"삼성전기 주가 62% 급락…삼성전자·SK하이닉스보다 낙폭 컸다\", \"url\": \"https://view.asiae.co.kr/article/2026111511094655140\", \"publisher\": \"아시아경제\", \"published\": \"2026-11-15\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"[리포트 브리핑]삼성전기, '2027년 전망' 목표가 2,000,000원 - 하나증권\", \"url\": \"https://www.newspim.com/news/view/20261123000142\", \"publisher\": \"뉴스핌\", \"published\": \"2026-11-23\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"[IB토마토]삼성전기, 번 돈보다 빠른 AI 투자…선수금·차입으로 메운 자금\", \"url\": \"http://www.newstomato.com/ReadNews.aspx?no=1321597\", \"publisher\": \"뉴스토마토\", \"published\": \"2026-11-24\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"최근 5거래일 삼성전기 주가 변동성 확대\", \"url\": \"https://www.joongangenews.com/news/articleView.html?idxno=569033\", \"publisher\": \"중앙이코노미뉴스\", \"published\": \"2026-12-05\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"삼성전기 94만6,000원…3분기 최대 실적 이후 주가 조정\", \"url\": \"https://www.job-post.co.kr/news/articleView.html?idxno=244091\", \"publisher\": \"잡포스트\", \"published\": \"2026-12-09\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"[종목분석] 삼성전기 목표주가 105만~300만원 가른 2027년 이익 전망\", \"url\": \"https://www.topstarnews.net/news/articleView.html?idxno=16130794\", \"publisher\": \"톱스타뉴스\", \"published\": \"2026-07-10\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"Murata Manufacturing Raises Full-Year Guidance, to Spend ¥1 Trillion Over Five Years Expanding MLCC Capacity\", \"url\": \"https://finance.biggo.com/news/3f921620-c799-4449-a236-8857d5f49d83\", \"publisher\": \"BigGo Finance\", \"published\": \"2026-10-30\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"코스피 ‘역대급 저평가’라지만 ‘박스피’ 벗어날 동력이 없다\", \"url\": \"https://biz.heraldcorp.com/article/10938464\", \"publisher\": \"헤럴드경제\", \"published\": \"2026-11-16\", \"accessed\": \"2026-12-10\", \"primary\": false}\n ],\n \"uncertainty\": \"(1) FY2027·FY2028 EPS는 증권사 영업이익 추정치에 내가 가정한 순이익 전환율 0.72(3분기 실적 0.68)와 희석 주식 수 7,670만 주(보통주 약 7,469만 주는 시가총액÷주가로 역산, 우선주는 추정)를 적용해 계산했다. 증권사 EPS 원문과 FnGuide 컨센서스는 확인하지 못했다. (2) 순현금/순부채는 보도 수치끼리 맞지 않아 확인하지 못했다. (3) FY2026 배당은 확인하지 못해 FY2025 DPS 2,350원을 썼다. (4) 과거 forward PER 범위(10~25배)와 과거 정점 이익률(약 14~15%)은 원천으로 확인하지 못한 분석가 가정이다. (5) KODEX 200의 12개월 기대수익 약 10%는 가정이다. 코스피 선행 PER 3.75배는 기사 자체가 오류 가능성을 지적했다. (6) 52주 최고가가 원천마다 241.7만 원과 227만 원(장중)으로 다르다. (7) 무라타 P/E를 확인하지 못해 동종사 비교는 이익률 중심이다. (8) KB의 12월 1일 보고서(약세 180만 원 등)는 원문을 확인하지 못해 쓰지 않았다.\",\n \"changesVsPrior\": \"이전 논거는 없다(priorThesis null). 이전 결정은 GROUP_ONLY였다. 이번 분석에서는 직접 보유를 축소 비중 조건부(CONDITIONAL)로 판단한다. 기준 시나리오가 ETF 기준선을 근소하게 넘지만 약세 하방이 깊고, 순현금과 주식 수 확인이 남았기 때문이다.\",\n \"discovery\": {\"routes\": [\"KR_MOMENTUM\"], \"whyDiscovered\": \"12-1 수익률 +376%로 시장과 산업 모두에서 1위 백분위다. 이 숫자는 2025년 말 약 20만 원대(연초 27만 원)에서 2026년 6월 최고 227만 원까지 오른 랠리가 대부분이다. 이후 11월 저점까지 -62~-66% 급락한 구간이 측정 창 안에 섞여 있다. 따라서 현재 추세가 아니라, 이미 지나간 재평가와 그 반락을 합친 값이다. 회계상 일회성 이익은 없다. 3분기 이익은 사업부 매출 증가와 단가 인상에서 나온 경상 이익이다. 정량 순위는 분석할 이유일 뿐 매수 이유가 아니다.\"},\n \"knowledgeApplied\": [\n  {\"id\": \"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"OCF/P 3.6%, E/P 1.8%, B/M 0.15로 후행 기준으로는 비싸다. 코덱스의 PRICE_REQUIRED_OPERATING_CASH를 적용해 FCF에서 선수금 유입 3,834억을 빼니 9개월 FCF가 4,970억에서 1,136억으로 줄었다. 그 결과 주주에게 돌아가는 현금 평가를 낮추고 순현금을 0 또는 순부채로 잡았다. 현재가가 요구하는 이익(FY2027 영업이익 약 4.8조, 21배)을 currentImplied에 명시했다. 기준 시나리오의 배수(20배)는 현재(21.4배)보다 낮게 잡아 배수 확대가 들어가지 않게 했다. 산업 안에서 싼 종목을 고르는 용도로는 쓰지 않았다(#406 범위).\"},\n  {\"id\": \"PROFITABILITY_LEVEL_AND_PERSISTENCE\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"현재 이익 수준을 미래 수준으로 보지 않았다. 장기계약→매출→마진→현금→주주로 이어지는 연결 고리를 보니 현금→주주 단계가 끊겨 있다(설비투자가 영업현금흐름의 76%). 2027년 이익률 25% 전망은 과거 정점을 넘는 경기 고점으로 보고 cyclePosition을 ABOVE_MID로 정했다. 약세 시나리오에는 영업이익 3.0조와 16배를 넣었다. 과거 중간값 이익률로 기계적으로 정상화하지는 않았다(#410 실패조건). AI 탑재량 증가라는 구조 변화를 인정해 기준 시나리오에서는 이익 성장을 유지했다.\"},\n  {\"id\": \"PRICE_MOMENTUM_12_1\", \"effect\": \"NOT_DECISIVE\", \"how\": \"12-1 수익률은 1위 백분위다. 하지만 측정 창 안에서 6월 이후 -60%대 급반전이 이미 일어났다. 이는 실패조건 '급반전 시 모멘텀 붕괴'에 해당한다. 한국 모멘텀은 순투자 가능성이 검증되지 않았다(netInvestableValidated KR no). 그래서 비중이나 시나리오 숫자에는 반영하지 않았다. 다만 '가격이 공시보다 먼저 안다'는 관점(PRICE_LEADS_DISCLOSURE)에서, 실적이 상향되는 중에도 가격이 떨어진 것을 AI 설비투자 둔화 위험의 반대 증거로 읽고 약세 시나리오에 반영했다.\"},\n  {\"id\": \"SCENARIO_VALUATION_BY_AGENT\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"기준 시나리오는 기대값이 아니라 하나의 경로로 제시했다. 배수 확대 없이(20배 < 현재 21.4배) 이익만으로 +13%가 나온다. 순현금·주식 수·배당 같은 공개 사실이 확인되지 않아 SUPPORT가 아닌 CONDITIONAL로 두고 축소 비중으로 제한했다. 2차 언론 보도의 수치 불일치(순현금)는 공시로 확인할 조건으로 남겼다.\"}\n ],\n \"valueWithoutRerating\": \"오늘의 배수 21.4배(FY2027 기준)를 2027년 말 FY2028 기준 이익에 그대로 적용하면, 기준 시나리오 EPS 54,446원 × 21.4배 ≈ 116.5만 원이다. 배당을 더하면 총수익은 약 +21%로, 가정한 ETF 기준선(약 10%)을 넘는다. 기준 시나리오의 20배를 적용해도 +13%다. 그러나 FY2028 영업이익이 약 5.4조에 못 미치면 21배를 유지하더라도 ETF 기준선에 미달한다. 2028년이 이익 정점으로 인식돼 배수가 15배로 내려가면 영업이익 7.5조가 필요하다. 결국 배수 확대 없이 이기는 길은 있지만, 공급 부족이 2028년까지 이어진다는 전제에 달려 있다.\",\n \"peerComparison\": \"무라타(FY3/2027 가이던스, 2026-10-30 상향): 매출 2.26조 엔, 영업이익 5,200억 엔으로 영업이익률 약 23.0%, 순이익 3,960억 엔이다. MLCC에 약 1조 엔(FY2026~2030)을 투자해 생산능력 2배를 계획한다. 삼성전기: 3분기 영업이익률 18.4%, 9개월 누적 13.5%다. 같은 지표(연간 영업이익률)로 보면 무라타가 더 높다. 순수 MLCC 비중이 높고 저마진 카메라모듈이 없기 때문이다. 삼성전기가 나은 점은 MLCC와 FC-BGA라는 두 개의 공급 부족 품목을 함께 가진 유일한 회사라는 것(하나증권)이다. 그래서 2027년 영업이익 성장률(+100% 이상)이 무라타의 이번 회계연도(+85%)보다 높다. 무라타의 대규모 증설은 2028년 이후 삼성전기 MLCC 단가의 하방 위험이 된다. 무라타의 P/E는 확인하지 못해 배수는 비교하지 못했다.\"\n}",
+ "rawResponseSha256": "977c838ba8fdf0613a48889e23b71ace2fc26b6f3d0182d41370c483b2cc8cbd",
+ "runner": "claude-cli headless, web tools only, turns=26, reportedCostUsd=1.1074694",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-10T22:31:13+00:00",
+ "ticker": "009150.KS",
+ "valid": true
+}

@@ -1,0 +1,359 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "AI 모델 학습·추론 수요(OpenAI와 기업 고객)가 출발점이다. 이 수요가 GPU·데이터센터 용량 확보로 이어지고, Azure 소비 매출과 RPO가 커진다. 동시에 단기 자산 감가상각이 늘어 클라우드 총이익률이 낮아진다(68%→66%, 2분기 가이던스 약 65%). 결국 EPS 성장 속도는 매출 성장에서 감가상각 증가분을 뺀 값으로 정해진다. 주가는 이 EPS와 배수(금리 5%대, AI 수익성 신뢰도)로 결정된다. 현재 가장 큰 변수는 OpenAI다. OpenAI의 매출 둔화와 현금 소모 확대가 RPO 상당 부분의 이행 가능성 우려로 번지고 있다.",
+  "changesVsPrior": "이전 판단(priorThesis)이 없고, 패킷에 researchKnowledge·researchNotes도 없다(analysis-packet-v1-noknowledge). 첫 분석이라 비교할 변경 사항이 없다.",
+  "cluster": "US 메가캡 AI 하이퍼스케일러 / OpenAI 노출군(ORCL, NVDA 등과 상관)",
+  "conditions": [
+   {
+    "by": "2027-01-31",
+    "text": "FY27 2분기 실적에서 Azure 성장률이 가이던스(49–50%)를 크게 밑도는지, Cloud 총이익률이 약 65%를 지키는지 본다. 하방과 비중 판단의 재료이며 매수를 막는 조건은 아니다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "OpenAI의 자금 조달 결과와 Microsoft 컴퓨트 계약의 유지·축소 여부를 본다. 축소되면 약세 시나리오 쪽으로 무게를 옮긴다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-07-31",
+    "text": "FY27 하반기 설비투자 증가와 함께 회사채 발행이나 리스 확대 규모가 나오면 기간 말 순현금 가정을 다시 계산한다.",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 21.8,
+   "metric": "non-GAAP 희석 EPS(OpenAI 손익 제외)",
+   "metricPeriod": "NTM ≈ CY2027(FY27 하반기와 FY28 상반기). FY27 컨센서스 약 $20.0과 FY28 $24.26으로 추정",
+   "metricValue": 21.9,
+   "requiredToMatchEtf": "SPY의 연 약 10% 총수익(24개월 약 21%)과 맞추려면 2028-12 주가가 약 $569여야 한다(배당 $8.3 차감 후). 기간 말 배수 22배면 CY2029 EPS 약 $25.9, 즉 CY2027 대비 연 8.6% 성장이 필요하다. 배수가 S&P500 수준인 18배로 내려가면 약 $31.6(연 20% 성장)이 필요하다. QQQ나 SPMO 수준(연 12% 안팎)과 맞추려면 22배 기준 EPS 약 $27이 필요하다. 즉 배수만 유지되면 컨센서스 성장률(약 15%)의 절반 정도로도 ETF와 비슷한 수익이 난다. 핵심 위험은 배수 축소다."
+  },
+  "currentState": "FY27 1분기(2026-09 마감, 2026-10-28 발표) 실적은 다음과 같다. 매출 $92.3B(+19%), 영업이익 $45.9B(+21%), non-GAAP EPS $4.89(+18%), GAAP EPS $4.92. Azure +48%, Microsoft Cloud $63.9B(+30%), RPO $677B다. FCF는 $18.6B로 전년 $25.7B보다 줄었다. 2분기 가이던스는 매출 $96.0–97.1B, Azure 49–50%(고정환율), 설비투자 $50B 초과다. 주가는 11/4 최고가 $555.80에서 12/4 $450까지 내렸다가 12/8 $476.88로 마감했다. 하락의 주된 배경은 OpenAI 우려다. 12/3 WSJ 보도에 따르면 OpenAI 연환산 매출은 약 $50B로 9월 이후 정체했고, 올해 현금 소모 전망은 $45B로 늘었다. 10년물 국채 금리는 약 5.0%다(2차 출처).",
+  "cyclePosition": "ABOVE_MID: 영업이익률 약 50%는 역사적 최고 수준이다. 공급 부족(수요가 용량을 초과) 상태가 AI 컴퓨트 가격을 받쳐 준다. 반면 총이익률은 이미 감가상각 때문에 내려가는 중이다(68%→66%→약 65%). 그래서 이 마진이 그대로 유지된다고 가정하지 않았다. 기준 시나리오는 CY2029 영업이익률을 약 45–47%로 정상화하고 EPS를 연 15% 성장으로 두었다. 정점 마진에 과거 평균 배수(29배)를 곱하지 않았다.",
+  "dilutionAndReinvestment": "희석: 희석 주식 수 7.446B, 보통주 7.426B(2026-10-22 기준)로 차이가 약 0.3%다. 자사주 매입이 주식보상을 상쇄하는 수준이라 주식 수는 거의 그대로로 가정했다. 재투자: 2026년 설비투자는 약 $170B(금융리스 포함)다. 1분기는 $45.2B(현금 PP&E $39.4B + 리스)였고, 2분기는 $50B를 넘으며, FY27 하반기에 다시 늘어날 예정이다. 약 4분의 3이 수명이 짧은 GPU·CPU라서 감가상각이 빠르게 늘어난다. 1분기 영업현금흐름 $58.0B 중 FCF로 남은 것은 $18.6B다. 경영진은 FY27 FCF가 플러스로 유지된다고만 했다. Scotiabank는 FY28 FCF가 마이너스일 수 있다고 본다. 성장을 유지하려면 차입이나 리스를 늘려야 할 수 있다. 그래서 기준 시나리오의 기간 말 순현금은 0으로 두었다(현재 금융리스 제외 약 +$3.9/주).",
+  "evidenceSufficiency": "SUFFICIENT",
+  "expectationGap": "컨센서스는 FY28 EPS $24.26(+21%)을 기대하고 33명 전원이 매수 의견이다. 주가는 약 22배로 그보다 낮게 거래된다. 기대 차이의 핵심은 OpenAI 관련 RPO의 실현 여부다. 2025년 말에는 약 45%, FY26 4분기 기준 추정은 약 32%로 회사 공시가 아니다. 비OpenAI RPO 성장률은 약 25%다(FY26 4분기 콜). 따라서 OpenAI 분을 크게 깎아도 Azure 성장은 20%대 후반 이상 유지될 수 있다. 반대로 감가상각 증가 속도가 매출 성장을 앞지르면 컨센서스 EPS는 너무 높다.",
+  "falsifiers": [
+   {
+    "checkAt": "매 분기 실적(다음: 2027-01 말)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "Azure 및 기타 클라우드 서비스 매출 성장률(전년 대비, 고정환율)",
+    "observed": 48,
+    "observedDisclosedOn": "2026-10-28",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Microsoft 분기 실적 발표·콜",
+    "threshold": 35,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "Microsoft Cloud 총이익률",
+    "observed": 66,
+    "observedDisclosedOn": "2026-10-28",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Microsoft 분기 실적 발표·콜",
+    "threshold": 60,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "Commercial RPO 성장률(전년 대비)",
+    "observed": 73,
+    "observedDisclosedOn": "2026-10-28",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Microsoft 10-Q·실적 발표",
+    "threshold": 20,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "분기 FCF(영업현금흐름 − 현금 기준 PP&E 지출)",
+    "observed": 18.6,
+    "observedDisclosedOn": "2026-10-28",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Microsoft 현금흐름표(실적 발표·10-Q)",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "영업이익률(분기, GAAP 영업이익/매출)",
+    "observed": 49.8,
+    "observedDisclosedOn": "2026-10-28",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Microsoft 분기 실적 발표",
+    "threshold": 42,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": ">",
+    "id": "F6",
+    "metric": "희석 가중평균 주식 수",
+    "observed": 7.446,
+    "observedDisclosedOn": "2026-10-28",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Microsoft 10-Q",
+    "threshold": 7.55,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "bn shares"
+   }
+  ],
+  "horizon": "24개월(2028-12 종료, CY2029 NTM EPS로 가치평가)",
+  "horizonView": {
+   "12": "FY27 하반기에 늘어나는 설비투자와 공급 제약 해소가 Azure 매출로 이어지는지 확인할 수 있다. 다만 감가상각이 먼저 늘어 마진 압박이 최대가 되는 구간과 겹친다. 기준 경로에서도 배수 회복은 불확실하다.",
+   "24": "최적 기간이다. 2026–2027년 설비투자가 매출과 감가상각에 모두 반영되고, OpenAI 계약의 이행 여부가 드러난다. 2028-12 시점의 CY2029 EPS로 가치를 매길 수 있다. 기준 시나리오는 약 +36%(연 약 16%)로 SPY의 예상 수익보다 높다. 약세 시나리오는 -21%다.",
+   "36": "AI 인프라 투자 사이클에서 회수가 시작되는 시기에 해당한다. GPU 교체 주기(수명 짧은 자산)에 맞춰 재투자가 한 번 더 필요해, FCF 전환율 개선은 아직 불확실하다.",
+   "6": "6개월 안의 주가는 2027-01 말(FY27 2분기)과 2027-04 말 실적의 Azure 성장률(가이던스 49–50%), 설비투자·차입 발표, OpenAI 자금 조달 뉴스에 좌우된다. 이벤트 영향이 커서 경제적 가치가 실현되기에는 짧다. 2026년 1월·4월에는 실적이 예상을 넘었는데도 주가가 -9.8%, -5.0% 반응한 전례가 있다.",
+   "60": "M365·Azure의 구조적 해자와 AI 플랫폼 지위가 유지되면 EPS 연 12–15% 복리가 가능하다. 다만 AI 컴퓨트가 범용 상품이 되는지, 규제(AI 법안, 반독점)가 어떻게 되는지가 중요해지고, 지금 추정의 신뢰도는 낮다."
+  },
+  "industryMethod": "GENERIC를 적용했다. 대형 플랫폼 소프트웨어와 하이퍼스케일 클라우드를 합친 기업이므로 non-GAAP 희석 EPS(OpenAI 투자손익 제외)에 forward P/E를 곱했다. 배당은 따로 더했다. 설비투자 부담은 forward EPS 안의 감가상각 증가(이익 쪽)와 FCF·순현금 변화(현금 쪽)로 함께 반영했다. 일률 DCF는 쓰지 않았다.",
+  "industryStructure": "하이퍼스케일 클라우드는 AWS·Azure·GCP 3강 과점이다. 오라클과 GPU 전문 클라우드(neocloud)가 AI 컴퓨트 시장에 새로 들어왔다. 진입 장벽은 자본 규모, 전력·부지, 기업 고객과의 관계다. 생산성 소프트웨어는 M365가 사실상 표준이고 전환 비용이 높다. AI 컴퓨트는 공급 제약이 있는 동안 가격 결정력이 있다. 다만 장기적으로 범용 상품이 될 위험이 있다. 대형 고객 하나(OpenAI)에 대한 집중도도 높다.",
+  "mechanism": "수익원은 세 가지다. ① Azure 인프라·AI 컴퓨트 사용료다. FY27 1분기 Azure 매출은 $33.2B로 48% 늘었다. ② M365·Copilot 같은 좌석당 구독이다. ③ Windows·게임·검색이다. AI 수요가 Azure 컴퓨트 소비와 Copilot 좌석 판매로 바뀐다. 장기 계약은 commercial RPO $677B(+73%)로 쌓였다. 영업이익률은 약 50%, Microsoft Cloud 총이익률은 66%다. 이익은 대부분 배당·자사주 매입보다 설비투자에 재투자된다. 1분기 설비투자는 금융리스 포함 $45.2B였다.",
+  "name": "Microsoft Corporation",
+  "nextEvent": {
+   "date": "2027-01-26",
+   "event": "FY27 2분기(2026-12 분기) 실적 발표. 날짜는 2차 출처 예상치이며 회사 미확정. Azure 가이던스 49–50%, 설비투자 $50B 초과 확인."
+  },
+  "priceRef": {
+   "close": 476.88,
+   "currency": "USD",
+   "date": "2026-12-08"
+  },
+  "priceRequires": "현재 가격은 대략 다음을 반영한다. CY2027 EPS 약 $21.9에 21.8배이고, 그 뒤 EPS 성장은 한 자릿수 후반에서 10% 초반, 배수는 유지. 과거 5년 평균 29배나 최근 1년 평균 24배보다 낮다. 시장은 일부를 할인하고 있다: OpenAI 계약 이행 위험, 감가상각 급증에 따른 마진 하락, 높은 금리.",
+  "risks": [
+   "OpenAI 집중 위험: RPO의 상당 부분(2025년 말 추정 약 45%, 최근 추정 약 32%, 회사 미공시)이 OpenAI 몫이다. OpenAI 매출이 정체하고(약 $50B 연환산, 목표 대비 약 20% 미달 보도) 현금 소모가 $45B로 늘면 계약이 축소되거나 이행이 미뤄질 수 있다.",
+   "감가상각 부담: 2026년 설비투자 약 $170B, 그중 약 75%가 수명 짧은 자산이라 2027–2028년 감가상각이 급증하고 마진이 낮아질 수 있다.",
+   "FCF 감소와 차입 가능성: 1분기 FCF는 $18.6B로 전년 $25.7B보다 줄었다. FY28 FCF가 마이너스일 수 있다는 전망도 있다.",
+   "금리: 10년물 약 5.0%이고 연준 인상이 예상된다는 보도가 있다(2차 출처). 장기 성장주 배수에 하방 압력이다.",
+   "AI 컴퓨트가 범용 상품이 되고 neocloud·오라클과 경쟁하면서 가격이 떨어질 수 있다.",
+   "Windows OEM·기기 매출 급감(2분기 가이던스 30%대 중반 감소)과 Devices and Consumer 부문 역성장.",
+   "AI 규제(회사가 직접 연방 법안을 제안)와 반독점 위험.",
+   "실적 발표 때 변동성이 크다: 2026년 1월 -9.8%, 4월 -5.0%."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "OpenAI가 자금 조달 실패나 계약 축소로 RPO 상당 부분을 이행하지 못한다. 그 결과 Azure 성장률이 2028년에 20%대 초반까지 떨어진다. 이미 산 GPU의 감가상각은 그대로 남아 Cloud 총이익률이 60% 아래로, 영업이익률이 40% 안팎으로 내려간다. CY2029 EPS는 CY2027과 비슷한 $22다. 설비투자 일부를 차입으로 조달해 순현금은 -$6/주가 된다. 배당 인상률은 낮다.",
+    "cumulativeDistributionsPerShare": 8.0,
+    "horizonMonths": 24,
+    "impliedPrice": 368.0,
+    "impliedTotalReturn": -0.2115,
+    "metric": "non-GAAP 희석 EPS",
+    "metricPeriod": "NTM 2029-01~12 (CY2029)",
+    "metricValue": 22.0,
+    "multiple": 17,
+    "multipleBasis": "S&P500 forward P/E 17.7(2026-11-05 FactSet) 수준까지 내려가는 경우다. 3월 저점 부근 실제 forward 22배와 52주 저점 $349.20(약 19–20배 추정)보다 낮다. AI 투자 회수 실패와 금리 5% 이상이 겹치는 경우를 가정했다.",
+    "name": "bear",
+    "netCashPerShare": -6.0
+   },
+   {
+    "assumptions": "Azure는 2027년에 40%대, 2028년에 30%대 초반을 유지한다(공급 제약 해소 + 비OpenAI RPO 약 25% 성장). Copilot 유료 전환이 M365 성장률 10%대 후반을 받쳐 준다. 영업이익률은 45–47%로 정상화된다. CY2029 EPS는 $29.0으로 CY2027 대비 연 15% 성장이며, FY28 컨센서스 $24.26의 연장선이다. 주식 수는 유지된다. 배당은 매년 9월 8% 인상(2027-12 지급분부터 $1.06, 2028-12 지급분 $1.14)하고, 2027-03부터 2028-12까지 8회 지급한다(2026-12-10 지급분은 권리락 지나 제외). FCF는 배당과 설비투자에 쓰여 순현금은 약 0이 된다.",
+    "cumulativeDistributionsPerShare": 8.32,
+    "horizonMonths": 24,
+    "impliedPrice": 638.0,
+    "impliedTotalReturn": 0.3553,
+    "metric": "non-GAAP 희석 EPS",
+    "metricPeriod": "NTM 2029-01~12 (CY2029)",
+    "metricValue": 29.0,
+    "multiple": 22,
+    "multipleBasis": "현재 NTM 배수(약 21.8배)를 유지한다. 최근 1년 평균 forward 24배와 5년 평균 29배보다 낮다. 10년물 금리 약 5%와 설비투자 강도를 반영했다. S&P500 17.7배 대비 약 25% 프리미엄으로, 2018–2024년의 40–60%보다 좁다.",
+    "name": "base",
+    "netCashPerShare": 0.0
+   },
+   {
+    "assumptions": "OpenAI가 자금을 안정적으로 조달하고 다른 AI 랩과 기업의 추론 수요도 커진다. Azure 40% 이상 성장이 2028년까지 이어진다. Copilot·에이전트 매출이 크게 늘고, 설비투자 증가율이 2028년부터 둔화되어 FCF가 회복된다. 영업이익률은 약 48%를 유지한다. CY2029 EPS는 $33(연 23% 성장)이다.",
+    "cumulativeDistributionsPerShare": 8.4,
+    "horizonMonths": 24,
+    "impliedPrice": 894.0,
+    "impliedTotalReturn": 0.8923,
+    "metric": "non-GAAP 희석 EPS",
+    "metricPeriod": "NTM 2029-01~12 (CY2029)",
+    "metricValue": 33.0,
+    "multiple": 27,
+    "multipleBasis": "최근 1년 평균 24배와 5년 평균 29배 사이다. 2026-10 실적 직후 forward 26.9배와 Scotiabank 목표 기준(CY2027 25배)을 참고했다. AI 수익화가 확인되고 설비투자 증가율이 둔화되면 다시 매겨질 수 있는 수준이다.",
+    "name": "bull",
+    "netCashPerShare": 3.0
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 40.8,
+   "basis": "1분기 주주환원은 $10.2B다(회사 발표). 이 중 배당은 현재 분기 주당 $0.98 × 7.426B주 × 4 ≈ $29.1B이고, 나머지가 자사주 매입이다. 자사주 매입은 주로 주식보상 희석을 상쇄해, 희석 주식 수(7.446B)와 보통주(7.426B) 차이는 약 0.3%에 그친다.",
+   "metric": "배당과 자사주 매입 합계(FY27 1분기 × 4로 연환산)",
+   "unit": "USD bn"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-28",
+    "publisher": "Microsoft Investor Relations",
+    "title": "Microsoft FY27 Q1 Earnings Press Release & Financial Statements",
+    "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-28",
+    "publisher": "Microsoft (via Quartr/Fortune)",
+    "title": "Microsoft Form 10-Q, quarter ended September 30, 2026 (검색 발췌로만 확인)",
+    "url": "https://fortune.com/company-assets/1861/quartr/quarterly-report-10-q-b83fadbee72a3cff0f585b9443c0657c-2026-10-28-20-08-50.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-09-15",
+    "publisher": "Microsoft News",
+    "title": "Microsoft announces quarterly dividend increase",
+    "url": "https://news.microsoft.com/source/2026/09/15/microsoft-announces-quarterly-dividend-increase-7/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10 (정확일 미확인)",
+    "publisher": "DataStudios",
+    "title": "Microsoft Q1 FY27 results: Azure 48%, capex $45.2B, $677B backlog",
+    "url": "https://www.datastudios.org/post/microsoft-q1-fy27-results-azure-48-percent-33-2-billion-capex-45-2-billion"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-29 (추정)",
+    "publisher": "TradingKey",
+    "title": "Microsoft (MSFT) FY2027 Q1 Earnings Call: Azure Growth Reaches 48%",
+    "url": "https://www.tradingkey.com/news/transcripts/262249601-tradingkey"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-29",
+    "publisher": "Investing.com",
+    "title": "Microsoft earnings analysis: questions answered and next catalysts",
+    "url": "https://uk.investing.com/news/stock-market-news/microsoft-earnings-analysis-questions-answered-and-next-catalysts-93CH-4942983"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "Yahoo Finance / The Motley Fool",
+    "title": "Opinion: Microsoft Is 19% Below Its High. 23x Fiscal 2028 Earnings Would Take It Back to $556",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/opinion-microsoft-19-below-high-165314888.html"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "Gotrade",
+    "title": "Microsoft Stock (MSFT) Rises 4.0% After AI Safety Proposal (Dec 8)",
+    "url": "https://www.heygotrade.com/en/news/microsoft-msft-stock-news-december-9-2026/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-07",
+    "publisher": "Journal Arta",
+    "title": "Microsoft (MSFT) Stock Latest: Slides 3.66% on Friday, Down 16% in a Month",
+    "url": "https://journalarta.com/en/2026/12/07/microsoft-msft-stock-latest-slides-3-66-on-friday-down-16-in-a-month/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-03-25",
+    "publisher": "Investing.com",
+    "title": "Microsoft Valuation Looks Disconnected From Growth, Margins, and Cash Flow",
+    "url": "https://www.investing.com/analysis/microsoft-valuation-looks-disconnected-from-growth-margins-and-cash-flow-200677270"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-06",
+    "publisher": "FactSet",
+    "title": "Lowest forward 12-month P/E ratio for the S&P 500 in more than 3 years",
+    "url": "https://insight.factset.com/lowest-forward-12-month-p/e-ratio-for-the-sp-500-in-more-than-3-years"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-07 또는 2026-08 (정확일 미확인)",
+    "publisher": "Webull",
+    "title": "Microsoft's Backlog Just Hit $678B — Almost a Third Traces to a Single Customer",
+    "url": "https://www.webull.com/news/15317720163771392"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-08-07",
+    "publisher": "The Motley Fool",
+    "title": "Microsoft (MSFT) Q4 2026 Earnings Call Transcript",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/08/07/microsoft-msft-q4-2026-earnings-call-transcript/"
+   }
+  ],
+  "status": "SUPPORT",
+  "strengtheners": [
+   "Azure 성장률이 2분기 가이던스 49–50%를 맞추거나 넘고, 경영진이 FY27 하반기 공급 확대에 따른 추가 가속을 확인한다.",
+   "회사가 비OpenAI RPO 성장률이나 OpenAI 비중을 공시하고, 집중도가 낮아진다.",
+   "OpenAI가 대규모 자금을 조달하거나 Microsoft와 맺은 컴퓨트 계약을 재확인해, 이행 위험이 줄어든다.",
+   "Copilot 유료 좌석 수를 다시 공시하고 M365 ARPU가 오른다.",
+   "설비투자 증가율이 둔화되는데도 Azure 성장이 유지되어 FCF 전환율이 회복된다.",
+   "배수(약 22배)가 과거 평균(24–29배)보다 낮아 실적이 확인되면 재평가 여지가 있다."
+  ],
+  "structuralVsCyclical": "구독형 소프트웨어(M365, Dynamics, LinkedIn)와 기업 IT 예산은 구조적으로 성장하고 경기 민감도가 낮다. 반면 AI 인프라 투자는 일종의 설비투자 사이클이다. 지금은 투자 정점 구간으로 보인다(2026년 설비투자 약 $170B). 회수 속도가 OpenAI 같은 AI 랩의 자금 조달 능력에 달려 있어 경기·신용 사이클을 탄다. Windows OEM·기기는 경기와 PC 교체 주기에 따라 움직인다(2분기 가이던스: 30%대 중반 감소).",
+  "ticker": "MSFT",
+  "uncertainty": "① 기준가는 2026-12-08 종가 $476.88이다. 12-09 장중 $457.89 보도가 있었으나 교차 확인을 못 했고 종가도 아니어서 쓰지 않았다. ② forward EPS는 2차 집계 사이트 컨센서스다. FY27은 $19.74–20.08, FY28은 $23.63–24.26으로 출처마다 다르다. CY2027 NTM $21.9는 이를 반기로 나눈 추정치다. CY2029(FY29–FY30) 컨센서스는 확인하지 못해 시나리오 EPS는 분석가 가정이다. ③ 순현금: 현금·단기투자 $64.5B에서 장기부채 $31.09B와 유동성 장기부채 $4.39B를 빼 약 $29B(약 $3.9/주)로 계산했다. 부채 수치는 10-Q 검색 발췌로만 봤고 원문 전체는 열람하지 못했다. 금융리스 부채(규모 상당, 금액 미확인)는 순현금에 넣지 않았다. 리스 비용이 EPS의 감가상각·이자에 이미 들어 있기 때문이다. 다만 부채 성격이므로 EV 기준으로 보면 순부채일 수 있다. ④ OpenAI의 RPO 비중은 회사가 공시하지 않았다. 45%와 32%는 2차 추정이다. OpenAI 매출과 현금 소모 수치는 WSJ·The Information 보도를 2차 인용한 것이다. ⑤ 1분기 주주환원은 보도자료 헤드라인 $10.2B와 현금흐름표 합계(약 $11.1B, 2차 정리)가 다르다. ⑥ 1분기 금융리스는 $5.8B(차감 추정)와 $7.4B(콜 요약)로 출처마다 다르다. ⑦ 10년물 5.01%와 연준 인상 예상은 단일 2차 출처다. ⑧ SPY·QQQ·SPMO 안의 MSFT 정확한 비중과 ETF 기대수익률(연 약 10%)은 확인하지 않은 가정이다. ⑨ 세그먼트 명칭(Agents and Infra / Devices and Consumer)은 보도자료 표기를 그대로 따랐다.",
+  "validUntil": "2027-01-31",
+  "versusAlternatives": "룩스루: MSFT는 SPY에서 약 6%, QQQ에서 약 8–9%를 차지하는 상위 종목이다(정확한 비중은 이번에 확인하지 못함). SPMO(모멘텀)는 최근 1개월 -16% 하락으로 다음 리밸런싱 때 MSFT 비중이 줄 가능성이 있다. 이미 ETF를 보유하고 있다면 직접 보유는 AI 인프라와 OpenAI 노출에 추가로 베팅하는 셈이다. ETF 대비: S&P500은 forward 17.7배인데 MSFT는 약 21.8배다. 프리미엄 약 25%는 2018–2024년 평균(40–60%)보다 좁고, MSFT의 EPS 성장 전망(약 15–20%)은 지수(한 자릿수 후반~10% 초반)보다 높다. 그래서 기준 시나리오는 SPY보다 연 5%p 안팎 초과 수익을 낸다. 하방은 단일 고객 집중과 설비투자 사이클 때문에 지수보다 크다(약세 -21%). 경쟁사 대비: Amazon(AWS)과 Alphabet(GCP)도 설비투자가 비슷하게 늘고 있다. MSFT의 차별점은 M365·Copilot이라는 소프트웨어 수익화 경로와 50% 영업이익률이다. 약점은 OpenAI 의존도가 가장 높다는 점이다. 오라클보다는 재무 여력과 사업 다변화가 확실히 낫다."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "industryMethod": "GENERIC",
+  "name": "MSFT",
+  "priceRef": null,
+  "region": "US",
+  "schema": "analysis-packet-v1-noknowledge",
+  "ticker": "MSFT",
+  "trigger": ""
+ },
+ "packetSha256": "307c4e1f60ee56fa4cef38d6f991968039ee726e56334c2a0cd14ffce467ef76",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\"ticker\":\"MSFT\",\"name\":\"Microsoft Corporation\",\"asOf\":\"2026-12-09\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-08\",\"close\":476.88,\"currency\":\"USD\"},\"industryMethod\":\"GENERIC를 적용했다. 대형 플랫폼 소프트웨어와 하이퍼스케일 클라우드를 합친 기업이므로 non-GAAP 희석 EPS(OpenAI 투자손익 제외)에 forward P/E를 곱했다. 배당은 따로 더했다. 설비투자 부담은 forward EPS 안의 감가상각 증가(이익 쪽)와 FCF·순현금 변화(현금 쪽)로 함께 반영했다. 일률 DCF는 쓰지 않았다.\",\"mechanism\":\"수익원은 세 가지다. ① Azure 인프라·AI 컴퓨트 사용료다. FY27 1분기 Azure 매출은 $33.2B로 48% 늘었다. ② M365·Copilot 같은 좌석당 구독이다. ③ Windows·게임·검색이다. AI 수요가 Azure 컴퓨트 소비와 Copilot 좌석 판매로 바뀐다. 장기 계약은 commercial RPO $677B(+73%)로 쌓였다. 영업이익률은 약 50%, Microsoft Cloud 총이익률은 66%다. 이익은 대부분 배당·자사주 매입보다 설비투자에 재투자된다. 1분기 설비투자는 금융리스 포함 $45.2B였다.\",\"chain\":\"AI 모델 학습·추론 수요(OpenAI와 기업 고객)가 출발점이다. 이 수요가 GPU·데이터센터 용량 확보로 이어지고, Azure 소비 매출과 RPO가 커진다. 동시에 단기 자산 감가상각이 늘어 클라우드 총이익률이 낮아진다(68%→66%, 2분기 가이던스 약 65%). 결국 EPS 성장 속도는 매출 성장에서 감가상각 증가분을 뺀 값으로 정해진다. 주가는 이 EPS와 배수(금리 5%대, AI 수익성 신뢰도)로 결정된다. 현재 가장 큰 변수는 OpenAI다. OpenAI의 매출 둔화와 현금 소모 확대가 RPO 상당 부분의 이행 가능성 우려로 번지고 있다.\",\"industryStructure\":\"하이퍼스케일 클라우드는 AWS·Azure·GCP 3강 과점이다. 오라클과 GPU 전문 클라우드(neocloud)가 AI 컴퓨트 시장에 새로 들어왔다. 진입 장벽은 자본 규모, 전력·부지, 기업 고객과의 관계다. 생산성 소프트웨어는 M365가 사실상 표준이고 전환 비용이 높다. AI 컴퓨트는 공급 제약이 있는 동안 가격 결정력이 있다. 다만 장기적으로 범용 상품이 될 위험이 있다. 대형 고객 하나(OpenAI)에 대한 집중도도 높다.\",\"structuralVsCyclical\":\"구독형 소프트웨어(M365, Dynamics, LinkedIn)와 기업 IT 예산은 구조적으로 성장하고 경기 민감도가 낮다. 반면 AI 인프라 투자는 일종의 설비투자 사이클이다. 지금은 투자 정점 구간으로 보인다(2026년 설비투자 약 $170B). 회수 속도가 OpenAI 같은 AI 랩의 자금 조달 능력에 달려 있어 경기·신용 사이클을 탄다. Windows OEM·기기는 경기와 PC 교체 주기에 따라 움직인다(2분기 가이던스: 30%대 중반 감소).\",\"currentState\":\"FY27 1분기(2026-09 마감, 2026-10-28 발표) 실적은 다음과 같다. 매출 $92.3B(+19%), 영업이익 $45.9B(+21%), non-GAAP EPS $4.89(+18%), GAAP EPS $4.92. Azure +48%, Microsoft Cloud $63.9B(+30%), RPO $677B다. FCF는 $18.6B로 전년 $25.7B보다 줄었다. 2분기 가이던스는 매출 $96.0–97.1B, Azure 49–50%(고정환율), 설비투자 $50B 초과다. 주가는 11/4 최고가 $555.80에서 12/4 $450까지 내렸다가 12/8 $476.88로 마감했다. 하락의 주된 배경은 OpenAI 우려다. 12/3 WSJ 보도에 따르면 OpenAI 연환산 매출은 약 $50B로 9월 이후 정체했고, 올해 현금 소모 전망은 $45B로 늘었다. 10년물 국채 금리는 약 5.0%다(2차 출처).\",\"shareholderCash\":{\"metric\":\"배당과 자사주 매입 합계(FY27 1분기 × 4로 연환산)\",\"annualValue\":40.8,\"unit\":\"USD bn\",\"basis\":\"1분기 주주환원은 $10.2B다(회사 발표). 이 중 배당은 현재 분기 주당 $0.98 × 7.426B주 × 4 ≈ $29.1B이고, 나머지가 자사주 매입이다. 자사주 매입은 주로 주식보상 희석을 상쇄해, 희석 주식 수(7.446B)와 보통주(7.426B) 차이는 약 0.3%에 그친다.\"},\"currentImplied\":{\"metric\":\"non-GAAP 희석 EPS(OpenAI 손익 제외)\",\"metricPeriod\":\"NTM ≈ CY2027(FY27 하반기와 FY28 상반기). FY27 컨센서스 약 $20.0과 FY28 $24.26으로 추정\",\"metricValue\":21.9,\"impliedMultiple\":21.8,\"requiredToMatchEtf\":\"SPY의 연 약 10% 총수익(24개월 약 21%)과 맞추려면 2028-12 주가가 약 $569여야 한다(배당 $8.3 차감 후). 기간 말 배수 22배면 CY2029 EPS 약 $25.9, 즉 CY2027 대비 연 8.6% 성장이 필요하다. 배수가 S&P500 수준인 18배로 내려가면 약 $31.6(연 20% 성장)이 필요하다. QQQ나 SPMO 수준(연 12% 안팎)과 맞추려면 22배 기준 EPS 약 $27이 필요하다. 즉 배수만 유지되면 컨센서스 성장률(약 15%)의 절반 정도로도 ETF와 비슷한 수익이 난다. 핵심 위험은 배수 축소다.\"},\"priceRequires\":\"현재 가격은 대략 다음을 반영한다. CY2027 EPS 약 $21.9에 21.8배이고, 그 뒤 EPS 성장은 한 자릿수 후반에서 10% 초반, 배수는 유지. 과거 5년 평균 29배나 최근 1년 평균 24배보다 낮다. 시장은 일부를 할인하고 있다: OpenAI 계약 이행 위험, 감가상각 급증에 따른 마진 하락, 높은 금리.\",\"expectationGap\":\"컨센서스는 FY28 EPS $24.26(+21%)을 기대하고 33명 전원이 매수 의견이다. 주가는 약 22배로 그보다 낮게 거래된다. 기대 차이의 핵심은 OpenAI 관련 RPO의 실현 여부다. 2025년 말에는 약 45%, FY26 4분기 기준 추정은 약 32%로 회사 공시가 아니다. 비OpenAI RPO 성장률은 약 25%다(FY26 4분기 콜). 따라서 OpenAI 분을 크게 깎아도 Azure 성장은 20%대 후반 이상 유지될 수 있다. 반대로 감가상각 증가 속도가 매출 성장을 앞지르면 컨센서스 EPS는 너무 높다.\",\"cyclePosition\":\"ABOVE_MID: 영업이익률 약 50%는 역사적 최고 수준이다. 공급 부족(수요가 용량을 초과) 상태가 AI 컴퓨트 가격을 받쳐 준다. 반면 총이익률은 이미 감가상각 때문에 내려가는 중이다(68%→66%→약 65%). 그래서 이 마진이 그대로 유지된다고 가정하지 않았다. 기준 시나리오는 CY2029 영업이익률을 약 45–47%로 정상화하고 EPS를 연 15% 성장으로 두었다. 정점 마진에 과거 평균 배수(29배)를 곱하지 않았다.\",\"dilutionAndReinvestment\":\"희석: 희석 주식 수 7.446B, 보통주 7.426B(2026-10-22 기준)로 차이가 약 0.3%다. 자사주 매입이 주식보상을 상쇄하는 수준이라 주식 수는 거의 그대로로 가정했다. 재투자: 2026년 설비투자는 약 $170B(금융리스 포함)다. 1분기는 $45.2B(현금 PP&E $39.4B + 리스)였고, 2분기는 $50B를 넘으며, FY27 하반기에 다시 늘어날 예정이다. 약 4분의 3이 수명이 짧은 GPU·CPU라서 감가상각이 빠르게 늘어난다. 1분기 영업현금흐름 $58.0B 중 FCF로 남은 것은 $18.6B다. 경영진은 FY27 FCF가 플러스로 유지된다고만 했다. Scotiabank는 FY28 FCF가 마이너스일 수 있다고 본다. 성장을 유지하려면 차입이나 리스를 늘려야 할 수 있다. 그래서 기준 시나리오의 기간 말 순현금은 0으로 두었다(현재 금융리스 제외 약 +$3.9/주).\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"non-GAAP 희석 EPS\",\"metricPeriod\":\"NTM 2029-01~12 (CY2029)\",\"metricValue\":22.0,\"multiple\":17,\"multipleBasis\":\"S&P500 forward P/E 17.7(2026-11-05 FactSet) 수준까지 내려가는 경우다. 3월 저점 부근 실제 forward 22배와 52주 저점 $349.20(약 19–20배 추정)보다 낮다. AI 투자 회수 실패와 금리 5% 이상이 겹치는 경우를 가정했다.\",\"netCashPerShare\":-6.0,\"cumulativeDistributionsPerShare\":8.0,\"impliedPrice\":368.0,\"impliedTotalReturn\":-0.2115,\"assumptions\":\"OpenAI가 자금 조달 실패나 계약 축소로 RPO 상당 부분을 이행하지 못한다. 그 결과 Azure 성장률이 2028년에 20%대 초반까지 떨어진다. 이미 산 GPU의 감가상각은 그대로 남아 Cloud 총이익률이 60% 아래로, 영업이익률이 40% 안팎으로 내려간다. CY2029 EPS는 CY2027과 비슷한 $22다. 설비투자 일부를 차입으로 조달해 순현금은 -$6/주가 된다. 배당 인상률은 낮다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"non-GAAP 희석 EPS\",\"metricPeriod\":\"NTM 2029-01~12 (CY2029)\",\"metricValue\":29.0,\"multiple\":22,\"multipleBasis\":\"현재 NTM 배수(약 21.8배)를 유지한다. 최근 1년 평균 forward 24배와 5년 평균 29배보다 낮다. 10년물 금리 약 5%와 설비투자 강도를 반영했다. S&P500 17.7배 대비 약 25% 프리미엄으로, 2018–2024년의 40–60%보다 좁다.\",\"netCashPerShare\":0.0,\"cumulativeDistributionsPerShare\":8.32,\"impliedPrice\":638.0,\"impliedTotalReturn\":0.3553,\"assumptions\":\"Azure는 2027년에 40%대, 2028년에 30%대 초반을 유지한다(공급 제약 해소 + 비OpenAI RPO 약 25% 성장). Copilot 유료 전환이 M365 성장률 10%대 후반을 받쳐 준다. 영업이익률은 45–47%로 정상화된다. CY2029 EPS는 $29.0으로 CY2027 대비 연 15% 성장이며, FY28 컨센서스 $24.26의 연장선이다. 주식 수는 유지된다. 배당은 매년 9월 8% 인상(2027-12 지급분부터 $1.06, 2028-12 지급분 $1.14)하고, 2027-03부터 2028-12까지 8회 지급한다(2026-12-10 지급분은 권리락 지나 제외). FCF는 배당과 설비투자에 쓰여 순현금은 약 0이 된다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"non-GAAP 희석 EPS\",\"metricPeriod\":\"NTM 2029-01~12 (CY2029)\",\"metricValue\":33.0,\"multiple\":27,\"multipleBasis\":\"최근 1년 평균 24배와 5년 평균 29배 사이다. 2026-10 실적 직후 forward 26.9배와 Scotiabank 목표 기준(CY2027 25배)을 참고했다. AI 수익화가 확인되고 설비투자 증가율이 둔화되면 다시 매겨질 수 있는 수준이다.\",\"netCashPerShare\":3.0,\"cumulativeDistributionsPerShare\":8.4,\"impliedPrice\":894.0,\"impliedTotalReturn\":0.8923,\"assumptions\":\"OpenAI가 자금을 안정적으로 조달하고 다른 AI 랩과 기업의 추론 수요도 커진다. Azure 40% 이상 성장이 2028년까지 이어진다. Copilot·에이전트 매출이 크게 늘고, 설비투자 증가율이 2028년부터 둔화되어 FCF가 회복된다. 영업이익률은 약 48%를 유지한다. CY2029 EPS는 $33(연 23% 성장)이다.\"}],\"horizonView\":{\"6\":\"6개월 안의 주가는 2027-01 말(FY27 2분기)과 2027-04 말 실적의 Azure 성장률(가이던스 49–50%), 설비투자·차입 발표, OpenAI 자금 조달 뉴스에 좌우된다. 이벤트 영향이 커서 경제적 가치가 실현되기에는 짧다. 2026년 1월·4월에는 실적이 예상을 넘었는데도 주가가 -9.8%, -5.0% 반응한 전례가 있다.\",\"12\":\"FY27 하반기에 늘어나는 설비투자와 공급 제약 해소가 Azure 매출로 이어지는지 확인할 수 있다. 다만 감가상각이 먼저 늘어 마진 압박이 최대가 되는 구간과 겹친다. 기준 경로에서도 배수 회복은 불확실하다.\",\"24\":\"최적 기간이다. 2026–2027년 설비투자가 매출과 감가상각에 모두 반영되고, OpenAI 계약의 이행 여부가 드러난다. 2028-12 시점의 CY2029 EPS로 가치를 매길 수 있다. 기준 시나리오는 약 +36%(연 약 16%)로 SPY의 예상 수익보다 높다. 약세 시나리오는 -21%다.\",\"36\":\"AI 인프라 투자 사이클에서 회수가 시작되는 시기에 해당한다. GPU 교체 주기(수명 짧은 자산)에 맞춰 재투자가 한 번 더 필요해, FCF 전환율 개선은 아직 불확실하다.\",\"60\":\"M365·Azure의 구조적 해자와 AI 플랫폼 지위가 유지되면 EPS 연 12–15% 복리가 가능하다. 다만 AI 컴퓨트가 범용 상품이 되는지, 규제(AI 법안, 반독점)가 어떻게 되는지가 중요해지고, 지금 추정의 신뢰도는 낮다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"Azure 및 기타 클라우드 서비스 매출 성장률(전년 대비, 고정환율)\",\"comparator\":\"<\",\"threshold\":35,\"unit\":\"%\",\"source\":\"Microsoft 분기 실적 발표·콜\",\"checkAt\":\"매 분기 실적(다음: 2027-01 말)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":48,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-28\"},{\"id\":\"F2\",\"metric\":\"Microsoft Cloud 총이익률\",\"comparator\":\"<\",\"threshold\":60,\"unit\":\"%\",\"source\":\"Microsoft 분기 실적 발표·콜\",\"checkAt\":\"매 분기 실적\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":66,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-28\"},{\"id\":\"F3\",\"metric\":\"Commercial RPO 성장률(전년 대비)\",\"comparator\":\"<\",\"threshold\":20,\"unit\":\"%\",\"source\":\"Microsoft 10-Q·실적 발표\",\"checkAt\":\"매 분기 실적\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":73,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-28\"},{\"id\":\"F4\",\"metric\":\"분기 FCF(영업현금흐름 − 현금 기준 PP&E 지출)\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"USD bn\",\"source\":\"Microsoft 현금흐름표(실적 발표·10-Q)\",\"checkAt\":\"매 분기 실적\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":18.6,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-28\"},{\"id\":\"F5\",\"metric\":\"영업이익률(분기, GAAP 영업이익/매출)\",\"comparator\":\"<\",\"threshold\":42,\"unit\":\"%\",\"source\":\"Microsoft 분기 실적 발표\",\"checkAt\":\"매 분기 실적\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":49.8,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-28\"},{\"id\":\"F6\",\"metric\":\"희석 가중평균 주식 수\",\"comparator\":\">\",\"threshold\":7.55,\"unit\":\"bn shares\",\"source\":\"Microsoft 10-Q\",\"checkAt\":\"매 분기 실적\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":7.446,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-28\"}],\"strengtheners\":[\"Azure 성장률이 2분기 가이던스 49–50%를 맞추거나 넘고, 경영진이 FY27 하반기 공급 확대에 따른 추가 가속을 확인한다.\",\"회사가 비OpenAI RPO 성장률이나 OpenAI 비중을 공시하고, 집중도가 낮아진다.\",\"OpenAI가 대규모 자금을 조달하거나 Microsoft와 맺은 컴퓨트 계약을 재확인해, 이행 위험이 줄어든다.\",\"Copilot 유료 좌석 수를 다시 공시하고 M365 ARPU가 오른다.\",\"설비투자 증가율이 둔화되는데도 Azure 성장이 유지되어 FCF 전환율이 회복된다.\",\"배수(약 22배)가 과거 평균(24–29배)보다 낮아 실적이 확인되면 재평가 여지가 있다.\"],\"risks\":[\"OpenAI 집중 위험: RPO의 상당 부분(2025년 말 추정 약 45%, 최근 추정 약 32%, 회사 미공시)이 OpenAI 몫이다. OpenAI 매출이 정체하고(약 $50B 연환산, 목표 대비 약 20% 미달 보도) 현금 소모가 $45B로 늘면 계약이 축소되거나 이행이 미뤄질 수 있다.\",\"감가상각 부담: 2026년 설비투자 약 $170B, 그중 약 75%가 수명 짧은 자산이라 2027–2028년 감가상각이 급증하고 마진이 낮아질 수 있다.\",\"FCF 감소와 차입 가능성: 1분기 FCF는 $18.6B로 전년 $25.7B보다 줄었다. FY28 FCF가 마이너스일 수 있다는 전망도 있다.\",\"금리: 10년물 약 5.0%이고 연준 인상이 예상된다는 보도가 있다(2차 출처). 장기 성장주 배수에 하방 압력이다.\",\"AI 컴퓨트가 범용 상품이 되고 neocloud·오라클과 경쟁하면서 가격이 떨어질 수 있다.\",\"Windows OEM·기기 매출 급감(2분기 가이던스 30%대 중반 감소)과 Devices and Consumer 부문 역성장.\",\"AI 규제(회사가 직접 연방 법안을 제안)와 반독점 위험.\",\"실적 발표 때 변동성이 크다: 2026년 1월 -9.8%, 4월 -5.0%.\"],\"versusAlternatives\":\"룩스루: MSFT는 SPY에서 약 6%, QQQ에서 약 8–9%를 차지하는 상위 종목이다(정확한 비중은 이번에 확인하지 못함). SPMO(모멘텀)는 최근 1개월 -16% 하락으로 다음 리밸런싱 때 MSFT 비중이 줄 가능성이 있다. 이미 ETF를 보유하고 있다면 직접 보유는 AI 인프라와 OpenAI 노출에 추가로 베팅하는 셈이다. ETF 대비: S&P500은 forward 17.7배인데 MSFT는 약 21.8배다. 프리미엄 약 25%는 2018–2024년 평균(40–60%)보다 좁고, MSFT의 EPS 성장 전망(약 15–20%)은 지수(한 자릿수 후반~10% 초반)보다 높다. 그래서 기준 시나리오는 SPY보다 연 5%p 안팎 초과 수익을 낸다. 하방은 단일 고객 집중과 설비투자 사이클 때문에 지수보다 크다(약세 -21%). 경쟁사 대비: Amazon(AWS)과 Alphabet(GCP)도 설비투자가 비슷하게 늘고 있다. MSFT의 차별점은 M365·Copilot이라는 소프트웨어 수익화 경로와 50% 영업이익률이다. 약점은 OpenAI 의존도가 가장 높다는 점이다. 오라클보다는 재무 여력과 사업 다변화가 확실히 낫다.\",\"status\":\"SUPPORT\",\"evidenceSufficiency\":\"SUFFICIENT\",\"conditions\":[{\"text\":\"FY27 2분기 실적에서 Azure 성장률이 가이던스(49–50%)를 크게 밑도는지, Cloud 총이익률이 약 65%를 지키는지 본다. 하방과 비중 판단의 재료이며 매수를 막는 조건은 아니다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-01-31\"},{\"text\":\"OpenAI의 자금 조달 결과와 Microsoft 컴퓨트 계약의 유지·축소 여부를 본다. 축소되면 약세 시나리오 쪽으로 무게를 옮긴다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"},{\"text\":\"FY27 하반기 설비투자 증가와 함께 회사채 발행이나 리스 확대 규모가 나오면 기간 말 순현금 가정을 다시 계산한다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-07-31\"}],\"cluster\":\"US 메가캡 AI 하이퍼스케일러 / OpenAI 노출군(ORCL, NVDA 등과 상관)\",\"horizon\":\"24개월(2028-12 종료, CY2029 NTM EPS로 가치평가)\",\"validUntil\":\"2027-01-31\",\"nextEvent\":{\"date\":\"2027-01-26\",\"event\":\"FY27 2분기(2026-12 분기) 실적 발표. 날짜는 2차 출처 예상치이며 회사 미확정. Azure 가이던스 49–50%, 설비투자 $50B 초과 확인.\"},\"sources\":[{\"title\":\"Microsoft FY27 Q1 Earnings Press Release & Financial Statements\",\"url\":\"https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast\",\"publisher\":\"Microsoft Investor Relations\",\"published\":\"2026-10-28\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Microsoft Form 10-Q, quarter ended September 30, 2026 (검색 발췌로만 확인)\",\"url\":\"https://fortune.com/company-assets/1861/quartr/quarterly-report-10-q-b83fadbee72a3cff0f585b9443c0657c-2026-10-28-20-08-50.pdf\",\"publisher\":\"Microsoft (via Quartr/Fortune)\",\"published\":\"2026-10-28\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Microsoft announces quarterly dividend increase\",\"url\":\"https://news.microsoft.com/source/2026/09/15/microsoft-announces-quarterly-dividend-increase-7/\",\"publisher\":\"Microsoft News\",\"published\":\"2026-09-15\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Microsoft Q1 FY27 results: Azure 48%, capex $45.2B, $677B backlog\",\"url\":\"https://www.datastudios.org/post/microsoft-q1-fy27-results-azure-48-percent-33-2-billion-capex-45-2-billion\",\"publisher\":\"DataStudios\",\"published\":\"2026-10 (정확일 미확인)\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Microsoft (MSFT) FY2027 Q1 Earnings Call: Azure Growth Reaches 48%\",\"url\":\"https://www.tradingkey.com/news/transcripts/262249601-tradingkey\",\"publisher\":\"TradingKey\",\"published\":\"2026-10-29 (추정)\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Microsoft earnings analysis: questions answered and next catalysts\",\"url\":\"https://uk.investing.com/news/stock-market-news/microsoft-earnings-analysis-questions-answered-and-next-catalysts-93CH-4942983\",\"publisher\":\"Investing.com\",\"published\":\"2026-10-29\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Opinion: Microsoft Is 19% Below Its High. 23x Fiscal 2028 Earnings Would Take It Back to $556\",\"url\":\"https://finance.yahoo.com/markets/stocks/articles/opinion-microsoft-19-below-high-165314888.html\",\"publisher\":\"Yahoo Finance / The Motley Fool\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Microsoft Stock (MSFT) Rises 4.0% After AI Safety Proposal (Dec 8)\",\"url\":\"https://www.heygotrade.com/en/news/microsoft-msft-stock-news-december-9-2026/\",\"publisher\":\"Gotrade\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Microsoft (MSFT) Stock Latest: Slides 3.66% on Friday, Down 16% in a Month\",\"url\":\"https://journalarta.com/en/2026/12/07/microsoft-msft-stock-latest-slides-3-66-on-friday-down-16-in-a-month/\",\"publisher\":\"Journal Arta\",\"published\":\"2026-12-07\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Microsoft Valuation Looks Disconnected From Growth, Margins, and Cash Flow\",\"url\":\"https://www.investing.com/analysis/microsoft-valuation-looks-disconnected-from-growth-margins-and-cash-flow-200677270\",\"publisher\":\"Investing.com\",\"published\":\"2026-03-25\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Lowest forward 12-month P/E ratio for the S&P 500 in more than 3 years\",\"url\":\"https://insight.factset.com/lowest-forward-12-month-p/e-ratio-for-the-sp-500-in-more-than-3-years\",\"publisher\":\"FactSet\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Microsoft's Backlog Just Hit $678B — Almost a Third Traces to a Single Customer\",\"url\":\"https://www.webull.com/news/15317720163771392\",\"publisher\":\"Webull\",\"published\":\"2026-07 또는 2026-08 (정확일 미확인)\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Microsoft (MSFT) Q4 2026 Earnings Call Transcript\",\"url\":\"https://www.fool.com/earnings/call-transcripts/2026/08/07/microsoft-msft-q4-2026-earnings-call-transcript/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-08-07\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"① 기준가는 2026-12-08 종가 $476.88이다. 12-09 장중 $457.89 보도가 있었으나 교차 확인을 못 했고 종가도 아니어서 쓰지 않았다. ② forward EPS는 2차 집계 사이트 컨센서스다. FY27은 $19.74–20.08, FY28은 $23.63–24.26으로 출처마다 다르다. CY2027 NTM $21.9는 이를 반기로 나눈 추정치다. CY2029(FY29–FY30) 컨센서스는 확인하지 못해 시나리오 EPS는 분석가 가정이다. ③ 순현금: 현금·단기투자 $64.5B에서 장기부채 $31.09B와 유동성 장기부채 $4.39B를 빼 약 $29B(약 $3.9/주)로 계산했다. 부채 수치는 10-Q 검색 발췌로만 봤고 원문 전체는 열람하지 못했다. 금융리스 부채(규모 상당, 금액 미확인)는 순현금에 넣지 않았다. 리스 비용이 EPS의 감가상각·이자에 이미 들어 있기 때문이다. 다만 부채 성격이므로 EV 기준으로 보면 순부채일 수 있다. ④ OpenAI의 RPO 비중은 회사가 공시하지 않았다. 45%와 32%는 2차 추정이다. OpenAI 매출과 현금 소모 수치는 WSJ·The Information 보도를 2차 인용한 것이다. ⑤ 1분기 주주환원은 보도자료 헤드라인 $10.2B와 현금흐름표 합계(약 $11.1B, 2차 정리)가 다르다. ⑥ 1분기 금융리스는 $5.8B(차감 추정)와 $7.4B(콜 요약)로 출처마다 다르다. ⑦ 10년물 5.01%와 연준 인상 예상은 단일 2차 출처다. ⑧ SPY·QQQ·SPMO 안의 MSFT 정확한 비중과 ETF 기대수익률(연 약 10%)은 확인하지 않은 가정이다. ⑨ 세그먼트 명칭(Agents and Infra / Devices and Consumer)은 보도자료 표기를 그대로 따랐다.\",\"changesVsPrior\":\"이전 판단(priorThesis)이 없고, 패킷에 researchKnowledge·researchNotes도 없다(analysis-packet-v1-noknowledge). 첫 분석이라 비교할 변경 사항이 없다.\"}",
+ "rawResponseSha256": "b6391a25a4ddbb4da5e91a0becd748fed405f02cb0673c5dd386dc74660160e7",
+ "runner": "claude-cli headless, web tools only, turns=16, reportedCostUsd=0.7022337000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T22:22:59+00:00",
+ "ticker": "MSFT",
+ "valid": true
+}

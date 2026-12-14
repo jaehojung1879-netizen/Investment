@@ -1,0 +1,334 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "AI 학습·추론 수요 → AWS 수주잔고(5,780억 달러) → 데이터센터·전력·가속기 설비투자 → 용량 증설 시 AWS 매출 성장(3분기 +39%) → 감가상각 증가로 마진 일부 상쇄 → 영업이익 → (투자 평가이익 제외) 정상 EPS → 설비투자 피크 이후 FCF 회복 → 주가 배수 유지 또는 확대.",
+  "changesVsPrior": "패킷에 priorThesis·researchKnowledge가 없어(schema: noknowledge) 첫 분석이다. 비교할 이전 판단은 없다.",
+  "cluster": "US_MEGACAP_AI_INFRA",
+  "conditions": [
+   {
+    "by": "2027-02-04",
+    "text": "FY2027 정상 EPS 컨센서스(약 10.6달러)는 2차 집계 사이트 수치다. 가능하면 FactSet·LSEG 등 일관된 집계원으로 재확인한다. 1차 원천(회사)은 EPS 가이던스를 내지 않으므로 primary 확인은 불가능하다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02-05",
+    "text": "4분기 실적 발표에서 2027년 설비투자 규모와 감가상각 가이던스를 확인한다. 3,200억 달러를 크게 넘으면 약세 시나리오 가중과 비중 축소를 검토한다(매수를 막는 조건은 아님).",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-07-31",
+    "text": "AWS 성장률이 2027년 상반기에도 35% 이상을 유지하는지 확인한다(비중 확대 판단 재료).",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 24.5,
+   "metric": "정상 희석 EPS(투자 평가이익 제외) 컨센서스",
+   "metricPeriod": "FY2027(2027-01~12, 사실상 NTM)",
+   "metricValue": 10.6,
+   "requiredToMatchEtf": "가정: SPY 24개월 총수익률 약 +18%(연 약 8.5%, 지수 forward P/E 17.7배 유지 + 이익 성장 + 배당. ANALYST_HYPOTHESIS). AMZN이 이를 맞추려면 2028-12 말 주가가 약 306달러여야 한다. 24배와 주당 순현금 −12달러를 가정하면 FY2029 EPS 약 13.3달러, 즉 FY2027 10.6달러 대비 연 약 12% 성장이 필요하다. 배수가 20배로 내려가면 FY2029 EPS 약 15.9달러(연 약 22%)가 필요하다. QQQ·SPMO는 forward 배수가 더 높아 기대 수익의 기준이 비슷하거나 낮다고 보지만 확인하지 못했다."
+  },
+  "currentState": "2026년 3분기(10/29 발표): 매출 2,019억 달러(+12%, Prime Day가 2분기로 이동해 약 4%p 역효과), 영업이익 281억 달러(마진 13.9%, 사상 최고), AWS 매출 460억 달러(+39%)·영업이익 178억 달러(마진 38.7%), 북미 영업마진 7.7%, 국제 3.7%. 순이익 207억 달러(희석 EPS 1.89달러). TTM 영업현금흐름 1,683억 달러, 순설비투자 2,107억 달러, TTM FCF −424억 달러. 2분기 순이익 626억 달러에는 Anthropic 관련 세전 534억 달러 평가이익이 포함됐다. 4분기 가이던스는 매출 2,400~2,470억 달러, 영업이익 285~335억 달러. 9/30 현금·유가증권 1,142억 달러, 장기차입금 1,731억 달러, 장기리스부채 988억 달러.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "주식보상비용 TTM 198.7억 달러(시가총액 약 2.8조 달러의 0.7% 수준). 자사주 매입이 확인되지 않아 연 약 0.5~1%의 순희석을 가정(희석 주식 수 3분기 109.29억 주). 성장 재투자: 2026년 순설비투자 약 2,200억 달러로 영업현금흐름을 넘는다. 2027년에는 더 늘어날 전망(회사: 'meaningfully more', 애널리스트 3,000억~3,100억 달러). 그 결과 순차입이 늘어날 가능성이 커, 시나리오별 기간 말 주당 순현금을 현재 −5.4달러보다 낮은 −5~−20달러로 가정한다(리스부채 제외, 장기차입금만 차감).",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장 컨센서스(FY2027 EPS 약 10.5~10.7달러, 최근 상향 조정)는 2027년 감가상각 급증을 반영해 이익이 일시적으로 줄어드는 경로다. 회사는 수주잔고 5,780억 달러와 2027~28년 AWS 40% 이상 성장을 제시하므로, 매출 전환이 가이던스대로 이뤄지면 2028~29년 EPS가 컨센서스 경로보다 높을 여지가 있다(상방 갭). 반대로 FCF가 음(-)이고 차입금이 늘어나는 구간이라 AI 수요가 꺾이면 이익과 배수가 함께 하락한다(하방 갭). 정상 EPS 기준 24배는 AMZN의 과거 forward P/E(대체로 30배 이상)보다 낮지만 S&P 500 평균(약 17.7배)보다 높다.",
+  "falsifiers": [
+   {
+    "checkAt": "매 분기 실적(다음: 2027-02 초)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "AWS 분기 매출 전년 대비 성장률",
+    "observed": 39,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Amazon 분기 실적 발표(8-K Ex.99.1)",
+    "threshold": 25,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "AWS 분기 세그먼트 영업이익률",
+    "observed": 38.7,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Amazon 분기 실적 발표 세그먼트 정보",
+    "threshold": 30,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "TTM 잉여현금흐름(영업현금흐름 − 순설비투자)",
+    "observed": -42.4,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Amazon 분기 실적 발표 현금흐름 요약",
+    "threshold": -80,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "북미 세그먼트 분기 영업이익률",
+    "observed": 7.7,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Amazon 분기 실적 발표 세그먼트 정보",
+    "threshold": 5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "AWS 수주잔고(remaining performance obligations)",
+    "observed": 578,
+    "observedDisclosedOn": "2026-10-29",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Amazon 실적 발표·10-Q 수주잔고 공시",
+    "threshold": 500,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "2027년은 감가상각 급증으로 EPS 컨센서스 자체가 2026년보다 낮은 해다. AWS 성장 지속 여부가 주가를 좌우하며, 기대 수익은 SPY 대비 소폭 우위로 판단하나 분산이 크다.",
+   "24": "최적 기간. 2027년 투자분이 2028년 매출로 바뀌는지 관측할 수 있다. 기준 시나리오 +25%(연 약 11.8%)로 SPY 가정(+18%)보다 우위지만, 약세 −35%와 비교하면 비대칭이 크지 않다.",
+   "36": "설비투자 사이클이 정점을 지나 FCF가 회복되면 주주 현금 수익이 생긴다(자사주 매입 가능성). 반대로 AI 공급 과잉이 생기면 이 시점에 감가상각 부담이 가장 크다.",
+   "6": "가장 큰 변수는 4분기 실적(2027년 2월 초 예상)에서 나올 2027년 설비투자 가이던스와 FCF다. 설비투자 상향 폭이 크면 단기 주가 변동성이 커진다. 방향성 판단보다 이벤트 리스크 구간이다.",
+   "60": "AWS·광고·물류 자동화의 복리로 장기 경쟁력은 높게 본다. 다만 대규모 설비투자의 장기 ROIC는 아직 입증되지 않았다."
+  },
+  "industryMethod": "GENERIC → 부문별 접근(AWS=고성장 인프라·수주잔고 기반, 북미/국제 리테일·광고=마진 정상화 기반). 연결 GAAP EPS에서 Anthropic 등 투자 평가이익(비영업)을 제외한 '정상 EPS'를 forward 지표로 쓰고 forward P/E를 적용. FCF는 설비투자 사이클 때문에 음(-)이므로 배수 지표로 쓰지 않고 검증 지표(반증)로만 사용.",
+  "industryStructure": "클라우드는 AWS·Microsoft Azure·Google Cloud 3강 과점이며, 규모의 경제와 전환비용이 크다. AI 인프라 경쟁으로 3사 모두 설비투자가 급증했고 Nvidia 의존을 줄이려 자체 칩을 만든다. 미국 이커머스에서 Amazon은 물류망 규모로 1위지만 Walmart·Temu·Shein과 경쟁한다. 디지털 광고에서는 Google·Meta 다음 3위권으로, 리테일 미디어에서 구조적 우위가 있다.",
+  "mechanism": "리테일(1P·3P 판매자 서비스·물류)이 고객 트래픽과 데이터를 만들고, 이를 광고·Prime 구독으로 현금화한다. AWS는 컴퓨팅·스토리지·AI 가속기(자체 Trainium 포함)를 임대해 높은 마진을 낸다. 2026년 3분기에 AWS는 매출의 약 23%로 영업이익의 약 63%를 냈다. 주주가치의 핵심 동인은 AWS AI 수요가 대규모 설비투자(2026년 약 2,200억 달러)를 감가상각 이후에도 높은 ROIC로 회수하는지 여부다.",
+  "name": "Amazon.com, Inc.",
+  "nextEvent": {
+   "date": "2027-02-04",
+   "event": "2026년 4분기 실적 발표(예정, 회사 미확정) 및 2027년 설비투자 가이던스"
+  },
+  "priceRef": {
+   "close": 259.43,
+   "currency": "USD",
+   "date": "2026-12-08"
+  },
+  "priceRequires": "259달러는 FY2027 정상 EPS의 약 24.5배다. 이 가격은 ① AWS가 2027년에도 30%대 중반 이상 성장하고, ② 2027년 설비투자(2,200억 달러보다 '의미 있게 증가', 애널리스트 추정 3,000억 달러 수준)의 감가상각이 AWS 마진을 30% 아래로 떨어뜨리지 않으며, ③ 리테일 마진이 유지되고, ④ 2028년 전후 FCF가 양(+)으로 돌아선다는 전제를 대체로 반영한다. FY2026 EPS 컨센서스 약 12.8달러에는 Anthropic 평가이익이 들어 있어 표면 P/E(약 21배)는 실제보다 싸 보인다.",
+  "risks": [
+   "2027년 설비투자가 2,200억 달러에서 3,000억 달러 이상으로 늘면 FCF 적자가 길어지고 차입이 늘어남",
+   "AI 가속기 공급 과잉이나 가격 하락으로 감가상각 대비 수익성이 악화될 위험(AI 사이클 위험)",
+   "수주잔고가 소수 AI 모델 기업(Anthropic 등)에 집중됐을 가능성. 특정 고객의 계약 이행 위험",
+   "Anthropic 지분 평가이익의 변동성: 보고 EPS가 크게 흔들려 GAAP P/E 해석이 왜곡됨",
+   "FTC 반독점 소송 등 규제 리스크와 관세에 따른 리테일 마진 압박",
+   "전력·데이터센터 부지 확보 지연으로 수주잔고의 매출 전환이 늦어질 위험"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "2027~28년 AI 수요가 둔화되고 GPU·가속기 가격이 하락해 AWS 성장률이 20% 안팎으로 떨어진다. 감가상각 급증으로 AWS 마진이 30% 미만으로 내려간다. 리테일 마진은 2026년 최고 수준에서 일부 회귀한다. EPS는 FY2027 수준에서 정체한다. 설비투자는 쉽게 줄일 수 없어 순차입이 늘어난다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 169,
+    "impliedTotalReturn": -0.3486,
+    "metric": "정상 희석 EPS(투자 평가이익 제외)",
+    "metricPeriod": "FY2029(NTM 2029-01~12)",
+    "metricValue": 10.5,
+    "multiple": 18,
+    "multipleBasis": "S&P 500 forward P/E(2026-11-05 17.7배, 2023년 이후 저점 17.5배) 수준으로 디레이팅. AI 설비투자 과잉 시 하이퍼스케일러 프리미엄이 사라진다고 가정.",
+    "name": "bear",
+    "netCashPerShare": -20
+   },
+   {
+    "assumptions": "AWS가 2027년 30%대 중후반, 2028년 30% 안팎으로 성장하며 수주잔고를 소화한다. 감가상각 증가로 AWS 마진은 30%대 중반으로 소폭 하락한다. 광고와 리테일 마진은 유지된다. 정상 EPS는 FY2027 10.6달러에서 연 15% 성장해 FY2029 14.0달러가 된다. FCF는 2028년 하반기 양(+)으로 전환되지만 순차입은 소폭 늘어난다. 배당과 자사주 매입은 없다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 324,
+    "impliedTotalReturn": 0.2489,
+    "metric": "정상 희석 EPS(투자 평가이익 제외)",
+    "metricPeriod": "FY2029(NTM 2029-01~12)",
+    "metricValue": 14.0,
+    "multiple": 24,
+    "multipleBasis": "현재 FY2027 기준 forward P/E 약 24배 유지(2차 출처 컨센서스 기반). AMZN 과거 forward P/E(30배 이상)보다 낮고 S&P 500보다 약 35% 프리미엄. 이익 정점에 정상 배수를 곱하지 않도록 배수 확대는 가정하지 않음.",
+    "name": "base",
+    "netCashPerShare": -12
+   },
+   {
+    "assumptions": "회사가 제시한 2027·2028년 AWS 40% 이상 성장을 달성한다. Trainium을 2027년 말 외부 판매로 확대한다. 자체 칩으로 원가가 낮아져 AWS 마진이 35% 이상을 유지한다. 리테일 마진이 계속 확대된다. 정상 EPS가 연 30% 성장해 FY2029 18달러가 된다. 설비투자 증가세가 꺾여 FCF가 크게 회복된다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 535,
+    "impliedTotalReturn": 1.0622,
+    "metric": "정상 희석 EPS(투자 평가이익 제외)",
+    "metricPeriod": "FY2029(NTM 2029-01~12)",
+    "metricValue": 18.0,
+    "multiple": 30,
+    "multipleBasis": "2023~2025년 AMZN forward P/E 범위의 하단~중간(30배 이상) 회복. AI 설비투자 회수가 입증될 때의 재평가. 2차 출처 기반이며 역사 범위 원천은 직접 확인하지 못함.",
+    "name": "bull",
+    "netCashPerShare": -5
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": -44.0,
+   "basis": "1차 원문(8-K Ex.99.1): TTM FCF −423.57억 달러에서 금융리스 원금상환 16.81억 달러를 빼서 약 −440억 달러. 금융채무(financing obligations) 원금은 미반영. 배당 없음. 의미 있는 자사주 매입은 확인하지 못함. 현재 주주 현금 수익은 음(-)이며, 가치는 전적으로 설비투자 회수에 달려 있다.",
+   "metric": "TTM FCF − 금융리스 원금상환(2026년 3분기 말 기준)",
+   "unit": "USD bn"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-29",
+    "publisher": "Amazon.com, Inc. / SEC EDGAR",
+    "title": "Amazon.com Announces Third Quarter Results (Form 8-K Ex.99.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-29",
+    "publisher": "Amazon",
+    "title": "Amazon Q3 2026 earnings report: Read the release",
+    "url": "https://www.aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-29",
+    "publisher": "Amazon",
+    "title": "AWS growth and AI demand – Q3 2026 earnings",
+    "url": "https://www.aboutamazon.com/md/news/company-news/aws-growth-ai-demand-q3-2026-earnings"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-07-30",
+    "publisher": "Amazon Investor Relations",
+    "title": "Amazon.com Announces Second Quarter Results",
+    "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-30",
+    "publisher": "DataStudios",
+    "title": "Amazon Q3 2026 results: AWS grows 39% to $46B, $578B backlog, about $220B 2026 capex",
+    "url": "https://www.datastudios.org/post/amazon-q3-2026-results-aws-39-percent-growth-46-billion-220-billion-capex"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-29",
+    "publisher": "Constellation Research",
+    "title": "AWS Q3 revenue growth surges 39%, capex stings Amazon's cash flow",
+    "url": "https://www.constellationr.com/index%2Ephp/insights/news/aws-q3-revenue-growth-surges-39-capex-stings-amazons-cash-flow"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-18",
+    "publisher": "24/7 Wall St.",
+    "title": "59 Analysts Rate Amazon a Buy. Here's Where the Stock Could Go",
+    "url": "https://247wallst.com/investing/2026/11/18/59-analysts-rate-amazon-a-buy-heres-where-the-stock-could-go/?tpid=1707464&tv=link&tc=in_content"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-10",
+    "publisher": "24/7 Wall St.",
+    "title": "Prediction: Amazon Stock Could Be Poised for Its Next Big Rally in 2027",
+    "url": "https://247wallst.com/investing/2026/11/10/prediction-amazon-stock-could-be-poised-for-its-next-big-rally-in-2027/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-07",
+    "publisher": "MarketBeat",
+    "title": "AMZN Stock Gets $360 Price Target as TD Cowen Names Top 2027 Pick",
+    "url": "https://marketbeat.com/articles/amazon-has-spent-big-on-ai2027-could-be-the-year-investors-see-the-payoff/?amp="
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "Investing.com",
+    "title": "Amazon Stock Price Today",
+    "url": "https://www.investing.com/equities/amazon-com-inc"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-06",
+    "publisher": "FactSet",
+    "title": "Earnings Insight (2026-11-06) – S&P 500 forward 12-month P/E 17.7",
+    "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_110626.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "FactSet",
+    "title": "Are industry analysts overestimating S&P 500 EPS for 2027?",
+    "url": "https://insight.factset.com/are-industry-analysts-overestimating-sp-500-eps-for-2027"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "AWS 성장률이 18분기 만의 최고(2분기 +37%)에서 3분기 +39%로 더 빨라짐(1차 확인)",
+   "AWS 수주잔고 5,780억 달러. 2026년 AWS 매출 실행률(1,840억 달러)의 약 3배",
+   "연결 영업마진 13.9%로 사상 최고. 리테일(북미 마진 4.5%→7.7%)과 AWS가 함께 개선",
+   "Trainium·Graviton 매출 약정이 전년 대비 20배 이상(회사 발언). 자체 칩으로 장기 원가 우위 가능성",
+   "최근 1주 FY2027 EPS 추정치 상향 16건, 하향 0건(2차 출처)"
+  ],
+  "structuralVsCyclical": "구조적: AWS AI 수요(수주잔고가 전년 대비 세 자릿수 % 증가했다는 보도와 2027~28년 AWS 성장률 40% 이상 전망은 회사 측 발언·2차 보도로, 1차 원문 수치 일부는 미확인), 광고 성장, 지역 물류 재편에 따른 리테일 마진 개선. 경기적: 소비 지출, AI 설비투자 사이클(공급 과잉 시 가격 하락 위험), 2026년 EPS에 포함된 Anthropic 평가이익(비경상).",
+  "ticker": "AMZN",
+  "uncertainty": "① FY2027 EPS 컨센서스(10.47~10.67달러)는 2차 집계 사이트마다 다르다. FY2028·FY2029 EPS는 공개 컨센서스를 확인하지 못해 시나리오 값(10.5/14.0/18.0)은 분석가 가정이다. ② AMZN의 과거 forward P/E 범위는 원천으로 직접 확인하지 못했다. ③ 2027년 설비투자 공식 가이던스가 없다(애널리스트 추정 3,000억~3,100억 달러). ④ 기간 말 순현금은 가정이며, 리스부채(장기 988억 달러)는 순현금에서 빼지 않았다. ⑤ ETF 내 AMZN 비중, SPY 24개월 기대수익(+18%)은 가정이다. ⑥ S&P 500 forward P/E는 2026-11-05 값이며 12월 값은 확인하지 못했다(12/4 FactSet 보고서 PDF 본문을 추출하지 못함). ⑦ 수주잔고의 고객 집중도는 공시되지 않았다. ⑧ priceRef는 2026-12-08 종가(2차 출처). 12/9 장중 가격은 258~260달러였다.",
+  "validUntil": "2027-02-05",
+  "versusAlternatives": "경쟁사: Microsoft(Azure)와 Alphabet(GCP)도 AI 설비투자를 늘리고 있지만 FCF가 양(+)이고 자사주 매입·배당이 있다. 반면 AMZN은 FCF가 음(-)이고 주주환원이 없다. 대신 AMZN은 리테일 마진 확대와 광고라는 별도 성장축이 있고, AWS 성장 재가속 폭(+39%)이 크다. ETF: SPY(forward P/E 약 17.7배, 2026-11-05)보다 AMZN은 약 35% 프리미엄을 받고 있으며, 기준 시나리오 기대 수익(24개월 +25%)은 SPY 가정(+18%)보다 우위지만 분산이 훨씬 크다. AMZN은 SPY·QQQ의 상위 보유 종목이라 이미 간접 노출이 있다(정확한 비중은 이번 분석에서 미확인. SPY 약 4%, QQQ 약 5% 수준으로 알려짐). SPMO는 모멘텀 기준 편입이라 AMZN 비중이 시기마다 크게 다르다. 따라서 단독 보유는 ETF 내 비중에 소폭 추가(오버웨이트)하는 형태가 타당하다."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "industryMethod": "GENERIC",
+  "name": "AMZN",
+  "priceRef": null,
+  "region": "US",
+  "schema": "analysis-packet-v1-noknowledge",
+  "ticker": "AMZN",
+  "trigger": ""
+ },
+ "packetSha256": "d006e8be8378ea09b5f61e7f4469a3fac4c2534a7f1cee5dcba0cdc1dd02ce17",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\n \"ticker\": \"AMZN\",\n \"name\": \"Amazon.com, Inc.\",\n \"asOf\": \"2026-12-09\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-08\", \"close\": 259.43, \"currency\": \"USD\"},\n \"industryMethod\": \"GENERIC → 부문별 접근(AWS=고성장 인프라·수주잔고 기반, 북미/국제 리테일·광고=마진 정상화 기반). 연결 GAAP EPS에서 Anthropic 등 투자 평가이익(비영업)을 제외한 '정상 EPS'를 forward 지표로 쓰고 forward P/E를 적용. FCF는 설비투자 사이클 때문에 음(-)이므로 배수 지표로 쓰지 않고 검증 지표(반증)로만 사용.\",\n \"mechanism\": \"리테일(1P·3P 판매자 서비스·물류)이 고객 트래픽과 데이터를 만들고, 이를 광고·Prime 구독으로 현금화한다. AWS는 컴퓨팅·스토리지·AI 가속기(자체 Trainium 포함)를 임대해 높은 마진을 낸다. 2026년 3분기에 AWS는 매출의 약 23%로 영업이익의 약 63%를 냈다. 주주가치의 핵심 동인은 AWS AI 수요가 대규모 설비투자(2026년 약 2,200억 달러)를 감가상각 이후에도 높은 ROIC로 회수하는지 여부다.\",\n \"chain\": \"AI 학습·추론 수요 → AWS 수주잔고(5,780억 달러) → 데이터센터·전력·가속기 설비투자 → 용량 증설 시 AWS 매출 성장(3분기 +39%) → 감가상각 증가로 마진 일부 상쇄 → 영업이익 → (투자 평가이익 제외) 정상 EPS → 설비투자 피크 이후 FCF 회복 → 주가 배수 유지 또는 확대.\",\n \"industryStructure\": \"클라우드는 AWS·Microsoft Azure·Google Cloud 3강 과점이며, 규모의 경제와 전환비용이 크다. AI 인프라 경쟁으로 3사 모두 설비투자가 급증했고 Nvidia 의존을 줄이려 자체 칩을 만든다. 미국 이커머스에서 Amazon은 물류망 규모로 1위지만 Walmart·Temu·Shein과 경쟁한다. 디지털 광고에서는 Google·Meta 다음 3위권으로, 리테일 미디어에서 구조적 우위가 있다.\",\n \"structuralVsCyclical\": \"구조적: AWS AI 수요(수주잔고가 전년 대비 세 자릿수 % 증가했다는 보도와 2027~28년 AWS 성장률 40% 이상 전망은 회사 측 발언·2차 보도로, 1차 원문 수치 일부는 미확인), 광고 성장, 지역 물류 재편에 따른 리테일 마진 개선. 경기적: 소비 지출, AI 설비투자 사이클(공급 과잉 시 가격 하락 위험), 2026년 EPS에 포함된 Anthropic 평가이익(비경상).\",\n \"currentState\": \"2026년 3분기(10/29 발표): 매출 2,019억 달러(+12%, Prime Day가 2분기로 이동해 약 4%p 역효과), 영업이익 281억 달러(마진 13.9%, 사상 최고), AWS 매출 460억 달러(+39%)·영업이익 178억 달러(마진 38.7%), 북미 영업마진 7.7%, 국제 3.7%. 순이익 207억 달러(희석 EPS 1.89달러). TTM 영업현금흐름 1,683억 달러, 순설비투자 2,107억 달러, TTM FCF −424억 달러. 2분기 순이익 626억 달러에는 Anthropic 관련 세전 534억 달러 평가이익이 포함됐다. 4분기 가이던스는 매출 2,400~2,470억 달러, 영업이익 285~335억 달러. 9/30 현금·유가증권 1,142억 달러, 장기차입금 1,731억 달러, 장기리스부채 988억 달러.\",\n \"shareholderCash\": {\"metric\": \"TTM FCF − 금융리스 원금상환(2026년 3분기 말 기준)\", \"annualValue\": -44.0, \"unit\": \"USD bn\", \"basis\": \"1차 원문(8-K Ex.99.1): TTM FCF −423.57억 달러에서 금융리스 원금상환 16.81억 달러를 빼서 약 −440억 달러. 금융채무(financing obligations) 원금은 미반영. 배당 없음. 의미 있는 자사주 매입은 확인하지 못함. 현재 주주 현금 수익은 음(-)이며, 가치는 전적으로 설비투자 회수에 달려 있다.\"},\n \"currentImplied\": {\"metric\": \"정상 희석 EPS(투자 평가이익 제외) 컨센서스\", \"metricPeriod\": \"FY2027(2027-01~12, 사실상 NTM)\", \"metricValue\": 10.6, \"impliedMultiple\": 24.5, \"requiredToMatchEtf\": \"가정: SPY 24개월 총수익률 약 +18%(연 약 8.5%, 지수 forward P/E 17.7배 유지 + 이익 성장 + 배당. ANALYST_HYPOTHESIS). AMZN이 이를 맞추려면 2028-12 말 주가가 약 306달러여야 한다. 24배와 주당 순현금 −12달러를 가정하면 FY2029 EPS 약 13.3달러, 즉 FY2027 10.6달러 대비 연 약 12% 성장이 필요하다. 배수가 20배로 내려가면 FY2029 EPS 약 15.9달러(연 약 22%)가 필요하다. QQQ·SPMO는 forward 배수가 더 높아 기대 수익의 기준이 비슷하거나 낮다고 보지만 확인하지 못했다.\"},\n \"priceRequires\": \"259달러는 FY2027 정상 EPS의 약 24.5배다. 이 가격은 ① AWS가 2027년에도 30%대 중반 이상 성장하고, ② 2027년 설비투자(2,200억 달러보다 '의미 있게 증가', 애널리스트 추정 3,000억 달러 수준)의 감가상각이 AWS 마진을 30% 아래로 떨어뜨리지 않으며, ③ 리테일 마진이 유지되고, ④ 2028년 전후 FCF가 양(+)으로 돌아선다는 전제를 대체로 반영한다. FY2026 EPS 컨센서스 약 12.8달러에는 Anthropic 평가이익이 들어 있어 표면 P/E(약 21배)는 실제보다 싸 보인다.\",\n \"expectationGap\": \"시장 컨센서스(FY2027 EPS 약 10.5~10.7달러, 최근 상향 조정)는 2027년 감가상각 급증을 반영해 이익이 일시적으로 줄어드는 경로다. 회사는 수주잔고 5,780억 달러와 2027~28년 AWS 40% 이상 성장을 제시하므로, 매출 전환이 가이던스대로 이뤄지면 2028~29년 EPS가 컨센서스 경로보다 높을 여지가 있다(상방 갭). 반대로 FCF가 음(-)이고 차입금이 늘어나는 구간이라 AI 수요가 꺾이면 이익과 배수가 함께 하락한다(하방 갭). 정상 EPS 기준 24배는 AMZN의 과거 forward P/E(대체로 30배 이상)보다 낮지만 S&P 500 평균(약 17.7배)보다 높다.\",\n \"cyclePosition\": \"ABOVE_MID\",\n \"dilutionAndReinvestment\": \"주식보상비용 TTM 198.7억 달러(시가총액 약 2.8조 달러의 0.7% 수준). 자사주 매입이 확인되지 않아 연 약 0.5~1%의 순희석을 가정(희석 주식 수 3분기 109.29억 주). 성장 재투자: 2026년 순설비투자 약 2,200억 달러로 영업현금흐름을 넘는다. 2027년에는 더 늘어날 전망(회사: 'meaningfully more', 애널리스트 3,000억~3,100억 달러). 그 결과 순차입이 늘어날 가능성이 커, 시나리오별 기간 말 주당 순현금을 현재 −5.4달러보다 낮은 −5~−20달러로 가정한다(리스부채 제외, 장기차입금만 차감).\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 24, \"metric\": \"정상 희석 EPS(투자 평가이익 제외)\", \"metricPeriod\": \"FY2029(NTM 2029-01~12)\", \"metricValue\": 10.5, \"multiple\": 18, \"multipleBasis\": \"S&P 500 forward P/E(2026-11-05 17.7배, 2023년 이후 저점 17.5배) 수준으로 디레이팅. AI 설비투자 과잉 시 하이퍼스케일러 프리미엄이 사라진다고 가정.\", \"netCashPerShare\": -20, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 169, \"impliedTotalReturn\": -0.3486, \"assumptions\": \"2027~28년 AI 수요가 둔화되고 GPU·가속기 가격이 하락해 AWS 성장률이 20% 안팎으로 떨어진다. 감가상각 급증으로 AWS 마진이 30% 미만으로 내려간다. 리테일 마진은 2026년 최고 수준에서 일부 회귀한다. EPS는 FY2027 수준에서 정체한다. 설비투자는 쉽게 줄일 수 없어 순차입이 늘어난다.\"},\n  {\"name\": \"base\", \"horizonMonths\": 24, \"metric\": \"정상 희석 EPS(투자 평가이익 제외)\", \"metricPeriod\": \"FY2029(NTM 2029-01~12)\", \"metricValue\": 14.0, \"multiple\": 24, \"multipleBasis\": \"현재 FY2027 기준 forward P/E 약 24배 유지(2차 출처 컨센서스 기반). AMZN 과거 forward P/E(30배 이상)보다 낮고 S&P 500보다 약 35% 프리미엄. 이익 정점에 정상 배수를 곱하지 않도록 배수 확대는 가정하지 않음.\", \"netCashPerShare\": -12, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 324, \"impliedTotalReturn\": 0.2489, \"assumptions\": \"AWS가 2027년 30%대 중후반, 2028년 30% 안팎으로 성장하며 수주잔고를 소화한다. 감가상각 증가로 AWS 마진은 30%대 중반으로 소폭 하락한다. 광고와 리테일 마진은 유지된다. 정상 EPS는 FY2027 10.6달러에서 연 15% 성장해 FY2029 14.0달러가 된다. FCF는 2028년 하반기 양(+)으로 전환되지만 순차입은 소폭 늘어난다. 배당과 자사주 매입은 없다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 24, \"metric\": \"정상 희석 EPS(투자 평가이익 제외)\", \"metricPeriod\": \"FY2029(NTM 2029-01~12)\", \"metricValue\": 18.0, \"multiple\": 30, \"multipleBasis\": \"2023~2025년 AMZN forward P/E 범위의 하단~중간(30배 이상) 회복. AI 설비투자 회수가 입증될 때의 재평가. 2차 출처 기반이며 역사 범위 원천은 직접 확인하지 못함.\", \"netCashPerShare\": -5, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 535, \"impliedTotalReturn\": 1.0622, \"assumptions\": \"회사가 제시한 2027·2028년 AWS 40% 이상 성장을 달성한다. Trainium을 2027년 말 외부 판매로 확대한다. 자체 칩으로 원가가 낮아져 AWS 마진이 35% 이상을 유지한다. 리테일 마진이 계속 확대된다. 정상 EPS가 연 30% 성장해 FY2029 18달러가 된다. 설비투자 증가세가 꺾여 FCF가 크게 회복된다.\"}\n ],\n \"horizonView\": {\n  \"6\": \"가장 큰 변수는 4분기 실적(2027년 2월 초 예상)에서 나올 2027년 설비투자 가이던스와 FCF다. 설비투자 상향 폭이 크면 단기 주가 변동성이 커진다. 방향성 판단보다 이벤트 리스크 구간이다.\",\n  \"12\": \"2027년은 감가상각 급증으로 EPS 컨센서스 자체가 2026년보다 낮은 해다. AWS 성장 지속 여부가 주가를 좌우하며, 기대 수익은 SPY 대비 소폭 우위로 판단하나 분산이 크다.\",\n  \"24\": \"최적 기간. 2027년 투자분이 2028년 매출로 바뀌는지 관측할 수 있다. 기준 시나리오 +25%(연 약 11.8%)로 SPY 가정(+18%)보다 우위지만, 약세 −35%와 비교하면 비대칭이 크지 않다.\",\n  \"36\": \"설비투자 사이클이 정점을 지나 FCF가 회복되면 주주 현금 수익이 생긴다(자사주 매입 가능성). 반대로 AI 공급 과잉이 생기면 이 시점에 감가상각 부담이 가장 크다.\",\n  \"60\": \"AWS·광고·물류 자동화의 복리로 장기 경쟁력은 높게 본다. 다만 대규모 설비투자의 장기 ROIC는 아직 입증되지 않았다.\"\n },\n \"falsifiers\": [\n  {\"id\": \"F1\", \"metric\": \"AWS 분기 매출 전년 대비 성장률\", \"comparator\": \"<\", \"threshold\": 25, \"unit\": \"%\", \"source\": \"Amazon 분기 실적 발표(8-K Ex.99.1)\", \"checkAt\": \"매 분기 실적(다음: 2027-02 초)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 39, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-29\"},\n  {\"id\": \"F2\", \"metric\": \"AWS 분기 세그먼트 영업이익률\", \"comparator\": \"<\", \"threshold\": 30, \"unit\": \"%\", \"source\": \"Amazon 분기 실적 발표 세그먼트 정보\", \"checkAt\": \"매 분기 실적\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 38.7, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-29\"},\n  {\"id\": \"F3\", \"metric\": \"TTM 잉여현금흐름(영업현금흐름 − 순설비투자)\", \"comparator\": \"<\", \"threshold\": -80, \"unit\": \"USD bn\", \"source\": \"Amazon 분기 실적 발표 현금흐름 요약\", \"checkAt\": \"매 분기 실적\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": -42.4, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-29\"},\n  {\"id\": \"F4\", \"metric\": \"북미 세그먼트 분기 영업이익률\", \"comparator\": \"<\", \"threshold\": 5, \"unit\": \"%\", \"source\": \"Amazon 분기 실적 발표 세그먼트 정보\", \"checkAt\": \"매 분기 실적\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 7.7, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-29\"},\n  {\"id\": \"F5\", \"metric\": \"AWS 수주잔고(remaining performance obligations)\", \"comparator\": \"<\", \"threshold\": 500, \"unit\": \"USD bn\", \"source\": \"Amazon 실적 발표·10-Q 수주잔고 공시\", \"checkAt\": \"매 분기 실적\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 578, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-29\"}\n ],\n \"strengtheners\": [\n  \"AWS 성장률이 18분기 만의 최고(2분기 +37%)에서 3분기 +39%로 더 빨라짐(1차 확인)\",\n  \"AWS 수주잔고 5,780억 달러. 2026년 AWS 매출 실행률(1,840억 달러)의 약 3배\",\n  \"연결 영업마진 13.9%로 사상 최고. 리테일(북미 마진 4.5%→7.7%)과 AWS가 함께 개선\",\n  \"Trainium·Graviton 매출 약정이 전년 대비 20배 이상(회사 발언). 자체 칩으로 장기 원가 우위 가능성\",\n  \"최근 1주 FY2027 EPS 추정치 상향 16건, 하향 0건(2차 출처)\"\n ],\n \"risks\": [\n  \"2027년 설비투자가 2,200억 달러에서 3,000억 달러 이상으로 늘면 FCF 적자가 길어지고 차입이 늘어남\",\n  \"AI 가속기 공급 과잉이나 가격 하락으로 감가상각 대비 수익성이 악화될 위험(AI 사이클 위험)\",\n  \"수주잔고가 소수 AI 모델 기업(Anthropic 등)에 집중됐을 가능성. 특정 고객의 계약 이행 위험\",\n  \"Anthropic 지분 평가이익의 변동성: 보고 EPS가 크게 흔들려 GAAP P/E 해석이 왜곡됨\",\n  \"FTC 반독점 소송 등 규제 리스크와 관세에 따른 리테일 마진 압박\",\n  \"전력·데이터센터 부지 확보 지연으로 수주잔고의 매출 전환이 늦어질 위험\"\n ],\n \"versusAlternatives\": \"경쟁사: Microsoft(Azure)와 Alphabet(GCP)도 AI 설비투자를 늘리고 있지만 FCF가 양(+)이고 자사주 매입·배당이 있다. 반면 AMZN은 FCF가 음(-)이고 주주환원이 없다. 대신 AMZN은 리테일 마진 확대와 광고라는 별도 성장축이 있고, AWS 성장 재가속 폭(+39%)이 크다. ETF: SPY(forward P/E 약 17.7배, 2026-11-05)보다 AMZN은 약 35% 프리미엄을 받고 있으며, 기준 시나리오 기대 수익(24개월 +25%)은 SPY 가정(+18%)보다 우위지만 분산이 훨씬 크다. AMZN은 SPY·QQQ의 상위 보유 종목이라 이미 간접 노출이 있다(정확한 비중은 이번 분석에서 미확인. SPY 약 4%, QQQ 약 5% 수준으로 알려짐). SPMO는 모멘텀 기준 편입이라 AMZN 비중이 시기마다 크게 다르다. 따라서 단독 보유는 ETF 내 비중에 소폭 추가(오버웨이트)하는 형태가 타당하다.\",\n \"status\": \"CONDITIONAL\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\"text\": \"FY2027 정상 EPS 컨센서스(약 10.6달러)는 2차 집계 사이트 수치다. 가능하면 FactSet·LSEG 등 일관된 집계원으로 재확인한다. 1차 원천(회사)은 EPS 가이던스를 내지 않으므로 primary 확인은 불가능하다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2027-02-04\"},\n  {\"text\": \"4분기 실적 발표에서 2027년 설비투자 규모와 감가상각 가이던스를 확인한다. 3,200억 달러를 크게 넘으면 약세 시나리오 가중과 비중 축소를 검토한다(매수를 막는 조건은 아님).\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-02-05\"},\n  {\"text\": \"AWS 성장률이 2027년 상반기에도 35% 이상을 유지하는지 확인한다(비중 확대 판단 재료).\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-07-31\"}\n ],\n \"cluster\": \"US_MEGACAP_AI_INFRA\",\n \"horizon\": \"24M\",\n \"validUntil\": \"2027-02-05\",\n \"nextEvent\": {\"date\": \"2027-02-04\", \"event\": \"2026년 4분기 실적 발표(예정, 회사 미확정) 및 2027년 설비투자 가이던스\"},\n \"sources\": [\n  {\"title\": \"Amazon.com Announces Third Quarter Results (Form 8-K Ex.99.1)\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm\", \"publisher\": \"Amazon.com, Inc. / SEC EDGAR\", \"published\": \"2026-10-29\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Amazon Q3 2026 earnings report: Read the release\", \"url\": \"https://www.aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report\", \"publisher\": \"Amazon\", \"published\": \"2026-10-29\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"AWS growth and AI demand – Q3 2026 earnings\", \"url\": \"https://www.aboutamazon.com/md/news/company-news/aws-growth-ai-demand-q3-2026-earnings\", \"publisher\": \"Amazon\", \"published\": \"2026-10-29\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Amazon.com Announces Second Quarter Results\", \"url\": \"https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results\", \"publisher\": \"Amazon Investor Relations\", \"published\": \"2026-07-30\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Amazon Q3 2026 results: AWS grows 39% to $46B, $578B backlog, about $220B 2026 capex\", \"url\": \"https://www.datastudios.org/post/amazon-q3-2026-results-aws-39-percent-growth-46-billion-220-billion-capex\", \"publisher\": \"DataStudios\", \"published\": \"2026-10-30\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"AWS Q3 revenue growth surges 39%, capex stings Amazon's cash flow\", \"url\": \"https://www.constellationr.com/index%2Ephp/insights/news/aws-q3-revenue-growth-surges-39-capex-stings-amazons-cash-flow\", \"publisher\": \"Constellation Research\", \"published\": \"2026-10-29\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"59 Analysts Rate Amazon a Buy. Here's Where the Stock Could Go\", \"url\": \"https://247wallst.com/investing/2026/11/18/59-analysts-rate-amazon-a-buy-heres-where-the-stock-could-go/?tpid=1707464&tv=link&tc=in_content\", \"publisher\": \"24/7 Wall St.\", \"published\": \"2026-11-18\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Prediction: Amazon Stock Could Be Poised for Its Next Big Rally in 2027\", \"url\": \"https://247wallst.com/investing/2026/11/10/prediction-amazon-stock-could-be-poised-for-its-next-big-rally-in-2027/\", \"publisher\": \"24/7 Wall St.\", \"published\": \"2026-11-10\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"AMZN Stock Gets $360 Price Target as TD Cowen Names Top 2027 Pick\", \"url\": \"https://marketbeat.com/articles/amazon-has-spent-big-on-ai2027-could-be-the-year-investors-see-the-payoff/?amp=\", \"publisher\": \"MarketBeat\", \"published\": \"2026-12-07\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Amazon Stock Price Today\", \"url\": \"https://www.investing.com/equities/amazon-com-inc\", \"publisher\": \"Investing.com\", \"published\": \"2026-12-08\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Earnings Insight (2026-11-06) – S&P 500 forward 12-month P/E 17.7\", \"url\": \"https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_110626.pdf\", \"publisher\": \"FactSet\", \"published\": \"2026-11-06\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Are industry analysts overestimating S&P 500 EPS for 2027?\", \"url\": \"https://insight.factset.com/are-industry-analysts-overestimating-sp-500-eps-for-2027\", \"publisher\": \"FactSet\", \"published\": \"2026-12-04\", \"accessed\": \"2026-12-09\", \"primary\": false}\n ],\n \"uncertainty\": \"① FY2027 EPS 컨센서스(10.47~10.67달러)는 2차 집계 사이트마다 다르다. FY2028·FY2029 EPS는 공개 컨센서스를 확인하지 못해 시나리오 값(10.5/14.0/18.0)은 분석가 가정이다. ② AMZN의 과거 forward P/E 범위는 원천으로 직접 확인하지 못했다. ③ 2027년 설비투자 공식 가이던스가 없다(애널리스트 추정 3,000억~3,100억 달러). ④ 기간 말 순현금은 가정이며, 리스부채(장기 988억 달러)는 순현금에서 빼지 않았다. ⑤ ETF 내 AMZN 비중, SPY 24개월 기대수익(+18%)은 가정이다. ⑥ S&P 500 forward P/E는 2026-11-05 값이며 12월 값은 확인하지 못했다(12/4 FactSet 보고서 PDF 본문을 추출하지 못함). ⑦ 수주잔고의 고객 집중도는 공시되지 않았다. ⑧ priceRef는 2026-12-08 종가(2차 출처). 12/9 장중 가격은 258~260달러였다.\",\n \"changesVsPrior\": \"패킷에 priorThesis·researchKnowledge가 없어(schema: noknowledge) 첫 분석이다. 비교할 이전 판단은 없다.\"\n}",
+ "rawResponseSha256": "1f6792b716cd5d718864be3af302552b8e832edc4095aa9921601b428cf8f6ab",
+ "runner": "claude-cli headless, web tools only, turns=11, reportedCostUsd=0.5552603999999999",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T22:16:12+00:00",
+ "ticker": "AMZN",
+ "valid": true
+}

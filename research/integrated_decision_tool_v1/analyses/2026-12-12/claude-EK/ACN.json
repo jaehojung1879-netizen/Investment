@@ -1,0 +1,502 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "고객 IT 예산·재량 지출 → 수주(FY26 $84.5B, book-to-bill 1.1) → 6~24개월 뒤 매출 인식(FY26 현지통화 +5%, Q4 +7%) → 인력 가동률·가격·오프쇼어 비중에 따른 영업이익률(조정 15.8%) → EPS(조정 $13.97, +8%) → FCF $11.6B → 배당($1.71/분기)과 자사주 매입(FY26 $7.5B, FY27 최소 $9.5B 환원)으로 주식 수가 연 2~3% 감소 → 주당 이익 성장이 매출 성장보다 2~3%p 높아짐.",
+  "changesVsPrior": "priorThesis가 없다. 첫 분석이다.",
+  "cluster": "IT_SERVICES_AI_DISRUPTION",
+  "conditions": [
+   {
+    "by": "2026-12-17",
+    "text": "Q1 FY27 실적(현지통화 성장률, book-to-bill, FY27 가이던스 유지·변경) 발표",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-09-30",
+    "text": "FY28 가이던스(매출 성장률·영업이익률·환원 규모) 발표",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 16.0,
+   "metric": "희석 EPS(NTM)",
+   "metricPeriod": "NTM 2026-12~2027-11 (FY27 9개월 + FY28 3개월)",
+   "metricValue": 14.97,
+   "requiredToMatchEtf": "SPY의 24개월 기준 수익률 8.4%를 맞추려면 2028-12의 가격이 약 $244.8이어야 한다((P+누적배당 14.2)/238.93 = 1.084). 현재 배수 16x를 유지하면 기간 말 NTM EPS(≈FY29)가 $15.3만 되면 된다. 이는 FY27 가이던스 중간값 $14.60 대비 2년간 연 약 2.4% 성장이다. EPS가 기준 경로($16.9)로 가면 배수가 14.5x까지 내려가도 SPY와 같은 수익이 난다. QQQ 기준(9.0%)도 거의 같은 조건이다."
+  },
+  "currentState": "FY26(2026-08-31 종료) 실적: 매출 $74.18B(USD +6%, 현지통화 +5%), GAAP EPS $13.56, 조정 EPS $13.97(+8%), 조정 영업이익률 15.8%(+20bp), FCF $11.62B, 수주 $84.5B. Q4 매출 $18.7B는 가이던스 상단을 넘었고 Q4 수주는 $22.2B(book-to-bill 1.2)였다. FY27 가이던스: 현지통화 매출 +3~6%, 영업이익률 15.9~16.1%, EPS $14.39~14.81(+3~6%), FCF $11.0~11.8B, 주주환원 ≥ $9.5B. 분기 배당은 $1.71로 5% 인상됐고, 2026년 9월 $6.0B 자사주 매입 권한이 추가돼 잔여 권한은 약 $6.9B다. 주가는 실적 발표 전 $183에서 2026-11-09 $254로 올랐다가 2026-12-11 $238.93로 내려왔다. Q1 FY27 실적은 2026-12-17에 발표된다(Q1 가이던스 매출 $18.95~19.60B, 현지통화 +2~6%).",
+  "cyclePosition": "BELOW_MID",
+  "dilutionAndReinvestment": "SBC는 연 $2.10B(매출의 2.8%, 순이익의 25%)로 크다. FCF에서 이를 차감하면 소유주 현금은 약 $9.5B다. 희석 EPS는 SBC 비용을 이미 반영한다. 자사주 매입이 SBC 발행분을 상쇄하고도 순 주식 수를 연 약 2% 줄인다(FY26 희석주식 617.5M 평균 → Q4 605.3M). 성장용 재투자는 설비투자 연 $0.7~0.8B와 인수 연 수십억 달러로, 인수비는 FCF에서 환원 후 남는 $1.5~2B 수준이다. 인수를 통한 성장은 주당 이익에 섞여 들어오며 FY27 가이던스 매출 성장에도 포함돼 있다. 사업 최적화(감원) 비용은 FY25 $615M, FY26 $308M이었고 FY27 가이던스에는 없다. 재발하면 GAAP EPS를 낮춘다.",
+  "discovery": {
+   "routes": [
+    "US_VALUE"
+   ],
+   "whyDiscovered": "업종 내 FCF 수익률 백분위 82(7.0%, 영업현금흐름 $12.36B − 설비투자 $0.74B, 시가총액 $165.9B 기준)로 VALUE 경로에서 발견됐다. 회계적 의미: 이 FCF는 SBC $2.1B를 차감하기 전 값이다. 차감하면 약 $9.5B로 시가총액 대비 약 5.7%(패킷 시총 기준) 또는 약 6.7%(회사 주식 수 × 현재가 기준)다. FY26 FCF는 일회성이 아니다. FY27 가이던스 $11.0~11.8B로 반복성이 확인된다. 사업 최적화 비용 $308M(FY26 Q1, 주로 퇴직금)은 일회성이며 GAAP 이익을 낮췄다. 높은 수익률의 원인은 이익 급증이 아니라 AI 우려에 따른 배수 하락이다. 따라서 이 순위는 분석할 이유일 뿐, 그 자체로 매수 근거가 되지는 않는다."
+  },
+  "evidenceSufficiency": "SUFFICIENT",
+  "expectationGap": "시장 기대(컨센서스 FY27 $14.66, FY28 $15.89, 2차 원천)와 회사 가이던스는 일치한다. 기대 차이는 이익 숫자가 아니라 배수에 있다. AI가 매출을 깎는 것이 아니라 재설계 수요를 늘린다는 증거(현지통화 성장 5% 이상 유지, book-to-bill 1.0 이상)가 쌓이면 배수가 회복될 여지가 있다. 반대로 Q1 FY27에 가이던스 하단 이하 성장이 나오면 2026년 10월 저점 수준(약 12x)으로 돌아갈 수 있다.",
+  "falsifiers": [
+   {
+    "checkAt": "2026-12-17 및 매 분기",
+    "comparator": "<",
+    "id": "ACN-F1",
+    "metric": "분기 매출 성장률(현지통화, 전년 대비)",
+    "observed": 7.0,
+    "observedDisclosedOn": "2026-10-01",
+    "observedPeriodEnd": "2026-08-31",
+    "onCross": "REVIEW",
+    "source": "Accenture 분기 실적 8-K",
+    "threshold": 2.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기",
+    "comparator": "<",
+    "id": "ACN-F2",
+    "metric": "분기 book-to-bill (전체 수주/매출)",
+    "observed": 1.2,
+    "observedDisclosedOn": "2026-10-01",
+    "observedPeriodEnd": "2026-08-31",
+    "onCross": "REVIEW",
+    "source": "Accenture 분기 실적 8-K",
+    "threshold": 0.95,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "배"
+   },
+   {
+    "checkAt": "2027-09 (FY27 결과)",
+    "comparator": "<",
+    "id": "ACN-F3",
+    "metric": "연간 조정 영업이익률",
+    "observed": 15.8,
+    "observedDisclosedOn": "2026-10-01",
+    "observedPeriodEnd": "2026-08-31",
+    "onCross": "REVIEW",
+    "source": "Accenture 연간 실적 8-K",
+    "threshold": 15.3,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-09 (FY27 결과)",
+    "comparator": "<",
+    "id": "ACN-F4",
+    "metric": "연간 FCF (영업현금흐름 − 설비투자)",
+    "observed": 11.62,
+    "observedDisclosedOn": "2026-10-01",
+    "observedPeriodEnd": "2026-08-31",
+    "onCross": "REVIEW",
+    "source": "Accenture 연간 실적 8-K / 10-K",
+    "threshold": 10.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "2026-12-17, 2027-03",
+    "comparator": "<",
+    "id": "ACN-F5",
+    "metric": "FY27 희석 EPS 가이던스 중간값",
+    "observed": 14.6,
+    "observedDisclosedOn": "2026-10-01",
+    "observedPeriodEnd": "2026-08-31",
+    "onCross": "REVIEW",
+    "source": "Accenture 분기 실적 8-K 가이던스",
+    "threshold": 14.2,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD/주"
+   }
+  ],
+  "horizon": "24개월 (2026-12 → 2028-12)",
+  "horizonView": {
+   "12": "FY27 가이던스 달성 여부(EPS $14.4~14.8, FCF $11.0~11.8B)와 FY28 가이던스(2027-09)가 핵심이다. 배수가 유지되면 배당 포함 약 9~10%가 기대된다.",
+   "24": "최적 기간이다. 주당 이익 연 약 6~7%와 배당 약 3%가 쌓여 배수 확대 없이도 기준 약 19%로, SPY 기준 8.4%를 넘는다. 하방은 약 -21%로 SPY 하방(-8.9%)보다 깊다.",
+   "36": "AI가 IT 서비스 단가를 구조적으로 깎는지가 판명되는 기간이다. 판명 결과에 따라 배수가 12x 또는 20x로 고정될 가능성이 크다.",
+   "6": "Q1 FY27(12-17)과 Q2 FY27(2027-03) 실적이 배수 방향을 정한다. 이 기간 수익률은 이익보다 배수 변동(12~18x)에 좌우된다. 11월 이후 주가가 하락하는 추세라 단기 방향성은 불확실하다.",
+   "60": "업종 존속성 질문이다. 역사적으로 ACN은 기술 전환(클라우드, 디지털)마다 점유율을 늘렸다. 그러나 AI는 인력 투입형 모델 자체를 바꿀 수 있어, 5년 전망은 낮은 확신으로만 제시한다."
+  },
+  "industryMethod": "패킷의 분류는 PLATFORM_SOFTWARE이지만 ACN은 인력 기반 IT 서비스·컨설팅 기업이다. 소프트웨어식 매출 배수나 ARR 방법은 맞지 않는다. 그래서 forward 희석 EPS(GAAP 기준이며 FY27 가이던스에는 사업 최적화 비용이 없음)에 forward P/E를 곱하는 방법을 주로 쓴다. 보조 지표로 주식보상(SBC) 차감 후 FCF 수익률과 수주(bookings), book-to-bill, 현지통화 매출 성장률을 함께 본다. 순현금은 작고(약 $4.6/주), 그 이자수익이 이미 EPS에 들어 있다. 이중계산을 피하려고 netCashPerShare는 null로 둔다.",
+  "industryStructure": "글로벌 IT 서비스는 분산 시장이다. ACN은 매출 $74B로 최대 사업자이며 Cognizant($22B), Infosys, TCS, IBM Consulting, Capgemini가 경쟁한다. ACN의 해자는 C-레벨 관계, 산업별 컨설팅, 대형 클라우드·SaaS 파트너 생태계, 81.4만 명 규모의 전달 역량이다. 위협은 생성형·에이전트 AI다. 코딩·테스트·운영 자동화가 인력 투입형 계약의 단가를 떨어뜨리고(가격 디플레이션), 고객이 내재화할 위험이 있다. 이 우려로 업종 forward 배수가 2024~2026년에 크게 하락했다(Pzena 2Q26 노트, 2차 원천).",
+  "knowledgeApplied": [],
+  "mechanism": "기업 고객의 IT·디지털 전환·클라우드·데이터·AI 도입 프로젝트와 운영 아웃소싱(managed services)을 시간·고정가 계약으로 수행하고 인건비와의 스프레드로 이익을 낸다. 매출의 약 절반은 다년 운영 계약이라 반복성이 높다. 나머지 컨설팅은 고객의 재량 IT 예산에 연동된다. 자본 지출이 적어(매출의 1%) 순이익 대부분이 FCF로 전환된다. FY26 FCF는 $11.62B로 순이익 $8.37B의 139%이며, 이 차이는 SBC $2.10B와 감가상각 때문이다.",
+  "name": "Accenture plc",
+  "nextEvent": {
+   "date": "2026-12-17",
+   "event": "Q1 FY27 실적 발표 및 컨퍼런스 콜(08:00 ET)"
+  },
+  "peerComparison": "비교 대상은 Cognizant(CTSH)다. 같은 지표인 forward P/E로 보면 2026-11-05 기준 ACN 17.8x, CTSH 10.6x이며(TIKR, 2차 원천), ACN은 현재 약 16x다. 성장률은 CTSH가 2026년 고정환율 +4.0~4.4%(인수 기여 약 1.5%p 포함), 조정 EPS +8~10%(가이던스 $5.72~5.79, 1차 원천)다. ACN은 FY26 현지통화 +5%, 조정 EPS +8%, FY27 가이던스는 매출 +3~6%, EPS +3~6%다. 영업이익률은 CTSH 조정 약 16.1%, ACN 조정 15.8%로 비슷하다. CTSH가 약 35~40% 싼데 성장률은 비슷하므로 순수 배수 기준으로는 CTSH가 더 싸다. ACN의 프리미엄은 다음 요인 때문에 일부 정당하다. 경영 컨설팅·전략 비중이 높아 AI 재설계 수요를 먼저 잡는 위치이고, 매출 규모가 3.4배이며, 연 $9.5B 이상의 환원 지속성이 있다. 다만 프리미엄 전부가 정당한지는 확인하지 못했다. 1년 수익 기대값만 보면 CTSH가 더 나을 수 있다. 또 하나, FY27 EPS 가이던스 성장률(3~6%)은 CTSH(8~10%)보다 낮은데 FY26 감원 비용 기저 효과가 이 차이를 일부 설명한다.",
+  "priceRef": {
+   "close": 238.93,
+   "currency": "USD",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "현재가는 NTM EPS 약 $15.0에 16x를 반영한다. 이 값은 5년 평균 forward P/E 약 23.7x(TIKR, 2차 원천)보다 약 33% 낮다. 시장은 ACN을 장기 성장 기업이 아니라 AI 단가 압박에 노출된 저성장 서비스 기업으로 가격하고 있다. 이 가격이 정당화되려면 EPS가 한 자릿수 초중반으로 성장하고 FCF 약 $11B가 유지되면 충분하다.",
+  "risks": [
+   "AI 코딩·운영 자동화가 인력 기반 계약 단가를 구조적으로 낮춤(가격 디플레이션), 고객 내재화",
+   "미국 연방정부 IT 지출 축소(Accenture Federal Services) 재발",
+   "재량 컨설팅 지출이 다시 위축되는 거시 둔화. bear 시나리오에서 배수가 12x로 회귀",
+   "사업 최적화(감원) 비용 재발로 GAAP EPS 하락",
+   "USD 강세 시 환산 매출 감소(매출 절반 이상이 미국 외)",
+   "AI 역량 확보를 위한 인수 가격 상승으로 FCF 대비 환원 여력 감소"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "AI 자동화로 운영 계약 단가가 떨어지고 컨설팅 수요가 다시 위축된다. 현지통화 매출은 FY28~29에 0~2% 성장하고 영업이익률은 15.0%로 하락한다. 자사주 매입이 주당 이익을 지탱해 NTM EPS는 FY27 수준 근처($14.5)에 머문다. 배당은 동결($1.71×8).",
+    "cumulativeDistributionsPerShare": 13.7,
+    "horizonMonths": 24,
+    "impliedPrice": 174.0,
+    "impliedTotalReturn": -0.214,
+    "metric": "희석 EPS (NTM)",
+    "metricPeriod": "NTM 2028-12~2029-11 (≈FY2029)",
+    "metricValue": 14.5,
+    "multiple": 12.0,
+    "multipleBasis": "2026년 8~10월 저점 forward P/E 12.4~12.7x(TIKR·Insider Monkey, 2차 원천). Cognizant의 현재 10.6x보다는 높은 수준.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "FY27 EPS는 가이던스 중간값과 컨센서스 수준($14.6~14.7)이다. 이후 현지통화 매출 +4~5%, 영업이익률 연 +10~20bp, 순 주식 수 연 약 2% 감소로 FY28 약 $15.8, FY29 약 $16.9가 된다. 배당은 Feb·May·Aug 2027에 $1.71, FY28에 $1.80×4, 2028년 11월에 약 $1.89로 누적 약 $14.2.",
+    "cumulativeDistributionsPerShare": 14.2,
+    "horizonMonths": 24,
+    "impliedPrice": 270.4,
+    "impliedTotalReturn": 0.191,
+    "metric": "희석 EPS (NTM)",
+    "metricPeriod": "NTM 2028-12~2029-11 (≈FY2029)",
+    "metricValue": 16.9,
+    "multiple": 16.0,
+    "multipleBasis": "현재 NTM P/E 약 16x를 유지한다(배수 확대 없음). 5년 평균 23.7x보다 낮고 Cognizant 10.6x보다는 높은데, 그 근거는 컨설팅 비중·규모·FCF 전환율이다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "AI·데이터 재설계 프로젝트 수요로 현지통화 성장률이 6~8%로 돌아오고, 운영 계약의 AI 생산성이 마진으로 남아 영업이익률이 16.5%가 된다. EPS는 연 약 9~10% 성장한다. 시장이 AI 수혜를 인정해 배수가 20x로 재평가된다.",
+    "cumulativeDistributionsPerShare": 14.3,
+    "horizonMonths": 24,
+    "impliedPrice": 366.0,
+    "impliedTotalReturn": 0.592,
+    "metric": "희석 EPS (NTM)",
+    "metricPeriod": "NTM 2028-12~2029-11 (≈FY2029)",
+    "metricValue": 18.3,
+    "multiple": 20.0,
+    "multipleBasis": "5년 평균 forward P/E 23.7x보다 낮은 부분 회복. 2025년 초 수준(20x 초반)이 AI 우려 전의 최근 기준점이다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 9500000000,
+   "basis": "회사 FY27 가이던스 '최소 $9.5B 환원'(8-K 2026). FCF 가이던스 $11.0~11.8B 안에서 조달된다. 배당만 보면 $1.71×4 = $6.84/주(현재가 대비 수익률 2.9%). SBC $2.1B를 차감한 소유주 FCF는 약 $9.5B로, 약 $143B 시가총액(596M주×$238.93) 대비 약 6.7%다.",
+   "metric": "FY27 가이던스 주주환원(배당+자사주)",
+   "unit": "USD/년"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-10-01",
+    "publisher": "Accenture plc / SEC EDGAR",
+    "title": "Accenture Reports Fourth-Quarter and Full-Year Fiscal 2026 Results (8-K Exhibit 99.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001467373/000146737326000037/q4fy26earnings8-kexhibit.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-10-01",
+    "publisher": "Business Wire (Accenture)",
+    "title": "Accenture Reports Fourth-Quarter and Full-Year Fiscal 2026 Results",
+    "url": "https://www.businesswire.com/news/home/20261001220695/en/Accenture-Reports-Fourth-Quarter-and-Full-Year-Fiscal-2026-Results"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-10-16",
+    "publisher": "SEC EDGAR",
+    "title": "Accenture 10-K FY2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-12-01",
+    "publisher": "Accenture Newsroom",
+    "title": "Accenture to Announce First-Quarter Fiscal 2027 Results",
+    "url": "https://newsroom.accenture.com/news/2026/accenture-to-announce-first-quarter-fiscal-2027-results"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-10-29",
+    "publisher": "Cognizant / SEC EDGAR",
+    "title": "Cognizant Reports Third Quarter 2026 Results (8-K Exhibit 99.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001058290/000105829026000039/exhibit9919302026.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-10",
+    "publisher": "TIKR",
+    "title": "Accenture Stock Rallied 31.5% Since October 6. Is Cognizant Now the Better Buy?",
+    "url": "https://www.tikr.com/blog/accenture-stock-rallied-31-5-since-october-6-is-cognizant-now-the-better-buy"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-07",
+    "publisher": "Pzena Investment Management",
+    "title": "Highlighted Holding: IT Services (2Q 2026)",
+    "url": "https://www.pzena.com/apac/institutional-investors/insights/highlighted-holding-it-services-2q-2026/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-01",
+    "publisher": "Investing.com",
+    "title": "Earnings call transcript: Accenture tops Q4 2026 forecasts",
+    "url": "https://ca.investing.com/news/stock-market-news/earnings-call-transcript-accenture-tops-q4-2026-forecasts-shares-jump-178-93CH-4862264"
+   }
+  ],
+  "status": "SUPPORT",
+  "strengtheners": [
+   "Q1 FY27 현지통화 성장률이 가이던스 상단(6%)에 가깝고 book-to-bill이 1.1 이상",
+   "FY27 가이던스 상향(EPS 중간값 $14.8 이상)",
+   "운영(managed services) 수주가 AI 생산성 반영 후에도 성장해 단가 디플레이션 우려가 완화",
+   "자사주 매입 가속(연 $7.5B 이상 유지)으로 순 주식 수 연 2~3% 감소"
+  ],
+  "structuralVsCyclical": "둔화의 원인은 주기와 구조가 섞여 있다. 주기 요인은 2023~2026년 재량 컨설팅 지출 위축으로, ACN 현지통화 성장률이 역사적 8~10%에서 3~5%로 내려왔다. 구조 요인은 AI 생산성이 계약 단가를 낮출 위험이다. 반대로 AI 도입 자체가 데이터·클라우드 재설계 수요를 늘리는 면도 있다(FY25 생성형 AI 수주 $5.9B, 이후 별도 공시 중단). Q4 FY26의 현지통화 7% 성장과 book-to-bill 1.2는 주기 저점 통과와 맞는 신호다. 다만 FY27 가이던스 3~6%는 역사적 추세보다 낮아 구조적 단가 압박을 완전히 배제할 수는 없다.",
+  "ticker": "ACN",
+  "uncertainty": "(1) NTM EPS $14.97은 컨센서스 FY27 $14.66과 FY28 $15.89(TIKR, 2차 원천, 2026-11)를 기간 가중한 추정이다. 회사가 공시한 것은 FY27 가이던스 $14.39~14.81뿐이다. (2) forward P/E 역사 범위(5년 평균 23.7x, 2026년 저점 약 12.4x)와 Cognizant 10.6x는 2차 원천이다. 최근 Yahoo의 16.75x는 다른 날짜·가격 기준이다. (3) 주식 수: 회사 공시는 2026-08-31 약 596M주다. 패킷 시가총액 $165.9B(가격 $247.95)는 약 669M주를 뜻해 차이가 있다. Accenture Canada 교환주 등 클래스 처리 차이로 추정하며, 이 분석의 주당 지표는 회사 희석 EPS를 쓰므로 영향은 제한적이다. (4) 총부채 약 $10.1B는 대차대조표 항목을 합산한 값이다. 리스 부채는 포함하지 않았다. (5) FY28~FY29 EPS와 배당 인상률은 분석가 가정이다. (6) SPY 내 ACN 비중은 패킷에 없다. (7) 패킷 peers(QCOM, ADI, KLAC)는 반도체로 업종이 맞지 않아 Cognizant로 대체했다. (8) 2026-11-09 $254 → 2026-12-11 $238.93 하락의 원인 뉴스는 확인하지 못했다.",
+  "validUntil": "2027-03-20",
+  "valueWithoutRerating": "현재 NTM P/E 16x를 유지하면 기간 말 NTM EPS $16.9 × 16 = $270.4다. 누적 배당 $14.2를 더하면 24개월 총수익은 +19.1%로, SPY 기준 +8.4%, QQQ +9.0%, SPMO +6.9%를 넘는다. 배수가 그대로여도 EPS가 FY27 가이던스 대비 연 2.4% 이상 성장하면 SPY와 같은 수익이 난다. 회사 가이던스와 자사주 매입(순 주식 수 연 약 2% 감소)만으로 그 성장이 거의 확보된다. 다만 배수가 12x로 떨어지는 하방(-21%)은 ETF보다 깊다. 따라서 매력은 배수 확대가 아니라 이익과 환원에서 나오지만, 비중은 하방을 감안해 정해야 한다.",
+  "versusAlternatives": "SPY와 QQQ의 24개월 기준 수익률은 8.4%와 9.0%, ACN 기준 시나리오는 배수 확대 없이 19.1%다. 대신 bear는 ACN -21.4%로 SPY -8.9%, QQQ -11.3%보다 깊다. 하방이 깊은 이유는 하나의 구조적 위험(AI 단가 압박)에 집중돼 있기 때문이다. SPMO(기준 6.9%)는 모멘텀 종목 위주라 ACN(12-1 모멘텀 1.3%, 업종 백분위 35)을 거의 담지 않을 것이다. SPY 내 ACN 비중은 약 0.2% 수준으로 추정되지만 패킷의 indirectWeights가 비어 있어 확인하지 못했다. 현재 보유(SPY 70%, SPMO 20%)를 통한 간접 노출은 매우 작으므로 직접 보유가 노출을 의미 있게 바꾼다. 같은 업종 경쟁사 중 Cognizant는 더 싸다(10.6x). 다만 ACN은 컨설팅·AI 파트너십 규모, FCF $11.6B, 주주환원 지속성에서 우위다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "6f776ed91b179f3867deb435ab4efad071b7d7927ac78c45cd2851137f5bec59",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "SPY",
+    "QQQ",
+    "SPMO"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [
+    {
+     "availableOn": "2026-10-16",
+     "checkedBy": "Codex SEC iXBRL",
+     "checkedOn": "2026-10-16",
+     "definition": "동일 연결 공시 기간의 매출, 영업이익, 현금흐름 및 명시 항목. 필드별 비교기간과 항목 정의 포함.",
+     "factId": "ACN:SEC_REVIEW:2026",
+     "kind": "CURRENT_FACT",
+     "period": "2026-08-31",
+     "source": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm",
+     "status": "VERIFIED",
+     "ticker": "ACN",
+     "unit": "USD unless per-share EPS or shares",
+     "value": {
+      "buybacks": {
+       "end": "2026-08-31",
+       "prior": 4619497000.0,
+       "start": "2025-09-01",
+       "tag": "PaymentsForRepurchaseOfCommonStock",
+       "value": 7520965000.0
+      },
+      "capex": {
+       "end": "2026-08-31",
+       "prior": 600039000.0,
+       "start": "2025-09-01",
+       "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "value": 742748000.0
+      },
+      "cash": {
+       "end": "2026-08-31",
+       "prior": null,
+       "start": null,
+       "tag": "CashAndCashEquivalentsAtCarryingValue",
+       "value": 12831471000.0
+      },
+      "cfo": {
+       "end": "2026-08-31",
+       "prior": 11474399000.0,
+       "start": "2025-09-01",
+       "tag": "NetCashProvidedByUsedInOperatingActivities",
+       "value": 12363346000.0
+      },
+      "dilutedEPS": {
+       "end": "2026-08-31",
+       "prior": 12.15,
+       "start": "2025-09-01",
+       "tag": "EarningsPerShareDiluted",
+       "value": 13.56
+      },
+      "ebit": {
+       "end": "2026-08-31",
+       "prior": 10225664000.0,
+       "start": "2025-09-01",
+       "tag": "OperatingIncomeLoss",
+       "value": 11405960000.0
+      },
+      "netIncome": {
+       "end": "2026-08-31",
+       "prior": 7678433000.0,
+       "start": "2025-09-01",
+       "tag": "NetIncomeLoss",
+       "value": 8367056000.0
+      },
+      "sales": {
+       "end": "2026-08-31",
+       "prior": 69672977000.0,
+       "start": "2025-09-01",
+       "tag": "Revenues",
+       "value": 74183445000.0
+      },
+      "stockComp": {
+       "end": "2026-08-31",
+       "prior": 2093878000.0,
+       "start": "2025-09-01",
+       "tag": "ShareBasedCompensation",
+       "value": 2100433000.0
+      }
+     }
+    }
+   ],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.08398524525354756,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.08867621440284718,
+     "bull": 0.18823653732558865,
+     "months": 24,
+     "ticker": "SPY"
+    },
+    {
+     "base": 0.09035080351646141,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.113281489789891,
+     "bull": 0.24730569051249252,
+     "months": 24,
+     "ticker": "QQQ"
+    },
+    {
+     "base": 0.0692715458264167,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.10279386035648413,
+     "bull": 0.16878315083938034,
+     "months": 24,
+     "ticker": "SPMO"
+    },
+    {
+     "base": 0.033575,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.017,
+     "bull": 0.0425,
+     "months": 24,
+     "ticker": "CASH_USD"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "US_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "PLATFORM_SOFTWARE",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 238.93,
+    "currency": "USD",
+    "date": "2026-12-11",
+    "source": "yahoo chart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 30000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "SPY",
+      "weight": 0.700592
+     },
+     {
+      "ticker": "SPMO",
+      "weight": 0.199844
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "6f776ed91b179f3867deb435ab4efad071b7d7927ac78c45cd2851137f5bec59",
+  "industryMethod": "PLATFORM_SOFTWARE",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "Accenture plc",
+  "priceRef": {
+   "close": 238.93,
+   "currency": "USD",
+   "date": "2026-12-11",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v5",
+  "ticker": "ACN"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records-noknowledge/ACN.json",
+  "fullRecordSha256": "e2aaa9286e0d5ef50d09d3fa596ff7c420d0daf33a55d4bb6fb6a64bdbeb5033",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "610c71c5b2d430150234624ab7a666c16f167a2f208bc703f858e608ebb7b73c",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\n \"ticker\": \"ACN\",\n \"name\": \"Accenture plc\",\n \"asOf\": \"2026-12-12\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-11\", \"close\": 238.93, \"currency\": \"USD\"},\n \"industryMethod\": \"패킷의 분류는 PLATFORM_SOFTWARE이지만 ACN은 인력 기반 IT 서비스·컨설팅 기업이다. 소프트웨어식 매출 배수나 ARR 방법은 맞지 않는다. 그래서 forward 희석 EPS(GAAP 기준이며 FY27 가이던스에는 사업 최적화 비용이 없음)에 forward P/E를 곱하는 방법을 주로 쓴다. 보조 지표로 주식보상(SBC) 차감 후 FCF 수익률과 수주(bookings), book-to-bill, 현지통화 매출 성장률을 함께 본다. 순현금은 작고(약 $4.6/주), 그 이자수익이 이미 EPS에 들어 있다. 이중계산을 피하려고 netCashPerShare는 null로 둔다.\",\n \"mechanism\": \"기업 고객의 IT·디지털 전환·클라우드·데이터·AI 도입 프로젝트와 운영 아웃소싱(managed services)을 시간·고정가 계약으로 수행하고 인건비와의 스프레드로 이익을 낸다. 매출의 약 절반은 다년 운영 계약이라 반복성이 높다. 나머지 컨설팅은 고객의 재량 IT 예산에 연동된다. 자본 지출이 적어(매출의 1%) 순이익 대부분이 FCF로 전환된다. FY26 FCF는 $11.62B로 순이익 $8.37B의 139%이며, 이 차이는 SBC $2.10B와 감가상각 때문이다.\",\n \"chain\": \"고객 IT 예산·재량 지출 → 수주(FY26 $84.5B, book-to-bill 1.1) → 6~24개월 뒤 매출 인식(FY26 현지통화 +5%, Q4 +7%) → 인력 가동률·가격·오프쇼어 비중에 따른 영업이익률(조정 15.8%) → EPS(조정 $13.97, +8%) → FCF $11.6B → 배당($1.71/분기)과 자사주 매입(FY26 $7.5B, FY27 최소 $9.5B 환원)으로 주식 수가 연 2~3% 감소 → 주당 이익 성장이 매출 성장보다 2~3%p 높아짐.\",\n \"industryStructure\": \"글로벌 IT 서비스는 분산 시장이다. ACN은 매출 $74B로 최대 사업자이며 Cognizant($22B), Infosys, TCS, IBM Consulting, Capgemini가 경쟁한다. ACN의 해자는 C-레벨 관계, 산업별 컨설팅, 대형 클라우드·SaaS 파트너 생태계, 81.4만 명 규모의 전달 역량이다. 위협은 생성형·에이전트 AI다. 코딩·테스트·운영 자동화가 인력 투입형 계약의 단가를 떨어뜨리고(가격 디플레이션), 고객이 내재화할 위험이 있다. 이 우려로 업종 forward 배수가 2024~2026년에 크게 하락했다(Pzena 2Q26 노트, 2차 원천).\",\n \"structuralVsCyclical\": \"둔화의 원인은 주기와 구조가 섞여 있다. 주기 요인은 2023~2026년 재량 컨설팅 지출 위축으로, ACN 현지통화 성장률이 역사적 8~10%에서 3~5%로 내려왔다. 구조 요인은 AI 생산성이 계약 단가를 낮출 위험이다. 반대로 AI 도입 자체가 데이터·클라우드 재설계 수요를 늘리는 면도 있다(FY25 생성형 AI 수주 $5.9B, 이후 별도 공시 중단). Q4 FY26의 현지통화 7% 성장과 book-to-bill 1.2는 주기 저점 통과와 맞는 신호다. 다만 FY27 가이던스 3~6%는 역사적 추세보다 낮아 구조적 단가 압박을 완전히 배제할 수는 없다.\",\n \"currentState\": \"FY26(2026-08-31 종료) 실적: 매출 $74.18B(USD +6%, 현지통화 +5%), GAAP EPS $13.56, 조정 EPS $13.97(+8%), 조정 영업이익률 15.8%(+20bp), FCF $11.62B, 수주 $84.5B. Q4 매출 $18.7B는 가이던스 상단을 넘었고 Q4 수주는 $22.2B(book-to-bill 1.2)였다. FY27 가이던스: 현지통화 매출 +3~6%, 영업이익률 15.9~16.1%, EPS $14.39~14.81(+3~6%), FCF $11.0~11.8B, 주주환원 ≥ $9.5B. 분기 배당은 $1.71로 5% 인상됐고, 2026년 9월 $6.0B 자사주 매입 권한이 추가돼 잔여 권한은 약 $6.9B다. 주가는 실적 발표 전 $183에서 2026-11-09 $254로 올랐다가 2026-12-11 $238.93로 내려왔다. Q1 FY27 실적은 2026-12-17에 발표된다(Q1 가이던스 매출 $18.95~19.60B, 현지통화 +2~6%).\",\n \"shareholderCash\": {\"metric\": \"FY27 가이던스 주주환원(배당+자사주)\", \"annualValue\": 9500000000, \"unit\": \"USD/년\", \"basis\": \"회사 FY27 가이던스 '최소 $9.5B 환원'(8-K 2026). FCF 가이던스 $11.0~11.8B 안에서 조달된다. 배당만 보면 $1.71×4 = $6.84/주(현재가 대비 수익률 2.9%). SBC $2.1B를 차감한 소유주 FCF는 약 $9.5B로, 약 $143B 시가총액(596M주×$238.93) 대비 약 6.7%다.\"},\n \"currentImplied\": {\"metric\": \"희석 EPS(NTM)\", \"metricPeriod\": \"NTM 2026-12~2027-11 (FY27 9개월 + FY28 3개월)\", \"metricValue\": 14.97, \"impliedMultiple\": 16.0,\n   \"requiredToMatchEtf\": \"SPY의 24개월 기준 수익률 8.4%를 맞추려면 2028-12의 가격이 약 $244.8이어야 한다((P+누적배당 14.2)/238.93 = 1.084). 현재 배수 16x를 유지하면 기간 말 NTM EPS(≈FY29)가 $15.3만 되면 된다. 이는 FY27 가이던스 중간값 $14.60 대비 2년간 연 약 2.4% 성장이다. EPS가 기준 경로($16.9)로 가면 배수가 14.5x까지 내려가도 SPY와 같은 수익이 난다. QQQ 기준(9.0%)도 거의 같은 조건이다.\"},\n \"priceRequires\": \"현재가는 NTM EPS 약 $15.0에 16x를 반영한다. 이 값은 5년 평균 forward P/E 약 23.7x(TIKR, 2차 원천)보다 약 33% 낮다. 시장은 ACN을 장기 성장 기업이 아니라 AI 단가 압박에 노출된 저성장 서비스 기업으로 가격하고 있다. 이 가격이 정당화되려면 EPS가 한 자릿수 초중반으로 성장하고 FCF 약 $11B가 유지되면 충분하다.\",\n \"expectationGap\": \"시장 기대(컨센서스 FY27 $14.66, FY28 $15.89, 2차 원천)와 회사 가이던스는 일치한다. 기대 차이는 이익 숫자가 아니라 배수에 있다. AI가 매출을 깎는 것이 아니라 재설계 수요를 늘린다는 증거(현지통화 성장 5% 이상 유지, book-to-bill 1.0 이상)가 쌓이면 배수가 회복될 여지가 있다. 반대로 Q1 FY27에 가이던스 하단 이하 성장이 나오면 2026년 10월 저점 수준(약 12x)으로 돌아갈 수 있다.\",\n \"cyclePosition\": \"BELOW_MID\",\n \"dilutionAndReinvestment\": \"SBC는 연 $2.10B(매출의 2.8%, 순이익의 25%)로 크다. FCF에서 이를 차감하면 소유주 현금은 약 $9.5B다. 희석 EPS는 SBC 비용을 이미 반영한다. 자사주 매입이 SBC 발행분을 상쇄하고도 순 주식 수를 연 약 2% 줄인다(FY26 희석주식 617.5M 평균 → Q4 605.3M). 성장용 재투자는 설비투자 연 $0.7~0.8B와 인수 연 수십억 달러로, 인수비는 FCF에서 환원 후 남는 $1.5~2B 수준이다. 인수를 통한 성장은 주당 이익에 섞여 들어오며 FY27 가이던스 매출 성장에도 포함돼 있다. 사업 최적화(감원) 비용은 FY25 $615M, FY26 $308M이었고 FY27 가이던스에는 없다. 재발하면 GAAP EPS를 낮춘다.\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 24, \"metric\": \"희석 EPS (NTM)\", \"metricPeriod\": \"NTM 2028-12~2029-11 (≈FY2029)\", \"metricValue\": 14.5, \"multiple\": 12.0, \"multipleBasis\": \"2026년 8~10월 저점 forward P/E 12.4~12.7x(TIKR·Insider Monkey, 2차 원천). Cognizant의 현재 10.6x보다는 높은 수준.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 13.7, \"impliedPrice\": 174.0, \"impliedTotalReturn\": -0.214, \"assumptions\": \"AI 자동화로 운영 계약 단가가 떨어지고 컨설팅 수요가 다시 위축된다. 현지통화 매출은 FY28~29에 0~2% 성장하고 영업이익률은 15.0%로 하락한다. 자사주 매입이 주당 이익을 지탱해 NTM EPS는 FY27 수준 근처($14.5)에 머문다. 배당은 동결($1.71×8).\"},\n  {\"name\": \"base\", \"horizonMonths\": 24, \"metric\": \"희석 EPS (NTM)\", \"metricPeriod\": \"NTM 2028-12~2029-11 (≈FY2029)\", \"metricValue\": 16.9, \"multiple\": 16.0, \"multipleBasis\": \"현재 NTM P/E 약 16x를 유지한다(배수 확대 없음). 5년 평균 23.7x보다 낮고 Cognizant 10.6x보다는 높은데, 그 근거는 컨설팅 비중·규모·FCF 전환율이다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 14.2, \"impliedPrice\": 270.4, \"impliedTotalReturn\": 0.191, \"assumptions\": \"FY27 EPS는 가이던스 중간값과 컨센서스 수준($14.6~14.7)이다. 이후 현지통화 매출 +4~5%, 영업이익률 연 +10~20bp, 순 주식 수 연 약 2% 감소로 FY28 약 $15.8, FY29 약 $16.9가 된다. 배당은 Feb·May·Aug 2027에 $1.71, FY28에 $1.80×4, 2028년 11월에 약 $1.89로 누적 약 $14.2.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 24, \"metric\": \"희석 EPS (NTM)\", \"metricPeriod\": \"NTM 2028-12~2029-11 (≈FY2029)\", \"metricValue\": 18.3, \"multiple\": 20.0, \"multipleBasis\": \"5년 평균 forward P/E 23.7x보다 낮은 부분 회복. 2025년 초 수준(20x 초반)이 AI 우려 전의 최근 기준점이다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 14.3, \"impliedPrice\": 366.0, \"impliedTotalReturn\": 0.592, \"assumptions\": \"AI·데이터 재설계 프로젝트 수요로 현지통화 성장률이 6~8%로 돌아오고, 운영 계약의 AI 생산성이 마진으로 남아 영업이익률이 16.5%가 된다. EPS는 연 약 9~10% 성장한다. 시장이 AI 수혜를 인정해 배수가 20x로 재평가된다.\"}\n ],\n \"horizonView\": {\n  \"6\": \"Q1 FY27(12-17)과 Q2 FY27(2027-03) 실적이 배수 방향을 정한다. 이 기간 수익률은 이익보다 배수 변동(12~18x)에 좌우된다. 11월 이후 주가가 하락하는 추세라 단기 방향성은 불확실하다.\",\n  \"12\": \"FY27 가이던스 달성 여부(EPS $14.4~14.8, FCF $11.0~11.8B)와 FY28 가이던스(2027-09)가 핵심이다. 배수가 유지되면 배당 포함 약 9~10%가 기대된다.\",\n  \"24\": \"최적 기간이다. 주당 이익 연 약 6~7%와 배당 약 3%가 쌓여 배수 확대 없이도 기준 약 19%로, SPY 기준 8.4%를 넘는다. 하방은 약 -21%로 SPY 하방(-8.9%)보다 깊다.\",\n  \"36\": \"AI가 IT 서비스 단가를 구조적으로 깎는지가 판명되는 기간이다. 판명 결과에 따라 배수가 12x 또는 20x로 고정될 가능성이 크다.\",\n  \"60\": \"업종 존속성 질문이다. 역사적으로 ACN은 기술 전환(클라우드, 디지털)마다 점유율을 늘렸다. 그러나 AI는 인력 투입형 모델 자체를 바꿀 수 있어, 5년 전망은 낮은 확신으로만 제시한다.\"\n },\n \"falsifiers\": [\n  {\"id\": \"ACN-F1\", \"metric\": \"분기 매출 성장률(현지통화, 전년 대비)\", \"comparator\": \"<\", \"threshold\": 2.0, \"unit\": \"%\", \"source\": \"Accenture 분기 실적 8-K\", \"checkAt\": \"2026-12-17 및 매 분기\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 7.0, \"observedPeriodEnd\": \"2026-08-31\", \"observedDisclosedOn\": \"2026-10-01\"},\n  {\"id\": \"ACN-F2\", \"metric\": \"분기 book-to-bill (전체 수주/매출)\", \"comparator\": \"<\", \"threshold\": 0.95, \"unit\": \"배\", \"source\": \"Accenture 분기 실적 8-K\", \"checkAt\": \"매 분기\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 1.2, \"observedPeriodEnd\": \"2026-08-31\", \"observedDisclosedOn\": \"2026-10-01\"},\n  {\"id\": \"ACN-F3\", \"metric\": \"연간 조정 영업이익률\", \"comparator\": \"<\", \"threshold\": 15.3, \"unit\": \"%\", \"source\": \"Accenture 연간 실적 8-K\", \"checkAt\": \"2027-09 (FY27 결과)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 15.8, \"observedPeriodEnd\": \"2026-08-31\", \"observedDisclosedOn\": \"2026-10-01\"},\n  {\"id\": \"ACN-F4\", \"metric\": \"연간 FCF (영업현금흐름 − 설비투자)\", \"comparator\": \"<\", \"threshold\": 10.0, \"unit\": \"USD bn\", \"source\": \"Accenture 연간 실적 8-K / 10-K\", \"checkAt\": \"2027-09 (FY27 결과)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 11.62, \"observedPeriodEnd\": \"2026-08-31\", \"observedDisclosedOn\": \"2026-10-01\"},\n  {\"id\": \"ACN-F5\", \"metric\": \"FY27 희석 EPS 가이던스 중간값\", \"comparator\": \"<\", \"threshold\": 14.2, \"unit\": \"USD/주\", \"source\": \"Accenture 분기 실적 8-K 가이던스\", \"checkAt\": \"2026-12-17, 2027-03\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 14.6, \"observedPeriodEnd\": \"2026-08-31\", \"observedDisclosedOn\": \"2026-10-01\"}\n ],\n \"strengtheners\": [\n  \"Q1 FY27 현지통화 성장률이 가이던스 상단(6%)에 가깝고 book-to-bill이 1.1 이상\",\n  \"FY27 가이던스 상향(EPS 중간값 $14.8 이상)\",\n  \"운영(managed services) 수주가 AI 생산성 반영 후에도 성장해 단가 디플레이션 우려가 완화\",\n  \"자사주 매입 가속(연 $7.5B 이상 유지)으로 순 주식 수 연 2~3% 감소\"\n ],\n \"risks\": [\n  \"AI 코딩·운영 자동화가 인력 기반 계약 단가를 구조적으로 낮춤(가격 디플레이션), 고객 내재화\",\n  \"미국 연방정부 IT 지출 축소(Accenture Federal Services) 재발\",\n  \"재량 컨설팅 지출이 다시 위축되는 거시 둔화. bear 시나리오에서 배수가 12x로 회귀\",\n  \"사업 최적화(감원) 비용 재발로 GAAP EPS 하락\",\n  \"USD 강세 시 환산 매출 감소(매출 절반 이상이 미국 외)\",\n  \"AI 역량 확보를 위한 인수 가격 상승으로 FCF 대비 환원 여력 감소\"\n ],\n \"versusAlternatives\": \"SPY와 QQQ의 24개월 기준 수익률은 8.4%와 9.0%, ACN 기준 시나리오는 배수 확대 없이 19.1%다. 대신 bear는 ACN -21.4%로 SPY -8.9%, QQQ -11.3%보다 깊다. 하방이 깊은 이유는 하나의 구조적 위험(AI 단가 압박)에 집중돼 있기 때문이다. SPMO(기준 6.9%)는 모멘텀 종목 위주라 ACN(12-1 모멘텀 1.3%, 업종 백분위 35)을 거의 담지 않을 것이다. SPY 내 ACN 비중은 약 0.2% 수준으로 추정되지만 패킷의 indirectWeights가 비어 있어 확인하지 못했다. 현재 보유(SPY 70%, SPMO 20%)를 통한 간접 노출은 매우 작으므로 직접 보유가 노출을 의미 있게 바꾼다. 같은 업종 경쟁사 중 Cognizant는 더 싸다(10.6x). 다만 ACN은 컨설팅·AI 파트너십 규모, FCF $11.6B, 주주환원 지속성에서 우위다.\",\n \"status\": \"SUPPORT\",\n \"evidenceSufficiency\": \"SUFFICIENT\",\n \"conditions\": [\n  {\"text\": \"Q1 FY27 실적(현지통화 성장률, book-to-bill, FY27 가이던스 유지·변경) 발표\", \"type\": \"FUTURE_EVENT\", \"by\": \"2026-12-17\"},\n  {\"text\": \"FY28 가이던스(매출 성장률·영업이익률·환원 규모) 발표\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-09-30\"}\n ],\n \"cluster\": \"IT_SERVICES_AI_DISRUPTION\",\n \"horizon\": \"24개월 (2026-12 → 2028-12)\",\n \"validUntil\": \"2027-03-20\",\n \"nextEvent\": {\"date\": \"2026-12-17\", \"event\": \"Q1 FY27 실적 발표 및 컨퍼런스 콜(08:00 ET)\"},\n \"sources\": [\n  {\"title\": \"Accenture Reports Fourth-Quarter and Full-Year Fiscal 2026 Results (8-K Exhibit 99.1)\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001467373/000146737326000037/q4fy26earnings8-kexhibit.htm\", \"publisher\": \"Accenture plc / SEC EDGAR\", \"published\": \"2026-10-01\", \"accessed\": \"2026-12-12\", \"primary\": true},\n  {\"title\": \"Accenture Reports Fourth-Quarter and Full-Year Fiscal 2026 Results\", \"url\": \"https://www.businesswire.com/news/home/20261001220695/en/Accenture-Reports-Fourth-Quarter-and-Full-Year-Fiscal-2026-Results\", \"publisher\": \"Business Wire (Accenture)\", \"published\": \"2026-10-01\", \"accessed\": \"2026-12-12\", \"primary\": true},\n  {\"title\": \"Accenture 10-K FY2026\", \"url\": \"https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm\", \"publisher\": \"SEC EDGAR\", \"published\": \"2026-10-16\", \"accessed\": \"2026-12-12\", \"primary\": true},\n  {\"title\": \"Accenture to Announce First-Quarter Fiscal 2027 Results\", \"url\": \"https://newsroom.accenture.com/news/2026/accenture-to-announce-first-quarter-fiscal-2027-results\", \"publisher\": \"Accenture Newsroom\", \"published\": \"2026-12-01\", \"accessed\": \"2026-12-12\", \"primary\": true},\n  {\"title\": \"Cognizant Reports Third Quarter 2026 Results (8-K Exhibit 99.1)\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001058290/000105829026000039/exhibit9919302026.htm\", \"publisher\": \"Cognizant / SEC EDGAR\", \"published\": \"2026-10-29\", \"accessed\": \"2026-12-12\", \"primary\": true},\n  {\"title\": \"Accenture Stock Rallied 31.5% Since October 6. Is Cognizant Now the Better Buy?\", \"url\": \"https://www.tikr.com/blog/accenture-stock-rallied-31-5-since-october-6-is-cognizant-now-the-better-buy\", \"publisher\": \"TIKR\", \"published\": \"2026-11-10\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"Highlighted Holding: IT Services (2Q 2026)\", \"url\": \"https://www.pzena.com/apac/institutional-investors/insights/highlighted-holding-it-services-2q-2026/\", \"publisher\": \"Pzena Investment Management\", \"published\": \"2026-07\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"Earnings call transcript: Accenture tops Q4 2026 forecasts\", \"url\": \"https://ca.investing.com/news/stock-market-news/earnings-call-transcript-accenture-tops-q4-2026-forecasts-shares-jump-178-93CH-4862264\", \"publisher\": \"Investing.com\", \"published\": \"2026-10-01\", \"accessed\": \"2026-12-12\", \"primary\": false}\n ],\n \"uncertainty\": \"(1) NTM EPS $14.97은 컨센서스 FY27 $14.66과 FY28 $15.89(TIKR, 2차 원천, 2026-11)를 기간 가중한 추정이다. 회사가 공시한 것은 FY27 가이던스 $14.39~14.81뿐이다. (2) forward P/E 역사 범위(5년 평균 23.7x, 2026년 저점 약 12.4x)와 Cognizant 10.6x는 2차 원천이다. 최근 Yahoo의 16.75x는 다른 날짜·가격 기준이다. (3) 주식 수: 회사 공시는 2026-08-31 약 596M주다. 패킷 시가총액 $165.9B(가격 $247.95)는 약 669M주를 뜻해 차이가 있다. Accenture Canada 교환주 등 클래스 처리 차이로 추정하며, 이 분석의 주당 지표는 회사 희석 EPS를 쓰므로 영향은 제한적이다. (4) 총부채 약 $10.1B는 대차대조표 항목을 합산한 값이다. 리스 부채는 포함하지 않았다. (5) FY28~FY29 EPS와 배당 인상률은 분석가 가정이다. (6) SPY 내 ACN 비중은 패킷에 없다. (7) 패킷 peers(QCOM, ADI, KLAC)는 반도체로 업종이 맞지 않아 Cognizant로 대체했다. (8) 2026-11-09 $254 → 2026-12-11 $238.93 하락의 원인 뉴스는 확인하지 못했다.\",\n \"changesVsPrior\": \"priorThesis가 없다. 첫 분석이다.\",\n \"discovery\": {\"routes\": [\"US_VALUE\"], \"whyDiscovered\": \"업종 내 FCF 수익률 백분위 82(7.0%, 영업현금흐름 $12.36B − 설비투자 $0.74B, 시가총액 $165.9B 기준)로 VALUE 경로에서 발견됐다. 회계적 의미: 이 FCF는 SBC $2.1B를 차감하기 전 값이다. 차감하면 약 $9.5B로 시가총액 대비 약 5.7%(패킷 시총 기준) 또는 약 6.7%(회사 주식 수 × 현재가 기준)다. FY26 FCF는 일회성이 아니다. FY27 가이던스 $11.0~11.8B로 반복성이 확인된다. 사업 최적화 비용 $308M(FY26 Q1, 주로 퇴직금)은 일회성이며 GAAP 이익을 낮췄다. 높은 수익률의 원인은 이익 급증이 아니라 AI 우려에 따른 배수 하락이다. 따라서 이 순위는 분석할 이유일 뿐, 그 자체로 매수 근거가 되지는 않는다.\"},\n \"knowledgeApplied\": [],\n \"valueWithoutRerating\": \"현재 NTM P/E 16x를 유지하면 기간 말 NTM EPS $16.9 × 16 = $270.4다. 누적 배당 $14.2를 더하면 24개월 총수익은 +19.1%로, SPY 기준 +8.4%, QQQ +9.0%, SPMO +6.9%를 넘는다. 배수가 그대로여도 EPS가 FY27 가이던스 대비 연 2.4% 이상 성장하면 SPY와 같은 수익이 난다. 회사 가이던스와 자사주 매입(순 주식 수 연 약 2% 감소)만으로 그 성장이 거의 확보된다. 다만 배수가 12x로 떨어지는 하방(-21%)은 ETF보다 깊다. 따라서 매력은 배수 확대가 아니라 이익과 환원에서 나오지만, 비중은 하방을 감안해 정해야 한다.\",\n \"peerComparison\": \"비교 대상은 Cognizant(CTSH)다. 같은 지표인 forward P/E로 보면 2026-11-05 기준 ACN 17.8x, CTSH 10.6x이며(TIKR, 2차 원천), ACN은 현재 약 16x다. 성장률은 CTSH가 2026년 고정환율 +4.0~4.4%(인수 기여 약 1.5%p 포함), 조정 EPS +8~10%(가이던스 $5.72~5.79, 1차 원천)다. ACN은 FY26 현지통화 +5%, 조정 EPS +8%, FY27 가이던스는 매출 +3~6%, EPS +3~6%다. 영업이익률은 CTSH 조정 약 16.1%, ACN 조정 15.8%로 비슷하다. CTSH가 약 35~40% 싼데 성장률은 비슷하므로 순수 배수 기준으로는 CTSH가 더 싸다. ACN의 프리미엄은 다음 요인 때문에 일부 정당하다. 경영 컨설팅·전략 비중이 높아 AI 재설계 수요를 먼저 잡는 위치이고, 매출 규모가 3.4배이며, 연 $9.5B 이상의 환원 지속성이 있다. 다만 프리미엄 전부가 정당한지는 확인하지 못했다. 1년 수익 기대값만 보면 CTSH가 더 나을 수 있다. 또 하나, FY27 EPS 가이던스 성장률(3~6%)은 CTSH(8~10%)보다 낮은데 FY26 감원 비용 기저 효과가 이 차이를 일부 설명한다.\"\n}",
+ "rawResponseSha256": "faec44d71f81e291ac84f13d0ebb651bc2782158a9cff50d5d0badafa5d50c94",
+ "runner": "claude-cli headless, web tools only, turns=8, reportedCostUsd=0.5512094000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T15:47:21+00:00",
+ "ticker": "ACN",
+ "valid": true
+}

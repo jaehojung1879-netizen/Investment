@@ -1,0 +1,399 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "ETF",
+  "bestHorizonMonths": 24,
+  "chain": "AI 서버 투자 → HBM·서버 DRAM 수요 → 공급 부족(서버 DRAM 수요 충족률 약 50%, 재고 10일 미만, KB증권 인용 보도) → 계약가 상승·장기공급계약 → 삼성전자·SK하이닉스 영업이익(2027 컨센서스 1,073조원, FnGuide 2026-12-03) → 지수 forward EPS → 배당·자사주. 반대 방향의 경로도 같다. AI 투자 둔화(12-04 OpenAI 매출 둔화 우려로 코스피 5% 급락 보도)나 반도체 재고 증가가 오면 계약가와 이익이 빠르게 꺾이고, 지수 EPS 대부분이 같이 움직인다.",
+  "changesVsPrior": "이전 판단(priorThesis) 없음. 첫 분석이다. researchKnowledge 적용: #415에 따라 시장 신호(급락, 저PER)를 타이밍 근거로 쓰지 않았다. #410/#411에 따라 메모리 이익을 과거 중앙값 마진으로 일괄 제한하지 않고 계약·부족 지표로 시나리오를 나눴다. concentration 노트에 따라 직접 보유 반도체주와 노출을 합산하라고 명시했다. event_as_trigger에 따라 실적 발표는 재분석 계기로만 두었다.",
+  "cluster": "KR_MEMORY_SEMICONDUCTOR",
+  "conditions": [
+   {
+    "by": "2027-12-31",
+    "text": "메모리 하강이 2028년 이전에 시작되는지 여부(계약가 하락 전환, 재고일수 상승). 하방 시나리오와 비중 판단의 재료이며 매수를 막는 조건이 아니다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "삼성전자·SK하이닉스 4Q26 실적과 2027 가이던스.",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 3.7,
+   "metric": "KOSPI200 합산 forward EPS (KODEX 200 좌당 환산, ≈지수포인트×100)",
+   "metricPeriod": "NTM 2026-12~2027-11 (사실상 FY2027)",
+   "metricValue": 22000,
+   "requiredToMatchEtf": "alternatives는 KODEX 200 자신과 원화 예금이다. 비교 대상은 사실상 현금이다. 기준금리 3.25%이므로 24개월 예금 수익을 약 6.5%로 놓았다. 이 수익을 넘으려면 2028-12 시점에 (82,025×1.065 − 누적분배 2,600) ÷ 배수 이상의 FY2029 EPS가 필요하다. 배수 6.5배면 약 13,000원으로 현재 NTM EPS의 약 59%, 8배면 약 10,600원으로 약 48%다. 다시 말해 지수 이익이 2027 컨센서스에서 40~50% 줄어도 예금과 비슷한 수익이다. 반도체 이익이 2027 대비 70% 이상 줄고 배수도 낮은 범위에 머물러야 예금보다 못하다."
+  },
+  "currentState": "가격이 이익 추정치와 정반대로 움직였다. 주가는 크게 하락했다(삼성전자 −49%, SK하이닉스 −62%, 6월 고점 대비 저점; 코스피 6,971(10-01)→5,384(11-05)→약 5,261(12-09)). 반면 2027 영업이익 추정치는 10월 초 955조원에서 12월 초 1,073조원으로 올랐다(삼성+하이닉스). 코스피 12개월 선행 PER은 11-05에 3.79배로 2005년 이후 최저였다(메리츠). 그 뒤 가격은 소폭 내리고 추정치는 올랐으므로 현재는 약 3.5~3.8배로 추정한다. 한은은 11-26에 기준금리를 3.25%로 올렸다(연내 세 번째 인상).",
+  "cyclePosition": "PEAK",
+  "dilutionAndReinvestment": "지수 단위의 주식 희석은 작다. 대형주는 상법 개정 이후 자사주 소각이 늘어 순감 방향이다. 대신 메모리 증설과 HBM 생산능력 투자가 크다. 정점 이익의 상당 부분이 설비투자로 재투자되므로 순이익이 곧 주주현금은 아니다(#413). 분배율이 약 1~1.5%로 낮은 것도 이 때문이다. ETF 총보수는 연 0.15%(FunETF 표기)로 미미하다.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "애널리스트 추정치와 시장 가격의 괴리가 2005년 이후 가장 크다. 추정치가 맞으면 지수는 저평가다. 하지만 과거 메모리 정점에서도 컨센서스는 하강 직전까지 상향됐다. 시장의 할인은 구조적 오류라기보다 사이클 위험에 대한 정상적인 프리미엄일 수 있다. 판단 근거는 추정치 수준이 아니라 2027년 계약가·장기계약 조건과 재고 지표다(#410/#411, #356).",
+  "falsifiers": [
+   {
+    "checkAt": "2027-03-31",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "삼성전자+SK하이닉스 2027 영업이익 컨센서스 (FnGuide)",
+    "observed": 1073,
+    "observedDisclosedOn": "2026-12-03",
+    "observedPeriodEnd": "2026-12-03",
+    "onCross": "REVIEW",
+    "source": "FnGuide 컨센서스 (언론 인용)",
+    "threshold": 800,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "조원"
+   },
+   {
+    "checkAt": "2027-01-01",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "한국 반도체 수출액 전년동월비 (산업통상자원부 최초 공표값)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "산업통상자원부 월간 수출입 동향",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "2028 이익 가시성이 드러나는 시점이다. 2027 하반기 계약가와 장기계약 연장 조건이 핵심이다. 선행 PER이 3~4배라 추정치가 30% 깎여도 가격 하방이 일부 흡수된다.",
+   "24": "선택 기간이다. 기준 시나리오는 +15%로 예금 약 6.5%를 넘는다. 하방은 −19%다. 반도체 하강의 깊이가 결과를 정한다.",
+   "36": "한 번의 메모리 하강과 회복이 들어갈 수 있는 기간이다. 정점 이익의 누적(순현금 증가, 자사주 소각)이 하방을 일부 메운다.",
+   "6": "6개월 방향은 메모리 계약가 발표, 외국인 수급, FOMC·한은 금리가 정한다. 예측 근거가 없다(#415). 6월 이후 낙폭이 크고 변동성이 높다.",
+   "60": "코어 국내 주식 노출이다. 반도체 이익 비중이 높은 상태가 계속되면 지수 수익이 메모리 사이클의 평균 이익에 수렴한다. 상법 개정에 따른 주주환원이 장기 배수 상향 요인이다."
+  },
+  "industryMethod": "INDEX: 지수 구성 합산 forward EPS × 지수 forward P/E + 누적 분배금. 반도체(삼성전자·SK하이닉스·SK스퀘어, 약 60%)와 비반도체(약 40%)를 나눠 추정한 뒤 합산했다. 정점 이익에 정상 배수를 곱하지 않는다.",
+  "industryStructure": "지수 집중도가 매우 높다. 상위 2종목이 약 61%, SK스퀘어(하이닉스 지주)까지 넣으면 약 63%가 메모리 한 군집이다. 메모리는 3사 과점이라 공급 규율이 있다. 그래도 증설 사이클과 재고 사이클이 반복되는 경기 산업이다. 비반도체 40%(금융·자동차·조선·방산·전력기기·인터넷 등)는 반도체·지주를 뺀 KOSPI200 forward PER이 10.6배(BNK, 보도 인용)로 역사 평균 수준이다.",
+  "mechanism": "KODEX 200은 KOSPI 200을 따라가는 ETF이며 기준가는 대략 지수×100이다(지수 820.56@2026-12-01, ETF 82,025@12-09). 이 ETF의 경제적 가치는 구성 기업의 지배주주 순이익과 분배금이 만든다. 2026-11-04 기준으로 삼성전자 34.19%, SK하이닉스 26.52%를 합쳐 60.71%다. 그래서 지수 이익의 절반 이상이 메모리 가격(DRAM·HBM·NAND)에 달려 있다.",
+  "name": "KODEX 200",
+  "nextEvent": {
+   "date": "2027-01-07",
+   "event": "삼성전자 4Q26 잠정실적(예상 시기, 미확정). 이후 1월 말 SK하이닉스 4Q26 실적과 2027 투자계획"
+  },
+  "priceRef": {
+   "close": 82025.0,
+   "currency": "KRW",
+   "date": "2026-12-09"
+  },
+  "priceRequires": "현재 가격은 2027 이익을 대략 절반 이상 할인해서 반영한다(메리츠: 통상 PER 하단 8배 기준으로 12개월 선행 이익 약 50% 할인). 즉 시장은 메모리 이익이 2027~2028년 정점을 찍고 급락한다고 가정한다. 비반도체 부문은 정상 배수(약 10.6배)로 거래되므로 할인은 거의 전부 반도체 몫이다.",
+  "risks": [
+   "집중 위험: 메모리 한 군집이 지수의 약 63%다. 삼성전자·SK하이닉스를 직접 보유하면 노출이 겹치므로 합산해서 판단해야 한다(concentration 노트).",
+   "정점 위험: 2027 코스피 ROE 31%(평균 8%)는 역사적 이상치다. iM증권은 반도체 재고 증가 전환을 하강 신호로 지적했다.",
+   "AI 투자 둔화: 12-04 OpenAI 매출 둔화 우려로 코스피가 5% 급락했다는 보도가 있다. 하이퍼스케일러 설비투자 감소는 HBM 수요로 직결된다.",
+   "금리 상승: 한은 3.25%(연내 3회 인상), 연준 추가 인상 기대가 할인율과 외국인 수급에 부담이다.",
+   "IFRS18(2027 시행): 영업이익 정의가 바뀌어 이익 추정치와 과거 비교가 일시적으로 흔들린다(신영증권: KOSPI200 영업이익 약 10% 변동).",
+   "컨센서스 신뢰: 하나증권은 2027 순이익 추정치를 20% 낮췄고, 추정치 간 편차가 크다(2027 코스피 영업이익 1,044~1,125조원)."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "2027 후반 AI 투자 조정과 재고 증가로 메모리가 하강한다. 반도체 EPS는 FY2029에 2027의 약 25%(약 4,700원)까지 떨어진다. 과거 하강기에 메모리 이익이 60~80% 줄었던 것을 따랐다. 비반도체 EPS는 경기 둔화로 약 3,300원에서 정체한다. 분배금은 연 약 1,100원이다.",
+    "cumulativeDistributionsPerShare": 2200,
+    "horizonMonths": 24,
+    "impliedPrice": 64000,
+    "impliedTotalReturn": -0.193,
+    "metric": "KOSPI200 합산 forward EPS (KODEX 좌당 KRW)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 8000,
+    "multiple": 8.0,
+    "multipleBasis": "코스피 12개월 선행 PER의 통상 범위 8~11배(메리츠) 하단이다. 이익 저점에서는 배수가 오르는 게 보통이지만 보수적으로 하단을 썼다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "2027년은 부족 상태가 유지된다(KB: 2027 충족률 개선 없음). 2028년부터 증설 물량으로 가격이 정상화된다. 반도체 EPS는 FY2029에 2027의 약 55%(약 10,400원)다. 비반도체 EPS는 연 약 8% 성장해 약 3,700원이다. 분배금은 연 약 1,300원이다.",
+    "cumulativeDistributionsPerShare": 2600,
+    "horizonMonths": 24,
+    "impliedPrice": 91650,
+    "impliedTotalReturn": 0.149,
+    "metric": "KOSPI200 합산 forward EPS (KODEX 좌당 KRW)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 14100,
+    "multiple": 6.5,
+    "multipleBasis": "FY2029 이익도 중간 이상(ABOVE_MID)으로 남는다고 보고 정상 범위(8~11배)보다 낮게 잡았다. 증권사 2027 목표 PER 7.1~7.3배(NH, 유안타)보다도 낮다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "부족이 2028~2029년까지 지속된다(Micron CEO: 2027~28 부족 심화, SK하이닉스 CEO: 2030까지). 장기공급계약으로 가격이 방어돼 반도체 EPS는 FY2029에 2027의 약 90%(약 17,000원)다. 비반도체는 약 3,900원이다. 분배금은 주주환원 확대로 연 약 1,500원이다.",
+    "cumulativeDistributionsPerShare": 3000,
+    "horizonMonths": 24,
+    "impliedPrice": 114950,
+    "impliedTotalReturn": 0.438,
+    "metric": "KOSPI200 합산 forward EPS (KODEX 좌당 KRW)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+    "metricValue": 20900,
+    "multiple": 5.5,
+    "multipleBasis": "이익이 유지돼도 시장은 정점 할인을 이어간다고 본다. 현재 3.7배와 증권사 목표 7배대의 중간이다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 765,
+   "basis": "삼성자산운용 공시 기준이다. 2026-04 446원(0.44%), 2026-07 183원(0.19%), 2026-10 136원(0.15%). 2026-01 분배금은 확인하지 못했다. 연간 분배율은 약 1.0~1.5%로 추정한다. 지수 구성 기업의 자사주 매입은 주당 이익에 반영되므로 분배금에 넣지 않았다.",
+   "metric": "KODEX 200 분배금(좌당). 2026년 4월·7월·10월 공시분 합계, 1월분은 미확인",
+   "unit": "KRW/좌 (3개 분기 합)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-27",
+    "publisher": "삼성자산운용",
+    "title": "('26.10월_월말배당) Kodex ETF 분배금 공지 (128종)",
+    "url": "https://www.samsungfund.com/etf/lounge/notice-view.do?no=80553"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-07-28",
+    "publisher": "삼성자산운용",
+    "title": "('26.7월_월말배당) Kodex ETF 분배금 공지 (125종)",
+    "url": "https://www.samsungfund.com/etf/lounge/notice-view.do?no=78273"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-04-28",
+    "publisher": "삼성자산운용",
+    "title": "('26.4월_월말배당) Kodex ETF 분배금 공지 (134종)",
+    "url": "https://www.samsungfund.com/etf/lounge/notice-view.do?no=75493"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-12-09",
+    "publisher": "삼성자산운용",
+    "title": "KODEX 200 ETF 상품 페이지",
+    "url": "https://www.samsungfund.com/etf/product/view.do?id=2ETF01"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-05",
+    "publisher": "파이낸셜뉴스",
+    "title": "비중 쏠리고 자금 몰리고… 삼전닉스에 명운 건 코스피 ETF",
+    "url": "https://www.fnnews.com/news/202611051826044957"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-03",
+    "publisher": "뉴시스",
+    "title": "메모리 부족에 높아지는 눈높이…삼성전자·SK하이닉스 내년 영업익 1000조 전망",
+    "url": "https://www.newsis.com/view/NISX20261203_0003893950"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-06",
+    "publisher": "이투데이",
+    "title": "PER 사상 최저치로 추락한 코스피...5300선 밑은 절대적 저평가",
+    "url": "https://www.etoday.co.kr/news/view/2644715"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-29",
+    "publisher": "서울경제TV",
+    "title": "내년 증시 관건은 '이익', 전망 엇갈리고 기준도 바뀐다",
+    "url": "https://www.sentv.co.kr/article/view/sentv202611270125"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-01",
+    "publisher": "쿠키뉴스",
+    "title": "코스피 PER 4.6배까지 떨어졌지만…반도체 쏠림에 저평가 착시",
+    "url": "https://www.kukinews.com/article/view/kuk202611010012"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10",
+    "publisher": "대신증권",
+    "title": "2027년 증시전망 및 투자전략 (대신증권)",
+    "url": "https://money2.daishin.com/PDF/Out/intranet_data/Product/ResearchCenter/Report/2026/10/59850_Daishin_2027_Strategy.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-18",
+    "publisher": "FunETF",
+    "title": "KODEX 200(069500) 구성종목",
+    "url": "https://www.funetf.co.kr/product/etf/view/KR7069500007"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-26",
+    "publisher": "한국경제",
+    "title": "한국은행 기준금리 인상 보도 (2026-11-26)",
+    "url": "https://www.hankyung.com/article/2026112616136"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-01",
+    "publisher": "Investing.com",
+    "title": "KOSPI 200 과거 데이터",
+    "url": "https://kr.investing.com/indices/kospi-200-historical-data"
+   }
+  ],
+  "status": "SUPPORT",
+  "strengtheners": [
+   "2027 상반기 DRAM·HBM 계약가 추가 인상, 또는 2028 장기공급계약 체결 공시",
+   "삼성전자·SK하이닉스 4Q26 실적이 컨센서스를 웃돌고 재고일수가 낮게 유지됨",
+   "상법 개정 이후 대형주 자사주 소각·배당 확대 공시(주당 지표와 분배금 상향)",
+   "반도체를 뺀 KOSPI200 이익의 상향(지수 이익의 반도체 의존 완화)"
+  ],
+  "structuralVsCyclical": "혼합이다. HBM과 장기공급계약은 이전 사이클보다 가시성을 높인 구조적 요소다(#410/#411: 계약·가이던스가 과거 중앙값 마진보다 1~3년 정보력이 크다). 하지만 2027년 코스피 ROE 31%(하나증권 추정, 2010~2025 평균 8%)는 역사적 정점 수준이다. iM증권은 국내 반도체 재고 증가 전환을 하강 경고로 지적했다. 그래서 2028~2029년 이익은 정상화를 전제로 추정했다.",
+  "ticker": "069500.KS",
+  "uncertainty": "(1) KOSPI200 합산 forward EPS 22,000원/좌는 직접 공시값이 아니라 추정치다. 코스피 선행 PER(11-05 3.79배, 메리츠)에 그 뒤 가격 하락과 추정치 상향(+12%)을 반영해 약 3.7배를 가정하고 역산했다. KOSPI200과 코스피의 PER 차이도 반영하지 못했다. 같은 시기 대신증권은 3.24배, 쿠키뉴스는 4.6배를 보도해 출처 간 편차가 크다. (2) 반도체와 비반도체 EPS 분할은 비중 약 60/40과 비반도체·지주 제외 PER 10.6배(BNK, 2차 인용)로 추정했다. (3) 2026-01 분배금은 확인하지 못했다. 향후 분배금(연 1,100~1,500원)은 가정이다. (4) 구성 비중은 출처마다 다르다(삼성 32~34%, 하이닉스 24~29%). 운용사 PDF로 확인하지 못했다. (5) 12-09 코스피 5,260.88은 뉴시스 페이지 머리말에서 읽은 값이다. (6) 핵심 숫자(선행 PER, 컨센서스)를 primary 원천으로 확인하지 못해 PARTIAL_SECONDARY_SOURCES로 표시했다. (7) 2029 반도체 이익 비율(25/55/90%)은 분석가 가정이며 연구로 검증된 값이 아니다.",
+  "validUntil": "2027-02-28",
+  "versusAlternatives": "대안은 원화 예금(약 3%대)과 KODEX 200 자신(동일 노출 TIGER 200 등과 사실상 같은 상품)이다. 예금과 비교하면 기준 시나리오 24개월 +15% 대 약 6.5%다. 예금을 밑돌려면 지수 이익이 2027 대비 절반 이하로 떨어지고 배수도 낮게 머물러야 한다. 반대로 하방 −19%는 예금에 없는 위험이다. 개별 반도체주와 비교하면 KODEX 200은 이미 60% 이상 메모리 노출이다. 그 위에 삼성전자나 SK하이닉스를 따로 사는 것은 종목 선택 우위가 아니라 같은 산업 노출을 키우는 것이다(etf_same_exposure, #351). 비반도체 40%는 10.6배로 정상 가격이라 분산 효과가 있다. 교체 비용(매도세 0.20%) 대비 동일 노출 KOSPI200 ETF로 바꿀 이유는 없다."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)",
+   "cash (KRW deposit)"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "ETF",
+  "industryMethod": "INDEX",
+  "industryMethodGuide": "index look-through: aggregate forward EPS, forward P/E vs its own history, dividend+buyback yield, top-10 concentration. Trap: extrapolating multiple expansion.",
+  "lookThrough": {},
+  "name": "KODEX 200",
+  "priceRef": {
+   "close": 82025.0,
+   "currency": "KRW",
+   "date": "2026-12-09",
+   "source": "naver fchart daily"
+  },
+  "priorDecision": null,
+  "priorThesis": null,
+  "quant": {
+   "cluster": null,
+   "groupBook": null,
+   "invalidLegs": null,
+   "legs": null,
+   "mom121": null,
+   "validLegs": null
+  },
+  "region": "KR",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "researchNotes": {
+   "concentration": {
+    "scope": "KR",
+    "source": "kr-integrated-alpha-portfolio-v1 post-outcome audit (#203, #206)",
+    "text": "통합 KR 포트폴리오의 초과성과는 2025-26년과 전기전자 산업에 집중됐다. KODEX 200은 삼성전자·SK하이닉스 비중이 크므로 같은 군집 종목의 직접 보유는 간접 노출과 합산해 판단"
+   },
+   "etf_same_exposure": {
+    "scope": "all",
+    "source": "followup_round8_v1 (#348), kr_us_exposure_preserving_v1 (#351)",
+    "text": "개별 종목·전략은 같은 노출의 ETF 혼합과 비교해야 한다. 산업 노출로 설명되는 수익은 종목 선택 우위가 아니다"
+   },
+   "event_as_trigger": {
+    "scope": "KR",
+    "source": "broad_alpha_screen_v1 (#327), corporate_event_outcome_v1, alpha_mechanism_sprint_v1 (#308)",
+    "text": "자사주·배당·잠정실적 등 기업 사건 단독으로는 지지된 초과수익이 없었다. 사건은 재분석 계기이며 매수 근거가 아니다"
+   },
+   "hold_on_missing": {
+    "scope": "held names",
+    "source": "kr-integrated-alpha-portfolio-v1 prelock availability (#202)",
+    "text": "정보 부재는 매도 근거가 아니다. 분석이 갱신되지 않은 보유 종목은 유지하고 재분석 대상으로 표시"
+   },
+   "industry_first_release": {
+    "scope": "MEMORY, semiconductors",
+    "source": "research/industry_first_release_v1 (#356)",
+    "text": "한국 반도체 수출액 최초 공표값은 사실상 최종값(개정 최대 0.2%). 수출 속보치를 그 시점 정보로 써도 개정 누출이 거의 없다. 단가·물량 구분 없이 금액만으로 이익을 추정하지 말 것"
+   },
+   "m3_backlog": {
+    "scope": "POWER_EQUIPMENT, SHIPBUILDING, 수주산업",
+    "source": "research/m3_backlog_v1 (#302)",
+    "text": "실제 수주잔고 예측이 이익 지속성 예측을 개선하지 못했다. 수주잔고 규모만으로 이익 지속을 주장하지 말고 수주 선가·원가·인식 시점·수금 조건을 함께 제시할 것"
+   },
+   "nonreliance": {
+    "scope": "US",
+    "source": "research/us_nonreliance_source_pilot_v1 (#375)",
+    "text": "SEC 8-K Item 4.02(과거 재무제표 비신뢰)·내부통제 중대한 취약점은 정보 신뢰성 문제다. 확인되면 AVOID_RELIABILITY 후보. 보도만 있고 원문이 없으면 원문 확인 전 판정 보류"
+   },
+   "within_industry": {
+    "scope": "KR",
+    "source": "kr-stock-within-industry-anatomy-v1 (#195)",
+    "text": "산업 수준 관계가 산업 내 종목 선택보다 뚜렷했다. 기업 우위를 주장하기 전에 산업의 수급·가격 국면을 먼저 판단"
+   }
+  },
+  "schema": "analysis-packet-v1",
+  "ticker": "069500.KS",
+  "trigger": ""
+ },
+ "packetSha256": "3f624ad364d6b0be91618faacce702ee7a1080603c56f6adbead895ac0772893",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\"ticker\":\"069500.KS\",\"name\":\"KODEX 200\",\"asOf\":\"2026-12-09\",\"assetType\":\"ETF\",\"priceRef\":{\"date\":\"2026-12-09\",\"close\":82025.0,\"currency\":\"KRW\"},\"industryMethod\":\"INDEX: 지수 구성 합산 forward EPS × 지수 forward P/E + 누적 분배금. 반도체(삼성전자·SK하이닉스·SK스퀘어, 약 60%)와 비반도체(약 40%)를 나눠 추정한 뒤 합산했다. 정점 이익에 정상 배수를 곱하지 않는다.\",\"mechanism\":\"KODEX 200은 KOSPI 200을 따라가는 ETF이며 기준가는 대략 지수×100이다(지수 820.56@2026-12-01, ETF 82,025@12-09). 이 ETF의 경제적 가치는 구성 기업의 지배주주 순이익과 분배금이 만든다. 2026-11-04 기준으로 삼성전자 34.19%, SK하이닉스 26.52%를 합쳐 60.71%다. 그래서 지수 이익의 절반 이상이 메모리 가격(DRAM·HBM·NAND)에 달려 있다.\",\"chain\":\"AI 서버 투자 → HBM·서버 DRAM 수요 → 공급 부족(서버 DRAM 수요 충족률 약 50%, 재고 10일 미만, KB증권 인용 보도) → 계약가 상승·장기공급계약 → 삼성전자·SK하이닉스 영업이익(2027 컨센서스 1,073조원, FnGuide 2026-12-03) → 지수 forward EPS → 배당·자사주. 반대 방향의 경로도 같다. AI 투자 둔화(12-04 OpenAI 매출 둔화 우려로 코스피 5% 급락 보도)나 반도체 재고 증가가 오면 계약가와 이익이 빠르게 꺾이고, 지수 EPS 대부분이 같이 움직인다.\",\"industryStructure\":\"지수 집중도가 매우 높다. 상위 2종목이 약 61%, SK스퀘어(하이닉스 지주)까지 넣으면 약 63%가 메모리 한 군집이다. 메모리는 3사 과점이라 공급 규율이 있다. 그래도 증설 사이클과 재고 사이클이 반복되는 경기 산업이다. 비반도체 40%(금융·자동차·조선·방산·전력기기·인터넷 등)는 반도체·지주를 뺀 KOSPI200 forward PER이 10.6배(BNK, 보도 인용)로 역사 평균 수준이다.\",\"structuralVsCyclical\":\"혼합이다. HBM과 장기공급계약은 이전 사이클보다 가시성을 높인 구조적 요소다(#410/#411: 계약·가이던스가 과거 중앙값 마진보다 1~3년 정보력이 크다). 하지만 2027년 코스피 ROE 31%(하나증권 추정, 2010~2025 평균 8%)는 역사적 정점 수준이다. iM증권은 국내 반도체 재고 증가 전환을 하강 경고로 지적했다. 그래서 2028~2029년 이익은 정상화를 전제로 추정했다.\",\"currentState\":\"가격이 이익 추정치와 정반대로 움직였다. 주가는 크게 하락했다(삼성전자 −49%, SK하이닉스 −62%, 6월 고점 대비 저점; 코스피 6,971(10-01)→5,384(11-05)→약 5,261(12-09)). 반면 2027 영업이익 추정치는 10월 초 955조원에서 12월 초 1,073조원으로 올랐다(삼성+하이닉스). 코스피 12개월 선행 PER은 11-05에 3.79배로 2005년 이후 최저였다(메리츠). 그 뒤 가격은 소폭 내리고 추정치는 올랐으므로 현재는 약 3.5~3.8배로 추정한다. 한은은 11-26에 기준금리를 3.25%로 올렸다(연내 세 번째 인상).\",\"shareholderCash\":{\"metric\":\"KODEX 200 분배금(좌당). 2026년 4월·7월·10월 공시분 합계, 1월분은 미확인\",\"annualValue\":765,\"unit\":\"KRW/좌 (3개 분기 합)\",\"basis\":\"삼성자산운용 공시 기준이다. 2026-04 446원(0.44%), 2026-07 183원(0.19%), 2026-10 136원(0.15%). 2026-01 분배금은 확인하지 못했다. 연간 분배율은 약 1.0~1.5%로 추정한다. 지수 구성 기업의 자사주 매입은 주당 이익에 반영되므로 분배금에 넣지 않았다.\"},\"currentImplied\":{\"metric\":\"KOSPI200 합산 forward EPS (KODEX 200 좌당 환산, ≈지수포인트×100)\",\"metricPeriod\":\"NTM 2026-12~2027-11 (사실상 FY2027)\",\"metricValue\":22000,\"impliedMultiple\":3.7,\"requiredToMatchEtf\":\"alternatives는 KODEX 200 자신과 원화 예금이다. 비교 대상은 사실상 현금이다. 기준금리 3.25%이므로 24개월 예금 수익을 약 6.5%로 놓았다. 이 수익을 넘으려면 2028-12 시점에 (82,025×1.065 − 누적분배 2,600) ÷ 배수 이상의 FY2029 EPS가 필요하다. 배수 6.5배면 약 13,000원으로 현재 NTM EPS의 약 59%, 8배면 약 10,600원으로 약 48%다. 다시 말해 지수 이익이 2027 컨센서스에서 40~50% 줄어도 예금과 비슷한 수익이다. 반도체 이익이 2027 대비 70% 이상 줄고 배수도 낮은 범위에 머물러야 예금보다 못하다.\"},\"priceRequires\":\"현재 가격은 2027 이익을 대략 절반 이상 할인해서 반영한다(메리츠: 통상 PER 하단 8배 기준으로 12개월 선행 이익 약 50% 할인). 즉 시장은 메모리 이익이 2027~2028년 정점을 찍고 급락한다고 가정한다. 비반도체 부문은 정상 배수(약 10.6배)로 거래되므로 할인은 거의 전부 반도체 몫이다.\",\"expectationGap\":\"애널리스트 추정치와 시장 가격의 괴리가 2005년 이후 가장 크다. 추정치가 맞으면 지수는 저평가다. 하지만 과거 메모리 정점에서도 컨센서스는 하강 직전까지 상향됐다. 시장의 할인은 구조적 오류라기보다 사이클 위험에 대한 정상적인 프리미엄일 수 있다. 판단 근거는 추정치 수준이 아니라 2027년 계약가·장기계약 조건과 재고 지표다(#410/#411, #356).\",\"cyclePosition\":\"PEAK\",\"dilutionAndReinvestment\":\"지수 단위의 주식 희석은 작다. 대형주는 상법 개정 이후 자사주 소각이 늘어 순감 방향이다. 대신 메모리 증설과 HBM 생산능력 투자가 크다. 정점 이익의 상당 부분이 설비투자로 재투자되므로 순이익이 곧 주주현금은 아니다(#413). 분배율이 약 1~1.5%로 낮은 것도 이 때문이다. ETF 총보수는 연 0.15%(FunETF 표기)로 미미하다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"KOSPI200 합산 forward EPS (KODEX 좌당 KRW)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":8000,\"multiple\":8.0,\"multipleBasis\":\"코스피 12개월 선행 PER의 통상 범위 8~11배(메리츠) 하단이다. 이익 저점에서는 배수가 오르는 게 보통이지만 보수적으로 하단을 썼다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":2200,\"impliedPrice\":64000,\"impliedTotalReturn\":-0.193,\"assumptions\":\"2027 후반 AI 투자 조정과 재고 증가로 메모리가 하강한다. 반도체 EPS는 FY2029에 2027의 약 25%(약 4,700원)까지 떨어진다. 과거 하강기에 메모리 이익이 60~80% 줄었던 것을 따랐다. 비반도체 EPS는 경기 둔화로 약 3,300원에서 정체한다. 분배금은 연 약 1,100원이다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"KOSPI200 합산 forward EPS (KODEX 좌당 KRW)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":14100,\"multiple\":6.5,\"multipleBasis\":\"FY2029 이익도 중간 이상(ABOVE_MID)으로 남는다고 보고 정상 범위(8~11배)보다 낮게 잡았다. 증권사 2027 목표 PER 7.1~7.3배(NH, 유안타)보다도 낮다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":2600,\"impliedPrice\":91650,\"impliedTotalReturn\":0.149,\"assumptions\":\"2027년은 부족 상태가 유지된다(KB: 2027 충족률 개선 없음). 2028년부터 증설 물량으로 가격이 정상화된다. 반도체 EPS는 FY2029에 2027의 약 55%(약 10,400원)다. 비반도체 EPS는 연 약 8% 성장해 약 3,700원이다. 분배금은 연 약 1,300원이다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"KOSPI200 합산 forward EPS (KODEX 좌당 KRW)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12)\",\"metricValue\":20900,\"multiple\":5.5,\"multipleBasis\":\"이익이 유지돼도 시장은 정점 할인을 이어간다고 본다. 현재 3.7배와 증권사 목표 7배대의 중간이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":3000,\"impliedPrice\":114950,\"impliedTotalReturn\":0.438,\"assumptions\":\"부족이 2028~2029년까지 지속된다(Micron CEO: 2027~28 부족 심화, SK하이닉스 CEO: 2030까지). 장기공급계약으로 가격이 방어돼 반도체 EPS는 FY2029에 2027의 약 90%(약 17,000원)다. 비반도체는 약 3,900원이다. 분배금은 주주환원 확대로 연 약 1,500원이다.\"}],\"horizonView\":{\"6\":\"6개월 방향은 메모리 계약가 발표, 외국인 수급, FOMC·한은 금리가 정한다. 예측 근거가 없다(#415). 6월 이후 낙폭이 크고 변동성이 높다.\",\"12\":\"2028 이익 가시성이 드러나는 시점이다. 2027 하반기 계약가와 장기계약 연장 조건이 핵심이다. 선행 PER이 3~4배라 추정치가 30% 깎여도 가격 하방이 일부 흡수된다.\",\"24\":\"선택 기간이다. 기준 시나리오는 +15%로 예금 약 6.5%를 넘는다. 하방은 −19%다. 반도체 하강의 깊이가 결과를 정한다.\",\"36\":\"한 번의 메모리 하강과 회복이 들어갈 수 있는 기간이다. 정점 이익의 누적(순현금 증가, 자사주 소각)이 하방을 일부 메운다.\",\"60\":\"코어 국내 주식 노출이다. 반도체 이익 비중이 높은 상태가 계속되면 지수 수익이 메모리 사이클의 평균 이익에 수렴한다. 상법 개정에 따른 주주환원이 장기 배수 상향 요인이다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"삼성전자+SK하이닉스 2027 영업이익 컨센서스 (FnGuide)\",\"comparator\":\"<\",\"threshold\":800,\"unit\":\"조원\",\"source\":\"FnGuide 컨센서스 (언론 인용)\",\"checkAt\":\"2027-03-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1073,\"observedPeriodEnd\":\"2026-12-03\",\"observedDisclosedOn\":\"2026-12-03\"},{\"id\":\"F2\",\"metric\":\"한국 반도체 수출액 전년동월비 (산업통상자원부 최초 공표값)\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"%\",\"source\":\"산업통상자원부 월간 수출입 동향\",\"checkAt\":\"2027-01-01\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"2027 상반기 DRAM·HBM 계약가 추가 인상, 또는 2028 장기공급계약 체결 공시\",\"삼성전자·SK하이닉스 4Q26 실적이 컨센서스를 웃돌고 재고일수가 낮게 유지됨\",\"상법 개정 이후 대형주 자사주 소각·배당 확대 공시(주당 지표와 분배금 상향)\",\"반도체를 뺀 KOSPI200 이익의 상향(지수 이익의 반도체 의존 완화)\"],\"risks\":[\"집중 위험: 메모리 한 군집이 지수의 약 63%다. 삼성전자·SK하이닉스를 직접 보유하면 노출이 겹치므로 합산해서 판단해야 한다(concentration 노트).\",\"정점 위험: 2027 코스피 ROE 31%(평균 8%)는 역사적 이상치다. iM증권은 반도체 재고 증가 전환을 하강 신호로 지적했다.\",\"AI 투자 둔화: 12-04 OpenAI 매출 둔화 우려로 코스피가 5% 급락했다는 보도가 있다. 하이퍼스케일러 설비투자 감소는 HBM 수요로 직결된다.\",\"금리 상승: 한은 3.25%(연내 3회 인상), 연준 추가 인상 기대가 할인율과 외국인 수급에 부담이다.\",\"IFRS18(2027 시행): 영업이익 정의가 바뀌어 이익 추정치와 과거 비교가 일시적으로 흔들린다(신영증권: KOSPI200 영업이익 약 10% 변동).\",\"컨센서스 신뢰: 하나증권은 2027 순이익 추정치를 20% 낮췄고, 추정치 간 편차가 크다(2027 코스피 영업이익 1,044~1,125조원).\"],\"versusAlternatives\":\"대안은 원화 예금(약 3%대)과 KODEX 200 자신(동일 노출 TIGER 200 등과 사실상 같은 상품)이다. 예금과 비교하면 기준 시나리오 24개월 +15% 대 약 6.5%다. 예금을 밑돌려면 지수 이익이 2027 대비 절반 이하로 떨어지고 배수도 낮게 머물러야 한다. 반대로 하방 −19%는 예금에 없는 위험이다. 개별 반도체주와 비교하면 KODEX 200은 이미 60% 이상 메모리 노출이다. 그 위에 삼성전자나 SK하이닉스를 따로 사는 것은 종목 선택 우위가 아니라 같은 산업 노출을 키우는 것이다(etf_same_exposure, #351). 비반도체 40%는 10.6배로 정상 가격이라 분산 효과가 있다. 교체 비용(매도세 0.20%) 대비 동일 노출 KOSPI200 ETF로 바꿀 이유는 없다.\",\"status\":\"SUPPORT\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"메모리 하강이 2028년 이전에 시작되는지 여부(계약가 하락 전환, 재고일수 상승). 하방 시나리오와 비중 판단의 재료이며 매수를 막는 조건이 아니다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-12-31\"},{\"text\":\"삼성전자·SK하이닉스 4Q26 실적과 2027 가이던스.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-01-31\"}],\"cluster\":\"KR_MEMORY_SEMICONDUCTOR\",\"horizon\":\"24M\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-01-07\",\"event\":\"삼성전자 4Q26 잠정실적(예상 시기, 미확정). 이후 1월 말 SK하이닉스 4Q26 실적과 2027 투자계획\"},\"sources\":[{\"title\":\"('26.10월_월말배당) Kodex ETF 분배금 공지 (128종)\",\"url\":\"https://www.samsungfund.com/etf/lounge/notice-view.do?no=80553\",\"publisher\":\"삼성자산운용\",\"published\":\"2026-10-27\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"('26.7월_월말배당) Kodex ETF 분배금 공지 (125종)\",\"url\":\"https://www.samsungfund.com/etf/lounge/notice-view.do?no=78273\",\"publisher\":\"삼성자산운용\",\"published\":\"2026-07-28\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"('26.4월_월말배당) Kodex ETF 분배금 공지 (134종)\",\"url\":\"https://www.samsungfund.com/etf/lounge/notice-view.do?no=75493\",\"publisher\":\"삼성자산운용\",\"published\":\"2026-04-28\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"KODEX 200 ETF 상품 페이지\",\"url\":\"https://www.samsungfund.com/etf/product/view.do?id=2ETF01\",\"publisher\":\"삼성자산운용\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"비중 쏠리고 자금 몰리고… 삼전닉스에 명운 건 코스피 ETF\",\"url\":\"https://www.fnnews.com/news/202611051826044957\",\"publisher\":\"파이낸셜뉴스\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"메모리 부족에 높아지는 눈높이…삼성전자·SK하이닉스 내년 영업익 1000조 전망\",\"url\":\"https://www.newsis.com/view/NISX20261203_0003893950\",\"publisher\":\"뉴시스\",\"published\":\"2026-12-03\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"PER 사상 최저치로 추락한 코스피...5300선 밑은 절대적 저평가\",\"url\":\"https://www.etoday.co.kr/news/view/2644715\",\"publisher\":\"이투데이\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"내년 증시 관건은 '이익', 전망 엇갈리고 기준도 바뀐다\",\"url\":\"https://www.sentv.co.kr/article/view/sentv202611270125\",\"publisher\":\"서울경제TV\",\"published\":\"2026-11-29\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"코스피 PER 4.6배까지 떨어졌지만…반도체 쏠림에 저평가 착시\",\"url\":\"https://www.kukinews.com/article/view/kuk202611010012\",\"publisher\":\"쿠키뉴스\",\"published\":\"2026-11-01\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"2027년 증시전망 및 투자전략 (대신증권)\",\"url\":\"https://money2.daishin.com/PDF/Out/intranet_data/Product/ResearchCenter/Report/2026/10/59850_Daishin_2027_Strategy.pdf\",\"publisher\":\"대신증권\",\"published\":\"2026-10\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"KODEX 200(069500) 구성종목\",\"url\":\"https://www.funetf.co.kr/product/etf/view/KR7069500007\",\"publisher\":\"FunETF\",\"published\":\"2026-11-18\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"한국은행 기준금리 인상 보도 (2026-11-26)\",\"url\":\"https://www.hankyung.com/article/2026112616136\",\"publisher\":\"한국경제\",\"published\":\"2026-11-26\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"KOSPI 200 과거 데이터\",\"url\":\"https://kr.investing.com/indices/kospi-200-historical-data\",\"publisher\":\"Investing.com\",\"published\":\"2026-12-01\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"(1) KOSPI200 합산 forward EPS 22,000원/좌는 직접 공시값이 아니라 추정치다. 코스피 선행 PER(11-05 3.79배, 메리츠)에 그 뒤 가격 하락과 추정치 상향(+12%)을 반영해 약 3.7배를 가정하고 역산했다. KOSPI200과 코스피의 PER 차이도 반영하지 못했다. 같은 시기 대신증권은 3.24배, 쿠키뉴스는 4.6배를 보도해 출처 간 편차가 크다. (2) 반도체와 비반도체 EPS 분할은 비중 약 60/40과 비반도체·지주 제외 PER 10.6배(BNK, 2차 인용)로 추정했다. (3) 2026-01 분배금은 확인하지 못했다. 향후 분배금(연 1,100~1,500원)은 가정이다. (4) 구성 비중은 출처마다 다르다(삼성 32~34%, 하이닉스 24~29%). 운용사 PDF로 확인하지 못했다. (5) 12-09 코스피 5,260.88은 뉴시스 페이지 머리말에서 읽은 값이다. (6) 핵심 숫자(선행 PER, 컨센서스)를 primary 원천으로 확인하지 못해 PARTIAL_SECONDARY_SOURCES로 표시했다. (7) 2029 반도체 이익 비율(25/55/90%)은 분석가 가정이며 연구로 검증된 값이 아니다.\",\"changesVsPrior\":\"이전 판단(priorThesis) 없음. 첫 분석이다. researchKnowledge 적용: #415에 따라 시장 신호(급락, 저PER)를 타이밍 근거로 쓰지 않았다. #410/#411에 따라 메모리 이익을 과거 중앙값 마진으로 일괄 제한하지 않고 계약·부족 지표로 시나리오를 나눴다. concentration 노트에 따라 직접 보유 반도체주와 노출을 합산하라고 명시했다. event_as_trigger에 따라 실적 발표는 재분석 계기로만 두었다.\"}",
+ "rawResponseSha256": "65db9e8c6a4a64665f4e69a42ee87147f7bf299f8401a733804ba5a74018f0d2",
+ "runner": "claude-cli headless, web tools only, turns=18, reportedCostUsd=0.7724312000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T12:03:33+00:00",
+ "ticker": "069500.KS",
+ "valid": true
+}

@@ -1,0 +1,3424 @@
+{
+ "asOf": "2026-12-12",
+ "quoteDate": "2026-12-11",
+ "rows": [
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 (FY2026 4분기 잠정실적)",
+     "comparator": "<",
+     "id": "F1_CONSOL_OPM",
+     "metric": "분기 연결 영업이익률",
+     "onCross": "REVIEW",
+     "threshold": 0.17,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "비율"
+    },
+    {
+     "checkAt": "2027-02 (FY2026 4분기 잠정실적)",
+     "comparator": "<",
+     "id": "F2_SEPARATE_OP",
+     "metric": "별도(파운드리) 분기 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 80000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "2027-03 (FY2026 사업보고서)",
+     "comparator": "<",
+     "id": "F3_FINANCIAL_ASSETS",
+     "metric": "연결 현금 및 단기금융자산 합계(금융자산)",
+     "onCross": "REVIEW",
+     "threshold": 800000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "계속사업 핵심 EPS(금융손익 제외), 희석",
+   "metricPath": {
+    "base": 8500,
+    "bear": 5150,
+    "bull": 11760
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 7.5,
+    "bear": 6.0,
+    "bull": 9.0
+   },
+   "status": "OBSERVE",
+   "ticker": "000990.KS"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-03-20",
+     "comparator": "<",
+     "id": "F1_OPM",
+     "metric": "분기 연결 영업이익률",
+     "onCross": "REVIEW",
+     "threshold": 20,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-03-20",
+     "comparator": "<",
+     "id": "F2_OCF",
+     "metric": "TTM 연결 영업현금흐름(억원)",
+     "onCross": "REVIEW",
+     "threshold": 1500,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "억원"
+    },
+    {
+     "checkAt": "2027-05-20",
+     "comparator": "<",
+     "id": "F3_BACKLOG",
+     "metric": "분기말 수주잔고(억원)",
+     "onCross": "REVIEW",
+     "threshold": 6000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "억원"
+    },
+    {
+     "checkAt": "2027-06-30",
+     "comparator": ">",
+     "id": "F4_SHARES",
+     "metric": "희석 보통주 수(백만주)",
+     "onCross": "REVIEW",
+     "threshold": 80,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "백만주"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "희석 EPS",
+   "metricPath": {
+    "base": 5850,
+    "bear": 3000,
+    "bull": 8850
+   },
+   "metricPeriod": "FY2029(NTM 2029-01~12)",
+   "multiples": {
+    "base": 14,
+    "bear": 11,
+    "bull": 18
+   },
+   "status": "OBSERVE",
+   "ticker": "007660.KS"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-01-31",
+     "comparator": "<",
+     "id": "F1_Q4_OP",
+     "metric": "4Q26 연결 영업이익 (잠정)",
+     "onCross": "REVIEW",
+     "threshold": 150000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "2028-01-31",
+     "comparator": "<",
+     "id": "F2_FY27_OP",
+     "metric": "FY2027 연결 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 900000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "2027-05-15",
+     "comparator": "<",
+     "id": "F3_TTM_FCF",
+     "metric": "TTM 영업현금흐름 − 설비투자 (연결)",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "2028-01-31",
+     "comparator": "<",
+     "id": "F4_PKG_REV",
+     "metric": "FY2027 패키지솔루션(기판) 매출",
+     "onCross": "REVIEW",
+     "threshold": 1400000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "지배주주 EPS",
+   "metricPath": {
+    "base": 36000,
+    "bear": 20000,
+    "bull": 52000
+   },
+   "metricPeriod": "FY2029 (2029-01~12)",
+   "multiples": {
+    "base": 9.5,
+    "bear": 9.0,
+    "bull": 12.0
+   },
+   "status": "OBSERVE",
+   "ticker": "011070.KS"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 (4Q26 잠정실적)",
+     "comparator": "<",
+     "id": "KKPC-F1",
+     "metric": "합성고무 부문 분기 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "2027-02",
+     "comparator": "<",
+     "id": "KKPC-F2",
+     "metric": "연결 분기 영업이익(4Q26)",
+     "onCross": "REVIEW",
+     "threshold": -30,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "2027-05 (1Q27 분기보고서)",
+     "comparator": "<",
+     "id": "KKPC-F3",
+     "metric": "연결 순현금(현금성자산 − 차입금)",
+     "onCross": "REVIEW",
+     "threshold": -500,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "2028-02",
+     "comparator": "<",
+     "id": "KKPC-F4",
+     "metric": "FY2027 연결 당기순이익",
+     "onCross": "REVIEW",
+     "threshold": 150,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "연결 순이익/주(보통+우선 합산)",
+   "metricPath": {
+    "base": 11000,
+    "bear": 6000,
+    "bull": 16500
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+   "multiples": {
+    "base": 8.5,
+    "bear": 12,
+    "bull": 8
+   },
+   "status": "OBSERVE",
+   "ticker": "011780.KS"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 (FY2026), 이후 분기마다",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "연결 서비스수익 누적 YoY 성장률",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "분기 실적마다",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "접속수익 제외 모바일 서비스수익 YoY",
+     "onCross": "REVIEW",
+     "threshold": -1,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2028-02",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "FY2027 연결 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 1000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "2027-02 (FY2026 기말배당)",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "연간 DPS",
+     "onCross": "REVIEW",
+     "threshold": 660,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "분기 실적마다",
+     "comparator": ">",
+     "id": "F5",
+     "metric": "연결 부채비율",
+     "onCross": "REVIEW",
+     "threshold": 150,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "NOT_DECISIVE",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "지배주주 EPS",
+   "metricPath": {
+    "base": 2050,
+    "bear": 1650,
+    "bull": 2400
+   },
+   "metricPeriod": "FY2029 (기간 말 2028-12 기준 NTM)",
+   "multiples": {
+    "base": 9,
+    "bear": 7,
+    "bull": 11
+   },
+   "status": "CONDITIONAL",
+   "ticker": "032640.KS"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-07-31",
+     "comparator": "<",
+     "id": "F1_BEAUTY_OP",
+     "metric": "뷰티 부문 분기 영업이익(2027년 2분기)",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "2028-01-31",
+     "comparator": "<",
+     "id": "F2_CONSOL_OP_FY2027",
+     "metric": "연결 영업이익 FY2027",
+     "onCross": "REVIEW",
+     "threshold": 280,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "2027-05-15",
+     "comparator": "<",
+     "id": "F3_NET_CASH",
+     "metric": "연결 순현금(현금성·단기금융자산 − 차입금, 리스부채 제외) 분기 말",
+     "onCross": "REVIEW",
+     "threshold": 800,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "2028-01-31",
+     "comparator": "<",
+     "id": "F4_REFRESHMENT_OP_FY2027",
+     "metric": "음료(리프레시먼트) 부문 영업이익 FY2027",
+     "onCross": "REVIEW",
+     "threshold": 170,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "NOT_DECISIVE",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "순금융수익 제외 지배주주 EPS(보통+우선 합산)",
+   "metricPath": {
+    "base": 14000,
+    "bear": 10000,
+    "bull": 18000
+   },
+   "metricPeriod": "FY2029(NTM 2029-01~12, 기간 말 2028-12)",
+   "multiples": {
+    "base": 16,
+    "bear": 13,
+    "bull": 19
+   },
+   "status": "CONDITIONAL",
+   "ticker": "051900.KS"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 (4Q26 잠정실적)",
+     "comparator": "<",
+     "id": "F1_QTR_OPM",
+     "metric": "분기 영업이익률(연결)",
+     "onCross": "REVIEW",
+     "threshold": 30,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02 (4Q26 잠정실적)",
+     "comparator": "<",
+     "id": "F2_Q4_REVENUE",
+     "metric": "4Q26 분기 매출(연결)",
+     "onCross": "REVIEW",
+     "threshold": 190000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "F3_QTR_ORDERS",
+     "metric": "분기 신규 수주",
+     "onCross": "REVIEW",
+     "threshold": 150000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "2027-03 (FY2026 사업보고서)",
+     "comparator": "<",
+     "id": "F4_CASH_CONVERSION",
+     "metric": "TTM 영업현금흐름/TTM 순이익",
+     "onCross": "REVIEW",
+     "threshold": 0.6,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "ratio"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "EPS(연결 순이익/30.64백만주)",
+   "metricPath": {
+    "base": 9500,
+    "bear": 5550,
+    "bull": 11100
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 15,
+    "bear": 12,
+    "bull": 20
+   },
+   "status": "CONDITIONAL",
+   "ticker": "062040.KS"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2028-02",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "연결 영업이익 FY2027 연간",
+     "onCross": "REVIEW",
+     "threshold": 2000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "억원"
+    },
+    {
+     "checkAt": "2027-08",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "산업자재 부문 2027년 상반기 누적 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "억원"
+    },
+    {
+     "checkAt": "2027-05",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "화학 부문 분기 영업이익(2027년 중 어느 분기든)",
+     "onCross": "REVIEW",
+     "threshold": 300,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "억원"
+    },
+    {
+     "checkAt": "2027-06",
+     "comparator": ">",
+     "id": "F4",
+     "metric": "순차입금/EBITDA(신용평가사 기준)",
+     "onCross": "REVIEW",
+     "threshold": 4.5,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "배"
+    },
+    {
+     "checkAt": "2028-03",
+     "comparator": "<",
+     "id": "F5",
+     "metric": "FY2027 보통주 연간 주당배당금",
+     "onCross": "REVIEW",
+     "threshold": 1300,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "지배주주 귀속 EPS(신종자본증권 배분 차감)",
+   "metricPath": {
+    "base": 5300,
+    "bear": 2300,
+    "bull": 7150
+   },
+   "metricPeriod": "FY2029 (기간 말 2028-12 기준 NTM)",
+   "multiples": {
+    "base": 8.0,
+    "bear": 10.0,
+    "bull": 10.0
+   },
+   "status": "CONDITIONAL",
+   "ticker": "120110.KS"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 (4Q26 실적), 이후 매 분기",
+     "comparator": "<",
+     "id": "F1_PC_REV_Q",
+     "metric": "분기 PC 플랫폼 매출(연결)",
+     "onCross": "REVIEW",
+     "threshold": 200,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "매 분기",
+     "comparator": "<",
+     "id": "F2_MOBILE_REV_Q",
+     "metric": "분기 모바일 플랫폼 매출(연결)",
+     "onCross": "REVIEW",
+     "threshold": 400,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "2028-02",
+     "comparator": "<",
+     "id": "F3_FY27_OP",
+     "metric": "FY2027 연결 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 1000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "매 분기",
+     "comparator": "<",
+     "id": "F4_NET_CASH",
+     "metric": "연결 순현금(현금·단기금융상품·당기손익 금융자산 − 차입금·리스부채)",
+     "onCross": "REVIEW",
+     "threshold": 1500,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "2027-12",
+     "comparator": "<",
+     "id": "F5_SH_RETURN",
+     "metric": "연간 주주환원 현금지출(자사주 매입 + 배당)",
+     "onCross": "REVIEW",
+     "threshold": 300,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "주당 NOPAT(영업이익×0.77/유통주식수)",
+   "metricPath": {
+    "base": 28150,
+    "bear": 19050,
+    "bull": 34730
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 6.5,
+    "bear": 5.5,
+    "bull": 8.5
+   },
+   "status": "CONDITIONAL",
+   "ticker": "259960.KS"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-05 (1Q27 실적; 1분기 GTN 계절성 고려)",
+     "comparator": "<",
+     "id": "F1_XCOPRI_US_QTR_SALES",
+     "metric": "엑스코프리 미국 분기 순매출",
+     "onCross": "REVIEW",
+     "threshold": 145,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD mn"
+    },
+    {
+     "checkAt": "2027-02 (4Q26 실적)",
+     "comparator": "<",
+     "id": "F2_XCOPRI_TRX_QTR",
+     "metric": "엑스코프리 미국 분기 총처방수(TRx)",
+     "onCross": "REVIEW",
+     "threshold": 145000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "건/분기"
+    },
+    {
+     "checkAt": "매 분기 실적",
+     "comparator": "<",
+     "id": "F3_OP_MARGIN_QTR",
+     "metric": "연결 분기 영업이익률",
+     "onCross": "REVIEW",
+     "threshold": 0.3,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "비율"
+    },
+    {
+     "checkAt": "2027-02",
+     "comparator": "<",
+     "id": "F4_FY27_GUIDANCE_MID",
+     "metric": "2027 엑스코프리 미국 매출 가이던스 중간값",
+     "onCross": "REVIEW",
+     "threshold": 620,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD mn"
+    },
+    {
+     "checkAt": "2027-03 (사업보고서)",
+     "comparator": "<",
+     "id": "F5_CASH_CONVERSION",
+     "metric": "TTM 영업현금흐름 / TTM 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 0.6,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "비율"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "NOT_DECISIVE",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "정상화 순이익/주 (영업이익×0.79)",
+   "metricPath": {
+    "base": 5240,
+    "bear": 3770,
+    "bull": 6640
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 15,
+    "bear": 10,
+    "bull": 20
+   },
+   "status": "PRICE_UNATTRACTIVE",
+   "ticker": "326030.KS"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02-06",
+     "comparator": ">",
+     "id": "F1_HOUSING_COST_RATIO",
+     "metric": "주택 부문 분기 원가율",
+     "onCross": "REVIEW",
+     "threshold": 85.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02-06",
+     "comparator": ">",
+     "id": "F2_PLANT_COST_RATIO",
+     "metric": "플랜트 부문 분기 원가율",
+     "onCross": "REVIEW",
+     "threshold": 100.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-03-31",
+     "comparator": "<",
+     "id": "F3_NET_CASH",
+     "metric": "연결 순현금",
+     "onCross": "REVIEW",
+     "threshold": 500,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "2028-02-10",
+     "comparator": "<",
+     "id": "F4_FY2027_OP",
+     "metric": "FY2027 연결 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 400,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "2027-02-06",
+     "comparator": "<",
+     "id": "F5_FY2026_NEW_ORDERS",
+     "metric": "FY2026 연결 신규수주",
+     "onCross": "REVIEW",
+     "threshold": 10000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    },
+    {
+     "checkAt": "2027-03-31",
+     "comparator": ">",
+     "id": "F6_SAUDI_TAX_PROVISION",
+     "metric": "사우디 법인세 관련 충당부채·비용 인식액(누적)",
+     "onCross": "REVIEW",
+     "threshold": 200,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW bn"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "지배주주 EPS",
+   "metricPath": {
+    "base": 9340,
+    "bear": 5840,
+    "bull": 12000
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 5.7,
+    "bear": 4.5,
+    "bull": 8.0
+   },
+   "status": "CONDITIONAL",
+   "ticker": "375500.KS"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02-15",
+     "comparator": "<",
+     "id": "FNF_OP_FY2026",
+     "metric": "FY2026 연결 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 430000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "2027-05-15",
+     "comparator": "<",
+     "id": "FNF_QTR_OPM",
+     "metric": "분기 연결 영업이익률",
+     "onCross": "REVIEW",
+     "threshold": 0.18,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "ratio"
+    },
+    {
+     "checkAt": "2027-11-15",
+     "comparator": ">",
+     "id": "FNF_NETDEBT_EBITDA",
+     "metric": "인수 종결 후 연결 순차입금/EBITDA",
+     "onCross": "REVIEW",
+     "threshold": 3.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "x"
+    },
+    {
+     "checkAt": "2027-03-15",
+     "comparator": "<",
+     "id": "FNF_DPS_FY2026",
+     "metric": "FY2026 주당 배당금",
+     "onCross": "REVIEW",
+     "threshold": 2000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "2026-12-31",
+     "comparator": ">",
+     "id": "FNF_TM_PRICE_MULTIPLE",
+     "metric": "F&F 최종 인수가의 TaylorMade EV/EBITDA (직전 연도 EBITDA)",
+     "onCross": "REVIEW",
+     "threshold": 14.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "x"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "NOT_DECISIVE",
+     "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "지배주주 EPS (정상화, 인수 이자·PPA 반영)",
+   "metricPath": {
+    "base": 10500,
+    "bear": 8400,
+    "bull": 13600
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+   "multiples": {
+    "base": 6.0,
+    "bear": 5.0,
+    "bull": 6.5
+   },
+   "status": "OBSERVE",
+   "ticker": "383220.KS"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2026-12-17",
+     "comparator": "<",
+     "id": "ACN-F1",
+     "metric": "분기 신규 수주 book-to-bill",
+     "onCross": "REVIEW",
+     "threshold": 1.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "배"
+    },
+    {
+     "checkAt": "2026-12-17",
+     "comparator": "<",
+     "id": "ACN-F2",
+     "metric": "분기 현지통화 매출 성장률",
+     "onCross": "REVIEW",
+     "threshold": 2.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2026-12-17",
+     "comparator": "<",
+     "id": "ACN-F3",
+     "metric": "FY27 GAAP 희석 EPS 가이던스 하단",
+     "onCross": "REVIEW",
+     "threshold": 14.39,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD/주"
+    },
+    {
+     "checkAt": "2027-09-30",
+     "comparator": "<",
+     "id": "ACN-F4",
+     "metric": "연간 FCF(영업현금흐름 − 설비투자)",
+     "onCross": "REVIEW",
+     "threshold": 10.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "십억 USD"
+    },
+    {
+     "checkAt": "2027-09-30",
+     "comparator": "<",
+     "id": "ACN-F5",
+     "metric": "연간 GAAP 영업이익률(사업 최적화 비용 제외)",
+     "onCross": "REVIEW",
+     "threshold": 15.6,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "GAAP 희석 EPS",
+   "metricPath": {
+    "base": 16.71,
+    "bear": 14.5,
+    "bull": 18.0
+   },
+   "metricPeriod": "FY2029 (2028-09~2029-08) ≈ 2028-12 시점 NTM",
+   "multiples": {
+    "base": 16.0,
+    "bear": 11.0,
+    "bull": 20.0
+   },
+   "status": "CONDITIONAL",
+   "ticker": "ACN"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02-25",
+     "comparator": "<",
+     "id": "CRM_F1_CRPO",
+     "metric": "cRPO 전년 대비 성장률(보고 기준)",
+     "onCross": "REVIEW",
+     "threshold": 7,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02-25",
+     "comparator": "<",
+     "id": "CRM_F2_FY28_REV_GUIDE",
+     "metric": "FY28 매출 가이던스 중간값 성장률",
+     "onCross": "REVIEW",
+     "threshold": 6,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02-25",
+     "comparator": "<",
+     "id": "CRM_F3_FCF_GROWTH",
+     "metric": "연간 FCF 성장률 가이던스(또는 실적)",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02-25",
+     "comparator": ">",
+     "id": "CRM_F4_SBC_RATIO",
+     "metric": "SBC / 매출(연간)",
+     "onCross": "REVIEW",
+     "threshold": 10,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-03-10",
+     "comparator": ">",
+     "id": "CRM_F5_NETDEBT",
+     "metric": "순부채 / 연간 소유주 FCF",
+     "onCross": "REVIEW",
+     "threshold": 4,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "x"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "주당 소유주 FCF(FCF − SBC, 희석)",
+   "metricPath": {
+    "base": 18.67,
+    "bear": 13.33,
+    "bull": 21.62
+   },
+   "metricPeriod": "NTM 2029-01~2029-12 (기간 말 2028-12 기준 forward 12개월)",
+   "multiples": {
+    "base": 13.0,
+    "bear": 11.0,
+    "bull": 17.0
+   },
+   "status": "CONDITIONAL",
+   "ticker": "CRM"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "매 분기 실적 발표(다음: FY27 3분기, 2027년 1월 말 예상)",
+     "comparator": "<",
+     "id": "DECK-F1-HOKA-GROWTH",
+     "metric": "HOKA 브랜드 분기 순매출 전년 대비 증가율",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "DECK-F2-GM-EX-REFUND",
+     "metric": "관세 환급을 뺀 분기 매출총이익률",
+     "onCross": "REVIEW",
+     "threshold": 54,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": ">",
+     "id": "DECK-F3-INVENTORY",
+     "metric": "분기 말 재고 전년 대비 증가율",
+     "onCross": "REVIEW",
+     "threshold": 15,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "DECK-F4-DTC-COMP",
+     "metric": "비교 가능 DTC 매출 전년 대비 증가율",
+     "onCross": "REVIEW",
+     "threshold": -10,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "DECK-F5-SHARE-SHRINK",
+     "metric": "분기 희석 가중평균 주식 수 전년 대비 감소율",
+     "onCross": "REVIEW",
+     "threshold": 3,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-05 하순",
+     "comparator": "<",
+     "id": "DECK-F6-FY28-GUIDE",
+     "metric": "FY28 희석 EPS 가이던스 중간값(관세 환급 제외)",
+     "onCross": "REVIEW",
+     "threshold": 7.2,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD/share"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "희석 EPS(관세 환급 제외)",
+   "metricPath": {
+    "base": 9.1,
+    "bear": 6.2,
+    "bull": 10.2
+   },
+   "metricPeriod": "NTM 2029-01~12 (FY29 4분기 + FY30 1~3분기)",
+   "multiples": {
+    "base": 9,
+    "bear": 7,
+    "bull": 13
+   },
+   "status": "CONDITIONAL",
+   "ticker": "DECK"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 (FY2026 10-K), 이후 분기마다",
+     "comparator": "<",
+     "id": "EME-F1",
+     "metric": "총 RPO(잔여수행의무)",
+     "onCross": "REVIEW",
+     "threshold": 16.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD bn"
+    },
+    {
+     "checkAt": "분기 실적 발표 시",
+     "comparator": "<",
+     "id": "EME-F2",
+     "metric": "Network & Communications(데이터센터) RPO",
+     "onCross": "REVIEW",
+     "threshold": 7.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD bn"
+    },
+    {
+     "checkAt": "2027-02 말",
+     "comparator": "<",
+     "id": "EME-F3",
+     "metric": "FY2027 비GAAP 희석 EPS 가이던스 중앙값",
+     "onCross": "REVIEW",
+     "threshold": 37.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD/share"
+    },
+    {
+     "checkAt": "분기마다",
+     "comparator": "<",
+     "id": "EME-F4",
+     "metric": "US Electrical 분기 영업이익률",
+     "onCross": "REVIEW",
+     "threshold": 11.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "분기마다",
+     "comparator": "<",
+     "id": "EME-F5",
+     "metric": "TTM 영업현금흐름",
+     "onCross": "REVIEW",
+     "threshold": 1.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD bn"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "비GAAP 희석 EPS (forward NTM)",
+   "metricPath": {
+    "base": 45.0,
+    "bear": 28.0,
+    "bull": 54.0
+   },
+   "metricPeriod": "FY2029 (2029-01~12)",
+   "multiples": {
+    "base": 17.0,
+    "bear": 15.0,
+    "bull": 20.0
+   },
+   "status": "CONDITIONAL",
+   "ticker": "EME"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "Q1 FY2027 실적(2027-02 예상)",
+     "comparator": "<",
+     "id": "F1_MORT_REV_GROWTH_Q1FY27",
+     "metric": "모기지 실행 점수 매출 YoY 성장률(분기)",
+     "onCross": "REVIEW",
+     "threshold": 30,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "Q2 FY2027 실적(2027-05 예상)",
+     "comparator": "<",
+     "id": "F2_SCORES_REV_YOY_Q2FY27",
+     "metric": "Scores 부문 매출 YoY 성장률(단가 연환산 효과가 사라진 첫 분기)",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "분기별",
+     "comparator": ">",
+     "id": "F3_VS_GSE_SHARE",
+     "metric": "VantageScore 단독 사용 GSE 대출 비중",
+     "onCross": "REVIEW",
+     "threshold": 25,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기",
+     "comparator": ">",
+     "id": "F4_NET_LEVERAGE",
+     "metric": "순부채/EBITDA",
+     "onCross": "REVIEW",
+     "threshold": 3.5,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "x"
+    },
+    {
+     "checkAt": "매 분기",
+     "comparator": "<",
+     "id": "F5_PLATFORM_ARR",
+     "metric": "플랫폼 ARR YoY 성장률",
+     "onCross": "REVIEW",
+     "threshold": 30,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "SBC 차감 FCF/희석주",
+   "metricPath": {
+    "base": 41.0,
+    "bear": 25.5,
+    "bull": 54.6
+   },
+   "metricPeriod": "FY2029(2028-10~2029-09) ≈ NTM 2029",
+   "multiples": {
+    "base": 16,
+    "bear": 12,
+    "bull": 24
+   },
+   "status": "OBSERVE",
+   "ticker": "FICO"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-10-31",
+     "comparator": "<",
+     "id": "LHX-F1",
+     "metric": "사업부(segment) 영업이익률, 연간",
+     "onCross": "REVIEW",
+     "threshold": 15.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2028-01-31",
+     "comparator": "<",
+     "id": "LHX-F2",
+     "metric": "회사 정의 FCF, 연간",
+     "onCross": "REVIEW",
+     "threshold": 2.5,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD bn"
+    },
+    {
+     "checkAt": "2027-07-31",
+     "comparator": "<",
+     "id": "LHX-F3",
+     "metric": "수주잔고(total backlog)",
+     "onCross": "REVIEW",
+     "threshold": 45.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD bn"
+    },
+    {
+     "checkAt": "2027-10-31",
+     "comparator": ">",
+     "id": "LHX-F4",
+     "metric": "희석 가중평균 주식 수, 분기",
+     "onCross": "REVIEW",
+     "threshold": 190.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "million shares"
+    },
+    {
+     "checkAt": "2027-01-31",
+     "comparator": "<",
+     "id": "LHX-F5",
+     "metric": "FY2027 GAAP 희석 EPS 가이던스 중간값",
+     "onCross": "REVIEW",
+     "threshold": 12.8,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD/share"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "지배주주 귀속 희석 EPS",
+   "metricPath": {
+    "base": 16.0,
+    "bear": 14.0,
+    "bull": 17.0
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 19.0,
+    "bear": 15.0,
+    "bull": 22.0
+   },
+   "status": "CONDITIONAL",
+   "ticker": "LHX"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-01 4분기 실적",
+     "comparator": "<",
+     "id": "NFLX-F1",
+     "metric": "FY2027 매출 성장률 가이던스(중간값, 보고 통화 기준)",
+     "onCross": "REVIEW",
+     "threshold": 8,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-01 4분기 실적",
+     "comparator": "<",
+     "id": "NFLX-F2",
+     "metric": "FY2027 영업이익률 가이던스",
+     "onCross": "REVIEW",
+     "threshold": 32,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-01 4분기 실적",
+     "comparator": "<",
+     "id": "NFLX-F3",
+     "metric": "FY2026 광고 매출 실적",
+     "onCross": "REVIEW",
+     "threshold": 2.5,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "십억 USD"
+    },
+    {
+     "checkAt": "2027-01~02 (2026 하반기분)",
+     "comparator": "<",
+     "id": "NFLX-F4",
+     "metric": "반기 Engagement Report 전 세계 시청시간 전년 대비 증가율",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-01 4분기 실적",
+     "comparator": "<",
+     "id": "NFLX-F5",
+     "metric": "FY2027 FCF 가이던스",
+     "onCross": "REVIEW",
+     "threshold": 11,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "십억 USD"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "희석 EPS",
+   "metricPath": {
+    "base": 5.2,
+    "bear": 4.1,
+    "bull": 6.05
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+   "multiples": {
+    "base": 17,
+    "bear": 13,
+    "bull": 22
+   },
+   "status": "SUPPORT",
+   "ticker": "NFLX"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "매 분기 실적 발표(다음: 2027-01 하순)",
+     "comparator": "<",
+     "id": "RMD-F1",
+     "metric": "분기 비GAAP 매출총이익률",
+     "onCross": "REVIEW",
+     "threshold": 60.5,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "RMD-F2",
+     "metric": "분기 핵심 고정환율 매출 성장률(YoY)",
+     "onCross": "REVIEW",
+     "threshold": 4.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "RMD-F3",
+     "metric": "Masks & other 매출 성장률(YoY, 보고 기준) — 재공급과 GLP-1 영향을 보여주는 지표",
+     "onCross": "REVIEW",
+     "threshold": 4.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "RMD-F4",
+     "metric": "Sleep devices 매출 성장률(YoY, 보고 기준)",
+     "onCross": "REVIEW",
+     "threshold": 2.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-08 초",
+     "comparator": "<",
+     "id": "RMD-F5",
+     "metric": "FY2027 비GAAP 희석 EPS 실적",
+     "onCross": "REVIEW",
+     "threshold": 11.8,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD/share"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "비GAAP 희석 EPS (forward NTM)",
+   "metricPath": {
+    "base": 15.0,
+    "bear": 13.0,
+    "bull": 16.3
+   },
+   "metricPeriod": "NTM 2029-01~12",
+   "multiples": {
+    "base": 18.5,
+    "bear": 15.0,
+    "bull": 23.0
+   },
+   "status": "SUPPORT",
+   "ticker": "RMD"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 (Q4 2026 실적)",
+     "comparator": "<",
+     "id": "SNA-F1",
+     "metric": "Tools Group 유기적 매출 증가율(분기, 전년 대비)",
+     "onCross": "REVIEW",
+     "threshold": -5.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02 (Q4 2026 실적)",
+     "comparator": "<",
+     "id": "SNA-F2",
+     "metric": "금융 제외 영업이익률(분기)",
+     "onCross": "REVIEW",
+     "threshold": 20.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02 (Q4 2026 실적)",
+     "comparator": "<",
+     "id": "SNA-F3",
+     "metric": "Financial Services 영업이익(분기)",
+     "onCross": "REVIEW",
+     "threshold": 60.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD millions"
+    },
+    {
+     "checkAt": "2028-02",
+     "comparator": "<",
+     "id": "SNA-F4",
+     "metric": "FY2027 희석 EPS",
+     "onCross": "REVIEW",
+     "threshold": 18.5,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "희석 EPS",
+   "metricPath": {
+    "base": 22.3,
+    "bear": 19.0,
+    "bull": 24.5
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 16.0,
+    "bear": 13.0,
+    "bull": 18.0
+   },
+   "status": "OBSERVE",
+   "ticker": "SNA"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-01-31",
+     "comparator": "<",
+     "id": "F1_FY27_GUIDE",
+     "metric": "회사 2027 조정 EPS 가이던스 하단",
+     "onCross": "REVIEW",
+     "threshold": 22.5,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD/share"
+    },
+    {
+     "checkAt": "2027-10-31",
+     "comparator": ">",
+     "id": "F2_MCR_Q3",
+     "metric": "연결 MCR (3분기, 전년 동기 비교용)",
+     "onCross": "REVIEW",
+     "threshold": 89.9,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-07-31",
+     "comparator": "<",
+     "id": "F3_OPTUM_HEALTH_MARGIN",
+     "metric": "Optum Health 분기 영업이익률",
+     "onCross": "REVIEW",
+     "threshold": 2.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-04-30",
+     "comparator": "<",
+     "id": "F4_DCP",
+     "metric": "Days claims payable (준비금 적정성)",
+     "onCross": "REVIEW",
+     "threshold": 44.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "days"
+    },
+    {
+     "checkAt": "2027-04-30",
+     "comparator": ">",
+     "id": "F5_LEVERAGE",
+     "metric": "부채/자본 비율",
+     "onCross": "REVIEW",
+     "threshold": 45.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-04-30",
+     "comparator": "<",
+     "id": "F6_MA_MEMBERS",
+     "metric": "Medicare Advantage 회원 수",
+     "onCross": "REVIEW",
+     "threshold": 7.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "million"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "조정 희석 EPS",
+   "metricPath": {
+    "base": 28.6,
+    "bear": 23.5,
+    "bull": 31.0
+   },
+   "metricPeriod": "FY2029 (기간 말 2028-12 기준 NTM)",
+   "multiples": {
+    "base": 15.0,
+    "bear": 12.0,
+    "bull": 18.0
+   },
+   "status": "SUPPORT",
+   "ticker": "UNH"
+  },
+  {
+   "arm": "E",
+   "falsifiers": [
+    {
+     "checkAt": "2027-05 (2027년 1분기 실적)",
+     "comparator": "<",
+     "id": "F1_US_CA_DECLINE",
+     "metric": "미국 반려동물 분기 매출 전년 대비 증감률(보고 기준)",
+     "onCross": "REVIEW",
+     "threshold": -10,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-11 (2027년 3분기 실적, 경영진이 말한 12~18개월 안정화 기간의 중간)",
+     "comparator": "<",
+     "id": "F2_DERM_STABILIZATION",
+     "metric": "글로벌 핵심 피부과(Apoquel·Cytopoint) 분기 매출 전년 대비 증감률",
+     "onCross": "REVIEW",
+     "threshold": -8,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02 (4분기 실적 발표)",
+     "comparator": "<",
+     "id": "F3_FY27_GUIDE",
+     "metric": "FY2027 조정 EPS 가이던스 중간값",
+     "onCross": "REVIEW",
+     "threshold": 5.9,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD/share"
+    },
+    {
+     "checkAt": "매 분기 실적",
+     "comparator": "<",
+     "id": "F4_GROSS_MARGIN",
+     "metric": "분기 조정 매출총이익률",
+     "onCross": "REVIEW",
+     "threshold": 68,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02 (FY2026 10-K)",
+     "comparator": "<",
+     "id": "F5_OCF_DECLINE",
+     "metric": "연간 영업현금흐름",
+     "onCross": "REVIEW",
+     "threshold": 2300,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD million"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+    },
+    {
+     "effect": "CHANGED_JUDGMENT",
+     "id": "PRICE_MOMENTUM_12_1"
+    },
+    {
+     "effect": "CONFIRMED",
+     "id": "SCENARIO_VALUATION_BY_AGENT"
+    }
+   ],
+   "metric": "조정 희석 EPS",
+   "metricPath": {
+    "base": 7.0,
+    "bear": 5.6,
+    "bull": 8.0
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 15.0,
+    "bear": 11.0,
+    "bull": 18.0
+   },
+   "status": "CONDITIONAL",
+   "ticker": "ZTS"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02, 2027-05, 2027-08 실적 발표",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "별도 분기 영업이익률",
+     "onCross": "REVIEW",
+     "threshold": 22,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "파운드리 가동률(투입 기준)",
+     "onCross": "REVIEW",
+     "threshold": 90,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "연결 분기 매출 전년 대비 증가율",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "연결 분기 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 70,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "십억 원"
+    },
+    {
+     "checkAt": "2027-03 사업보고서",
+     "comparator": ">",
+     "id": "F5",
+     "metric": "FY2026 중단사업 손실(합금철 부문)",
+     "onCross": "REVIEW",
+     "threshold": 60,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "십억 원"
+    },
+    {
+     "checkAt": "2027-03",
+     "comparator": "<",
+     "id": "F6",
+     "metric": "FY2026 총주주환원율(배당+자사주/지배순이익)",
+     "onCross": "REVIEW",
+     "threshold": 30,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "지배순이익 EPS(희석)",
+   "metricPath": {
+    "base": 8400,
+    "bear": 4650,
+    "bull": 13100
+   },
+   "metricPeriod": "FY2029 (NTM 2028-12~2029-11)",
+   "multiples": {
+    "base": 10,
+    "bear": 9,
+    "bull": 13
+   },
+   "status": "CONDITIONAL",
+   "ticker": "000990.KS"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 (4Q26 잠정실적)",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "분기 연결 영업이익률",
+     "onCross": "REVIEW",
+     "threshold": 18,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02 (4Q26 IR)",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "분기 말 수주잔고",
+     "onCross": "REVIEW",
+     "threshold": 6000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "억원"
+    },
+    {
+     "checkAt": "2027-05 (1Q27)",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "분기 연결 매출액",
+     "onCross": "REVIEW",
+     "threshold": 3500,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "억원"
+    },
+    {
+     "checkAt": "2027-02 (4Q26 IR)",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "수주잔고 중 다중적층(다층) 제품 비중",
+     "onCross": "REVIEW",
+     "threshold": 25,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2028-03",
+     "comparator": "<",
+     "id": "F5",
+     "metric": "FY2027 연결 영업활동현금흐름",
+     "onCross": "REVIEW",
+     "threshold": 2500,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "억원"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "지배주주 EPS(희석, 7,400만 주)",
+   "metricPath": {
+    "base": 6311,
+    "bear": 3180,
+    "bull": 8380
+   },
+   "metricPeriod": "FY2029(NTM 2029-01~12, 기간 말 2028-12)",
+   "multiples": {
+    "base": 14,
+    "bear": 12,
+    "bull": 18
+   },
+   "status": "CONDITIONAL",
+   "ticker": "007660.KS"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-01-31",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "2026년 4분기 연결 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 120000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "2028-01-31",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "FY2027 연결 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 900000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "2027-10-31",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "패키지솔루션 분기 매출 전년 대비 증가율 (2027년 3분기)",
+     "onCross": "REVIEW",
+     "threshold": 0.1,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "ratio"
+    },
+    {
+     "checkAt": "2027-10-31",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "광학솔루션 분기 매출 전년 대비 증가율 (2027년 3분기, 고객사 점유율 손실 대용)",
+     "onCross": "REVIEW",
+     "threshold": -0.1,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "ratio"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "지배주주 EPS (forward)",
+   "metricPath": {
+    "base": 34500,
+    "bear": 20000,
+    "bull": 47300
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 10,
+    "bear": 9,
+    "bull": 13
+   },
+   "status": "OBSERVE",
+   "ticker": "011070.KS"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "4Q26 연결 영업이익(2개 분기 연속 적자 여부)",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW 억원"
+    },
+    {
+     "checkAt": "2027-05",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "합성고무 부문 분기 영업이익(1Q27)",
+     "onCross": "REVIEW",
+     "threshold": 500,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW 억원"
+    },
+    {
+     "checkAt": "2027-05",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "연결 순현금(현금성자산 − 차입금)",
+     "onCross": "REVIEW",
+     "threshold": -5000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW 억원"
+    },
+    {
+     "checkAt": "2027-03",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "2027~2029 주주환원 정책의 별도 순이익 대비 환원율 상한",
+     "onCross": "REVIEW",
+     "threshold": 30,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2028-02",
+     "comparator": "<",
+     "id": "F5",
+     "metric": "FY2027 연결 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 2500,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW 억원"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "연결 순이익 EPS(경제적 주식 수 2,495만주)",
+   "metricPath": {
+    "base": 13200,
+    "bear": 7900,
+    "bull": 18000
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 7.5,
+    "bear": 8.0,
+    "bull": 7.5
+   },
+   "status": "OBSERVE",
+   "ticker": "011780.KS"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 (4Q26 실적)",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "연결 서비스수익 YoY 성장률(분기)",
+     "onCross": "REVIEW",
+     "threshold": -1.5,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "FY2026 연간 DPS(중간+기말)",
+     "onCross": "REVIEW",
+     "threshold": 660,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW/주"
+    },
+    {
+     "checkAt": "2027-05 (1Q27 실적)",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "AIDC 분기 매출 YoY 성장률",
+     "onCross": "REVIEW",
+     "threshold": 10,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기",
+     "comparator": ">",
+     "id": "F4",
+     "metric": "연결 순차입금비율",
+     "onCross": "REVIEW",
+     "threshold": 70,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2028-02",
+     "comparator": "<",
+     "id": "F5",
+     "metric": "FY2027 연결 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 950000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "지배주주 EPS",
+   "metricPath": {
+    "base": 2060,
+    "bear": 1700,
+    "bull": 2350
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 8.5,
+    "bear": 7.0,
+    "bull": 10.0
+   },
+   "status": "SUPPORT",
+   "ticker": "032640.KS"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "분기 영업이익률(4Q26, 별도/연결 잠정)",
+     "onCross": "REVIEW",
+     "threshold": 0.28,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "ratio"
+    },
+    {
+     "checkAt": "2027-05",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "분기말 수주잔고",
+     "onCross": "REVIEW",
+     "threshold": 550000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "2027-03",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "TTM 영업이익률",
+     "onCross": "REVIEW",
+     "threshold": 0.25,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "ratio"
+    },
+    {
+     "checkAt": "2027-02",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "FY2026 연간 매출",
+     "onCross": "REVIEW",
+     "threshold": 620000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "지배 EPS (forward)",
+   "metricPath": {
+    "base": 9300,
+    "bear": 5400,
+    "bull": 12350
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 15,
+    "bear": 13,
+    "bull": 22
+   },
+   "status": "OBSERVE",
+   "ticker": "062040.KS"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02(4분기 실적)",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "분기 PC 플랫폼 매출(연결)",
+     "onCross": "REVIEW",
+     "threshold": 200000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "2027-05",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "2027년 1분기 연결 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 400000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "2028-02",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "FY2027 연결 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 1000000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    },
+    {
+     "checkAt": "매 분기",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "분기말 현금성자산(실적발표 기준)",
+     "onCross": "REVIEW",
+     "threshold": 1500000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "핵심 EPS(지배, 이자·환손익 제외, 영업이익×0.72÷희석 주식 수)",
+   "metricPath": {
+    "base": 23700,
+    "bear": 15400,
+    "bull": 32100
+   },
+   "metricPeriod": "FY2029",
+   "multiples": {
+    "base": 8.0,
+    "bear": 6.5,
+    "bull": 10.0
+   },
+   "status": "CONDITIONAL",
+   "ticker": "259960.KS"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 (4Q26 실적), 이후 매 분기",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "엑스코프리 미국 분기 매출 전년동기 성장률(달러 기준)",
+     "onCross": "REVIEW",
+     "threshold": 12,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "FY2026 엑스코프리 미국 매출",
+     "onCross": "REVIEW",
+     "threshold": 550,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "백만달러"
+    },
+    {
+     "checkAt": "매 분기 실적",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "연결 분기 영업이익률(일회성 용역수익 제외)",
+     "onCross": "REVIEW",
+     "threshold": 30,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2026-12 ~ 2027-1Q",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "오파칼림 RISE3 위약 대비 발작 빈도 감소율(중앙값, 위약 보정)",
+     "onCross": "REVIEW",
+     "threshold": 20,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%p"
+    },
+    {
+     "checkAt": "2027-12 (2027년 3분기 보고서) 및 2027 사업보고서",
+     "comparator": ">",
+     "id": "F5",
+     "metric": "연결 순차입금(차입금 − 현금성자산)",
+     "onCross": "REVIEW",
+     "threshold": 500,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "십억원"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "지배주주 순이익/주 (희석)",
+   "metricPath": {
+    "base": 6000,
+    "bear": 3450,
+    "bull": 7800
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 16,
+    "bear": 12,
+    "bull": 20
+   },
+   "status": "CONDITIONAL",
+   "ticker": "326030.KS"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 (4Q26 실적)",
+     "comparator": ">",
+     "id": "F1",
+     "metric": "분기 주택 부문 원가율",
+     "onCross": "REVIEW",
+     "threshold": 85,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02 (4Q26 실적)",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "분기 연결 영업이익",
+     "onCross": "REVIEW",
+     "threshold": 80,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "십억원"
+    },
+    {
+     "checkAt": "2027-02 (4Q26 실적)",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "분기말 순현금",
+     "onCross": "REVIEW",
+     "threshold": 500,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "십억원"
+    },
+    {
+     "checkAt": "2027-03 (2026 사업보고서)",
+     "comparator": ">",
+     "id": "F4",
+     "metric": "사우디 과세 관련 인식 충당부채 또는 실제 납부액 누계",
+     "onCross": "REVIEW",
+     "threshold": 200,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "십억원"
+    },
+    {
+     "checkAt": "2027-02 (4Q26 실적)",
+     "comparator": ">",
+     "id": "F5",
+     "metric": "분기 플랜트 부문 원가율",
+     "onCross": "REVIEW",
+     "threshold": 100,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02 (FY2026 실적)",
+     "comparator": "<",
+     "id": "F6",
+     "metric": "연간 연결 신규수주",
+     "onCross": "REVIEW",
+     "threshold": 8000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "십억원"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "지배주주 EPS (정상화)",
+   "metricPath": {
+    "base": 9000,
+    "bear": 6300,
+    "bull": 10500
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 6.0,
+    "bear": 5.5,
+    "bull": 7.5
+   },
+   "status": "CONDITIONAL",
+   "ticker": "375500.KS"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 (FY2026 4분기 실적)",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "중국 분기 매출 전년 대비 증감률",
+     "onCross": "REVIEW",
+     "threshold": -10,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02 (FY2026 4분기 실적)",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "연결 분기 영업이익 전년 대비 증감률",
+     "onCross": "REVIEW",
+     "threshold": -20,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-11 (2027년 3분기 보고서)",
+     "comparator": ">",
+     "id": "F3",
+     "metric": "인수 후 연결 순차입금/EBITDA",
+     "onCross": "REVIEW",
+     "threshold": 3.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "배"
+    },
+    {
+     "checkAt": "2027-02 (FY2026 결산배당 결정)",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "연간 보통주 DPS(약속한 최소 배당 2,000원)",
+     "onCross": "WITHDRAW",
+     "threshold": 2000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "KRW/주"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "합산 NOPAT/주(PPA 상각 전, 지분법·외화손익 제외)",
+   "metricPath": {
+    "base": 14540,
+    "bear": 11320,
+    "bull": 11230
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 7.5,
+    "bear": 7.0,
+    "bull": 6.0
+   },
+   "status": "CONDITIONAL",
+   "ticker": "383220.KS"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2026-12-17 및 매 분기",
+     "comparator": "<",
+     "id": "ACN-F1",
+     "metric": "분기 매출 성장률(현지통화, 전년 대비)",
+     "onCross": "REVIEW",
+     "threshold": 2.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기",
+     "comparator": "<",
+     "id": "ACN-F2",
+     "metric": "분기 book-to-bill (전체 수주/매출)",
+     "onCross": "REVIEW",
+     "threshold": 0.95,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "배"
+    },
+    {
+     "checkAt": "2027-09 (FY27 결과)",
+     "comparator": "<",
+     "id": "ACN-F3",
+     "metric": "연간 조정 영업이익률",
+     "onCross": "REVIEW",
+     "threshold": 15.3,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-09 (FY27 결과)",
+     "comparator": "<",
+     "id": "ACN-F4",
+     "metric": "연간 FCF (영업현금흐름 − 설비투자)",
+     "onCross": "REVIEW",
+     "threshold": 10.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD bn"
+    },
+    {
+     "checkAt": "2026-12-17, 2027-03",
+     "comparator": "<",
+     "id": "ACN-F5",
+     "metric": "FY27 희석 EPS 가이던스 중간값",
+     "onCross": "REVIEW",
+     "threshold": 14.2,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD/주"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "희석 EPS (NTM)",
+   "metricPath": {
+    "base": 16.9,
+    "bear": 14.5,
+    "bull": 18.3
+   },
+   "metricPeriod": "NTM 2028-12~2029-11 (≈FY2029)",
+   "multiples": {
+    "base": 16.0,
+    "bear": 12.0,
+    "bull": 20.0
+   },
+   "status": "SUPPORT",
+   "ticker": "ACN"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 Q4 FY27 실적 및 이후 매 분기",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "cRPO 성장률(전년 대비, 고정환율)",
+     "onCross": "REVIEW",
+     "threshold": 7,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02 말",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "FY28 매출 가이던스 중간값",
+     "onCross": "REVIEW",
+     "threshold": 49.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD bn"
+    },
+    {
+     "checkAt": "2027-02 말",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "FY28 non-GAAP 영업이익률 가이던스",
+     "onCross": "REVIEW",
+     "threshold": 33.5,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02 말",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "FY28 FCF 성장 가이던스(전년 대비)",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기",
+     "comparator": ">",
+     "id": "F5",
+     "metric": "순부채(총차입 − 현금·유가증권)",
+     "onCross": "REVIEW",
+     "threshold": 38,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD bn"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "non-GAAP 희석 EPS(투자이익 제외)",
+   "metricPath": {
+    "base": 19.0,
+    "bear": 15.5,
+    "bull": 21.0
+   },
+   "metricPeriod": "NTM 2029-01~2029-12 (기간 말 2028-12 기준 forward 12개월)",
+   "multiples": {
+    "base": 10.0,
+    "bear": 7.5,
+    "bull": 15.0
+   },
+   "status": "CONDITIONAL",
+   "ticker": "CRM"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-01 하순(Q3 FY27 실적)",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "HOKA 분기 순매출 전년비 성장률",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "분기 총마진(관세 환급 제외)",
+     "onCross": "REVIEW",
+     "threshold": 55.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-01 하순(Q3 FY27 실적)",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "UGG 분기 순매출 전년비 성장률",
+     "onCross": "REVIEW",
+     "threshold": -5,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적",
+     "comparator": ">",
+     "id": "F4",
+     "metric": "재고 전년비 증가율 − 매출 전년비 증가율",
+     "onCross": "REVIEW",
+     "threshold": 10,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%p"
+    },
+    {
+     "checkAt": "2027-05 하순",
+     "comparator": "<",
+     "id": "F5",
+     "metric": "FY28 희석 EPS 가이던스 중간값(관세 환급 제외)",
+     "onCross": "REVIEW",
+     "threshold": 7.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "희석 EPS(경상, 환급 제외)",
+   "metricPath": {
+    "base": 8.5,
+    "bear": 6.3,
+    "bull": 10.0
+   },
+   "metricPeriod": "NTM 2029-01~12 (≈FY29 4분기 + FY30 1~3분기)",
+   "multiples": {
+    "base": 10.0,
+    "bear": 8.0,
+    "bull": 14.0
+   },
+   "status": "SUPPORT",
+   "ticker": "DECK"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 (FY2026 실적), 이후 매 분기",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "총 RPO(분기 말)",
+     "onCross": "REVIEW",
+     "threshold": 16.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD bn"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "데이터센터(Network & Communications) RPO",
+     "onCross": "REVIEW",
+     "threshold": 7.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD bn"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "전기 시공 부문 분기 영업이익률",
+     "onCross": "REVIEW",
+     "threshold": 11.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02 (4분기 실적)",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "FY2027 비GAAP 희석 EPS 가이던스 중간값",
+     "onCross": "REVIEW",
+     "threshold": 37.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD/share"
+    },
+    {
+     "checkAt": "매 분기",
+     "comparator": "<",
+     "id": "F5",
+     "metric": "TTM 영업현금흐름 / TTM 순이익",
+     "onCross": "REVIEW",
+     "threshold": 0.75,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "ratio"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "비GAAP 희석 EPS",
+   "metricPath": {
+    "base": 45.0,
+    "bear": 32.4,
+    "bull": 54.2
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 16.0,
+    "bear": 14.0,
+    "bull": 20.0
+   },
+   "status": "CONDITIONAL",
+   "ticker": "EME"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02(1Q FY27 실적)",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "Scores 부문 매출 전년 동기 대비 증가율(분기)",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02(1Q FY27 실적)",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "Platform ARR 전년 대비 증가율",
+     "onCross": "REVIEW",
+     "threshold": 25,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "분기마다",
+     "comparator": ">",
+     "id": "F3",
+     "metric": "순부채/EBITDA",
+     "onCross": "REVIEW",
+     "threshold": 4.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "배"
+    },
+    {
+     "checkAt": "2027-02(1Q FY27 실적)",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "Software 전체 달러 기준 순유지율(NRR)",
+     "onCross": "REVIEW",
+     "threshold": 105,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "비GAAP 희석 EPS",
+   "metricPath": {
+    "base": 54,
+    "bear": 38,
+    "bull": 64
+   },
+   "metricPeriod": "NTM 2029-01~12(≈FY2029)",
+   "multiples": {
+    "base": 14,
+    "bear": 11,
+    "bull": 18
+   },
+   "status": "CONDITIONAL",
+   "ticker": "FICO"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-01 4분기 실적 발표",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "FY2026 FCF(회사 정의, 자산매각 대금 제외)",
+     "onCross": "REVIEW",
+     "threshold": 2800000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "분기 전사 세그먼트 영업이익률",
+     "onCross": "REVIEW",
+     "threshold": 15.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "총 백로그",
+     "onCross": "REVIEW",
+     "threshold": 48000000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD"
+    },
+    {
+     "checkAt": "2027-01 4분기 실적 발표",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "FY2027 EPS 가이던스 중간값",
+     "onCross": "REVIEW",
+     "threshold": 13.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD/주"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "F5",
+     "metric": "분기 유기적 매출 성장률(전년 대비)",
+     "onCross": "REVIEW",
+     "threshold": 4.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 공시",
+     "comparator": ">",
+     "id": "F6",
+     "metric": "분기 희석 가중평균 주식 수",
+     "onCross": "REVIEW",
+     "threshold": 190000000,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "주"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "희석 EPS(회사 기준, 순부채 포함 P/E 적용)",
+   "metricPath": {
+    "base": 15.9,
+    "bear": 14.0,
+    "bull": 17.0
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 20.5,
+    "bear": 17.0,
+    "bull": 23.0
+   },
+   "status": "CONDITIONAL",
+   "ticker": "LHX"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-01, 2027-04, 이후 매 분기",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "분기 매출 전년비 증가율",
+     "onCross": "REVIEW",
+     "threshold": 8,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-01 (4분기 실적 발표)",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "FY2027 영업마진 가이던스",
+     "onCross": "REVIEW",
+     "threshold": 32,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02, 이후 분기별",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "FY2027 희석 EPS 컨센서스",
+     "onCross": "REVIEW",
+     "threshold": 3.4,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD/주"
+    },
+    {
+     "checkAt": "매 분기",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "TTM 잉여현금흐름",
+     "onCross": "REVIEW",
+     "threshold": 9,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD bn"
+    },
+    {
+     "checkAt": "2027-01, 2028-01",
+     "comparator": "<",
+     "id": "F5",
+     "metric": "FY2027 광고 매출(실적 또는 가이던스)",
+     "onCross": "REVIEW",
+     "threshold": 3.5,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD bn"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "희석 EPS",
+   "metricPath": {
+    "base": 4.95,
+    "bear": 3.95,
+    "bull": 5.78
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12)",
+   "multiples": {
+    "base": 18,
+    "bear": 13,
+    "bull": 22
+   },
+   "status": "CONDITIONAL",
+   "ticker": "NFLX"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "매 분기 실적 발표(다음: Q2 FY27, 2027-01 말 예상)",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "글로벌 마스크·기타 매출 YoY 성장률(보고 기준, 분기)",
+     "onCross": "REVIEW",
+     "threshold": 5,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "Americas 수면장비 매출 YoY 성장률(분기)",
+     "onCross": "REVIEW",
+     "threshold": 0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "비GAAP 총마진(분기)",
+     "onCross": "REVIEW",
+     "threshold": 60,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "비GAAP 영업마진(분기)",
+     "onCross": "REVIEW",
+     "threshold": 32,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기 실적 발표",
+     "comparator": "<",
+     "id": "F5",
+     "metric": "FCF / GAAP 순이익(분기)",
+     "onCross": "REVIEW",
+     "threshold": 0.75,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "배"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "비GAAP 희석 EPS",
+   "metricPath": {
+    "base": 14.5,
+    "bear": 12.5,
+    "bull": 15.8
+   },
+   "metricPeriod": "NTM 2029-01~12 (FY29 하반기 + FY30 상반기)",
+   "multiples": {
+    "base": 19,
+    "bear": 15,
+    "bull": 22
+   },
+   "status": "SUPPORT",
+   "ticker": "RMD"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-01 (4분기 실적) 및 이후 매 분기",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "UnitedHealthcare 분기 영업이익률",
+     "onCross": "REVIEW",
+     "threshold": 2.5,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2026-12 말 ~ 2027-01 중순",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "2027년 조정 EPS 가이던스 하단",
+     "onCross": "REVIEW",
+     "threshold": 22.5,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD"
+    },
+    {
+     "checkAt": "2027-04 (2027년 1분기 실적)",
+     "comparator": ">",
+     "id": "F3",
+     "metric": "분기 의료비율(MCR), 과거 기간 준비금 환입 제외",
+     "onCross": "REVIEW",
+     "threshold": 90.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "Days claims payable (보험부채 적정성 지표)",
+     "onCross": "REVIEW",
+     "threshold": 44.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "days"
+    },
+    {
+     "checkAt": "2027-10",
+     "comparator": "<",
+     "id": "F5",
+     "metric": "4성 이상 MA 플랜 가입자 비중 (2028 Star Ratings)",
+     "onCross": "REVIEW",
+     "threshold": 60.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "매 분기",
+     "comparator": ">",
+     "id": "F6",
+     "metric": "Debt-to-capital",
+     "onCross": "REVIEW",
+     "threshold": 43.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "조정 EPS (forward NTM)",
+   "metricPath": {
+    "base": 29.3,
+    "bear": 23.0,
+    "bull": 32.0
+   },
+   "metricPeriod": "FY2029 (2029-01~12)",
+   "multiples": {
+    "base": 15.0,
+    "bear": 12.0,
+    "bull": 17.0
+   },
+   "status": "CONDITIONAL",
+   "ticker": "UNH"
+  },
+  {
+   "arm": "EK",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02 (Q4 2026 results)",
+     "comparator": "<",
+     "id": "F1",
+     "metric": "Global key dermatology revenue YoY (organic operational, quarterly)",
+     "onCross": "REVIEW",
+     "threshold": -20,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "Each quarterly results release",
+     "comparator": "<",
+     "id": "F2",
+     "metric": "US Simparica Trio market share",
+     "onCross": "REVIEW",
+     "threshold": 20,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "2027-02",
+     "comparator": "<",
+     "id": "F3",
+     "metric": "FY2027 adjusted diluted EPS guidance midpoint",
+     "onCross": "REVIEW",
+     "threshold": 6.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD"
+    },
+    {
+     "checkAt": "Each quarterly results release",
+     "comparator": "<",
+     "id": "F4",
+     "metric": "Global companion animal revenue YoY (organic operational, quarterly)",
+     "onCross": "REVIEW",
+     "threshold": -8,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    },
+    {
+     "checkAt": "Each quarterly results release",
+     "comparator": "<",
+     "id": "F5",
+     "metric": "Adjusted gross margin (quarterly)",
+     "onCross": "REVIEW",
+     "threshold": 68,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    }
+   ],
+   "horizonMonths": 24,
+   "knowledgeEffects": [],
+   "metric": "Adjusted diluted EPS (forward)",
+   "metricPath": {
+    "base": 7.3,
+    "bear": 5.6,
+    "bull": 8.2
+   },
+   "metricPeriod": "FY2029 (NTM 2029-01~12)",
+   "multiples": {
+    "base": 14,
+    "bear": 11,
+    "bull": 17
+   },
+   "status": "CONDITIONAL",
+   "ticker": "ZTS"
+  }
+ ],
+ "schema": "forecast-register-v1",
+ "use": "Forecast accuracy is scored separately from net excess return: when a metric for metricPeriod is disclosed, record realised vs bear/base/bull per arm, and each falsifier's realised side. Inferences changed by research knowledge (knowledgeEffects CHANGED_JUDGMENT) are scored for whether they moved E closer to the realised value than E-K. No return enters this register."
+}

@@ -1,0 +1,962 @@
+{
+ "schema": "qgk-report-v2",
+ "asOf": "2026-12-12",
+ "quantModel": "PROVISIONAL_NOT_QUANT_OUTPUT",
+ "quantSource": "STEP 2 preparation set named by the research lead (Astra final settlement review list); not the latest quant selection",
+ "summary": {
+  "names": 6,
+  "eligiblePairs": 0,
+  "runStates": {
+   "G": {
+    "VALID": 2,
+    "RUN_FAILED": 0,
+    "NOT_RUN": 4
+   },
+   "K": {
+    "VALID": 2,
+    "RUN_FAILED": 0,
+    "NOT_RUN": 4
+   }
+  },
+  "withoutVerifiedValuationBasis": [
+   "002380.KS"
+  ]
+ },
+ "repeatSample": [
+  "NVDA"
+ ],
+ "names": [
+  {
+   "ticker": "005930.KS",
+   "region": "KR",
+   "quant": {
+    "ticker": "005930.KS",
+    "status": "PENDING_QUANT",
+    "reason": "provisional preparation name; quant status not yet delivered"
+   },
+   "valuationBasis": "VERIFIED",
+   "G": {
+    "runState": "VALID",
+    "comparableOnCommonBasis": true,
+    "status": "CONDITIONAL",
+    "horizon": "24M (2026-12 → 2028-12; 기간 말 지표는 FY2028 TTM EPS)",
+    "bestHorizonMonths": 24,
+    "cyclePosition": "PEAK",
+    "cases": {
+     "bear": {
+      "return": -0.23676880222841223,
+      "metricValue": 12000,
+      "multiple": 7.0,
+      "basisMetric": "EPS_GAAP_DILUTED_TTM",
+      "metricPeriod": "TTM 2028-01~2028-12 (FY2028)",
+      "holdMultiple": {
+       "status": "COMPUTED",
+       "basisMetric": "EPS_GAAP_DILUTED_TTM",
+       "todayMultipleKind": "EX_CASH_PE",
+       "todayMultiple": 4.683893682902927,
+       "multipleChangeVsToday": 0.4944831103983607,
+       "terminalBridge": 40000.0,
+       "holdMultipleReturn": -0.39160599334353685,
+       "caseReturn": -0.23676880222841223,
+       "reratingReturn": 0.15483719111512462
+      }
+     },
+     "base": {
+      "return": 0.40389972144846786,
+      "metricValue": 30000,
+      "multiple": 6.0,
+      "basisMetric": "EPS_GAAP_DILUTED_TTM",
+      "metricPeriod": "TTM 2028-01~2028-12 (FY2028)",
+      "holdMultiple": {
+       "status": "COMPUTED",
+       "basisMetric": "EPS_GAAP_DILUTED_TTM",
+       "todayMultipleKind": "EX_CASH_PE",
+       "todayMultiple": 4.683893682902927,
+       "multipleChangeVsToday": 0.28098552319859493,
+       "terminalBridge": 55000.0,
+       "holdMultipleReturn": 0.18393766288071212,
+       "caseReturn": 0.40389972144846786,
+       "reratingReturn": 0.21996205856775575
+      }
+     },
+     "bull": {
+      "return": 1.4958217270194987,
+      "metricValue": 62000,
+      "multiple": 5.5,
+      "basisMetric": "EPS_GAAP_DILUTED_TTM",
+      "metricPeriod": "TTM 2028-01~2028-12 (FY2028)",
+      "holdMultiple": {
+       "status": "COMPUTED",
+       "basisMetric": "EPS_GAAP_DILUTED_TTM",
+       "todayMultipleKind": "EX_CASH_PE",
+       "todayMultiple": 4.683893682902927,
+       "multipleChangeVsToday": 0.17423672959871195,
+       "terminalBridge": 85000.0,
+       "holdMultipleReturn": 1.2139354225068608,
+       "caseReturn": 1.4958217270194987,
+       "reratingReturn": 0.28188630451263785
+      }
+     }
+    },
+    "openFactChecks": 1,
+    "futureEvents": 3,
+    "falsifiers": [
+     {
+      "checkAt": "2027-04-30 (1Q27 확정실적), 이후 매 분기",
+      "comparator": "<",
+      "id": "F1_DS_OP",
+      "metric": "DS 부문 분기 영업이익(조원)",
+      "observed": 106.5,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "source": "삼성전자 분기 실적 발표(뉴스룸/IR)",
+      "threshold": 70,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "조원/분기"
+     },
+     {
+      "checkAt": "2027-07-30 (2Q27 실적), 이후 매 분기",
+      "comparator": "<",
+      "id": "F2_DRAM_ASP",
+      "metric": "삼성 DRAM ASP 전분기 대비 변화율(회사 컨퍼런스콜 공시)",
+      "observed": 20,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "source": "삼성전자 분기 실적 컨퍼런스콜",
+      "threshold": 0,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "% QoQ"
+     },
+     {
+      "checkAt": "매 분기보고서 공시일",
+      "comparator": "<",
+      "id": "F3_NET_CASH",
+      "metric": "연결 순현금(패킷 정의: 현금+단기금융상품-차입금·사채)",
+      "observed": 197.6,
+      "observedDisclosedOn": "2026-11-16",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "source": "DART 분기·반기·사업보고서",
+      "threshold": 150,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "조원"
+     },
+     {
+      "checkAt": "2028-01-31",
+      "comparator": ">",
+      "id": "F4_CAPEX",
+      "metric": "연간 연결 시설투자(2027)",
+      "observed": null,
+      "observedDisclosedOn": null,
+      "observedPeriodEnd": null,
+      "onCross": "REVIEW",
+      "source": "삼성전자 4Q 실적 발표의 연간 시설투자",
+      "threshold": 130,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "조원/년"
+     },
+     {
+      "checkAt": "2027-01-31",
+      "comparator": "<",
+      "id": "F5_RETURN_RANGE",
+      "metric": "2026 회계연도 총주주환원 확정액(공시 범위 90~110조원 하단 대비)",
+      "observed": null,
+      "observedDisclosedOn": null,
+      "observedPeriodEnd": null,
+      "onCross": "WITHDRAW",
+      "source": "2027년 1월 말 이사회 결의 공시(DART)",
+      "threshold": 90,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "조원"
+     }
+    ],
+    "nextEvent": {
+     "date": "2026-12-18",
+     "event": "마이크론 FQ1'27 실적·가이던스(한국시간 06:30). 메모리 가격 정점 논쟁의 첫 데이터. 이어서 2027년 1월 초 삼성 4Q26 잠정실적, 1월 말 환원 이사회."
+    },
+    "economicForecasts": null
+   },
+   "K": {
+    "runState": "VALID",
+    "comparableOnCommonBasis": true,
+    "status": "CONDITIONAL",
+    "horizon": "24M",
+    "bestHorizonMonths": 24,
+    "cyclePosition": "PEAK",
+    "cases": {
+     "bear": {
+      "return": -0.2674094707520891,
+      "metricValue": 12000,
+      "multiple": 8,
+      "basisMetric": "EPS_GAAP_DILUTED_TTM",
+      "metricPeriod": "12 months ending 2028-12 (FY2028)",
+      "holdMultiple": {
+       "status": "COMPUTED",
+       "basisMetric": "EPS_GAAP_DILUTED_TTM",
+       "todayMultipleKind": "EX_CASH_PE",
+       "todayMultiple": 4.683893682902927,
+       "multipleChangeVsToday": 0.7079806975981264,
+       "terminalBridge": 28000,
+       "holdMultipleReturn": -0.4890990295552361,
+       "caseReturn": -0.2674094707520891,
+       "reratingReturn": 0.221689558803147
+      }
+     },
+     "base": {
+      "return": 0.40445682451253484,
+      "metricValue": 34000,
+      "multiple": 6,
+      "basisMetric": "EPS_GAAP_DILUTED_TTM",
+      "metricPeriod": "12 months ending 2028-12 (FY2028)",
+      "holdMultiple": {
+       "status": "COMPUTED",
+       "basisMetric": "EPS_GAAP_DILUTED_TTM",
+       "todayMultipleKind": "EX_CASH_PE",
+       "todayMultiple": 4.683893682902927,
+       "multipleChangeVsToday": 0.28098552319859493,
+       "terminalBridge": 35000,
+       "holdMultipleReturn": 0.15516649146907802,
+       "caseReturn": 0.40445682451253484,
+       "reratingReturn": 0.24929033304345682
+      }
+     },
+     "bull": {
+      "return": 1.3582172701949862,
+      "metricValue": 60000,
+      "multiple": 6,
+      "basisMetric": "EPS_GAAP_DILUTED_TTM",
+      "metricPeriod": "12 months ending 2028-12 (FY2028)",
+      "holdMultiple": {
+       "status": "COMPUTED",
+       "basisMetric": "EPS_GAAP_DILUTED_TTM",
+       "todayMultipleKind": "EX_CASH_PE",
+       "todayMultiple": 4.683893682902927,
+       "multipleChangeVsToday": 0.28098552319859493,
+       "terminalBridge": 45000,
+       "holdMultipleReturn": 0.9182931530594742,
+       "caseReturn": 1.3582172701949862,
+       "reratingReturn": 0.43992411713551194
+      }
+     }
+    },
+    "openFactChecks": 2,
+    "futureEvents": 3,
+    "falsifiers": [
+     {
+      "checkAt": "2027-04-30",
+      "comparator": "<",
+      "id": "F1_DRAM_ASP_QOQ",
+      "metric": "삼성 실적 콜에서 밝힌 D램 ASP 전분기 대비 변화율",
+      "observed": 20,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "source": "삼성전자 분기 실적 콘퍼런스콜",
+      "threshold": 0,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "% QoQ"
+     },
+     {
+      "checkAt": "2027-07-31",
+      "comparator": "<",
+      "id": "F2_QUARTERLY_OP",
+      "metric": "연결 분기 영업이익",
+      "observed": 107.4,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "source": "삼성전자 잠정·확정 실적(DART)",
+      "threshold": 80,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "조 원"
+     },
+     {
+      "checkAt": "2027-06-30",
+      "comparator": "<",
+      "id": "F3_DRAM_CONTRACT_MOM",
+      "metric": "범용 D램(PC DDR5 16Gb) 월간 고정거래가격 전월 대비",
+      "observed": null,
+      "observedDisclosedOn": null,
+      "observedPeriodEnd": null,
+      "onCross": "REVIEW",
+      "source": "DRAMeXchange/TrendForce",
+      "threshold": -5,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "% MoM"
+     },
+     {
+      "checkAt": "2027-04-30",
+      "comparator": ">",
+      "id": "F4_CAPEX_FY2027",
+      "metric": "삼성전자 연간 시설투자 가이던스(FY2027). 관측값은 FY2026 가이던스",
+      "observed": 84.4,
+      "observedDisclosedOn": "2026-10-29",
+      "observedPeriodEnd": "2026-12-31",
+      "onCross": "REVIEW",
+      "source": "삼성전자 실적 콘퍼런스콜",
+      "threshold": 130,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "조 원"
+     },
+     {
+      "checkAt": "2027-05-15",
+      "comparator": "<",
+      "id": "F5_NET_CASH",
+      "metric": "순현금(packet valuationBasis 정의)",
+      "observed": 197.583,
+      "observedDisclosedOn": "2026-11-16",
+      "observedPeriodEnd": "2026-09-30",
+      "onCross": "REVIEW",
+      "source": "DART 분기·반기보고서",
+      "threshold": 100,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "조 원"
+     }
+    ],
+    "nextEvent": {
+     "date": "2027-01-07",
+     "event": "4Q26 잠정실적(통상 1월 초, 정확한 날짜 미확인). 이어서 2027-01-12 소송 사건관리회의, 1월 말 확정실적과 신규 주주환원 정책 발표"
+    },
+    "economicForecasts": null
+   },
+   "actions": {
+    "Q": {
+     "action": "EXCLUDE",
+     "label": "제외",
+     "revision": null,
+     "held": false,
+     "revisionKind": null
+    },
+    "G": {
+     "action": "OBSERVE",
+     "label": "관찰",
+     "revision": null,
+     "held": false,
+     "revisionKind": null
+    },
+    "K": {
+     "action": "OBSERVE",
+     "label": "관찰",
+     "revision": null,
+     "held": false,
+     "revisionKind": null
+    }
+   },
+   "pair": {
+    "eligible": false,
+    "reasons": [
+     "MODEL_UNRECORDED"
+    ],
+    "runStates": {
+     "G": "VALID",
+     "K": "VALID"
+    }
+   }
+  },
+  {
+   "ticker": "000660.KS",
+   "region": "KR",
+   "quant": {
+    "ticker": "000660.KS",
+    "status": "PENDING_QUANT",
+    "reason": "provisional preparation name; quant status not yet delivered"
+   },
+   "valuationBasis": "VERIFIED",
+   "G": {
+    "runState": "NOT_RUN"
+   },
+   "K": {
+    "runState": "NOT_RUN"
+   },
+   "actions": {
+    "Q": {
+     "action": "EXCLUDE",
+     "label": "제외",
+     "revision": null,
+     "held": false,
+     "revisionKind": null
+    },
+    "G": {
+     "action": "EXCLUDE",
+     "label": "제외",
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
+    },
+    "K": {
+     "action": "EXCLUDE",
+     "label": "제외",
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
+    }
+   },
+   "pair": {
+    "eligible": false,
+    "reasons": [
+     "G_NOT_RUN",
+     "K_NOT_RUN"
+    ],
+    "runStates": {
+     "G": "NOT_RUN",
+     "K": "NOT_RUN"
+    }
+   }
+  },
+  {
+   "ticker": "002380.KS",
+   "region": "KR",
+   "quant": {
+    "ticker": "002380.KS",
+    "status": "PENDING_QUANT",
+    "reason": "provisional preparation name; quant status not yet delivered"
+   },
+   "valuationBasis": "NO_VERIFIED_METRIC",
+   "G": {
+    "runState": "NOT_RUN"
+   },
+   "K": {
+    "runState": "NOT_RUN"
+   },
+   "actions": {
+    "Q": {
+     "action": "EXCLUDE",
+     "label": "제외",
+     "revision": null,
+     "held": false,
+     "revisionKind": null
+    },
+    "G": {
+     "action": "EXCLUDE",
+     "label": "제외",
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
+    },
+    "K": {
+     "action": "EXCLUDE",
+     "label": "제외",
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
+    }
+   },
+   "pair": {
+    "eligible": false,
+    "reasons": [
+     "G_NOT_RUN",
+     "K_NOT_RUN"
+    ],
+    "runStates": {
+     "G": "NOT_RUN",
+     "K": "NOT_RUN"
+    }
+   }
+  },
+  {
+   "ticker": "NVDA",
+   "region": "US",
+   "quant": {
+    "ticker": "NVDA",
+    "status": "PENDING_QUANT",
+    "reason": "provisional preparation name; quant status not yet delivered"
+   },
+   "valuationBasis": "VERIFIED",
+   "G": {
+    "runState": "VALID",
+    "comparableOnCommonBasis": true,
+    "status": "CONDITIONAL",
+    "horizon": "24개월 (2026-12 ~ 2028-12)",
+    "bestHorizonMonths": 24,
+    "cyclePosition": "ABOVE_MID",
+    "cases": {
+     "bear": {
+      "return": -0.35387751901513365,
+      "metricValue": 5.6,
+      "multiple": 14,
+      "basisMetric": "EPS_GAAP_DILUTED_TTM",
+      "metricPeriod": "TTM to ~2028-10 (FY29 Q3 말, 기간 말까지 12개월)",
+      "holdMultiple": {
+       "status": "COMPUTED",
+       "basisMetric": "EPS_GAAP_DILUTED_TTM",
+       "todayMultipleKind": "EX_CASH_PE",
+       "todayMultiple": 13.604285637011335,
+       "multipleChangeVsToday": 0.029087478280527934,
+       "terminalBridge": 2.000000000000014,
+       "holdMultipleReturn": -0.3712538260231829,
+       "caseReturn": -0.35387751901513365,
+       "reratingReturn": 0.017376307008049263
+      }
+     },
+     "base": {
+      "return": 0.41143260409315463,
+      "metricValue": 11.6,
+      "multiple": 15,
+      "basisMetric": "EPS_GAAP_DILUTED_TTM",
+      "metricPeriod": "TTM to ~2028-10 (FY29 Q3 말, 기간 말까지 12개월)",
+      "holdMultiple": {
+       "status": "COMPUTED",
+       "basisMetric": "EPS_GAAP_DILUTED_TTM",
+       "todayMultipleKind": "EX_CASH_PE",
+       "todayMultiple": 13.604285637011335,
+       "multipleChangeVsToday": 0.10259372672913702,
+       "terminalBridge": 4.0,
+       "holdMultipleReturn": 0.28447983524920795,
+       "caseReturn": 0.41143260409315463,
+       "reratingReturn": 0.12695276884394668
+      }
+     },
+     "bull": {
+      "return": 1.9295067827177914,
+      "metricValue": 16.6,
+      "multiple": 22,
+      "basisMetric": "EPS_GAAP_DILUTED_TTM",
+      "metricPeriod": "TTM to ~2028-10 (FY29 Q3 말, 기간 말까지 12개월)",
+      "holdMultiple": {
+       "status": "COMPUTED",
+       "basisMetric": "EPS_GAAP_DILUTED_TTM",
+       "todayMultipleKind": "EX_CASH_PE",
+       "todayMultiple": 13.604285637011335,
+       "multipleChangeVsToday": 0.6171374658694009,
+       "terminalBridge": 5.999999999999943,
+       "holdMultipleReturn": 0.8366748339558387,
+       "caseReturn": 1.9295067827177914,
+       "reratingReturn": 1.0928319487619527
+      }
+     }
+    },
+    "openFactChecks": 1,
+    "futureEvents": 2,
+    "falsifiers": [
+     {
+      "checkAt": "Q4 FY27 실적 발표(2027-02 예상) 및 이후 매 분기",
+      "comparator": "<",
+      "id": "F1_DC_REV",
+      "metric": "분기 데이터센터 매출",
+      "observed": 107600,
+      "observedDisclosedOn": "2026-11-17",
+      "observedPeriodEnd": "2026-10-25",
+      "onCross": "REVIEW",
+      "source": "NVIDIA 분기 실적 발표",
+      "threshold": 95000,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "USD millions"
+     },
+     {
+      "checkAt": "매 분기 실적",
+      "comparator": "<",
+      "id": "F2_GM",
+      "metric": "GAAP 매출총이익률",
+      "observed": 74.8,
+      "observedDisclosedOn": "2026-11-17",
+      "observedPeriodEnd": "2026-10-25",
+      "onCross": "REVIEW",
+      "source": "NVIDIA 분기 실적 발표",
+      "threshold": 68,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "%"
+     },
+     {
+      "checkAt": "매 분기",
+      "comparator": ">",
+      "id": "F3_DSO",
+      "metric": "매출채권 회전일수(DSO)",
+      "observed": 64,
+      "observedDisclosedOn": "2026-11-17",
+      "observedPeriodEnd": "2026-10-25",
+      "onCross": "REVIEW",
+      "source": "NVIDIA CFO 코멘터리 / 10-Q",
+      "threshold": 75,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "days"
+     },
+     {
+      "checkAt": "매 분기",
+      "comparator": "<",
+      "id": "F4_CASH_CONV",
+      "metric": "분기 영업현금흐름 / GAAP 순이익",
+      "observed": 0.74,
+      "observedDisclosedOn": "2026-11-17",
+      "observedPeriodEnd": "2026-10-25",
+      "onCross": "REVIEW",
+      "source": "NVIDIA 10-Q 현금흐름표",
+      "threshold": 0.6,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "ratio"
+     },
+     {
+      "checkAt": "FY27 10-K(2027-02~03 예상) 및 조사 결과 공시",
+      "comparator": ">",
+      "id": "F5_FINE_ACCRUAL",
+      "metric": "수출통제·조사 관련 충당금 또는 합의 금액 누계",
+      "observed": 0,
+      "observedDisclosedOn": "2026-12-09",
+      "observedPeriodEnd": "2026-10-25",
+      "onCross": "REVIEW",
+      "source": "NVIDIA 10-Q/10-K 우발채무 주석, 8-K",
+      "threshold": 5000,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "USD millions"
+     },
+     {
+      "checkAt": "매 분기",
+      "comparator": ">",
+      "id": "F6_GUARANTEE_PAY",
+      "metric": "고객·생태계 보증에 따른 실제 지급액 누계",
+      "observed": 0,
+      "observedDisclosedOn": "2026-12-09",
+      "observedPeriodEnd": "2026-10-25",
+      "onCross": "REVIEW",
+      "source": "NVIDIA 10-Q/10-K 약정·보증 주석",
+      "threshold": 0,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "USD millions"
+     },
+     {
+      "checkAt": "조사 종결 시와 FY27 10-K",
+      "comparator": ">",
+      "id": "F7_RESTATEMENT",
+      "metric": "재작성으로 정정된 과거 보고 매출액",
+      "observed": 0,
+      "observedDisclosedOn": "2026-12-09",
+      "observedPeriodEnd": "2026-10-25",
+      "onCross": "WITHDRAW",
+      "source": "NVIDIA 8-K(Item 4.02) / 10-K",
+      "threshold": 0,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "USD millions"
+     }
+    ],
+    "nextEvent": {
+     "date": "2027-02 (날짜 미공시, 예년 기준 2월 말)",
+     "event": "Q4 FY27 실적 발표, FY28 1분기 가이던스, 이어서 FY27 10-K(내부통제 결론)"
+    },
+    "economicForecasts": null
+   },
+   "K": {
+    "runState": "VALID",
+    "comparableOnCommonBasis": true,
+    "status": "CONDITIONAL",
+    "horizon": "24개월 (2026-12 ~ 2028-12)",
+    "bestHorizonMonths": 24,
+    "cyclePosition": "ABOVE_MID",
+    "cases": {
+     "bear": {
+      "return": -0.3883792048929664,
+      "metricValue": 5.0,
+      "multiple": 15.0,
+      "basisMetric": "EPS_GAAP_DILUTED_TTM",
+      "metricPeriod": "12개월 to 2028-12 (기간 말 종료 12개월, valuationContract 규약)",
+      "holdMultiple": {
+       "status": "COMPUTED",
+       "basisMetric": "EPS_GAAP_DILUTED_TTM",
+       "todayMultipleKind": "EX_CASH_PE",
+       "todayMultiple": 13.604285637011335,
+       "multipleChangeVsToday": 0.10259372672913702,
+       "terminalBridge": 1.0,
+       "holdMultipleReturn": -0.44310022594639165,
+       "caseReturn": -0.3883792048929664,
+       "reratingReturn": 0.054721021053425245
+      }
+     },
+     "base": {
+      "return": 0.35654355837842067,
+      "metricValue": 11.2,
+      "multiple": 15.0,
+      "basisMetric": "EPS_GAAP_DILUTED_TTM",
+      "metricPeriod": "12개월 to 2028-12 (기간 말 종료 12개월, valuationContract 규약)",
+      "holdMultiple": {
+       "status": "COMPUTED",
+       "basisMetric": "EPS_GAAP_DILUTED_TTM",
+       "todayMultipleKind": "EX_CASH_PE",
+       "todayMultiple": 13.604285637011335,
+       "multipleChangeVsToday": 0.10259372672913702,
+       "terminalBridge": 3.0,
+       "holdMultipleReturn": 0.23396847121874798,
+       "caseReturn": 0.35654355837842067,
+       "reratingReturn": 0.12257508715967269
+      }
+     },
+     "bull": {
+      "return": 1.352387673488591,
+      "metricValue": 14.7,
+      "multiple": 20.0,
+      "basisMetric": "EPS_GAAP_DILUTED_TTM",
+      "metricPeriod": "12개월 to 2028-12 (기간 말 종료 12개월, valuationContract 규약)",
+      "holdMultiple": {
+       "status": "COMPUTED",
+       "basisMetric": "EPS_GAAP_DILUTED_TTM",
+       "todayMultipleKind": "EX_CASH_PE",
+       "todayMultiple": 13.604285637011335,
+       "multipleChangeVsToday": 0.4701249689721827,
+       "terminalBridge": 4.0,
+       "holdMultipleReturn": 0.6151728915868158,
+       "caseReturn": 1.352387673488591,
+       "reratingReturn": 0.7372147819017751
+      }
+     }
+    },
+    "openFactChecks": 1,
+    "futureEvents": 3,
+    "falsifiers": [
+     {
+      "checkAt": "2027-02 (Q4 FY27 실적)",
+      "comparator": "<",
+      "id": "F1_DC_REV",
+      "metric": "분기 데이터센터 매출",
+      "observed": 107.6,
+      "observedDisclosedOn": "2026-11-17",
+      "observedPeriodEnd": "2026-10-25",
+      "onCross": "REVIEW",
+      "source": "NVIDIA 분기 실적 발표",
+      "threshold": 95.0,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "USD bn"
+     },
+     {
+      "checkAt": "분기마다",
+      "comparator": "<",
+      "id": "F2_GM",
+      "metric": "분기 GAAP 매출총이익률",
+      "observed": 74.8,
+      "observedDisclosedOn": "2026-11-17",
+      "observedPeriodEnd": "2026-10-25",
+      "onCross": "REVIEW",
+      "source": "NVIDIA 분기 실적 발표",
+      "threshold": 68.0,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "%"
+     },
+     {
+      "checkAt": "분기마다",
+      "comparator": ">",
+      "id": "F3_INVENTORY",
+      "metric": "재고자산",
+      "observed": 39.7,
+      "observedDisclosedOn": "2026-11-17",
+      "observedPeriodEnd": "2026-10-25",
+      "onCross": "REVIEW",
+      "source": "10-Q/10-K 대차대조표",
+      "threshold": 55.0,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "USD bn"
+     },
+     {
+      "checkAt": "2027-02",
+      "comparator": "<",
+      "id": "F4_Q4_REV",
+      "metric": "Q4 FY27 매출(가이던스 하단 $126.1B)",
+      "observed": null,
+      "observedDisclosedOn": null,
+      "observedPeriodEnd": null,
+      "onCross": "REVIEW",
+      "source": "NVIDIA Q4 FY27 실적 발표",
+      "threshold": 126.1,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "USD bn"
+     },
+     {
+      "checkAt": "분기마다",
+      "comparator": ">",
+      "id": "F5_GUARANTEE_PAY",
+      "metric": "보증 관련 누적 지급액",
+      "observed": 0.0,
+      "observedDisclosedOn": "2026-12-09",
+      "observedPeriodEnd": "2026-10-25",
+      "onCross": "REVIEW",
+      "source": "10-Q/10-K 약정·우발 주석",
+      "threshold": 5.0,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "USD bn"
+     },
+     {
+      "checkAt": "분기마다",
+      "comparator": ">",
+      "id": "F6_EXPORT_ACCRUAL",
+      "metric": "수출통제 관련 벌금·과징금 충당 또는 합의액",
+      "observed": null,
+      "observedDisclosedOn": null,
+      "observedPeriodEnd": null,
+      "onCross": "REVIEW",
+      "source": "10-Q/10-K 우발 주석, 8-K",
+      "threshold": 10.0,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "USD bn"
+     },
+     {
+      "checkAt": "FY27 10-K 제출 시(2027-03 예상)",
+      "comparator": ">",
+      "id": "F7_RESTATED_PERIODS",
+      "metric": "재작성(restatement)이 필요하다고 공시된 과거 재무 기간 수",
+      "observed": 0,
+      "observedDisclosedOn": "2026-12-09",
+      "observedPeriodEnd": "2026-10-25",
+      "onCross": "WITHDRAW",
+      "source": "8-K Item 4.02, 10-K",
+      "threshold": 0,
+      "thresholdBasis": "ANALYST_HYPOTHESIS",
+      "unit": "periods"
+     }
+    ],
+    "nextEvent": {
+     "date": "2027-02 말(예상, 회사 미공지)",
+     "event": "Q4 FY27 실적 발표 및 FY28 Q1 가이던스"
+    },
+    "economicForecasts": null
+   },
+   "actions": {
+    "Q": {
+     "action": "EXCLUDE",
+     "label": "제외",
+     "revision": null,
+     "held": false,
+     "revisionKind": null
+    },
+    "G": {
+     "action": "OBSERVE",
+     "label": "관찰",
+     "revision": null,
+     "held": false,
+     "revisionKind": null
+    },
+    "K": {
+     "action": "OBSERVE",
+     "label": "관찰",
+     "revision": null,
+     "held": false,
+     "revisionKind": null
+    }
+   },
+   "pair": {
+    "eligible": false,
+    "reasons": [
+     "MODEL_UNRECORDED"
+    ],
+    "runStates": {
+     "G": "VALID",
+     "K": "VALID"
+    }
+   }
+  },
+  {
+   "ticker": "AMZN",
+   "region": "US",
+   "quant": {
+    "ticker": "AMZN",
+    "status": "PENDING_QUANT",
+    "reason": "provisional preparation name; quant status not yet delivered"
+   },
+   "valuationBasis": "VERIFIED",
+   "G": {
+    "runState": "NOT_RUN"
+   },
+   "K": {
+    "runState": "NOT_RUN"
+   },
+   "actions": {
+    "Q": {
+     "action": "EXCLUDE",
+     "label": "제외",
+     "revision": null,
+     "held": false,
+     "revisionKind": null
+    },
+    "G": {
+     "action": "EXCLUDE",
+     "label": "제외",
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
+    },
+    "K": {
+     "action": "EXCLUDE",
+     "label": "제외",
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
+    }
+   },
+   "pair": {
+    "eligible": false,
+    "reasons": [
+     "G_NOT_RUN",
+     "K_NOT_RUN"
+    ],
+    "runStates": {
+     "G": "NOT_RUN",
+     "K": "NOT_RUN"
+    }
+   }
+  },
+  {
+   "ticker": "MU",
+   "region": "US",
+   "quant": {
+    "ticker": "MU",
+    "status": "PENDING_QUANT",
+    "reason": "provisional preparation name; quant status not yet delivered"
+   },
+   "valuationBasis": "VERIFIED",
+   "G": {
+    "runState": "NOT_RUN"
+   },
+   "K": {
+    "runState": "NOT_RUN"
+   },
+   "actions": {
+    "Q": {
+     "action": "EXCLUDE",
+     "label": "제외",
+     "revision": null,
+     "held": false,
+     "revisionKind": null
+    },
+    "G": {
+     "action": "EXCLUDE",
+     "label": "제외",
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
+    },
+    "K": {
+     "action": "EXCLUDE",
+     "label": "제외",
+     "revision": "AI_NOT_AVAILABLE",
+     "held": false,
+     "revisionKind": null
+    }
+   },
+   "pair": {
+    "eligible": false,
+    "reasons": [
+     "G_NOT_RUN",
+     "K_NOT_RUN"
+    ],
+    "runStates": {
+     "G": "NOT_RUN",
+     "K": "NOT_RUN"
+    }
+   }
+  }
+ ],
+ "books": {},
+ "rule": "Q follows the quant model; G and K revise it only on a decisive verdict (allocate.qgk_action); a SUPPORT outside the quant selection is held only when allocate.inclusion_gate passes; DATA_BLOCKED holds the name back as a data issue, not an economic exclusion; one fixed ETF/direct split per region for all arms; research is credited only where its channel moved, only on eligible pairs, and only as a candidate until run variance is measured",
+ "provenance": {
+  "run": "2026-12-13 engine check, 2 names x 2 arms, one run each; regenerated with qgk-report-v2 rules",
+  "quantFile": "PROVISIONAL_NOT_QUANT_OUTPUT (all PENDING_QUANT)",
+  "eligibility": "both check pairs are INELIGIBLE (MODEL_UNRECORDED): the run records predate model recording, so they do not enter the research-knowledge comparison",
+  "pilotForComparison": {
+   "NVDA": {
+    "G_base": 0.333,
+    "K_base": 0.49,
+    "gap": 0.157
+   }
+  },
+  "costUsd": {
+   "pilot": 3.15,
+   "check": 5.32
+  }
+ }
+}

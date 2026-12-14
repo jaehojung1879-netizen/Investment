@@ -1,0 +1,439 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "chain": "3Q26 생산 1,433.1 MBoe/d(기록. 원유 550.4 MBod, 가스 3,153 MMcf/d) × 실현가격(WTI 평균 $85.68, 원유는 WTI보다 $1.05 높게 실현) → GAAP 영업현금 $3,813m → non-GAAP 설비투자 $1,597m → FCF $2,176m → 배당 $544m + 자사주 $1.0bn(700만 주, 평균 $143) = 약 $1.54bn(FCF의 약 71%). 9개월 누계 FCF는 $6,468m. 2026년 계획: 설비투자 $6.5bn, strip 기준 FCF 약 $9.7bn, 환원 약 $6.8bn(WTI $88·HH $3.40 가정).",
+  "changesVsPrior": "status는 CONDITIONAL로 유지한다. 다만 핵심 3Q 숫자(FCF $2,176m, 자사주 $1.0bn, 순부채 $2,175m, 생산량)를 회사 보도자료(primary)로 확인했다. 숫자와 사실관계 변경: ① 이전 판단의 시가총액 $77.6bn과 FCF 수익률 12.5%는 대체로 맞다(재계산 약 $77bn, 12.6%). ② 이전 '주주환원 약 9%'는 2026 환원 $6.8bn 기준으로 약 8.8%로 확인했다. ③ 3Q 일회성 이익(자산매각 $242m, 파생상품 $105m)을 분리해 조정 EPS 기준을 명시했다. 규칙 정리: EOG-F1의 기준을 'strip'에서 'WTI $60 가정'으로 바꿔 조건과 일치시켰다. 현재 strip은 $77~82라서 strip 기준 $5bn은 사실상 넘을 수 없는 임계였다. 추가한 항목: 4Q 자사주 매입(F3), 2027 설비투자(F4), 신뢰성 사건 WITHDRAW 규칙(F5), 설비투자 조건. 이전 판단에 없던 새 정보: 근월물 유가가 3Q 평균보다 약 $4 낮고 곡선이 백워데이션이라는 점, 경영진이 2027 비용 인플레이션을 언급했다는 점. 이 두 가지는 base 시나리오를 낮추는 쪽이다. 하지만 시장이 이미 반영하고 있다고 보아 status는 바꾸지 않았다. 그룹 장부 행동(FOLLOW_GROUP_REBALANCE)은 회사 판단과 무관하게 유지한다(#409).",
+  "cluster": "US_ENERGY",
+  "conditions": [
+   "2027 계획 FCF가 WTI $60 가정(또는 회사 민감도로 환산한 값)에서 $5bn 이상",
+   "4Q26 자사주 매입 $1bn 이상, 2026 연간 환원이 FCF의 70% 이상",
+   "2027 설비투자 가이던스 중간값 $7.2bn 이하(Janus 포함)"
+  ],
+  "currentState": "3Q26 실적: GAAP EPS $5.33, 조정 EPS $4.87, 조정 순이익 $2,540m. GAAP과의 차이는 자산매각 이익 $242m(세전, 일회성)과 파생상품 평가이익 $105m(세전)이며, 조정 이익에서 제외됐다. FCF는 $2.18bn으로 2Q보다 줄었다. 분기 배당은 8% 올린 $1.10(연 $4.40, 2027-01-29 지급). 9/30 기준 현금 $5.75bn, 총부채 $7.92bn, 남은 자사주 매입 한도 $10.6bn. 4Q 가이던스: 설비투자 $1.63~1.73bn. 경영진은 4Q 자사주 매입 여력을 약 $1.5~1.6bn으로 제시했다(2차 원천). 2027년 전망: 원유 생산 저한자릿수 성장, 시추·완결 비용은 소폭 인플레이션, Janus 확장으로 설비투자 약 $0.2bn 추가. WTI 근월물은 12/7 $81.59로 3Q 평균보다 낮다.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "크지 않다. 시장은 이미 백워데이션 곡선을 통해 유가 정상화를 반영하고 있어서, 현재 FCF 수익률 12.6%를 그대로 받아들이면 과대평가다. 기대 차이가 날 수 있는 곳은 두 가지다. ① 2027년 비용 인플레이션이 '소폭'에 그치고 손익분기점이 유지되는지, ② 가스 실현가격 개선(Verde로 +$0.50/Mcf, LNG 연동)이 유가 하락을 일부 상쇄하는지. 유가 방향 자체에 대해서는 분석자에게 우위가 없다(#415).",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "EOG-F1",
+    "metric": "2027 계획 FCF (WTI $60 가정 또는 회사 민감도로 환산)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "4Q26 실적 발표 / 2027 계획 자료(EOG IR)",
+    "threshold": 5.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "EOG-F2",
+    "metric": "연간 주주환원 / FCF",
+    "observed": "71 (3Q26 분기만: $1,544m / $2,176m)",
+    "observedDisclosedOn": "2026-11-05",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "10-K 2026 / 4Q26 실적 발표",
+    "threshold": 70,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "EOG-F3",
+    "metric": "4Q26 자사주 매입액",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "4Q26 실적 발표 / 10-K",
+    "threshold": 1.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": ">",
+    "id": "EOG-F4",
+    "metric": "2027 설비투자 가이던스 중간값",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "2027 계획(EOG IR)",
+    "threshold": 7.2,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "==",
+    "id": "EOG-F5",
+    "metric": "재무보고 신뢰성 사건(재작성·내부통제 중대한 취약점 공시)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "WITHDRAW",
+    "source": "SEC 10-K/8-K",
+    "threshold": "공시 발생",
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "event"
+   }
+  ],
+  "horizon": "12~36개월",
+  "horizonView": {
+   "12": "base 기준 총수익 약 +4%. 배당 2.9%에 자사주 매입으로 인한 주당 성장이 더해지고, 유가 정상화가 배수 효과를 상쇄한다. 결과는 유가에 따라 −26%에서 +27%까지 비대칭 없이 넓게 퍼진다.",
+   "24": "유가 사이클 중간값에서 FCF가 연 $6~7bn이면 주당 환원 약 $9~10. 주식 수가 연 2~3% 줄어 복리 효과가 난다. 2027~28년 비용 인플레이션 관리가 관건이다.",
+   "36": "2028년 하반기 Janus 확장(600 MMcf/d), Verde 파이프라인, LNG 연동 계약 개시로 가스 실현가격이 오르면 원유 의존도가 다소 낮아진다. 재고 깊이가 유지되는지 확인해야 한다.",
+   "6": "4Q26 실적과 2027 계획(2월 하순 예상)이 핵심이다. 주가는 대체로 유가를 따라간다. 이번 판단에서 단기 방향은 보지 않는다.",
+   "60": "재고의 손익분기점이 유지되고 2030년부터 LNG(JKM) 판매가 시작되면 사이클 전체에서 높은 한자릿수 이상의 현금 수익률이 가능하다. 다만 장기 유가는 곡선상 $50대 후반에서 $60대이고, 이것은 검증되지 않았다."
+  },
+  "industryMethod": "GENERIC (E&P에 맞춤: 생산량 × 실현가격 − 현금원가·세금 − 설비투자 = 주주 몫 FCF. 유가별 민감도로 봄. PER은 쓰지 않음)",
+  "industryStructure": "미국 독립 E&P는 가격수용자다. 차별화는 재고 품질(손익분기점), 원가, 가스 판로에서 나온다. EOG는 2026년 계획의 WTI 손익분기점이 $50 미만이라고 밝혔고(회사 주장), 순부채가 $2.2bn(총자본 대비 6.2%)으로 동업계 최상위 수준의 재무구조다. 원유 공급은 OPEC+와 지정학 변수가 좌우한다.",
+  "mechanism": "미국 셰일(Delaware·Eagle Ford·Utica·Dorado)의 저원가 재고로 높은 FCF를 내고, 그 FCF의 최소 70%를 배당과 자사주 매입으로 주주에게 돌려준다. 주주의 수익은 '현금 환원 수익률'에서 나오며, 성장에 걸린 것이 아니다. 그래서 핵심 변수는 유가(WTI)이고, 회사가 정할 수 있는 것은 원가와 설비투자 규율, 그리고 가스 판로(LNG·JKM 연동, Verde 파이프라인, Janus 처리시설)다.",
+  "name": "EOG Resources",
+  "nextEvent": {
+   "date": "2027-02 (하순 예상, 날짜 미공지)",
+   "event": "4Q26 실적·2027 계획 발표"
+  },
+  "priceRef": {
+   "close": 149.72,
+   "currency": "USD",
+   "date": "2026-12-08"
+  },
+  "priceRequires": "시가총액은 약 $77bn(주식 약 5.15억 주 × $149.72, 추정)이고, 순부채 $2.2bn을 더한 EV는 약 $79bn. 2026년 FCF $9.7bn 기준 FCF 수익률은 12.6%다. 현재 주가를 정당화하려면 FCF가 연 $7bn(WTI 대략 $70대 중반, 분석자 추정) 정도에서 유지되고 시장이 FCF 배수 약 11배를 계속 주면 된다. 즉 지금 주가는 현재 유가가 아니라 정상화된 유가에 맞춰져 있다.",
+  "risks": [
+   "유가 정상화: 선물곡선이 백워데이션이고, 3Q 평균 $85.68에서 근월물 $81.59로 이미 하락. 매출의 대부분이 유가에 노출됨",
+   "2027년 서비스·강재·디젤 비용 인플레이션(경영진이 직접 언급)",
+   "일회성 이익 의존 착시: 3Q GAAP 이익에는 자산매각 이익 $242m과 파생상품 이익 $105m이 포함돼 있음. 조정 EPS 기준으로 봐야 함",
+   "에너지 군집 중복: 그룹 장부와 SPMO를 통해 다른 에너지 대형주에 이미 노출돼 있음(SPMO의 XOM·CVX 비중은 이전 기록 9.4%, 이번에 재확인하지 못함)",
+   "유가 하락 시 경영진이 성장 투자를 늘리는 쪽으로 자본 배분을 바꿀 위험"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "WTI 약 $60, HH 약 $3. 서비스 인플레이션으로 설비투자 약 $7bn. FCF $4.5bn ÷ 5.10억 주. 배당 $4.40은 유지(손익분기점 <$50, 회사 주장), 자사주 매입은 축소. 유가 저점에서 시장은 정상화 이후 FCF에 대해 FCF 수익률 약 8%(배수 12배)를 준다고 가정.",
+    "cumulativeDistributionsPerShare": 4.4,
+    "horizonMonths": 12,
+    "impliedPrice": 105.88,
+    "impliedTotalReturn": -0.2626,
+    "metric": "향후 12개월 FCF/주(USD)",
+    "metricValue": 8.82,
+    "multiple": 12,
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "WTI 대략 $72~78(현재 2027년 상반기 strip 부근), HH 약 $3.5. 설비투자 약 $6.9bn(Janus +$0.2bn, 소폭 인플레이션). FCF $7.0bn ÷ 5.10억 주. FCF의 70% 이상을 환원하고 자사주 매입으로 주식 수 1~2% 감소. 배수는 현재 수준 유지.",
+    "cumulativeDistributionsPerShare": 4.4,
+    "horizonMonths": 12,
+    "impliedPrice": 151.0,
+    "impliedTotalReturn": 0.0379,
+    "metric": "향후 12개월 FCF/주(USD)",
+    "metricValue": 13.73,
+    "multiple": 11,
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "WTI가 $85 이상으로 지속(지정학 프리미엄 유지)되고 가스 실현가격이 개선된다. FCF $9.5bn ÷ 5.10억 주. 유가가 높을 때는 시장이 지속성을 할인하므로 배수는 10배(FCF 수익률 10%)로 낮췄다. 특별 환원이 있으면 분배금이 늘 수 있지만 반영하지 않았다.",
+    "cumulativeDistributionsPerShare": 4.4,
+    "horizonMonths": 12,
+    "impliedPrice": 186.3,
+    "impliedTotalReturn": 0.2737,
+    "metric": "향후 12개월 FCF/주(USD)",
+    "metricValue": 18.63,
+    "multiple": 10,
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 6.8,
+   "basis": "경영진이 WTI $88·HH $3.40에서 제시한 2026년 환원 추정치(어닝콜, 2차 원천). 주당 약 $13.2(주식 약 5.15억 주, 추정). 현재 배당만 보면 연 $4.40(수익률 2.9%). 금융 자회사나 소수지분 조정은 해당이 거의 없다. 리스 영향은 확인하지 못했다.",
+   "metric": "2026년 예상 주주환원(배당+자사주)",
+   "unit": "USD bn"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-05",
+    "publisher": "EOG Resources (PR Newswire)",
+    "title": "EOG Resources Reports Third Quarter 2026 Results and Raises Regular Dividend 8%",
+    "url": "https://www.prnewswire.com/news-releases/eog-resources-reports-third-quarter-2026-results-and-raises-regular-dividend-8-302931110.html"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11 (정확한 날짜 미확인, 어닝콜 2026-11-06 직후)",
+    "publisher": "Yahoo Finance (GuruFocus)",
+    "title": "EOG Resources Inc (EOG) (Q3 2026) Earnings Call Highlights",
+    "url": "https://finance.yahoo.com/energy/articles/eog-resources-inc-eog-q3-091327755.html"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "CMB News",
+    "title": "Crude Oil Prices Global, 8 Dec 2026: Futures Curve Turns Bearish",
+    "url": "https://commodity-board.com/crude-oil-curve-turns-more-bearish-as-surplus-signals-build"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-05",
+    "publisher": "Finviz",
+    "title": "EOG Resources beats handily but sequential cooling and creeping costs temper a record volume quarter",
+    "url": "https://finviz.com/news/418518/eog-resources-beats-handily-but-sequential-cooling-and-creeping-costs-temper-a-record-volume-quarter"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "2027 계획이 WTI $60 가정에서도 FCF $5bn 이상을 보이고, 설비투자 인플레이션이 낮은 한자릿수에 그침",
+   "4Q 자사주 매입이 $1.5bn 수준(경영진 언급)으로 실현되고 연간 환원이 FCF의 70%를 넘음",
+   "가스 실현가격이 Henry Hub보다 계속 높게 형성(3Q는 +$0.78/Mcf)되고 LNG 연동 물량이 확대",
+   "주가가 자사주 평균 매입가($143) 근처에 있어, 같은 금액으로 더 많은 주식을 줄일 수 있음"
+  ],
+  "structuralVsCyclical": "이익 수준은 주로 경기적이다. 3Q26 WTI $85.68은 회사의 3년 계획 가정($60~80)보다 높았다. 구조적인 부분은 세 가지다: ① 낮은 손익분기점과 원가 하락, ② 2030년까지 프리미엄 가격(JKM 연동 등) LNG 공급가스 1 Bcf/d 이상으로 가스 실현가격 개선, ③ 자사주 매입으로 2023년 이후 주식 수 13% 감소. 유가 프리미엄(중동 차질)은 구조로 보지 않는다. 현재 선물곡선은 백워데이션(2027년 1월물 $81.59 → 6월물 $76.97)이어서 시장도 정상화를 가격에 넣고 있다.",
+  "ticker": "EOG",
+  "uncertainty": "(1) 2026 FCF 계획 $9.7bn, 'FCF 최소 70% 환원' 약속, 2026 환원 추정 $6.8bn은 어닝콜 요약(2차 원천)에서만 확인했고, 보도자료 본문에서는 찾지 못했다. (2) 기말 주식 수를 확인하지 못해 5.10~5.15억 주로 추정했다(3Q 희석 가중평균 522m에서 분기 중 매입분을 차감). (3) 9개월 누계 배당·자사주 합계를 확인하지 못해 F2 관측값은 3Q 한 분기 값이다. (4) 시나리오의 유가-FCF 대응(WTI $60 → FCF $4.5bn 등)은 분석자 가정이다. 회사의 유가 민감도 공시는 확인하지 못했다. (5) WTI 곡선은 덜 알려진 매체(CMB) 기준이라 거래소 데이터로 검증하지 않았다. (6) SEC 원문(10-Q 3Q26)은 직접 읽지 않았다. (7) 리스 부채, 운전자본 변동이 FCF에 준 영향은 분리하지 못했다.",
+  "validUntil": "2027-03-31",
+  "versusAlternatives": "같은 산업과 비교하면 EOG는 순부채가 낮고(총자본 대비 6.2%), 원유와 가스를 함께 생산하며, FCF 70% 환원을 공언한다는 점에서 미국 독립 E&P 중 질이 높은 편이다. 다만 XOM·CVX 같은 통합 메이저에 비해 하류(정제·화학) 완충이 없어 유가 베타가 더 크다. ETF 대안과 비교하면, SPY·QQQ·SPMO는 유가 노출이 작아서 EOG를 직접 보유하는 것은 사실상 유가 베타를 더하는 선택이다. 실제로 담긴 비중은 그룹 장부 0.48%, SPY 0.11%, NDX 모멘텀 0%다. 그룹 장부(US_MOMENTUM_ETF 경로)에서는 회원 자격대로 리밸런싱을 따른다(#409, 회사 판단으로 제외하지 않음). 그룹 장부 위에 직접 장부 비중을 더 얹을 근거는 '유가 정상화 이후에도 FCF 수익률 약 9%'라는 현금 논리 하나뿐이며, 이것은 2027 계획을 확인하기 전까지 조건부다. 팩터에 소속돼 있다는 사실만으로 개별 종목의 알파를 상속하지 않는다(#400/#403). 모멘텀(mom121 +33%)은 판단 시점의 맥락일 뿐 근거로 쓰지 않는다."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "priorStatus": "CONDITIONAL",
+  "priorSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "status": "CONDITIONAL",
+  "statusChanged": false,
+  "sufficiency": "PARTIAL_SECONDARY_SOURCES"
+ },
+ "errors": [],
+ "knowledgePackSha256": "5ea2240d466d75229078845d7c376b784ec1f14a88df1de075df03cb2f2094d1",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "asOf": "2026-12-09",
+  "industryMethod": "GENERIC",
+  "industryMethodGuide": "revenue drivers, margin structure, capital intensity, FCF to shareholders, balance sheet",
+  "lookThrough": {
+   "groupWeight": 0.004821315209721965,
+   "ndxMomentumWeight": 0.0,
+   "spyWeight": 0.0011156531062556003
+  },
+  "name": "EOG Resources",
+  "priceRef": {
+   "close": 149.72,
+   "currency": "USD",
+   "date": "2026-12-08",
+   "source": "yahoo chart daily"
+  },
+  "priorDecision": {
+   "action": "OBSERVE_UNTIL_CONDITIONS",
+   "conditions": [
+    "2027 계획 FCF가 WTI $60 가정에서 $5bn 이상",
+    "4Q 자사주 매입 $1bn 이상"
+   ],
+   "falsifiers": [
+    {
+     "id": "EOG-F1",
+     "onCross": "REVIEW",
+     "state": "UNKNOWN",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    },
+    {
+     "id": "EOG-F2",
+     "onCross": "REVIEW",
+     "state": "UNKNOWN",
+     "thresholdBasis": "ANALYST_HYPOTHESIS"
+    }
+   ],
+   "level": 2,
+   "status": "CONDITIONAL"
+  },
+  "priorThesis": {
+   "aiChange": "가치·수익성·모멘텀 3가족 장부(개발 전용)와 SPMO 복제(0.48%)에 소속. AI 분석은 FCF 수익률과 환원 사슬로 독립 논거를 세웠고, 에너지 군집 중복을 기록했다.",
+   "alternatives": "XOM·CVX(SPMO가 9.4% 보유, 같은 에너지 군집), XLE",
+   "chain": "생산량(3Q 1,433 MBoe/d, 기록) × 실현가격 → 영업현금 → 설비투자 → FCF(3Q $2.18bn; 2026 계획 >$9.7bn) → 배당 $4.40/yr + 자사주(3Q $1.0bn)",
+   "cluster": "US_ENERGY",
+   "conditions": [
+    "2027 계획 FCF가 WTI $60 가정에서 $5bn 이상",
+    "4Q 자사주 매입 $1bn 이상"
+   ],
+   "currentState": "3Q26 조정 EPS $4.87(컨센서스 상회), FCF $2.18bn(2Q $2.8bn에서 감소), 배당 8% 인상",
+   "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+   "falsifiers": [
+    {
+     "checkAt": "2027-02",
+     "comparator": "<",
+     "id": "EOG-F1",
+     "metric": "annual free cash flow plan at strip (USD bn)",
+     "observed": null,
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "2027 guidance",
+     "threshold": 5.0,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "USD bn"
+    },
+    {
+     "checkAt": "2027-02",
+     "comparator": "<",
+     "id": "EOG-F2",
+     "metric": "share of FCF returned (%)",
+     "observed": null,
+     "onCross": "REVIEW",
+     "ruleEffectiveFrom": "2026-12-09",
+     "source": "10-K",
+     "threshold": 70,
+     "thresholdBasis": "ANALYST_HYPOTHESIS",
+     "unit": "%"
+    }
+   ],
+   "horizon": "12~36개월",
+   "market": "US",
+   "mechanism": "저원가 셰일·가스 자산의 높은 FCF와 FCF 70% 이상 환원. 수익원은 현금 수익률(약 9% 주주환원)이며 유가 정상화가 핵심 위험.",
+   "name": "EOG Resources",
+   "nextEvent": {
+    "date": "2027-02",
+    "event": "4Q26 실적·2027 계획"
+   },
+   "priceRequires": "시총 $77.6bn. 2026 FCF $9.7bn 기준 FCF 수익률 12.5%. 유가가 25% 낮아져 FCF가 $6bn이 돼도 약 7.7%",
+   "priorReview": null,
+   "priorStatus": null,
+   "referencePrice": {
+    "currency": "USD",
+    "date": "2026-12-07",
+    "source": "signal-history 1a750693 ledger/signals.jsonl refClose",
+    "value": 149.61
+   },
+   "reviewDepth": "DEEP",
+   "risks": [
+    "유가·가스 가격 정상화(중동 차질 해소)",
+    "2027 비용 가이던스",
+    "에너지 군집 중복(SPMO 경유 XOM·CVX)"
+   ],
+   "route": "GROUP_MEMBER_US_MOMENTUM",
+   "scenarios": {
+    "base": "FCF $7bn, 배수 유지 → 0~+10% + 환원 8%",
+    "basis": "sensitivity grid of stated earnings x multiple assumptions; not a forecast, no probabilities",
+    "bear": "유가 급락, FCF $4bn → 주가 −30%, 주주환원 5%",
+    "bull": "가스 가격 상승·생산 증가 → +25%",
+    "horizonsMonths": [
+     6,
+     12,
+     24,
+     36,
+     60
+    ]
+   },
+   "sources": [
+    {
+     "accessed": "2026-12-09",
+     "published": "2026-11-05",
+     "tier": "SECONDARY_PRESS",
+     "title": "EOG Q3 2026 FCF and buyback",
+     "url": "https://finviz.com/news/418518/eog-resources-beats-handily-but-sequential-cooling-and-creeping-costs-temper-a-record-volume-quarter"
+    },
+    {
+     "accessed": "2026-12-09",
+     "published": "2026-11-05",
+     "tier": "SECONDARY_PRESS",
+     "title": "EOG lifts dividend 8%",
+     "url": "https://oilprice.com/Company-News/EOG-Resources-Lifts-Dividend-8-as-Q3-Profit-Surges-89.html"
+    }
+   ],
+   "status": "CONDITIONAL",
+   "ticker": "EOG",
+   "uncertainty": "유가 경로 민감도는 가정. SEC 원문 미확인(www.sec.gov 차단)",
+   "validUntil": "2027-03-31"
+  },
+  "quant": {
+   "cluster": "US_ENERGY",
+   "groupBook": {
+    "action": "FOLLOW_GROUP_REBALANCE",
+    "member": true,
+    "researchSetOnly": null,
+    "route": "US_MOMENTUM_ETF"
+   },
+   "invalidLegs": [
+    "VALUE: 개발 전용(#416 2-of-3 압축, 독립 알파 장부 불가)",
+    "PROFIT: 개발 전용(#416 2-of-3 압축, 독립 알파 장부 불가)"
+   ],
+   "legs": [
+    "U_MOM(S&P500 대용)"
+   ],
+   "mom121": 0.3329174068732865,
+   "validLegs": [
+    "U_MOM(S&P500 대용)"
+   ]
+  },
+  "region": "US",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "schema": "analysis-packet-v1",
+  "ticker": "EOG",
+  "trigger": "conditional: verify conditions for promotion or demotion"
+ },
+ "packetSha256": "dfca63b8368bcf4ac488b3733928fb1de36f9bb8a1d3e3dd53d26dfe91b127b5",
+ "promptSha256": "e275171bd1cd79883a52719a8d41dea3d949c8572357646ed3b2794e4552e45d",
+ "rawResponse": "{\"ticker\":\"EOG\",\"name\":\"EOG Resources\",\"asOf\":\"2026-12-09\",\"priceRef\":{\"date\":\"2026-12-08\",\"close\":149.72,\"currency\":\"USD\"},\"industryMethod\":\"GENERIC (E&P에 맞춤: 생산량 × 실현가격 − 현금원가·세금 − 설비투자 = 주주 몫 FCF. 유가별 민감도로 봄. PER은 쓰지 않음)\",\"mechanism\":\"미국 셰일(Delaware·Eagle Ford·Utica·Dorado)의 저원가 재고로 높은 FCF를 내고, 그 FCF의 최소 70%를 배당과 자사주 매입으로 주주에게 돌려준다. 주주의 수익은 '현금 환원 수익률'에서 나오며, 성장에 걸린 것이 아니다. 그래서 핵심 변수는 유가(WTI)이고, 회사가 정할 수 있는 것은 원가와 설비투자 규율, 그리고 가스 판로(LNG·JKM 연동, Verde 파이프라인, Janus 처리시설)다.\",\"chain\":\"3Q26 생산 1,433.1 MBoe/d(기록. 원유 550.4 MBod, 가스 3,153 MMcf/d) × 실현가격(WTI 평균 $85.68, 원유는 WTI보다 $1.05 높게 실현) → GAAP 영업현금 $3,813m → non-GAAP 설비투자 $1,597m → FCF $2,176m → 배당 $544m + 자사주 $1.0bn(700만 주, 평균 $143) = 약 $1.54bn(FCF의 약 71%). 9개월 누계 FCF는 $6,468m. 2026년 계획: 설비투자 $6.5bn, strip 기준 FCF 약 $9.7bn, 환원 약 $6.8bn(WTI $88·HH $3.40 가정).\",\"industryStructure\":\"미국 독립 E&P는 가격수용자다. 차별화는 재고 품질(손익분기점), 원가, 가스 판로에서 나온다. EOG는 2026년 계획의 WTI 손익분기점이 $50 미만이라고 밝혔고(회사 주장), 순부채가 $2.2bn(총자본 대비 6.2%)으로 동업계 최상위 수준의 재무구조다. 원유 공급은 OPEC+와 지정학 변수가 좌우한다.\",\"structuralVsCyclical\":\"이익 수준은 주로 경기적이다. 3Q26 WTI $85.68은 회사의 3년 계획 가정($60~80)보다 높았다. 구조적인 부분은 세 가지다: ① 낮은 손익분기점과 원가 하락, ② 2030년까지 프리미엄 가격(JKM 연동 등) LNG 공급가스 1 Bcf/d 이상으로 가스 실현가격 개선, ③ 자사주 매입으로 2023년 이후 주식 수 13% 감소. 유가 프리미엄(중동 차질)은 구조로 보지 않는다. 현재 선물곡선은 백워데이션(2027년 1월물 $81.59 → 6월물 $76.97)이어서 시장도 정상화를 가격에 넣고 있다.\",\"currentState\":\"3Q26 실적: GAAP EPS $5.33, 조정 EPS $4.87, 조정 순이익 $2,540m. GAAP과의 차이는 자산매각 이익 $242m(세전, 일회성)과 파생상품 평가이익 $105m(세전)이며, 조정 이익에서 제외됐다. FCF는 $2.18bn으로 2Q보다 줄었다. 분기 배당은 8% 올린 $1.10(연 $4.40, 2027-01-29 지급). 9/30 기준 현금 $5.75bn, 총부채 $7.92bn, 남은 자사주 매입 한도 $10.6bn. 4Q 가이던스: 설비투자 $1.63~1.73bn. 경영진은 4Q 자사주 매입 여력을 약 $1.5~1.6bn으로 제시했다(2차 원천). 2027년 전망: 원유 생산 저한자릿수 성장, 시추·완결 비용은 소폭 인플레이션, Janus 확장으로 설비투자 약 $0.2bn 추가. WTI 근월물은 12/7 $81.59로 3Q 평균보다 낮다.\",\"shareholderCash\":{\"metric\":\"2026년 예상 주주환원(배당+자사주)\",\"annualValue\":6.8,\"unit\":\"USD bn\",\"basis\":\"경영진이 WTI $88·HH $3.40에서 제시한 2026년 환원 추정치(어닝콜, 2차 원천). 주당 약 $13.2(주식 약 5.15억 주, 추정). 현재 배당만 보면 연 $4.40(수익률 2.9%). 금융 자회사나 소수지분 조정은 해당이 거의 없다. 리스 영향은 확인하지 못했다.\"},\"priceRequires\":\"시가총액은 약 $77bn(주식 약 5.15억 주 × $149.72, 추정)이고, 순부채 $2.2bn을 더한 EV는 약 $79bn. 2026년 FCF $9.7bn 기준 FCF 수익률은 12.6%다. 현재 주가를 정당화하려면 FCF가 연 $7bn(WTI 대략 $70대 중반, 분석자 추정) 정도에서 유지되고 시장이 FCF 배수 약 11배를 계속 주면 된다. 즉 지금 주가는 현재 유가가 아니라 정상화된 유가에 맞춰져 있다.\",\"expectationGap\":\"크지 않다. 시장은 이미 백워데이션 곡선을 통해 유가 정상화를 반영하고 있어서, 현재 FCF 수익률 12.6%를 그대로 받아들이면 과대평가다. 기대 차이가 날 수 있는 곳은 두 가지다. ① 2027년 비용 인플레이션이 '소폭'에 그치고 손익분기점이 유지되는지, ② 가스 실현가격 개선(Verde로 +$0.50/Mcf, LNG 연동)이 유가 하락을 일부 상쇄하는지. 유가 방향 자체에 대해서는 분석자에게 우위가 없다(#415).\",\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":12,\"metric\":\"향후 12개월 FCF/주(USD)\",\"metricValue\":8.82,\"multiple\":12,\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":4.4,\"impliedPrice\":105.88,\"impliedTotalReturn\":-0.2626,\"assumptions\":\"WTI 약 $60, HH 약 $3. 서비스 인플레이션으로 설비투자 약 $7bn. FCF $4.5bn ÷ 5.10억 주. 배당 $4.40은 유지(손익분기점 <$50, 회사 주장), 자사주 매입은 축소. 유가 저점에서 시장은 정상화 이후 FCF에 대해 FCF 수익률 약 8%(배수 12배)를 준다고 가정.\"},{\"name\":\"base\",\"horizonMonths\":12,\"metric\":\"향후 12개월 FCF/주(USD)\",\"metricValue\":13.73,\"multiple\":11,\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":4.4,\"impliedPrice\":151.0,\"impliedTotalReturn\":0.0379,\"assumptions\":\"WTI 대략 $72~78(현재 2027년 상반기 strip 부근), HH 약 $3.5. 설비투자 약 $6.9bn(Janus +$0.2bn, 소폭 인플레이션). FCF $7.0bn ÷ 5.10억 주. FCF의 70% 이상을 환원하고 자사주 매입으로 주식 수 1~2% 감소. 배수는 현재 수준 유지.\"},{\"name\":\"bull\",\"horizonMonths\":12,\"metric\":\"향후 12개월 FCF/주(USD)\",\"metricValue\":18.63,\"multiple\":10,\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":4.4,\"impliedPrice\":186.3,\"impliedTotalReturn\":0.2737,\"assumptions\":\"WTI가 $85 이상으로 지속(지정학 프리미엄 유지)되고 가스 실현가격이 개선된다. FCF $9.5bn ÷ 5.10억 주. 유가가 높을 때는 시장이 지속성을 할인하므로 배수는 10배(FCF 수익률 10%)로 낮췄다. 특별 환원이 있으면 분배금이 늘 수 있지만 반영하지 않았다.\"}],\"horizonView\":{\"6\":\"4Q26 실적과 2027 계획(2월 하순 예상)이 핵심이다. 주가는 대체로 유가를 따라간다. 이번 판단에서 단기 방향은 보지 않는다.\",\"12\":\"base 기준 총수익 약 +4%. 배당 2.9%에 자사주 매입으로 인한 주당 성장이 더해지고, 유가 정상화가 배수 효과를 상쇄한다. 결과는 유가에 따라 −26%에서 +27%까지 비대칭 없이 넓게 퍼진다.\",\"24\":\"유가 사이클 중간값에서 FCF가 연 $6~7bn이면 주당 환원 약 $9~10. 주식 수가 연 2~3% 줄어 복리 효과가 난다. 2027~28년 비용 인플레이션 관리가 관건이다.\",\"36\":\"2028년 하반기 Janus 확장(600 MMcf/d), Verde 파이프라인, LNG 연동 계약 개시로 가스 실현가격이 오르면 원유 의존도가 다소 낮아진다. 재고 깊이가 유지되는지 확인해야 한다.\",\"60\":\"재고의 손익분기점이 유지되고 2030년부터 LNG(JKM) 판매가 시작되면 사이클 전체에서 높은 한자릿수 이상의 현금 수익률이 가능하다. 다만 장기 유가는 곡선상 $50대 후반에서 $60대이고, 이것은 검증되지 않았다.\"},\"falsifiers\":[{\"id\":\"EOG-F1\",\"metric\":\"2027 계획 FCF (WTI $60 가정 또는 회사 민감도로 환산)\",\"comparator\":\"<\",\"threshold\":5.0,\"unit\":\"USD bn\",\"source\":\"4Q26 실적 발표 / 2027 계획 자료(EOG IR)\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"EOG-F2\",\"metric\":\"연간 주주환원 / FCF\",\"comparator\":\"<\",\"threshold\":70,\"unit\":\"%\",\"source\":\"10-K 2026 / 4Q26 실적 발표\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":\"71 (3Q26 분기만: $1,544m / $2,176m)\",\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-05\"},{\"id\":\"EOG-F3\",\"metric\":\"4Q26 자사주 매입액\",\"comparator\":\"<\",\"threshold\":1.0,\"unit\":\"USD bn\",\"source\":\"4Q26 실적 발표 / 10-K\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"EOG-F4\",\"metric\":\"2027 설비투자 가이던스 중간값\",\"comparator\":\">\",\"threshold\":7.2,\"unit\":\"USD bn\",\"source\":\"2027 계획(EOG IR)\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"EOG-F5\",\"metric\":\"재무보고 신뢰성 사건(재작성·내부통제 중대한 취약점 공시)\",\"comparator\":\"==\",\"threshold\":\"공시 발생\",\"unit\":\"event\",\"source\":\"SEC 10-K/8-K\",\"checkAt\":\"2027-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"WITHDRAW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"2027 계획이 WTI $60 가정에서도 FCF $5bn 이상을 보이고, 설비투자 인플레이션이 낮은 한자릿수에 그침\",\"4Q 자사주 매입이 $1.5bn 수준(경영진 언급)으로 실현되고 연간 환원이 FCF의 70%를 넘음\",\"가스 실현가격이 Henry Hub보다 계속 높게 형성(3Q는 +$0.78/Mcf)되고 LNG 연동 물량이 확대\",\"주가가 자사주 평균 매입가($143) 근처에 있어, 같은 금액으로 더 많은 주식을 줄일 수 있음\"],\"risks\":[\"유가 정상화: 선물곡선이 백워데이션이고, 3Q 평균 $85.68에서 근월물 $81.59로 이미 하락. 매출의 대부분이 유가에 노출됨\",\"2027년 서비스·강재·디젤 비용 인플레이션(경영진이 직접 언급)\",\"일회성 이익 의존 착시: 3Q GAAP 이익에는 자산매각 이익 $242m과 파생상품 이익 $105m이 포함돼 있음. 조정 EPS 기준으로 봐야 함\",\"에너지 군집 중복: 그룹 장부와 SPMO를 통해 다른 에너지 대형주에 이미 노출돼 있음(SPMO의 XOM·CVX 비중은 이전 기록 9.4%, 이번에 재확인하지 못함)\",\"유가 하락 시 경영진이 성장 투자를 늘리는 쪽으로 자본 배분을 바꿀 위험\"],\"versusAlternatives\":\"같은 산업과 비교하면 EOG는 순부채가 낮고(총자본 대비 6.2%), 원유와 가스를 함께 생산하며, FCF 70% 환원을 공언한다는 점에서 미국 독립 E&P 중 질이 높은 편이다. 다만 XOM·CVX 같은 통합 메이저에 비해 하류(정제·화학) 완충이 없어 유가 베타가 더 크다. ETF 대안과 비교하면, SPY·QQQ·SPMO는 유가 노출이 작아서 EOG를 직접 보유하는 것은 사실상 유가 베타를 더하는 선택이다. 실제로 담긴 비중은 그룹 장부 0.48%, SPY 0.11%, NDX 모멘텀 0%다. 그룹 장부(US_MOMENTUM_ETF 경로)에서는 회원 자격대로 리밸런싱을 따른다(#409, 회사 판단으로 제외하지 않음). 그룹 장부 위에 직접 장부 비중을 더 얹을 근거는 '유가 정상화 이후에도 FCF 수익률 약 9%'라는 현금 논리 하나뿐이며, 이것은 2027 계획을 확인하기 전까지 조건부다. 팩터에 소속돼 있다는 사실만으로 개별 종목의 알파를 상속하지 않는다(#400/#403). 모멘텀(mom121 +33%)은 판단 시점의 맥락일 뿐 근거로 쓰지 않는다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[\"2027 계획 FCF가 WTI $60 가정(또는 회사 민감도로 환산한 값)에서 $5bn 이상\",\"4Q26 자사주 매입 $1bn 이상, 2026 연간 환원이 FCF의 70% 이상\",\"2027 설비투자 가이던스 중간값 $7.2bn 이하(Janus 포함)\"],\"cluster\":\"US_ENERGY\",\"horizon\":\"12~36개월\",\"validUntil\":\"2027-03-31\",\"nextEvent\":{\"date\":\"2027-02 (하순 예상, 날짜 미공지)\",\"event\":\"4Q26 실적·2027 계획 발표\"},\"sources\":[{\"title\":\"EOG Resources Reports Third Quarter 2026 Results and Raises Regular Dividend 8%\",\"url\":\"https://www.prnewswire.com/news-releases/eog-resources-reports-third-quarter-2026-results-and-raises-regular-dividend-8-302931110.html\",\"publisher\":\"EOG Resources (PR Newswire)\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"EOG Resources Inc (EOG) (Q3 2026) Earnings Call Highlights\",\"url\":\"https://finance.yahoo.com/energy/articles/eog-resources-inc-eog-q3-091327755.html\",\"publisher\":\"Yahoo Finance (GuruFocus)\",\"published\":\"2026-11 (정확한 날짜 미확인, 어닝콜 2026-11-06 직후)\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Crude Oil Prices Global, 8 Dec 2026: Futures Curve Turns Bearish\",\"url\":\"https://commodity-board.com/crude-oil-curve-turns-more-bearish-as-surplus-signals-build\",\"publisher\":\"CMB News\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"EOG Resources beats handily but sequential cooling and creeping costs temper a record volume quarter\",\"url\":\"https://finviz.com/news/418518/eog-resources-beats-handily-but-sequential-cooling-and-creeping-costs-temper-a-record-volume-quarter\",\"publisher\":\"Finviz\",\"published\":\"2026-11-05\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"(1) 2026 FCF 계획 $9.7bn, 'FCF 최소 70% 환원' 약속, 2026 환원 추정 $6.8bn은 어닝콜 요약(2차 원천)에서만 확인했고, 보도자료 본문에서는 찾지 못했다. (2) 기말 주식 수를 확인하지 못해 5.10~5.15억 주로 추정했다(3Q 희석 가중평균 522m에서 분기 중 매입분을 차감). (3) 9개월 누계 배당·자사주 합계를 확인하지 못해 F2 관측값은 3Q 한 분기 값이다. (4) 시나리오의 유가-FCF 대응(WTI $60 → FCF $4.5bn 등)은 분석자 가정이다. 회사의 유가 민감도 공시는 확인하지 못했다. (5) WTI 곡선은 덜 알려진 매체(CMB) 기준이라 거래소 데이터로 검증하지 않았다. (6) SEC 원문(10-Q 3Q26)은 직접 읽지 않았다. (7) 리스 부채, 운전자본 변동이 FCF에 준 영향은 분리하지 못했다.\",\"changesVsPrior\":\"status는 CONDITIONAL로 유지한다. 다만 핵심 3Q 숫자(FCF $2,176m, 자사주 $1.0bn, 순부채 $2,175m, 생산량)를 회사 보도자료(primary)로 확인했다. 숫자와 사실관계 변경: ① 이전 판단의 시가총액 $77.6bn과 FCF 수익률 12.5%는 대체로 맞다(재계산 약 $77bn, 12.6%). ② 이전 '주주환원 약 9%'는 2026 환원 $6.8bn 기준으로 약 8.8%로 확인했다. ③ 3Q 일회성 이익(자산매각 $242m, 파생상품 $105m)을 분리해 조정 EPS 기준을 명시했다. 규칙 정리: EOG-F1의 기준을 'strip'에서 'WTI $60 가정'으로 바꿔 조건과 일치시켰다. 현재 strip은 $77~82라서 strip 기준 $5bn은 사실상 넘을 수 없는 임계였다. 추가한 항목: 4Q 자사주 매입(F3), 2027 설비투자(F4), 신뢰성 사건 WITHDRAW 규칙(F5), 설비투자 조건. 이전 판단에 없던 새 정보: 근월물 유가가 3Q 평균보다 약 $4 낮고 곡선이 백워데이션이라는 점, 경영진이 2027 비용 인플레이션을 언급했다는 점. 이 두 가지는 base 시나리오를 낮추는 쪽이다. 하지만 시장이 이미 반영하고 있다고 보아 status는 바꾸지 않았다. 그룹 장부 행동(FOLLOW_GROUP_REBALANCE)은 회사 판단과 무관하게 유지한다(#409).\"}",
+ "rawResponseSha256": "6e5773ac632dea5b84a7c74967f6109e25bcd46c118f73da8d1cd005b52eb618",
+ "runner": "claude-cli headless, web tools only, turns=7, reportedCostUsd=0.4124339000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T10:22:15+00:00",
+ "ticker": "EOG",
+ "valid": true
+}

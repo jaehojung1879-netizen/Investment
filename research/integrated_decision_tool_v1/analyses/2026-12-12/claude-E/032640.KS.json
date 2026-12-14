@@ -1,0 +1,648 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "가입자 +6.2% YoY(3Q26) → 연결 서비스수익 9M +1.6%(3Q 단독 −0.5%, 자회사 매출 감소) → 2025년 희망퇴직 일회성 인건비 기저효과와 구조 효율화로 3Q OP 2,976억(+84.1%, OPM 9.6%), 2Q OP 3,445억(분기 최대) → 9M 연결 OCF 2.60조(+26%), 무형 포함 설비투자 차감 FCF 9,822억(+49.5%) → 배당 지급 2,886억 + 자사주 737억(9M), 연간 자사주 900억 집행 완료 → 2026E DPS 약 700원(중간 270원 확정, 기말은 미공시).",
+  "changesVsPrior": "이전 판단 없음(priorThesis null). 최초 분석.",
+  "cluster": "KR_TELECOM_DIVIDEND",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "3Q26 연결 순이익 1,831억, 9M OCF 2.598조, FCF(무형 포함 CAPEX 차감) 9,822억, 리스 원금 상환액을 DART 3분기보고서(접수 20261116000347)로 확인. 현재는 언론과 컨콜 전사본 기준이다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "주주환원 정책(별도 일회성 제외 순이익의 40% 이상 배당, 점진적 DPS 상향, FCF 기반 자사주)과 2026 중간배당 270원 vs 271원 불일치를 회사 IR 자료·배당결정 공시로 확인.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02",
+    "text": "FY2026 기말 DPS 공시(기준 시나리오 연 700원 가정)와 2027 자사주 계획.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-07",
+    "text": "파주 AIDC 1동(50MW) 2027-06 가동과 2027 CAPEX 규모 공시.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "미정",
+    "text": "서버 폐기 관련 경찰 수사 결과와 추가 행정처분.",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 8.13,
+   "metric": "지배주주 EPS (희석 주식 수 약 4.24억주)",
+   "metricPeriod": "NTM ≈ FY2027",
+   "metricValue": 1901,
+   "requiredToMatchEtf": "KODEX 200 24개월 기준 시나리오 +5.9%와 같아지려면 기간 말(2028-12) 가치가 약 16,370원이어야 한다. 누적 배당 약 1,470원을 빼면 주가 약 14,900원이 필요하다. 오늘 배수 8.1배를 유지하면 FY2029 EPS 약 1,840원(순이익 약 7,600억, 주식 수 약 4.13억주)으로 충분하다. 이는 2026E 순이익 7,142억 대비 +6%에 해당하고, 사실상 2027E 수준을 2년 유지하면 된다는 뜻이다. 배수가 7배로 떨어지면 EPS 약 2,130원(순이익 약 8,800억)이 필요하다."
+  },
+  "currentState": "TTM 연결 순이익 6,574억(전년 TTM 3,133억), TTM 영업이익 1.085조(DART 2026-11-16 기준 패킷 값). 3Q26 순이익 1,831억(+272.8%), EBITDA 9,916억(+19.3%), 부채비율 122.7%. 회사는 9M에 연간 가이던스를 넘었다고 밝혔다. 4Q는 계절성 비용과 성과급 때문에 OP가 낮을 전망이다(하나증권 1,754억). 2027 CAPEX는 증가가 예고됐다(파주 AIDC). 금액은 공시되지 않았다.",
+  "cyclePosition": "NON_CYCLICAL",
+  "dilutionAndReinvestment": "주식보상과 전환증권은 의미 있는 규모가 확인되지 않아 희석이 없다고 본다. 반대로 연 900억 자사주 소각으로 주식 수가 연 약 1.3~1.4% 줄어든다(4.244억→2028말 약 4.13억 가정). 재투자는 2026 CAPEX 소폭 증가(3Q 별도 CAPEX 5,698억, +30.1%), 2027 CAPEX 증가 예고(파주 200MW, 속도·규모 가변)다. 9M FCF 9,822억은 무형자산(주파수 등)을 포함한 설비투자를 차감한 값이고, 리스 원금 상환액은 미확인이라 차감 전이다. 패킷의 FCF 수익률 28%와 OCF 수익률 58%는 이를 과대 계상한 값이다.",
+  "discovery": {
+   "routes": [
+    "KR_VALUE"
+   ],
+   "whyDiscovered": "산업 내 OCF 수익률 100백분위(58%), FCF 수익률 100백분위(28%), 이익수익률 85.7백분위(10.9%)로 발견됐다. 이 기업에서 그 정보가 뜻하는 바는 다음과 같다. (1) 이익수익률 10.9%는 TTM 연결 순이익 6,574억 기준이다. 전년 TTM 3,133억이 2025년 일회성 인건비(희망퇴직)로 눌려 있었으므로 개선분 일부는 기저효과다. forward 기준 이익수익률은 약 12%(2027E EPS 1,901원/15,460원)로 시장 평균보다 높지만 숫자가 더 커지지는 않는다. (2) OCF·FCF 수익률은 통신업 특성(감가상각 약 2조+, 단말 할부 운전자본)과 설비투자 정의 차이 때문에 과대 계상됐다. 무형 포함 9M FCF 9,822억은 연환산 약 1.2~1.3조(리스 차감 전)로, 시가총액 대비 약 18~20%다. 이것도 순부채 약 5조를 짊어진 주식의 지분 FCF다. (3) 비교 산업군이 미디어·소프트웨어(하이브·엔씨 등)와 섞여 있어 산업 내 1위는 통신의 자본집약 구조를 반영한 결과일 뿐이다. 분석할 이유는 되지만 매수 이유는 아니다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장은 통신을 저성장 배당주로 8배 안팎에 가격을 매기고 있다. 2027년 파주 AIDC 1동 가동과 장기계약 매출, 경쟁사 해킹 이후의 비용 규율이 2028~29년 EPS를 2,000원 이상으로 올리면 배수 유지만으로도 초과수익이 난다. 반대 방향의 갭도 있다. 2026년 OPM 개선 일부는 일회성 기저효과이고, 2027년 AIDC 감가상각과 CAPEX 증가가 FCF를 줄인다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02 (FY2026), 이후 분기마다",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "연결 서비스수익 누적 YoY 성장률",
+    "observed": 1.6,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "LG유플러스 분기 실적발표/DART",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "분기 실적마다",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "접속수익 제외 모바일 서비스수익 YoY",
+    "observed": 0.4,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "LG유플러스 분기 IR",
+    "threshold": -1,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2028-02",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "FY2027 연결 영업이익",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 사업보고서/잠정실적",
+    "threshold": 1000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW bn"
+   },
+   {
+    "checkAt": "2027-02 (FY2026 기말배당)",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "연간 DPS",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 현금배당 결정 공시",
+    "threshold": 660,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "KRW"
+   },
+   {
+    "checkAt": "분기 실적마다",
+    "comparator": ">",
+    "id": "F5",
+    "metric": "연결 부채비율",
+    "observed": 122.7,
+    "observedDisclosedOn": "2026-11-04",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "LG유플러스 분기 IR",
+    "threshold": 150,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "24개월 (2026-12 → 2028-12)",
+  "horizonView": {
+   "12": "2027-06 파주 1동 가동 전후가 관건이다. 배당수익률 약 4.5~4.9%가 하방을 일부 받친다.",
+   "24": "기준 기간. 배수가 유지돼도 EPS 성장 + 소각 + 배당으로 ETF 기준 시나리오(+5.9%)를 넘는 경로(+17%)가 있다.",
+   "36": "파주 4개 동 완공(2028) 이후 AIDC 매출이 반영된다. 동시에 CAPEX 피크를 지나야 FCF가 회복된다.",
+   "6": "1~2월 4Q 실적과 기말 DPS 공시가 단기 촉매다. 4Q OP는 계절성과 성과급으로 낮을 전망이라 숫자 착시 위험이 있다. 방향성 판단은 어렵다.",
+   "60": "통신 본업은 성장이 정체돼 있어 AIDC 수익성과 주주환원 정책 지속성에 의존한다. 규제(요금 인하 압력)와 주파수 재할당 비용이 장기 변수다."
+  },
+  "industryMethod": "TELECOM_UTILITY: 규제 3사 과점 통신. 지배주주 순이익(EPS)의 forward P/E와 주주환원(배당+소각 자사주)으로 평가하고, 설비투자(무형자산·주파수 포함)와 리스 원금을 뺀 FCF로 환원 여력을 점검한다. 산업 분류(COMMUNICATION_MEDIA_SOFTWARE)상 같은 그룹인 하이브·엔씨소프트·LG CNS는 경제적 동종이 아니다. 그래서 SKT와 KT로 비교했다.",
+  "industryStructure": "3사 과점이고 요금·단말지원금이 규제를 받는다. 2025~26년 SKT 유심 해킹, KT 정보유출(개인정보위 과징금 약 539억, 2026-07)로 경쟁사 가입자가 이탈했고, LG U+는 그 영향을 상대적으로 덜 받았다고 증권사들이 평가한다. 단통법 폐지 뒤 지원금 경쟁 재개 가능성이 상존한다. AIDC는 수도권 전력·부지 제약 때문에 공급자가 우위인 시장이다. 파주 200MW(4개 동, 2028년까지 순차 개소)의 1동 50MW는 고객을 확보했고 2027-06 가동 예정이다(10~15년 장기계약).",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "OCF/P(58%) 순위를 그대로 쓰지 않고 무형 포함 CAPEX를 차감한 FCF(9M 9,822억)와 forward EPS로 바꿔 현재가가 요구하는 이익을 역산했다. 2027E 8.1배이며, ETF와 같아지려면 FY2029 EPS 약 1,840원이 필요하다. 배수 확대분은 기준 시나리오 +28.9% 중 약 12%p다. rerating ×0.5를 적용하면 약 +22.8%, 배수 유지 시 +16.9%다. 산업 내 저평가 순위(#406)는 근거로 쓰지 않았다. 가치 함정 점검: 현금이 감소하지 않고 9M OCF가 +26% 늘어 LG화학류 함정에는 해당하지 않는다. 다만 2027 CAPEX 증가로 FCF가 줄 수 있다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "2026년 순이익 +36%(하나 추정)와 3Q OP +84%를 반복 성장률로 외삽하지 않았다. 증가분 상당 부분이 2025년 일회성 인건비의 기저효과이기 때문이다. 기준 시나리오의 FY2028~29 순이익 성장률을 연 4~5%로 낮췄고, 하방은 2026E 수준 정체로 뒀다. ROA 3.2%(산업 28백분위)로 자본집약도가 높다. 사슬(가입자→서비스수익 +1.6%→마진→FCF→배당/소각)은 언론·컨콜로는 확인되지만 primary 원문 확인이 남아 있다. 그래서 status를 CONDITIONAL로 두고 축소 비중을 권한다. AIDC CAPEX가 현금을 흡수할 위험은 F3·F5와 risks에 반영했다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "NOT_DECISIVE",
+    "how": "12-1 −5.5%(2026-10-30)는 2Q·3Q 컨센서스 상회와 반대 방향이다. 진단해 보면 같은 기간 서버 폐기 수사 의뢰(2026-07-30)라는 공개 악재가 있었다. 3Q 발표 후 주가가 +9% 반응했고 12/1 14,200원에서 12/11 15,460원(+8.9%)으로 최근 반등해, 공시되지 않은 이익 악화의 신호로 보기 어렵다. 이 항목은 수사 리스크를 risks에 남기는 근거로만 썼고 숫자는 바꾸지 않았다. KR 모멘텀은 투자 가능성이 검증되지 않아 비중 근거로 쓰지 않았다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "발견 근거가 산업 내 순위인 데다 산업 분류가 통신과 미디어·소프트웨어를 섞고 있다. 그래서 순위 대신 통신 산업 논거(3사 과점, 경쟁사 해킹 여파, 수도권 AIDC 전력 제약)를 쓰고 동종 비교를 SKT·KT로 바꿨다. 클러스터는 KR_TELECOM_DIVIDEND로 지정해 활동 비중 상한을 적용한다. KODEX 200 간접 노출은 패킷에 비중이 없어 미확인(작음)으로 처리했다.",
+    "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "기준 시나리오는 확률 가중 기대값이 아니다. 기준 +28.9% 중 약 12%p가 배수 확대(8.1→9배)이고, 배수 유지만으로도 +16.9%(세후 약 +15.5%)로 ETF 기준 +5.9%를 넘는다. 미확인 공개 사실(3Q DART 원문, 환원 정책 원문)이 남아 있어 비중 등급은 full이 아니라 half로 둔다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "매출은 3,214만 모바일 회선(5G 85.5%)과 홈(기가인터넷·IPTV)의 월정액에서 나오는 반복 매출이다. 여기에 기업인프라(AIDC 코로케이션·DBO)가 붙는다. 망 투자와 감가상각이 고정비 성격이어서, 매출이 정체돼도 인건비·마케팅 효율화가 그대로 이익으로 간다. 이익의 40% 이상(별도, 일회성 제외)을 배당하고 연 FCF 범위에서 자사주를 사서 소각해 주주에게 돌려준다.",
+  "name": "LG유플러스",
+  "nextEvent": {
+   "date": "2027-02 초(예상, 미공시)",
+   "event": "FY2026 4분기 실적, 기말배당 결정, 2027 CAPEX·주주환원 가이던스"
+  },
+  "peerComparison": "같은 지표(2026E 배당수익률, 11월 중순 현대차증권 추정): LG U+ 4.5%(DPS 710원), KT 4.7%(2,400원), SKT 4.1%(3,320원). 2028E는 각각 5.5%, 5.8%, 4.5%. 현금 커버리지(9M26 연결 배당 지급/FCF): LG U+ 29.4%(자사주 포함 36.9%), KT 206.8%(자사주 포함 약 3.2배, 과징금 539억), SKT 15.9%(리스 반영 18.4%, 배당 지급 −43.7%). LG U+가 KT보다 나은 이유는 배당이 FCF 범위 안에 있고 과징금·가입자 이탈 부담이 없기 때문이다. SKT보다 못한 점은 FCF 절대 규모(2.23조 vs 0.98조)와 부채비율(122.7%)이다. 나은 점은 해킹 이후 배당 축소가 없었고 AIDC 장기계약 성장 노출이 있다는 것이다. 다만 LG U+에도 서버 폐기 형사 수사라는 미해소 신뢰성 리스크가 있다. 동종의 forward P/E는 이번 예산 안에서 확인하지 못했다. 패킷의 peers(LG CNS E/P 6.2%, 하이브 −3.9%, 엔씨소프트 7.6%)는 사업이 달라 비교 근거로 쓰지 않았다. LG U+의 TTM E/P는 10.9%다.",
+  "priceRef": {
+   "close": 15460,
+   "currency": "KRW",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "현재가 15,460원은 2026E EPS(약 1,675원) 기준 9.2배, 2027E(약 1,900원) 기준 8.1배다. 이 가격이 요구하는 것은 2026년에 올라선 이익 레벨이 대체로 유지되는 것이다. 이익 성장이 거의 없어도 배당·소각만으로 ETF 기준 시나리오 수준은 달성된다.",
+  "risks": [
+   "개인정보위가 서버 폐기 의혹으로 공무집행방해 수사를 의뢰했다(2026-07-30). 경찰 수사가 진행 중이다. 형사 결과, 추가 행정처분, 증거인멸 시 매출 3% 과징금 법 개정(소급 여부 불명)이 남아 있다. 신뢰성 사건이 확대되면 논거를 철회할 수 있다.",
+   "2026년 이익 개선 일부는 2025년 일회성 인건비의 기저효과다. 2027년 증익률은 크게 둔화된다(하나증권 OP +6.3%).",
+   "2027 CAPEX 증가와 AIDC 감가상각으로 FCF가 감소할 수 있다. 파주 개소 지연, 계약 단가 하락 위험이 있다.",
+   "SKT·KT가 해킹 여파에서 회복해 가입자 탈환 경쟁(지원금)에 나설 수 있다.",
+   "정부 통신요금 인하 압력과 주파수 재할당 대가.",
+   "12-1 모멘텀이 −5.5%로 가격이 실적 개선을 따라가지 않았다(아래 knowledgeApplied 참고)."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "지원금 경쟁 재개로 마케팅비 증가, 파주 AIDC 개소 지연·감가상각 선반영, 서버 폐기 관련 형사 결과와 평판 비용 발생. 순이익 약 6,800억(2026E 수준 정체)에 주식 수 4.13억주. DPS 700원 유지(2026 기말 430 + 2027 700 + 2028 중간 270). 순부채는 P/E에 이미 반영돼 있다. 배당세 차감 전.",
+    "cumulativeDistributionsPerShare": 1400,
+    "horizonMonths": 24,
+    "impliedPrice": 11550,
+    "impliedTotalReturn": -0.1624,
+    "metric": "지배주주 EPS",
+    "metricPeriod": "FY2029 (기간 말 2028-12 기준 NTM)",
+    "metricValue": 1650,
+    "multiple": 7,
+    "multipleBasis": "forward P/E 역사 범위의 하단(약 7배, 분석가 가설. 원천 확인 못 함). 증권사가 인용한 최근 2년 평균 12MF PER은 11배(삼성증권).",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "2027E 순이익 8,069억(하나증권)에서 연 4~5% 성장해 FY2029 약 8,500억, 주식 수 약 4.13억주(연 900억 소각). AIDC 1동 2027-06 가동, 모바일 서비스수익 0~1% 성장. DPS 2027 750, 2028 800(증권사 추정; 2026 기말 430 + 2027 750 + 2028 중간 290). 배수 확대 기여 약 12%p. 배당세 차감 전.",
+    "cumulativeDistributionsPerShare": 1470,
+    "horizonMonths": 24,
+    "impliedPrice": 18450,
+    "impliedTotalReturn": 0.2885,
+    "metric": "지배주주 EPS",
+    "metricPeriod": "FY2029 (기간 말 2028-12 기준 NTM)",
+    "metricValue": 2050,
+    "multiple": 9,
+    "multipleBasis": "현재 NTM 8.1배와 증권사 인용 2년 평균 11배 사이. 2026E 기준 현재 9.2배.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "파주 2·3동 장기계약 조기 확보, DBO 확대, 통신 비용 규율 지속. 순이익 약 9,900억, 자사주 확대. DPS 2027 800 이상. 배당세 차감 전.",
+    "cumulativeDistributionsPerShare": 1530,
+    "horizonMonths": 24,
+    "impliedPrice": 26400,
+    "impliedTotalReturn": 0.8066,
+    "metric": "지배주주 EPS",
+    "metricPeriod": "FY2029 (기간 말 2028-12 기준 NTM)",
+    "metricValue": 2400,
+    "multiple": 11,
+    "multipleBasis": "삼성증권 목표주가 근거인 12MF PER 11배(최근 2년 평균).",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 387,
+   "basis": "2026E DPS 700원(증권사 추정, 중간 270원 확정) × 약 4.244억주 ≈ 2,970억 + 자사주 900억(집행 완료, 3Q 컨콜) ≈ 3,870억. 시가총액 6.56조의 약 5.9%이고 배당 원천징수세 15.4% 차감 전이다. 9M FCF 9,822억 대비 환원 비율은 36.9%.",
+   "metric": "연간 배당 총액 + 소각 목적 자사주 매입",
+   "unit": "KRW bn (2026E)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "넥스트데일리",
+    "title": "LG유플러스, 3분기 영업이익 2976억원…영업이익률 9.6%로 4.4%p 상승",
+    "url": "https://www.nextdaily.co.kr/news/articleView.html?idxno=254551"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-04",
+    "publisher": "StockAnalysis (회사 컨퍼런스콜 전사)",
+    "title": "LG Uplus (KRX:032640) Q3 2026 Earnings Call Transcript",
+    "url": "https://stockanalysis.com/quote/krx/032640/transcripts/726030-q3-2026/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-09-01",
+    "publisher": "더파워(하나증권 보고서 인용)",
+    "title": "하나證 \"LG유플러스, 올해 영업익 1.1조 무난…내년 주주환원 다시 커진다\"",
+    "url": "https://www.thepowernews.co.kr/view.php?ud=202609010913136643de3f0aa1be_7"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-08-06",
+    "publisher": "디지털데일리",
+    "title": "LGU+, 2Q 영업익 3445억원…역대 분기 최대 실적",
+    "url": "https://www.ddaily.co.kr/page/view/2026080610004449365"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-08-10",
+    "publisher": "Edaily",
+    "title": "LG Uplus: Buy Rating Based on Core Business Growth and Expanded Shareholder Returns - iM",
+    "url": "https://en.edaily.co.kr/news/eda202608105052/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-07-30",
+    "publisher": "뉴시스",
+    "title": "개인정보위, '서버 폐기 의혹' LGU+ 수사 의뢰",
+    "url": "https://www.newsis.com/view/NISX20260730_0003729305"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-07-30",
+    "publisher": "머니투데이",
+    "title": "개인정보위, 1만6647명 개인정보 유출 KT에 과징금 540억",
+    "url": "https://www.mt.co.kr/tech/2026/07/30/2026073007400264953"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-03",
+    "publisher": "더빅데이터",
+    "title": "3분기 통신3사 '번 돈 대비 배당' 극과 극...KT, 여윳돈의 2배 넘게 배당",
+    "url": "https://www.thebigdata.co.kr/view.php?ud=202612021236514907d0a8833aad_23"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-16",
+    "publisher": "한국경제(검색 요약으로만 확인, 본문은 읽지 못함)",
+    "title": "고배당 매력에 AI 기대감 더해졌다…통신주 들썩",
+    "url": "https://www.hankyung.com/article/202611169357i"
+   },
+   {
+    "accessed": "패킷 commonFacts로만 사용, 직접 열람 못 함",
+    "primary": true,
+    "published": "2026-11-16",
+    "publisher": "금융감독원 DART",
+    "title": "LG유플러스 분기보고서(2026년 3분기) DART 접수 20261116000347",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000347"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "2Q·3Q 연속으로 컨센서스를 넘었다(2Q OP 3,445억 vs 컨센서스 3,067억). 회사는 9M에 연간 가이던스를 넘었다고 밝혔다.",
+   "9M 배당/FCF 29.4%(자사주 포함 36.9%)로 통신 3사 중 환원 여력이 견고하다. KT는 206.8%다.",
+   "파주 AIDC 1동 50MW는 고객을 확보했고 10~15년 장기계약이다. 2분기 보도에 따르면 외부 조달 없이 AIDC를 확대한다.",
+   "자사주 소각으로 주식 수가 연 약 1.3% 줄어 주당 지표가 누적 개선된다.",
+   "하나증권 추정 순금융부채: 2025 6.10조 → 2026E 4.86조 → 2027E 3.63조."
+  ],
+  "structuralVsCyclical": "경기 비순환이다. 다만 2026년 이익 개선의 상당 부분은 2025년 일회성 인건비의 기저효과와 비용 절감(인력 축소)에서 왔다. 이 부분은 한 번 레벨이 바뀌는 효과이고 반복 성장률이 아니다. 구조적 성장 요인은 AIDC(3Q 수익 1,317억, +27.7%)이고, 본업 모바일 서비스수익 성장률은 0.4% 수준이다.",
+  "ticker": "032640.KS",
+  "uncertainty": "웹 도구가 9번째 호출에서 주간 한도에 걸려 회사 IR 원문과 DART 원문을 직접 읽지 못했다. 핵심 실적 수치는 회사 발표를 옮긴 언론 보도와 컨콜 전사본 기준이다. 패킷 accountingFacts는 기간 표기가 '2026-11014'이지만 값의 크기로 보아 TTM이다(TTM OP 1.085조 ≈ 4Q25 약 1,516억 + 1Q26 약 2,913억(역산) + 2Q 3,445억 + 3Q 2,976억, 역산이라 미확인). 패킷의 OCF/FCF 수익률(58%/28%)은 설비투자 정의(유형만 반영으로 추정)와 운전자본(단말 채권·채무) 때문에 과대 계상됐을 가능성이 크다. 리스 원금 상환액과 2027 CAPEX 금액은 미확인이다. FY2028~29 EPS는 증권사 추정이 없어 분석가 가정이다. forward P/E의 역사 범위(7~11배)는 삼성증권의 2년 평균 11배 외에는 원천으로 확인하지 못했다. 주식 수 4.244억주는 패킷 시가총액/가격에서 역산했다. 중간배당은 270원과 271원으로 원천이 불일치한다. 누적 분배금은 배당 기준일·지급 시점을 단순화했고 배당세 15.4% 차감 전이다(ETF 비교값은 세후). 서버 폐기 형사 수사 결과와 법 개정 소급 여부는 미확인이다. 동종 SKT·KT의 forward P/E는 확인하지 못했다.",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "오늘의 NTM P/E 8.1배를 유지하면: FY2029 EPS 2,050원 × 8.13 = 16,670원 + 누적 배당 1,470원 = 18,140원, 24개월 +17.3%(배당세 15.4% 반영 시 약 +15.9%). KODEX 200 기준 시나리오 +5.9%, 현금 +2.3%보다 높다. 손익분기는 FY2029 EPS 약 1,840원으로, 2026E 대비 연 약 5% 성장(소각 효과 포함)이다. 순이익만 보면 2027E 8,069억 대비 약 6% 감소(약 7,600억)해도 된다. 즉 배수 확대 없이도 ETF 대비 우위가 있지만, 그 크기는 2027~29 이익이 2026년 레벨에서 후퇴하지 않는다는 가정에 달려 있다.",
+  "versusAlternatives": "KODEX 200 대비: 24개월 기준 시나리오에서 LG U+는 +28.9%(배수 유지 시 +16.9%, 배당세 반영 시 약 +15.5%), KODEX 200은 +5.9%다. 하방은 −16.2% vs −11.4%로 비슷한 크기다. KODEX 200은 반도체 집중 지수라 통신·배당 현금흐름과 상관이 낮아 분산 효과가 있다. 참조 계좌의 93.4%가 069500이고 LG U+는 KOSPI200 구성 종목이지만, 패킷에 구성 비중이 없다(추정 1% 미만, 미확인). 간접 노출이 작아 직접 보유의 중복은 미미하다. 경쟁사 대비: KT는 배당이 FCF를 2배 넘게 초과하고 과징금 부담이 있다. SKT는 FCF 여력이 크지만 해킹 후 배당이 감소했다(9M 배당 지급 −43.7%). LG U+는 환원/FCF가 가장 균형 잡혀 있고 AIDC 성장 노출이 있다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "614be14456f8c77eb84d554cc8392a8978970c97d86e493f2d66a9169e15fb70",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires; found by the value route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "12-1 return -5.5%: the price may know something the filings do not",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "Korean value candidate: the past edge was industry allocation, not the rank inside the industry",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "industry demand, supply and price cycles move all members together"
+    },
+    "codex": [
+     {
+      "failed": "No arbitrary K4, ETF or semiconductor quota, no fully invested target after unusable quotes, no proof by concentrated realized top winners.",
+      "id": "WRAPPER_AND_LOOK_THROUGH",
+      "liveInputs": [
+       "indirect holdings",
+       "scenario common shocks",
+       "time horizon",
+       "tax lots",
+       "currency",
+       "minimum lot and liquidity"
+      ],
+      "localEvidence": "405–406: equal/cap weighting and sector attribution substantially change answers. 425 K4 cap changes the same-name semiconductor exposure. Execution research shows turnover control alone need not add value.",
+      "netEvidence": "KR active candidate policy is a prospective experiment. IAR actual products retain their own evidence only.",
+      "use": "Compare ETFs, direct holdings, current baskets and cash at the same horizon/tax/cost. Disclose look-through sectors, issuer siblings and linked earnings drivers. Use the incremental return after sale taxes and executable costs versus continuing the prior holding."
+     }
+    ],
+    "decisionUse": "ANALYSIS: #406/#407 attach as counter-evidence when a thesis rests only on an industry rank or rule; the cluster cap limits active weight per economic cluster.",
+    "failureConditions": [
+     "mechanical industry rules (#407)",
+     "ranking value inside an industry (#406)"
+    ],
+    "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION",
+    "information": "which industry a name is in explains more of a long-only book's excess than which name inside the industry",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "#406 (above); #407: independent industry rules 0/7, 2025+ -8.79pp; alpha-mechanism decomposition: KR allocation loss, ETF-relative contains 0"
+    ],
+    "scope": "an industry over- or underweight needs an industry thesis (supply, demand, price, capacity), not a factor rank"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "KODEX 200 (069500)"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.058716886692585235,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.11411165714506638,
+     "bull": 0.18534625964502982,
+     "months": 24,
+     "ticker": "069500.KS"
+    },
+    {
+     "base": 0.023265,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.01692,
+     "bull": 0.02961,
+     "months": 24,
+     "ticker": "CASH_KRW"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "KR_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "operatingCashYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "earningsYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "TELECOM_UTILITY",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 15460.0,
+    "currency": "KRW",
+    "date": "2026-12-11",
+    "source": "naver fchart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 100000000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "069500.KS",
+      "weight": 0.934036
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "614be14456f8c77eb84d554cc8392a8978970c97d86e493f2d66a9169e15fb70",
+  "industryMethod": "TELECOM_UTILITY",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "LG유플러스",
+  "priceRef": {
+   "close": 15460.0,
+   "currency": "KRW",
+   "date": "2026-12-11",
+   "source": "naver fchart daily"
+  },
+  "region": "KR",
+  "schema": "analysis-packet-v5",
+  "ticker": "032640.KS"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records/032640.KS.json",
+  "fullRecordSha256": "2525f7bb26f2c72cb4993e8cfa4c19a89ad3807dc5eebac4f35dda0729b94d61",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "b47a855c79f2d9e8f0a33d5581286dc1021c27cf721997ae26569193b0e3033a",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "예산 안에서 확인한 공개 자료로 분석을 마쳤습니다. 웹 도구는 9번째 호출에서 주간 한도에 걸렸고, 그 시점까지 확인한 사실만 반영했습니다.\n\n{\"ticker\":\"032640.KS\",\"name\":\"LG유플러스\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":15460,\"currency\":\"KRW\"},\"industryMethod\":\"TELECOM_UTILITY: 규제 3사 과점 통신. 지배주주 순이익(EPS)의 forward P/E와 주주환원(배당+소각 자사주)으로 평가하고, 설비투자(무형자산·주파수 포함)와 리스 원금을 뺀 FCF로 환원 여력을 점검한다. 산업 분류(COMMUNICATION_MEDIA_SOFTWARE)상 같은 그룹인 하이브·엔씨소프트·LG CNS는 경제적 동종이 아니다. 그래서 SKT와 KT로 비교했다.\",\"mechanism\":\"매출은 3,214만 모바일 회선(5G 85.5%)과 홈(기가인터넷·IPTV)의 월정액에서 나오는 반복 매출이다. 여기에 기업인프라(AIDC 코로케이션·DBO)가 붙는다. 망 투자와 감가상각이 고정비 성격이어서, 매출이 정체돼도 인건비·마케팅 효율화가 그대로 이익으로 간다. 이익의 40% 이상(별도, 일회성 제외)을 배당하고 연 FCF 범위에서 자사주를 사서 소각해 주주에게 돌려준다.\",\"chain\":\"가입자 +6.2% YoY(3Q26) → 연결 서비스수익 9M +1.6%(3Q 단독 −0.5%, 자회사 매출 감소) → 2025년 희망퇴직 일회성 인건비 기저효과와 구조 효율화로 3Q OP 2,976억(+84.1%, OPM 9.6%), 2Q OP 3,445억(분기 최대) → 9M 연결 OCF 2.60조(+26%), 무형 포함 설비투자 차감 FCF 9,822억(+49.5%) → 배당 지급 2,886억 + 자사주 737억(9M), 연간 자사주 900억 집행 완료 → 2026E DPS 약 700원(중간 270원 확정, 기말은 미공시).\",\"industryStructure\":\"3사 과점이고 요금·단말지원금이 규제를 받는다. 2025~26년 SKT 유심 해킹, KT 정보유출(개인정보위 과징금 약 539억, 2026-07)로 경쟁사 가입자가 이탈했고, LG U+는 그 영향을 상대적으로 덜 받았다고 증권사들이 평가한다. 단통법 폐지 뒤 지원금 경쟁 재개 가능성이 상존한다. AIDC는 수도권 전력·부지 제약 때문에 공급자가 우위인 시장이다. 파주 200MW(4개 동, 2028년까지 순차 개소)의 1동 50MW는 고객을 확보했고 2027-06 가동 예정이다(10~15년 장기계약).\",\"structuralVsCyclical\":\"경기 비순환이다. 다만 2026년 이익 개선의 상당 부분은 2025년 일회성 인건비의 기저효과와 비용 절감(인력 축소)에서 왔다. 이 부분은 한 번 레벨이 바뀌는 효과이고 반복 성장률이 아니다. 구조적 성장 요인은 AIDC(3Q 수익 1,317억, +27.7%)이고, 본업 모바일 서비스수익 성장률은 0.4% 수준이다.\",\"currentState\":\"TTM 연결 순이익 6,574억(전년 TTM 3,133억), TTM 영업이익 1.085조(DART 2026-11-16 기준 패킷 값). 3Q26 순이익 1,831억(+272.8%), EBITDA 9,916억(+19.3%), 부채비율 122.7%. 회사는 9M에 연간 가이던스를 넘었다고 밝혔다. 4Q는 계절성 비용과 성과급 때문에 OP가 낮을 전망이다(하나증권 1,754억). 2027 CAPEX는 증가가 예고됐다(파주 AIDC). 금액은 공시되지 않았다.\",\"shareholderCash\":{\"metric\":\"연간 배당 총액 + 소각 목적 자사주 매입\",\"annualValue\":387,\"unit\":\"KRW bn (2026E)\",\"basis\":\"2026E DPS 700원(증권사 추정, 중간 270원 확정) × 약 4.244억주 ≈ 2,970억 + 자사주 900억(집행 완료, 3Q 컨콜) ≈ 3,870억. 시가총액 6.56조의 약 5.9%이고 배당 원천징수세 15.4% 차감 전이다. 9M FCF 9,822억 대비 환원 비율은 36.9%.\"},\"currentImplied\":{\"metric\":\"지배주주 EPS (희석 주식 수 약 4.24억주)\",\"metricPeriod\":\"NTM ≈ FY2027\",\"metricValue\":1901,\"impliedMultiple\":8.13,\"requiredToMatchEtf\":\"KODEX 200 24개월 기준 시나리오 +5.9%와 같아지려면 기간 말(2028-12) 가치가 약 16,370원이어야 한다. 누적 배당 약 1,470원을 빼면 주가 약 14,900원이 필요하다. 오늘 배수 8.1배를 유지하면 FY2029 EPS 약 1,840원(순이익 약 7,600억, 주식 수 약 4.13억주)으로 충분하다. 이는 2026E 순이익 7,142억 대비 +6%에 해당하고, 사실상 2027E 수준을 2년 유지하면 된다는 뜻이다. 배수가 7배로 떨어지면 EPS 약 2,130원(순이익 약 8,800억)이 필요하다.\"},\"priceRequires\":\"현재가 15,460원은 2026E EPS(약 1,675원) 기준 9.2배, 2027E(약 1,900원) 기준 8.1배다. 이 가격이 요구하는 것은 2026년에 올라선 이익 레벨이 대체로 유지되는 것이다. 이익 성장이 거의 없어도 배당·소각만으로 ETF 기준 시나리오 수준은 달성된다.\",\"expectationGap\":\"시장은 통신을 저성장 배당주로 8배 안팎에 가격을 매기고 있다. 2027년 파주 AIDC 1동 가동과 장기계약 매출, 경쟁사 해킹 이후의 비용 규율이 2028~29년 EPS를 2,000원 이상으로 올리면 배수 유지만으로도 초과수익이 난다. 반대 방향의 갭도 있다. 2026년 OPM 개선 일부는 일회성 기저효과이고, 2027년 AIDC 감가상각과 CAPEX 증가가 FCF를 줄인다.\",\"cyclePosition\":\"NON_CYCLICAL\",\"dilutionAndReinvestment\":\"주식보상과 전환증권은 의미 있는 규모가 확인되지 않아 희석이 없다고 본다. 반대로 연 900억 자사주 소각으로 주식 수가 연 약 1.3~1.4% 줄어든다(4.244억→2028말 약 4.13억 가정). 재투자는 2026 CAPEX 소폭 증가(3Q 별도 CAPEX 5,698억, +30.1%), 2027 CAPEX 증가 예고(파주 200MW, 속도·규모 가변)다. 9M FCF 9,822억은 무형자산(주파수 등)을 포함한 설비투자를 차감한 값이고, 리스 원금 상환액은 미확인이라 차감 전이다. 패킷의 FCF 수익률 28%와 OCF 수익률 58%는 이를 과대 계상한 값이다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS\",\"metricPeriod\":\"FY2029 (기간 말 2028-12 기준 NTM)\",\"metricValue\":1650,\"multiple\":7,\"multipleBasis\":\"forward P/E 역사 범위의 하단(약 7배, 분석가 가설. 원천 확인 못 함). 증권사가 인용한 최근 2년 평균 12MF PER은 11배(삼성증권).\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1400,\"impliedPrice\":11550,\"impliedTotalReturn\":-0.1624,\"assumptions\":\"지원금 경쟁 재개로 마케팅비 증가, 파주 AIDC 개소 지연·감가상각 선반영, 서버 폐기 관련 형사 결과와 평판 비용 발생. 순이익 약 6,800억(2026E 수준 정체)에 주식 수 4.13억주. DPS 700원 유지(2026 기말 430 + 2027 700 + 2028 중간 270). 순부채는 P/E에 이미 반영돼 있다. 배당세 차감 전.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS\",\"metricPeriod\":\"FY2029 (기간 말 2028-12 기준 NTM)\",\"metricValue\":2050,\"multiple\":9,\"multipleBasis\":\"현재 NTM 8.1배와 증권사 인용 2년 평균 11배 사이. 2026E 기준 현재 9.2배.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1470,\"impliedPrice\":18450,\"impliedTotalReturn\":0.2885,\"assumptions\":\"2027E 순이익 8,069억(하나증권)에서 연 4~5% 성장해 FY2029 약 8,500억, 주식 수 약 4.13억주(연 900억 소각). AIDC 1동 2027-06 가동, 모바일 서비스수익 0~1% 성장. DPS 2027 750, 2028 800(증권사 추정; 2026 기말 430 + 2027 750 + 2028 중간 290). 배수 확대 기여 약 12%p. 배당세 차감 전.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"지배주주 EPS\",\"metricPeriod\":\"FY2029 (기간 말 2028-12 기준 NTM)\",\"metricValue\":2400,\"multiple\":11,\"multipleBasis\":\"삼성증권 목표주가 근거인 12MF PER 11배(최근 2년 평균).\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1530,\"impliedPrice\":26400,\"impliedTotalReturn\":0.8066,\"assumptions\":\"파주 2·3동 장기계약 조기 확보, DBO 확대, 통신 비용 규율 지속. 순이익 약 9,900억, 자사주 확대. DPS 2027 800 이상. 배당세 차감 전.\"}],\"horizonView\":{\"6\":\"1~2월 4Q 실적과 기말 DPS 공시가 단기 촉매다. 4Q OP는 계절성과 성과급으로 낮을 전망이라 숫자 착시 위험이 있다. 방향성 판단은 어렵다.\",\"12\":\"2027-06 파주 1동 가동 전후가 관건이다. 배당수익률 약 4.5~4.9%가 하방을 일부 받친다.\",\"24\":\"기준 기간. 배수가 유지돼도 EPS 성장 + 소각 + 배당으로 ETF 기준 시나리오(+5.9%)를 넘는 경로(+17%)가 있다.\",\"36\":\"파주 4개 동 완공(2028) 이후 AIDC 매출이 반영된다. 동시에 CAPEX 피크를 지나야 FCF가 회복된다.\",\"60\":\"통신 본업은 성장이 정체돼 있어 AIDC 수익성과 주주환원 정책 지속성에 의존한다. 규제(요금 인하 압력)와 주파수 재할당 비용이 장기 변수다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"연결 서비스수익 누적 YoY 성장률\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"%\",\"source\":\"LG유플러스 분기 실적발표/DART\",\"checkAt\":\"2027-02 (FY2026), 이후 분기마다\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":1.6,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F2\",\"metric\":\"접속수익 제외 모바일 서비스수익 YoY\",\"comparator\":\"<\",\"threshold\":-1,\"unit\":\"%\",\"source\":\"LG유플러스 분기 IR\",\"checkAt\":\"분기 실적마다\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":0.4,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"},{\"id\":\"F3\",\"metric\":\"FY2027 연결 영업이익\",\"comparator\":\"<\",\"threshold\":1000,\"unit\":\"KRW bn\",\"source\":\"DART 사업보고서/잠정실적\",\"checkAt\":\"2028-02\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F4\",\"metric\":\"연간 DPS\",\"comparator\":\"<\",\"threshold\":660,\"unit\":\"KRW\",\"source\":\"DART 현금배당 결정 공시\",\"checkAt\":\"2027-02 (FY2026 기말배당)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F5\",\"metric\":\"연결 부채비율\",\"comparator\":\">\",\"threshold\":150,\"unit\":\"%\",\"source\":\"LG유플러스 분기 IR\",\"checkAt\":\"분기 실적마다\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":122.7,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-04\"}],\"strengtheners\":[\"2Q·3Q 연속으로 컨센서스를 넘었다(2Q OP 3,445억 vs 컨센서스 3,067억). 회사는 9M에 연간 가이던스를 넘었다고 밝혔다.\",\"9M 배당/FCF 29.4%(자사주 포함 36.9%)로 통신 3사 중 환원 여력이 견고하다. KT는 206.8%다.\",\"파주 AIDC 1동 50MW는 고객을 확보했고 10~15년 장기계약이다. 2분기 보도에 따르면 외부 조달 없이 AIDC를 확대한다.\",\"자사주 소각으로 주식 수가 연 약 1.3% 줄어 주당 지표가 누적 개선된다.\",\"하나증권 추정 순금융부채: 2025 6.10조 → 2026E 4.86조 → 2027E 3.63조.\"],\"risks\":[\"개인정보위가 서버 폐기 의혹으로 공무집행방해 수사를 의뢰했다(2026-07-30). 경찰 수사가 진행 중이다. 형사 결과, 추가 행정처분, 증거인멸 시 매출 3% 과징금 법 개정(소급 여부 불명)이 남아 있다. 신뢰성 사건이 확대되면 논거를 철회할 수 있다.\",\"2026년 이익 개선 일부는 2025년 일회성 인건비의 기저효과다. 2027년 증익률은 크게 둔화된다(하나증권 OP +6.3%).\",\"2027 CAPEX 증가와 AIDC 감가상각으로 FCF가 감소할 수 있다. 파주 개소 지연, 계약 단가 하락 위험이 있다.\",\"SKT·KT가 해킹 여파에서 회복해 가입자 탈환 경쟁(지원금)에 나설 수 있다.\",\"정부 통신요금 인하 압력과 주파수 재할당 대가.\",\"12-1 모멘텀이 −5.5%로 가격이 실적 개선을 따라가지 않았다(아래 knowledgeApplied 참고).\"],\"versusAlternatives\":\"KODEX 200 대비: 24개월 기준 시나리오에서 LG U+는 +28.9%(배수 유지 시 +16.9%, 배당세 반영 시 약 +15.5%), KODEX 200은 +5.9%다. 하방은 −16.2% vs −11.4%로 비슷한 크기다. KODEX 200은 반도체 집중 지수라 통신·배당 현금흐름과 상관이 낮아 분산 효과가 있다. 참조 계좌의 93.4%가 069500이고 LG U+는 KOSPI200 구성 종목이지만, 패킷에 구성 비중이 없다(추정 1% 미만, 미확인). 간접 노출이 작아 직접 보유의 중복은 미미하다. 경쟁사 대비: KT는 배당이 FCF를 2배 넘게 초과하고 과징금 부담이 있다. SKT는 FCF 여력이 크지만 해킹 후 배당이 감소했다(9M 배당 지급 −43.7%). LG U+는 환원/FCF가 가장 균형 잡혀 있고 AIDC 성장 노출이 있다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"3Q26 연결 순이익 1,831억, 9M OCF 2.598조, FCF(무형 포함 CAPEX 차감) 9,822억, 리스 원금 상환액을 DART 3분기보고서(접수 20261116000347)로 확인. 현재는 언론과 컨콜 전사본 기준이다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"주주환원 정책(별도 일회성 제외 순이익의 40% 이상 배당, 점진적 DPS 상향, FCF 기반 자사주)과 2026 중간배당 270원 vs 271원 불일치를 회사 IR 자료·배당결정 공시로 확인.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"FY2026 기말 DPS 공시(기준 시나리오 연 700원 가정)와 2027 자사주 계획.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02\"},{\"text\":\"파주 AIDC 1동(50MW) 2027-06 가동과 2027 CAPEX 규모 공시.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-07\"},{\"text\":\"서버 폐기 관련 경찰 수사 결과와 추가 행정처분.\",\"type\":\"FUTURE_EVENT\",\"by\":\"미정\"}],\"cluster\":\"KR_TELECOM_DIVIDEND\",\"horizon\":\"24개월 (2026-12 → 2028-12)\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02 초(예상, 미공시)\",\"event\":\"FY2026 4분기 실적, 기말배당 결정, 2027 CAPEX·주주환원 가이던스\"},\"sources\":[{\"title\":\"LG유플러스, 3분기 영업이익 2976억원…영업이익률 9.6%로 4.4%p 상승\",\"url\":\"https://www.nextdaily.co.kr/news/articleView.html?idxno=254551\",\"publisher\":\"넥스트데일리\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG Uplus (KRX:032640) Q3 2026 Earnings Call Transcript\",\"url\":\"https://stockanalysis.com/quote/krx/032640/transcripts/726030-q3-2026/\",\"publisher\":\"StockAnalysis (회사 컨퍼런스콜 전사)\",\"published\":\"2026-11-04\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"하나證 \\\"LG유플러스, 올해 영업익 1.1조 무난…내년 주주환원 다시 커진다\\\"\",\"url\":\"https://www.thepowernews.co.kr/view.php?ud=202609010913136643de3f0aa1be_7\",\"publisher\":\"더파워(하나증권 보고서 인용)\",\"published\":\"2026-09-01\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LGU+, 2Q 영업익 3445억원…역대 분기 최대 실적\",\"url\":\"https://www.ddaily.co.kr/page/view/2026080610004449365\",\"publisher\":\"디지털데일리\",\"published\":\"2026-08-06\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG Uplus: Buy Rating Based on Core Business Growth and Expanded Shareholder Returns - iM\",\"url\":\"https://en.edaily.co.kr/news/eda202608105052/\",\"publisher\":\"Edaily\",\"published\":\"2026-08-10\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"개인정보위, '서버 폐기 의혹' LGU+ 수사 의뢰\",\"url\":\"https://www.newsis.com/view/NISX20260730_0003729305\",\"publisher\":\"뉴시스\",\"published\":\"2026-07-30\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"개인정보위, 1만6647명 개인정보 유출 KT에 과징금 540억\",\"url\":\"https://www.mt.co.kr/tech/2026/07/30/2026073007400264953\",\"publisher\":\"머니투데이\",\"published\":\"2026-07-30\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"3분기 통신3사 '번 돈 대비 배당' 극과 극...KT, 여윳돈의 2배 넘게 배당\",\"url\":\"https://www.thebigdata.co.kr/view.php?ud=202612021236514907d0a8833aad_23\",\"publisher\":\"더빅데이터\",\"published\":\"2026-12-03\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"고배당 매력에 AI 기대감 더해졌다…통신주 들썩\",\"url\":\"https://www.hankyung.com/article/202611169357i\",\"publisher\":\"한국경제(검색 요약으로만 확인, 본문은 읽지 못함)\",\"published\":\"2026-11-16\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"LG유플러스 분기보고서(2026년 3분기) DART 접수 20261116000347\",\"url\":\"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000347\",\"publisher\":\"금융감독원 DART\",\"published\":\"2026-11-16\",\"accessed\":\"패킷 commonFacts로만 사용, 직접 열람 못 함\",\"primary\":true}],\"uncertainty\":\"웹 도구가 9번째 호출에서 주간 한도에 걸려 회사 IR 원문과 DART 원문을 직접 읽지 못했다. 핵심 실적 수치는 회사 발표를 옮긴 언론 보도와 컨콜 전사본 기준이다. 패킷 accountingFacts는 기간 표기가 '2026-11014'이지만 값의 크기로 보아 TTM이다(TTM OP 1.085조 ≈ 4Q25 약 1,516억 + 1Q26 약 2,913억(역산) + 2Q 3,445억 + 3Q 2,976억, 역산이라 미확인). 패킷의 OCF/FCF 수익률(58%/28%)은 설비투자 정의(유형만 반영으로 추정)와 운전자본(단말 채권·채무) 때문에 과대 계상됐을 가능성이 크다. 리스 원금 상환액과 2027 CAPEX 금액은 미확인이다. FY2028~29 EPS는 증권사 추정이 없어 분석가 가정이다. forward P/E의 역사 범위(7~11배)는 삼성증권의 2년 평균 11배 외에는 원천으로 확인하지 못했다. 주식 수 4.244억주는 패킷 시가총액/가격에서 역산했다. 중간배당은 270원과 271원으로 원천이 불일치한다. 누적 분배금은 배당 기준일·지급 시점을 단순화했고 배당세 15.4% 차감 전이다(ETF 비교값은 세후). 서버 폐기 형사 수사 결과와 법 개정 소급 여부는 미확인이다. 동종 SKT·KT의 forward P/E는 확인하지 못했다.\",\"changesVsPrior\":\"이전 판단 없음(priorThesis null). 최초 분석.\",\"discovery\":{\"routes\":[\"KR_VALUE\"],\"whyDiscovered\":\"산업 내 OCF 수익률 100백분위(58%), FCF 수익률 100백분위(28%), 이익수익률 85.7백분위(10.9%)로 발견됐다. 이 기업에서 그 정보가 뜻하는 바는 다음과 같다. (1) 이익수익률 10.9%는 TTM 연결 순이익 6,574억 기준이다. 전년 TTM 3,133억이 2025년 일회성 인건비(희망퇴직)로 눌려 있었으므로 개선분 일부는 기저효과다. forward 기준 이익수익률은 약 12%(2027E EPS 1,901원/15,460원)로 시장 평균보다 높지만 숫자가 더 커지지는 않는다. (2) OCF·FCF 수익률은 통신업 특성(감가상각 약 2조+, 단말 할부 운전자본)과 설비투자 정의 차이 때문에 과대 계상됐다. 무형 포함 9M FCF 9,822억은 연환산 약 1.2~1.3조(리스 차감 전)로, 시가총액 대비 약 18~20%다. 이것도 순부채 약 5조를 짊어진 주식의 지분 FCF다. (3) 비교 산업군이 미디어·소프트웨어(하이브·엔씨 등)와 섞여 있어 산업 내 1위는 통신의 자본집약 구조를 반영한 결과일 뿐이다. 분석할 이유는 되지만 매수 이유는 아니다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"OCF/P(58%) 순위를 그대로 쓰지 않고 무형 포함 CAPEX를 차감한 FCF(9M 9,822억)와 forward EPS로 바꿔 현재가가 요구하는 이익을 역산했다. 2027E 8.1배이며, ETF와 같아지려면 FY2029 EPS 약 1,840원이 필요하다. 배수 확대분은 기준 시나리오 +28.9% 중 약 12%p다. rerating ×0.5를 적용하면 약 +22.8%, 배수 유지 시 +16.9%다. 산업 내 저평가 순위(#406)는 근거로 쓰지 않았다. 가치 함정 점검: 현금이 감소하지 않고 9M OCF가 +26% 늘어 LG화학류 함정에는 해당하지 않는다. 다만 2027 CAPEX 증가로 FCF가 줄 수 있다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"2026년 순이익 +36%(하나 추정)와 3Q OP +84%를 반복 성장률로 외삽하지 않았다. 증가분 상당 부분이 2025년 일회성 인건비의 기저효과이기 때문이다. 기준 시나리오의 FY2028~29 순이익 성장률을 연 4~5%로 낮췄고, 하방은 2026E 수준 정체로 뒀다. ROA 3.2%(산업 28백분위)로 자본집약도가 높다. 사슬(가입자→서비스수익 +1.6%→마진→FCF→배당/소각)은 언론·컨콜로는 확인되지만 primary 원문 확인이 남아 있다. 그래서 status를 CONDITIONAL로 두고 축소 비중을 권한다. AIDC CAPEX가 현금을 흡수할 위험은 F3·F5와 risks에 반영했다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"NOT_DECISIVE\",\"how\":\"12-1 −5.5%(2026-10-30)는 2Q·3Q 컨센서스 상회와 반대 방향이다. 진단해 보면 같은 기간 서버 폐기 수사 의뢰(2026-07-30)라는 공개 악재가 있었다. 3Q 발표 후 주가가 +9% 반응했고 12/1 14,200원에서 12/11 15,460원(+8.9%)으로 최근 반등해, 공시되지 않은 이익 악화의 신호로 보기 어렵다. 이 항목은 수사 리스크를 risks에 남기는 근거로만 썼고 숫자는 바꾸지 않았다. KR 모멘텀은 투자 가능성이 검증되지 않아 비중 근거로 쓰지 않았다.\"},{\"id\":\"INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"발견 근거가 산업 내 순위인 데다 산업 분류가 통신과 미디어·소프트웨어를 섞고 있다. 그래서 순위 대신 통신 산업 논거(3사 과점, 경쟁사 해킹 여파, 수도권 AIDC 전력 제약)를 쓰고 동종 비교를 SKT·KT로 바꿨다. 클러스터는 KR_TELECOM_DIVIDEND로 지정해 활동 비중 상한을 적용한다. KODEX 200 간접 노출은 패킷에 비중이 없어 미확인(작음)으로 처리했다.\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CONFIRMED\",\"how\":\"기준 시나리오는 확률 가중 기대값이 아니다. 기준 +28.9% 중 약 12%p가 배수 확대(8.1→9배)이고, 배수 유지만으로도 +16.9%(세후 약 +15.5%)로 ETF 기준 +5.9%를 넘는다. 미확인 공개 사실(3Q DART 원문, 환원 정책 원문)이 남아 있어 비중 등급은 full이 아니라 half로 둔다.\"}],\"valueWithoutRerating\":\"오늘의 NTM P/E 8.1배를 유지하면: FY2029 EPS 2,050원 × 8.13 = 16,670원 + 누적 배당 1,470원 = 18,140원, 24개월 +17.3%(배당세 15.4% 반영 시 약 +15.9%). KODEX 200 기준 시나리오 +5.9%, 현금 +2.3%보다 높다. 손익분기는 FY2029 EPS 약 1,840원으로, 2026E 대비 연 약 5% 성장(소각 효과 포함)이다. 순이익만 보면 2027E 8,069억 대비 약 6% 감소(약 7,600억)해도 된다. 즉 배수 확대 없이도 ETF 대비 우위가 있지만, 그 크기는 2027~29 이익이 2026년 레벨에서 후퇴하지 않는다는 가정에 달려 있다.\",\"peerComparison\":\"같은 지표(2026E 배당수익률, 11월 중순 현대차증권 추정): LG U+ 4.5%(DPS 710원), KT 4.7%(2,400원), SKT 4.1%(3,320원). 2028E는 각각 5.5%, 5.8%, 4.5%. 현금 커버리지(9M26 연결 배당 지급/FCF): LG U+ 29.4%(자사주 포함 36.9%), KT 206.8%(자사주 포함 약 3.2배, 과징금 539억), SKT 15.9%(리스 반영 18.4%, 배당 지급 −43.7%). LG U+가 KT보다 나은 이유는 배당이 FCF 범위 안에 있고 과징금·가입자 이탈 부담이 없기 때문이다. SKT보다 못한 점은 FCF 절대 규모(2.23조 vs 0.98조)와 부채비율(122.7%)이다. 나은 점은 해킹 이후 배당 축소가 없었고 AIDC 장기계약 성장 노출이 있다는 것이다. 다만 LG U+에도 서버 폐기 형사 수사라는 미해소 신뢰성 리스크가 있다. 동종의 forward P/E는 이번 예산 안에서 확인하지 못했다. 패킷의 peers(LG CNS E/P 6.2%, 하이브 −3.9%, 엔씨소프트 7.6%)는 사업이 달라 비교 근거로 쓰지 않았다. LG U+의 TTM E/P는 10.9%다.\"}",
+ "rawResponseSha256": "e1887cc655d4b80a39a9847606e6f9d2e449ba564afbbd9a432341af58a519ed",
+ "runner": "claude-cli headless, web tools only, turns=11, reportedCostUsd=0.8017359000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T02:42:31+00:00",
+ "ticker": "032640.KS",
+ "valid": true
+}

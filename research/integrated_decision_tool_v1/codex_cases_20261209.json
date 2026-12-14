@@ -1,0 +1,1837 @@
+{
+ "allocation": {
+  "KR": {
+   "anchors": [
+    {
+     "driver": "KOREA_BANK_CAPITAL",
+     "stress_price_loss": 0.2720723047127179,
+     "ticker": "105560.KS"
+    },
+    {
+     "driver": "OVERSEAS_BRAND_DEMAND",
+     "stress_price_loss": 0.443354154486022,
+     "ticker": "383220.KS"
+    }
+   ],
+   "capitals": [
+    10000000,
+    50000000,
+    100000000,
+    300000000
+   ],
+   "fallback": "069500.KS",
+   "previousAction": "KEEP",
+   "riskBudgets": [
+    0.02,
+    0.035,
+    0.05
+   ]
+  },
+  "US": {
+   "anchors": [
+    {
+     "driver": "SMB_WORKFLOW_PRICING",
+     "stress_price_loss": 0.3843373686672825,
+     "ticker": "INTU"
+    }
+   ],
+   "capitals": [
+    10000,
+    30000,
+    100000
+   ],
+   "comparisonRiskBudget": 0.025,
+   "fallback": "SPY",
+   "previousAction": "STAGE_COMPARISON",
+   "retainCurrent": [
+    "SPMO"
+   ],
+   "riskBudgets": [
+    0.015,
+    0.025,
+    0.035
+   ]
+  }
+ },
+ "asOf": "2026-12-09",
+ "assets": {
+  "001120.KS": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      0.065,
+      0.065,
+      0.065
+     ],
+     "exitMultiple": 8,
+     "growth": 0.025,
+     "normalCash": 0.145,
+     "terminal_equity": 1.2491931249999995
+    },
+    "bear": {
+     "cash_distributions": [
+      0.048,
+      0.048,
+      0.048
+     ],
+     "exitMultiple": 5.5,
+     "growth": -0.04,
+     "normalCash": 0.09,
+     "terminal_equity": 0.43794431999999994
+    },
+    "bull": {
+     "cash_distributions": [
+      0.085,
+      0.085,
+      0.085
+     ],
+     "exitMultiple": 9.5,
+     "growth": 0.055,
+     "normalCash": 0.21,
+     "terminal_equity": 2.3426115431249994
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 1.389546,
+   "falsifier": "석탄과 물류 양측의 외부 순익·배당 유입이 순차입과 신규 투자비를 보상할 때 재평가.",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-13",
+    "priceSession": "2026-12-09",
+    "reportAccession": "20261113000447",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-12-01"
+   },
+   "priceRef": 35850.0,
+   "region": "KR",
+   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000447",
+   "status": "SCREENED",
+   "thesis": "자원·트레이딩·물류. 9M OP +56%이나 CFO 0.092조, 2025 연간 CFO 0.694조와 현금 경로 차이가 큼."
+  },
+  "006360.KS": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      0.035,
+      0.035,
+      0.035
+     ],
+     "exitMultiple": 9,
+     "growth": 0.04,
+     "normalCash": 0.15,
+     "terminal_equity": 1.5185664
+    },
+    "bear": {
+     "cash_distributions": [
+      0.018,
+      0.018,
+      0.018
+     ],
+     "exitMultiple": 6,
+     "growth": -0.05,
+     "normalCash": 0.08,
+     "terminal_equity": 0.41154
+    },
+    "bull": {
+     "cash_distributions": [
+      0.06,
+      0.06,
+      0.06
+     ],
+     "exitMultiple": 12,
+     "growth": 0.065,
+     "normalCash": 0.23,
+     "terminal_equity": 3.333940965
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 2.7343286055,
+   "falsifier": "분양대금 회수와 충당금이 정상화돼야 장부 할인 재평가.",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-13",
+    "priceSession": "2026-12-09",
+    "reportAccession": "20261113000557",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-12-01"
+   },
+   "priceRef": 31950.0,
+   "region": "KR",
+   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000557",
+   "status": "SCREENED",
+   "thesis": "9M 매출 −16.3%, OP −31.6%. 9M CFO는 PPE 매입에 못 미쳤고 총부채 11.88조원. 프로젝트 수금·보증·원가가 장부 할인 뒤에 있다."
+  },
+  "028670.KS": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      0.115,
+      0.115,
+      0.115
+     ],
+     "exitMultiple": 8.5,
+     "growth": 0.025,
+     "normalCash": 0.34,
+     "terminal_equity": 3.112213906249999
+    },
+    "bear": {
+     "cash_distributions": [
+      0.065,
+      0.065,
+      0.065
+     ],
+     "exitMultiple": 6,
+     "growth": -0.04,
+     "normalCash": 0.205,
+     "terminal_equity": 1.0882252799999996
+    },
+    "bull": {
+     "cash_distributions": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "exitMultiple": 10,
+     "growth": 0.05,
+     "normalCash": 0.43,
+     "terminal_equity": 4.977787500000001
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 3.13257734032,
+   "falsifier": "운임 정상화 후에도 연 0.34조 이상의 현금이 남고 배 수익률이 자기자본비용을 넘어야 통과.",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-11",
+    "priceSession": "2026-12-09",
+    "reportAccession": "20261111000213",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-12-01"
+   },
+   "priceRef": 5860.0,
+   "region": "KR",
+   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111000213",
+   "status": "SCREENED",
+   "thesis": "벌크 운임과 용선 스프레드. 9M OP +47%, 유형투자 후 후행 0.416조이나 연결 차입금 등 4.65조가 현금 반등의 레버리지를 키운다."
+  },
+  "069500.KS": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      845,
+      845,
+      845
+     ],
+     "memoryPriceChange": 0.2,
+     "otherPriceChange": 0.18,
+     "terminal_equity": 97723.10854999999
+    },
+    "bear": {
+     "cash_distributions": [
+      845,
+      845,
+      845
+     ],
+     "memoryPriceChange": -0.35,
+     "otherPriceChange": -0.1,
+     "terminal_equity": 62152.39312500001
+    },
+    "bull": {
+     "cash_distributions": [
+      845,
+      845,
+      845
+     ],
+     "memoryPriceChange": 0.65,
+     "otherPriceChange": 0.35,
+     "terminal_equity": 124737.87825
+    }
+   },
+   "economicHorizonMonths": 60,
+   "entryValue": 82025.0,
+   "falsifier": "두 기업으로 인한 하방 손실과 구성 변화 감시",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "months": 36,
+   "priceRef": 82025.0,
+   "region": "KR",
+   "source": "https://m.samsungfund.com/api/v1/kodex/product/2ETF01.do",
+   "status": "LIVE_ETF_ILLUSTRATIVE_RANGE",
+   "thesis": "공식 12/09 삼성전자·SK하이닉스 56.91%, 보존 분배금 연 845원."
+  },
+  "071970.KS": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "exitMultiple": 8.5,
+     "growth": 0.04,
+     "normalCash": 0.115,
+     "terminal_equity": 1.09955456
+    },
+    "bear": {
+     "cash_distributions": [
+      0.025,
+      0.025,
+      0.025
+     ],
+     "exitMultiple": 6.5,
+     "growth": -0.045,
+     "normalCash": 0.072,
+     "terminal_equity": 0.4076204534999999
+    },
+    "bull": {
+     "cash_distributions": [
+      0.075,
+      0.075,
+      0.075
+     ],
+     "exitMultiple": 10.5,
+     "growth": 0.07,
+     "normalCash": 0.158,
+     "terminal_equity": 2.0323463370000003
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 1.31445793125,
+   "falsifier": "조선 수주 잔고 대신 자체 엔진 인도 슬롯과 엔진당 수익성이 줄면 철회.",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-16",
+    "priceSession": "2026-12-09",
+    "reportAccession": "20261116001343",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-12-01"
+   },
+   "priceRef": 38750.0,
+   "region": "KR",
+   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001343",
+   "status": "SCREENED",
+   "thesis": "듀얼연료 엔진 도입. 기말 엔진잔고 약 1.588조, TTM 현금 0.255조가 OP 0.152조를 웃돌아 선수금과 인도 시점 확인 필요."
+  },
+  "073240.KS": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "exitMultiple": 7.5,
+     "growth": 0.025,
+     "normalCash": 0.19,
+     "terminal_equity": 1.5345691406249995
+    },
+    "bear": {
+     "cash_distributions": [
+      0.03,
+      0.03,
+      0.03
+     ],
+     "exitMultiple": 5.5,
+     "growth": -0.045,
+     "normalCash": 0.1,
+     "terminal_equity": 0.4790411312499999
+    },
+    "bull": {
+     "cash_distributions": [
+      0.075,
+      0.075,
+      0.075
+     ],
+     "exitMultiple": 9,
+     "growth": 0.05,
+     "normalCash": 0.29,
+     "terminal_equity": 3.0214012500000003
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 1.51098910962,
+   "falsifier": "현금보험·운전자본·설비투자 제거 뒤 정상 현금과 시설 복구 예산을 확인.",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-12",
+    "priceSession": "2026-12-09",
+    "reportAccession": "20261112000682",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-12-01"
+   },
+   "priceRef": 5260.0,
+   "region": "KR",
+   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000682",
+   "status": "SCREENED",
+   "thesis": "9M OP 0.460조·TTM PPE 차감 현금 0.510조. 달러 믹스와 교체 타이어가 수익원이나 차입과 유지·증설 투자가 큼."
+  },
+  "081660.KS": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      0.04,
+      0.04,
+      0.04
+     ],
+     "exitMultiple": 8.5,
+     "growth": 0.035,
+     "normalCash": 0.14,
+     "terminal_equity": 1.3193742712499996
+    },
+    "bear": {
+     "cash_distributions": [
+      0.023,
+      0.023,
+      0.023
+     ],
+     "exitMultiple": 6,
+     "growth": -0.03,
+     "normalCash": 0.09,
+     "terminal_equity": 0.49284342
+    },
+    "bull": {
+     "cash_distributions": [
+      0.065,
+      0.065,
+      0.065
+     ],
+     "exitMultiple": 10,
+     "growth": 0.06,
+     "normalCash": 0.19,
+     "terminal_equity": 2.2629304
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 1.80512256,
+   "falsifier": "Acushnet 순보유 가치와 모회사 연결 차입·현금분배를 재대사.",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-13",
+    "priceSession": "2026-12-09",
+    "reportAccession": "20261113001183",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-12-01"
+   },
+   "priceRef": 34000.0,
+   "region": "KR",
+   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001183",
+   "status": "SCREENED",
+   "thesis": "FILA·Acushnet 이익 회복. 연결 자본 2.69조 중 비지배 0.712조, 연결 현금흐름을 모회사 시가에 전액 대입하면 왜곡."
+  },
+  "105560.KS": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      9664.8,
+      10293.012,
+      10962.057780000001
+     ],
+     "exitPB": 0.96,
+     "payout": 0.48,
+     "roe": 0.125,
+     "terminal_equity": 186793.46457120002
+    },
+    "bear": {
+     "cash_distributions": [
+      3865.9199999999996,
+      4082.41152,
+      4311.026565120001
+     ],
+     "exitPB": 0.7,
+     "payout": 0.3,
+     "roe": 0.08,
+     "terminal_equity": 132779.618205696
+    },
+    "bull": {
+     "cash_distributions": [
+      13289.1,
+      14186.11425,
+      15143.676961874999
+     ],
+     "exitPB": 1.11,
+     "payout": 0.55,
+     "roe": 0.15,
+     "terminal_equity": 217504.50210969374
+    }
+   },
+   "economicHorizonMonths": 36,
+   "entryValue": 154900.0,
+   "falsifier": "정상 ROE 11% 근처와 대손·규제자본 동반 악화시 축소.",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "months": 36,
+   "priceRef": 154900.0,
+   "region": "KR",
+   "source": "https://www.sec.gov/Archives/edgar/data/1445930/000119312526461801/d188987d6k.htm",
+   "status": "ADMIT_SMALL_PAPER_COMPARATOR",
+   "thesis": "보통주 장부가와 CET1 초과자본 규칙. 주주 귀속과 환원은 영업현금흐름 대신 보통주 이익으로 평가."
+  },
+  "161890.KS": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      0.026,
+      0.026,
+      0.026
+     ],
+     "exitMultiple": 14,
+     "growth": 0.09,
+     "normalCash": 0.135,
+     "terminal_equity": 2.4476048100000005
+    },
+    "bear": {
+     "cash_distributions": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "exitMultiple": 10,
+     "growth": 0,
+     "normalCash": 0.09,
+     "terminal_equity": 0.8999999999999999
+    },
+    "bull": {
+     "cash_distributions": [
+      0.035,
+      0.035,
+      0.035
+     ],
+     "exitMultiple": 17,
+     "growth": 0.14,
+     "normalCash": 0.2,
+     "terminal_equity": 5.037249600000002
+    }
+   },
+   "economicHorizonMonths": 36,
+   "entryValue": 3.139475241,
+   "falsifier": "북미 가동률과 이익의 현금 전환이 낮고 차입이 늘면 철회.",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-16",
+    "priceSession": "2026-12-09",
+    "reportAccession": "20261116001508",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-12-01"
+   },
+   "priceRef": 133000.0,
+   "region": "KR",
+   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001508",
+   "status": "SCREENED",
+   "thesis": "ODM 물량 확대. 연결 9M OP +41%, TTM 유형투자 후 현금 1340억원이며 북미 공장·차입금·비지배가 가용금액을 낮춘다."
+  },
+  "294870.KS": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "exitMultiple": 8,
+     "growth": 0.025,
+     "normalCash": 0.16,
+     "terminal_equity": 1.3784199999999995
+    },
+    "bear": {
+     "cash_distributions": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "exitMultiple": 6.5,
+     "growth": -0.05,
+     "normalCash": 0.09,
+     "terminal_equity": 0.501564375
+    },
+    "bull": {
+     "cash_distributions": [
+      0.07,
+      0.07,
+      0.07
+     ],
+     "exitMultiple": 10,
+     "growth": 0.04,
+     "normalCash": 0.24,
+     "terminal_equity": 2.6996735999999997
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 1.680636915,
+   "falsifier": "분양률과 프로젝트별 순현금이 추가 금융비용 후에도 지속될 때 재검토.",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-13",
+    "priceSession": "2026-12-09",
+    "reportAccession": "20261113001082",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-12-01"
+   },
+   "priceRef": 25500.0,
+   "region": "KR",
+   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001082",
+   "status": "SCREENED",
+   "thesis": "분양과 자체 개발의 인도·수금. TTM PPE 차감 현금 0.886조가 OP 0.410조를 크게 상회하며 계약·재고 사이클 영향."
+  },
+  "337120.KS": {
+   "cases": {
+    "base": {
+     "annualFeeIncrementVsKodex": 0.0015,
+     "cash_distributions": [
+      322,
+      322,
+      322
+     ],
+     "memoryPriceChange": 0.2,
+     "otherPriceChange": 0.18,
+     "terminal_equity": 31666.946286765487
+    },
+    "bear": {
+     "annualFeeIncrementVsKodex": 0.0015,
+     "cash_distributions": [
+      322,
+      322,
+      322
+     ],
+     "memoryPriceChange": -0.35,
+     "otherPriceChange": -0.1,
+     "terminal_equity": 20608.03344396134
+    },
+    "bull": {
+     "annualFeeIncrementVsKodex": 0.0015,
+     "cash_distributions": [
+      322,
+      322,
+      322
+     ],
+     "memoryPriceChange": 0.65,
+     "otherPriceChange": 0.35,
+     "terminal_equity": 39932.40553685199
+    }
+   },
+   "economicHorizonMonths": 36,
+   "entryValue": 26730,
+   "falsifier": "집행 호가와 실제 세후 배당, K4 팩터·산업 노출 대사 필요.",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "kind": "etf",
+   "months": 36,
+   "priceRef": null,
+   "priceSource": "https://fchart.stock.naver.com/sise.nhn?symbol=337120&timeframe=day&count=6&requestType=0",
+   "region": "KR",
+   "source": "https://m.samsungfund.com/api/v1/kodex/product/2ETFC4.do",
+   "status": "THIN_VOLUME_ETF_COMPARISON",
+   "thesis": "12/09 공식 PCF 삼성전자와 SK하이닉스 합계 50.22%, 시장 종가 26,730원·체결 3주. K4 대체 가능성 낮음."
+  },
+  "383220.KS": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      0.105,
+      0.105,
+      0.105
+     ],
+     "exitMultiple": 9,
+     "growth": 0.045,
+     "normalCash": 0.31,
+     "terminal_equity": 3.1838534887499996
+    },
+    "bear": {
+     "cash_distributions": [
+      0.075,
+      0.075,
+      0.075
+     ],
+     "exitMultiple": 7,
+     "growth": -0.035,
+     "normalCash": 0.22,
+     "terminal_equity": 1.3838934724999998
+    },
+    "bull": {
+     "cash_distributions": [
+      0.135,
+      0.135,
+      0.135
+     ],
+     "exitMultiple": 10.5,
+     "growth": 0.07,
+     "normalCash": 0.385,
+     "terminal_equity": 4.9522363275000005
+    }
+   },
+   "economicHorizonMonths": 36,
+   "entryValue": 2.4861291675,
+   "falsifier": "현금 0.25조 이하 지속 또는 중국 매대 매출·라이선스 조건 동반 훼손 시 줄인다.",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-16",
+    "priceSession": "2026-12-09",
+    "reportAccession": "20261116001889",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-12-01"
+   },
+   "priceRef": 64900.0,
+   "region": "KR",
+   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001889",
+   "status": "ADMIT_SMALL_PAPER_COMPARATOR",
+   "thesis": "MLB 라이선스·중국 유통. 9M 패션 매출의 해외 약 60%; 유형투자 후 TTM 0.432조, 9M 리스 원금 0.0415조. 자회사 지분과 라이선스·재고 위험을 감안해 현금을 할인."
+  },
+  "439260.KS": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      0.045,
+      0.045,
+      0.045
+     ],
+     "exitMultiple": 8,
+     "growth": 0.02,
+     "normalCash": 0.15,
+     "terminal_equity": 1.2734496000000002
+    },
+    "bear": {
+     "cash_distributions": [
+      0.025,
+      0.025,
+      0.025
+     ],
+     "exitMultiple": 6,
+     "growth": -0.06,
+     "normalCash": 0.09,
+     "terminal_equity": 0.4485153599999999
+    },
+    "bull": {
+     "cash_distributions": [
+      0.065,
+      0.065,
+      0.065
+     ],
+     "exitMultiple": 10,
+     "growth": 0.06,
+     "normalCash": 0.205,
+     "terminal_equity": 2.4415828
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 1.515931454,
+   "falsifier": "잔고의 R/G·인도·선가 마진과 계약부채 제거 현금이 함께 좋아져야 함.",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-16",
+    "priceSession": "2026-12-09",
+    "reportAccession": "20261116000490",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-12-01"
+   },
+   "priceRef": 39800.0,
+   "region": "KR",
+   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000490",
+   "status": "SCREENED",
+   "thesis": "탱커 선가와 인도. R/G 완료 수주잔고 2.165조, 미완료 1.560조 별도. 9M 이익 증가와 선수금 효과를 구별."
+  },
+  "489790.KS": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "exitMultiple": 14,
+     "growth": 0.07,
+     "normalCash": 0.09,
+     "terminal_equity": 1.54355418
+    },
+    "bear": {
+     "cash_distributions": [
+      0,
+      0,
+      0
+     ],
+     "exitMultiple": 12,
+     "growth": 0,
+     "normalCash": 0.025,
+     "terminal_equity": 0.30000000000000004
+    },
+    "bull": {
+     "cash_distributions": [
+      0.03,
+      0.03,
+      0.03
+     ],
+     "exitMultiple": 18,
+     "growth": 0.11,
+     "normalCash": 0.15,
+     "terminal_equity": 3.6926037000000007
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 2.292172906,
+   "falsifier": "마진 상승 뒤 매출채권과 CAPEX 차감 현금이 플러스로 돌아설 때 재평가.",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-12",
+    "priceSession": "2026-12-09",
+    "reportAccession": "20261112000313",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-12-01"
+   },
+   "priceRef": 45400.0,
+   "region": "KR",
+   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000313",
+   "status": "SCREENED",
+   "thesis": "보안 카메라·산업용 설비. 9M OP +44%이나 CFO −420억원, TTM PPE 차감 현금 −890억원. 부문간 조정·회계 연속성 확인 필요."
+  },
+  "AMGN": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      5.35,
+      5.35,
+      5.35
+     ],
+     "exitMultiple": 20,
+     "growth": 0.05,
+     "normalCash": 9,
+     "terminal_equity": 208.3725
+    },
+    "bear": {
+     "cash_distributions": [
+      5,
+      5,
+      5
+     ],
+     "exitMultiple": 14,
+     "growth": 0.01,
+     "normalCash": 7,
+     "terminal_equity": 100.96949800000002
+    },
+    "bull": {
+     "cash_distributions": [
+      6,
+      6,
+      6
+     ],
+     "exitMultiple": 23,
+     "growth": 0.085,
+     "normalCash": 12,
+     "terminal_equity": 352.5317984999999
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 260.2433360688,
+   "falsifier": "특허 만료 뒤 대체 현금과 신규 제품 출시·부채 축소를 보수적으로 비교.",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-04",
+    "priceSession": "2026-12-08",
+    "reportAccession": "0000318154-26-000155",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-10-29"
+   },
+   "priceRef": 481.12,
+   "region": "US",
+   "source": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000155/0000318154-26-000155-index.html",
+   "status": "SCREENED",
+   "thesis": "9M OP +55.5%, 유형투자·SBC 차감 현금 9.09bn, 명시 차입 54.0bn. 신제품과 인수 자산이 성장 원천."
+  },
+  "CASH_KRW": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      2.75,
+      2.75,
+      2.75
+     ],
+     "terminal_equity": 100
+    },
+    "bear": {
+     "cash_distributions": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "terminal_equity": 100
+    },
+    "bull": {
+     "cash_distributions": [
+      3.5000000000000004,
+      3.5000000000000004,
+      3.5000000000000004
+     ],
+     "terminal_equity": 100
+    }
+   },
+   "economicHorizonMonths": 12,
+   "entryValue": 100,
+   "falsifier": "재예치 금리와 세율 변화",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "kind": "cash",
+   "months": 36,
+   "priceRef": null,
+   "region": "KR",
+   "source": "https://www.bok.or.kr/eng/singl/baseRate/list.do?dataSeCd=01&menuNo=400016",
+   "status": "REINVESTMENT_RATE_SCENARIOS",
+   "thesis": "예금 재예치 민감도. 계좌 실제 약정금리 미확인."
+  },
+  "CASH_USD": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      3.95,
+      3.95,
+      3.95
+     ],
+     "terminal_equity": 100
+    },
+    "bear": {
+     "cash_distributions": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "terminal_equity": 100
+    },
+    "bull": {
+     "cash_distributions": [
+      5.0,
+      5.0,
+      5.0
+     ],
+     "terminal_equity": 100
+    }
+   },
+   "economicHorizonMonths": 12,
+   "entryValue": 100,
+   "falsifier": "재예치 금리와 세율 변화",
+   "gainTax": 0,
+   "incomeTax": 0.15,
+   "kind": "cash",
+   "months": 36,
+   "priceRef": null,
+   "region": "US",
+   "source": "https://www.ishares.com/us/products/314116/ishares-0-3-month-treasury-bond-etf",
+   "status": "REINVESTMENT_RATE_SCENARIOS",
+   "thesis": "12/07 SGOV SEC 수익률 3.95%를 가운데 둔 단기 안전자산 민감도."
+  },
+  "COP": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      4.1,
+      4.1,
+      4.1
+     ],
+     "exitMultiple": 12,
+     "growth": 0.025,
+     "normalCash": 9,
+     "terminal_equity": 116.30418749999995
+    },
+    "bear": {
+     "cash_distributions": [
+      3.8,
+      3.8,
+      3.8
+     ],
+     "exitMultiple": 9,
+     "growth": -0.035,
+     "normalCash": 5,
+     "terminal_equity": 40.438445625
+    },
+    "bull": {
+     "cash_distributions": [
+      4.4,
+      4.4,
+      4.4
+     ],
+     "exitMultiple": 14,
+     "growth": 0.05,
+     "normalCash": 13,
+     "terminal_equity": 210.68775000000002
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 161.68431904475,
+   "falsifier": "WTI 약세에서도 유지투자 후 현금과 순부채가 안정돼야 함.",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-05",
+    "priceSession": "2026-12-08",
+    "reportAccession": "0001163165-26-000045",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-09-30"
+   },
+   "priceRef": 136.75,
+   "region": "US",
+   "source": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000045/0001163165-26-000045-index.html",
+   "status": "SCREENED",
+   "thesis": "상류 유정 물량과 원유 가격. 9M 영업현금 $18.9bn, FY26 기업 CAPEX+투자 가이던스 $12–12.5bn."
+  },
+  "CRWD": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      0,
+      0,
+      0
+     ],
+     "exitMultiple": 30,
+     "growth": 0.2,
+     "normalCash": 1.3,
+     "terminal_equity": 67.392
+    },
+    "bear": {
+     "cash_distributions": [
+      0,
+      0,
+      0
+     ],
+     "exitMultiple": 22,
+     "growth": 0.05,
+     "normalCash": 0.6,
+     "terminal_equity": 15.280650000000001
+    },
+    "bull": {
+     "cash_distributions": [
+      0,
+      0,
+      0
+     ],
+     "exitMultiple": 40,
+     "growth": 0.27,
+     "normalCash": 2.7,
+     "terminal_equity": 221.22536400000004
+    }
+   },
+   "economicHorizonMonths": 36,
+   "entryValue": 265.10034309683004,
+   "falsifier": "양호한 ARR만으로 높은 종가를 정당화할 수 없음. 희석과 사고비용 차감 현금의 구조적 상승 필요.",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-23",
+    "priceSession": "2026-12-08",
+    "reportAccession": "0001535527-26-000038",
+    "reportEnd": "2026-10-31",
+    "sharesDate": "2026-11-19"
+   },
+   "priceRef": 257.23,
+   "region": "US",
+   "source": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/0001535527-26-000038-index.html",
+   "status": "SCREENED",
+   "thesis": "통합 보안 구독. 주식분할 처리된 주식수로 약 $265bn이며 후행 CFO−유형투자−SBC $0.48bn."
+  },
+  "DE": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      1.8,
+      1.8,
+      1.8
+     ],
+     "exitMultiple": 20,
+     "growth": 0.075,
+     "normalCash": 5,
+     "terminal_equity": 124.22968749999998
+    },
+    "bear": {
+     "cash_distributions": [
+      1.6,
+      1.6,
+      1.6
+     ],
+     "exitMultiple": 14,
+     "growth": 0.0,
+     "normalCash": 3.4,
+     "terminal_equity": 47.6
+    },
+    "bull": {
+     "cash_distributions": [
+      2.1,
+      2.1,
+      2.1
+     ],
+     "exitMultiple": 25,
+     "growth": 0.11,
+     "normalCash": 7.5,
+     "terminal_equity": 256.43081250000006
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 175.98181015828004,
+   "falsifier": "농가 소득과 장비 재고가 돌고, 금융 순손실 비용을 뺀 이익이 회복해야 함.",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-08-27",
+    "priceSession": "2026-12-08",
+    "reportAccession": "0001104659-26-102213",
+    "reportEnd": "2026-08-02",
+    "sharesDate": "2026-08-02"
+   },
+   "priceRef": 652.69,
+   "recentManagementFact": "11/25 8-K FY26 순익 $4.86bn, FY27 가이던스 $4.50–5.25bn. 연금 정산 비현금 $0.25–0.40bn 포함.",
+   "region": "US",
+   "source": "https://www.sec.gov/Archives/edgar/data/315189/000110465926102213/0001104659-26-102213-index.html",
+   "status": "SCREENED",
+   "thesis": "농기계 사이클과 금융부문. Q3까지 후행 수치 약 $4.87bn 순익, 금융채권과 장비 사업의 자본 구조 구별.",
+   "updateSource": "https://www.sec.gov/Archives/edgar/data/315189/000110465926131741/de-ex99d1.htm"
+  },
+  "DELL": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      1.7,
+      1.7,
+      1.7
+     ],
+     "exitMultiple": 15,
+     "growth": 0.06,
+     "normalCash": 11,
+     "terminal_equity": 196.51764
+    },
+    "bear": {
+     "cash_distributions": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "exitMultiple": 10,
+     "growth": -0.045,
+     "normalCash": 6,
+     "terminal_equity": 52.25903249999999
+    },
+    "bull": {
+     "cash_distributions": [
+      1.9,
+      1.9,
+      1.9
+     ],
+     "exitMultiple": 19,
+     "growth": 0.085,
+     "normalCash": 15,
+     "terminal_equity": 364.0274006249999
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 213.24176066248,
+   "falsifier": "AI 서버 매출보다 총마진·재고·운전자금 회수율을 확인. 복수 클래스 합계 확인 전 정밀 시장 비교 보류.",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "knownBeforeMark": "11/24 8-K 3Q 매출 $54.9bn와 FY27 GAAP EPS $28.24. 소폭 희석 반영 후 실제 12/01 클래스 전체 수량은 뒤늦은 10-Q에서 확인.",
+   "months": 36,
+   "notes": "12/08 16:04:42 ET 제출 10-Q의 12/01 클래스 전체 주식수를 현재 가격에 붙인 민감도. 11/24 공표 8-K의 FY27 GAAP EPS $28.24와 3Q 매출 $54.9bn을 별도 확인. 차기 종가·주주현금 입증 전 주문 없음.",
+   "observed": {
+    "disclosed": "2026-12-08",
+    "priceSession": "2026-12-08",
+    "reportAccession": "0001571996-26-000054",
+    "reportEnd": "2026-10-30",
+    "sharesDate": null
+   },
+   "precloseSource": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm",
+   "priceRef": 341.99,
+   "region": "US",
+   "source": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000054/0001571996-26-000054-index.html",
+   "status": "AFTER_CLOSE_SENSITIVITY_MAX_NO_TRADE",
+   "thesis": "AI 서버와 일반 PC/스토리지. 11/24 실적 선행 공시로 판매 증가를 확인. 12/08 10-Q 상세는 종가 이후라 상세 수치는 보조."
+  },
+  "INTU": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      1.45,
+      1.45,
+      1.45
+     ],
+     "exitMultiple": 14,
+     "growth": 0.06,
+     "normalCash": 6.7,
+     "terminal_equity": 111.7173008
+    },
+    "bear": {
+     "cash_distributions": [
+      1.32,
+      1.32,
+      1.32
+     ],
+     "exitMultiple": 10,
+     "growth": 0,
+     "normalCash": 4.6,
+     "terminal_equity": 46.0
+    },
+    "bull": {
+     "cash_distributions": [
+      1.6,
+      1.6,
+      1.6
+     ],
+     "exitMultiple": 17,
+     "growth": 0.1,
+     "normalCash": 7.6,
+     "terminal_equity": 171.96520000000004
+    }
+   },
+   "economicHorizonMonths": 36,
+   "entryValue": 74.716245,
+   "falsifier": "정상 현금 $6.1bn과 유료 유지가 훼손되면 증액 보류.",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-19",
+    "priceSession": "2026-12-08",
+    "reportAccession": "0000896878-26-000045",
+    "reportEnd": "2026-10-31",
+    "sharesDate": "2026-11-12"
+   },
+   "priceRef": 283.0,
+   "region": "US",
+   "source": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000045/0000896878-26-000045-index.html",
+   "status": "ADMIT_SMALL_PAPER_COMPARATOR",
+   "thesis": "보존 SEC 공시의 QuickBooks 반복 매출과 TTM SBC 차감 현금 7.043bn. 현재가는 $283."
+  },
+  "K4_CURRENT_BASKET": {
+   "cases": {
+    "base": {
+     "annualTurnoverCost": 0.004778,
+     "cash_distributions": [
+      1.8,
+      1.8,
+      1.8
+     ],
+     "financialsPriceChange": 0.23,
+     "memoryPriceChange": 0.2,
+     "otherPriceChange": 0.18,
+     "terminal_equity": 118.16924588676166
+    },
+    "bear": {
+     "annualTurnoverCost": 0.004778,
+     "cash_distributions": [
+      1.8,
+      1.8,
+      1.8
+     ],
+     "financialsPriceChange": -0.24,
+     "memoryPriceChange": -0.35,
+     "otherPriceChange": -0.13,
+     "terminal_equity": 79.78869211482959
+    },
+    "bull": {
+     "annualTurnoverCost": 0.004778,
+     "cash_distributions": [
+      1.8,
+      1.8,
+      1.8
+     ],
+     "financialsPriceChange": 0.48,
+     "memoryPriceChange": 0.65,
+     "otherPriceChange": 0.35,
+     "terminal_equity": 140.5603994474816
+    }
+   },
+   "economicHorizonMonths": 60,
+   "entryValue": 100,
+   "falsifier": "학술 프리미엄을 예측에 더하지 않고 실제 노출과 체결 비용을 따로 봄.",
+   "gainTax": 0,
+   "incomeTax": 0.154,
+   "months": 36,
+   "priceRef": null,
+   "region": "KR",
+   "source": "research/kr_vmp_model_portfolio_v1/model-portfolio-20261201.json",
+   "status": "ACADEMIC_RECIPE_ILLUSTRATIVE_RANGE",
+   "thesis": "현재 메모리 10.92%, 금융 33.22%, 나머지 55.86%. 2026 월평균 매수·매도 회전 12.84%의 비용 감도."
+  },
+  "MO": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "exitMultiple": 13,
+     "growth": -0.01,
+     "normalCash": 8.8,
+     "terminal_equity": 111.00220560000001
+    },
+    "bear": {
+     "cash_distributions": [
+      6.0,
+      6.0,
+      6.0
+     ],
+     "exitMultiple": 8.5,
+     "growth": -0.06,
+     "normalCash": 6,
+     "terminal_equity": 42.35978399999999
+    },
+    "bull": {
+     "cash_distributions": [
+      7.3,
+      7.3,
+      7.3
+     ],
+     "exitMultiple": 15,
+     "growth": 0.025,
+     "normalCash": 10,
+     "terminal_equity": 161.53359374999997
+    }
+   },
+   "economicHorizonMonths": 36,
+   "entryValue": 131.32834443925,
+   "falsifier": "가격 인상으로 물량 하락을 더 이상 보상하지 못하거나 대체 제품이 이익을 대체하지 못하면 축소.",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-10-29",
+    "priceSession": "2026-12-08",
+    "reportAccession": "0000764180-26-000114",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-10-21"
+   },
+   "priceRef": 78.95,
+   "region": "US",
+   "source": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000114/0000764180-26-000114-index.html",
+   "status": "SCREENED",
+   "thesis": "미국 궐련의 물량 하락을 가격과 현금환원으로 상쇄. PPE 차감 후행 $9.07bn, 배당 약 $7.12bn."
+  },
+  "PFE": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      8,
+      8,
+      8
+     ],
+     "exitMultiple": 13,
+     "growth": 0.025,
+     "normalCash": 10,
+     "terminal_equity": 139.99578124999996
+    },
+    "bear": {
+     "cash_distributions": [
+      6.5,
+      6.5,
+      6.5
+     ],
+     "exitMultiple": 9,
+     "growth": -0.04,
+     "normalCash": 6.5,
+     "terminal_equity": 51.75705599999999
+    },
+    "bull": {
+     "cash_distributions": [
+      9,
+      9,
+      9
+     ],
+     "exitMultiple": 16,
+     "growth": 0.055,
+     "normalCash": 13,
+     "terminal_equity": 244.24220599999995
+    }
+   },
+   "economicHorizonMonths": 36,
+   "entryValue": 163.75679774909,
+   "falsifier": "특허절벽과 인수후 이익·R&D 실제 현금, 부채 감축의 동시 개선 필요.",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-03",
+    "priceSession": "2026-12-08",
+    "reportAccession": "0000078003-26-000127",
+    "reportEnd": "2026-09-27",
+    "sharesDate": "2026-10-28"
+   },
+   "priceRef": 28.73,
+   "region": "US",
+   "source": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/0000078003-26-000127-index.html",
+   "status": "SCREENED",
+   "thesis": "특허 갱신과 인수약품. 후행 CFO−유형투자−SBC $10.68bn이나 장기·단기차입 약 $62.6bn."
+  },
+  "PGR": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      4.52,
+      4.52,
+      4.52
+     ],
+     "exitMultiple": 12,
+     "growth": 0.07,
+     "normalCash": 11.3,
+     "terminal_equity": 166.11583080000003
+    },
+    "bear": {
+     "cash_distributions": [
+      2.03,
+      2.03,
+      2.03
+     ],
+     "exitMultiple": 9,
+     "growth": 0.03,
+     "normalCash": 8.11,
+     "terminal_equity": 79.75814373
+    },
+    "bull": {
+     "cash_distributions": [
+      6.12,
+      6.12,
+      6.12
+     ],
+     "exitMultiple": 14,
+     "growth": 0.09,
+     "normalCash": 12.75,
+     "terminal_equity": 231.16267650000003
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 134.16289886475,
+   "falsifier": "사고심도 상승을 보험료 재가격이 따라잡지 못하면 축소.",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-02",
+    "priceSession": "2026-12-08",
+    "reportAccession": "0000080661-26-000379",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-10-01"
+   },
+   "priceRef": 231.57,
+   "region": "US",
+   "source": "https://www.sec.gov/Archives/edgar/data/80661/000008066126000379/0000080661-26-000379-index.html",
+   "status": "SCREENED",
+   "thesis": "자동차보험 가격·계약·합산비율. OCF 대신 지배 귀속 순익과 보험 준비금 기준."
+  },
+  "PM": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      9.2,
+      9.2,
+      9.2
+     ],
+     "exitMultiple": 19,
+     "growth": 0.065,
+     "normalCash": 13,
+     "terminal_equity": 298.36355737499997
+    },
+    "bear": {
+     "cash_distributions": [
+      8.7,
+      8.7,
+      8.7
+     ],
+     "exitMultiple": 15,
+     "growth": 0.01,
+     "normalCash": 10,
+     "terminal_equity": 154.54515
+    },
+    "bull": {
+     "cash_distributions": [
+      10,
+      10,
+      10
+     ],
+     "exitMultiple": 22,
+     "growth": 0.09,
+     "normalCash": 16,
+     "terminal_equity": 455.85020800000007
+    }
+   },
+   "economicHorizonMonths": 36,
+   "entryValue": 293.97803818569,
+   "falsifier": "무연 성장에 대한 투자와 규제 이후 정상 현금이 주당으로 성장해야 한다.",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-10-23",
+    "priceSession": "2026-12-08",
+    "reportAccession": "0001628280-26-066976",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-10-16"
+   },
+   "priceRef": 188.61,
+   "region": "US",
+   "source": "https://www.sec.gov/Archives/edgar/data/1413329/000162828026066976/0001628280-26-066976-index.html",
+   "status": "SCREENED",
+   "thesis": "무연제품과 가격·물량, TTM 유형투자 후 현금 13.60bn. 9M OP +15.4%, 2026 배당 유출이 후행 9.20bn."
+  },
+  "PSX": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "exitMultiple": 11,
+     "growth": 0.03,
+     "normalCash": 6,
+     "terminal_equity": 72.119982
+    },
+    "bear": {
+     "cash_distributions": [
+      1.8,
+      1.8,
+      1.8
+     ],
+     "exitMultiple": 8,
+     "growth": -0.02,
+     "normalCash": 3.6,
+     "terminal_equity": 27.1063296
+    },
+    "bull": {
+     "cash_distributions": [
+      2.3,
+      2.3,
+      2.3
+     ],
+     "exitMultiple": 13,
+     "growth": 0.065,
+     "normalCash": 9,
+     "terminal_equity": 141.330106125
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 96.39078137382,
+   "falsifier": "가격 스프레드 정상화에도 유지투자 후 현금이 재현될 때만 경로 유지.",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-10-28",
+    "priceSession": "2026-12-08",
+    "reportAccession": "0001534701-26-000037",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-09-30"
+   },
+   "priceRef": 247.11,
+   "region": "US",
+   "source": "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000037/0001534701-26-000037-index.html",
+   "status": "SCREENED",
+   "thesis": "정제 크랙·미드스트림. 9M CFO $12.28bn, CAPEX+투자 $1.99bn. 운전자본과 정제마진의 고점 가능성."
+  },
+  "QQQ": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      3.09182,
+      3.09182,
+      3.09182
+     ],
+     "growth": 0.08,
+     "multipleRelative": 0.95,
+     "terminal_equity": 777.5490438720001
+    },
+    "bear": {
+     "cash_distributions": [
+      3.09182,
+      3.09182,
+      3.09182
+     ],
+     "growth": -0.03,
+     "multipleRelative": 0.72,
+     "terminal_equity": 426.9535403688
+    },
+    "bull": {
+     "cash_distributions": [
+      3.09182,
+      3.09182,
+      3.09182
+     ],
+     "growth": 0.14,
+     "multipleRelative": 1.1,
+     "terminal_equity": 1058.8639414320005
+    }
+   },
+   "disclosedFundMetrics": {
+    "appleWeight": 0.08926705,
+    "earningsGrowthForTenPercentNetAtFlatMultiple": 0.1212146,
+    "forwardPER": 22.149757,
+    "holdingsDate": "2026-12-08",
+    "holdingsSource": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46090E103/holdings/fund?idType=cusip&productType=ETF",
+    "micronWeight": 0.03582853,
+    "sectorClassification": "Invesco Technology",
+    "sectorDate": "2026-11-30",
+    "sectorSource": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46090E103/weightedHoldings/fund?idType=cusip&productType=ETF&breakdown=sector",
+    "technologyWeight": 0.61722168,
+    "top10SecuritiesWeight": 0.44673383,
+    "valuationDate": "2026-11-30",
+    "valuationSource": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46090E103?expand=nav&idType=cusip&variationType=fundCharacteristics&productType=ETF"
+   },
+   "economicHorizonMonths": 60,
+   "entryValue": 649.73,
+   "falsifier": "밸류에이션·산업 노출 변화 시 갱신",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "priceRef": 649.73,
+   "region": "US",
+   "source": "https://www.invesco.com/qqq-etf/en/about.html",
+   "status": "LIVE_ETF_ILLUSTRATIVE_RANGE",
+   "thesis": "11/30 운용사 선행 PER 22.15배, 기술 61.72%. 12/08 Micron 3.58%. 동일 제공사 SPMO보다 높은 성장 정상화와 배수 하락을 반영한다."
+  },
+  "SPMO": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      1.10042,
+      1.10042,
+      1.10042
+     ],
+     "growth": 0.07,
+     "multipleRelative": 1,
+     "terminal_equity": 153.92665295000003
+    },
+    "bear": {
+     "cash_distributions": [
+      1.10042,
+      1.10042,
+      1.10042
+     ],
+     "growth": -0.03,
+     "multipleRelative": 0.8,
+     "terminal_equity": 91.74188996000001
+    },
+    "bull": {
+     "cash_distributions": [
+      1.10042,
+      1.10042,
+      1.10042
+     ],
+     "growth": 0.11,
+     "multipleRelative": 1.08,
+     "terminal_equity": 185.59026196200006
+    }
+   },
+   "disclosedFundMetrics": {
+    "appleWeight": 0.11513923,
+    "earningsGrowthForTenPercentNetAtFlatMultiple": 0.11737333,
+    "forwardPER": 17.907556,
+    "holdingsDate": "2026-12-08",
+    "holdingsSource": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138E339/holdings/fund?idType=cusip&productType=ETF",
+    "micronWeight": 0.07148656,
+    "sectorClassification": "Invesco Information Technology",
+    "sectorDate": "2026-11-30",
+    "sectorSource": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138E339/weightedHoldings/fund?idType=cusip&productType=ETF&breakdown=sector",
+    "technologyWeight": 0.47461488,
+    "top10SecuritiesWeight": 0.49763203,
+    "valuationDate": "2026-11-30",
+    "valuationSource": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138E339?expand=nav&idType=cusip&variationType=fundCharacteristics&productType=ETF"
+   },
+   "economicHorizonMonths": 60,
+   "entryValue": 125.65,
+   "falsifier": "밸류에이션·산업 노출 변화 시 갱신",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "priceRef": 125.65,
+   "region": "US",
+   "source": "https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-momentum-etf.html",
+   "status": "LIVE_ETF_ILLUSTRATIVE_RANGE",
+   "thesis": "11/30 운용사 선행 PER 17.91배, IT 47.46%. 12/08 Apple·Micron 합 18.66%. 현재 보유의 이익과 정기 교체로 생기는 노출 변동을 함께 본다."
+  },
+  "SPY": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      7.582717,
+      7.582717,
+      7.582717
+     ],
+     "growth": 0.06,
+     "multipleRelative": 1,
+     "terminal_equity": 862.7243497600001
+    },
+    "bear": {
+     "cash_distributions": [
+      7.582717,
+      7.582717,
+      7.582717
+     ],
+     "growth": -0.02,
+     "multipleRelative": 0.8461131676361713,
+     "terminal_equity": 576.8476675790587
+    },
+    "bull": {
+     "cash_distributions": [
+      7.582717,
+      7.582717,
+      7.582717
+     ],
+     "growth": 0.1,
+     "multipleRelative": 1.110523532522475,
+     "terminal_equity": 1070.6814574299317
+    }
+   },
+   "disclosedFundMetrics": {
+    "appleWeight": 0.0824,
+    "earningsGrowthForTenPercentNetAtFlatMultiple": 0.11572243,
+    "forwardPER": 18.91,
+    "holdingsDate": "2026-12-08",
+    "issuerWeightedEstimatedEpsGrowthThreeToFiveYears": 0.2064,
+    "sectorClassification": "SSGA Information Technology",
+    "sectorDate": "2026-12-08",
+    "technologyWeight": 0.3443,
+    "valuationDate": "2026-12-08"
+   },
+   "economicHorizonMonths": 60,
+   "entryValue": 724.36,
+   "falsifier": "밸류에이션·산업 노출 변화 시 갱신",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "priceRef": 724.36,
+   "region": "US",
+   "source": "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy",
+   "status": "LIVE_ETF_ILLUSTRATIVE_RANGE",
+   "thesis": "12/08 운용사 FY1 PER 18.91배, 정보기술 34.43%, Apple 8.24%, 연간 관측 분배금 $7.58."
+  },
+  "TGT": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      2.1,
+      2.1,
+      2.1
+     ],
+     "exitMultiple": 15,
+     "growth": 0.038,
+     "normalCash": 4.3,
+     "terminal_equity": 72.135953244
+    },
+    "bear": {
+     "cash_distributions": [
+      1.8,
+      1.8,
+      1.8
+     ],
+     "exitMultiple": 10,
+     "growth": -0.04,
+     "normalCash": 2.9,
+     "terminal_equity": 25.657343999999995
+    },
+    "bull": {
+     "cash_distributions": [
+      2.5,
+      2.5,
+      2.5
+     ],
+     "exitMultiple": 18,
+     "growth": 0.07,
+     "normalCash": 6,
+     "terminal_equity": 132.304644
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 78.63225470152,
+   "falsifier": "동일점 매출과 할인 후 마진 회복이 재고·점포 자본 증가를 상쇄해야 함.",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-11-25",
+    "priceSession": "2026-12-08",
+    "reportAccession": "0000027419-26-000053",
+    "reportEnd": "2026-10-31",
+    "sharesDate": "2026-11-18"
+   },
+   "priceRef": 173.68,
+   "region": "US",
+   "source": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/0000027419-26-000053-index.html",
+   "status": "SCREENED",
+   "thesis": "9M OP +43.6%, 기존 점포 회복과 온라인. CAPEX·SBC 차감 후행 $3.83bn. 10월 말 재고 $16.1bn."
+  },
+  "TXN": {
+   "cases": {
+    "base": {
+     "cash_distributions": [
+      5.2,
+      5.2,
+      5.2
+     ],
+     "exitMultiple": 23,
+     "growth": 0.075,
+     "normalCash": 6.6,
+     "terminal_equity": 188.58066562499997
+    },
+    "bear": {
+     "cash_distributions": [
+      4.8,
+      4.8,
+      4.8
+     ],
+     "exitMultiple": 16,
+     "growth": 0.0,
+     "normalCash": 4,
+     "terminal_equity": 64.0
+    },
+    "bull": {
+     "cash_distributions": [
+      5.7,
+      5.7,
+      5.7
+     ],
+     "exitMultiple": 27,
+     "growth": 0.092,
+     "normalCash": 9,
+     "terminal_equity": 316.4274771840001
+    }
+   },
+   "economicHorizonMonths": 24,
+   "entryValue": 252.35594816972,
+   "falsifier": "장기 가동률과 유지·재투자 이후 현금이 2026 수준을 넘겨야 함.",
+   "gainTax": 0.22,
+   "incomeTax": 0.15,
+   "months": 36,
+   "observed": {
+    "disclosed": "2026-10-23",
+    "priceSession": "2026-12-08",
+    "reportAccession": "0000097476-26-000169",
+    "reportEnd": "2026-09-30",
+    "sharesDate": "2026-10-14"
+   },
+   "priceRef": 276.17,
+   "region": "US",
+   "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000169/0000097476-26-000169-index.html",
+   "status": "SCREENED",
+   "thesis": "아날로그 설비투자에서 회수로 전환. 9M PPE 투자 $4.54bn→$1.65bn, 후행 SBC 차감 6.91bn."
+  }
+ },
+ "months": 36,
+ "schema": "codex-compare-cases-v1",
+ "taxBasis": "KR resident retail research illustration, disclosed dividend taxes and conservative USD gains tax 22% without deduction or netting, constant FX unless specified."
+}

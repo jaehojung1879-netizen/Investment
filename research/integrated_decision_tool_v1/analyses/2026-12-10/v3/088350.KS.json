@@ -1,0 +1,598 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "신계약 CSM 9M 2조860억원(+40%) → 보유 CSM 9.41조원(반기 대비 +5.4%) → 보험손익(별도) 9M 3,851억원(+176%) → 연결 순이익 9M 8,656억원, 지배주주 약 6,680억원 → [끊김] 해약환급금준비금(법정준비금, 1Q26 7.11조원으로 이익잉여금의 약 97%) 때문에 배당가능이익이 거의 없다 → 2024·2025사업연도 배당 0원. 이익이 주주 현금까지 이어지지 않고, 자회사 인수(애큐온 4,400억원)와 자본 방어(후순위채 약 7,800억원)에 쓰인다.",
+  "changesVsPrior": "이전 판단 없음(priorThesis null, priorDecision GROUP_ONLY). 첫 분석이며, 결론은 ETF 경유 보유를 유지하고 직접 비중을 두지 않는 것이다.",
+  "cluster": "KR_LIFE_INSURANCE",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "3Q26 연결 자본총계 중 지배주주지분과 BPS, 유통주식수(자사주 13.49%)를 분기보고서(DART)로 확인",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "3Q26 별도 순손실(-2,170억원)과 일회성 투자손실 4,303억원 구성을 회사 IR 자료 원문으로 확인(언론 간 -390억원/-2,170억원 혼재는 연결/별도 차이로 판단)",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-12-31",
+    "text": "해약환급금준비금 제도 개선 확정과 배당가능이익 회복",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "기업가치 제고계획에 배당·소각 수치 포함",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "애큐온캐피탈 인수 승인·종결과 연결 후 K-ICS·기본자본비율",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 4.03,
+   "metric": "지배주주 순이익/주 (발행주식 868.53백만주 기준, 자사주 미차감)",
+   "metricPeriod": "NTM ≈ FY2027",
+   "metricValue": 979,
+   "requiredToMatchEtf": "metricValue는 분석가 추정이다(FY2027 지배주주 순이익 약 8,500억원 가정). 근거는 9M26 지배 6,680억원에 3Q 일회성 투자손실 4,303억원(세전)을 일부 가산한 것이다. 기준 배수 4.0배를 유지하고 배당이 0이면, 24개월 뒤 KODEX 200과 같은 수익 R을 내기 위해 FY2029 지배 EPS가 3,945×(1+R)/4.0이어야 한다. 예: R=15%(가정치)이면 EPS 약 1,134원, 지배 순이익 약 9,850억원이 필요하다. 이는 일회성 손실이 없는 해의 상단이다. 또는 배당 재개로 배수가 5배 이상으로 재평가돼야 한다. 연결 자본(비지배 포함) 기준 P/B는 약 0.19배(B/M 5.45)다."
+  },
+  "currentState": "3Q26 단독으로 연결 순손실 389억원, 별도 순손실 2,170억원을 냈다. 별도 영업손실은 3,623억원, 투자손실은 4,621억원이다. 본업(보험손익, 신계약 CSM 분기 7,859억원으로 3분기 연속 증가)은 개선됐다. K-ICS는 171%(잠정, +3.0%p)지만 기본자본비율은 6월 말 56.8%에서 하락할 것으로 회사가 예고했다. 애큐온캐피탈 지분 50.5%를 4,400억원에 인수하기로 했다(2026-09-30 이사회, 승인 대기). 연결 시 K-ICS 약 -5%p로 추정되며, 12월 후순위채로 상쇄할 것으로 증권사가 전망한다. 해약환급금준비금 제도 개선은 2026-12-09 기준 미확정이다. 기업가치 제고계획은 2027년 상반기에 발표 예정이다.",
+  "cyclePosition": "MID",
+  "dilutionAndReinvestment": "신주 희석은 확인된 것이 없다. 자사주는 13.49%(언론, 미검증)이고 소각 미정이므로 주당 지표는 발행주식 기준으로 보수적으로 계산했다. 재투자 부담이 크다: 애큐온캐피탈 인수 4,400억원, 한화투자증권 자본 투입 보도(규모 2.5조·5조원으로 보도가 엇갈려 미확정), 기본자본비율 대응 공동재보험, 후순위채 약 7,800억원(이자비용과 레버리지 증가). 신계약 CSM 성장은 초기 손실·사업비를 동반한다. 이익이 자본 유지와 인수에 흡수되는 구조다.",
+  "discovery": {
+   "routes": [
+    "KR_VALUE",
+    "KR_MOMENTUM"
+   ],
+   "whyDiscovered": "VALUE: B/M 5.45(P/B 약 0.18~0.19)로 시장·업종 백분위 100%다. 그러나 장부는 IFRS17 아래 연결 자본(비지배지분 포함)이고, 상당 부분이 배당 불가능한 해약환급금준비금(1Q26 7.11조원, 이익잉여금의 약 97%)이며, AOCI 금리 민감 항목도 섞여 있다. 따라서 B/M은 '주주가 꺼낼 수 있는 가치'가 아니다. ROE 5.1%는 3Q 일회성 투자손실(4,303억원)을 포함한다. MOMENTUM: 12-1 수익률 +36.7%는 상반기 이익 급증(연결 +95%)을 반영한다. 3Q 손실 뒤 11월 24일 3,520원까지 하락했다가 현재 3,945원이다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장과의 차이가 생길 곳은 이익 수준이 아니라 이익의 분배 가능성이다. 해약환급금준비금 완화(대량해지율 하향, 음의 부채 0 처리 등)가 확정되면 배당가능이익이 생긴다. 회사는 보장성 25%·저축성 35% 가정이면 충분하다고 말했다. 그러면 배수 재평가 여지가 있다. 그러나 금융위는 '정해진 바 없다'는 입장이고, 증권사는 본격 논의 시점을 2027년 중순 이후로 본다. 이 사건이 오기 전까지 이 격차는 닫힐 근거가 없다.",
+  "falsifiers": [
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "K-ICS 비율(경과조치 후)",
+    "observed": 171.0,
+    "observedDisclosedOn": "2026-11-12",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "한화생명 분기 실적발표/공시",
+    "threshold": 155,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "분기 신계약 CSM",
+    "observed": 7859,
+    "observedDisclosedOn": "2026-11-12",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "한화생명 분기 실적발표",
+    "threshold": 5000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "억원"
+   },
+   {
+    "checkAt": "2027-02 (FY2026)",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "연간 지배주주 순이익",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "사업보고서/연간 실적발표",
+    "threshold": 6000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "억원"
+   },
+   {
+    "checkAt": "매 분기 실적",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "보유계약 CSM 잔액",
+    "observed": 94144,
+    "observedDisclosedOn": "2026-11-12",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "한화생명 분기 실적발표",
+    "threshold": 90000,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "억원"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "제도 개선 논의가 본격화될 수 있는 시점이다. 배수 유지면 수익은 이익 증가분(한 자릿수) 정도다.",
+   "24": "적정 기간이다. 기준 시나리오 +5% 수준으로 ETF 대비 열위 가능성이 크다. 초과 수익은 배당 재개라는 미래 사건에 달려 있다.",
+   "36": "제도 개선이 이뤄졌다면 분배가 누적된다. 그렇지 않으면 장부가 증가가 주가로 전환되지 않는 상태가 계속된다.",
+   "6": "FY2026 실적(2027년 2월)과 제고계획(상반기)이 이벤트다. 3Q 일회성 손실이 사라지면 이익 회복은 보이겠지만 배당 정책이 없으면 재평가는 제한적이다.",
+   "60": "IFRS17 아래에서 CSM이 누적되며 장부는 성장하지만, 할인율·기본자본 규제 강화와 연속 M&A로 자본이 흡수된 역사를 감안할 때 확신이 낮다."
+  },
+  "industryMethod": "INSURANCE: 지배주주 순이익 forward P/E, P/B(연결 자본) 교차 확인. 그 외 본업 지표: 보험손익(CSM 상각·예실차), 신계약 CSM, 투자손익(일회성 분리), K-ICS·기본자본비율, 배당가능이익(해약환급금준비금 차감 후)",
+  "industryStructure": "국내 생보 3강(삼성·한화·교보) 과점이다. 보장성 판매 경쟁은 GA 채널 수수료 경쟁으로 치열하다. 기본자본비율 규제가 2027년 시행되고 할인율 현실화가 진행 중이어서 자본 제약이 커지는 구조다. 국내 상장 보험사 대다수가 IFRS17 전환 뒤 해약환급금준비금 때문에 배당하지 못하고 있다(삼성생명·삼성화재·DB손보·코리안리 제외).",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "보험사이므로 OCF/P(0.75)는 쓰지 않고 B/M과 지배 P/E로 평가했다. scope에 따라 '이익이 주주에게 도달하는가'를 확인했고, 배당가능이익이 막혀 value trap 조건(저가격 + 주주 현금 없음)에 해당한다. 그 결과 B/M 백분위 1위를 매수 근거로 쓰지 않았다. 기준 시나리오 배수를 현재 4.0배로 고정했고(재평가 0), 상태를 OBSERVE로 두었다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "체인 '계약(CSM) → 보험손익 → 이익 → 현금 → 주주'를 점검했다. 마지막 고리(주주)가 끊겨 있다. 이는 failureCondition 'profit that does not reach the shareholder'에 해당한다. 그래서 bull의 배당(200원)을 미래 사건으로만 넣었고, base 분배금은 0으로 두었다. 현재 ROE 5.1%는 일회성 손실을 포함하므로 정상 이익은 FY2029 9,000억원으로 가정했고, 영구 외삽은 하지 않았다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "NOT_DECISIVE",
+    "how": "+36.7%(시장 85백분위)는 상반기 이익 급증이 이미 가격에 반영됐다는 정보다. 3Q 손실 공시 후 하락(3,520원)은 진단 가능한 일회성 원인(환·변액 헤지)으로 설명된다. 근거는 대형주 가중 6~12개월 구현이고 KR은 순투자 검증이 없으므로 판단을 바꾸지 않았다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "업종 내 B/M 백분위 100%라는 순위는 #406이 엣지가 없다고 본 '업종 내 선택'에 해당한다. 보험업 비중 확대의 산업 논거(해약환급금준비금 제도 개선)는 업종 전체 사건이고 아직 미확정이다. 직접 비중을 두지 않고 ETF 경유 비중(0.34%)을 유지하는 판단을 지지한다.",
+    "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "base를 기대수익이 아닌 경로로 서술했다. base 수익 +5.1% 중 배수 확대는 0이다. bull +73.6%는 대부분 재평가(4.0 → 5.5배)와 배당 재개라는 미래 사건이므로 비중 근거로 쓰지 않았다. 언론 간 3Q 손실 수치 불일치(-390억원 연결 / -2,170억원 별도)를 구분해 기록했다. 원문 미확인 사실은 FACT_VERIFICATION 조건으로 남겨 비중 0을 유지했다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "보장성 중심 신계약으로 CSM을 쌓고, 상각해 보험손익을 낸다. 일반계정 운용수익률(9M 3.41%)과 보증이율의 차이로 투자손익을 낸다. 해외 자회사(베트남, 인니 노부은행, 미국 Velocity)와 국내 자회사(한화투자증권, 한화생명금융서비스 등)의 지분이익이 연결이익에 더해진다.",
+  "name": "한화생명",
+  "nextEvent": {
+   "date": "2027-02 (중순 예정, 미확정)",
+   "event": "FY2026 연간 실적·컨퍼런스콜(배당 여부, K-ICS·기본자본비율, 애큐온 진행)"
+  },
+  "peerComparison": "삼성생명과 비교했다(같은 지표: 주주 배당 여부, P/B). 삼성생명은 IFRS17 전환 후에도 배당을 유지한 소수 보험사이고, 삼성전자 등 지분가치가 장부를 지지한다. 한화생명은 2024년부터 무배당이고, 해약환급금준비금이 이익잉여금의 약 97%를 차지한다. 이익이 애큐온 인수·증권 자회사 지원 등 그룹 금융계열 확장에 쓰인다. 본업 성장(신계약 CSM +40%, 보험손익 +176%)은 한화생명이 강하지만, 주주 현금 경로에서 열위다. 그래서 낮은 P/B는 할인이 아니라 정당한 가격일 수 있다. 삼성생명의 현재 배수·배당수익률 수치는 이번 분석에서 primary로 확인하지 못했다.",
+  "priceRef": {
+   "close": 3945.0,
+   "currency": "KRW",
+   "date": "2026-12-10"
+  },
+  "priceRequires": "현재가는 지배이익 약 4배다. 이는 이익이 주주에게 분배되지 않는 상태가 계속된다는 가정을 반영한다. 이익 감소를 가정한 가격이 아니다. 이익 성장 없이 배당도 없으면 주가는 이익 증가분만큼만 오른다.",
+  "risks": [
+   "제도 개선 무산·지연(iM증권 2027년 중순 이후 본격 논의 전망)",
+   "애큐온캐피탈·저축은행 인수 승인 이후 신용비용 증가와 K-ICS 약 -5%p 영향",
+   "한화투자증권 대규모 자본 투입 보도(2.5조/5조원 엇갈림): 실행 시 주주 현금 대신 그룹 금융계열 확장에 자본이 쓰인다",
+   "금리 하락 시 K-ICS·기본자본비율 하락과 할인율 규제 강화",
+   "3Q26처럼 환율·주가 변동으로 인한 변액 헤지·외화 신종자본증권 평가손실의 반복",
+   "최대주주(그룹)와 소수주주의 이해 불일치: 저PBR 상태가 그룹에 유리한 구조라는 비판(예보 주주권 행사 요구)"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "지배 순이익 6,000억원. 금리 하락으로 K-ICS·기본자본비율이 압박받는다. 변액 헤지·환 손실이 반복되고 애큐온 신용비용이 증가한다. 제도 개선 무산으로 배당이 0원이다. 자본 확충(후순위·신종) 추가.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 2418.5,
+    "impliedTotalReturn": -0.387,
+    "metric": "지배주주 EPS (868.53백만주)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 691,
+    "multiple": 3.5,
+    "multipleBasis": "현재 forward 약 4.0배보다 낮다. 무배당이 지속되고 자본 확충 우려가 있어 과거 저점 P/B 0.15~0.2배 수준과 정합한다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "지배 순이익 9,000억원. CSM 상각이 증가하고 투자손익이 정상화되며, 해외·애큐온이 기여한다. 제도 논의는 2027년 중순 이후 본격화되지만 24개월 안에 배당 지급은 없다(가장 가능성 높은 경로).",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 4144.9,
+    "impliedTotalReturn": 0.051,
+    "metric": "지배주주 EPS (868.53백만주)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 1036,
+    "multiple": 4.0,
+    "multipleBasis": "현재 NTM 내재 배수 약 4.03배를 유지한다(재평가 없음).",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "2027년 중 해약환급금준비금 완화가 확정된다. 기업가치 제고계획에 배당 재개와 자사주 소각이 담긴다. FY2027 결산배당 200원이 2028년 봄에 지급된다. 지배 순이익 1.05조원.",
+    "cumulativeDistributionsPerShare": 200,
+    "horizonMonths": 24,
+    "impliedPrice": 6649.5,
+    "impliedTotalReturn": 0.736,
+    "metric": "지배주주 EPS (868.53백만주)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 1209,
+    "multiple": 5.5,
+    "multipleBasis": "배당을 지급하는 생보사(삼성생명 류)로 재평가되는 경우다. 수치 비교는 미검증 가정이다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 0,
+   "basis": "2024·2025사업연도 무배당(2023사업연도 150원, 총 1,127억원). 자사주 소각 시점은 미정. 0은 결측이 아니라 확인된 무배당이다.",
+   "metric": "주당 현금배당",
+   "unit": "KRW/주"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-13",
+    "publisher": "보험저널",
+    "title": "한화생명, 보험손익 176% 급증에도 3분기 적자…'투자손실'이 발목",
+    "url": "https://www.insjournal.co.kr/news/articleView.html?idxno=33903"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-12",
+    "publisher": "비즈워치",
+    "title": "한화생명 3분기 실적(별도 순손실 2,170억원, 일회성 4,303억원)",
+    "url": "https://news.bizwatch.co.kr/article/finance/2026/11/12/0047"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-12",
+    "publisher": "헤럴드경제",
+    "title": "한화생명, 3분기 누적 순익 8656억…전년比 12.6%↑",
+    "url": "https://biz.heraldcorp.com/article/10935996"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-08-12",
+    "publisher": "뉴스웨이",
+    "title": "'호실적' 한화생명, 애큐온 품고 여신 강화···배당 재개엔 '신중모드'",
+    "url": "https://www.newsway.co.kr/news/view?ud=2026081218063105259"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-25",
+    "publisher": "더파워뉴스",
+    "title": "하나증권 \"한화생명, 투자손실 일회성…보험 본업 수익성 개선에 주목\"",
+    "url": "https://www.thepowernews.co.kr/view.php?ud=202611251052402416de3f0aa1be_7"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-09-30",
+    "publisher": "SBS Biz",
+    "title": "한화생명, 애큐온캐피탈 주식 4천400억원에 취득…지분율 50.5%",
+    "url": "https://biz.sbs.co.kr/amp/article/20000337625"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": true,
+    "published": "2026-08",
+    "publisher": "금융위원회",
+    "title": "금융위원회 보도설명자료(해약환급금준비금 제도개선 '정해진 바 없음')",
+    "url": "https://www.fsc.go.kr/no010102/87490"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "네이트 뉴스",
+    "title": "\"해약준비금 제도 개편 긴 호흡으로 접근 필요\"",
+    "url": "https://m.news.nate.com/view/20261209n06958"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-09-03",
+    "publisher": "네이트 뉴스",
+    "title": "한화생명 이익잉여금 7.5조 쌓아도 '배당 재개' 불투명",
+    "url": "https://news.nate.com/view/20260903n30448"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-07-22",
+    "publisher": "신한금융그룹",
+    "title": "코스피 12개월 선행 PER 관련 분석",
+    "url": "https://shinhangroup.com/kr/archive/insight/extend/detail/33215"
+   }
+  ],
+  "status": "OBSERVE",
+  "strengtheners": [
+   "금융위·금감원이 해약환급금준비금 완화(대량해지율 하향 등)를 확정하는 경우",
+   "기업가치 제고계획(2027년 상반기)에 배당 재개 시점·성향, 자사주 13.49% 소각이 수치로 담기는 경우",
+   "변액 헤지 개선으로 분기 투자손익 변동성이 축소되는 것이 2개 분기 연속 확인되는 경우",
+   "기본자본비율이 규제 시행 후에도 충분한 여유를 보이는 경우"
+  ],
+  "structuralVsCyclical": "구조적 요인: 배당가능이익이 해약환급금준비금에 묶여 있고 기본자본 규제가 있다. 이는 경기가 아니라 제도 문제다. 경기·시장 요인: 금리(할인율·K-ICS), 환율(해외 신종자본증권 외화평가), 주가(변액보증 헤지 미스매칭). 3Q26 투자손실 4,303억원은 일회성 시장요인 성격이다(환 1,836억원, 변액 헤지 2,467억원).",
+  "ticker": "088350.KS",
+  "uncertainty": "회사 IR 원문과 DART 분기보고서를 직접 읽지 못했다(접속 실패). 핵심 수치는 복수 언론의 일치로만 확인했다. 지배주주 자본·BPS는 미확인이다: 패킷 B/M 5.45는 비지배지분을 포함한 연결 자본 약 18.2조원으로 추정되고, 증권사 2026E BPS는 17,121원/21,289원으로 엇갈린다. 자사주 비율 13.49%는 미검증이라 주당 지표는 발행주식 기준이다. FY2027~FY2029 지배 순이익은 분석가 추정이다. 하나증권 2026E 4,012억원·2027E 5,551억원은 연결/별도 구분이 기사에 없으나, 9M 지배 6,680억원보다 낮아 별도 기준으로 판단했다. KODEX 200의 12월 forward PER과 기대수익은 미확인이다. 한화투자증권 자본 투입 규모 보도(2.5조/5조원)도 미확정이다.",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "현재 NTM 약 4.0배를 유지하면 24개월 수익은 FY2029 지배 EPS 증가분뿐이다(979 → 1,036원, +5.1%). 배당은 0원이다. 같은 기간 KODEX 200이 지수 배당(연 1~2%대 추정, 미확인)과 이익 성장을 받으면 대체로 이를 넘는 허들이다. 배수 확대 없이는 ETF보다 낫다고 말할 근거가 없다.",
+  "versusAlternatives": "KODEX 200 대비: 지수 forward PER은 2026년 10월 FnGuide 기준 약 5.5배다(메모리 이익 상향 영향, 12월 값 미확인). 한화생명의 약 4배와 이익 배수 기준 차이가 크지 않은데, 지수는 배당이 있고 한화생명은 0원이다. 그룹 비중 0.34%로 ETF에 이미 소폭 담겨 있다. 동종 대비: 삼성생명은 배당을 유지하고 삼성전자 지분이라는 유동 가치가 있다. 한화생명은 같은 저P/B라도 분배 경로가 막혀 있어 열위다. 낮은 B/M 순위는 업종 내 순위일 뿐이다(#406: 업종 내 선택에서 엣지가 없었다)."
+ },
+ "asOf": "2026-12-10",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires; found by the value route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "found by the momentum route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "Korean value candidate: the past edge was industry allocation, not the rank inside the industry",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "industry demand, supply and price cycles move all members together"
+    },
+    "codex": [
+     {
+      "failed": "No arbitrary K4, ETF or semiconductor quota, no fully invested target after unusable quotes, no proof by concentrated realized top winners.",
+      "id": "WRAPPER_AND_LOOK_THROUGH",
+      "liveInputs": [
+       "indirect holdings",
+       "scenario common shocks",
+       "time horizon",
+       "tax lots",
+       "currency",
+       "minimum lot and liquidity"
+      ],
+      "localEvidence": "405–406: equal/cap weighting and sector attribution substantially change answers. 425 K4 cap changes the same-name semiconductor exposure. Execution research shows turnover control alone need not add value.",
+      "netEvidence": "KR active candidate policy is a prospective experiment. IAR actual products retain their own evidence only.",
+      "use": "Compare ETFs, direct holdings, current baskets and cash at the same horizon/tax/cost. Disclose look-through sectors, issuer siblings and linked earnings drivers. Use the incremental return after sale taxes and executable costs versus continuing the prior holding."
+     }
+    ],
+    "decisionUse": "ANALYSIS: #406/#407 attach as counter-evidence when a thesis rests only on an industry rank or rule; the cluster cap limits active weight per economic cluster.",
+    "failureConditions": [
+     "mechanical industry rules (#407)",
+     "ranking value inside an industry (#406)"
+    ],
+    "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION",
+    "information": "which industry a name is in explains more of a long-only book's excess than which name inside the industry",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "#406 (above); #407: independent industry rules 0/7, 2025+ -8.79pp; alpha-mechanism decomposition: KR allocation loss, ETF-relative contains 0"
+    ],
+    "scope": "an industry over- or underweight needs an industry thesis (supply, demand, price, capacity), not a factor rank"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "facts": {
+   "discovery": [
+    {
+     "evidenceLevel": "ACADEMIC",
+     "indPct": 1.0,
+     "meaning": "price low relative to industry-appropriate shareholder earnings: OCF/P for operating companies, book-to-market for banks, insurers and brokers",
+     "metric": "valueMetric",
+     "mktPct": 1.0,
+     "route": "KR_VALUE",
+     "value": 5.4470368504
+    },
+    {
+     "evidenceLevel": "ACADEMIC",
+     "indPct": 0.8182,
+     "meaning": "12-1 price return: information the price already carries",
+     "metric": "ret_12_1",
+     "mktPct": 0.852,
+     "route": "KR_MOMENTUM",
+     "value": 0.3671096346
+    }
+   ],
+   "quantPosition": {
+    "accountingClass": "INSURANCE",
+    "adv60": 15049681619.166666,
+    "bm": 5.4470368504,
+    "close": 3855.0,
+    "ep": 0.2786523192,
+    "filing": {
+     "availableFrom": "2026-11-12",
+     "basis": "CFS",
+     "period": "2026-11014"
+    },
+    "financial": true,
+    "industry": "FINANCIALS",
+    "marketCap": 3348183150000.0,
+    "name": "한화생명",
+    "ocf_me": 0.7525998092,
+    "opChangeToPrice": -0.0374176066,
+    "opGrowth6m": -0.099692601,
+    "ope_be": 0.0620359709,
+    "profitMetric": 0.0511566797,
+    "profitMetricName": "ROE",
+    "ret_12_1": 0.3671096346,
+    "roe": 0.0511566797,
+    "ticker": "088350.KS",
+    "valueMetric": 5.4470368504,
+    "valueMetricName": "B/M"
+   },
+   "verifiedFacts": []
+  },
+  "industryMethod": "INSURANCE",
+  "industryMethodGuide": "underwriting combined ratio, reserve development, investment yield, capital ratio, payout",
+  "lookThrough": {
+   "groupWeight": 0.0034201378360405018
+  },
+  "name": "한화생명",
+  "priceRef": {
+   "close": 3945.0,
+   "currency": "KRW",
+   "date": "2026-12-10",
+   "source": "naver fchart daily"
+  },
+  "priorDecision": {
+   "action": "GROUP_ONLY",
+   "conditions": null,
+   "falsifiers": null,
+   "level": null,
+   "status": null
+  },
+  "priorThesis": null,
+  "region": "KR",
+  "schema": "analysis-packet-v3",
+  "ticker": "088350.KS",
+  "trigger": "new research-selected candidate without analysis"
+ },
+ "packetSha256": "f4ddd7734ea7f6256041fdc40f9ec73fc811fce2c7cac5a01401e7a32597266e",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\n \"ticker\": \"088350.KS\",\n \"name\": \"한화생명\",\n \"asOf\": \"2026-12-10\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-10\", \"close\": 3945.0, \"currency\": \"KRW\"},\n \"industryMethod\": \"INSURANCE: 지배주주 순이익 forward P/E, P/B(연결 자본) 교차 확인. 그 외 본업 지표: 보험손익(CSM 상각·예실차), 신계약 CSM, 투자손익(일회성 분리), K-ICS·기본자본비율, 배당가능이익(해약환급금준비금 차감 후)\",\n \"mechanism\": \"보장성 중심 신계약으로 CSM을 쌓고, 상각해 보험손익을 낸다. 일반계정 운용수익률(9M 3.41%)과 보증이율의 차이로 투자손익을 낸다. 해외 자회사(베트남, 인니 노부은행, 미국 Velocity)와 국내 자회사(한화투자증권, 한화생명금융서비스 등)의 지분이익이 연결이익에 더해진다.\",\n \"chain\": \"신계약 CSM 9M 2조860억원(+40%) → 보유 CSM 9.41조원(반기 대비 +5.4%) → 보험손익(별도) 9M 3,851억원(+176%) → 연결 순이익 9M 8,656억원, 지배주주 약 6,680억원 → [끊김] 해약환급금준비금(법정준비금, 1Q26 7.11조원으로 이익잉여금의 약 97%) 때문에 배당가능이익이 거의 없다 → 2024·2025사업연도 배당 0원. 이익이 주주 현금까지 이어지지 않고, 자회사 인수(애큐온 4,400억원)와 자본 방어(후순위채 약 7,800억원)에 쓰인다.\",\n \"industryStructure\": \"국내 생보 3강(삼성·한화·교보) 과점이다. 보장성 판매 경쟁은 GA 채널 수수료 경쟁으로 치열하다. 기본자본비율 규제가 2027년 시행되고 할인율 현실화가 진행 중이어서 자본 제약이 커지는 구조다. 국내 상장 보험사 대다수가 IFRS17 전환 뒤 해약환급금준비금 때문에 배당하지 못하고 있다(삼성생명·삼성화재·DB손보·코리안리 제외).\",\n \"structuralVsCyclical\": \"구조적 요인: 배당가능이익이 해약환급금준비금에 묶여 있고 기본자본 규제가 있다. 이는 경기가 아니라 제도 문제다. 경기·시장 요인: 금리(할인율·K-ICS), 환율(해외 신종자본증권 외화평가), 주가(변액보증 헤지 미스매칭). 3Q26 투자손실 4,303억원은 일회성 시장요인 성격이다(환 1,836억원, 변액 헤지 2,467억원).\",\n \"currentState\": \"3Q26 단독으로 연결 순손실 389억원, 별도 순손실 2,170억원을 냈다. 별도 영업손실은 3,623억원, 투자손실은 4,621억원이다. 본업(보험손익, 신계약 CSM 분기 7,859억원으로 3분기 연속 증가)은 개선됐다. K-ICS는 171%(잠정, +3.0%p)지만 기본자본비율은 6월 말 56.8%에서 하락할 것으로 회사가 예고했다. 애큐온캐피탈 지분 50.5%를 4,400억원에 인수하기로 했다(2026-09-30 이사회, 승인 대기). 연결 시 K-ICS 약 -5%p로 추정되며, 12월 후순위채로 상쇄할 것으로 증권사가 전망한다. 해약환급금준비금 제도 개선은 2026-12-09 기준 미확정이다. 기업가치 제고계획은 2027년 상반기에 발표 예정이다.\",\n \"shareholderCash\": {\"metric\": \"주당 현금배당\", \"annualValue\": 0, \"unit\": \"KRW/주\", \"basis\": \"2024·2025사업연도 무배당(2023사업연도 150원, 총 1,127억원). 자사주 소각 시점은 미정. 0은 결측이 아니라 확인된 무배당이다.\"},\n \"currentImplied\": {\n  \"metric\": \"지배주주 순이익/주 (발행주식 868.53백만주 기준, 자사주 미차감)\",\n  \"metricPeriod\": \"NTM ≈ FY2027\",\n  \"metricValue\": 979,\n  \"impliedMultiple\": 4.03,\n  \"requiredToMatchEtf\": \"metricValue는 분석가 추정이다(FY2027 지배주주 순이익 약 8,500억원 가정). 근거는 9M26 지배 6,680억원에 3Q 일회성 투자손실 4,303억원(세전)을 일부 가산한 것이다. 기준 배수 4.0배를 유지하고 배당이 0이면, 24개월 뒤 KODEX 200과 같은 수익 R을 내기 위해 FY2029 지배 EPS가 3,945×(1+R)/4.0이어야 한다. 예: R=15%(가정치)이면 EPS 약 1,134원, 지배 순이익 약 9,850억원이 필요하다. 이는 일회성 손실이 없는 해의 상단이다. 또는 배당 재개로 배수가 5배 이상으로 재평가돼야 한다. 연결 자본(비지배 포함) 기준 P/B는 약 0.19배(B/M 5.45)다.\"\n },\n \"priceRequires\": \"현재가는 지배이익 약 4배다. 이는 이익이 주주에게 분배되지 않는 상태가 계속된다는 가정을 반영한다. 이익 감소를 가정한 가격이 아니다. 이익 성장 없이 배당도 없으면 주가는 이익 증가분만큼만 오른다.\",\n \"expectationGap\": \"시장과의 차이가 생길 곳은 이익 수준이 아니라 이익의 분배 가능성이다. 해약환급금준비금 완화(대량해지율 하향, 음의 부채 0 처리 등)가 확정되면 배당가능이익이 생긴다. 회사는 보장성 25%·저축성 35% 가정이면 충분하다고 말했다. 그러면 배수 재평가 여지가 있다. 그러나 금융위는 '정해진 바 없다'는 입장이고, 증권사는 본격 논의 시점을 2027년 중순 이후로 본다. 이 사건이 오기 전까지 이 격차는 닫힐 근거가 없다.\",\n \"cyclePosition\": \"MID\",\n \"dilutionAndReinvestment\": \"신주 희석은 확인된 것이 없다. 자사주는 13.49%(언론, 미검증)이고 소각 미정이므로 주당 지표는 발행주식 기준으로 보수적으로 계산했다. 재투자 부담이 크다: 애큐온캐피탈 인수 4,400억원, 한화투자증권 자본 투입 보도(규모 2.5조·5조원으로 보도가 엇갈려 미확정), 기본자본비율 대응 공동재보험, 후순위채 약 7,800억원(이자비용과 레버리지 증가). 신계약 CSM 성장은 초기 손실·사업비를 동반한다. 이익이 자본 유지와 인수에 흡수되는 구조다.\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 24, \"metric\": \"지배주주 EPS (868.53백만주)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 691, \"multiple\": 3.5, \"multipleBasis\": \"현재 forward 약 4.0배보다 낮다. 무배당이 지속되고 자본 확충 우려가 있어 과거 저점 P/B 0.15~0.2배 수준과 정합한다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 2418.5, \"impliedTotalReturn\": -0.387, \"assumptions\": \"지배 순이익 6,000억원. 금리 하락으로 K-ICS·기본자본비율이 압박받는다. 변액 헤지·환 손실이 반복되고 애큐온 신용비용이 증가한다. 제도 개선 무산으로 배당이 0원이다. 자본 확충(후순위·신종) 추가.\"},\n  {\"name\": \"base\", \"horizonMonths\": 24, \"metric\": \"지배주주 EPS (868.53백만주)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 1036, \"multiple\": 4.0, \"multipleBasis\": \"현재 NTM 내재 배수 약 4.03배를 유지한다(재평가 없음).\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 0, \"impliedPrice\": 4144.9, \"impliedTotalReturn\": 0.051, \"assumptions\": \"지배 순이익 9,000억원. CSM 상각이 증가하고 투자손익이 정상화되며, 해외·애큐온이 기여한다. 제도 논의는 2027년 중순 이후 본격화되지만 24개월 안에 배당 지급은 없다(가장 가능성 높은 경로).\"},\n  {\"name\": \"bull\", \"horizonMonths\": 24, \"metric\": \"지배주주 EPS (868.53백만주)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 1209, \"multiple\": 5.5, \"multipleBasis\": \"배당을 지급하는 생보사(삼성생명 류)로 재평가되는 경우다. 수치 비교는 미검증 가정이다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 200, \"impliedPrice\": 6649.5, \"impliedTotalReturn\": 0.736, \"assumptions\": \"2027년 중 해약환급금준비금 완화가 확정된다. 기업가치 제고계획에 배당 재개와 자사주 소각이 담긴다. FY2027 결산배당 200원이 2028년 봄에 지급된다. 지배 순이익 1.05조원.\"}\n ],\n \"horizonView\": {\n  \"6\": \"FY2026 실적(2027년 2월)과 제고계획(상반기)이 이벤트다. 3Q 일회성 손실이 사라지면 이익 회복은 보이겠지만 배당 정책이 없으면 재평가는 제한적이다.\",\n  \"12\": \"제도 개선 논의가 본격화될 수 있는 시점이다. 배수 유지면 수익은 이익 증가분(한 자릿수) 정도다.\",\n  \"24\": \"적정 기간이다. 기준 시나리오 +5% 수준으로 ETF 대비 열위 가능성이 크다. 초과 수익은 배당 재개라는 미래 사건에 달려 있다.\",\n  \"36\": \"제도 개선이 이뤄졌다면 분배가 누적된다. 그렇지 않으면 장부가 증가가 주가로 전환되지 않는 상태가 계속된다.\",\n  \"60\": \"IFRS17 아래에서 CSM이 누적되며 장부는 성장하지만, 할인율·기본자본 규제 강화와 연속 M&A로 자본이 흡수된 역사를 감안할 때 확신이 낮다.\"\n },\n \"falsifiers\": [\n  {\"id\": \"F1\", \"metric\": \"K-ICS 비율(경과조치 후)\", \"comparator\": \"<\", \"threshold\": 155, \"unit\": \"%\", \"source\": \"한화생명 분기 실적발표/공시\", \"checkAt\": \"매 분기 실적\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 171.0, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-12\"},\n  {\"id\": \"F2\", \"metric\": \"분기 신계약 CSM\", \"comparator\": \"<\", \"threshold\": 5000, \"unit\": \"억원\", \"source\": \"한화생명 분기 실적발표\", \"checkAt\": \"매 분기 실적\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 7859, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-12\"},\n  {\"id\": \"F3\", \"metric\": \"연간 지배주주 순이익\", \"comparator\": \"<\", \"threshold\": 6000, \"unit\": \"억원\", \"source\": \"사업보고서/연간 실적발표\", \"checkAt\": \"2027-02 (FY2026)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F4\", \"metric\": \"보유계약 CSM 잔액\", \"comparator\": \"<\", \"threshold\": 90000, \"unit\": \"억원\", \"source\": \"한화생명 분기 실적발표\", \"checkAt\": \"매 분기 실적\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 94144, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-12\"}\n ],\n \"strengtheners\": [\n  \"금융위·금감원이 해약환급금준비금 완화(대량해지율 하향 등)를 확정하는 경우\",\n  \"기업가치 제고계획(2027년 상반기)에 배당 재개 시점·성향, 자사주 13.49% 소각이 수치로 담기는 경우\",\n  \"변액 헤지 개선으로 분기 투자손익 변동성이 축소되는 것이 2개 분기 연속 확인되는 경우\",\n  \"기본자본비율이 규제 시행 후에도 충분한 여유를 보이는 경우\"\n ],\n \"risks\": [\n  \"제도 개선 무산·지연(iM증권 2027년 중순 이후 본격 논의 전망)\",\n  \"애큐온캐피탈·저축은행 인수 승인 이후 신용비용 증가와 K-ICS 약 -5%p 영향\",\n  \"한화투자증권 대규모 자본 투입 보도(2.5조/5조원 엇갈림): 실행 시 주주 현금 대신 그룹 금융계열 확장에 자본이 쓰인다\",\n  \"금리 하락 시 K-ICS·기본자본비율 하락과 할인율 규제 강화\",\n  \"3Q26처럼 환율·주가 변동으로 인한 변액 헤지·외화 신종자본증권 평가손실의 반복\",\n  \"최대주주(그룹)와 소수주주의 이해 불일치: 저PBR 상태가 그룹에 유리한 구조라는 비판(예보 주주권 행사 요구)\"\n ],\n \"versusAlternatives\": \"KODEX 200 대비: 지수 forward PER은 2026년 10월 FnGuide 기준 약 5.5배다(메모리 이익 상향 영향, 12월 값 미확인). 한화생명의 약 4배와 이익 배수 기준 차이가 크지 않은데, 지수는 배당이 있고 한화생명은 0원이다. 그룹 비중 0.34%로 ETF에 이미 소폭 담겨 있다. 동종 대비: 삼성생명은 배당을 유지하고 삼성전자 지분이라는 유동 가치가 있다. 한화생명은 같은 저P/B라도 분배 경로가 막혀 있어 열위다. 낮은 B/M 순위는 업종 내 순위일 뿐이다(#406: 업종 내 선택에서 엣지가 없었다).\",\n \"status\": \"OBSERVE\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\"text\": \"3Q26 연결 자본총계 중 지배주주지분과 BPS, 유통주식수(자사주 13.49%)를 분기보고서(DART)로 확인\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2026-12-31\"},\n  {\"text\": \"3Q26 별도 순손실(-2,170억원)과 일회성 투자손실 4,303억원 구성을 회사 IR 자료 원문으로 확인(언론 간 -390억원/-2,170억원 혼재는 연결/별도 차이로 판단)\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2026-12-31\"},\n  {\"text\": \"해약환급금준비금 제도 개선 확정과 배당가능이익 회복\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-12-31\"},\n  {\"text\": \"기업가치 제고계획에 배당·소각 수치 포함\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-06-30\"},\n  {\"text\": \"애큐온캐피탈 인수 승인·종결과 연결 후 K-ICS·기본자본비율\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-06-30\"}\n ],\n \"cluster\": \"KR_LIFE_INSURANCE\",\n \"horizon\": \"24M\",\n \"validUntil\": \"2027-02-28\",\n \"nextEvent\": {\"date\": \"2027-02 (중순 예정, 미확정)\", \"event\": \"FY2026 연간 실적·컨퍼런스콜(배당 여부, K-ICS·기본자본비율, 애큐온 진행)\"},\n \"sources\": [\n  {\"title\": \"한화생명, 보험손익 176% 급증에도 3분기 적자…'투자손실'이 발목\", \"url\": \"https://www.insjournal.co.kr/news/articleView.html?idxno=33903\", \"publisher\": \"보험저널\", \"published\": \"2026-11-13\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"한화생명 3분기 실적(별도 순손실 2,170억원, 일회성 4,303억원)\", \"url\": \"https://news.bizwatch.co.kr/article/finance/2026/11/12/0047\", \"publisher\": \"비즈워치\", \"published\": \"2026-11-12\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"한화생명, 3분기 누적 순익 8656억…전년比 12.6%↑\", \"url\": \"https://biz.heraldcorp.com/article/10935996\", \"publisher\": \"헤럴드경제\", \"published\": \"2026-11-12\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"'호실적' 한화생명, 애큐온 품고 여신 강화···배당 재개엔 '신중모드'\", \"url\": \"https://www.newsway.co.kr/news/view?ud=2026081218063105259\", \"publisher\": \"뉴스웨이\", \"published\": \"2026-08-12\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"하나증권 \\\"한화생명, 투자손실 일회성…보험 본업 수익성 개선에 주목\\\"\", \"url\": \"https://www.thepowernews.co.kr/view.php?ud=202611251052402416de3f0aa1be_7\", \"publisher\": \"더파워뉴스\", \"published\": \"2026-11-25\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"한화생명, 애큐온캐피탈 주식 4천400억원에 취득…지분율 50.5%\", \"url\": \"https://biz.sbs.co.kr/amp/article/20000337625\", \"publisher\": \"SBS Biz\", \"published\": \"2026-09-30\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"금융위원회 보도설명자료(해약환급금준비금 제도개선 '정해진 바 없음')\", \"url\": \"https://www.fsc.go.kr/no010102/87490\", \"publisher\": \"금융위원회\", \"published\": \"2026-08\", \"accessed\": \"2026-12-10\", \"primary\": true},\n  {\"title\": \"\\\"해약준비금 제도 개편 긴 호흡으로 접근 필요\\\"\", \"url\": \"https://m.news.nate.com/view/20261209n06958\", \"publisher\": \"네이트 뉴스\", \"published\": \"2026-12-09\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"한화생명 이익잉여금 7.5조 쌓아도 '배당 재개' 불투명\", \"url\": \"https://news.nate.com/view/20260903n30448\", \"publisher\": \"네이트 뉴스\", \"published\": \"2026-09-03\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"코스피 12개월 선행 PER 관련 분석\", \"url\": \"https://shinhangroup.com/kr/archive/insight/extend/detail/33215\", \"publisher\": \"신한금융그룹\", \"published\": \"2026-07-22\", \"accessed\": \"2026-12-10\", \"primary\": false}\n ],\n \"uncertainty\": \"회사 IR 원문과 DART 분기보고서를 직접 읽지 못했다(접속 실패). 핵심 수치는 복수 언론의 일치로만 확인했다. 지배주주 자본·BPS는 미확인이다: 패킷 B/M 5.45는 비지배지분을 포함한 연결 자본 약 18.2조원으로 추정되고, 증권사 2026E BPS는 17,121원/21,289원으로 엇갈린다. 자사주 비율 13.49%는 미검증이라 주당 지표는 발행주식 기준이다. FY2027~FY2029 지배 순이익은 분석가 추정이다. 하나증권 2026E 4,012억원·2027E 5,551억원은 연결/별도 구분이 기사에 없으나, 9M 지배 6,680억원보다 낮아 별도 기준으로 판단했다. KODEX 200의 12월 forward PER과 기대수익은 미확인이다. 한화투자증권 자본 투입 규모 보도(2.5조/5조원)도 미확정이다.\",\n \"changesVsPrior\": \"이전 판단 없음(priorThesis null, priorDecision GROUP_ONLY). 첫 분석이며, 결론은 ETF 경유 보유를 유지하고 직접 비중을 두지 않는 것이다.\",\n \"discovery\": {\n  \"routes\": [\"KR_VALUE\", \"KR_MOMENTUM\"],\n  \"whyDiscovered\": \"VALUE: B/M 5.45(P/B 약 0.18~0.19)로 시장·업종 백분위 100%다. 그러나 장부는 IFRS17 아래 연결 자본(비지배지분 포함)이고, 상당 부분이 배당 불가능한 해약환급금준비금(1Q26 7.11조원, 이익잉여금의 약 97%)이며, AOCI 금리 민감 항목도 섞여 있다. 따라서 B/M은 '주주가 꺼낼 수 있는 가치'가 아니다. ROE 5.1%는 3Q 일회성 투자손실(4,303억원)을 포함한다. MOMENTUM: 12-1 수익률 +36.7%는 상반기 이익 급증(연결 +95%)을 반영한다. 3Q 손실 뒤 11월 24일 3,520원까지 하락했다가 현재 3,945원이다.\"\n },\n \"knowledgeApplied\": [\n  {\"id\": \"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"보험사이므로 OCF/P(0.75)는 쓰지 않고 B/M과 지배 P/E로 평가했다. scope에 따라 '이익이 주주에게 도달하는가'를 확인했고, 배당가능이익이 막혀 value trap 조건(저가격 + 주주 현금 없음)에 해당한다. 그 결과 B/M 백분위 1위를 매수 근거로 쓰지 않았다. 기준 시나리오 배수를 현재 4.0배로 고정했고(재평가 0), 상태를 OBSERVE로 두었다.\"},\n  {\"id\": \"PROFITABILITY_LEVEL_AND_PERSISTENCE\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"체인 '계약(CSM) → 보험손익 → 이익 → 현금 → 주주'를 점검했다. 마지막 고리(주주)가 끊겨 있다. 이는 failureCondition 'profit that does not reach the shareholder'에 해당한다. 그래서 bull의 배당(200원)을 미래 사건으로만 넣었고, base 분배금은 0으로 두었다. 현재 ROE 5.1%는 일회성 손실을 포함하므로 정상 이익은 FY2029 9,000억원으로 가정했고, 영구 외삽은 하지 않았다.\"},\n  {\"id\": \"PRICE_MOMENTUM_12_1\", \"effect\": \"NOT_DECISIVE\", \"how\": \"+36.7%(시장 85백분위)는 상반기 이익 급증이 이미 가격에 반영됐다는 정보다. 3Q 손실 공시 후 하락(3,520원)은 진단 가능한 일회성 원인(환·변액 헤지)으로 설명된다. 근거는 대형주 가중 6~12개월 구현이고 KR은 순투자 검증이 없으므로 판단을 바꾸지 않았다.\"},\n  {\"id\": \"INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION\", \"effect\": \"CONFIRMED\", \"how\": \"업종 내 B/M 백분위 100%라는 순위는 #406이 엣지가 없다고 본 '업종 내 선택'에 해당한다. 보험업 비중 확대의 산업 논거(해약환급금준비금 제도 개선)는 업종 전체 사건이고 아직 미확정이다. 직접 비중을 두지 않고 ETF 경유 비중(0.34%)을 유지하는 판단을 지지한다.\"},\n  {\"id\": \"SCENARIO_VALUATION_BY_AGENT\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"base를 기대수익이 아닌 경로로 서술했다. base 수익 +5.1% 중 배수 확대는 0이다. bull +73.6%는 대부분 재평가(4.0 → 5.5배)와 배당 재개라는 미래 사건이므로 비중 근거로 쓰지 않았다. 언론 간 3Q 손실 수치 불일치(-390억원 연결 / -2,170억원 별도)를 구분해 기록했다. 원문 미확인 사실은 FACT_VERIFICATION 조건으로 남겨 비중 0을 유지했다.\"}\n ],\n \"valueWithoutRerating\": \"현재 NTM 약 4.0배를 유지하면 24개월 수익은 FY2029 지배 EPS 증가분뿐이다(979 → 1,036원, +5.1%). 배당은 0원이다. 같은 기간 KODEX 200이 지수 배당(연 1~2%대 추정, 미확인)과 이익 성장을 받으면 대체로 이를 넘는 허들이다. 배수 확대 없이는 ETF보다 낫다고 말할 근거가 없다.\",\n \"peerComparison\": \"삼성생명과 비교했다(같은 지표: 주주 배당 여부, P/B). 삼성생명은 IFRS17 전환 후에도 배당을 유지한 소수 보험사이고, 삼성전자 등 지분가치가 장부를 지지한다. 한화생명은 2024년부터 무배당이고, 해약환급금준비금이 이익잉여금의 약 97%를 차지한다. 이익이 애큐온 인수·증권 자회사 지원 등 그룹 금융계열 확장에 쓰인다. 본업 성장(신계약 CSM +40%, 보험손익 +176%)은 한화생명이 강하지만, 주주 현금 경로에서 열위다. 그래서 낮은 P/B는 할인이 아니라 정당한 가격일 수 있다. 삼성생명의 현재 배수·배당수익률 수치는 이번 분석에서 primary로 확인하지 못했다.\"\n}",
+ "rawResponseSha256": "c62c9a31863965c0631b1c52588c29cf68d9b7141a3fc2c677204aba72d28377",
+ "runner": "claude-cli headless, web tools only, turns=18, reportedCostUsd=0.7399267",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-10T22:31:13+00:00",
+ "ticker": "088350.KS",
+ "valid": true
+}

@@ -1,0 +1,72 @@
+{
+ "ablationAccountingLegBlock": {
+  "block": 6,
+  "ci95": [
+   -0.002806954792890359,
+   -8.691379476341036e-05
+  ],
+  "draws": 2000,
+  "mean": -0.0013493122028989774
+ },
+ "evidenceClass": "SYNTHETIC_MECHANICS_CHECK_NOT_EVIDENCE",
+ "metrics": {
+  "BENCHMARK_KOSPI200_PROXY": {
+   "cagr": 0.060591803143720036,
+   "costDragPerYear": 0.0022753446706808493,
+   "effectiveNMean": 29.34284842248886,
+   "maxWeightMean": 0.10377067883892287,
+   "mdd": -0.0339547215635585,
+   "months": 47,
+   "sharpeRf0": 1.238327601464282,
+   "sortinoRf0": 2.1508095792634103,
+   "turnoverOneWayPerYear": 0.4608668952102914,
+   "vol": 0.048547780807592505
+  },
+  "INTEGRATED_K4_LEG_BLOCK": {
+   "cagr": 0.06710649361940524,
+   "costDragPerYear": 0.02466707166527347,
+   "effectiveNMean": 17.282741098379113,
+   "excessCagr": 0.006514690475685203,
+   "maxWeightMean": 0.1481748994805531,
+   "mdd": -0.05523402934383548,
+   "months": 47,
+   "pairedMonthlyDiff": {
+    "block": 6,
+    "ci95": [
+     -0.0033285080684082803,
+     0.003948493003656533
+    ],
+    "draws": 2000,
+    "mean": 0.0005589413733456412
+   },
+   "rolling12mWinRate": 0.6666666666666666,
+   "sharpeRf0": 1.1316246763195816,
+   "sortinoRf0": 1.7951476405953384,
+   "turnoverOneWayPerYear": 5.668245266045784,
+   "vol": 0.05905257709770488
+  },
+  "QUANT_ONLY_K4": {
+   "cagr": 0.08480758373795805,
+   "costDragPerYear": 0.023441074234552783,
+   "effectiveNMean": 20.52358841699896,
+   "excessCagr": 0.024215780594238012,
+   "maxWeightMean": 0.1297782409967101,
+   "mdd": -0.04884490183300605,
+   "months": 47,
+   "pairedMonthlyDiff": {
+    "block": 6,
+    "ci95": [
+     -0.001461193877395352,
+     0.005255997905923865
+    ],
+    "draws": 2000,
+    "mean": 0.0019082535762446186
+   },
+   "rolling12mWinRate": 0.6944444444444444,
+   "sharpeRf0": 1.5819839897296646,
+   "sortinoRf0": 3.000063006459244,
+   "turnoverOneWayPerYear": 5.383129584482833,
+   "vol": 0.052476573984166185
+  }
+ }
+}

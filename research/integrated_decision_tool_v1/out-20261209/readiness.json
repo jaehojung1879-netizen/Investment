@@ -1,0 +1,102 @@
+{
+ "blockers": [
+  "KR 22 terminated securities: TERMINATION_TYPE_UNRESOLVED (a path holding one is BLOCKED, never zero-filled)",
+  "KODEX distribution double count in replay-v16: use the official series",
+  "#415 KR date gap: not filled, not retried; affected months are reported as gaps",
+  "build.py uses NYSE breakpoints of 2026-09 and USDKRW of 2026-11-23: historical vintages needed",
+  "#424 missing 12-1 for non-members: now UNKNOWN unless a price directory is supplied (never 0)",
+  "#424 US review queue absent: fixed (decide.py builds a US queue)",
+  "Codex #423: US financial period mismatch 95/100, 9 missing, 58 price blanks: US_VALUE_PROFIT book quarantined (development only, not used for decisions)"
+ ],
+ "cells": {
+  "AI_LAYER_HISTORICAL": {
+   "status": "NOT_TESTED",
+   "why": "no rights-cleared point-in-time document corpus; a current model can know later history and a past-dated prompt does not establish PIT; current judgments are never projected backward"
+  },
+  "AI_LAYER_PROSPECTIVE": {
+   "paths": [
+    "QUANT_ONLY",
+    "INTEGRATED",
+    "AI_ONLY"
+   ],
+   "recording": "automatic ledger recording requires separate owner approval",
+   "status": "SHADOW_SNAPSHOT_PREPARED"
+  },
+  "KR_A_PRIMARY": {
+   "policy": "INTEGRATED_K4_LEG_BLOCK",
+   "status": "NOT_READY",
+   "vs": "KODEX 200 official TR",
+   "why": [
+    "return basis decision",
+    "22 terminated names without consideration",
+    "historical NYSE breakpoints and USDKRW vintages for build.py"
+   ]
+  },
+  "KR_B_ABLATION_ECONOMIC_LAYER": {
+   "policy": "INTEGRATED_K4_LEG_BLOCK",
+   "status": "NOT_READY",
+   "vs": "QUANT_ONLY_K4",
+   "why": [
+    "same as KR_A"
+   ]
+  },
+  "KR_C_SAME_EXPOSURE": {
+   "status": "NOT_APPLICABLE",
+   "why": "the policy has no market timing; both paths are fully invested every month"
+  },
+  "KR_D_ATTRIBUTION": {
+   "status": "DESCRIPTIVE_IF_KR_A_RUNS",
+   "what": "industry allocation vs within-industry selection (#406 method), Samsung+Hynix weight, cost x2"
+  },
+  "US_DIRECT_STOCKS": {
+   "status": "NOT_READY",
+   "why": [
+    "no US daily price ledger on signal-history",
+    "212 of 324 departed S&P identities unpriced (v2.27)"
+   ]
+  },
+  "US_ETF": {
+   "cite": "research/iar_etf_v1 (#403)",
+   "status": "NO_NEW_RUN"
+  }
+ },
+ "checks": {
+  "kr_fundamentals": {
+   "files": 15,
+   "years": [
+    2015,
+    2026
+   ]
+  },
+  "kr_prices": {
+   "basis": "KRX as-traded bars, no distributions (price return only)",
+   "files": 16,
+   "years": [
+    2013,
+    2026
+   ]
+  },
+  "kr_terminal_consideration": {
+   "rule": "a path holding an unresolved terminated name is BLOCKED, never zero-filled",
+   "status": "PARTIALLY_REPAIRED"
+  },
+  "kr_universe_monthly": {
+   "files": 16,
+   "years": [
+    2013,
+    2026
+   ]
+  },
+  "replay_v16_ledger": {
+   "basis": "as-traded close with forward-accumulated partial distributions",
+   "files": 339
+  },
+  "us_price_ledger": {
+   "files": 0,
+   "note": "no US daily price ledger on signal-history"
+  }
+ },
+ "readValues": "NONE (file listings and committed status fields only)",
+ "ref": "origin/signal-history",
+ "refCommit": "1a7506933b8aefa2c06bd25232c45efaac19c458"
+}

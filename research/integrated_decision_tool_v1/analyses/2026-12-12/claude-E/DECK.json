@@ -1,0 +1,653 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "수요(HOKA 신제품 주기, UGG 겨울 시즌·패션 수요) → 도매 주문과 DTC 판매 → 매출(FY27 가이던스 57.0~57.25억 달러, +4~5%) → 총이익률(가이던스 약 58.5%, 관세 환급 제외 약 57%) → 영업이익률(약 23%, 환급 제외 21.5% 남짓) → 순이익(세율 약 23%) → FCF(OCF 11.8억 − capex 0.85억 = 약 11억 달러, FY26) → 자사주 매입(FY26 10.75억 달러, FY27 상반기 6.375억 달러, 평균 98.77달러) → 희석 주식 수 감소(Q2 가중평균 135.3M, 전년 147.7M 대비 −8.4%) → 주당 이익 증가. 배당은 없다.",
+  "changesVsPrior": "이전 판단 없음(priorThesis null). 첫 분석.",
+  "cluster": "US_CONSUMER_FOOTWEAR_BRANDS",
+  "conditions": [
+   {
+    "by": "2027-01-31",
+    "text": "FY27 3분기(2026-12-31 종료) 실적: HOKA 성장률(가이던스 한 자릿수 초반~중반)과 환급 제외 총이익률 약 58%를 달성하는지",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-05-31",
+    "text": "FY28 가이던스(2027년 5월): 관세 환급 제외 EPS 중간값 7.2달러 이상, 자사주 매입 계획 유지",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "2026-09-30 기준 발행주식 수(10-Q 표지)와 FY26 주식보상 금액을 1차 원천으로 확인(현재는 6월 말 136.7M주에서 2분기 매입 3.2M주를 빼 약 133.5M으로 추정했고, 패킷 시가총액에서 역산한 133.4M과 일치)",
+    "type": "FACT_VERIFICATION"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 9.3,
+   "metric": "희석 EPS(FY28 컨센서스, 2027-04~2028-03, 관세 환급 미포함으로 추정) 기준 forward P/E. 순현금 제외 배수도 함께 표시",
+   "metricPeriod": "FY2028 (2027-04~2028-03), 오늘 기준 NTM에 가장 가까운 회계연도",
+   "metricValue": 8.12,
+   "requiredToMatchEtf": "SPY 24개월 기준 수익률 +8.4%를 따라잡으려면 2028-12 주가가 약 82.0달러여야 한다. 기간 말 순현금 약 10달러/주를 빼면 사업가치는 약 72달러/주다. 오늘의 순현금 제외 배수(약 8.2배 = (75.66 − 9.07)/8.12)가 유지되면 NTM 2029 EPS가 약 8.8달러면 된다. 이는 FY28 컨센서스 8.12달러에서 연 약 4.5% 성장에 해당하고, 자사주 매입만으로 줄어드는 주식 수(연 약 6~7%)보다 낮다. 다르게 말하면 순이익이 연 2% 정도 줄어도 ETF와 비슷한 수익이 나온다. 배수가 7배(순현금 제외)로 더 내려가면 NTM 2029 EPS 10.3달러가 필요해 기본 경로를 넘어선다."
+  },
+  "currentState": "FY27 2분기(2026-09-30 종료, 2026-10-22 발표): 매출 14.81억 달러(+3.5%)로 컨센서스 15.0~15.2억 달러에 못 미쳤다. 희석 EPS는 2.31달러(+27%)인데 관세 환급 효과 0.28달러가 포함돼 있다. HOKA +6.8%, UGG +3.5%, 비교 가능 DTC −6.4%, 미국 −0.4%, 해외 +9.0%. 회사는 FY27 매출 가이던스를 58.6~59.1억에서 57.0~57.25억 달러로 낮추고(HOKA 성장 전망은 두 자릿수 초반 → 한 자릿수 후반), EPS 가이던스는 환급을 넣어 7.80~7.95달러로 올렸다(5월 가이던스는 7.30~7.45). 환급을 빼면 약 7.28~7.43달러로 5월 수준과 같다. 현금 12.1억 달러, 차입금 0, 재고 +3%(관리되는 수준). 발표 후 주가는 약 8~9% 떨어졌고 12-1 모멘텀은 −8.8%(시장 백분위 18)다. 2026-12-11 종가는 75.66달러이고, 2025년 고점 대비 크게 낮다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "설비투자는 매출의 약 1.5%(FY26 0.85억 달러)로 낮고, 성장에 필요한 재투자는 주로 마케팅(판관비 약 35.5%)과 운전자본(재고 8.6억 달러)이다. 주식보상에 따른 희석은 자사주 매입에 비해 작다: 희석 가중평균 주식 수는 147.7M에서 135.3M으로 1년에 8.4% 줄었다. 시나리오에서는 FCF의 약 80%를 연 8.5~9억 달러 매입에 쓰고 연 6~7%씩 주식 수가 준다고 가정했다(기간 말 약 116M주, 하방 약 122M주). 자사주 매입은 주당 지표에만 반영했고 분배금에는 넣지 않았다. 배당은 없다.",
+  "discovery": {
+   "routes": [
+    "US_PROFITABILITY",
+    "US_VALUE"
+   ],
+   "whyDiscovered": "VALUE 경로: 이익수익률 10.1%(산업 백분위 95)는 FY26 10-K 순이익 10.24억 달러 / 시가총액 101.4억 달러다. FY26 순이익에는 큰 일회성이 없다(IEEPA 환급은 FY27 2분기부터 반영). 다만 2026-09까지 TTM으로 바꾸면 순이익 약 10.6억 달러이고 그중 세후 약 0.5억 달러가 일회성 환급이다. FCF 수익률 10.8%(백분위 89)는 주식보상 차감 전 OCF − capex이며, 실제로 거의 전액이 자사주 매입으로 주주에게 돌아갔다. PROFITABILITY 경로: ROA 27.8%(산업 n=5에서 1위), 영업이익/장부자본 50.5%(n=19), 영업이익률 23.1%(산업 백분위 81)는 FY26 기준이다. 자사주 매입으로 장부자본이 작아져 영업이익/장부자본 비율이 커진 효과가 있고, 표본 수(n=5, 19)가 작아 순위의 의미는 제한적이다. 영업이익률 23%는 회사 역사에서 정점에 가깝다(cyclePosition ABOVE_MID). 이 순위들은 분석을 시작할 이유일 뿐 매수 이유가 아니다."
+  },
+  "evidenceSufficiency": "SUFFICIENT",
+  "expectationGap": "시장은 2026년 하반기 미국 DTC 부진과 매출 가이던스 하향을 HOKA 성장 주기의 끝으로 해석하는 것으로 보인다. 반대로 회사 사실은 해외 +9%, HOKA 도매 +9%, 재고 +3%(재고 정리 압박 낮음), 환급 제외 영업이익률 21.5% 남짓으로 이익 구조가 아직 무너지지 않았음을 보여준다. 차이의 핵심은 HOKA 성장이 0% 근처로 내려가는지, 아니면 회사 말대로 2027년 봄 제품 갱신(Bondi 10 등)으로 한 자릿수 후반을 유지하는지다. 이것은 FUTURE_EVENT이고 2027년 1월 말 3분기 실적과 5월 FY28 가이던스에서 드러난다.",
+  "falsifiers": [
+   {
+    "checkAt": "매 분기 실적 발표(다음: FY27 3분기, 2027년 1월 말 예상)",
+    "comparator": "<",
+    "id": "DECK-F1-HOKA-GROWTH",
+    "metric": "HOKA 브랜드 분기 순매출 전년 대비 증가율",
+    "observed": 6.8,
+    "observedDisclosedOn": "2026-10-22",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Deckers 분기 실적 보도자료(ir.deckers.com, 8-K EX-99.1)",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "DECK-F2-GM-EX-REFUND",
+    "metric": "관세 환급을 뺀 분기 매출총이익률",
+    "observed": 57.4,
+    "observedDisclosedOn": "2026-10-22",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "분기 보도자료의 총이익률에서 회사가 공시한 IEEPA 환급 효과(bps)를 뺀다",
+    "threshold": 54,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": ">",
+    "id": "DECK-F3-INVENTORY",
+    "metric": "분기 말 재고 전년 대비 증가율",
+    "observed": 3,
+    "observedDisclosedOn": "2026-10-22",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "분기 보도자료 재무상태표",
+    "threshold": 15,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "DECK-F4-DTC-COMP",
+    "metric": "비교 가능 DTC 매출 전년 대비 증가율",
+    "observed": -6.4,
+    "observedDisclosedOn": "2026-10-22",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "분기 보도자료",
+    "threshold": -10,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "DECK-F5-SHARE-SHRINK",
+    "metric": "분기 희석 가중평균 주식 수 전년 대비 감소율",
+    "observed": 8.4,
+    "observedDisclosedOn": "2026-10-22",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "분기 보도자료 손익계산서",
+    "threshold": 3,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-05 하순",
+    "comparator": "<",
+    "id": "DECK-F6-FY28-GUIDE",
+    "metric": "FY28 희석 EPS 가이던스 중간값(관세 환급 제외)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "FY27 4분기 실적 보도자료(2027년 5월 예상)",
+    "threshold": 7.2,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD/share"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "HOKA 2027년 봄 신제품 반응과 FY28 가이던스(컨센서스 8.12달러)가 핵심이다. 가이던스가 8달러 이상이면 순현금 제외 8배만 유지돼도 자사주 매입 효과로 주가가 오를 여지가 있다.",
+   "24": "선택한 기간이다. 기본 시나리오 +21.5%로 SPY +8.4%, QQQ +9.0%, SPMO +6.9%보다 높고, 배수가 그대로여도 약 +11.8%. 하방 −33%는 ETF 하방(−9~−11%)보다 훨씬 깊다.",
+   "36": "자사주 매입이 3년 누적되면 주식 수가 약 20% 줄어 주당 이익을 크게 받친다. 다만 UGG 유행 주기가 한 번 더 돌 위험이 커진다.",
+   "6": "3분기(연말 성수기) 실적과 2027년 5월 FY28 가이던스라는 두 사건에 결과가 달려 있다. 모멘텀이 음수라 단기 추세는 불리하다. 6개월 성과에 강한 의견을 내지 않는다.",
+   "60": "HOKA가 글로벌 퍼포먼스 브랜드로 자리 잡는지가 관건이다. 브랜드 수명 불확실성이 커서 5년 가치는 시나리오 범위가 너무 넓다."
+  },
+  "industryMethod": "CONSUMER: 브랜드 소비재. 브랜드별 매출 성장(HOKA, UGG) × 관세 환급을 뺀 정상 총이익률·영업이익률 × 희석 주식 수 감소(자사주 매입)로 주당순이익(EPS)을 만들고, forward P/E(순현금 제외)에 순현금/주를 더한다. 차입금이 0이고 금융 자회사가 없어서 EV와 주식가치의 차이는 순현금뿐이다.",
+  "industryStructure": "운동화·라이프스타일 신발 산업은 Nike·Adidas가 크고, On·HOKA 같은 신흥 퍼포먼스 브랜드가 점유율을 가져가는 구조다. 진입장벽은 브랜드와 유통 채널이고 제조는 아시아 위탁이라 관세·운임에 노출된다. 2026년 하반기 미국 운동화 시장은 Nike 등의 재고 정리로 할인 경쟁이 심해졌고(경영진: '시장이 점점 더 프로모션 위주'), 이것이 HOKA 미국 DTC를 압박하고 있다. On은 2026년 3분기에도 +17% 성장해 퍼포먼스 러닝 내 경쟁이 치열하다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "높은 이익·현금 수익률을 기계적으로 매수 근거로 쓰지 않고, 현재 가격이 요구하는 이익(currentImplied)을 계산했다: 순현금 제외 8.2배, ETF와 같은 수익을 내려면 NTM 2029 EPS 약 8.8달러면 됨. 가치 함정 조건(‘현금이 줄어드는 싼 주식’)을 점검했다: FCF는 FY26 약 11억 달러로 줄지 않았고 재고도 +3%여서 현재로서는 해당하지 않는다. 다만 산업 내 싼 종목 고르기(#406)는 효과가 확인되지 않았으므로, LULU 대비 순위를 매수 근거로 쓰지 않았다.",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "현재 수익성이 미래 수준이라고 가정하지 않았다: 영업이익률 23%(FY27 가이던스, 환급 포함)를 쓰지 않고, 환급 제외 21.5% 남짓에서 기본 21%, 하방 17%로 정상화했다. 계약·물량부터 매출·마진·현금·주주까지의 연결은 관측값으로 확인했다(FCF → 자사주 매입 → 주식 수 −8.4%). 그래서 이익이 주주에게 닿지 않는다는 실패 조건에는 해당하지 않는다. 브랜드·패션 기업은 계약 사실이 없어 정점 마진을 정상으로 읽을 위험이 남는다. 이것이 비중을 축소 비중(CONDITIONAL)으로 제한한 이유 중 하나다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "12-1 모멘텀 −8.8%(시장 백분위 18)를 반대 증거로 붙였다. 가격은 2분기 발표에서 드러난 미국 DTC 약화·HOKA 둔화를 반영했고, 그 이후 아직 공시되지 않은 연말 성수기 약세를 알고 있을 수도 있다. 그래서 하방 시나리오를 HOKA 성장 0%로 두고 6개월 의견을 유보했으며, 분기 HOKA 성장률을 반증 조건 F1으로 정했다. 음수 모멘텀을 매수 금지 사유로 쓰지는 않았다(scope: 설명이 필요한 정보이지 금지가 아님).",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "기본 시나리오가 대부분 배수 확대가 되지 않도록 리레이팅을 절반으로 줄였다(순현금 제외 8.2배 → 11배 대신 9배). 그 결과 기본 수익이 약 +45%에서 +21.5%로 내려갔고, 그중 배수 확대 몫은 약 7%p, 이익·자사주 매입 몫은 약 14%p다. 기본 시나리오는 기대수익률이 아니라 시나리오로만 썼다. 2차 원천(컨센서스 EPS)이 1차 원천과 충돌할 수 있다는 실패 조건에 따라, 핵심 숫자(매출, EPS, 가이던스, 환급 효과, 현금, 자사주 매입)는 회사 보도자료로 확인했다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "자체 제조 없이 위탁생산하는 프리미엄 신발 브랜드 회사다. HOKA(퍼포먼스 러닝, FY26 매출 약 46%)는 전문점·스포츠 도매 채널 확대와 해외 진출로, UGG(라이프스타일·시즌 제품)는 희소성 관리와 정가 판매로 매출을 늘린다. 매출총이익률이 약 57%(관세 환급 제외)로 높고 설비투자는 매출의 약 1.5%여서, 영업이익의 대부분이 FCF가 되고 그 FCF의 약 80%를 자사주 매입에 쓴다.",
+  "name": "Deckers Brands",
+  "nextEvent": {
+   "date": "2027-01-29",
+   "event": "FY27 3분기(2026-10~12) 실적 발표(날짜 미발표, 예년 패턴으로 추정)"
+  },
+  "peerComparison": "이익수익률(시가총액 대비 순이익): DECK 10.1% 대 LULU 13.9%(패킷). LULU가 더 싸지만 12-1 모멘텀은 DECK −8.8% 대 LULU −39%로 LULU 쪽 수요 약화 신호가 훨씬 강하다. On(퍼포먼스 러닝 직접 경쟁): 2026년 3분기 매출 +17.2%, 조정 EBITDA 마진 가이던스 19.5~20%, 총이익률 가이던스 약 67.5%. DECK 2분기 매출 +3.5%, HOKA +6.8%, 환급 제외 영업이익률 21.5% 남짓보다 성장이 훨씬 빠르다. On도 이익 서프라이즈에 관세 환급이 섞여 있었다. On의 forward 배수는 이번에 확인하지 못했다(역사적으로 DECK보다 훨씬 높음). DECK가 나은 점: 무차입 순현금 12억 달러, FCF 거의 전액을 자사주 매입으로 돌려주는 자본 배분, 두 브랜드로 분산된 이익. 못한 점: HOKA가 On 대비 점유율 경쟁에서 밀리는 신호(성장률 격차 약 10%p)와 미국 DTC 약세. DECK의 낮은 배수는 그 성장 격차에 대한 할인이다.",
+  "priceRef": {
+   "close": 75.66,
+   "currency": "USD",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "현재 가격(순현금 제외 약 8.2배, 헤드라인 약 9.3배)은 순이익이 대체로 정체되고 성장이 자사주 매입에서만 나온다는 가정과 맞는다. 이는 HOKA가 한 자릿수 성장으로 둔화하고 영업이익률이 정점에서 내려갈 것이라는 시장의 판단을 반영한다. 정상 총이익률(환급 제외 약 57%)이 대체로 유지되고, 매출이 연 4~6% 늘고, FCF의 80% 이상을 자사주 매입에 쓰는 상태가 계속되면 가격이 요구하는 수준을 넘는다.",
+  "risks": [
+   "UGG 유행 주기 하강(과거 사례처럼 몇 년 동안 수요 급감할 수 있음)",
+   "On·Nike·Adidas와 퍼포먼스 러닝 경쟁 심화, HOKA 신제품 실패(경영진도 2026년 일부 제품 갱신이 기대에 못 미쳤다고 인정)",
+   "미국 소비 둔화와 운동화 산업 할인 경쟁 장기화",
+   "관세 정책 변화(새 관세 부과)와 운임 상승",
+   "유럽 물류업체 장애 같은 공급망 문제(2분기 약 2,200만 달러 출하 지연)",
+   "모멘텀 음수(12-1 −8.8%, 시장 백분위 18): 가격이 아직 공시되지 않은 수요 약화를 반영하고 있을 수 있음",
+   "GLP-1 체중감량 약물이 의류·신발 소비를 바꾼다는 애널리스트 논리(Wells Fargo 하향, 2차 정보)"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "HOKA 성장이 0% 근처로 멈추고 UGG 유행이 꺼져 매출이 약 56억 달러에서 정체된다. 프로모션과 운임 때문에 영업이익률이 약 17%로 내려간다. 순이익 약 7.6억 달러를 약 122M주로 나누면 EPS 약 6.2달러. 자사주 매입은 줄지만 이어지고, 순현금은 약 8.5억 달러(7달러/주).",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 50.4,
+    "impliedTotalReturn": -0.334,
+    "metric": "희석 EPS(관세 환급 제외)",
+    "metricPeriod": "NTM 2029-01~12 (FY29 4분기 + FY30 1~3분기)",
+    "metricValue": 6.2,
+    "multiple": 7,
+    "multipleBasis": "순현금 제외 forward P/E. 패션 사이클 하강기 신발 브랜드의 하단(Crocs·Skechers 저점대 6~8배, LULU 현재 이익수익률 13.9% ≈ 7.2배)과 DECK 현재 8.2배보다 낮은 수준.",
+    "name": "bear",
+    "netCashPerShare": 7
+   },
+   {
+    "assumptions": "매출이 연 약 5% 늘어 FY29 약 63억, FY30 약 66억 달러(HOKA 한 자릿수 후반, UGG 한 자릿수 초반~중반). 영업이익률은 환급 제외 약 21%로 FY27 정상 수준에서 약간 낮아진다. 세율 23%. 연 8.5~9억 달러 자사주 매입으로 기간 말 약 116M주. 이렇게 계산하면 EPS는 FY29 약 8.7, FY30 약 9.6달러이고 NTM 2029 산식으로는 약 9.4달러지만, 미국 프로모션이 이어진다고 보고 9.1달러로 낮췄다. 수익 21.5%p 중 약 14.3%p는 이익과 자사주 매입, 약 7.2%p는 배수 확대에서 나온다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 91.9,
+    "impliedTotalReturn": 0.215,
+    "metric": "희석 EPS(관세 환급 제외)",
+    "metricPeriod": "NTM 2029-01~12 (FY29 4분기 + FY30 1~3분기)",
+    "metricValue": 9.1,
+    "multiple": 9,
+    "multipleBasis": "순현금 제외 forward P/E. 현재 8.2배에서 소폭만 오르고(헤드라인 약 10배), DECK의 과거 forward P/E 범위(대략 15~30배대, 이번 분석에서 정확한 역사 범위는 확인하지 못함)보다 훨씬 낮다. 리레이팅을 절반으로 줄이는 규칙을 적용해 11배 대신 9배를 썼다.",
+    "name": "base",
+    "netCashPerShare": 10
+   },
+   {
+    "assumptions": "2027년 봄 제품 갱신이 성공해 HOKA가 두 자릿수 초반으로 다시 가속하고 UGG는 한 자릿수 중반. FY30 매출 약 70억 달러, 영업이익률 22%, 기간 말 약 115M주로 NTM 2029 EPS 약 10.2달러. 회사가 5월에 밝힌 FY27~30 EPS 연 두 자릿수 초반 성장 목표와 같은 경로다.",
+    "cumulativeDistributionsPerShare": 0,
+    "horizonMonths": 24,
+    "impliedPrice": 142.6,
+    "impliedTotalReturn": 0.885,
+    "metric": "희석 EPS(관세 환급 제외)",
+    "metricPeriod": "NTM 2029-01~12 (FY29 4분기 + FY30 1~3분기)",
+    "metricValue": 10.2,
+    "multiple": 13,
+    "multipleBasis": "순현금 제외 forward P/E. 성장이 회복된 프리미엄 브랜드로 다시 평가받되 과거 중간값(20배 안팎, 이번에 확인 못 함)보다 낮다. Skechers 인수 거래 수준(대략 10배대 중반, 2차 정보)보다 낮거나 비슷하다.",
+    "name": "bull",
+    "netCashPerShare": 10
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 1097332000,
+   "basis": "FY26(2026-03-31 종료) 10-K: OCF 11.82억 − capex 0.846억 달러. 시가총액 101.4억 달러 대비 FCF 수익률 약 10.8%. 이 현금은 실제로 주주에게 돌아갔다: FY26 자사주 매입 10.75억 달러로 FCF의 약 98%. 주식보상 금액은 이번 분석에서 확인하지 못했다(희석 주식 수 감소로 순효과를 반영).",
+   "metric": "FCF(영업현금흐름 − 설비투자, 주식보상 차감 전)",
+   "unit": "USD"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-10-22",
+    "publisher": "Deckers Brands IR",
+    "title": "Deckers Brands Reports Second Quarter Fiscal Year 2027 Financial Results",
+    "url": "https://ir.deckers.com/news-events/press-releases/detail/666/deckers-brands-reports-second-quarter-fiscal-year-2027-financial-results"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-05-21",
+    "publisher": "Deckers Brands / SEC",
+    "title": "Deckers Q4 FY2026 press release (8-K EX-99.1)",
+    "url": "https://ir.deckers.com/sec-filings/all-sec-filings/content/0000910521-26-000007/deckex991pressrelease-3312.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-22",
+    "publisher": "The Motley Fool",
+    "title": "Deckers (DECK) Q2 2027 Earnings Call Transcript",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/10/22/deckers-deck-q2-2027-earnings-call-transcript/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-23",
+    "publisher": "SGB Media",
+    "title": "Deckers Brands Lifts Guidance After Fiscal Q2 EPS Beat, Sales Miss",
+    "url": "https://sgbonline.com/deckers-fiscal-2027-q2/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "Zacks",
+    "title": "Deckers Outdoors Trades at Discounted Valuation: Should Investors Buy?",
+    "url": "https://www.zacks.com/stock/news/3043162/deckers-outdoors-trades-at-discounted-valuation-should-investors-buy"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-10",
+    "publisher": "tgmcharts",
+    "title": "Deckers Outdoor (DECK) Forward PE Ratio & EPS Estimates",
+    "url": "https://tgmcharts.com/stocks/DECK/forward-pe-ratio"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-07",
+    "publisher": "StockTitan",
+    "title": "DECK 10-Q for quarter ended 2026-06-30 (summary)",
+    "url": "https://www.stocktitan.net/sec-filings/DECK/10-q-deckers-outdoor-corp-quarterly-earnings-report-8f7f25d5f5b3.html"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-10",
+    "publisher": "FashionUnited",
+    "title": "On reports record revenue in third quarter",
+    "url": "https://fashionunited.com/news/business/on-reports-record-revenue-in-third-quarter/2026111075660"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-10",
+    "publisher": "Swissinfo / Bloomberg",
+    "title": "Swiss brand On's outlook disappoints after tariff refunds",
+    "url": "https://www.swissinfo.ch/eng/swiss-brand-ons-outlook-disappoints-after-tariff-refunds/92357288"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-22",
+    "publisher": "WWD / Footwear News",
+    "title": "Hoka and Ugg Parent Deckers Brands Sees Shares Fall After Q2 Sales Miss",
+    "url": "https://wwd.com/footwear-news/shoe-industry-news/deckers-brands-deck-q2-2027-earnings-hoka-ugg-1239381979/"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "HOKA 분기 성장률이 2027년 봄 제품 갱신 이후 다시 두 자릿수로 회복",
+   "미국 비교 가능 DTC 증가율이 플러스로 전환(운동화 산업 프로모션 정상화 신호)",
+   "관세 환급을 빼고도 영업이익률 21% 이상 유지와 함께 FY28 EPS 가이던스 8달러 이상",
+   "가이던스에 넣지 않은 추가 IEEPA 환급 수령(일회성이라 배수는 적용하지 않고 순현금만 늘어남)",
+   "평균 100달러 이하에서 연 9억 달러 이상 자사주 매입 지속"
+  ],
+  "structuralVsCyclical": "구조적인 부분: HOKA의 해외·도매 확장(해외 매출 +9%, APAC가 가장 빠름)과 두 브랜드의 높은 총이익률, 무차입 자본 구조, 꾸준한 자사주 매입. 경기·유행에 따른 부분: UGG는 유행에 민감해서 과거에도 수요가 급증했다가 꺼진 적이 있다. 미국 소비자의 할인 선호와 운동화 산업의 재고 과잉 프로모션은 경기적 압박이다. 관세 환급(IEEPA, FY27 약 0.52달러/주)은 일회성이다.",
+  "ticker": "DECK",
+  "uncertainty": "(1) FY28 컨센서스 EPS는 2차 출처마다 8.12~8.28달러로 다르고, 관세 환급 포함 여부를 확인하지 못했다. (2) DECK의 과거 forward P/E 역사 범위는 1차·집계 원천으로 확인하지 못해 배수 근거가 정성적이다. (3) 2026-09-30 발행주식 수는 6월 말 10-Q 요약과 2분기 매입량에서 추정했다. (4) 주식보상 금액을 확인하지 못했다. (5) 2026-12-31 분기 말 순현금은 계절적으로 9월 말보다 높을 수 있지만 반영하지 않았다. (6) 가이던스에 없는 추가 IEEPA 환급 규모는 공시되지 않았다. (7) 순현금을 더하면서 이자수익이 들어간 EPS에 배수를 곱해 약간의 이중계산이 있다(이자수익 약 0.2~0.3달러/주, 영향 2~3달러/주). (8) Nike·On의 forward 배수는 이번 예산 안에서 확인하지 못했다.",
+  "validUntil": "2027-02-15",
+  "valueWithoutRerating": "오늘의 순현금 제외 배수 약 8.2배를 유지하면: NTM 2029 EPS 9.1달러 × 8.2 + 순현금 10달러 = 약 84.6달러, 24개월 수익 +11.8%. SPY +8.4%, QQQ +9.0%, SPMO +6.9%(기본)보다 약 3~5%p 높다. 이 우위는 주로 연 6~7% 주식 수 감소에서 나온다. 순이익이 늘지 않아도(EPS 성장은 자사주 매입분만) 약 +5~8%로 ETF와 비슷하다. 순이익이 연 5% 이상 줄면 ETF보다 뒤진다. 배수 확대 없이도 기본 경로에서는 ETF보다 낫지만, 그 차이는 작고 하방 비대칭이 크다.",
+  "versusAlternatives": "24개월 기본 시나리오: DECK +21.5% 대 SPY +8.4%, QQQ +9.0%, SPMO +6.9%. 배수가 그대로여도 +11.8%로 ETF보다 약 3%p 높다. 하방은 DECK −33.4% 대 SPY −8.9%, QQQ −11.3%, SPMO −10.3%로 훨씬 크다. DECK는 시가총액 약 101억 달러로 S&P 500 비중이 약 0.02% 수준(추정)이라 SPY 70% 보유를 통한 간접 노출은 약 0.01% 남짓에 불과하다. 모멘텀이 음수라 SPMO에 담겨 있을 가능성도 낮다(확인 안 함). 그래서 직접 보유가 아니면 노출이 사실상 없다. 같은 산업 안에서 LULU는 더 싸지만(이익수익률 13.9%) 모멘텀이 −39%로 더 약하다. On은 성장(+17%)이 훨씬 빠르지만 배수가 높다. ETF 대비 우위는 ‘싼 가격 + 자사주 매입’에서 나오고, 비용은 ‘단일 브랜드 유행 위험에 따른 깊은 하방’이다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "a7eebd011d582d372bcbf73a90b317acb2086a044c3c932c6c2817ccbb004a50",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires; found by the value route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level; found by the profitability route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "12-1 return -8.8%: the price may know something the filings do not",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "SPY",
+    "QQQ",
+    "SPMO"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.08398524525354756,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.08867621440284718,
+     "bull": 0.18823653732558865,
+     "months": 24,
+     "ticker": "SPY"
+    },
+    {
+     "base": 0.09035080351646141,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.113281489789891,
+     "bull": 0.24730569051249252,
+     "months": 24,
+     "ticker": "QQQ"
+    },
+    {
+     "base": 0.0692715458264167,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.10279386035648413,
+     "bull": 0.16878315083938034,
+     "months": 24,
+     "ticker": "SPMO"
+    },
+    {
+     "base": 0.033575,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.017,
+     "bull": 0.0425,
+     "months": 24,
+     "ticker": "CASH_USD"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "PROFITABILITY",
+     "events": [],
+     "route": "US_PROFITABILITY",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "returnOnAssets",
+       "scope": "industry"
+      },
+      {
+       "metric": "operatingProfitToBook",
+       "scope": "market"
+      },
+      {
+       "metric": "operatingMargin",
+       "scope": "industry"
+      }
+     ]
+    },
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "US_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "earningsYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "CONSUMER",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 75.66,
+    "currency": "USD",
+    "date": "2026-12-11",
+    "source": "yahoo chart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 30000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "SPY",
+      "weight": 0.700592
+     },
+     {
+      "ticker": "SPMO",
+      "weight": 0.199844
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "a7eebd011d582d372bcbf73a90b317acb2086a044c3c932c6c2817ccbb004a50",
+  "industryMethod": "CONSUMER",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "Deckers Brands",
+  "priceRef": {
+   "close": 75.66,
+   "currency": "USD",
+   "date": "2026-12-11",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v5",
+  "ticker": "DECK"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records/DECK.json",
+  "fullRecordSha256": "8963498809214f14c3aef4b058160eb0b7d95dc30d30cedd867992b074273aa8",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "fdf43dce5001e730bf939c956db669f3092049440a727da38f571da4b686926b",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "DECK 기준 데이터를 모았고, 이제 시나리오를 계산해 JSON으로 정리합니다.\n\n{\"ticker\":\"DECK\",\"name\":\"Deckers Brands\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":75.66,\"currency\":\"USD\"},\"industryMethod\":\"CONSUMER: 브랜드 소비재. 브랜드별 매출 성장(HOKA, UGG) × 관세 환급을 뺀 정상 총이익률·영업이익률 × 희석 주식 수 감소(자사주 매입)로 주당순이익(EPS)을 만들고, forward P/E(순현금 제외)에 순현금/주를 더한다. 차입금이 0이고 금융 자회사가 없어서 EV와 주식가치의 차이는 순현금뿐이다.\",\"mechanism\":\"자체 제조 없이 위탁생산하는 프리미엄 신발 브랜드 회사다. HOKA(퍼포먼스 러닝, FY26 매출 약 46%)는 전문점·스포츠 도매 채널 확대와 해외 진출로, UGG(라이프스타일·시즌 제품)는 희소성 관리와 정가 판매로 매출을 늘린다. 매출총이익률이 약 57%(관세 환급 제외)로 높고 설비투자는 매출의 약 1.5%여서, 영업이익의 대부분이 FCF가 되고 그 FCF의 약 80%를 자사주 매입에 쓴다.\",\"chain\":\"수요(HOKA 신제품 주기, UGG 겨울 시즌·패션 수요) → 도매 주문과 DTC 판매 → 매출(FY27 가이던스 57.0~57.25억 달러, +4~5%) → 총이익률(가이던스 약 58.5%, 관세 환급 제외 약 57%) → 영업이익률(약 23%, 환급 제외 21.5% 남짓) → 순이익(세율 약 23%) → FCF(OCF 11.8억 − capex 0.85억 = 약 11억 달러, FY26) → 자사주 매입(FY26 10.75억 달러, FY27 상반기 6.375억 달러, 평균 98.77달러) → 희석 주식 수 감소(Q2 가중평균 135.3M, 전년 147.7M 대비 −8.4%) → 주당 이익 증가. 배당은 없다.\",\"industryStructure\":\"운동화·라이프스타일 신발 산업은 Nike·Adidas가 크고, On·HOKA 같은 신흥 퍼포먼스 브랜드가 점유율을 가져가는 구조다. 진입장벽은 브랜드와 유통 채널이고 제조는 아시아 위탁이라 관세·운임에 노출된다. 2026년 하반기 미국 운동화 시장은 Nike 등의 재고 정리로 할인 경쟁이 심해졌고(경영진: '시장이 점점 더 프로모션 위주'), 이것이 HOKA 미국 DTC를 압박하고 있다. On은 2026년 3분기에도 +17% 성장해 퍼포먼스 러닝 내 경쟁이 치열하다.\",\"structuralVsCyclical\":\"구조적인 부분: HOKA의 해외·도매 확장(해외 매출 +9%, APAC가 가장 빠름)과 두 브랜드의 높은 총이익률, 무차입 자본 구조, 꾸준한 자사주 매입. 경기·유행에 따른 부분: UGG는 유행에 민감해서 과거에도 수요가 급증했다가 꺼진 적이 있다. 미국 소비자의 할인 선호와 운동화 산업의 재고 과잉 프로모션은 경기적 압박이다. 관세 환급(IEEPA, FY27 약 0.52달러/주)은 일회성이다.\",\"currentState\":\"FY27 2분기(2026-09-30 종료, 2026-10-22 발표): 매출 14.81억 달러(+3.5%)로 컨센서스 15.0~15.2억 달러에 못 미쳤다. 희석 EPS는 2.31달러(+27%)인데 관세 환급 효과 0.28달러가 포함돼 있다. HOKA +6.8%, UGG +3.5%, 비교 가능 DTC −6.4%, 미국 −0.4%, 해외 +9.0%. 회사는 FY27 매출 가이던스를 58.6~59.1억에서 57.0~57.25억 달러로 낮추고(HOKA 성장 전망은 두 자릿수 초반 → 한 자릿수 후반), EPS 가이던스는 환급을 넣어 7.80~7.95달러로 올렸다(5월 가이던스는 7.30~7.45). 환급을 빼면 약 7.28~7.43달러로 5월 수준과 같다. 현금 12.1억 달러, 차입금 0, 재고 +3%(관리되는 수준). 발표 후 주가는 약 8~9% 떨어졌고 12-1 모멘텀은 −8.8%(시장 백분위 18)다. 2026-12-11 종가는 75.66달러이고, 2025년 고점 대비 크게 낮다.\",\"shareholderCash\":{\"metric\":\"FCF(영업현금흐름 − 설비투자, 주식보상 차감 전)\",\"annualValue\":1097332000,\"unit\":\"USD\",\"basis\":\"FY26(2026-03-31 종료) 10-K: OCF 11.82억 − capex 0.846억 달러. 시가총액 101.4억 달러 대비 FCF 수익률 약 10.8%. 이 현금은 실제로 주주에게 돌아갔다: FY26 자사주 매입 10.75억 달러로 FCF의 약 98%. 주식보상 금액은 이번 분석에서 확인하지 못했다(희석 주식 수 감소로 순효과를 반영).\"},\"currentImplied\":{\"metric\":\"희석 EPS(FY28 컨센서스, 2027-04~2028-03, 관세 환급 미포함으로 추정) 기준 forward P/E. 순현금 제외 배수도 함께 표시\",\"metricPeriod\":\"FY2028 (2027-04~2028-03), 오늘 기준 NTM에 가장 가까운 회계연도\",\"metricValue\":8.12,\"impliedMultiple\":9.3,\"requiredToMatchEtf\":\"SPY 24개월 기준 수익률 +8.4%를 따라잡으려면 2028-12 주가가 약 82.0달러여야 한다. 기간 말 순현금 약 10달러/주를 빼면 사업가치는 약 72달러/주다. 오늘의 순현금 제외 배수(약 8.2배 = (75.66 − 9.07)/8.12)가 유지되면 NTM 2029 EPS가 약 8.8달러면 된다. 이는 FY28 컨센서스 8.12달러에서 연 약 4.5% 성장에 해당하고, 자사주 매입만으로 줄어드는 주식 수(연 약 6~7%)보다 낮다. 다르게 말하면 순이익이 연 2% 정도 줄어도 ETF와 비슷한 수익이 나온다. 배수가 7배(순현금 제외)로 더 내려가면 NTM 2029 EPS 10.3달러가 필요해 기본 경로를 넘어선다.\"},\"priceRequires\":\"현재 가격(순현금 제외 약 8.2배, 헤드라인 약 9.3배)은 순이익이 대체로 정체되고 성장이 자사주 매입에서만 나온다는 가정과 맞는다. 이는 HOKA가 한 자릿수 성장으로 둔화하고 영업이익률이 정점에서 내려갈 것이라는 시장의 판단을 반영한다. 정상 총이익률(환급 제외 약 57%)이 대체로 유지되고, 매출이 연 4~6% 늘고, FCF의 80% 이상을 자사주 매입에 쓰는 상태가 계속되면 가격이 요구하는 수준을 넘는다.\",\"expectationGap\":\"시장은 2026년 하반기 미국 DTC 부진과 매출 가이던스 하향을 HOKA 성장 주기의 끝으로 해석하는 것으로 보인다. 반대로 회사 사실은 해외 +9%, HOKA 도매 +9%, 재고 +3%(재고 정리 압박 낮음), 환급 제외 영업이익률 21.5% 남짓으로 이익 구조가 아직 무너지지 않았음을 보여준다. 차이의 핵심은 HOKA 성장이 0% 근처로 내려가는지, 아니면 회사 말대로 2027년 봄 제품 갱신(Bondi 10 등)으로 한 자릿수 후반을 유지하는지다. 이것은 FUTURE_EVENT이고 2027년 1월 말 3분기 실적과 5월 FY28 가이던스에서 드러난다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"설비투자는 매출의 약 1.5%(FY26 0.85억 달러)로 낮고, 성장에 필요한 재투자는 주로 마케팅(판관비 약 35.5%)과 운전자본(재고 8.6억 달러)이다. 주식보상에 따른 희석은 자사주 매입에 비해 작다: 희석 가중평균 주식 수는 147.7M에서 135.3M으로 1년에 8.4% 줄었다. 시나리오에서는 FCF의 약 80%를 연 8.5~9억 달러 매입에 쓰고 연 6~7%씩 주식 수가 준다고 가정했다(기간 말 약 116M주, 하방 약 122M주). 자사주 매입은 주당 지표에만 반영했고 분배금에는 넣지 않았다. 배당은 없다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"희석 EPS(관세 환급 제외)\",\"metricPeriod\":\"NTM 2029-01~12 (FY29 4분기 + FY30 1~3분기)\",\"metricValue\":6.2,\"multiple\":7,\"multipleBasis\":\"순현금 제외 forward P/E. 패션 사이클 하강기 신발 브랜드의 하단(Crocs·Skechers 저점대 6~8배, LULU 현재 이익수익률 13.9% ≈ 7.2배)과 DECK 현재 8.2배보다 낮은 수준.\",\"netCashPerShare\":7,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":50.4,\"impliedTotalReturn\":-0.334,\"assumptions\":\"HOKA 성장이 0% 근처로 멈추고 UGG 유행이 꺼져 매출이 약 56억 달러에서 정체된다. 프로모션과 운임 때문에 영업이익률이 약 17%로 내려간다. 순이익 약 7.6억 달러를 약 122M주로 나누면 EPS 약 6.2달러. 자사주 매입은 줄지만 이어지고, 순현금은 약 8.5억 달러(7달러/주).\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"희석 EPS(관세 환급 제외)\",\"metricPeriod\":\"NTM 2029-01~12 (FY29 4분기 + FY30 1~3분기)\",\"metricValue\":9.1,\"multiple\":9,\"multipleBasis\":\"순현금 제외 forward P/E. 현재 8.2배에서 소폭만 오르고(헤드라인 약 10배), DECK의 과거 forward P/E 범위(대략 15~30배대, 이번 분석에서 정확한 역사 범위는 확인하지 못함)보다 훨씬 낮다. 리레이팅을 절반으로 줄이는 규칙을 적용해 11배 대신 9배를 썼다.\",\"netCashPerShare\":10,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":91.9,\"impliedTotalReturn\":0.215,\"assumptions\":\"매출이 연 약 5% 늘어 FY29 약 63억, FY30 약 66억 달러(HOKA 한 자릿수 후반, UGG 한 자릿수 초반~중반). 영업이익률은 환급 제외 약 21%로 FY27 정상 수준에서 약간 낮아진다. 세율 23%. 연 8.5~9억 달러 자사주 매입으로 기간 말 약 116M주. 이렇게 계산하면 EPS는 FY29 약 8.7, FY30 약 9.6달러이고 NTM 2029 산식으로는 약 9.4달러지만, 미국 프로모션이 이어진다고 보고 9.1달러로 낮췄다. 수익 21.5%p 중 약 14.3%p는 이익과 자사주 매입, 약 7.2%p는 배수 확대에서 나온다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"희석 EPS(관세 환급 제외)\",\"metricPeriod\":\"NTM 2029-01~12 (FY29 4분기 + FY30 1~3분기)\",\"metricValue\":10.2,\"multiple\":13,\"multipleBasis\":\"순현금 제외 forward P/E. 성장이 회복된 프리미엄 브랜드로 다시 평가받되 과거 중간값(20배 안팎, 이번에 확인 못 함)보다 낮다. Skechers 인수 거래 수준(대략 10배대 중반, 2차 정보)보다 낮거나 비슷하다.\",\"netCashPerShare\":10,\"cumulativeDistributionsPerShare\":0,\"impliedPrice\":142.6,\"impliedTotalReturn\":0.885,\"assumptions\":\"2027년 봄 제품 갱신이 성공해 HOKA가 두 자릿수 초반으로 다시 가속하고 UGG는 한 자릿수 중반. FY30 매출 약 70억 달러, 영업이익률 22%, 기간 말 약 115M주로 NTM 2029 EPS 약 10.2달러. 회사가 5월에 밝힌 FY27~30 EPS 연 두 자릿수 초반 성장 목표와 같은 경로다.\"}],\"horizonView\":{\"6\":\"3분기(연말 성수기) 실적과 2027년 5월 FY28 가이던스라는 두 사건에 결과가 달려 있다. 모멘텀이 음수라 단기 추세는 불리하다. 6개월 성과에 강한 의견을 내지 않는다.\",\"12\":\"HOKA 2027년 봄 신제품 반응과 FY28 가이던스(컨센서스 8.12달러)가 핵심이다. 가이던스가 8달러 이상이면 순현금 제외 8배만 유지돼도 자사주 매입 효과로 주가가 오를 여지가 있다.\",\"24\":\"선택한 기간이다. 기본 시나리오 +21.5%로 SPY +8.4%, QQQ +9.0%, SPMO +6.9%보다 높고, 배수가 그대로여도 약 +11.8%. 하방 −33%는 ETF 하방(−9~−11%)보다 훨씬 깊다.\",\"36\":\"자사주 매입이 3년 누적되면 주식 수가 약 20% 줄어 주당 이익을 크게 받친다. 다만 UGG 유행 주기가 한 번 더 돌 위험이 커진다.\",\"60\":\"HOKA가 글로벌 퍼포먼스 브랜드로 자리 잡는지가 관건이다. 브랜드 수명 불확실성이 커서 5년 가치는 시나리오 범위가 너무 넓다.\"},\"falsifiers\":[{\"id\":\"DECK-F1-HOKA-GROWTH\",\"metric\":\"HOKA 브랜드 분기 순매출 전년 대비 증가율\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"%\",\"source\":\"Deckers 분기 실적 보도자료(ir.deckers.com, 8-K EX-99.1)\",\"checkAt\":\"매 분기 실적 발표(다음: FY27 3분기, 2027년 1월 말 예상)\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":6.8,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-22\"},{\"id\":\"DECK-F2-GM-EX-REFUND\",\"metric\":\"관세 환급을 뺀 분기 매출총이익률\",\"comparator\":\"<\",\"threshold\":54,\"unit\":\"%\",\"source\":\"분기 보도자료의 총이익률에서 회사가 공시한 IEEPA 환급 효과(bps)를 뺀다\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":57.4,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-22\"},{\"id\":\"DECK-F3-INVENTORY\",\"metric\":\"분기 말 재고 전년 대비 증가율\",\"comparator\":\">\",\"threshold\":15,\"unit\":\"%\",\"source\":\"분기 보도자료 재무상태표\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":3,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-22\"},{\"id\":\"DECK-F4-DTC-COMP\",\"metric\":\"비교 가능 DTC 매출 전년 대비 증가율\",\"comparator\":\"<\",\"threshold\":-10,\"unit\":\"%\",\"source\":\"분기 보도자료\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":-6.4,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-22\"},{\"id\":\"DECK-F5-SHARE-SHRINK\",\"metric\":\"분기 희석 가중평균 주식 수 전년 대비 감소율\",\"comparator\":\"<\",\"threshold\":3,\"unit\":\"%\",\"source\":\"분기 보도자료 손익계산서\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":8.4,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-10-22\"},{\"id\":\"DECK-F6-FY28-GUIDE\",\"metric\":\"FY28 희석 EPS 가이던스 중간값(관세 환급 제외)\",\"comparator\":\"<\",\"threshold\":7.2,\"unit\":\"USD/share\",\"source\":\"FY27 4분기 실적 보도자료(2027년 5월 예상)\",\"checkAt\":\"2027-05 하순\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"HOKA 분기 성장률이 2027년 봄 제품 갱신 이후 다시 두 자릿수로 회복\",\"미국 비교 가능 DTC 증가율이 플러스로 전환(운동화 산업 프로모션 정상화 신호)\",\"관세 환급을 빼고도 영업이익률 21% 이상 유지와 함께 FY28 EPS 가이던스 8달러 이상\",\"가이던스에 넣지 않은 추가 IEEPA 환급 수령(일회성이라 배수는 적용하지 않고 순현금만 늘어남)\",\"평균 100달러 이하에서 연 9억 달러 이상 자사주 매입 지속\"],\"risks\":[\"UGG 유행 주기 하강(과거 사례처럼 몇 년 동안 수요 급감할 수 있음)\",\"On·Nike·Adidas와 퍼포먼스 러닝 경쟁 심화, HOKA 신제품 실패(경영진도 2026년 일부 제품 갱신이 기대에 못 미쳤다고 인정)\",\"미국 소비 둔화와 운동화 산업 할인 경쟁 장기화\",\"관세 정책 변화(새 관세 부과)와 운임 상승\",\"유럽 물류업체 장애 같은 공급망 문제(2분기 약 2,200만 달러 출하 지연)\",\"모멘텀 음수(12-1 −8.8%, 시장 백분위 18): 가격이 아직 공시되지 않은 수요 약화를 반영하고 있을 수 있음\",\"GLP-1 체중감량 약물이 의류·신발 소비를 바꾼다는 애널리스트 논리(Wells Fargo 하향, 2차 정보)\"],\"versusAlternatives\":\"24개월 기본 시나리오: DECK +21.5% 대 SPY +8.4%, QQQ +9.0%, SPMO +6.9%. 배수가 그대로여도 +11.8%로 ETF보다 약 3%p 높다. 하방은 DECK −33.4% 대 SPY −8.9%, QQQ −11.3%, SPMO −10.3%로 훨씬 크다. DECK는 시가총액 약 101억 달러로 S&P 500 비중이 약 0.02% 수준(추정)이라 SPY 70% 보유를 통한 간접 노출은 약 0.01% 남짓에 불과하다. 모멘텀이 음수라 SPMO에 담겨 있을 가능성도 낮다(확인 안 함). 그래서 직접 보유가 아니면 노출이 사실상 없다. 같은 산업 안에서 LULU는 더 싸지만(이익수익률 13.9%) 모멘텀이 −39%로 더 약하다. On은 성장(+17%)이 훨씬 빠르지만 배수가 높다. ETF 대비 우위는 ‘싼 가격 + 자사주 매입’에서 나오고, 비용은 ‘단일 브랜드 유행 위험에 따른 깊은 하방’이다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"SUFFICIENT\",\"conditions\":[{\"text\":\"FY27 3분기(2026-12-31 종료) 실적: HOKA 성장률(가이던스 한 자릿수 초반~중반)과 환급 제외 총이익률 약 58%를 달성하는지\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-01-31\"},{\"text\":\"FY28 가이던스(2027년 5월): 관세 환급 제외 EPS 중간값 7.2달러 이상, 자사주 매입 계획 유지\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-05-31\"},{\"text\":\"2026-09-30 기준 발행주식 수(10-Q 표지)와 FY26 주식보상 금액을 1차 원천으로 확인(현재는 6월 말 136.7M주에서 2분기 매입 3.2M주를 빼 약 133.5M으로 추정했고, 패킷 시가총액에서 역산한 133.4M과 일치)\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"}],\"cluster\":\"US_CONSUMER_FOOTWEAR_BRANDS\",\"horizon\":\"24M\",\"validUntil\":\"2027-02-15\",\"nextEvent\":{\"date\":\"2027-01-29\",\"event\":\"FY27 3분기(2026-10~12) 실적 발표(날짜 미발표, 예년 패턴으로 추정)\"},\"sources\":[{\"title\":\"Deckers Brands Reports Second Quarter Fiscal Year 2027 Financial Results\",\"url\":\"https://ir.deckers.com/news-events/press-releases/detail/666/deckers-brands-reports-second-quarter-fiscal-year-2027-financial-results\",\"publisher\":\"Deckers Brands IR\",\"published\":\"2026-10-22\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Deckers Q4 FY2026 press release (8-K EX-99.1)\",\"url\":\"https://ir.deckers.com/sec-filings/all-sec-filings/content/0000910521-26-000007/deckex991pressrelease-3312.htm\",\"publisher\":\"Deckers Brands / SEC\",\"published\":\"2026-05-21\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Deckers (DECK) Q2 2027 Earnings Call Transcript\",\"url\":\"https://www.fool.com/earnings/call-transcripts/2026/10/22/deckers-deck-q2-2027-earnings-call-transcript/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-10-22\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Deckers Brands Lifts Guidance After Fiscal Q2 EPS Beat, Sales Miss\",\"url\":\"https://sgbonline.com/deckers-fiscal-2027-q2/\",\"publisher\":\"SGB Media\",\"published\":\"2026-10-23\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Deckers Outdoors Trades at Discounted Valuation: Should Investors Buy?\",\"url\":\"https://www.zacks.com/stock/news/3043162/deckers-outdoors-trades-at-discounted-valuation-should-investors-buy\",\"publisher\":\"Zacks\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Deckers Outdoor (DECK) Forward PE Ratio & EPS Estimates\",\"url\":\"https://tgmcharts.com/stocks/DECK/forward-pe-ratio\",\"publisher\":\"tgmcharts\",\"published\":\"2026-12-10\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DECK 10-Q for quarter ended 2026-06-30 (summary)\",\"url\":\"https://www.stocktitan.net/sec-filings/DECK/10-q-deckers-outdoor-corp-quarterly-earnings-report-8f7f25d5f5b3.html\",\"publisher\":\"StockTitan\",\"published\":\"2026-07\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"On reports record revenue in third quarter\",\"url\":\"https://fashionunited.com/news/business/on-reports-record-revenue-in-third-quarter/2026111075660\",\"publisher\":\"FashionUnited\",\"published\":\"2026-11-10\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Swiss brand On's outlook disappoints after tariff refunds\",\"url\":\"https://www.swissinfo.ch/eng/swiss-brand-ons-outlook-disappoints-after-tariff-refunds/92357288\",\"publisher\":\"Swissinfo / Bloomberg\",\"published\":\"2026-11-10\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Hoka and Ugg Parent Deckers Brands Sees Shares Fall After Q2 Sales Miss\",\"url\":\"https://wwd.com/footwear-news/shoe-industry-news/deckers-brands-deck-q2-2027-earnings-hoka-ugg-1239381979/\",\"publisher\":\"WWD / Footwear News\",\"published\":\"2026-10-22\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) FY28 컨센서스 EPS는 2차 출처마다 8.12~8.28달러로 다르고, 관세 환급 포함 여부를 확인하지 못했다. (2) DECK의 과거 forward P/E 역사 범위는 1차·집계 원천으로 확인하지 못해 배수 근거가 정성적이다. (3) 2026-09-30 발행주식 수는 6월 말 10-Q 요약과 2분기 매입량에서 추정했다. (4) 주식보상 금액을 확인하지 못했다. (5) 2026-12-31 분기 말 순현금은 계절적으로 9월 말보다 높을 수 있지만 반영하지 않았다. (6) 가이던스에 없는 추가 IEEPA 환급 규모는 공시되지 않았다. (7) 순현금을 더하면서 이자수익이 들어간 EPS에 배수를 곱해 약간의 이중계산이 있다(이자수익 약 0.2~0.3달러/주, 영향 2~3달러/주). (8) Nike·On의 forward 배수는 이번 예산 안에서 확인하지 못했다.\",\"changesVsPrior\":\"이전 판단 없음(priorThesis null). 첫 분석.\",\"discovery\":{\"routes\":[\"US_PROFITABILITY\",\"US_VALUE\"],\"whyDiscovered\":\"VALUE 경로: 이익수익률 10.1%(산업 백분위 95)는 FY26 10-K 순이익 10.24억 달러 / 시가총액 101.4억 달러다. FY26 순이익에는 큰 일회성이 없다(IEEPA 환급은 FY27 2분기부터 반영). 다만 2026-09까지 TTM으로 바꾸면 순이익 약 10.6억 달러이고 그중 세후 약 0.5억 달러가 일회성 환급이다. FCF 수익률 10.8%(백분위 89)는 주식보상 차감 전 OCF − capex이며, 실제로 거의 전액이 자사주 매입으로 주주에게 돌아갔다. PROFITABILITY 경로: ROA 27.8%(산업 n=5에서 1위), 영업이익/장부자본 50.5%(n=19), 영업이익률 23.1%(산업 백분위 81)는 FY26 기준이다. 자사주 매입으로 장부자본이 작아져 영업이익/장부자본 비율이 커진 효과가 있고, 표본 수(n=5, 19)가 작아 순위의 의미는 제한적이다. 영업이익률 23%는 회사 역사에서 정점에 가깝다(cyclePosition ABOVE_MID). 이 순위들은 분석을 시작할 이유일 뿐 매수 이유가 아니다.\"},\"knowledgeApplied\":[{\"id\":\"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"높은 이익·현금 수익률을 기계적으로 매수 근거로 쓰지 않고, 현재 가격이 요구하는 이익(currentImplied)을 계산했다: 순현금 제외 8.2배, ETF와 같은 수익을 내려면 NTM 2029 EPS 약 8.8달러면 됨. 가치 함정 조건(‘현금이 줄어드는 싼 주식’)을 점검했다: FCF는 FY26 약 11억 달러로 줄지 않았고 재고도 +3%여서 현재로서는 해당하지 않는다. 다만 산업 내 싼 종목 고르기(#406)는 효과가 확인되지 않았으므로, LULU 대비 순위를 매수 근거로 쓰지 않았다.\"},{\"id\":\"PROFITABILITY_LEVEL_AND_PERSISTENCE\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"현재 수익성이 미래 수준이라고 가정하지 않았다: 영업이익률 23%(FY27 가이던스, 환급 포함)를 쓰지 않고, 환급 제외 21.5% 남짓에서 기본 21%, 하방 17%로 정상화했다. 계약·물량부터 매출·마진·현금·주주까지의 연결은 관측값으로 확인했다(FCF → 자사주 매입 → 주식 수 −8.4%). 그래서 이익이 주주에게 닿지 않는다는 실패 조건에는 해당하지 않는다. 브랜드·패션 기업은 계약 사실이 없어 정점 마진을 정상으로 읽을 위험이 남는다. 이것이 비중을 축소 비중(CONDITIONAL)으로 제한한 이유 중 하나다.\"},{\"id\":\"PRICE_MOMENTUM_12_1\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"12-1 모멘텀 −8.8%(시장 백분위 18)를 반대 증거로 붙였다. 가격은 2분기 발표에서 드러난 미국 DTC 약화·HOKA 둔화를 반영했고, 그 이후 아직 공시되지 않은 연말 성수기 약세를 알고 있을 수도 있다. 그래서 하방 시나리오를 HOKA 성장 0%로 두고 6개월 의견을 유보했으며, 분기 HOKA 성장률을 반증 조건 F1으로 정했다. 음수 모멘텀을 매수 금지 사유로 쓰지는 않았다(scope: 설명이 필요한 정보이지 금지가 아님).\"},{\"id\":\"SCENARIO_VALUATION_BY_AGENT\",\"effect\":\"CHANGED_JUDGMENT\",\"how\":\"기본 시나리오가 대부분 배수 확대가 되지 않도록 리레이팅을 절반으로 줄였다(순현금 제외 8.2배 → 11배 대신 9배). 그 결과 기본 수익이 약 +45%에서 +21.5%로 내려갔고, 그중 배수 확대 몫은 약 7%p, 이익·자사주 매입 몫은 약 14%p다. 기본 시나리오는 기대수익률이 아니라 시나리오로만 썼다. 2차 원천(컨센서스 EPS)이 1차 원천과 충돌할 수 있다는 실패 조건에 따라, 핵심 숫자(매출, EPS, 가이던스, 환급 효과, 현금, 자사주 매입)는 회사 보도자료로 확인했다.\"}],\"valueWithoutRerating\":\"오늘의 순현금 제외 배수 약 8.2배를 유지하면: NTM 2029 EPS 9.1달러 × 8.2 + 순현금 10달러 = 약 84.6달러, 24개월 수익 +11.8%. SPY +8.4%, QQQ +9.0%, SPMO +6.9%(기본)보다 약 3~5%p 높다. 이 우위는 주로 연 6~7% 주식 수 감소에서 나온다. 순이익이 늘지 않아도(EPS 성장은 자사주 매입분만) 약 +5~8%로 ETF와 비슷하다. 순이익이 연 5% 이상 줄면 ETF보다 뒤진다. 배수 확대 없이도 기본 경로에서는 ETF보다 낫지만, 그 차이는 작고 하방 비대칭이 크다.\",\"peerComparison\":\"이익수익률(시가총액 대비 순이익): DECK 10.1% 대 LULU 13.9%(패킷). LULU가 더 싸지만 12-1 모멘텀은 DECK −8.8% 대 LULU −39%로 LULU 쪽 수요 약화 신호가 훨씬 강하다. On(퍼포먼스 러닝 직접 경쟁): 2026년 3분기 매출 +17.2%, 조정 EBITDA 마진 가이던스 19.5~20%, 총이익률 가이던스 약 67.5%. DECK 2분기 매출 +3.5%, HOKA +6.8%, 환급 제외 영업이익률 21.5% 남짓보다 성장이 훨씬 빠르다. On도 이익 서프라이즈에 관세 환급이 섞여 있었다. On의 forward 배수는 이번에 확인하지 못했다(역사적으로 DECK보다 훨씬 높음). DECK가 나은 점: 무차입 순현금 12억 달러, FCF 거의 전액을 자사주 매입으로 돌려주는 자본 배분, 두 브랜드로 분산된 이익. 못한 점: HOKA가 On 대비 점유율 경쟁에서 밀리는 신호(성장률 격차 약 10%p)와 미국 DTC 약세. DECK의 낮은 배수는 그 성장 격차에 대한 할인이다.\"}",
+ "rawResponseSha256": "ad97d1f06a65d03d8cdb18884a01e24196f6cb3495eceb043a38848473c227b7",
+ "runner": "claude-cli headless, web tools only, turns=11, reportedCostUsd=0.7349802000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T10:54:28+00:00",
+ "ticker": "DECK",
+ "valid": true
+}

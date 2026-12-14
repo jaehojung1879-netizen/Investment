@@ -1,0 +1,405 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "ETF",
+  "bestHorizonMonths": 24,
+  "chain": "AI 인프라 투자(하이퍼스케일러 설비투자) → 반도체·네트워크·전력 공급사 매출과 마진 급증, 클라우드·광고·소프트웨어 이익 개선 → 2026년 지수 EPS 약 +34%(FactSet 집계 추정), 3분기 혼합 이익 성장률 +32.9% → 2027년 컨센서스 +16.5%(바텀업 $427.70) → 지수 주당 EPS 상승. 이와 별도로 금융·헬스케어·산업재의 경상 이익과 연 1조 달러대 자사주 매입이 주당 EPS를 받친다. 가격은 9월 말 이후 3.2% 하락했고 같은 기간 forward EPS는 4.8% 상승했다. 그 결과 배수가 약 20배에서 17~18배로 압축됐다.",
+  "changesVsPrior": "이전 판단 없음(priorThesis null). 첫 분석이다.",
+  "cluster": null,
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "NVIDIA가 연장 기한(2026-12-09)까지 3분기 10-Q를 제출하는지, 이후 8-K Item 4.02(과거 재무제표 비신뢰)가 나오는지. 나오면 SPY 판정은 유지하되 bear 비중 판단과 AI 공급망 집중 노출을 재검토한다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02-28",
+    "text": "2027년 1~2월 4분기 실적 시즌의 하이퍼스케일러 2027년 설비투자 가이던스와 CY2027 바텀업 EPS 변화(F1).",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-01-15",
+    "text": "지수 forward EPS·CY2026/CY2027 EPS 수치를 S&P Dow Jones Indices 공식 지수 이익 자료(1차 원천)로 대조한다. 이번 분석은 FactSet 집계(2차)와 State Street 공시(1차, FY1 P/E 18.82)를 함께 썼다.",
+    "type": "FACT_VERIFICATION"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 17.2,
+   "metric": "S&P 500 바텀업 forward 12개월 EPS (SPY 1주 환산)",
+   "metricPeriod": "NTM 2026-12~2027-11 (CY2027 대부분)",
+   "metricValue": 42.17,
+   "requiredToMatchEtf": "현재 가격은 지수 NTM EPS 약 $423(CY2026 약 $367과 CY2027 $427.70의 시간 가중; SPY 1주 기준 약 $42.17)에 17.2배를 반영한다. (1) 현금(미 국채 단기물) 대비: T-bill 수익률은 이번 세션에서 확인하지 못했다. 연 3.5%로 가정하면 24개월 뒤 SPY는 분배금 약 $16을 더해 약 $760 이상이어야 한다. 배수가 17.2배로 유지되면 2028년 말 NTM(CY2029) EPS가 지수 기준 약 $443 이상이면 된다. 이는 2027년 컨센서스 대비 2년간 약 +3.6%뿐이다. 기준 경로 EPS($485)가 실현되면 배수가 약 15.7배까지 내려가도 현금과 같다. (2) QQQ 대비: QQQ가 이기는 경로는 AI 설비투자 공급사·플랫폼 이익이 컨센서스를 더 웃도는 경우다. SPY가 같은 수익을 내려면 지수의 비기술 업종(약 55%) 이익이 기술 업종만큼 늘거나, 기술주 배수가 압축돼야 한다. (3) SPMO 대비: SPMO는 최근 12개월 승자에 집중한다. SPY가 같은 수익을 내려면 모멘텀 상위 종목(최근 AI 공급망 위주)의 상대 이익 우위가 꺾여야 한다."
+  },
+  "currentState": "지수 forward 12개월 P/E는 FactSet 2026-12-04 기준 17.5배다. 이후 가격이 하락해 2026-12-08 SPY 종가 기준으로는 약 17.2배로 추정된다. 5년 평균 19.7배, 10년 평균 19.1배보다 낮다. State Street 공시 기준 지수 FY1 P/E는 18.82배, trailing P/E는 22.03배(2026-12-07)다. 2027년 바텀업 EPS는 $427.70으로 FactSet 추적 이래 최고이고, 매출 성장 컨센서스는 +10.0%다. 지수 비중 5.01%인 NVIDIA는 2026-12-04 NT 10-Q를 냈다. 사유는 내부통제 중대한 취약점 인정과 CEO 관련 이사회 조사이며, 회사는 과거 재무제표의 왜곡은 없다고 밝혔다. 그 여파로 12-07 지수가 1.0% 하락했다. 지수 차원에서는 상위 종목 신뢰성 사건이 배수에 주는 위험이다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "지수 EPS는 구성 종목 희석 EPS의 합산이라 주식보상(대형 기술주에서 큼)과 자사주 매입에 따른 주식 수 감소가 이미 반영돼 있다. 연 $1조 이상의 매입이 주식보상 희석을 상쇄하고 남는다. 재투자 측면에서 하이퍼스케일러의 AI 설비투자가 매우 커서 이들 기업은 EPS 대비 FCF 전환율이 낮아지고 자사주 매입이 줄고 있다(Neuberger: AI 설비투자 기업은 매입 축소). EPS 지표는 설비투자를 감가상각으로만 차감하므로, 설비투자가 감가상각을 크게 웃도는 지금은 EPS가 주주 현금(FCF)을 과대 표시한다(연구 #413/#420/#422). 이 점을 배수를 평균 이하(기준 18배)로 두는 근거 중 하나로 썼다.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "컨센서스 CY2027 $427.70은 증권사 하향식 전망(Citi $415, Morgan Stanley 기본 $420, Goldman $415)보다 약 2~3% 높다. 기대 격차의 핵심은 2027년 이익의 대략 절반이 기대는 AI 설비투자 사이클의 지속 여부다. 시장은 이미 그 위험을 배수 압축(20배→17배대)으로 반영하고 있다. 그래서 이익이 컨센서스에서 소폭 하향돼도 배수 경로는 평균 회귀 쪽에 여유가 있다. 반대로 설비투자 둔화가 실제 공급사 이익 감소로 이어지면 이익과 배수가 동시에 하락할 수 있다(bear).",
+  "falsifiers": [
+   {
+    "checkAt": "2027-03-31",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "FactSet S&P 500 CY2027 바텀업 EPS 컨센서스",
+    "observed": 427.7,
+    "observedDisclosedOn": "2026-12-04",
+    "observedPeriodEnd": "2026-12-03",
+    "onCross": "REVIEW",
+    "source": "FactSet Earnings Insight (주간)",
+    "threshold": 400,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD (지수 단위)"
+   },
+   {
+    "checkAt": "2027-06-30",
+    "comparator": ">",
+    "id": "F2",
+    "metric": "FactSet S&P 500 forward 12개월 P/E",
+    "observed": 17.5,
+    "observedDisclosedOn": "2026-12-04",
+    "observedPeriodEnd": "2026-12-03",
+    "onCross": "REVIEW",
+    "source": "FactSet Earnings Insight (주간)",
+    "threshold": 21.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "배"
+   },
+   {
+    "checkAt": "2027-06-30",
+    "comparator": ">",
+    "id": "F3",
+    "metric": "SPY 상위 10종목 합산 비중",
+    "observed": 35.96,
+    "observedDisclosedOn": "2026-12-08",
+    "observedPeriodEnd": "2026-12-08",
+    "onCross": "REVIEW",
+    "source": "State Street SPY 펀드 페이지",
+    "threshold": 42.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "24M",
+  "horizonView": {
+   "12": "2027년 이익이 컨센서스보다 몇 % 낮게 실현되는지와 하이퍼스케일러의 2027~28년 설비투자 가이던스가 핵심이다. 17배대 배수는 소폭 하향을 견딜 여유가 있다.",
+   "24": "기준 투자기간. 2028년 말 시점 CY2029 EPS × 배수가 수익을 결정한다. 기준 경로 연 약 10.6%, bear -16% 누적. AI 설비투자 사이클의 한 번의 소화 국면을 포함할 만큼 긴 기간이다.",
+   "36": "설비투자 사이클이 한 번 순환한 뒤의 정상 이익이 드러나는 기간이다. 배수 변동의 비중이 줄고 이익 성장과 배당·매입이 수익의 대부분을 설명한다.",
+   "6": "배수와 상위 종목 사건(NVIDIA 10-Q·조사, 2027년 1~2월 4분기 실적 및 설비투자 가이던스)이 가격을 지배한다. 이익의 방향성 정보는 적다. 연구 #415에 따라 시장 타이밍 판단으로 비중을 조절하지 않는다.",
+   "60": "지수 이익의 장기 성장(명목 GDP에 마진 구조 개선과 매입 효과를 더한 값)이 지배한다. 현재 시작 배수가 평균 이하라 장기 기대수익에 불리하지 않다. 상위 종목 교체는 지수가 자동으로 처리한다."
+  },
+  "industryMethod": "INDEX: 지수 합산 forward EPS × 지수 forward P/E(자체 역사 범위 대비) + 지수 배당. 자사주 매입은 지수 주당 EPS 증가로만 반영. 상위 10종목 집중도와 경기 위치 점검. 지수 단위 EPS를 SPY 1주 단위로 바꿀 때는 SPY/지수 비율 약 0.0997을 썼다(근사치, uncertainty 참조).",
+  "industryStructure": "State Street 2026-12-08 기준 503개 종목이다. 상위 10종목 비중 약 35.96%: Apple 8.24%, Microsoft 5.65%, NVIDIA 5.01%, Amazon 4.06%, Alphabet A+C 4.78%, Broadcom 2.37%, Meta 2.32%, Eli Lilly 1.82%, Berkshire 1.71%. 섹터 비중은 IT 34.43%, 금융 12.68%, 헬스케어 10.67%, 경기소비재 9.69%, 커뮤니케이션 9.27%다. 이익 성장과 지수 비중이 모두 AI 생태계 대형주에 집중돼 있어 개별 대형주의 사건이 지수 EPS와 배수에 직접 전달된다.",
+  "mechanism": "SPY는 S&P 500 구성 503개 기업의 이익과 배당을 시가총액 비중대로 그대로 받는다. 보유자의 경제적 수익은 세 가지로 나뉜다. (1) 지수 주당 이익의 성장: 매출 성장, 마진, 자사주 매입에 따른 주식 수 감소가 만든다. (2) forward P/E의 변화. (3) 지수 배당(약 1.18%)에서 보수 0.0945%를 뺀 분배금.",
+  "name": "SPDR S&P 500 ETF Trust",
+  "nextEvent": {
+   "date": "2026-12-09",
+   "event": "NVIDIA 3분기(분기 말 2026-10-25) 10-Q 연장 제출 기한. 다음 사건은 2026-12-18 SPY 배당락."
+  },
+  "priceRef": {
+   "close": 724.36,
+   "currency": "USD",
+   "date": "2026-12-08"
+  },
+  "priceRequires": "현재 가격은 지수 EPS가 2026년 +34% 뒤 2027년에도 두 자릿수에 가깝게 늘고(시장 컨센서스 +16.5%), 그 이익에 과거 평균보다 약 10% 낮은 배수를 주는 상태를 반영한다. 가격 자체가 요구하는 것은 크지 않다. 2027년 이익이 컨센서스보다 약 6% 낮게 실현되고(FactSet 25년 평균 과대추정 5.9%) 2028년 성장이 한 자릿수여도, 배수 17배 안팎이면 가격이 정당화된다.",
+  "risks": [
+   "AI 설비투자 사이클이 둔화하면 2026~27년 이익 성장의 큰 부분(반도체·메모리·네트워크 공급사)이 경기적으로 되돌려진다. 이익 하향과 배수 하락이 동시에 올 수 있다(bear).",
+   "NVIDIA(지수 5.01%)가 내부통제 중대한 취약점을 인정하고 10-Q를 지연했다(NT 10-Q 2026-12-04, 연장 기한 2026-12-09). CEO 관련 이사회 조사와 대만 통제품목 선적 재평가가 진행 중이다. 이후 8-K Item 4.02(재무제표 비신뢰)가 나오면 해당 종목 이익과 AI 공급망 배수 전반에 하방 압력이 생긴다. 현재 회사는 과거 재무제표 왜곡이 없다고 밝혔다. 보고서에 이어 기한을 넘기면 Nasdaq 결함 통지가 나온다.",
+   "이익의 질 문제. 하이퍼스케일러 설비투자가 감가상각을 크게 웃돌아 EPS가 FCF보다 크다. 설비투자 기업은 자사주 매입을 줄이고 있다.",
+   "컨센서스 과대추정. 2001~2025년 연초 바텀업 추정은 평균 5.9% 과대였다(25년 중 16년).",
+   "집중. IT 34.43%에 커뮤니케이션·경기소비재 대형 플랫폼을 더하면 기술 관련 노출이 50%를 넘는다.",
+   "금리·정책. 2026년 11월 중간선거 이후 재정·관세·수출통제(대중 반도체) 변화가 AI 공급망 이익에 직접 영향을 준다."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "AI 설비투자 소화 국면. 하이퍼스케일러가 2027년 하반기부터 설비투자를 줄이고 반도체·메모리·네트워크 공급사 이익이 감소한다. 경기 둔화가 겹친다. 지수 EPS는 CY2027 약 $380(컨센서스 대비 -11%), CY2028 약 $360, CY2029 약 $395로 회복한다. 상위 종목의 신뢰성 사건(NVIDIA 조사 확대 등)이 배수를 추가로 누른다. 배당은 감소 없이 정체한다.",
+    "cumulativeDistributionsPerShare": 15.0,
+    "horizonMonths": 24,
+    "impliedPrice": 590.7,
+    "impliedTotalReturn": -0.164,
+    "metric": "S&P 500 바텀업 EPS, SPY 1주 환산(지수 EPS×0.0997)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12 기준)",
+    "metricValue": 39.38,
+    "multiple": 15.0,
+    "multipleBasis": "지수 forward P/E 역사 범위 하단. 2018-12 약 14배, 2022-10 약 15배 저점, 10년 평균 19.1배 대비 -21%. 이익 하향과 신뢰성 사건이 겹친 국면의 배수.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "CY2027 지수 EPS는 약 $412로, 컨센서스 $427.70 대비 -3.7%(FactSet 역사적 과대추정 0.6~5.9% 사이, 하향식 $415~420 부근)다. 이후 CY2028 +9%(약 $449), CY2029 +8%(약 $485). AI 설비투자는 증가율이 둔화하나 절대 규모는 유지되고, 비기술 업종이 중간 한 자릿수로 성장하며, 자사주 매입이 연 약 1~2%p 주당 효과를 낸다. 분배금은 연 약 $7.9→$8.4로 24개월 누적 약 $16.3이다. 연환산 약 10.6%.",
+    "cumulativeDistributionsPerShare": 16.3,
+    "horizonMonths": 24,
+    "impliedPrice": 870.3,
+    "impliedTotalReturn": 0.224,
+    "metric": "S&P 500 바텀업 EPS, SPY 1주 환산(지수 EPS×0.0997)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12 기준)",
+    "metricValue": 48.35,
+    "multiple": 18.0,
+    "multipleBasis": "현재 17.2배와 10년 평균 19.1배 사이. 경기 위치가 ABOVE_MID이고 설비투자로 EPS 대비 FCF 전환율이 낮아 평균보다 1배 낮게 둔다. 현재 대비 +0.8배는 평균 회귀분의 일부일 뿐 확장 외삽이 아니다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "CY2027 컨센서스 $427.70가 그대로 실현되고 CY2028 +14%(약 $488), CY2029 +12%(약 $546). AI 수요가 설비투자에서 추론·소프트웨어 수익화로 넓어지며 공급사 이익 감소 없이 수요처 이익이 늘어난다. NVIDIA 사건이 회계 재작성 없이 종결되고 배수가 5년 평균으로 회귀한다.",
+    "cumulativeDistributionsPerShare": 17.0,
+    "horizonMonths": 24,
+    "impliedPrice": 1089.0,
+    "impliedTotalReturn": 0.527,
+    "metric": "S&P 500 바텀업 EPS, SPY 1주 환산(지수 EPS×0.0997)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12, 기간 말 2028-12 기준)",
+    "metricValue": 54.45,
+    "multiple": 20.0,
+    "multipleBasis": "5년 평균 19.7배 수준. 2026년 중반 실제 관측 범위(20~20.5배) 안이며 역대 고점(약 22~24배)보다 낮다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 1.18,
+   "basis": "State Street SPY 페이지(지수 특성 2026-12-07 기준). 직전 분기 분배금은 $1.88883(2026-09-18 배당락)이다. 자사주 매입은 2026년 6월까지 12개월간 약 $1.10조로 사상 최대(Neuberger Berman, Bloomberg 데이터)지만, 이중계산 금지 규약에 따라 분배금에는 넣지 않고 주당 EPS 경로에만 반영했다.",
+   "metric": "지수 배당수익률(자사주 매입은 주당 EPS 증가로 별도 반영)",
+   "unit": "% (index dividend yield; 펀드 분배수익률 1.05%, 30일 SEC 수익률 1.03%)"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-12-08",
+    "publisher": "State Street Global Advisors",
+    "title": "SPDR S&P 500 ETF Trust (SPY) fund page",
+    "url": "https://www.ssga.com/us/en/intermediary/etfs/spdr-sp-500-etf-trust-spy"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-12-04",
+    "publisher": "SEC EDGAR / NVIDIA",
+    "title": "NVIDIA Corp Form 12b-25 Notification of Late Filing (Q3 FY27 10-Q)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "FactSet",
+    "title": "FactSet Earnings Insight (2026-12-04)",
+    "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "FactSet",
+    "title": "Are Industry Analysts Overestimating S&P 500 EPS For 2027?",
+    "url": "https://insight.factset.com/are-industry-analysts-overestimating-sp-500-eps-for-2027"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-20",
+    "publisher": "FactSet",
+    "title": "FactSet Earnings Insight (2026-11-20)",
+    "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-07",
+    "publisher": "CFO Dive",
+    "title": "Nvidia discloses material weaknesses, delays 10-Q",
+    "url": "https://www.cfodive.com/news/nvidia-discloses-material-weaknesses-delays-10-q-Jensen-Huang/876614/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-07",
+    "publisher": "La Nacion (AP)",
+    "title": "How major US stock indexes fared Monday 12/7/2026",
+    "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-1272026-nid07122026/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "The Motley Fool",
+    "title": "Nvidia Is Supposed to Submit Its 10-Q Filing by Dec. 9",
+    "url": "https://www.fool.com/investing/2026/12/08/nvidia-is-supposed-to-submit-its-10-q-filing-by-dec-9-here-s-what-would-happen-if-it-misses-the-deadline/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "BigGo Finance",
+    "title": "Citigroup Sets S&P 500 End-2027 Target at 8,300",
+    "url": "https://finance.biggo.com/news/73dd1314-588a-4d0b-977d-b7a0792fa5a1"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-07",
+    "publisher": "Neuberger Berman",
+    "title": "Market Signals: Equity buybacks — shifting buyer base drives record-high activity",
+    "url": "https://www.nb.com/insights/market-signals-equity-buybacks-shifting-buyer-base-drives-record-high-activity"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11",
+    "publisher": "Dividend Vision",
+    "title": "SPY dividend calendar",
+    "url": "https://www.dividendvision.com/dividends/spy-dividend-calendar"
+   }
+  ],
+  "status": "SUPPORT",
+  "strengtheners": [
+   "배수가 압축됐다. 9월 말 이후 가격 -3.2%, forward EPS +4.8%로 forward P/E가 17.5배까지 내려와 5년 평균 19.7배, 10년 평균 19.1배보다 낮다(FactSet 2026-12-04).",
+   "CY2027 바텀업 EPS $427.70(+16.5%), 매출 +10.0%. 성장이 매출에 기반한다.",
+   "CY2025 시작 시점 추정 $274.36 대 실제 $274.72로, 최근 해에는 컨센서스 과대추정이 없었다(FactSet).",
+   "자사주 매입이 연 $1.1조로 사상 최대(2026년 6월까지 12개월)라 주당 EPS를 지지한다.",
+   "상위 10종목 비중이 약 36%로 일부 시점 스냅숏(약 38%)보다 낮다. NVIDIA 비중이 5.01%로 내려가 단일 종목 사건의 지수 영향이 제한된다.",
+   "보수 0.0945%, 503개 종목. 같은 노출 ETF 대비 비용 우위가 없는 대신 유동성이 최고 수준이다."
+  ],
+  "structuralVsCyclical": "구조적 요인: 대형 플랫폼의 높은 자본수익률과 소프트웨어·클라우드 비중 확대가 지수의 정상 마진을 과거보다 높였다. 경기적 요인: 2026년 +34%의 이익 급증 가운데 상당 부분은 AI 설비투자를 받는 공급사(반도체·메모리·네트워크·전력장비)의 이익이다. 이 이익은 고객의 설비투자 속도에 달려 있어 경기적이다. 연구 #410/#411에 따르면 계약·수주·가이던스가 과거 중앙값 마진보다 1~3년 이익 정보를 더 많이 담는다. 그래서 공급사 이익을 과거 정상 마진으로 일괄 절하하지는 않았다. 다만 기준 시나리오는 2027년 컨센서스를 약 3.7% 낮춰 쓰고, 이후 성장률을 한 자릿수로 둔다.",
+  "ticker": "SPY",
+  "uncertainty": "(1) 지수 EPS(CY2026 약 $367, CY2027 $427.70, NTM 약 $423)는 FactSet 집계(2차)다. CY2026 값은 CY2027 $427.70과 +16.5% 성장률에서 역산했고, NTM은 시간 가중 근사치다. FactSet 12-04 PDF 원문은 이번 세션에서 텍스트로 읽지 못해 헤드라인 수치는 검색 요약과 FactSet 블로그로 확인했다. (2) State Street 공시 FY1 P/E 18.82배는 FactSet NTM 17.5배와 정의(회계연도 FY1, 집계 방식)가 달라 직접 비교할 수 없다. (3) SPY/지수 환산 비율 0.0997은 역사적 근사다. 2026-12-08 지수 종가를 확인하지 못했다(12-07 종가 7,222.54). 비율 오차 ±0.5%는 모든 시나리오에 같은 방향으로 작용한다. (4) T-bill 수익률을 확인하지 못해 현금 비교는 3.5% 가정이다. (5) 2026년 3분기 이후 S&P DJI 공식 자사주 매입 집계를 확인하지 못했다(최신은 Neuberger/Bloomberg의 2026년 6월까지 12개월 $1.10조). (6) 12월 분배금 금액은 아직 공시되지 않았다. 누적 분배금은 직전 분기 $1.88883의 연환산(약 $7.56)에 성장을 가정한 값이다. (7) NVIDIA 10-Q가 12-09 기한 안에 제출됐는지 확인하지 못했다. (8) 시나리오 이익 경로(CY2028·CY2029)는 분석가 가정이며 원천 숫자가 아니다.",
+  "validUntil": "2027-03-09",
+  "versusAlternatives": "QQQ 대비: QQQ는 AI 플랫폼·반도체 비중이 더 높아 bull 경로에서 SPY를 이기고, 설비투자 소화(bear)와 NVIDIA 같은 상위 종목 신뢰성 사건에서는 더 크게 진다. SPY가 이미 같은 대형 기술주를 약 50% 담고 있으므로(lookThrough), QQQ 추가는 노출을 늘리는 결정이지 다른 근거가 아니다. SPMO 대비: 모멘텀 프리미엄은 포트폴리오 차원의 증거다(연구 GAB #400/IAR #403). 그러나 SPMO는 최근 승자인 AI 공급망에 더 집중돼 있어 이번 국면에서는 사이클 위험이 SPY보다 크다. 교체 기준(alpha-reliability/switch-hurdle)으로 보면 SPY를 SPMO로 바꿀 명확한 증거 차이가 이번 분석에서 확인되지 않았다. 현금(T-bill) 대비: 기준 경로 연 약 10.6%로 현금보다 높다. bear 경로(-16% 누적)는 현금보다 낮지만 연구 #415에 따라 시장 신호에 의한 회피는 하지 않는다. 결론: SPY는 미국 주식 노출의 기본 보유분으로 적합하다. 개별 종목·전략은 SPY 노출과 합산해 비교해야 한다(연구 #348/#351)."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "QQQ",
+   "SPMO",
+   "cash (USD T-bill)"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "ETF",
+  "industryMethod": "INDEX",
+  "industryMethodGuide": "index look-through: aggregate forward EPS, forward P/E vs its own history, dividend+buyback yield, top-10 concentration. Trap: extrapolating multiple expansion.",
+  "lookThrough": {},
+  "name": "SPDR S&P 500 ETF",
+  "priceRef": {
+   "close": 724.36,
+   "currency": "USD",
+   "date": "2026-12-08",
+   "source": "yahoo chart daily"
+  },
+  "priorDecision": null,
+  "priorThesis": null,
+  "quant": {
+   "cluster": null,
+   "groupBook": null,
+   "invalidLegs": null,
+   "legs": null,
+   "mom121": null,
+   "validLegs": null
+  },
+  "region": "US",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "researchNotes": {
+   "concentration": {
+    "scope": "KR",
+    "source": "kr-integrated-alpha-portfolio-v1 post-outcome audit (#203, #206)",
+    "text": "통합 KR 포트폴리오의 초과성과는 2025-26년과 전기전자 산업에 집중됐다. KODEX 200은 삼성전자·SK하이닉스 비중이 크므로 같은 군집 종목의 직접 보유는 간접 노출과 합산해 판단"
+   },
+   "etf_same_exposure": {
+    "scope": "all",
+    "source": "followup_round8_v1 (#348), kr_us_exposure_preserving_v1 (#351)",
+    "text": "개별 종목·전략은 같은 노출의 ETF 혼합과 비교해야 한다. 산업 노출로 설명되는 수익은 종목 선택 우위가 아니다"
+   },
+   "event_as_trigger": {
+    "scope": "KR",
+    "source": "broad_alpha_screen_v1 (#327), corporate_event_outcome_v1, alpha_mechanism_sprint_v1 (#308)",
+    "text": "자사주·배당·잠정실적 등 기업 사건 단독으로는 지지된 초과수익이 없었다. 사건은 재분석 계기이며 매수 근거가 아니다"
+   },
+   "hold_on_missing": {
+    "scope": "held names",
+    "source": "kr-integrated-alpha-portfolio-v1 prelock availability (#202)",
+    "text": "정보 부재는 매도 근거가 아니다. 분석이 갱신되지 않은 보유 종목은 유지하고 재분석 대상으로 표시"
+   },
+   "industry_first_release": {
+    "scope": "MEMORY, semiconductors",
+    "source": "research/industry_first_release_v1 (#356)",
+    "text": "한국 반도체 수출액 최초 공표값은 사실상 최종값(개정 최대 0.2%). 수출 속보치를 그 시점 정보로 써도 개정 누출이 거의 없다. 단가·물량 구분 없이 금액만으로 이익을 추정하지 말 것"
+   },
+   "m3_backlog": {
+    "scope": "POWER_EQUIPMENT, SHIPBUILDING, 수주산업",
+    "source": "research/m3_backlog_v1 (#302)",
+    "text": "실제 수주잔고 예측이 이익 지속성 예측을 개선하지 못했다. 수주잔고 규모만으로 이익 지속을 주장하지 말고 수주 선가·원가·인식 시점·수금 조건을 함께 제시할 것"
+   },
+   "nonreliance": {
+    "scope": "US",
+    "source": "research/us_nonreliance_source_pilot_v1 (#375)",
+    "text": "SEC 8-K Item 4.02(과거 재무제표 비신뢰)·내부통제 중대한 취약점은 정보 신뢰성 문제다. 확인되면 AVOID_RELIABILITY 후보. 보도만 있고 원문이 없으면 원문 확인 전 판정 보류"
+   },
+   "within_industry": {
+    "scope": "KR",
+    "source": "kr-stock-within-industry-anatomy-v1 (#195)",
+    "text": "산업 수준 관계가 산업 내 종목 선택보다 뚜렷했다. 기업 우위를 주장하기 전에 산업의 수급·가격 국면을 먼저 판단"
+   }
+  },
+  "schema": "analysis-packet-v1",
+  "ticker": "SPY",
+  "trigger": ""
+ },
+ "packetSha256": "21f67b7ef34008f077e3a975499ffca6d08638bc38fad0c1f4424859a7d103ab",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\"ticker\":\"SPY\",\"name\":\"SPDR S&P 500 ETF Trust\",\"asOf\":\"2026-12-09\",\"assetType\":\"ETF\",\"priceRef\":{\"date\":\"2026-12-08\",\"close\":724.36,\"currency\":\"USD\"},\"industryMethod\":\"INDEX: 지수 합산 forward EPS × 지수 forward P/E(자체 역사 범위 대비) + 지수 배당. 자사주 매입은 지수 주당 EPS 증가로만 반영. 상위 10종목 집중도와 경기 위치 점검. 지수 단위 EPS를 SPY 1주 단위로 바꿀 때는 SPY/지수 비율 약 0.0997을 썼다(근사치, uncertainty 참조).\",\"mechanism\":\"SPY는 S&P 500 구성 503개 기업의 이익과 배당을 시가총액 비중대로 그대로 받는다. 보유자의 경제적 수익은 세 가지로 나뉜다. (1) 지수 주당 이익의 성장: 매출 성장, 마진, 자사주 매입에 따른 주식 수 감소가 만든다. (2) forward P/E의 변화. (3) 지수 배당(약 1.18%)에서 보수 0.0945%를 뺀 분배금.\",\"chain\":\"AI 인프라 투자(하이퍼스케일러 설비투자) → 반도체·네트워크·전력 공급사 매출과 마진 급증, 클라우드·광고·소프트웨어 이익 개선 → 2026년 지수 EPS 약 +34%(FactSet 집계 추정), 3분기 혼합 이익 성장률 +32.9% → 2027년 컨센서스 +16.5%(바텀업 $427.70) → 지수 주당 EPS 상승. 이와 별도로 금융·헬스케어·산업재의 경상 이익과 연 1조 달러대 자사주 매입이 주당 EPS를 받친다. 가격은 9월 말 이후 3.2% 하락했고 같은 기간 forward EPS는 4.8% 상승했다. 그 결과 배수가 약 20배에서 17~18배로 압축됐다.\",\"industryStructure\":\"State Street 2026-12-08 기준 503개 종목이다. 상위 10종목 비중 약 35.96%: Apple 8.24%, Microsoft 5.65%, NVIDIA 5.01%, Amazon 4.06%, Alphabet A+C 4.78%, Broadcom 2.37%, Meta 2.32%, Eli Lilly 1.82%, Berkshire 1.71%. 섹터 비중은 IT 34.43%, 금융 12.68%, 헬스케어 10.67%, 경기소비재 9.69%, 커뮤니케이션 9.27%다. 이익 성장과 지수 비중이 모두 AI 생태계 대형주에 집중돼 있어 개별 대형주의 사건이 지수 EPS와 배수에 직접 전달된다.\",\"structuralVsCyclical\":\"구조적 요인: 대형 플랫폼의 높은 자본수익률과 소프트웨어·클라우드 비중 확대가 지수의 정상 마진을 과거보다 높였다. 경기적 요인: 2026년 +34%의 이익 급증 가운데 상당 부분은 AI 설비투자를 받는 공급사(반도체·메모리·네트워크·전력장비)의 이익이다. 이 이익은 고객의 설비투자 속도에 달려 있어 경기적이다. 연구 #410/#411에 따르면 계약·수주·가이던스가 과거 중앙값 마진보다 1~3년 이익 정보를 더 많이 담는다. 그래서 공급사 이익을 과거 정상 마진으로 일괄 절하하지는 않았다. 다만 기준 시나리오는 2027년 컨센서스를 약 3.7% 낮춰 쓰고, 이후 성장률을 한 자릿수로 둔다.\",\"currentState\":\"지수 forward 12개월 P/E는 FactSet 2026-12-04 기준 17.5배다. 이후 가격이 하락해 2026-12-08 SPY 종가 기준으로는 약 17.2배로 추정된다. 5년 평균 19.7배, 10년 평균 19.1배보다 낮다. State Street 공시 기준 지수 FY1 P/E는 18.82배, trailing P/E는 22.03배(2026-12-07)다. 2027년 바텀업 EPS는 $427.70으로 FactSet 추적 이래 최고이고, 매출 성장 컨센서스는 +10.0%다. 지수 비중 5.01%인 NVIDIA는 2026-12-04 NT 10-Q를 냈다. 사유는 내부통제 중대한 취약점 인정과 CEO 관련 이사회 조사이며, 회사는 과거 재무제표의 왜곡은 없다고 밝혔다. 그 여파로 12-07 지수가 1.0% 하락했다. 지수 차원에서는 상위 종목 신뢰성 사건이 배수에 주는 위험이다.\",\"shareholderCash\":{\"metric\":\"지수 배당수익률(자사주 매입은 주당 EPS 증가로 별도 반영)\",\"annualValue\":1.18,\"unit\":\"% (index dividend yield; 펀드 분배수익률 1.05%, 30일 SEC 수익률 1.03%)\",\"basis\":\"State Street SPY 페이지(지수 특성 2026-12-07 기준). 직전 분기 분배금은 $1.88883(2026-09-18 배당락)이다. 자사주 매입은 2026년 6월까지 12개월간 약 $1.10조로 사상 최대(Neuberger Berman, Bloomberg 데이터)지만, 이중계산 금지 규약에 따라 분배금에는 넣지 않고 주당 EPS 경로에만 반영했다.\"},\"currentImplied\":{\"metric\":\"S&P 500 바텀업 forward 12개월 EPS (SPY 1주 환산)\",\"metricPeriod\":\"NTM 2026-12~2027-11 (CY2027 대부분)\",\"metricValue\":42.17,\"impliedMultiple\":17.2,\"requiredToMatchEtf\":\"현재 가격은 지수 NTM EPS 약 $423(CY2026 약 $367과 CY2027 $427.70의 시간 가중; SPY 1주 기준 약 $42.17)에 17.2배를 반영한다. (1) 현금(미 국채 단기물) 대비: T-bill 수익률은 이번 세션에서 확인하지 못했다. 연 3.5%로 가정하면 24개월 뒤 SPY는 분배금 약 $16을 더해 약 $760 이상이어야 한다. 배수가 17.2배로 유지되면 2028년 말 NTM(CY2029) EPS가 지수 기준 약 $443 이상이면 된다. 이는 2027년 컨센서스 대비 2년간 약 +3.6%뿐이다. 기준 경로 EPS($485)가 실현되면 배수가 약 15.7배까지 내려가도 현금과 같다. (2) QQQ 대비: QQQ가 이기는 경로는 AI 설비투자 공급사·플랫폼 이익이 컨센서스를 더 웃도는 경우다. SPY가 같은 수익을 내려면 지수의 비기술 업종(약 55%) 이익이 기술 업종만큼 늘거나, 기술주 배수가 압축돼야 한다. (3) SPMO 대비: SPMO는 최근 12개월 승자에 집중한다. SPY가 같은 수익을 내려면 모멘텀 상위 종목(최근 AI 공급망 위주)의 상대 이익 우위가 꺾여야 한다.\"},\"priceRequires\":\"현재 가격은 지수 EPS가 2026년 +34% 뒤 2027년에도 두 자릿수에 가깝게 늘고(시장 컨센서스 +16.5%), 그 이익에 과거 평균보다 약 10% 낮은 배수를 주는 상태를 반영한다. 가격 자체가 요구하는 것은 크지 않다. 2027년 이익이 컨센서스보다 약 6% 낮게 실현되고(FactSet 25년 평균 과대추정 5.9%) 2028년 성장이 한 자릿수여도, 배수 17배 안팎이면 가격이 정당화된다.\",\"expectationGap\":\"컨센서스 CY2027 $427.70은 증권사 하향식 전망(Citi $415, Morgan Stanley 기본 $420, Goldman $415)보다 약 2~3% 높다. 기대 격차의 핵심은 2027년 이익의 대략 절반이 기대는 AI 설비투자 사이클의 지속 여부다. 시장은 이미 그 위험을 배수 압축(20배→17배대)으로 반영하고 있다. 그래서 이익이 컨센서스에서 소폭 하향돼도 배수 경로는 평균 회귀 쪽에 여유가 있다. 반대로 설비투자 둔화가 실제 공급사 이익 감소로 이어지면 이익과 배수가 동시에 하락할 수 있다(bear).\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"지수 EPS는 구성 종목 희석 EPS의 합산이라 주식보상(대형 기술주에서 큼)과 자사주 매입에 따른 주식 수 감소가 이미 반영돼 있다. 연 $1조 이상의 매입이 주식보상 희석을 상쇄하고 남는다. 재투자 측면에서 하이퍼스케일러의 AI 설비투자가 매우 커서 이들 기업은 EPS 대비 FCF 전환율이 낮아지고 자사주 매입이 줄고 있다(Neuberger: AI 설비투자 기업은 매입 축소). EPS 지표는 설비투자를 감가상각으로만 차감하므로, 설비투자가 감가상각을 크게 웃도는 지금은 EPS가 주주 현금(FCF)을 과대 표시한다(연구 #413/#420/#422). 이 점을 배수를 평균 이하(기준 18배)로 두는 근거 중 하나로 썼다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"S&P 500 바텀업 EPS, SPY 1주 환산(지수 EPS×0.0997)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12 기준)\",\"metricValue\":39.38,\"multiple\":15.0,\"multipleBasis\":\"지수 forward P/E 역사 범위 하단. 2018-12 약 14배, 2022-10 약 15배 저점, 10년 평균 19.1배 대비 -21%. 이익 하향과 신뢰성 사건이 겹친 국면의 배수.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":15.0,\"impliedPrice\":590.7,\"impliedTotalReturn\":-0.164,\"assumptions\":\"AI 설비투자 소화 국면. 하이퍼스케일러가 2027년 하반기부터 설비투자를 줄이고 반도체·메모리·네트워크 공급사 이익이 감소한다. 경기 둔화가 겹친다. 지수 EPS는 CY2027 약 $380(컨센서스 대비 -11%), CY2028 약 $360, CY2029 약 $395로 회복한다. 상위 종목의 신뢰성 사건(NVIDIA 조사 확대 등)이 배수를 추가로 누른다. 배당은 감소 없이 정체한다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"S&P 500 바텀업 EPS, SPY 1주 환산(지수 EPS×0.0997)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12 기준)\",\"metricValue\":48.35,\"multiple\":18.0,\"multipleBasis\":\"현재 17.2배와 10년 평균 19.1배 사이. 경기 위치가 ABOVE_MID이고 설비투자로 EPS 대비 FCF 전환율이 낮아 평균보다 1배 낮게 둔다. 현재 대비 +0.8배는 평균 회귀분의 일부일 뿐 확장 외삽이 아니다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":16.3,\"impliedPrice\":870.3,\"impliedTotalReturn\":0.224,\"assumptions\":\"CY2027 지수 EPS는 약 $412로, 컨센서스 $427.70 대비 -3.7%(FactSet 역사적 과대추정 0.6~5.9% 사이, 하향식 $415~420 부근)다. 이후 CY2028 +9%(약 $449), CY2029 +8%(약 $485). AI 설비투자는 증가율이 둔화하나 절대 규모는 유지되고, 비기술 업종이 중간 한 자릿수로 성장하며, 자사주 매입이 연 약 1~2%p 주당 효과를 낸다. 분배금은 연 약 $7.9→$8.4로 24개월 누적 약 $16.3이다. 연환산 약 10.6%.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"S&P 500 바텀업 EPS, SPY 1주 환산(지수 EPS×0.0997)\",\"metricPeriod\":\"FY2029 (NTM 2029-01~12, 기간 말 2028-12 기준)\",\"metricValue\":54.45,\"multiple\":20.0,\"multipleBasis\":\"5년 평균 19.7배 수준. 2026년 중반 실제 관측 범위(20~20.5배) 안이며 역대 고점(약 22~24배)보다 낮다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":17.0,\"impliedPrice\":1089.0,\"impliedTotalReturn\":0.527,\"assumptions\":\"CY2027 컨센서스 $427.70가 그대로 실현되고 CY2028 +14%(약 $488), CY2029 +12%(약 $546). AI 수요가 설비투자에서 추론·소프트웨어 수익화로 넓어지며 공급사 이익 감소 없이 수요처 이익이 늘어난다. NVIDIA 사건이 회계 재작성 없이 종결되고 배수가 5년 평균으로 회귀한다.\"}],\"horizonView\":{\"6\":\"배수와 상위 종목 사건(NVIDIA 10-Q·조사, 2027년 1~2월 4분기 실적 및 설비투자 가이던스)이 가격을 지배한다. 이익의 방향성 정보는 적다. 연구 #415에 따라 시장 타이밍 판단으로 비중을 조절하지 않는다.\",\"12\":\"2027년 이익이 컨센서스보다 몇 % 낮게 실현되는지와 하이퍼스케일러의 2027~28년 설비투자 가이던스가 핵심이다. 17배대 배수는 소폭 하향을 견딜 여유가 있다.\",\"24\":\"기준 투자기간. 2028년 말 시점 CY2029 EPS × 배수가 수익을 결정한다. 기준 경로 연 약 10.6%, bear -16% 누적. AI 설비투자 사이클의 한 번의 소화 국면을 포함할 만큼 긴 기간이다.\",\"36\":\"설비투자 사이클이 한 번 순환한 뒤의 정상 이익이 드러나는 기간이다. 배수 변동의 비중이 줄고 이익 성장과 배당·매입이 수익의 대부분을 설명한다.\",\"60\":\"지수 이익의 장기 성장(명목 GDP에 마진 구조 개선과 매입 효과를 더한 값)이 지배한다. 현재 시작 배수가 평균 이하라 장기 기대수익에 불리하지 않다. 상위 종목 교체는 지수가 자동으로 처리한다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"FactSet S&P 500 CY2027 바텀업 EPS 컨센서스\",\"comparator\":\"<\",\"threshold\":400,\"unit\":\"USD (지수 단위)\",\"source\":\"FactSet Earnings Insight (주간)\",\"checkAt\":\"2027-03-31\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":427.7,\"observedPeriodEnd\":\"2026-12-03\",\"observedDisclosedOn\":\"2026-12-04\"},{\"id\":\"F2\",\"metric\":\"FactSet S&P 500 forward 12개월 P/E\",\"comparator\":\">\",\"threshold\":21.0,\"unit\":\"배\",\"source\":\"FactSet Earnings Insight (주간)\",\"checkAt\":\"2027-06-30\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":17.5,\"observedPeriodEnd\":\"2026-12-03\",\"observedDisclosedOn\":\"2026-12-04\"},{\"id\":\"F3\",\"metric\":\"SPY 상위 10종목 합산 비중\",\"comparator\":\">\",\"threshold\":42.0,\"unit\":\"%\",\"source\":\"State Street SPY 펀드 페이지\",\"checkAt\":\"2027-06-30\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":35.96,\"observedPeriodEnd\":\"2026-12-08\",\"observedDisclosedOn\":\"2026-12-08\"}],\"strengtheners\":[\"배수가 압축됐다. 9월 말 이후 가격 -3.2%, forward EPS +4.8%로 forward P/E가 17.5배까지 내려와 5년 평균 19.7배, 10년 평균 19.1배보다 낮다(FactSet 2026-12-04).\",\"CY2027 바텀업 EPS $427.70(+16.5%), 매출 +10.0%. 성장이 매출에 기반한다.\",\"CY2025 시작 시점 추정 $274.36 대 실제 $274.72로, 최근 해에는 컨센서스 과대추정이 없었다(FactSet).\",\"자사주 매입이 연 $1.1조로 사상 최대(2026년 6월까지 12개월)라 주당 EPS를 지지한다.\",\"상위 10종목 비중이 약 36%로 일부 시점 스냅숏(약 38%)보다 낮다. NVIDIA 비중이 5.01%로 내려가 단일 종목 사건의 지수 영향이 제한된다.\",\"보수 0.0945%, 503개 종목. 같은 노출 ETF 대비 비용 우위가 없는 대신 유동성이 최고 수준이다.\"],\"risks\":[\"AI 설비투자 사이클이 둔화하면 2026~27년 이익 성장의 큰 부분(반도체·메모리·네트워크 공급사)이 경기적으로 되돌려진다. 이익 하향과 배수 하락이 동시에 올 수 있다(bear).\",\"NVIDIA(지수 5.01%)가 내부통제 중대한 취약점을 인정하고 10-Q를 지연했다(NT 10-Q 2026-12-04, 연장 기한 2026-12-09). CEO 관련 이사회 조사와 대만 통제품목 선적 재평가가 진행 중이다. 이후 8-K Item 4.02(재무제표 비신뢰)가 나오면 해당 종목 이익과 AI 공급망 배수 전반에 하방 압력이 생긴다. 현재 회사는 과거 재무제표 왜곡이 없다고 밝혔다. 보고서에 이어 기한을 넘기면 Nasdaq 결함 통지가 나온다.\",\"이익의 질 문제. 하이퍼스케일러 설비투자가 감가상각을 크게 웃돌아 EPS가 FCF보다 크다. 설비투자 기업은 자사주 매입을 줄이고 있다.\",\"컨센서스 과대추정. 2001~2025년 연초 바텀업 추정은 평균 5.9% 과대였다(25년 중 16년).\",\"집중. IT 34.43%에 커뮤니케이션·경기소비재 대형 플랫폼을 더하면 기술 관련 노출이 50%를 넘는다.\",\"금리·정책. 2026년 11월 중간선거 이후 재정·관세·수출통제(대중 반도체) 변화가 AI 공급망 이익에 직접 영향을 준다.\"],\"versusAlternatives\":\"QQQ 대비: QQQ는 AI 플랫폼·반도체 비중이 더 높아 bull 경로에서 SPY를 이기고, 설비투자 소화(bear)와 NVIDIA 같은 상위 종목 신뢰성 사건에서는 더 크게 진다. SPY가 이미 같은 대형 기술주를 약 50% 담고 있으므로(lookThrough), QQQ 추가는 노출을 늘리는 결정이지 다른 근거가 아니다. SPMO 대비: 모멘텀 프리미엄은 포트폴리오 차원의 증거다(연구 GAB #400/IAR #403). 그러나 SPMO는 최근 승자인 AI 공급망에 더 집중돼 있어 이번 국면에서는 사이클 위험이 SPY보다 크다. 교체 기준(alpha-reliability/switch-hurdle)으로 보면 SPY를 SPMO로 바꿀 명확한 증거 차이가 이번 분석에서 확인되지 않았다. 현금(T-bill) 대비: 기준 경로 연 약 10.6%로 현금보다 높다. bear 경로(-16% 누적)는 현금보다 낮지만 연구 #415에 따라 시장 신호에 의한 회피는 하지 않는다. 결론: SPY는 미국 주식 노출의 기본 보유분으로 적합하다. 개별 종목·전략은 SPY 노출과 합산해 비교해야 한다(연구 #348/#351).\",\"status\":\"SUPPORT\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"NVIDIA가 연장 기한(2026-12-09)까지 3분기 10-Q를 제출하는지, 이후 8-K Item 4.02(과거 재무제표 비신뢰)가 나오는지. 나오면 SPY 판정은 유지하되 bear 비중 판단과 AI 공급망 집중 노출을 재검토한다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2026-12-31\"},{\"text\":\"2027년 1~2월 4분기 실적 시즌의 하이퍼스케일러 2027년 설비투자 가이던스와 CY2027 바텀업 EPS 변화(F1).\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-28\"},{\"text\":\"지수 forward EPS·CY2026/CY2027 EPS 수치를 S&P Dow Jones Indices 공식 지수 이익 자료(1차 원천)로 대조한다. 이번 분석은 FactSet 집계(2차)와 State Street 공시(1차, FY1 P/E 18.82)를 함께 썼다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2027-01-15\"}],\"cluster\":null,\"horizon\":\"24M\",\"validUntil\":\"2027-03-09\",\"nextEvent\":{\"date\":\"2026-12-09\",\"event\":\"NVIDIA 3분기(분기 말 2026-10-25) 10-Q 연장 제출 기한. 다음 사건은 2026-12-18 SPY 배당락.\"},\"sources\":[{\"title\":\"SPDR S&P 500 ETF Trust (SPY) fund page\",\"url\":\"https://www.ssga.com/us/en/intermediary/etfs/spdr-sp-500-etf-trust-spy\",\"publisher\":\"State Street Global Advisors\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"NVIDIA Corp Form 12b-25 Notification of Late Filing (Q3 FY27 10-Q)\",\"url\":\"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm\",\"publisher\":\"SEC EDGAR / NVIDIA\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"FactSet Earnings Insight (2026-12-04)\",\"url\":\"https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf\",\"publisher\":\"FactSet\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Are Industry Analysts Overestimating S&P 500 EPS For 2027?\",\"url\":\"https://insight.factset.com/are-industry-analysts-overestimating-sp-500-eps-for-2027\",\"publisher\":\"FactSet\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"FactSet Earnings Insight (2026-11-20)\",\"url\":\"https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf\",\"publisher\":\"FactSet\",\"published\":\"2026-11-20\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Nvidia discloses material weaknesses, delays 10-Q\",\"url\":\"https://www.cfodive.com/news/nvidia-discloses-material-weaknesses-delays-10-q-Jensen-Huang/876614/\",\"publisher\":\"CFO Dive\",\"published\":\"2026-12-07\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"How major US stock indexes fared Monday 12/7/2026\",\"url\":\"https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-1272026-nid07122026/\",\"publisher\":\"La Nacion (AP)\",\"published\":\"2026-12-07\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Nvidia Is Supposed to Submit Its 10-Q Filing by Dec. 9\",\"url\":\"https://www.fool.com/investing/2026/12/08/nvidia-is-supposed-to-submit-its-10-q-filing-by-dec-9-here-s-what-would-happen-if-it-misses-the-deadline/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Citigroup Sets S&P 500 End-2027 Target at 8,300\",\"url\":\"https://finance.biggo.com/news/73dd1314-588a-4d0b-977d-b7a0792fa5a1\",\"publisher\":\"BigGo Finance\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Market Signals: Equity buybacks — shifting buyer base drives record-high activity\",\"url\":\"https://www.nb.com/insights/market-signals-equity-buybacks-shifting-buyer-base-drives-record-high-activity\",\"publisher\":\"Neuberger Berman\",\"published\":\"2026-07\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SPY dividend calendar\",\"url\":\"https://www.dividendvision.com/dividends/spy-dividend-calendar\",\"publisher\":\"Dividend Vision\",\"published\":\"2026-11\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"(1) 지수 EPS(CY2026 약 $367, CY2027 $427.70, NTM 약 $423)는 FactSet 집계(2차)다. CY2026 값은 CY2027 $427.70과 +16.5% 성장률에서 역산했고, NTM은 시간 가중 근사치다. FactSet 12-04 PDF 원문은 이번 세션에서 텍스트로 읽지 못해 헤드라인 수치는 검색 요약과 FactSet 블로그로 확인했다. (2) State Street 공시 FY1 P/E 18.82배는 FactSet NTM 17.5배와 정의(회계연도 FY1, 집계 방식)가 달라 직접 비교할 수 없다. (3) SPY/지수 환산 비율 0.0997은 역사적 근사다. 2026-12-08 지수 종가를 확인하지 못했다(12-07 종가 7,222.54). 비율 오차 ±0.5%는 모든 시나리오에 같은 방향으로 작용한다. (4) T-bill 수익률을 확인하지 못해 현금 비교는 3.5% 가정이다. (5) 2026년 3분기 이후 S&P DJI 공식 자사주 매입 집계를 확인하지 못했다(최신은 Neuberger/Bloomberg의 2026년 6월까지 12개월 $1.10조). (6) 12월 분배금 금액은 아직 공시되지 않았다. 누적 분배금은 직전 분기 $1.88883의 연환산(약 $7.56)에 성장을 가정한 값이다. (7) NVIDIA 10-Q가 12-09 기한 안에 제출됐는지 확인하지 못했다. (8) 시나리오 이익 경로(CY2028·CY2029)는 분석가 가정이며 원천 숫자가 아니다.\",\"changesVsPrior\":\"이전 판단 없음(priorThesis null). 첫 분석이다.\"}",
+ "rawResponseSha256": "3802dbaf75a9e46ce3247f2edee05a9f3e92d29a7199e3d7f73d190eacd578a3",
+ "runner": "claude-cli headless, web tools only, turns=18, reportedCostUsd=0.7522009000000001",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T12:03:34+00:00",
+ "ticker": "SPY",
+ "valid": true
+}

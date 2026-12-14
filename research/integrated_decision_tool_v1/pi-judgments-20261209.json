@@ -1,0 +1,179 @@
+{
+ "schema": "pi-judgments-v1",
+ "asOf": "2026-12-09",
+ "by": "Claude (integration lead), on the v2 system output (manifest-20261209-v2.json)",
+ "rule": "The system output stands unless a judgment here says otherwise and why. Every override is listed; none changes a target weight in this round (research portfolio only).",
+ "categories": {
+  "INVEST_NOW": "현재 투자 논거 충분 (연구용 목표 비중 부여)",
+  "AFTER_CONDITION": "특정 공개 사실 확인 후 투자 가능",
+  "WATCH": "관찰",
+  "PRICE_UNATTRACTIVE": "현재 가격에서 매력 부족",
+  "AVOID": "정보 신뢰성 또는 경제적 위험으로 회피"
+ },
+ "judgments": [
+  {
+   "ticker": "069500.KS",
+   "category": "INVEST_NOW",
+   "role": "KR core",
+   "why": "benchmark itself; base case +7.2%/yr (24m) rests on a multiple re-rating as memory earnings fall (at today's 3.7x: -18.3%/yr). Held because no analysed KR alternative is diversified enough to replace it; its 57% memory weight is managed by the K4 sleeve, not by direct underweights."
+  },
+  {
+   "ticker": "000660.KS",
+   "category": "INVEST_NOW",
+   "role": "KR direct +5%",
+   "why": "base +12% over 12m is earnings path plus cash at an unchanged 2.2x ex-cash multiple (10.5% at today's multiple); bear -31% if contract DRAM turns in 4Q27. Already 25.3% of KODEX: the active +5% keeps total memory (43%) below the benchmark's 57%."
+  },
+  {
+   "ticker": "105560.KS",
+   "category": "INVEST_NOW",
+   "role": "KR direct +5%",
+   "why": "capital-return mechanism observable (CET1 13.80% Sep, 13% floor rule); base +17% over 12m of which the P/B move to 1.0x is the larger part; bear -7%. Uncorrelated with memory."
+  },
+  {
+   "ticker": "005930.KS",
+   "category": "INVEST_NOW",
+   "role": "KR direct +1.25% (half tier, half for re-rating)",
+   "why": "base +41% is entirely a multiple re-rating (2.2x -> 4.0x ex-cash); at today's multiple -6%. Kept only at the rule's size; economically immaterial next to its 18.5% look-through. Override considered and not taken: the rule was fixed before this output."
+  },
+  {
+   "ticker": "000270.KS",
+   "category": "AFTER_CONDITION",
+   "why": "price implies 3.2x ex-cash NOPAT; the case needs the 19.8 trn net cash to be shareholder value. Not found in any reachable source; Codex: with 5 trn usable cash the 12m case is about -2%. Buy only after the 3Q26 report confirms net cash and the 2027 return plan."
+  },
+  {
+   "ticker": "055550.KS",
+   "category": "AFTER_CONDITION",
+   "why": "CET1 13.62% verified (press + 6-K); still open: the one-off building-sale gain and the fine timing that set normal ROE. Base +26%/24m mostly BPS growth at 0.68x -> 0.70x, i.e. not a re-rating story; cheaper than KB on P/B."
+  },
+  {
+   "ticker": "271560.KS",
+   "category": "AFTER_CONDITION",
+   "why": "base +25%/24m; Codex: without the 26,970 KRW/share net cash the case is ~+1.2%/yr. Net cash and the LigaChem carrying value are public facts not yet read in the filing."
+  },
+  {
+   "ticker": "267260.KS",
+   "category": "AFTER_CONDITION",
+   "why": "3Q facts unverified in primary source; LTA B-D past the company's own date; bear -36% at 15x on cycle-high margins."
+  },
+  {
+   "ticker": "207940.KS",
+   "category": "WATCH",
+   "why": "27x annualised quarterly OP; new capacity's conversion to shareholder cash is the open question."
+  },
+  {
+   "ticker": "012330.KS",
+   "category": "PRICE_UNATTRACTIVE",
+   "why": "base +4.8%/yr below KODEX reference."
+  },
+  {
+   "ticker": "034730.KS",
+   "category": "PRICE_UNATTRACTIVE",
+   "why": "base +5.0%/yr; 45-62% of NAV is indirect SK hynix, a duplicate of the direct position with a holdco discount."
+  },
+  {
+   "ticker": "SPY",
+   "category": "INVEST_NOW",
+   "role": "US core",
+   "why": "base +10.6%/yr (24m), 8.2% at today's multiple; QQQ (11.8% / 6.7%) and SPY not separable on scenario ranges; SPY carries less single-theme concentration."
+  },
+  {
+   "ticker": "SPMO",
+   "category": "INVEST_NOW",
+   "role": "US strategy sleeve 20%",
+   "why": "held on group evidence (French D10 VW, IAR live SPMO vs SPY favourable but unconfirmed), not on its scenario: a static valuation of today's holdings cannot price a strategy that rotates twice a year (its own base +8.9%/yr is below SPY's)."
+  },
+  {
+   "ticker": "QQQ",
+   "category": "WATCH",
+   "why": "not held: not separable from SPY; IAR ranked it above SPMO without confirmation; adds AI-semiconductor concentration."
+  },
+  {
+   "ticker": "GOOGL",
+   "category": "INVEST_NOW",
+   "role": "US direct +5%",
+   "why": "base +13.5%/yr earned by the earnings path (15.1% at today's 18.5x); bear -14%; risk is 2027 capex above $300bn."
+  },
+  {
+   "ticker": "BKNG",
+   "category": "INVEST_NOW",
+   "role": "US direct +5%",
+   "why": "base +17.7%/yr (12.8% at today's multiple), FCF ~$9bn TTM; principal risk AI agents as the demand gateway. Counter-cyclical to the AI-capex cluster."
+  },
+  {
+   "ticker": "MSFT",
+   "category": "INVEST_NOW",
+   "role": "US direct +2.5% (half for re-rating)",
+   "why": "base +16.3%/yr but 7.8% at today's 19.7x, i.e. not better than SPY without a re-rating; OpenAI commitment risk."
+  },
+  {
+   "ticker": "AMZN",
+   "category": "AFTER_CONDITION",
+   "why": "normal EPS depends on how much of 2026 EPS is Anthropic mark-to-market (sources differ $12-17bn); TTM FCF -$42bn."
+  },
+  {
+   "ticker": "META",
+   "category": "AFTER_CONDITION",
+   "why": "base +13.6%/yr earnings-driven; open: consensus dispersion and 10-Q controls read in source."
+  },
+  {
+   "ticker": "MU",
+   "category": "WATCH",
+   "why": "base +10.4% over 12m does not clear SPY; already 7.15% of SPMO; bear -38%."
+  },
+  {
+   "ticker": "JPM",
+   "category": "PRICE_UNATTRACTIVE",
+   "why": "base +8.1%/yr below SPY reference; ROTCE above its own through-cycle target."
+  },
+  {
+   "ticker": "BRK-B",
+   "category": "PRICE_UNATTRACTIVE",
+   "why": "agent status PRICE_UNATTRACTIVE; base +4.4%/yr (36m)."
+  },
+  {
+   "ticker": "NVDA",
+   "category": "AVOID",
+   "why": "information-reliability event (late 10-Q / control weakness, carried from #420 and the v2 QQQ analysis); the budgeted general AI held it at 10%."
+  },
+  {
+   "ticker": "015760.KS",
+   "category": "AVOID",
+   "why": "carried from #420/#425: regulated tariff leaves no shareholder cash path."
+  },
+  {
+   "ticker": "051910.KS",
+   "category": "AVOID",
+   "why": "carried from #420/#425: revenue up, profit down, negative FCF."
+  },
+  {
+   "ticker": "017670.KS",
+   "category": "WATCH",
+   "role": "none",
+   "why": "base +5.8% over 12m is almost all dividend (P/E 8.9 -> 9.0); below the KODEX base 7.2%. Upside is ~5tn KRW of non-operating cash, but the company signals it goes to AIDC first, and the hacking class action is an unpriced downside. Revisit if non-operating cash is earmarked for shareholders."
+  },
+  {
+   "ticker": "066570.KS",
+   "category": "PRICE_UNATTRACTIVE",
+   "role": "group book only (K4 2.54%)",
+   "why": "base +1.4% over 12m at a corrected forward P/E of ~11x (the earlier 10.5x divided common-share market cap by total parent earnings). AIDC is a single-digit share of profit, so it is a diluted way to own the power/AI theme."
+  },
+  {
+   "ticker": "AMD",
+   "category": "PRICE_UNATTRACTIVE",
+   "role": "group book only (US momentum 4.86%)",
+   "why": "base +5% over 12m; the analyst's end-period multiple (22x) is below today's 25.1x, so at today's multiple the earnings path gives +19.5%. That gap is the multiple risk, not an edge. Direct buying adds AI-compute cluster exposure already held through SPMO and Hynix/MU."
+  },
+  {
+   "ticker": "EOG",
+   "category": "WATCH",
+   "role": "none",
+   "why": "base +12.9% over 24m (6.2%/yr) with +/-30% oil beta; price already reflects mid-cycle WTI ~$70. No edge over SPY's base 10.6%/yr; useful only as an oil hedge, which is not this policy's objective."
+  },
+  {
+   "ticker": "ABBV",
+   "category": "PRICE_UNATTRACTIVE",
+   "role": "group book only (US momentum 3.40%)",
+   "why": "base +9.5% over 24m (4.6%/yr) with IRA (Rinvoq IPAY 2029) and exclusivity risk; the analyst's end multiple 16.5x is below today's 18.5x. Below SPY's base."
+  }
+ ]
+}

@@ -1,0 +1,497 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "의료 이용 추세(trend)가 가격 책정 때의 가정보다 높아지면 MCR이 오르고 이익이 급감한다(2024~2025년 실제 경로). 이후 재가격 책정, 급여 축소, 수익성 낮은 MA·Medicaid 회원 정리로 2026년에 MCR이 하락했다(3분기 88.4%, 전년 89.9%). 마진이 회복되고 EPS가 늘면 자사주 매입과 배당이 이어진다. 반대 방향의 사슬도 있다. CMS 규정(Star Ratings 개편, 위험조정 감사)이 MA 보험료 수입을 줄이면 MA 마진이 줄고, 그 압력이 2028~2031년 이익 성장률에 반영된다.",
+  "changesVsPrior": "이전 판단 없음(priorThesis=null). 최초 분석이다.",
+  "cluster": "US_MANAGED_CARE_MEDICARE_POLICY",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "CY2028 MA·Part D 제안 규칙 원문(Federal Register 2026-11-25 게재분 또는 CMS fact sheet)으로 확인할 사항: Star 개편의 측정·지급 연도, 1,070억 달러 추정치, RADV 소급 외삽 포함 여부. 이번 분석은 로펌 요약(Hogan Lovells)과 언론에만 의존했다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "2026년 3분기 10-Q 법적 절차(legal proceedings) 항목에서 확인할 사항: DOJ의 MA 청구 관행 조사, 기타 정부 조사의 asOf 기준 상태와 회사의 충당 여부.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "회사의 2027년 13~16% 장기 목표 하단 발언을 1차 원천(3분기 prepared remarks PDF 또는 8-K 녹취록)으로 확인해야 한다. 이번에는 PDF 텍스트를 추출하지 못해 Investing.com 녹취록에 의존했다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-20",
+    "text": "2027 outlook 발표(연내 예정): 조정 EPS 가이던스가 22.5달러 미만이면 F2로 재분석한다. 비중 판단의 재료이며 매수를 막는 조건은 아니다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-04-30",
+    "text": "최종 CY2028 규칙(2027년 봄 예상)과 2028년 MA 요율 사전고지·최종고지(2027년 1~4월).",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-10-31",
+    "text": "2028 Star Ratings 발표(2027년 10월): 4성 이상 가입자 비중이 회사 기대치 약 75%를 유지하는지 확인한다.",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 14.6,
+   "metric": "조정 EPS (forward NTM = FY2027)",
+   "metricPeriod": "FY2027 (2027-01~12)",
+   "metricValue": 23.4,
+   "requiredToMatchEtf": "SPY의 24개월 기준 수익률 +8.4%를 맞추려면 2028-12 주가 + 누적 배당(약 19.8달러)이 370.4달러가 돼야 하므로 기간 말 주가는 약 350.6달러여야 한다. 기간 말 NTM(FY2029) 조정 EPS로 환산하면 ① 15배일 때 23.4달러다. 이는 2027년 컨센서스 수준에서 2년간 사실상 성장이 없어도 되는 수준이다. ② 12배(2025년 저점 수준 배수)일 때 29.2달러로, 연 약 13%의 성장이 필요하다. SPY bull(+18.8%)을 맞추려면 15배 기준 FY2029 EPS 약 25.7달러가 필요하다. 즉 지금 가격은 '이익이 2027년 수준에서 정체되거나, 이익은 늘되 배수가 12배로 압축되는' 경로를 대체로 반영하고 있다. FY2027 23.4달러는 2차 출처(Tickeron)의 컨센서스이며, 회사 하한 20.50달러 기준으로는 16.7배다."
+  },
+  "currentState": "3분기(2026-09-30): 매출 1,127억 달러(전년 1,132억), 영업이익 66억 달러(전년 43억), 조정 EPS 4.69달러(전년 2.92), GAAP EPS 4.56달러. MCR 88.4%에는 과거 기간 준비금의 순유리한 환입(favorable development) 6.1억 달러가 포함돼 있어, 이를 빼면 약 88.9%다. 2026년 가이던스는 조정 EPS 최소 20.50달러, GAAP 최소 19.50달러로 올해 세 번째 상향이다. 회원 수 감소는 의도적인 정리다(MA 840만→760만, Medicaid 750만→670만). 부채비율 41.7%(연말 목표 약 40%), 연초부터 3분기까지 자사주 매입 50억 달러, 배당 62억 달러를 집행했다. 주가는 11월 16~23일 CMS의 MA 감독·Star Ratings 개편안 발표로 급락했다(11월 18일 하루 약 -8~10%). 12월 10일 시장 전반 하락까지 겹쳐 1개월 약 -14%이며, 12월 11일 종가는 341.69달러다. 2027년 공식 가이던스는 '연내' 발표 예정이지만 asOf 기준 아직 확인되지 않았다.",
+  "cyclePosition": "BELOW_MID",
+  "dilutionAndReinvestment": "희석 가중평균 주식 수는 9.02억주로 전년 9.08억주 대비 -0.7%이며, 자사주 매입이 주식보상 희석을 웃돌고 있다. 회사는 향후 5년 '더 적극적인 매입 속도'를 언급했다. 시나리오에서는 2027~2028년에 연 약 1.5%의 순감소를 가정해 EPS에 반영했고, 분배금에는 넣지 않았다. 재투자: 설비투자 연 약 34억 달러(기술·AI 포함), Optum Health 재편, 보험 자회사의 법정자본 요건(매출이 늘면 법정자본도 함께 묶임)이 있다. 연결 현금 285억 달러 대부분은 규제 대상 자회사 몫이라 순현금/주를 따로 더하지 않았다(netCashPerShare=null). 순부채는 debt-to-capital 41.7%로 나타나며, 배수 선택에 이미 반영돼 있다.",
+  "discovery": {
+   "routes": [
+    "US_VALUE"
+   ],
+   "whyDiscovered": "VALUE 경로에서 업종 내 이익수익률 4.94%(84백분위)와 FCF 수익률 7.1%(85백분위)로 걸렸다. 실제 의미는 다음과 같다. ① 이익수익률은 GAAP 지배주주 순이익 TTM 158.8억 달러 / 시가총액 3,213억 달러(12-07 기준)다. 이 TTM에는 2025년 4분기의 저조한 이익과 비용이 포함돼 있어 현재 연환산 수준(2026 GAAP 최소 19.50달러 × 약 9.05억주 ≈ 176억 달러, 12-11 가격 기준 약 5.7%)보다 낮다. 그래서 이익수익률은 오히려 보수적인 값이다. ② FCF 수익률은 OCF 262억 달러 - 설비투자 34억 달러 = 228억 달러 기준으로 주식보상·소수지분 차감 전이다. 보험사 OCF는 CMS 지급 시점과 보험부채 변동에 크게 흔들리므로 경상 FCF로 그대로 쓰기 어렵다(3분기 OCF는 순이익의 1.2배). ③ 영업이익률 5.3%(14백분위)는 보험료 매출이 그대로 잡히는 관리의료 업종 특성이라 pharma·장비가 섞인 'Health Care' 업종 백분위와 비교가 무의미하다. ④ earningsChangeToCap -0.5%는 TTM 이익이 아직 2025년 저점 효과를 벗어나지 못했음을 보여준다. 3분기 단독으로는 강한 반등이었다(조정 EPS 4.69달러, 전년 2.92달러). 정량 순위는 분석할 이유일 뿐이다. 실제 할인의 원인은 11월 CMS 정책 충격이다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장은 11월 정책 발표 이후 UNH를 2027년 이익 대비 15배 미만으로 가격을 매기고 있다. Star Ratings 개편은 2028 측정연도 → 2030 Star → 2031 지급연도에 반영되는 장기 사안이다. 따라서 이 투자기간(~2028-12)의 EPS(FY2027~2028)에 미치는 직접 효과는 제한적이고, 효과는 주로 배수에서 나타난다. 회사는 2027년 성장률로 장기 목표 13~16%의 하단을 제시했고 컨센서스가 과소평가돼 있을 수 있다고 말했다. 이 말이 맞다면 이익 경로는 시장의 반영보다 낫다. 반대로 RADV 감사 추정치를 2018년까지 소급 적용하는 방안(2차 출처 보도, 1차 출처 미확인)이 확정되면 일회성 환수 위험이 생기는데, 이는 기준 시나리오에 반영하지 않았다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-01 (4분기 실적) 및 이후 매 분기",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "UnitedHealthcare 분기 영업이익률",
+    "observed": 3.3,
+    "observedDisclosedOn": "2026-10-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "UNH 분기 실적 8-K 부문 표",
+    "threshold": 2.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2026-12 말 ~ 2027-01 중순",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "2027년 조정 EPS 가이던스 하단",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "UNH 2027 outlook 발표 / 4분기 실적 8-K",
+    "threshold": 22.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD"
+   },
+   {
+    "checkAt": "2027-04 (2027년 1분기 실적)",
+    "comparator": ">",
+    "id": "F3",
+    "metric": "분기 의료비율(MCR), 과거 기간 준비금 환입 제외",
+    "observed": 88.9,
+    "observedDisclosedOn": "2026-10-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "UNH 분기 실적 8-K (MCR 및 prior-period development 공시)",
+    "threshold": 90.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "Days claims payable (보험부채 적정성 지표)",
+    "observed": 47.0,
+    "observedDisclosedOn": "2026-10-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "UNH 분기 실적 8-K",
+    "threshold": 44.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "days"
+   },
+   {
+    "checkAt": "2027-10",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "4성 이상 MA 플랜 가입자 비중 (2028 Star Ratings)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "UNH 공시 / CMS 2028 Star Ratings (2027년 10월 발표)",
+    "threshold": 60.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기",
+    "comparator": ">",
+    "id": "F6",
+    "metric": "Debt-to-capital",
+    "observed": 41.7,
+    "observedDisclosedOn": "2026-10-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "UNH 분기 실적 8-K",
+    "threshold": 43.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "24개월 (2026-12 → 2028-12, 기간 말 NTM = FY2029)",
+  "horizonView": {
+   "12": "2027년 1·2분기 MCR로 재가격 책정 효과가 확인되고, 최종 CY2028 규칙(2027년 봄 예상)으로 배수 할인 폭이 결정된다. 2027 EPS 23달러 안팎이 확인되면 15배 유지만으로 주가 약 350~390달러 구간이 가능하다.",
+   "24": "최적 기간이다. 마진 회복이 FY2027~2028 이익에 나타나고, 기간 말 FY2029 NTM에 배수를 곱하는 구간이다. Star 개편의 지급 효과(2031)는 아직 오지 않았지만 배수에는 반영돼 있다. 기준 +34%는 SPY 기준 +8.4%를 크게 웃돈다.",
+   "36": "2028년 측정연도 Star 결과(2029년 10월 발표, 2030 Star)가 나오고, ADVaNCE MA(2029년 성과기간 시작) 대상 주 여부가 이익 경로에 들어온다. 정책 효과가 실현되는 시기라 불확실성이 커진다.",
+   "6": "6개월 안에 2027 가이던스 발표(연내 예정), 4분기 실적(2027년 1월), CY2028 규칙 의견 마감(2027-01-19)과 2028년 MA 요율 사전고지(Advance Notice, 2027년 1~2월)가 몰려 있다. 결과는 정책 헤드라인에 따라 크게 흔들릴 수 있고, 이익 경로가 확인되기에는 짧은 기간이다.",
+   "60": "2031년 지급연도부터 Star 개편 효과가 MA 보험료 수입에 직접 반영된다. MA 의존도(약 760만 명)가 높은 UNH가 Optum의 서비스 이익으로 이를 상쇄할 수 있는지는 지금 판단할 근거가 부족하다."
+  },
+  "industryMethod": "MANAGED_CARE (패킷 industryMethod는 PHARMA로 지정됐으나 UNH는 의약품 개발사가 아닌 건강보험(위험 인수)·의료 서비스·PBM 사업자다. 그래서 다음 방법으로 바꿨다. ① 조정 EPS(인수 무형자산 상각 제외)에 forward P/E를 곱한다. ② 의료비율(MCR)·영업비용비율·보험부채(days claims payable)·부채비율(debt-to-capital)로 이익의 질과 지속성을 검증한다. ③ 연결 현금 대부분은 규제 대상 보험 자회사에 묶여 있으므로 순현금을 주가에 따로 더하지 않고 P/E에 포함한다. 파이프라인 rNPV 같은 PHARMA 방식은 적용하지 않는다.)",
+  "industryStructure": "미국 관리의료 시장은 UNH·Elevance·Cigna·CVS(Aetna)·Humana·Centene·Molina의 과점 구조다. 가격(보험료)은 상업 부문에서 연 1회 갱신되고, MA는 CMS 요율과 bid로, Medicaid는 주정부 요율로 정해진다. 따라서 정부가 사실상의 가격 결정자이고 정책 위험이 구조적으로 크다. UNH는 수직 통합(Optum Health 진료망, Optum Rx PBM, Optum Insight)에서 차별화되지만, 바로 그 통합이 규제·소송의 표적이 되기도 한다.",
+  "knowledgeApplied": [],
+  "mechanism": "보험료 수입(UnitedHealthcare: 상업·Medicare Advantage·Medicaid)에서 의료비(MCR 약 88%)와 운영비(약 13%)를 빼고 남는 얇은 인수 마진, 그리고 Optum(Health: 진료 서비스, Insight: 데이터·청구 처리, Rx: PBM)의 서비스 마진이 결합된 구조다. 이익은 매출 규모보다 MCR이 1%p 움직일 때 훨씬 크게 변한다. 연 매출 약 4,500억 달러에서 MCR 1%p는 세전 약 35억 달러, EPS로는 약 3달러에 해당한다.",
+  "name": "UnitedHealth Group Incorporated",
+  "nextEvent": {
+   "date": "2026-12-31",
+   "event": "2027 outlook 투자자 업데이트(회사가 '연내'로 약속, 정확한 날짜 미확인). 이어서 2027년 1월 중순 4분기 실적 발표, 2027-01-19 CY2028 규칙 의견 마감."
+  },
+  "peerComparison": "패킷 peers(MRK, TMO, AMGN)는 제약·장비 기업이라 같은 지표의 경제적 비교가 성립하지 않는다. 관리의료 동종사를 같은 지표(FY2027 조정 EPS 기준 forward P/E)로 비교한다. UNH는 약 14.6배(341.69 / 23.4, 2026-12-11 가격)다. Elevance(ELV)는 약 13~14배(FY2027 컨센서스 약 29.1~29.3달러, 2026년 중반 가격 기준, 2차 출처)로 회사 목표는 2027년 12% 이상 성장이다. Cigna(CI)는 약 8~10배(FY2027 컨센서스 약 33.5~34.4달러, 2차 출처)다. UNH가 나은 점: 2025년 저점 대비 이익 회복 폭이 크다(2027 목표 성장 13% 이상 vs ELV 12% 이상). Optum Insight 마진(3분기 23.4%) 같은 고마진 비보험 이익이 있고, 자사주 매입 여력이 회복됐다. UNH가 못한 점: MA 가입자 약 760만 명으로 업계 최대 수준이라 CY2028 Star 개편과 RADV 정책에 가장 크게 노출돼 있다. 또 수직 통합 때문에 규제·소송 표적이 된다. Cigna는 MA 노출이 거의 없어 정책 위험이 낮지만 PBM 규제 위험이 집중돼 있고 배수가 가장 낮다. 결론: 동종사 대비 배수 프리미엄은 ELV 대비 소폭에 불과하므로 이익 회복이 확인되면 상대 매력이 있다. 정책 위험을 피하려면 CI가 더 방어적이다.",
+  "priceRef": {
+   "close": 341.69,
+   "currency": "USD",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "현재 주가 341.69달러는 FY2027 컨센서스 EPS의 약 14.6배다. 이 가격이 정당화되려면 2026년 하한 20.50달러가 경상 이익 기준선으로 유지돼야 한다(3분기의 준비금 환입 6.1억 달러, 주당 약 0.5달러는 일회성에 가깝다). 또 CMS 규칙이 2028~2030년 MA 마진을 구조적으로 1~2%p 이상 깎지 않아야 한다. 역사적 forward P/E(2024년 이전 대체로 17~20배)로 돌아갈 필요는 없다.",
+  "risks": [
+   "CMS CY2028 MA 제안 규칙(2026-11-20 발표, 의견 마감 2027-01-19): 측정치 19개 삭제와 reward factor 폐지로 CMS는 MA 계약의 약 58%가 등급 하락할 것으로 추정한다. 2028~2037년 약 1,070억 달러 절감 추정이며, 의무 참여 ADVaNCE MA 모델(2029~2038, 12개 주)도 포함된다.",
+   "RADV 감사 결과를 2018년까지 소급 외삽하는 방안이 보도됐다(2차 출처). 확정되면 과거 지급분 환수라는 일회성 대형 손실 위험이 생기며, 규모는 미상이다.",
+   "상업 부문 의료비 추세가 11%를 넘어선 상태로 지속되고 있다. 2027년 가격이 이 추세를 가정했다고 하지만 추가 가속이 있으면 MCR이 상승한다.",
+   "법무부(DOJ) 조사와 주주 소송 등 신뢰성 사건. asOf 기준 상태는 이번 분석에서 1차 출처로 확인하지 못했다(conditions 참조).",
+   "3분기 이익에 포함된 준비금 환입 6.1억 달러의 반복성이 낮다. 이를 빼면 3분기 조정 EPS는 약 4.2달러 수준이다.",
+   "Optum Health 재편 지연(가치기반 진료의 위험 계약 손실), Optum Rx에 대한 PBM 규제 입법."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "상업 부문 추세가 11%를 크게 웃돌며 재가속하고, 2027년 MA 가격 책정이 부족하다. CY2028 규칙이 제안안대로 확정된다. 2027 EPS 21.5, 2028 22.5, 2029 23.0달러로 준비금 환입이 없는 상태에서 성장이 정체된다. 배당은 동결(2.32달러 × 8회)이다. RADV 소급 환수 같은 일회성 손실은 이 수치 밖의 꼬리 위험이다.",
+    "cumulativeDistributionsPerShare": 18.56,
+    "horizonMonths": 24,
+    "impliedPrice": 276.0,
+    "impliedTotalReturn": -0.1379,
+    "metric": "조정 EPS (forward NTM)",
+    "metricPeriod": "FY2029 (2029-01~12)",
+    "metricValue": 23.0,
+    "multiple": 12.0,
+    "multipleBasis": "2025년 하반기 저점 구간(52주 최저 255.97달러, 당시 NTM 컨센서스 약 18~20달러 기준 약 12~14배)과 Cigna의 현재 forward 약 8~10배 사이다. 이익 성장이 정체되고 정책 위험이 확정되면 다각화 프리미엄이 사라진다는 가정이다(ANALYST_HYPOTHESIS).",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "2026 기준선 20.50달러에서 2027년 +13%(23.2달러, 회사가 제시한 장기 목표 하단), 2028년 +13%(26.2달러), 2029년 +12%(29.3달러)를 가정한다. MA는 목표 마진 2~4% 상단을 유지하고, Medicaid 마진은 2026년 저점에서 회복하며, Optum Health 마진은 2028년 6~8% 목표에 다가간다. 주식 수는 연 약 1.5% 감소한다. 배당은 2027년 3월 2.32달러, 2027년 6월부터 2.44달러(+5%) 4회, 2028년 6월부터 2.56달러 3회로 합계 19.76달러다. 2026-12-15 지급분은 기록일 12-07이 기준일 이전이라 제외했다.",
+    "cumulativeDistributionsPerShare": 19.76,
+    "horizonMonths": 24,
+    "impliedPrice": 439.5,
+    "impliedTotalReturn": 0.3441,
+    "metric": "조정 EPS (forward NTM)",
+    "metricPeriod": "FY2029 (2029-01~12)",
+    "metricValue": 29.3,
+    "multiple": 15.0,
+    "multipleBasis": "현재 forward 약 14.6배를 유지하는 수준이다. 2024년 이전 UNH forward 범위(대체로 17~20배)보다 낮고 Elevance forward 약 13~14배(2026년 중반, 2차 출처)보다 약간 높다. 2030~2031년 Star 개편 위험이 기간 말에도 남아 배수 할인이 지속된다는 가정이다(ANALYST_HYPOTHESIS).",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "2027 EPS 24.0달러(+17%, 회사가 말한 '컨센서스 과소평가' 쪽 실현), 2028 27.8달러, 2029 32.0달러(목표 상단 약 15%)를 가정한다. 2027년 bid 이후 MA 마진이 확대되고, 상업 부문 추세가 안정되며, 자사주 매입이 연 2% 이상이다. 최종 CY2028 규칙은 완화되거나 소송으로 지연된다.",
+    "cumulativeDistributionsPerShare": 19.76,
+    "horizonMonths": 24,
+    "impliedPrice": 544.0,
+    "impliedTotalReturn": 0.6499,
+    "metric": "조정 EPS (forward NTM)",
+    "metricPeriod": "FY2029 (2029-01~12)",
+    "metricValue": 32.0,
+    "multiple": 17.0,
+    "multipleBasis": "2024년 이전 UNH forward P/E 범위(약 17~20배)의 하단이다. 최종 규칙이 완화되고 마진 회복이 확인되면 프리미엄 일부가 회복된다는 가정이다(ANALYST_HYPOTHESIS, 역사 범위는 2차 출처 기반).",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 13.3,
+   "basis": "배당: 회사는 2026년 연간 80억 달러 이상을 예상한다(3분기 call, 연초~3분기 62억 달러 집행). 분기 배당은 주당 2.32달러로 2026년 6월에 2.21달러에서 인상됐다. 자사주 매입: 2026년 계획은 최소 50억 달러이며 3분기까지 50억 달러를 집행해 4분기 추가분은 미확인이다. 합계 약 130~135억 달러로, 시가총액 약 3,080억 달러(341.69달러 × 희석 주식 9.02억주) 대비 약 4.3%다. 영업현금흐름 TTM 262억 달러 - 설비투자 34억 달러 = 228억 달러(주식보상·소수지분 차감 전) 안에서 충당된다.",
+   "metric": "배당 + 자사주 매입 (2026년 연간 추정)",
+   "unit": "USD bn"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-10-13",
+    "publisher": "UnitedHealth Group / SEC EDGAR",
+    "title": "UnitedHealth Group Reports Third Quarter 2026 Results (8-K Ex.99)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000731766/000073176626000255/earningsrelease3q26unh.htm"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-06-03",
+    "publisher": "UnitedHealth Group / Business Wire",
+    "title": "UnitedHealth Group Updates on Annual Shareholder Meeting, Board Actions (dividend $2.32)",
+    "url": "https://www.businesswire.com/news/home/20260603621632/en/unitedhealth-group-updates-on-annual-shareholder-meeting-board-actions/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026 (발표일 미확인, 지급 2026-12-15, 기록일 2026-12-07)",
+    "publisher": "Business Wire via Finviz",
+    "title": "UnitedHealth Group Board Authorizes Payment of Quarterly Dividend",
+    "url": "https://finviz.com/news/415365/unitedhealth-group-board-authorizes-payment-of-quarterly-dividend"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-10-13",
+    "publisher": "Investing.com",
+    "title": "Earnings call transcript: UnitedHealth beats Q3 2026 estimates, lifts outlook",
+    "url": "https://ca.investing.com/news/stock-market-news/earnings-call-transcript-unitedhealth-beats-q3-2026-estimates-lifts-outlook-93CH-4878382"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-09-09",
+    "publisher": "Investing.com",
+    "title": "UnitedHealthcare at Wells Fargo conference: turnaround gains traction",
+    "url": "https://www.investing.com/news/transcripts/unitedhealthcare-at-wells-fargo-conference-turnaround-gains-traction-93CH-4893633"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-24",
+    "publisher": "Holland & Knight",
+    "title": "CMS Proposes Sweeping MA and Part D Reforms for CY 2028, Including Mandatory MA Model",
+    "url": "https://www.hklaw.com/en/insights/publications/2026/11/cms-proposes-sweeping-medicare-advantage"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-05",
+    "publisher": "Tickeron",
+    "title": "UnitedHealth (UNH): Down -11.5% in 30 Days, but the Numbers Say Something Else",
+    "url": "https://tickeron.com/blogs/unitedhealth-unh-down-11-5-in-30-days-but-the-numbers-say-something-else-54644/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-18",
+    "publisher": "GuruFocus",
+    "title": "UnitedHealth Group (UNH) Shares Drop Over 8% Amid Regulatory Concerns on November 18, 2026",
+    "url": "https://www.gurufocus.com/news/9208180/unitedhealth-group-unh-shares-drop-over-8-amid-regulatory-concerns-on-november-18-2026"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-10",
+    "publisher": "Kalkine",
+    "title": "Why UnitedHealth Group (NYSE:UNH) Sank on the Dow",
+    "url": "https://kalkine.com/news/healthcare/why-unitedhealth-group-nyseunh-sank-on-the-dow-managed-care-fell-with-the-market"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-01",
+    "publisher": "Trefis",
+    "title": "What Will Decide UnitedHealth Stock Over The Next Six Months?",
+    "url": "https://www.trefis.com/stock/unh/articles/630065/what-will-decide-unitedhealth-stock-over-the-next-six-months/2026-12-01"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-07 (가격 기준일)",
+    "publisher": "Trefis",
+    "title": "Elevance Health (ELV) data",
+    "url": "https://www.trefis.com/data/companies/elv"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026 (정확한 날짜 미확인)",
+    "publisher": "Synthos Research",
+    "title": "The Cigna Group (CI) Stock Analysis",
+    "url": "https://synthosresearch.com/CI"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "2027 공식 가이던스가 조정 EPS 23.2달러(+13%) 이상으로 나오고, 회원·마진 지침이 MA·Medicaid 회복을 확인하는 경우.",
+   "4분기 및 2027년 1분기 MCR이 준비금 환입 없이도 전년 대비 개선되는 경우(재가격 책정의 지속성 확인).",
+   "최종 CY2028 규칙에서 Star 측정치 축소나 reward factor 폐지가 완화되거나 단계 도입되는 경우, 또는 2028년 MA 요율 사전고지가 시장 예상을 웃도는 경우.",
+   "자사주 매입이 연 70억 달러 이상으로 가속되는 경우(부채비율 40% 도달 이후)."
+  ],
+  "structuralVsCyclical": "2024~2025년 이익 급감은 주로 순환적(보험 인수 주기) 요인이었다. 코로나 이후 의료 이용 급증, Medicaid 재심사로 남은 가입자의 위험도 상승, MA 요율 v28 위험조정 모델 전환이 겹쳐 가격 책정이 추세를 따라가지 못했다. 2026년 재가격 책정으로 마진이 회복 중이다. 다만 구조적 요소가 함께 있다. ① CMS가 MA 지급을 줄이는 방향은 여러 행정부에 걸쳐 이어지는 정책 추세다(CY2028 제안 규칙의 Star Ratings 개편: CMS 추정 2028~2037년 약 1,070억 달러 절감). ② 상업 부문 의료비 추세가 11%를 웃도는 상태가 유지되고 있다. ③ Optum Health의 가치기반 진료 모델은 아직 재편 중이다.",
+  "ticker": "UNH",
+  "uncertainty": "① 2027 공식 가이던스가 asOf까지 발표되지 않았다(또는 발표됐어도 찾지 못했다). FY2027 컨센서스 23.4달러는 2차 출처(Tickeron)다. ② CY2028 규칙은 로펌 요약만 읽었다. RADV 2018년 소급 외삽은 일부 언론 보도에만 있고 Holland & Knight 요약에는 없어 사실 여부가 미확인이다. ③ 3분기 prepared remarks PDF는 텍스트 추출에 실패해 회사 발언은 Investing.com 녹취록에 의존했다. ④ UNH의 역사적 forward P/E 범위(17~20배)와 2025년 저점 배수는 2차 출처와 분석가 추정이다. ⑤ 동종사(ELV, CI)의 배수는 2026년 중반 자료라 현재 값과 다를 수 있다. ⑥ ETF 대안 수익률은 비용·세금 반영 후이고 UNH 시나리오는 세전·비용 전이라 비교가 UNH에 약간 유리하다. ⑦ SPY 내 UNH 비중은 패킷에 없어 추정했다. ⑧ 패킷의 회계 사실: NI TTM 158.8억 달러(이전 175.9억 달러)는 2025년 4분기 손실·비용이 포함된 TTM이라 경상 이익보다 낮다. OCF TTM 262억 달러는 CMS 지급 시점 차이의 영향을 받을 수 있지만 이번에 분해하지 못했다. ⑨ DOJ 조사 상태를 확인하지 못했다. ⑩ 패킷의 industryMethod(PHARMA)와 peers(MRK, TMO, AMGN)는 UNH 업종과 맞지 않아 관리의료 방법론과 동종사(ELV, CI)로 대체했다.",
+  "validUntil": "2027-01-20",
+  "valueWithoutRerating": "오늘의 배수(FY2027 컨센서스 대비 약 14.6배)를 기간 말까지 유지한다고 가정한 결과다. 기준 이익 경로(FY2029 29.3달러)에서는 14.6 × 29.3 = 427.8달러에 배당 19.76달러를 더해 총수익 약 +31.0%로, SPY 기준 +8.4%, SPMO +6.9%, QQQ +9.0%를 크게 웃돈다. 약세 이익 경로(FY2029 23.0달러)에서도 14.6 × 23.0 = 335.8달러에 배당 18.56달러를 더해 약 +3.7%로, SPY 기준보다 낮지만 손실은 아니다. 따라서 매력의 원천은 배수 확대가 아니라 이익 회복과 자사주 매입이다. 다만 배수가 12배로 압축되면(정책 확정 시나리오) 기준 이익 경로에서도 +8.7%로 SPY와 비슷해진다.",
+  "versusAlternatives": "24개월 기준으로 UNH의 기준 +34.4%, 약세 -13.8%, 강세 +65.0%(세전, 거래비용 미반영)는 SPY(기준 +8.4%, 약세 -8.9%, 강세 +18.8%), QQQ(+9.0%, -11.3%, +24.7%), SPMO(+6.9%, -10.3%, +16.9%)보다 기준·강세가 크게 높다. 약세는 SPY보다 약 5%p 더 나쁘고, RADV 소급 같은 정량화되지 않은 꼬리 위험이 단일 종목에 집중된다. ETF 대안의 수치는 비용·세금 반영 후라 UNH 수치는 상대적으로 약간 과대평가돼 있다. 기존 보유를 통한 간접 노출은 SPMO 경유 0.37%가 확인된 값이다. SPY 경유분은 패킷에 없지만, SPY 내 UNH 비중을 약 0.5%로 추정하면(시가총액 기준, ANALYST_HYPOTHESIS) 70% × 0.5%로 약 0.35%다. 합계 약 0.7%로 사실상 무노출이므로, 직접 편입하면 정책 위험이 다른 노출과 겹치지 않는 분산 효과가 있다. 동종 관리의료 대비: Cigna는 더 싸지만(forward 약 8~10배) MA 노출이 거의 없고 PBM 비중이 크다. Elevance는 비슷한 배수(약 13~14배)에 MA 노출이 더 작다. UNH는 이익 회복 폭(2025년 저점에서 반등)과 Optum 통합에서 우위가 있지만, MA 정책 위험에 가장 크게 노출돼 있다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "bb6606e84c37f173fb8d4cc961f7ea6ca8c34cdf8ea175031bdb268088a62b68",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "SPY",
+    "QQQ",
+    "SPMO"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.08398524525354756,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.08867621440284718,
+     "bull": 0.18823653732558865,
+     "months": 24,
+     "ticker": "SPY"
+    },
+    {
+     "base": 0.09035080351646141,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.113281489789891,
+     "bull": 0.24730569051249252,
+     "months": 24,
+     "ticker": "QQQ"
+    },
+    {
+     "base": 0.0692715458264167,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.10279386035648413,
+     "bull": 0.16878315083938034,
+     "months": 24,
+     "ticker": "SPMO"
+    },
+    {
+     "base": 0.033575,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.017,
+     "bull": 0.0425,
+     "months": 24,
+     "ticker": "CASH_USD"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "US_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "earningsYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {
+    "SPMO": 0.01837278
+   },
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {
+    "SPMO": 0.0036716898463199994
+   },
+   "industryMethod": "PHARMA",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 341.69,
+    "currency": "USD",
+    "date": "2026-12-11",
+    "source": "yahoo chart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 30000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "SPY",
+      "weight": 0.700592
+     },
+     {
+      "ticker": "SPMO",
+      "weight": 0.199844
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "bb6606e84c37f173fb8d4cc961f7ea6ca8c34cdf8ea175031bdb268088a62b68",
+  "industryMethod": "PHARMA",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "UnitedHealth Group Incorporated",
+  "priceRef": {
+   "close": 341.69,
+   "currency": "USD",
+   "date": "2026-12-11",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v5",
+  "ticker": "UNH"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records-noknowledge/UNH.json",
+  "fullRecordSha256": "7d5178d07a458327a22b5776e43f1d4f1144cf6c7a75964f0863fd9d07e64bca",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "ef99fbc3a7d2ac4019f312f05ab911393fb4c596288337ea624e51bcfcf8c303",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\n \"ticker\": \"UNH\",\n \"name\": \"UnitedHealth Group Incorporated\",\n \"asOf\": \"2026-12-12\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-11\", \"close\": 341.69, \"currency\": \"USD\"},\n \"industryMethod\": \"MANAGED_CARE (패킷 industryMethod는 PHARMA로 지정됐으나 UNH는 의약품 개발사가 아닌 건강보험(위험 인수)·의료 서비스·PBM 사업자다. 그래서 다음 방법으로 바꿨다. ① 조정 EPS(인수 무형자산 상각 제외)에 forward P/E를 곱한다. ② 의료비율(MCR)·영업비용비율·보험부채(days claims payable)·부채비율(debt-to-capital)로 이익의 질과 지속성을 검증한다. ③ 연결 현금 대부분은 규제 대상 보험 자회사에 묶여 있으므로 순현금을 주가에 따로 더하지 않고 P/E에 포함한다. 파이프라인 rNPV 같은 PHARMA 방식은 적용하지 않는다.)\",\n \"mechanism\": \"보험료 수입(UnitedHealthcare: 상업·Medicare Advantage·Medicaid)에서 의료비(MCR 약 88%)와 운영비(약 13%)를 빼고 남는 얇은 인수 마진, 그리고 Optum(Health: 진료 서비스, Insight: 데이터·청구 처리, Rx: PBM)의 서비스 마진이 결합된 구조다. 이익은 매출 규모보다 MCR이 1%p 움직일 때 훨씬 크게 변한다. 연 매출 약 4,500억 달러에서 MCR 1%p는 세전 약 35억 달러, EPS로는 약 3달러에 해당한다.\",\n \"chain\": \"의료 이용 추세(trend)가 가격 책정 때의 가정보다 높아지면 MCR이 오르고 이익이 급감한다(2024~2025년 실제 경로). 이후 재가격 책정, 급여 축소, 수익성 낮은 MA·Medicaid 회원 정리로 2026년에 MCR이 하락했다(3분기 88.4%, 전년 89.9%). 마진이 회복되고 EPS가 늘면 자사주 매입과 배당이 이어진다. 반대 방향의 사슬도 있다. CMS 규정(Star Ratings 개편, 위험조정 감사)이 MA 보험료 수입을 줄이면 MA 마진이 줄고, 그 압력이 2028~2031년 이익 성장률에 반영된다.\",\n \"industryStructure\": \"미국 관리의료 시장은 UNH·Elevance·Cigna·CVS(Aetna)·Humana·Centene·Molina의 과점 구조다. 가격(보험료)은 상업 부문에서 연 1회 갱신되고, MA는 CMS 요율과 bid로, Medicaid는 주정부 요율로 정해진다. 따라서 정부가 사실상의 가격 결정자이고 정책 위험이 구조적으로 크다. UNH는 수직 통합(Optum Health 진료망, Optum Rx PBM, Optum Insight)에서 차별화되지만, 바로 그 통합이 규제·소송의 표적이 되기도 한다.\",\n \"structuralVsCyclical\": \"2024~2025년 이익 급감은 주로 순환적(보험 인수 주기) 요인이었다. 코로나 이후 의료 이용 급증, Medicaid 재심사로 남은 가입자의 위험도 상승, MA 요율 v28 위험조정 모델 전환이 겹쳐 가격 책정이 추세를 따라가지 못했다. 2026년 재가격 책정으로 마진이 회복 중이다. 다만 구조적 요소가 함께 있다. ① CMS가 MA 지급을 줄이는 방향은 여러 행정부에 걸쳐 이어지는 정책 추세다(CY2028 제안 규칙의 Star Ratings 개편: CMS 추정 2028~2037년 약 1,070억 달러 절감). ② 상업 부문 의료비 추세가 11%를 웃도는 상태가 유지되고 있다. ③ Optum Health의 가치기반 진료 모델은 아직 재편 중이다.\",\n \"currentState\": \"3분기(2026-09-30): 매출 1,127억 달러(전년 1,132억), 영업이익 66억 달러(전년 43억), 조정 EPS 4.69달러(전년 2.92), GAAP EPS 4.56달러. MCR 88.4%에는 과거 기간 준비금의 순유리한 환입(favorable development) 6.1억 달러가 포함돼 있어, 이를 빼면 약 88.9%다. 2026년 가이던스는 조정 EPS 최소 20.50달러, GAAP 최소 19.50달러로 올해 세 번째 상향이다. 회원 수 감소는 의도적인 정리다(MA 840만→760만, Medicaid 750만→670만). 부채비율 41.7%(연말 목표 약 40%), 연초부터 3분기까지 자사주 매입 50억 달러, 배당 62억 달러를 집행했다. 주가는 11월 16~23일 CMS의 MA 감독·Star Ratings 개편안 발표로 급락했다(11월 18일 하루 약 -8~10%). 12월 10일 시장 전반 하락까지 겹쳐 1개월 약 -14%이며, 12월 11일 종가는 341.69달러다. 2027년 공식 가이던스는 '연내' 발표 예정이지만 asOf 기준 아직 확인되지 않았다.\",\n \"shareholderCash\": {\"metric\": \"배당 + 자사주 매입 (2026년 연간 추정)\", \"annualValue\": 13.3, \"unit\": \"USD bn\", \"basis\": \"배당: 회사는 2026년 연간 80억 달러 이상을 예상한다(3분기 call, 연초~3분기 62억 달러 집행). 분기 배당은 주당 2.32달러로 2026년 6월에 2.21달러에서 인상됐다. 자사주 매입: 2026년 계획은 최소 50억 달러이며 3분기까지 50억 달러를 집행해 4분기 추가분은 미확인이다. 합계 약 130~135억 달러로, 시가총액 약 3,080억 달러(341.69달러 × 희석 주식 9.02억주) 대비 약 4.3%다. 영업현금흐름 TTM 262억 달러 - 설비투자 34억 달러 = 228억 달러(주식보상·소수지분 차감 전) 안에서 충당된다.\"},\n \"currentImplied\": {\"metric\": \"조정 EPS (forward NTM = FY2027)\", \"metricPeriod\": \"FY2027 (2027-01~12)\", \"metricValue\": 23.4, \"impliedMultiple\": 14.6,\n   \"requiredToMatchEtf\": \"SPY의 24개월 기준 수익률 +8.4%를 맞추려면 2028-12 주가 + 누적 배당(약 19.8달러)이 370.4달러가 돼야 하므로 기간 말 주가는 약 350.6달러여야 한다. 기간 말 NTM(FY2029) 조정 EPS로 환산하면 ① 15배일 때 23.4달러다. 이는 2027년 컨센서스 수준에서 2년간 사실상 성장이 없어도 되는 수준이다. ② 12배(2025년 저점 수준 배수)일 때 29.2달러로, 연 약 13%의 성장이 필요하다. SPY bull(+18.8%)을 맞추려면 15배 기준 FY2029 EPS 약 25.7달러가 필요하다. 즉 지금 가격은 '이익이 2027년 수준에서 정체되거나, 이익은 늘되 배수가 12배로 압축되는' 경로를 대체로 반영하고 있다. FY2027 23.4달러는 2차 출처(Tickeron)의 컨센서스이며, 회사 하한 20.50달러 기준으로는 16.7배다.\"},\n \"priceRequires\": \"현재 주가 341.69달러는 FY2027 컨센서스 EPS의 약 14.6배다. 이 가격이 정당화되려면 2026년 하한 20.50달러가 경상 이익 기준선으로 유지돼야 한다(3분기의 준비금 환입 6.1억 달러, 주당 약 0.5달러는 일회성에 가깝다). 또 CMS 규칙이 2028~2030년 MA 마진을 구조적으로 1~2%p 이상 깎지 않아야 한다. 역사적 forward P/E(2024년 이전 대체로 17~20배)로 돌아갈 필요는 없다.\",\n \"expectationGap\": \"시장은 11월 정책 발표 이후 UNH를 2027년 이익 대비 15배 미만으로 가격을 매기고 있다. Star Ratings 개편은 2028 측정연도 → 2030 Star → 2031 지급연도에 반영되는 장기 사안이다. 따라서 이 투자기간(~2028-12)의 EPS(FY2027~2028)에 미치는 직접 효과는 제한적이고, 효과는 주로 배수에서 나타난다. 회사는 2027년 성장률로 장기 목표 13~16%의 하단을 제시했고 컨센서스가 과소평가돼 있을 수 있다고 말했다. 이 말이 맞다면 이익 경로는 시장의 반영보다 낫다. 반대로 RADV 감사 추정치를 2018년까지 소급 적용하는 방안(2차 출처 보도, 1차 출처 미확인)이 확정되면 일회성 환수 위험이 생기는데, 이는 기준 시나리오에 반영하지 않았다.\",\n \"cyclePosition\": \"BELOW_MID\",\n \"dilutionAndReinvestment\": \"희석 가중평균 주식 수는 9.02억주로 전년 9.08억주 대비 -0.7%이며, 자사주 매입이 주식보상 희석을 웃돌고 있다. 회사는 향후 5년 '더 적극적인 매입 속도'를 언급했다. 시나리오에서는 2027~2028년에 연 약 1.5%의 순감소를 가정해 EPS에 반영했고, 분배금에는 넣지 않았다. 재투자: 설비투자 연 약 34억 달러(기술·AI 포함), Optum Health 재편, 보험 자회사의 법정자본 요건(매출이 늘면 법정자본도 함께 묶임)이 있다. 연결 현금 285억 달러 대부분은 규제 대상 자회사 몫이라 순현금/주를 따로 더하지 않았다(netCashPerShare=null). 순부채는 debt-to-capital 41.7%로 나타나며, 배수 선택에 이미 반영돼 있다.\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 24, \"metric\": \"조정 EPS (forward NTM)\", \"metricPeriod\": \"FY2029 (2029-01~12)\", \"metricValue\": 23.0, \"multiple\": 12.0, \"multipleBasis\": \"2025년 하반기 저점 구간(52주 최저 255.97달러, 당시 NTM 컨센서스 약 18~20달러 기준 약 12~14배)과 Cigna의 현재 forward 약 8~10배 사이다. 이익 성장이 정체되고 정책 위험이 확정되면 다각화 프리미엄이 사라진다는 가정이다(ANALYST_HYPOTHESIS).\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 18.56, \"impliedPrice\": 276.0, \"impliedTotalReturn\": -0.1379, \"assumptions\": \"상업 부문 추세가 11%를 크게 웃돌며 재가속하고, 2027년 MA 가격 책정이 부족하다. CY2028 규칙이 제안안대로 확정된다. 2027 EPS 21.5, 2028 22.5, 2029 23.0달러로 준비금 환입이 없는 상태에서 성장이 정체된다. 배당은 동결(2.32달러 × 8회)이다. RADV 소급 환수 같은 일회성 손실은 이 수치 밖의 꼬리 위험이다.\"},\n  {\"name\": \"base\", \"horizonMonths\": 24, \"metric\": \"조정 EPS (forward NTM)\", \"metricPeriod\": \"FY2029 (2029-01~12)\", \"metricValue\": 29.3, \"multiple\": 15.0, \"multipleBasis\": \"현재 forward 약 14.6배를 유지하는 수준이다. 2024년 이전 UNH forward 범위(대체로 17~20배)보다 낮고 Elevance forward 약 13~14배(2026년 중반, 2차 출처)보다 약간 높다. 2030~2031년 Star 개편 위험이 기간 말에도 남아 배수 할인이 지속된다는 가정이다(ANALYST_HYPOTHESIS).\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 19.76, \"impliedPrice\": 439.5, \"impliedTotalReturn\": 0.3441, \"assumptions\": \"2026 기준선 20.50달러에서 2027년 +13%(23.2달러, 회사가 제시한 장기 목표 하단), 2028년 +13%(26.2달러), 2029년 +12%(29.3달러)를 가정한다. MA는 목표 마진 2~4% 상단을 유지하고, Medicaid 마진은 2026년 저점에서 회복하며, Optum Health 마진은 2028년 6~8% 목표에 다가간다. 주식 수는 연 약 1.5% 감소한다. 배당은 2027년 3월 2.32달러, 2027년 6월부터 2.44달러(+5%) 4회, 2028년 6월부터 2.56달러 3회로 합계 19.76달러다. 2026-12-15 지급분은 기록일 12-07이 기준일 이전이라 제외했다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 24, \"metric\": \"조정 EPS (forward NTM)\", \"metricPeriod\": \"FY2029 (2029-01~12)\", \"metricValue\": 32.0, \"multiple\": 17.0, \"multipleBasis\": \"2024년 이전 UNH forward P/E 범위(약 17~20배)의 하단이다. 최종 규칙이 완화되고 마진 회복이 확인되면 프리미엄 일부가 회복된다는 가정이다(ANALYST_HYPOTHESIS, 역사 범위는 2차 출처 기반).\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 19.76, \"impliedPrice\": 544.0, \"impliedTotalReturn\": 0.6499, \"assumptions\": \"2027 EPS 24.0달러(+17%, 회사가 말한 '컨센서스 과소평가' 쪽 실현), 2028 27.8달러, 2029 32.0달러(목표 상단 약 15%)를 가정한다. 2027년 bid 이후 MA 마진이 확대되고, 상업 부문 추세가 안정되며, 자사주 매입이 연 2% 이상이다. 최종 CY2028 규칙은 완화되거나 소송으로 지연된다.\"}\n ],\n \"horizonView\": {\n  \"6\": \"6개월 안에 2027 가이던스 발표(연내 예정), 4분기 실적(2027년 1월), CY2028 규칙 의견 마감(2027-01-19)과 2028년 MA 요율 사전고지(Advance Notice, 2027년 1~2월)가 몰려 있다. 결과는 정책 헤드라인에 따라 크게 흔들릴 수 있고, 이익 경로가 확인되기에는 짧은 기간이다.\",\n  \"12\": \"2027년 1·2분기 MCR로 재가격 책정 효과가 확인되고, 최종 CY2028 규칙(2027년 봄 예상)으로 배수 할인 폭이 결정된다. 2027 EPS 23달러 안팎이 확인되면 15배 유지만으로 주가 약 350~390달러 구간이 가능하다.\",\n  \"24\": \"최적 기간이다. 마진 회복이 FY2027~2028 이익에 나타나고, 기간 말 FY2029 NTM에 배수를 곱하는 구간이다. Star 개편의 지급 효과(2031)는 아직 오지 않았지만 배수에는 반영돼 있다. 기준 +34%는 SPY 기준 +8.4%를 크게 웃돈다.\",\n  \"36\": \"2028년 측정연도 Star 결과(2029년 10월 발표, 2030 Star)가 나오고, ADVaNCE MA(2029년 성과기간 시작) 대상 주 여부가 이익 경로에 들어온다. 정책 효과가 실현되는 시기라 불확실성이 커진다.\",\n  \"60\": \"2031년 지급연도부터 Star 개편 효과가 MA 보험료 수입에 직접 반영된다. MA 의존도(약 760만 명)가 높은 UNH가 Optum의 서비스 이익으로 이를 상쇄할 수 있는지는 지금 판단할 근거가 부족하다.\"\n },\n \"falsifiers\": [\n  {\"id\": \"F1\", \"metric\": \"UnitedHealthcare 분기 영업이익률\", \"comparator\": \"<\", \"threshold\": 2.5, \"unit\": \"%\", \"source\": \"UNH 분기 실적 8-K 부문 표\", \"checkAt\": \"2027-01 (4분기 실적) 및 이후 매 분기\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 3.3, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-13\"},\n  {\"id\": \"F2\", \"metric\": \"2027년 조정 EPS 가이던스 하단\", \"comparator\": \"<\", \"threshold\": 22.5, \"unit\": \"USD\", \"source\": \"UNH 2027 outlook 발표 / 4분기 실적 8-K\", \"checkAt\": \"2026-12 말 ~ 2027-01 중순\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F3\", \"metric\": \"분기 의료비율(MCR), 과거 기간 준비금 환입 제외\", \"comparator\": \">\", \"threshold\": 90.0, \"unit\": \"%\", \"source\": \"UNH 분기 실적 8-K (MCR 및 prior-period development 공시)\", \"checkAt\": \"2027-04 (2027년 1분기 실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 88.9, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-13\"},\n  {\"id\": \"F4\", \"metric\": \"Days claims payable (보험부채 적정성 지표)\", \"comparator\": \"<\", \"threshold\": 44.0, \"unit\": \"days\", \"source\": \"UNH 분기 실적 8-K\", \"checkAt\": \"매 분기\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 47.0, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-13\"},\n  {\"id\": \"F5\", \"metric\": \"4성 이상 MA 플랜 가입자 비중 (2028 Star Ratings)\", \"comparator\": \"<\", \"threshold\": 60.0, \"unit\": \"%\", \"source\": \"UNH 공시 / CMS 2028 Star Ratings (2027년 10월 발표)\", \"checkAt\": \"2027-10\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F6\", \"metric\": \"Debt-to-capital\", \"comparator\": \">\", \"threshold\": 43.0, \"unit\": \"%\", \"source\": \"UNH 분기 실적 8-K\", \"checkAt\": \"매 분기\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 41.7, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-13\"}\n ],\n \"strengtheners\": [\n  \"2027 공식 가이던스가 조정 EPS 23.2달러(+13%) 이상으로 나오고, 회원·마진 지침이 MA·Medicaid 회복을 확인하는 경우.\",\n  \"4분기 및 2027년 1분기 MCR이 준비금 환입 없이도 전년 대비 개선되는 경우(재가격 책정의 지속성 확인).\",\n  \"최종 CY2028 규칙에서 Star 측정치 축소나 reward factor 폐지가 완화되거나 단계 도입되는 경우, 또는 2028년 MA 요율 사전고지가 시장 예상을 웃도는 경우.\",\n  \"자사주 매입이 연 70억 달러 이상으로 가속되는 경우(부채비율 40% 도달 이후).\"\n ],\n \"risks\": [\n  \"CMS CY2028 MA 제안 규칙(2026-11-20 발표, 의견 마감 2027-01-19): 측정치 19개 삭제와 reward factor 폐지로 CMS는 MA 계약의 약 58%가 등급 하락할 것으로 추정한다. 2028~2037년 약 1,070억 달러 절감 추정이며, 의무 참여 ADVaNCE MA 모델(2029~2038, 12개 주)도 포함된다.\",\n  \"RADV 감사 결과를 2018년까지 소급 외삽하는 방안이 보도됐다(2차 출처). 확정되면 과거 지급분 환수라는 일회성 대형 손실 위험이 생기며, 규모는 미상이다.\",\n  \"상업 부문 의료비 추세가 11%를 넘어선 상태로 지속되고 있다. 2027년 가격이 이 추세를 가정했다고 하지만 추가 가속이 있으면 MCR이 상승한다.\",\n  \"법무부(DOJ) 조사와 주주 소송 등 신뢰성 사건. asOf 기준 상태는 이번 분석에서 1차 출처로 확인하지 못했다(conditions 참조).\",\n  \"3분기 이익에 포함된 준비금 환입 6.1억 달러의 반복성이 낮다. 이를 빼면 3분기 조정 EPS는 약 4.2달러 수준이다.\",\n  \"Optum Health 재편 지연(가치기반 진료의 위험 계약 손실), Optum Rx에 대한 PBM 규제 입법.\"\n ],\n \"versusAlternatives\": \"24개월 기준으로 UNH의 기준 +34.4%, 약세 -13.8%, 강세 +65.0%(세전, 거래비용 미반영)는 SPY(기준 +8.4%, 약세 -8.9%, 강세 +18.8%), QQQ(+9.0%, -11.3%, +24.7%), SPMO(+6.9%, -10.3%, +16.9%)보다 기준·강세가 크게 높다. 약세는 SPY보다 약 5%p 더 나쁘고, RADV 소급 같은 정량화되지 않은 꼬리 위험이 단일 종목에 집중된다. ETF 대안의 수치는 비용·세금 반영 후라 UNH 수치는 상대적으로 약간 과대평가돼 있다. 기존 보유를 통한 간접 노출은 SPMO 경유 0.37%가 확인된 값이다. SPY 경유분은 패킷에 없지만, SPY 내 UNH 비중을 약 0.5%로 추정하면(시가총액 기준, ANALYST_HYPOTHESIS) 70% × 0.5%로 약 0.35%다. 합계 약 0.7%로 사실상 무노출이므로, 직접 편입하면 정책 위험이 다른 노출과 겹치지 않는 분산 효과가 있다. 동종 관리의료 대비: Cigna는 더 싸지만(forward 약 8~10배) MA 노출이 거의 없고 PBM 비중이 크다. Elevance는 비슷한 배수(약 13~14배)에 MA 노출이 더 작다. UNH는 이익 회복 폭(2025년 저점에서 반등)과 Optum 통합에서 우위가 있지만, MA 정책 위험에 가장 크게 노출돼 있다.\",\n \"status\": \"CONDITIONAL\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\"text\": \"CY2028 MA·Part D 제안 규칙 원문(Federal Register 2026-11-25 게재분 또는 CMS fact sheet)으로 확인할 사항: Star 개편의 측정·지급 연도, 1,070억 달러 추정치, RADV 소급 외삽 포함 여부. 이번 분석은 로펌 요약(Hogan Lovells)과 언론에만 의존했다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2026-12-31\"},\n  {\"text\": \"2026년 3분기 10-Q 법적 절차(legal proceedings) 항목에서 확인할 사항: DOJ의 MA 청구 관행 조사, 기타 정부 조사의 asOf 기준 상태와 회사의 충당 여부.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2026-12-31\"},\n  {\"text\": \"회사의 2027년 13~16% 장기 목표 하단 발언을 1차 원천(3분기 prepared remarks PDF 또는 8-K 녹취록)으로 확인해야 한다. 이번에는 PDF 텍스트를 추출하지 못해 Investing.com 녹취록에 의존했다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2026-12-31\"},\n  {\"text\": \"2027 outlook 발표(연내 예정): 조정 EPS 가이던스가 22.5달러 미만이면 F2로 재분석한다. 비중 판단의 재료이며 매수를 막는 조건은 아니다.\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-01-20\"},\n  {\"text\": \"최종 CY2028 규칙(2027년 봄 예상)과 2028년 MA 요율 사전고지·최종고지(2027년 1~4월).\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-04-30\"},\n  {\"text\": \"2028 Star Ratings 발표(2027년 10월): 4성 이상 가입자 비중이 회사 기대치 약 75%를 유지하는지 확인한다.\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-10-31\"}\n ],\n \"cluster\": \"US_MANAGED_CARE_MEDICARE_POLICY\",\n \"horizon\": \"24개월 (2026-12 → 2028-12, 기간 말 NTM = FY2029)\",\n \"validUntil\": \"2027-01-20\",\n \"nextEvent\": {\"date\": \"2026-12-31\", \"event\": \"2027 outlook 투자자 업데이트(회사가 '연내'로 약속, 정확한 날짜 미확인). 이어서 2027년 1월 중순 4분기 실적 발표, 2027-01-19 CY2028 규칙 의견 마감.\"},\n \"sources\": [\n  {\"title\": \"UnitedHealth Group Reports Third Quarter 2026 Results (8-K Ex.99)\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0000731766/000073176626000255/earningsrelease3q26unh.htm\", \"publisher\": \"UnitedHealth Group / SEC EDGAR\", \"published\": \"2026-10-13\", \"accessed\": \"2026-12-12\", \"primary\": true},\n  {\"title\": \"UnitedHealth Group Updates on Annual Shareholder Meeting, Board Actions (dividend $2.32)\", \"url\": \"https://www.businesswire.com/news/home/20260603621632/en/unitedhealth-group-updates-on-annual-shareholder-meeting-board-actions/\", \"publisher\": \"UnitedHealth Group / Business Wire\", \"published\": \"2026-06-03\", \"accessed\": \"2026-12-12\", \"primary\": true},\n  {\"title\": \"UnitedHealth Group Board Authorizes Payment of Quarterly Dividend\", \"url\": \"https://finviz.com/news/415365/unitedhealth-group-board-authorizes-payment-of-quarterly-dividend\", \"publisher\": \"Business Wire via Finviz\", \"published\": \"2026 (발표일 미확인, 지급 2026-12-15, 기록일 2026-12-07)\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"Earnings call transcript: UnitedHealth beats Q3 2026 estimates, lifts outlook\", \"url\": \"https://ca.investing.com/news/stock-market-news/earnings-call-transcript-unitedhealth-beats-q3-2026-estimates-lifts-outlook-93CH-4878382\", \"publisher\": \"Investing.com\", \"published\": \"2026-10-13\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"UnitedHealthcare at Wells Fargo conference: turnaround gains traction\", \"url\": \"https://www.investing.com/news/transcripts/unitedhealthcare-at-wells-fargo-conference-turnaround-gains-traction-93CH-4893633\", \"publisher\": \"Investing.com\", \"published\": \"2026-09-09\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"CMS Proposes Sweeping MA and Part D Reforms for CY 2028, Including Mandatory MA Model\", \"url\": \"https://www.hklaw.com/en/insights/publications/2026/11/cms-proposes-sweeping-medicare-advantage\", \"publisher\": \"Holland & Knight\", \"published\": \"2026-11-24\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"UnitedHealth (UNH): Down -11.5% in 30 Days, but the Numbers Say Something Else\", \"url\": \"https://tickeron.com/blogs/unitedhealth-unh-down-11-5-in-30-days-but-the-numbers-say-something-else-54644/\", \"publisher\": \"Tickeron\", \"published\": \"2026-12-05\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"UnitedHealth Group (UNH) Shares Drop Over 8% Amid Regulatory Concerns on November 18, 2026\", \"url\": \"https://www.gurufocus.com/news/9208180/unitedhealth-group-unh-shares-drop-over-8-amid-regulatory-concerns-on-november-18-2026\", \"publisher\": \"GuruFocus\", \"published\": \"2026-11-18\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"Why UnitedHealth Group (NYSE:UNH) Sank on the Dow\", \"url\": \"https://kalkine.com/news/healthcare/why-unitedhealth-group-nyseunh-sank-on-the-dow-managed-care-fell-with-the-market\", \"publisher\": \"Kalkine\", \"published\": \"2026-12-10\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"What Will Decide UnitedHealth Stock Over The Next Six Months?\", \"url\": \"https://www.trefis.com/stock/unh/articles/630065/what-will-decide-unitedhealth-stock-over-the-next-six-months/2026-12-01\", \"publisher\": \"Trefis\", \"published\": \"2026-12-01\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"Elevance Health (ELV) data\", \"url\": \"https://www.trefis.com/data/companies/elv\", \"publisher\": \"Trefis\", \"published\": \"2026-07 (가격 기준일)\", \"accessed\": \"2026-12-12\", \"primary\": false},\n  {\"title\": \"The Cigna Group (CI) Stock Analysis\", \"url\": \"https://synthosresearch.com/CI\", \"publisher\": \"Synthos Research\", \"published\": \"2026 (정확한 날짜 미확인)\", \"accessed\": \"2026-12-12\", \"primary\": false}\n ],\n \"uncertainty\": \"① 2027 공식 가이던스가 asOf까지 발표되지 않았다(또는 발표됐어도 찾지 못했다). FY2027 컨센서스 23.4달러는 2차 출처(Tickeron)다. ② CY2028 규칙은 로펌 요약만 읽었다. RADV 2018년 소급 외삽은 일부 언론 보도에만 있고 Holland & Knight 요약에는 없어 사실 여부가 미확인이다. ③ 3분기 prepared remarks PDF는 텍스트 추출에 실패해 회사 발언은 Investing.com 녹취록에 의존했다. ④ UNH의 역사적 forward P/E 범위(17~20배)와 2025년 저점 배수는 2차 출처와 분석가 추정이다. ⑤ 동종사(ELV, CI)의 배수는 2026년 중반 자료라 현재 값과 다를 수 있다. ⑥ ETF 대안 수익률은 비용·세금 반영 후이고 UNH 시나리오는 세전·비용 전이라 비교가 UNH에 약간 유리하다. ⑦ SPY 내 UNH 비중은 패킷에 없어 추정했다. ⑧ 패킷의 회계 사실: NI TTM 158.8억 달러(이전 175.9억 달러)는 2025년 4분기 손실·비용이 포함된 TTM이라 경상 이익보다 낮다. OCF TTM 262억 달러는 CMS 지급 시점 차이의 영향을 받을 수 있지만 이번에 분해하지 못했다. ⑨ DOJ 조사 상태를 확인하지 못했다. ⑩ 패킷의 industryMethod(PHARMA)와 peers(MRK, TMO, AMGN)는 UNH 업종과 맞지 않아 관리의료 방법론과 동종사(ELV, CI)로 대체했다.\",\n \"changesVsPrior\": \"이전 판단 없음(priorThesis=null). 최초 분석이다.\",\n \"discovery\": {\"routes\": [\"US_VALUE\"], \"whyDiscovered\": \"VALUE 경로에서 업종 내 이익수익률 4.94%(84백분위)와 FCF 수익률 7.1%(85백분위)로 걸렸다. 실제 의미는 다음과 같다. ① 이익수익률은 GAAP 지배주주 순이익 TTM 158.8억 달러 / 시가총액 3,213억 달러(12-07 기준)다. 이 TTM에는 2025년 4분기의 저조한 이익과 비용이 포함돼 있어 현재 연환산 수준(2026 GAAP 최소 19.50달러 × 약 9.05억주 ≈ 176억 달러, 12-11 가격 기준 약 5.7%)보다 낮다. 그래서 이익수익률은 오히려 보수적인 값이다. ② FCF 수익률은 OCF 262억 달러 - 설비투자 34억 달러 = 228억 달러 기준으로 주식보상·소수지분 차감 전이다. 보험사 OCF는 CMS 지급 시점과 보험부채 변동에 크게 흔들리므로 경상 FCF로 그대로 쓰기 어렵다(3분기 OCF는 순이익의 1.2배). ③ 영업이익률 5.3%(14백분위)는 보험료 매출이 그대로 잡히는 관리의료 업종 특성이라 pharma·장비가 섞인 'Health Care' 업종 백분위와 비교가 무의미하다. ④ earningsChangeToCap -0.5%는 TTM 이익이 아직 2025년 저점 효과를 벗어나지 못했음을 보여준다. 3분기 단독으로는 강한 반등이었다(조정 EPS 4.69달러, 전년 2.92달러). 정량 순위는 분석할 이유일 뿐이다. 실제 할인의 원인은 11월 CMS 정책 충격이다.\"},\n \"knowledgeApplied\": [],\n \"valueWithoutRerating\": \"오늘의 배수(FY2027 컨센서스 대비 약 14.6배)를 기간 말까지 유지한다고 가정한 결과다. 기준 이익 경로(FY2029 29.3달러)에서는 14.6 × 29.3 = 427.8달러에 배당 19.76달러를 더해 총수익 약 +31.0%로, SPY 기준 +8.4%, SPMO +6.9%, QQQ +9.0%를 크게 웃돈다. 약세 이익 경로(FY2029 23.0달러)에서도 14.6 × 23.0 = 335.8달러에 배당 18.56달러를 더해 약 +3.7%로, SPY 기준보다 낮지만 손실은 아니다. 따라서 매력의 원천은 배수 확대가 아니라 이익 회복과 자사주 매입이다. 다만 배수가 12배로 압축되면(정책 확정 시나리오) 기준 이익 경로에서도 +8.7%로 SPY와 비슷해진다.\",\n \"peerComparison\": \"패킷 peers(MRK, TMO, AMGN)는 제약·장비 기업이라 같은 지표의 경제적 비교가 성립하지 않는다. 관리의료 동종사를 같은 지표(FY2027 조정 EPS 기준 forward P/E)로 비교한다. UNH는 약 14.6배(341.69 / 23.4, 2026-12-11 가격)다. Elevance(ELV)는 약 13~14배(FY2027 컨센서스 약 29.1~29.3달러, 2026년 중반 가격 기준, 2차 출처)로 회사 목표는 2027년 12% 이상 성장이다. Cigna(CI)는 약 8~10배(FY2027 컨센서스 약 33.5~34.4달러, 2차 출처)다. UNH가 나은 점: 2025년 저점 대비 이익 회복 폭이 크다(2027 목표 성장 13% 이상 vs ELV 12% 이상). Optum Insight 마진(3분기 23.4%) 같은 고마진 비보험 이익이 있고, 자사주 매입 여력이 회복됐다. UNH가 못한 점: MA 가입자 약 760만 명으로 업계 최대 수준이라 CY2028 Star 개편과 RADV 정책에 가장 크게 노출돼 있다. 또 수직 통합 때문에 규제·소송 표적이 된다. Cigna는 MA 노출이 거의 없어 정책 위험이 낮지만 PBM 규제 위험이 집중돼 있고 배수가 가장 낮다. 결론: 동종사 대비 배수 프리미엄은 ELV 대비 소폭에 불과하므로 이익 회복이 확인되면 상대 매력이 있다. 정책 위험을 피하려면 CI가 더 방어적이다.\"\n}",
+ "rawResponseSha256": "32891635cec06e381c2e0ddb01ec462f1ce7996ff70b1b26d8ec511fb9bebe34",
+ "runner": "claude-cli headless, web tools only, turns=16, reportedCostUsd=0.8360102",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T15:43:16+00:00",
+ "ticker": "UNH",
+ "valid": true
+}

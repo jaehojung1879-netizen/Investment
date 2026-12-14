@@ -1,0 +1,318 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "ETF",
+  "bestHorizonMonths": 12,
+  "chain": "AI 설비투자·메모리 가격 → 반도체(Micron, AMD, Intel) 이익 급증 → 모멘텀 점수 상승 → 비중 확대. 반대로 2026-11 반도체 급락(11-05 SOX −12.25%) → 다음 재구성(2027-03, 2월 말 가격 기준)에서 반도체 비중 축소, 방어주·추세 종목 비중 확대. 지금 바스켓은 2026-07-31 데이터로 고른 것이라 신호가 이미 4개월 이상 지났음.",
+  "changesVsPrior": "이전 판단(priorThesis)과 연구 지식이 패킷에 없음. 최초 분석임.",
+  "cluster": "US_LARGECAP_MOMENTUM_AI_SEMIS",
+  "conditions": [
+   {
+    "by": "2026-12-19",
+    "text": "Invesco 공식 보유종목·바스켓 P/E·분배 내역과 FactSet Earnings Insight 원문(PDF 판독 실패)을 primary 원천으로 확인할 것. 보유종목은 집계 사이트(stockanalysis, Morningstar, ETFdb)가 서로 일치해 신뢰도가 높으나, 바스켓 forward P/E(약 14.5배)는 추정치임.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-17",
+    "text": "Micron FQ1 2027 실적과 FQ2 가이던스(메모리 사이클 지속성)",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-03-19",
+    "text": "2027-03 S&P 500 Momentum 지수 재구성 결과(반도체 비중 변화)",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 14.5,
+   "metric": "바스켓 합산 forward NTM EPS(ETF 1주당 환산)",
+   "metricPeriod": "NTM 2026-12~2027-11",
+   "metricValue": 8.7,
+   "requiredToMatchEtf": "SPY 기준: S&P 500은 17.1배에 CY2027 EPS 성장 약 16%가 기대되므로, 배수가 유지되고 NTM이 약 +12% 오르면 배당 포함 약 +13%임. SPMO가 12개월 동안 같은 수익을 내려면 2027-12 시점 바스켓의 NTM 2028 EPS가 약 9.2(+6%) 이상이고 배수가 15.5배로 회복돼야 함. 배수가 14.5배에 머물면 EPS가 약 9.75(+12%)여야 함. 메모리 이익이 2028년에 꺾이면, 2027-03·09 재구성으로 바스켓이 다른 성장주로 바뀌면서 이익이 유지되거나 배수가 확대돼야 함. QQQ와 맞추려면 반도체 반등을 2월 말 신호가 포착해야 함. T-bill보다 나으려면 베타 약 1.3의 하방을 감수해야 함(T-bill 금리는 이번에 확인하지 않음)."
+  },
+  "currentState": "2026-06-22 고점 $162.30에서 약 −22.6% 하락함(52주 저점 $107.24, 2026-03-30). 연초 대비 수익률은 9월 23일 +27.4%에서 11월 30일 +6.56%(NAV)로 떨어짐. 11월에 반도체 약세장과 모멘텀 급락(Goldman 모멘텀 바스켓 6월 고점 대비 −35%)이 있었음. S&P 500 forward P/E는 17.1(11-20)로 10년 평균 19.1보다 낮고, CY2027 EPS 추정치는 $427.70(+16% 내외)임. 바스켓에는 Apple, J&J, Exxon, Merck, Cisco 같은 비반도체 대형주가 섞여 있어 9월 이전보다 방어적임.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "ETF 차원의 희석은 없음. 구성 종목의 주식보상은 각 종목의 희석 EPS에 반영됨. 재구성 거래비용(회전율 약 44%)과 보수 0.13%가 매년 수익을 깎음. 메모리·AI 기업들은 대규모 설비투자(신규 팹)로 2028년 이후 공급을 늘리고 있으며, 이것이 메모리 가격과 마진 정상화의 원인이 됨. 기간 말 NTM 이익은 정점 마진을 그대로 쓰지 않고 정상화 쪽으로 할인함.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "애널리스트 바스켓 기대 EPS 성장은 17.8%(2026-09-23 기준, 반도체 정점 포함)임. 시장 가격은 그보다 훨씬 낮은 지속성을 반영함. 괴리의 핵심은 2027년 DRAM 계약가가 상반기에 상승하고 하반기에 평탄해지는지(Micron 기준 시나리오), 아니면 2027년 말에 하락하는지(약세 시나리오)임. 또한 모멘텀 급락 뒤에는 역사적으로 반등 구간에서 모멘텀 팩터가 시장을 밑도는 경향이 있음(Daniel–Moskowitz).",
+  "falsifiers": [
+   {
+    "checkAt": "2026-12-17",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "Micron 분기 GAAP 매출총이익률(FQ1 2027)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Micron 8-K 실적 발표(SEC)",
+    "threshold": 80,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-03-19",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "S&P 500 CY2027 bottom-up EPS 추정치(FactSet)",
+    "observed": 427.7,
+    "observedDisclosedOn": "2026-12-04",
+    "observedPeriodEnd": "2026-12-04",
+    "onCross": "REVIEW",
+    "source": "FactSet Earnings Insight",
+    "threshold": 405,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD"
+   },
+   {
+    "checkAt": "2027-03-19",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "SPMO 종가",
+    "observed": 125.65,
+    "observedDisclosedOn": "2026-12-08",
+    "observedPeriodEnd": "2026-12-08",
+    "onCross": "REVIEW",
+    "source": "거래소 종가",
+    "threshold": 107.24,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD"
+   }
+  ],
+  "horizon": "12개월(2027-12 말, NTM 2028 기준)",
+  "horizonView": {
+   "12": "기준 시나리오 +17%, SPY 기대치(+13% 내외)보다 약간 높음. 하방은 −18.5%로 SPY보다 큼. 메모리 사이클이 핵심 변수임.",
+   "24": "바스켓이 4번 재구성되므로 현재 종목의 이익보다 팩터 프리미엄이 수익을 좌우함. 메모리 정상화(2028)를 통과해야 함.",
+   "36": "장기 모멘텀 프리미엄(10년 연율로 VOO 대비 약 +4.8%p)이 일부 재현될 수 있음. 다만 2016·2019·2021·2023년처럼 5~9%p 언더퍼폼하는 해가 섞임.",
+   "6": "2027-03-19 재구성 전후로 결과가 크게 갈림. 11월 급락이 2월 말 가격에 반영돼 반도체 비중이 줄고 방어주가 늘 가능성이 큼. 단기 변동성이 높고(베타 1.1~1.5) 방향은 예측하기 어려움.",
+   "60": "S&P 500 코어에 팩터 위성으로 쓰기 적합함. 보수가 낮아(0.13%) 장기 보유 비용은 작음. 다만 모멘텀 급락 위험이 있어 단독 코어로는 부적합함."
+  },
+  "industryMethod": "INDEX: 지수 구성 종목의 합산 forward NTM EPS(ETF 1주당 환산) × 바스켓 forward P/E + 지수 배당. 반기 재구성(3월·9월 셋째 금요일) 때문에 기간 말 바스켓은 현재 바스켓과 다르다는 점을 반영함.",
+  "industryStructure": "현재 바스켓(2026-12-07 기준 101~105종목). 상위 10종목 비중 약 49.7%: Apple 11.5%, Micron 7.1%, J&J 5.5%, Alphabet A 4.8%, AMD 4.6%, Alphabet C 3.8%, Exxon 3.7%, Intel 3.1%, Cisco 3.0%, Merck 2.6%. 섹터(2026-09-23): 기술 52.8%(VOO는 38.7%), 산업재 12.3%, 커뮤니케이션 8.0%, 헬스케어 7.4%, 금융 6.2%, 에너지 3.5%, 경기소비재 1.3%. 2026-09 재구성에서 54종목이 교체됐고 Nvidia·Broadcom·Palantir·GE Vernova가 빠졌으며 Apple이 편입됨. 회전율 상한은 없음.",
+  "mechanism": "S&P 500에서 12개월 위험조정 모멘텀 점수(최근 1개월 제외) 상위 약 100종목을 고르고, 시가총액×모멘텀 점수로 가중함(종목당 상한 약 9%). 수익의 원천은 (1) 바스켓의 이익 성장과 배당, (2) 모멘텀 팩터 프리미엄(추세 지속), (3) 비용(보수 0.13%, 회전율 약 44%)임. 이익 성장 자체는 종목에서 나오고, 팩터는 무엇을 보유할지만 정함.",
+  "name": "Invesco S&P 500 Momentum ETF",
+  "nextEvent": {
+   "date": "2026-12-17",
+   "event": "Micron FQ1 2027 실적 발표(SPMO 2위 보유, 약 7%)"
+  },
+  "priceRef": {
+   "close": 125.65,
+   "currency": "USD",
+   "date": "2026-12-08"
+  },
+  "priceRequires": "현재 가격은 바스켓 forward 약 14.5배로, S&P 500 17.1배보다 할인돼 있음. 이 할인은 Micron·Intel·AMD 등 사이클 정점 이익이 2027년에 정상화될 것을 시장이 이미 반영한 결과임. 따라서 가격은 2028년 NTM 이익이 2027년 대비 크게 감소하지 않는다는 것(대략 횡보~소폭 성장)과 모멘텀 붕괴가 추가 재구성 손실로 이어지지 않는다는 것을 요구함.",
+  "risks": [
+   "모멘텀 급락 연장: 6월 고점 대비 이미 크게 하락했고, 반등장에서 모멘텀 팩터가 약세를 보이는 역사적 패턴",
+   "메모리 사이클 정점: Micron(약 7%), AMD·Intel 등 반도체가 기술 비중 52.8%의 핵심이고, 2028 DRAM 가격 하락 시나리오가 있음",
+   "집중: 상위 10종목 약 50%, Apple 단독 약 11.5%(상한 9% 초과 상태)",
+   "신호 지연: 반기 재구성과 1개월 시차로, 전환점에서 늦게 반응함",
+   "회전율 상한이 없어 재구성 비용과 과세 분배 가능성",
+   "AI 설비투자 축소 또는 수출 규제 등 정책 사건(2026-11 중간선거 이후 Nasdaq 급락)"
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "2027년 말 DRAM 가격 하락 시작, Micron 마진이 2028 NTM에서 크게 축소됨. 2027-03 재구성이 하락 직후 신호로 방어주를 늦게 담고 반등장에서는 소외됨. 바스켓 EPS는 현재 대비 −10%.",
+    "cumulativeDistributionsPerShare": 1.0,
+    "horizonMonths": 12,
+    "impliedPrice": 101.4,
+    "impliedTotalReturn": -0.185,
+    "metric": "바스켓 합산 forward NTM EPS(ETF 1주당)",
+    "metricPeriod": "NTM 2028-01~12",
+    "metricValue": 7.8,
+    "multiple": 13.0,
+    "multipleBasis": "모멘텀 급락 후 정상화 이익에 대한 할인 배수. 현재 약 14.5배, 2022년 약세장 수준의 S&P forward 약 15~16배보다 낮게 잡음. 사이클 이익 비중이 높은 바스켓에는 저배수가 적용됨.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "DRAM 가격이 2027년 상반기에 오르고 하반기에 평탄해짐(Micron 기준 시나리오). 2028 NTM의 메모리 이익은 일부 감소하나 Apple·Alphabet·헬스케어·에너지 이익 성장으로 상쇄되고, 재구성으로 성장주가 편입됨. 바스켓 EPS +8%, 분배금 연 $1.10.",
+    "cumulativeDistributionsPerShare": 1.1,
+    "horizonMonths": 12,
+    "impliedPrice": 145.7,
+    "impliedTotalReturn": 0.168,
+    "metric": "바스켓 합산 forward NTM EPS(ETF 1주당)",
+    "metricPeriod": "NTM 2028-01~12",
+    "metricValue": 9.4,
+    "multiple": 15.5,
+    "multipleBasis": "S&P 500 forward 17.1배(2026-11-20) 대비 약 10% 할인. 2026-09-23 바스켓 forward 18.05배와 현재 약 14.5배의 중간보다 낮게 잡아 사이클 이익을 할인함.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "AI 수요로 메모리 공급 부족이 2028년까지 이어짐. 바스켓 EPS가 애널리스트 기대(+17.8%)에 근접한 +17%. 모멘텀 팩터가 회복되고, 재구성이 새 주도주를 적시에 포착함.",
+    "cumulativeDistributionsPerShare": 1.2,
+    "horizonMonths": 12,
+    "impliedPrice": 178.5,
+    "impliedTotalReturn": 0.43,
+    "metric": "바스켓 합산 forward NTM EPS(ETF 1주당)",
+    "metricPeriod": "NTM 2028-01~12",
+    "metricValue": 10.2,
+    "multiple": 17.5,
+    "multipleBasis": "S&P 500 수준 회복(17~18배). 모멘텀 바스켓이 역사적으로 시장 대비 프리미엄을 받은 점, 2026-09 시점 18.05배를 근거로 함.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 1.1,
+   "basis": "최근 12개월 분기 분배 합계 약 $1.10(수익률 약 0.86%, stockanalysis 집계). 운용사 원문은 확인하지 못함. 자사주 매입은 구성 종목 EPS에 반영되고 ETF 분배금에는 들어가지 않음.",
+   "metric": "ETF 분배금(지수 배당 통과분)",
+   "unit": "USD/주/년"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-12-07",
+    "publisher": "Invesco",
+    "title": "Invesco S&P 500 Momentum ETF 상품 페이지",
+    "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-momentum-etf.html"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "StockAnalysis",
+    "title": "Invesco S&P 500 Momentum ETF (SPMO)",
+    "url": "https://stockanalysis.com/etf/spmo/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "Morningstar",
+    "title": "SPMO Quote",
+    "url": "https://www.morningstar.com/etfs/arcx/spmo/quote"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-02",
+    "publisher": "ETFdb",
+    "title": "SPMO Invesco S&P 500 Momentum ETF",
+    "url": "https://etfdb.com/etf/SPMO/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-09-23",
+    "publisher": "The Signal",
+    "title": "The ETF Review: The Momentum Fund Sold Nvidia, Then Bought Apple",
+    "url": "https://readthesignal.net/article/etf-review-spmo-2026-09-23/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-01",
+    "publisher": "S&P Dow Jones Indices (Indexology)",
+    "title": "Inside the September 2026 S&P 500 Momentum Index Reconstitution",
+    "url": "https://www.indexologyblog.com/2026/10/01/inside-the-september-2026-sp-500-momentum-index-reconstitution/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "FactSet",
+    "title": "FactSet Earnings Insight (2026-12-04)",
+    "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-20",
+    "publisher": "FactSet",
+    "title": "FactSet Earnings Insight (2026-11-20)",
+    "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-13",
+    "publisher": "FactSet",
+    "title": "FactSet Earnings Insight (2026-11-13)",
+    "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_111326.pdf"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-09",
+    "publisher": "SEC EDGAR / Micron",
+    "title": "Micron Form 8-K FY2026 Q4 press release",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "The Motley Fool",
+    "title": "Micron Reports Dec. 17: The Memory-Cycle Number to Watch",
+    "url": "https://www.fool.com/investing/2026/12/04/micron-reports-dec-17-the-memory-cycle-number-to-watch/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-11-06",
+    "publisher": "24/7 Wall St.",
+    "title": "Chip Stocks Just Had Their Second-Worst Day on Record",
+    "url": "https://247wallst.com/investing/2026/11/06/chip-stocks-just-had-their-second-worst-day-on-record/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "Fidelity",
+    "title": "Invesco S&P 500 Momentum ETF 52-week range",
+    "url": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=SPMO"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "Micron FQ1 2027(12-17) 실적이 가이던스($61.5B±1.5B, 매출총이익률 86.25%)를 웃돌고 FY2027 물량 75% 이상 계약을 재확인하는 경우",
+   "2027-03 재구성에서 정점 사이클주가 빠지고 이익 추정치가 오르는 종목이 편입되는 경우",
+   "S&P 500 forward EPS 추정치 상향 지속(9월 말 이후 +4.4%)",
+   "모멘텀 급락 후 바스켓 forward 배수가 S&P 500 대비 15% 이상 할인된 상태에서 진입하는 경우"
+  ],
+  "structuralVsCyclical": "팩터 프리미엄은 구조적임(장기 학술 근거, SPMO 10년 연율 +20.4% vs VOO +15.6%, 2026-09-23 기준). 하지만 현재 이익 기반은 경기순환적임: Micron 매출총이익률 약 86%(FQ1 2027 가이던스), FY2026 매출 $133B(전년 $37B)로 메모리 초호황 정점 수준임. 바스켓 이익의 상당 부분이 정상화될 수 있는 사이클 이익임.",
+  "ticker": "SPMO",
+  "uncertainty": "1) 바스켓 forward P/E 약 14.5배와 NTM EPS 8.7/주는 직접 공시된 값이 아님. 2026-09-23 forward 18.05배(The Signal)에 그 뒤 가격 하락(약 −16%)과 EPS 추정 상향(약 +4%)을 반영해 역산했고, stockanalysis의 forward P/E 13.86과 교차 확인함. 2) Invesco 상품 페이지와 FactSet PDF는 본문을 판독하지 못해 집계 검색 요약에 의존함. Indexology 원문은 403 차단. 3) 분배금 $1.10/년은 집계 사이트 값이고 운용사 원문은 확인하지 못함. 4) 시나리오의 2028 NTM EPS는 바스켓이 재구성으로 바뀌는 점을 단순화해 현재 바스켓의 이익 경로로 근사함. 5) 베타 추정치가 1.14~1.53으로 원천마다 다름. 6) T-bill 금리는 확인하지 않음.",
+  "validUntil": "2027-03-19",
+  "versusAlternatives": "SPY 대비: S&P 500은 17.1배로 SPMO 바스켓(약 14.5배 추정)보다 비싸지만, 이익의 사이클 노출이 낮고 분산돼 있음. SPMO는 기술 비중이 약 14%p 높고 베타가 1.3 내외임. SPY에 이미 Apple(약 6~7%), Alphabet, Micron 등이 담겨 있어, SPMO 추가분의 순노출(lookThrough)은 Micron·AMD·Intel·J&J·Exxon 초과 비중과 소형 모멘텀주임. QQQ 대비: QQQ는 Nvidia·Broadcom 등 AI 하드웨어 노출이 더 크고, SPMO는 9월에 그 종목들을 뺐음. SPMO가 헬스케어·에너지를 담아 덜 집중된 편이나, 메모리 노출은 더 큼. MTUM 대비: SPMO는 회전율 상한이 없어 더 빨리 바뀌고 더 집중됨. 10년 성과는 SPMO가 우위임. T-bill 대비: 12개월 기준 시나리오 초과수익이 있으나 하방 −18.5% 리스크가 따름. 결론: 코어는 SPY이고, SPMO는 축소된 위성 비중이 타당함."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "cash (USD T-bill)"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "ETF",
+  "industryMethod": "INDEX",
+  "name": "Invesco S&P 500 Momentum ETF",
+  "priceRef": {
+   "close": 125.65,
+   "currency": "USD",
+   "date": "2026-12-08",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v1-noknowledge",
+  "ticker": "SPMO",
+  "trigger": ""
+ },
+ "packetSha256": "6b0e139e62c0472482ddd7118c96008e946a2a6469dbe7b7fe03f9f6be738810",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\"ticker\":\"SPMO\",\"name\":\"Invesco S&P 500 Momentum ETF\",\"asOf\":\"2026-12-09\",\"assetType\":\"ETF\",\"priceRef\":{\"date\":\"2026-12-08\",\"close\":125.65,\"currency\":\"USD\"},\"industryMethod\":\"INDEX: 지수 구성 종목의 합산 forward NTM EPS(ETF 1주당 환산) × 바스켓 forward P/E + 지수 배당. 반기 재구성(3월·9월 셋째 금요일) 때문에 기간 말 바스켓은 현재 바스켓과 다르다는 점을 반영함.\",\"mechanism\":\"S&P 500에서 12개월 위험조정 모멘텀 점수(최근 1개월 제외) 상위 약 100종목을 고르고, 시가총액×모멘텀 점수로 가중함(종목당 상한 약 9%). 수익의 원천은 (1) 바스켓의 이익 성장과 배당, (2) 모멘텀 팩터 프리미엄(추세 지속), (3) 비용(보수 0.13%, 회전율 약 44%)임. 이익 성장 자체는 종목에서 나오고, 팩터는 무엇을 보유할지만 정함.\",\"chain\":\"AI 설비투자·메모리 가격 → 반도체(Micron, AMD, Intel) 이익 급증 → 모멘텀 점수 상승 → 비중 확대. 반대로 2026-11 반도체 급락(11-05 SOX −12.25%) → 다음 재구성(2027-03, 2월 말 가격 기준)에서 반도체 비중 축소, 방어주·추세 종목 비중 확대. 지금 바스켓은 2026-07-31 데이터로 고른 것이라 신호가 이미 4개월 이상 지났음.\",\"industryStructure\":\"현재 바스켓(2026-12-07 기준 101~105종목). 상위 10종목 비중 약 49.7%: Apple 11.5%, Micron 7.1%, J&J 5.5%, Alphabet A 4.8%, AMD 4.6%, Alphabet C 3.8%, Exxon 3.7%, Intel 3.1%, Cisco 3.0%, Merck 2.6%. 섹터(2026-09-23): 기술 52.8%(VOO는 38.7%), 산업재 12.3%, 커뮤니케이션 8.0%, 헬스케어 7.4%, 금융 6.2%, 에너지 3.5%, 경기소비재 1.3%. 2026-09 재구성에서 54종목이 교체됐고 Nvidia·Broadcom·Palantir·GE Vernova가 빠졌으며 Apple이 편입됨. 회전율 상한은 없음.\",\"structuralVsCyclical\":\"팩터 프리미엄은 구조적임(장기 학술 근거, SPMO 10년 연율 +20.4% vs VOO +15.6%, 2026-09-23 기준). 하지만 현재 이익 기반은 경기순환적임: Micron 매출총이익률 약 86%(FQ1 2027 가이던스), FY2026 매출 $133B(전년 $37B)로 메모리 초호황 정점 수준임. 바스켓 이익의 상당 부분이 정상화될 수 있는 사이클 이익임.\",\"currentState\":\"2026-06-22 고점 $162.30에서 약 −22.6% 하락함(52주 저점 $107.24, 2026-03-30). 연초 대비 수익률은 9월 23일 +27.4%에서 11월 30일 +6.56%(NAV)로 떨어짐. 11월에 반도체 약세장과 모멘텀 급락(Goldman 모멘텀 바스켓 6월 고점 대비 −35%)이 있었음. S&P 500 forward P/E는 17.1(11-20)로 10년 평균 19.1보다 낮고, CY2027 EPS 추정치는 $427.70(+16% 내외)임. 바스켓에는 Apple, J&J, Exxon, Merck, Cisco 같은 비반도체 대형주가 섞여 있어 9월 이전보다 방어적임.\",\"shareholderCash\":{\"metric\":\"ETF 분배금(지수 배당 통과분)\",\"annualValue\":1.1,\"unit\":\"USD/주/년\",\"basis\":\"최근 12개월 분기 분배 합계 약 $1.10(수익률 약 0.86%, stockanalysis 집계). 운용사 원문은 확인하지 못함. 자사주 매입은 구성 종목 EPS에 반영되고 ETF 분배금에는 들어가지 않음.\"},\"currentImplied\":{\"metric\":\"바스켓 합산 forward NTM EPS(ETF 1주당 환산)\",\"metricPeriod\":\"NTM 2026-12~2027-11\",\"metricValue\":8.7,\"impliedMultiple\":14.5,\"requiredToMatchEtf\":\"SPY 기준: S&P 500은 17.1배에 CY2027 EPS 성장 약 16%가 기대되므로, 배수가 유지되고 NTM이 약 +12% 오르면 배당 포함 약 +13%임. SPMO가 12개월 동안 같은 수익을 내려면 2027-12 시점 바스켓의 NTM 2028 EPS가 약 9.2(+6%) 이상이고 배수가 15.5배로 회복돼야 함. 배수가 14.5배에 머물면 EPS가 약 9.75(+12%)여야 함. 메모리 이익이 2028년에 꺾이면, 2027-03·09 재구성으로 바스켓이 다른 성장주로 바뀌면서 이익이 유지되거나 배수가 확대돼야 함. QQQ와 맞추려면 반도체 반등을 2월 말 신호가 포착해야 함. T-bill보다 나으려면 베타 약 1.3의 하방을 감수해야 함(T-bill 금리는 이번에 확인하지 않음).\"},\"priceRequires\":\"현재 가격은 바스켓 forward 약 14.5배로, S&P 500 17.1배보다 할인돼 있음. 이 할인은 Micron·Intel·AMD 등 사이클 정점 이익이 2027년에 정상화될 것을 시장이 이미 반영한 결과임. 따라서 가격은 2028년 NTM 이익이 2027년 대비 크게 감소하지 않는다는 것(대략 횡보~소폭 성장)과 모멘텀 붕괴가 추가 재구성 손실로 이어지지 않는다는 것을 요구함.\",\"expectationGap\":\"애널리스트 바스켓 기대 EPS 성장은 17.8%(2026-09-23 기준, 반도체 정점 포함)임. 시장 가격은 그보다 훨씬 낮은 지속성을 반영함. 괴리의 핵심은 2027년 DRAM 계약가가 상반기에 상승하고 하반기에 평탄해지는지(Micron 기준 시나리오), 아니면 2027년 말에 하락하는지(약세 시나리오)임. 또한 모멘텀 급락 뒤에는 역사적으로 반등 구간에서 모멘텀 팩터가 시장을 밑도는 경향이 있음(Daniel–Moskowitz).\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"ETF 차원의 희석은 없음. 구성 종목의 주식보상은 각 종목의 희석 EPS에 반영됨. 재구성 거래비용(회전율 약 44%)과 보수 0.13%가 매년 수익을 깎음. 메모리·AI 기업들은 대규모 설비투자(신규 팹)로 2028년 이후 공급을 늘리고 있으며, 이것이 메모리 가격과 마진 정상화의 원인이 됨. 기간 말 NTM 이익은 정점 마진을 그대로 쓰지 않고 정상화 쪽으로 할인함.\",\"bestHorizonMonths\":12,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":12,\"metric\":\"바스켓 합산 forward NTM EPS(ETF 1주당)\",\"metricPeriod\":\"NTM 2028-01~12\",\"metricValue\":7.8,\"multiple\":13.0,\"multipleBasis\":\"모멘텀 급락 후 정상화 이익에 대한 할인 배수. 현재 약 14.5배, 2022년 약세장 수준의 S&P forward 약 15~16배보다 낮게 잡음. 사이클 이익 비중이 높은 바스켓에는 저배수가 적용됨.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1.0,\"impliedPrice\":101.4,\"impliedTotalReturn\":-0.185,\"assumptions\":\"2027년 말 DRAM 가격 하락 시작, Micron 마진이 2028 NTM에서 크게 축소됨. 2027-03 재구성이 하락 직후 신호로 방어주를 늦게 담고 반등장에서는 소외됨. 바스켓 EPS는 현재 대비 −10%.\"},{\"name\":\"base\",\"horizonMonths\":12,\"metric\":\"바스켓 합산 forward NTM EPS(ETF 1주당)\",\"metricPeriod\":\"NTM 2028-01~12\",\"metricValue\":9.4,\"multiple\":15.5,\"multipleBasis\":\"S&P 500 forward 17.1배(2026-11-20) 대비 약 10% 할인. 2026-09-23 바스켓 forward 18.05배와 현재 약 14.5배의 중간보다 낮게 잡아 사이클 이익을 할인함.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1.1,\"impliedPrice\":145.7,\"impliedTotalReturn\":0.168,\"assumptions\":\"DRAM 가격이 2027년 상반기에 오르고 하반기에 평탄해짐(Micron 기준 시나리오). 2028 NTM의 메모리 이익은 일부 감소하나 Apple·Alphabet·헬스케어·에너지 이익 성장으로 상쇄되고, 재구성으로 성장주가 편입됨. 바스켓 EPS +8%, 분배금 연 $1.10.\"},{\"name\":\"bull\",\"horizonMonths\":12,\"metric\":\"바스켓 합산 forward NTM EPS(ETF 1주당)\",\"metricPeriod\":\"NTM 2028-01~12\",\"metricValue\":10.2,\"multiple\":17.5,\"multipleBasis\":\"S&P 500 수준 회복(17~18배). 모멘텀 바스켓이 역사적으로 시장 대비 프리미엄을 받은 점, 2026-09 시점 18.05배를 근거로 함.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":1.2,\"impliedPrice\":178.5,\"impliedTotalReturn\":0.43,\"assumptions\":\"AI 수요로 메모리 공급 부족이 2028년까지 이어짐. 바스켓 EPS가 애널리스트 기대(+17.8%)에 근접한 +17%. 모멘텀 팩터가 회복되고, 재구성이 새 주도주를 적시에 포착함.\"}],\"horizonView\":{\"6\":\"2027-03-19 재구성 전후로 결과가 크게 갈림. 11월 급락이 2월 말 가격에 반영돼 반도체 비중이 줄고 방어주가 늘 가능성이 큼. 단기 변동성이 높고(베타 1.1~1.5) 방향은 예측하기 어려움.\",\"12\":\"기준 시나리오 +17%, SPY 기대치(+13% 내외)보다 약간 높음. 하방은 −18.5%로 SPY보다 큼. 메모리 사이클이 핵심 변수임.\",\"24\":\"바스켓이 4번 재구성되므로 현재 종목의 이익보다 팩터 프리미엄이 수익을 좌우함. 메모리 정상화(2028)를 통과해야 함.\",\"36\":\"장기 모멘텀 프리미엄(10년 연율로 VOO 대비 약 +4.8%p)이 일부 재현될 수 있음. 다만 2016·2019·2021·2023년처럼 5~9%p 언더퍼폼하는 해가 섞임.\",\"60\":\"S&P 500 코어에 팩터 위성으로 쓰기 적합함. 보수가 낮아(0.13%) 장기 보유 비용은 작음. 다만 모멘텀 급락 위험이 있어 단독 코어로는 부적합함.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"Micron 분기 GAAP 매출총이익률(FQ1 2027)\",\"comparator\":\"<\",\"threshold\":80,\"unit\":\"%\",\"source\":\"Micron 8-K 실적 발표(SEC)\",\"checkAt\":\"2026-12-17\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F2\",\"metric\":\"S&P 500 CY2027 bottom-up EPS 추정치(FactSet)\",\"comparator\":\"<\",\"threshold\":405,\"unit\":\"USD\",\"source\":\"FactSet Earnings Insight\",\"checkAt\":\"2027-03-19\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":427.7,\"observedPeriodEnd\":\"2026-12-04\",\"observedDisclosedOn\":\"2026-12-04\"},{\"id\":\"F3\",\"metric\":\"SPMO 종가\",\"comparator\":\"<\",\"threshold\":107.24,\"unit\":\"USD\",\"source\":\"거래소 종가\",\"checkAt\":\"2027-03-19\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":125.65,\"observedPeriodEnd\":\"2026-12-08\",\"observedDisclosedOn\":\"2026-12-08\"}],\"strengtheners\":[\"Micron FQ1 2027(12-17) 실적이 가이던스($61.5B±1.5B, 매출총이익률 86.25%)를 웃돌고 FY2027 물량 75% 이상 계약을 재확인하는 경우\",\"2027-03 재구성에서 정점 사이클주가 빠지고 이익 추정치가 오르는 종목이 편입되는 경우\",\"S&P 500 forward EPS 추정치 상향 지속(9월 말 이후 +4.4%)\",\"모멘텀 급락 후 바스켓 forward 배수가 S&P 500 대비 15% 이상 할인된 상태에서 진입하는 경우\"],\"risks\":[\"모멘텀 급락 연장: 6월 고점 대비 이미 크게 하락했고, 반등장에서 모멘텀 팩터가 약세를 보이는 역사적 패턴\",\"메모리 사이클 정점: Micron(약 7%), AMD·Intel 등 반도체가 기술 비중 52.8%의 핵심이고, 2028 DRAM 가격 하락 시나리오가 있음\",\"집중: 상위 10종목 약 50%, Apple 단독 약 11.5%(상한 9% 초과 상태)\",\"신호 지연: 반기 재구성과 1개월 시차로, 전환점에서 늦게 반응함\",\"회전율 상한이 없어 재구성 비용과 과세 분배 가능성\",\"AI 설비투자 축소 또는 수출 규제 등 정책 사건(2026-11 중간선거 이후 Nasdaq 급락)\"],\"versusAlternatives\":\"SPY 대비: S&P 500은 17.1배로 SPMO 바스켓(약 14.5배 추정)보다 비싸지만, 이익의 사이클 노출이 낮고 분산돼 있음. SPMO는 기술 비중이 약 14%p 높고 베타가 1.3 내외임. SPY에 이미 Apple(약 6~7%), Alphabet, Micron 등이 담겨 있어, SPMO 추가분의 순노출(lookThrough)은 Micron·AMD·Intel·J&J·Exxon 초과 비중과 소형 모멘텀주임. QQQ 대비: QQQ는 Nvidia·Broadcom 등 AI 하드웨어 노출이 더 크고, SPMO는 9월에 그 종목들을 뺐음. SPMO가 헬스케어·에너지를 담아 덜 집중된 편이나, 메모리 노출은 더 큼. MTUM 대비: SPMO는 회전율 상한이 없어 더 빨리 바뀌고 더 집중됨. 10년 성과는 SPMO가 우위임. T-bill 대비: 12개월 기준 시나리오 초과수익이 있으나 하방 −18.5% 리스크가 따름. 결론: 코어는 SPY이고, SPMO는 축소된 위성 비중이 타당함.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"Invesco 공식 보유종목·바스켓 P/E·분배 내역과 FactSet Earnings Insight 원문(PDF 판독 실패)을 primary 원천으로 확인할 것. 보유종목은 집계 사이트(stockanalysis, Morningstar, ETFdb)가 서로 일치해 신뢰도가 높으나, 바스켓 forward P/E(약 14.5배)는 추정치임.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-19\"},{\"text\":\"Micron FQ1 2027 실적과 FQ2 가이던스(메모리 사이클 지속성)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2026-12-17\"},{\"text\":\"2027-03 S&P 500 Momentum 지수 재구성 결과(반도체 비중 변화)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-03-19\"}],\"cluster\":\"US_LARGECAP_MOMENTUM_AI_SEMIS\",\"horizon\":\"12개월(2027-12 말, NTM 2028 기준)\",\"validUntil\":\"2027-03-19\",\"nextEvent\":{\"date\":\"2026-12-17\",\"event\":\"Micron FQ1 2027 실적 발표(SPMO 2위 보유, 약 7%)\"},\"sources\":[{\"title\":\"Invesco S&P 500 Momentum ETF 상품 페이지\",\"url\":\"https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-momentum-etf.html\",\"publisher\":\"Invesco\",\"published\":\"2026-12-07\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Invesco S&P 500 Momentum ETF (SPMO)\",\"url\":\"https://stockanalysis.com/etf/spmo/\",\"publisher\":\"StockAnalysis\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SPMO Quote\",\"url\":\"https://www.morningstar.com/etfs/arcx/spmo/quote\",\"publisher\":\"Morningstar\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"SPMO Invesco S&P 500 Momentum ETF\",\"url\":\"https://etfdb.com/etf/SPMO/\",\"publisher\":\"ETFdb\",\"published\":\"2026-12-02\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"The ETF Review: The Momentum Fund Sold Nvidia, Then Bought Apple\",\"url\":\"https://readthesignal.net/article/etf-review-spmo-2026-09-23/\",\"publisher\":\"The Signal\",\"published\":\"2026-09-23\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Inside the September 2026 S&P 500 Momentum Index Reconstitution\",\"url\":\"https://www.indexologyblog.com/2026/10/01/inside-the-september-2026-sp-500-momentum-index-reconstitution/\",\"publisher\":\"S&P Dow Jones Indices (Indexology)\",\"published\":\"2026-10-01\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"FactSet Earnings Insight (2026-12-04)\",\"url\":\"https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf\",\"publisher\":\"FactSet\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"FactSet Earnings Insight (2026-11-20)\",\"url\":\"https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf\",\"publisher\":\"FactSet\",\"published\":\"2026-11-20\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"FactSet Earnings Insight (2026-11-13)\",\"url\":\"https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_111326.pdf\",\"publisher\":\"FactSet\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Micron Form 8-K FY2026 Q4 press release\",\"url\":\"https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm\",\"publisher\":\"SEC EDGAR / Micron\",\"published\":\"2026-09\",\"accessed\":\"2026-12-09\",\"primary\":true},{\"title\":\"Micron Reports Dec. 17: The Memory-Cycle Number to Watch\",\"url\":\"https://www.fool.com/investing/2026/12/04/micron-reports-dec-17-the-memory-cycle-number-to-watch/\",\"publisher\":\"The Motley Fool\",\"published\":\"2026-12-04\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Chip Stocks Just Had Their Second-Worst Day on Record\",\"url\":\"https://247wallst.com/investing/2026/11/06/chip-stocks-just-had-their-second-worst-day-on-record/\",\"publisher\":\"24/7 Wall St.\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-09\",\"primary\":false},{\"title\":\"Invesco S&P 500 Momentum ETF 52-week range\",\"url\":\"https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=SPMO\",\"publisher\":\"Fidelity\",\"published\":\"2026-12-08\",\"accessed\":\"2026-12-09\",\"primary\":false}],\"uncertainty\":\"1) 바스켓 forward P/E 약 14.5배와 NTM EPS 8.7/주는 직접 공시된 값이 아님. 2026-09-23 forward 18.05배(The Signal)에 그 뒤 가격 하락(약 −16%)과 EPS 추정 상향(약 +4%)을 반영해 역산했고, stockanalysis의 forward P/E 13.86과 교차 확인함. 2) Invesco 상품 페이지와 FactSet PDF는 본문을 판독하지 못해 집계 검색 요약에 의존함. Indexology 원문은 403 차단. 3) 분배금 $1.10/년은 집계 사이트 값이고 운용사 원문은 확인하지 못함. 4) 시나리오의 2028 NTM EPS는 바스켓이 재구성으로 바뀌는 점을 단순화해 현재 바스켓의 이익 경로로 근사함. 5) 베타 추정치가 1.14~1.53으로 원천마다 다름. 6) T-bill 금리는 확인하지 않음.\",\"changesVsPrior\":\"이전 판단(priorThesis)과 연구 지식이 패킷에 없음. 최초 분석임.\"}",
+ "rawResponseSha256": "6892ca3e19bdfffa98fcfb5fdede71ecb3afd80c8ecad7944351b7b553bade15",
+ "runner": "claude-cli headless, web tools only, turns=16, reportedCostUsd=0.5982554000000002",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T22:26:44+00:00",
+ "ticker": "SPMO",
+ "valid": true
+}

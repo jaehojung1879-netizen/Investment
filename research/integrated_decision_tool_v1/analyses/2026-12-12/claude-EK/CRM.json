@@ -1,0 +1,475 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "좌석 수와 좌석당 가격 → 구독 매출(Q3 FY27 $11.1B, +14%, Informatica $454M 포함) → non-GAAP 영업이익(36.4%) → 이자비용 차감(2026-03 발행 $25B 회사채) → 주식 수 감소(ASR로 133M주, 약 14%) → 주당 EPS·FCF. 리스크 경로는 AI 에이전트가 사람 좌석을 대체하거나 가격 협상력을 떨어뜨리는 것이다. 그러면 좌석 단가가 깎이고(The Information이 보도한 57% 할인 사례), 매출 성장이 둔화되면서 고정비 레버리지가 거꾸로 작동한다.",
+  "changesVsPrior": "이전 판단(priorThesis)이 없어 첫 분석이다. 직전 출력과 비교하면 시나리오 metricPeriod만 기간 말 2028-12 기준 forward 12개월(NTM 2029-01~12)로 바로잡았다. 숫자와 판단은 같다.",
+  "cluster": "US 좌석 기반 엔터프라이즈 애플리케이션 소프트웨어(AI 대체 우려 디레이팅)",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "Q3 FY27 10-Q에서 다음 숫자를 1차 원천으로 확인한다: 2026-10-31 기준 보통주 수와 희석 주식 수, FY27 GAAP·non-GAAP EPS 가이던스 표, YTD SBC, 차입금 $39.3B, 현금·유가증권 $7.3B. 이번에는 보도자료 PDF의 텍스트를 추출하지 못해 이 숫자들은 2차 출처 기준이다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02-28",
+    "text": "FY28 가이던스(매출, non-GAAP 영업이익률, FCF 성장, 주식 수 가정)가 F2~F4 임계값을 넘는지 본다. 매수를 막는 조건이 아니라 비중 판단과 약세 시나리오의 재료다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "2027년 상반기 갱신 계약에서 좌석 단가가 깎이는지 cRPO 고정환율 성장(F1)으로 확인한다. 이것도 비중 판단의 재료다.",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 10.2,
+   "metric": "non-GAAP 희석 EPS, 투자이익 제외(컨센서스 정규화 기준)",
+   "metricPeriod": "FY28(2027-02~2028-01) ≈ NTM",
+   "metricValue": 16.13,
+   "requiredToMatchEtf": "24개월 SPY 기준 수익 +8.4%를 맞추려면 기간 말 주가가 약 $174.6 이상이어야 한다(누적배당 약 $3.76 포함). 오늘 배수 10.2배가 유지되면 기간 말 NTM(2029-01~12) EPS가 약 $17.1이면 된다. FY28 컨센서스 $16.13보다 2년간 +6%, 연 3%만 늘면 되는 수준이다. 반대로 2029년 NTM EPS가 $19~20.5(컨센서스 추세)에 도달하면 배수가 약 8.5~9배로 더 낮아져도 SPY와 같다. QQQ +9.0%를 맞추려면 주가 약 $175.6, 10.2배 기준 EPS $17.2가 필요하다."
+  },
+  "currentState": "Q3 FY27(2026-10-31 마감, 2026-12-02 발표) 매출은 $11.63B(+13%)로 가이던스 상단을 넘었다. cRPO는 $33.6B(+14%, 고정환율 +15%)다. non-GAAP EPS는 $4.14이고 투자이익 $0.47이 포함돼 있다. 연간 매출 가이던스는 $46.25~46.40B로, non-GAAP EPS 가이던스는 $17.31~17.33으로 올렸다(2차 출처). 상반기 투자이익은 약 $2.98이며 주로 Anthropic 지분에서 나왔다. Q4 매출 가이던스는 +8~10%로 컨센서스 $12.34B에 못 미쳤고, Q4 cRPO는 고정환율 약 +10%로 안내됐다. FY27 OCF·FCF 성장 가이던스는 +4~5%이며, 회사채 이자가 성장률을 약 5%p 깎는다. 부채는 $39.3B, 현금과 유가증권은 약 $7.3B다. 주가는 발표 전 $192에서 $164.55로 약 14% 떨어졌다. 대형 고객 할인 보도(12/8)와 공동창업자 지분 매도도 겹쳤다.",
+  "cyclePosition": "MID",
+  "dilutionAndReinvestment": "SBC는 연 $3B 이상(추정, 미확인)으로 현재 시가총액의 약 2.3%다. 그래서 순주식수를 줄이려면 먼저 SBC를 상쇄할 만큼 매입해야 한다. ASR($25B, 133M주)은 전액 부채로 조달했다. 표면 금리는 4.5~6.7%이고, 연 이자는 세전 약 $1.3B로 추정한다. 이 이자가 OCF·FCF 성장을 약 5%p 깎는다. 설비투자는 연 $0.6~0.7B로 작다. 성장 재투자는 주로 인수(Informatica 등)와 AI 연구개발 비용이며, 경영진도 FY28 가속 요인에 M&A를 포함했다. 기준 시나리오에서는 FCF $15~17B 중 배당 약 $1.4B를 빼고 연 $8~10B를 매입한다. 이 경우 SBC를 뺀 순주식 감소는 연 약 3%이고, 일부 현금은 차입금 상환에 쓰인다고 가정했다.",
+  "discovery": {
+   "routes": [
+    "US_VALUE"
+   ],
+   "whyDiscovered": "freeCashYield 9.0%(산업 내 90백분위, 시장 내 89백분위)와 operatingCashYield 9.4%(산업 내 86백분위)로 발견됐다. 다만 이 값은 2025-10-31 마감 TTM의 OCF $13.5B − capex $0.6B를 ASR 이후 시가총액(2026-12-07 기준 약 $143B)으로 나눈 것이라 왜곡이 있다. ① 분자는 SBC(연 $3B 이상)를 빼기 전이고, 2026-03 발행한 $25B 회사채의 이자도 반영되기 전이다. ② 분모는 부채로 주식을 사들여 줄어든 자기자본 가치다. 순부채 약 $32B를 더한 EV로 보면 FCF 수익률은 SBC 차감 전 약 7.4%, SBC 차감 후 약 5~6%다. 일회성 요소도 있다. earningsYield 5.0%의 순이익에는 이후 커질 투자평가이익이 일부 들어 있을 수 있고, FY27 non-GAAP EPS에는 주당 약 $3.45의 투자이익이 포함된 것으로 추정된다. 이 정량 순위는 분석할 이유일 뿐 매수 이유가 아니다. 저평가 신호의 상당 부분은 레버리지 재조정과 SBC 제외에서 나온다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장은 Q4 cRPO 가이던스 둔화(+10%)와 할인 보도를 좌석 단가 붕괴의 시작으로 읽는다. 반면 회사 공시에서는 cRPO가 고정환율 +15%로 가속했다. $1M 이상 신규 계약 고객은 +27%, $10M 이상 계약은 +167%, AI 제품 bookings는 +180%다. 회사는 Q4 둔화를 Informatica 기저 효과(약 4%p)와 조기 갱신 시점으로 설명했다. 결국 쟁점은 유기적 성장 6% 안팎이 유지되느냐, 가격 인하로 3% 이하로 떨어지느냐다. 단일 고객의 할인 사례를 전체 갱신 가격으로 일반화할 데이터는 아직 없다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02 Q4 FY27 실적 및 이후 매 분기",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "cRPO 성장률(전년 대비, 고정환율)",
+    "observed": 15,
+    "observedDisclosedOn": "2026-12-02",
+    "observedPeriodEnd": "2026-10-31",
+    "onCross": "REVIEW",
+    "source": "Salesforce 분기 실적 보도자료",
+    "threshold": 7,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02 말",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "FY28 매출 가이던스 중간값",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Q4 FY27 실적 보도자료",
+    "threshold": 49.0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "2027-02 말",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "FY28 non-GAAP 영업이익률 가이던스",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Q4 FY27 실적 보도자료",
+    "threshold": 33.5,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-02 말",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "FY28 FCF 성장 가이던스(전년 대비)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Q4 FY27 실적 보도자료",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기",
+    "comparator": ">",
+    "id": "F5",
+    "metric": "순부채(총차입 − 현금·유가증권)",
+    "observed": 32.0,
+    "observedDisclosedOn": "2026-12-02",
+    "observedPeriodEnd": "2026-10-31",
+    "onCross": "REVIEW",
+    "source": "10-Q/10-K 재무상태표",
+    "threshold": 38,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   }
+  ],
+  "horizon": "24개월 (2026-12 ~ 2028-12)",
+  "horizonView": {
+   "12": "갱신 가격 데이터(cRPO 고정환율 성장, 순유지율)가 2~3개 분기 쌓이면 할인 보도가 개별 사례인지 추세인지 가려진다. 컨센서스 FY29 EPS $18.45에 10배를 곱하면 약 $185다.",
+   "24": "분석 기준 기간이다. 기준 시나리오 +17.8%로 SPY(+8.4%)와 QQQ(+9.0%)보다 높다. 하지만 약세 시나리오 −27%는 SPY 약세(−8.9%)의 3배다. 축소 비중이 타당하다.",
+   "36": "FY30 매출 목표 $63B(재확인)는 유기적으로 달성하기 어려워 M&A가 필요하다. 인수 규모가 커지면 순부채와 희석 리스크가 커진다. 좌석 모델이 유지되면 EPS 복리 성장과 자사주 매입이 누적되어 유리해진다.",
+   "6": "FY28 가이던스(2027-02 말)가 주가를 결정한다. 매출 가이던스가 $50B 안팎이고 영업이익률이 34% 이상이면 반등 여지가 있다. 미달하면 배수가 7~9배까지 더 내려갈 수 있다. 결과가 양쪽으로 크게 갈려 단기 방향은 불명확하다.",
+   "60": "핵심은 AI 에이전트 시대에도 CRM이 고객 데이터와 워크플로우의 기록 시스템으로 남느냐다. 남으면 이익을 계속 쌓겠지만, 범용화되면 고배당 가치주로 바뀐다. 지금 증거로는 판단할 수 없다."
+  },
+  "industryMethod": "PLATFORM_SOFTWARE: 구독 매출 성장(cRPO 포함)과 non-GAAP 영업이익률로 forward non-GAAP EPS를 만들고, 투자이익은 뺀다. 여기에 같은 정의의 forward P/E를 곱한다. 보조 지표로 EV/FCF와 SBC 차감 FCF를 본다. ASR로 생긴 순부채 약 $32B의 이자는 EPS에 이미 들어 있으므로 순현금을 더하지 않는다.",
+  "industryStructure": "CRM 애플리케이션 1위 사업자다. 고객 데이터·워크플로우에 락인돼 있어 전환비용이 높다. 경쟁사는 Microsoft Dynamics, ServiceNow(CRM 영역 확장), HubSpot(중소기업), Oracle·SAP다. 새 위협은 LLM으로 직접 만드는 앱과 하이퍼스케일러의 에이전트 플랫폼이다. Salesforce는 Google Gemini(Geminiforce)와 Anthropic(Claudeforce 베타)을 파트너로 끌어들여 방어하고 있다. 좌석 기반 소프트웨어는 업종 전체의 밸류에이션이 함께 낮아지고 있다(WDAY 약 14배, NOW 약 19배, CRM 10~12배; 2차 출처).",
+  "knowledgeApplied": [],
+  "mechanism": "기업 고객의 영업·서비스·마케팅·데이터 업무를 사람당 좌석 구독(seat)으로 판매한다. 다년 계약이라 매출이 반복되고 해지율이 낮아 현금이 예측 가능하다. 성장 경로는 세 가지다. 첫째는 기존 좌석을 상위 에디션으로 올리는 업셀이다(Premium 라이선스 비중 약 6%, 전분기 대비 약 30% 증가). 둘째는 Agentforce·Data 360 같은 소비형 AI 과금이다(Flex Credits 소비 전분기 대비 약 150% 증가). 셋째는 Informatica 같은 인수다. 비용 구조를 재정비한 뒤 non-GAAP 영업이익률은 34~36%다. FCF는 거의 전부 자사주 매입과 배당으로 돌려준다.",
+  "name": "Salesforce, Inc.",
+  "nextEvent": {
+   "date": "2027-02-24",
+   "event": "Q4 FY27 실적과 FY28 첫 가이던스. 예상일이며 회사가 확정하지 않았다(매년 2월 마지막 주 발표 관행)."
+  },
+  "peerComparison": "forward P/E(2차 출처, 2026-12-07)는 CRM 약 12배(오늘 가격 기준 10.2배), WDAY 약 14배, NOW 약 19배다. 성장 지표는 CRM cRPO 고정환율 +15%(Informatica 포함, 유기적 약 6%, Q4 가이던스 +10%), WDAY 12개월 구독 백로그 +12.3%, NOW cRPO +20.5%다. NOW는 성장이 더 빠르고 플랫폼 확장성(워크플로우·에이전트)이 커서 프리미엄이 정당화된다. CRM은 성장 대비 배수(PEG)로 보면 WDAY와 비슷하거나 약간 싸다. 반면 순부채가 약 $32B로 레버리지가 가장 높고 유기적 성장은 가장 낮다. 패킷 peer인 ACN(IT 서비스)의 trailing GAAP earningsYield는 5.04%로 CRM과 같고, 둘 다 AI 대체 우려로 디레이팅됐다. 12-1 모멘텀은 ACN +1.3%, CRM −9.4%다. ACN은 인력 기반 서비스라 AI 대체 리스크가 더 직접적이지만 레버리지는 없다. 결론적으로 CRM은 배수가 가장 낮은 대신 레버리지와 좌석 가격 리스크를 진다.",
+  "priceRef": {
+   "close": 164.55,
+   "currency": "USD",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "현재 가격은 'AI가 좌석 사업을 서서히 잠식하고, EPS는 자사주 매입으로만 겨우 늘어나는' 경로를 반영한다. 10배 수준의 forward non-GAAP P/E는 5년 평균 27배와 2026년 평균 15배보다 낮다. SBC를 비용으로 보면 실제 배수는 약 13~14배다.",
+  "risks": [
+   "AI 에이전트가 좌석을 대체하면서 갱신 가격 협상력이 떨어질 수 있다. The Information은 1,000석 이상 고객이 연 $7M 계약을 $3M으로 낮춘 사례를 보도했다(2차 출처, 단일 사례).",
+   "유기적 성장률이 약 6%(2차 출처)로 낮아 FY30 목표 $63B를 맞추려고 대형 인수에 나설 수 있다. 그러면 레버리지가 높아지고 통합 리스크가 생긴다.",
+   "$25B를 빌려 자사주를 매입해 순부채가 약 $32B로 늘었다. 성장이 둔화되면 레버리지가 하방을 키운다.",
+   "non-GAAP EPS에 반복되지 않는 투자이익이 크게 들어 있다(FY27 주당 약 $3.45 추정).",
+   "SBC가 연 $3B 이상(추정)이라 non-GAAP 배수는 실제 비용을 덜 반영한다.",
+   "창업자·내부자 매도와 애널리스트 목표가 하향이 이어지며 모멘텀이 약하다. 12-1 모멘텀은 시장 내 하위 17%다.",
+   "창업자 중심 경영과 의사결정, 행동주의 투자자 이슈가 다시 불거질 수 있다."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "갱신 때마다 AI 대체를 근거로 좌석 단가가 깎인다(할인 사례 확산). 유기적 매출 성장률은 2~3%, non-GAAP 영업이익률은 32~33%로 내려간다. 부채 상환을 우선해 매입은 SBC 상쇄 수준에 그친다. 2029년 NTM EPS는 FY28 컨센서스보다 낮다. 배당은 $0.44로 동결한다.",
+    "cumulativeDistributionsPerShare": 3.52,
+    "horizonMonths": 24,
+    "impliedPrice": 116.25,
+    "impliedTotalReturn": -0.2721,
+    "metric": "non-GAAP 희석 EPS(투자이익 제외)",
+    "metricPeriod": "NTM 2029-01~2029-12 (기간 말 2028-12 기준 forward 12개월)",
+    "metricValue": 15.5,
+    "multiple": 7.5,
+    "multipleBasis": "성장이 멈춘 레거시 엔터프라이즈 소프트웨어의 forward non-GAAP P/E(7~9배)이고, CRM의 2026-06 사상 최저 11배보다 낮다. 순부채가 2배 수준인 점을 반영해 할인했다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "유기적 성장 5~6%에 소규모 인수를 더해 총매출이 연 7~8% 늘어난다. non-GAAP 영업이익률은 연 +0.5%p 개선되고, 순주식수는 연 약 3% 줄며, 이자비용은 유지된다. 2029년 NTM EPS $19.0은 FY27 투자이익 제외 EPS 약 $13.9 대비 연 11%, FY28 $16.13 대비 연 8.5% 성장이다. 컨센서스 추세(FY29 $18.45를 연장한 약 $20.5)보다 약 7% 낮게 잡았다. 배당은 연 약 $0.02씩 인상한다.",
+    "cumulativeDistributionsPerShare": 3.76,
+    "horizonMonths": 24,
+    "impliedPrice": 190.0,
+    "impliedTotalReturn": 0.1775,
+    "metric": "non-GAAP 희석 EPS(투자이익 제외)",
+    "metricPeriod": "NTM 2029-01~2029-12 (기간 말 2028-12 기준 forward 12개월)",
+    "metricValue": 19.0,
+    "multiple": 10.0,
+    "multipleBasis": "현재 FY28 NTM 배수 10.2배(가격 $164.55 / 컨센서스 $16.13)를 유지한다. WDAY 약 14배, NOW 약 19배보다 낮다(2차 출처). 업종 디레이팅이 2년간 풀리지 않는다고 가정했다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "Agentforce·Data 360 소비형 매출과 Premium 업셀로 유기적 성장률이 8~10%로 다시 빨라진다(경영진이 말한 FY28 가속). 영업이익률은 36~37%다. FCF가 $17B를 넘어 매입이 확대된다. 좌석 잠식 우려가 줄면서 배수가 회복된다.",
+    "cumulativeDistributionsPerShare": 3.84,
+    "horizonMonths": 24,
+    "impliedPrice": 315.0,
+    "impliedTotalReturn": 0.9376,
+    "metric": "non-GAAP 희석 EPS(투자이익 제외)",
+    "metricPeriod": "NTM 2029-01~2029-12 (기간 말 2028-12 기준 forward 12개월)",
+    "metricValue": 21.0,
+    "multiple": 15.0,
+    "multipleBasis": "CRM의 2026년 평균 약 15배로, 5년 평균 27배보다 훨씬 낮다. WDAY 약 14배와 NOW 약 19배 사이다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 15000000000,
+   "basis": "FY26 FCF $14.4B(1차 출처)에 FY27 가이던스 +4~5%를 적용해 약 $15.0B로 잡았다. 주식 수를 약 8억 주로 가정하면 주당 약 $18.8, 시가총액 대비 약 11.4%다. SBC는 연 $3B 이상으로 추정하나 FY27 값은 확인하지 못했다. SBC를 빼면 FCF는 약 $11.5~12B이고, 순부채를 포함한 EV(약 $164B) 대비 약 7%다. 배당은 분기 $0.44(연 $1.76)다.",
+   "metric": "FY27 가이던스 기준 FCF(OCF−설비투자, SBC 차감 전, 회사채 이자 차감 후)",
+   "unit": "USD"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-12-02",
+    "publisher": "Salesforce",
+    "title": "Salesforce Delivers Record Third Quarter Fiscal 2027 Results",
+    "url": "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-02-25",
+    "publisher": "Salesforce",
+    "title": "Salesforce Delivers Record Fourth Quarter Fiscal 2026 Results",
+    "url": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Fourth-Quarter-Fiscal-2026-Results/default.aspx"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-03-11",
+    "publisher": "Salesforce",
+    "title": "Salesforce prices public offering of senior notes",
+    "url": "https://www.salesforce.com/news/press-releases/2026/03/11/salesforce-prices-public-offering-of-senior-notes/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-03-16",
+    "publisher": "Salesforce",
+    "title": "$25 billion share repurchase",
+    "url": "https://www.salesforce.com/news/press-releases/2026/03/16/25-billion-share-repurchase-2026/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-08-26",
+    "publisher": "Salesforce",
+    "title": "Salesforce Delivers Record Second Quarter Fiscal 2027 Results",
+    "url": "https://www.salesforce.com/news/press-releases/2026/08/26/fy27-q2-earnings/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-05-28",
+    "publisher": "Fortune/Quartr (filing copy)",
+    "title": "Salesforce Q1 FY27 Form 10-Q (copy, ~819M shares as of 2026-05-21)",
+    "url": "https://fortune.com/company-assets/1836/quartr/quarterly-report-10-q-e44173f6690a0a8eef6cf9179ee6e8f1-2026-05-28-10-02-14.pdf"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-03",
+    "publisher": "Zacks via Yahoo Finance",
+    "title": "Salesforce Q3 Earnings Beat on Strong Sales & Investment Gains",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/salesforce-q3-earnings-beat-strong-154400575.html"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-02",
+    "publisher": "Investing.com",
+    "title": "Salesforce Q3 FY27 slides: record results, AI surge, shares sink on outlook",
+    "url": "https://www.investing.com/news/company-news/salesforce-q3-fy27-slides-record-results-ai-surge-shares-sink-on-outlook-93CH-5062908"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-02",
+    "publisher": "BigGo Finance",
+    "title": "Salesforce Q3 2027 Earnings Call summary",
+    "url": "https://finance.biggo.com/news/US_CRM_2026-12-02"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-02",
+    "publisher": "Unusual Whales",
+    "title": "Salesforce (CRM) 8-K: third-quarter fiscal 2027 results",
+    "url": "https://unusual-whales.ghost.io/unusual_blog/post/salesforce-8-k-third-quarter-fiscal-2027-results-raises-revenue-guidance-2026-12-02/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-07",
+    "publisher": "TIKR",
+    "title": "Salesforce's Forward P/E Is 12x, Less Than Half Its 5-Year Average of 27x",
+    "url": "https://www.tikr.com/blog/salesforces-forward-p-e-is-12x-less-than-half-its-5-year-average-of-27x-is-the-discount-earned?tlnk=yf-261209-wjc4j252"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "Benzinga via Longbridge",
+    "title": "Why Is Salesforce Stock Falling on Wednesday?",
+    "url": "https://longbridge.com/en/news/308243336"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-05-27",
+    "publisher": "Fortune",
+    "title": "Salesforce turbocharges $25 billion stock buying spree with debt, cuts cash flow guidance in half",
+    "url": "https://fortune.com/2026/05/27/salesforce-turbocharges-25-billion-stock-buying-spree-with-debt-cuts-cash-flow-guidance-in-half/"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "Q3 cRPO가 고정환율 +15%로 가이던스보다 1%p 높았고, $10M 이상 신규 계약 고객은 +167%다(1차 출처).",
+   "Premium 라이선스 비중이 약 6%로 전분기 대비 약 30% 늘었다. 좌석당 단가를 올릴 경로가 있다는 뜻이다.",
+   "FCF는 10년 연속 증가했고, FY26은 $14.4B(+16%)였다(1차 출처).",
+   "주식 수가 14% 줄어 FY28 주당 지표가 기계적으로 올라간다.",
+   "Google(Geminiforce)·Anthropic(Claudeforce)과 제휴해 LLM 공급자를 경쟁자가 아닌 판매 채널로 끌어들이고 있다.",
+   "Anthropic 등 전략적 투자 지분은 순부채 계산에 들어가지 않은 숨은 자산이다. 장부가와 평가차익 금액은 확인하지 못했다."
+  ],
+  "structuralVsCyclical": "이익률 개선은 구조적이다. 2023년 이후 인력 감축과 비용 규율의 결과이고, 경기 정점 때문이 아니다. 성장 둔화도 대체로 구조적이다. 유기적 성장률은 약 6%(2차 출처)로 과거 20%대에서 내려왔다. 경기와 무관한 핵심 불확실성은 AI가 좌석 수와 가격을 누를지 여부다. 기업 IT 예산의 경기 민감도는 중간 정도다.",
+  "ticker": "CRM",
+  "uncertainty": "(1) 2026-10-31 기준 주식 수: 패킷의 시가총액과 가격으로 역산하면 약 7.96억 주다. 2026-05-21 기준은 약 8.19억 주였고, 이후 ASR 잔여분으로 약 30M주가 더 줄었다. 10-Q로는 확인하지 못했다. (2) FY27 non-GAAP EPS 가이던스 $17.31~17.33, Q4 $3.39~3.41, 차입금 $39.3B, 현금 $6.62B, 유가증권 $0.70B는 보도자료에 있다고 보도됐다. PDF 텍스트를 추출하지 못해 2차 출처로만 확인했다. (3) FY28 $16.13, FY29 $18.45 컨센서스는 TIKR(2차 출처) 값이다. 다른 출처는 기준이 불명확한 $11.53(아마 GAAP)를 제시하며, 컨센서스에 투자이익이 포함됐는지도 불명확하다. (4) FY27 SBC 금액을 확인하지 못했다. (5) 전략 투자 지분(Anthropic 등)의 장부가를 확인하지 못해 순부채 계산에 넣지 않았다. 넣으면 하방이 완화될 수 있다. (6) 유기적 성장률 약 6%는 2차 출처다. (7) 57% 할인 사례는 익명 단일 보도이고 회사는 답변하지 않았다. (8) 패킷의 회계 사실(매출 $40.3B, 순이익 $7.2B, OCF $13.5B)은 2025-10-31 마감 10-Q 기준 TTM이라 ASR, 회사채 이자, Informatica가 반영되기 전이다. (9) 시나리오 지표 기간은 기간 말(2028-12) 기준 forward 12개월인 2029-01~12다. Salesforce 회계연도(2월~1월)와 1개월 어긋나므로 해당 회계연도 EPS로 근사했다.",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "배수가 오늘의 10.2배(FY28 NTM non-GAAP P/E)로 유지되고 기준 EPS 경로(2029-01~12 NTM $19.0)가 실현되면, 기간 말 가격은 약 $193.8이고 배당을 더한 24개월 총수익은 약 +20.1%다. SPY +8.4%, QQQ +9.0%보다 약 11%p 높다. 배수 확대가 없어도 2029년 NTM EPS가 $17.1 이상(FY28 대비 연 3%)이면 SPY와 같다. 다만 이 우위는 EPS 성장의 대부분을 자사주 매입과 이익률 개선에 기대고 있어, 매출 성장이 3% 이하로 둔화되면 사라진다.",
+  "versusAlternatives": "24개월 기준 시나리오에서 CRM은 +17.8%로 SPY +8.4%, QQQ +9.0%, SPMO +6.9%보다 높다. 약세에서는 CRM −27.2%로 SPY −8.9%, QQQ −11.3%보다 훨씬 깊다. 강세에서는 CRM +94%로 SPY +18.8%, QQQ +24.7%보다 크다. 비대칭은 유리하지만 결과가 단일 변수(AI 좌석 잠식)에 집중돼 있다. 기존 보유(SPY 70%, SPMO 20%)에 담긴 CRM 비중은 패킷에 없어 알 수 없다. SPY 내 CRM 비중이 1% 미만이라면 간접 노출은 포트폴리오의 1% 미만이다. SPMO는 CRM의 모멘텀이 음(−)이라 CRM을 편입하지 않았을 가능성이 높다. 따라서 CRM을 소량 직접 편입하면 기존 포트폴리오와 상관이 낮은 가치 노출이 더해진다. 동종 기업과 비교하면, NOW는 성장률이 높지만 배수가 거의 2배다. WDAY는 성장률이 비슷하고 배수는 약 14배다. CRM은 배수가 가장 낮은 대신 레버리지가 가장 높다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "88c7c49759bc8e084c5c14cd9a0ced51b12275f8fbe3e3fa68011ac50275638c",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "applicableKnowledge": [],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "SPY",
+    "QQQ",
+    "SPMO"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.08398524525354756,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.08867621440284718,
+     "bull": 0.18823653732558865,
+     "months": 24,
+     "ticker": "SPY"
+    },
+    {
+     "base": 0.09035080351646141,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.113281489789891,
+     "bull": 0.24730569051249252,
+     "months": 24,
+     "ticker": "QQQ"
+    },
+    {
+     "base": 0.0692715458264167,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.10279386035648413,
+     "bull": 0.16878315083938034,
+     "months": 24,
+     "ticker": "SPMO"
+    },
+    {
+     "base": 0.033575,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.017,
+     "bull": 0.0425,
+     "months": 24,
+     "ticker": "CASH_USD"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "US_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "operatingCashYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "PLATFORM_SOFTWARE",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 164.55,
+    "currency": "USD",
+    "date": "2026-12-11",
+    "source": "yahoo chart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 30000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "SPY",
+      "weight": 0.700592
+     },
+     {
+      "ticker": "SPMO",
+      "weight": 0.199844
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "88c7c49759bc8e084c5c14cd9a0ced51b12275f8fbe3e3fa68011ac50275638c",
+  "industryMethod": "PLATFORM_SOFTWARE",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "Salesforce, Inc.",
+  "priceRef": {
+   "close": 164.55,
+   "currency": "USD",
+   "date": "2026-12-11",
+   "source": "yahoo chart daily"
+  },
+  "region": "US",
+  "schema": "analysis-packet-v5",
+  "ticker": "CRM"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records-noknowledge/CRM.json",
+  "fullRecordSha256": "94ccaba52bb8f4ae029f24fb71b37d43abe80f8b5264e3f4ce62bd08096e4d4a",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "bdd2c7cae712e25a9f4f8e4261aaf15f6e7f0af77da71bdf024364a069a9d290",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"CRM\",\"name\":\"Salesforce, Inc.\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":164.55,\"currency\":\"USD\"},\"industryMethod\":\"PLATFORM_SOFTWARE: 구독 매출 성장(cRPO 포함)과 non-GAAP 영업이익률로 forward non-GAAP EPS를 만들고, 투자이익은 뺀다. 여기에 같은 정의의 forward P/E를 곱한다. 보조 지표로 EV/FCF와 SBC 차감 FCF를 본다. ASR로 생긴 순부채 약 $32B의 이자는 EPS에 이미 들어 있으므로 순현금을 더하지 않는다.\",\"mechanism\":\"기업 고객의 영업·서비스·마케팅·데이터 업무를 사람당 좌석 구독(seat)으로 판매한다. 다년 계약이라 매출이 반복되고 해지율이 낮아 현금이 예측 가능하다. 성장 경로는 세 가지다. 기존 좌석의 상위 에디션 업셀(Premium 라이선스 비중 약 6%, 전분기 대비 약 30% 증가), Agentforce·Data 360 같은 소비형 AI 과금(Flex Credits 소비 전분기 대비 약 150% 증가), Informatica 같은 인수다. 비용 구조를 재정비한 뒤 non-GAAP 영업이익률은 34~36%다. FCF의 거의 전부를 자사주 매입과 배당으로 돌려준다.\",\"chain\":\"좌석 수와 좌석당 가격 → 구독 매출(Q3 FY27 $11.1B, +14%, Informatica $454M 포함) → non-GAAP 영업이익(36.4%) → 이자비용 차감(2026-03 발행한 $25B 회사채) → 주식 수 감소(ASR로 133M주, 약 14%) → 주당 EPS·FCF. 리스크 경로는 AI 에이전트가 사람 좌석을 대체하거나 가격 협상력을 떨어뜨리는 것이다. 그러면 좌석 단가가 깎이고(The Information이 보도한 57% 할인 사례), 매출 성장 둔화가 고정비 레버리지 역전으로 이어진다.\",\"industryStructure\":\"CRM 애플리케이션 1위 사업자로, 고객 데이터·워크플로우 락인과 전환비용이 높다. 경쟁사는 Microsoft Dynamics, ServiceNow(CRM 영역 확장), HubSpot(중소기업), Oracle·SAP다. 새 위협은 LLM 기반으로 직접 만드는 앱과 하이퍼스케일러의 에이전트 플랫폼이다. Salesforce는 Google Gemini(Geminiforce)와 Anthropic(Claudeforce 베타)을 파트너로 끌어들여 방어하고 있다. 업종 전체에서 좌석 기반 소프트웨어의 밸류에이션이 함께 낮아지고 있다(WDAY 약 14배, NOW 약 19배, CRM 10~12배; 2차 출처).\",\"structuralVsCyclical\":\"이익률 개선은 구조적이다. 2023년 이후 인력 감축과 비용 규율의 결과이고 경기 정점 때문이 아니다. 성장 둔화도 대체로 구조적이다. 유기적 성장률은 약 6%(2차 출처)로 과거 20%대에서 내려왔다. AI가 좌석 수와 가격을 누를지가 경기와 무관한 핵심 불확실성이다. 기업 IT 예산의 경기 민감도는 중간 정도다.\",\"currentState\":\"Q3 FY27(2026-10-31 마감, 2026-12-02 발표) 매출은 $11.63B(+13%)로 가이던스 상단을 넘었다. cRPO는 $33.6B(+14%, 고정환율 +15%)이고, non-GAAP EPS는 $4.14로 투자이익 $0.47이 포함돼 있다. 연간 매출 가이던스는 $46.25~46.40B로 올렸고, non-GAAP EPS 가이던스는 $17.31~17.33으로 상향됐다(2차 출처; 상반기 투자이익 약 $2.98, 주로 Anthropic 지분). Q4 매출 가이던스는 +8~10%로 컨센서스 $12.34B를 밑돌았다. Q4 cRPO는 고정환율 약 +10%로 안내됐다. FY27 OCF·FCF 성장 가이던스는 +4~5%이고, 회사채 이자가 약 5%p를 깎는다. 부채는 $39.3B, 현금과 유가증권은 약 $7.3B다. 주가는 발표 전 $192에서 $164.55로 약 14% 떨어졌다. 대형 고객 할인 보도(12/8)와 공동창업자 지분 매도도 겹쳤다.\",\"shareholderCash\":{\"metric\":\"FY27 가이던스 기준 FCF(OCF−설비투자, SBC 차감 전, 회사채 이자 차감 후)\",\"annualValue\":15000000000,\"unit\":\"USD\",\"basis\":\"FY26 FCF $14.4B(1차 출처)에 FY27 가이던스 +4~5%를 적용해 약 $15.0B로 잡았다. 주식 수를 약 8억 주로 가정하면 주당 약 $18.8, 시가총액 대비 약 11.4%다. SBC는 연 $3B 이상으로 추정하나 FY27 값은 확인하지 못했다. SBC를 빼면 FCF는 약 $11.5~12B, 순부채를 포함한 EV(약 $164B) 대비 약 7%다. 배당은 분기 $0.44(연 $1.76)다.\"},\"currentImplied\":{\"metric\":\"non-GAAP 희석 EPS, 투자이익 제외(컨센서스 정규화 기준)\",\"metricPeriod\":\"FY28(2027-02~2028-01) ≈ NTM\",\"metricValue\":16.13,\"impliedMultiple\":10.2,\"requiredToMatchEtf\":\"24개월 SPY 기준 수익 +8.4%를 맞추려면 기간 말 주가가 약 $174.6 이상이어야 한다(누적배당 약 $3.76 포함). 오늘 배수 10.2배가 유지되면 기간 말 NTM(FY30) EPS가 약 $17.1이면 된다. FY28 컨센서스 $16.13 대비 2년간 +6%, 연 3%에 불과하다. 반대로 FY30 EPS가 $19~20.5(컨센서스 추세)에 도달하면 배수가 약 8.5~9배로 더 낮아져도 SPY와 같다. QQQ +9.0%를 맞추려면 주가 약 $175.6, 10.2배 기준 EPS $17.2가 필요하다.\"},\"priceRequires\":\"현재 가격은 'AI가 좌석 사업을 서서히 잠식하고, EPS는 자사주 매입으로만 겨우 늘어나는' 경로를 반영한다. 10배 수준의 forward non-GAAP P/E는 5년 평균 27배, 2026년 평균 15배보다 낮다. SBC를 비용으로 보면 실제 배수는 약 13~14배다.\",\"expectationGap\":\"시장은 Q4 cRPO 가이던스 둔화(+10%)와 할인 보도를 좌석 단가 붕괴의 시작으로 읽는다. 반면 회사 공시를 보면 cRPO가 +15%(고정환율)로 가속했다. $1M+ 신규 계약 고객은 +27%, $10M+ 계약은 +167%, AI 제품 bookings는 +180%다. Q4 둔화는 Informatica 기저(약 4%p)와 조기 갱신 시점에서 나온다고 설명됐다. 따라서 차이는 유기적 성장 6% 안팎이 유지되는지, 아니면 가격 인하로 3% 이하로 떨어지는지다. 단일 고객 할인 사례를 전체 갱신 가격으로 일반화할 수 있는지는 아직 데이터가 없다.\",\"cyclePosition\":\"MID\",\"dilutionAndReinvestment\":\"SBC는 연 $3B 이상(추정, 미확인)으로 현재 시가총액의 약 2.3%다. 그래서 순주식수 감소에는 SBC 상쇄용 매입이 먼저 필요하다. ASR($25B, 133M주)은 전액 부채로 조달했다. 표면 금리 4.5~6.7%이고 연 이자는 세전 약 $1.3B로 추정하며, OCF·FCF 성장을 약 5%p 깎는다. 설비투자는 연 $0.6~0.7B로 작다. 성장 재투자는 주로 인수(Informatica 등)와 AI 연구개발 비용이다. 경영진도 FY28 가속 요인에 M&A를 포함시켰다. 기준 시나리오는 FCF $15~17B 중 배당 약 $1.4B를 빼고 연 $8~10B를 매입한다고 본다. 이 경우 SBC를 뺀 순주식 감소는 연 약 3%이고, 일부 현금은 차입금 상환에 쓰인다고 가정했다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"non-GAAP 희석 EPS(투자이익 제외)\",\"metricPeriod\":\"FY30 (2029-02~2030-01), 기간 말 2028-12 기준 NTM\",\"metricValue\":15.5,\"multiple\":7.5,\"multipleBasis\":\"성장이 멈춘 레거시 엔터프라이즈 소프트웨어의 forward non-GAAP P/E(7~9배)와 CRM 2026-06 사상 최저 11배 아래. 순부채 2배 수준을 반영해 할인했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":3.52,\"impliedPrice\":116.25,\"impliedTotalReturn\":-0.2721,\"assumptions\":\"갱신 때마다 AI 대체를 근거로 좌석 단가가 깎인다(할인 사례 확산). 유기적 매출 성장률은 2~3%, non-GAAP 영업이익률은 32~33%로 내려간다. 부채 상환을 우선해 매입은 SBC 상쇄 수준에 그친다. FY30 EPS는 FY28 컨센서스보다 낮다. 배당은 $0.44로 동결한다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"non-GAAP 희석 EPS(투자이익 제외)\",\"metricPeriod\":\"FY30 (2029-02~2030-01), 기간 말 2028-12 기준 NTM\",\"metricValue\":19.0,\"multiple\":10.0,\"multipleBasis\":\"현재 FY28 NTM 배수 10.2배(가격 $164.55 / 컨센서스 $16.13)를 유지한다. WDAY 약 14배, NOW 약 19배보다 낮다(2차 출처). 업종 디레이팅이 2년간 풀리지 않는다고 가정했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":3.76,\"impliedPrice\":190.0,\"impliedTotalReturn\":0.1775,\"assumptions\":\"유기적 성장률 5~6%와 소규모 인수를 더해 총매출은 연 7~8% 늘어난다. non-GAAP 영업이익률은 연 +0.5%p 개선된다. 순주식수는 연 약 3% 줄어든다. 이자비용은 유지된다. FY30 EPS $19.0은 FY27 투자이익 제외 EPS 약 $13.9 대비 연 11%, FY28 $16.13 대비 연 8.5% 성장이다. 컨센서스 추세(FY29 $18.45를 연장한 FY30 약 $20.5)보다 약 7% 낮게 잡았다. 배당은 연 약 $0.02 인상한다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"non-GAAP 희석 EPS(투자이익 제외)\",\"metricPeriod\":\"FY30 (2029-02~2030-01), 기간 말 2028-12 기준 NTM\",\"metricValue\":21.0,\"multiple\":15.0,\"multipleBasis\":\"CRM의 2026년 평균 약 15배로, 5년 평균 27배보다 훨씬 낮다. WDAY 약 14배와 NOW 약 19배 사이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":3.84,\"impliedPrice\":315.0,\"impliedTotalReturn\":0.9376,\"assumptions\":\"Agentforce·Data 360 소비형 매출과 Premium 업셀로 유기적 성장률이 8~10%로 다시 빨라진다(경영진이 말한 FY28 가속). 영업이익률은 36~37%다. FCF $17B 이상이 나와 매입이 확대된다. 좌석 잠식 우려가 줄면서 배수가 회복된다.\"}],\"horizonView\":{\"6\":\"FY28 가이던스(2027-02 말)가 주가를 결정한다. 매출 가이던스가 $50B 안팎이고 영업이익률이 34% 이상이면 반등 여지가 있다. 미달하면 7~9배까지 더 내려갈 수 있다. 결과가 양쪽으로 크게 갈려 단기 전망은 불명확하다.\",\"12\":\"갱신 가격 데이터(cRPO 고정환율 성장, 순유지율)가 2~3개 분기 쌓이면 할인 보도가 사례인지 추세인지 판가름 난다. 컨센서스 FY29 EPS $18.45에 10배를 곱하면 약 $185다.\",\"24\":\"분석 기준 기간이다. 기준 시나리오 +17.8%로 SPY(+8.4%)와 QQQ(+9.0%)보다 높지만, 약세 시나리오 −27%는 SPY 약세(−8.9%)의 3배다. 축소 비중이 타당하다.\",\"36\":\"FY30 매출 목표 $63B(재확인)는 유기적으로 달성하기 어렵고 M&A가 필요하다. 인수 규모가 커지면 순부채와 희석 리스크가 커진다. 좌석 모델이 유지되면 EPS 복리와 매입이 누적돼 유리해진다.\",\"60\":\"AI 에이전트 시대에 CRM이 고객 데이터와 워크플로우 기록 시스템으로 남느냐가 핵심이다. 남으면 이익을 계속 쌓겠지만, 범용화되면 고배당 가치주로 전환된다. 지금 증거로는 판단할 수 없다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"cRPO 성장률(전년 대비, 고정환율)\",\"comparator\":\"<\",\"threshold\":7,\"unit\":\"%\",\"source\":\"Salesforce 분기 실적 보도자료\",\"checkAt\":\"2027-02 Q4 FY27 실적 및 이후 매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":15,\"observedPeriodEnd\":\"2026-10-31\",\"observedDisclosedOn\":\"2026-12-02\"},{\"id\":\"F2\",\"metric\":\"FY28 매출 가이던스 중간값\",\"comparator\":\"<\",\"threshold\":49.0,\"unit\":\"USD bn\",\"source\":\"Q4 FY27 실적 보도자료\",\"checkAt\":\"2027-02 말\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F3\",\"metric\":\"FY28 non-GAAP 영업이익률 가이던스\",\"comparator\":\"<\",\"threshold\":33.5,\"unit\":\"%\",\"source\":\"Q4 FY27 실적 보도자료\",\"checkAt\":\"2027-02 말\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F4\",\"metric\":\"FY28 FCF 성장 가이던스(전년 대비)\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"%\",\"source\":\"Q4 FY27 실적 보도자료\",\"checkAt\":\"2027-02 말\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F5\",\"metric\":\"순부채(총차입 − 현금·유가증권)\",\"comparator\":\">\",\"threshold\":38,\"unit\":\"USD bn\",\"source\":\"10-Q/10-K 재무상태표\",\"checkAt\":\"매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":32.0,\"observedPeriodEnd\":\"2026-10-31\",\"observedDisclosedOn\":\"2026-12-02\"}],\"strengtheners\":[\"Q3 cRPO가 고정환율 +15%로 가이던스보다 1%p 높았다. $10M 이상 신규 계약 고객은 +167%다(1차 출처).\",\"Premium 라이선스 비중이 약 6%로 전분기 대비 약 30% 늘었다. 좌석당 단가가 오르는 경로가 있다는 뜻이다.\",\"FCF는 10년 연속 증가했다. FY26은 $14.4B(+16%)였다(1차 출처).\",\"주식 수가 14% 줄어 FY28 주당 지표가 기계적으로 올라간다.\",\"Google(Geminiforce)·Anthropic(Claudeforce)과 제휴해 LLM 공급자를 경쟁자가 아닌 채널로 끌어들이고 있다.\",\"Anthropic 등 전략적 투자 지분은 장부가와 평가차익이 순부채 계산에 들어가지 않은 숨은 자산이다(금액은 확인하지 못함).\"],\"risks\":[\"AI 에이전트가 좌석을 대체하고 갱신 가격 협상력이 떨어질 수 있다. The Information은 1,000석 이상 고객이 연 $7M을 $3M으로 낮춘 사례를 보도했다(2차 출처, 단일 사례).\",\"유기적 성장률이 약 6%(2차 출처)로 낮아 FY30 목표 $63B를 위해 대형 인수를 할 수 있다. 이 경우 레버리지가 높아지고 통합 리스크가 생긴다.\",\"$25B 부채로 자사주를 매입해 순부채가 약 $32B로 늘었다. 성장이 둔화되면 레버리지가 하방을 키운다.\",\"non-GAAP EPS에 투자이익이 크게 포함돼 있다. FY27에 주당 약 $3.45로 추정되며, 반복되지 않는다.\",\"SBC가 연 $3B 이상(추정)이라 non-GAAP 배수가 실제 비용을 과소 반영한다.\",\"창업자·내부자 매도와 애널리스트 목표가 하향이 이어지며 모멘텀이 약하다. 12-1 모멘텀은 시장 내 하위 17%다.\",\"창업자 중심 경영과 의사결정, 행동주의 투자자 이슈가 다시 불거질 수 있다.\"],\"versusAlternatives\":\"24개월 기준 시나리오 CRM +17.8%로 SPY +8.4%, QQQ +9.0%, SPMO +6.9%보다 높다. 약세는 CRM −27.2%로 SPY −8.9%, QQQ −11.3%보다 훨씬 깊다. 강세는 CRM +94%로 SPY +18.8%, QQQ +24.7%보다 크다. 비대칭은 유리하지만 결과가 단일 변수(AI 좌석 잠식)에 집중돼 있다. 기존 보유(SPY 70%, SPMO 20%)에 담긴 CRM 비중은 패킷에 없어 알 수 없다. SPY 내 CRM 비중이 1% 미만이라면 간접 노출은 포트폴리오의 1% 미만이다. SPMO는 CRM의 음(−)의 모멘텀 때문에 편입하지 않았을 가능성이 높다. 따라서 직접 소량 편입하면 기존 포트폴리오와 상관이 낮은 가치 노출을 더하는 셈이다. 동종 대비 NOW는 성장률이 높지만 배수가 거의 2배이고, WDAY는 성장률이 비슷하고 배수는 약 14배다. CRM은 배수가 가장 낮은 대신 레버리지가 가장 높다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"Q3 FY27 10-Q에서 2026-10-31 기준 보통주 수와 희석 주식 수, FY27 GAAP·non-GAAP EPS 가이던스 표, YTD SBC, 차입금 $39.3B와 현금·유가증권 $7.3B를 1차 원천으로 확인한다. 이번에는 보도자료 PDF의 텍스트를 추출하지 못해 이 숫자들은 2차 출처 기준이다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"FY28 가이던스(매출, non-GAAP 영업이익률, FCF 성장, 주식 수 가정)가 F2~F4 임계값을 넘는지 본다. 매수를 막는 조건이 아니다. 비중을 정할 때와 약세 시나리오에 반영한다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-28\"},{\"text\":\"2027년 상반기 갱신 계약에서 좌석 단가가 깎이는지 cRPO 고정환율 성장(F1)으로 확인한다. 이것도 비중 판단 재료다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"}],\"cluster\":\"US 좌석 기반 엔터프라이즈 애플리케이션 소프트웨어(AI 대체 우려 디레이팅)\",\"horizon\":\"24개월 (2026-12 ~ 2028-12)\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02-24\",\"event\":\"Q4 FY27 실적과 FY28 첫 가이던스(예상일이며 회사가 확정하지 않음; 매년 2월 마지막 주 발표 관행)\"},\"sources\":[{\"title\":\"Salesforce Delivers Record Third Quarter Fiscal 2027 Results\",\"url\":\"https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/\",\"publisher\":\"Salesforce\",\"published\":\"2026-12-02\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Salesforce Delivers Record Fourth Quarter Fiscal 2026 Results\",\"url\":\"https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Fourth-Quarter-Fiscal-2026-Results/default.aspx\",\"publisher\":\"Salesforce\",\"published\":\"2026-02-25\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Salesforce prices public offering of senior notes\",\"url\":\"https://www.salesforce.com/news/press-releases/2026/03/11/salesforce-prices-public-offering-of-senior-notes/\",\"publisher\":\"Salesforce\",\"published\":\"2026-03-11\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"$25 billion share repurchase\",\"url\":\"https://www.salesforce.com/news/press-releases/2026/03/16/25-billion-share-repurchase-2026/\",\"publisher\":\"Salesforce\",\"published\":\"2026-03-16\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Salesforce Delivers Record Second Quarter Fiscal 2027 Results\",\"url\":\"https://www.salesforce.com/news/press-releases/2026/08/26/fy27-q2-earnings/\",\"publisher\":\"Salesforce\",\"published\":\"2026-08-26\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Salesforce Q1 FY27 Form 10-Q (copy, ~819M shares as of 2026-05-21)\",\"url\":\"https://fortune.com/company-assets/1836/quartr/quarterly-report-10-q-e44173f6690a0a8eef6cf9179ee6e8f1-2026-05-28-10-02-14.pdf\",\"publisher\":\"Fortune/Quartr (filing copy)\",\"published\":\"2026-05-28\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Salesforce Q3 Earnings Beat on Strong Sales & Investment Gains\",\"url\":\"https://finance.yahoo.com/markets/stocks/articles/salesforce-q3-earnings-beat-strong-154400575.html\",\"publisher\":\"Zacks via Yahoo Finance\",\"published\":\"2026-12-03\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Salesforce Q3 FY27 slides: record results, AI surge, shares sink on outlook\",\"url\":\"https://www.investing.com/news/company-news/salesforce-q3-fy27-slides-record-results-ai-surge-shares-sink-on-outlook-93CH-5062908\",\"publisher\":\"Investing.com\",\"published\":\"2026-12-02\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Salesforce Q3 2027 Earnings Call summary\",\"url\":\"https://finance.biggo.com/news/US_CRM_2026-12-02\",\"publisher\":\"BigGo Finance\",\"published\":\"2026-12-02\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Salesforce (CRM) 8-K: third-quarter fiscal 2027 results\",\"url\":\"https://unusual-whales.ghost.io/unusual_blog/post/salesforce-8-k-third-quarter-fiscal-2027-results-raises-revenue-guidance-2026-12-02/\",\"publisher\":\"Unusual Whales\",\"published\":\"2026-12-02\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Salesforce's Forward P/E Is 12x, Less Than Half Its 5-Year Average of 27x\",\"url\":\"https://www.tikr.com/blog/salesforces-forward-p-e-is-12x-less-than-half-its-5-year-average-of-27x-is-the-discount-earned?tlnk=yf-261209-wjc4j252\",\"publisher\":\"TIKR\",\"published\":\"2026-12-07\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Why Is Salesforce Stock Falling on Wednesday?\",\"url\":\"https://longbridge.com/en/news/308243336\",\"publisher\":\"Benzinga via Longbridge\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Salesforce turbocharges $25 billion stock buying spree with debt, cuts cash flow guidance in half\",\"url\":\"https://fortune.com/2026/05/27/salesforce-turbocharges-25-billion-stock-buying-spree-with-debt-cuts-cash-flow-guidance-in-half/\",\"publisher\":\"Fortune\",\"published\":\"2026-05-27\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) 2026-10-31 기준 주식 수: 패킷 시가총액과 가격에서 역산하면 약 7.96억 주다. 2026-05-21 기준은 약 8.19억 주였고 이후 ASR 잔여분 약 30M주가 더 줄었다. 10-Q로 확인하지 못했다. (2) FY27 non-GAAP EPS 가이던스 $17.31~17.33, Q4 $3.39~3.41, 차입금 $39.3B, 현금 $6.62B, 유가증권 $0.70B는 보도자료에 있다고 보도됐지만 2차 출처로만 확인했다. PDF 텍스트를 추출하지 못했다. (3) FY28 $16.13, FY29 $18.45 컨센서스는 TIKR 2차 출처다. 다른 출처는 기준이 불명확한 $11.53(아마 GAAP)를 제시한다. 컨센서스에 투자이익이 포함됐는지 불명확하다. (4) FY27 SBC 금액을 확인하지 못했다. (5) 전략 투자 지분(Anthropic 등)의 장부가를 확인하지 못해 순부채 계산에 넣지 않았다. 넣으면 하방이 완화될 수 있다. (6) 유기적 성장률 약 6%는 2차 출처다. (7) 57% 할인 사례는 익명 단일 보도이고 회사는 답변하지 않았다. (8) 패킷의 회계 사실(매출 $40.3B, 순이익 $7.2B, OCF $13.5B)은 2025-10-31 마감 10-Q TTM이라 ASR, 회사채 이자, Informatica 반영 전이다.\",\"changesVsPrior\":\"이전 판단(priorThesis)이 없어 첫 분석이다.\",\"discovery\":{\"routes\":[\"US_VALUE\"],\"whyDiscovered\":\"freeCashYield 9.0%(산업 내 90백분위, 시장 내 89백분위)와 operatingCashYield 9.4%(산업 내 86백분위)로 발견됐다. 하지만 이 값은 2025-10-31 마감 TTM의 OCF $13.5B − capex $0.6B를 ASR 이후 시가총액(2026-12-07, 약 $143B)으로 나눈 것이라 왜곡이 있다. ① 분자는 SBC(연 $3B 이상)를 빼기 전이고, 2026-03 발행한 $25B 회사채 이자 전이다. ② 분모는 부채로 주식을 사들여 줄어든 자기자본 가치다. 순부채 약 $32B를 더한 EV로 보면 FCF 수익률은 약 7.4%(SBC 차감 전)이고, SBC를 빼면 약 5~6%다. 일회성 요소도 있다. earningsYield 5.0%의 순이익에는 이후 커질 투자평가이익이 일부 들어 있을 수 있다. FY27 non-GAAP에는 주당 약 $3.45의 투자이익이 포함된 것으로 추정된다. 이 정량 순위는 분석할 이유일 뿐 매수 이유가 아니다. 저평가 신호의 상당 부분은 레버리지 재조정과 SBC 제외에서 나온다.\"},\"knowledgeApplied\":[],\"valueWithoutRerating\":\"배수가 오늘의 10.2배(FY28 NTM non-GAAP P/E)로 유지되고 기준 EPS 경로(FY30 $19.0)가 실현되면, 기간 말 가격은 약 $193.8, 배당을 더한 24개월 총수익은 약 +20.1%다. SPY +8.4%, QQQ +9.0%보다 약 11%p 높다. 배수 확대가 없어도 FY30 EPS가 $17.1 이상(FY28 대비 연 3%)이면 SPY와 같다. 다만 이 우위는 EPS 성장의 대부분을 자사주 매입과 이익률에 의존한다. 매출이 3% 이하로 둔화되면 우위가 사라진다.\",\"peerComparison\":\"forward P/E(2차 출처, 2026-12-07): CRM 약 12배(오늘 가격 기준 10.2배), WDAY 약 14배, NOW 약 19배. 성장 지표는 CRM cRPO 고정환율 +15%(Informatica 포함, 유기적 약 6%, Q4 가이던스 +10%), WDAY 12개월 구독 백로그 +12.3%, NOW cRPO +20.5%. NOW는 성장이 더 빠르고 플랫폼 확장성(워크플로우·에이전트)이 커서 프리미엄이 정당화된다. CRM은 성장 대비 배수(PEG)로 보면 WDAY와 비슷하거나 약간 싸다. 반면 순부채 약 $32B로 레버리지가 가장 높고 유기적 성장이 가장 낮다. 패킷 peer ACN(IT 서비스)은 trailing GAAP earningsYield 5.04%로 CRM 5.04%와 같다. 둘 다 AI 대체 우려로 디레이팅됐다. 12-1 모멘텀은 ACN +1.3%, CRM −9.4%다. ACN은 인력 기반 서비스라 AI 대체 리스크가 더 직접적이지만 레버리지는 없다. 결론적으로 CRM은 배수가 가장 낮은 대신 레버리지와 좌석 가격 리스크를 지고 있다.\"}\n\n=== REPAIR ROUND ===\n{\"ticker\":\"CRM\",\"name\":\"Salesforce, Inc.\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":164.55,\"currency\":\"USD\"},\"industryMethod\":\"PLATFORM_SOFTWARE: 구독 매출 성장(cRPO 포함)과 non-GAAP 영업이익률로 forward non-GAAP EPS를 만들고, 투자이익은 뺀다. 여기에 같은 정의의 forward P/E를 곱한다. 보조 지표로 EV/FCF와 SBC 차감 FCF를 본다. ASR로 생긴 순부채 약 $32B의 이자는 EPS에 이미 들어 있으므로 순현금을 더하지 않는다.\",\"mechanism\":\"기업 고객의 영업·서비스·마케팅·데이터 업무를 사람당 좌석 구독(seat)으로 판매한다. 다년 계약이라 매출이 반복되고 해지율이 낮아 현금이 예측 가능하다. 성장 경로는 세 가지다. 첫째는 기존 좌석을 상위 에디션으로 올리는 업셀이다(Premium 라이선스 비중 약 6%, 전분기 대비 약 30% 증가). 둘째는 Agentforce·Data 360 같은 소비형 AI 과금이다(Flex Credits 소비 전분기 대비 약 150% 증가). 셋째는 Informatica 같은 인수다. 비용 구조를 재정비한 뒤 non-GAAP 영업이익률은 34~36%다. FCF는 거의 전부 자사주 매입과 배당으로 돌려준다.\",\"chain\":\"좌석 수와 좌석당 가격 → 구독 매출(Q3 FY27 $11.1B, +14%, Informatica $454M 포함) → non-GAAP 영업이익(36.4%) → 이자비용 차감(2026-03 발행 $25B 회사채) → 주식 수 감소(ASR로 133M주, 약 14%) → 주당 EPS·FCF. 리스크 경로는 AI 에이전트가 사람 좌석을 대체하거나 가격 협상력을 떨어뜨리는 것이다. 그러면 좌석 단가가 깎이고(The Information이 보도한 57% 할인 사례), 매출 성장이 둔화되면서 고정비 레버리지가 거꾸로 작동한다.\",\"industryStructure\":\"CRM 애플리케이션 1위 사업자다. 고객 데이터·워크플로우에 락인돼 있어 전환비용이 높다. 경쟁사는 Microsoft Dynamics, ServiceNow(CRM 영역 확장), HubSpot(중소기업), Oracle·SAP다. 새 위협은 LLM으로 직접 만드는 앱과 하이퍼스케일러의 에이전트 플랫폼이다. Salesforce는 Google Gemini(Geminiforce)와 Anthropic(Claudeforce 베타)을 파트너로 끌어들여 방어하고 있다. 좌석 기반 소프트웨어는 업종 전체의 밸류에이션이 함께 낮아지고 있다(WDAY 약 14배, NOW 약 19배, CRM 10~12배; 2차 출처).\",\"structuralVsCyclical\":\"이익률 개선은 구조적이다. 2023년 이후 인력 감축과 비용 규율의 결과이고, 경기 정점 때문이 아니다. 성장 둔화도 대체로 구조적이다. 유기적 성장률은 약 6%(2차 출처)로 과거 20%대에서 내려왔다. 경기와 무관한 핵심 불확실성은 AI가 좌석 수와 가격을 누를지 여부다. 기업 IT 예산의 경기 민감도는 중간 정도다.\",\"currentState\":\"Q3 FY27(2026-10-31 마감, 2026-12-02 발표) 매출은 $11.63B(+13%)로 가이던스 상단을 넘었다. cRPO는 $33.6B(+14%, 고정환율 +15%)다. non-GAAP EPS는 $4.14이고 투자이익 $0.47이 포함돼 있다. 연간 매출 가이던스는 $46.25~46.40B로, non-GAAP EPS 가이던스는 $17.31~17.33으로 올렸다(2차 출처). 상반기 투자이익은 약 $2.98이며 주로 Anthropic 지분에서 나왔다. Q4 매출 가이던스는 +8~10%로 컨센서스 $12.34B에 못 미쳤고, Q4 cRPO는 고정환율 약 +10%로 안내됐다. FY27 OCF·FCF 성장 가이던스는 +4~5%이며, 회사채 이자가 성장률을 약 5%p 깎는다. 부채는 $39.3B, 현금과 유가증권은 약 $7.3B다. 주가는 발표 전 $192에서 $164.55로 약 14% 떨어졌다. 대형 고객 할인 보도(12/8)와 공동창업자 지분 매도도 겹쳤다.\",\"shareholderCash\":{\"metric\":\"FY27 가이던스 기준 FCF(OCF−설비투자, SBC 차감 전, 회사채 이자 차감 후)\",\"annualValue\":15000000000,\"unit\":\"USD\",\"basis\":\"FY26 FCF $14.4B(1차 출처)에 FY27 가이던스 +4~5%를 적용해 약 $15.0B로 잡았다. 주식 수를 약 8억 주로 가정하면 주당 약 $18.8, 시가총액 대비 약 11.4%다. SBC는 연 $3B 이상으로 추정하나 FY27 값은 확인하지 못했다. SBC를 빼면 FCF는 약 $11.5~12B이고, 순부채를 포함한 EV(약 $164B) 대비 약 7%다. 배당은 분기 $0.44(연 $1.76)다.\"},\"currentImplied\":{\"metric\":\"non-GAAP 희석 EPS, 투자이익 제외(컨센서스 정규화 기준)\",\"metricPeriod\":\"FY28(2027-02~2028-01) ≈ NTM\",\"metricValue\":16.13,\"impliedMultiple\":10.2,\"requiredToMatchEtf\":\"24개월 SPY 기준 수익 +8.4%를 맞추려면 기간 말 주가가 약 $174.6 이상이어야 한다(누적배당 약 $3.76 포함). 오늘 배수 10.2배가 유지되면 기간 말 NTM(2029-01~12) EPS가 약 $17.1이면 된다. FY28 컨센서스 $16.13보다 2년간 +6%, 연 3%만 늘면 되는 수준이다. 반대로 2029년 NTM EPS가 $19~20.5(컨센서스 추세)에 도달하면 배수가 약 8.5~9배로 더 낮아져도 SPY와 같다. QQQ +9.0%를 맞추려면 주가 약 $175.6, 10.2배 기준 EPS $17.2가 필요하다.\"},\"priceRequires\":\"현재 가격은 'AI가 좌석 사업을 서서히 잠식하고, EPS는 자사주 매입으로만 겨우 늘어나는' 경로를 반영한다. 10배 수준의 forward non-GAAP P/E는 5년 평균 27배와 2026년 평균 15배보다 낮다. SBC를 비용으로 보면 실제 배수는 약 13~14배다.\",\"expectationGap\":\"시장은 Q4 cRPO 가이던스 둔화(+10%)와 할인 보도를 좌석 단가 붕괴의 시작으로 읽는다. 반면 회사 공시에서는 cRPO가 고정환율 +15%로 가속했다. $1M 이상 신규 계약 고객은 +27%, $10M 이상 계약은 +167%, AI 제품 bookings는 +180%다. 회사는 Q4 둔화를 Informatica 기저 효과(약 4%p)와 조기 갱신 시점으로 설명했다. 결국 쟁점은 유기적 성장 6% 안팎이 유지되느냐, 가격 인하로 3% 이하로 떨어지느냐다. 단일 고객의 할인 사례를 전체 갱신 가격으로 일반화할 데이터는 아직 없다.\",\"cyclePosition\":\"MID\",\"dilutionAndReinvestment\":\"SBC는 연 $3B 이상(추정, 미확인)으로 현재 시가총액의 약 2.3%다. 그래서 순주식수를 줄이려면 먼저 SBC를 상쇄할 만큼 매입해야 한다. ASR($25B, 133M주)은 전액 부채로 조달했다. 표면 금리는 4.5~6.7%이고, 연 이자는 세전 약 $1.3B로 추정한다. 이 이자가 OCF·FCF 성장을 약 5%p 깎는다. 설비투자는 연 $0.6~0.7B로 작다. 성장 재투자는 주로 인수(Informatica 등)와 AI 연구개발 비용이며, 경영진도 FY28 가속 요인에 M&A를 포함했다. 기준 시나리오에서는 FCF $15~17B 중 배당 약 $1.4B를 빼고 연 $8~10B를 매입한다. 이 경우 SBC를 뺀 순주식 감소는 연 약 3%이고, 일부 현금은 차입금 상환에 쓰인다고 가정했다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"non-GAAP 희석 EPS(투자이익 제외)\",\"metricPeriod\":\"NTM 2029-01~2029-12 (기간 말 2028-12 기준 forward 12개월)\",\"metricValue\":15.5,\"multiple\":7.5,\"multipleBasis\":\"성장이 멈춘 레거시 엔터프라이즈 소프트웨어의 forward non-GAAP P/E(7~9배)이고, CRM의 2026-06 사상 최저 11배보다 낮다. 순부채가 2배 수준인 점을 반영해 할인했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":3.52,\"impliedPrice\":116.25,\"impliedTotalReturn\":-0.2721,\"assumptions\":\"갱신 때마다 AI 대체를 근거로 좌석 단가가 깎인다(할인 사례 확산). 유기적 매출 성장률은 2~3%, non-GAAP 영업이익률은 32~33%로 내려간다. 부채 상환을 우선해 매입은 SBC 상쇄 수준에 그친다. 2029년 NTM EPS는 FY28 컨센서스보다 낮다. 배당은 $0.44로 동결한다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"non-GAAP 희석 EPS(투자이익 제외)\",\"metricPeriod\":\"NTM 2029-01~2029-12 (기간 말 2028-12 기준 forward 12개월)\",\"metricValue\":19.0,\"multiple\":10.0,\"multipleBasis\":\"현재 FY28 NTM 배수 10.2배(가격 $164.55 / 컨센서스 $16.13)를 유지한다. WDAY 약 14배, NOW 약 19배보다 낮다(2차 출처). 업종 디레이팅이 2년간 풀리지 않는다고 가정했다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":3.76,\"impliedPrice\":190.0,\"impliedTotalReturn\":0.1775,\"assumptions\":\"유기적 성장 5~6%에 소규모 인수를 더해 총매출이 연 7~8% 늘어난다. non-GAAP 영업이익률은 연 +0.5%p 개선되고, 순주식수는 연 약 3% 줄며, 이자비용은 유지된다. 2029년 NTM EPS $19.0은 FY27 투자이익 제외 EPS 약 $13.9 대비 연 11%, FY28 $16.13 대비 연 8.5% 성장이다. 컨센서스 추세(FY29 $18.45를 연장한 약 $20.5)보다 약 7% 낮게 잡았다. 배당은 연 약 $0.02씩 인상한다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"non-GAAP 희석 EPS(투자이익 제외)\",\"metricPeriod\":\"NTM 2029-01~2029-12 (기간 말 2028-12 기준 forward 12개월)\",\"metricValue\":21.0,\"multiple\":15.0,\"multipleBasis\":\"CRM의 2026년 평균 약 15배로, 5년 평균 27배보다 훨씬 낮다. WDAY 약 14배와 NOW 약 19배 사이다.\",\"netCashPerShare\":null,\"cumulativeDistributionsPerShare\":3.84,\"impliedPrice\":315.0,\"impliedTotalReturn\":0.9376,\"assumptions\":\"Agentforce·Data 360 소비형 매출과 Premium 업셀로 유기적 성장률이 8~10%로 다시 빨라진다(경영진이 말한 FY28 가속). 영업이익률은 36~37%다. FCF가 $17B를 넘어 매입이 확대된다. 좌석 잠식 우려가 줄면서 배수가 회복된다.\"}],\"horizonView\":{\"6\":\"FY28 가이던스(2027-02 말)가 주가를 결정한다. 매출 가이던스가 $50B 안팎이고 영업이익률이 34% 이상이면 반등 여지가 있다. 미달하면 배수가 7~9배까지 더 내려갈 수 있다. 결과가 양쪽으로 크게 갈려 단기 방향은 불명확하다.\",\"12\":\"갱신 가격 데이터(cRPO 고정환율 성장, 순유지율)가 2~3개 분기 쌓이면 할인 보도가 개별 사례인지 추세인지 가려진다. 컨센서스 FY29 EPS $18.45에 10배를 곱하면 약 $185다.\",\"24\":\"분석 기준 기간이다. 기준 시나리오 +17.8%로 SPY(+8.4%)와 QQQ(+9.0%)보다 높다. 하지만 약세 시나리오 −27%는 SPY 약세(−8.9%)의 3배다. 축소 비중이 타당하다.\",\"36\":\"FY30 매출 목표 $63B(재확인)는 유기적으로 달성하기 어려워 M&A가 필요하다. 인수 규모가 커지면 순부채와 희석 리스크가 커진다. 좌석 모델이 유지되면 EPS 복리 성장과 자사주 매입이 누적되어 유리해진다.\",\"60\":\"핵심은 AI 에이전트 시대에도 CRM이 고객 데이터와 워크플로우의 기록 시스템으로 남느냐다. 남으면 이익을 계속 쌓겠지만, 범용화되면 고배당 가치주로 바뀐다. 지금 증거로는 판단할 수 없다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"cRPO 성장률(전년 대비, 고정환율)\",\"comparator\":\"<\",\"threshold\":7,\"unit\":\"%\",\"source\":\"Salesforce 분기 실적 보도자료\",\"checkAt\":\"2027-02 Q4 FY27 실적 및 이후 매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":15,\"observedPeriodEnd\":\"2026-10-31\",\"observedDisclosedOn\":\"2026-12-02\"},{\"id\":\"F2\",\"metric\":\"FY28 매출 가이던스 중간값\",\"comparator\":\"<\",\"threshold\":49.0,\"unit\":\"USD bn\",\"source\":\"Q4 FY27 실적 보도자료\",\"checkAt\":\"2027-02 말\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F3\",\"metric\":\"FY28 non-GAAP 영업이익률 가이던스\",\"comparator\":\"<\",\"threshold\":33.5,\"unit\":\"%\",\"source\":\"Q4 FY27 실적 보도자료\",\"checkAt\":\"2027-02 말\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F4\",\"metric\":\"FY28 FCF 성장 가이던스(전년 대비)\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"%\",\"source\":\"Q4 FY27 실적 보도자료\",\"checkAt\":\"2027-02 말\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null},{\"id\":\"F5\",\"metric\":\"순부채(총차입 − 현금·유가증권)\",\"comparator\":\">\",\"threshold\":38,\"unit\":\"USD bn\",\"source\":\"10-Q/10-K 재무상태표\",\"checkAt\":\"매 분기\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":32.0,\"observedPeriodEnd\":\"2026-10-31\",\"observedDisclosedOn\":\"2026-12-02\"}],\"strengtheners\":[\"Q3 cRPO가 고정환율 +15%로 가이던스보다 1%p 높았고, $10M 이상 신규 계약 고객은 +167%다(1차 출처).\",\"Premium 라이선스 비중이 약 6%로 전분기 대비 약 30% 늘었다. 좌석당 단가를 올릴 경로가 있다는 뜻이다.\",\"FCF는 10년 연속 증가했고, FY26은 $14.4B(+16%)였다(1차 출처).\",\"주식 수가 14% 줄어 FY28 주당 지표가 기계적으로 올라간다.\",\"Google(Geminiforce)·Anthropic(Claudeforce)과 제휴해 LLM 공급자를 경쟁자가 아닌 판매 채널로 끌어들이고 있다.\",\"Anthropic 등 전략적 투자 지분은 순부채 계산에 들어가지 않은 숨은 자산이다. 장부가와 평가차익 금액은 확인하지 못했다.\"],\"risks\":[\"AI 에이전트가 좌석을 대체하면서 갱신 가격 협상력이 떨어질 수 있다. The Information은 1,000석 이상 고객이 연 $7M 계약을 $3M으로 낮춘 사례를 보도했다(2차 출처, 단일 사례).\",\"유기적 성장률이 약 6%(2차 출처)로 낮아 FY30 목표 $63B를 맞추려고 대형 인수에 나설 수 있다. 그러면 레버리지가 높아지고 통합 리스크가 생긴다.\",\"$25B를 빌려 자사주를 매입해 순부채가 약 $32B로 늘었다. 성장이 둔화되면 레버리지가 하방을 키운다.\",\"non-GAAP EPS에 반복되지 않는 투자이익이 크게 들어 있다(FY27 주당 약 $3.45 추정).\",\"SBC가 연 $3B 이상(추정)이라 non-GAAP 배수는 실제 비용을 덜 반영한다.\",\"창업자·내부자 매도와 애널리스트 목표가 하향이 이어지며 모멘텀이 약하다. 12-1 모멘텀은 시장 내 하위 17%다.\",\"창업자 중심 경영과 의사결정, 행동주의 투자자 이슈가 다시 불거질 수 있다.\"],\"versusAlternatives\":\"24개월 기준 시나리오에서 CRM은 +17.8%로 SPY +8.4%, QQQ +9.0%, SPMO +6.9%보다 높다. 약세에서는 CRM −27.2%로 SPY −8.9%, QQQ −11.3%보다 훨씬 깊다. 강세에서는 CRM +94%로 SPY +18.8%, QQQ +24.7%보다 크다. 비대칭은 유리하지만 결과가 단일 변수(AI 좌석 잠식)에 집중돼 있다. 기존 보유(SPY 70%, SPMO 20%)에 담긴 CRM 비중은 패킷에 없어 알 수 없다. SPY 내 CRM 비중이 1% 미만이라면 간접 노출은 포트폴리오의 1% 미만이다. SPMO는 CRM의 모멘텀이 음(−)이라 CRM을 편입하지 않았을 가능성이 높다. 따라서 CRM을 소량 직접 편입하면 기존 포트폴리오와 상관이 낮은 가치 노출이 더해진다. 동종 기업과 비교하면, NOW는 성장률이 높지만 배수가 거의 2배다. WDAY는 성장률이 비슷하고 배수는 약 14배다. CRM은 배수가 가장 낮은 대신 레버리지가 가장 높다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"Q3 FY27 10-Q에서 다음 숫자를 1차 원천으로 확인한다: 2026-10-31 기준 보통주 수와 희석 주식 수, FY27 GAAP·non-GAAP EPS 가이던스 표, YTD SBC, 차입금 $39.3B, 현금·유가증권 $7.3B. 이번에는 보도자료 PDF의 텍스트를 추출하지 못해 이 숫자들은 2차 출처 기준이다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"FY28 가이던스(매출, non-GAAP 영업이익률, FCF 성장, 주식 수 가정)가 F2~F4 임계값을 넘는지 본다. 매수를 막는 조건이 아니라 비중 판단과 약세 시나리오의 재료다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-28\"},{\"text\":\"2027년 상반기 갱신 계약에서 좌석 단가가 깎이는지 cRPO 고정환율 성장(F1)으로 확인한다. 이것도 비중 판단의 재료다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-06-30\"}],\"cluster\":\"US 좌석 기반 엔터프라이즈 애플리케이션 소프트웨어(AI 대체 우려 디레이팅)\",\"horizon\":\"24개월 (2026-12 ~ 2028-12)\",\"validUntil\":\"2027-02-28\",\"nextEvent\":{\"date\":\"2027-02-24\",\"event\":\"Q4 FY27 실적과 FY28 첫 가이던스. 예상일이며 회사가 확정하지 않았다(매년 2월 마지막 주 발표 관행).\"},\"sources\":[{\"title\":\"Salesforce Delivers Record Third Quarter Fiscal 2027 Results\",\"url\":\"https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/\",\"publisher\":\"Salesforce\",\"published\":\"2026-12-02\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Salesforce Delivers Record Fourth Quarter Fiscal 2026 Results\",\"url\":\"https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Fourth-Quarter-Fiscal-2026-Results/default.aspx\",\"publisher\":\"Salesforce\",\"published\":\"2026-02-25\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Salesforce prices public offering of senior notes\",\"url\":\"https://www.salesforce.com/news/press-releases/2026/03/11/salesforce-prices-public-offering-of-senior-notes/\",\"publisher\":\"Salesforce\",\"published\":\"2026-03-11\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"$25 billion share repurchase\",\"url\":\"https://www.salesforce.com/news/press-releases/2026/03/16/25-billion-share-repurchase-2026/\",\"publisher\":\"Salesforce\",\"published\":\"2026-03-16\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Salesforce Delivers Record Second Quarter Fiscal 2027 Results\",\"url\":\"https://www.salesforce.com/news/press-releases/2026/08/26/fy27-q2-earnings/\",\"publisher\":\"Salesforce\",\"published\":\"2026-08-26\",\"accessed\":\"2026-12-12\",\"primary\":true},{\"title\":\"Salesforce Q1 FY27 Form 10-Q (copy, ~819M shares as of 2026-05-21)\",\"url\":\"https://fortune.com/company-assets/1836/quartr/quarterly-report-10-q-e44173f6690a0a8eef6cf9179ee6e8f1-2026-05-28-10-02-14.pdf\",\"publisher\":\"Fortune/Quartr (filing copy)\",\"published\":\"2026-05-28\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Salesforce Q3 Earnings Beat on Strong Sales & Investment Gains\",\"url\":\"https://finance.yahoo.com/markets/stocks/articles/salesforce-q3-earnings-beat-strong-154400575.html\",\"publisher\":\"Zacks via Yahoo Finance\",\"published\":\"2026-12-03\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Salesforce Q3 FY27 slides: record results, AI surge, shares sink on outlook\",\"url\":\"https://www.investing.com/news/company-news/salesforce-q3-fy27-slides-record-results-ai-surge-shares-sink-on-outlook-93CH-5062908\",\"publisher\":\"Investing.com\",\"published\":\"2026-12-02\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Salesforce Q3 2027 Earnings Call summary\",\"url\":\"https://finance.biggo.com/news/US_CRM_2026-12-02\",\"publisher\":\"BigGo Finance\",\"published\":\"2026-12-02\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Salesforce (CRM) 8-K: third-quarter fiscal 2027 results\",\"url\":\"https://unusual-whales.ghost.io/unusual_blog/post/salesforce-8-k-third-quarter-fiscal-2027-results-raises-revenue-guidance-2026-12-02/\",\"publisher\":\"Unusual Whales\",\"published\":\"2026-12-02\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Salesforce's Forward P/E Is 12x, Less Than Half Its 5-Year Average of 27x\",\"url\":\"https://www.tikr.com/blog/salesforces-forward-p-e-is-12x-less-than-half-its-5-year-average-of-27x-is-the-discount-earned?tlnk=yf-261209-wjc4j252\",\"publisher\":\"TIKR\",\"published\":\"2026-12-07\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Why Is Salesforce Stock Falling on Wednesday?\",\"url\":\"https://longbridge.com/en/news/308243336\",\"publisher\":\"Benzinga via Longbridge\",\"published\":\"2026-12-09\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Salesforce turbocharges $25 billion stock buying spree with debt, cuts cash flow guidance in half\",\"url\":\"https://fortune.com/2026/05/27/salesforce-turbocharges-25-billion-stock-buying-spree-with-debt-cuts-cash-flow-guidance-in-half/\",\"publisher\":\"Fortune\",\"published\":\"2026-05-27\",\"accessed\":\"2026-12-12\",\"primary\":false}],\"uncertainty\":\"(1) 2026-10-31 기준 주식 수: 패킷의 시가총액과 가격으로 역산하면 약 7.96억 주다. 2026-05-21 기준은 약 8.19억 주였고, 이후 ASR 잔여분으로 약 30M주가 더 줄었다. 10-Q로는 확인하지 못했다. (2) FY27 non-GAAP EPS 가이던스 $17.31~17.33, Q4 $3.39~3.41, 차입금 $39.3B, 현금 $6.62B, 유가증권 $0.70B는 보도자료에 있다고 보도됐다. PDF 텍스트를 추출하지 못해 2차 출처로만 확인했다. (3) FY28 $16.13, FY29 $18.45 컨센서스는 TIKR(2차 출처) 값이다. 다른 출처는 기준이 불명확한 $11.53(아마 GAAP)를 제시하며, 컨센서스에 투자이익이 포함됐는지도 불명확하다. (4) FY27 SBC 금액을 확인하지 못했다. (5) 전략 투자 지분(Anthropic 등)의 장부가를 확인하지 못해 순부채 계산에 넣지 않았다. 넣으면 하방이 완화될 수 있다. (6) 유기적 성장률 약 6%는 2차 출처다. (7) 57% 할인 사례는 익명 단일 보도이고 회사는 답변하지 않았다. (8) 패킷의 회계 사실(매출 $40.3B, 순이익 $7.2B, OCF $13.5B)은 2025-10-31 마감 10-Q 기준 TTM이라 ASR, 회사채 이자, Informatica가 반영되기 전이다. (9) 시나리오 지표 기간은 기간 말(2028-12) 기준 forward 12개월인 2029-01~12다. Salesforce 회계연도(2월~1월)와 1개월 어긋나므로 해당 회계연도 EPS로 근사했다.\",\"changesVsPrior\":\"이전 판단(priorThesis)이 없어 첫 분석이다. 직전 출력과 비교하면 시나리오 metricPeriod만 기간 말 2028-12 기준 forward 12개월(NTM 2029-01~12)로 바로잡았다. 숫자와 판단은 같다.\",\"discovery\":{\"routes\":[\"US_VALUE\"],\"whyDiscovered\":\"freeCashYield 9.0%(산업 내 90백분위, 시장 내 89백분위)와 operatingCashYield 9.4%(산업 내 86백분위)로 발견됐다. 다만 이 값은 2025-10-31 마감 TTM의 OCF $13.5B − capex $0.6B를 ASR 이후 시가총액(2026-12-07 기준 약 $143B)으로 나눈 것이라 왜곡이 있다. ① 분자는 SBC(연 $3B 이상)를 빼기 전이고, 2026-03 발행한 $25B 회사채의 이자도 반영되기 전이다. ② 분모는 부채로 주식을 사들여 줄어든 자기자본 가치다. 순부채 약 $32B를 더한 EV로 보면 FCF 수익률은 SBC 차감 전 약 7.4%, SBC 차감 후 약 5~6%다. 일회성 요소도 있다. earningsYield 5.0%의 순이익에는 이후 커질 투자평가이익이 일부 들어 있을 수 있고, FY27 non-GAAP EPS에는 주당 약 $3.45의 투자이익이 포함된 것으로 추정된다. 이 정량 순위는 분석할 이유일 뿐 매수 이유가 아니다. 저평가 신호의 상당 부분은 레버리지 재조정과 SBC 제외에서 나온다.\"},\"knowledgeApplied\":[],\"valueWithoutRerating\":\"배수가 오늘의 10.2배(FY28 NTM non-GAAP P/E)로 유지되고 기준 EPS 경로(2029-01~12 NTM $19.0)가 실현되면, 기간 말 가격은 약 $193.8이고 배당을 더한 24개월 총수익은 약 +20.1%다. SPY +8.4%, QQQ +9.0%보다 약 11%p 높다. 배수 확대가 없어도 2029년 NTM EPS가 $17.1 이상(FY28 대비 연 3%)이면 SPY와 같다. 다만 이 우위는 EPS 성장의 대부분을 자사주 매입과 이익률 개선에 기대고 있어, 매출 성장이 3% 이하로 둔화되면 사라진다.\",\"peerComparison\":\"forward P/E(2차 출처, 2026-12-07)는 CRM 약 12배(오늘 가격 기준 10.2배), WDAY 약 14배, NOW 약 19배다. 성장 지표는 CRM cRPO 고정환율 +15%(Informatica 포함, 유기적 약 6%, Q4 가이던스 +10%), WDAY 12개월 구독 백로그 +12.3%, NOW cRPO +20.5%다. NOW는 성장이 더 빠르고 플랫폼 확장성(워크플로우·에이전트)이 커서 프리미엄이 정당화된다. CRM은 성장 대비 배수(PEG)로 보면 WDAY와 비슷하거나 약간 싸다. 반면 순부채가 약 $32B로 레버리지가 가장 높고 유기적 성장은 가장 낮다. 패킷 peer인 ACN(IT 서비스)의 trailing GAAP earningsYield는 5.04%로 CRM과 같고, 둘 다 AI 대체 우려로 디레이팅됐다. 12-1 모멘텀은 ACN +1.3%, CRM −9.4%다. ACN은 인력 기반 서비스라 AI 대체 리스크가 더 직접적이지만 레버리지는 없다. 결론적으로 CRM은 배수가 가장 낮은 대신 레버리지와 좌석 가격 리스크를 진다.\"}",
+ "rawResponseSha256": "61d292a5692d35f90f35df755f79c185d1e5ef2a3334ba6852d71996d88a5e8c",
+ "runner": "claude-cli headless, web tools only, turns=18, reportedCostUsd=0.9116083000000001; repair round turns=1, reportedCostUsd=0.4313024, prior errors=['scenario bear metricPeriod FY30 (2029-02~2030-01), 기간 말 2028-12 기준 NTM is not the forward 12 months at the horizon end (2028/2029)', 'scenario base metricPeriod FY30 (2029-02~2030-01), 기간 말 2028-12 기준 NTM is not the forward 12 months at the horizon end (2028/2029)', 'scenario bull metricPeriod FY30 (2029-02~2030-01), 기간 말 2028-12 기준 NTM is not the forward 12 months at the horizon end (2028/2029)']",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T15:44:55+00:00",
+ "ticker": "CRM",
+ "valid": true
+}

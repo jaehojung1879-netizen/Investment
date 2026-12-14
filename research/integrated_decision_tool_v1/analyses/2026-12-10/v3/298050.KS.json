@@ -1,0 +1,689 @@
+{
+ "analysis": {
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 12,
+  "chain": "타이어코드: 원료 상승분을 판가에 전가한다. 4분기 판가 인상이 예고됐고, 4분기 타이어코드 영업이익은 568억원으로 추정된다(iM 추정치). 이것이 매출과 마진으로 이어지고, 연결 영업이익은 2026년 약 2,210~2,246억원, 2027년 2,406~2,573억원으로 예상된다. 탄소섬유: 생산능력이 2026년 4분기 16,500t, 2027년 19,000t, 2028년 21,500t으로 늘어난다(전주 유휴설비 재가동과 베트남 증설). 회사는 2027년 중 분기 흑자 전환을 목표로 한다(KB). 그러나 중국발 공급과잉이 이 목표의 반대 요인이다. 주주에게 오는 현금: 2026년 1~9월 OCF는 1,979억원이고, 유·무형자산 순투자는 1,707억원이다. 차액 272억원만 남는다. 분기 순금융비용 233억원은 영업이익의 45%를 흡수한다. 그래서 영업이익 개선이 주주 몫으로 전환되는 비율이 낮다. 2026년 1~9월 연결 순이익은 683억원으로, 영업이익의 42%다.",
+  "changesVsPrior": "이전 분석은 없다(priorThesis null, 이전 결정은 GROUP_ONLY). 이번이 첫 분석이다. 정량 경로의 저평가와 수익성 순위가 레버리지 때문에 과장돼 있다고 판단해 PRICE_UNATTRACTIVE로 정했다. 검증 오류 수정: 공개일을 확인할 수 없는 배당 집계 출처(etfshopping)를 sources에서 뺐다. DPS 2,500원은 미확인 가정으로 바꿨다. 판단과 숫자는 그대로다.",
+  "cluster": "KR 화학·산업소재 (자동차·타이어 수요 연동)",
+  "conditions": [
+   {
+    "by": "다음 재분석 전",
+    "text": "DART 3분기보고서(rcpNo 20261113001399)에서 지배주주 순이익·자본과 비지배지분을 확인한다. 현재는 BPS 약 19.9만원을 자본총계 기준으로 쓰고 있다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "다음 재분석 전",
+    "text": "DART 3분기보고서에서 현금흐름표의 이자 지급 분류(영업활동/재무활동)와 순차입금 2조3,792억원(2차 보도 수치)을 확인한다",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "다음 재분석 전",
+    "text": "2025 사업연도 DPS를 DART '현금·현물배당 결정' 공시로 확인한다. 공개일이 확인되지 않는 집계 사이트들이 2,500원과 6,500원으로 서로 다르게 표기한다. 이번 분석에서 검색했지만 원문 공시를 찾지 못했다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-12",
+    "text": "탄소섬유 부문의 2027년 분기 흑자 전환",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-02",
+    "text": "4분기 타이어코드 판가 인상이 실적에 반영되는지",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 9.24,
+   "metric": "지배주주 EPS (NTM)",
+   "metricPeriod": "FY2027",
+   "metricValue": 19800,
+   "requiredToMatchEtf": "대안 KODEX 200의 12개월 총수익을 약 8%로 가정했다(ANALYST_HYPOTHESIS: KOSPI200 이익 성장에 배당 약 2%를 더하고, 배수 변화는 없다고 봄). 이 수익을 따라가려면 2027년 말 주가가 약 195,000원이어야 한다(182,900×1.08 − 배당 2,500). 현재 배수 9.24배를 유지하면 FY2028 EPS 약 21,100원(지배순이익 약 946억원)이 필요하다. 배수가 9.0배면 약 21,700원이 필요하다. 이는 FY2028 영업이익 약 2,450억~2,500억원, 순금융비용 880억원 이하, 영업외손실(음극재 JV 지분법 손실 등) 200억원 이내를 뜻한다. 탄소섬유가 2027년 중 흑자 전환하고, 타이어코드 분기 영업이익이 500억원대에서 유지돼야 한다."
+  },
+  "currentState": "2026년 3분기(잠정, 10/30 공시): 매출 8,998억원(전년 대비 +12.3%), 영업이익 516억원(전분기 대비 -33.5%, 컨센서스 529억원에 부합), 순이익 164억원. 2026년 1~9월 누적: 매출 2조6,815억원, 영업이익 1,636억원, 순이익 683억원. 9월 말 재무상태(11/13 분기보고서 기준, 2차 집계): 자본총계 8,932억원, 부채비율 343.8%, 순차입금 2조3,792억원(주당 약 53.1만원). 3분기에는 환율 영향으로 자본이 814억원 줄었다. 주가는 4/29 고점 277,500원에서 10/27 138,900원까지 떨어졌다. 이후 12/10 182,900원으로 32% 반등했다. 같은 기간 증권사들은 목표가를 낮췄다(iM 27만→20만원, 11/02; KB 27만→22만원, 11/30; 신영 22만원 유지, 12/03). 반등을 설명하는 회사 고유의 공시는 찾지 못했다. 같은 시기 지주사 HS효성에 지주사 재평가 기대가 있었다(12/09 장중 10%대 상승).",
+  "cyclePosition": "MID",
+  "dilutionAndReinvestment": "전환증권과 주식보상은 확인하지 못했다. 발행주식 4,479,948주를 그대로 쓴다. 재투자 부담은 크다. 2026년 1~9월 순투자 1,707억원은 OCF의 86%다. 탄소섬유 증설은 16,500t에서 21,500t으로 이어진다. 울산 실리콘 음극재 JV(HS효성에너지솔루션코리아)는 2030년까지 총 1조2,000억원을 투자하고, 1단계는 3,000억원이며 2028년 1분기 완공 목표다. 회사의 출자 몫은 확인하지 못했다. 스틸코드 매각은 2026년 4월 무산됐다. 따라서 자산 매각으로 빚을 줄이는 경로가 막혀 있다. 이 시기 순차입금 감소는 운전자본과 환율 효과일 가능성이 있다. 그래서 FY2028 순금융비용을 기준 880억원으로 크게 낮추지 않았다.",
+  "discovery": {
+   "routes": [
+    "KR_VALUE",
+    "KR_PROFITABILITY",
+    "KR_EARNINGS_CHANGE",
+    "KR_CONTRARIAN"
+   ],
+   "whyDiscovered": "OCF/P 0.305(업종 백분위 95%)는 TTM 영업현금흐름 약 2,250억원을 시가총액 7,392억원(종가 165,000원)으로 나눈 값이다. 그런데 기업가치(EV)는 순차입금 2조3,792억원을 더해 약 3.2조원이다. OCF/EV는 약 7%에 그친다. OCF의 약 86%는 설비투자에 흡수된다(2026년 1~9월). 이자 지급이 OCF 밖에 분류돼 있다면 주주 몫은 더 줄어든다. 즉 높은 OCF/P는 레버리지와 재투자를 반영하지 않아 생긴 착시가 크다. OP/BE 0.217은 TTM 영업이익 약 1,938억원을 자본총계 8,932억원으로 나눈 값이다. 자본이 얇아서 부풀려진 값이다. 실제 ROE는 0.085이고, 총자산 대비 영업이익은 약 4.9%다. opChangeToPrice 0.069는 2025년 3분기 저점(영업이익 193억원)에서 2026년 2분기 776억원으로 오른 경상적 회복을 반영한다(판가 인상, 일회성 아님). 다만 3분기에 다시 33% 줄었다. KR_CONTRARIAN 경로는 12-1 수익률 −29%를 반영한다. 이는 4월 고점 277,500원에서 하락한 것이다. 이 하락은 탄소섬유 공급과잉과 3분기 마진 둔화, 그리고 뒤이은 증권사 목표가 하향(11/02, 11/30)보다 먼저 일어났다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장 추정치는 크게 갈린다. iM은 2027년 기타 부문(탄소섬유·아라미드) 영업이익을 176억원→630억원으로 보고 연결 영업이익 2,573억원을 제시한다. KB는 2,406억원이다. 차이의 대부분은 탄소섬유 흑자 전환의 크기다. 주가는 10월 저점 이후 32% 올랐다. 같은 기간 추정치와 목표가는 내려갔다. 그래서 반등분에는 새 이익 정보가 아닌 기대가 상당 부분 들어 있다. 기준 시나리오에서 보는 갭은 작다. 시장 컨센서스보다 낫다고 볼 근거를 찾지 못했다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02 (4Q26 잠정실적)",
+    "comparator": "<",
+    "id": "F1_CONSOL_OP_Q",
+    "metric": "분기 연결 영업이익",
+    "observed": 51.6,
+    "observedDisclosedOn": "2026-10-30",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 잠정실적 공시",
+    "threshold": 45,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "십억원"
+   },
+   {
+    "checkAt": "2027-03 (FY2026 사업보고서)",
+    "comparator": ">",
+    "id": "F2_NET_DEBT",
+    "metric": "연결 순차입금",
+    "observed": 2379.2,
+    "observedDisclosedOn": "2026-11-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기·사업보고서",
+    "threshold": 2600,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "십억원"
+   },
+   {
+    "checkAt": "2027-03",
+    "comparator": ">",
+    "id": "F3_FINCOST_TO_OP",
+    "metric": "분기 순금융비용 / 분기 영업이익",
+    "observed": 0.45,
+    "observedDisclosedOn": "2026-11-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기보고서 손익계산서",
+    "threshold": 0.6,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "배"
+   },
+   {
+    "checkAt": "2027-02",
+    "comparator": "<",
+    "id": "F4_TIRECORD_OP_Q",
+    "metric": "타이어보강재 부문 분기 영업이익",
+    "observed": 49.7,
+    "observedDisclosedOn": "2026-11-02",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "회사 IR 실적자료 (부문별)",
+    "threshold": 40,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "십억원"
+   },
+   {
+    "checkAt": "2027-05 (1Q27)",
+    "comparator": "<",
+    "id": "F5_OTHER_SEG_OP_Q",
+    "metric": "기타 부문(탄소섬유·아라미드 등) 분기 영업이익",
+    "observed": 1.9,
+    "observedDisclosedOn": "2026-11-02",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "회사 IR 실적자료 (부문별)",
+    "threshold": -10,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "십억원"
+   }
+  ],
+  "horizon": "12M",
+  "horizonView": {
+   "12": "기준 기간이다. FY2028 이익이 보이기 시작하는 시점이다. 기준 시나리오 +9.6%로, ETF 가정 8%와 비슷하다. 하방은 −46%로 비대칭이 크다.",
+   "24": "탄소섬유 21,500t 가동과 울산 음극재 JV 1단계(2028년 1분기)가 실제 이익과 현금으로 바뀌는지 판정할 수 있는 기간이다. 순차입금이 2조원 아래로 내려오는지가 관건이다.",
+   "36": "음극재 투자(총 1조2,000억원)의 회수가 시작되는지에 달려 있다. 지금 공시로는 근거가 약하다.",
+   "6": "2026년 4분기와 2027년 1분기 실적이 주가를 움직인다. 확인할 것은 타이어코드 판가 인상 반영(4분기 영업이익 575억원 전후, KB)과 탄소섬유 적자 여부다. 6개월로는 탄소섬유 경로를 확인하기에 짧고, 10월 저점 이후 반등분이 되돌려질 위험이 있다.",
+   "60": "타이어코드 과점 현금흐름이 레버리지를 줄이는 데 쓰이면 주당가치가 오를 수 있다. 반대로 확장 투자가 계속되면 주주 현금은 낮게 유지된다. 지배구조(HS효성의 추가 지분 매입)도 변수다."
+  },
+  "industryMethod": "GENERIC로 받았고, 화학·산업소재에 맞게 적용했다. 기준 지표는 지배주주 forward EPS와 P/E다. 순차입금이 시가총액의 약 2.9배이므로 이자를 뺀 주당 이익을 쓴다. 영업이익이나 OCF에 지분 배수를 곱하면 레버리지를 무시하게 되므로 쓰지 않는다. EPS가 이자 차감 후 값이므로 순현금/주는 따로 더하지 않는다(null). 같은 현금이 두 번 들어가지 않는다. 보조 지표로 PBR와 ROE, 그리고 OCF에서 설비투자를 뺀 주주 현금을 함께 본다.",
+  "industryStructure": "PET 타이어코드는 사실상 과점이다. 효성이 약 50%를 차지하고 코오롱인더, 중국 업체들이 뒤를 잇는다. 고객이 소수의 글로벌 타이어사이고 장기 공급 관계라서, 판가 전가는 분기 시차를 두고 이루어진다. 탄소섬유는 중국 업체의 대규모 증설로 공급과잉 상태다. 회사는 후발 주자이고 가격 협상력이 약하다. 아라미드는 원료(PPD, 황산) 가격 급등으로 업계 전반이 적자다. 2026년 3분기 코오롱인더도 아라미드에서 적자를 냈다.",
+  "knowledgeApplied": [
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "codex PRICE_REQUIRED_OPERATING_CASH에 따라 피할 수 없는 재투자와 금융비용을 차감했다. 그러자 OCF/P 0.305는 주주 FCF 기준 약 4.4%(연환산 363억원/시가총액 8,190억원)로 줄었다. 그래서 OCF/P 대신 이자 차감 후 지배주주 EPS를 기준 지표로 바꿨다. 이 회사는 scope의 '현금을 재투자가 흡수하는 가치 함정' 실패 조건에 가깝다. 업종 내 가치 순위(indPct 0.95)는 #406이 효과 없다고 본 업종 내 선택에 해당한다. 그래서 매수 근거로 쓰지 않았다. 현재 가격의 요구치는 currentImplied에 적었다(NTM P/E 9.24배).",
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "OP/BE 21.7%는 레버리지로 부풀려졌다. 실제 ROE는 8.5%이고 OP/총자산은 약 4.9%다. 그래서 수익성 우위 판단을 낮췄다. 체인을 '계약/물량 → 매출 → 마진 → 현금 → 주주' 순서로 점검했다. 타이어코드는 마진 단계까지만 확인된다. 탄소섬유는 미검증이다. 현금이 주주에게 가는 단계는 금융비용(영업이익의 45%)과 설비투자에서 막힌다. 체인이 검증되지 않았으므로 비중 등급을 full로 둘 수 없다.",
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE"
+   },
+   {
+    "effect": "NOT_DECISIVE",
+    "how": "이 회사는 시가총액 약 0.8조원이다. 연구 scope(대형주, 시가가중)를 벗어나므로 신호로 쓰지 않았다. 대신 반대 증거로 진단했다. 4월부터 10월까지의 하락은 이후 공시된 3분기 마진 둔화와 목표가 하향(270k→200k/220k)보다 먼저 일어났다. 즉 가격이 정보를 선행했다. 10월 이후 +32% 반등은 공시로 설명되지 않아 리스크로 적었다.",
+    "id": "PRICE_MOMENTUM_12_1"
+   },
+   {
+    "effect": "CHANGED_JUDGMENT",
+    "how": "과거 중앙값 마진으로 상한을 두지 않았다. 정점과 새 수준을 가르는 관측값을 정했다. 탄소섬유 생산능력(16.5→21.5kt)이 공급과잉 속에서 흑자로 이어지는지(F5), 타이어코드 판가 전가가 되는지(F4)다. 회사 목표나 증권사의 낙관 경로(iM 기타 부문 630억원)를 기준 시나리오로 쓰지 않았다. 기준은 영업이익 2,500억원으로, KB와 iM 사이의 보수 쪽이다. iM 경로는 bull로 옮겼다.",
+    "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "발견 근거는 화학 업종 안에서의 백분위(OCF/P indPct 0.95, OP/BE 0.88)뿐이다. 이는 #406이 효과가 0에 가깝다고 본 업종 내 선택에 해당한다. 화학 업종을 비중 확대할 공급·수요 논거(중국 증설, 아라미드 원료)도 없다. 그래서 PRICE_UNATTRACTIVE 판단을 지지한다.",
+    "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION"
+   },
+   {
+    "effect": "CONFIRMED",
+    "how": "기준 시나리오는 배수를 9.24배에서 9.0배로 약간 낮춘다. 그래서 수익(+9.6%)은 모두 EPS 성장과 배당에서 나온다. 배수 확대에 기대는 부분은 없다. 공개 사실 3건(지배주주 구분, 이자 분류, DPS)이 확인되지 않아 비중을 정하기 어렵다. 기준 수익이 ETF 허들을 넘는 폭(1~2%p)이 하방에 비해 작아 비중 0이 타당하다.",
+    "id": "SCENARIO_VALUATION_BY_AGENT"
+   }
+  ],
+  "mechanism": "매출의 약 58%가 타이어보강재(PET·나일론 타이어코드, 스틸코드)다. 글로벌 PET 타이어코드 점유율은 약 50%로 1위다(iM증권). 이익은 판가와 원료(PTA·MEG 등) 가격 차이, 원/달러 환율, 글로벌 타이어 생산량으로 정해진다. 나머지 사업은 탄소섬유, 아라미드, 산업용 원사, 인테리어 소재다. 이 중 탄소섬유와 아라미드가 전체 이익의 변동 폭을 정한다. 2026년 3분기 이 부문의 영업이익은 19억원으로, 전분기보다 85% 줄었다.",
+  "name": "HS효성첨단소재",
+  "nextEvent": {
+   "date": "2027-02 (추정, 날짜 미확인)",
+   "event": "2026년 4분기 잠정실적 공시와 결산배당 결정"
+  },
+  "peerComparison": "코오롱인더(120110)와 비교했다. 같은 업종에서 타이어코드와 아라미드를 한다. 2026년 3분기 영업이익은 코오롱인더 402억원(매출 1조2,747억원, 마진 3.2%, 순이익은 적자 전환), 효성첨단소재 516억원(매출 8,998억원, 마진 5.7%, 순이익 164억원)이다. 영업 마진은 효성이 우위다. PET 타이어코드 점유율이 약 50%이고 아라미드 노출이 작기 때문이다. PBR는 코오롱인더가 KB 기준 0.4배 수준이고, 효성첨단소재는 약 0.92배다. 효성의 높은 마진은 이미 2배 넘는 PBR에 반영돼 있다. 게다가 효성은 순차입금이 시가총액의 2.9배이고 부채비율 343.8%다. 코오롱인더는 재무 안정성이 유지된다고 보도된다(순차입금 수치는 미확인). 그래서 같은 업황 충격에 효성의 주당 이익이 더 크게 흔들린다. 결론적으로 영업 품질은 효성이 낫고, 주주 입장의 위험조정 가치는 코오롱인더 대비 우위가 불분명하다.",
+  "priceRef": {
+   "close": 182900,
+   "currency": "KRW",
+   "date": "2026-12-10"
+  },
+  "priceRequires": "현재 가격 182,900원은 FY2027 지배주주 EPS 약 19,800원(추정치)의 9.2배다. 2026년 9월 말 자본총계 기준 PBR은 약 0.92배다. EPS 19,800원은 다음을 가정한다: 영업이익 2,406억원(KB), 순금융비용 920억원, 기타 영업외손실 200억원, 실효세율 27%, 비지배지분 약 50억원. 이를 계산하면 지배순이익 약 889억원이다. 회사의 OP→순이익 전환율은 2024년 23%(영업이익 2,197억원, 순이익 498억원), 2025년은 적자였고, 2026년 1~9월 42%다. 이 이력에 비추면 이 추정은 낙관적인 편이다. 후행 기준으로 보면 TTM 순이익은 약 387억원(2026년 1~9월 683억원 + 2025년 4분기 −296억원)이다. TTM P/E는 약 21배다.",
+  "risks": [
+   "레버리지: 순차입금 2조3,792억원은 시가총액 약 8,190억원의 2.9배다. 영업이익이 조금만 줄어도 EPS가 크게 줄어든다(2025년 영업이익 1,574억원에 순손실 216억원).",
+   "탄소섬유: 중국발 공급과잉으로 증설 물량이 손실을 키울 수 있다. 아라미드는 원료 가격 급등으로 적자다.",
+   "원화 강세: 수출 마진과 해외법인 자본 환산에 불리하다(3분기 자본 −814억원).",
+   "음극재 JV 등 신사업 투자: 지분법 손실, 추가 출자, 채무보증 부담이 생길 수 있다(GST 계열사 채무보증 전례가 있음).",
+   "스틸코드 매각 무산(2026년 4월)으로 자산 매각을 통한 디레버리징 경로가 막혔다.",
+   "10월 저점 이후 +32% 반등의 원인이 공시로 설명되지 않는다. 기대가 꺾이면 되돌림 위험이 있다."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "FY2028 영업이익 1,900억원으로 본다. 원화 강세와 원료 가격 상승으로 타이어코드 마진이 줄고, 탄소섬유는 공급과잉으로 계속 적자다. 순금융비용 950억원, 영업외손실(JV 지분법 손실, 손상) 250억원, 세율 27%, 비지배지분 30억원을 가정해 지배순이익 약 480억원이다. 배당은 2,000원으로 줄어든다. 레버리지 때문에 영업이익이 24% 줄면 EPS는 51% 줄어든다.",
+    "cumulativeDistributionsPerShare": 2000,
+    "horizonMonths": 12,
+    "impliedPrice": 96300,
+    "impliedTotalReturn": -0.4625,
+    "metric": "지배주주 EPS (KRW)",
+    "metricPeriod": "FY2028 (NTM 2028-01~12)",
+    "metricValue": 10700,
+    "multiple": 9.0,
+    "multipleBasis": "ANALYST_HYPOTHESIS. 9.0배 × 10,700원 = 96,300원이다. 이는 2027년 말 BPS 약 21만원의 약 0.45배다. KB가 경쟁사 코오롱인더에 PBR 0.4배를 적용한 것과 같은 수준의 저점 평가다. 회사의 역사적 forward P/E 범위는 확인하지 못했다.",
+    "name": "bear",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "FY2028 영업이익 2,500억원으로 본다. 타이어코드는 판가 전가로 분기 약 550억원을 유지한다. 탄소섬유는 2027년 하반기 소폭 흑자로 돌아서고, 아라미드는 적자 폭을 줄인다. 순금융비용 880억원, 영업외손실 200억원, 세율 27%, 비지배지분 50억원을 가정해 지배순이익 약 987억원이다. 2026 사업연도 배당은 2,500원(2027년 4월 지급, 직전 연도 DPS 가정 유지)이다.",
+    "cumulativeDistributionsPerShare": 2500,
+    "horizonMonths": 12,
+    "impliedPrice": 198000,
+    "impliedTotalReturn": 0.0962,
+    "metric": "지배주주 EPS (KRW)",
+    "metricPeriod": "FY2028 (NTM 2028-01~12)",
+    "metricValue": 22000,
+    "multiple": 9.0,
+    "multipleBasis": "ANALYST_HYPOTHESIS. 현재 NTM 배수 9.24배보다 약간 낮다. 그래서 배수 확대가 기준 수익에 기여하지 않는다. 198,000원은 2027년 말 BPS 약 21만원의 약 0.94배로, ROE 약 10% 수준과 맞는다. KB가 장기 ROE 10.0%를 쓰고 iM이 PBR 1.0배를 목표로 한 것과도 같은 범위다.",
+    "name": "base",
+    "netCashPerShare": null
+   },
+   {
+    "assumptions": "FY2028 영업이익 3,000억원으로 본다. 탄소섬유 21,500t이 가동되고 부문 이익이 iM 경로(기타 부문 600억원대)를 따른다. 타이어코드 마진도 개선된다. 순금융비용 800억원, 영업외손실 100억원, 세율 26%, 비지배지분 60억원을 가정해 지배순이익 약 1,494억원이다. 배당은 3,000원이다.",
+    "cumulativeDistributionsPerShare": 3000,
+    "horizonMonths": 12,
+    "impliedPrice": 316825,
+    "impliedTotalReturn": 0.7486,
+    "metric": "지배주주 EPS (KRW)",
+    "metricPeriod": "FY2028 (NTM 2028-01~12)",
+    "metricValue": 33350,
+    "multiple": 9.5,
+    "multipleBasis": "ANALYST_HYPOTHESIS. 9.5배는 현재보다 약간 높다. 316,800원은 BPS 약 1.4배로, ROE 15% 내외와 맞는다. 2026년 4월 고점 277,500원보다 높다.",
+    "name": "bull",
+    "netCashPerShare": null
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 36.3,
+   "basis": "2026년 1~9월 OCF 1,979억원 − 순투자 1,707억원 = 272억원이다. 이를 ×4/3 하면 약 363억원이다. 이자 지급액이 OCF 안에 있는지 재무활동으로 분류되는지는 확인하지 못했다. 재무활동으로 분류돼 있다면 주주 현금은 이보다 적다. 2025 사업연도 결산배당은 주당 2,500원(총 약 112억원, 2026/04/02 지급)으로 가정했다. 이 값은 공개일을 확인할 수 없는 배당 집계 사이트에서 왔고, 다른 집계 사이트는 6,500원으로 표기한다. 그래서 sources에 넣지 않았다. DART 배당결정 공시로 확인하지 못했다(conditions 참조).",
+   "metric": "OCF − 유·무형자산 순투자 (2026년 1~9월 연환산)",
+   "unit": "십억원(KRW bn), 주당 약 8,100원"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-02",
+    "publisher": "더파워뉴스",
+    "title": "HS효성첨단소재, 원료 부담에 3분기 수익성 둔화…4분기 판가 인상 기대 (iM증권 리포트 인용)",
+    "url": "https://www.thepowernews.co.kr/view.php?ud=202611021318462181de3f0aa1be_7"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-01",
+    "publisher": "인사이트",
+    "title": "지난해 1년 치 이익, 9개월 만에 넘었다...HS효성첨단소재의 만회",
+    "url": "https://www.insight.co.kr/news/580068"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-13",
+    "publisher": "시사저널e",
+    "title": "음극재 진출 1년 HS효성···차입금 줄였지만 투자 재원 마련 과제",
+    "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=425032"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12-01",
+    "publisher": "아주경제",
+    "title": "KB證 \"HS효성첨단소재, 탄소섬유가 실적 반등 좌우…목표가 하향\"",
+    "url": "https://www.ajunews.com/view/20261201081611724"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12-04",
+    "publisher": "비건뉴스",
+    "title": "신영증권, HS효성첨단소재 매수 유지",
+    "url": "https://www.vegannews.co.kr/news/article.html?no=415904"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-10-30",
+    "publisher": "비건뉴스",
+    "title": "HS효성첨단소재 3분기 영업이익 516억원…전분기보다 33% 감소",
+    "url": "https://www.vegannews.co.kr/news/article.html?no=398606"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-13",
+    "publisher": "치킨스탁",
+    "title": "HS효성첨단소재 2026 3분기보고서 요약 (DART rcpNo 20261113001399 집계)",
+    "url": "https://www.chickstockfi.com/stocks/298050/reports/2026-q3"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-06-23",
+    "publisher": "네이트뉴스",
+    "title": "HS효성첨단소재, 스틸코드 매각 불발·신사업 투자 부담…순차입 1조 '쑥'",
+    "url": "https://m.news.nate.com/view/20260623n30003"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "bongstocks",
+    "title": "HS효성첨단소재(298050) 사업·실적·재무",
+    "url": "https://bongstocks.com/s/298050"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "글로벌이코노믹",
+    "title": "[특징주] HS효성, 지주사 재평가 기대.. 10%대 '급등'",
+    "url": "https://www.g-enews.com/article/Economy/2026/12/20261209094350587944093b5d4e_1"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-11",
+    "publisher": "스페셜타임스",
+    "title": "코오롱인더스트리 3분기 영업이익 66% 상승",
+    "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=484438"
+   },
+   {
+    "accessed": "2026-12-10",
+    "primary": false,
+    "published": "2026-11-03",
+    "publisher": "alphadistill",
+    "title": "코오롱인더 리포트 요약 (KB PBR 0.4배 등)",
+    "url": "https://alphadistill.com/report/4189"
+   }
+  ],
+  "status": "PRICE_UNATTRACTIVE",
+  "strengtheners": [
+   "4분기 타이어코드 판가 인상이 실제 마진으로 확인되는 경우. 확인 지표는 부문 영업이익 550억원 이상이다.",
+   "탄소섬유 부문이 분기 흑자를 공시하는 경우. KB가 전한 회사 목표는 2027년 중이다.",
+   "순차입금이 운전자본 효과가 아닌 FCF로 2조원 아래로 줄어드는 경우",
+   "대주주 HS효성이 추가로 지분을 매입하거나 주주환원 정책을 공시하는 경우"
+  ],
+  "structuralVsCyclical": "타이어코드 이익은 구조적으로 안정적이다(과점과 교체용 타이어 수요). 다만 원료 가격과 환율에 따라 분기 변동이 크다. 탄소섬유와 아라미드는 경기와 공급 사이클을 크게 탄다. 지금은 공급과잉 국면이다. 탄소섬유 흑자 전환은 구조적 변화(새 수준)가 아니라 증설 물량과 원가 절감에 의존하는 미검증 경로다. 레버리지도 구조적이다. 순차입금은 2021년 말 1조5,087억원에서 2026년 9월 말 2조3,792억원으로 늘었다. 그래서 같은 영업 사이클이어도 주당 이익의 변동은 증폭된다.",
+  "ticker": "298050.KS",
+  "uncertainty": "1) DART 원문과 회사 IR 자료를 직접 읽지 못했다. 그래서 모든 숫자는 2차 원천이다. 2) 지배주주와 비지배 구분, 이자 지급의 현금흐름 분류, 감가상각비를 확인하지 못했다. EPS는 분석가의 추정이다. 영업이익 컨센서스(KB, iM)에 금융비용 920억원/880억원, 영업외손실 200억원, 세율 27%를 가정해 계산했다. 회사의 OP→순이익 전환율 이력은 2024년 23%, 2026년 1~9월 42%로 변동이 크다. 그래서 EPS 오차는 ±30%에 이른다. 3) 2025 사업연도 DPS는 확인하지 못했다. 공개일을 확인할 수 없는 집계 사이트들이 2,500원과 6,500원으로 서로 다르게 표기하므로 원천으로 인용하지 않았다. 시나리오에서는 2,500원을 가정했다. 6,500원이 맞다면 기준·강세 분배금과 수익률이 약 2%p 올라간다. 다만 그래도 판단은 바뀌지 않는다. 4) 회사의 역사적 forward P/E 범위를 확인하지 못했다. 배수는 PBR·ROE 정합성으로만 근거를 댔다. 5) 패킷의 정량값(OCF/P 0.305, 12-1 −29%)은 종가 165,000원 기준이다. 현재가 182,900원 기준 OCF/P는 약 0.275다. 6) 10월 저점 이후 반등의 원인을 공시로 확인하지 못했다. 7) KODEX 200의 8% 수익은 가정이다. 8) 음극재 JV에 대한 회사의 출자액과 지분법 영향을 확인하지 못했다.",
+  "validUntil": "2027-02-28",
+  "valueWithoutRerating": "오늘의 NTM P/E 9.24배를 유지하고 FY2028 EPS 22,000원을 적용하면 203,300원이다. 배당 2,500원을 더하면 12개월 총수익 약 +12.5%다. ETF 가정 8%보다 약 4.5%p 높다. 그러나 이 계산은 두 가지를 모두 전제한다. FY2027 EPS 19,800원(현재 가격이 요구하는 수준)이 달성돼야 하고, 2028년에 11%가 더 성장해야 한다. 회사의 OP→순이익 전환율 이력(2024년 23%, 2025년 적자)을 보면 이 EPS 경로는 불확실하다. EPS가 10% 미달하면 우위가 사라진다. 따라서 배수 확대가 없을 때의 매력은 얇다.",
+  "versusAlternatives": "KODEX 200 안의 이 회사 비중은 약 0.09%(lookThrough groupWeight 0.0009)로 사실상 없다. 직접 보유는 순수한 추가 노출이 된다. 기준 시나리오 +9.6%는 ETF 가정 약 8%보다 1~2%p 높을 뿐이다. 이 차이는 추정 오차(OP→순이익 전환율, 금리, 지분법 손실) 안에 있다. 반면 하방(−46%)은 레버리지 때문에 ETF보다 훨씬 깊다. 경쟁사 코오롱인더는 KB 기준 PBR 0.4배로 평가되고 재무 안정성이 낫다고 보도된다. 다만 아라미드 노출이 더 커서 이익 변동이 크다. 같은 업종 안에서 이 회사를 고를 논거는 타이어코드 과점 마진이다. 이것은 레버리지로 상쇄된다. 결론적으로 위험조정 기준에서 ETF 대안보다 낫다고 보기 어렵다."
+ },
+ "asOf": "2026-12-10",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [
+   {
+    "applicableBecause": "every stock: what the current price requires; found by the value route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "value premium (French/AQR/JKP, #400); price below what cash generation supports"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "ANALYSIS: what the current price requires (currentImplied) and how much of a base case is multiple expansion (rerating x0.5). DISCOVERY: the K4 value leg puts names in the review queue. Never a weight on its own.",
+    "failureConditions": [
+     "ranking cheap names inside one industry (#406)",
+     "normalising to a past median margin through a structural change (#410, #413 memory calls wrong)",
+     "value trap: low price with declining cash (LG Chem class)"
+    ],
+    "id": "VALUE_PRICE_VS_CASH_EARNINGS_BOOK",
+    "information": "price relative to operating cash flow, earnings and book equity (OCF/P, E/P, B/M)",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 2013-2026 (kr-factor-anatomy): B/M D10-D1 +6.5%/126d, positive in 80% of years; E/P +2.3% (33%); OCF/P -4.1% (11%). Inside large caps OCF/P did not order returns",
+     "#406: an OCF/P long-only book gained from INDUSTRY allocation (+3.35pp [0.2, 6.7]), not from choosing inside an industry (-0.20pp [-4.0, 2.3])",
+     "#405: value leg held 6 months -4.4; #409: CHEAP group -24.7% vs RICH -13.3% (past-normal earnings)"
+    ],
+    "scope": "a metric that fits the business: OCF/P not for banks/insurers/brokers; holdcos valued on look-through; cyclical peaks normalised only with contract/supply facts (#410)"
+   },
+   {
+    "applicableBecause": "every stock: is today's profitability the future level; found by the profitability route",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "profitability premium; mixes with value improve IR (GS-B1: KR K4 mix IR 0.86 vs component mean 0.51)"
+    },
+    "codex": [
+     {
+      "failed": "No cross-industry accounting score or perpetual extrapolation from the latest earnings.",
+      "id": "SUSTAINABLE_PROFIT_AND_CAPITAL_USE",
+      "liveInputs": [
+       "maintenance vs growth reinvestment",
+       "operating capital",
+       "minorities, rights and share classes",
+       "dilution"
+      ],
+      "localEvidence": "405's equal-weight profitability selection was weak, and 425's accounting-leg repair adds about 0.02 pp to standalone CAGR. 409–413 add case mechanisms and failure modes.",
+      "netEvidence": "No fixed profitability sort premium for the active book.",
+      "use": "Use industrial ROIC and incremental reinvestment, bank common ROE and CET1, insurance pricing adequacy, software cash after stock compensation. Separate measured current margin and sustainable return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: the thesis template's chain; sizing tier depends on whether the chain is verified. DISCOVERY: K4 profitability leg.",
+    "failureConditions": [
+     "peak-cycle margins read as normal",
+     "profit that does not reach the shareholder (regulated utility, capex absorbs cash)"
+    ],
+    "id": "PROFITABILITY_LEVEL_AND_PERSISTENCE",
+    "information": "operating profitability on equity (OP/BE), ROE, cash conversion, and whether they persist",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "KR Top120 quality features: no clear monotonic pattern (net income/assets +0.9%, OCF/assets +0.1%)",
+     "#410/#411: contract and guidance facts improved the profit judgment; past margin caps missed structural change (no return test)"
+    ],
+    "scope": "current level is not future level: the thesis must show the chain contract/volume -> revenue -> margin -> cash -> shareholder"
+   },
+   {
+    "applicableBecause": "12-1 return -29.2%: the price may know something the filings do not",
+    "basis": {
+     "level": "ACADEMIC",
+     "text": "French D10 VW +6.38pp/yr 1963+, +4.29pp 2013+ (gross)"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy the public surprise or demand a positive trend at every decision.",
+      "id": "PRICE_LEADS_DISCLOSURE",
+      "liveInputs": [
+       "preannouncement price path",
+       "public release timestamp",
+       "benchmark and peer-relative return",
+       "diagnostic reason for price move"
+      ],
+      "localEvidence": "408's Korean favorable surprise spread was +3.42 pp before release. The reviewed signal did not produce a confirmed investable rule. 405 momentum timing/weights were conditional.",
+      "netEvidence": "IAR SPMO is an investable competitor with a distinct portfolio and cost structure; it does not grandfather a stock or Korean momentum sleeve.",
+      "use": "Use return trend and disclosure reaction to look for information already in price. Allow economically underwritten recovery names without positive momentum."
+     }
+    ],
+    "decisionUse": "CAPITAL: US momentum route held as SPMO. DISCOVERY: K4 momentum leg and the US replica feed the review queue. ANALYSIS: a negative 12-1 is attached as counter-evidence (price may know something the filings do not yet show).",
+    "failureConditions": [
+     "equal-weight or small-cap momentum recently weak",
+     "momentum crashes at sharp reversals",
+     "a negative 12-1 is information the thesis must explain, not a ban"
+    ],
+    "id": "PRICE_MOMENTUM_12_1",
+    "information": "12-month return skipping the last month; trend persistence",
+    "netInvestableValidated": "US only, as the SPMO product (not confirmed); KR no",
+    "ownEvidence": [
+     "SPMO since 2015-10 (IAR #403): ahead of SPY, behind QQQ, not statistically confirmed; SPY80/SPMO20 +0.88pp/yr",
+     "#405: momentum survives a 6-month hold in KR",
+     "KR Top120: momentum121 D10-D1 +7.0%/126d, positive 64% of years (unstable); relative126 +10.3%, concentrated in strata",
+     "#408: industry price led public earnings by 3-7 months (industry level, n=30)"
+    ],
+    "scope": "large-cap, cap-weighted implementations (the evidence is cap-weighted); a 6-12 month horizon"
+   },
+   {
+    "applicableBecause": "found by an earnings-path route",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "contracts, capacity additions and pricing terms decide the next earnings path"
+    },
+    "codex": [
+     {
+      "failed": "Do not treat industry growth, receivables or planned orders as transportable owner returns.",
+      "id": "DEMAND_SUPPLY_AND_OWNER_ECONOMICS",
+      "liveInputs": [
+       "public timestamp",
+       "confirmed vs announced activity",
+       "normal volume and margins",
+       "next falsifier"
+      ],
+      "localEvidence": "Phase 6B and 409–413 contribute timing, contractual and price-implied facts; outcomes were known and standalone forecast rules were unproven.",
+      "netEvidence": "Client/supplier links and analyst historical revisions remain source-limited for investable tests.",
+      "use": "Map delivery dates and actual contracting to owner cash. Semis: volume, mix, capex, competition and customer deposits. Shipbuilding: enforceable orders, cash advances and real capacity. Chemicals: new supply, margin and leverage. Consumer/software: repeat demand, price, maintenance and capital return."
+     }
+    ],
+    "decisionUse": "ANALYSIS: #410 note attaches to AI memory / AI infra / shipbuilding theses; a group member is never removed on a normal-earnings view; rerating-dependent bases sized at half.",
+    "failureConditions": [
+     "capping margins at a past median",
+     "assuming a forecastable earnings beat is not already in the price (#354)"
+    ],
+    "id": "STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS",
+    "information": "whether today's earnings are a cycle peak or a new level",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "#409: excluding group members by past-normal expectation -7.04pp [-26.1, +2.2]",
+     "#413: price-implied requirements for 8 companies; bearish memory calls were wrong (24m +35.5%)",
+     "#354: next earnings are forecastable, but large-cap 6-month drift after surprises is not"
+    ],
+    "scope": "the thesis states which observable (contract price floor, capacity, inventory) separates peak from new level"
+   },
+   {
+    "applicableBecause": "Korean value candidate: the past edge was industry allocation, not the rank inside the industry",
+    "basis": {
+     "level": "ECONOMIC_REASONING",
+     "text": "industry demand, supply and price cycles move all members together"
+    },
+    "codex": [
+     {
+      "failed": "No arbitrary K4, ETF or semiconductor quota, no fully invested target after unusable quotes, no proof by concentrated realized top winners.",
+      "id": "WRAPPER_AND_LOOK_THROUGH",
+      "liveInputs": [
+       "indirect holdings",
+       "scenario common shocks",
+       "time horizon",
+       "tax lots",
+       "currency",
+       "minimum lot and liquidity"
+      ],
+      "localEvidence": "405–406: equal/cap weighting and sector attribution substantially change answers. 425 K4 cap changes the same-name semiconductor exposure. Execution research shows turnover control alone need not add value.",
+      "netEvidence": "KR active candidate policy is a prospective experiment. IAR actual products retain their own evidence only.",
+      "use": "Compare ETFs, direct holdings, current baskets and cash at the same horizon/tax/cost. Disclose look-through sectors, issuer siblings and linked earnings drivers. Use the incremental return after sale taxes and executable costs versus continuing the prior holding."
+     }
+    ],
+    "decisionUse": "ANALYSIS: #406/#407 attach as counter-evidence when a thesis rests only on an industry rank or rule; the cluster cap limits active weight per economic cluster.",
+    "failureConditions": [
+     "mechanical industry rules (#407)",
+     "ranking value inside an industry (#406)"
+    ],
+    "id": "INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION",
+    "information": "which industry a name is in explains more of a long-only book's excess than which name inside the industry",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "#406 (above); #407: independent industry rules 0/7, 2025+ -8.79pp; alpha-mechanism decomposition: KR allocation loss, ETF-relative contains 0"
+    ],
+    "scope": "an industry over- or underweight needs an industry thesis (supply, demand, price, capacity), not a factor rank"
+   },
+   {
+    "applicableBecause": "every analysis: a base case is a scenario, never an expected return",
+    "basis": {
+     "level": "NONE",
+     "text": "no return test; the AI layer has no point-in-time history"
+    },
+    "codex": [
+     {
+      "failed": "Do not buy a high cash-flow or low multiple rank mechanically. Do not apply bank/insurer cash-flow ratios like industrial ratios.",
+      "id": "PRICE_REQUIRED_OPERATING_CASH",
+      "liveInputs": [
+       "cash-flow definition and period",
+       "term coverage",
+       "diluted shares",
+       "required price breakeven",
+       "ETFs on same horizon"
+      ],
+      "localEvidence": "Top120 broad OCF/P's +3.35 pp sector allocation and -0.20 pp remaining matched selection in 406. E/P slope showed a small +0.31 pp matched selection reading.",
+      "netEvidence": "No standalone investable Korean portfolio edge established.",
+      "use": "Compare the operating cash or normalized earnings required at the price with a same-definition, industry-appropriate range. Net out customer advances, regulatory capital and unavoidable reinvestment where incurred."
+     }
+    ],
+    "decisionUse": "CAPITAL: sizing tier (full/half/zero) and the ETF comparison hurdle; fact checks close or keep conditions.",
+    "failureConditions": [
+     "a base case that is mostly multiple expansion",
+     "an input fact read from secondary press that the filing contradicts"
+    ],
+    "id": "SCENARIO_VALUATION_BY_AGENT",
+    "information": "bear/base/bull earnings, multiple, cash and distributions computed per name and per ETF at the same discipline",
+    "netInvestableValidated": false,
+    "ownEvidence": [
+     "E vs E-without-knowledge, same 27 assets: status agreed 19/27; median base-case difference 3.3pp/yr; differences large for memory names"
+    ],
+    "scope": "a base case is a scenario, never an expected return; unverified public facts block sizing until a sourced check closes them"
+   }
+  ],
+  "asOf": "2026-12-10",
+  "assetType": "STOCK",
+  "facts": {
+   "discovery": [
+    {
+     "evidenceLevel": "ACADEMIC",
+     "indPct": 0.9524,
+     "meaning": "price low relative to industry-appropriate shareholder earnings: OCF/P for operating companies, book-to-market for banks, insurers and brokers",
+     "metric": "valueMetric",
+     "mktPct": 0.763,
+     "route": "KR_VALUE",
+     "value": 0.3046088753
+    },
+    {
+     "evidenceLevel": "ACADEMIC",
+     "indPct": 0.8824,
+     "meaning": "operating profit on book equity (ROE for financials)",
+     "metric": "profitMetric",
+     "mktPct": 0.7975,
+     "route": "KR_PROFITABILITY",
+     "value": 0.2170537825
+    },
+    {
+     "evidenceLevel": "OWN_EXPLORATORY",
+     "indPct": 0.7857,
+     "meaning": "operating income TTM now minus six months ago, per unit of market cap: how much the earnings path moved against the price (a growth rate on a small base would rank noise first)",
+     "metric": "opChangeToPrice",
+     "mktPct": 0.8873,
+     "route": "KR_EARNINGS_CHANGE",
+     "value": 0.0691906531
+    },
+    {
+     "evidenceLevel": "OWN_EXPLORATORY",
+     "indPct": 0.875,
+     "meaning": "cash-generative, profitable companies in the bottom quintile of 12-1: possible excess concern",
+     "metric": "ocf_me",
+     "mktPct": 0.7861,
+     "route": "KR_CONTRARIAN",
+     "value": 0.3046088753
+    }
+   ],
+   "quantPosition": {
+    "accountingClass": null,
+    "adv60": 1461716470.0,
+    "bm": 1.2083769623,
+    "close": 165000.0,
+    "ep": 0.1027820019,
+    "filing": {
+     "availableFrom": "2026-11-13",
+     "basis": "CFS",
+     "period": "2026-11014"
+    },
+    "financial": false,
+    "industry": "CHEMICALS",
+    "marketCap": 739191420000.0,
+    "name": "HS효성첨단소재",
+    "ocf_me": 0.3046088753,
+    "opChangeToPrice": 0.0691906531,
+    "opGrowth6m": 0.3583297282,
+    "ope_be": 0.2170537825,
+    "profitMetric": 0.2170537825,
+    "profitMetricName": "OP/BE",
+    "ret_12_1": -0.2920264093,
+    "roe": 0.0850578959,
+    "ticker": "298050.KS",
+    "valueMetric": 0.3046088753,
+    "valueMetricName": "OCF/P"
+   },
+   "verifiedFacts": []
+  },
+  "industryMethod": "GENERIC",
+  "industryMethodGuide": "revenue drivers, margin structure, capital intensity, FCF to shareholders, balance sheet",
+  "lookThrough": {
+   "groupWeight": 0.0009043307313148052
+  },
+  "name": "HS효성첨단소재",
+  "priceRef": {
+   "close": 182900.0,
+   "currency": "KRW",
+   "date": "2026-12-10",
+   "source": "naver fchart daily"
+  },
+  "priorDecision": {
+   "action": "GROUP_ONLY",
+   "conditions": null,
+   "falsifiers": null,
+   "level": null,
+   "status": null
+  },
+  "priorThesis": null,
+  "region": "KR",
+  "schema": "analysis-packet-v3",
+  "ticker": "298050.KS",
+  "trigger": "new research-selected candidate without analysis"
+ },
+ "packetSha256": "b4e2874782bb74aa7adffe8f77599862fc64bd5820bcc38e9a503a3fa269b8c2",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\n \"ticker\": \"298050.KS\",\n \"name\": \"HS효성첨단소재\",\n \"asOf\": \"2026-12-10\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-10\", \"close\": 182900, \"currency\": \"KRW\"},\n \"industryMethod\": \"GENERIC로 받았고, 화학·산업소재에 맞게 적용했다. 기준 지표는 지배주주 forward EPS와 P/E다. 순차입금이 시가총액의 약 2.9배이므로 이자를 뺀 주당 이익을 쓴다. 영업이익이나 OCF에 지분 배수를 곱하면 레버리지를 무시하게 되므로 쓰지 않는다. EPS가 이자 차감 후 값이므로 순현금/주는 따로 더하지 않는다(null). 같은 현금이 두 번 들어가지 않는다. 보조 지표로 PBR와 ROE, 그리고 OCF에서 설비투자를 뺀 주주 현금을 함께 본다.\",\n \"mechanism\": \"매출의 약 58%가 타이어보강재(PET·나일론 타이어코드, 스틸코드)다. 글로벌 PET 타이어코드 점유율은 약 50%로 1위다(iM증권). 이익은 판가와 원료(PTA·MEG 등) 가격 차이, 원/달러 환율, 글로벌 타이어 생산량으로 정해진다. 나머지 사업은 탄소섬유, 아라미드, 산업용 원사, 인테리어 소재다. 이 중 탄소섬유와 아라미드가 전체 이익의 변동 폭을 정한다. 2026년 3분기 이 부문의 영업이익은 19억원으로, 전분기보다 85% 줄었다.\",\n \"chain\": \"타이어코드: 원료 상승분을 판가에 전가한다. 4분기 판가 인상이 예고됐고, 4분기 타이어코드 영업이익은 568억원으로 추정된다(iM 추정치). 이것이 매출과 마진으로 이어지고, 연결 영업이익은 2026년 약 2,210~2,246억원, 2027년 2,406~2,573억원으로 예상된다. 탄소섬유: 생산능력이 2026년 4분기 16,500t, 2027년 19,000t, 2028년 21,500t으로 늘어난다(전주 유휴설비 재가동과 베트남 증설). 회사는 2027년 중 분기 흑자 전환을 목표로 한다(KB). 그러나 중국발 공급과잉이 이 목표의 반대 요인이다. 주주에게 오는 현금: 2026년 1~9월 OCF는 1,979억원이고, 유·무형자산 순투자는 1,707억원이다. 차액 272억원만 남는다. 분기 순금융비용 233억원은 영업이익의 45%를 흡수한다. 그래서 영업이익 개선이 주주 몫으로 전환되는 비율이 낮다. 2026년 1~9월 연결 순이익은 683억원으로, 영업이익의 42%다.\",\n \"industryStructure\": \"PET 타이어코드는 사실상 과점이다. 효성이 약 50%를 차지하고 코오롱인더, 중국 업체들이 뒤를 잇는다. 고객이 소수의 글로벌 타이어사이고 장기 공급 관계라서, 판가 전가는 분기 시차를 두고 이루어진다. 탄소섬유는 중국 업체의 대규모 증설로 공급과잉 상태다. 회사는 후발 주자이고 가격 협상력이 약하다. 아라미드는 원료(PPD, 황산) 가격 급등으로 업계 전반이 적자다. 2026년 3분기 코오롱인더도 아라미드에서 적자를 냈다.\",\n \"structuralVsCyclical\": \"타이어코드 이익은 구조적으로 안정적이다(과점과 교체용 타이어 수요). 다만 원료 가격과 환율에 따라 분기 변동이 크다. 탄소섬유와 아라미드는 경기와 공급 사이클을 크게 탄다. 지금은 공급과잉 국면이다. 탄소섬유 흑자 전환은 구조적 변화(새 수준)가 아니라 증설 물량과 원가 절감에 의존하는 미검증 경로다. 레버리지도 구조적이다. 순차입금은 2021년 말 1조5,087억원에서 2026년 9월 말 2조3,792억원으로 늘었다. 그래서 같은 영업 사이클이어도 주당 이익의 변동은 증폭된다.\",\n \"currentState\": \"2026년 3분기(잠정, 10/30 공시): 매출 8,998억원(전년 대비 +12.3%), 영업이익 516억원(전분기 대비 -33.5%, 컨센서스 529억원에 부합), 순이익 164억원. 2026년 1~9월 누적: 매출 2조6,815억원, 영업이익 1,636억원, 순이익 683억원. 9월 말 재무상태(11/13 분기보고서 기준, 2차 집계): 자본총계 8,932억원, 부채비율 343.8%, 순차입금 2조3,792억원(주당 약 53.1만원). 3분기에는 환율 영향으로 자본이 814억원 줄었다. 주가는 4/29 고점 277,500원에서 10/27 138,900원까지 떨어졌다. 이후 12/10 182,900원으로 32% 반등했다. 같은 기간 증권사들은 목표가를 낮췄다(iM 27만→20만원, 11/02; KB 27만→22만원, 11/30; 신영 22만원 유지, 12/03). 반등을 설명하는 회사 고유의 공시는 찾지 못했다. 같은 시기 지주사 HS효성에 지주사 재평가 기대가 있었다(12/09 장중 10%대 상승).\",\n \"shareholderCash\": {\"metric\": \"OCF − 유·무형자산 순투자 (2026년 1~9월 연환산)\", \"annualValue\": 36.3, \"unit\": \"십억원(KRW bn), 주당 약 8,100원\", \"basis\": \"2026년 1~9월 OCF 1,979억원 − 순투자 1,707억원 = 272억원이다. 이를 ×4/3 하면 약 363억원이다. 이자 지급액이 OCF 안에 있는지 재무활동으로 분류되는지는 확인하지 못했다. 재무활동으로 분류돼 있다면 주주 현금은 이보다 적다. 2025 사업연도 결산배당은 주당 2,500원(총 약 112억원, 2026/04/02 지급, 2차 집계)이다. 2024년 6,500원에서 61.5% 줄었다.\"},\n \"currentImplied\": {\"metric\": \"지배주주 EPS (NTM)\", \"metricPeriod\": \"FY2027\", \"metricValue\": 19800, \"impliedMultiple\": 9.24,\n   \"requiredToMatchEtf\": \"대안 KODEX 200의 12개월 총수익을 약 8%로 가정했다(ANALYST_HYPOTHESIS: KOSPI200 이익 성장에 배당 약 2%를 더하고, 배수 변화는 없다고 봄). 이 수익을 따라가려면 2027년 말 주가가 약 195,000원이어야 한다(182,900×1.08 − 배당 2,500). 현재 배수 9.24배를 유지하면 FY2028 EPS 약 21,100원(지배순이익 약 946억원)이 필요하다. 배수가 9.0배면 약 21,700원이 필요하다. 이는 FY2028 영업이익 약 2,450억~2,500억원, 순금융비용 880억원 이하, 영업외손실(음극재 JV 지분법 손실 등) 200억원 이내를 뜻한다. 탄소섬유가 2027년 중 흑자 전환하고, 타이어코드 분기 영업이익이 500억원대에서 유지돼야 한다.\"},\n \"priceRequires\": \"현재 가격 182,900원은 FY2027 지배주주 EPS 약 19,800원(추정치)의 9.2배다. 2026년 9월 말 자본총계 기준 PBR은 약 0.92배다. EPS 19,800원은 다음을 가정한다: 영업이익 2,406억원(KB), 순금융비용 920억원, 기타 영업외손실 200억원, 실효세율 27%, 비지배지분 약 50억원. 이를 계산하면 지배순이익 약 889억원이다. 회사의 OP→순이익 전환율은 2024년 23%(영업이익 2,197억원, 순이익 498억원), 2025년은 적자였고, 2026년 1~9월 42%다. 이 이력에 비추면 이 추정은 낙관적인 편이다. 후행 기준으로 보면 TTM 순이익은 약 387억원(2026년 1~9월 683억원 + 2025년 4분기 −296억원)이다. TTM P/E는 약 21배다.\",\n \"expectationGap\": \"시장 추정치는 크게 갈린다. iM은 2027년 기타 부문(탄소섬유·아라미드) 영업이익을 176억원→630억원으로 보고 연결 영업이익 2,573억원을 제시한다. KB는 2,406억원이다. 차이의 대부분은 탄소섬유 흑자 전환의 크기다. 주가는 10월 저점 이후 32% 올랐다. 같은 기간 추정치와 목표가는 내려갔다. 그래서 반등분에는 새 이익 정보가 아닌 기대가 상당 부분 들어 있다. 기준 시나리오에서 보는 갭은 작다. 시장 컨센서스보다 낫다고 볼 근거를 찾지 못했다.\",\n \"cyclePosition\": \"MID\",\n \"dilutionAndReinvestment\": \"전환증권과 주식보상은 확인하지 못했다. 발행주식 4,479,948주를 그대로 쓴다. 재투자 부담은 크다. 2026년 1~9월 순투자 1,707억원은 OCF의 86%다. 탄소섬유 증설은 16,500t에서 21,500t으로 이어진다. 울산 실리콘 음극재 JV(HS효성에너지솔루션코리아)는 2030년까지 총 1조2,000억원을 투자하고, 1단계는 3,000억원이며 2028년 1분기 완공 목표다. 회사의 출자 몫은 확인하지 못했다. 스틸코드 매각은 2026년 4월 무산됐다. 따라서 자산 매각으로 빚을 줄이는 경로가 막혀 있다. 이 시기 순차입금 감소는 운전자본과 환율 효과일 가능성이 있다. 그래서 FY2028 순금융비용을 기준 880억원으로 크게 낮추지 않았다.\",\n \"bestHorizonMonths\": 12,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 12, \"metric\": \"지배주주 EPS (KRW)\", \"metricPeriod\": \"FY2028 (NTM 2028-01~12)\", \"metricValue\": 10700, \"multiple\": 9.0, \"multipleBasis\": \"ANALYST_HYPOTHESIS. 9.0배 × 10,700원 = 96,300원이다. 이는 2027년 말 BPS 약 21만원의 약 0.45배다. KB가 경쟁사 코오롱인더에 PBR 0.4배를 적용한 것과 같은 수준의 저점 평가다. 회사의 역사적 forward P/E 범위는 확인하지 못했다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 2000, \"impliedPrice\": 96300, \"impliedTotalReturn\": -0.4625, \"assumptions\": \"FY2028 영업이익 1,900억원으로 본다. 원화 강세와 원료 가격 상승으로 타이어코드 마진이 줄고, 탄소섬유는 공급과잉으로 계속 적자다. 순금융비용 950억원, 영업외손실(JV 지분법 손실, 손상) 250억원, 세율 27%, 비지배지분 30억원을 가정해 지배순이익 약 480억원이다. 배당은 2,000원으로 줄어든다. 레버리지 때문에 영업이익이 24% 줄면 EPS는 51% 줄어든다.\"},\n  {\"name\": \"base\", \"horizonMonths\": 12, \"metric\": \"지배주주 EPS (KRW)\", \"metricPeriod\": \"FY2028 (NTM 2028-01~12)\", \"metricValue\": 22000, \"multiple\": 9.0, \"multipleBasis\": \"ANALYST_HYPOTHESIS. 현재 NTM 배수 9.24배보다 약간 낮다. 그래서 배수 확대가 기준 수익에 기여하지 않는다. 198,000원은 2027년 말 BPS 약 21만원의 약 0.94배로, ROE 약 10% 수준과 맞는다. KB가 장기 ROE 10.0%를 쓰고 iM이 PBR 1.0배를 목표로 한 것과도 같은 범위다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 2500, \"impliedPrice\": 198000, \"impliedTotalReturn\": 0.0962, \"assumptions\": \"FY2028 영업이익 2,500억원으로 본다. 타이어코드는 판가 전가로 분기 약 550억원을 유지한다. 탄소섬유는 2027년 하반기 소폭 흑자로 돌아서고, 아라미드는 적자 폭을 줄인다. 순금융비용 880억원, 영업외손실 200억원, 세율 27%, 비지배지분 50억원을 가정해 지배순이익 약 987억원이다. 2026 사업연도 배당은 2,500원(2027년 4월 지급)이다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 12, \"metric\": \"지배주주 EPS (KRW)\", \"metricPeriod\": \"FY2028 (NTM 2028-01~12)\", \"metricValue\": 33350, \"multiple\": 9.5, \"multipleBasis\": \"ANALYST_HYPOTHESIS. 9.5배는 현재보다 약간 높다. 316,800원은 BPS 약 1.4배로, ROE 15% 내외와 맞는다. 2026년 4월 고점 277,500원보다 높다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 3000, \"impliedPrice\": 316825, \"impliedTotalReturn\": 0.7486, \"assumptions\": \"FY2028 영업이익 3,000억원으로 본다. 탄소섬유 21,500t이 가동되고 부문 이익이 iM 경로(기타 부문 600억원대)를 따른다. 타이어코드 마진도 개선된다. 순금융비용 800억원, 영업외손실 100억원, 세율 26%, 비지배지분 60억원을 가정해 지배순이익 약 1,494억원이다. 배당은 3,000원이다.\"}\n ],\n \"horizonView\": {\n  \"6\": \"2026년 4분기와 2027년 1분기 실적이 주가를 움직인다. 확인할 것은 타이어코드 판가 인상 반영(4분기 영업이익 575억원 전후, KB)과 탄소섬유 적자 여부다. 6개월로는 탄소섬유 경로를 확인하기에 짧고, 10월 저점 이후 반등분이 되돌려질 위험이 있다.\",\n  \"12\": \"기준 기간이다. FY2028 이익이 보이기 시작하는 시점이다. 기준 시나리오 +9.6%로, ETF 가정 8%와 비슷하다. 하방은 −46%로 비대칭이 크다.\",\n  \"24\": \"탄소섬유 21,500t 가동과 울산 음극재 JV 1단계(2028년 1분기)가 실제 이익과 현금으로 바뀌는지 판정할 수 있는 기간이다. 순차입금이 2조원 아래로 내려오는지가 관건이다.\",\n  \"36\": \"음극재 투자(총 1조2,000억원)의 회수가 시작되는지에 달려 있다. 지금 공시로는 근거가 약하다.\",\n  \"60\": \"타이어코드 과점 현금흐름이 레버리지를 줄이는 데 쓰이면 주당가치가 오를 수 있다. 반대로 확장 투자가 계속되면 주주 현금은 낮게 유지된다. 지배구조(HS효성의 추가 지분 매입)도 변수다.\"\n },\n \"falsifiers\": [\n  {\"id\": \"F1_CONSOL_OP_Q\", \"metric\": \"분기 연결 영업이익\", \"comparator\": \"<\", \"threshold\": 45, \"unit\": \"십억원\", \"source\": \"DART 잠정실적 공시\", \"checkAt\": \"2027-02 (4Q26 잠정실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 51.6, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-30\"},\n  {\"id\": \"F2_NET_DEBT\", \"metric\": \"연결 순차입금\", \"comparator\": \">\", \"threshold\": 2600, \"unit\": \"십억원\", \"source\": \"DART 분기·사업보고서\", \"checkAt\": \"2027-03 (FY2026 사업보고서)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 2379.2, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-13\"},\n  {\"id\": \"F3_FINCOST_TO_OP\", \"metric\": \"분기 순금융비용 / 분기 영업이익\", \"comparator\": \">\", \"threshold\": 0.6, \"unit\": \"배\", \"source\": \"DART 분기보고서 손익계산서\", \"checkAt\": \"2027-03\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 0.45, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-13\"},\n  {\"id\": \"F4_TIRECORD_OP_Q\", \"metric\": \"타이어보강재 부문 분기 영업이익\", \"comparator\": \"<\", \"threshold\": 40, \"unit\": \"십억원\", \"source\": \"회사 IR 실적자료 (부문별)\", \"checkAt\": \"2027-02\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 49.7, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-02\"},\n  {\"id\": \"F5_OTHER_SEG_OP_Q\", \"metric\": \"기타 부문(탄소섬유·아라미드 등) 분기 영업이익\", \"comparator\": \"<\", \"threshold\": -10, \"unit\": \"십억원\", \"source\": \"회사 IR 실적자료 (부문별)\", \"checkAt\": \"2027-05 (1Q27)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 1.9, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-02\"}\n ],\n \"strengtheners\": [\n  \"4분기 타이어코드 판가 인상이 실제 마진으로 확인되는 경우. 확인 지표는 부문 영업이익 550억원 이상이다.\",\n  \"탄소섬유 부문이 분기 흑자를 공시하는 경우. KB가 전한 회사 목표는 2027년 중이다.\",\n  \"순차입금이 운전자본 효과가 아닌 FCF로 2조원 아래로 줄어드는 경우\",\n  \"대주주 HS효성이 추가로 지분을 매입하거나 주주환원 정책을 공시하는 경우\"\n ],\n \"risks\": [\n  \"레버리지: 순차입금 2조3,792억원은 시가총액 약 8,190억원의 2.9배다. 영업이익이 조금만 줄어도 EPS가 크게 줄어든다(2025년 영업이익 1,574억원에 순손실 216억원).\",\n  \"탄소섬유: 중국발 공급과잉으로 증설 물량이 손실을 키울 수 있다. 아라미드는 원료 가격 급등으로 적자다.\",\n  \"원화 강세: 수출 마진과 해외법인 자본 환산에 불리하다(3분기 자본 −814억원).\",\n  \"음극재 JV 등 신사업 투자: 지분법 손실, 추가 출자, 채무보증 부담이 생길 수 있다(GST 계열사 채무보증 전례가 있음).\",\n  \"스틸코드 매각 무산(2026년 4월)으로 자산 매각을 통한 디레버리징 경로가 막혔다.\",\n  \"10월 저점 이후 +32% 반등의 원인이 공시로 설명되지 않는다. 기대가 꺾이면 되돌림 위험이 있다.\"\n ],\n \"versusAlternatives\": \"KODEX 200 안의 이 회사 비중은 약 0.09%(lookThrough groupWeight 0.0009)로 사실상 없다. 직접 보유는 순수한 추가 노출이 된다. 기준 시나리오 +9.6%는 ETF 가정 약 8%보다 1~2%p 높을 뿐이다. 이 차이는 추정 오차(OP→순이익 전환율, 금리, 지분법 손실) 안에 있다. 반면 하방(−46%)은 레버리지 때문에 ETF보다 훨씬 깊다. 경쟁사 코오롱인더는 KB 기준 PBR 0.4배로 평가되고 재무 안정성이 낫다고 보도된다. 다만 아라미드 노출이 더 커서 이익 변동이 크다. 같은 업종 안에서 이 회사를 고를 논거는 타이어코드 과점 마진이다. 이것은 레버리지로 상쇄된다. 결론적으로 위험조정 기준에서 ETF 대안보다 낫다고 보기 어렵다.\",\n \"status\": \"PRICE_UNATTRACTIVE\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\"text\": \"DART 3분기보고서(rcpNo 20261113001399)에서 지배주주 순이익·자본과 비지배지분을 확인한다. 현재는 BPS 약 19.9만원을 자본총계 기준으로 쓰고 있다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"다음 재분석 전\"},\n  {\"text\": \"DART 3분기보고서에서 현금흐름표의 이자 지급 분류(영업활동/재무활동)와 순차입금 2조3,792억원(2차 보도 수치)을 확인한다\", \"type\": \"FACT_VERIFICATION\", \"by\": \"다음 재분석 전\"},\n  {\"text\": \"2025 사업연도 DPS 2,500원(집계 사이트 간 2,500원과 6,500원이 충돌)을 DART 배당결정 공시로 확인한다\", \"type\": \"FACT_VERIFICATION\", \"by\": \"다음 재분석 전\"},\n  {\"text\": \"탄소섬유 부문의 2027년 분기 흑자 전환\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-12\"},\n  {\"text\": \"4분기 타이어코드 판가 인상이 실적에 반영되는지\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-02\"}\n ],\n \"cluster\": \"KR 화학·산업소재 (자동차·타이어 수요 연동)\",\n \"horizon\": \"12M\",\n \"validUntil\": \"2027-02-28\",\n \"nextEvent\": {\"date\": \"2027-02 (추정, 날짜 미확인)\", \"event\": \"2026년 4분기 잠정실적 공시와 결산배당 결정\"},\n \"sources\": [\n  {\"title\": \"HS효성첨단소재, 원료 부담에 3분기 수익성 둔화…4분기 판가 인상 기대 (iM증권 리포트 인용)\", \"url\": \"https://www.thepowernews.co.kr/view.php?ud=202611021318462181de3f0aa1be_7\", \"publisher\": \"더파워뉴스\", \"published\": \"2026-11-02\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"지난해 1년 치 이익, 9개월 만에 넘었다...HS효성첨단소재의 만회\", \"url\": \"https://www.insight.co.kr/news/580068\", \"publisher\": \"인사이트\", \"published\": \"2026-11-01\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"음극재 진출 1년 HS효성···차입금 줄였지만 투자 재원 마련 과제\", \"url\": \"https://www.sisajournal-e.com/news/articleView.html?idxno=425032\", \"publisher\": \"시사저널e\", \"published\": \"2026-11-13\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"KB證 \\\"HS효성첨단소재, 탄소섬유가 실적 반등 좌우…목표가 하향\\\"\", \"url\": \"https://www.ajunews.com/view/20261201081611724\", \"publisher\": \"아주경제\", \"published\": \"2026-12-01\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"신영증권, HS효성첨단소재 매수 유지\", \"url\": \"https://www.vegannews.co.kr/news/article.html?no=415904\", \"publisher\": \"비건뉴스\", \"published\": \"2026-12-04\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"HS효성첨단소재 3분기 영업이익 516억원…전분기보다 33% 감소\", \"url\": \"https://www.vegannews.co.kr/news/article.html?no=398606\", \"publisher\": \"비건뉴스\", \"published\": \"2026-10-30\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"HS효성첨단소재 2026 3분기보고서 요약 (DART rcpNo 20261113001399 집계)\", \"url\": \"https://www.chickstockfi.com/stocks/298050/reports/2026-q3\", \"publisher\": \"치킨스탁\", \"published\": \"2026-11-13\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"HS효성첨단소재, 스틸코드 매각 불발·신사업 투자 부담…순차입 1조 '쑥'\", \"url\": \"https://m.news.nate.com/view/20260623n30003\", \"publisher\": \"네이트뉴스\", \"published\": \"2026-06-23\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"HS효성첨단소재 배당금 지급일·배당락일\", \"url\": \"https://etfshopping.com/stock/298050/dividend\", \"publisher\": \"etfshopping\", \"published\": \"미상\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"HS효성첨단소재(298050) 사업·실적·재무\", \"url\": \"https://bongstocks.com/s/298050\", \"publisher\": \"bongstocks\", \"published\": \"2026-12-09\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"[특징주] HS효성, 지주사 재평가 기대.. 10%대 '급등'\", \"url\": \"https://www.g-enews.com/article/Economy/2026/12/20261209094350587944093b5d4e_1\", \"publisher\": \"글로벌이코노믹\", \"published\": \"2026-12-09\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"코오롱인더스트리 3분기 영업이익 66% 상승\", \"url\": \"https://www.specialtimes.co.kr/news/articleView.html?idxno=484438\", \"publisher\": \"스페셜타임스\", \"published\": \"2026-11-11\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"코오롱인더 리포트 요약 (KB PBR 0.4배 등)\", \"url\": \"https://alphadistill.com/report/4189\", \"publisher\": \"alphadistill\", \"published\": \"2026-11-03\", \"accessed\": \"2026-12-10\", \"primary\": false}\n ],\n \"uncertainty\": \"1) DART 원문과 회사 IR 자료를 직접 읽지 못했다. 그래서 모든 숫자는 2차 원천이다. 2) 지배주주와 비지배 구분, 이자 지급의 현금흐름 분류, 감가상각비를 확인하지 못했다. EPS는 분석가의 추정이다. 영업이익 컨센서스(KB, iM)에 금융비용 920억원/880억원, 영업외손실 200억원, 세율 27%를 가정해 계산했다. 회사의 OP→순이익 전환율 이력은 2024년 23%, 2026년 1~9월 42%로 변동이 크다. 그래서 EPS 오차는 ±30%에 이른다. 3) DPS는 집계 사이트 간에 2,500원과 6,500원이 충돌한다. 2,500원을 채택했고 전년 대비 −61.5% 기록과 일치한다. 4) 회사의 역사적 forward P/E 범위를 확인하지 못했다. 배수는 PBR·ROE 정합성으로만 근거를 댔다. 5) 패킷의 정량값(OCF/P 0.305, 12-1 −29%)은 종가 165,000원 기준이다. 현재가 182,900원 기준 OCF/P는 약 0.275다. 6) 10월 저점 이후 반등의 원인을 공시로 확인하지 못했다. 7) KODEX 200의 8% 수익은 가정이다. 8) 음극재 JV에 대한 회사의 출자액과 지분법 영향을 확인하지 못했다.\",\n \"changesVsPrior\": \"이전 분석은 없다(priorThesis null, 이전 결정은 GROUP_ONLY). 이번이 첫 분석이다. 정량 경로의 저평가와 수익성 순위가 레버리지 때문에 과장돼 있다고 판단해 PRICE_UNATTRACTIVE로 정했다.\",\n \"discovery\": {\"routes\": [\"KR_VALUE\", \"KR_PROFITABILITY\", \"KR_EARNINGS_CHANGE\", \"KR_CONTRARIAN\"], \"whyDiscovered\": \"OCF/P 0.305(업종 백분위 95%)는 TTM 영업현금흐름 약 2,250억원을 시가총액 7,392억원(종가 165,000원)으로 나눈 값이다. 그런데 기업가치(EV)는 순차입금 2조3,792억원을 더해 약 3.2조원이다. OCF/EV는 약 7%에 그친다. OCF의 약 86%는 설비투자에 흡수된다(2026년 1~9월). 이자 지급이 OCF 밖에 분류돼 있다면 주주 몫은 더 줄어든다. 즉 높은 OCF/P는 레버리지와 재투자를 반영하지 않아 생긴 착시가 크다. OP/BE 0.217은 TTM 영업이익 약 1,938억원을 자본총계 8,932억원으로 나눈 값이다. 자본이 얇아서 부풀려진 값이다. 실제 ROE는 0.085이고, 총자산 대비 영업이익은 약 4.9%다. opChangeToPrice 0.069는 2025년 3분기 저점(영업이익 193억원)에서 2026년 2분기 776억원으로 오른 경상적 회복을 반영한다(판가 인상, 일회성 아님). 다만 3분기에 다시 33% 줄었다. KR_CONTRARIAN 경로는 12-1 수익률 −29%를 반영한다. 이는 4월 고점 277,500원에서 하락한 것이다. 이 하락은 탄소섬유 공급과잉과 3분기 마진 둔화, 그리고 뒤이은 증권사 목표가 하향(11/02, 11/30)보다 먼저 일어났다.\"},\n \"knowledgeApplied\": [\n  {\"id\": \"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"codex PRICE_REQUIRED_OPERATING_CASH에 따라 피할 수 없는 재투자와 금융비용을 차감했다. 그러자 OCF/P 0.305는 주주 FCF 기준 약 4.4%(연환산 363억원/시가총액 8,190억원)로 줄었다. 그래서 OCF/P 대신 이자 차감 후 지배주주 EPS를 기준 지표로 바꿨다. 이 회사는 scope의 '현금을 재투자가 흡수하는 가치 함정' 실패 조건에 가깝다. 업종 내 가치 순위(indPct 0.95)는 #406이 효과 없다고 본 업종 내 선택에 해당한다. 그래서 매수 근거로 쓰지 않았다. 현재 가격의 요구치는 currentImplied에 적었다(NTM P/E 9.24배).\"},\n  {\"id\": \"PROFITABILITY_LEVEL_AND_PERSISTENCE\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"OP/BE 21.7%는 레버리지로 부풀려졌다. 실제 ROE는 8.5%이고 OP/총자산은 약 4.9%다. 그래서 수익성 우위 판단을 낮췄다. 체인을 '계약/물량 → 매출 → 마진 → 현금 → 주주' 순서로 점검했다. 타이어코드는 마진 단계까지만 확인된다. 탄소섬유는 미검증이다. 현금이 주주에게 가는 단계는 금융비용(영업이익의 45%)과 설비투자에서 막힌다. 체인이 검증되지 않았으므로 비중 등급을 full로 둘 수 없다.\"},\n  {\"id\": \"PRICE_MOMENTUM_12_1\", \"effect\": \"NOT_DECISIVE\", \"how\": \"이 회사는 시가총액 약 0.8조원이다. 연구 scope(대형주, 시가가중)를 벗어나므로 신호로 쓰지 않았다. 대신 반대 증거로 진단했다. 4월부터 10월까지의 하락은 이후 공시된 3분기 마진 둔화와 목표가 하향(270k→200k/220k)보다 먼저 일어났다. 즉 가격이 정보를 선행했다. 10월 이후 +32% 반등은 공시로 설명되지 않아 리스크로 적었다.\"},\n  {\"id\": \"STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"과거 중앙값 마진으로 상한을 두지 않았다. 정점과 새 수준을 가르는 관측값을 정했다. 탄소섬유 생산능력(16.5→21.5kt)이 공급과잉 속에서 흑자로 이어지는지(F5), 타이어코드 판가 전가가 되는지(F4)다. 회사 목표나 증권사의 낙관 경로(iM 기타 부문 630억원)를 기준 시나리오로 쓰지 않았다. 기준은 영업이익 2,500억원으로, KB와 iM 사이의 보수 쪽이다. iM 경로는 bull로 옮겼다.\"},\n  {\"id\": \"INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION\", \"effect\": \"CONFIRMED\", \"how\": \"발견 근거는 화학 업종 안에서의 백분위(OCF/P indPct 0.95, OP/BE 0.88)뿐이다. 이는 #406이 효과가 0에 가깝다고 본 업종 내 선택에 해당한다. 화학 업종을 비중 확대할 공급·수요 논거(중국 증설, 아라미드 원료)도 없다. 그래서 PRICE_UNATTRACTIVE 판단을 지지한다.\"},\n  {\"id\": \"SCENARIO_VALUATION_BY_AGENT\", \"effect\": \"CONFIRMED\", \"how\": \"기준 시나리오는 배수를 9.24배에서 9.0배로 약간 낮춘다. 그래서 수익(+9.6%)은 모두 EPS 성장과 배당에서 나온다. 배수 확대에 기대는 부분은 없다. 공개 사실 3건(지배주주 구분, 이자 분류, DPS)이 확인되지 않아 비중을 정하기 어렵다. 기준 수익이 ETF 허들을 넘는 폭(1~2%p)이 하방에 비해 작아 비중 0이 타당하다.\"}\n ],\n \"valueWithoutRerating\": \"오늘의 NTM P/E 9.24배를 유지하고 FY2028 EPS 22,000원을 적용하면 203,300원이다. 배당 2,500원을 더하면 12개월 총수익 약 +12.5%다. ETF 가정 8%보다 약 4.5%p 높다. 그러나 이 계산은 두 가지를 모두 전제한다. FY2027 EPS 19,800원(현재 가격이 요구하는 수준)이 달성돼야 하고, 2028년에 11%가 더 성장해야 한다. 회사의 OP→순이익 전환율 이력(2024년 23%, 2025년 적자)을 보면 이 EPS 경로는 불확실하다. EPS가 10% 미달하면 우위가 사라진다. 따라서 배수 확대가 없을 때의 매력은 얇다.\",\n \"peerComparison\": \"코오롱인더(120110)와 비교했다. 같은 업종에서 타이어코드와 아라미드를 한다. 2026년 3분기 영업이익은 코오롱인더 402억원(매출 1조2,747억원, 마진 3.2%, 순이익은 적자 전환), 효성첨단소재 516억원(매출 8,998억원, 마진 5.7%, 순이익 164억원)이다. 영업 마진은 효성이 우위다. PET 타이어코드 점유율이 약 50%이고 아라미드 노출이 작기 때문이다. PBR는 코오롱인더가 KB 기준 0.4배 수준이고, 효성첨단소재는 약 0.92배다. 효성의 높은 마진은 이미 2배 넘는 PBR에 반영돼 있다. 게다가 효성은 순차입금이 시가총액의 2.9배이고 부채비율 343.8%다. 코오롱인더는 재무 안정성이 유지된다고 보도된다(순차입금 수치는 미확인). 그래서 같은 업황 충격에 효성의 주당 이익이 더 크게 흔들린다. 결론적으로 영업 품질은 효성이 낫고, 주주 입장의 위험조정 가치는 코오롱인더 대비 우위가 불분명하다.\"\n}\n\n=== REPAIR ROUND ===\n{\n \"ticker\": \"298050.KS\",\n \"name\": \"HS효성첨단소재\",\n \"asOf\": \"2026-12-10\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-10\", \"close\": 182900, \"currency\": \"KRW\"},\n \"industryMethod\": \"GENERIC로 받았고, 화학·산업소재에 맞게 적용했다. 기준 지표는 지배주주 forward EPS와 P/E다. 순차입금이 시가총액의 약 2.9배이므로 이자를 뺀 주당 이익을 쓴다. 영업이익이나 OCF에 지분 배수를 곱하면 레버리지를 무시하게 되므로 쓰지 않는다. EPS가 이자 차감 후 값이므로 순현금/주는 따로 더하지 않는다(null). 같은 현금이 두 번 들어가지 않는다. 보조 지표로 PBR와 ROE, 그리고 OCF에서 설비투자를 뺀 주주 현금을 함께 본다.\",\n \"mechanism\": \"매출의 약 58%가 타이어보강재(PET·나일론 타이어코드, 스틸코드)다. 글로벌 PET 타이어코드 점유율은 약 50%로 1위다(iM증권). 이익은 판가와 원료(PTA·MEG 등) 가격 차이, 원/달러 환율, 글로벌 타이어 생산량으로 정해진다. 나머지 사업은 탄소섬유, 아라미드, 산업용 원사, 인테리어 소재다. 이 중 탄소섬유와 아라미드가 전체 이익의 변동 폭을 정한다. 2026년 3분기 이 부문의 영업이익은 19억원으로, 전분기보다 85% 줄었다.\",\n \"chain\": \"타이어코드: 원료 상승분을 판가에 전가한다. 4분기 판가 인상이 예고됐고, 4분기 타이어코드 영업이익은 568억원으로 추정된다(iM 추정치). 이것이 매출과 마진으로 이어지고, 연결 영업이익은 2026년 약 2,210~2,246억원, 2027년 2,406~2,573억원으로 예상된다. 탄소섬유: 생산능력이 2026년 4분기 16,500t, 2027년 19,000t, 2028년 21,500t으로 늘어난다(전주 유휴설비 재가동과 베트남 증설). 회사는 2027년 중 분기 흑자 전환을 목표로 한다(KB). 그러나 중국발 공급과잉이 이 목표의 반대 요인이다. 주주에게 오는 현금: 2026년 1~9월 OCF는 1,979억원이고, 유·무형자산 순투자는 1,707억원이다. 차액 272억원만 남는다. 분기 순금융비용 233억원은 영업이익의 45%를 흡수한다. 그래서 영업이익 개선이 주주 몫으로 전환되는 비율이 낮다. 2026년 1~9월 연결 순이익은 683억원으로, 영업이익의 42%다.\",\n \"industryStructure\": \"PET 타이어코드는 사실상 과점이다. 효성이 약 50%를 차지하고 코오롱인더, 중국 업체들이 뒤를 잇는다. 고객이 소수의 글로벌 타이어사이고 장기 공급 관계라서, 판가 전가는 분기 시차를 두고 이루어진다. 탄소섬유는 중국 업체의 대규모 증설로 공급과잉 상태다. 회사는 후발 주자이고 가격 협상력이 약하다. 아라미드는 원료(PPD, 황산) 가격 급등으로 업계 전반이 적자다. 2026년 3분기 코오롱인더도 아라미드에서 적자를 냈다.\",\n \"structuralVsCyclical\": \"타이어코드 이익은 구조적으로 안정적이다(과점과 교체용 타이어 수요). 다만 원료 가격과 환율에 따라 분기 변동이 크다. 탄소섬유와 아라미드는 경기와 공급 사이클을 크게 탄다. 지금은 공급과잉 국면이다. 탄소섬유 흑자 전환은 구조적 변화(새 수준)가 아니라 증설 물량과 원가 절감에 의존하는 미검증 경로다. 레버리지도 구조적이다. 순차입금은 2021년 말 1조5,087억원에서 2026년 9월 말 2조3,792억원으로 늘었다. 그래서 같은 영업 사이클이어도 주당 이익의 변동은 증폭된다.\",\n \"currentState\": \"2026년 3분기(잠정, 10/30 공시): 매출 8,998억원(전년 대비 +12.3%), 영업이익 516억원(전분기 대비 -33.5%, 컨센서스 529억원에 부합), 순이익 164억원. 2026년 1~9월 누적: 매출 2조6,815억원, 영업이익 1,636억원, 순이익 683억원. 9월 말 재무상태(11/13 분기보고서 기준, 2차 집계): 자본총계 8,932억원, 부채비율 343.8%, 순차입금 2조3,792억원(주당 약 53.1만원). 3분기에는 환율 영향으로 자본이 814억원 줄었다. 주가는 4/29 고점 277,500원에서 10/27 138,900원까지 떨어졌다. 이후 12/10 182,900원으로 32% 반등했다. 같은 기간 증권사들은 목표가를 낮췄다(iM 27만→20만원, 11/02; KB 27만→22만원, 11/30; 신영 22만원 유지, 12/03). 반등을 설명하는 회사 고유의 공시는 찾지 못했다. 같은 시기 지주사 HS효성에 지주사 재평가 기대가 있었다(12/09 장중 10%대 상승).\",\n \"shareholderCash\": {\"metric\": \"OCF − 유·무형자산 순투자 (2026년 1~9월 연환산)\", \"annualValue\": 36.3, \"unit\": \"십억원(KRW bn), 주당 약 8,100원\", \"basis\": \"2026년 1~9월 OCF 1,979억원 − 순투자 1,707억원 = 272억원이다. 이를 ×4/3 하면 약 363억원이다. 이자 지급액이 OCF 안에 있는지 재무활동으로 분류되는지는 확인하지 못했다. 재무활동으로 분류돼 있다면 주주 현금은 이보다 적다. 2025 사업연도 결산배당은 주당 2,500원(총 약 112억원, 2026/04/02 지급)으로 가정했다. 이 값은 공개일을 확인할 수 없는 배당 집계 사이트에서 왔고, 다른 집계 사이트는 6,500원으로 표기한다. 그래서 sources에 넣지 않았다. DART 배당결정 공시로 확인하지 못했다(conditions 참조).\"},\n \"currentImplied\": {\"metric\": \"지배주주 EPS (NTM)\", \"metricPeriod\": \"FY2027\", \"metricValue\": 19800, \"impliedMultiple\": 9.24,\n   \"requiredToMatchEtf\": \"대안 KODEX 200의 12개월 총수익을 약 8%로 가정했다(ANALYST_HYPOTHESIS: KOSPI200 이익 성장에 배당 약 2%를 더하고, 배수 변화는 없다고 봄). 이 수익을 따라가려면 2027년 말 주가가 약 195,000원이어야 한다(182,900×1.08 − 배당 2,500). 현재 배수 9.24배를 유지하면 FY2028 EPS 약 21,100원(지배순이익 약 946억원)이 필요하다. 배수가 9.0배면 약 21,700원이 필요하다. 이는 FY2028 영업이익 약 2,450억~2,500억원, 순금융비용 880억원 이하, 영업외손실(음극재 JV 지분법 손실 등) 200억원 이내를 뜻한다. 탄소섬유가 2027년 중 흑자 전환하고, 타이어코드 분기 영업이익이 500억원대에서 유지돼야 한다.\"},\n \"priceRequires\": \"현재 가격 182,900원은 FY2027 지배주주 EPS 약 19,800원(추정치)의 9.2배다. 2026년 9월 말 자본총계 기준 PBR은 약 0.92배다. EPS 19,800원은 다음을 가정한다: 영업이익 2,406억원(KB), 순금융비용 920억원, 기타 영업외손실 200억원, 실효세율 27%, 비지배지분 약 50억원. 이를 계산하면 지배순이익 약 889억원이다. 회사의 OP→순이익 전환율은 2024년 23%(영업이익 2,197억원, 순이익 498억원), 2025년은 적자였고, 2026년 1~9월 42%다. 이 이력에 비추면 이 추정은 낙관적인 편이다. 후행 기준으로 보면 TTM 순이익은 약 387억원(2026년 1~9월 683억원 + 2025년 4분기 −296억원)이다. TTM P/E는 약 21배다.\",\n \"expectationGap\": \"시장 추정치는 크게 갈린다. iM은 2027년 기타 부문(탄소섬유·아라미드) 영업이익을 176억원→630억원으로 보고 연결 영업이익 2,573억원을 제시한다. KB는 2,406억원이다. 차이의 대부분은 탄소섬유 흑자 전환의 크기다. 주가는 10월 저점 이후 32% 올랐다. 같은 기간 추정치와 목표가는 내려갔다. 그래서 반등분에는 새 이익 정보가 아닌 기대가 상당 부분 들어 있다. 기준 시나리오에서 보는 갭은 작다. 시장 컨센서스보다 낫다고 볼 근거를 찾지 못했다.\",\n \"cyclePosition\": \"MID\",\n \"dilutionAndReinvestment\": \"전환증권과 주식보상은 확인하지 못했다. 발행주식 4,479,948주를 그대로 쓴다. 재투자 부담은 크다. 2026년 1~9월 순투자 1,707억원은 OCF의 86%다. 탄소섬유 증설은 16,500t에서 21,500t으로 이어진다. 울산 실리콘 음극재 JV(HS효성에너지솔루션코리아)는 2030년까지 총 1조2,000억원을 투자하고, 1단계는 3,000억원이며 2028년 1분기 완공 목표다. 회사의 출자 몫은 확인하지 못했다. 스틸코드 매각은 2026년 4월 무산됐다. 따라서 자산 매각으로 빚을 줄이는 경로가 막혀 있다. 이 시기 순차입금 감소는 운전자본과 환율 효과일 가능성이 있다. 그래서 FY2028 순금융비용을 기준 880억원으로 크게 낮추지 않았다.\",\n \"bestHorizonMonths\": 12,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 12, \"metric\": \"지배주주 EPS (KRW)\", \"metricPeriod\": \"FY2028 (NTM 2028-01~12)\", \"metricValue\": 10700, \"multiple\": 9.0, \"multipleBasis\": \"ANALYST_HYPOTHESIS. 9.0배 × 10,700원 = 96,300원이다. 이는 2027년 말 BPS 약 21만원의 약 0.45배다. KB가 경쟁사 코오롱인더에 PBR 0.4배를 적용한 것과 같은 수준의 저점 평가다. 회사의 역사적 forward P/E 범위는 확인하지 못했다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 2000, \"impliedPrice\": 96300, \"impliedTotalReturn\": -0.4625, \"assumptions\": \"FY2028 영업이익 1,900억원으로 본다. 원화 강세와 원료 가격 상승으로 타이어코드 마진이 줄고, 탄소섬유는 공급과잉으로 계속 적자다. 순금융비용 950억원, 영업외손실(JV 지분법 손실, 손상) 250억원, 세율 27%, 비지배지분 30억원을 가정해 지배순이익 약 480억원이다. 배당은 2,000원으로 줄어든다. 레버리지 때문에 영업이익이 24% 줄면 EPS는 51% 줄어든다.\"},\n  {\"name\": \"base\", \"horizonMonths\": 12, \"metric\": \"지배주주 EPS (KRW)\", \"metricPeriod\": \"FY2028 (NTM 2028-01~12)\", \"metricValue\": 22000, \"multiple\": 9.0, \"multipleBasis\": \"ANALYST_HYPOTHESIS. 현재 NTM 배수 9.24배보다 약간 낮다. 그래서 배수 확대가 기준 수익에 기여하지 않는다. 198,000원은 2027년 말 BPS 약 21만원의 약 0.94배로, ROE 약 10% 수준과 맞는다. KB가 장기 ROE 10.0%를 쓰고 iM이 PBR 1.0배를 목표로 한 것과도 같은 범위다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 2500, \"impliedPrice\": 198000, \"impliedTotalReturn\": 0.0962, \"assumptions\": \"FY2028 영업이익 2,500억원으로 본다. 타이어코드는 판가 전가로 분기 약 550억원을 유지한다. 탄소섬유는 2027년 하반기 소폭 흑자로 돌아서고, 아라미드는 적자 폭을 줄인다. 순금융비용 880억원, 영업외손실 200억원, 세율 27%, 비지배지분 50억원을 가정해 지배순이익 약 987억원이다. 2026 사업연도 배당은 2,500원(2027년 4월 지급, 직전 연도 DPS 가정 유지)이다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 12, \"metric\": \"지배주주 EPS (KRW)\", \"metricPeriod\": \"FY2028 (NTM 2028-01~12)\", \"metricValue\": 33350, \"multiple\": 9.5, \"multipleBasis\": \"ANALYST_HYPOTHESIS. 9.5배는 현재보다 약간 높다. 316,800원은 BPS 약 1.4배로, ROE 15% 내외와 맞는다. 2026년 4월 고점 277,500원보다 높다.\", \"netCashPerShare\": null, \"cumulativeDistributionsPerShare\": 3000, \"impliedPrice\": 316825, \"impliedTotalReturn\": 0.7486, \"assumptions\": \"FY2028 영업이익 3,000억원으로 본다. 탄소섬유 21,500t이 가동되고 부문 이익이 iM 경로(기타 부문 600억원대)를 따른다. 타이어코드 마진도 개선된다. 순금융비용 800억원, 영업외손실 100억원, 세율 26%, 비지배지분 60억원을 가정해 지배순이익 약 1,494억원이다. 배당은 3,000원이다.\"}\n ],\n \"horizonView\": {\n  \"6\": \"2026년 4분기와 2027년 1분기 실적이 주가를 움직인다. 확인할 것은 타이어코드 판가 인상 반영(4분기 영업이익 575억원 전후, KB)과 탄소섬유 적자 여부다. 6개월로는 탄소섬유 경로를 확인하기에 짧고, 10월 저점 이후 반등분이 되돌려질 위험이 있다.\",\n  \"12\": \"기준 기간이다. FY2028 이익이 보이기 시작하는 시점이다. 기준 시나리오 +9.6%로, ETF 가정 8%와 비슷하다. 하방은 −46%로 비대칭이 크다.\",\n  \"24\": \"탄소섬유 21,500t 가동과 울산 음극재 JV 1단계(2028년 1분기)가 실제 이익과 현금으로 바뀌는지 판정할 수 있는 기간이다. 순차입금이 2조원 아래로 내려오는지가 관건이다.\",\n  \"36\": \"음극재 투자(총 1조2,000억원)의 회수가 시작되는지에 달려 있다. 지금 공시로는 근거가 약하다.\",\n  \"60\": \"타이어코드 과점 현금흐름이 레버리지를 줄이는 데 쓰이면 주당가치가 오를 수 있다. 반대로 확장 투자가 계속되면 주주 현금은 낮게 유지된다. 지배구조(HS효성의 추가 지분 매입)도 변수다.\"\n },\n \"falsifiers\": [\n  {\"id\": \"F1_CONSOL_OP_Q\", \"metric\": \"분기 연결 영업이익\", \"comparator\": \"<\", \"threshold\": 45, \"unit\": \"십억원\", \"source\": \"DART 잠정실적 공시\", \"checkAt\": \"2027-02 (4Q26 잠정실적)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 51.6, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-30\"},\n  {\"id\": \"F2_NET_DEBT\", \"metric\": \"연결 순차입금\", \"comparator\": \">\", \"threshold\": 2600, \"unit\": \"십억원\", \"source\": \"DART 분기·사업보고서\", \"checkAt\": \"2027-03 (FY2026 사업보고서)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 2379.2, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-13\"},\n  {\"id\": \"F3_FINCOST_TO_OP\", \"metric\": \"분기 순금융비용 / 분기 영업이익\", \"comparator\": \">\", \"threshold\": 0.6, \"unit\": \"배\", \"source\": \"DART 분기보고서 손익계산서\", \"checkAt\": \"2027-03\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 0.45, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-13\"},\n  {\"id\": \"F4_TIRECORD_OP_Q\", \"metric\": \"타이어보강재 부문 분기 영업이익\", \"comparator\": \"<\", \"threshold\": 40, \"unit\": \"십억원\", \"source\": \"회사 IR 실적자료 (부문별)\", \"checkAt\": \"2027-02\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 49.7, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-02\"},\n  {\"id\": \"F5_OTHER_SEG_OP_Q\", \"metric\": \"기타 부문(탄소섬유·아라미드 등) 분기 영업이익\", \"comparator\": \"<\", \"threshold\": -10, \"unit\": \"십억원\", \"source\": \"회사 IR 실적자료 (부문별)\", \"checkAt\": \"2027-05 (1Q27)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 1.9, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-11-02\"}\n ],\n \"strengtheners\": [\n  \"4분기 타이어코드 판가 인상이 실제 마진으로 확인되는 경우. 확인 지표는 부문 영업이익 550억원 이상이다.\",\n  \"탄소섬유 부문이 분기 흑자를 공시하는 경우. KB가 전한 회사 목표는 2027년 중이다.\",\n  \"순차입금이 운전자본 효과가 아닌 FCF로 2조원 아래로 줄어드는 경우\",\n  \"대주주 HS효성이 추가로 지분을 매입하거나 주주환원 정책을 공시하는 경우\"\n ],\n \"risks\": [\n  \"레버리지: 순차입금 2조3,792억원은 시가총액 약 8,190억원의 2.9배다. 영업이익이 조금만 줄어도 EPS가 크게 줄어든다(2025년 영업이익 1,574억원에 순손실 216억원).\",\n  \"탄소섬유: 중국발 공급과잉으로 증설 물량이 손실을 키울 수 있다. 아라미드는 원료 가격 급등으로 적자다.\",\n  \"원화 강세: 수출 마진과 해외법인 자본 환산에 불리하다(3분기 자본 −814억원).\",\n  \"음극재 JV 등 신사업 투자: 지분법 손실, 추가 출자, 채무보증 부담이 생길 수 있다(GST 계열사 채무보증 전례가 있음).\",\n  \"스틸코드 매각 무산(2026년 4월)으로 자산 매각을 통한 디레버리징 경로가 막혔다.\",\n  \"10월 저점 이후 +32% 반등의 원인이 공시로 설명되지 않는다. 기대가 꺾이면 되돌림 위험이 있다.\"\n ],\n \"versusAlternatives\": \"KODEX 200 안의 이 회사 비중은 약 0.09%(lookThrough groupWeight 0.0009)로 사실상 없다. 직접 보유는 순수한 추가 노출이 된다. 기준 시나리오 +9.6%는 ETF 가정 약 8%보다 1~2%p 높을 뿐이다. 이 차이는 추정 오차(OP→순이익 전환율, 금리, 지분법 손실) 안에 있다. 반면 하방(−46%)은 레버리지 때문에 ETF보다 훨씬 깊다. 경쟁사 코오롱인더는 KB 기준 PBR 0.4배로 평가되고 재무 안정성이 낫다고 보도된다. 다만 아라미드 노출이 더 커서 이익 변동이 크다. 같은 업종 안에서 이 회사를 고를 논거는 타이어코드 과점 마진이다. 이것은 레버리지로 상쇄된다. 결론적으로 위험조정 기준에서 ETF 대안보다 낫다고 보기 어렵다.\",\n \"status\": \"PRICE_UNATTRACTIVE\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\"text\": \"DART 3분기보고서(rcpNo 20261113001399)에서 지배주주 순이익·자본과 비지배지분을 확인한다. 현재는 BPS 약 19.9만원을 자본총계 기준으로 쓰고 있다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"다음 재분석 전\"},\n  {\"text\": \"DART 3분기보고서에서 현금흐름표의 이자 지급 분류(영업활동/재무활동)와 순차입금 2조3,792억원(2차 보도 수치)을 확인한다\", \"type\": \"FACT_VERIFICATION\", \"by\": \"다음 재분석 전\"},\n  {\"text\": \"2025 사업연도 DPS를 DART '현금·현물배당 결정' 공시로 확인한다. 공개일이 확인되지 않는 집계 사이트들이 2,500원과 6,500원으로 서로 다르게 표기한다. 이번 분석에서 검색했지만 원문 공시를 찾지 못했다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"다음 재분석 전\"},\n  {\"text\": \"탄소섬유 부문의 2027년 분기 흑자 전환\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-12\"},\n  {\"text\": \"4분기 타이어코드 판가 인상이 실적에 반영되는지\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-02\"}\n ],\n \"cluster\": \"KR 화학·산업소재 (자동차·타이어 수요 연동)\",\n \"horizon\": \"12M\",\n \"validUntil\": \"2027-02-28\",\n \"nextEvent\": {\"date\": \"2027-02 (추정, 날짜 미확인)\", \"event\": \"2026년 4분기 잠정실적 공시와 결산배당 결정\"},\n \"sources\": [\n  {\"title\": \"HS효성첨단소재, 원료 부담에 3분기 수익성 둔화…4분기 판가 인상 기대 (iM증권 리포트 인용)\", \"url\": \"https://www.thepowernews.co.kr/view.php?ud=202611021318462181de3f0aa1be_7\", \"publisher\": \"더파워뉴스\", \"published\": \"2026-11-02\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"지난해 1년 치 이익, 9개월 만에 넘었다...HS효성첨단소재의 만회\", \"url\": \"https://www.insight.co.kr/news/580068\", \"publisher\": \"인사이트\", \"published\": \"2026-11-01\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"음극재 진출 1년 HS효성···차입금 줄였지만 투자 재원 마련 과제\", \"url\": \"https://www.sisajournal-e.com/news/articleView.html?idxno=425032\", \"publisher\": \"시사저널e\", \"published\": \"2026-11-13\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"KB證 \\\"HS효성첨단소재, 탄소섬유가 실적 반등 좌우…목표가 하향\\\"\", \"url\": \"https://www.ajunews.com/view/20261201081611724\", \"publisher\": \"아주경제\", \"published\": \"2026-12-01\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"신영증권, HS효성첨단소재 매수 유지\", \"url\": \"https://www.vegannews.co.kr/news/article.html?no=415904\", \"publisher\": \"비건뉴스\", \"published\": \"2026-12-04\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"HS효성첨단소재 3분기 영업이익 516억원…전분기보다 33% 감소\", \"url\": \"https://www.vegannews.co.kr/news/article.html?no=398606\", \"publisher\": \"비건뉴스\", \"published\": \"2026-10-30\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"HS효성첨단소재 2026 3분기보고서 요약 (DART rcpNo 20261113001399 집계)\", \"url\": \"https://www.chickstockfi.com/stocks/298050/reports/2026-q3\", \"publisher\": \"치킨스탁\", \"published\": \"2026-11-13\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"HS효성첨단소재, 스틸코드 매각 불발·신사업 투자 부담…순차입 1조 '쑥'\", \"url\": \"https://m.news.nate.com/view/20260623n30003\", \"publisher\": \"네이트뉴스\", \"published\": \"2026-06-23\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"HS효성첨단소재(298050) 사업·실적·재무\", \"url\": \"https://bongstocks.com/s/298050\", \"publisher\": \"bongstocks\", \"published\": \"2026-12-09\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"[특징주] HS효성, 지주사 재평가 기대.. 10%대 '급등'\", \"url\": \"https://www.g-enews.com/article/Economy/2026/12/20261209094350587944093b5d4e_1\", \"publisher\": \"글로벌이코노믹\", \"published\": \"2026-12-09\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"코오롱인더스트리 3분기 영업이익 66% 상승\", \"url\": \"https://www.specialtimes.co.kr/news/articleView.html?idxno=484438\", \"publisher\": \"스페셜타임스\", \"published\": \"2026-11-11\", \"accessed\": \"2026-12-10\", \"primary\": false},\n  {\"title\": \"코오롱인더 리포트 요약 (KB PBR 0.4배 등)\", \"url\": \"https://alphadistill.com/report/4189\", \"publisher\": \"alphadistill\", \"published\": \"2026-11-03\", \"accessed\": \"2026-12-10\", \"primary\": false}\n ],\n \"uncertainty\": \"1) DART 원문과 회사 IR 자료를 직접 읽지 못했다. 그래서 모든 숫자는 2차 원천이다. 2) 지배주주와 비지배 구분, 이자 지급의 현금흐름 분류, 감가상각비를 확인하지 못했다. EPS는 분석가의 추정이다. 영업이익 컨센서스(KB, iM)에 금융비용 920억원/880억원, 영업외손실 200억원, 세율 27%를 가정해 계산했다. 회사의 OP→순이익 전환율 이력은 2024년 23%, 2026년 1~9월 42%로 변동이 크다. 그래서 EPS 오차는 ±30%에 이른다. 3) 2025 사업연도 DPS는 확인하지 못했다. 공개일을 확인할 수 없는 집계 사이트들이 2,500원과 6,500원으로 서로 다르게 표기하므로 원천으로 인용하지 않았다. 시나리오에서는 2,500원을 가정했다. 6,500원이 맞다면 기준·강세 분배금과 수익률이 약 2%p 올라간다. 다만 그래도 판단은 바뀌지 않는다. 4) 회사의 역사적 forward P/E 범위를 확인하지 못했다. 배수는 PBR·ROE 정합성으로만 근거를 댔다. 5) 패킷의 정량값(OCF/P 0.305, 12-1 −29%)은 종가 165,000원 기준이다. 현재가 182,900원 기준 OCF/P는 약 0.275다. 6) 10월 저점 이후 반등의 원인을 공시로 확인하지 못했다. 7) KODEX 200의 8% 수익은 가정이다. 8) 음극재 JV에 대한 회사의 출자액과 지분법 영향을 확인하지 못했다.\",\n \"changesVsPrior\": \"이전 분석은 없다(priorThesis null, 이전 결정은 GROUP_ONLY). 이번이 첫 분석이다. 정량 경로의 저평가와 수익성 순위가 레버리지 때문에 과장돼 있다고 판단해 PRICE_UNATTRACTIVE로 정했다. 검증 오류 수정: 공개일을 확인할 수 없는 배당 집계 출처(etfshopping)를 sources에서 뺐다. DPS 2,500원은 미확인 가정으로 바꿨다. 판단과 숫자는 그대로다.\",\n \"discovery\": {\"routes\": [\"KR_VALUE\", \"KR_PROFITABILITY\", \"KR_EARNINGS_CHANGE\", \"KR_CONTRARIAN\"], \"whyDiscovered\": \"OCF/P 0.305(업종 백분위 95%)는 TTM 영업현금흐름 약 2,250억원을 시가총액 7,392억원(종가 165,000원)으로 나눈 값이다. 그런데 기업가치(EV)는 순차입금 2조3,792억원을 더해 약 3.2조원이다. OCF/EV는 약 7%에 그친다. OCF의 약 86%는 설비투자에 흡수된다(2026년 1~9월). 이자 지급이 OCF 밖에 분류돼 있다면 주주 몫은 더 줄어든다. 즉 높은 OCF/P는 레버리지와 재투자를 반영하지 않아 생긴 착시가 크다. OP/BE 0.217은 TTM 영업이익 약 1,938억원을 자본총계 8,932억원으로 나눈 값이다. 자본이 얇아서 부풀려진 값이다. 실제 ROE는 0.085이고, 총자산 대비 영업이익은 약 4.9%다. opChangeToPrice 0.069는 2025년 3분기 저점(영업이익 193억원)에서 2026년 2분기 776억원으로 오른 경상적 회복을 반영한다(판가 인상, 일회성 아님). 다만 3분기에 다시 33% 줄었다. KR_CONTRARIAN 경로는 12-1 수익률 −29%를 반영한다. 이는 4월 고점 277,500원에서 하락한 것이다. 이 하락은 탄소섬유 공급과잉과 3분기 마진 둔화, 그리고 뒤이은 증권사 목표가 하향(11/02, 11/30)보다 먼저 일어났다.\"},\n \"knowledgeApplied\": [\n  {\"id\": \"VALUE_PRICE_VS_CASH_EARNINGS_BOOK\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"codex PRICE_REQUIRED_OPERATING_CASH에 따라 피할 수 없는 재투자와 금융비용을 차감했다. 그러자 OCF/P 0.305는 주주 FCF 기준 약 4.4%(연환산 363억원/시가총액 8,190억원)로 줄었다. 그래서 OCF/P 대신 이자 차감 후 지배주주 EPS를 기준 지표로 바꿨다. 이 회사는 scope의 '현금을 재투자가 흡수하는 가치 함정' 실패 조건에 가깝다. 업종 내 가치 순위(indPct 0.95)는 #406이 효과 없다고 본 업종 내 선택에 해당한다. 그래서 매수 근거로 쓰지 않았다. 현재 가격의 요구치는 currentImplied에 적었다(NTM P/E 9.24배).\"},\n  {\"id\": \"PROFITABILITY_LEVEL_AND_PERSISTENCE\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"OP/BE 21.7%는 레버리지로 부풀려졌다. 실제 ROE는 8.5%이고 OP/총자산은 약 4.9%다. 그래서 수익성 우위 판단을 낮췄다. 체인을 '계약/물량 → 매출 → 마진 → 현금 → 주주' 순서로 점검했다. 타이어코드는 마진 단계까지만 확인된다. 탄소섬유는 미검증이다. 현금이 주주에게 가는 단계는 금융비용(영업이익의 45%)과 설비투자에서 막힌다. 체인이 검증되지 않았으므로 비중 등급을 full로 둘 수 없다.\"},\n  {\"id\": \"PRICE_MOMENTUM_12_1\", \"effect\": \"NOT_DECISIVE\", \"how\": \"이 회사는 시가총액 약 0.8조원이다. 연구 scope(대형주, 시가가중)를 벗어나므로 신호로 쓰지 않았다. 대신 반대 증거로 진단했다. 4월부터 10월까지의 하락은 이후 공시된 3분기 마진 둔화와 목표가 하향(270k→200k/220k)보다 먼저 일어났다. 즉 가격이 정보를 선행했다. 10월 이후 +32% 반등은 공시로 설명되지 않아 리스크로 적었다.\"},\n  {\"id\": \"STRUCTURAL_CHANGE_VS_PAST_NORMAL_EARNINGS\", \"effect\": \"CHANGED_JUDGMENT\", \"how\": \"과거 중앙값 마진으로 상한을 두지 않았다. 정점과 새 수준을 가르는 관측값을 정했다. 탄소섬유 생산능력(16.5→21.5kt)이 공급과잉 속에서 흑자로 이어지는지(F5), 타이어코드 판가 전가가 되는지(F4)다. 회사 목표나 증권사의 낙관 경로(iM 기타 부문 630억원)를 기준 시나리오로 쓰지 않았다. 기준은 영업이익 2,500억원으로, KB와 iM 사이의 보수 쪽이다. iM 경로는 bull로 옮겼다.\"},\n  {\"id\": \"INDUSTRY_ALLOCATION_VS_WITHIN_INDUSTRY_SELECTION\", \"effect\": \"CONFIRMED\", \"how\": \"발견 근거는 화학 업종 안에서의 백분위(OCF/P indPct 0.95, OP/BE 0.88)뿐이다. 이는 #406이 효과가 0에 가깝다고 본 업종 내 선택에 해당한다. 화학 업종을 비중 확대할 공급·수요 논거(중국 증설, 아라미드 원료)도 없다. 그래서 PRICE_UNATTRACTIVE 판단을 지지한다.\"},\n  {\"id\": \"SCENARIO_VALUATION_BY_AGENT\", \"effect\": \"CONFIRMED\", \"how\": \"기준 시나리오는 배수를 9.24배에서 9.0배로 약간 낮춘다. 그래서 수익(+9.6%)은 모두 EPS 성장과 배당에서 나온다. 배수 확대에 기대는 부분은 없다. 공개 사실 3건(지배주주 구분, 이자 분류, DPS)이 확인되지 않아 비중을 정하기 어렵다. 기준 수익이 ETF 허들을 넘는 폭(1~2%p)이 하방에 비해 작아 비중 0이 타당하다.\"}\n ],\n \"valueWithoutRerating\": \"오늘의 NTM P/E 9.24배를 유지하고 FY2028 EPS 22,000원을 적용하면 203,300원이다. 배당 2,500원을 더하면 12개월 총수익 약 +12.5%다. ETF 가정 8%보다 약 4.5%p 높다. 그러나 이 계산은 두 가지를 모두 전제한다. FY2027 EPS 19,800원(현재 가격이 요구하는 수준)이 달성돼야 하고, 2028년에 11%가 더 성장해야 한다. 회사의 OP→순이익 전환율 이력(2024년 23%, 2025년 적자)을 보면 이 EPS 경로는 불확실하다. EPS가 10% 미달하면 우위가 사라진다. 따라서 배수 확대가 없을 때의 매력은 얇다.\",\n \"peerComparison\": \"코오롱인더(120110)와 비교했다. 같은 업종에서 타이어코드와 아라미드를 한다. 2026년 3분기 영업이익은 코오롱인더 402억원(매출 1조2,747억원, 마진 3.2%, 순이익은 적자 전환), 효성첨단소재 516억원(매출 8,998억원, 마진 5.7%, 순이익 164억원)이다. 영업 마진은 효성이 우위다. PET 타이어코드 점유율이 약 50%이고 아라미드 노출이 작기 때문이다. PBR는 코오롱인더가 KB 기준 0.4배 수준이고, 효성첨단소재는 약 0.92배다. 효성의 높은 마진은 이미 2배 넘는 PBR에 반영돼 있다. 게다가 효성은 순차입금이 시가총액의 2.9배이고 부채비율 343.8%다. 코오롱인더는 재무 안정성이 유지된다고 보도된다(순차입금 수치는 미확인). 그래서 같은 업황 충격에 효성의 주당 이익이 더 크게 흔들린다. 결론적으로 영업 품질은 효성이 낫고, 주주 입장의 위험조정 가치는 코오롱인더 대비 우위가 불분명하다.\"\n}",
+ "rawResponseSha256": "b00b5da1d54194169b42563727ae8e28803eb78c594da24a3f713ccbb6a8c5e0",
+ "runner": "claude-cli headless, web tools only, turns=18, reportedCostUsd=0.9768859000000001; repair round turns=2, reportedCostUsd=0.535721, prior errors=['source published after asOf: https://etfshopping.com/stock/298050/dividend']",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-10T22:31:13+00:00",
+ "ticker": "298050.KS",
+ "valid": true
+}

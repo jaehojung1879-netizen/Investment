@@ -1,0 +1,446 @@
+{
+ "analysis": {
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "AI 인프라 투자 → 추천·광고 랭킹 성능 향상 → 광고 단가·전환율 상승 → 매출 +20%대 성장 → 감가상각 급증(2026년 1~9월 유형자산 상각 185억 달러, 전년 129억 달러)이 영업이익률을 누름 → 설비투자가 영업현금흐름을 거의 다 흡수해 3분기 FCF −21억 달러 → 자사주 매입 중단(2026년 1~9월 0), 2026년 5월 250억 달러 사채 발행 → 주당 가치는 2027~28년 설비투자가 정점을 찍고, 감가상각을 이기는 매출 성장이 이어지는지에 달려 있다.",
+  "changesVsPrior": "이전 판단(priorThesis, priorDecision)이 없는 첫 분석이다. 검증 오류를 고쳤다. asOf 이후 공개된 Yahoo Finance 기사를 출처에서 뺐고, 그 기사에 의존하던 주식분할 정보는 SEC 8-K 원문(2026-10-21, 2026-11-23)으로 대체했다. 원문을 확인하는 과정에서 새 사실이 나왔다. 2026-11-18 8-K에 따라 Class C 주식배당은 소송이 끝날 때까지 발행이 보류됐고, Class C 거래 개시 뒤 ATM 신주 발행 가능성도 생겼다. 이를 currentState, 희석, 위험, 조건, nextEvent에 반영했다. 주식배당 확인 조건은 FACT_VERIFICATION에서 FUTURE_EVENT(소송 결과)로 바꿨다. 가치평가 숫자와 status는 바뀌지 않았다.",
+  "cluster": "US_MEGACAP_AI_CAPEX",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "SEC 원문 확인: 2026년 3분기 10-Q Item 4(공시 통제·내부통제) 결론에 중대한 취약점이 없는지, 2026년 중 8-K Item 4.02 공시가 없는지(이번 분석에서 시도했으나 해당 부분을 읽지 못함). 2026-10-21과 2026-11-18 8-K의 항목은 각각 1.01/2.02/8.01/9.01과 8.01로, Item 4.02는 없었다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "FY2027·FY2028 EPS 컨센서스를 일관된 데이터원으로 재확인(현재 2차 출처 간 편차가 큼: FY2027 33.78~35.56달러, FY2028 39.35~42.40달러)",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-01-31",
+    "text": "2027년 설비투자·총비용 가이던스 발표(4분기 실적). 2,300억 달러를 넘으면 하방 시나리오에 무게를 더 둔다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-06-30",
+    "text": "Class C 재분류 소송 결과와 주식배당 지급 여부·시점. 지급 시 주당 지표와 가격 기준을 분할 후(÷2) 기준으로 바꾸고, ATM 발행 규모를 희석에 반영한다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-12-31",
+    "text": "주 법무장관 합의의 법원 승인, 그리고 청소년 사용시간 제한 시행이 Instagram·Facebook 사용시간·노출에 미치는 영향",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 18.7,
+   "metric": "희석 EPS(컨센서스 normalized, 법무 합의 비용 같은 일회성 제외)",
+   "metricPeriod": "FY2027 (≈NTM 2026-12~2027-11)",
+   "metricValue": 35.56,
+   "requiredToMatchEtf": "SPY·QQQ가 24개월간 연 8~10%(이익성장+배당, 분석가 가정이며 시장 전망이 아님), 즉 누적 약 +17~21%를 낸다고 두자. META가 이를 맞추려면 2028년 12월 주가가 약 786달러(분할 전, 배당 4.2달러 포함)여야 한다. 순금융부채 −26달러/주(기준 경로)와 순현금 제외 P/E 19배를 가정하면 FY2029 EPS 약 42.5달러가 필요하다. 이는 FY2028 컨센서스 42.40달러를 1년 늦게 달성하는 수준이다. 배수가 16배로 내려가면 약 50.5달러가 필요하다. 즉 현재 가격에서는 이익 성장이 컨센서스보다 약간 낮고 배수가 역사 평균보다 약간 낮아도 ETF와 비슷한 수익이 난다. 초과수익은 2027~28년 감가상각 급증에도 EPS가 연 15% 안팎 성장하고 배수가 평균(약 21배)으로 돌아올 때 생긴다."
+  },
+  "currentState": "2026년 3분기(9/30, 2026-10-21 발표): 매출 646.0억 달러(+26%). GAAP 영업이익 129.9억 달러(이익률 20%)에는 주 법무장관 합의 비용 98.9억 달러가 들어 있다. 이 비용을 빼면 영업이익 228.8억 달러(35%), 희석 EPS 7.40달러다(GAAP 3.83달러). 1~9월 영업현금흐름은 968.7억 달러, 설비투자+금융리스 원금은 858.2억 달러로 FCF는 110.5억 달러다. 3분기 단독 FCF는 −21.2억 달러다. 현금·유가증권 824.5억 달러, 장기부채 809.2억 달러(액면 840억)로 순금융부채는 약 15억 달러이고, 운용리스 부채는 311.7억 달러다. 미착수 리스 약 3,557억 달러, 비취소 약정 4,545억 달러(2027년 1,214억)가 있다. 부외 데이터센터 JV 2곳(지분 20%)의 최대 손실 노출은 684억 달러이고, 이 중 잔존가치 보증이 415억 달러다. 4분기 매출 가이던스는 730~760억 달러이고, 2027년 설비투자 가이던스는 아직 없다. 자본구조: 2026-10-20 주주 서면동의로 무의결권 Class C 신설이 승인됐다. 이사회는 Class A·B 1주당 Class C 1주 주식배당(사실상 2:1 분할)을 선언했고, 정관 효력일은 2027-01-19 예정이었다. 그러나 2026-11-18 8-K에 따르면 델라웨어 형평법원 병합소송(In re Meta Platforms, Inc. Class C Reclassification Litigation, 재판 2027-04-19)이 끝날 때까지 Class C를 발행하지 않기로 했다. Zuckerberg는 '정관 발효 후 5영업일 내 지급' 요건을 면제했고, 이 면제는 늦어도 2027-06-30에 끝난다. 따라서 주식배당 시점은 미정이다. 이 분석의 주당 수치는 모두 분할 전 기준이다. 주가 660.62달러(12/8)는 52주 고점 777.59달러(9/24)보다 약 15% 낮다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "주식보상은 2026년 1~9월 210.5억 달러(전년 145.4억 달러)이고, 자사주 매입이 없어 상쇄되지 않는다. 3분기 희석 주식 수는 2,573백만 주로 전년과 같다. 2027~28년에는 연 0.5~1.5% 순희석을 가정해 기간 말 희석 주식 수를 약 2,600백만 주(분할 전)로 둔다. 2026-11-18 8-K는 Class C 거래 개시 뒤 at-the-market(ATM) 프로그램을 시작할 수 있다고 적었다. 규모는 공시되지 않았다. ATM으로 신주를 발행하면 추가 희석이 생기며, 이는 시나리오 주식 수에 넣지 않았다(하방 요인). Founder Alignment Agreement(2026-10-20)의 주가 2배 달성 시 추가 Class C 배당이 전 주주 비례 배당이면 경제적 희석은 없다. 다만 대상 범위는 이번 분석에서 확인하지 못했다. 재투자: 2026년 설비투자 1,350~1,450억 달러, 2027년은 컨센서스 약 1,930억 달러(가이던스 없음). 성장 유지를 위한 재투자가 영업현금흐름의 대부분을 쓴다. 부외 JV 잔존가치 보증 415억 달러와 미착수 리스 약 3,557억 달러는 미래 고정비다. 시나리오의 순현금에는 사채(액면 840억 달러), 현금, 합의금 잔여 부채(약 −80억 달러로 가정)만 넣었다. 운용리스와 부외 보증은 리스비용이 이미 EPS에 반영되므로 넣지 않고 위험 항목으로 따로 둔다.",
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "시장은 설비투자 회수 가능성을 할인하고 있다(P/FCF 약 56배, FCF 음수 분기, 자사주 매입 중단). 반면 광고 단가 +14%와 매출 +26%는 AI 투자가 이미 매출로 이어지고 있음을 보여준다. 쟁점은 2027~28년 감가상각 급증이다. 컨센서스 EPS(2027년 35.56달러, 2028년 42.40달러)가 이를 충분히 반영했는지는 확인되지 않았다. 3분기 매출 증가분 1달러당 영업이익 증가분은 0.175달러로, 2025년 0.381달러보다 낮다(TIKR, 법무비용 제외). 따라서 컨센서스 하향 위험이 있다. 기대 격차의 상방과 하방은 대칭에 가깝고, 2027년 1월 설비투자 가이던스가 방향을 가른다.",
+  "falsifiers": [
+   {
+    "checkAt": "매 분기 실적 발표(다음: 2027-01 하순)",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "분기 총매출 YoY 성장률",
+    "observed": 26.1,
+    "observedDisclosedOn": "2026-10-21",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Meta 분기 실적 8-K Ex.99.1",
+    "threshold": 12,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-01 하순",
+    "comparator": ">",
+    "id": "F2",
+    "metric": "FY2027 설비투자 가이던스 중간값(금융리스 원금 포함)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Meta 4분기 2026 실적 8-K / 실적 발표",
+    "threshold": 230,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "매 분기",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "분기 영업이익률(일회성 법무비용 제외)",
+    "observed": 35.4,
+    "observedDisclosedOn": "2026-10-21",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Meta 분기 실적 8-K Ex.99.1",
+    "threshold": 30,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "2027-01 하순",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "4분기 2026 총매출",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "Meta 4분기 2026 실적 8-K",
+    "threshold": 73,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   },
+   {
+    "checkAt": "매 분기",
+    "comparator": "<",
+    "id": "F5",
+    "metric": "Family Daily Active People YoY 성장률",
+    "observed": 3,
+    "observedDisclosedOn": "2026-10-21",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Meta 분기 실적 8-K Ex.99.1",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기",
+    "comparator": ">",
+    "id": "F6",
+    "metric": "Reality Labs 분기 영업손실",
+    "observed": 4.129,
+    "observedDisclosedOn": "2026-10-21",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "Meta 분기 실적 8-K Ex.99.1",
+    "threshold": 6,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "USD bn"
+   }
+  ],
+  "horizon": "24M (2026-12 ~ 2028-12)",
+  "horizonView": {
+   "12": "2027년 1~3분기 감가상각 증가 속도와 광고 단가 성장이 FY2028 컨센서스(42.40달러)를 지킬지 결정한다. 2027년 말 기준 FY2028 EPS × 18~20배 − 순금융부채로 계산하면 기준 경로상 약 730~800달러다.",
+   "24": "선택한 투자기간이다. 기준 +29%(연 약 13.6%), 하방 −28%, 상방 +85%. 설비투자 정점 통과 여부가 2028년에 드러나므로 경제적 가치가 실현되는 데 맞는 기간이다.",
+   "36": "설비투자가 고원에 머물고 매출 성장이 이어지면 FCF가 회복되고 자사주 매입(잔여 한도 250.3억 달러)이 재개될 수 있다. 반대로 AI 투자 회수 실패가 확인되면 배수 하락이 굳어질 수 있다.",
+   "6": "2027년 1월 말 4분기 실적과 2027년 설비투자·비용 가이던스가 주가를 지배한다. 설비투자 가이던스가 2,000억 달러 아래면 안도, 2,300억 달러 위면 하방 압력이다. Class C 소송(재판 2027-04-19)과 주식배당 시점도 이 기간에 정해지지만, 비례 배당이라 경제적 가치는 바뀌지 않는다. 방향 예측은 근거가 약하다(시장 타이밍 근거 금지, #415).",
+   "60": "광고 지면 독점과 AI 인프라 규모가 장기 해자다. 다만 대규모 리스·약정(4,545억 달러)과 부외 보증 415억 달러는 수요가 꺾이면 고정비 부담이 된다. 규제(청소년, EU)와 Reality Labs 손실(2027년 약 150억 달러)은 장기 감점 요인이다."
+  },
+  "industryMethod": "GENERIC (디지털 광고 플랫폼): 광고 노출 수 × 광고 단가로 매출을 보고, 감가상각 반영 후 영업이익률과 AI 인프라 설비투자 강도를 본다. 주주 몫 현금은 설비투자·리스 원금·주식보상을 뺀 FCF로 본다. 재무상태표에서는 사채, 소송 합의금, 부외 데이터센터 보증을 본다. 가치평가는 기간 말 forward EPS에 순현금 제외 기준 P/E를 곱하고 순금융부채를 더한다.",
+  "industryStructure": "글로벌 디지털 광고는 Alphabet, Meta, Amazon의 과점 구조이고 TikTok이 경쟁자다. Meta는 소셜·메시징 지면(Facebook, Instagram, WhatsApp, Threads)을 독점적으로 갖고 있다. 진입장벽은 네트워크 효과, 1차 데이터, AI 인프라 규모다. 규제 부담은 커지고 있다. 2026년 8월 48개 주·DC와 청소년 중독 소송을 합의했다(최대 약 180억 달러, 10년 분할 지급). 이 합의로 미성년자 2시간 사용 제한 같은 제품 제약이 생겼다. EU 규제와 New Mexico·Florida 등 합의 밖 소송도 남아 있다.",
+  "mechanism": "이용자 36.4억 명(Family DAP, 2026년 9월, +3% YoY)의 관심을 광고 지면으로 판다. 2026년 3분기 광고 매출은 631억 달러로 총매출 646억 달러의 98%다. 같은 분기 광고 노출은 +10%, 광고 단가는 +14% 늘었다. 단가 상승은 AI 추천과 광고 랭킹이 광고주 성과를 높인 결과로 해석된다. 회사는 이 우위를 지키려고 2026년 설비투자(금융리스 원금 포함)를 1,350~1,450억 달러로 잡았다. 2025년 722억 달러의 약 2배다.",
+  "name": "Meta Platforms, Inc.",
+  "nextEvent": {
+   "date": "2027-01 하순(정확한 날짜 미확인)",
+   "event": "4분기 2026 실적 및 2027년 설비투자·비용 가이던스 발표. 그 전에 2026-12-14 배당락(0.525달러)이 있다. Class C 주식배당은 소송(재판 2027-04-19)이 끝날 때까지 발행이 보류됐다."
+  },
+  "priceRef": {
+   "close": 660.62,
+   "currency": "USD",
+   "date": "2026-12-08"
+  },
+  "priceRequires": "현재 가격은 FY2027 컨센서스 EPS 35.56달러의 약 18.6배다(순금융부채 반영 시 약 18.7배). 5년 평균 NTM P/E 약 21배보다 낮다. 이 가격이 정당화되려면 세 가지가 필요하다. (1) 광고 매출 +15~20%대 성장이 2027년까지 이어진다. (2) 2027년 설비투자(컨센서스 약 1,930억 달러, JPM 2,550억 달러)로 감가상각이 약 590억 달러까지 늘어도 EPS가 +15~20% 증가한다. (3) 2028년 이후 설비투자 증가율이 둔화해 FCF가 회복된다.",
+  "risks": [
+   "2027년 설비투자가 2,000억 달러를 크게 넘고(JPM 추정 2,550억 달러) 감가상각이 약 590억 달러(MS 추정)에 이르면 컨센서스 EPS가 하향될 위험.",
+   "FCF 음수가 이어지면 차입이 늘어날 위험. 이미 2026년 5월 250억 달러 사채를 발행했고 자사주 매입은 중단됐다.",
+   "부외 데이터센터 JV 잔존가치 보증 415억 달러, 미착수 리스 약 3,557억 달러, 비취소 약정 4,545억 달러가 AI 수요가 꺾일 때 고정비·손실로 바뀔 위험.",
+   "청소년 소송: 48개 주 합의는 최대 약 180억 달러이고, 이 중 약 53억 달러는 경쟁사 조건부이며 법원 승인이 필요하다. 합의에 따른 사용시간 제한이 광고 노출을 줄일 수 있다. New Mexico(이미 패소)·Florida 등 합의 밖 소송과 개인 소송도 이어질 위험.",
+   "EU DMA·개인정보 규제로 유럽 광고 모델이 제약될 위험.",
+   "주식보상이 연 약 280억 달러인데 매입이 없어 희석이 진행된다. Class C 거래 개시 뒤 ATM 신주 발행 프로그램(규모 미공시)이 시작되면 추가 희석 위험이 있다(2026-11-18 8-K).",
+   "Class C 재분류 소송(델라웨어 형평법원, 재판 2027-04-19) 결과에 따라 주식배당이 지연되거나 금지될 수 있다. 의결권 구조(무의결권 Class C, Founder Alignment Agreement) 관련 지배구조 위험도 있다. 주식배당은 비례 배당이라 그 자체로 경제적 가치는 바뀌지 않지만, 주당 지표 기준일이 불확실해진다.",
+   "10-Q Item 4(내부통제) 원문을 이번 분석에서 확인하지 못했다. 중대한 취약점이나 8-K Item 4.02가 확인되면 AVOID_RELIABILITY 후보가 된다."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "광고 성장이 2027년 +12%, 2028년 +8%로 둔화한다(청소년 사용 제한, EU 규제, 경쟁, 광고 경기 둔화). 2027년 설비투자는 2,300억 달러 이상, 감가상각은 600억 달러 초과. FY2029 EPS는 FY2027 컨센서스 수준인 34달러에서 정체한다. 2027~28년 누적 FCF 약 −850억 달러에 배당과 합의금 지급이 더해져 순금융부채가 약 −960억 달러가 된다. 이를 2,600백만 주로 나누면 약 −37달러다. 배당은 분기 0.525달러로 동결한다.",
+    "cumulativeDistributionsPerShare": 4.2,
+    "horizonMonths": 24,
+    "impliedPrice": 473.0,
+    "impliedTotalReturn": -0.2777,
+    "metric": "희석 EPS(normalized, 분할 전 기준)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 34.0,
+    "multiple": 15.0,
+    "multipleBasis": "순현금 제외 forward P/E. 2022년(설비투자 급증 + 성장 정체)은 NTM P/E 연평균이 18배 아래로 떨어진 유일한 해였다(TIKR). 2028년 말에도 FCF가 음수이고 AI 투자 회수가 의심받는 상태를 가정해 5년 평균 약 21배에서 약 30% 할인했다.",
+    "name": "bear",
+    "netCashPerShare": -37.0
+   },
+   {
+    "assumptions": "매출은 2027년 +18%, 2028년 +14% 성장한다. FY2028 EPS는 컨센서스 42.40달러에서 감가상각 위험만큼 낮춘 약 41달러이고, FY2029는 +12%인 46달러다. 설비투자는 2027년 약 1,950억 달러이고 2028년에는 정체한다. FCF는 2027년 약 −350억 달러, 2028년 약 −50억 달러다. 2026년 말 순금융부채 약 −80억 달러에서 시작해 배당 약 110억 달러와 합의금 잔여 약 −80억 달러를 반영하면 2028년 말 약 −670억 달러다. 2,600백만 주로 나누면 약 −26달러다. 자사주 매입은 없고, 배당은 분기 0.525달러로 8회 동결한다.",
+    "cumulativeDistributionsPerShare": 4.2,
+    "horizonMonths": 24,
+    "impliedPrice": 848.0,
+    "impliedTotalReturn": 0.29,
+    "metric": "희석 EPS(normalized, 분할 전 기준)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 46.0,
+    "multiple": 19.0,
+    "multipleBasis": "순현금 제외 forward P/E. 현재 NTM은 약 19배, 5년 평균은 약 21배다(TIKR). 과거 평균에는 대규모 순현금(EPS 약 1배 상당)이 포함돼 있다. 설비투자 강도가 정점 근처에 머문다고 보고 평균보다 낮은 19배를 쓴다.",
+    "name": "base",
+    "netCashPerShare": -26.0
+   },
+   {
+    "assumptions": "AI 광고 성과(단가 +10% 이상)와 메시징·AI 에이전트(Muse) 수익화로 매출이 2027년 +22%, 2028년 +18% 성장한다. 매출 증가가 감가상각을 압도해 영업이익률이 법무비용 제외 35%대에서 40% 근처로 회복된다. FY2029 EPS는 56달러다. 2028년 FCF가 플러스로 돌아서 순금융부채는 약 −390억 달러, 2,600백만 주로 나누면 약 −15달러다. 배당은 동결로 가정한다(인상되면 추가 상방).",
+    "cumulativeDistributionsPerShare": 4.2,
+    "horizonMonths": 24,
+    "impliedPrice": 1217.0,
+    "impliedTotalReturn": 0.8486,
+    "metric": "희석 EPS(normalized, 분할 전 기준)",
+    "metricPeriod": "FY2029 (NTM 2029-01~12)",
+    "metricValue": 56.0,
+    "multiple": 22.0,
+    "multipleBasis": "순현금 제외 forward P/E. 5년 평균 약 21배를 약간 넘는다. 2028년 설비투자 둔화로 FCF가 회복되고 성장이 이어질 때의 재평가를 가정한다. 52주 고점 777.59달러 당시 NTM 배수는 약 22배로 추정된다(2차 출처).",
+    "name": "bull",
+    "netCashPerShare": -15.0
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 14.7,
+   "basis": "SEC 8-K Ex.99.1 기준 2026년 1~9월 FCF 110.49억 달러 × 4/3. 시가총액(약 1.69조 달러) 대비 약 0.9%로, 배당(연 약 54억 달러)을 겨우 덮는다. 주식보상(1~9월 210.5억 달러, 연 약 280억 달러)을 빼면 주주 몫 현금은 음수다. 4분기와 2027년은 설비투자 증가로 FCF가 더 낮거나 음수일 가능성이 높다(2차 출처 애널리스트 전망).",
+   "metric": "FCF(영업현금흐름 − 유형자산 취득 − 금융리스 원금), 2026년 1~9월 연환산",
+   "unit": "USD bn"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-21",
+    "publisher": "SEC EDGAR / Meta Platforms",
+    "title": "Meta Platforms, Inc. Form 8-K Exhibit 99.1 – Third Quarter 2026 Results",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066700/meta-09302026xexhibit991.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10-21",
+    "publisher": "SEC EDGAR / Meta Platforms",
+    "title": "Meta Platforms, Inc. Form 8-K (event 2026-10-19): Q3 2026 results, Class C Recapitalization, stock dividend, Founder Alignment Agreement",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066700/meta-20261019.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-11-23 (서명일 기준, EDGAR 접수일 미확인)",
+    "publisher": "SEC EDGAR / Meta Platforms",
+    "title": "Meta Platforms, Inc. Form 8-K (event 2026-11-18): Class C Reclassification Litigation, stock dividend deferral",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026075541/meta-20261118.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": true,
+    "published": "2026-10 (표지 주식 수 기준일 2026-10-16 이후)",
+    "publisher": "SEC EDGAR / Meta Platforms",
+    "title": "Meta Platforms, Inc. Form 10-Q for the quarter ended September 30, 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066773/meta-20260930.htm"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-09",
+    "publisher": "JournalArta",
+    "title": "Meta Stock Rises 1.5% to $660.62, Then Unveils Cheaper Muse Ember 1.1 AI Model",
+    "url": "https://journalarta.com/en/2026/12/09/meta-stock-rises-1-5-to-660-62-then-unveils-cheaper-muse-ember-1-1-ai-model/"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-08",
+    "publisher": "Trefis",
+    "title": "Buy, Sell, Or Hold Meta Stock At $650?",
+    "url": "https://www.trefis.com/stock/meta/articles/632044/buy-sell-or-hold-meta-stock-at-650/2026-12-08"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-12-04 (최종 갱신일)",
+    "publisher": "TIKR",
+    "title": "Opinion: Meta Stock Can Retake Its $778 High at 18x Earnings. Its 5-Year Average Is 21x",
+    "url": "https://www.tikr.com/blog/opinion-meta-stock-can-retake-its-778-high-at-18x-earnings-its-5-year-average-is-21x"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-08-26",
+    "publisher": "AP via WSMV",
+    "title": "Meta reaches $18 billion settlement with states in landmark trial over teen social media addiction",
+    "url": "https://www.wsmv.com/2026/08/26/meta-reaches-17-billion-settlement-with-states-landmark-trial-over-teen-social-media-addiction/?outputType=amp"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10-21 (실적 발표일 기준 추정)",
+    "publisher": "StockTitan",
+    "title": "Meta Q3 2026 earnings: revenue up 26% to $64.6B",
+    "url": "https://www.stocktitan.net/news/META/meta-reports-third-quarter-2026-13ysmyjaxliq.html"
+   },
+   {
+    "accessed": "2026-12-09",
+    "primary": false,
+    "published": "2026-10 (미확인, 3분기 실적 전)",
+    "publisher": "CMS Investments (Substack)",
+    "title": "Meta Q3 Preview: The 2027 Capex Number and Who Trades Off It",
+    "url": "https://cmsinvestments.substack.com/p/meta-q3-preview-the-2027-capex-number"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "광고 단가(+14%)와 노출(+10%)이 동시에 늘어, AI 투자가 매출로 전환되고 있다(3분기 8-K).",
+   "4분기 매출 가이던스 730~760억 달러(+22~27%)로 고성장이 4분기에도 이어진다.",
+   "인력 66,775명(−15% YoY): 인건비 감축이 감가상각 증가의 일부를 상쇄한다.",
+   "Reality Labs 손실이 2026년 180~190억 달러에서 2027년 약 150억 달러로 줄어들 예정이다.",
+   "현재 NTM P/E 약 19배로 5년 평균 약 21배보다 낮고, 대형 기술주 중 저평가 축에 속한다(2차 출처).",
+   "자사주 매입 잔여 한도 250.3억 달러: FCF가 회복되면 주당 지표가 개선될 여지가 있다."
+  ],
+  "structuralVsCyclical": "광고 수요는 경기를 타지만, 단가 상승의 상당 부분은 AI 기반 광고 성과 개선이라는 구조적 요인이다. 2026년 매출 +26~28%는 정상 경기 수준보다 높은 성장이다. 이익률 하락은 경기 요인이 아니라 설비투자 → 감가상각이라는 구조적 요인에서 온다. 앞으로 이익의 핵심 변수는 광고 경기보다 설비투자 규모와 그 회수다.",
+  "ticker": "META",
+  "uncertainty": "(1) Forward EPS 컨센서스는 2차 출처마다 편차가 크다(FY2027 33.78~35.56달러, FY2028 39.35~42.40달러). FY2029는 컨센서스가 없어 분석가 가정이다. (2) 2027년 설비투자 가이던스가 없다. 컨센서스 약 1,930억 달러, JPM 2,550억 달러, 감가상각 약 590억 달러(Morgan Stanley)는 모두 2차 출처다. (3) 10-Q Item 4 원문을 읽지 못해 내부통제 결론을 확인하지 못했다. (4) Class C 주식배당(1:1)은 2026-10-21과 2026-11-18 8-K 원문으로 확인했다. 다만 소송 때문에 발행이 보류됐고 기준일·지급일은 미정이다. 모든 주당 수치는 분할 전 Class A 기준이며, 지급되면 2로 나눠야 한다. ATM 프로그램 규모와 Founder Alignment Agreement의 추가 배당 대상 범위는 확인하지 못했다. (5) 합의금 총액은 8-K 기준 최대 약 185.9억 달러, 보도 기준 약 180억 달러(30%는 경쟁사 조건부)다. 이번 분기 인식액은 98.9억 달러이고, 순현금에는 잔여 부채 약 80억 달러를 가정했다. (6) 3분기 실적 발표일 2026-10-21은 8-K 원문으로 확인했다. (7) 순현금에는 운용리스(311.7억 달러)와 부외 잔존가치 보증(415억 달러)을 넣지 않았다. 리스비용이 이미 EPS에 반영됐다고 봤기 때문이며, 보증이 실현되면 하방은 더 크다. (8) ETF 내 META 비중(SPY·QQQ·SPMO)은 운용사 원문으로 확인하지 못했다. (9) 연구 지식(#413/#420/#422)에 따라 영업현금흐름이 아닌 FCF−주식보상 기준으로 분석했다. 요인 모멘텀 근거(#400/#403)는 개별 종목에 적용하지 않았다.",
+  "validUntil": "2027-01-31",
+  "versusAlternatives": "QQQ에는 META가 대략 3~4%, SPY에는 약 2.5~3% 들어 있다(이번 분석에서 운용사 원문으로 확인하지 못함). SPMO 편입 여부도 확인하지 못했고, 9월 고점 이후 15% 하락으로 모멘텀 비중이 줄었을 수 있다. 같은 노출의 ETF와 비교하면 META 직접 보유는 'AI 설비투자 회수'라는 단일 논거에 집중 베팅하는 것이다. 기준 경로 기대수익(24개월 +29%)은 ETF 가정치(+17~21%)를 약 8~12%p 앞선다. 그러나 하방 −28%가 크고, 초과분은 대부분 배수 재평가와 컨센서스 달성 가정에서 나온다. 경쟁사와 비교하면 Alphabet은 검색·클라우드로 설비투자 회수 경로가 다변화돼 있고 순현금이 더 크다. Amazon은 AWS 외부 매출로 설비투자를 회수한다. 반면 META는 설비투자를 대부분 자체 광고 성과로만 회수하며(외부 클라우드 매출 없음), 부외 보증이 크다. 대신 광고 단가 성장에서 보이는 투자 효율은 현재 셋 중 가장 직접적이다. 연구(#348/#351)에 따르면 '메가캡 AI 노출'로 설명되는 수익은 종목 선택 우위가 아니다. ETF 보유분에 META가 이미 들어 있다는 점까지 고려하면 직접 보유는 축소 비중이 타당하다."
+ },
+ "asOf": "2026-12-09",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "SPY",
+   "QQQ",
+   "SPMO"
+  ],
+  "asOf": "2026-12-09",
+  "assetType": "STOCK",
+  "industryMethod": "GENERIC",
+  "industryMethodGuide": "revenue drivers, margin structure, capital intensity, FCF to shareholders, balance sheet",
+  "lookThrough": {},
+  "name": "META",
+  "priceRef": null,
+  "priorDecision": null,
+  "priorThesis": null,
+  "quant": {
+   "cluster": null,
+   "groupBook": null,
+   "invalidLegs": null,
+   "legs": null,
+   "mom121": null,
+   "validLegs": null
+  },
+  "region": "US",
+  "researchKnowledge": [
+   {
+    "ref": "GAB #400 / IAR #403",
+    "scope": "group books only",
+    "use": "value, profitability and momentum premia are group (portfolio-level) evidence; a single name inherits no validated alpha from belonging to a factor leg"
+   },
+   {
+    "ref": "#409",
+    "scope": "group-book exclusion rule only",
+    "use": "removing group members by expectation judgement lost -7.04pp vs keeping them; a negative company view changes the direct book, never the group book"
+   },
+   {
+    "ref": "#408",
+    "scope": "industry level",
+    "use": "Korean industry prices moved before public results (n=30 industry baskets); price direction is context for timing, not a single-name precondition"
+   },
+   {
+    "ref": "#410/#411",
+    "scope": "cyclical-structural industries",
+    "use": "contracts, orders and guidance carry more information about the next 1-3 years than a historical median margin; capping earnings at past normal margins missed structural changes (memory)"
+   },
+   {
+    "ref": "#406",
+    "scope": "KR value leg",
+    "use": "Korean OCF/P strategy return came from industry allocation (+3.35pp) not within-industry selection (-0.20pp); a cheap-on-OCF name needs an industry reason"
+   },
+   {
+    "ref": "#413/#420/#422",
+    "scope": "all",
+    "use": "operating cash flow is not shareholder cash: subtract maintenance capex, leases, financial-subsidiary flows, minority interests; regulated tariffs can block the path to shareholders (KEPCO)"
+   },
+   {
+    "ref": "#415 / market-risk studies",
+    "scope": "all",
+    "use": "de-risking on market signals did not produce excess return; do not justify a position with a market-timing view"
+   },
+   {
+    "ref": "#355 S3",
+    "scope": "held names",
+    "use": "trimming winners at highs did not help; do not cite a large past gain alone as a reason to sell"
+   },
+   {
+    "ref": "alpha-reliability / switch-hurdle",
+    "scope": "replacement",
+    "use": "replacing one name by another of indistinguishable evidence loses; a replacement needs a clear evidence difference and must beat round-trip cost (KR sell tax 0.20%)"
+   }
+  ],
+  "researchNotes": {
+   "concentration": {
+    "scope": "KR",
+    "source": "kr-integrated-alpha-portfolio-v1 post-outcome audit (#203, #206)",
+    "text": "통합 KR 포트폴리오의 초과성과는 2025-26년과 전기전자 산업에 집중됐다. KODEX 200은 삼성전자·SK하이닉스 비중이 크므로 같은 군집 종목의 직접 보유는 간접 노출과 합산해 판단"
+   },
+   "etf_same_exposure": {
+    "scope": "all",
+    "source": "followup_round8_v1 (#348), kr_us_exposure_preserving_v1 (#351)",
+    "text": "개별 종목·전략은 같은 노출의 ETF 혼합과 비교해야 한다. 산업 노출로 설명되는 수익은 종목 선택 우위가 아니다"
+   },
+   "event_as_trigger": {
+    "scope": "KR",
+    "source": "broad_alpha_screen_v1 (#327), corporate_event_outcome_v1, alpha_mechanism_sprint_v1 (#308)",
+    "text": "자사주·배당·잠정실적 등 기업 사건 단독으로는 지지된 초과수익이 없었다. 사건은 재분석 계기이며 매수 근거가 아니다"
+   },
+   "hold_on_missing": {
+    "scope": "held names",
+    "source": "kr-integrated-alpha-portfolio-v1 prelock availability (#202)",
+    "text": "정보 부재는 매도 근거가 아니다. 분석이 갱신되지 않은 보유 종목은 유지하고 재분석 대상으로 표시"
+   },
+   "industry_first_release": {
+    "scope": "MEMORY, semiconductors",
+    "source": "research/industry_first_release_v1 (#356)",
+    "text": "한국 반도체 수출액 최초 공표값은 사실상 최종값(개정 최대 0.2%). 수출 속보치를 그 시점 정보로 써도 개정 누출이 거의 없다. 단가·물량 구분 없이 금액만으로 이익을 추정하지 말 것"
+   },
+   "m3_backlog": {
+    "scope": "POWER_EQUIPMENT, SHIPBUILDING, 수주산업",
+    "source": "research/m3_backlog_v1 (#302)",
+    "text": "실제 수주잔고 예측이 이익 지속성 예측을 개선하지 못했다. 수주잔고 규모만으로 이익 지속을 주장하지 말고 수주 선가·원가·인식 시점·수금 조건을 함께 제시할 것"
+   },
+   "nonreliance": {
+    "scope": "US",
+    "source": "research/us_nonreliance_source_pilot_v1 (#375)",
+    "text": "SEC 8-K Item 4.02(과거 재무제표 비신뢰)·내부통제 중대한 취약점은 정보 신뢰성 문제다. 확인되면 AVOID_RELIABILITY 후보. 보도만 있고 원문이 없으면 원문 확인 전 판정 보류"
+   },
+   "within_industry": {
+    "scope": "KR",
+    "source": "kr-stock-within-industry-anatomy-v1 (#195)",
+    "text": "산업 수준 관계가 산업 내 종목 선택보다 뚜렷했다. 기업 우위를 주장하기 전에 산업의 수급·가격 국면을 먼저 판단"
+   }
+  },
+  "schema": "analysis-packet-v1",
+  "ticker": "META",
+  "trigger": ""
+ },
+ "packetSha256": "7f35b50f6447193a39e65a919c50df94f35bbf5ad0347cc6a53060cd7e893b8d",
+ "promptSha256": "1adc9ef12e310b6a3441e0d6cfc3b01b63ceafb1f12b296e73985f507597cefa",
+ "promptVersion": "v2",
+ "rawResponse": "{\n \"ticker\": \"META\",\n \"name\": \"Meta Platforms, Inc.\",\n \"asOf\": \"2026-12-09\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-08\", \"close\": 660.62, \"currency\": \"USD\"},\n \"industryMethod\": \"GENERIC (디지털 광고 플랫폼): 광고 노출 수 × 광고 단가로 매출을 보고, 감가상각이 반영된 영업이익률과 AI 인프라 설비투자 강도를 본다. 주주 몫 현금은 설비투자·리스 원금·주식보상을 뺀 FCF로 보고, 재무상태표에서는 사채·소송 합의금·부외 데이터센터 보증을 본다. 가치평가는 기간 말 forward EPS에 순현금 제외 기준 P/E를 곱하고 순금융부채를 더한다.\",\n \"mechanism\": \"이용자 36.4억 명(Family DAP, 2026년 9월, +3% YoY)의 관심을 광고 지면으로 팔아 돈을 번다. 2026년 3분기 광고 매출은 631억 달러로 총매출 646억 달러의 98%다. 같은 분기 광고 노출은 +10%, 광고 단가는 +14% 늘었다. 단가 상승은 AI 추천·광고 랭킹이 광고주 성과를 높인 결과로 해석된다. 회사는 이 우위를 지키려고 2026년 설비투자(금융리스 원금 포함)를 1,350~1,450억 달러로 잡았다. 2025년 722억 달러의 약 2배다.\",\n \"chain\": \"AI 인프라 투자 → 추천·광고 랭킹 성능 향상 → 광고 단가와 전환율 상승 → 매출 +20%대 성장 → 감가상각 급증(2026년 1~9월 유형자산 상각 185억 달러, 전년 129억 달러)이 영업이익률을 누름 → 설비투자가 영업현금흐름을 거의 다 흡수해 3분기 FCF −21억 달러 → 자사주 매입 중단(2026년 1~9월 0), 2026년 5월 250억 달러 사채 발행 → 주당 가치는 2027~28년 설비투자가 정점을 찍고 감가상각을 이기는 매출 성장이 이어지는지에 달려 있다.\",\n \"industryStructure\": \"글로벌 디지털 광고는 Alphabet, Meta, Amazon의 과점 구조이고 TikTok이 경쟁자다. Meta는 소셜·메시징 지면(Facebook, Instagram, WhatsApp, Threads)을 독점적으로 가진 사업자다. 진입장벽은 네트워크 효과, 1차 데이터, AI 인프라 규모다. 규제 부담은 커지고 있다. 2026년 8월 48개 주·DC와의 청소년 중독 소송 합의(최대 약 180억 달러, 10년 분할 지급)로 미성년자 2시간 사용 제한 등 제품 제약이 생겼다. EU 규제와 New Mexico·Florida 등 합의 밖 소송도 남아 있다.\",\n \"structuralVsCyclical\": \"광고 수요는 경기를 타지만, 단가 상승의 상당 부분은 AI 기반 광고 성과 개선이라는 구조적 요인이다. 2026년 매출 +26~28%는 경기 정상 수준보다 높은 성장이다. 반면 이익률 하락은 경기 요인이 아니라 설비투자→감가상각이라는 구조적 요인이다. 앞으로 이익의 핵심 변수는 광고 경기보다 설비투자 규모와 그 회수다.\",\n \"currentState\": \"2026년 3분기(9/30): 매출 646.0억 달러(+26%). GAAP 영업이익 129.9억 달러(이익률 20%)에는 주 법무장관 합의 비용 98.9억 달러가 들어 있다. 이를 빼면 영업이익 228.8억 달러(35%), 희석 EPS 7.40달러다(GAAP 3.83달러). 1~9월 영업현금흐름 968.7억, 설비투자+금융리스 원금 858.2억으로 FCF 110.5억 달러이고, 3분기 단독 FCF는 −21.2억 달러다. 현금·유가증권 824.5억 달러, 장기부채 809.2억 달러(액면 840억)로 순금융부채는 약 15억 달러, 운용리스 부채는 311.7억 달러다. 미착수 리스 약 3,557억, 비취소 약정 4,545억 달러(2027년 1,214억)가 있다. 부외 데이터센터 JV 2곳(지분 20%)의 최대 손실 노출은 684억 달러이고, 이 중 잔존가치 보증이 415억 달러다. 4분기 매출 가이던스는 730~760억 달러이고 2027년 설비투자 가이던스는 아직 없다. Class A·B 1주당 Class C 1주를 주는 주식배당(사실상 2:1 분할)이 2027년 1월 19일 정관 개정 발효를 조건으로 예정돼 있다. 이 분석의 주당 수치는 모두 분할 전 기준이다. 주가 660.62달러(12/8)는 52주 고점 777.59달러(9/24)보다 약 15% 낮다.\",\n \"shareholderCash\": {\"metric\": \"FCF(영업현금흐름 − 유형자산 취득 − 금융리스 원금), 2026년 1~9월 연환산\", \"annualValue\": 14.7, \"unit\": \"USD bn\", \"basis\": \"SEC 8-K Ex.99.1 기준 2026년 1~9월 FCF 110.49억 달러 × 4/3. 시가총액(약 1.69조 달러) 대비 약 0.9%로 배당(연 약 54억 달러)을 겨우 덮는다. 주식보상(1~9월 210.5억, 연 약 280억 달러)을 빼면 주주 몫 현금은 음수다. 4분기와 2027년은 설비투자 증가로 FCF가 더 낮거나 음수일 가능성이 높다(2차 출처 애널리스트 전망).\"},\n \"currentImplied\": {\"metric\": \"희석 EPS(컨센서스 normalized, 법무 합의 비용 같은 일회성 제외)\", \"metricPeriod\": \"FY2027 (≈NTM 2026-12~2027-11)\", \"metricValue\": 35.56, \"impliedMultiple\": 18.7,\n   \"requiredToMatchEtf\": \"SPY·QQQ가 24개월간 연 8~10%(이익성장+배당, 분석가 가정이며 시장 전망이 아님), 즉 누적 약 +17~21%를 낸다고 두자. META가 이를 맞추려면 2028년 12월 주가가 약 786달러(분할 전, 배당 4.2달러 포함)여야 한다. 순금융부채 −26달러/주(기준 경로)와 순현금 제외 P/E 19배를 가정하면 FY2029 EPS 약 42.5달러가 필요하다. 이는 FY2028 컨센서스 42.40달러를 1년 늦게 달성하는 수준이다. 배수가 16배로 내려가면 약 50.5달러가 필요하다. 결론적으로 현재 가격은 '컨센서스보다 약간 낮은 이익 성장 + 역사 평균보다 약간 낮은 배수'면 ETF와 비슷한 수익이 나는 가격이다. 초과수익은 2027~28년 감가상각 급증에도 EPS가 연 15% 안팎 성장하고 배수가 평균(약 21배)으로 돌아올 때 생긴다.\"},\n \"priceRequires\": \"현재 가격은 FY2027 컨센서스 EPS 35.56달러의 약 18.6배다(순금융부채 반영 시 약 18.7배). 5년 평균 NTM P/E 약 21배보다 낮다. 이 가격은 (1) 광고 매출 +15~20%대 성장이 2027년까지 이어지고, (2) 2027년 설비투자(컨센서스 약 1,930억 달러, JPM은 2,550억 달러)로 감가상각이 약 590억 달러까지 늘어도 EPS가 +15~20% 증가하며, (3) 2028년 이후 설비투자 증가율이 둔화해 FCF가 회복되는 것을 요구한다.\",\n \"expectationGap\": \"시장은 설비투자의 회수 가능성에 할인을 매기고 있다(P/FCF 약 56배, FCF 음수 분기, 자사주 매입 중단). 반면 광고 단가 +14%와 매출 +26%는 AI 투자가 이미 매출로 이어지고 있음을 보여준다. 차이는 2027~28년 감가상각 급증에 있다. 컨센서스 EPS(2027 35.56, 2028 42.40달러)가 이를 충분히 반영했는지 확인되지 않았다. 3분기 매출 증가분 1달러당 영업이익 증가분은 0.175달러로 2025년 0.381달러보다 낮아(TIKR, 법무비용 제외), 하향 조정 위험이 있다. 따라서 기대 격차는 상방과 하방이 대칭에 가깝고, 2027년 1월 설비투자 가이던스가 이를 가른다.\",\n \"cyclePosition\": \"ABOVE_MID\",\n \"dilutionAndReinvestment\": \"주식보상은 2026년 1~9월 210.5억 달러(전년 145.4억 달러)이고, 자사주 매입이 없어 상쇄되지 않는다. 3분기 희석 주식 수는 2,573백만 주로 전년과 같다. 2027~28년에는 연 0.5~1.5% 순희석을 가정해 기간 말 희석 주식 수를 약 2,600백만 주(분할 전)로 둔다. 재투자: 2026년 설비투자 1,350~1,450억 달러, 2027년은 컨센서스 약 1,930억 달러(가이던스 없음). 성장 유지를 위한 재투자가 영업현금흐름의 대부분을 쓴다. 부외 JV 잔존가치 보증 415억 달러와 미착수 리스 약 3,557억 달러는 미래 고정비다. 시나리오의 순현금에는 사채(액면 840억), 현금, 합의금 잔여 부채(약 −80억 달러로 가정)만 넣는다. 운용리스·부외 보증은 리스비용이 이미 EPS에 반영되므로 넣지 않고, 위험 항목으로 따로 둔다.\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 24, \"metric\": \"희석 EPS(normalized, 분할 전 기준)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 34.0, \"multiple\": 15.0, \"multipleBasis\": \"순현금 제외 forward P/E. 2022년(설비투자 급증 + 성장 정체)에 NTM P/E가 연평균 18배 아래로 떨어진 유일한 해였다(TIKR). 2028년 말 FCF가 계속 음수이고 AI 투자 회수가 의심되는 상태를 가정해 5년 평균 약 21배에서 약 30% 할인한다.\", \"netCashPerShare\": -37.0, \"cumulativeDistributionsPerShare\": 4.2, \"impliedPrice\": 473.0, \"impliedTotalReturn\": -0.2777, \"assumptions\": \"광고 성장이 2027년 +12%, 2028년 +8%로 둔화한다(청소년 사용 제한, EU 규제, 경쟁, 광고 경기 둔화). 2027년 설비투자 2,300억 달러 이상, 감가상각은 600억 달러를 넘는다. FY2029 EPS는 FY2027 컨센서스 수준인 34달러에 정체한다. 2027~28년 누적 FCF 약 −850억 달러에 배당과 합의금 지급이 더해져 순금융부채 약 −960억 달러 / 2,600백만 주 ≈ −37달러가 된다. 배당은 분기 0.525달러로 동결된다.\"},\n  {\"name\": \"base\", \"horizonMonths\": 24, \"metric\": \"희석 EPS(normalized, 분할 전 기준)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 46.0, \"multiple\": 19.0, \"multipleBasis\": \"순현금 제외 forward P/E. 현재 NTM 약 19배, 5년 평균 약 21배(TIKR)이고, 과거 평균은 대규모 순현금(약 1배 EPS 상당)을 포함한 값이다. 설비투자 강도가 정점 근처에 머물러 평균 아래인 19배를 쓴다.\", \"netCashPerShare\": -26.0, \"cumulativeDistributionsPerShare\": 4.2, \"impliedPrice\": 848.0, \"impliedTotalReturn\": 0.29, \"assumptions\": \"매출은 2027년 +18%, 2028년 +14%. FY2028 EPS는 컨센서스 42.40달러를 감가상각 위험만큼 낮춘 약 41달러이고, FY2029는 +12%인 46달러다. 설비투자는 2027년 약 1,950억 달러, 2028년 정체한다. FCF는 2027년 약 −350억, 2028년 약 −50억 달러. 2026년 말 순금융부채 약 −80억에서 배당 약 110억과 합의금 잔여 약 −80억을 반영해 2028년 말 약 −670억 / 2,600백만 주 ≈ −26달러가 된다. 자사주 매입은 없고, 배당은 분기 0.525달러로 8회 동결된다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 24, \"metric\": \"희석 EPS(normalized, 분할 전 기준)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 56.0, \"multiple\": 22.0, \"multipleBasis\": \"순현금 제외 forward P/E. 5년 평균 약 21배를 약간 넘는다. 2028년 설비투자 둔화로 FCF가 회복되고 성장이 이어질 때의 재평가를 가정한다(52주 고점 777.59달러 당시 NTM 배수는 약 22배로 추정, 2차 출처).\", \"netCashPerShare\": -15.0, \"cumulativeDistributionsPerShare\": 4.2, \"impliedPrice\": 1217.0, \"impliedTotalReturn\": 0.8486, \"assumptions\": \"AI 광고 성과(단가 +10% 이상)와 메시징·AI 에이전트(Muse) 수익화로 매출이 2027년 +22%, 2028년 +18% 성장한다. 감가상각을 매출이 압도해 영업이익률이 법무비용 제외 35%대에서 40% 근처로 회복된다. FY2029 EPS 56달러. 2028년 FCF 플러스 전환으로 순금융부채 약 −390억 / 2,600백만 주 ≈ −15달러. 배당은 동결로 가정한다(인상 시 상방).\"}\n ],\n \"horizonView\": {\n  \"6\": \"2027년 1월 말 4분기 실적과 2027년 설비투자·비용 가이던스가 주가를 지배한다. 설비투자 가이던스가 2,000억 달러 아래면 안도, 2,300억 달러 위면 하방 압력. 방향 예측은 근거가 약하다(시장 타이밍 근거 금지, #415).\",\n  \"12\": \"2027년 1~3분기 감가상각 증가 속도와 광고 단가 성장이 FY2028 컨센서스(42.40달러)를 지킬지 결정한다. 2027년 말 기준 FY2028 EPS × 18~20배 − 순금융부채면 기준 경로상 약 730~800달러다.\",\n  \"24\": \"선택한 투자기간. 기준 +29%(연 약 13.6%), 하방 −28%, 상방 +85%. 설비투자 정점 통과 여부가 2028년에 드러나므로 경제적 가치 실현에 맞는 기간이다.\",\n  \"36\": \"설비투자가 고원에 머물고 매출이 성장을 이어가면 FCF 회복과 자사주 매입 재개(잔여 한도 250.3억 달러)가 가능하다. 반대로 AI 투자 회수 실패가 확인되면 배수 저하가 고착될 수 있다.\",\n  \"60\": \"광고 지면 독점과 AI 인프라 규모가 장기 해자다. 다만 대규모 리스·약정(4,545억 달러)과 부외 보증 415억 달러는 수요가 꺾일 때 고정비 부담이 된다. 규제(청소년, EU)와 Reality Labs 손실(2027년 약 150억 달러)이 장기 감점 요인이다.\"\n },\n \"falsifiers\": [\n  {\"id\": \"F1\", \"metric\": \"분기 총매출 YoY 성장률\", \"comparator\": \"<\", \"threshold\": 12, \"unit\": \"%\", \"source\": \"Meta 분기 실적 8-K Ex.99.1\", \"checkAt\": \"매 분기 실적 발표(다음: 2027-01 하순)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 26.1, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-21\"},\n  {\"id\": \"F2\", \"metric\": \"FY2027 설비투자 가이던스 중간값(금융리스 원금 포함)\", \"comparator\": \">\", \"threshold\": 230, \"unit\": \"USD bn\", \"source\": \"Meta 4분기 2026 실적 8-K / 실적 발표\", \"checkAt\": \"2027-01 하순\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F3\", \"metric\": \"분기 영업이익률(일회성 법무비용 제외)\", \"comparator\": \"<\", \"threshold\": 30, \"unit\": \"%\", \"source\": \"Meta 분기 실적 8-K Ex.99.1\", \"checkAt\": \"매 분기\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 35.4, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-21\"},\n  {\"id\": \"F4\", \"metric\": \"4분기 2026 총매출\", \"comparator\": \"<\", \"threshold\": 73, \"unit\": \"USD bn\", \"source\": \"Meta 4분기 2026 실적 8-K\", \"checkAt\": \"2027-01 하순\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F5\", \"metric\": \"Family Daily Active People YoY 성장률\", \"comparator\": \"<\", \"threshold\": 0, \"unit\": \"%\", \"source\": \"Meta 분기 실적 8-K Ex.99.1\", \"checkAt\": \"매 분기\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 3, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-21\"},\n  {\"id\": \"F6\", \"metric\": \"Reality Labs 분기 영업손실\", \"comparator\": \">\", \"threshold\": 6, \"unit\": \"USD bn\", \"source\": \"Meta 분기 실적 8-K Ex.99.1\", \"checkAt\": \"매 분기\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 4.129, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-21\"}\n ],\n \"strengtheners\": [\n  \"광고 단가 +14%와 노출 +10%가 동시에 늘어 AI 투자의 매출 전환이 진행 중이다(3분기 8-K).\",\n  \"4분기 매출 가이던스 730~760억 달러(+22~27%)로 고성장이 4분기에도 이어진다.\",\n  \"인력 66,775명(−15% YoY): 인건비 감축으로 감가상각 증가 일부를 상쇄한다.\",\n  \"Reality Labs 손실이 2026년 180~190억에서 2027년 약 150억 달러로 축소될 예정이다.\",\n  \"현재 NTM P/E 약 19배로 5년 평균 약 21배보다 낮고, 대형 기술주 중 저평가 축에 속한다(2차 출처).\",\n  \"자사주 매입 잔여 한도 250.3억 달러: FCF가 회복되면 주당 지표 개선 여지가 있다.\"\n ],\n \"risks\": [\n  \"2027년 설비투자가 2,000억 달러를 크게 넘고(JPM 2,550억 달러 추정), 감가상각 약 590억 달러(MS 추정)가 컨센서스 EPS를 하향시킬 위험.\",\n  \"FCF 음수 지속에 따른 차입 증가. 이미 2026년 5월 250억 달러 사채를 발행했고 자사주 매입은 중단됐다.\",\n  \"부외 데이터센터 JV 잔존가치 보증 415억 달러, 미착수 리스 약 3,557억 달러, 비취소 약정 4,545억 달러가 AI 수요가 꺾일 때 고정비·손실로 바뀔 위험.\",\n  \"청소년 소송: 48개 주 합의(최대 약 180억 달러 중 약 53억 달러는 경쟁사 조건부, 법원 승인 필요)의 사용시간 제한이 광고 노출을 줄일 수 있다. New Mexico(이미 패소)·Florida 등 합의 밖 소송, 개인 소송이 이어질 위험.\",\n  \"EU DMA·개인정보 규제로 유럽 광고 모델이 제약될 위험.\",\n  \"주식보상 연 약 280억 달러에 매입이 없어 희석이 진행된다.\",\n  \"Class C 주식배당(사실상 2:1 분할) 이후 주당 지표·의결권 구조 변화. 분할 비율과 지급일은 미확정이다.\",\n  \"10-Q Item 4(내부통제) 원문을 이번 분석에서 확인하지 못했다. 중대한 취약점이나 8-K Item 4.02가 확인되면 AVOID_RELIABILITY 후보가 된다.\"\n ],\n \"versusAlternatives\": \"QQQ에는 META가 대략 3~4%, SPY에는 약 2.5~3% 들어 있다(이번 분석에서 운용사 원문 미확인). SPMO 편입 여부는 미확인이며, 9월 고점 이후 15% 하락으로 모멘텀 비중이 줄었을 수 있다. 같은 노출의 ETF와 비교하면 META 직접 보유는 'AI 설비투자 회수'라는 단일 논거에 대한 집중 베팅이다. 기준 경로 기대수익(24개월 +29%)이 ETF 가정치(+17~21%)를 약 8~12%p 앞서지만, 하방 −28%가 크고 그 차이는 대부분 배수 재평가와 컨센서스 달성 가정에서 나온다. 경쟁사와 비교하면 Alphabet은 검색·클라우드로 설비투자 회수 경로가 다변화돼 있고 순현금이 더 크다. Amazon은 AWS 외부 매출로 설비투자를 회수한다. 반면 META의 설비투자는 대부분 자체 광고 성과로만 회수되고(외부 클라우드 매출 없음), 부외 보증이 크다. 대신 광고 단가 성장으로 보이는 투자 효율은 현재 가장 직접적이다. 연구(#348/#351)에 따라 이 수익이 '메가캡 AI 노출'로 설명되는 부분은 종목 선택 우위가 아니다. ETF 보유분에 META가 이미 포함됐다는 점도 감안해야 한다. 직접 보유는 축소 비중이 타당하다.\",\n \"status\": \"CONDITIONAL\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\"text\": \"2026년 3분기 10-Q Item 4(공시 통제·내부통제) 결론에 중대한 취약점이 없는지, 2026년 중 8-K Item 4.02 공시가 없는지 SEC 원문 확인(이번 분석에서 시도했으나 해당 부분을 읽지 못함)\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2026-12-31\"},\n  {\"text\": \"Class C 주식배당(1:1)의 기준일·지급일과 정관 개정 효력(2027-01-19) 확인 후 주당 지표·가격 기준을 분할 후 기준으로 전환\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2027-01-31\"},\n  {\"text\": \"FY2027·FY2028 EPS 컨센서스(현재 2차 출처 33.78~35.56 / 39.35~42.40달러로 편차가 큼)를 일관된 데이터원으로 재확인\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2027-01-31\"},\n  {\"text\": \"2027년 설비투자·총비용 가이던스 발표(4분기 실적). 2,300억 달러 초과 시 하방 시나리오 가중\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-01-31\"},\n  {\"text\": \"주 법무장관 합의의 법원 승인과 청소년 사용시간 제한 시행이 Instagram·Facebook 사용시간·노출에 미치는 영향\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-12-31\"}\n ],\n \"cluster\": \"US_MEGACAP_AI_CAPEX\",\n \"horizon\": \"24M (2026-12 ~ 2028-12)\",\n \"validUntil\": \"2027-01-31\",\n \"nextEvent\": {\"date\": \"2027-01 하순(정확한 날짜 미확인)\", \"event\": \"4분기 2026 실적 및 2027년 설비투자·비용 가이던스 발표. 그 전에 2026-12-14 배당락(0.525달러), 2027-01-19 Class C 주식배당 관련 정관 개정 발효 예정\"},\n \"sources\": [\n  {\"title\": \"Meta Platforms, Inc. Form 8-K Exhibit 99.1 – Third Quarter 2026 Results\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066700/meta-09302026xexhibit991.htm\", \"publisher\": \"SEC EDGAR / Meta Platforms\", \"published\": \"2026-10 (3분기 실적 발표일, 정확한 일자 미확인)\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Meta Platforms, Inc. Form 10-Q for the quarter ended September 30, 2026\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066773/meta-20260930.htm\", \"publisher\": \"SEC EDGAR / Meta Platforms\", \"published\": \"2026-10 (표지 주식 수 기준일 2026-10-16 이후)\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Meta Stock Rises 1.5% to $660.62, Then Unveils Cheaper Muse Ember 1.1 AI Model\", \"url\": \"https://journalarta.com/en/2026/12/09/meta-stock-rises-1-5-to-660-62-then-unveils-cheaper-muse-ember-1-1-ai-model/\", \"publisher\": \"JournalArta\", \"published\": \"2026-12-09\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Buy, Sell, Or Hold Meta Stock At $650?\", \"url\": \"https://www.trefis.com/stock/meta/articles/632044/buy-sell-or-hold-meta-stock-at-650/2026-12-08\", \"publisher\": \"Trefis\", \"published\": \"2026-12-08\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Opinion: Meta Stock Can Retake Its $778 High at 18x Earnings. Its 5-Year Average Is 21x\", \"url\": \"https://www.tikr.com/blog/opinion-meta-stock-can-retake-its-778-high-at-18x-earnings-its-5-year-average-is-21x\", \"publisher\": \"TIKR\", \"published\": \"2026-12-04 (최종 갱신일)\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Meta reaches $18 billion settlement with states in landmark trial over teen social media addiction\", \"url\": \"https://www.wsmv.com/2026/08/26/meta-reaches-17-billion-settlement-with-states-landmark-trial-over-teen-social-media-addiction/?outputType=amp\", \"publisher\": \"AP via WSMV\", \"published\": \"2026-08-26\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Meta Q3 2026 earnings: revenue up 26% to $64.6B\", \"url\": \"https://www.stocktitan.net/news/META/meta-reports-third-quarter-2026-13ysmyjaxliq.html\", \"publisher\": \"StockTitan\", \"published\": \"2026-10 (미확인)\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"What To Expect Out of Meta By The End of 2026 With an Announced January Stock Split\", \"url\": \"https://finance.yahoo.com/markets/stocks/articles/expect-meta-end-2026-announced-154523265.html\", \"publisher\": \"Yahoo Finance\", \"published\": \"2026-Q4 (미확인)\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Meta Q3 Preview: The 2027 Capex Number and Who Trades Off It\", \"url\": \"https://cmsinvestments.substack.com/p/meta-q3-preview-the-2027-capex-number\", \"publisher\": \"CMS Investments (Substack)\", \"published\": \"2026-10 (미확인, 3분기 실적 전)\", \"accessed\": \"2026-12-09\", \"primary\": false}\n ],\n \"uncertainty\": \"(1) Forward EPS 컨센서스는 2차 출처끼리 편차가 크다(FY2027 33.78~35.56, FY2028 39.35~42.40달러). FY2029는 컨센서스가 없어 분석가 가정이다. (2) 2027년 설비투자 가이던스가 없다. 컨센서스 약 1,930억, JPM 2,550억 달러, 감가상각 약 590억 달러(Morgan Stanley)는 모두 2차 출처다. (3) 10-Q Item 4 원문을 읽지 못해 내부통제 결론을 확인하지 못했다. (4) Class C 주식배당은 분할 비율·지급일이 미확정이다. 모든 주당 수치는 분할 전 Class A 기준이며, 분할 후에는 2로 나눠야 한다. (5) 합의금 총액은 8-K 기준 최대 약 185.9억 달러이고 보도 기준 약 180억 달러(30%는 경쟁사 조건부)다. 이번 분기 인식액은 98.9억 달러이며, 순현금에는 약 80억 달러 잔여 부채를 가정했다. (6) 3분기 실적 발표일(10/21)은 2차 출처 URL 기준이고 SEC 접수일은 미확인이다. (7) 순현금에서 운용리스(311.7억)와 부외 잔존가치 보증(415억)을 뺐다. 리스비용이 EPS에 이미 반영됐다고 보았기 때문이며, 보증이 실현되면 하방은 더 크다. (8) ETF 내 META 비중(SPY·QQQ·SPMO)은 운용사 원문으로 확인하지 못했다. (9) 사업 분석은 연구 지식(#413/#420/#422)에 따라 영업현금흐름이 아닌 FCF−주식보상 기준으로 했다. 요인 모멘텀 근거(#400/#403)는 개별 종목에 적용하지 않았다.\",\n \"changesVsPrior\": \"이전 판단(priorThesis, priorDecision)이 없는 첫 분석이다.\"\n}\n\n=== REPAIR ROUND ===\n{\n \"ticker\": \"META\",\n \"name\": \"Meta Platforms, Inc.\",\n \"asOf\": \"2026-12-09\",\n \"assetType\": \"STOCK\",\n \"priceRef\": {\"date\": \"2026-12-08\", \"close\": 660.62, \"currency\": \"USD\"},\n \"industryMethod\": \"GENERIC (디지털 광고 플랫폼): 광고 노출 수 × 광고 단가로 매출을 보고, 감가상각 반영 후 영업이익률과 AI 인프라 설비투자 강도를 본다. 주주 몫 현금은 설비투자·리스 원금·주식보상을 뺀 FCF로 본다. 재무상태표에서는 사채, 소송 합의금, 부외 데이터센터 보증을 본다. 가치평가는 기간 말 forward EPS에 순현금 제외 기준 P/E를 곱하고 순금융부채를 더한다.\",\n \"mechanism\": \"이용자 36.4억 명(Family DAP, 2026년 9월, +3% YoY)의 관심을 광고 지면으로 판다. 2026년 3분기 광고 매출은 631억 달러로 총매출 646억 달러의 98%다. 같은 분기 광고 노출은 +10%, 광고 단가는 +14% 늘었다. 단가 상승은 AI 추천과 광고 랭킹이 광고주 성과를 높인 결과로 해석된다. 회사는 이 우위를 지키려고 2026년 설비투자(금융리스 원금 포함)를 1,350~1,450억 달러로 잡았다. 2025년 722억 달러의 약 2배다.\",\n \"chain\": \"AI 인프라 투자 → 추천·광고 랭킹 성능 향상 → 광고 단가·전환율 상승 → 매출 +20%대 성장 → 감가상각 급증(2026년 1~9월 유형자산 상각 185억 달러, 전년 129억 달러)이 영업이익률을 누름 → 설비투자가 영업현금흐름을 거의 다 흡수해 3분기 FCF −21억 달러 → 자사주 매입 중단(2026년 1~9월 0), 2026년 5월 250억 달러 사채 발행 → 주당 가치는 2027~28년 설비투자가 정점을 찍고, 감가상각을 이기는 매출 성장이 이어지는지에 달려 있다.\",\n \"industryStructure\": \"글로벌 디지털 광고는 Alphabet, Meta, Amazon의 과점 구조이고 TikTok이 경쟁자다. Meta는 소셜·메시징 지면(Facebook, Instagram, WhatsApp, Threads)을 독점적으로 갖고 있다. 진입장벽은 네트워크 효과, 1차 데이터, AI 인프라 규모다. 규제 부담은 커지고 있다. 2026년 8월 48개 주·DC와 청소년 중독 소송을 합의했다(최대 약 180억 달러, 10년 분할 지급). 이 합의로 미성년자 2시간 사용 제한 같은 제품 제약이 생겼다. EU 규제와 New Mexico·Florida 등 합의 밖 소송도 남아 있다.\",\n \"structuralVsCyclical\": \"광고 수요는 경기를 타지만, 단가 상승의 상당 부분은 AI 기반 광고 성과 개선이라는 구조적 요인이다. 2026년 매출 +26~28%는 정상 경기 수준보다 높은 성장이다. 이익률 하락은 경기 요인이 아니라 설비투자 → 감가상각이라는 구조적 요인에서 온다. 앞으로 이익의 핵심 변수는 광고 경기보다 설비투자 규모와 그 회수다.\",\n \"currentState\": \"2026년 3분기(9/30, 2026-10-21 발표): 매출 646.0억 달러(+26%). GAAP 영업이익 129.9억 달러(이익률 20%)에는 주 법무장관 합의 비용 98.9억 달러가 들어 있다. 이 비용을 빼면 영업이익 228.8억 달러(35%), 희석 EPS 7.40달러다(GAAP 3.83달러). 1~9월 영업현금흐름은 968.7억 달러, 설비투자+금융리스 원금은 858.2억 달러로 FCF는 110.5억 달러다. 3분기 단독 FCF는 −21.2억 달러다. 현금·유가증권 824.5억 달러, 장기부채 809.2억 달러(액면 840억)로 순금융부채는 약 15억 달러이고, 운용리스 부채는 311.7억 달러다. 미착수 리스 약 3,557억 달러, 비취소 약정 4,545억 달러(2027년 1,214억)가 있다. 부외 데이터센터 JV 2곳(지분 20%)의 최대 손실 노출은 684억 달러이고, 이 중 잔존가치 보증이 415억 달러다. 4분기 매출 가이던스는 730~760억 달러이고, 2027년 설비투자 가이던스는 아직 없다. 자본구조: 2026-10-20 주주 서면동의로 무의결권 Class C 신설이 승인됐다. 이사회는 Class A·B 1주당 Class C 1주 주식배당(사실상 2:1 분할)을 선언했고, 정관 효력일은 2027-01-19 예정이었다. 그러나 2026-11-18 8-K에 따르면 델라웨어 형평법원 병합소송(In re Meta Platforms, Inc. Class C Reclassification Litigation, 재판 2027-04-19)이 끝날 때까지 Class C를 발행하지 않기로 했다. Zuckerberg는 '정관 발효 후 5영업일 내 지급' 요건을 면제했고, 이 면제는 늦어도 2027-06-30에 끝난다. 따라서 주식배당 시점은 미정이다. 이 분석의 주당 수치는 모두 분할 전 기준이다. 주가 660.62달러(12/8)는 52주 고점 777.59달러(9/24)보다 약 15% 낮다.\",\n \"shareholderCash\": {\"metric\": \"FCF(영업현금흐름 − 유형자산 취득 − 금융리스 원금), 2026년 1~9월 연환산\", \"annualValue\": 14.7, \"unit\": \"USD bn\", \"basis\": \"SEC 8-K Ex.99.1 기준 2026년 1~9월 FCF 110.49억 달러 × 4/3. 시가총액(약 1.69조 달러) 대비 약 0.9%로, 배당(연 약 54억 달러)을 겨우 덮는다. 주식보상(1~9월 210.5억 달러, 연 약 280억 달러)을 빼면 주주 몫 현금은 음수다. 4분기와 2027년은 설비투자 증가로 FCF가 더 낮거나 음수일 가능성이 높다(2차 출처 애널리스트 전망).\"},\n \"currentImplied\": {\"metric\": \"희석 EPS(컨센서스 normalized, 법무 합의 비용 같은 일회성 제외)\", \"metricPeriod\": \"FY2027 (≈NTM 2026-12~2027-11)\", \"metricValue\": 35.56, \"impliedMultiple\": 18.7,\n   \"requiredToMatchEtf\": \"SPY·QQQ가 24개월간 연 8~10%(이익성장+배당, 분석가 가정이며 시장 전망이 아님), 즉 누적 약 +17~21%를 낸다고 두자. META가 이를 맞추려면 2028년 12월 주가가 약 786달러(분할 전, 배당 4.2달러 포함)여야 한다. 순금융부채 −26달러/주(기준 경로)와 순현금 제외 P/E 19배를 가정하면 FY2029 EPS 약 42.5달러가 필요하다. 이는 FY2028 컨센서스 42.40달러를 1년 늦게 달성하는 수준이다. 배수가 16배로 내려가면 약 50.5달러가 필요하다. 즉 현재 가격에서는 이익 성장이 컨센서스보다 약간 낮고 배수가 역사 평균보다 약간 낮아도 ETF와 비슷한 수익이 난다. 초과수익은 2027~28년 감가상각 급증에도 EPS가 연 15% 안팎 성장하고 배수가 평균(약 21배)으로 돌아올 때 생긴다.\"},\n \"priceRequires\": \"현재 가격은 FY2027 컨센서스 EPS 35.56달러의 약 18.6배다(순금융부채 반영 시 약 18.7배). 5년 평균 NTM P/E 약 21배보다 낮다. 이 가격이 정당화되려면 세 가지가 필요하다. (1) 광고 매출 +15~20%대 성장이 2027년까지 이어진다. (2) 2027년 설비투자(컨센서스 약 1,930억 달러, JPM 2,550억 달러)로 감가상각이 약 590억 달러까지 늘어도 EPS가 +15~20% 증가한다. (3) 2028년 이후 설비투자 증가율이 둔화해 FCF가 회복된다.\",\n \"expectationGap\": \"시장은 설비투자 회수 가능성을 할인하고 있다(P/FCF 약 56배, FCF 음수 분기, 자사주 매입 중단). 반면 광고 단가 +14%와 매출 +26%는 AI 투자가 이미 매출로 이어지고 있음을 보여준다. 쟁점은 2027~28년 감가상각 급증이다. 컨센서스 EPS(2027년 35.56달러, 2028년 42.40달러)가 이를 충분히 반영했는지는 확인되지 않았다. 3분기 매출 증가분 1달러당 영업이익 증가분은 0.175달러로, 2025년 0.381달러보다 낮다(TIKR, 법무비용 제외). 따라서 컨센서스 하향 위험이 있다. 기대 격차의 상방과 하방은 대칭에 가깝고, 2027년 1월 설비투자 가이던스가 방향을 가른다.\",\n \"cyclePosition\": \"ABOVE_MID\",\n \"dilutionAndReinvestment\": \"주식보상은 2026년 1~9월 210.5억 달러(전년 145.4억 달러)이고, 자사주 매입이 없어 상쇄되지 않는다. 3분기 희석 주식 수는 2,573백만 주로 전년과 같다. 2027~28년에는 연 0.5~1.5% 순희석을 가정해 기간 말 희석 주식 수를 약 2,600백만 주(분할 전)로 둔다. 2026-11-18 8-K는 Class C 거래 개시 뒤 at-the-market(ATM) 프로그램을 시작할 수 있다고 적었다. 규모는 공시되지 않았다. ATM으로 신주를 발행하면 추가 희석이 생기며, 이는 시나리오 주식 수에 넣지 않았다(하방 요인). Founder Alignment Agreement(2026-10-20)의 주가 2배 달성 시 추가 Class C 배당이 전 주주 비례 배당이면 경제적 희석은 없다. 다만 대상 범위는 이번 분석에서 확인하지 못했다. 재투자: 2026년 설비투자 1,350~1,450억 달러, 2027년은 컨센서스 약 1,930억 달러(가이던스 없음). 성장 유지를 위한 재투자가 영업현금흐름의 대부분을 쓴다. 부외 JV 잔존가치 보증 415억 달러와 미착수 리스 약 3,557억 달러는 미래 고정비다. 시나리오의 순현금에는 사채(액면 840억 달러), 현금, 합의금 잔여 부채(약 −80억 달러로 가정)만 넣었다. 운용리스와 부외 보증은 리스비용이 이미 EPS에 반영되므로 넣지 않고 위험 항목으로 따로 둔다.\",\n \"bestHorizonMonths\": 24,\n \"scenarioGrid\": [\n  {\"name\": \"bear\", \"horizonMonths\": 24, \"metric\": \"희석 EPS(normalized, 분할 전 기준)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 34.0, \"multiple\": 15.0, \"multipleBasis\": \"순현금 제외 forward P/E. 2022년(설비투자 급증 + 성장 정체)은 NTM P/E 연평균이 18배 아래로 떨어진 유일한 해였다(TIKR). 2028년 말에도 FCF가 음수이고 AI 투자 회수가 의심받는 상태를 가정해 5년 평균 약 21배에서 약 30% 할인했다.\", \"netCashPerShare\": -37.0, \"cumulativeDistributionsPerShare\": 4.2, \"impliedPrice\": 473.0, \"impliedTotalReturn\": -0.2777, \"assumptions\": \"광고 성장이 2027년 +12%, 2028년 +8%로 둔화한다(청소년 사용 제한, EU 규제, 경쟁, 광고 경기 둔화). 2027년 설비투자는 2,300억 달러 이상, 감가상각은 600억 달러 초과. FY2029 EPS는 FY2027 컨센서스 수준인 34달러에서 정체한다. 2027~28년 누적 FCF 약 −850억 달러에 배당과 합의금 지급이 더해져 순금융부채가 약 −960억 달러가 된다. 이를 2,600백만 주로 나누면 약 −37달러다. 배당은 분기 0.525달러로 동결한다.\"},\n  {\"name\": \"base\", \"horizonMonths\": 24, \"metric\": \"희석 EPS(normalized, 분할 전 기준)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 46.0, \"multiple\": 19.0, \"multipleBasis\": \"순현금 제외 forward P/E. 현재 NTM은 약 19배, 5년 평균은 약 21배다(TIKR). 과거 평균에는 대규모 순현금(EPS 약 1배 상당)이 포함돼 있다. 설비투자 강도가 정점 근처에 머문다고 보고 평균보다 낮은 19배를 쓴다.\", \"netCashPerShare\": -26.0, \"cumulativeDistributionsPerShare\": 4.2, \"impliedPrice\": 848.0, \"impliedTotalReturn\": 0.29, \"assumptions\": \"매출은 2027년 +18%, 2028년 +14% 성장한다. FY2028 EPS는 컨센서스 42.40달러에서 감가상각 위험만큼 낮춘 약 41달러이고, FY2029는 +12%인 46달러다. 설비투자는 2027년 약 1,950억 달러이고 2028년에는 정체한다. FCF는 2027년 약 −350억 달러, 2028년 약 −50억 달러다. 2026년 말 순금융부채 약 −80억 달러에서 시작해 배당 약 110억 달러와 합의금 잔여 약 −80억 달러를 반영하면 2028년 말 약 −670억 달러다. 2,600백만 주로 나누면 약 −26달러다. 자사주 매입은 없고, 배당은 분기 0.525달러로 8회 동결한다.\"},\n  {\"name\": \"bull\", \"horizonMonths\": 24, \"metric\": \"희석 EPS(normalized, 분할 전 기준)\", \"metricPeriod\": \"FY2029 (NTM 2029-01~12)\", \"metricValue\": 56.0, \"multiple\": 22.0, \"multipleBasis\": \"순현금 제외 forward P/E. 5년 평균 약 21배를 약간 넘는다. 2028년 설비투자 둔화로 FCF가 회복되고 성장이 이어질 때의 재평가를 가정한다. 52주 고점 777.59달러 당시 NTM 배수는 약 22배로 추정된다(2차 출처).\", \"netCashPerShare\": -15.0, \"cumulativeDistributionsPerShare\": 4.2, \"impliedPrice\": 1217.0, \"impliedTotalReturn\": 0.8486, \"assumptions\": \"AI 광고 성과(단가 +10% 이상)와 메시징·AI 에이전트(Muse) 수익화로 매출이 2027년 +22%, 2028년 +18% 성장한다. 매출 증가가 감가상각을 압도해 영업이익률이 법무비용 제외 35%대에서 40% 근처로 회복된다. FY2029 EPS는 56달러다. 2028년 FCF가 플러스로 돌아서 순금융부채는 약 −390억 달러, 2,600백만 주로 나누면 약 −15달러다. 배당은 동결로 가정한다(인상되면 추가 상방).\"}\n ],\n \"horizonView\": {\n  \"6\": \"2027년 1월 말 4분기 실적과 2027년 설비투자·비용 가이던스가 주가를 지배한다. 설비투자 가이던스가 2,000억 달러 아래면 안도, 2,300억 달러 위면 하방 압력이다. Class C 소송(재판 2027-04-19)과 주식배당 시점도 이 기간에 정해지지만, 비례 배당이라 경제적 가치는 바뀌지 않는다. 방향 예측은 근거가 약하다(시장 타이밍 근거 금지, #415).\",\n  \"12\": \"2027년 1~3분기 감가상각 증가 속도와 광고 단가 성장이 FY2028 컨센서스(42.40달러)를 지킬지 결정한다. 2027년 말 기준 FY2028 EPS × 18~20배 − 순금융부채로 계산하면 기준 경로상 약 730~800달러다.\",\n  \"24\": \"선택한 투자기간이다. 기준 +29%(연 약 13.6%), 하방 −28%, 상방 +85%. 설비투자 정점 통과 여부가 2028년에 드러나므로 경제적 가치가 실현되는 데 맞는 기간이다.\",\n  \"36\": \"설비투자가 고원에 머물고 매출 성장이 이어지면 FCF가 회복되고 자사주 매입(잔여 한도 250.3억 달러)이 재개될 수 있다. 반대로 AI 투자 회수 실패가 확인되면 배수 하락이 굳어질 수 있다.\",\n  \"60\": \"광고 지면 독점과 AI 인프라 규모가 장기 해자다. 다만 대규모 리스·약정(4,545억 달러)과 부외 보증 415억 달러는 수요가 꺾이면 고정비 부담이 된다. 규제(청소년, EU)와 Reality Labs 손실(2027년 약 150억 달러)은 장기 감점 요인이다.\"\n },\n \"falsifiers\": [\n  {\"id\": \"F1\", \"metric\": \"분기 총매출 YoY 성장률\", \"comparator\": \"<\", \"threshold\": 12, \"unit\": \"%\", \"source\": \"Meta 분기 실적 8-K Ex.99.1\", \"checkAt\": \"매 분기 실적 발표(다음: 2027-01 하순)\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 26.1, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-21\"},\n  {\"id\": \"F2\", \"metric\": \"FY2027 설비투자 가이던스 중간값(금융리스 원금 포함)\", \"comparator\": \">\", \"threshold\": 230, \"unit\": \"USD bn\", \"source\": \"Meta 4분기 2026 실적 8-K / 실적 발표\", \"checkAt\": \"2027-01 하순\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F3\", \"metric\": \"분기 영업이익률(일회성 법무비용 제외)\", \"comparator\": \"<\", \"threshold\": 30, \"unit\": \"%\", \"source\": \"Meta 분기 실적 8-K Ex.99.1\", \"checkAt\": \"매 분기\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 35.4, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-21\"},\n  {\"id\": \"F4\", \"metric\": \"4분기 2026 총매출\", \"comparator\": \"<\", \"threshold\": 73, \"unit\": \"USD bn\", \"source\": \"Meta 4분기 2026 실적 8-K\", \"checkAt\": \"2027-01 하순\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": null, \"observedPeriodEnd\": null, \"observedDisclosedOn\": null},\n  {\"id\": \"F5\", \"metric\": \"Family Daily Active People YoY 성장률\", \"comparator\": \"<\", \"threshold\": 0, \"unit\": \"%\", \"source\": \"Meta 분기 실적 8-K Ex.99.1\", \"checkAt\": \"매 분기\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 3, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-21\"},\n  {\"id\": \"F6\", \"metric\": \"Reality Labs 분기 영업손실\", \"comparator\": \">\", \"threshold\": 6, \"unit\": \"USD bn\", \"source\": \"Meta 분기 실적 8-K Ex.99.1\", \"checkAt\": \"매 분기\", \"thresholdBasis\": \"ANALYST_HYPOTHESIS\", \"onCross\": \"REVIEW\", \"observed\": 4.129, \"observedPeriodEnd\": \"2026-09-30\", \"observedDisclosedOn\": \"2026-10-21\"}\n ],\n \"strengtheners\": [\n  \"광고 단가(+14%)와 노출(+10%)이 동시에 늘어, AI 투자가 매출로 전환되고 있다(3분기 8-K).\",\n  \"4분기 매출 가이던스 730~760억 달러(+22~27%)로 고성장이 4분기에도 이어진다.\",\n  \"인력 66,775명(−15% YoY): 인건비 감축이 감가상각 증가의 일부를 상쇄한다.\",\n  \"Reality Labs 손실이 2026년 180~190억 달러에서 2027년 약 150억 달러로 줄어들 예정이다.\",\n  \"현재 NTM P/E 약 19배로 5년 평균 약 21배보다 낮고, 대형 기술주 중 저평가 축에 속한다(2차 출처).\",\n  \"자사주 매입 잔여 한도 250.3억 달러: FCF가 회복되면 주당 지표가 개선될 여지가 있다.\"\n ],\n \"risks\": [\n  \"2027년 설비투자가 2,000억 달러를 크게 넘고(JPM 추정 2,550억 달러) 감가상각이 약 590억 달러(MS 추정)에 이르면 컨센서스 EPS가 하향될 위험.\",\n  \"FCF 음수가 이어지면 차입이 늘어날 위험. 이미 2026년 5월 250억 달러 사채를 발행했고 자사주 매입은 중단됐다.\",\n  \"부외 데이터센터 JV 잔존가치 보증 415억 달러, 미착수 리스 약 3,557억 달러, 비취소 약정 4,545억 달러가 AI 수요가 꺾일 때 고정비·손실로 바뀔 위험.\",\n  \"청소년 소송: 48개 주 합의는 최대 약 180억 달러이고, 이 중 약 53억 달러는 경쟁사 조건부이며 법원 승인이 필요하다. 합의에 따른 사용시간 제한이 광고 노출을 줄일 수 있다. New Mexico(이미 패소)·Florida 등 합의 밖 소송과 개인 소송도 이어질 위험.\",\n  \"EU DMA·개인정보 규제로 유럽 광고 모델이 제약될 위험.\",\n  \"주식보상이 연 약 280억 달러인데 매입이 없어 희석이 진행된다. Class C 거래 개시 뒤 ATM 신주 발행 프로그램(규모 미공시)이 시작되면 추가 희석 위험이 있다(2026-11-18 8-K).\",\n  \"Class C 재분류 소송(델라웨어 형평법원, 재판 2027-04-19) 결과에 따라 주식배당이 지연되거나 금지될 수 있다. 의결권 구조(무의결권 Class C, Founder Alignment Agreement) 관련 지배구조 위험도 있다. 주식배당은 비례 배당이라 그 자체로 경제적 가치는 바뀌지 않지만, 주당 지표 기준일이 불확실해진다.\",\n  \"10-Q Item 4(내부통제) 원문을 이번 분석에서 확인하지 못했다. 중대한 취약점이나 8-K Item 4.02가 확인되면 AVOID_RELIABILITY 후보가 된다.\"\n ],\n \"versusAlternatives\": \"QQQ에는 META가 대략 3~4%, SPY에는 약 2.5~3% 들어 있다(이번 분석에서 운용사 원문으로 확인하지 못함). SPMO 편입 여부도 확인하지 못했고, 9월 고점 이후 15% 하락으로 모멘텀 비중이 줄었을 수 있다. 같은 노출의 ETF와 비교하면 META 직접 보유는 'AI 설비투자 회수'라는 단일 논거에 집중 베팅하는 것이다. 기준 경로 기대수익(24개월 +29%)은 ETF 가정치(+17~21%)를 약 8~12%p 앞선다. 그러나 하방 −28%가 크고, 초과분은 대부분 배수 재평가와 컨센서스 달성 가정에서 나온다. 경쟁사와 비교하면 Alphabet은 검색·클라우드로 설비투자 회수 경로가 다변화돼 있고 순현금이 더 크다. Amazon은 AWS 외부 매출로 설비투자를 회수한다. 반면 META는 설비투자를 대부분 자체 광고 성과로만 회수하며(외부 클라우드 매출 없음), 부외 보증이 크다. 대신 광고 단가 성장에서 보이는 투자 효율은 현재 셋 중 가장 직접적이다. 연구(#348/#351)에 따르면 '메가캡 AI 노출'로 설명되는 수익은 종목 선택 우위가 아니다. ETF 보유분에 META가 이미 들어 있다는 점까지 고려하면 직접 보유는 축소 비중이 타당하다.\",\n \"status\": \"CONDITIONAL\",\n \"evidenceSufficiency\": \"PARTIAL_SECONDARY_SOURCES\",\n \"conditions\": [\n  {\"text\": \"SEC 원문 확인: 2026년 3분기 10-Q Item 4(공시 통제·내부통제) 결론에 중대한 취약점이 없는지, 2026년 중 8-K Item 4.02 공시가 없는지(이번 분석에서 시도했으나 해당 부분을 읽지 못함). 2026-10-21과 2026-11-18 8-K의 항목은 각각 1.01/2.02/8.01/9.01과 8.01로, Item 4.02는 없었다.\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2026-12-31\"},\n  {\"text\": \"FY2027·FY2028 EPS 컨센서스를 일관된 데이터원으로 재확인(현재 2차 출처 간 편차가 큼: FY2027 33.78~35.56달러, FY2028 39.35~42.40달러)\", \"type\": \"FACT_VERIFICATION\", \"by\": \"2027-01-31\"},\n  {\"text\": \"2027년 설비투자·총비용 가이던스 발표(4분기 실적). 2,300억 달러를 넘으면 하방 시나리오에 무게를 더 둔다.\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-01-31\"},\n  {\"text\": \"Class C 재분류 소송 결과와 주식배당 지급 여부·시점. 지급 시 주당 지표와 가격 기준을 분할 후(÷2) 기준으로 바꾸고, ATM 발행 규모를 희석에 반영한다.\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-06-30\"},\n  {\"text\": \"주 법무장관 합의의 법원 승인, 그리고 청소년 사용시간 제한 시행이 Instagram·Facebook 사용시간·노출에 미치는 영향\", \"type\": \"FUTURE_EVENT\", \"by\": \"2027-12-31\"}\n ],\n \"cluster\": \"US_MEGACAP_AI_CAPEX\",\n \"horizon\": \"24M (2026-12 ~ 2028-12)\",\n \"validUntil\": \"2027-01-31\",\n \"nextEvent\": {\"date\": \"2027-01 하순(정확한 날짜 미확인)\", \"event\": \"4분기 2026 실적 및 2027년 설비투자·비용 가이던스 발표. 그 전에 2026-12-14 배당락(0.525달러)이 있다. Class C 주식배당은 소송(재판 2027-04-19)이 끝날 때까지 발행이 보류됐다.\"},\n \"sources\": [\n  {\"title\": \"Meta Platforms, Inc. Form 8-K Exhibit 99.1 – Third Quarter 2026 Results\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066700/meta-09302026xexhibit991.htm\", \"publisher\": \"SEC EDGAR / Meta Platforms\", \"published\": \"2026-10-21\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Meta Platforms, Inc. Form 8-K (event 2026-10-19): Q3 2026 results, Class C Recapitalization, stock dividend, Founder Alignment Agreement\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066700/meta-20261019.htm\", \"publisher\": \"SEC EDGAR / Meta Platforms\", \"published\": \"2026-10-21\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Meta Platforms, Inc. Form 8-K (event 2026-11-18): Class C Reclassification Litigation, stock dividend deferral\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001326801/000162828026075541/meta-20261118.htm\", \"publisher\": \"SEC EDGAR / Meta Platforms\", \"published\": \"2026-11-23 (서명일 기준, EDGAR 접수일 미확인)\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Meta Platforms, Inc. Form 10-Q for the quarter ended September 30, 2026\", \"url\": \"https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066773/meta-20260930.htm\", \"publisher\": \"SEC EDGAR / Meta Platforms\", \"published\": \"2026-10 (표지 주식 수 기준일 2026-10-16 이후)\", \"accessed\": \"2026-12-09\", \"primary\": true},\n  {\"title\": \"Meta Stock Rises 1.5% to $660.62, Then Unveils Cheaper Muse Ember 1.1 AI Model\", \"url\": \"https://journalarta.com/en/2026/12/09/meta-stock-rises-1-5-to-660-62-then-unveils-cheaper-muse-ember-1-1-ai-model/\", \"publisher\": \"JournalArta\", \"published\": \"2026-12-09\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Buy, Sell, Or Hold Meta Stock At $650?\", \"url\": \"https://www.trefis.com/stock/meta/articles/632044/buy-sell-or-hold-meta-stock-at-650/2026-12-08\", \"publisher\": \"Trefis\", \"published\": \"2026-12-08\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Opinion: Meta Stock Can Retake Its $778 High at 18x Earnings. Its 5-Year Average Is 21x\", \"url\": \"https://www.tikr.com/blog/opinion-meta-stock-can-retake-its-778-high-at-18x-earnings-its-5-year-average-is-21x\", \"publisher\": \"TIKR\", \"published\": \"2026-12-04 (최종 갱신일)\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Meta reaches $18 billion settlement with states in landmark trial over teen social media addiction\", \"url\": \"https://www.wsmv.com/2026/08/26/meta-reaches-17-billion-settlement-with-states-landmark-trial-over-teen-social-media-addiction/?outputType=amp\", \"publisher\": \"AP via WSMV\", \"published\": \"2026-08-26\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Meta Q3 2026 earnings: revenue up 26% to $64.6B\", \"url\": \"https://www.stocktitan.net/news/META/meta-reports-third-quarter-2026-13ysmyjaxliq.html\", \"publisher\": \"StockTitan\", \"published\": \"2026-10-21 (실적 발표일 기준 추정)\", \"accessed\": \"2026-12-09\", \"primary\": false},\n  {\"title\": \"Meta Q3 Preview: The 2027 Capex Number and Who Trades Off It\", \"url\": \"https://cmsinvestments.substack.com/p/meta-q3-preview-the-2027-capex-number\", \"publisher\": \"CMS Investments (Substack)\", \"published\": \"2026-10 (미확인, 3분기 실적 전)\", \"accessed\": \"2026-12-09\", \"primary\": false}\n ],\n \"uncertainty\": \"(1) Forward EPS 컨센서스는 2차 출처마다 편차가 크다(FY2027 33.78~35.56달러, FY2028 39.35~42.40달러). FY2029는 컨센서스가 없어 분석가 가정이다. (2) 2027년 설비투자 가이던스가 없다. 컨센서스 약 1,930억 달러, JPM 2,550억 달러, 감가상각 약 590억 달러(Morgan Stanley)는 모두 2차 출처다. (3) 10-Q Item 4 원문을 읽지 못해 내부통제 결론을 확인하지 못했다. (4) Class C 주식배당(1:1)은 2026-10-21과 2026-11-18 8-K 원문으로 확인했다. 다만 소송 때문에 발행이 보류됐고 기준일·지급일은 미정이다. 모든 주당 수치는 분할 전 Class A 기준이며, 지급되면 2로 나눠야 한다. ATM 프로그램 규모와 Founder Alignment Agreement의 추가 배당 대상 범위는 확인하지 못했다. (5) 합의금 총액은 8-K 기준 최대 약 185.9억 달러, 보도 기준 약 180억 달러(30%는 경쟁사 조건부)다. 이번 분기 인식액은 98.9억 달러이고, 순현금에는 잔여 부채 약 80억 달러를 가정했다. (6) 3분기 실적 발표일 2026-10-21은 8-K 원문으로 확인했다. (7) 순현금에는 운용리스(311.7억 달러)와 부외 잔존가치 보증(415억 달러)을 넣지 않았다. 리스비용이 이미 EPS에 반영됐다고 봤기 때문이며, 보증이 실현되면 하방은 더 크다. (8) ETF 내 META 비중(SPY·QQQ·SPMO)은 운용사 원문으로 확인하지 못했다. (9) 연구 지식(#413/#420/#422)에 따라 영업현금흐름이 아닌 FCF−주식보상 기준으로 분석했다. 요인 모멘텀 근거(#400/#403)는 개별 종목에 적용하지 않았다.\",\n \"changesVsPrior\": \"이전 판단(priorThesis, priorDecision)이 없는 첫 분석이다. 검증 오류를 고쳤다. asOf 이후 공개된 Yahoo Finance 기사를 출처에서 뺐고, 그 기사에 의존하던 주식분할 정보는 SEC 8-K 원문(2026-10-21, 2026-11-23)으로 대체했다. 원문을 확인하는 과정에서 새 사실이 나왔다. 2026-11-18 8-K에 따라 Class C 주식배당은 소송이 끝날 때까지 발행이 보류됐고, Class C 거래 개시 뒤 ATM 신주 발행 가능성도 생겼다. 이를 currentState, 희석, 위험, 조건, nextEvent에 반영했다. 주식배당 확인 조건은 FACT_VERIFICATION에서 FUTURE_EVENT(소송 결과)로 바꿨다. 가치평가 숫자와 status는 바뀌지 않았다.\"\n}",
+ "rawResponseSha256": "793c40af81ae186a8643f3a17010fb745724bbc6a07eba9c77b8e73e260d11e8",
+ "runner": "claude-cli headless, web tools only, turns=11, reportedCostUsd=0.5942552000000001; repair round turns=4, reportedCostUsd=0.49627000000000004, prior errors=['source published after asOf: https://finance.yahoo.com/markets/stocks/articles/expect-meta-end-2026-announced-154523265.html']",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-09T15:15:46+00:00",
+ "ticker": "META",
+ "valid": true
+}

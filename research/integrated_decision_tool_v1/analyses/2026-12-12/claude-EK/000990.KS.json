@@ -1,0 +1,479 @@
+{
+ "analysis": {
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "bestHorizonMonths": 24,
+  "chain": "AI 데이터센터 전원, 산업·로봇, 자동차 전동화가 고전압 전력 IC 수요를 늘린다. 선두 업체들이 12인치에 투자하면서 전 세계 8인치 신규 증설은 제한적이다. 그래서 8인치 가동률이 100%에 가깝고 판가 인상이 이어진다. 고정비 비중이 높아 판가 인상분 대부분이 영업이익이 된다(별도 3Q26 영업이익률 28.4%). 남은 이익은 증설 설비투자, 배당(배당성향 20% 목표), 자사주 매입·소각(총주주환원율 30% 이상)에 쓰인다.",
+  "changesVsPrior": "이전 판단(priorThesis)이 없어 처음 분석한다. 이번 수정에서는 공개일을 확인할 수 없는 집계 사이트 원천 2건(재무상태표, 배당 이력)을 출처에서 뺐다. 그 원천에 기대던 순현금 세부 항목과 2025 DPS는 미확인으로 바꿨다. 시나리오 숫자와 판단은 바뀌지 않았다.",
+  "cluster": "KR_8INCH_FOUNDRY_POWER_SEMI",
+  "conditions": [
+   {
+    "by": "2026-12-31",
+    "text": "3Q26 분기보고서(DART 20261113001333) 원문으로 세 가지를 확인한다. 지배순이익, 계속·중단사업 손익 구분(중단사업 손실 441억 원), 기말 순현금(현금·단기금융상품 대 장·단기 차입금)이다. 이번 분석에서는 DART 원문을 읽지 못했다. 재무상태표 항목 수치는 공개일을 확인할 수 있는 원천이 없어 근거에서 빼고 미확인으로 둔다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2026-12-31",
+    "text": "2025 사업연도 보통주 DPS 810원과 배당성향을 DART 현금배당결정 공시로 확인한다. 지금 이 수치는 공개일을 확인할 수 없는 집계 자료에서 본 값이라 원천 목록에서 뺐다.",
+    "type": "FACT_VERIFICATION"
+   },
+   {
+    "by": "2027-02-15",
+    "text": "FY2026 4Q 실적과 FY2026 배당 결정: 기준 DPS 약 1,300원과 연결 영업이익 약 950억 원 수준이 맞는지 본다.",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-05-15",
+    "text": "2027년 판가 인상과 1단계 증설(월 +1.1만 장)이 실적에 반영되는지 본다(1Q27 별도 영업이익률).",
+    "type": "FUTURE_EVENT"
+   },
+   {
+    "by": "2027-05-18",
+    "text": "자사주 신탁 420억 원 매입 완료와 그중 80% 소각 이행",
+    "type": "FUTURE_EVENT"
+   }
+  ],
+  "currentImplied": {
+   "impliedMultiple": 9.7,
+   "metric": "지배순이익 EPS(희석, 연결)",
+   "metricPeriod": "FY2027 (NTM 2026-12~2027-11에 근사)",
+   "metricValue": 7900,
+   "requiredToMatchEtf": "KODEX 200의 24개월 기준 수익률은 +5.9%다. 같은 수익을 내려면 2028-12 기간 말 가격이 약 78,300원이어야 한다(누적 배당 약 2,800원을 뺀 값). 기간 말 forward P/E가 10배라면 FY2029 EPS 약 7,830원이 필요하다(순이익 약 3,350억 원, 주식 42.8백만 주). 오늘의 9.7배를 유지하면 약 8,070원이 필요하다. 즉 2027년 판가 인상으로 늘어난 이익(분석자 기준 2027E 약 3,400억 원)이 2029년까지 꺾이지 않아야 한다. 삼성증권 2027E EPS 10,420원을 쓰면 현재 PER은 7.4배다."
+  },
+  "currentState": "3Q26 연결 실적은 매출 4,034억 원(전년 대비 +14%), 영업이익 900억 원(+7%, 컨센서스 1,107억 원 대비 −19%), 순이익 225억 원(−75%)이다. 순이익이 급감한 원인은 자회사 DB글로벌칩(디스플레이 구동칩) 부진, 환율·투자 손실, 합금철 중단사업 손실이다. 별도 기준으로는 매출 3,453억 원, 영업이익 980억 원, EBITDA 1,383억 원이다. 9개월 누적은 매출 1조 1,774억 원, 영업이익 2,622억 원, 계속사업이익 2,691억 원, 중단사업 손실 441억 원, 순이익 2,250억 원이다. 실적 발표 다음 날 주가는 16% 떨어졌다(98,400원→82,300원). 2026년 5월 고점(약 18만 원대)보다 50% 넘게 낮다. 11월 18일 이사회는 세 가지를 결의했다. 보통주 59.2만 주(약 429억 원) 소각, 420억 원 자사주 신탁 매입(2027-05-18까지, 그중 80% 소각), 신사동 AI 엣지 데이터센터용 부동산 1,473억 원 취득이다.",
+  "cyclePosition": "ABOVE_MID",
+  "dilutionAndReinvestment": "희석: 주식보상은 작다. 다만 신탁 취득분의 20%를 임직원 보상에 쓰므로 소각 효과가 그만큼 줄어든다. 자사주 소각으로 보통주는 2026-12 약 43.5백만 주에서 2028-12 약 42.8백만 주로 줄어든다고 가정한다. 재투자: 2026년 반도체 설비투자 4,177억 원, 기업가치 제고 계획상 중장기 약 2조 원 투자, 2027년 월 1.1만 장 증설과 2028년 2단계 증설(목표 월 20만 장), 1200V SiC(2027 양산 목표)·GaN 개발, 신사동 AI 데이터센터 부동산 1,473억 원이 있다. 설비투자가 OCF 대부분을 쓰고 감가상각이 늘어 2027~28년 영업이익률을 누른다. AI 데이터센터 사업은 본업 밖의 자본 배분이며 수익성이 검증되지 않았다.",
+  "discovery": {
+   "routes": [
+    "KR_VALUE"
+   ],
+   "whyDiscovered": "발견 근거는 업종 내 백분위다. FCF 수익률 6.9%(업종 89백분위), 순이익 수익률 8.5%(86백분위), 영업현금 수익률 13.3%(86백분위), 영업이익률 21.2%(시장 87백분위)다. 회계상 의미는 다음과 같다. 순이익 2,809억 원은 연결 TTM이며 비지배지분과 합금철 중단사업 손실(9개월 441억 원)을 포함한다. 계속사업 기준 이익은 이보다 높으므로 이익 수익률은 실제보다 낮게 잡혀 있다. 반대로 FCF 수익률(OCF 4,391억 − 설비투자 2,123억)은 실제보다 높게 잡혀 있다. 2026년 설비투자 계획 4,177억 원과 신사동 부동산 1,473억 원이 아직 반영되지 않았기 때문이다. 3Q 순이익 225억 원에는 환율·투자 손실이 섞여 있어 경상 이익보다 낮다. 영업이익률 21%는 경기 상단 쪽의 마진이다. 지표가 높게 나온 일부는 3Q 실적 미달 후 16% 급락한 가격 때문이다. 정량 순위는 분석할 이유일 뿐 매수 근거가 아니다. momentum121은 10월 말 기준 +44.7%였고, 그 뒤의 급락은 반영되지 않았다."
+  },
+  "evidenceSufficiency": "PARTIAL_SECONDARY_SOURCES",
+  "expectationGap": "증권사의 2027E 영업이익 추정은 4,430억 원(DS, 영업이익률 25%)부터 5,200억 원(삼성, 매출 1.8조 원·영업이익률 28.9%)까지다. 분석자 기준은 4,400억 원으로, 증권사 추정의 하단에 가깝게 보수적으로 잡았다. 차이를 만드는 요인은 세 가지다. ① 2027년 판가 추가 인상 폭, ② 신규 설비에 따른 감가상각 증가(삼성은 하반기 감가상각 추정을 이미 올렸다), ③ 자회사 DB글로벌칩과 합금철 중단사업 손실이 언제 멈추느냐다. 현재 가격(9.7배)은 기준보다 낮은 이익 경로나 이익이 정점이라는 논리를 반영한다. 기준 시나리오의 이익이 실현되면 기대 차이는 위쪽으로 열려 있다.",
+  "falsifiers": [
+   {
+    "checkAt": "2027-02, 2027-05, 2027-08 실적 발표",
+    "comparator": "<",
+    "id": "F1",
+    "metric": "별도 분기 영업이익률",
+    "observed": 28.4,
+    "observedDisclosedOn": "2026-11-12",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 분기·반기 보고서 / 잠정실적 공시(별도)",
+    "threshold": 22,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "F2",
+    "metric": "파운드리 가동률(투입 기준)",
+    "observed": 98,
+    "observedDisclosedOn": "2026-11-12",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "실적 발표 IR 자료",
+    "threshold": 90,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "F3",
+    "metric": "연결 분기 매출 전년 대비 증가율",
+    "observed": 14,
+    "observedDisclosedOn": "2026-11-12",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 잠정실적 공시(연결)",
+    "threshold": 0,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   },
+   {
+    "checkAt": "매 분기 실적 발표",
+    "comparator": "<",
+    "id": "F4",
+    "metric": "연결 분기 영업이익",
+    "observed": 90,
+    "observedDisclosedOn": "2026-11-12",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 잠정실적 공시(연결)",
+    "threshold": 70,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "십억 원"
+   },
+   {
+    "checkAt": "2027-03 사업보고서",
+    "comparator": ">",
+    "id": "F5",
+    "metric": "FY2026 중단사업 손실(합금철 부문)",
+    "observed": 44.1,
+    "observedDisclosedOn": "2026-11-13",
+    "observedPeriodEnd": "2026-09-30",
+    "onCross": "REVIEW",
+    "source": "DART 사업보고서",
+    "threshold": 60,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "십억 원"
+   },
+   {
+    "checkAt": "2027-03",
+    "comparator": "<",
+    "id": "F6",
+    "metric": "FY2026 총주주환원율(배당+자사주/지배순이익)",
+    "observed": null,
+    "observedDisclosedOn": null,
+    "observedPeriodEnd": null,
+    "onCross": "REVIEW",
+    "source": "DART 배당결정 공시 / 기업가치 제고 계획 이행 공시",
+    "threshold": 30,
+    "thresholdBasis": "ANALYST_HYPOTHESIS",
+    "unit": "%"
+   }
+  ],
+  "horizon": "24M (2026-12 ~ 2028-12)",
+  "horizonView": {
+   "12": "FY2027 실적에 판가 인상과 1단계 증설이 반영된다. 기준 EPS 7,900원이 확인되면 현재 9.7배는 낮은 편이다. 반대로 감가상각 증가와 환율 하락이 겹치면 영업이익률이 22% 아래로 내려갈 수 있다.",
+   "24": "기준 수익률 +13.3%로 KODEX 200(+5.9%)보다 높다. 하지만 약세 시나리오는 −42.8%(ETF −11.4%)로 하방이 매우 크다. 기대 수익의 우위는 판가 사이클이 2028년 이후 얼마나 유지되느냐에 달려 있다.",
+   "36": "2단계 증설(월 20만 장)이 채워지는지, SiC·GaN이 사업화되는지가 관건이다. 8인치 공급 부족이 풀리면 배수와 이익이 함께 떨어질 위험이 있다.",
+   "6": "2027-02 4Q 실적과 FY2026 배당, 2027년 판가 인상의 실제 반영, 자회사 손실 축소 여부가 주가를 좌우한다. 3Q 실적이 기대에 못 미친 뒤 기대치는 이미 낮아졌다. 다만 6개월 수익률은 수급(자사주 신탁 420억 원)과 업황 소식에 흔들려 방향을 예측하기 어렵다.",
+   "60": "전력반도체 특화에 따른 구조적 수요는 유효하다. 다만 경기 순환형 파운드리는 사이클 전체의 수익을 보고 판단해야 한다. 2022년 정점 뒤 2023년 영업이익이 약 67% 줄어든 이력이 있다."
+  },
+  "industryMethod": "GENERIC 방법을 따르면서 8인치 특화 파운드리를 경기 순환 산업으로 다룬다. 업황을 조정한 forward 지배순이익(EPS)에 forward P/E를 곱한다. PBR(BPS 약 59,000원)과 업황 저점의 배수로 교차 점검한다. 순현금은 0으로 둔다. 이자수익이 이미 순이익에 들어 있어서 따로 더하면 이중계산이 되기 때문이다.",
+  "industryStructure": "8인치 특화 파운드리는 과점 구조다. 주요 업체는 TSMC, VIS(대만), Hua Hong(중국), Tower, X-FAB, DB하이텍 등이다. 중국 업체들이 성숙 공정 생산능력을 늘리고 있어 저가 경쟁 위험이 있다. 반면 고전압(수백 V~2000V급) BCD는 공정 신뢰성 검증에 오래 걸려 고객이 다른 업체로 옮기기 어렵다. DB하이텍은 국내 팹리스와 해외 전력 IC 고객 비중이 높다. 주가는 지주사 DB Inc.의 지분 구조와 행동주의 펀드 이력에 영향을 받아 왔다.",
+  "knowledgeApplied": [],
+  "mechanism": "이 회사는 8인치(200mm) 특화 파운드리다. 고전압 BCD 전력반도체, 아날로그·PMIC, 센서를 웨이퍼 단위로 위탁 생산한다. 이익을 움직이는 변수는 세 가지다. 가동률(감가상각 고정비 때문에 레버리지가 크다), 웨이퍼 판가(ASP), 제품 구성(HV BCD 비중)이다. 2026년 가동률은 사실상 100%였다(연간 예상 98%). 3월에 판가를 약 5% 올렸고, 7월에 중국 고객 대상 2차 인상을 했으며, 연말에 3차 인상이 예정돼 있다. 생산능력은 월 15.4만 장이다. 2027년에 월 1.1만 장을 늘리고, 2028년까지 월 20만 장 수준으로 키울 계획이다.",
+  "name": "DB하이텍",
+  "nextEvent": {
+   "date": "2027-02-05",
+   "event": "FY2026 4Q 잠정실적과 결산배당 결정(예상 시점; 전년 실적 발표는 2026-02-05 전후)"
+  },
+  "peerComparison": "같은 지표로 8인치 동종 파운드리 VIS(5347.TWO)와 비교했다. VIS의 3Q26 매출총이익률은 33.6%다. DB하이텍은 연결 매출총이익률 38%로 더 높다(별도 영업이익률 28.4%). VIS의 3Q26 EPS NT$1.62를 연율화하면 약 NT$6.5이고, 주가 NT$132(2026-11-09) 기준 trailing P/E는 약 20배다. DB하이텍은 trailing P/E 약 11.9배, forward 9.7배다. DB하이텍의 장점은 더 높은 마진, HV BCD 특화, 자사주 소각 정책이다. VIS의 장점은 가동률이 회복 초기(90%대)라 더 오를 여지가 있다는 점, 그리고 4Q 판가 +3~5% 가이던스 같은 업황 가시성이다. DB하이텍은 가동률이 이미 100%라 성장이 판가와 증설에만 달려 있고, 연결 이익이 자회사·중단사업 손실로 희석된다. 패킷 peers와 이익 수익률을 비교하면 LG디스플레이 −17.3%, L&F −7.8%, 대한전선 −0.5% 대 DB하이텍 +8.5%다. 이들은 다른 산업이라 수익성 순위로만 참고한다.",
+  "priceRef": {
+   "close": 76600,
+   "currency": "KRW",
+   "date": "2026-12-11"
+  },
+  "priceRequires": "76,600원은 기준 2027E EPS 7,900원의 약 9.7배이고, 중단사업 손실을 포함한 TTM 순이익 2,809억 원의 약 11.9배다. 시장은 판가 인상 사이클이 2028년 이후 일부 되돌려진다고 가격에 반영한 것으로 보인다. 증권사 목표 배수 22배(DS, 2026-05)와 글로벌 8인치 동종 VIS의 약 20배에 비해 할인 폭이 크기 때문이다. 또 시장은 3Q 순이익이 자회사·환율 때문에 줄어든 것을 이익의 질이 나빠진 신호로 읽고 있다.",
+  "risks": [
+   "8인치 업황 정점 위험: 가동률 100%와 판가 인상은 경기 순환의 상단 신호다. 2022→2023년처럼 이익이 짧은 기간에 절반 이하로 줄 수 있다.",
+   "중국 성숙 공정 증설에 따른 저가 경쟁과 고객 이탈",
+   "원화 강세에 따른 환율 영향: 3Q26 실적 미달의 주된 원인이었다.",
+   "증설에 따른 감가상각 증가와 설비투자 부담으로 FCF가 줄어드는 것",
+   "본업 밖 자본 배분: 신사동 AI 엣지 데이터센터(1,473억 원)는 수익성이 검증되지 않았다.",
+   "자회사 DB글로벌칩(디스플레이 구동칩)·중단사업 손실과 투자 관련 손실이 반복되는 것",
+   "지배구조: 최대주주 DB Inc. 측 지분 변동과 과거 행동주의 펀드 지분 매각 이력에 따른 수급 변동성",
+   "2026년 5월 고점 대비 50% 넘게 하락하는 등 주가 변동성이 커서 포지션 크기를 관리해야 한다."
+  ],
+  "scenarioGrid": [
+   {
+    "assumptions": "8인치 판가 사이클이 2028년에 꺾인다. 중국 성숙 공정 증설과 자사 증설 완료가 겹쳐 가동률이 85% 안팎으로 떨어진다. 영업이익률은 약 17%(2023~24 저점 수준)로 돌아가고, 매출 약 1.6조 원, 순이익 약 2,000억 원(자회사 손실 지속)을 가정한다. 주식 43.0백만 주. 배당은 FY2026 1,100원 + FY2027 900원이다. 설비투자와 부동산 취득 후 순현금은 0 근처로 본다.",
+    "cumulativeDistributionsPerShare": 2000,
+    "horizonMonths": 24,
+    "impliedPrice": 41850,
+    "impliedTotalReturn": -0.4275,
+    "metric": "지배순이익 EPS(희석)",
+    "metricPeriod": "FY2029 (NTM 2028-12~2029-11)",
+    "metricValue": 4650,
+    "multiple": 9,
+    "multipleBasis": "2023~24년 업황 저점에서 DB하이텍은 저점 이익 대비 forward P/E 약 8~10배, PBR 약 0.6~0.7배에 거래됐다(분석자 추정, 원천 미확인). 결과 가격 41,850원은 2028년 예상 BPS 약 65,000원의 약 0.65배다.",
+    "name": "bear",
+    "netCashPerShare": 0
+   },
+   {
+    "assumptions": "2027년 판가 인상과 1단계 증설로 2027E 영업이익 약 4,400억 원, 순이익 약 3,400억 원이 된다. 2028~29년에는 생산능력 증가(월 16.5만→약 18만 장)와 판가 정상화가 서로 상쇄돼 FY2029 순이익 약 3,600억 원, 영업이익률 약 23%가 된다. 감가상각은 늘고, 자회사·중단사업 손실은 2027년 중 줄어든다고 본다. 주식 42.8백만 주. 배당은 배당성향 20%를 가정해 FY2026 약 1,300원(2027-04 지급) + FY2027 약 1,500원(2028-04 지급)이다. 순현금은 이자로 순이익에 반영되므로 0으로 둔다.",
+    "cumulativeDistributionsPerShare": 2800,
+    "horizonMonths": 24,
+    "impliedPrice": 84000,
+    "impliedTotalReturn": 0.1332,
+    "metric": "지배순이익 EPS(희석)",
+    "metricPeriod": "FY2029 (NTM 2028-12~2029-11)",
+    "metricValue": 8400,
+    "multiple": 10,
+    "multipleBasis": "현재 forward P/E는 9.7배(FY2027E 7,900원 기준)다. 2025~26년 재평가 구간의 forward P/E는 약 10~20배로 추정한다. VIS 등 글로벌 8인치 동종은 약 20배, DS 목표 배수는 22배다. 2029년 이익은 정점 이후의 정상화 이익으로 보고, 경기 순환을 할인해 10배를 쓴다.",
+    "name": "base",
+    "netCashPerShare": 0
+   },
+   {
+    "assumptions": "AI 데이터센터 전원·로봇·ESS용 HV BCD와 1200V SiC 양산이 성공한다. 2028년 월 20만 장 생산능력 대부분이 가동되고 판가 인상이 유지된다. 매출 약 2.3조 원, 영업이익률 약 30%, 순이익 약 5,600억 원, 주식 42.6백만 주. 배당은 FY2026 1,400원 + FY2027 2,000원이다.",
+    "cumulativeDistributionsPerShare": 3400,
+    "horizonMonths": 24,
+    "impliedPrice": 170300,
+    "impliedTotalReturn": 1.2676,
+    "metric": "지배순이익 EPS(희석)",
+    "metricPeriod": "FY2029 (NTM 2028-12~2029-11)",
+    "metricValue": 13100,
+    "multiple": 13,
+    "multipleBasis": "동종 VIS(약 20배)와 DS 목표 배수 22배보다 낮게 잡았다. 2029년 이익이 정점에 가깝다는 점을 반영해 2022년 정점 직후 수준의 배수로 할인했다.",
+    "name": "bull",
+    "netCashPerShare": 0
+   }
+  ],
+  "shareholderCash": {
+   "annualValue": 226861000000,
+   "basis": "패킷의 DART CFS 값으로 계산했다. OCF 4,391억 − 설비투자 2,123억 = 2,269억 원으로, 시가총액의 6.9%다. 다만 앞으로 12개월 주주 귀속 FCF는 TTM보다 낮을 가능성이 크다. 2026년 반도체 투자 계획이 4,177억 원(3Q까지 2,295억 집행)이고 신사동 부동산 1,473억 원도 나가기 때문이다. 분석자 가정으로 약 0~1,000억 원으로 본다. 실제 주주환원은 2026년 기준 배당 약 350억 원과 자사주 약 850억 원이다. 배당액의 근거인 2025 DPS 810원은 primary 원천으로 확인하지 못했다.",
+   "metric": "OCF − 설비투자(TTM, 연결)",
+   "unit": "KRW"
+  },
+  "sources": [
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-12",
+    "publisher": "데일리안",
+    "title": "DB하이텍, 전력반도체 수요에 풀가동…판가 인상·증설 추진(종합)",
+    "url": "https://www.dailian.co.kr/news/view/1714163/DB%ED%95%98%EC%9D%B4%ED%85%8D-%EC%A0%84%EB%A0%A5%EB%B0%98%EB%8F%84%EC%B2%B4-%EC%88%98%EC%9A%94-%ED%92%80%EA%B0%80%EB%8F%99%ED%8C%90%EA%B0%80-2026"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-12",
+    "publisher": "뉴스웨이",
+    "title": "DB하이텍, 3분기 영업이익 900억원···전년 比 7% ↑",
+    "url": "https://www.newsway.co.kr/news/view?ud=2026111210140135151"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-12",
+    "publisher": "vlsi.kr",
+    "title": "DB하이텍 주가가 16% 내린 이유: 3분기 영업이익 900억원, 시장 예상 19% 하회",
+    "url": "https://www.vlsi.kr/ko/why-db-hitek-stock-fell-q3-earnings-miss/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-12",
+    "publisher": "한국경제",
+    "title": "DB하이텍, 3분기 실적 실망에 장 초반 16%대 급락",
+    "url": "https://www.hankyung.com/article/2026111219086"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-13",
+    "publisher": "Quartr(회사 IR 자료 요약)",
+    "title": "DB HiTek Q3 2026 earnings summary",
+    "url": "https://quartr.com/events/db-hitek-co-ltd-000990-q3-2026_FM8ZkjiB"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-13",
+    "publisher": "삼성증권",
+    "title": "DB하이텍 3Q26 review: 견조한 업황을 가린 환율 영향(삼성증권, 회사 IR 게시)",
+    "url": "https://www.dbhitek.com/files/699/DB%ED%95%98%EC%9D%B4%ED%85%8D_%EC%82%BC%EC%84%B1%EC%A6%9D%EA%B6%8C_20261113.pdf"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-19",
+    "publisher": "아시아경제",
+    "title": "DB하이텍, 자사주 851억 주주환원…1473억 AI 데이터센터 투자까지",
+    "url": "https://view.asiae.co.kr/article/2026111907553854190"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-18",
+    "publisher": "네이트뉴스",
+    "title": "DB하이텍, 429억 규모 자사주 소각…420억원 추가 매입",
+    "url": "https://news.nate.com/view/20261118n37627"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-04-30",
+    "publisher": "네이트뉴스",
+    "title": "DB하이텍, 주주환원율 30% 유지…자사주 추가 소각·2조 투자",
+    "url": "https://news.nate.com/view/20260430n29886"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-05-12",
+    "publisher": "네이트뉴스/뉴스핌",
+    "title": "[리포트 브리핑] DB하이텍, NDR 후기: 목표주가 대폭 상향(DS투자증권, 210,000원)",
+    "url": "https://news.nate.com/view/20260512n12943"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-06",
+    "publisher": "TradingView/Quartr",
+    "title": "Vanguard International Semiconductor: 3Q26 revenue grew 27.2% YoY; 4Q26 gross margin guided at 34%–36%",
+    "url": "https://www.tradingview.com/news/urn:summary_document_slides:quartr.com:4268302:0-vanguard-international-semiconductor-3q26-revenue-grew-27-2-yoy-4q26-gross-margin-is-guided-at-34-36/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": false,
+    "published": "2026-11-09",
+    "publisher": "vlsi.kr",
+    "title": "Why VIS (5347) Stock Jumped 10%: Q4 Margin Guidance",
+    "url": "https://www.vlsi.kr/en/vis-juga-10-00-sangseung-iyu-majin-gaideonsu-en/"
+   },
+   {
+    "accessed": "2026-12-12",
+    "primary": true,
+    "published": "2026-11-13",
+    "publisher": "금융감독원 DART",
+    "title": "DART 3Q26 분기보고서(접수번호 20261113001333) — 패킷 accountingFacts",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001333"
+   }
+  ],
+  "status": "CONDITIONAL",
+  "strengtheners": [
+   "2027년 판가 인상(연말 3차와 2027년 추가 인상)이 공시·IR로 확인되고 1Q27 별도 영업이익률이 30%를 넘는 경우",
+   "DB글로벌칩이 흑자로 돌아서고 합금철 중단사업 정리가 끝나 연결 순이익이 별도 순이익에 가까워지는 경우",
+   "1200V SiC 8인치 양산(2027 목표)과 데이터센터용 2000V급 HV BCD 고객 매출이 시작되는 경우",
+   "자사주 420억 원 신탁 매입분의 80% 소각이 이행되고 추가 소각 프로그램이 나오는 경우",
+   "VIS 등 동종 업체의 2027년 판가 인상 폭이 더 커져 업계 공급 부족이 확인되는 경우(VIS 경영진은 2027년 인상 폭이 더 크다고 언급했다)"
+  ],
+  "structuralVsCyclical": "구조적 요인은 두 가지다. 첫째, 제품 구성이 HV BCD, 산업용(21%), 자동차(12%) 쪽으로 옮겨 갔고, 모바일·디스플레이 구동칩 비중은 줄었다(모바일 16%→10%). 둘째, 8인치 증설이 제한돼 있다. 순환 요인은 판가 인상 사이클과 100% 가동률이다. 영업이익률은 2022년 정점에 약 35%였고 2023~24년 저점에 약 17%였다. 지금은 연결 TTM 21.2%, 별도 3Q 28.4%로 중간보다 위에 있다. 판가 인상이 2027년까지 반영되면 정점에 가까워진다. 그래서 2029년 이익은 정점이 아니라 정상화된 수준으로 잡는다.",
+  "ticker": "000990.KS",
+  "uncertainty": "① 원문을 읽지 못한 자료가 있다. 삼성증권 PDF와 기업가치 제고 계획 PDF는 바이너리라 읽지 못했다. 삼성의 2027E EPS 10,420원, 매출 1.8조 원, 영업이익률 28.9%, 목표가 130,000원은 검색 요약에서 가져왔다. ② 패킷 순이익 2,809억 원(owner=false)은 비지배지분과 중단사업 손실을 포함한다. 비지배지분 규모는 확인하지 못했다. ③ 3Q 기말 순현금은 확인하지 못했다. 재무상태표 항목은 공개일을 확인할 수 있는 원천이 없어 근거에서 뺐다. 분석자는 순현금을 약 500~1,300억 원으로 추정하고, 부동산 1,473억 원 취득 후에는 0 근처로 본다. 그래서 시나리오의 순현금은 0으로 두었고, 결론은 이 값에 민감하지 않다. ④ 2025 DPS 810원과 2026년 배당액 약 350억 원은 원천으로 확인하지 못했다(FACT_VERIFICATION 조건으로 남김). ⑤ DB글로벌칩의 2026년 3Q 수치는 확인하지 못했다. 검색된 매출 1,199억 원·손실 93억 원은 2025년 자료일 가능성이 있다. ⑥ 역사적 forward P/E 범위는 원천 없이 분석자가 추정했다. ⑦ 2029 EPS는 2년 뒤 경기 위치에 크게 좌우된다. ⑧ 2026-05 주가 약 18만 원대는 DS 리포트의 현재가 186,700원 표기에 근거했다.",
+  "validUntil": "2027-02-15",
+  "valueWithoutRerating": "오늘의 forward P/E 9.7배를 유지하고 기준 FY2029 EPS 8,400원을 적용하면 기간 말 가격은 81,480원이다. 누적 배당 2,800원을 더하면 총수익률은 +10.0%로, KODEX 200 기준 +5.9%보다 약 4%p 높다. 배수 확대 없이 생기는 이 우위는 두 가지에서 나온다. 하나는 판가 인상·증설·자사주 소각에 따른 EPS 증가(TTM 약 6,460원 → 8,400원)이고, 다른 하나는 배당이다. 다만 이 우위는 2029년 이익이 정점 이후에도 2027E 수준을 지킨다는 가정에 기댄다. 이익이 약세 시나리오 경로로 가면 배수를 유지해도 ETF보다 크게 못하다.",
+  "versusAlternatives": "KODEX 200과 비교하면, 24개월 기준 시나리오는 +13.3% 대 +5.9%로 우위이고 강세 시나리오는 +127% 대 +18.5%다. 그러나 약세 시나리오는 −42.8% 대 −11.4%로 하방이 약 4배 크다. 결과 분포가 넓고 경기 순환 노출이 커서 ETF를 대체하기보다는 소규모 위성 비중이 맞다. KODEX 200 안의 DB하이텍 비중은 패킷에 없어 확인하지 못했다(KOSPI200 내 소형 비중으로 추정). 따라서 현재 보유분(KODEX 200 93.4%)으로는 이 기업에 대한 실질 노출이 사실상 없다. 패킷 peers(LG디스플레이, L&F, 대한전선)는 다른 산업이고, 실제 경쟁사는 VIS, Hua Hong 같은 8인치 파운드리다. DB하이텍은 VIS보다 이익률이 높고 배수는 절반 수준이다."
+ },
+ "asOf": "2026-12-12",
+ "commonFactsSha256": "d5aac7d583eb812453886748ee1430e67c8a1702dabed5a20b9d17c4fe11d82b",
+ "diffVsPrior": {
+  "prior": null
+ },
+ "errors": [],
+ "knowledgePackSha256": "7a12b0aea7d517a9ebb13ba91f4ca3b7201803446742adc1666ede28b540f5d2",
+ "packet": {
+  "alternatives": [
+   "KODEX 200 (069500)"
+  ],
+  "applicableKnowledge": [],
+  "asOf": "2026-12-12",
+  "assetType": "STOCK",
+  "commonFacts": {
+   "alternatives": [
+    "KODEX 200 (069500)"
+   ],
+   "businessPeerIdeas": [],
+   "commonFactUnits": [],
+   "comparativeBudget": {
+    "externalCalls": 20,
+    "newCompanyAnalysesPerMarket": 12,
+    "note": "2026-12-12 round: both arms (E with research knowledge, E-K without) get the same web budget, prompt, model and max turns; only applicableKnowledge differs",
+    "webFetchLimit": 20
+   },
+   "comparatorScenarios": [
+    {
+     "base": 0.058716886692585235,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": -0.11411165714506638,
+     "bull": 0.18534625964502982,
+     "months": 24,
+     "ticker": "069500.KS"
+    },
+    {
+     "base": 0.023265,
+     "basis": "retained cash-flow scenarios at Dec 10 KRX/Dec 9 NYSE marks, costs and tax, no FX forecast",
+     "bear": 0.01692,
+     "bull": 0.02961,
+     "months": 24,
+     "ticker": "CASH_KRW"
+    }
+   ],
+   "comparisonConvention": "same entry date, currency, tax and fees; missing inputs are unknown",
+   "comparisonMonths": 24,
+   "data": "REDACTED_VENDOR_DERIVED",
+   "discoveryRoutes": [
+    {
+     "discoveryKey": "VALUE",
+     "events": [],
+     "route": "KR_VALUE",
+     "status": "REVIEW_SIGNAL",
+     "triggers": [
+      {
+       "metric": "freeCashYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "earningsYield",
+       "scope": "industry"
+      },
+      {
+       "metric": "operatingCashYield",
+       "scope": "industry"
+      }
+     ]
+    }
+   ],
+   "factChecks": [],
+   "fundConstituentWeights": {},
+   "fundSnapshotAsOf": "2026-12-09",
+   "indirectCoverage": "known holdings only",
+   "indirectWeights": {},
+   "industryMethod": "GENERIC",
+   "peers": "REDACTED_VENDOR_DERIVED",
+   "priceRef": {
+    "close": 76600.0,
+    "currency": "KRW",
+    "date": "2026-12-11",
+    "source": "naver fchart daily"
+   },
+   "priorDecision": {
+    "conditionStates": null,
+    "conditions": null,
+    "factsAfterThesis": null,
+    "falsifiers": null,
+    "level": null,
+    "otherViews": null,
+    "status": null
+   },
+   "priorThesis": null,
+   "referenceHoldings": {
+    "bookAsOf": "2026-12-10",
+    "capital": 100000000,
+    "direct": [],
+    "funds": [
+     {
+      "ticker": "069500.KS",
+      "weight": 0.934036
+     }
+    ]
+   },
+   "verifiedAdditions": []
+  },
+  "commonFactsSha256": "d5aac7d583eb812453886748ee1430e67c8a1702dabed5a20b9d17c4fe11d82b",
+  "industryMethod": "GENERIC",
+  "inputUse": "Use the common facts under the frozen budget. This budget takes precedence over any general instruction to search. Keep the alternative, costs, and comparison horizon identical. commonFacts.commonFactUnits are the shared fact ledger: a VERIFIED unit is a settled public fact (use its value and definition; do not ask to verify it again); an UNVERIFIED unit stays a FACT_VERIFICATION condition. A figure not yet disclosed at asOf (results, dividends, guidance to come) is a FUTURE_EVENT, never a FACT_VERIFICATION.",
+  "name": "DB하이텍",
+  "priceRef": {
+   "close": 76600.0,
+   "currency": "KRW",
+   "date": "2026-12-11",
+   "source": "naver fchart daily"
+  },
+  "region": "KR",
+  "schema": "analysis-packet-v5",
+  "ticker": "000990.KS"
+ },
+ "packetRedaction": {
+  "fullRecordLocation": "../outputs/integrated-20261212/analysis-records-noknowledge/000990.KS.json",
+  "fullRecordSha256": "85d19da13ab0a73535367932843d5f335e797abd524cfd096cf8ffc318262fae",
+  "why": "public repository; snapshot-derived per-name values stay in the private output"
+ },
+ "packetSha256": "b76ff94eb6863211f8c55da45ad9247230712307647609d9ae9c99885be79e40",
+ "promptSha256": "aff0d48c1f57baaede88757f16dd2b62af63c6743b2c70da3f2f27087f8c66f5",
+ "promptVersion": "v3",
+ "rawResponse": "{\"ticker\":\"000990.KS\",\"name\":\"DB하이텍\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":76600,\"currency\":\"KRW\"},\"industryMethod\":\"GENERIC를 따르되, 8인치 특화 파운드리로서 경기 순환 산업으로 취급한다. 업황 조정 forward 지배순이익(EPS)에 forward P/E를 곱한다. PBR(BPS 약 59,000원)과 업황 저점 배수로 교차 점검한다. 순현금은 이자수익이 이미 순이익에 들어 있으므로 0으로 두어 이중계산을 피한다.\",\"mechanism\":\"이 회사는 8인치(200mm) 특화 파운드리다. 고전압 BCD 전력반도체, 아날로그·PMIC, 센서를 웨이퍼 단위로 위탁 생산한다. 이익을 움직이는 변수는 세 가지다: 가동률(감가상각 고정비 레버리지), 웨이퍼 판가(ASP), 제품 구성(HV BCD 비중). 2026년 가동률은 사실상 100%였다(연간 예상 98%). 3월에 판가를 약 5% 인상했고, 7월 중국 고객 대상 2차 인상, 연말 3차 인상이 예정돼 있다. 생산능력은 월 15.4만 장이고 2027년 1.1만 장을 증설한다. 회사는 2028년 월 20만 장 수준까지 늘릴 계획이다.\",\"chain\":\"AI 데이터센터 전원, 산업·로봇, 자동차 전동화가 고전압 전력 IC 수요를 늘린다. 전 세계적으로 8인치 신규 증설은 제한적이다(선두 업체들은 12인치에 투자). 그 결과 8인치 가동률이 100%에 가깝고 판가 인상이 이어진다. 높은 고정비 비중 때문에 판가 인상분 대부분이 영업이익으로 간다(별도 3Q26 영업이익률 28.4%). 남은 이익은 증설 설비투자, 배당(배당성향 20% 목표), 자사주 매입·소각(총주주환원율 30% 이상)으로 쓰인다.\",\"industryStructure\":\"8인치 특화 파운드리는 과점 구조다. 주요 업체는 TSMC, VIS(대만), Hua Hong(중국), Tower, X-FAB, DB하이텍 등이다. 중국 업체가 성숙 공정 생산능력을 늘리고 있어 저가 경쟁 위험이 있다. 반면 고전압(수백 V~2000V급) BCD는 공정 신뢰성 검증 기간이 길어 고객 전환 비용이 높다. DB하이텍은 국내 팹리스와 해외 전력 IC 고객 비중이 높다. 주가는 지주사 DB Inc.의 지분 구조와 행동주의 펀드 이력의 영향을 받아 왔다.\",\"structuralVsCyclical\":\"구조적 요인은 두 가지다. 첫째, 제품 구성이 HV BCD, 산업용(21%), 자동차(12%)로 옮겨 갔다. 모바일·디스플레이 구동칩 비중은 줄었다(모바일 16%→10%). 둘째, 8인치 증설이 제한돼 있다. 순환 요인은 판가 인상 사이클과 가동률 100%다. 2022년 정점에는 영업이익률이 약 35%였고, 2023~24년 저점에는 약 17% 수준이었다. 현재 연결 TTM 영업이익률 21.2%, 별도 3Q 28.4%는 중간보다 위다. 판가 인상이 2027년까지 반영되면 정점 쪽으로 다가간다. 따라서 2029년 이익은 정점이 아니라 정상화 쪽으로 잡는다.\",\"currentState\":\"3Q26 연결 실적: 매출 4,034억 원(전년 대비 +14%), 영업이익 900억 원(+7%, 컨센서스 1,107억 원 대비 -19%), 순이익 225억 원(-75%). 순이익이 급감한 이유는 자회사 부진(DB글로벌칩 디스플레이 구동칩), 환율·투자 손실, 합금철 중단사업 손실이다. 별도 기준은 매출 3,453억 원, 영업이익 980억 원, EBITDA 1,383억 원이다. 9개월 누적은 매출 1조 1,774억 원, 영업이익 2,622억 원, 계속사업이익 2,691억 원, 중단사업 손실 441억 원, 순이익 2,250억 원이다. 실적 발표 다음 날 주가가 16% 하락했다(98,400→82,300원). 2026년 5월 고점(약 18만 원대)에서 50% 넘게 하락한 상태다. 11월 18일 이사회는 보통주 59.2만 주(약 429억 원) 소각, 420억 원 자사주 신탁 매입(2027-05-18까지, 80% 소각), 신사동 AI 엣지 데이터센터용 부동산 1,473억 원 취득을 결의했다.\",\"shareholderCash\":{\"metric\":\"OCF − 설비투자(TTM, 연결)\",\"annualValue\":226861000000,\"unit\":\"KRW\",\"basis\":\"패킷 DART CFS 값으로 계산했다: OCF 4,391억 − capex 2,123억 = 2,269억(시가총액 대비 6.9%). 다만 2026년 반도체 투자 계획이 4,177억 원(3Q까지 2,295억 집행)이고 신사동 부동산 1,473억 원도 있어, 앞으로 12개월 주주 귀속 FCF는 TTM보다 낮을 가능성이 크다(약 0~1,000억 원 추정, 분석자 가정). 실제 주주환원은 2026년 기준 배당 약 350억(2025 DPS 810원)과 자사주 약 850억이다.\"},\"currentImplied\":{\"metric\":\"지배순이익 EPS(희석, 연결)\",\"metricPeriod\":\"FY2027 (NTM 2026-12~2027-11에 근사)\",\"metricValue\":7900,\"impliedMultiple\":9.7,\"requiredToMatchEtf\":\"KODEX 200의 24개월 기준 수익률 +5.9%와 같아지려면 2028-12 기간 말 가격이 약 78,300원이어야 한다(누적 배당 약 2,800원 차감 후). 기간 말 forward P/E가 10배면 FY2029 EPS 약 7,830원(순이익 약 3,350억 원, 주식 42.8백만 주)이 필요하다. 오늘의 9.7배를 유지하면 약 8,070원이 필요하다. 즉 2027년 판가 인상 효과로 오른 이익(분석자 기준 2027E 약 3,400억)이 2029년까지 꺾이지 않고 유지돼야 한다. 삼성증권 2027E EPS 10,420원 기준이면 현재 PER은 7.4배다.\"},\"priceRequires\":\"76,600원은 기준 2027E EPS 7,900원의 약 9.7배이고, TTM 순이익(2,809억, 중단사업 손실 포함)의 약 11.9배다. 시장은 현재 판가 인상 사이클이 2028년 이후 일부 되돌려진다고 가격에 넣은 것으로 보인다. 근거는 증권사 목표 배수 22배(DS, 2026-05), 글로벌 8인치 동종 VIS의 약 20배 대비 큰 할인이다. 또한 3Q 순이익이 자회사·환율로 깎인 것을 이익 질 저하로 읽고 있다.\",\"expectationGap\":\"증권사 추정은 2027E 영업이익 4,430억(DS, OPM 25%)에서 5,200억(삼성, 매출 1.8조·OPM 28.9%)이다. 분석자 기준은 4,400억 수준으로, 증권사 하단에 가깝게 보수적으로 잡았다. 차이를 만드는 요인은 세 가지다. ① 2027년 판가 추가 인상 폭, ② 신규 설비 감가상각 증가(삼성은 하반기 감가상각 추정을 이미 올림), ③ 자회사(DB글로벌칩)와 합금철 중단사업 손실이 언제 멈추는가. 시장 가격(9.7배)은 기준보다도 낮은 이익 경로나 이익 정점 논리를 반영한다. 기준 시나리오 이익이 실현되면 기대 차이는 위쪽이다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"희석: 주식보상은 작다. 다만 신탁 취득분의 20%를 임직원 보상에 쓰므로 소각 효과가 그만큼 줄어든다. 자사주 소각으로 보통주는 2026-12 약 43.5백만 주에서 2028-12 기준 약 42.8백만 주로 가정한다. 재투자: 2026년 반도체 설비투자 4,177억 원, 기업가치 제고 계획의 중장기 약 2조 원 투자, 2027년 +1.1만 장/월·2028년 2단계 증설(목표 월 20만 장), 1200V SiC(2027 양산 목표)·GaN 개발, 신사동 AI 데이터센터 부동산 1,473억 원. 설비투자가 OCF 대부분을 쓰고 감가상각이 늘어나 2027~28년 영업이익률을 누른다. AI 데이터센터 사업은 본업 밖 자본 배분이라 수익성이 검증되지 않았다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"지배순이익 EPS(희석)\",\"metricPeriod\":\"FY2029 (NTM 2028-12~2029-11)\",\"metricValue\":4650,\"multiple\":9,\"multipleBasis\":\"2023~24년 업황 저점에서 DB하이텍은 저점 이익 대비 forward P/E 약 8~10배, PBR 약 0.6~0.7배에 거래됐다(분석자 추정, 원천 미확인). 결과 가격 41,850원은 2028년 예상 BPS 약 65,000원의 약 0.65배다.\",\"netCashPerShare\":0,\"cumulativeDistributionsPerShare\":2000,\"impliedPrice\":41850,\"impliedTotalReturn\":-0.4275,\"assumptions\":\"8인치 판가 사이클이 2028년에 꺾인다. 중국 성숙 공정 증설과 증설 완료가 겹쳐 가동률이 85% 안팎으로 내려간다. 영업이익률은 약 17%(2023~24 저점 수준)로 돌아가고, 매출 약 1.6조, 순이익 약 2,000억(자회사 손실 지속)을 가정한다. 주식 43.0백만 주. 배당은 FY2026 1,100원 + FY2027 900원. 설비투자와 부동산 취득 후 순현금은 0 근처로 본다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"지배순이익 EPS(희석)\",\"metricPeriod\":\"FY2029 (NTM 2028-12~2029-11)\",\"metricValue\":8400,\"multiple\":10,\"multipleBasis\":\"근거는 다음과 같다. 현재 forward P/E 9.7배(FY2027E 7,900원 기준). 2025~26년 재평가 구간의 forward P/E는 약 10~20배로 추정한다. VIS 등 글로벌 8인치 동종은 약 20배, DS 목표 배수는 22배다. 2029년 이익은 정점 이후 정상화 이익으로 보고, 경기 순환을 할인해 10배를 쓴다.\",\"netCashPerShare\":0,\"cumulativeDistributionsPerShare\":2800,\"impliedPrice\":84000,\"impliedTotalReturn\":0.1332,\"assumptions\":\"2027년 판가 인상과 1단계 증설로 2027E 영업이익 약 4,400억, 순이익 약 3,400억이 된다. 2028~29년에는 생산능력 증가(월 16.5만→약 18만 장)가 판가 정상화와 상쇄돼 FY2029 순이익 약 3,600억, 영업이익률 약 23%가 된다. 감가상각이 늘고, 자회사·중단사업 손실은 2027년 중 축소된다고 본다. 주식 42.8백만 주. 배당은 FY2026 약 1,300원(2027-04 지급) + FY2027 약 1,500원(2028-04 지급)이며 배당성향 20%를 가정한다. 순현금은 순이익에 이자로 반영되므로 0으로 둔다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"지배순이익 EPS(희석)\",\"metricPeriod\":\"FY2029 (NTM 2028-12~2029-11)\",\"metricValue\":13100,\"multiple\":13,\"multipleBasis\":\"동종 VIS(약 20배)와 DS 목표 22배보다 낮게 잡았다. 2029년 이익이 정점에 가까운 이익이라는 점을 반영해 2022년 정점 직후 수준의 배수로 할인했다.\",\"netCashPerShare\":0,\"cumulativeDistributionsPerShare\":3400,\"impliedPrice\":170300,\"impliedTotalReturn\":1.2676,\"assumptions\":\"AI 데이터센터 전원·로봇·ESS용 HV BCD와 1200V SiC 양산이 성공한다. 2028년 월 20만 장 중 대부분이 가동되고 판가 인상이 유지된다. 매출 약 2.3조, 영업이익률 약 30%, 순이익 약 5,600억, 주식 42.6백만 주. 배당은 FY2026 1,400원 + FY2027 2,000원.\"}],\"horizonView\":{\"6\":\"2027-02 4Q 실적과 FY2026 배당, 2027년 판가 인상 실제 반영, 자회사 손실 축소 여부가 주가를 좌우한다. 3Q 실적 미달 이후 기대치는 낮아졌다. 다만 6개월 수익률은 수급(자사주 신탁 420억)과 업황 소식에 좌우돼 방향을 예측하기 어렵다.\",\"12\":\"FY2027 실적에 판가 인상과 1단계 증설이 반영된다. 기준 EPS 7,900원이 확인되면 현재 9.7배는 낮은 편이다. 반대로 감가상각 증가와 환율 하락이 겹치면 이익률이 22% 아래로 갈 수 있다.\",\"24\":\"기준 수익률 +13.3%로 KODEX 200(+5.9%)보다 높다. 하지만 약세 시나리오 −42.8%(ETF −11.4%)로 하방 폭이 매우 크다. 기대 수익의 우위는 판가 사이클이 2028년 이후 얼마나 유지되느냐에 달렸다.\",\"36\":\"2단계 증설(월 20만 장)이 채워지는지, SiC·GaN 사업화 여부가 관건이다. 8인치 공급 부족이 풀리면 배수와 이익이 함께 하락할 위험이 있다.\",\"60\":\"전력반도체 특화로 구조적 수요는 유효하다. 다만 경기 순환형 파운드리는 한 사이클 전체 수익을 보고 판단해야 한다. 2022년 정점 뒤 2023년 영업이익이 약 67% 감소한 이력이 있다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"별도 분기 영업이익률\",\"comparator\":\"<\",\"threshold\":22,\"unit\":\"%\",\"source\":\"DART 분기·반기 보고서 / 잠정실적 공시(별도)\",\"checkAt\":\"2027-02, 2027-05, 2027-08 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":28.4,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-12\"},{\"id\":\"F2\",\"metric\":\"파운드리 가동률(투입 기준)\",\"comparator\":\"<\",\"threshold\":90,\"unit\":\"%\",\"source\":\"실적 발표 IR 자료\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":98,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-12\"},{\"id\":\"F3\",\"metric\":\"연결 분기 매출 전년 대비 증가율\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"%\",\"source\":\"DART 잠정실적 공시(연결)\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":14,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-12\"},{\"id\":\"F4\",\"metric\":\"연결 분기 영업이익\",\"comparator\":\"<\",\"threshold\":70,\"unit\":\"십억 원\",\"source\":\"DART 잠정실적 공시(연결)\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":90,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-12\"},{\"id\":\"F5\",\"metric\":\"FY2026 중단사업 손실(합금철 부문)\",\"comparator\":\">\",\"threshold\":60,\"unit\":\"십억 원\",\"source\":\"DART 사업보고서\",\"checkAt\":\"2027-03 사업보고서\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":44.1,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-13\"},{\"id\":\"F6\",\"metric\":\"FY2026 총주주환원율(배당+자사주/지배순이익)\",\"comparator\":\"<\",\"threshold\":30,\"unit\":\"%\",\"source\":\"DART 배당결정 공시 / 기업가치 제고 계획 이행 공시\",\"checkAt\":\"2027-03\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"2027년 판가 인상(연말 3차, 2027년 추가)이 공시·IR로 확인되고 1Q27 별도 영업이익률이 30%를 넘는 경우\",\"DB글로벌칩 흑자 전환, 합금철 중단사업 정리 완료로 연결 순이익이 별도 순이익에 가까워지는 경우\",\"1200V SiC 8인치 양산(2027 목표)과 데이터센터용 2000V급 HV BCD 고객 매출이 시작되는 경우\",\"자사주 420억 신탁 매입분 80% 소각 이행과 추가 소각 프로그램\",\"VIS 등 동종의 2027년 판가 인상 폭이 더 커져(VIS 경영진은 2027년 인상 폭이 더 크다고 언급) 업계 공급 부족이 확인되는 경우\"],\"risks\":[\"8인치 업황 정점 위험: 가동률 100%와 판가 인상은 경기 순환상 상단 신호다. 2022→2023년처럼 이익이 단기간에 절반 이하로 줄 수 있다.\",\"중국 성숙 공정 증설에 따른 저가 경쟁과 고객 이탈\",\"원화 강세에 따른 환율 영향: 3Q26 실적 미달의 주된 원인\",\"증설 감가상각 증가와 설비투자 부담으로 FCF가 줄어드는 것\",\"본업 밖 자본 배분: 신사동 AI 엣지 데이터센터(1,473억 원)는 수익성이 검증되지 않았다.\",\"자회사(DB글로벌칩, 디스플레이 구동칩)·중단사업 손실과 투자 관련 손실이 반복되는 것\",\"지배구조: 최대주주 DB Inc. 측 지분 변동과 과거 행동주의 펀드 지분 매각 이력에 따른 수급 변동성\",\"2026년 5월 고점 대비 50% 넘게 하락하는 등 주가 변동성이 커서 포지션 크기를 관리해야 한다.\"],\"versusAlternatives\":\"KODEX 200 대비: 24개월 기준 시나리오 +13.3% 대 +5.9%로 우위이고, 강세 시나리오는 +127% 대 +18.5%다. 그러나 약세 −42.8% 대 −11.4%로 하방이 약 4배 크다. 결과 분포가 넓고 경기 순환에 크게 노출돼 있어 ETF를 대체하기보다 소규모 위성 비중이 맞다. KODEX 200 안의 DB하이텍 비중은 패킷에 없어 확인하지 못했다(KOSPI200 내 소형 비중으로 추정). 따라서 현재 보유분(KODEX 200 93.4%)으로 이 기업에 대한 실질 노출은 사실상 없다. 동종 대비: 패킷 peers(LG디스플레이, L&F, 대한전선)는 다른 산업이다. 실제 경쟁사는 VIS, Hua Hong 같은 8인치 파운드리다. VIS보다 이익률은 높고 배수는 절반 수준이다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"3Q26 분기보고서(DART 20261113001333) 원문으로 지배순이익, 계속·중단사업 손익 구분(중단사업 손실 441억), 기말 순현금(현금 2,465억+단기금융 789억 대 차입금, 장기차입금 포함)을 확인한다. 이번 분석에서는 PDF·DART 원문을 읽지 못해 언론·집계 사이트 수치를 썼다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"2025 사업연도 보통주 DPS 810원과 배당성향을 DART 현금배당결정 공시로 확인한다(현재는 집계 사이트 1곳의 수치).\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"FY2026 4Q 실적과 FY2026 배당 결정: 기준 DPS 약 1,300원과 연결 영업이익 약 950억 수준 여부를 본다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-15\"},{\"text\":\"2027년 판가 인상과 1단계 증설(+1.1만 장/월)의 실적 반영 여부(1Q27 별도 영업이익률)\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-05-15\"},{\"text\":\"자사주 신탁 420억 매입 완료와 80% 소각 이행\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-05-18\"}],\"cluster\":\"KR_8INCH_FOUNDRY_POWER_SEMI\",\"horizon\":\"24M (2026-12 ~ 2028-12)\",\"validUntil\":\"2027-02-15\",\"nextEvent\":{\"date\":\"2027-02-05\",\"event\":\"FY2026 4Q 잠정실적과 결산배당 결정(예상 시점; 전년 실적 발표는 2026-02-05 전후)\"},\"sources\":[{\"title\":\"DB하이텍, 전력반도체 수요에 풀가동…판가 인상·증설 추진(종합)\",\"url\":\"https://www.dailian.co.kr/news/view/1714163/DB%ED%95%98%EC%9D%B4%ED%85%8D-%EC%A0%84%EB%A0%A5%EB%B0%98%EB%8F%84%EC%B2%B4-%EC%88%98%EC%9A%94-%ED%92%80%EA%B0%80%EB%8F%99%ED%8C%90%EA%B0%80-2026\",\"publisher\":\"데일리안\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 3분기 영업이익 900억원···전년 比 7% ↑\",\"url\":\"https://www.newsway.co.kr/news/view?ud=2026111210140135151\",\"publisher\":\"뉴스웨이\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍 주가가 16% 내린 이유: 3분기 영업이익 900억원, 시장 예상 19% 하회\",\"url\":\"https://www.vlsi.kr/ko/why-db-hitek-stock-fell-q3-earnings-miss/\",\"publisher\":\"vlsi.kr\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 3분기 실적 실망에 장 초반 16%대 급락\",\"url\":\"https://www.hankyung.com/article/2026111219086\",\"publisher\":\"한국경제\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB HiTek Q3 2026 earnings summary\",\"url\":\"https://quartr.com/events/db-hitek-co-ltd-000990-q3-2026_FM8ZkjiB\",\"publisher\":\"Quartr(회사 IR 자료 요약)\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍 3Q26 review: 견조한 업황을 가린 환율 영향(삼성증권, 회사 IR 게시)\",\"url\":\"https://www.dbhitek.com/files/699/DB%ED%95%98%EC%9D%B4%ED%85%8D_%EC%82%BC%EC%84%B1%EC%A6%9D%EA%B6%8C_20261113.pdf\",\"publisher\":\"삼성증권\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 자사주 851억 주주환원…1473억 AI 데이터센터 투자까지\",\"url\":\"https://view.asiae.co.kr/article/2026111907553854190\",\"publisher\":\"아시아경제\",\"published\":\"2026-11-19\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 429억 규모 자사주 소각…420억원 추가 매입\",\"url\":\"https://news.nate.com/view/20261118n37627\",\"publisher\":\"네이트뉴스\",\"published\":\"2026-11-18\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 주주환원율 30% 유지…자사주 추가 소각·2조 투자\",\"url\":\"https://news.nate.com/view/20260430n29886\",\"publisher\":\"네이트뉴스\",\"published\":\"2026-04-30\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"[리포트 브리핑] DB하이텍, NDR 후기: 목표주가 대폭 상향(DS투자증권, 210,000원)\",\"url\":\"https://news.nate.com/view/20260512n12943\",\"publisher\":\"네이트뉴스/뉴스핌\",\"published\":\"2026-05-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍(000990) 재무상태표\",\"url\":\"https://valueline.co.kr/finance/balancesheet/000990\",\"publisher\":\"밸류라인\",\"published\":\"unknown (2026/09 분기 데이터)\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍 배당금 지급일·배당락일\",\"url\":\"https://etfshopping.com/stock/000990/dividend\",\"publisher\":\"etfshopping\",\"published\":\"unknown\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Vanguard International Semiconductor: 3Q26 revenue grew 27.2% YoY; 4Q26 gross margin guided at 34%–36%\",\"url\":\"https://www.tradingview.com/news/urn:summary_document_slides:quartr.com:4268302:0-vanguard-international-semiconductor-3q26-revenue-grew-27-2-yoy-4q26-gross-margin-is-guided-at-34-36/\",\"publisher\":\"TradingView/Quartr\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Why VIS (5347) Stock Jumped 10%: Q4 Margin Guidance\",\"url\":\"https://www.vlsi.kr/en/vis-juga-10-00-sangseung-iyu-majin-gaideonsu-en/\",\"publisher\":\"vlsi.kr\",\"published\":\"2026-11-09\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DART 3Q26 분기보고서(접수번호 20261113001333) — 패킷 accountingFacts\",\"url\":\"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001333\",\"publisher\":\"금융감독원 DART\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-12\",\"primary\":true}],\"uncertainty\":\"① 원문을 읽지 못한 부분: 삼성증권 PDF와 기업가치 제고 계획 PDF는 바이너리라 읽지 못했다. 삼성 2027E EPS 10,420원, 매출 1.8조, OPM 28.9%, 목표가 130,000원은 검색 요약에서 가져왔다. ② 지배순이익과 연결순이익 차이: 패킷 순이익(2,809억, owner=false)은 비지배지분과 중단사업 손실을 포함한다. 비지배지분 규모는 확인하지 못했다. ③ 순현금: 3Q 기말 현금 2,465억+단기금융 789억, 단기차입금 1,771억, 유동성장기 111억, 사채 65억까지 확인했다. 장기차입금(비유동부채 총 833억 이하)은 미확인이다. 순현금은 약 500~1,300억으로 추정하며, 부동산 1,473억 취득 후에는 0 근처로 본다. ④ 2025 DPS 810원은 집계 사이트 1곳의 수치다. ⑤ DB글로벌칩의 2026년 3Q 수치는 확인하지 못했다(검색된 1,199억 매출·93억 손실은 2025년 자료일 가능성). ⑥ 역사적 forward P/E 범위는 원천 확인 없이 분석자가 추정했다. ⑦ 2029 EPS는 2년 뒤 경기 위치에 크게 좌우된다. ⑧ 2026-05 주가 약 18만 원대는 DS 리포트(현재가 186,700원) 표기에 기반했다.\",\"changesVsPrior\":\"이전 판단(priorThesis)이 없어 처음 분석한다.\",\"discovery\":{\"routes\":[\"KR_VALUE\"],\"whyDiscovered\":\"발견 근거는 업종 내 백분위다: FCF 수익률 6.9%(업종 89백분위), 순이익 수익률 8.5%(86백분위), 영업현금 수익률 13.3%(86백분위), 영업이익률 21.2%(시장 87백분위). 회계상 의미는 다음과 같다. 순이익 2,809억은 연결 TTM이며 비지배지분과 합금철 중단사업 손실(9M 441억)을 포함한다. 계속사업 기준 이익은 이보다 높아 이익 수익률은 실제로 과소 계상돼 있다. 반대로 FCF 수익률(OCF 4,391억 − capex 2,123억)은 과대 계상돼 있다. 2026년 설비투자 계획 4,177억과 신사동 부동산 1,473억이 포함되지 않았기 때문이다. 3Q 순이익 225억에는 환율·투자 손실이 섞여 있어 경상 이익보다 낮다. 영업이익률 21%는 경기 상단 쪽 마진이다. 지표가 높게 나온 일부는 3Q 실적 미달 후 16% 급락한 가격 때문이다. 정량 순위는 분석할 이유일 뿐 매수 근거가 아니다. momentum121은 10월 말 +44.7%였으나 그 후 급락이 반영되지 않았다.\"},\"knowledgeApplied\":[],\"valueWithoutRerating\":\"오늘의 forward P/E 9.7배를 유지하고 기준 FY2029 EPS 8,400원을 적용하면 기간 말 가격은 81,480원이다. 누적 배당 2,800원을 더하면 총수익률은 +10.0%로, KODEX 200 기준 +5.9%보다 약 4%p 높다. 배수 확대 없이도 우위가 생기는 원천은 EPS 증가(TTM 약 6,460원 → 8,400원, 판가 인상·증설·자사주 소각)와 배당이다. 다만 이 우위는 2029년 이익이 정점 이후에도 2027E 수준을 유지한다는 가정에 기댄다. 이익이 약세 시나리오 경로로 가면 배수를 유지해도 ETF보다 크게 못하다.\",\"peerComparison\":\"같은 지표 비교(동종 8인치 파운드리 VIS, 5347.TWO): 3Q26 매출총이익률은 VIS 33.6%다. DB하이텍은 별도 영업이익률 28.4%로, 매출총이익률 기준이면 이보다 높다(연결 매출총이익률 38%). 3Q26 EPS NT$1.62를 연율화하면 약 NT$6.5이고, 주가 NT$132(2026-11-09)로 trailing P/E는 약 20배다. DB하이텍의 trailing P/E는 약 11.9배, forward는 9.7배다. DB하이텍의 장점은 더 높은 마진, HV BCD 특화, 자사주 소각 정책이다. VIS의 장점은 가동률 회복 초기(90%대)라 가동률 상승 여지가 남아 있다는 점, 그리고 4Q 판가 +3~5% 가이던스 등 업황 가시성이다. DB하이텍은 가동률이 이미 100%라 성장이 판가와 증설에만 의존하고, 연결 이익이 자회사·중단사업으로 희석된다. 패킷 peers와의 비교(이익 수익률): LG디스플레이 −17.3%, L&F −7.8%, 대한전선 −0.5% 대 DB하이텍 +8.5%다. 이들은 다른 산업이라 수익성 순위만 참고한다.\"}\n\n=== REPAIR ROUND ===\n{\"ticker\":\"000990.KS\",\"name\":\"DB하이텍\",\"asOf\":\"2026-12-12\",\"assetType\":\"STOCK\",\"priceRef\":{\"date\":\"2026-12-11\",\"close\":76600,\"currency\":\"KRW\"},\"industryMethod\":\"GENERIC 방법을 따르면서 8인치 특화 파운드리를 경기 순환 산업으로 다룬다. 업황을 조정한 forward 지배순이익(EPS)에 forward P/E를 곱한다. PBR(BPS 약 59,000원)과 업황 저점의 배수로 교차 점검한다. 순현금은 0으로 둔다. 이자수익이 이미 순이익에 들어 있어서 따로 더하면 이중계산이 되기 때문이다.\",\"mechanism\":\"이 회사는 8인치(200mm) 특화 파운드리다. 고전압 BCD 전력반도체, 아날로그·PMIC, 센서를 웨이퍼 단위로 위탁 생산한다. 이익을 움직이는 변수는 세 가지다. 가동률(감가상각 고정비 때문에 레버리지가 크다), 웨이퍼 판가(ASP), 제품 구성(HV BCD 비중)이다. 2026년 가동률은 사실상 100%였다(연간 예상 98%). 3월에 판가를 약 5% 올렸고, 7월에 중국 고객 대상 2차 인상을 했으며, 연말에 3차 인상이 예정돼 있다. 생산능력은 월 15.4만 장이다. 2027년에 월 1.1만 장을 늘리고, 2028년까지 월 20만 장 수준으로 키울 계획이다.\",\"chain\":\"AI 데이터센터 전원, 산업·로봇, 자동차 전동화가 고전압 전력 IC 수요를 늘린다. 선두 업체들이 12인치에 투자하면서 전 세계 8인치 신규 증설은 제한적이다. 그래서 8인치 가동률이 100%에 가깝고 판가 인상이 이어진다. 고정비 비중이 높아 판가 인상분 대부분이 영업이익이 된다(별도 3Q26 영업이익률 28.4%). 남은 이익은 증설 설비투자, 배당(배당성향 20% 목표), 자사주 매입·소각(총주주환원율 30% 이상)에 쓰인다.\",\"industryStructure\":\"8인치 특화 파운드리는 과점 구조다. 주요 업체는 TSMC, VIS(대만), Hua Hong(중국), Tower, X-FAB, DB하이텍 등이다. 중국 업체들이 성숙 공정 생산능력을 늘리고 있어 저가 경쟁 위험이 있다. 반면 고전압(수백 V~2000V급) BCD는 공정 신뢰성 검증에 오래 걸려 고객이 다른 업체로 옮기기 어렵다. DB하이텍은 국내 팹리스와 해외 전력 IC 고객 비중이 높다. 주가는 지주사 DB Inc.의 지분 구조와 행동주의 펀드 이력에 영향을 받아 왔다.\",\"structuralVsCyclical\":\"구조적 요인은 두 가지다. 첫째, 제품 구성이 HV BCD, 산업용(21%), 자동차(12%) 쪽으로 옮겨 갔고, 모바일·디스플레이 구동칩 비중은 줄었다(모바일 16%→10%). 둘째, 8인치 증설이 제한돼 있다. 순환 요인은 판가 인상 사이클과 100% 가동률이다. 영업이익률은 2022년 정점에 약 35%였고 2023~24년 저점에 약 17%였다. 지금은 연결 TTM 21.2%, 별도 3Q 28.4%로 중간보다 위에 있다. 판가 인상이 2027년까지 반영되면 정점에 가까워진다. 그래서 2029년 이익은 정점이 아니라 정상화된 수준으로 잡는다.\",\"currentState\":\"3Q26 연결 실적은 매출 4,034억 원(전년 대비 +14%), 영업이익 900억 원(+7%, 컨센서스 1,107억 원 대비 −19%), 순이익 225억 원(−75%)이다. 순이익이 급감한 원인은 자회사 DB글로벌칩(디스플레이 구동칩) 부진, 환율·투자 손실, 합금철 중단사업 손실이다. 별도 기준으로는 매출 3,453억 원, 영업이익 980억 원, EBITDA 1,383억 원이다. 9개월 누적은 매출 1조 1,774억 원, 영업이익 2,622억 원, 계속사업이익 2,691억 원, 중단사업 손실 441억 원, 순이익 2,250억 원이다. 실적 발표 다음 날 주가는 16% 떨어졌다(98,400원→82,300원). 2026년 5월 고점(약 18만 원대)보다 50% 넘게 낮다. 11월 18일 이사회는 세 가지를 결의했다. 보통주 59.2만 주(약 429억 원) 소각, 420억 원 자사주 신탁 매입(2027-05-18까지, 그중 80% 소각), 신사동 AI 엣지 데이터센터용 부동산 1,473억 원 취득이다.\",\"shareholderCash\":{\"metric\":\"OCF − 설비투자(TTM, 연결)\",\"annualValue\":226861000000,\"unit\":\"KRW\",\"basis\":\"패킷의 DART CFS 값으로 계산했다. OCF 4,391억 − 설비투자 2,123억 = 2,269억 원으로, 시가총액의 6.9%다. 다만 앞으로 12개월 주주 귀속 FCF는 TTM보다 낮을 가능성이 크다. 2026년 반도체 투자 계획이 4,177억 원(3Q까지 2,295억 집행)이고 신사동 부동산 1,473억 원도 나가기 때문이다. 분석자 가정으로 약 0~1,000억 원으로 본다. 실제 주주환원은 2026년 기준 배당 약 350억 원과 자사주 약 850억 원이다. 배당액의 근거인 2025 DPS 810원은 primary 원천으로 확인하지 못했다.\"},\"currentImplied\":{\"metric\":\"지배순이익 EPS(희석, 연결)\",\"metricPeriod\":\"FY2027 (NTM 2026-12~2027-11에 근사)\",\"metricValue\":7900,\"impliedMultiple\":9.7,\"requiredToMatchEtf\":\"KODEX 200의 24개월 기준 수익률은 +5.9%다. 같은 수익을 내려면 2028-12 기간 말 가격이 약 78,300원이어야 한다(누적 배당 약 2,800원을 뺀 값). 기간 말 forward P/E가 10배라면 FY2029 EPS 약 7,830원이 필요하다(순이익 약 3,350억 원, 주식 42.8백만 주). 오늘의 9.7배를 유지하면 약 8,070원이 필요하다. 즉 2027년 판가 인상으로 늘어난 이익(분석자 기준 2027E 약 3,400억 원)이 2029년까지 꺾이지 않아야 한다. 삼성증권 2027E EPS 10,420원을 쓰면 현재 PER은 7.4배다.\"},\"priceRequires\":\"76,600원은 기준 2027E EPS 7,900원의 약 9.7배이고, 중단사업 손실을 포함한 TTM 순이익 2,809억 원의 약 11.9배다. 시장은 판가 인상 사이클이 2028년 이후 일부 되돌려진다고 가격에 반영한 것으로 보인다. 증권사 목표 배수 22배(DS, 2026-05)와 글로벌 8인치 동종 VIS의 약 20배에 비해 할인 폭이 크기 때문이다. 또 시장은 3Q 순이익이 자회사·환율 때문에 줄어든 것을 이익의 질이 나빠진 신호로 읽고 있다.\",\"expectationGap\":\"증권사의 2027E 영업이익 추정은 4,430억 원(DS, 영업이익률 25%)부터 5,200억 원(삼성, 매출 1.8조 원·영업이익률 28.9%)까지다. 분석자 기준은 4,400억 원으로, 증권사 추정의 하단에 가깝게 보수적으로 잡았다. 차이를 만드는 요인은 세 가지다. ① 2027년 판가 추가 인상 폭, ② 신규 설비에 따른 감가상각 증가(삼성은 하반기 감가상각 추정을 이미 올렸다), ③ 자회사 DB글로벌칩과 합금철 중단사업 손실이 언제 멈추느냐다. 현재 가격(9.7배)은 기준보다 낮은 이익 경로나 이익이 정점이라는 논리를 반영한다. 기준 시나리오의 이익이 실현되면 기대 차이는 위쪽으로 열려 있다.\",\"cyclePosition\":\"ABOVE_MID\",\"dilutionAndReinvestment\":\"희석: 주식보상은 작다. 다만 신탁 취득분의 20%를 임직원 보상에 쓰므로 소각 효과가 그만큼 줄어든다. 자사주 소각으로 보통주는 2026-12 약 43.5백만 주에서 2028-12 약 42.8백만 주로 줄어든다고 가정한다. 재투자: 2026년 반도체 설비투자 4,177억 원, 기업가치 제고 계획상 중장기 약 2조 원 투자, 2027년 월 1.1만 장 증설과 2028년 2단계 증설(목표 월 20만 장), 1200V SiC(2027 양산 목표)·GaN 개발, 신사동 AI 데이터센터 부동산 1,473억 원이 있다. 설비투자가 OCF 대부분을 쓰고 감가상각이 늘어 2027~28년 영업이익률을 누른다. AI 데이터센터 사업은 본업 밖의 자본 배분이며 수익성이 검증되지 않았다.\",\"bestHorizonMonths\":24,\"scenarioGrid\":[{\"name\":\"bear\",\"horizonMonths\":24,\"metric\":\"지배순이익 EPS(희석)\",\"metricPeriod\":\"FY2029 (NTM 2028-12~2029-11)\",\"metricValue\":4650,\"multiple\":9,\"multipleBasis\":\"2023~24년 업황 저점에서 DB하이텍은 저점 이익 대비 forward P/E 약 8~10배, PBR 약 0.6~0.7배에 거래됐다(분석자 추정, 원천 미확인). 결과 가격 41,850원은 2028년 예상 BPS 약 65,000원의 약 0.65배다.\",\"netCashPerShare\":0,\"cumulativeDistributionsPerShare\":2000,\"impliedPrice\":41850,\"impliedTotalReturn\":-0.4275,\"assumptions\":\"8인치 판가 사이클이 2028년에 꺾인다. 중국 성숙 공정 증설과 자사 증설 완료가 겹쳐 가동률이 85% 안팎으로 떨어진다. 영업이익률은 약 17%(2023~24 저점 수준)로 돌아가고, 매출 약 1.6조 원, 순이익 약 2,000억 원(자회사 손실 지속)을 가정한다. 주식 43.0백만 주. 배당은 FY2026 1,100원 + FY2027 900원이다. 설비투자와 부동산 취득 후 순현금은 0 근처로 본다.\"},{\"name\":\"base\",\"horizonMonths\":24,\"metric\":\"지배순이익 EPS(희석)\",\"metricPeriod\":\"FY2029 (NTM 2028-12~2029-11)\",\"metricValue\":8400,\"multiple\":10,\"multipleBasis\":\"현재 forward P/E는 9.7배(FY2027E 7,900원 기준)다. 2025~26년 재평가 구간의 forward P/E는 약 10~20배로 추정한다. VIS 등 글로벌 8인치 동종은 약 20배, DS 목표 배수는 22배다. 2029년 이익은 정점 이후의 정상화 이익으로 보고, 경기 순환을 할인해 10배를 쓴다.\",\"netCashPerShare\":0,\"cumulativeDistributionsPerShare\":2800,\"impliedPrice\":84000,\"impliedTotalReturn\":0.1332,\"assumptions\":\"2027년 판가 인상과 1단계 증설로 2027E 영업이익 약 4,400억 원, 순이익 약 3,400억 원이 된다. 2028~29년에는 생산능력 증가(월 16.5만→약 18만 장)와 판가 정상화가 서로 상쇄돼 FY2029 순이익 약 3,600억 원, 영업이익률 약 23%가 된다. 감가상각은 늘고, 자회사·중단사업 손실은 2027년 중 줄어든다고 본다. 주식 42.8백만 주. 배당은 배당성향 20%를 가정해 FY2026 약 1,300원(2027-04 지급) + FY2027 약 1,500원(2028-04 지급)이다. 순현금은 이자로 순이익에 반영되므로 0으로 둔다.\"},{\"name\":\"bull\",\"horizonMonths\":24,\"metric\":\"지배순이익 EPS(희석)\",\"metricPeriod\":\"FY2029 (NTM 2028-12~2029-11)\",\"metricValue\":13100,\"multiple\":13,\"multipleBasis\":\"동종 VIS(약 20배)와 DS 목표 배수 22배보다 낮게 잡았다. 2029년 이익이 정점에 가깝다는 점을 반영해 2022년 정점 직후 수준의 배수로 할인했다.\",\"netCashPerShare\":0,\"cumulativeDistributionsPerShare\":3400,\"impliedPrice\":170300,\"impliedTotalReturn\":1.2676,\"assumptions\":\"AI 데이터센터 전원·로봇·ESS용 HV BCD와 1200V SiC 양산이 성공한다. 2028년 월 20만 장 생산능력 대부분이 가동되고 판가 인상이 유지된다. 매출 약 2.3조 원, 영업이익률 약 30%, 순이익 약 5,600억 원, 주식 42.6백만 주. 배당은 FY2026 1,400원 + FY2027 2,000원이다.\"}],\"horizonView\":{\"6\":\"2027-02 4Q 실적과 FY2026 배당, 2027년 판가 인상의 실제 반영, 자회사 손실 축소 여부가 주가를 좌우한다. 3Q 실적이 기대에 못 미친 뒤 기대치는 이미 낮아졌다. 다만 6개월 수익률은 수급(자사주 신탁 420억 원)과 업황 소식에 흔들려 방향을 예측하기 어렵다.\",\"12\":\"FY2027 실적에 판가 인상과 1단계 증설이 반영된다. 기준 EPS 7,900원이 확인되면 현재 9.7배는 낮은 편이다. 반대로 감가상각 증가와 환율 하락이 겹치면 영업이익률이 22% 아래로 내려갈 수 있다.\",\"24\":\"기준 수익률 +13.3%로 KODEX 200(+5.9%)보다 높다. 하지만 약세 시나리오는 −42.8%(ETF −11.4%)로 하방이 매우 크다. 기대 수익의 우위는 판가 사이클이 2028년 이후 얼마나 유지되느냐에 달려 있다.\",\"36\":\"2단계 증설(월 20만 장)이 채워지는지, SiC·GaN이 사업화되는지가 관건이다. 8인치 공급 부족이 풀리면 배수와 이익이 함께 떨어질 위험이 있다.\",\"60\":\"전력반도체 특화에 따른 구조적 수요는 유효하다. 다만 경기 순환형 파운드리는 사이클 전체의 수익을 보고 판단해야 한다. 2022년 정점 뒤 2023년 영업이익이 약 67% 줄어든 이력이 있다.\"},\"falsifiers\":[{\"id\":\"F1\",\"metric\":\"별도 분기 영업이익률\",\"comparator\":\"<\",\"threshold\":22,\"unit\":\"%\",\"source\":\"DART 분기·반기 보고서 / 잠정실적 공시(별도)\",\"checkAt\":\"2027-02, 2027-05, 2027-08 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":28.4,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-12\"},{\"id\":\"F2\",\"metric\":\"파운드리 가동률(투입 기준)\",\"comparator\":\"<\",\"threshold\":90,\"unit\":\"%\",\"source\":\"실적 발표 IR 자료\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":98,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-12\"},{\"id\":\"F3\",\"metric\":\"연결 분기 매출 전년 대비 증가율\",\"comparator\":\"<\",\"threshold\":0,\"unit\":\"%\",\"source\":\"DART 잠정실적 공시(연결)\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":14,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-12\"},{\"id\":\"F4\",\"metric\":\"연결 분기 영업이익\",\"comparator\":\"<\",\"threshold\":70,\"unit\":\"십억 원\",\"source\":\"DART 잠정실적 공시(연결)\",\"checkAt\":\"매 분기 실적 발표\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":90,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-12\"},{\"id\":\"F5\",\"metric\":\"FY2026 중단사업 손실(합금철 부문)\",\"comparator\":\">\",\"threshold\":60,\"unit\":\"십억 원\",\"source\":\"DART 사업보고서\",\"checkAt\":\"2027-03 사업보고서\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":44.1,\"observedPeriodEnd\":\"2026-09-30\",\"observedDisclosedOn\":\"2026-11-13\"},{\"id\":\"F6\",\"metric\":\"FY2026 총주주환원율(배당+자사주/지배순이익)\",\"comparator\":\"<\",\"threshold\":30,\"unit\":\"%\",\"source\":\"DART 배당결정 공시 / 기업가치 제고 계획 이행 공시\",\"checkAt\":\"2027-03\",\"thresholdBasis\":\"ANALYST_HYPOTHESIS\",\"onCross\":\"REVIEW\",\"observed\":null,\"observedPeriodEnd\":null,\"observedDisclosedOn\":null}],\"strengtheners\":[\"2027년 판가 인상(연말 3차와 2027년 추가 인상)이 공시·IR로 확인되고 1Q27 별도 영업이익률이 30%를 넘는 경우\",\"DB글로벌칩이 흑자로 돌아서고 합금철 중단사업 정리가 끝나 연결 순이익이 별도 순이익에 가까워지는 경우\",\"1200V SiC 8인치 양산(2027 목표)과 데이터센터용 2000V급 HV BCD 고객 매출이 시작되는 경우\",\"자사주 420억 원 신탁 매입분의 80% 소각이 이행되고 추가 소각 프로그램이 나오는 경우\",\"VIS 등 동종 업체의 2027년 판가 인상 폭이 더 커져 업계 공급 부족이 확인되는 경우(VIS 경영진은 2027년 인상 폭이 더 크다고 언급했다)\"],\"risks\":[\"8인치 업황 정점 위험: 가동률 100%와 판가 인상은 경기 순환의 상단 신호다. 2022→2023년처럼 이익이 짧은 기간에 절반 이하로 줄 수 있다.\",\"중국 성숙 공정 증설에 따른 저가 경쟁과 고객 이탈\",\"원화 강세에 따른 환율 영향: 3Q26 실적 미달의 주된 원인이었다.\",\"증설에 따른 감가상각 증가와 설비투자 부담으로 FCF가 줄어드는 것\",\"본업 밖 자본 배분: 신사동 AI 엣지 데이터센터(1,473억 원)는 수익성이 검증되지 않았다.\",\"자회사 DB글로벌칩(디스플레이 구동칩)·중단사업 손실과 투자 관련 손실이 반복되는 것\",\"지배구조: 최대주주 DB Inc. 측 지분 변동과 과거 행동주의 펀드 지분 매각 이력에 따른 수급 변동성\",\"2026년 5월 고점 대비 50% 넘게 하락하는 등 주가 변동성이 커서 포지션 크기를 관리해야 한다.\"],\"versusAlternatives\":\"KODEX 200과 비교하면, 24개월 기준 시나리오는 +13.3% 대 +5.9%로 우위이고 강세 시나리오는 +127% 대 +18.5%다. 그러나 약세 시나리오는 −42.8% 대 −11.4%로 하방이 약 4배 크다. 결과 분포가 넓고 경기 순환 노출이 커서 ETF를 대체하기보다는 소규모 위성 비중이 맞다. KODEX 200 안의 DB하이텍 비중은 패킷에 없어 확인하지 못했다(KOSPI200 내 소형 비중으로 추정). 따라서 현재 보유분(KODEX 200 93.4%)으로는 이 기업에 대한 실질 노출이 사실상 없다. 패킷 peers(LG디스플레이, L&F, 대한전선)는 다른 산업이고, 실제 경쟁사는 VIS, Hua Hong 같은 8인치 파운드리다. DB하이텍은 VIS보다 이익률이 높고 배수는 절반 수준이다.\",\"status\":\"CONDITIONAL\",\"evidenceSufficiency\":\"PARTIAL_SECONDARY_SOURCES\",\"conditions\":[{\"text\":\"3Q26 분기보고서(DART 20261113001333) 원문으로 세 가지를 확인한다. 지배순이익, 계속·중단사업 손익 구분(중단사업 손실 441억 원), 기말 순현금(현금·단기금융상품 대 장·단기 차입금)이다. 이번 분석에서는 DART 원문을 읽지 못했다. 재무상태표 항목 수치는 공개일을 확인할 수 있는 원천이 없어 근거에서 빼고 미확인으로 둔다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"2025 사업연도 보통주 DPS 810원과 배당성향을 DART 현금배당결정 공시로 확인한다. 지금 이 수치는 공개일을 확인할 수 없는 집계 자료에서 본 값이라 원천 목록에서 뺐다.\",\"type\":\"FACT_VERIFICATION\",\"by\":\"2026-12-31\"},{\"text\":\"FY2026 4Q 실적과 FY2026 배당 결정: 기준 DPS 약 1,300원과 연결 영업이익 약 950억 원 수준이 맞는지 본다.\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-02-15\"},{\"text\":\"2027년 판가 인상과 1단계 증설(월 +1.1만 장)이 실적에 반영되는지 본다(1Q27 별도 영업이익률).\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-05-15\"},{\"text\":\"자사주 신탁 420억 원 매입 완료와 그중 80% 소각 이행\",\"type\":\"FUTURE_EVENT\",\"by\":\"2027-05-18\"}],\"cluster\":\"KR_8INCH_FOUNDRY_POWER_SEMI\",\"horizon\":\"24M (2026-12 ~ 2028-12)\",\"validUntil\":\"2027-02-15\",\"nextEvent\":{\"date\":\"2027-02-05\",\"event\":\"FY2026 4Q 잠정실적과 결산배당 결정(예상 시점; 전년 실적 발표는 2026-02-05 전후)\"},\"sources\":[{\"title\":\"DB하이텍, 전력반도체 수요에 풀가동…판가 인상·증설 추진(종합)\",\"url\":\"https://www.dailian.co.kr/news/view/1714163/DB%ED%95%98%EC%9D%B4%ED%85%8D-%EC%A0%84%EB%A0%A5%EB%B0%98%EB%8F%84%EC%B2%B4-%EC%88%98%EC%9A%94-%ED%92%80%EA%B0%80%EB%8F%99%ED%8C%90%EA%B0%80-2026\",\"publisher\":\"데일리안\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 3분기 영업이익 900억원···전년 比 7% ↑\",\"url\":\"https://www.newsway.co.kr/news/view?ud=2026111210140135151\",\"publisher\":\"뉴스웨이\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍 주가가 16% 내린 이유: 3분기 영업이익 900억원, 시장 예상 19% 하회\",\"url\":\"https://www.vlsi.kr/ko/why-db-hitek-stock-fell-q3-earnings-miss/\",\"publisher\":\"vlsi.kr\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 3분기 실적 실망에 장 초반 16%대 급락\",\"url\":\"https://www.hankyung.com/article/2026111219086\",\"publisher\":\"한국경제\",\"published\":\"2026-11-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB HiTek Q3 2026 earnings summary\",\"url\":\"https://quartr.com/events/db-hitek-co-ltd-000990-q3-2026_FM8ZkjiB\",\"publisher\":\"Quartr(회사 IR 자료 요약)\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍 3Q26 review: 견조한 업황을 가린 환율 영향(삼성증권, 회사 IR 게시)\",\"url\":\"https://www.dbhitek.com/files/699/DB%ED%95%98%EC%9D%B4%ED%85%8D_%EC%82%BC%EC%84%B1%EC%A6%9D%EA%B6%8C_20261113.pdf\",\"publisher\":\"삼성증권\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 자사주 851억 주주환원…1473억 AI 데이터센터 투자까지\",\"url\":\"https://view.asiae.co.kr/article/2026111907553854190\",\"publisher\":\"아시아경제\",\"published\":\"2026-11-19\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 429억 규모 자사주 소각…420억원 추가 매입\",\"url\":\"https://news.nate.com/view/20261118n37627\",\"publisher\":\"네이트뉴스\",\"published\":\"2026-11-18\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DB하이텍, 주주환원율 30% 유지…자사주 추가 소각·2조 투자\",\"url\":\"https://news.nate.com/view/20260430n29886\",\"publisher\":\"네이트뉴스\",\"published\":\"2026-04-30\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"[리포트 브리핑] DB하이텍, NDR 후기: 목표주가 대폭 상향(DS투자증권, 210,000원)\",\"url\":\"https://news.nate.com/view/20260512n12943\",\"publisher\":\"네이트뉴스/뉴스핌\",\"published\":\"2026-05-12\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Vanguard International Semiconductor: 3Q26 revenue grew 27.2% YoY; 4Q26 gross margin guided at 34%–36%\",\"url\":\"https://www.tradingview.com/news/urn:summary_document_slides:quartr.com:4268302:0-vanguard-international-semiconductor-3q26-revenue-grew-27-2-yoy-4q26-gross-margin-is-guided-at-34-36/\",\"publisher\":\"TradingView/Quartr\",\"published\":\"2026-11-06\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"Why VIS (5347) Stock Jumped 10%: Q4 Margin Guidance\",\"url\":\"https://www.vlsi.kr/en/vis-juga-10-00-sangseung-iyu-majin-gaideonsu-en/\",\"publisher\":\"vlsi.kr\",\"published\":\"2026-11-09\",\"accessed\":\"2026-12-12\",\"primary\":false},{\"title\":\"DART 3Q26 분기보고서(접수번호 20261113001333) — 패킷 accountingFacts\",\"url\":\"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001333\",\"publisher\":\"금융감독원 DART\",\"published\":\"2026-11-13\",\"accessed\":\"2026-12-12\",\"primary\":true}],\"uncertainty\":\"① 원문을 읽지 못한 자료가 있다. 삼성증권 PDF와 기업가치 제고 계획 PDF는 바이너리라 읽지 못했다. 삼성의 2027E EPS 10,420원, 매출 1.8조 원, 영업이익률 28.9%, 목표가 130,000원은 검색 요약에서 가져왔다. ② 패킷 순이익 2,809억 원(owner=false)은 비지배지분과 중단사업 손실을 포함한다. 비지배지분 규모는 확인하지 못했다. ③ 3Q 기말 순현금은 확인하지 못했다. 재무상태표 항목은 공개일을 확인할 수 있는 원천이 없어 근거에서 뺐다. 분석자는 순현금을 약 500~1,300억 원으로 추정하고, 부동산 1,473억 원 취득 후에는 0 근처로 본다. 그래서 시나리오의 순현금은 0으로 두었고, 결론은 이 값에 민감하지 않다. ④ 2025 DPS 810원과 2026년 배당액 약 350억 원은 원천으로 확인하지 못했다(FACT_VERIFICATION 조건으로 남김). ⑤ DB글로벌칩의 2026년 3Q 수치는 확인하지 못했다. 검색된 매출 1,199억 원·손실 93억 원은 2025년 자료일 가능성이 있다. ⑥ 역사적 forward P/E 범위는 원천 없이 분석자가 추정했다. ⑦ 2029 EPS는 2년 뒤 경기 위치에 크게 좌우된다. ⑧ 2026-05 주가 약 18만 원대는 DS 리포트의 현재가 186,700원 표기에 근거했다.\",\"changesVsPrior\":\"이전 판단(priorThesis)이 없어 처음 분석한다. 이번 수정에서는 공개일을 확인할 수 없는 집계 사이트 원천 2건(재무상태표, 배당 이력)을 출처에서 뺐다. 그 원천에 기대던 순현금 세부 항목과 2025 DPS는 미확인으로 바꿨다. 시나리오 숫자와 판단은 바뀌지 않았다.\",\"discovery\":{\"routes\":[\"KR_VALUE\"],\"whyDiscovered\":\"발견 근거는 업종 내 백분위다. FCF 수익률 6.9%(업종 89백분위), 순이익 수익률 8.5%(86백분위), 영업현금 수익률 13.3%(86백분위), 영업이익률 21.2%(시장 87백분위)다. 회계상 의미는 다음과 같다. 순이익 2,809억 원은 연결 TTM이며 비지배지분과 합금철 중단사업 손실(9개월 441억 원)을 포함한다. 계속사업 기준 이익은 이보다 높으므로 이익 수익률은 실제보다 낮게 잡혀 있다. 반대로 FCF 수익률(OCF 4,391억 − 설비투자 2,123억)은 실제보다 높게 잡혀 있다. 2026년 설비투자 계획 4,177억 원과 신사동 부동산 1,473억 원이 아직 반영되지 않았기 때문이다. 3Q 순이익 225억 원에는 환율·투자 손실이 섞여 있어 경상 이익보다 낮다. 영업이익률 21%는 경기 상단 쪽의 마진이다. 지표가 높게 나온 일부는 3Q 실적 미달 후 16% 급락한 가격 때문이다. 정량 순위는 분석할 이유일 뿐 매수 근거가 아니다. momentum121은 10월 말 기준 +44.7%였고, 그 뒤의 급락은 반영되지 않았다.\"},\"knowledgeApplied\":[],\"valueWithoutRerating\":\"오늘의 forward P/E 9.7배를 유지하고 기준 FY2029 EPS 8,400원을 적용하면 기간 말 가격은 81,480원이다. 누적 배당 2,800원을 더하면 총수익률은 +10.0%로, KODEX 200 기준 +5.9%보다 약 4%p 높다. 배수 확대 없이 생기는 이 우위는 두 가지에서 나온다. 하나는 판가 인상·증설·자사주 소각에 따른 EPS 증가(TTM 약 6,460원 → 8,400원)이고, 다른 하나는 배당이다. 다만 이 우위는 2029년 이익이 정점 이후에도 2027E 수준을 지킨다는 가정에 기댄다. 이익이 약세 시나리오 경로로 가면 배수를 유지해도 ETF보다 크게 못하다.\",\"peerComparison\":\"같은 지표로 8인치 동종 파운드리 VIS(5347.TWO)와 비교했다. VIS의 3Q26 매출총이익률은 33.6%다. DB하이텍은 연결 매출총이익률 38%로 더 높다(별도 영업이익률 28.4%). VIS의 3Q26 EPS NT$1.62를 연율화하면 약 NT$6.5이고, 주가 NT$132(2026-11-09) 기준 trailing P/E는 약 20배다. DB하이텍은 trailing P/E 약 11.9배, forward 9.7배다. DB하이텍의 장점은 더 높은 마진, HV BCD 특화, 자사주 소각 정책이다. VIS의 장점은 가동률이 회복 초기(90%대)라 더 오를 여지가 있다는 점, 그리고 4Q 판가 +3~5% 가이던스 같은 업황 가시성이다. DB하이텍은 가동률이 이미 100%라 성장이 판가와 증설에만 달려 있고, 연결 이익이 자회사·중단사업 손실로 희석된다. 패킷 peers와 이익 수익률을 비교하면 LG디스플레이 −17.3%, L&F −7.8%, 대한전선 −0.5% 대 DB하이텍 +8.5%다. 이들은 다른 산업이라 수익성 순위로만 참고한다.\"}",
+ "rawResponseSha256": "0aa8f5b72ad9a57a346aba5fa476b3f0fa0b9a2c615012790270ab2b14d3d69e",
+ "runner": "claude-cli headless, web tools only, turns=20, reportedCostUsd=0.979076; repair round turns=1, reportedCostUsd=0.44017039999999996, prior errors=['source published after asOf: https://valueline.co.kr/finance/balancesheet/000990', 'source published after asOf: https://etfshopping.com/stock/000990/dividend']",
+ "schema": "analysis-run-record-v1",
+ "startedAt": "2026-12-12T15:36:31+00:00",
+ "ticker": "000990.KS",
+ "valid": true
+}

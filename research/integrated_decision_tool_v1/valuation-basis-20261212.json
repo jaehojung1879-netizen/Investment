@@ -1,0 +1,460 @@
+{
+ "schema": "valuation-basis-v1",
+ "asOf": "2026-12-12",
+ "priceDate": "2026-12-11",
+ "contract": "Observable facts that every arm uses unchanged: price, share basis, trailing per-share earnings on a stated definition, and balance-sheet net cash. A multiple is computed here from these facts (compare.basis_multiples), never restated by an analysis. Each metric is rebuilt from printed components: TTM = last fiscal year + current year-to-date - prior year-to-date. A metric whose components use different definitions is DEFINITION_MIXED and carries no value. Consensus and forward figures are not facts and are not stored. Scenarios state their terminal metric on a basis metric id over the 12 months ending at the horizon end; the multiple-hold return is then computed in code.",
+ "status": "VERIFIED values come from the cited primary filing or release; UNVERIFIED rows carry no value and become FACT_VERIFICATION conditions.",
+ "companies": {
+  "NVDA": {
+   "currency": "USD",
+   "unit": "USD millions; per-share in USD",
+   "price": {
+    "close": 127.53,
+    "date": "2026-12-11",
+    "source": "research/integrated_decision_tool_v1/prices-20261212.json",
+    "shareClass": "common"
+   },
+   "shares": {
+    "value": 24186,
+    "unit": "million",
+    "definition": "weighted-average diluted shares, Q3 FY27",
+    "period": "quarter ended 2026-10-25",
+    "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+    "status": "VERIFIED"
+   },
+   "metrics": [
+    {
+     "id": "EPS_GAAP_DILUTED_TTM",
+     "value": 9.31,
+     "period": "TTM to 2026-10-25",
+     "status": "VERIFIED",
+     "components": [
+      {
+       "label": "FY26 GAAP diluted EPS",
+       "value": 4.9,
+       "period": "FY ended 2026-01-25",
+       "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx"
+      },
+      {
+       "label": "9M FY27 GAAP diluted EPS",
+       "value": 7.55,
+       "period": "9M to 2026-10-25",
+       "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx"
+      },
+      {
+       "label": "9M FY26 GAAP diluted EPS",
+       "value": 3.14,
+       "period": "9M to 2025-10-26",
+       "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx"
+      }
+     ],
+     "hazard": "GAAP net income includes gains on marketable equity securities; 9M FY27 GAAP EPS 7.55 vs non-GAAP 6.77",
+     "attribution": "COMPANY_NET_INCOME_PER_DILUTED_SHARE (no non-controlling interests reported)"
+    },
+    {
+     "id": "EPS_NONGAAP_DILUTED_TTM",
+     "value": null,
+     "period": "TTM to 2026-10-25",
+     "status": "DEFINITION_MIXED",
+     "components": [
+      {
+       "label": "FY26 non-GAAP diluted EPS (excludes SBC)",
+       "value": 4.77,
+       "period": "FY ended 2026-01-25",
+       "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx"
+      },
+      {
+       "label": "9M FY27 non-GAAP diluted EPS (includes SBC)",
+       "value": 6.77,
+       "period": "9M to 2026-10-25",
+       "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx"
+      },
+      {
+       "label": "9M FY26 non-GAAP diluted EPS (excludes SBC)",
+       "value": 3.05,
+       "period": "9M to 2025-10-26",
+       "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx"
+      }
+     ],
+     "hazard": "From Q1 FY27 NVIDIA includes stock-based compensation in non-GAAP measures; a TTM mixing the two definitions is not computed",
+     "attribution": "COMPANY_NON_GAAP_PER_DILUTED_SHARE"
+    }
+   ],
+   "netCash": {
+    "value": 21141,
+    "definition": "cash and equivalents + marketable debt securities - short-term and long-term debt; excludes marketable equity securities (44,219) and leases",
+    "period": "2026-10-25",
+    "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+    "status": "VERIFIED",
+    "components": {
+     "cash": 29089,
+     "marketableDebtSecurities": 24423,
+     "shortTermDebt": 0,
+     "longTermDebt": 32371,
+     "marketableEquitySecuritiesExcluded": 44219
+    }
+   },
+   "sbcYtd": {
+    "value": 6042,
+    "period": "9M to 2026-10-25",
+    "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+    "status": "VERIFIED"
+   },
+   "hazards": [
+    "9M FY27 dividends paid 12,316; next dividend 0.25/share",
+    "customer and ecosystem guarantees are contingent obligations outside net cash (10-Q, not verified here)"
+   ],
+   "industryMethod": "SEMICONDUCTORS"
+  },
+  "AMZN": {
+   "currency": "USD",
+   "unit": "USD millions; per-share in USD",
+   "price": {
+    "close": 252.39,
+    "date": "2026-12-11",
+    "source": "research/integrated_decision_tool_v1/prices-20261212.json",
+    "shareClass": "common"
+   },
+   "shares": {
+    "value": 10929,
+    "unit": "million",
+    "definition": "weighted-average diluted shares, Q3 2026",
+    "period": "quarter ended 2026-09-30",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm",
+    "status": "VERIFIED"
+   },
+   "metrics": [
+    {
+     "id": "EPS_GAAP_DILUTED_TTM",
+     "value": 12.37,
+     "period": "TTM to 2026-09-30",
+     "status": "VERIFIED",
+     "components": [
+      {
+       "label": "FY25 diluted EPS",
+       "value": 7.17,
+       "period": "FY2025",
+       "source": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx"
+      },
+      {
+       "label": "9M 2026 diluted EPS",
+       "value": 10.42,
+       "period": "9M to 2026-09-30",
+       "source": "https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm"
+      },
+      {
+       "label": "9M 2025 diluted EPS",
+       "value": 5.22,
+       "period": "9M to 2025-09-30",
+       "source": "https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm"
+      }
+     ],
+     "hazard": "TTM net income 134,779 includes non-operating gains on investments (Anthropic); operating earnings are lower. The release prints TTM net income, not TTM EPS",
+     "attribution": "COMPANY_NET_INCOME_PER_DILUTED_SHARE (no non-controlling interests reported)"
+    }
+   ],
+   "netCash": {
+    "value": -58899,
+    "definition": "cash and equivalents + marketable securities - long-term debt; excludes lease liabilities (98,824 long-term) and the current portion of debt (not printed in the release)",
+    "period": "2026-09-30",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm",
+    "status": "VERIFIED",
+    "components": {
+     "cash": 55783,
+     "marketableSecurities": 58443,
+     "longTermDebt": 173125,
+     "longTermLeaseLiabilitiesExcluded": 98824
+    }
+   },
+   "sbcTtm": {
+    "value": 19873,
+    "period": "TTM to 2026-09-30",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm",
+    "status": "VERIFIED"
+   },
+   "freeCashFlowTtm": {
+    "value": -42357,
+    "period": "TTM to 2026-09-30",
+    "source": "https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm",
+    "status": "VERIFIED",
+    "definition": "operating cash flow - purchases of property and equipment net of proceeds and incentives (company definition)"
+   },
+   "hazards": [
+    "no dividend; $13B convertible notes dilute above the conversion price (not verified here)"
+   ]
+  },
+  "MU": {
+   "currency": "USD",
+   "unit": "USD millions; per-share in USD",
+   "price": {
+    "close": 756.75,
+    "date": "2026-12-11",
+    "source": "research/integrated_decision_tool_v1/prices-20261212.json",
+    "shareClass": "common"
+   },
+   "shares": {
+    "value": 1147,
+    "unit": "million",
+    "definition": "weighted-average diluted shares (GAAP), fiscal Q4 2026",
+    "period": "quarter ended 2026-09-03",
+    "source": "http://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results",
+    "status": "VERIFIED"
+   },
+   "metrics": [
+    {
+     "id": "EPS_GAAP_DILUTED_TTM",
+     "value": 74.33,
+     "period": "FY ended 2026-09-03 (latest reported 12 months at asOf; FQ1 FY27 reported 2026-12-17)",
+     "status": "VERIFIED",
+     "components": [
+      {
+       "label": "FY26 GAAP diluted EPS",
+       "value": 74.33,
+       "period": "FY ended 2026-09-03",
+       "source": "http://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results"
+      }
+     ],
+     "attribution": "COMPANY_NET_INCOME_PER_DILUTED_SHARE (no non-controlling interests reported)"
+    },
+    {
+     "id": "EPS_NONGAAP_DILUTED_TTM",
+     "value": 75.52,
+     "period": "FY ended 2026-09-03",
+     "status": "VERIFIED",
+     "components": [
+      {
+       "label": "FY26 non-GAAP diluted EPS",
+       "value": 75.52,
+       "period": "FY ended 2026-09-03",
+       "source": "http://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results"
+      }
+     ],
+     "attribution": "COMPANY_NON_GAAP_PER_DILUTED_SHARE"
+    }
+   ],
+   "netCash": {
+    "value": 68274,
+    "definition": "cash and equivalents + short-term investments + long-term marketable investments - current and long-term debt",
+    "period": "2026-09-03",
+    "source": "http://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results",
+    "status": "VERIFIED",
+    "components": {
+     "cash": 38364,
+     "shortTermInvestments": 5070,
+     "longTermMarketableInvestments": 30019,
+     "currentDebt": 491,
+     "longTermDebt": 4688
+    }
+   },
+   "hazards": [
+    "customer prepayments/deposits refundable in later years are not deducted here (10-K, not verified in this basis)",
+    "FY26 latest quarter EPS 32.87 GAAP: a trailing year understates the current run-rate in an upswing and overstates it after a peak"
+   ],
+   "industryMethod": "MEMORY"
+  },
+  "005930.KS": {
+   "currency": "KRW",
+   "unit": "KRW millions; per-share in KRW",
+   "price": {
+    "close": 179500,
+    "date": "2026-12-11",
+    "source": "research/integrated_decision_tool_v1/prices-20261212.json",
+    "shareClass": "common (005930); preferred 005935 closed 151,000"
+   },
+   "shares": {
+    "value": 5868.591,
+    "unit": "million",
+    "definition": "weighted-average diluted ordinary shares, 3Q26 (preferred 802.371M shares separate)",
+    "period": "three months to 2026-09-30",
+    "source": "https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter03_all.pdf",
+    "status": "VERIFIED"
+   },
+   "metrics": [
+    {
+     "id": "EPS_GAAP_DILUTED_TTM",
+     "value": 31892,
+     "period": "TTM to 2026-09-30",
+     "status": "VERIFIED",
+     "components": [
+      {
+       "label": "FY25 diluted EPS per ordinary share",
+       "value": 6603,
+       "period": "FY2025",
+       "source": "https://images.samsung.com/kdp/ir/financial-info/2025/2025_con_quarter04_all.pdf"
+      },
+      {
+       "label": "9M26 diluted EPS per ordinary share",
+       "value": 29012,
+       "period": "9M to 2026-09-30",
+       "source": "https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter03_all.pdf"
+      },
+      {
+       "label": "9M25 diluted EPS per ordinary share",
+       "value": 3723,
+       "period": "9M to 2025-09-30",
+       "source": "https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter03_all.pdf"
+      }
+     ],
+     "hazard": "owners' profit TTM 212,870,846 (44,260,956 + 193,578,792 - 24,968,902) is split between ordinary and preferred shares",
+     "attribution": "OWNERS_OF_PARENT_PER_DILUTED_ORDINARY_SHARE (non-controlling interests excluded; preferred shares carry their own EPS)"
+    }
+   ],
+   "netCash": {
+    "value": 197583043,
+    "definition": "cash and equivalents + short-term financial instruments - short-term borrowings, current portion of long-term liabilities, debentures and long-term borrowings; excludes short-term financial assets at fair value",
+    "period": "2026-09-30",
+    "source": "https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter03_all.pdf",
+    "status": "VERIFIED",
+    "components": {
+     "cash": 90800375,
+     "shortTermFinancialInstruments": 123973901,
+     "shortTermBorrowings": 8582230,
+     "currentPortionLongTerm": 1067406,
+     "debentures": 6768,
+     "longTermBorrowings": 7534829
+    },
+    "perShareShares": {
+     "value": 6559.587,
+     "definition": "weighted-average basic ordinary + preferred shares, 3Q26"
+    }
+   },
+   "hazards": [
+    "a dividend of about 30 trillion KRW paid after 2026-09-30 reduces net cash (company announcement, not in this balance sheet)",
+    "preferred shares trade at a discount and share equally in profit"
+   ],
+   "industryMethod": "MEMORY"
+  },
+  "000660.KS": {
+   "currency": "KRW",
+   "unit": "KRW millions; per-share in KRW",
+   "price": {
+    "close": 1194000,
+    "date": "2026-12-11",
+    "source": "research/integrated_decision_tool_v1/prices-20261212.json",
+    "shareClass": "common"
+   },
+   "shares": {
+    "value": 711.116596,
+    "unit": "million",
+    "definition": "shares outstanding at 2026-09-30 (issued 730,492,365 - treasury 19,375,769); weighted diluted shares not printed in the pages read; 23,693,272 shares cancelled 2026-11-05",
+    "period": "2026-09-30",
+    "source": "https://www.sec.gov/Archives/edgar/data/0002120882/000119312526461909/d166755d6k.htm",
+    "status": "VERIFIED"
+   },
+   "metrics": [
+    {
+     "id": "PROFIT_TOTAL_PER_OUTSTANDING_SHARE_TTM",
+     "value": 266187,
+     "period": "TTM to 2026-09-30",
+     "status": "VERIFIED",
+     "components": [
+      {
+       "label": "FY25 profit for the year (total)",
+       "value": 42947900,
+       "period": "FY2025",
+       "source": "https://news.skhynix.co.kr/2025-business-results/"
+      },
+      {
+       "label": "9M26 profit for the period (total)",
+       "value": 174044095,
+       "period": "9M to 2026-09-30",
+       "source": "https://www.sec.gov/Archives/edgar/data/0002120882/000119312526461909/d166755d6k.htm"
+      },
+      {
+       "label": "9M25 profit for the period (total)",
+       "value": 27701949,
+       "period": "9M to 2025-09-30",
+       "source": "https://www.sec.gov/Archives/edgar/data/0002120882/000119312526461909/d166755d6k.htm"
+      }
+     ],
+     "hazard": "total profit including non-controlling interests (owners' share 99.8% in 9M26); per outstanding, not weighted diluted, share",
+     "attribution": "TOTAL_PROFIT_INCLUDING_NON_CONTROLLING_INTERESTS (owners 99.8% of 9M26)"
+    },
+    {
+     "id": "EPS_GAAP_DILUTED_TTM",
+     "value": null,
+     "period": "TTM to 2026-09-30",
+     "status": "UNVERIFIED",
+     "components": [
+      {
+       "label": "9M26 diluted EPS",
+       "value": 242279,
+       "period": "9M to 2026-09-30",
+       "source": "https://www.sec.gov/Archives/edgar/data/0002120882/000119312526461909/d166755d6k.htm"
+      },
+      {
+       "label": "9M25 diluted EPS",
+       "value": 38850,
+       "period": "9M to 2025-09-30",
+       "source": "https://www.sec.gov/Archives/edgar/data/0002120882/000119312526461909/d166755d6k.htm"
+      }
+     ],
+     "hazard": "FY2025 diluted EPS not read from a primary page; becomes a FACT_VERIFICATION condition",
+     "attribution": "OWNERS_OF_PARENT_PER_DILUTED_SHARE"
+    }
+   ],
+   "netCash": {
+    "value": 60450106,
+    "definition": "cash and equivalents + short-term financial instruments - current and non-current borrowings (balance-sheet rows)",
+    "period": "2026-09-30",
+    "source": "https://www.sec.gov/Archives/edgar/data/0002120882/000119312526461909/d166755d6k.htm",
+    "status": "VERIFIED",
+    "components": {
+     "cash": 38324414,
+     "shortTermFinancialInstruments": 37925282,
+     "borrowingsCurrent": 4555314,
+     "borrowingsNonCurrent": 11244276
+    },
+    "hazard": "the company's release states net cash 98.7 trillion KRW on an undefined broader cash measure; the two are not mixed"
+   },
+   "hazards": [
+    "3Q26 dividend 20,000 KRW/share (10,000 special) paid after the balance-sheet date"
+   ],
+   "industryMethod": "MEMORY"
+  },
+  "002380.KS": {
+   "currency": "KRW",
+   "unit": "KRW millions; per-share in KRW",
+   "price": {
+    "close": 449000,
+    "date": "2026-12-11",
+    "source": "research/integrated_decision_tool_v1/prices-20261212.json",
+    "shareClass": "common"
+   },
+   "shares": {
+    "value": null,
+    "status": "UNVERIFIED",
+    "definition": "not read from a primary page"
+   },
+   "metrics": [
+    {
+     "id": "EPS_GAAP_DILUTED_TTM",
+     "value": null,
+     "period": "TTM to 2026-09-30",
+     "status": "UNVERIFIED",
+     "hazard": "3Q26 consolidated net loss of about 1.67 trillion KRW includes discontinued operations (secondary reports of the provisional disclosure); owners' profit and EPS must be read from the 3Q26 quarterly report before any multiple",
+     "attribution": "OWNERS_OF_PARENT_PER_DILUTED_SHARE (continuing and discontinued must be separated)"
+    }
+   ],
+   "netCash": {
+    "value": null,
+    "status": "UNVERIFIED"
+   },
+   "secondaryOnly": [
+    {
+     "fact": "3Q26 continuing revenue 1,673.3 billion KRW, operating profit 85.2 billion KRW (-32.2% YoY), net loss 1,671.8 billion KRW",
+     "source": [
+      "https://sateconomy.co.kr/news/view/1065585869896838",
+      "https://www.vegannews.co.kr/news/article.html?no=401068"
+     ],
+     "status": "SECONDARY_UNVERIFIED"
+    }
+   ],
+   "hazards": [
+    "large investment holdings and discontinued operations make P/E uninformative until the filing separates continuing earnings"
+   ]
+  }
+ },
+ "industryMethodRule": "A reviewed business classification (what drives revenue), shared by every arm; absent means the scan's sector rule applies.",
+ "netCashRule": "A scenario that values the metric with an ex-cash multiple adds terminal net cash once; one that uses a plain P/E adds nothing (the P/E already prices the cash and its interest). compare.hold_multiple_return reads which one a case used from its own arithmetic, and flags a case that adds net cash to a company with net debt."
+}
