@@ -11,22 +11,22 @@
     "excludedPriorModelPortfolioOutcomes": 14
   },
   "validationStatus": {
-    "paperDays": 441,
-    "trackingDays": 441,
+    "paperDays": 442,
+    "trackingDays": 442,
     "maturedObservationDays": 1,
     "modelVersion": "longterm-v2.2+regime-v2.1+entry-v1+probability-gated-regional-active-kelly-v3+daily-session-v2",
     "generationIsolated": true,
     "excludedPriorModelSignals": 9957,
     "excludedPriorModelOutcomes": 9841,
-    "signalsRecorded": 47957,
-    "uniqueDates": 87,
+    "signalsRecorded": 48458,
+    "uniqueDates": 88,
     "maturedUniqueDates": 1,
     "firstSignalDate": "2025-04-07",
-    "lastSignalDate": "2026-12-14",
+    "lastSignalDate": "2026-12-15",
     "maturedSignals": 2,
     "maturedByHorizon": {
-      "21": 35972,
-      "63": 11284,
+      "21": 36970,
+      "63": 12277,
       "126": 2,
       "252": 2
     },
@@ -42,20 +42,20 @@
   },
   "horizons": {
     "21": {
-      "n": 1836,
+      "n": 2335,
       "horizon": 21,
-      "rankIC": 0.024,
-      "rankICMedian": -0.0,
-      "rankICHitRatio": 0.5,
-      "crossSections": 6,
+      "rankIC": 0.019,
+      "rankICMedian": -0.003,
+      "rankICHitRatio": 0.429,
+      "crossSections": 7,
       "eligibleDates": 6,
       "regionIC": {
         "US": {
-          "mean": 0.045,
-          "median": 0.003,
-          "hitRatio": 0.667,
-          "nDates": 3,
-          "nSignals": 1486
+          "mean": 0.031,
+          "median": -0.0,
+          "hitRatio": 0.5,
+          "nDates": 4,
+          "nSignals": 1985
         },
         "KR": {
           "mean": 0.003,
@@ -65,23 +65,23 @@
           "nSignals": 347
         }
       },
-      "meanExcess": 0.0152,
-      "meanExcessAfterCost": 0.0142,
-      "positiveHitRate": 0.476,
-      "mdd": -0.0637,
-      "cvar95": -0.0345,
+      "meanExcess": 0.0182,
+      "meanExcessAfterCost": 0.0172,
+      "positiveHitRate": 0.415,
+      "mdd": -0.0855,
+      "cvar95": -0.039,
       "byView": {
         "POSITIVE": {
-          "n": 641,
-          "meanFwd": -0.0089
+          "n": 814,
+          "meanFwd": -0.0181
         },
         "NEUTRAL": {
-          "n": 588,
-          "meanFwd": -0.0084
+          "n": 748,
+          "meanFwd": -0.0158
         },
         "NEGATIVE": {
-          "n": 607,
-          "meanFwd": -0.0194
+          "n": 773,
+          "meanFwd": -0.0267
         }
       }
     },
