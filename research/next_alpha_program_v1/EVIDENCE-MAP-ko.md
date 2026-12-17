@@ -159,3 +159,9 @@
 | #347 OW_BREADTH | 시총 필터와 같은 크기 |
 | S2의 변형(SG1, ZG1, S2_SUE, 단일 슬롯) | 같은 S2 후보군의 재선택 |
 | "고점 회피" 류의 가격 기반 규칙(이동평균, 변동성 임계) | 시장위험 노출 축소(A)와 같은 정보 |
+
+## MELR1 · 기대 충족과 ETF 상대성과 (탐색 종료)
+
+[한국어 보고서](../market_expectations_long_return_v1/REPORT-ko.md) · [규칙 6c545be, 원천 보완 85cc152b](../market_expectations_long_return_v1/LOCK.md) · [증거와 기존 연구](../market_expectations_long_return_v1/EVIDENCE-ko.md) · [원천·한계·재현](../market_expectations_long_return_v1/README.md) · [결과표](../market_expectations_long_return_v1/results/)
+
+미국 2016~25년 5월 다우 구성 300행 중 202행 연결. 매출과 현금마진 개선군의 연간 재선정은 편도비용 후 연 14.09%, SPY 15.55%. 조건 충족군은 3년 뒤 필요 FCF/주 충족 7/16 대 7/31이었지만 공통 8개 연도의 12개월 상대수익 차이는 −7.50%p였다. 한국은 알려진 사례만 비교했다. #354 발표 자료·#409 산업 결과·#413 사례·#415·#425·#429를 재실행하지 않았다. 가격 누락, 승계, 현재 SEC 색인, 반복 연도와 사후 진단 때문에 EXPLORATORY이며 확증·운용 근거가 아니다. 전향 미개시, 기존 결과 정정 없음, 동일 역사 재조정 종료. 지역 ETF 기본 대안 유지.
