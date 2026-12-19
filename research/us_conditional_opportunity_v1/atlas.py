@@ -67,10 +67,26 @@ def table(rel, R, mkt, flags, months):
                 base[f"t_{h}"] = b[1] / se if se > 0 else np.nan
             nxt = R[c].shift(-1).reindex(months)[on]
             mk = mkt.shift(-1).reindex(months)[on]
-            if len(nxt.dropna()) >= 12:
+            okp = nxt.notna() & mk.notna()
+            nxt, mk = nxt[okp], mk[okp]
+            if len(nxt) >= 12:
                 cov = np.cov(nxt.values, mk.values)
                 base["beta_on"] = cov[0, 1] / cov[1, 1]
                 base["corr_on"] = float(np.corrcoef(nxt.values, mk.values)[0, 1])
                 base["mdd_on_path"] = _mdd(nxt.values)
             rows.append(base)
     return pd.DataFrame(rows)
+
+
+def add_by(tab):
+    """POST_RESULT (descriptive): BY q over every state x strategy x horizon t in
+    each sample, two-sided normal p from the NW t."""
+    out = tab.copy()
+    for samp, g in out.groupby("sample"):
+        cells = [(i, h) for i in g.index for h in FWD + HOLD
+                 if f"t_{h}" in g and np.isfinite(g.at[i, f"t_{h}"])]
+        p = np.array([2 * (1 - ST.ncdf(abs(g.at[i, f"t_{h}"]))) for i, h in cells])
+        q = ST.by_adjust(p)
+        for (i, h), qq in zip(cells, q):
+            out.at[i, f"q_{h}"] = qq
+    return out

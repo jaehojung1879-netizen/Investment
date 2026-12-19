@@ -302,7 +302,7 @@ def run_atlas(d, st_tab, cflag, tab, store_rev):
     }).reindex(months)
     B = AT.table(rel, R, mkt, flags_b, months)
     B.insert(0, "sample", "revised_1961_1999")
-    out = pd.concat([A, B])
+    out = AT.add_by(pd.concat([A, B], ignore_index=True))
     out.to_csv(tab / "atlas.csv", index=False)
     fl = flags.copy()
     fl.index = fl.index.astype(str)
@@ -388,6 +388,17 @@ def run_ledgers(d, h1r, h3r, tab):
             return tgt
         return pol
 
+    paths = []
+
+    def _path(lg, cname, pname, mode, inv):
+        v = (lg["post_val_usd"] * lg["fx"]).where(lg["final_krw"].isna(), lg["final_krw"])
+        out = pd.DataFrame({"clock": cname, "policy": pname, "mode": mode, "investor": inv,
+                            "date": lg.index.strftime("%Y-%m-%d"), "value_krw": v.round(0).values,
+                            "contrib_krw": lg["contrib_krw"].round(0).values})
+        for col in [c for c in lg.columns if c.startswith("w_")]:
+            out[col] = lg[col].round(4).values
+        return out
+
     clocks = {"ETF_2011_2026": (ce, "SPY", "QQQ", "TECH"),
               "PROXY_1990_2026_TECH": (cp, "MKT", "TECH", "TECH"),
               "PROXY_1990_2026_MOM": (cp, "MKT", "MOM", "MOM")}
@@ -398,8 +409,10 @@ def run_ledgers(d, h1r, h3r, tab):
                 for inv, (ini, con) in {"lump_1e8": (1e8, 0.0), "dca_1e6": (0.0, 1e6)}.items():
                     for tax in ("annual", "terminal"):
                         c = LG.Costs(tax_in_account=(tax == "annual"))
-                        sm, _ = LG.run(clock, LG.weights_policy(wf, mode), con, ini, c)
+                        sm, lg = LG.run(clock, LG.weights_policy(wf, mode), con, ini, c)
                         rows.append(dict(clock=cname, policy=pname, mode=mode, investor=inv, tax=tax, **sm))
+                        if tax == "annual":
+                            paths.append(_path(lg, cname, pname, mode, inv))
     for kind in ("DCA", "RES20", "RES_C"):
         for tax in ("annual", "terminal"):
             c = LG.Costs(tax_in_account=(tax == "annual"))
@@ -408,11 +421,15 @@ def run_ledgers(d, h1r, h3r, tab):
                 pol = LG.weights_policy(wf, "NM")
             else:
                 pol = p2_policy(cp, h1r["ev"], kind)
-            sm, _ = LG.run(cp, pol, 1e6, 0.0, c)
+            sm, lg = LG.run(cp, pol, 1e6, 0.0, c)
             rows.append(dict(clock="PROXY_1990_2026_TECH", policy="P2_" + kind, mode="custom",
                              investor="dca_1e6", tax=tax, **sm))
+            if tax == "annual":
+                paths.append(_path(lg, "PROXY_1990_2026_TECH", "P2_" + kind, "custom", "dca_1e6"))
     out = pd.DataFrame(rows)
     out.to_csv(tab / "ledgers.csv", index=False)
+    pd.concat(paths, ignore_index=True).to_csv(tab / "ledger_paths_annual_tax.csv.gz", index=False,
+                                               compression={"method": "gzip", "mtime": 0})
     return out
 
 
