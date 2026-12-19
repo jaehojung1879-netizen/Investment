@@ -159,3 +159,7 @@
 | #347 OW_BREADTH | 시총 필터와 같은 크기 |
 | S2의 변형(SG1, ZG1, S2_SUE, 단일 슬롯) | 같은 S2 후보군의 재선택 |
 | "고점 회피" 류의 가격 기반 규칙(이동평균, 변동성 임계) | 시장위험 노출 축소(A)와 같은 정보 |
+
+## ETF Conditions · 2026-12-19 · 탐색 종료
+
+[보고서](../etf_conditions/REPORT-ko.md) · [설계 45a7802](../etf_conditions/LOCK-ko.md) · [원천·재현](../etf_conditions/README.md) · [월별](../etf_conditions/results/monthly.csv) · [세후](../etf_conditions/results/wealth.csv). #431 5c9a1eb6·#432 41d404a4의 보존 집계만 인용. #433 e4c7f95e의 cap1−cap0은 잔류 완충으로 정정. 새 상장 ETF·일별 French 체결 라벨에서 실제 학습 M4 대 M3 공통 269개월 R² +0.565%, 187개월에서 2020-05 결정 제외 −0.468%. 2000년 일시금 우위가 예측 가능 시점 재출발과 적립에 유지되지 않았다. B/C 사후 자료, PIT 미인증, 전향 미개시, 정책 변경 없음. 동일 역사 재최적화·봉인 재실행 금지.
