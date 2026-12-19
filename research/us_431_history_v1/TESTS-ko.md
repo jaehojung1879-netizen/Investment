@@ -12,4 +12,4 @@
 | 검사 범위 | 미래 공시·365일, 3월 신호와 건너뛴 달, 최초 편성과 잔류 경계, 9%·3배 및 재분배, 분할·배당·미정산, 세액 조달 매도, 비용, 비중첩 창, 공시 대사, 로그 부 항등식·시대별 연결, 과세 경로, 구 시세, 금액 장부 대사. |
 | 결과 | [20개 CSV 해시](RESULTS-SHA256) 일치. |
 | 저장소 | ruff check . 및 python -m compileall -q pipeline 통과. 같은 버전의 분리 사본에서 python scripts/make_seed.py 뒤 python -m pipeline.validate data/site-data.json --allow-seed 통과. 운영 산출물 변경 없음. |
-| 전체 회귀 | 저장소 루트에서 python -m pytest -q 실행. 기록 시점에 진행 중이며 연구 전용 14건과 구분한다. |
+| 전체 회귀 | 저장소 루트에서 python -m pytest -q 실행. 45분 8초 후 종료 코드 0. 통과 7,337건, 건너뜀 4건, 예상된 실패 6건, 경고 318건. 연구 전용 14건은 별도 실행했다. |
