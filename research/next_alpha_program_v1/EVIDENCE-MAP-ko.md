@@ -159,3 +159,9 @@
 | #347 OW_BREADTH | 시총 필터와 같은 크기 |
 | S2의 변형(SG1, ZG1, S2_SUE, 단일 슬롯) | 같은 S2 후보군의 재선택 |
 | "고점 회피" 류의 가격 기반 규칙(이동평균, 변동성 임계) | 시장위험 노출 축소(A)와 같은 정보 |
+
+## US-INDEX-ATTRIBUTION-v1 · 2026-12-19 미국 지수 수익 원천
+
+|연구·근거|변경 범위·판독|등급·제한|
+|---|---|---|
+|[보고서](../us_index_attribution_v1/REPORT-ko.md) · [사전 설계](../us_index_attribution_v1/DESIGN-ko.md) · [명세](../us_index_attribution_v1/SPEC-ko.md) · [원천·검산](../us_index_attribution_v1/METHOD-ko.md) · [결측](../us_index_attribution_v1/results/coverage.csv)|#403·404·406·415·425·429·430의 기존 판독 보존. 신규 SEC 159개 관측과 실제 6종 ETF, 고정 보유·복원·교체 및 공시액 대용 상위 20%를 분해했다. 두 모집단에서 기본 직접 구현은 비용 후 SPMO 미달. 미국 대형주 완충의 우위는 기여기업·표본에 민감했다.|ETF 서술·공시 탐색. 공식 유동시총·종결대가·규정 빈티지 미완전. 전향 미개시, 실전 채택 보류, 직접 구현 종료. 봉인·동일 역사 재실험 및 운영 반영 금지.|
