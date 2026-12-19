@@ -159,3 +159,11 @@
 | #347 OW_BREADTH | 시총 필터와 같은 크기 |
 | S2의 변형(SG1, ZG1, S2_SUE, 단일 슬롯) | 같은 S2 후보군의 재선택 |
 | "고점 회피" 류의 가격 기반 규칙(이동평균, 변동성 임계) | 시장위험 노출 축소(A)와 같은 정보 |
+
+## US-431-HISTORY-v1 · 미국 대형주 모멘텀 과거 확장
+
+[판정](../us_431_history_v1/REPORT-ko.md) · [방법](../us_431_history_v1/METHOD-ko.md) · [설계](../us_431_history_v1/LOCK-ko.md) · [입력](../us_431_history_v1/INPUTS-SHA256) · [결과](../us_431_history_v1/result)
+
+- [#431 고정본](https://github.com/jaehojung1879-netizen/Investment/tree/5c9a1eb663ca19bae3a94cb623693dcb00b2cd4d/research/us_index_attribution_v1)의 사후 선택 score1을 2019년 말까지 이식했다. IVV 2001.3부터, Vanguard 대용 1995.3부터, 실제 SPMO 2015.10.12부터다. 발견 구간은 저장값만 읽었다.
+- 상한 해제 연 로그 차이 IVV −0.110%p, Vanguard −0.291%p. 실제 SPMO 대비 연별 납세 후 일시금 열세, 적립 우위는 미정산 전손 시 역전. 개인 직접 대체 채택 보류.
+- 탐색·보존 전용. 공시 다음 거래일 적용, 후대 식별·퇴출 정산·초기 가격 공백으로 완전한 시점 검증 불가. 기존 ETF 관측 연도와 중첩된다. 전향 증거·운영 권한 없음. 같은 역사 재탐색 및 봉인 재실행 금지.
