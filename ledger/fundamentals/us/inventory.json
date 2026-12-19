@@ -1,138 +1,139 @@
 {
-  "filings": 3,
+  "filings": 4,
   "periodLengthByForm": {
     "10-K": {
       "year (316-400d)": 2
     },
     "10-Q": {
-      "quarter (46-135d)": 1
+      "quarter (46-135d)": 1,
+      "half (136-225d)": 1
     }
   },
   "filingsWithNoPeriodLength": 0,
   "filingsByFreq": {
     "annual": 2,
-    "quarterly": 1
+    "quarterly": 2
   },
   "formsByFreq": {
     "annual": {
       "10-K": 2
     },
     "quarterly": {
-      "10-Q": 1
+      "10-Q": 2
     }
   },
   "conceptsBySection": {
-    "bs": 50,
-    "ic": 46,
-    "cf": 61
+    "bs": 62,
+    "ic": 62,
+    "cf": 101
   },
   "conceptsBySectionCollapsed": {
-    "bs": 50,
-    "ic": 46,
-    "cf": 61
+    "bs": 62,
+    "ic": 62,
+    "cf": 101
   },
   "topConcepts": {
     "bs": [
       "us-gaap_CashAndCashEquivalentsAtCarryingValue",
-      "us-gaap_InventoryNet",
       "us-gaap_AssetsCurrent",
+      "us-gaap_PropertyPlantAndEquipmentNet",
+      "us-gaap_Goodwill",
       "us-gaap_OtherAssetsNoncurrent",
       "us-gaap_Assets",
-      "us-gaap_AccountsPayableCurrent",
       "us-gaap_LiabilitiesCurrent",
       "us-gaap_OtherLiabilitiesNoncurrent",
       "us-gaap_CommonStockValue",
       "us-gaap_RetainedEarningsAccumulatedDeficit",
       "us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax",
-      "us-gaap_LiabilitiesAndStockholdersEquity"
+      "us-gaap_StockholdersEquity"
     ],
     "ic": [
-      "us-gaap_RevenueFromContractWithCustomerExcludingAssessedTax",
-      "us-gaap_SellingGeneralAndAdministrativeExpense",
+      "us-gaap_CostOfGoodsAndServicesSold",
       "us-gaap_OperatingIncomeLoss",
       "us-gaap_IncomeTaxExpenseBenefit",
       "us-gaap_EarningsPerShareBasic",
       "us-gaap_EarningsPerShareDiluted",
+      "us-gaap_OtherComprehensiveIncomeLossNetOfTax",
+      "us-gaap_ComprehensiveIncomeNetOfTax",
+      "us-gaap_NetIncomeLoss",
+      "us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
       "us-gaap_WeightedAverageNumberOfSharesOutstandingBasic",
       "us-gaap_WeightedAverageNumberOfDilutedSharesOutstanding",
-      "us-gaap_InterestExpenseNonoperating",
-      "us-gaap_OtherNonoperatingIncomeExpense",
-      "us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
-      "us-gaap_CostOfGoodsAndServicesSold"
+      "us-gaap_OtherComprehensiveIncomeLossCashFlowHedgeGainLossBeforeReclassificationAfterTax"
     ],
     "cf": [
       "us-gaap_ShareBasedCompensation",
-      "us-gaap_OtherNoncashIncomeExpense",
-      "us-gaap_IncreaseDecreaseInInventories",
-      "us-gaap_IncreaseDecreaseInAccountsPayable",
+      "us-gaap_IncreaseDecreaseInAccountsReceivable",
       "us-gaap_NetCashProvidedByUsedInOperatingActivities",
       "us-gaap_PaymentsToAcquirePropertyPlantAndEquipment",
       "us-gaap_PaymentsForProceedsFromOtherInvestingActivities",
       "us-gaap_NetCashProvidedByUsedInInvestingActivities",
-      "us-gaap_PaymentsForRepurchaseOfCommonStock",
+      "us-gaap_ProceedsFromPaymentsForOtherFinancingActivities",
       "us-gaap_NetCashProvidedByUsedInFinancingActivities",
       "us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
-      "us-gaap_ProfitLoss"
+      "us-gaap_OtherNoncashIncomeExpense",
+      "us-gaap_IncreaseDecreaseInInventories",
+      "us-gaap_RepaymentsOfDebt"
     ]
   },
   "topConceptsCollapsed": {
     "bs": [
       "CashAndCashEquivalentsAtCarryingValue",
-      "InventoryNet",
       "AssetsCurrent",
+      "PropertyPlantAndEquipmentNet",
+      "Goodwill",
       "OtherAssetsNoncurrent",
       "Assets",
-      "AccountsPayableCurrent",
       "LiabilitiesCurrent",
       "OtherLiabilitiesNoncurrent",
       "CommonStockValue",
       "RetainedEarningsAccumulatedDeficit",
       "AccumulatedOtherComprehensiveIncomeLossNetOfTax",
-      "LiabilitiesAndStockholdersEquity"
+      "StockholdersEquity"
     ],
     "ic": [
-      "RevenueFromContractWithCustomerExcludingAssessedTax",
-      "SellingGeneralAndAdministrativeExpense",
+      "CostOfGoodsAndServicesSold",
       "OperatingIncomeLoss",
       "IncomeTaxExpenseBenefit",
       "EarningsPerShareBasic",
       "EarningsPerShareDiluted",
+      "OtherComprehensiveIncomeLossNetOfTax",
+      "ComprehensiveIncomeNetOfTax",
+      "NetIncomeLoss",
+      "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
       "WeightedAverageNumberOfSharesOutstandingBasic",
       "WeightedAverageNumberOfDilutedSharesOutstanding",
-      "InterestExpenseNonoperating",
-      "OtherNonoperatingIncomeExpense",
-      "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
-      "CostOfGoodsAndServicesSold"
+      "OtherComprehensiveIncomeLossCashFlowHedgeGainLossBeforeReclassificationAfterTax"
     ],
     "cf": [
       "ShareBasedCompensation",
-      "OtherNoncashIncomeExpense",
-      "IncreaseDecreaseInInventories",
-      "IncreaseDecreaseInAccountsPayable",
+      "IncreaseDecreaseInAccountsReceivable",
       "NetCashProvidedByUsedInOperatingActivities",
       "PaymentsToAcquirePropertyPlantAndEquipment",
       "PaymentsForProceedsFromOtherInvestingActivities",
       "NetCashProvidedByUsedInInvestingActivities",
-      "PaymentsForRepurchaseOfCommonStock",
+      "ProceedsFromPaymentsForOtherFinancingActivities",
       "NetCashProvidedByUsedInFinancingActivities",
       "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
-      "ProfitLoss"
+      "OtherNoncashIncomeExpense",
+      "IncreaseDecreaseInInventories",
+      "RepaymentsOfDebt"
     ]
   },
   "units": {
-    "usd": 233,
-    "usd/share": 11,
-    "shares": 7
+    "usd": 398,
+    "usd/share": 16,
+    "shares": 6
   },
   "unitClasses": {
-    "currency": 233,
-    "perShare": 11,
-    "shares": 7
+    "currency": 398,
+    "perShare": 16,
+    "shares": 6
   },
   "unitClassesResolved": {
-    "currency": 233,
-    "perShare": 11,
-    "shares": 7
+    "currency": 398,
+    "perShare": 16,
+    "shares": 6
   },
   "unclassifiedUnits": {}
 }
