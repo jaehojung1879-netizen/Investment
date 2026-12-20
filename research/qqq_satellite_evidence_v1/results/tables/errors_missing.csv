@@ -1,0 +1,41 @@
+category,item,count,of,unit,effect
+candidate,NO_PRIOR_RANK_12M,280.0,2400.0,candidate rows on quarter ends,C rule cannot rank the name; it is not a C candidate
+candidate,RANK_DISCREPANCY:MATERIALS_NAME_IN_TOP_SLOT,50.0,2400.0,candidate rows on quarter ends,rank-discrepancy window (LOCK §9 note 2); sensitivity drops these origins
+candidate,RANK_DISCREPANCY:NVDA_MISSING_FROM_RANK,50.0,2400.0,candidate rows on quarter ends,rank-discrepancy window (LOCK §9 note 2); sensitivity drops these origins
+candidate,NO_CIK,17.0,2400.0,candidate rows on quarter ends,"issuer unresolved; never joined, kept by ticker inside this study only"
+evidence,inventoryGrowth,869.0,2400.0,evidence rows,input missing -> its flag is not raised (leans to KEEP/HOLD)
+evidence,grossProfitToAssets,654.0,2400.0,evidence rows,input missing -> its flag is not raised (leans to KEEP/HOLD)
+evidence,receivablesGrowth,407.0,2400.0,evidence rows,input missing -> its flag is not raised (leans to KEEP/HOLD)
+evidence,shareCountChange,366.0,2400.0,evidence rows,input missing -> its flag is not raised (leans to KEEP/HOLD)
+evidence,goodwillGrowth,305.0,2400.0,evidence rows,input missing -> its flag is not raised (leans to KEEP/HOLD)
+evidence,goodwillToAssetsChange,305.0,2400.0,evidence rows,input missing -> its flag is not raised (leans to KEEP/HOLD)
+evidence,psExpansion,187.0,2400.0,evidence rows,input missing -> its flag is not raised (leans to KEEP/HOLD)
+evidence,revenueGrowth,184.0,2400.0,evidence rows,input missing -> its flag is not raised (leans to KEEP/HOLD)
+evidence,accrualsToAssets,70.0,2400.0,evidence rows,input missing -> its flag is not raised (leans to KEEP/HOLD)
+evidence,assetGrowth,48.0,2400.0,evidence rows,input missing -> its flag is not raised (leans to KEEP/HOLD)
+evidence,STALE_OR_NO_FILING,24.0,2400.0,evidence rows,STALE or no filing: no flag computed
+flag,F1,393.0,2400.0,flag raised,
+flag,F2,479.0,2400.0,flag raised,
+flag,F3,477.0,2400.0,flag raised,
+flag,F4,350.0,2400.0,flag raised,
+flag,F5,387.0,2400.0,flag raised,
+flag,F6,361.0,2400.0,flag raised,
+flag,F7,178.0,2400.0,flag raised,
+flag,F8,98.0,2400.0,flag raised,
+decision,missing_origin,2590.0,4410.0,decision rows with at least one missing input,
+decision,missing_reeval,2604.0,4410.0,decision rows with at least one missing input,
+defect,dividend double count in decision input: picks I,0.0,240.0,locked decisions differ from a corrected-input rerun,decisions kept as locked; outcomes use the corrected index (LOCK §9 note 4)
+defect,dividend double count in decision input: picks C,0.0,220.0,locked decisions differ from a corrected-input rerun,decisions kept as locked; outcomes use the corrected index (LOCK §9 note 4)
+defect,dividend double count in decision input: picks P,18.0,240.0,locked decisions differ from a corrected-input rerun,decisions kept as locked; outcomes use the corrected index (LOCK §9 note 4)
+defect,dividend double count in decision input: MECH-hold action (same name),6.0,571.0,locked decisions differ from a corrected-input rerun,decisions kept as locked; outcomes use the corrected index (LOCK §9 note 4)
+defect,dividend double count in decision input: X0-entry action (same name),0.0,571.0,locked decisions differ from a corrected-input rerun,decisions kept as locked; outcomes use the corrected index (LOCK §9 note 4)
+defect,dividend double count in decision input: X0-hold action (same name),0.0,571.0,locked decisions differ from a corrected-input rerun,decisions kept as locked; outcomes use the corrected index (LOCK §9 note 4)
+defect,dividend double count in decision input: X1-entry action (same name),4.0,571.0,locked decisions differ from a corrected-input rerun,decisions kept as locked; outcomes use the corrected index (LOCK §9 note 4)
+defect,dividend double count in decision input: X1-hold action (same name),2.0,571.0,locked decisions differ from a corrected-input rerun,decisions kept as locked; outcomes use the corrected index (LOCK §9 note 4)
+defect,dividend double count in decision input: X3-entry action (same name),4.0,571.0,locked decisions differ from a corrected-input rerun,decisions kept as locked; outcomes use the corrected index (LOCK §9 note 4)
+defect,dividend double count in decision input: X3-hold action (same name),2.0,571.0,locked decisions differ from a corrected-input rerun,decisions kept as locked; outcomes use the corrected index (LOCK §9 note 4)
+universe,unpriced S&P members are unranked,,,#352 proxy,"UTX, RTN, AGN, CELG, ESRX, AET, MON, TWX (to 2020-05), ATVI, XLNX, CTXS, TWTR: survivorship leans the top-50 toward names that kept trading"
+universe,"AVGO excluded 2016-09..2024-09, TSLA before 2020-12",,,#352 proxy,a mega-cap winner missing from the candidate set cannot be wrongly vetoed; opportunity cost is understated
+price,QQQ 2020-09-21 distribution missing from the vendor index,1.0,,repaired (+$0.38824),follows #351
+price,SPY distributions withheld,0.0,,no SPY events in the sealed store,SPY ledger slightly favourable to SPY after withholding
+judgment,single-session judgment saw outcomes in training,24.0,24.0,bundles identified,not evidence of skill; diagnostic only (judgment_contamination.csv)

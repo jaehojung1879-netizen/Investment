@@ -118,8 +118,76 @@ def extract_prices(tickers: set[str], cache: Path) -> dict:
     return out
 
 
-def total_return_panel(prices: dict, withholding: float = 0.0) -> pd.DataFrame:
-    """Forward total-return index per ticker; dividends scaled by (1 - withholding)."""
+# Input repairs inherited from earlier studies, applied to every arm alike.
+# #351 (US-INVENTORY-ko.md): the vendor index omits QQQ's 2020-09-21 $0.38824 distribution.
+EVENT_REPAIRS = {"QQQ": [{"date": "2020-09-21", "dividend": 0.38824, "split": 1.0}]}
+
+
+def raw_close(tr: pd.Series, ev: pd.DataFrame) -> tuple[pd.Series, np.ndarray]:
+    """As-traded close behind the stored forward total-return index, and each
+    session's distribution factor 1 / (1 - dividend / previous raw close).
+
+    The sealed ``price/`` Close IS the forward-anchored total-return index
+    (``price_adjustment.to_total_return``): it equals the as-traded close at
+    the first session and compounds splits and distributions forward.
+    """
+    values = tr.to_numpy(float)
+    div = ev["dividend"].reindex(tr.index).fillna(0.0).to_numpy(float)
+    split = ev["split"].reindex(tr.index).fillna(1.0).to_numpy(float)
+    raw = np.empty_like(values)
+    fac = np.ones_like(values)
+    level = 1.0                       # split ratio x distribution factor, cumulative
+    raw[0] = values[0]
+    for i in range(1, len(values)):
+        if split[i] > 0 and split[i] != 1.0:
+            level *= split[i]
+        if div[i] > 0:
+            prev = raw[i - 1] / (split[i] if split[i] > 0 else 1.0)
+            fac[i] = 1.0 / (1.0 - div[i] / prev)
+            level *= fac[i]
+        raw[i] = values[i] / level
+    return pd.Series(raw, index=tr.index), fac
+
+
+def total_return_panel(prices: dict, withholding: float = 0.0, repairs: bool = True) -> pd.DataFrame:
+    """Sealed total-return index per ticker (used as stored).
+
+    ``withholding`` re-scales each distribution to (1 - withholding) of its
+    amount; ``repairs`` adds the inherited missing distributions above.
+    """
+    series = {}
+    for t, bars in prices["closes"].items():
+        if not bars:
+            continue
+        tr = pd.Series(bars, dtype=float)
+        tr.index = pd.to_datetime(tr.index)
+        tr = tr.sort_index()
+        ev = event_frame(tr.index, prices["events"].get(t, []))
+        raw, fac = raw_close(tr, ev)
+        adj = np.ones(len(tr))
+        if repairs and t in EVENT_REPAIRS:
+            for e in EVENT_REPAIRS[t]:
+                pos = tr.index.searchsorted(pd.Timestamp(e["date"]))
+                if fac[pos] == 1.0:          # the vendor index really lacks it
+                    f = 1.0 / (1.0 - e["dividend"] / raw.iloc[pos - 1])
+                    adj[pos] *= f
+                    fac[pos] = f
+        if withholding:
+            div_ex = fac > 1.0
+            keep = 1.0 / (1.0 - (1.0 - withholding) * (1.0 - 1.0 / fac[div_ex]))
+            adj[div_ex] *= keep / fac[div_ex]
+        series[t] = tr * np.cumprod(adj)
+    return pd.DataFrame(series).sort_index()
+
+
+def decision_panel_v1(prices: dict) -> pd.DataFrame:
+    """The input the LOCKED decision layer used (kept to reproduce it byte for byte).
+
+    DEFECT, found after the decisions were fixed: it applies distributions to the
+    sealed index, which already carries them, so dividends are counted twice. It
+    feeds only 12-1 momentum, the 12-month price change in F7 and the price-exists
+    check. Scoring never uses it; ``run.decision_input_diff`` counts what it changed.
+    """
     series = {}
     for t, bars in prices["closes"].items():
         if not bars:
@@ -128,7 +196,6 @@ def total_return_panel(prices: dict, withholding: float = 0.0) -> pd.DataFrame:
         close.index = pd.to_datetime(close.index)
         close = close.sort_index()
         ev = event_frame(close.index, prices["events"].get(t, []))
-        ev["dividend"] = ev["dividend"] * (1.0 - withholding)
         series[t] = apply_distributions(close, ev, basis=BASIS_RAW)
     return pd.DataFrame(series).sort_index()
 

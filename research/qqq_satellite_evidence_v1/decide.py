@@ -429,6 +429,8 @@ def packet_text(B: dict, feats: dict, tr: pd.DataFrame, row, when: str, task: st
         elif d:
             rank_hist.append(f"{d}: >50")
     rev = fr.get("revenueTtm")
+    fcf = fr.get("fcfTtm")
+    fcf_txt = "n/a" if fcf is None else f"{fcf / 1e9:,.1f}bn"
     lines = [
         f"## packet {row.packet_id} · task={task} · cutoff={when} close",
         f"- industry: {f.at[t, 'sector'] if t in f.index else row_of_sector(U, row)}",
@@ -439,7 +441,7 @@ def packet_text(B: dict, feats: dict, tr: pd.DataFrame, row, when: str, task: st
         f"- revenue TTM: {'n/a' if rev is None else f'{rev/1e9:,.0f}bn USD'}; growth {fmt(fr.get('revenueGrowth'), True)}",
         f"- operating margin {fmt(fr.get('operatingMargin'), True)}; ROE {fmt(fr.get('roe'), True)}; "
         f"debt/equity {fmt(fr.get('debtToEquity'), nd=2)}",
-        f"- FCF TTM {'n/a' if fr.get('fcfTtm') is None else f'{fr.get('fcfTtm')/1e9:,.1f}bn'}; "
+        f"- FCF TTM {fcf_txt}; "
         f"accruals/assets {fmt(fr.get('accrualsToAssets'), True)}; gross profit/assets {fmt(fr.get('grossProfitToAssets'), True)}",
         f"- asset growth {fmt(fr.get('assetGrowth'), True)}; share count change {fmt(fr.get('shareCountChange'), True)}; "
         f"inventory growth {fmt(fr.get('inventoryGrowth'), True)}; receivables growth {fmt(fr.get('receivablesGrowth'), True)}; "
@@ -470,7 +472,7 @@ def write_packets(B: dict, feats: dict, tr: pd.DataFrame, sample: pd.DataFrame, 
     return D.sha256_bytes(text.encode())
 
 
-def main(out: Path = HERE / "results") -> dict:
+def main(out: Path = HERE / "results", panel: pd.DataFrame | None = None) -> dict:
     import pickle
     scratch = Path("/tmp/claude-0/s/398978651907/scratchpad/sat")
     prices = D.extract_prices(set(), scratch / "prices.json.gz") if (scratch / "prices.json.gz").exists() else None
@@ -479,7 +481,7 @@ def main(out: Path = HERE / "results") -> dict:
         weekly = D.weekly_ranks(support)
         prices = D.extract_prices(set(weekly[weekly.cap_rank <= D.TOP_N].priceTicker) | set(D.BENCH),
                                   scratch / "prices.json.gz")
-    tr = D.total_return_panel(prices)
+    tr = D.decision_panel_v1(prices) if panel is None else panel
     weekly = D.weekly_ranks(support)
     tick = set(weekly[weekly.cap_rank <= D.TOP_N].priceTicker)
     recs, fund_hashes = D.load_filings(tick)
