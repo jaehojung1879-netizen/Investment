@@ -1,6 +1,10 @@
 """Post-diagnostic checks, kept out of signal generation."""
 
-from study import *
+import json
+import numpy as np
+import pandas as pd
+from pathlib import Path
+from panel import D, read, spl, write
 import re
 
 html = Path("pkg").read_text()

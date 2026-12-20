@@ -1,5 +1,5 @@
 from pathlib import Path
-import markdown, pandas as pd, html
+import markdown, pandas as pd
 from bs4 import BeautifulSoup
 
 D = Path(__file__).resolve().parent

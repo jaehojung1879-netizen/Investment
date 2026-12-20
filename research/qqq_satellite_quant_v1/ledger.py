@@ -1,4 +1,7 @@
-from study import *
+import numpy as np
+import pandas as pd
+from panel import datestr, dv, px, tr, write
+from study import G, names, pairs
 from scipy.optimize import brentq
 import re
 
@@ -130,6 +133,7 @@ def simulate(
     nav = []
     flows = []
     twr = 1
+    prior = None
     tag = "/".join([rule, mode, funding, case])
 
     def due(y):

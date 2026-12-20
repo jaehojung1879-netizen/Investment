@@ -1,4 +1,9 @@
-from study import *
+import json
+import numpy as np
+import pandas as pd
+from pathlib import Path
+from panel import D, E, datestr, dv, px, q, read, spl, tr, write
+from study import F, G, equal, mult, names
 
 s = pd.read_csv("352/results/US/candidate-support.csv.gz", parse_dates=["date"])
 s = s[s.date.isin(pd.to_datetime(pd.read_csv(D / "coverage.csv").source))]
@@ -6,6 +11,7 @@ changes = []
 hist = []
 alternative = []
 adjusted = []
+old = set()
 for i, g in enumerate(G):
     a = s[s.date == pd.Timestamp(pd.read_csv(D / "coverage.csv").source.iloc[i])]
     S = set(a.member)

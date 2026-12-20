@@ -1,7 +1,7 @@
 """SAT-01. Local validation only. No network calls."""
 
 from pathlib import Path
-import pandas as pd, numpy as np, json, argparse
+import pandas as pd, json, argparse
 
 D = Path(__file__).resolve().parent
 schema = json.loads((D / "schema.json").read_text())

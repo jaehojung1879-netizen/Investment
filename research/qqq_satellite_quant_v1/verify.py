@@ -1,4 +1,6 @@
-from merge import *
+import numpy as np
+import pandas as pd
+from merge import D, K, csv, merge, schema, validate
 from hashlib import sha256
 
 c = csv(D / "candidates.csv")

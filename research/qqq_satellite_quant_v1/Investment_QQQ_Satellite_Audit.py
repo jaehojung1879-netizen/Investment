@@ -5,7 +5,6 @@ Does not execute archived strategies. Outputs aggregates, never company returns.
 Inputs are a partial US cap proxy, not the full index. Overlapping holding periods.
 Returns are fractions (multiply by 100 for percentage points). No annual taxes.
 """
-from pathlib import Path
 from io import BytesIO
 import subprocess
 import sys

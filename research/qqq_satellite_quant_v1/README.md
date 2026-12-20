@@ -1,6 +1,6 @@
 # SAT-01 정량 연구 재현
 
-REPORT-ko.md부터 읽는다. 입력만 필요한 검토자에게는 별도 Claude ZIP을 사용한다. 코드와 연구물의 루트는 research/qqq_satellite_quant_v1이다. 연구용 로컬 분석이며 GitHub 게시나 주문은 포함하지 않는다. 원형 입력의 변경을 피하려면 재실행은 복사본에서 한다.
+[정량 본문](REPORT-ko.md)과 [Claude 원장 대조](INTEGRATION-ko.md)를 함께 읽는다. 입력만 필요한 검토자에게는 별도 Claude ZIP을 사용한다. 코드와 연구물의 루트는 research/qqq_satellite_quant_v1이다. 연구 검토 전용이며 운영·매매와 분리했다. 원형 입력의 변경을 피하려면 재실행은 복사본에서 한다.
 
 ## 결과 검증
 
@@ -8,12 +8,15 @@ Python 3.12, pandas 2.2.3, NumPy 2.3.5, SciPy 1.17.0, requests를 썼다. 연구
 
 ```bash
 sha256sum -c LOCK.sha256
+python review.py
 python verify.py
 ```
 
 합성 데이터 파일은 시험 때 다시 작성된다. verify.py는 공통 키, 발행사와 편입일, 슬롯·시각, 진입 및 보유 대안, 미검토, 보류, 중복·미래시각·예상 외 열 거부, 최종 장부와 납입금, 대사 오차를 검사한다. 검토자의 입력 마스킹·출처 일치 점검은 별도다.
 
-## Claude 자료를 나중에 합칠 때
+## 동일 모집단의 Claude 전수 자료를 합칠 때
+
+현재 다른 버전의 Claude 파일럿은 [별도 검산](INTEGRATION-ko.md)만 가능하다. 원본 파일럿을 다음 명령에 직접 넣거나 입력 키를 임의로 변경하지 않는다.
 
 패킷별 미래 내용·마스킹과 X0~X3 정보집합을 실제 검토한 뒤 한 명령으로 실행한다. 검토 전에는 플래그를 사용하지 않는다.
 
@@ -32,7 +35,7 @@ python -m pip install pandas==2.2.3 numpy==2.3.5 scipy==1.17.0 requests
 bash /path/to/copy/research/qqq_satellite_quant_v1/run.sh /path/to/Investment
 ```
 
-prepare.py가 git show로 지정 객체만 읽는다. fetch.py는 Yahoo 시세, SEC Companyfacts를, qqq.py는 SEC QQQ N-PORT를 수집한다. 이후 panel.py가 후보와 키를 만들고 별도 평가 단계가 이어진다. daily.pkl과 G.pkl은 로컬에서 생성한 중간 파일 전용이다. 외부 pickle은 사용하지 않는다. 원 공시 비교용 check_more.py는 실행 폴더의 원문 캐시가 필요하다. 첨부 Astra 코드 원본은 변경하지 않았다. 원 저장소 전체 테스트와 seed 생성은 수행하지 않았다. 운영 소스가 바뀌지 않았으며 로컬 연구물만 검증했다.
+prepare.py가 git show로 지정 객체만 읽는다. fetch.py는 Yahoo 시세, SEC Companyfacts를, qqq.py는 SEC QQQ N-PORT를 수집한다. 이후 panel.py가 후보와 키를 만들고 별도 평가 단계가 이어진다. daily.pkl과 G.pkl은 로컬에서 생성한 중간 파일 전용이다. 외부 pickle은 사용하지 않는다. 원 공시 비교용 check_more.py는 실행 폴더의 원문 캐시가 필요하다. 최초 보존 커밋 31dbf89e에는 첨부 원본이 있다. 검토본에서 첨부 코드의 미사용 import 하나를 제거했다. uploads.sha256은 첨부 당시의 해시다. 명시적 import 정리 후 같은 입력에서 정량 CSV 34개의 바이트가 모두 일치했다. review.py는 SHA256SUMS로 배포본을 검사하므로 새 빈티지로 재실행하기 전에 사용한다.
 
 ## 표 읽는 법
 
