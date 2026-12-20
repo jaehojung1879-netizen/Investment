@@ -1,0 +1,74 @@
+{
+ "detected": {
+  "duplicateRows": 2,
+  "pitViolations": 1,
+  "tickerOnlyCollisions": 1
+ },
+ "join": {
+  "matchedKeys": 671,
+  "ourKeys": 804,
+  "ourMatchRate": 0.8345771144278606,
+  "theirKeys": 2155,
+  "theirMatchRate": 0.311368909512761,
+  "tickerOnlyCollisionExamples": [
+   {
+    "decision_date": "2015-03-31",
+    "issuer_id": "0000320193",
+    "issuer_id_c": "0000999999",
+    "security_id": "AAPL"
+   }
+  ],
+  "tickerOnlyCollisions": 1
+ },
+ "ours": {
+  "duplicateRows": 0,
+  "file": "decisions.csv",
+  "malformedIssuerId": 0,
+  "outcomeColumns": [],
+  "pitViolationExamples": [],
+  "pitViolations": 0,
+  "rowKey": [
+   "decision_date",
+   "issuer_id",
+   "security_id",
+   "universe_version",
+   "arm",
+   "task",
+   "baseline_rule",
+   "slot_id",
+   "model_version"
+  ],
+  "rows": 4482,
+  "unresolvedIssuer": 7
+ },
+ "planted": {
+  "duplicateRows": 2,
+  "pitViolations": 1,
+  "tickerOnlyCollisions": 1
+ },
+ "plantedDefectsAllDetected": true,
+ "theirs": {
+  "duplicateRows": 2,
+  "file": "codex_synthetic_example.csv",
+  "malformedIssuerId": 0,
+  "outcomeColumns": [],
+  "pitViolationExamples": [
+   {
+    "decision_date": "2014-03-31",
+    "issuer_id": "0001551152",
+    "security_id": "ABBV",
+    "universe_version": "SAT01-claude-pilot-352proxy-v1"
+   }
+  ],
+  "pitViolations": 1,
+  "rowKey": [
+   "decision_date",
+   "issuer_id",
+   "security_id",
+   "universe_version",
+   "model_version"
+  ],
+  "rows": 2156,
+  "unresolvedIssuer": 0
+ }
+}

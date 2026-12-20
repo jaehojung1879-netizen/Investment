@@ -1,0 +1,815 @@
+{
+ "decisionsCsv": {
+  "check": {
+   "duplicateRows": 0,
+   "file": "decisions.csv",
+   "malformedIssuerId": 0,
+   "outcomeColumns": [],
+   "pitViolationExamples": [],
+   "pitViolations": 0,
+   "rowKey": [
+    "decision_date",
+    "issuer_id",
+    "security_id",
+    "universe_version",
+    "arm",
+    "task",
+    "baseline_rule",
+    "slot_id",
+    "model_version"
+   ],
+   "rows": 4482,
+   "unresolvedIssuer": 7
+  },
+  "sha256": "d0e3260155933fbb6dd88dc0a04e7618b1d0990ec3ed9b74cb188867f790c4c1"
+ },
+ "discrepancyOrigins": [
+  "2023-06-30",
+  "2024-06-28"
+ ],
+ "fixedInputs": {
+  "candidates.csv": "7b88222e58a71f1838ebf6a14d6c837f8255be365db1d8ee03b0369a4f47851c",
+  "contamination_audit.csv": "713d6ce02688f26aaca9bc9589102d472db156e8c59825452a76c542e3708ddc",
+  "decisions_judgment.csv": "cbf8c2981650991c60cd9955446e3c5b3b886e5b6b5673f7260d32e84da9172b",
+  "decisions_rule.csv": "ab73d45afe878b0d869531df83c21035c16f7b02ef4c418bcca87c6fdc44e809",
+  "evidence.csv": "f977938c396a09091b3322181a8193a501ecab75f8879e6b9033ee0c63975f5c",
+  "review_packets.md": "bc7431d798022b83700575213796c99b6705cd6500335a2b9255a61f583c4c02"
+ },
+ "inputs": {
+  "fundamentalsSha256": {
+   "ledger/fundamentals/us/finnhub-2011.jsonl.gz": "023a2f3a0ce111a3e91d1565d39cc382607a44b75850b92899211931d026ea8c",
+   "ledger/fundamentals/us/finnhub-2012.jsonl.gz": "5e5fa041838be0c2c077fd8ee94dffe840db713f0e6213837b679ad3c34e7b27",
+   "ledger/fundamentals/us/finnhub-2013.jsonl.gz": "29135f2c7544bea499a15b0cfd49525260304bdf33e83815f621fdcadf9b0f95",
+   "ledger/fundamentals/us/finnhub-2014.jsonl.gz": "2216355dfd621570f463f7bd8901ae1fea17a004a5c710764f5addaf457b3177",
+   "ledger/fundamentals/us/finnhub-2015.jsonl.gz": "be5cf365cce7f14682ccba551a79d5064ebcbd70163c0c2fb0359a959f5c0648",
+   "ledger/fundamentals/us/finnhub-2016.jsonl.gz": "6c48667b143891e8ce28caf65fc5c8464c410de2064e3b7597c163e73150cd50",
+   "ledger/fundamentals/us/finnhub-2017.jsonl.gz": "6fe3dbc7a26715738e763d81ae2a0b65c9d26470a716bc5dcdba425ad5f5c6ba",
+   "ledger/fundamentals/us/finnhub-2018.jsonl.gz": "71a95470b3cadff59838cd7889e8c36fc63737aed54b710f3110cc0322029617",
+   "ledger/fundamentals/us/finnhub-2019.jsonl.gz": "4e5947ff06ab2cbc37d0afdd0a681dac66db63f4c67e72825347cc59dc4ed65d",
+   "ledger/fundamentals/us/finnhub-2020.jsonl.gz": "2b921e4bb1fdd8b47ded342c2234633ab2f3820db8e588b41fe8322a9919d11a",
+   "ledger/fundamentals/us/finnhub-2021.jsonl.gz": "89975f24adcdf9f4b1d3252b129994ca2cd182e72fc6855f1cd5d1f1f899c8f1",
+   "ledger/fundamentals/us/finnhub-2022.jsonl.gz": "5703add3cfa98fb7dca3beb8c79d9171a1d2106cc41b7b76abfda8e2408a8897",
+   "ledger/fundamentals/us/finnhub-2023.jsonl.gz": "c507b7bb846cd3ea4cc693a0ea91547e241404a9c71b51ef2bdd10ef13026221",
+   "ledger/fundamentals/us/finnhub-2024.jsonl.gz": "c8c7f91ff257f6847fa7f4165f493a1616cae8e33915628a44e5cc02f74800df",
+   "ledger/fundamentals/us/finnhub-2025.jsonl.gz": "c413962d47bf37416a3738b4f06bd2c526b20968d36cde1aa964eaacf19b1bc9",
+   "ledger/fundamentals/us/finnhub-2026.jsonl.gz": "a020dfd7161e72cbf122b8be24d94fe0ebc3cb1fb7c886fbbc12c31f8b91a595",
+   "ledger/fundamentals/us/finnhub-2027.jsonl.gz": "715ce4ed21dd2d5f9b67fe380b333666ba564ae1bd7b2e04c9efeeacd6b441c6"
+  },
+  "packetSha256": "bc7431d798022b83700575213796c99b6705cd6500335a2b9255a61f583c4c02",
+  "priceManifest": {
+   "replayVersion": "replay-v16",
+   "sha256": "f0781292f508a123c234ded6d28aa8e84a0dc3cc29500e14989dc0b68f53b4d2",
+   "through": "2026-09-14"
+  },
+  "statesSha256": {
+   "states_flags_realtime.csv": "045719da30eed9a4f84dc12675cd4a1b108077572a84d63888b9bb76e5e4fffb",
+   "states_realtime.csv": "9a6bb648c481dc4c9c7f5d7f129b0461924139329de7ae0f9d795b774c53c84d"
+  },
+  "supportSha256": "d21c68f20dc0579b58bd415ece40701f06b44f00ae076b0ba8924687d955f32c"
+ },
+ "judgmentContamination": {
+  "abstain": 2.0,
+  "actionEqualsRecallImplied": 0.6818181818181818,
+  "actionEqualsX1Rule": 0.7083333333333334,
+  "caseVetoValueBookPct": 4.456543928554075,
+  "caseX1ValueBookPct": 1.1080143960303832,
+  "entryBaseRateLoser": 0.5416666666666666,
+  "entryBundles": 24.0,
+  "entryKeep": 18.0,
+  "entryKeepCorrect": 10.0,
+  "entryVeto": 6.0,
+  "entryVetoHit": 5.0,
+  "holdExit": 2.0,
+  "holdExitHit": 2.0,
+  "holdHoldMissedLoser": 2.0,
+  "identifiedHigh": 21.0,
+  "identifiedMedium": 3.0,
+  "recalledDirectionCorrect": 0.9444444444444444
+ },
+ "priceManifest": {
+  "replayVersion": "replay-v16",
+  "sha256": "f0781292f508a123c234ded6d28aa8e84a0dc3cc29500e14989dc0b68f53b4d2",
+  "through": "2026-09-14"
+ },
+ "rankSwingCount": 6,
+ "results": {
+  "MECH-hold-C": {
+   "avoidedCount": 107,
+   "avoidedLossPp": 1.6781858628890283,
+   "bestCase": {
+    "origin_date": "2022-06-30",
+    "rel": 0.02556208055872331,
+    "security_id": "CVS"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 16,
+   "bootCiPp": [
+    0.42505913214166385,
+    1.2616876536597388
+   ],
+   "candidates": 210,
+   "changed": 170,
+   "changedPct": 80.95238095238095,
+   "hitRate": 0.6294117647058823,
+   "meanExLargestPp": 0.7429753680474261,
+   "meanExTopNamePp": 0.7013539707905393,
+   "meanPerOriginPp": 0.8038374646158151,
+   "missedCount": 63,
+   "missedGainPp": 0.8743483982732133,
+   "nullMeanPp": 0.5746280424803982,
+   "nullP": 0.018490754622688656,
+   "nullQuantilesPp": [
+    0.39845627235702735,
+    0.5727900484744972,
+    0.7512198179523978
+   ],
+   "nwSePp": 0.20927979827491,
+   "origins": 42,
+   "pOneSided": 6.12745011113981e-05,
+   "periodMeanPp": {
+    "2015-19": 0.7615234951521854,
+    "2020-22": 1.1875886842552423,
+    "2023-25Q2": 0.4279639399757616
+   },
+   "rule": "C",
+   "switchCostPp": 0.029417890760287894,
+   "topName": "NVDA",
+   "worstCase": {
+    "origin_date": "2019-09-30",
+    "rel": -0.021516748862922132,
+    "security_id": "PYPL"
+   }
+  },
+  "MECH-hold-I": {
+   "avoidedCount": 21,
+   "avoidedLossPp": 0.2772175997209577,
+   "bestCase": {
+    "origin_date": "2023-03-31",
+    "rel": 0.027754799187004353,
+    "security_id": "TSLA"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 2,
+   "bootCiPp": [
+    -0.04969997064156413,
+    0.36687954500037717
+   ],
+   "candidates": 210,
+   "changed": 26,
+   "changedPct": 12.380952380952381,
+   "hitRate": 0.8076923076923077,
+   "meanExLargestPp": 0.08739323464274805,
+   "meanExTopNamePp": 0.11251810349274755,
+   "meanPerOriginPp": 0.15347608984990127,
+   "missedCount": 5,
+   "missedGainPp": 0.12374150987105642,
+   "nullMeanPp": 0.030576691838914448,
+   "nullP": 0.04447776111944028,
+   "nullQuantilesPp": [
+    -0.08703834909522862,
+    0.031098302612653197,
+    0.1490940058932771
+   ],
+   "nwSePp": 0.10463926132990317,
+   "origins": 42,
+   "pOneSided": 0.07122664991211376,
+   "periodMeanPp": {
+    "2015-19": 0.16615904181925134,
+    "2020-22": 0.12525484090205544,
+    "2023-25Q2": 0.16197568464861611
+   },
+   "rule": "I",
+   "switchCostPp": 0.004780946118990372,
+   "topName": "XOM",
+   "worstCase": {
+    "origin_date": "2022-06-30",
+    "rel": -0.02254090623350853,
+    "security_id": "TSLA"
+   }
+  },
+  "MECH-hold-P": {
+   "avoidedCount": 91,
+   "avoidedLossPp": 1.3896968226965793,
+   "bestCase": {
+    "origin_date": "2022-06-30",
+    "rel": 0.026751764690234426,
+    "security_id": "PFE"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 15,
+   "bootCiPp": [
+    -0.27147302625896247,
+    0.8432500776292524
+   ],
+   "candidates": 210,
+   "changed": 160,
+   "changedPct": 76.19047619047619,
+   "hitRate": 0.56875,
+   "meanExLargestPp": 0.22683431595481013,
+   "meanExTopNamePp": 0.21568028982811496,
+   "meanPerOriginPp": 0.29052899378870156,
+   "missedCount": 69,
+   "missedGainPp": 1.0991678289078781,
+   "nullMeanPp": 0.32478732493543894,
+   "nullP": 0.6156921539230384,
+   "nullQuantilesPp": [
+    0.12987710901917024,
+    0.3252346604446706,
+    0.5283148724550825
+   ],
+   "nwSePp": 0.2818639985470514,
+   "origins": 42,
+   "pOneSided": 0.15133096814207125,
+   "periodMeanPp": {
+    "2015-19": 0.7633174949953738,
+    "2020-22": -0.14480013320282628,
+    "2023-25Q2": -0.13265305623480944
+   },
+   "rule": "P",
+   "switchCostPp": 0.027785973302210065,
+   "topName": "SBUX",
+   "worstCase": {
+    "origin_date": "2024-09-30",
+    "rel": -0.028668980103081554,
+    "security_id": "AVGO"
+   }
+  },
+  "X1-entry-C": {
+   "avoidedCount": 62,
+   "avoidedLossPp": 1.5716421156175937,
+   "bestCase": {
+    "origin_date": "2023-12-29",
+    "rel": 0.03379476153487616,
+    "security_id": "INTC"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 12,
+   "bootCiPp": [
+    -0.005014760590228423,
+    0.9248448353030831
+   ],
+   "byQ": 0.20549073972588106,
+   "candidates": 210,
+   "changed": 100,
+   "changedPct": 47.61904761904761,
+   "hitRate": 0.62,
+   "meanExLargestPp": 0.453275432374478,
+   "meanExTopNamePp": 0.4179284342038011,
+   "meanPerOriginPp": 0.5337391503146593,
+   "missedCount": 38,
+   "missedGainPp": 1.0379029653029348,
+   "nullMeanPp": 0.5476811928459824,
+   "nullP": 0.5302348825587206,
+   "nullQuantilesPp": [
+    0.2403491522484722,
+    0.5465890147090683,
+    0.8461548470035449
+   ],
+   "nwSePp": 0.2428431279562428,
+   "origins": 42,
+   "pOneSided": 0.013978961886114359,
+   "periodMeanPp": {
+    "2015-19": 0.41613108045160385,
+    "2020-22": 0.4723724124631303,
+    "2023-25Q2": 0.8425953754626058
+   },
+   "rule": "C",
+   "switchCostPp": 0.0,
+   "topName": "KO",
+   "worstCase": {
+    "origin_date": "2020-12-31",
+    "rel": -0.039698937149506924,
+    "security_id": "NVDA"
+   }
+  },
+  "X1-entry-I": {
+   "avoidedCount": 51,
+   "avoidedLossPp": 0.7104747885335663,
+   "bestCase": {
+    "origin_date": "2023-03-31",
+    "rel": 0.01994720986069523,
+    "security_id": "TSLA"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 12,
+   "bootCiPp": [
+    -1.4903973572173068,
+    0.2930912855295665
+   ],
+   "byQ": 1.0,
+   "candidates": 210,
+   "changed": 94,
+   "changedPct": 44.761904761904766,
+   "hitRate": 0.5425531914893617,
+   "meanExLargestPp": -0.4912362427493674,
+   "meanExTopNamePp": -0.5707645270932581,
+   "meanPerOriginPp": -0.4437428859381883,
+   "missedCount": 43,
+   "missedGainPp": 1.1542176744717545,
+   "nullMeanPp": -0.4429924978186285,
+   "nullP": 0.49375312343828087,
+   "nullQuantilesPp": [
+    -0.758384181875011,
+    -0.44686218843883324,
+    -0.12758386714267225
+   ],
+   "nwSePp": 0.4395344945426381,
+   "origins": 42,
+   "pOneSided": 0.8436504413668786,
+   "periodMeanPp": {
+    "2015-19": -0.41275204618137684,
+    "2020-22": 0.8083878490875427,
+    "2023-25Q2": -2.0082814474826884
+   },
+   "rule": "I",
+   "switchCostPp": 0.0,
+   "topName": "TSLA",
+   "worstCase": {
+    "origin_date": "2023-06-30",
+    "rel": -0.06474168648999665,
+    "security_id": "NVDA"
+   }
+  },
+  "X1-entry-P": {
+   "avoidedCount": 55,
+   "avoidedLossPp": 1.363759493758937,
+   "bestCase": {
+    "origin_date": "2023-12-29",
+    "rel": 0.03379476153487616,
+    "security_id": "INTC"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 15,
+   "bootCiPp": [
+    -1.0473393024530973,
+    0.5530019116117906
+   ],
+   "byQ": 1.0,
+   "candidates": 210,
+   "changed": 101,
+   "changedPct": 48.095238095238095,
+   "hitRate": 0.5445544554455446,
+   "meanExLargestPp": -0.2853459530003854,
+   "meanExTopNamePp": -0.340292287799395,
+   "meanPerOriginPp": -0.20488223506020417,
+   "missedCount": 46,
+   "missedGainPp": 1.5686417288191412,
+   "nullMeanPp": 0.08344188048144965,
+   "nullP": 0.9365317341329336,
+   "nullQuantilesPp": [
+    -0.22672620046362008,
+    0.08059107390003332,
+    0.40856972672492603
+   ],
+   "nwSePp": 0.3982538661023261,
+   "origins": 42,
+   "pOneSided": 0.6965317636245746,
+   "periodMeanPp": {
+    "2015-19": 0.2923059749923533,
+    "2020-22": -0.17953702284027814,
+    "2023-25Q2": -1.2296729098292303
+   },
+   "rule": "P",
+   "switchCostPp": 0.0,
+   "topName": "C",
+   "worstCase": {
+    "origin_date": "2024-12-31",
+    "rel": -0.0409236122555816,
+    "security_id": "PLTR"
+   }
+  },
+  "X1-hold-C": {
+   "avoidedCount": 20,
+   "avoidedLossPp": 0.2922266587245922,
+   "bestCase": {
+    "origin_date": "2020-12-31",
+    "rel": 0.02285313821033101,
+    "security_id": "PYPL"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 5,
+   "bootCiPp": [
+    -0.12986677092398521,
+    0.2660815784879558
+   ],
+   "byQ": 1.0,
+   "candidates": 210,
+   "changed": 31,
+   "changedPct": 14.761904761904763,
+   "hitRate": 0.6451612903225806,
+   "meanExLargestPp": -0.0009516083331340263,
+   "meanExTopNamePp": 0.012026304577826486,
+   "meanPerOriginPp": 0.05346062550098743,
+   "missedCount": 11,
+   "missedGainPp": 0.23876603322360473,
+   "nullMeanPp": 0.13895883407666712,
+   "nullP": 0.7876061969015492,
+   "nullQuantilesPp": [
+    -0.041072573663441046,
+    0.13997574222509127,
+    0.31065381140279863
+   ],
+   "nwSePp": 0.09625178688127745,
+   "origins": 42,
+   "pOneSided": 0.28930208082269915,
+   "periodMeanPp": {
+    "2015-19": 0.05958562499368079,
+    "2020-22": 0.19527298480305733,
+    "2023-25Q2": -0.1289642046468831
+   },
+   "rule": "C",
+   "switchCostPp": 0.005808661450806707,
+   "topName": "RTX",
+   "worstCase": {
+    "origin_date": "2020-06-30",
+    "rel": -0.021715485345579794,
+    "security_id": "NVDA"
+   }
+  },
+  "X1-hold-I": {
+   "avoidedCount": 21,
+   "avoidedLossPp": 0.32863196480275303,
+   "bestCase": {
+    "origin_date": "2023-03-31",
+    "rel": 0.027754799187004353,
+    "security_id": "TSLA"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 3,
+   "bootCiPp": [
+    -0.33680758626337887,
+    0.2983961591324953
+   ],
+   "byQ": 1.0,
+   "candidates": 210,
+   "changed": 34,
+   "changedPct": 16.19047619047619,
+   "hitRate": 0.6176470588235294,
+   "meanExLargestPp": -0.05222921900526257,
+   "meanExTopNamePp": -0.07579701088839375,
+   "meanPerOriginPp": 0.013853636201890653,
+   "missedCount": 13,
+   "missedGainPp": 0.3147783286008624,
+   "nullMeanPp": -0.08935949601762086,
+   "nullP": 0.17641179410294852,
+   "nullQuantilesPp": [
+    -0.2571972478357659,
+    -0.08997856550126192,
+    0.08813809994786612
+   ],
+   "nwSePp": 0.15602448884150696,
+   "origins": 42,
+   "pOneSided": 0.46462383758272874,
+   "periodMeanPp": {
+    "2015-19": -0.046197620381446015,
+    "2020-22": 0.4026818318994832,
+    "2023-25Q2": -0.33263768546854705
+   },
+   "rule": "I",
+   "switchCostPp": 0.006714759223294422,
+   "topName": "TSLA",
+   "worstCase": {
+    "origin_date": "2023-06-30",
+    "rel": -0.06270331943434743,
+    "security_id": "NVDA"
+   }
+  },
+  "X1-hold-P": {
+   "avoidedCount": 21,
+   "avoidedLossPp": 0.248414284204729,
+   "bestCase": {
+    "origin_date": "2022-06-30",
+    "rel": 0.026751764690234426,
+    "security_id": "PFE"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 1,
+   "bootCiPp": [
+    -0.185488618328131,
+    0.2631508786841908
+   ],
+   "byQ": 1.0,
+   "candidates": 210,
+   "changed": 36,
+   "changedPct": 17.142857142857142,
+   "hitRate": 0.5833333333333334,
+   "meanExLargestPp": -0.051007484146338836,
+   "meanExTopNamePp": -0.046001473426390146,
+   "meanPerOriginPp": 0.012687193687552665,
+   "missedCount": 15,
+   "missedGainPp": 0.23572709051717622,
+   "nullMeanPp": -0.008877220518736666,
+   "nullP": 0.41629185407296354,
+   "nullQuantilesPp": [
+    -0.17529048757367363,
+    -0.009890154552231288,
+    0.15746180341994398
+   ],
+   "nwSePp": 0.11240788927026435,
+   "origins": 42,
+   "pOneSided": 0.45506781468465,
+   "periodMeanPp": {
+    "2015-19": -0.04104968038929469,
+    "2020-22": 0.2525105332915614,
+    "2023-25Q2": -0.16762706568356311
+   },
+   "rule": "P",
+   "switchCostPp": 0.006467940211790679,
+   "topName": "PFE",
+   "worstCase": {
+    "origin_date": "2020-06-30",
+    "rel": -0.021715485345579794,
+    "security_id": "NVDA"
+   }
+  },
+  "X3-entry-C": {
+   "avoidedCount": 64,
+   "avoidedLossPp": 1.639454586338405,
+   "bestCase": {
+    "origin_date": "2023-12-29",
+    "rel": 0.03379476153487616,
+    "security_id": "INTC"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 12,
+   "bootCiPp": [
+    0.035132191919514444,
+    1.0231633366716009
+   ],
+   "candidates": 210,
+   "changed": 104,
+   "changedPct": 49.523809523809526,
+   "hitRate": 0.6153846153846154,
+   "meanExLargestPp": 0.4881774450724981,
+   "meanExTopNamePp": 0.41081179176567123,
+   "meanPerOriginPp": 0.5686411630126794,
+   "missedCount": 40,
+   "missedGainPp": 1.0708134233257254,
+   "nullMeanPp": 0.5868792430438302,
+   "nullP": 0.545727136431784,
+   "nullQuantilesPp": [
+    0.29377669034292403,
+    0.5883477599193254,
+    0.8719212511626906
+   ],
+   "nwSePp": 0.2471982707750686,
+   "origins": 42,
+   "pOneSided": 0.010714357463769269,
+   "periodMeanPp": {
+    "2015-19": 0.41613108045160385,
+    "2020-22": 0.7097160599859677,
+    "2023-25Q2": 0.7043714517668846
+   },
+   "rule": "C",
+   "switchCostPp": 0.0,
+   "topName": "LMT",
+   "worstCase": {
+    "origin_date": "2020-12-31",
+    "rel": -0.039698937149506924,
+    "security_id": "NVDA"
+   }
+  },
+  "X3-entry-I": {
+   "avoidedCount": 52,
+   "avoidedLossPp": 0.738488093168177,
+   "bestCase": {
+    "origin_date": "2023-03-31",
+    "rel": 0.01994720986069523,
+    "security_id": "TSLA"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 12,
+   "bootCiPp": [
+    -1.406316967097942,
+    0.320180802387787
+   ],
+   "candidates": 210,
+   "changed": 95,
+   "changedPct": 45.23809523809524,
+   "hitRate": 0.5473684210526316,
+   "meanExLargestPp": -0.46322293811475673,
+   "meanExTopNamePp": -0.5427512224586474,
+   "meanPerOriginPp": -0.4157295813035777,
+   "missedCount": 43,
+   "missedGainPp": 1.1542176744717545,
+   "nullMeanPp": -0.4363360632782908,
+   "nullP": 0.4707646176911544,
+   "nullQuantilesPp": [
+    -0.740880644982117,
+    -0.427544741984464,
+    -0.12996351008004953
+   ],
+   "nwSePp": 0.4426677159187209,
+   "origins": 42,
+   "pOneSided": 0.8261720858817265,
+   "periodMeanPp": {
+    "2015-19": -0.35392410644869454,
+    "2020-22": 0.8083878490875427,
+    "2023-25Q2": -2.0082814474826884
+   },
+   "rule": "I",
+   "switchCostPp": 0.0,
+   "topName": "TSLA",
+   "worstCase": {
+    "origin_date": "2023-06-30",
+    "rel": -0.06474168648999665,
+    "security_id": "NVDA"
+   }
+  },
+  "X3-entry-P": {
+   "avoidedCount": 56,
+   "avoidedLossPp": 1.4270683127005155,
+   "bestCase": {
+    "origin_date": "2023-12-29",
+    "rel": 0.03379476153487616,
+    "security_id": "INTC"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 15,
+   "bootCiPp": [
+    -1.03235444924322,
+    0.5919844847960507
+   ],
+   "candidates": 210,
+   "changed": 102,
+   "changedPct": 48.57142857142857,
+   "hitRate": 0.5490196078431373,
+   "meanExLargestPp": -0.22203713405880737,
+   "meanExTopNamePp": -0.31118687225046976,
+   "meanPerOriginPp": -0.1415734161186261,
+   "missedCount": 46,
+   "missedGainPp": 1.5686417288191412,
+   "nullMeanPp": 0.10609321712910626,
+   "nullP": 0.9005497251374313,
+   "nullQuantilesPp": [
+    -0.20828874672570002,
+    0.10123501297946401,
+    0.42708055056321514
+   ],
+   "nwSePp": 0.404219375415916,
+   "origins": 42,
+   "pOneSided": 0.636920354272171,
+   "periodMeanPp": {
+    "2015-19": 0.2923059749923533,
+    "2020-22": 0.042043843455245235,
+    "2023-25Q2": -1.2296729098292303
+   },
+   "rule": "P",
+   "switchCostPp": 0.0,
+   "topName": "LMT",
+   "worstCase": {
+    "origin_date": "2024-12-31",
+    "rel": -0.0409236122555816,
+    "security_id": "PLTR"
+   }
+  },
+  "X3-hold-C": {
+   "avoidedCount": 23,
+   "avoidedLossPp": 0.33578046314854787,
+   "bestCase": {
+    "origin_date": "2020-12-31",
+    "rel": 0.02285313821033101,
+    "security_id": "PYPL"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 6,
+   "bootCiPp": [
+    -0.14601727636503642,
+    0.278878864544255
+   ],
+   "candidates": 210,
+   "changed": 38,
+   "changedPct": 18.095238095238095,
+   "hitRate": 0.6052631578947368,
+   "meanExLargestPp": -0.012342373362427111,
+   "meanExTopNamePp": 0.0006355395485333686,
+   "meanPerOriginPp": 0.042069860471694344,
+   "missedCount": 15,
+   "missedGainPp": 0.29371060267685345,
+   "nullMeanPp": 0.1512482642857456,
+   "nullP": 0.8530734632683659,
+   "nullQuantilesPp": [
+    -0.020379332093752176,
+    0.15195012505293476,
+    0.3171013242225765
+   ],
+   "nwSePp": 0.10797468768874295,
+   "origins": 42,
+   "pOneSided": 0.3484061685220605,
+   "periodMeanPp": {
+    "2015-19": 0.0908673056964892,
+    "2020-22": 0.19527298480305733,
+    "2023-25Q2": -0.23936877917553095
+   },
+   "rule": "C",
+   "switchCostPp": 0.006912313426241431,
+   "topName": "RTX",
+   "worstCase": {
+    "origin_date": "2020-06-30",
+    "rel": -0.021715485345579794,
+    "security_id": "NVDA"
+   }
+  },
+  "X3-hold-I": {
+   "avoidedCount": 23,
+   "avoidedLossPp": 0.3483797411235782,
+   "bestCase": {
+    "origin_date": "2023-03-31",
+    "rel": 0.027754799187004353,
+    "security_id": "TSLA"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 3,
+   "bootCiPp": [
+    -0.34203199516053895,
+    0.28907593837224865
+   ],
+   "candidates": 210,
+   "changed": 36,
+   "changedPct": 17.142857142857142,
+   "hitRate": 0.6388888888888888,
+   "meanExLargestPp": -0.03248144268443736,
+   "meanExTopNamePp": -0.056049234567568544,
+   "meanPerOriginPp": 0.033601412522715854,
+   "missedCount": 13,
+   "missedGainPp": 0.3147783286008624,
+   "nullMeanPp": -0.10084215440956212,
+   "nullP": 0.111944027986007,
+   "nullQuantilesPp": [
+    -0.26788906165521836,
+    -0.10300500015802767,
+    0.07351237382843825
+   ],
+   "nwSePp": 0.15894216731045197,
+   "origins": 42,
+   "pOneSided": 0.416285029713808,
+   "periodMeanPp": {
+    "2015-19": -0.004727290107713056,
+    "2020-22": 0.4026818318994832,
+    "2023-25Q2": -0.33263768546854705
+   },
+   "rule": "I",
+   "switchCostPp": 0.007016610613763185,
+   "topName": "TSLA",
+   "worstCase": {
+    "origin_date": "2023-06-30",
+    "rel": -0.06270331943434743,
+    "security_id": "NVDA"
+   }
+  },
+  "X3-hold-P": {
+   "avoidedCount": 26,
+   "avoidedLossPp": 0.3563561369123998,
+   "bestCase": {
+    "origin_date": "2022-06-30",
+    "rel": 0.026751764690234426,
+    "security_id": "PFE"
+   },
+   "bigWinnersInPool": 21,
+   "bigWinnersWronglyRemoved": 1,
+   "bootCiPp": [
+    -0.06624948405947402,
+    0.33606558415622045
+   ],
+   "candidates": 210,
+   "changed": 42,
+   "changedPct": 20.0,
+   "hitRate": 0.6190476190476191,
+   "meanExLargestPp": 0.04577501185441038,
+   "meanExTopNamePp": 0.050781022574359055,
+   "meanPerOriginPp": 0.10946968968830187,
+   "missedCount": 16,
+   "missedGainPp": 0.24688644722409797,
+   "nullMeanPp": 0.029618204487868977,
+   "nullP": 0.22038980509745126,
+   "nullQuantilesPp": [
+    -0.1390054467545159,
+    0.028497291965780384,
+    0.20259788493746356
+   ],
+   "nwSePp": 0.10005107777897211,
+   "origins": 42,
+   "pOneSided": 0.13694722147979285,
+   "periodMeanPp": {
+    "2015-19": 0.10269580699553621,
+    "2020-22": 0.2525105332915614,
+    "2023-25Q2": -0.04863155725007829
+   },
+   "rule": "P",
+   "switchCostPp": 0.007468065698623165,
+   "topName": "PFE",
+   "worstCase": {
+    "origin_date": "2020-06-30",
+    "rel": -0.021715485345579794,
+    "security_id": "NVDA"
+   }
+  }
+ },
+ "weeklyReproduction": {
+  "dates": 604,
+  "stockBeatsQQQShare": 0.37500055360030243,
+  "top10MeanPp": -0.5866850680709707,
+  "top5ExNvdaAaplMsftPp": -3.9838819966165735,
+  "top5MeanPp": 3.956779837385139
+ }
+}
