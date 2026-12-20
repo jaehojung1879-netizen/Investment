@@ -1,0 +1,52 @@
+{
+  "key": [
+    "decision_date",
+    "issuer_id",
+    "security_id",
+    "universe_version"
+  ],
+  "fields": [
+    "decision_date",
+    "issuer_id",
+    "security_id",
+    "universe_version",
+    "ticker",
+    "sector",
+    "available_at",
+    "cap_rank",
+    "prior_rank_12m",
+    "mom_12_1",
+    "baseline_slot",
+    "candidate_role",
+    "state_month",
+    "eligible",
+    "missing_reason"
+  ],
+  "identifier": "strings, ten digit CIK, US-CIK-historical listed symbol. Use all four keys.",
+  "version": "SAT01-352-e950496-Q-v1",
+  "cutoff": "NYSE close, available_at is signal time. Prior weekly #352 proxy updated by close ratio, underlying release times not independently certified.",
+  "eligible": "1 ranked, missing_reason refers to C and P screens independently. 0 hold-only. baseline_slot is I only.",
+  "slot_key": [
+    "decision_date",
+    "issuer_id",
+    "security_id",
+    "universe_version",
+    "baseline_rule",
+    "origin_date",
+    "slot_id",
+    "task",
+    "arm"
+  ],
+  "decisions_extra": [
+    "packet_id",
+    "evidence_cutoff",
+    "baseline_action",
+    "evidence_action",
+    "reason_code",
+    "source_ids",
+    "abstain",
+    "model_version",
+    "prompt_hash"
+  ],
+  "returns": "excluded; non-blind tickers, retrospective proxy, no point-in-time guarantee"
+}
