@@ -81,3 +81,48 @@ def test_bootstrap_is_deterministic_and_bonferroni():
     x = np.arange(60.0)
     assert np.array_equal(ST.block_bootstrap_mean(x, draws=50), ST.block_bootstrap_mean(x, draws=50))
     assert ST.ALPHA == 0.0125
+
+
+def test_yahoo_factor_is_not_applied_twice_after_a_pre_event_break():
+    ix = pd.bdate_range("2023-09-01", periods=200)
+    raw = pd.DataFrame({"close": np.full(200, 1000.0)}, index=ix)
+    event = pd.Series({ix[150]: 2.0})
+    adjusted = raw.copy()
+    adjusted.loc[ix[:150], "close"] = 500.0                      # 정상: 이벤트 전체를 소급 조정 → 단절 없음
+    adjusted.loc[ix[150:], "close"] = 500.0
+    assert A.basis(adjusted, event, ix[0])[0] == 2.0
+    broken = raw.copy()
+    broken.loc[ix[143:], "close"] = 500.0                        # 이벤트 7세션 전에 절반으로 끊김 → 이미 원 체결가
+    assert A.basis(broken, event, ix[0])[0] == 1.0
+
+
+def test_listing_open_band_before_june_2023_is_90_to_200_percent():
+    assert A.limits("2022-01-05", 10000, "open") == pytest.approx((8955, 20100))
+    assert A.limits("2023-06-26", 10000, "open") == A.limits("2023-06-26", 10000)
+
+
+def test_pair_months_near_an_unadjusted_break_are_dropped():
+    n = 900
+    p = 60 + 5 * np.sin(np.arange(n) / 60)
+    f = frame(p, np.full(n, 100.0))
+    f["brk"] = False
+    whole = B.pair_months(ROW, f)
+    f.iloc[500, f.columns.get_loc("brk")] = True
+    cut = B.pair_months(ROW, f)
+    lost = whole[~whole["signal"].isin(cut["signal"])]
+    assert 11 <= len(lost) <= 14
+
+
+def test_published_decisions_match_the_locked_gates():
+    import json
+    import subprocess
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    before = (root / "research/kr_structural_edge_v1/results/decisions.json").read_text()
+    done = subprocess.run([sys.executable, str(root / "research/kr_structural_edge_v1/verify.py")], capture_output=True, text=True)
+    assert done.returncode == 0, done.stdout
+    assert (root / "research/kr_structural_edge_v1/results/decisions.json").read_text() == before
+    d = json.loads(before)
+    assert {k: d[k]["verdict"] for k in ("A1", "A2", "B1", "B2")} == {"A1": "CANDIDATE", "A2": "NOT_SUPPORTED", "B1": "NOT_SUPPORTED", "B2": "NOT_SUPPORTED"}
+    assert d["promotionEligible"] is False

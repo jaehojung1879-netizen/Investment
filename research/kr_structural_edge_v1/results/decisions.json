@@ -1,0 +1,53 @@
+{
+ "A1": {
+  "verdict": "CANDIDATE",
+  "gates": {
+   "연 50만원 이상": true,
+   "98.75% 하한 > 0": true,
+   "매년 > 0": true,
+   "대안① 95% 하한 > 0": true,
+   "대안② 95% 하한 > 0": true,
+   "상위 10건 제외 > 0": true,
+   "시가 -5%·수수료 5,000원 > 0": true
+  },
+  "missingBreakEven": {
+   "missingIpos": 117,
+   "breakEvenMissingPnlKrwPerIpo": -34561.42897136937,
+   "measuredP10PnlKrw": -5155.9159023581
+  }
+ },
+ "A2": {
+  "verdict": "NOT_SUPPORTED",
+  "gates": {
+   "연 +1.0%p 이상": true,
+   "98.75% 하한 > 0": false,
+   "매년 > 0": false,
+   "종가 매도 > 0": true
+  }
+ },
+ "B1": {
+  "verdict": "NOT_SUPPORTED",
+  "gates": {
+   "98.75% 하한 > 0": false,
+   "S2 부호 같음": true,
+   "S3 부호 같음": true,
+   "비용 2배 > 0": false,
+   "5세션 지연 > 0": false,
+   "최대 도움 발행사 제외 > 0": false,
+   "한 발행사 기여 < 50%": false,
+   "위약 p < 0.05": false
+  }
+ },
+ "B2": {
+  "verdict": "NOT_SUPPORTED",
+  "gates": {
+   "98.75% 하한 > 0": false,
+   "S2 부호 같음": false,
+   "S3 부호 같음": true,
+   "전후반 부호 같음": false,
+   "최대 도움 발행사 제외 > 0": true,
+   "한 발행사 기여 < 50%": false
+  }
+ },
+ "promotionEligible": false
+}
