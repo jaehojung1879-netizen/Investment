@@ -32,13 +32,41 @@ def on_tick(p, day, kospi):
     return abs(p / t - round(p / t)) < 0.02
 
 
-def limits(day, offer):
-    lo, hi = (0.6, 4.0) if day >= NEW_LIMIT else (0.63, 2.6)     # 이전 체제: 시초가 90~200%, 이후 ±30%
+def limits(day, offer, which="close"):
+    """상장일 가격제한. 2023-06-26 이전: 시초가 90~200%, 장중 그 ±30%. 이후: 60~400%."""
+    lo, hi = (0.6, 4.0) if day >= NEW_LIMIT else (0.9, 2.0) if which == "open" else (0.63, 2.6)
     return offer * lo * 0.995, offer * hi * 1.005
 
 
+BREAK = (0.685, 1.32)            # 일일 가격제한 ±30% 밖의 종가 비율
+
+
+def basis(f, events, day):
+    """상장일 값을 원 체결가로 되돌리는 계수와, 상장 뒤 10세션 안의 설명 안 되는 단절 여부.
+
+    Yahoo는 일부 무상증자에서 권리락 며칠 전부터만 수정가를 준다. 그런 단절이 이벤트 앞 15세션 안에 있고 크기가 1/계수와 맞으면
+    단절 이전 값은 이미 원 체결가이므로 그 계수를 곱하지 않는다.
+    """
+    g = f["close"][f.index >= day]
+    x = (g / g.shift()).iloc[1:]
+    jumps = x[(x < BREAK[0]) | (x > BREAK[1])]
+    fac, explained = 1.0, set()
+    for e, v in events.items():
+        if e <= day:
+            continue
+        i = f.index.searchsorted(e)
+        near = jumps[(jumps.index >= f.index[max(0, i - 15)]) & (jumps.index <= f.index[min(len(f) - 1, i + 2)])]
+        hit = [d for d, b in near.items() if abs(np.log(b) + np.log(v)) < 0.35]
+        if hit:
+            explained.add(hit[0])
+        else:
+            fac *= v
+    early = [d for d in jumps.index if d not in explained and d <= g.index[min(10, len(g) - 1)]]
+    return fac, bool(early), jumps.index
+
+
 def first_day(facts, ydir, krx):
-    """상장일 시가·종가 판정. 상태: OK / LEDGER / LAG(첫 행이 상장일 뒤) / OFFTICK(수정가) / OUT_OF_LIMIT / NONE."""
+    """상장일 시가·종가 판정. 상태: OK / LEDGER / LAG(첫 행이 상장일 뒤) / OFFTICK(수정가) / OUT_OF_LIMIT / BREAK / NONE."""
     out = []
     idx = {m: D.yahoo(Path(ydir) / f)[0]["close"] for m, f in (("KOSPI", "^KS11.json"), ("KOSDAQ", "^KQ11.json"))}
     for r in facts:
@@ -52,24 +80,27 @@ def first_day(facts, ydir, krx):
             f, _, sp = y
             L = pd.Timestamp(day)
             rec["transfer"] = int(f.index[0] < L - pd.Timedelta(days=30))
-            fac = float(np.prod([v for e, v in sp.items() if e > L])) if len(sp) else 1.0
+            fac, early, jumps = basis(f, sp, L)
             if L in f.index and np.isfinite(f.loc[L, "open"]):
                 o, c = f.loc[L, "open"] * fac, f.loc[L, "close"] * fac
-                lo, hi = limits(day, offer)
+                (lo, hi), (cl, ch) = limits(day, offer, "open"), limits(day, offer)
                 rec.update(open=o, close=c, state="OK" if on_tick(round(o, 2), day, kospi) and on_tick(round(c, 2), day, kospi) else "OFFTICK")
-                if rec["state"] == "OK" and not (lo <= o <= hi and lo <= c <= hi):
+                if early:
+                    rec["state"] = "BREAK"
+                elif not (lo <= o <= hi and cl <= c <= ch):
                     rec["state"] = "OUT_OF_LIMIT"
             later = f.index[f.index >= L]
-            if len(later) and rec["state"] != "OK":
-                e = later[0]
-                if (e - L).days <= 10 and np.isfinite(f.loc[e, "open"]):
-                    rec.update(lag_open=f.loc[e, "open"] * (float(np.prod([v for q, v in sp.items() if q > e])) if len(sp) else 1.0),
-                               lag_days=(e - L).days)
-                    if rec["state"] == "NONE":
-                        rec["state"] = "LAG"
+            if len(later) and rec["state"] == "NONE" and (later[0] - L).days <= 10 and np.isfinite(f.loc[later[0], "open"]):
+                e = later[0]                                    # 상장일 행이 없을 때만 쓰는 첫 Yahoo 시가. 그날까지의 가격제한으로 거른다
+                n = int(np.busday_count(L.date(), e.date()))
+                (_, hi), (lo, _) = limits(day, offer), limits(day, offer)
+                o = f.loc[e, "open"] * fac
+                rec.update(state="LAG", lag_days=(e - L).days)
+                if not early and lo * 0.7 ** n <= o <= hi * 1.3 ** n:
+                    rec["lag_open"] = o
             if len(later) and (later[0] - L).days <= 10:
                 p0 = f.index.get_loc(later[0])
-                if p0 + 126 < len(f):
+                if p0 + 126 < len(f) and not any(f.index[p0] < q <= f.index[p0 + 126] for q in jumps):
                     a, b = f.index[p0], f.index[p0 + 126]
                     ix = idx[r["market"]]
                     rec["ret126"] = f["close"].iloc[p0 + 126] / f["close"].iloc[p0] - 1
@@ -222,7 +253,7 @@ def run(facts_csv, ydir, krx_pickle, rates):
     t["close_ret"] = t["exit_close"] / t["offer_price"] - 1
     listed = t["list_date"].where(t["list_date"] != "", t["sub_start"]) <= END
     main = t[(t["regime"] == "EQUAL") & (t["spac"] == 0) & (t["sub_start"] >= "2021-01-01") & listed].copy()
-    spac = t[(t["regime"] == "EQUAL") & (t["spac"] == 1) & listed].copy()
+    spac = t[(t["regime"] == "EQUAL") & (t["spac"] == 1) & (t["sub_start"] >= "2021-01-01") & listed].copy()
     old = t[(t["regime"] != "EQUAL") & (t["spac"] == 0) & (t["sub_start"] < "2021-01-01")].copy()
     pnl = equal_pnl(main)
     main["equal_pnl"] = pnl

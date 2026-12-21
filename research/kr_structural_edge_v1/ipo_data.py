@@ -134,6 +134,10 @@ def build(work, out):
             eq, eb = (r["al_q"], "STATED_ALL_EQUAL") if (r["eq_pct"] or 0) >= 99.9 else (None, eb)
         if eq is None:
             eq, eb = (r["al_q"] / 2, "ASSUMED_HALF") if r["sub_start"] >= "2021-01-20" else (0.0, "PROPORTIONAL_ONLY")
+        sub_q = r["sub_q"] or 0
+        if sub_q < 10 * r["sub_n"] or (abs(sub_q / r["al_q"] - 1) < 0.001 and r["al_q"] >= 0.999 * (r["init_q"] or r["al_q"])):
+            sub_q = 0                       # 청약수량 칸에 배정수량이 들어간 문서 (실제 미달이면 일반 배정분 자체가 줄어 있다)
+            log["sub_q_unusable"] += 1
         b = fx.get("band") or bd.get("band")
         state = "" if not b else "ABOVE" if price > b[1] * 1.0001 else "TOP" if price > b[1] * 0.9999 else "BELOW"
         spac = r["spac_doc"] or "기업인수목적" in r["corp"] or "스팩" in r["corp"]
@@ -141,7 +145,7 @@ def build(work, out):
         rows.append(dict(corp_code=cc, corp=r["corp"], stock_code=r["stock_code"], market=r["market"], spac=int(spac),
                          regime="EQUAL" if eq > 0 else "PROPORTIONAL", sub_start=r["sub_start"], sub_end=r["sub_end"], pay_date=r["pay_date"],
                          list_date=listing, offer_price=round(price, 2), price_basis=basis, al_q=int(r["al_q"]), sub_n=int(r["sub_n"]),
-                         sub_q=int(r["sub_q"] or 0), eq_q=round(eq, 1), eq_basis=eb if eq > 0 else "PROPORTIONAL_ONLY", pr_q=round(r["al_q"] - eq, 1),
+                         sub_q=int(sub_q), eq_q=round(eq, 1), eq_basis=eb if eq > 0 else "PROPORTIONAL_ONLY", pr_q=round(r["al_q"] - eq, 1),
                          band_lo=b[0] if b else "", band_hi=b[1] if b else "", band_state=state, rcept_perf=r["rcept_perf"],
                          rcept_fix=fix_map.get(cc) or "", rcept_band=band_map.get(cc) or ""))
     rows.sort(key=lambda r: (r["sub_start"], r["corp_code"]))

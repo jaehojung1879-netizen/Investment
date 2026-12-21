@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import csv
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +17,15 @@ WINDOW, MIN_OBS, Z, SIDE_BPS, DIV_TAX = 252, 200, 1.0, 20.0, 0.154
 SPLITS = {"S1_KR_2013_2026": ("KR", "2013-01-01", "2026-12-31"), "S2_KR_2005_2012": ("KR", "2005-10-01", "2012-12-31")}
 
 
+def despike(f):
+    """해외 Yahoo: 하루 만에 되돌아온 1.8배·0.56배 밖의 종가(볼보 A 2000년 등)는 표시 오류로 보고 직전 종가로 바꾼다."""
+    c = f["close"]
+    up = c / c.shift()
+    back = c.shift(-1) / c.shift()
+    bad = ((up > 1.8) | (up < 1 / 1.8)) & (np.log(back).abs() < 0.15)
+    return f.assign(close=c.where(~bad).ffill())
+
+
 def load_pair(row, ydir, krx):
     if row["sample"] == "KR":
         a, b = (D.series(row[k][:6], ydir, krx) for k in ("pref", "common"))
@@ -24,7 +35,7 @@ def load_pair(row, ydir, krx):
         a, b = (D.yahoo(Path(ydir) / f"{row[k]}.json") for k in ("pref", "common"))
         if a is None or b is None:
             return None
-        a, b = ((f[0].assign(value=f[0]["close"] * f[0]["volume"]), f[1]) for f in (a, b))
+        a, b = ((despike(f[0]).assign(value=lambda x: x["close"] * x["volume"]), f[1]) for f in (a, b))
     j = a[0].index.intersection(b[0].index)
     out = {}
     for k, (f, div) in (("p", a), ("c", b)):
@@ -39,7 +50,12 @@ def load_pair(row, ydir, krx):
         out[k + "r"] = ((g["close"] + d) / prev - 1).fillna(0.0)
         out[k + "v"] = g["volume"]
         out[k + "m"] = g["value"].rolling(60, min_periods=60).median()
-    return pd.DataFrame(out)
+    out = pd.DataFrame(out)
+    out["brk"] = False
+    if row["sample"] == "KR":                    # 가격제한(±30%) 밖의 하루 변동은 분할·권리락 조정 누락이다
+        x = pd.concat([out[k] / out[k].shift() for k in ("p", "c")], axis=1)
+        out["brk"] = ((x > 1.31) | (x < 0.69)).any(axis=1)
+    return out
 
 
 def pair_months(row, f, side_bps=SIDE_BPS, delay=1, window=WINDOW, z_cut=Z, kr=True, rotate=0):
@@ -54,6 +70,7 @@ def pair_months(row, f, side_bps=SIDE_BPS, delay=1, window=WINDOW, z_cut=Z, kr=T
     elig = (np.minimum(f["pm"], f["cm"]) >= float(row["min_value"])).to_numpy()[last] & np.isfinite(z.to_numpy()[last])
     ip, ic = np.cumprod(1 + f["pr"].to_numpy()), np.cumprod(1 + f["cr"].to_numpy())
     vol = np.minimum(f["pv"], f["cv"]).to_numpy()
+    nb = np.r_[0, np.cumsum(f["brk"].to_numpy())] if "brk" in f else np.zeros(len(f) + 1)
     recs, state, held = [], 0.5, 0.5
     for k in range(len(last) - 1):
         e0, e1 = last[k] + delay, last[k + 1] + delay
@@ -61,7 +78,7 @@ def pair_months(row, f, side_bps=SIDE_BPS, delay=1, window=WINDOW, z_cut=Z, kr=T
             state = 1.0 if zs[k] <= -z_cut else 0.0 if zs[k] >= z_cut else state
         if e1 >= len(f):
             break
-        if not elig[k]:
+        if not elig[k] or nb[e1 + 1] - nb[max(0, last[k] - window + 1)] > 0:      # 신호 창·보유기간에 조정 누락이 있으면 그 달을 뺀다
             held = 0.5
             continue
         w = state if vol[e0] > 0 else held
@@ -113,6 +130,20 @@ def cut(m, a, b):
     return m[(m["signal"] >= a) & (m["signal"] <= b)]
 
 
+_CTX = None
+
+
+def _keep(ctx):
+    global _CTX
+    _CTX = ctx
+
+
+def _placebo(shift):
+    rows, frames, span = _CTX
+    q = cut(panel(rows, frames, rotate=shift), *span)
+    return float(monthly(q.assign(gross=(q["w"] - 0.5) * q["diff"]), "gross").mean() * 12)
+
+
 def run(universe, ydir, krx_pickle):
     krx = D.krx_panel(krx_pickle)
     kr = rows_for(universe, {"KR"})
@@ -143,11 +174,10 @@ def run(universe, ydir, krx_pickle):
     timing = s1.assign(timing=(s1["w"] - wbar) * s1["diff"] - s1["cost"])
     sens["B1_timing_vs_constant_mix"] = dict(summarize(timing, "timing"), constantPrefWeight=wbar)
     real = monthly(s1.assign(gross=(s1["w"] - 0.5) * s1["diff"]), "gross").mean() * 12
-    rng = np.random.default_rng(ST.SEED)
-    null = []
-    for _ in range(200):                                              # 신호 월 순서만 회전한 위약
-        q = cut(panel(kr, frames, rotate=int(rng.integers(13, 120))), *a)
-        null.append(monthly(q.assign(gross=(q["w"] - 0.5) * q["diff"]), "gross").mean() * 12)
+    shifts = np.random.default_rng(ST.SEED).integers(13, 120, 200)      # 신호 월 순서만 회전한 위약
+    live = [r for r in kr if r["pref"] in set(s1["pref"])]
+    with ProcessPoolExecutor(4, mp_context=get_context("fork"), initializer=_keep, initargs=((live, frames, a),)) as ex:
+        null = list(ex.map(_placebo, shifts.tolist(), chunksize=10))
     sens["placebo_rotation"] = {"realGrossPct": float(real * 100), "nullMeanPct": float(np.mean(null) * 100),
                                 "null95Pct": [float(v * 100) for v in np.quantile(null, [0.025, 0.975])],
                                 "pOneSided": float((1 + sum(n >= real for n in null)) / (1 + len(null)))}
