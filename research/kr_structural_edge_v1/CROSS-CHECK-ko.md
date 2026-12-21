@@ -8,7 +8,7 @@
 python research/kr_structural_edge_v1/verify.py
 ```
 
-표준 라이브러리만 쓰고 엔진 코드를 불러오지 않는다. `results/*.csv`에서 A1(전체·연도별·미측정 대안), A2, B1·B2(세 표본)를 다시 계산하고 LOCK 판정표를 적용한다. 17개 항목이 맞고 종료코드가 0이어야 한다.
+표준 라이브러리만 쓰고 엔진 코드를 불러오지 않는다. `results/*.csv`에서 A1(전체·연도별·미측정 대안), A2, B1·B2(세 표본)를 다시 계산하고 LOCK 판정표를 적용한 뒤 커밋된 `results/decisions.json`과 대조한다. 18개 항목이 맞고 종료코드가 0이어야 한다. 파일은 고치지 않는다.
 
 ```bash
 (cd research/kr_structural_edge_v1 && sha256sum -c SHA256SUMS)
@@ -23,7 +23,7 @@ python research/kr_structural_edge_v1/verify.py
 3. `fetch.py yahoo`로 시세를 받는다. Yahoo 값은 받은 날에 따라 조정계수가 달라질 수 있다.
 4. `python -m research.kr_structural_edge_v1.run --work <작업 폴더> --out <출력 폴더> --part all`
 
-같은 캐시로 두 번 돌린 결과 6개 파일은 바이트 단위로 같았다. 원 시세는 재배포하지 않으므로 새로 받은 값과는 작은 차이가 날 수 있다.
+같은 캐시와 같은 파이썬(3.13, pandas 2.2.3)으로 두 번 돌린 결과 6개 파일은 바이트 단위로 같았다. 파이썬 3.11과 3.12 이상은 `sum`의 부동소수 처리가 달라 끝자리가 다를 수 있다. 원 시세는 재배포하지 않으므로 새로 받은 값과는 작은 차이가 날 수 있다.
 
 `run.py`는 `LOCK 대비 바뀐 입력: ['inputs/ipo_facts.csv', 'code']`를 출력한다. 정상이다. 바뀐 내용은 `CORRECTIONS-ko.md`와 `git diff af95e84 737009b`에 있다.
 

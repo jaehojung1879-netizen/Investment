@@ -1,6 +1,7 @@
 """표준 라이브러리만 쓰는 독립 검산. 엔진 코드를 불러오지 않고 results/*.csv에서 핵심 수치를 다시 계산한 뒤 LOCK 판정표를 적용한다.
 
-python research/kr_structural_edge_v1/verify.py   → results/decisions.json을 쓰고, 불일치가 있으면 종료코드 1
+python research/kr_structural_edge_v1/verify.py           커밋된 results/decisions.json과도 대조한다. 불일치가 있으면 종료코드 1
+python research/kr_structural_edge_v1/verify.py --write   results/decisions.json을 새로 쓴다
 """
 from __future__ import annotations
 
@@ -90,8 +91,8 @@ def ipo():
     near("A2 연 초과수익(%)", sum(float(r["prop_pnl"]) for r in rows("ipo_outcomes.csv") if num(r["prop_pnl"]) is not None) / YEARS / 1e8 * 100, P["annualExcessPctOfCapital"])
     miss = [k for k, v in pnl.items() if v is None]
     base = sum(v for v in pnl.values() if v is not None)
-    extra = {"missingIpos": len(miss), "breakEvenMissingPnlKrwPerIpo": -base / len(miss),
-             "measuredP10PnlKrw": J["A1_per_ipo"]["pnlKrw"]["p10"]}
+    extra = {"missingIpos": len(miss), "breakEvenMissingPnlKrwPerIpo": round(-base / len(miss), 2),
+             "measuredP10PnlKrw": round(J["A1_per_ipo"]["pnlKrw"]["p10"], 2)}
     g1 = {"연 50만원 이상": A["primary"]["annualKrw"] >= 5e5, "98.75% 하한 > 0": A["primary"]["ciPrimaryKrw"][0] > 0,
           "매년 > 0": all(v > 0 for v in A["primary"]["byYearKrw"].values()),
           "대안① 95% 하한 > 0": A["missing_lagged_first_yahoo_open"]["ci95Krw"][0] > 0, "대안② 95% 하한 > 0": A["missing_zero"]["ci95Krw"][0] > 0,
@@ -145,7 +146,10 @@ def main():
     out = {k: {"verdict": verdict(g, c), "gates": g} for k, g, c in (("A1", a1, c1), ("A2", a2, c2), ("B1", b1, d1), ("B2", b2, d2))}
     out["A1"]["missingBreakEven"] = extra
     out["promotionEligible"] = False
-    (R / "decisions.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+    if "--write" in sys.argv[1:]:
+        (R / "decisions.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    checks.append(json.loads((R / "decisions.json").read_text(encoding="utf-8")) == out)
+    print("일치" if checks[-1] else "불일치", "커밋된 decisions.json")
     print({k: v["verdict"] for k, v in out.items() if isinstance(v, dict)}, extra)
     print(f"검산 {sum(checks)}/{len(checks)} 일치")
     return 0 if all(checks) else 1

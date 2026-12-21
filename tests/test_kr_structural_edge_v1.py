@@ -122,7 +122,7 @@ def test_published_decisions_match_the_locked_gates():
     before = (root / "research/kr_structural_edge_v1/results/decisions.json").read_text()
     done = subprocess.run([sys.executable, str(root / "research/kr_structural_edge_v1/verify.py")], capture_output=True, text=True)
     assert done.returncode == 0, done.stdout
-    assert (root / "research/kr_structural_edge_v1/results/decisions.json").read_text() == before
+    assert (root / "research/kr_structural_edge_v1/results/decisions.json").read_text() == before      # 검산은 파일을 고치지 않는다
     d = json.loads(before)
     assert {k: d[k]["verdict"] for k in ("A1", "A2", "B1", "B2")} == {"A1": "CANDIDATE", "A2": "NOT_SUPPORTED", "B1": "NOT_SUPPORTED", "B2": "NOT_SUPPORTED"}
     assert d["promotionEligible"] is False

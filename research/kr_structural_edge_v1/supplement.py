@@ -49,6 +49,7 @@ def main():
         "partlyAllotted": {"n": len(part), "meanOpenReturn": st.mean(float(r["open_ret"]) for r in part), "meanPnlKrw": st.mean(float(r["equal_pnl"]) for r in part)},
         "A2_topIpo": {"corp": top, "pnlKrw": prop[top], "annualPctWithoutIt": (sum(prop.values()) - prop[top]) / years / 1e6},
     }
+    out = json.loads(json.dumps(out), parse_float=lambda x: round(float(x), 6))      # 파이썬 버전별 합산 오차를 없앤다
     (HERE / "results/supplement.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
