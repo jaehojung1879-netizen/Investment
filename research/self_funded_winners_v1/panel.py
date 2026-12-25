@@ -23,7 +23,11 @@ class Panel:
                  securities: pd.DataFrame | None = None, status: dict | None = None):
         if prices is None:
             prices = {}
-            for path in sorted((folder / "quarters").glob("price-*.parquet")):
+            bundle = folder / "prices.parquet"  # the committed extract: every security that ever ranked in the top 900
+            if bundle.exists():
+                for q, p in pd.read_parquet(bundle).groupby("quarter"):
+                    prices[q] = p.set_index("cusip")
+            for path in [] if prices else sorted((folder / "quarters").glob("price-*.parquet")):
                 if path.stem[6:] < FIRST:
                     continue
                 p = pd.read_parquet(path, columns=["cusip", "price", "issuer", "value", "valid", "holders"]).set_index("cusip")

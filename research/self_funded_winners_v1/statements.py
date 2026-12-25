@@ -197,6 +197,17 @@ def segments(values: list[float]) -> bool:
     return len(values) >= 3 and values[-1] > max(values[:-1]) and abs(sum(values[:-1]) / values[-1] - 1) < 0.01
 
 
+PARTIAL = re.compile(r"acquired|discontinued|reclassified|segment|return on|measured|subsidiaries of|held for|fair value|total assets:\s*\w", re.I)
+
+
+def clean_pair(values: list[float]) -> list[float] | None:
+    """Drop a percent, footnote or change column next to the total; None when the two years still differ twelvefold."""
+    values = without_percentages(values)
+    if len(values) >= 3 and values[1] <= 101 < values[0] / 12:
+        values = [values[0], *values[2:]]
+    return values if segments(values) or 1 / 12 < values[0] / values[1] < 12 else None
+
+
 def total_assets(lines: list[str], schedule: list[float] = ()) -> dict | None:
     """Preference: the pair printed both as total assets and as total liabilities and equity; the EX-27 figure; size."""
     found = []
@@ -209,12 +220,16 @@ def total_assets(lines: list[str], schedule: list[float] = ()) -> dict | None:
             continue
         label, values = joined(lines, i)
         values = [v for v in values if v > 0]
-        if len(values) < 2 or len(label.split()) > 22:
+        if len(values) < 2 or len(label.split()) > 22 or PARTIAL.search(label):
+            continue
+        printed = len(without_percentages(values))
+        values = clean_pair(values)
+        if values is None:
             continue
         above = " ".join(lines[max(0, i - 60): i]).lower()
         sheet = ("current assets" in above or "receivable" in above or "inventor" in above) + ("equipment" in above) + (len(values) == 2)
         size = max(values[0], values[-1]) * (unit_above(lines, i) or 1.0)
-        found.append((sheet > 0, size, -kind, -i, label, values, i, sheet))
+        found.append((sheet > 0, size, -kind, -i, label, values, i, sheet, printed))
     if not found:
         return None
     pairs = {side: {tuple(x[5][:2]) for x in found if x[2] == side} for side in (0, -1)}
@@ -225,9 +240,9 @@ def total_assets(lines: list[str], schedule: list[float] = ()) -> dict | None:
         scales = (unit,) if unit else (1.0, 1e3, 1e6)
         ends = (x[5][0], x[5][1]) if len(x[5]) == 2 or not newest_first(lines, x[6]) else (x[5][0],)
         stated = bool(schedule) and any(abs(v * k / max(schedule) - 1) < 0.01 for v in ends for k in scales)
-        return (not segments(x[5]), stated, tuple(x[5][:2]) in both, len(x[5]) == 2, *x[:4])
+        return (not segments(x[5]), stated, x[8] == len(x[5]) and tuple(x[5][:2]) in both, x[8] == 2, *x[:4])
 
-    _, _, _, _, label, values, i, sheet = max(found, key=rank)  # consolidated total exceeds any part of it
+    _, _, _, _, label, values, i, sheet, _ = max(found, key=rank)  # consolidated total exceeds any part of it
     if segments(values):  # business-segment columns: only the consolidated total of one year is stated
         return {"value": values[-1], "prior": None, "line": i, "score": 0, "unit": unit_above(lines, i), "source": f"{label} | {values}"}
     ordered = values if newest_first(lines, i) else values[::-1]
@@ -292,27 +307,50 @@ REV = re.compile(r"^\W*(?:consolidated |total |net |operating |sales and other |
                  r"(?:\s*\([^)]{0,40}\))?\W*$", re.I)
 
 
+# second pass, only when no plain revenue line is found: "Net patient service revenue", "Sales and service revenues", ...
+REV_WIDE = re.compile(r"^\W*(?!other\b)(?!.*\b(?:cost|costs|deferred|proceeds|gains?|loss(?:es)?|accrued|receivables?|expenses?|unearned|percent|yields?|segment|"
+                      r"intersegment|affiliates?|tax(?:es)?|increase[ds]?|decrease[ds]?|marketable|other income|per|unbilled|external|unconsolidated|assets|investments|securities|"
+                      r"equipment|property|marketing|selling|administrative|promotion|advertising|commissions)\b)"
+                      r"(?:[a-z&,/.\-]+ ){0,5}(?:sales|revenues?)(?: (?:and|from|under|net|other|of)(?: [a-z&,/.\-]+){0,4})?\W*$", re.I)
+
+
+def without_percentages(values: list[float]) -> list[float]:
+    """Drop the percent-of-sales column printed after every amount ("6,414,812 100.00 5,454,534 100.00")."""
+    if len(values) >= 4 and len(values) % 2 == 0 and all(0 < v <= 100.5 for v in values[1::2]) and values[1] >= 80 and min(values[::2]) > 100.5:
+        return values[::2]
+    return values
+
+
 def quarter_revenue(raw: str) -> dict | None:
     """Current-quarter and year-ago-quarter revenue from the first income statement of a 10-Q."""
     lines = to_lines(raw)
+    return _quarter_revenue(lines, REV) or _quarter_revenue(lines, REV_WIDE)
+
+
+def _quarter_revenue(lines: list[str], wording: re.Pattern) -> dict | None:
     best = None
     for i, line in enumerate(lines):
         if not re.search(r"sales|revenue", line, re.I):
             continue
         label, values = split_label(line)
-        if len(values) < 2 or len(values) > 6 or not REV.match(label) or min(values[:2]) <= 0:
+        values = without_percentages(values)
+        if len(values) < 2 or len(values) > 6 or not wording.match(label) or min(values[:2]) <= 0:
+            continue
+        if wording is REV_WIDE and (not 0.2 <= values[0] / values[1] <= 10 or values[1] in range(1990, 2015)):
             continue
         above = " ".join(lines[max(0, i - 40): i + 1]).lower()
         if not re.search(r"three|quarter|13 weeks|12 weeks|thirteen|twelve|months|weeks", above):
             continue
         total = bool(re.match(r"\W*(?:total|net sales|consolidated)", label, re.I))
         below = " ".join(lines[i: i + 45]).lower()
+        if re.search(r"doubtful|joint interest|accounts receivable", " ".join(lines[max(0, i - 4): i + 8]), re.I):
+            continue  # the make-up of receivables, not an income statement
         good = bool(re.search(r"cost|expenses", below)) and bool(re.search(r"income taxes|net (?:income|loss|earnings)", below))
         if not good:
             continue
         if best is None:
             best = (total, i, label, values)
-        elif total and not best[0] and i - best[1] < 12:
+        elif i - best[1] < 12 and (total and not best[0] or wording is REV_WIDE and values[0] > 1.05 * best[3][0]):
             best = (total, i, label, values)
         if best and i - best[1] > 12:
             break
@@ -330,14 +368,19 @@ def quarter_revenue(raw: str) -> dict | None:
 
 def annual_revenue(raw_documents: list[str]) -> dict | None:
     """Fiscal-year revenue and the year before from the income statement of an annual filing."""
+    documents = [to_lines(raw) for raw in raw_documents]
+    return _annual_revenue(documents, REV) or _annual_revenue(documents, REV_WIDE)
+
+
+def _annual_revenue(documents: list[list[str]], wording: re.Pattern) -> dict | None:
     best = None
-    for raw in raw_documents:
-        lines = to_lines(raw)
+    for lines in documents:
         for i, line in enumerate(lines):
             if not re.search(r"sales|revenue", line, re.I) or PROSE.search(line):
                 continue
             label, values = split_label(line)
-            if not 2 <= len(values) <= 4 or not REV.match(label) or min(values[:2]) <= 0:
+            values = without_percentages(values)
+            if not 2 <= len(values) <= 4 or not wording.match(label) or min(values[:2]) <= 0:
                 continue
             below = " ".join(lines[i: i + 60]).lower()
             score = bool(re.search(r"cost|expenses", below)) + bool(re.search(r"(?:before|provision for|for) (?:income )?taxes|income tax", below)) + \

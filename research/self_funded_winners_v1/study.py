@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import json
 import math
 import os
 from pathlib import Path
@@ -11,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from panel import QE, Panel
+from panel import QE, QQQ, SPY, Panel
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("SFW_CACHE", HERE / "cache"))
@@ -164,6 +165,11 @@ def distributions(path: Path) -> pd.Series:
     return d.set_index("exDate")["amount"].astype(float)
 
 
+def yahoo_dividends(path: Path) -> pd.Series:
+    events = json.loads(path.read_text())["chart"]["result"][0]["events"]["dividends"].values()
+    return pd.Series({pd.Timestamp(e["date"], unit="s").normalize(): float(e["amount"]) for e in events}).sort_index()
+
+
 def fund_returns(panel: Panel, cusips: tuple[str, ...], paid: pd.Series, first: pd.Timestamp | None = None) -> pd.Series:
     """13F price change of a fund plus the distributions that went ex in the quarter, over the opening price."""
     out = {}
@@ -243,3 +249,173 @@ def decide(x: dict) -> tuple[str, dict]:
     if x["selfMinusExternal"]["high"] < 0.03:
         return "REJECT", c
     return "INCONCLUSIVE", c
+
+
+# ---------------------------------------------------------------- the run
+def gap(a: pd.Series, b: pd.Series) -> dict:
+    j = pd.concat([a, b], axis=1, join="inner").dropna()
+    d = j.iloc[:, 0] - j.iloc[:, 1]
+    out = newey_west(d)
+    out["geometricGap"] = cagr(j.iloc[:, 0]) - cagr(j.iloc[:, 1])
+    if out["trackingErrorAnnual"]:
+        out["detectable80pct"] = detectable(out["trackingErrorAnnual"], out["n"] / 4)
+    return out
+
+
+def describe(r: pd.Series) -> dict:
+    return {"quarters": int(r.notna().sum()), "cagr": cagr(r), "arithmeticAnnual": float(4 * r.mean()), "volatilityAnnual": float(2 * r.std(ddof=1)),
+            "maxDrawdownQuarterly": drawdown(r)}
+
+
+def split_periods(r: pd.Series) -> dict[str, pd.Series]:
+    return {"first": r[r.index <= SPLIT_YEAR], "second": r[r.index > SPLIT_YEAR]}
+
+
+def sell_rule(panel: Panel, members: pd.DataFrame) -> pd.Series:
+    """Hold a self-funded winner until it stops being one: the current SELF list, equal weight, cost on traded weight."""
+    held: dict = {}
+    total, out = 1.0, {}
+    for t, m in members.groupby("formation"):
+        chosen = list(m.loc[m["group"] == "SELF", "cusip"])
+        keep = {c: v for c, v in held.items() if c in chosen}
+        fresh = [c for c in chosen if c not in keep]
+        cash = total - sum(keep.values())
+        target = dict(keep)
+        for c in fresh:
+            target[c] = cash / len(fresh)
+        if not fresh and keep:
+            target = {c: v + cash * v / sum(keep.values()) for c, v in keep.items()}
+        traded = sum(abs(target.get(c, 0) - held.get(c, 0)) for c in {*target, *held})
+        scale = 1 - COST * traded / total
+        value = {}
+        for c, v in target.items():
+            name, _, worth = panel.path(c, t, 1)[0]
+            value[name] = value.get(name, 0.0) + v * scale * worth
+        new = sum(value.values())
+        out[t + QE] = new / total - 1
+        held, total = value, new
+    return pd.Series(out)
+
+
+def technology(sic: str) -> bool:
+    code = int(sic) if str(sic).isdigit() else 0
+    return 3570 <= code <= 3579 or 3660 <= code <= 3679 or 7370 <= code <= 7379
+
+
+def attribution(panel: Panel, members: pd.DataFrame) -> dict:
+    """Mean cross-sectional slope of the four-quarter return on SELF, with and without the usual explanations."""
+    rows = []
+    for t, m in members[members["group"].isin(["SELF", "EXTERNAL"])].groupby("formation"):
+        for r in m.itertuples():
+            path = panel.path(r.cusip, t, HOLD)
+            if len([q for q in panel.quarters if q > t]) >= HOLD:
+                rows.append((t, r.group == "SELF", math.log(r.value), r.momentum, r.profit, str(r.sic)[:2], path[-1][2] - 1))
+    d = pd.DataFrame(rows, columns=["t", "self", "size", "momentum", "profit", "sector", "ret"])
+    out = {}
+    for name, controls in {"none": [], "size": ["size"], "momentum": ["momentum"], "profit": ["profit"], "sector": ["sector"],
+                           "all": ["size", "momentum", "profit", "sector"]}.items():
+        slopes = []
+        for _, g in d.groupby("t"):
+            g = g.dropna(subset=[c for c in controls if c != "sector"])
+            x = [np.ones(len(g)), g["self"].astype(float)]
+            x += [g[c].rank(pct=True) for c in controls if c != "sector"]
+            x = np.column_stack(x)
+            if "sector" in controls:
+                dummies = pd.get_dummies(g["sector"], drop_first=True).to_numpy(float)
+                x = np.column_stack([x, dummies])
+            if len(g) > x.shape[1] + 5:
+                slopes.append(np.linalg.lstsq(x, g["ret"].to_numpy(float), rcond=None)[0][1])
+        s = newey_west(slopes)
+        out[name] = {"annual": s["annual"] / 4 if s["annual"] is not None else None, "t": s["t"], "n": s["n"]}
+    return out
+
+
+def overheating(panel: Panel, members: pd.DataFrame) -> list[dict]:
+    out = []
+    for t, m in members[members["sic"].map(technology)].groupby("formation"):
+        names = list(m["cusip"])
+        if len(names) < 5 or t + HOLD * QE not in panel.price:
+            continue
+        r, _ = buy_and_hold(panel, names, t, HOLD, cost=0.0)
+        out.append({"formation": str(t.date()), "names": len(names), "medianFinancing": None if m["xfin"].dropna().empty else float(m["xfin"].median()),
+                    "next4qReturn": float((1 + r).prod() - 1), "next4qMaxDrawdown": drawdown(r)})
+    return out
+
+
+def evaluate(panel: Panel, members: pd.DataFrame, spy: pd.Series, qqq: pd.Series, secondary: bool = True) -> tuple[dict, pd.DataFrame]:
+    """`secondary=False`: revenue acceleration missed its data bar, so rungs C and D are not computed at all."""
+    main, contribution = run(panel, members, ("A", "B", "C", "D", "EXTERNAL", "UNCLASSIFIED") if secondary else ("A", "B", "EXTERNAL", "UNCLASSIFIED"))
+    two = ("A", "B", "EXTERNAL")
+    first = {"selfMinusExternal": gap(main["B"], main["EXTERNAL"]), "selfMinusSpy": gap(main["B"], spy), "selfMinusAll": gap(main["B"], main["A"])}
+    periods = {k: {"selfMinusExternal": gap(split_periods(main["B"])[k], split_periods(main["EXTERNAL"])[k])["annual"],
+                   "selfMinusSpy": gap(split_periods(main["B"])[k], split_periods(spy)[k])["annual"]} for k in ("first", "second")}
+    ranked = sorted(contribution["B"].items(), key=lambda x: (-x[1], x[0]))[:10]
+    without, _ = run(panel, members, ("B",), drop=frozenset(c for c, _ in ranked))
+    delayed, _ = run(panel, members, ("B",), delay=1)
+    unknown = {}
+    for u in (0.0, -1.0):
+        r, _ = run(panel, members, ("B", "EXTERNAL"), unknown=u)
+        unknown[str(u)] = gap(r["B"], r["EXTERNAL"])["annual"]
+    broad = members.assign(group=members.groupby("formation", group_keys=False)[["broad"]].apply(lambda g: label(g, "broad")))
+    b, _ = run(panel, broad, ("B", "EXTERNAL"))
+    x = first | {"periods": periods, "top10": [{"cusip": c, "contribution": v} for c, v in ranked], "withoutTop10MinusSpy": gap(without["B"], spy)["annual"],
+                 "delayedMinusSpy": gap(delayed["B"], spy)["annual"], "unknownSensitivity": unknown,
+                 "broadSplit": gap(b["B"], b["EXTERNAL"])["annual"], "broadSplitDetail": gap(b["B"], b["EXTERNAL"])}
+    verdict, conditions = decide(x)
+    lead, picks = leader3(panel)
+    early = {"leader3": split_periods(lead)["first"], "spy": split_periods(spy)["first"], "qqq": split_periods(qqq)["first"]}
+    early["spy"] = early["spy"].reindex(early["leader3"].index)
+    lead_result = {k: describe(v) for k, v in early.items()} | {"recovery": recovery(early["leader3"]), "firstReturnQuarter": str(early["leader3"].index[0].date())}
+    lead_result["later"] = {"leader3": describe(split_periods(lead)["second"]), "spy": describe(split_periods(spy)["second"]), "qqq": describe(split_periods(qqq)["second"])}
+    lead_result["verdict"] = ("LEADER3_REJECT" if lead_result["leader3"]["cagr"] < lead_result["spy"]["cagr"] or lead_result["leader3"]["maxDrawdownQuarterly"] < -0.60
+                              else "LEADER3_NOT_REJECTED")
+    lead_result["picks"] = {str(t.date()): [f"{c} {panel.issuer[t].get(c, '').strip()}" for c in v] for t, v in picks.items()}
+    ladder = {k: describe(main[k]) | {"minusSpy": gap(main[k], spy)} for k in main} | {"SPY": describe(spy), "QQQ": describe(qqq)}
+    auxiliary = {"ladderSteps": {f"{a}-{b_}": gap(main[a], main[b_]) for a, b_ in (("B", "A"), ("C", "A"), ("D", "A"), ("D", "B"), ("D", "C")) if a in main and b_ in main}}
+    sold = sell_rule(panel, members)
+    auxiliary["sellRule"] = {"untilStatusChange": describe(sold), "fixedYear": describe(main["B"].reindex(sold.index)), "difference": gap(sold, main["B"])}
+    tech = members[members["sic"].map(technology)]
+    for name, kw in {"technologyOnly": {"members": tech}, "valueWeighted": {"value_weight": True}, "hold8": {"periods": 8}, "hold12": {"periods": 12}}.items():
+        r, _ = run(panel, kw.pop("members", members), two, **kw)
+        auxiliary[name] = {"selfMinusExternal": gap(r["B"], r["EXTERNAL"]), "selfMinusSpy": gap(r["B"], spy)}
+    auxiliary["attributionFourQuarterReturn"] = attribution(panel, members)
+    auxiliary["technologyOverheating"] = overheating(panel, members)
+    auxiliary["decomposition"] = {"selfVsSpy": decompose(main["B"], spy), "selfVsExternal": decompose(main["B"], main["EXTERNAL"]), "allVsSpy": decompose(main["A"], spy)}
+    table = pd.DataFrame(main | {"SPY": spy, "QQQ": qqq, "LEADER3": lead}).rename(columns={"EXTERNAL": "EXTERNAL_WINNERS"})
+    table = table[table["A"].notna() | table["LEADER3"].notna()]
+    return {"verdict": verdict, "conditions": conditions, "secondaryHypothesis": "MEASURED" if secondary else "DATA_BLOCKED", "primary": x, "ladder": ladder, "leader3": lead_result, "auxiliary": auxiliary}, table
+
+
+def later_returns(panel: Panel, members: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    for r in members.itertuples():
+        path = panel.path(r.cusip, r.formation, HOLD)
+        worth, cells = 1.0, {}
+        for i, (_, _, w) in enumerate(path):
+            cells[f"r{i + 1}"] = round(w / worth - 1, 6) if worth else None
+            worth = w
+        ends = [s[4:] for _, s, _ in path if s.startswith("END")]
+        rows.append(cells | {"termination": ends[0] if ends else ""})
+    return pd.DataFrame(rows, index=members.index)
+
+
+def main() -> None:
+    commit = os.environ["PROTOCOL_COMMIT"]  # the rules must have been committed before this runs
+    gates = json.loads((HERE / "results" / "gates.json").read_text())
+    if not gates["allPassed"]:
+        raise SystemExit("DATA_BLOCKED: a data gate failed, no portfolio outcome is computed")
+    panel = Panel()
+    members = pd.read_parquet(ROOT / "members.parquet")
+    spy = fund_returns(panel, (SPY,), distributions(ROOT / "aux" / "ssga_spy.csv"))
+    qqq = fund_returns(panel, QQQ, yahoo_dividends(ROOT / "aux" / "yahoo_QQQ.json"), pd.Timestamp("1999-03-31"))
+    first = members["formation"].min()
+    result, table = evaluate(panel, members, spy[spy.index > first], qqq[qqq.index > first], gates["secondary"]["allPassed"])
+    result["protocolCommit"] = commit
+    folder = HERE / "results"
+    (folder / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=1, default=float) + "\n")
+    table.round(8).to_csv(folder / "quarterly_returns.csv", index_label="quarter")
+    print(json.dumps({"verdict": result["verdict"], "conditions": result["conditions"]}))
+
+
+if __name__ == "__main__":
+    main()

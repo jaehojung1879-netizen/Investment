@@ -17,8 +17,8 @@ FUND = re.compile(r"\b(?:ISHARES?|I ?SHARES|SPDRS?|SPYDERS?|VANGUARD|POWERSHARES
                   r"BARCLAYS (?:BK|BANK|GBL)|STREETTRACKS|STREET ?TRACKS|SPROTT PHYS|MIDCAP SPDR|SP(?:DR)? S&P|S&P ?(?:500|400|DEP)|EXCHANGE.TRADED|"
                   r"GRAYSCALE|FIDELITY (?:COVINGTON|MERRIMACK|WISE)|FIDELITY SELECT|PACER FDS|EA SERIES|WORLD GOLD TR|GOLD TR|BITCOIN|ETHEREUM|"
                   r"VAN ?ECK|FLEXSHARES|FRANKLIN TEMPLETON ETF|GOLDMAN SACHS ETF|AMERICAN CENTY ETF|CAPITAL GROUP|BLACKROCK ETF|XTRACKERS|"
-                  r"CLOSED END|INCOME FD|MUN(?:I|ICIPAL)? .*FD|FDS?|FUNDS?)\b", re.I)
-FIN_NAME = re.compile(r"\b(?:BANK|BANC\w*|BANCORP|BK|FINL|FINANCIAL|FINANCE|INS|INSURANCE|ASSURANCE|REIT|RLTY|REALTY|PPTYS?|PROPERTIES|PROPERTY|"
+                  r"DETROIT STR TR|POWERSHS|FIRST TR VALUE|CLOSED END|INCOME FD|MUN(?:I|ICIPAL)? .*FD|FDS?|FUNDS?)\b", re.I)
+FIN_NAME = re.compile(r"\b(?:FIRST TENN|AMERICAN CAP LTD|ALLIED CAP|KNIGHT.TRIMARK|BANK|BANC\w*|BANCORP|BK|FINL|FINANCIAL|FINANCE|INS|INSURANCE|ASSURANCE|REIT|RLTY|REALTY|PPTYS?|PROPERTIES|PROPERTY|"
                       r"TRUST|MTG|MORTGAGE|CAPITAL|SVGS|SAVINGS|REINS\w*|RE GROUP)\b", re.I)
 
 
@@ -83,6 +83,11 @@ def resolve(large: pd.DataFrame, votes: pd.DataFrame, flat: pd.DataFrame) -> pd.
     return pd.DataFrame(out, columns=["cusip", "issuer", "ciks", "sic", "how"])
 
 
+RECEIPT = re.compile(
+    r"\bA\.?D\.?[RS]S?\b|\bAMER(?:ICAN|N)? DEP|\bDEP(?:OSITARY|OSTRY)? (?:SH|RCPT|RECEIPT)|\b(?:SPON|SPONSORED|SPN) (?:ADR|GDR|GLB)|\bG\.?D\.?R\b",
+    re.I)
+
+
 def main(top: int = 900) -> None:
     flat = flat_profiles(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT)
     votes = pd.read_parquet(ROOT / "cusip_votes.parquet")
@@ -98,7 +103,9 @@ def main(top: int = 900) -> None:
     sic = pd.to_numeric(got["sic"], errors="coerce").fillna(0)
     label = got["issuer"].map(lambda s: re.sub(r"^\W*D\s+", "", s or ""))
     got["fund"] = label.str.contains(FUND) & ~sic.between(100, 5999) & ~sic.between(7000, 8999) & ~sic.between(6000, 6411) | sic.isin([6221, 6722, 6726])
-    got["depositary"] = got["adr"] > 0.5
+    # most tables omit the ADR mark, so the printed title counts too: a receipt when most quarters' usual title says so
+    titled = seen.assign(x=seen["issuer"].fillna("").str.contains(RECEIPT)).groupby("cusip")["x"].mean()
+    got["depositary"] = (got["adr"] > 0.5) | (got["cusip"].map(titled) > 0.5)
     got["financial"] = sic.between(6000, 6799) | ((sic == 0) & label.str.contains(FIN_NAME))
     got.to_parquet(ROOT / "securities.parquet")
     print(got["how"].value_counts().to_dict(), "fund", int(got["fund"].sum()), "adr", int(got["depositary"].sum()), "fin", int(got["financial"].sum()), len(got))

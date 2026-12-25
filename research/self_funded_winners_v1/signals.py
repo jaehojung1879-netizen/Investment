@@ -31,34 +31,31 @@ def rates(fin: float | None, assets: float | None, prior: float | None, income: 
 
 def xbrl_annual(facts: pd.DataFrame) -> pd.DataFrame:
     """One row per annual filing from its own XBRL facts (the values as filed that day, prior-year column included)."""
-    f = facts[facts["form"].isin(ANNUAL)]
+    f = facts[facts["form"].isin(ANNUAL) & facts["item"].isin(FINANCING + ASSETS + INCOME)]
     days = (f["end"] - f["start"]).dt.days
-    flow = f[days.between(300, 400) | ((f["form"] == "10-KT") & days.between(60, 400))]
+    flow = f[f["item"].isin(FINANCING + INCOME) & (days.between(300, 400) | ((f["form"] == "10-KT") & days.between(60, 400)))]
+    levels: dict = {}
+    for r in f[f["item"].isin(ASSETS)].sort_values("item", ascending=False).itertuples():
+        levels.setdefault((r.cik, r.accn), {})[r.end] = float(r.val)  # "Assets" is written last and wins
+    filings: dict = {}
+    for r in flow.itertuples():
+        filings.setdefault((r.cik, r.accn), {"form": r.form, "filed": r.filed, "rows": []})["rows"].append((r.item, r.end, r.start, float(r.val)))
     out = []
-    levels = f[f["item"].isin(ASSETS)]
-    for (cik, accn), g in flow[flow["item"].isin(FINANCING + INCOME)].groupby(["cik", "accn"]):
+    for (cik, accn), g in filings.items():
         fin = None
         for item in FINANCING:
-            x = g[g["item"] == item]
-            if len(x):
-                r = x.loc[x["end"].idxmax()]
-                fin, end, start = float(r["val"]), r["end"], r["start"]
+            x = [r for r in g["rows"] if r[0] == item]
+            if x:
+                _, end, start, fin = max(x, key=lambda r: r[1])
                 break
         if fin is None:
             continue
-        ni = None
-        for item in INCOME:
-            x = g[(g["item"] == item) & (g["end"] == end)]
-            if len(x):
-                ni = float(x.iloc[0]["val"])
-                break
-        a = levels[(levels["cik"] == cik) & (levels["accn"] == accn)]
-        now = a[a["end"] == end]
-        then = a[(a["end"] - start).abs() <= pd.Timedelta(days=10)]
-        assets = float(now.sort_values("item").iloc[0]["val"]) if len(now) else None
-        prior = float(then.sort_values("item").iloc[0]["val"]) if len(then) else None
+        ni = next((r[3] for item in INCOME for r in g["rows"] if r[0] == item and r[1] == end), None)
+        level = levels.get((cik, accn), {})
+        assets = level.get(end)
+        prior = next((v for d, v in level.items() if abs((d - start).days) <= 10), None)
         xfin, broad = rates(fin, assets, prior, ni)
-        out.append((cik, accn, g["form"].iloc[0], g["filed"].iloc[0], end, xfin, broad, fin, assets, prior, ni, "XBRL", ""))
+        out.append((cik, accn, g["form"], g["filed"], end, xfin, broad, fin, assets, prior, ni, "XBRL", ""))
     return pd.DataFrame(out, columns=COLUMNS)
 
 
@@ -101,26 +98,23 @@ def text_annual(text: pd.DataFrame) -> pd.DataFrame:
 
 
 def xbrl_quarters(facts: pd.DataFrame) -> pd.DataFrame:
-    """Quarterly revenue pairs (quarter, same quarter a year earlier) as printed in each filing; Q4 = year minus nine months."""
-    f = facts[facts["item"].isin(REVENUE) & facts["form"].isin(ANNUAL | INTERIM)].copy()
-    f["days"] = (f["end"] - f["start"]).dt.days
-    f["rank"] = f["item"].map({k: i for i, k in enumerate(REVENUE)})
+    """Quarterly revenue pairs (quarter, same quarter a year earlier) as printed in each filing; annual pairs give Q4."""
+    f = facts[facts["item"].isin(REVENUE) & facts["form"].isin(ANNUAL | INTERIM)]
+    rank = {k: i for i, k in enumerate(REVENUE)}
+    filings: dict = {}
+    for cik, accn, form, filed, item, end, days, val in zip(f["cik"], f["accn"], f["form"], f["filed"], f["item"], f["end"],
+                                                            (f["end"] - f["start"]).dt.days, f["val"]):
+        filings.setdefault((cik, accn), (form, filed, []))[2].append((rank[item], end, days, float(val)))
     out = []
-    for (cik, accn), g in f.groupby(["cik", "accn"]):
-        form, filed = g["form"].iloc[0], g["filed"].iloc[0]
-        latest = g["end"].max()
-        for span, low, high in (("Q", 75, 105), ("9M", 255, 290), ("FY", 340, 380)):
-            if (span == "FY") != (form in ANNUAL) and span != "Q":
-                continue
-            now = g[(g["end"] == latest) & g["days"].between(low, high)]
-            if form in ANNUAL and span == "Q" or now.empty:
-                continue
-            for item in now.sort_values(["rank"]).drop_duplicates("item")["item"]:
-                cur = now[now["item"] == item].iloc[0]
-                old = g[(g["item"] == item) & g["days"].between(low, high) & ((latest - g["end"]).dt.days.between(350, 380))]
-                if len(old) and float(old.iloc[0]["val"]) > 0 and float(cur["val"]) > 0:
-                    out.append((cik, accn, filed, latest, span, float(cur["val"]), float(old.iloc[0]["val"])))
-                    break
+    for (cik, accn), (form, filed, rows) in filings.items():
+        span, low, high = ("FY", 340, 380) if form in ANNUAL else ("Q", 75, 120)  # grocers and restaurants close a 16-week first quarter
+        latest = max(r[1] for r in rows)
+        fits = [r for r in rows if low <= r[2] <= high]
+        for item, _, _, cur in sorted(r for r in fits if r[1] == latest):
+            old = [r[3] for r in fits if r[0] == item and 350 <= (latest - r[1]).days <= 380]
+            if old and old[0] > 0 and cur > 0:
+                out.append((cik, accn, filed, latest, span, cur, old[0]))
+                break
     return pd.DataFrame(out, columns=["cik", "accession", "filed", "end", "span", "cur", "prior"])
 
 
@@ -135,14 +129,44 @@ def text_quarters(text: pd.DataFrame) -> pd.DataFrame:
                          "cur": t["rev_cur"].astype(float) * unit, "prior": t["rev_prior"].astype(float) * unit}).dropna(subset=["end"])
 
 
+def interim(rows: pd.DataFrame) -> dict:
+    """10-Q pairs by period end, with two reading faults undone: a repeated period label and year-to-date columns.
+
+    A 10-Q filed more than 80 days after its stated period end, when another 10-Q already states that end, is moved to
+    the next quarter end. Three 10-Qs in a row whose figures grow like Q1, half year, nine months in both columns are
+    year-to-date and are differenced.
+    """
+    got: dict = {}
+    for x in rows[rows["span"] == "Q"].sort_values("filed").itertuples():
+        end = x.end
+        if (x.filed - end).days > 80 and any(abs((end - q).days) <= 10 and got[q][2] != x.accession for q in got):
+            end = end + pd.offsets.MonthEnd(3)
+            if not 10 <= (x.filed - end).days <= 80:
+                continue
+        got[end] = (x.cur, x.prior, x.accession)
+    ends = sorted(got)
+    follows = {q: next((p for p in ends if 70 <= (p - q).days <= 115), None) for q in ends}
+    grows = lambda p, q, low, high: all(low <= got[p][i] / got[q][i] <= high for i in (0, 1))  # noqa: E731
+    out, habit = dict(got), False
+    for q in ends:
+        half = follows[q]
+        nine = follows.get(half)
+        whole = half and nine and grows(half, q, 1.6, 2.7) and grows(nine, q, 2.3, 4.5) and grows(nine, half, 1.25, 1.9)
+        early = half and not nine and habit and grows(half, q, 1.6, 2.7)
+        if whole or early:
+            habit = True
+            out[half] = (got[half][0] - got[q][0], got[half][1] - got[q][1], got[half][2])
+            if whole:
+                out[nine] = (got[nine][0] - got[half][0], got[nine][1] - got[half][1], got[nine][2])
+    return out
+
+
 def acceleration(rows: pd.DataFrame, t: pd.Timestamp) -> tuple[float | None, str]:
     """Latest quarter's year-over-year growth minus the mean of the four quarters before it, from filings on file at t."""
     r = rows[rows["filed"] <= t]
     if r.empty:
         return None, ""
-    quarter: dict = {}
-    for x in r[r["span"] == "Q"].sort_values("filed").itertuples():
-        quarter[x.end] = (x.cur, x.prior, x.accession)
+    quarter = interim(r)
     for x in r[r["span"] == "FY"].sort_values("filed").itertuples():
         inside = [q for q in quarter if 60 <= (x.end - q).days <= 300]
         if len(inside) == 3:
@@ -153,13 +177,21 @@ def acceleration(rows: pd.DataFrame, t: pd.Timestamp) -> tuple[float | None, str
     if not ends or (t - ends[-1]).days > MAX_QUARTER_AGE:
         return None, ""
     last = ends[-1]
-    growth = {q: quarter[q][0] / quarter[q][1] - 1 for q in ends}
+    growth = {q: quarter[q][0] / quarter[q][1] - 1 for q in ends if quarter[q][1] > 0}
+    for later in ends:  # a year-ago quarter without its own filing: later filing's prior column over the year before's figure
+        for early in ends:
+            if 700 <= (later - early).days <= 760 and quarter[early][0] > 0 and quarter[later][1] > 0:
+                middle = early + (later - early) / 2
+                if not any(abs((middle - q).days) <= 20 for q in growth):
+                    growth[middle] = quarter[later][1] / quarter[early][0] - 1
+    if last not in growth:
+        return None, ""
     before = []
     for step in range(1, 5):
-        match = [q for q in ends if abs((last - q).days - 91.3 * step) <= 25]
+        match = sorted((abs((last - q).days - 91.3 * step), q) for q in growth if abs((last - q).days - 91.3 * step) <= 35)
         if not match:
             return None, ""
-        before.append(growth[match[0]])
+        before.append(growth[match[0][1]])
     return growth[last] - sum(before) / 4, quarter[last][2]
 
 
@@ -170,7 +202,7 @@ class Signals:
         self.ciks = sec["ciks"].fillna("").to_dict()
 
     def at(self, cusip: str, t: pd.Timestamp) -> dict:
-        got = {"xfin": None, "broad": None, "accel": None, "accession": "", "filed": None, "source": "", "cik": ""}
+        got = {"xfin": None, "broad": None, "accel": None, "profit": None, "accession": "", "filed": None, "source": "", "cik": ""}
         for cik in (self.ciks.get(cusip) or "").split(";"):
             g = self.annual.get(cik)
             if g is None:
@@ -184,6 +216,7 @@ class Signals:
                 continue
             r = r.sort_values(["source", "filed"]).iloc[-1]  # XBRL sorts after TEXT
             got |= {"xfin": r["xfin"], "accession": r["accession"], "filed": r["filed"], "source": r["source"], "cik": cik,
+                    "profit": r["income"] / r["assets"] if pd.notna(r["income"]) and r["assets"] else None,
                     "broad": r["broad"] if pd.notna(r["broad"]) else None}
             break
         for cik in dict.fromkeys([got["cik"], *(self.ciks.get(cusip) or "").split(";")]):

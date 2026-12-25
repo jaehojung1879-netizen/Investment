@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import multiprocessing as mp
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -19,6 +20,8 @@ from statements import annual, annual_revenue, quarter_revenue
 
 ROOT = Path(os.environ["SFW_CACHE"])
 SRC, OUT = ROOT / "feed" / "fin", ROOT / "statements"
+QUARTERLY_COVER = re.compile(r"form\s+10-?q\b", re.I)
+ANNUAL_COVER = re.compile(r"form\s+10-?k|annual\s+report\s+pursuant", re.I)
 ANNUAL = {"10-K", "10-K405", "10-KT", "10-KT405"}
 
 
@@ -42,7 +45,10 @@ def one(job: tuple[str, frozenset]) -> int:
         base = {"accession": accession, "ciks": ";".join(dict.fromkeys([h["cik"], *(h["ciks"] or [])])), "form": h["form"], "filed": h["filed"],
                 "period": h["period"], "name": h["name"]}
         try:
-            if h["form"] in ANNUAL:
+            cover = re.sub(r"<[^>]+>|&nbsp;|&#160;", " ", docs[0]["text"][:12000])[:4000]
+            if h["form"] in ANNUAL and QUARTERLY_COVER.search(cover) and not ANNUAL_COVER.search(cover):
+                base["error"] = "a 10-Q filed under an annual form type"
+            elif h["form"] in ANNUAL:
                 texts = [d["text"] for d in docs if not d["doc"].startswith("EX-27")]
                 got = annual([d["text"] for d in docs])
                 rev = annual_revenue(texts)

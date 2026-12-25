@@ -18,7 +18,7 @@ import study  # noqa: E402
 from panel import QE, Panel  # noqa: E402
 from parse_13f import check_digit, parse_filing  # noqa: E402
 from prices import resolve  # noqa: E402
-from signals import acceleration, rates  # noqa: E402
+from signals import acceleration, interim, rates  # noqa: E402
 
 Q = list(pd.date_range("2000-03-31", periods=14, freq="QE"))
 
@@ -198,3 +198,65 @@ def test_acceleration_reads_only_filings_on_file():
     assert value == pytest.approx(0.30 - 0.10) and accession == "a4"
     assert acceleration(rows, pd.Timestamp("2000-12-31"))[0] is None
     assert QE.n == 1
+
+
+def synthetic_study():
+    rng = np.random.default_rng(3)
+    names = [f"N{i:02d}" for i in range(40)]
+    walk = np.exp(np.cumsum(rng.normal(0.01, 0.1, (40, len(Q))), axis=1)) * 20
+    w = world({n: list(walk[i]) for i, n in enumerate(names)} | {study.SPY: list(20 * 1.01 ** np.arange(len(Q)))})
+    rows = []
+    for t in Q[4:-1]:
+        m = w.winners(t, share=0.5)
+        m["xfin"] = [None if c == "N00" else float(int(c[1:]) * 37 % 97 if c[1:].isdigit() else 5) / 100 for c in m["cusip"]]
+        m["broad"], m["accel"], m["profit"], m["sic"], m["formation"] = m["xfin"], rng.normal(size=len(m)), 0.1, "3570", t
+        m["group"] = study.label(m)
+        rows.append(m)
+    return w, pd.concat(rows, ignore_index=True).astype({"xfin": float, "broad": float})
+
+
+def test_evaluation_runs_end_to_end_and_is_repeatable(monkeypatch):
+    monkeypatch.setattr(study, "SPLIT_YEAR", Q[9])
+    monkeypatch.setattr(study, "newey_west", lambda x, lags=1, real=study.newey_west: real(list(x) * 3, lags))  # short synthetic sample
+    w, members = synthetic_study()
+    spy = study.fund_returns(w, (study.SPY,), pd.Series(dtype=float, index=pd.DatetimeIndex([])))
+    assert spy.iloc[0] == pytest.approx(0.01)
+    first, table = study.evaluate(w, members, spy[spy.index > Q[4]], spy[spy.index > Q[4]])
+    second, _ = study.evaluate(w, members, spy[spy.index > Q[4]], spy[spy.index > Q[4]])
+    assert first["verdict"] in {"ADOPT_CANDIDATE", "REJECT", "INCONCLUSIVE"} and first["primary"] == second["primary"]
+    assert table.index[0] == Q[5] and set(first["conditions"]) == set("12345678")
+    assert len(study.later_returns(w, members)) == len(members)
+
+
+def test_group_a_equals_a_direct_calculation():
+    w, members = synthetic_study()
+    got, _ = study.run(w, members, ("A",), cost=0.0)
+    direct = []
+    for t, m in members.groupby("formation"):
+        if t < Q[5] <= t + 4 * QE:
+            direct.append(np.mean([w.price[Q[5]][c] / w.price[t][c] - 1 for c in m["cusip"]]))
+    assert got["A"][Q[5]] == pytest.approx(np.mean(direct))
+
+
+def test_year_to_date_columns_are_differenced():
+    ends = pd.to_datetime(["2000-03-31", "2000-06-30", "2000-09-30", "2001-03-31", "2001-06-30"])
+    rows = pd.DataFrame({"accession": list("abcde"), "filed": ends + pd.Timedelta(days=40), "end": ends, "span": "Q",
+                         "cur": [110.0, 230, 360, 130, 270], "prior": [100.0, 200, 300, 110, 230]})
+    got = interim(rows)
+    assert got[ends[1]][:2] == (120, 100) and got[ends[2]][:2] == (130, 100) and got[ends[4]][:2] == (140, 120)
+
+
+def test_repeated_period_label_moves_to_the_next_quarter():
+    rows = pd.DataFrame({"accession": ["a", "b"], "filed": pd.to_datetime(["2002-04-12", "2002-07-12"]),
+                         "end": pd.to_datetime(["2002-02-28", "2002-02-28"]), "span": "Q", "cur": [1.0, 2.0], "prior": [1.0, 1.0]})
+    assert sorted(interim(rows)) == [pd.Timestamp("2002-02-28"), pd.Timestamp("2002-05-31")]
+
+
+def test_percent_and_footnote_columns_are_not_the_prior_year():
+    assert statements.clean_pair([5219277.0, 100.0, 4434954.0, 100.0]) == [5219277.0, 4434954.0]
+    assert statements.clean_pair([4098.0, 13.0, 3633.0, 2992.0]) == [4098.0, 3633.0, 2992.0]
+    assert statements.clean_pair([1008.0, 20509.0]) is None
+
+
+def test_selling_expense_is_not_revenue():
+    assert statements.REV_WIDE.match("Net patient service revenue") and not statements.REV_WIDE.match("Sales and marketing")
