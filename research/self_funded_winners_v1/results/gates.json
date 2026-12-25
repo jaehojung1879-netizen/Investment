@@ -1,0 +1,406 @@
+{
+ "writtenAt": "2026-12-25",
+ "portfolioOutcomesComputed": false,
+ "allPassed": false,
+ "failed": [
+  "stage1.pinnedPrices: WorldCom 2002-12-31, 0.1386 against 0.15"
+ ],
+ "stage1": {
+  "pinnedPrices": {
+   "threshold": "every one of 16 within 1%",
+   "passed": 15,
+   "of": 16,
+   "pass": false,
+   "detail": [
+    {
+     "quarter": "1999-12-31",
+     "cusip": "17275R102",
+     "issuer": "CISCO SYSTEMS                  COM",
+     "brief": 107.13,
+     "measured": 107.12499907397118,
+     "holders": 957,
+     "valid": true,
+     "pass": true
+    },
+    {
+     "quarter": "1999-12-31",
+     "cusip": "594918104",
+     "issuer": "MICROSOFT CORP                 COM",
+     "brief": 116.75,
+     "measured": 116.7499998616692,
+     "holders": 934,
+     "valid": true,
+     "pass": true
+    },
+    {
+     "quarter": "1999-12-31",
+     "cusip": "458140100",
+     "issuer": "INTEL CORP                     COM",
+     "brief": 82.31,
+     "measured": 82.3125,
+     "holders": 973,
+     "valid": true,
+     "pass": true
+    },
+    {
+     "quarter": "1999-12-31",
+     "cusip": "293561106",
+     "issuer": "ENRON CORP                     COM",
+     "brief": 44.38,
+     "measured": 44.375,
+     "holders": 496,
+     "valid": true,
+     "pass": true
+    },
+    {
+     "quarter": "2000-12-31",
+     "cusip": "17275R102",
+     "issuer": "CISCO SYSTEMS                  COM",
+     "brief": 38.25,
+     "measured": 38.25,
+     "holders": 1013,
+     "valid": true,
+     "pass": true
+    },
+    {
+     "quarter": "2000-12-31",
+     "cusip": "293561106",
+     "issuer": "ENRON CORP                     COM",
+     "brief": 83.13,
+     "measured": 83.125,
+     "holders": 641,
+     "valid": true,
+     "pass": true
+    },
+    {
+     "quarter": "2000-12-31",
+     "cusip": "98157D106",
+     "issuer": "WORLDCOM INC                   COM",
+     "brief": 14.06,
+     "measured": 14.06247726222476,
+     "holders": 692,
+     "valid": true,
+     "pass": true
+    },
+    {
+     "quarter": "2000-12-31",
+     "cusip": "656568102",
+     "issuer": "NORTEL NETWORKS CORP           COM",
+     "brief": 32.06,
+     "measured": 32.06249982883683,
+     "holders": 582,
+     "valid": true,
+     "pass": true
+    },
+    {
+     "quarter": "2002-12-31",
+     "cusip": "17275R102",
+     "issuer": "CISCO SYS INC                  COM",
+     "brief": 13.1,
+     "measured": 13.0999999986867,
+     "holders": 961,
+     "valid": true,
+     "pass": true
+    },
+    {
+     "quarter": "2002-12-31",
+     "cusip": "98157D106",
+     "issuer": "MCI WORLDCOM INC               COMMON STOCK",
+     "brief": 0.15,
+     "measured": 0.13861001360191721,
+     "holders": 9,
+     "valid": false,
+     "pass": false
+    },
+    {
+     "quarter": "2002-12-31",
+     "cusip": "524908100",
+     "issuer": "LEHMAN BROS HLDGS INC          COM",
+     "brief": 53.29,
+     "measured": 53.29,
+     "holders": 340,
+     "valid": true,
+     "pass": true
+    },
+    {
+     "quarter": "2007-12-31",
+     "cusip": "037833100",
+     "issuer": "APPLE INC                      COM",
+     "brief": 198.07,
+     "measured": 198.07999999999998,
+     "holders": 954,
+     "valid": true,
+     "pass": true
+    },
+    {
+     "quarter": "2007-12-31",
+     "cusip": "524908100",
+     "issuer": "LEHMAN BROS HLDGS INC          COM",
+     "brief": 65.44,
+     "measured": 65.4399912008673,
+     "holders": 470,
+     "valid": true,
+     "pass": true
+    },
+    {
+     "quarter": "2007-12-31",
+     "cusip": "172967101",
+     "issuer": "CITIGROUP INC                  COM",
+     "brief": 29.44,
+     "measured": 29.439996798348208,
+     "holders": 1183,
+     "valid": true,
+     "pass": true
+    },
+    {
+     "quarter": "2008-12-31",
+     "cusip": "172967101",
+     "issuer": "CITIGROUP INC                  COM",
+     "brief": 6.71,
+     "measured": 6.710004521087645,
+     "holders": 705,
+     "valid": true,
+     "pass": true
+    },
+    {
+     "quarter": "2008-12-31",
+     "cusip": "037833100",
+     "issuer": "APPLE INC                      COM",
+     "brief": 85.35,
+     "measured": 85.35,
+     "holders": 905,
+     "valid": true,
+     "pass": true
+    }
+   ]
+  },
+  "nextQuarterComputable": {
+   "threshold": 0.95,
+   "min": 0.996,
+   "minPricedOnly": 0.972,
+   "quarters": 110,
+   "pass": true
+  },
+  "market": {
+   "quarters": 110,
+   "correlation": 0.9951002500874863,
+   "annualTop500": 0.0801568518825102,
+   "annualFrench": 0.08993294007049113,
+   "gapPp": -0.9776088187980925,
+   "correlationSpy": 0.9939676344433956,
+   "threshold": "correlation >= 0.97 and gap within 1.5pp",
+   "pass": true
+  },
+  "splitAudit": {
+   "sample": 50,
+   "errors": 0,
+   "maxErrors": 1,
+   "issuerText": 42,
+   "secondarySource": 8,
+   "pass": true
+  }
+ },
+ "stage2": {
+  "financingCoverage": {
+   "overall": 0.9330152858,
+   "lowestYear": "2026",
+   "lowestYearValue": 0.8939393939,
+   "threshold": [
+    0.85,
+    0.7
+   ],
+   "pass": true
+  },
+  "financingAudit": {
+   "sample": 80,
+   "correct": 78,
+   "threshold": 0.95,
+   "pass": true
+  },
+  "byYear": {
+   "2000": {
+    "winners": 380.0,
+    "financing": 0.9052631579,
+    "broad": 0.8578947368,
+    "acceleration": 0.7394736842
+   },
+   "2001": {
+    "winners": 390.0,
+    "financing": 0.8974358974,
+    "broad": 0.8641025641,
+    "acceleration": 0.7384615385
+   },
+   "2002": {
+    "winners": 395.0,
+    "financing": 0.9012658228,
+    "broad": 0.8632911392,
+    "acceleration": 0.7518987342
+   },
+   "2003": {
+    "winners": 382.0,
+    "financing": 0.9083769634,
+    "broad": 0.8455497382,
+    "acceleration": 0.8141361257
+   },
+   "2004": {
+    "winners": 399.0,
+    "financing": 0.9223057644,
+    "broad": 0.8521303258,
+    "acceleration": 0.7844611529
+   },
+   "2005": {
+    "winners": 394.0,
+    "financing": 0.9035532995,
+    "broad": 0.8172588832,
+    "acceleration": 0.7360406091
+   },
+   "2006": {
+    "winners": 392.0,
+    "financing": 0.9209183673,
+    "broad": 0.8596938776,
+    "acceleration": 0.7780612245
+   },
+   "2007": {
+    "winners": 390.0,
+    "financing": 0.9307692308,
+    "broad": 0.8641025641,
+    "acceleration": 0.741025641
+   },
+   "2008": {
+    "winners": 326.0,
+    "financing": 0.8987730061,
+    "broad": 0.8619631902,
+    "acceleration": 0.7607361963
+   },
+   "2009": {
+    "winners": 302.0,
+    "financing": 0.9271523179,
+    "broad": 0.8609271523,
+    "acceleration": 0.8112582781
+   },
+   "2010": {
+    "winners": 391.0,
+    "financing": 0.9488491049,
+    "broad": 0.9207161125,
+    "acceleration": 0.8414322251
+   },
+   "2011": {
+    "winners": 391.0,
+    "financing": 0.9488491049,
+    "broad": 0.9411764706,
+    "acceleration": 0.8925831202
+   },
+   "2012": {
+    "winners": 395.0,
+    "financing": 0.9316455696,
+    "broad": 0.9316455696,
+    "acceleration": 0.8405063291
+   },
+   "2013": {
+    "winners": 395.0,
+    "financing": 0.9696202532,
+    "broad": 0.9696202532,
+    "acceleration": 0.9012658228
+   },
+   "2014": {
+    "winners": 394.0,
+    "financing": 0.9670050761,
+    "broad": 0.9670050761,
+    "acceleration": 0.8908629442
+   },
+   "2015": {
+    "winners": 395.0,
+    "financing": 0.9696202532,
+    "broad": 0.9696202532,
+    "acceleration": 0.9088607595
+   },
+   "2016": {
+    "winners": 395.0,
+    "financing": 0.946835443,
+    "broad": 0.946835443,
+    "acceleration": 0.9164556962
+   },
+   "2017": {
+    "winners": 394.0,
+    "financing": 0.9746192893,
+    "broad": 0.9746192893,
+    "acceleration": 0.9162436548
+   },
+   "2018": {
+    "winners": 398.0,
+    "financing": 0.959798995,
+    "broad": 0.959798995,
+    "acceleration": 0.8894472362
+   },
+   "2019": {
+    "winners": 395.0,
+    "financing": 0.9367088608,
+    "broad": 0.9367088608,
+    "acceleration": 0.9037974684
+   },
+   "2020": {
+    "winners": 393.0,
+    "financing": 0.9287531807,
+    "broad": 0.9287531807,
+    "acceleration": 0.893129771
+   },
+   "2021": {
+    "winners": 394.0,
+    "financing": 0.9263959391,
+    "broad": 0.9263959391,
+    "acceleration": 0.8934010152
+   },
+   "2022": {
+    "winners": 396.0,
+    "financing": 0.9419191919,
+    "broad": 0.9419191919,
+    "acceleration": 0.9065656566
+   },
+   "2023": {
+    "winners": 399.0,
+    "financing": 0.9423558897,
+    "broad": 0.9423558897,
+    "acceleration": 0.9223057644
+   },
+   "2024": {
+    "winners": 400.0,
+    "financing": 0.95,
+    "broad": 0.95,
+    "acceleration": 0.935
+   },
+   "2025": {
+    "winners": 398.0,
+    "financing": 0.9095477387,
+    "broad": 0.9095477387,
+    "acceleration": 0.8768844221
+   },
+   "2026": {
+    "winners": 198.0,
+    "financing": 0.8939393939,
+    "broad": 0.8939393939,
+    "acceleration": 0.8282828283
+   },
+   "all": {
+    "winners": 10271.0,
+    "financing": 0.9330152858,
+    "broad": 0.910816863,
+    "acceleration": 0.8464609094
+   }
+  }
+ },
+ "secondary": {
+  "allPassed": false,
+  "status": "DATA_BLOCKED",
+  "accelerationCoverage": 0.8464609094,
+  "lowestYear": "2005",
+  "lowestYearValue": 0.7360406091,
+  "threshold": [
+   0.85,
+   0.7
+  ],
+  "audit": {
+   "sample": 80,
+   "correct": 78
+  }
+ }
+}
