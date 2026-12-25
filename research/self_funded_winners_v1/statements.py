@@ -8,7 +8,7 @@ from __future__ import annotations
 import html
 import re
 
-NUM = re.compile(r"(\(|-|−|–)?\s*\$?\s*(\()?\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+|\.\d+|\d+)(?![\d%])\s*(\))?")
+NUM = re.compile(r"(\(|-|−|–)?\s*\$?\s*(\()?\s*(\d{1,3}(?:, ?\d{3})+(?![\d])(?:\.\d+)?|\d+\.\d+|\.\d+|\d+)(?![\d%])\s*(\))?")
 DASH = re.compile(r"(?<=\s)(?:--+|—|–|-)(?=\s|$)")
 YEAR = re.compile(r"\b(19[89]\d|20[0-2]\d)\b")
 UNIT = re.compile(r"\b(thousands|millions|billions|000's|000s|000 omitted|\$000)\b", re.I)
@@ -55,14 +55,14 @@ def to_lines(raw: str) -> list[str]:
 def split_label(line: str) -> tuple[str, list[float]]:
     """Label text and the numeric columns of one printed row."""
     cut = re.sub(r"\((?:see )?notes?[^)]*\)|\bnotes? \d+[a-z]?\b", " ", line, flags=re.I)
-    m = re.search(r"(?:\s|^)(?:\$\s*)?[(\-−–]?\s*\$?\s*\(?\s*(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)\s*\)?(?=\s|$|\))", cut)
+    m = re.search(r"(?:\s|^)(?:\$\s*)?[(\-−–]?\s*\$?\s*\(?\s*(?:\d{1,3}(?:, ?\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)\s*\)?(?=\s|$|\))", cut)
     if not m:
         return cut, []
     label, tail = cut[: m.start()], " " + cut[m.start():]
     values = []
     marks = [(m.start(), None) for m in DASH.finditer(tail)]
     for m in NUM.finditer(tail):
-        v = float(m.group(3).replace(",", ""))
+        v = float(m.group(3).replace(",", "").replace(" ", ""))
         negative = bool(m.group(2) or m.group(1) == "(" or m.group(1) in ("-", "−", "–"))
         values.append((m.start(), -v if negative else v))
         marks = [k for k in marks if not (m.start() <= k[0] < m.end())]
@@ -88,11 +88,11 @@ def unit_above(lines: list[str], i: int, reach: int = 130) -> float | None:
     return None
 
 
-FIN = re.compile(r"financing\s+(?:activities|transactions|operations)|\bfinancing$", re.I)
+FIN = re.compile(r"financing\s+(?:activities|transactions|operations)|\bfinancing(?=\s*(?:$|[$(\-–—\d.]))", re.I)
 HEADER = re.compile(r"^\W*(?:cash flows? )?(?:from |provided by |used (?:in|for) |\(used (?:in|for)\) |and |or )*financing "
                     r"(?:activities|transactions|operations)\W*$", re.I)
 PROSE = re.compile(r"\b(?:totall?ed|compared|during|million|billion|was|were|primarily|resulted|amounted|we|our|which|increased|"
-                   r"decreased|consisted?|reflects?|due to)\b", re.I)
+                   r"decreased|consisted?|reflects?|due to|believes?|available|expects?|may|will)\b", re.I)
 
 
 def joined(lines: list[str], i: int) -> tuple[str, list[float]]:
@@ -125,15 +125,21 @@ def financing(lines: list[str]) -> dict | None:
         words = len(label.split())
         if not values or len(values) > 8 or words > 22 or not re.search(r"cash|total|net|provided|used", label, re.I):
             continue
-        if re.search(r"non-?\s?cash|supplement|before financing|reconcil|investing and financing", label, re.I):
+        if re.search(r"non-?\s?cash|supplement|before financing|reconcil|investing|non-?\s?financing", label, re.I):
             continue
         if YEAR.fullmatch(str(int(abs(values[0])))) and len(values) > 1 and "," not in line:
             continue
         above = " ".join(lines[max(0, i - 70): i]).lower()
         score = (2 if "depreciation" in above else 0) + (1 if "investing" in above else 0) + (1 if len(values) >= 2 else 0)
         score += 1 if re.search(r"dividends|repurchase|treasury|borrowings|debt|notes payable|stock", above[-1500:]) else 0
+        score -= 3 if "discontinued" in label.lower() else 0
+        score += 2 if re.search(r"financing (?:activities|transactions|operations)|(?:provided|used|from|by|for|in|\)) financing$", label, re.I) else 0
         score -= 2 if re.search(r"parent company|registrant only|condensed financial information", above[-6000:]) else 0
         found.append((score, -i, label, values, i))
+    if not found or max(found)[0] < 2:
+        section = financing_section(lines)
+        if section:
+            return section
     if not found:
         return None
     score, _, label, values, i = max(found, key=lambda x: (x[0], x[1]))
@@ -146,7 +152,53 @@ def financing(lines: list[str]) -> dict | None:
             "unit": unit_above(lines, i), "source": f"{label} | {values}"}
 
 
-def total_assets(lines: list[str]) -> dict | None:
+CASH_CHANGE = re.compile(r"(?:increase|decrease|change).{0,40}\bcash\b|effect of .{0,30}exchange|exchange rate|cash and .{0,20}equivalents", re.I)
+SUBTOTAL = re.compile(r"^\W*(?:net |total )?(?:cash )?(?:flows? )?(?:provided|used|required|from|\(used|\(required|total)?[^a-z]{0,3}(?:by|in|for|\(used|used|or|and|provided|"
+                      r"\W|cash|from)*$", re.I)
+
+
+def financing_section(lines: list[str]) -> dict | None:
+    """A financing section whose subtotal is printed without the word financing: accepted only if the items add up to it."""
+    for i, line in enumerate(lines):
+        if not HEADER.match(line.rstrip(": ")):
+            continue
+        items: list[list[float]] = []
+        for j in range(i + 1, min(len(lines), i + 32)):
+            label, values = split_label(lines[j])
+            if len(values) >= 2 and SUBTOTAL.match(label) and len(items) >= 2 and len(items[-1]) == len(values):
+                same = [x for x in items if len(x) == len(values)]
+                for column in range(min(2, len(values))):
+                    if abs(sum(x[column] for x in same) - values[column]) > max(2.0, 0.006 * max(abs(x[column]) for x in same)):
+                        break
+                else:
+                    ordered = values if newest_first(lines, j) else values[::-1]
+                    return {"value": ordered[0], "prior": ordered[1], "score": 3, "line": j, "unit": unit_above(lines, j),
+                            "source": f"[section total] {label} | {values}"}
+            if CASH_CHANGE.search(label) and items:
+                break
+            if len(values) >= 2:
+                items.append(values)
+    return None
+
+
+def schedule_assets(raw: str) -> float | None:
+    """Total assets in dollars from an EX-27 financial data schedule (1997-2001 filings)."""
+    unit = re.search(r"<MULTIPLIER>\s*([\d,]+)", raw, re.I)
+    value = re.search(r"<TOTAL-ASSETS>\s*\(?([\d,.]+)", raw, re.I)
+    if not value:
+        return None
+    try:
+        return float(value.group(1).replace(",", "")) * float(unit.group(1).replace(",", "") if unit else 1)
+    except ValueError:
+        return None
+
+
+def segments(values: list[float]) -> bool:
+    return len(values) >= 3 and values[-1] > max(values[:-1]) and abs(sum(values[:-1]) / values[-1] - 1) < 0.01
+
+
+def total_assets(lines: list[str], schedule: list[float] = ()) -> dict | None:
+    """Preference: the pair printed both as total assets and as total liabilities and equity; the EX-27 figure; size."""
     found = []
     for i, line in enumerate(lines):
         kind = 0 if re.match(r"(?:\W*consolidated )?\W*total\s+assets\b", line, re.I) else \
@@ -165,7 +217,19 @@ def total_assets(lines: list[str]) -> dict | None:
         found.append((sheet > 0, size, -kind, -i, label, values, i, sheet))
     if not found:
         return None
-    _, _, _, _, label, values, i, sheet = max(found, key=lambda x: x[:4])  # consolidated total exceeds any part of it
+    pairs = {side: {tuple(x[5][:2]) for x in found if x[2] == side} for side in (0, -1)}
+    both = pairs[0] & pairs[-1]
+
+    def rank(x):
+        unit = unit_above(lines, x[6])
+        scales = (unit,) if unit else (1.0, 1e3, 1e6)
+        ends = (x[5][0], x[5][1]) if len(x[5]) == 2 or not newest_first(lines, x[6]) else (x[5][0],)
+        stated = bool(schedule) and any(abs(v * k / max(schedule) - 1) < 0.01 for v in ends for k in scales)
+        return (not segments(x[5]), stated, tuple(x[5][:2]) in both, len(x[5]) == 2, *x[:4])
+
+    _, _, _, _, label, values, i, sheet = max(found, key=rank)  # consolidated total exceeds any part of it
+    if segments(values):  # business-segment columns: only the consolidated total of one year is stated
+        return {"value": values[-1], "prior": None, "line": i, "score": 0, "unit": unit_above(lines, i), "source": f"{label} | {values}"}
     ordered = values if newest_first(lines, i) else values[::-1]
     return {"value": ordered[0], "prior": ordered[1], "line": i, "score": int(sheet), "unit": unit_above(lines, i), "source": f"{label} | {values}"}
 
@@ -189,9 +253,12 @@ def net_income(lines: list[str], near: int) -> dict | None:
 def annual(raw_documents: list[str]) -> dict:
     """Financing cash flow and total assets (current, prior) from one annual filing, in one common unit."""
     best: dict = {}
+    schedule = [v for raw in raw_documents if len(raw) < 20000 for v in [schedule_assets(raw)] if v]
     for raw in raw_documents:
+        if "<TOTAL-ASSETS>" in raw.upper() and len(raw) < 20000:
+            continue
         lines = to_lines(raw)
-        fin, assets = financing(lines), total_assets(lines)
+        fin, assets = financing(lines), total_assets(lines, schedule)
         got = {}
         if fin:
             got["fin"] = fin
@@ -203,7 +270,9 @@ def annual(raw_documents: list[str]) -> dict:
         for key, value in got.items():
             if key not in best or value.get("score", 0) > best[key].get("score", 0):
                 best[key] = value
-    if "fin" in best and "assets" in best:
+    if schedule and "assets" not in best:
+        best["assets"] = {"value": max(schedule), "prior": None, "unit": 1.0, "score": 0, "source": "EX-27 TOTAL-ASSETS"}
+    if "fin" in best and "assets" in best and best["assets"]["prior"] is not None:
         a, b = best["fin"]["unit"] or 1.0, best["assets"]["unit"] or 1.0  # no stated unit means dollars
         base = (best["assets"]["value"] + best["assets"]["prior"]) / 2
         best["xfin"] = best["fin"]["value"] * a / b / base
@@ -211,6 +280,10 @@ def annual(raw_documents: list[str]) -> dict:
             flat = best["fin"]["value"] / base  # a caption missed on one of two statements of the same report
             if abs(best["xfin"]) > 1.5 or abs(best["xfin"]) < 1e-3 <= abs(flat) <= 1.5:
                 best["xfin"] = flat
+        if abs(best["xfin"]) > 3 and abs(best["fin"]["value"] / base) <= 1.5:
+            best["xfin"] = best["fin"]["value"] / base  # the two captions cannot both be right
+        if abs(best["xfin"]) > 3:
+            best["xfin"] = None  # not a credible reading: left unclassified
     return best
 
 
@@ -253,3 +326,25 @@ def quarter_revenue(raw: str) -> dict | None:
     if not newest_first(lines, i):
         cur, prior = prior, cur
     return {"cur": cur, "prior": prior, "unit": unit_above(lines, i), "source": f"{label} | {values}"}
+
+
+def annual_revenue(raw_documents: list[str]) -> dict | None:
+    """Fiscal-year revenue and the year before from the income statement of an annual filing."""
+    best = None
+    for raw in raw_documents:
+        lines = to_lines(raw)
+        for i, line in enumerate(lines):
+            if not re.search(r"sales|revenue", line, re.I) or PROSE.search(line):
+                continue
+            label, values = split_label(line)
+            if not 2 <= len(values) <= 4 or not REV.match(label) or min(values[:2]) <= 0:
+                continue
+            below = " ".join(lines[i: i + 60]).lower()
+            score = bool(re.search(r"cost|expenses", below)) + bool(re.search(r"(?:before|provision for|for) (?:income )?taxes|income tax", below)) + \
+                bool(re.search(r"per (?:common )?(?:share|diluted)|weighted", below)) + (len(values) == 3)
+            total = bool(re.match(r"\W*(?:total|net sales|consolidated|net revenue)", label, re.I))
+            size = max(values)
+            if score >= 3 and (best is None or (score, total, size) > best[0]):
+                ordered = values if newest_first(lines, i) else values[::-1]
+                best = ((score, total, size), {"cur": ordered[0], "prior": ordered[1], "unit": unit_above(lines, i), "source": f"{label} | {values}"})
+    return best[1] if best else None

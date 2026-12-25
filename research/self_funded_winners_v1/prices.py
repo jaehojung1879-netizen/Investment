@@ -22,7 +22,9 @@ def quarter_rows(quarter_end: pd.Timestamp) -> pd.DataFrame:
     """Original 13F-HR rows of one report quarter filed by the next quarter end; one filing per manager."""
     first, last = quarter_end + pd.Timedelta(days=1), quarter_end + pd.offsets.QuarterEnd(1)
     parts = []
-    for path in sorted((ROOT / "parsed").glob("*.parquet")):
+    # filings before 2013 are kept as text and decoded into parsed/; later ones are decoded while streaming
+    paths = {p.stem: p for folder in ("feed/holdings", "parsed") for p in (ROOT / folder).glob("*.parquet")}
+    for _, path in sorted(paths.items()):
         if first.strftime("%Y%m%d") <= path.stem[:8] <= last.strftime("%Y%m%d"):
             d = pd.read_parquet(path)
             parts.append(d[(d["form"] == "13F-HR")])

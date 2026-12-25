@@ -68,15 +68,53 @@ def snippets(text: str) -> tuple[str, str]:
     return found[0], found[1]
 
 
-def write(kind: str, stem: str, rows: list[dict]) -> None:
-    if rows:
-        path = OUT / kind / f"{stem}.parquet"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        table = pa.Table.from_pylist(rows)
-        pq.write_table(table, path, compression="zstd", compression_level=6, row_group_size=200)
+class Sink:
+    """Append rows to one parquet per kind, flushing often so a deadline-day file never sits in memory."""
+
+    def __init__(self, stem: str):
+        self.stem, self.rows, self.size, self.writer, self.count = stem, {}, {}, {}, {}
+
+    def add(self, kind: str, row: dict, size: int = 0) -> None:
+        self.rows.setdefault(kind, []).append(row)
+        self.size[kind] = self.size.get(kind, 0) + size
+        self.count[kind] = self.count.get(kind, 0) + 1
+        if self.size[kind] > 60_000_000 or len(self.rows[kind]) >= 20_000:
+            self.flush(kind)
+
+    def flush(self, kind: str) -> None:
+        rows = self.rows.get(kind)
+        if not rows:
+            return
+        if kind not in self.writer:
+            path = OUT / kind / f"{self.stem}.parquet"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            self.writer[kind] = pq.ParquetWriter(path, SCHEMA[kind], compression="zstd", compression_level=6)
+        self.writer[kind].write_table(pa.Table.from_pylist(rows, schema=SCHEMA[kind]), row_group_size=2000)
+        self.rows[kind], self.size[kind] = [], 0
+
+    def close(self) -> dict:
+        for kind in list(self.rows):
+            self.flush(kind)
+        for writer in self.writer.values():
+            writer.close()
+        return {k: self.count.get(k, 0) for k in ("f13", "fin", "sc13", "events", "holdings")}
+
+
+HEAD = [(k, pa.string()) for k in ("accession", "form", "cik")] + [("ciks", pa.list_(pa.string()))] + [
+    (k, pa.string()) for k in ("name", "filed", "period")]
+SCHEMA = {"f13": pa.schema(HEAD + [("doc", pa.string()), ("text", pa.large_string())]),
+          "fin": pa.schema(HEAD + [("doc", pa.string()), ("text", pa.large_string())]),
+          "sc13": pa.schema(HEAD + [("text", pa.string())]),
+          "events": pa.schema(HEAD + [("bankrupt", pa.string()), ("merged", pa.string())]),
+          "holdings": pa.schema([("accession", pa.string()), ("cusip", pa.string()), ("flag", pa.string()), ("a", pa.float64()),
+                                 ("b", pa.float64()), ("issuer", pa.string()), ("lines", pa.int64()), ("form", pa.string()),
+                                 ("cik", pa.string()), ("filed", pa.string()), ("period", pa.string())])}
+DECODE_FROM = "20130101"  # from here on tables are decoded while reading and the raw text is not kept
 
 
 def process(name: str) -> str:
+    from parse_13f import parse_filing
+
     stem = Path(name).stem
     marker = OUT / "done" / f"{stem}.json"
     if marker.exists():
@@ -85,39 +123,60 @@ def process(name: str) -> str:
     tmp = OUT / "tmp" / f"{stem}.parquet"
     tmp.parent.mkdir(parents=True, exist_ok=True)
     digest = download(name, tmp)
-    f13, fin, sc13, events = [], [], [], []
-    file = pq.ParquetFile(tmp)
-    for batch in file.iter_batches(batch_size=128):
+    sink = Sink(stem)
+    file = pq.ParquetFile(tmp, pre_buffer=False)
+    for batch in file.iter_batches(batch_size=32):
         forms = batch.column("form_type")
         mask = pc.or_(pc.starts_with(forms, "13F-HR"), pc.or_(
             pc.is_in(forms, pa.array(sorted(FIN_FORMS | SC13))),
             pc.match_substring_regex(forms, "^(" + "|".join(re.escape(p) for p in EVENT_PREFIX) + ")")))
-        for row in batch.filter(mask).to_pylist():
-            form, docs = row["form_type"], row["documents"] or []
-            filed = row["filed_date"] or row["filed_date_secgov"]
-            base = {"accession": row["accession"], "form": form, "cik": row["cik"], "ciks": row["ciks"],
-                    "name": row["company_name"], "filed": str(filed) if filed else None, "period": row["period"]}
-            texts = [(d["type"] or "", d["text"] or "") for d in docs if not d["is_binary"]]
+        keep = [i for i, m in enumerate(mask.to_pylist()) if m]
+        if not keep:
+            continue
+        documents = batch.column("documents")
+        offsets = documents.offsets.to_pylist()
+        flat = documents.values
+        types, binary, text = flat.field("type"), flat.field("is_binary"), flat.field("text")
+        column = {k: batch.column(k) for k in ("accession", "form_type", "cik", "ciks", "company_name", "filed_date",
+                                               "filed_date_secgov", "period")}
+        for i in keep:
+            form = column["form_type"][i].as_py()
+            filed = column["filed_date"][i].as_py() or column["filed_date_secgov"][i].as_py()
+            base = {"accession": column["accession"][i].as_py(), "form": form, "cik": column["cik"][i].as_py(),
+                    "ciks": column["ciks"][i].as_py(), "name": column["company_name"][i].as_py(),
+                    "filed": str(filed) if filed else None, "period": column["period"][i].as_py()}
+            docs = [(types[j].as_py() or "", j) for j in range(offsets[i], offsets[i + 1]) if not binary[j].as_py()]
             if form.startswith("13F-HR"):
-                f13 += [{**base, "doc": t, "text": x} for t, x in texts if x]
+                texts = [(t, text[j].as_py() or "") for t, j in docs]
+                if stem < DECODE_FROM:
+                    for t, x in texts:
+                        if x:
+                            sink.add("f13", {**base, "doc": t, "text": x}, len(x))
+                elif form == "13F-HR":
+                    for r in parse_filing([x for _, x in texts]):
+                        sink.add("holdings", dict(zip(("cusip", "flag", "a", "b", "issuer", "lines"), r)) | {
+                            k: base[k] for k in ("accession", "form", "cik", "filed", "period")})
                 continue
+            first = (text[docs[0][1]].as_py() or "") if docs and (form in SC13 or form.startswith(("8-K", "15", "25"))) else ""
             if form in SC13:
-                sc13.append({**base, "text": texts[0][1][:9000] if texts else ""})
+                sink.add("sc13", {**base, "text": first[:9000]})
                 continue
             if form in FIN_FORMS and filed and filed.year <= FIN_LAST_YEAR:
-                fin += [{**base, "doc": t, "text": x} for t, x in texts
-                        if x and (t == form or t.startswith(("EX-13", "EX-27", "10-K", "10-Q")))]
-            event = {**base, "bankrupt": "", "merged": ""}
-            if form.startswith(("8-K", "15", "25")) and texts:
-                event["bankrupt"], event["merged"] = snippets(texts[0][1])
-            events.append(event)
-    for kind, rows in (("f13", f13), ("fin", fin), ("sc13", sc13), ("events", events)):
-        write(kind, stem, rows)
+                for t, j in docs:
+                    if t == form or t.startswith(("EX-13", "EX-27", "10-K", "10-Q")):
+                        x = text[j].as_py()
+                        if x:
+                            sink.add("fin", {**base, "doc": t, "text": x}, len(x))
+            bankrupt, merged = snippets(first) if first else ("", "")
+            sink.add("events", {**base, "bankrupt": bankrupt, "merged": merged})
+        del documents, flat, types, binary, text, column
+    counts = sink.close()
+    del file
+    pa.default_memory_pool().release_unused()
     tmp.unlink()
     marker.parent.mkdir(parents=True, exist_ok=True)
-    marker.write_text(json.dumps({"source": name, "sha256": digest, "f13": len(f13), "fin": len(fin), "sc13": len(sc13),
-                                  "events": len(events), "seconds": round(time.time() - started, 1)}))
-    return f"done {stem} {time.time() - started:.0f}s f13={len(f13)} fin={len(fin)}"
+    marker.write_text(json.dumps({"source": name, "sha256": digest, **counts, "seconds": round(time.time() - started, 1)}))
+    return f"done {stem} {time.time() - started:.0f}s f13={counts['f13'] or counts['holdings']} fin={counts['fin']}"
 
 
 def main() -> None:
@@ -131,7 +190,7 @@ def main() -> None:
             d = dt.date(int(stem[:4]), int(stem[4:6]), int(stem[6:8]))
             return (d - dt.date(d.year, 3 * ((d.month - 1) // 3) + 1, 1)).days
         names = [n for n in names if 8 <= day_of_quarter(Path(n).stem) <= 52]
-    with mp.get_context("spawn").Pool(workers, maxtasksperchild=20) as pool:
+    with mp.get_context("spawn").Pool(workers, maxtasksperchild=8) as pool:
         for i, line in enumerate(pool.imap_unordered(process, names)):
             print(f"{i + 1}/{len(names)} {line}", flush=True)
     print("ALL_DONE", flush=True)
