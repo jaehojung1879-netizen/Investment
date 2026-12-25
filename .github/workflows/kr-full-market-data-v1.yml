@@ -1,0 +1,32 @@
+name: KR full market data v1
+
+# codex/kr-full-market-data-v1 브랜치 push로만 실행된다. 수동·예약 실행은 없다.
+# 문서 수정이 KRX 호출을 일으키지 않도록 STAGE 파일이 바뀐 push만 받는다.
+on:
+  push:
+    branches: [codex/kr-full-market-data-v1]
+    paths: [research/kr_full_market_data_v1/STAGE]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kr-full-market-data-v1
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q -r research/kr_full_market_data_v1/requirements.txt
+      - name: One KOSDAQ day (2024-01-02)
+        env:
+          KRX_API_KEY: ${{ secrets.KRX_API_KEY }}
+        run: python research/kr_full_market_data_v1/probe_one_day.py
