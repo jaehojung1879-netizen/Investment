@@ -122,7 +122,10 @@ CASES = {"주 규약(월 복원, 얹은 이익 전액 분배)": ({}, {}, 1.0), "
 def main() -> None:
     m = inputs()
     rows, main_rows = [], []
-    for name, (sk, bk, scale) in CASES.items():
+    # 추세의 보수 후 초과수익이 실제 펀드 합성(보정 후)과 같아지도록 평균만 낮춘 경우
+    fund = json.loads((OUT / "c_summary.json").read_text())["modelVsFunds"]["fundExcessPct"]
+    real = (fund + 100 * en.TREND_FEE) / (1200 * m.trend_excess_gross.mean())
+    for name, (sk, bk, scale) in {**CASES, "추세 평균을 실제 펀드 수준으로(규약 밖 참고)": ({}, {}, real)}.items():
         for amt in en.PROTOCOL["workPackages"]["D"]["amountsKrw"]:
             c = cohorts(m, float(amt), sk, bk, scale)
             a = c.advantagePp
