@@ -1,6 +1,6 @@
 # 자료 보고서 (`self-funded-winners-v1`)
 
-판정: `DATA_BLOCKED`. 1단계 조건 중 확인된 가격 1건이 미달했다. 승자 묶음, 대장주 3개, SPY 대비 성과는 계산하지 않았다. 계산한 수익률은 통과 조건에 필요한 상위 500종목 시장 대조뿐이다. 원 수치는 [gates.json](results/gates.json)에 있다.
+1단계 조건 중 확인된 가격 1건(WorldCom 2002-12)이 미달해 처음에는 `DATA_BLOCKED`로 멈췄다(커밋 `d12eb28d`). 연구 책임자가 2026-12-25에 이 한 건만 예외로 승인해 주 가설의 성과를 1회 계산했다. 결과는 [REPORT-ko.md](REPORT-ko.md)에 있다. 원 수치와 승인 사유는 [gates.json](results/gates.json)에 있으며, 측정값과 미달 표시는 바꾸지 않았다.
 
 ## 0단계: 중복 확인
 
@@ -40,7 +40,9 @@ WorldCom이 어긋난 이유:
 - 파산 절차 중이라 10만 달러 이상을 보고한 기관이 9곳이다. 평가액이 천 달러 단위로 반올림돼 기관마다 계산되는 가격이 다르다.
 - 달러 단위까지 적은 기관의 값은 0.137~0.138이다. 분할이나 단위 해독 오류의 흔적은 없다.
 - 지시서 값은 60개 공시로 한 예비시험에서 나왔다. 전체 공시에서 60개씩 다시 뽑으면 5~95% 범위가 0.109~0.153이다.
-- 공식 종가는 무료 공개 자료에서 찾지 못했다. 그래서 어느 값이 맞는지는 확정하지 못했다.
+- 공식 종가는 무료 공개 자료에서 찾지 못했다.
+- 승인 근거: 2002년 말 시가총액 약 4.1억 달러를 발행주식 2,975,109,694주로 나누면 약 0.138달러로 측정값과 맞는다(연구 책임자 제공).
+- 결과 영향: 2002-12 WorldCom 가격은 유효 가격표에 없고, WorldCom은 승자 명단에 한 번도 들지 않았다.
 
 ### 나머지 조건
 
@@ -99,11 +101,11 @@ WorldCom이 어긋난 이유:
 
 CANADIAN NAT RES LTD MED TER(22), ASML HLDG NV(19), SHOPIFY INC(16), CAMECO CORP(16), MAGNA INTL INC(16), AGNICO EAGLE MINES LTD(15), AMDOCS LTD(14), NXP SEMICONDUCTORS N V(14), SPOTIFY TECHNOLOGY S A(13), SUNCOR ENERGY INC(13), TECK RESOURCES LTD(13), PACCAR INC(12), FRANCO NEV CORP(12), CHECK POINT SOFTWARE TECH LT(12), ENCANA CORP(11), RESEARCH IN MOTION LTD(11), BARRICK GOLD CORP(11), LOCKHEED MARTIN CORP(10), ATLASSIAN CORP PLC(10), FERRARI N V(10), CENTEX CORP(10), AGRIUM INC(9), TALISMAN ENERGY INC(9), KINROSS GOLD CORP(9), GOLDCORP INC NEW(8)
 
-전체 명단은 [cohort_members.csv](results/cohort_members.csv)의 `UNCLASSIFIED` 행이다. 이 파일의 이후 분기 수익과 사라진 이유 열은 성과에 해당하므로 열 자체를 넣지 않았다. `quarterly_returns.csv`도 같은 이유로 없다.
+전체 명단은 [cohort_members.csv](results/cohort_members.csv)의 `UNCLASSIFIED` 행이다. 이후 네 분기 수익과 사라진 이유 열은 성과 계산 뒤에 더했다.
 
 ## 다시 계산하는 방법
 
-승인이 있으면 `results/gates.json`에 승인 내용을 기록한 뒤 한 번 실행한다. 현재 상태에서는 `study.py`가 계산을 거부한다.
+저장된 입력으로 같은 결과를 다시 만든다. 새 규칙이나 기간으로 돌리지 않는다.
 
 ```bash
 cd research/self_funded_winners_v1 && SFW_CACHE=results/inputs PROTOCOL_COMMIT=a7f4df10 python3 study.py
@@ -113,4 +115,4 @@ cd research/self_funded_winners_v1 && SFW_CACHE=results/inputs PROTOCOL_COMMIT=a
 
 - `ruff check .`, `compileall pipeline`, 연구 테스트 24건: 통과.
 - 시드 생성은 성공했다. 산출물 검증기는 시드 파일을 합성 자료라는 이유로 거부했고, 이는 저장소 규칙대로다.
-- 전체 `pytest`: 7,272건 통과, 실패 44건과 오류 44건. 이 중 87건은 이 연구 이전 커밋(`bd090268`)에서도 똑같이 실패한다. 확인한 실패는 이 환경의 얕은 git 이력에 과거 객체가 없어서 났다. 남은 1건은 단독 실행에서 통과했다.
+- 전체 `pytest`(성과 계산 전, 커밋 `d12eb28d` 시점): 7,272건 통과, 실패 44건과 오류 44건. 이 중 87건은 이 연구 이전 커밋(`bd090268`)에서도 똑같이 실패한다. 확인한 실패는 이 환경의 얕은 git 이력에 과거 객체가 없어서 났다. 남은 1건은 단독 실행에서 통과했다.
