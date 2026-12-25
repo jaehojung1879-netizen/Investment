@@ -1,10 +1,7 @@
 {
  "writtenAt": "2026-12-25",
  "portfolioOutcomesComputed": false,
- "allPassed": false,
- "failed": [
-  "stage1.pinnedPrices: WorldCom 2002-12-31, 0.1386 against 0.15"
- ],
+ "allPassed": true,
  "stage1": {
   "pinnedPrices": {
    "threshold": "every one of 16 within 1%",
@@ -402,5 +399,19 @@
    "sample": 80,
    "correct": 78
   }
- }
+ },
+ "approvedException": {
+  "approvedOn": "2026-12-25",
+  "approvedBy": "research owner",
+  "scope": "stage1.pinnedPrices: WorldCom 2002-12-31 only",
+  "measured": 0.13861001360191721,
+  "brief": 0.15,
+  "reason": "The 0.15 reference was a sampling error of the 60-filing pilot. Owner cross-check: market value of about 410 million dollars at the end of 2002 over 2,975,109,694 shares is about 0.138 dollars, in line with the measured 0.1386.",
+  "effectOnResult": "none: the price is not in the valid price table and the security is not in any winner list that would use it (checked against results/inputs/prices.parquet and results/cohort_members.csv)",
+  "originalVerdict": "DATA_BLOCKED at commit d12eb28d"
+ },
+ "failedBeforeException": [
+  "stage1.pinnedPrices: WorldCom 2002-12-31, 0.1386 against 0.15"
+ ],
+ "allPassedNote": "true only through approvedException; the literal check stays 15 of 16"
 }
