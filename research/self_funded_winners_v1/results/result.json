@@ -1,0 +1,1711 @@
+{
+ "verdict": "INCONCLUSIVE",
+ "conditions": {
+  "1": false,
+  "2": false,
+  "3": true,
+  "4": false,
+  "5": false,
+  "6": false,
+  "7": true,
+  "8": false
+ },
+ "dataException": {
+  "approvedOn": "2026-12-25",
+  "approvedBy": "research owner",
+  "scope": "stage1.pinnedPrices: WorldCom 2002-12-31 only",
+  "measured": 0.13861001360191721,
+  "brief": 0.15,
+  "reason": "The 0.15 reference was a sampling error of the 60-filing pilot. Owner cross-check: market value of about 410 million dollars at the end of 2002 over 2,975,109,694 shares is about 0.138 dollars, in line with the measured 0.1386.",
+  "effectOnResult": "none: the price is not in the valid price table and the security is not in any winner list that would use it (checked against results/inputs/prices.parquet and results/cohort_members.csv)",
+  "originalVerdict": "DATA_BLOCKED at commit d12eb28d"
+ },
+ "sample": {
+  "winnerNameQuarters": 10271,
+  "formations": 106,
+  "returnQuarters": 106,
+  "groups": {
+   "SELF": 4819,
+   "EXTERNAL": 4764,
+   "UNCLASSIFIED": 688
+  },
+  "terminations": {
+   "EXTERNAL": {
+    "BANKRUPT": 1,
+    "MERGER": 203,
+    "UNKNOWN": 4
+   },
+   "SELF": {
+    "BANKRUPT": 0,
+    "MERGER": 145,
+    "UNKNOWN": 5
+   },
+   "UNCLASSIFIED": {
+    "BANKRUPT": 0,
+    "MERGER": 14,
+    "UNKNOWN": 9
+   }
+  }
+ },
+ "secondaryHypothesis": "DATA_BLOCKED",
+ "primary": {
+  "selfMinusExternal": {
+   "n": 106,
+   "annual": 0.006812579328721108,
+   "se": 0.01530588873087764,
+   "t": 0.4450953125627795,
+   "low": -0.023186411571804753,
+   "high": 0.03681157022924697,
+   "trackingErrorAnnual": 0.08540383155183634,
+   "geometricGap": 0.017765897280344056,
+   "detectable80pct": 0.04647915477570059
+  },
+  "selfMinusSpy": {
+   "n": 106,
+   "annual": -0.010877355365877216,
+   "se": 0.0190705581164282,
+   "t": -0.5703742543594985,
+   "low": -0.048254962733984295,
+   "high": 0.026500252002229864,
+   "trackingErrorAnnual": 0.10932929713862186,
+   "geometricGap": -0.021960359056225842,
+   "detectable80pct": 0.0595000625954387
+  },
+  "selfMinusAll": {
+   "n": 106,
+   "annual": 0.004505057731494806,
+   "se": 0.00792951265470666,
+   "t": 0.5681380341603685,
+   "low": -0.01103650160927468,
+   "high": 0.02004661707226429,
+   "trackingErrorAnnual": 0.04201421833863685,
+   "geometricGap": 0.008334847682005542,
+   "detectable80pct": 0.022865313200337224
+  },
+  "periods": {
+   "first": {
+    "selfMinusExternal": 0.0017689778023551612,
+    "selfMinusSpy": -0.020596268781249108
+   },
+   "second": {
+    "selfMinusExternal": 0.011489373471351351,
+    "selfMinusSpy": -0.0018652720170778258
+   }
+  },
+  "top10": [
+   {
+    "cusip": "67066G104",
+    "contribution": 0.10795201027283358
+   },
+   {
+    "cusip": "G7997R103",
+    "contribution": 0.0644552499581282
+   },
+   {
+    "cusip": "169656105",
+    "contribution": 0.04487941253747242
+   },
+   {
+    "cusip": "03831W108",
+    "contribution": 0.04407996721007644
+   },
+   {
+    "cusip": "28176E108",
+    "contribution": 0.04349677947818413
+   },
+   {
+    "cusip": "778296103",
+    "contribution": 0.04255142416558075
+   },
+   {
+    "cusip": "64110L106",
+    "contribution": 0.04011001498501222
+   },
+   {
+    "cusip": "127387108",
+    "contribution": 0.03433322959012009
+   },
+   {
+    "cusip": "303250104",
+    "contribution": 0.03135234525028592
+   },
+   {
+    "cusip": "443201108",
+    "contribution": 0.03124671345361335
+   }
+  ],
+  "withoutTop10MinusSpy": -0.02319488102746662,
+  "delayedMinusSpy": -0.012170597360581325,
+  "unknownSensitivity": {
+   "0.0": 0.006847662481130522,
+   "-1.0": 0.006730718639765827
+  },
+  "broadSplit": -0.0011144110730393268,
+  "broadSplitDetail": {
+   "n": 106,
+   "annual": -0.0011144110730393268,
+   "se": 0.020674323145932767,
+   "t": -0.053903146679728835,
+   "low": -0.0416353401634343,
+   "high": 0.039406518017355646,
+   "trackingErrorAnnual": 0.09102522395164536,
+   "geometricGap": 0.008363758267031951,
+   "detectable80pct": 0.04953847380926276
+  }
+ },
+ "ladder": {
+  "A": {
+   "quarters": 106,
+   "cagr": 0.05182040588226844,
+   "arithmeticAnnual": 0.07791942854934923,
+   "volatilityAnnual": 0.2256390358472037,
+   "maxDrawdownQuarterly": -0.6112851448677128,
+   "minusSpy": {
+    "n": 106,
+    "annual": -0.015382413097372016,
+    "se": 0.021116461227303922,
+    "t": -0.7284560103035782,
+    "low": -0.056769916910283526,
+    "high": 0.02600509071553949,
+    "trackingErrorAnnual": 0.11899336291331368,
+    "geometricGap": -0.030295206738231384,
+    "detectable80pct": 0.06475951759578984
+   }
+  },
+  "B": {
+   "quarters": 106,
+   "cagr": 0.06015525356427398,
+   "arithmeticAnnual": 0.08242448628084405,
+   "volatilityAnnual": 0.2117975703127247,
+   "maxDrawdownQuarterly": -0.5729092163810985,
+   "minusSpy": {
+    "n": 106,
+    "annual": -0.010877355365877216,
+    "se": 0.0190705581164282,
+    "t": -0.5703742543594985,
+    "low": -0.048254962733984295,
+    "high": 0.026500252002229864,
+    "trackingErrorAnnual": 0.10932929713862186,
+    "geometricGap": -0.021960359056225842,
+    "detectable80pct": 0.0595000625954387
+   }
+  },
+  "EXTERNAL": {
+   "quarters": 106,
+   "cagr": 0.042389356283929924,
+   "arithmeticAnnual": 0.07561190695212291,
+   "volatilityAnnual": 0.25082690016581016,
+   "maxDrawdownQuarterly": -0.6661925845910861,
+   "minusSpy": {
+    "n": 106,
+    "annual": -0.017689934694598324,
+    "se": 0.024977981325873866,
+    "t": -0.7082211514136214,
+    "low": -0.06664587888598338,
+    "high": 0.03126600949678672,
+    "trackingErrorAnnual": 0.1442877131858741,
+    "geometricGap": -0.0397262563365699,
+    "detectable80pct": 0.07852541076365721
+   }
+  },
+  "UNCLASSIFIED": {
+   "quarters": 106,
+   "cagr": 0.04791060054209839,
+   "arithmeticAnnual": 0.0775416628880811,
+   "volatilityAnnual": 0.24606107640410882,
+   "maxDrawdownQuarterly": -0.6293140823537438,
+   "minusSpy": {
+    "n": 106,
+    "annual": -0.01576017875864013,
+    "se": 0.033771733401858,
+    "t": -0.46666774758363627,
+    "low": -0.08195156044387936,
+    "high": 0.05043120292659909,
+    "trackingErrorAnnual": 0.1705262149811856,
+    "geometricGap": -0.03420501207840143,
+    "detectable80pct": 0.0928051376080737
+   }
+  },
+  "SPY": {
+   "quarters": 106,
+   "cagr": 0.08211561262049982,
+   "arithmeticAnnual": 0.09330184164672124,
+   "volatilityAnnual": 0.16375737464803128,
+   "maxDrawdownQuarterly": -0.4595861663859139
+  },
+  "QQQ": {
+   "quarters": 106,
+   "cagr": 0.08176596250850521,
+   "arithmeticAnnual": 0.11259685282896986,
+   "volatilityAnnual": 0.25095569500681747,
+   "maxDrawdownQuarterly": -0.8107762557077626
+  }
+ },
+ "leader3": {
+  "leader3": {
+   "quarters": 51,
+   "cagr": -0.18988794498600325,
+   "arithmeticAnnual": -0.14621715122996196,
+   "volatilityAnnual": 0.29658292163969574,
+   "maxDrawdownQuarterly": -0.9412808498934291
+  },
+  "spy": {
+   "quarters": 51,
+   "cagr": 0.014252348523408953,
+   "arithmeticAnnual": 0.03019601698182636,
+   "volatilityAnnual": 0.17852221551942696,
+   "maxDrawdownQuarterly": -0.4595861663859139
+  },
+  "qqq": {
+   "quarters": 51,
+   "cagr": -0.03543654464929924,
+   "arithmeticAnnual": 0.011320924389447977,
+   "volatilityAnnual": 0.29708057485409856,
+   "maxDrawdownQuarterly": -0.8107762557077626
+  },
+  "recovery": {
+   "peakToRecoveryQuarters": null,
+   "longestBelowInitialCapitalQuarters": 51
+  },
+  "firstReturnQuarter": "2000-06-30",
+  "later": {
+   "leader3": {
+    "quarters": 55,
+    "cagr": 0.28460818701273327,
+    "arithmeticAnnual": 0.32733746034362154,
+    "volatilityAnnual": 0.4631335665985594,
+    "maxDrawdownQuarterly": -0.3056688820037311
+   },
+   "spy": {
+    "quarters": 55,
+    "cagr": 0.14909426578669982,
+    "arithmeticAnnual": 0.15181815179053285,
+    "volatilityAnnual": 0.1442967628811048,
+    "maxDrawdownQuarterly": -0.23916592729636632
+   },
+   "qqq": {
+    "quarters": 55,
+    "cagr": 0.20313350266561114,
+    "arithmeticAnnual": 0.20650725920016283,
+    "volatilityAnnual": 0.18992633108156964,
+    "maxDrawdownQuarterly": -0.3257104140691829
+   }
+  },
+  "verdict": "LEADER3_REJECT",
+  "picks": {
+   "2000-03-31": [
+    "68389X105 ORACLE CORP COM",
+    "882508104 TEXAS INSTRUMENTS COM",
+    "866810104 SUN MICROSYSTEMS INC COM"
+   ],
+   "2000-06-30": [
+    "68389X105 ORACLE CORP COM",
+    "656568102 NORTEL NETWORKS CORP NEW COM",
+    "268648102 E M C CORP MASS COM"
+   ],
+   "2000-09-30": [
+    "219350105 CORNING INC COM",
+    "68389X105 ORACLE CORP COM",
+    "268648102 E M C CORP MASS COM"
+   ],
+   "2000-12-31": [
+    "902124106 TYCO INTL LTD NEW COM",
+    "717081103 PFIZER INC COM",
+    "589331107 MERCK & CO INC COM"
+   ],
+   "2001-03-31": [
+    "718154107 PHILIP MORRIS COS INC COM",
+    "313586109 FANNIE MAE COM",
+    "478160104 JOHNSON & JOHNSON COM"
+   ],
+   "2001-06-30": [
+    "718154107 PHILIP MORRIS COS INC COM",
+    "313400301 FREDDIE MAC COM",
+    "313586109 FANNIE MAE COM"
+   ],
+   "2001-09-30": [
+    "718154107 PHILIP MORRIS COS INC COM",
+    "313400301 FREDDIE MAC COM",
+    "478160104 JOHNSON & JOHNSON COM"
+   ],
+   "2001-12-31": [
+    "594918104 MICROSOFT CORP COM",
+    "459200101 INTERNATIONAL BUSINESS MACHINE COM",
+    "060505104 BANK OF AMERICA CORP COM"
+   ],
+   "2002-03-31": [
+    "478160104 JOHNSON & JOHNSON COM",
+    "742718109 PROCTER & GAMBLE CO COM",
+    "060505104 BANK OF AMERICA CORP COM"
+   ],
+   "2002-06-30": [
+    "742718109 PROCTER & GAMBLE CO COM",
+    "191216100 COCA COLA CO COM",
+    "060505104 BANK OF AMERICA CORP COM"
+   ],
+   "2002-09-30": [
+    "247025109 DELL COMPUTER CORP COM",
+    "742718109 PROCTER & GAMBLE CO COM",
+    "925524308 VIACOM INC CL B COM"
+   ],
+   "2002-12-31": [
+    "060505104 BANK OF AMERICA CORP COM",
+    "742718109 PROCTER & GAMBLE CO COM",
+    "949746101 WELLS FARGO & CO NEW COM"
+   ],
+   "2003-03-31": [
+    "88579Y101 3M CO COM",
+    "247025109 DELL COMPUTER CORP COM"
+   ],
+   "2003-06-30": [
+    "031162100 AMGEN INC COM",
+    "247025109 DELL COMPUTER CORP COM",
+    "17275R102 CISCO SYS INC COM"
+   ],
+   "2003-09-30": [
+    "458140100 INTEL CORP COM",
+    "17275R102 CISCO SYS INC COM",
+    "46625H100 J P MORGAN CHASE & CO COM"
+   ],
+   "2003-12-31": [
+    "458140100 INTEL CORP COM",
+    "17275R102 CISCO SYS INC COM",
+    "46625H100 J P MORGAN CHASE & CO COM"
+   ],
+   "2004-03-31": [
+    "902124106 TYCO INTL LTD NEW COM",
+    "02209S103 ALTRIA GROUP INC COM",
+    "17275R102 CISCO SYS INC COM"
+   ],
+   "2004-06-30": [
+    "902124106 TYCO INTL LTD NEW COM",
+    "17275R102 CISCO SYS INC COM",
+    "88579Y101 3M CO COM"
+   ],
+   "2004-09-30": [
+    "20825C104 CONOCOPHILLIPS COM",
+    "166764100 CHEVRONTEXACO CORP COM",
+    "902124106 TYCO INTL LTD NEW COM"
+   ],
+   "2004-12-31": [
+    "278642103 EBAY INC COM",
+    "91324P102 UNITEDHEALTH GROUP INC COM",
+    "902124106 TYCO INTL LTD NEW COM"
+   ],
+   "2005-03-31": [
+    "20825C104 CONOCOPHILLIPS COM",
+    "91324P102 UNITEDHEALTH GROUP INC COM",
+    "30231G102 EXXON MOBIL CORP COM"
+   ],
+   "2005-06-30": [
+    "91324P102 UNITEDHEALTH GROUP INC COM",
+    "20825C104 CONOCOPHILLIPS COM",
+    "30231G102 EXXON MOBIL CORP COM"
+   ],
+   "2005-09-30": [
+    "20825C104 CONOCOPHILLIPS COM",
+    "02209S103 ALTRIA GROUP INC COM",
+    "428236103 HEWLETT PACKARD CO COM"
+   ],
+   "2005-12-31": [
+    "38259P508 GOOGLE INC CL A",
+    "91324P102 UNITEDHEALTH GROUP INC COM",
+    "428236103 HEWLETT PACKARD CO COM"
+   ],
+   "2006-03-31": [
+    "38259P508 GOOGLE INC CL A",
+    "428236103 HEWLETT PACKARD CO COM",
+    "747525103 QUALCOMM INC COM"
+   ],
+   "2006-06-30": [
+    "806857108 SCHLUMBERGER LTD COM",
+    "38259P508 GOOGLE INC CL A",
+    "428236103 HEWLETT PACKARD CO COM"
+   ],
+   "2006-09-30": [
+    "589331107 MERCK & CO INC COM",
+    "806857108 SCHLUMBERGER LTD COM",
+    "46625H100 JP MORGAN CHASE & CO COM"
+   ],
+   "2006-12-31": [
+    "17275R102 CISCO SYS INC COM",
+    "00206R102 AT&T INC COM",
+    "428236103 HEWLETT PACKARD CO COM"
+   ],
+   "2007-03-31": [
+    "00206R102 AT&T INC COM",
+    "38141G104 GOLDMAN SACHS GROUP INC COM",
+    "166764100 CHEVRON CORP NEW COM"
+   ],
+   "2007-06-30": [
+    "00206R102 AT&T INC COM",
+    "38141G104 GOLDMAN SACHS GROUP INC COM",
+    "17275R102 CISCO SYS INC COM"
+   ],
+   "2007-09-30": [
+    "037833100 APPLE INC COM",
+    "806857108 SCHLUMBERGER LTD COM",
+    "20825C104 CONOCOPHILLIPS COM"
+   ],
+   "2007-12-31": [
+    "037833100 APPLE INC COM",
+    "806857108 SCHLUMBERGER LTD COM",
+    "38259P508 GOOGLE INC CL A"
+   ],
+   "2008-03-31": [
+    "037833100 APPLE INC COM",
+    "191216100 COCA COLA CO COM",
+    "806857108 SCHLUMBERGER LTD COM"
+   ],
+   "2008-06-30": [
+    "61166W101 MONSANTO CO NEW COM",
+    "037833100 APPLE INC COM",
+    "806857108 SCHLUMBERGER LTD COM"
+   ],
+   "2008-09-30": [
+    "931142103 WAL MART STORES INC COM",
+    "73755L107 POTASH CORP SASK INC COM",
+    "61166W101 MONSANTO CO NEW COM"
+   ],
+   "2008-12-31": [
+    "031162100 AMGEN INC COM",
+    "931142103 WAL MART STORES INC COM",
+    "580135101 MCDONALDS CORP COM"
+   ],
+   "2009-03-31": [
+    "031162100 AMGEN INC COM"
+   ],
+   "2009-06-30": [
+    "031162100 AMGEN INC COM",
+    "580135101 MCDONALDS CORP COM",
+    "949746101 WELLS FARGO & CO NEW COM"
+   ],
+   "2009-09-30": [
+    "037833100 APPLE INC COM",
+    "38141G104 GOLDMAN SACHS GROUP INC COM",
+    "983024100 WYETH COM"
+   ],
+   "2009-12-31": [
+    "037833100 APPLE INC COM",
+    "38259P508 GOOGLE INC CL A",
+    "38141G104 GOLDMAN SACHS GROUP INC COM"
+   ],
+   "2010-03-31": [
+    "060505104 BANK OF AMERICA CORPORATION COM",
+    "037833100 APPLE INC COM",
+    "949746101 WELLS FARGO & CO NEW COM"
+   ],
+   "2010-06-30": [
+    "037833100 APPLE INC COM",
+    "913017109 UNITED TECHNOLOGIES CORP COM",
+    "369604103 GENERAL ELECTRIC CO COM"
+   ],
+   "2010-09-30": [
+    "037833100 APPLE INC COM",
+    "580135101 MCDONALDS CORP COM",
+    "68389X105 ORACLE CORP COM"
+   ],
+   "2010-12-31": [
+    "037833100 APPLE INC COM",
+    "20825C104 CONOCOPHILLIPS COM",
+    "806857108 SCHLUMBERGER LTD COM"
+   ],
+   "2011-03-31": [
+    "20825C104 CONOCOPHILLIPS COM",
+    "037833100 APPLE INC COM",
+    "806857108 SCHLUMBERGER LTD COM"
+   ],
+   "2011-06-30": [
+    "747525103 QUALCOMM INC COM",
+    "806857108 SCHLUMBERGER LTD COM",
+    "68389X105 ORACLE CORP COM"
+   ],
+   "2011-09-30": [
+    "023135106 AMAZON COM INC COM",
+    "037833100 APPLE INC COM",
+    "459200101 INTERNATIONAL BUSINESS MACHS COM"
+   ],
+   "2011-12-31": [
+    "718172109 PHILIP MORRIS INTL INC COM",
+    "580135101 MCDONALDS CORP COM",
+    "037833100 APPLE INC COM"
+   ],
+   "2012-03-31": [
+    "037833100 APPLE INC COM",
+    "458140100 INTEL CORP COM",
+    "718172109 PHILIP MORRIS INTL INC COM"
+   ],
+   "2012-06-30": [
+    "037833100 APPLE INC COM",
+    "931142103 WAL-MART STORES INC COM",
+    "718172109 PHILIP MORRIS INTL INC COM"
+   ],
+   "2012-09-30": [
+    "437076102 HOME DEPOT INC COM",
+    "037833100 APPLE INC COM",
+    "254687106 DISNEY WALT CO COM DISNEY"
+   ],
+   "2012-12-31": [
+    "20030N101 COMCAST CORP NEW CL A",
+    "172967424 CITIGROUP INC COM NEW",
+    "92826C839 VISA INC COM CL A"
+   ],
+   "2013-03-31": [
+    "92826C839 VISA INC COM CL A",
+    "20030N101 COMCAST CORP NEW CL A",
+    "437076102 HOME DEPOT INC COM"
+   ],
+   "2013-06-30": [
+    "375558103 GILEAD SCIENCES INC COM",
+    "172967424 CITIGROUP INC COM NEW",
+    "060505104 BANK OF AMERICA CORPORATION COM"
+   ],
+   "2013-09-30": [
+    "375558103 GILEAD SCIENCES INC COM",
+    "060505104 BANK OF AMERICA CORPORATION COM",
+    "172967424 CITIGROUP INC COM NEW"
+   ],
+   "2013-12-31": [
+    "375558103 GILEAD SCIENCES INC COM",
+    "023135106 AMAZON COM INC COM",
+    "38259P508 GOOGLE INC CL A"
+   ],
+   "2014-03-31": [
+    "375558103 GILEAD SCIENCES INC COM",
+    "594918104 MICROSOFT CORP COM",
+    "060505104 BANK OF AMERICA CORPORATION COM"
+   ],
+   "2014-06-30": [
+    "806857108 SCHLUMBERGER LTD COM",
+    "037833100 APPLE INC COM",
+    "375558103 GILEAD SCIENCES INC COM"
+   ],
+   "2014-09-30": [
+    "375558103 GILEAD SCIENCES INC COM",
+    "458140100 INTEL CORP COM",
+    "037833100 APPLE INC COM"
+   ],
+   "2014-12-31": [
+    "30303M102 FACEBOOK INC CL A",
+    "458140100 INTEL CORP COM",
+    "037833100 APPLE INC COM"
+   ],
+   "2015-03-31": [
+    "037833100 APPLE INC COM",
+    "375558103 GILEAD SCIENCES INC COM",
+    "126650100 CVS HEALTH CORP COM"
+   ],
+   "2015-06-30": [
+    "91324P102 UNITEDHEALTH GROUP INC COM",
+    "375558103 GILEAD SCIENCES INC COM",
+    "437076102 HOME DEPOT INC COM"
+   ],
+   "2015-09-30": [
+    "023135106 AMAZON COM INC COM",
+    "91324P102 UNITEDHEALTH GROUP INC COM",
+    "92826C839 VISA INC COM CL A"
+   ],
+   "2015-12-31": [
+    "023135106 AMAZON COM INC COM",
+    "02079K305 ALPHABET INC CAP STK CL A",
+    "02079K107 ALPHABET INC CAP STK CL C"
+   ],
+   "2016-03-31": [
+    "023135106 AMAZON COM INC COM",
+    "30303M102 FACEBOOK INC CL A",
+    "02079K305 ALPHABET INC CAP STK CL A"
+   ],
+   "2016-06-30": [
+    "023135106 AMAZON COM INC COM",
+    "30303M102 FACEBOOK INC CL A",
+    "02079K107 ALPHABET INC CAP STK CL C"
+   ],
+   "2016-09-30": [
+    "023135106 AMAZON COM INC COM",
+    "30303M102 FACEBOOK INC CL A",
+    "166764100 CHEVRON CORP NEW COM"
+   ],
+   "2016-12-31": [
+    "91324P102 UNITEDHEALTH GROUP INC COM",
+    "060505104 BANK AMER CORP COM",
+    "166764100 CHEVRON CORP NEW COM"
+   ],
+   "2017-03-31": [
+    "060505104 BANK AMER CORP COM",
+    "023135106 AMAZON COM INC COM",
+    "46625H100 JPMORGAN CHASE & CO COM"
+   ],
+   "2017-06-30": [
+    "060505104 BANK AMER CORP COM",
+    "172967424 CITIGROUP INC COM NEW",
+    "037833100 APPLE INC COM"
+   ],
+   "2017-09-30": [
+    "060505104 BANK AMER CORP COM",
+    "172967424 CITIGROUP INC COM NEW",
+    "46625H100 JPMORGAN CHASE & CO COM"
+   ],
+   "2017-12-31": [
+    "023135106 AMAZON COM INC COM",
+    "30303M102 FACEBOOK INC CL A",
+    "57636Q104 MASTERCARD INCORPORATED CL A"
+   ],
+   "2018-03-31": [
+    "097023105 BOEING CO COM",
+    "023135106 AMAZON COM INC COM",
+    "57636Q104 MASTERCARD INCORPORATED CL A"
+   ],
+   "2018-06-30": [
+    "023135106 AMAZON COM INC COM",
+    "097023105 BOEING CO COM",
+    "57636Q104 MASTERCARD INCORPORATED CL A"
+   ],
+   "2018-09-30": [
+    "023135106 AMAZON COM INC COM",
+    "64110L106 NETFLIX INC COM",
+    "57636Q104 MASTERCARD INCORPORATED CL A"
+   ],
+   "2018-12-31": [
+    "64110L106 NETFLIX INC COM",
+    "58933Y105 MERCK & CO INC COM",
+    "00724F101 ADOBE INC COM"
+   ],
+   "2019-03-31": [
+    "58933Y105 MERCK & CO INC COM",
+    "57636Q104 MASTERCARD INC CL A",
+    "742718109 PROCTER AND GAMBLE CO COM"
+   ],
+   "2019-06-30": [
+    "742718109 PROCTER AND GAMBLE CO COM",
+    "58933Y105 MERCK & CO INC COM",
+    "594918104 MICROSOFT CORP COM"
+   ],
+   "2019-09-30": [
+    "742718109 PROCTER & GAMBLE CO COM",
+    "20030N101 COMCAST CORP NEW CL A",
+    "713448108 PEPSICO INC COM"
+   ],
+   "2019-12-31": [
+    "037833100 APPLE INC COM",
+    "57636Q104 MASTERCARD INC CL A",
+    "30303M102 FACEBOOK INC CL A"
+   ],
+   "2020-03-31": [
+    "037833100 APPLE INC COM",
+    "594918104 MICROSOFT CORP COM",
+    "00724F101 ADOBE INC COM"
+   ],
+   "2020-06-30": [
+    "67066G104 NVIDIA CORPORATION COM",
+    "037833100 APPLE INC COM",
+    "594918104 MICROSOFT CORP COM"
+   ],
+   "2020-09-30": [
+    "67066G104 NVIDIA CORPORATION COM",
+    "037833100 APPLE INC COM",
+    "70450Y103 PAYPAL HLDGS INC COM"
+   ],
+   "2020-12-31": [
+    "88160R101 TESLA INC COM",
+    "67066G104 NVIDIA CORPORATION COM",
+    "70450Y103 PAYPAL HLDGS INC COM"
+   ],
+   "2021-03-31": [
+    "88160R101 TESLA INC COM",
+    "70450Y103 PAYPAL HLDGS INC COM",
+    "67066G104 NVIDIA CORPORATION COM"
+   ],
+   "2021-06-30": [
+    "88160R101 TESLA INC COM",
+    "67066G104 NVIDIA CORPORATION COM",
+    "02079K107 ALPHABET INC CAP STK CL C"
+   ],
+   "2021-09-30": [
+    "02079K305 ALPHABET INC CAP STK CL A",
+    "02079K107 ALPHABET INC CAP STK CL C",
+    "88160R101 TESLA INC COM"
+   ],
+   "2021-12-31": [
+    "67066G104 NVIDIA CORPORATION COM",
+    "02079K305 ALPHABET INC CAP STK CL A",
+    "02079K107 ALPHABET INC CAP STK CL C"
+   ],
+   "2022-03-31": [
+    "67066G104 NVIDIA CORPORATION COM",
+    "88160R101 TESLA INC COM",
+    "532457108 LILLY ELI & CO COM"
+   ],
+   "2022-06-30": [
+    "532457108 LILLY ELI & CO COM",
+    "166764100 CHEVRON CORP NEW COM",
+    "00287Y109 ABBVIE INC COM"
+   ],
+   "2022-09-30": [
+    "30231G102 EXXON MOBIL CORP COM",
+    "166764100 CHEVRON CORP NEW COM",
+    "532457108 LILLY ELI & CO COM"
+   ],
+   "2022-12-31": [
+    "30231G102 EXXON MOBIL CORP COM",
+    "166764100 CHEVRON CORP NEW COM",
+    "58933Y105 MERCK & CO INC COM"
+   ],
+   "2023-03-31": [
+    "30231G102 EXXON MOBIL CORP COM",
+    "58933Y105 MERCK & CO INC COM",
+    "532457108 LILLY ELI & CO COM"
+   ],
+   "2023-06-30": [
+    "67066G104 NVIDIA CORPORATION COM",
+    "11135F101 BROADCOM INC COM",
+    "30303M102 META PLATFORMS INC CL A"
+   ],
+   "2023-09-30": [
+    "67066G104 NVIDIA CORPORATION COM",
+    "30303M102 META PLATFORMS INC CL A",
+    "11135F101 BROADCOM INC COM"
+   ],
+   "2023-12-31": [
+    "67066G104 NVIDIA CORPORATION COM",
+    "30303M102 META PLATFORMS INC CL A",
+    "88160R101 TESLA INC COM"
+   ],
+   "2024-03-31": [
+    "67066G104 NVIDIA CORPORATION COM",
+    "30303M102 META PLATFORMS INC CL A",
+    "532457108 ELI LILLY & CO COM"
+   ],
+   "2024-06-30": [
+    "67066G104 NVIDIA CORPORATION COM",
+    "532457108 ELI LILLY & CO COM",
+    "11135F101 BROADCOM INC COM"
+   ],
+   "2024-09-30": [
+    "67066G104 NVIDIA CORPORATION COM",
+    "11135F101 BROADCOM INC COM",
+    "30303M102 META PLATFORMS INC CL A"
+   ],
+   "2024-12-31": [
+    "67066G104 NVIDIA CORPORATION COM",
+    "11135F101 BROADCOM INC COM",
+    "64110L106 NETFLIX INC COM"
+   ],
+   "2025-03-31": [
+    "64110L106 NETFLIX INC COM",
+    "88160R101 TESLA INC COM",
+    "931142103 WALMART INC COM"
+   ],
+   "2025-06-30": [
+    "64110L106 NETFLIX INC COM",
+    "718172109 PHILIP MORRIS INTL INC COM",
+    "11135F101 BROADCOM INC COM"
+   ],
+   "2025-09-30": [
+    "11135F101 BROADCOM INC COM",
+    "88160R101 TESLA INC COM",
+    "64110L106 NETFLIX INC COM"
+   ],
+   "2025-12-31": [
+    "69608A108 PALANTIR TECHNOLOGIES INC CL A",
+    "369604301 GE AEROSPACE COM NEW",
+    "02079K305 ALPHABET INC CAP STK CL A"
+   ],
+   "2026-03-31": [
+    "595112103 MICRON TECHNOLOGY INC COM",
+    "007903107 ADVANCED MICRO DEVICES INC COM",
+    "02079K305 ALPHABET INC CAP STK CL A"
+   ],
+   "2026-06-30": [
+    "595112103 MICRON TECHNOLOGY INC COM",
+    "149123101 CATERPILLAR INC COM",
+    "02079K305 ALPHABET INC CAP STK CL A"
+   ]
+  }
+ },
+ "auxiliary": {
+  "ladderSteps": {
+   "B-A": {
+    "n": 106,
+    "annual": 0.004505057731494806,
+    "se": 0.00792951265470666,
+    "t": 0.5681380341603685,
+    "low": -0.01103650160927468,
+    "high": 0.02004661707226429,
+    "trackingErrorAnnual": 0.04201421833863685,
+    "geometricGap": 0.008334847682005542,
+    "detectable80pct": 0.022865313200337224
+   }
+  },
+  "sellRule": {
+   "untilStatusChange": {
+    "quarters": 106,
+    "cagr": 0.05484922783367052,
+    "arithmeticAnnual": 0.07662148797540977,
+    "volatilityAnnual": 0.20925885335540131,
+    "maxDrawdownQuarterly": -0.5038220967786529
+   },
+   "fixedYear": {
+    "quarters": 106,
+    "cagr": 0.06015525356427398,
+    "arithmeticAnnual": 0.08242448628084405,
+    "volatilityAnnual": 0.2117975703127247,
+    "maxDrawdownQuarterly": -0.5729092163810985
+   },
+   "difference": {
+    "n": 106,
+    "annual": -0.005802998305434258,
+    "se": 0.010020073323828737,
+    "t": -0.5791373094680003,
+    "low": -0.025441981297498927,
+    "high": 0.013835984686630411,
+    "trackingErrorAnnual": 0.053743672186328334,
+    "geometricGap": -0.005306025730603459,
+    "detectable80pct": 0.029248810180685137
+   }
+  },
+  "technologyOnly": {
+   "selfMinusExternal": {
+    "n": 106,
+    "annual": -0.01401760134171057,
+    "se": 0.02745104398659661,
+    "t": -0.5106400087572217,
+    "low": -0.06782065931785641,
+    "high": 0.039785456634435265,
+    "trackingErrorAnnual": 0.17495488029443282,
+    "geometricGap": 0.0025860961936650106,
+    "detectable80pct": 0.09521534118798285
+   },
+   "selfMinusSpy": {
+    "n": 106,
+    "annual": 0.020567342669375925,
+    "se": 0.03134771959471653,
+    "t": 0.6561033126263649,
+    "low": -0.04087305921836306,
+    "high": 0.0820077445571149,
+    "trackingErrorAnnual": 0.1976667992122265,
+    "geometricGap": -0.012285832784395323,
+    "detectable80pct": 0.10757580295476638
+   }
+  },
+  "valueWeighted": {
+   "selfMinusExternal": {
+    "n": 106,
+    "annual": -0.006565541127999779,
+    "se": 0.01813687309867732,
+    "t": -0.36199961770028527,
+    "low": -0.04211315947397578,
+    "high": 0.028982077217976222,
+    "trackingErrorAnnual": 0.10144904776394519,
+    "geometricGap": 0.0024682152664747825,
+    "detectable80pct": 0.05521141039211915
+   },
+   "selfMinusSpy": {
+    "n": 106,
+    "annual": -0.01922838631786206,
+    "se": 0.024893189385301263,
+    "t": -0.7724356256742211,
+    "low": -0.06801814135823467,
+    "high": 0.029561368722510546,
+    "trackingErrorAnnual": 0.11945624359529705,
+    "geometricGap": -0.032872986598665443,
+    "detectable80pct": 0.0650114302145759
+   }
+  },
+  "hold8": {
+   "selfMinusExternal": {
+    "n": 106,
+    "annual": 0.013840070540855844,
+    "se": 0.014295422245724419,
+    "t": 0.9681470265766536,
+    "low": -0.014178442425563173,
+    "high": 0.04185858350727486,
+    "trackingErrorAnnual": 0.0816716162655162,
+    "geometricGap": 0.02499977749869764,
+    "detectable80pct": 0.0444479787874919
+   },
+   "selfMinusSpy": {
+    "n": 106,
+    "annual": -0.010640046441783641,
+    "se": 0.01659867891192315,
+    "t": -0.641017667625385,
+    "low": -0.043172859556712184,
+    "high": 0.021892766673144905,
+    "trackingErrorAnnual": 0.0956650797939336,
+    "geometricGap": -0.022099037239874386,
+    "detectable80pct": 0.05206361318430075
+   }
+  },
+  "hold12": {
+   "selfMinusExternal": {
+    "n": 106,
+    "annual": 0.013626048444005267,
+    "se": 0.013199005675138844,
+    "t": 1.0323541620768286,
+    "low": -0.012243527515062564,
+    "high": 0.039495624403073096,
+    "trackingErrorAnnual": 0.07714654851541702,
+    "geometricGap": 0.02362877589638579,
+    "detectable80pct": 0.04198531030405583
+   },
+   "selfMinusSpy": {
+    "n": 106,
+    "annual": -0.0050006898852083,
+    "se": 0.016440025084703918,
+    "t": -0.30417775273719183,
+    "low": -0.037222547210324926,
+    "high": 0.02722116743990833,
+    "trackingErrorAnnual": 0.09280072638548009,
+    "geometricGap": -0.01675830642032161,
+    "detectable80pct": 0.0505047519132697
+   }
+  },
+  "attributionFourQuarterReturn": {
+   "none": {
+    "annual": 0.015296978405088426,
+    "t": 1.1026860234872582,
+    "n": 103
+   },
+   "size": {
+    "annual": 0.01626976356316402,
+    "t": 1.16963587125605,
+    "n": 103
+   },
+   "momentum": {
+    "annual": 0.01648299636716081,
+    "t": 1.2047075832275627,
+    "n": 103
+   },
+   "profit": {
+    "annual": 0.01721041651621667,
+    "t": 1.1678054453412057,
+    "n": 103
+   },
+   "sector": {
+    "annual": -2.604341393986607e-05,
+    "t": -0.0018696386950041513,
+    "n": 103
+   },
+   "all": {
+    "annual": 0.005242796403522716,
+    "t": 0.44840303488490374,
+    "n": 103
+   }
+  },
+  "technologyOverheating": [
+   {
+    "formation": "2000-03-31",
+    "names": 60,
+    "medianFinancing": 0.04315380525800324,
+    "next4qReturn": -0.5749592461891899,
+    "next4qMaxDrawdown": -0.5783111547803719
+   },
+   {
+    "formation": "2000-06-30",
+    "names": 65,
+    "medianFinancing": 0.05165674417997084,
+    "next4qReturn": -0.4909058353787895,
+    "next4qMaxDrawdown": -0.6213015283711126
+   },
+   {
+    "formation": "2000-09-30",
+    "names": 55,
+    "medianFinancing": 0.11471158558673741,
+    "next4qReturn": -0.8037529885565854,
+    "next4qMaxDrawdown": -0.8037529885565854
+   },
+   {
+    "formation": "2000-12-31",
+    "names": 20,
+    "medianFinancing": 0.3299339008197714,
+    "next4qReturn": -0.579678273946069,
+    "next4qMaxDrawdown": -0.7126192880334239
+   },
+   {
+    "formation": "2001-03-31",
+    "names": 6,
+    "medianFinancing": 0.12322928175452753,
+    "next4qReturn": 0.3180420461185267,
+    "next4qMaxDrawdown": -0.04296735681700814
+   },
+   {
+    "formation": "2001-06-30",
+    "names": 9,
+    "medianFinancing": 0.03275394654767046,
+    "next4qReturn": -0.2726281369331214,
+    "next4qMaxDrawdown": -0.30252693462655766
+   },
+   {
+    "formation": "2001-09-30",
+    "names": 5,
+    "medianFinancing": -0.021311467047169585,
+    "next4qReturn": -0.21996884885129864,
+    "next4qMaxDrawdown": -0.32105972848516984
+   },
+   {
+    "formation": "2001-12-31",
+    "names": 18,
+    "medianFinancing": -0.0011369381977033848,
+    "next4qReturn": -0.2963846476891937,
+    "next4qMaxDrawdown": -0.4038407625400836
+   },
+   {
+    "formation": "2002-03-31",
+    "names": 19,
+    "medianFinancing": 0.06204046495168997,
+    "next4qReturn": -0.3331006142687877,
+    "next4qMaxDrawdown": -0.4125177385584975
+   },
+   {
+    "formation": "2002-06-30",
+    "names": 8,
+    "medianFinancing": 0.05900517171826178,
+    "next4qReturn": -0.11012006538483177,
+    "next4qMaxDrawdown": -0.19075799776074798
+   },
+   {
+    "formation": "2002-09-30",
+    "names": 8,
+    "medianFinancing": 0.08320915305059648,
+    "next4qReturn": 0.3808877829527746,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2003-06-30",
+    "names": 27,
+    "medianFinancing": -0.012153905412252258,
+    "next4qReturn": 0.3235964238586033,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2003-09-30",
+    "names": 45,
+    "medianFinancing": -0.013042145192654838,
+    "next4qReturn": -0.038511582377568576,
+    "next4qMaxDrawdown": -0.17511182815704274
+   },
+   {
+    "formation": "2003-12-31",
+    "names": 42,
+    "medianFinancing": -0.0038782993875713908,
+    "next4qReturn": 0.03217603010735659,
+    "next4qMaxDrawdown": -0.17717140291457456
+   },
+   {
+    "formation": "2004-03-31",
+    "names": 35,
+    "medianFinancing": 0.013793348318049216,
+    "next4qReturn": 0.015873245893047505,
+    "next4qMaxDrawdown": -0.11443285762797162
+   },
+   {
+    "formation": "2004-06-30",
+    "names": 22,
+    "medianFinancing": 0.016455640358230026,
+    "next4qReturn": 0.037932366218783375,
+    "next4qMaxDrawdown": -0.08661626199447914
+   },
+   {
+    "formation": "2004-09-30",
+    "names": 12,
+    "medianFinancing": 0.004118050789293068,
+    "next4qReturn": 0.3222952814538551,
+    "next4qMaxDrawdown": -0.07134381141045743
+   },
+   {
+    "formation": "2004-12-31",
+    "names": 15,
+    "medianFinancing": 0.020985630280692856,
+    "next4qReturn": 0.09434573761089338,
+    "next4qMaxDrawdown": -0.07367481318679414
+   },
+   {
+    "formation": "2005-03-31",
+    "names": 9,
+    "medianFinancing": 0.006683266629066617,
+    "next4qReturn": 0.18411336012168023,
+    "next4qMaxDrawdown": -0.017192939252216877
+   },
+   {
+    "formation": "2005-06-30",
+    "names": 6,
+    "medianFinancing": 0.006683266629066617,
+    "next4qReturn": 0.16750559499269957,
+    "next4qMaxDrawdown": -0.07053147611870836
+   },
+   {
+    "formation": "2005-09-30",
+    "names": 14,
+    "medianFinancing": 0.014196334077368547,
+    "next4qReturn": 0.15822151573409649,
+    "next4qMaxDrawdown": -0.10211038009207474
+   },
+   {
+    "formation": "2005-12-31",
+    "names": 14,
+    "medianFinancing": 0.01388055221662481,
+    "next4qReturn": 0.07104850624740577,
+    "next4qMaxDrawdown": -0.15978238811927414
+   },
+   {
+    "formation": "2006-03-31",
+    "names": 18,
+    "medianFinancing": -0.003950302191890638,
+    "next4qReturn": -0.01802085129343267,
+    "next4qMaxDrawdown": -0.11381313748089616
+   },
+   {
+    "formation": "2006-06-30",
+    "names": 13,
+    "medianFinancing": -0.014651410594682363,
+    "next4qReturn": 0.2080481237324816,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2006-09-30",
+    "names": 19,
+    "medianFinancing": -0.0048766285755877424,
+    "next4qReturn": 0.19212473730782853,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2006-12-31",
+    "names": 14,
+    "medianFinancing": -0.055468000040610296,
+    "next4qReturn": 0.1256314450938325,
+    "next4qMaxDrawdown": -0.0020987665382936616
+   },
+   {
+    "formation": "2007-03-31",
+    "names": 8,
+    "medianFinancing": 0.030541575037123937,
+    "next4qReturn": 0.08019082400360955,
+    "next4qMaxDrawdown": -0.1578545775975534
+   },
+   {
+    "formation": "2007-06-30",
+    "names": 13,
+    "medianFinancing": -0.0003813123414093116,
+    "next4qReturn": -0.030435815362914953,
+    "next4qMaxDrawdown": -0.19950593030906794
+   },
+   {
+    "formation": "2007-09-30",
+    "names": 8,
+    "medianFinancing": 0.011184965755999752,
+    "next4qReturn": -0.37391109607660167,
+    "next4qMaxDrawdown": -0.41859486123060197
+   },
+   {
+    "formation": "2007-12-31",
+    "names": 12,
+    "medianFinancing": 0.032843632312344856,
+    "next4qReturn": -0.5515349043028619,
+    "next4qMaxDrawdown": -0.5515349043028619
+   },
+   {
+    "formation": "2008-03-31",
+    "names": 11,
+    "medianFinancing": 0.03473397255123144,
+    "next4qReturn": -0.4118836608394799,
+    "next4qMaxDrawdown": -0.5086532499678653
+   },
+   {
+    "formation": "2008-06-30",
+    "names": 6,
+    "medianFinancing": 0.04168426733152352,
+    "next4qReturn": -0.2519512910687651,
+    "next4qMaxDrawdown": -0.5053266585054446
+   },
+   {
+    "formation": "2008-09-30",
+    "names": 5,
+    "medianFinancing": -0.05964674987232824,
+    "next4qReturn": -0.09026236427552936,
+    "next4qMaxDrawdown": -0.27736853920972104
+   },
+   {
+    "formation": "2009-03-31",
+    "names": 6,
+    "medianFinancing": -0.11993424998738145,
+    "next4qReturn": 0.40494207773061786,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2009-06-30",
+    "names": 9,
+    "medianFinancing": -0.07914860951398155,
+    "next4qReturn": 0.17374633328265388,
+    "next4qMaxDrawdown": -0.0542845980643375
+   },
+   {
+    "formation": "2009-09-30",
+    "names": 29,
+    "medianFinancing": -0.010010495568648806,
+    "next4qReturn": 0.23437999552045907,
+    "next4qMaxDrawdown": -0.09070322151556098
+   },
+   {
+    "formation": "2009-12-31",
+    "names": 23,
+    "medianFinancing": -0.007430001564210855,
+    "next4qReturn": 0.2398044125708707,
+    "next4qMaxDrawdown": -0.08439440634759132
+   },
+   {
+    "formation": "2010-03-31",
+    "names": 15,
+    "medianFinancing": 0.0034989520154377557,
+    "next4qReturn": 0.2520883323807397,
+    "next4qMaxDrawdown": -0.07426192586320057
+   },
+   {
+    "formation": "2010-06-30",
+    "names": 12,
+    "medianFinancing": 0.008846229483843601,
+    "next4qReturn": 0.3190465431433278,
+    "next4qMaxDrawdown": -0.0377588836161471
+   },
+   {
+    "formation": "2010-09-30",
+    "names": 17,
+    "medianFinancing": 0.0034989520154377557,
+    "next4qReturn": -0.08079431981499552,
+    "next4qMaxDrawdown": -0.18858776348922401
+   },
+   {
+    "formation": "2010-12-31",
+    "names": 15,
+    "medianFinancing": -0.013820753921385926,
+    "next4qReturn": -0.10560328709719158,
+    "next4qMaxDrawdown": -0.19786096924045393
+   },
+   {
+    "formation": "2011-03-31",
+    "names": 18,
+    "medianFinancing": -0.008459564092377579,
+    "next4qReturn": 0.1333188965449703,
+    "next4qMaxDrawdown": -0.20873979985718916
+   },
+   {
+    "formation": "2011-06-30",
+    "names": 13,
+    "medianFinancing": -0.010420472384041883,
+    "next4qReturn": -0.20402853179108782,
+    "next4qMaxDrawdown": -0.24526795783465438
+   },
+   {
+    "formation": "2011-09-30",
+    "names": 14,
+    "medianFinancing": -0.022196793828634147,
+    "next4qReturn": 0.11767129557989975,
+    "next4qMaxDrawdown": -0.09499798871364507
+   },
+   {
+    "formation": "2011-12-31",
+    "names": 11,
+    "medianFinancing": -0.0182883939038687,
+    "next4qReturn": 0.1085529984961513,
+    "next4qMaxDrawdown": -0.06584391413341528
+   },
+   {
+    "formation": "2012-03-31",
+    "names": 19,
+    "medianFinancing": -0.015290755601376434,
+    "next4qReturn": -0.07275781329330422,
+    "next4qMaxDrawdown": -0.08656431768506412
+   },
+   {
+    "formation": "2012-06-30",
+    "names": 12,
+    "medianFinancing": -0.02970189228667971,
+    "next4qReturn": 0.017878426576430018,
+    "next4qMaxDrawdown": -0.09208540004223964
+   },
+   {
+    "formation": "2012-09-30",
+    "names": 10,
+    "medianFinancing": -0.007485702052176041,
+    "next4qReturn": 0.29910366671933875,
+    "next4qMaxDrawdown": -0.02781196010315068
+   },
+   {
+    "formation": "2012-12-31",
+    "names": 9,
+    "medianFinancing": 0.0008406223149790091,
+    "next4qReturn": 0.5603633534778296,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2013-06-30",
+    "names": 10,
+    "medianFinancing": 0.00609870518944469,
+    "next4qReturn": 0.31945041900909676,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2013-09-30",
+    "names": 15,
+    "medianFinancing": -0.016449167786743202,
+    "next4qReturn": 0.2793368590716203,
+    "next4qMaxDrawdown": -0.0007047591134762277
+   },
+   {
+    "formation": "2013-12-31",
+    "names": 17,
+    "medianFinancing": -0.012195610023021117,
+    "next4qReturn": 0.1985204013538644,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2014-03-31",
+    "names": 17,
+    "medianFinancing": -0.048418823228692426,
+    "next4qReturn": 0.24753774725118727,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2014-06-30",
+    "names": 18,
+    "medianFinancing": -0.042990267136053015,
+    "next4qReturn": 0.1644999600870758,
+    "next4qMaxDrawdown": -0.011624069630078226
+   },
+   {
+    "formation": "2014-09-30",
+    "names": 17,
+    "medianFinancing": -0.0543048635157775,
+    "next4qReturn": 0.01544212273186929,
+    "next4qMaxDrawdown": -0.11596503691647819
+   },
+   {
+    "formation": "2014-12-31",
+    "names": 17,
+    "medianFinancing": -0.04293847769607304,
+    "next4qReturn": -0.06180457819539942,
+    "next4qMaxDrawdown": -0.13972925877855202
+   },
+   {
+    "formation": "2015-03-31",
+    "names": 12,
+    "medianFinancing": -0.010264541433697738,
+    "next4qReturn": -0.0352214158608557,
+    "next4qMaxDrawdown": -0.06284942763564438
+   },
+   {
+    "formation": "2015-06-30",
+    "names": 14,
+    "medianFinancing": -0.02788851316310518,
+    "next4qReturn": -0.17395756146480146,
+    "next4qMaxDrawdown": -0.17395756146480146
+   },
+   {
+    "formation": "2015-09-30",
+    "names": 17,
+    "medianFinancing": -0.04299081176768103,
+    "next4qReturn": 0.18531138936272806,
+    "next4qMaxDrawdown": -0.00823895779106687
+   },
+   {
+    "formation": "2015-12-31",
+    "names": 22,
+    "medianFinancing": -0.04299081176768103,
+    "next4qReturn": 0.10179091737288659,
+    "next4qMaxDrawdown": -0.020321705193617756
+   },
+   {
+    "formation": "2016-03-31",
+    "names": 14,
+    "medianFinancing": -0.05370116540438129,
+    "next4qReturn": 0.28511672602633165,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2016-06-30",
+    "names": 13,
+    "medianFinancing": -0.04094590130813659,
+    "next4qReturn": 0.4240693123623498,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2016-09-30",
+    "names": 11,
+    "medianFinancing": -0.011585365146573887,
+    "next4qReturn": 0.5018140805469122,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2016-12-31",
+    "names": 17,
+    "medianFinancing": -0.05967993323808509,
+    "next4qReturn": 0.32130177345319133,
+    "next4qMaxDrawdown": -0.0055831199140841115
+   },
+   {
+    "formation": "2017-03-31",
+    "names": 29,
+    "medianFinancing": -0.05019605383743436,
+    "next4qReturn": 0.27660195643288277,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2017-06-30",
+    "names": 25,
+    "medianFinancing": -0.04798291309454252,
+    "next4qReturn": 0.3551107979612931,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2017-09-30",
+    "names": 25,
+    "medianFinancing": -0.056154792955828405,
+    "next4qReturn": 0.340592649284597,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2017-12-31",
+    "names": 27,
+    "medianFinancing": -0.014979776956297526,
+    "next4qReturn": 0.04597640279506887,
+    "next4qMaxDrawdown": -0.16200606700588827
+   },
+   {
+    "formation": "2018-03-31",
+    "names": 32,
+    "medianFinancing": -0.051910830546026035,
+    "next4qReturn": 0.12826481467275475,
+    "next4qMaxDrawdown": -0.1926402644401498
+   },
+   {
+    "formation": "2018-06-30",
+    "names": 28,
+    "medianFinancing": -0.03160148541667083,
+    "next4qReturn": 0.11312732350069754,
+    "next4qMaxDrawdown": -0.17577439780934068
+   },
+   {
+    "formation": "2018-09-30",
+    "names": 30,
+    "medianFinancing": -0.051910830546026035,
+    "next4qReturn": -0.003992743635098273,
+    "next4qMaxDrawdown": -0.1905345282316928
+   },
+   {
+    "formation": "2018-12-31",
+    "names": 31,
+    "medianFinancing": -0.03160148541667083,
+    "next4qReturn": 0.40191284322028986,
+    "next4qMaxDrawdown": -0.04515525535827558
+   },
+   {
+    "formation": "2019-03-31",
+    "names": 30,
+    "medianFinancing": -0.04904601281790418,
+    "next4qReturn": 0.009907840872567686,
+    "next4qMaxDrawdown": -0.09761442008105392
+   },
+   {
+    "formation": "2019-06-30",
+    "names": 26,
+    "medianFinancing": -0.06463582193575733,
+    "next4qReturn": 0.39550038564230583,
+    "next4qMaxDrawdown": -0.0704887866270335
+   },
+   {
+    "formation": "2019-09-30",
+    "names": 19,
+    "medianFinancing": 0.01796748308570545,
+    "next4qReturn": 0.660418048532682,
+    "next4qMaxDrawdown": -0.07788424314524023
+   },
+   {
+    "formation": "2019-12-31",
+    "names": 33,
+    "medianFinancing": -0.0796335957257445,
+    "next4qReturn": 0.7427363053968608,
+    "next4qMaxDrawdown": -0.1087065958850768
+   },
+   {
+    "formation": "2020-03-31",
+    "names": 31,
+    "medianFinancing": -0.06097134090856299,
+    "next4qReturn": 0.7599428286989371,
+    "next4qMaxDrawdown": -0.01971750620679591
+   },
+   {
+    "formation": "2020-06-30",
+    "names": 44,
+    "medianFinancing": -0.0037306756154167247,
+    "next4qReturn": 0.49966445797753734,
+    "next4qMaxDrawdown": -0.03268387072675005
+   },
+   {
+    "formation": "2020-09-30",
+    "names": 42,
+    "medianFinancing": 0.0050999313980256995,
+    "next4qReturn": 0.3483557852883632,
+    "next4qMaxDrawdown": -0.04294257801674872
+   },
+   {
+    "formation": "2020-12-31",
+    "names": 47,
+    "medianFinancing": 0.019245230472717298,
+    "next4qReturn": 0.07539274492248782,
+    "next4qMaxDrawdown": -0.05593072993721815
+   },
+   {
+    "formation": "2021-03-31",
+    "names": 27,
+    "medianFinancing": 0.1255901682194661,
+    "next4qReturn": -0.06470429319032533,
+    "next4qMaxDrawdown": -0.18305722154490356
+   },
+   {
+    "formation": "2021-06-30",
+    "names": 23,
+    "medianFinancing": 0.05791704078435182,
+    "next4qReturn": -0.3653490108748033,
+    "next4qMaxDrawdown": -0.391729887124561
+   },
+   {
+    "formation": "2021-09-30",
+    "names": 26,
+    "medianFinancing": -0.028548863603123996,
+    "next4qReturn": -0.28260421992836526,
+    "next4qMaxDrawdown": -0.3625964317083622
+   },
+   {
+    "formation": "2021-12-31",
+    "names": 26,
+    "medianFinancing": -0.07979461463247417,
+    "next4qReturn": -0.41485720570638795,
+    "next4qMaxDrawdown": -0.41485720570638795
+   },
+   {
+    "formation": "2022-03-31",
+    "names": 25,
+    "medianFinancing": -0.07907245673759392,
+    "next4qReturn": -0.16575980038093263,
+    "next4qMaxDrawdown": -0.317976063925671
+   },
+   {
+    "formation": "2022-06-30",
+    "names": 8,
+    "medianFinancing": -0.13208533307637457,
+    "next4qReturn": 0.33410254530980477,
+    "next4qMaxDrawdown": -0.012342945354635093
+   },
+   {
+    "formation": "2022-09-30",
+    "names": 8,
+    "medianFinancing": -0.06558213544738961,
+    "next4qReturn": 0.08175954383914608,
+    "next4qMaxDrawdown": -0.03087971632368114
+   },
+   {
+    "formation": "2022-12-31",
+    "names": 6,
+    "medianFinancing": -0.008769206891199751,
+    "next4qReturn": 0.04491250353047471,
+    "next4qMaxDrawdown": -0.07051716088384374
+   },
+   {
+    "formation": "2023-03-31",
+    "names": 14,
+    "medianFinancing": -0.08182252131672298,
+    "next4qReturn": 0.2611385023444637,
+    "next4qMaxDrawdown": -0.027466617374587665
+   },
+   {
+    "formation": "2023-06-30",
+    "names": 24,
+    "medianFinancing": -0.0717130765674455,
+    "next4qReturn": 0.30800623301103514,
+    "next4qMaxDrawdown": -0.03975594208680644
+   },
+   {
+    "formation": "2023-09-30",
+    "names": 29,
+    "medianFinancing": -0.08171177066473656,
+    "next4qReturn": 0.4169827314468748,
+    "next4qMaxDrawdown": 0.0
+   },
+   {
+    "formation": "2023-12-31",
+    "names": 43,
+    "medianFinancing": -0.03572842410845252,
+    "next4qReturn": 0.3003529439766559,
+    "next4qMaxDrawdown": -0.02898804130734889
+   },
+   {
+    "formation": "2024-03-31",
+    "names": 29,
+    "medianFinancing": -0.04920461061622548,
+    "next4qReturn": -0.00030823827090886713,
+    "next4qMaxDrawdown": -0.15125774336357878
+   },
+   {
+    "formation": "2024-06-30",
+    "names": 29,
+    "medianFinancing": -0.09972009120834717,
+    "next4qReturn": 0.3486940175843456,
+    "next4qMaxDrawdown": -0.11257094045406435
+   },
+   {
+    "formation": "2024-09-30",
+    "names": 26,
+    "medianFinancing": -0.07665601394538059,
+    "next4qReturn": 0.6225045238401972,
+    "next4qMaxDrawdown": -0.09329881855736522
+   },
+   {
+    "formation": "2024-12-31",
+    "names": 25,
+    "medianFinancing": -0.07665601394538059,
+    "next4qReturn": 0.18434381903774089,
+    "next4qMaxDrawdown": -0.1523266233903282
+   },
+   {
+    "formation": "2025-03-31",
+    "names": 22,
+    "medianFinancing": -0.020566680584508393,
+    "next4qReturn": -0.02068144712695008,
+    "next4qMaxDrawdown": -0.2647942176624336
+   },
+   {
+    "formation": "2025-06-30",
+    "names": 31,
+    "medianFinancing": -0.010209314497256053,
+    "next4qReturn": 0.31815342776321387,
+    "next4qMaxDrawdown": -0.16047160188866894
+   },
+   {
+    "formation": "2025-09-30",
+    "names": 35,
+    "medianFinancing": -0.0351274352827764,
+    "next4qReturn": 0.6452887539629413,
+    "next4qMaxDrawdown": -0.05013552689213374
+   }
+  ],
+  "decomposition": {
+   "selfVsSpy": {
+    "geometricLog": -0.02050266254127682,
+    "arithmetic": -0.010877355365877195,
+    "compounding": -0.009625307175399625,
+    "volatilityRatio": 1.2933620288426562
+   },
+   "selfVsExternal": {
+    "geometricLog": 0.01689982702827749,
+    "arithmetic": 0.006812579328721133,
+    "compounding": 0.010087247699556358,
+    "volatilityRatio": 0.844397352009354
+   },
+   "allVsSpy": {
+    "geometricLog": -0.028395642667094254,
+    "arithmetic": -0.01538241309737201,
+    "compounding": -0.013013229569722243,
+    "volatilityRatio": 1.377886256006342
+   }
+  }
+ },
+ "protocolCommit": "a7f4df10"
+}

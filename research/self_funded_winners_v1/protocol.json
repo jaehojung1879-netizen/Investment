@@ -1,0 +1,192 @@
+{
+ "studyId": "self-funded-winners-v1",
+ "writtenAt": "2026-12-25",
+ "state": "RULES_FIXED_BEFORE_ANY_PORTFOLIO_OUTCOME",
+ "question": "Among large US winners, do firms that grew on internally generated cash later beat firms that grew on raised cash?",
+ "source": {
+  "plan": "SEC EDGAR filings (13F-HR, 10-K, 10-K405, 10-Q, 8-K, 13D/G, 15, 25)",
+  "route": "www.sec.gov and data.sec.gov answered HTTP 403 to a declared user agent from this environment, so the same filings are read from public copies. No paid source.",
+  "edgarFeedCopy": {
+   "dataset": "huggingface.co/datasets/lfqian/sec-edgar-feed",
+   "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15"
+  },
+  "xbrlFactsCopy": "huggingface.co/datasets/DenyTranDFW/edgar_xbrl_companyfacts",
+  "sicAndNames": "huggingface.co/datasets/open-edgar-sec/filing-catalog company_profiles.parquet (from SEC bulk submissions.zip)",
+  "spyDistributions": "research/market_risk_discovery_v1/data/ssga-SPY-distributions.csv at commit 7c7fe470 (issuer file)",
+  "qqqDistributions": "Yahoo chart events (secondary comparison only)",
+  "marketFactor": "Ken French F-F_Research_Data_Factors (Mkt-RF + RF)"
+ },
+ "price": {
+  "definition": "13F value / shares; median across institutions",
+  "minHolders": 5,
+  "minShareWithin3pct": 0.6,
+  "minPositionDollars": 100000,
+  "filings": "every original 13F-HR (a superset of the largest 500 text filings) filed before the next quarter end; one per manager; amendments excluded",
+  "seasonNote": "from 2013 only day files 8-52 days after each quarter end are read for 13F",
+  "unit": "resolved per filing against cross-filer consensus; filings agreeing on under half of checkable rows are dropped",
+  "excluded": "puts, calls, principal-amount rows, debt-type CUSIP issue numbers, preferred, warrants, rights, units, depositary receipts (not common stock), funds"
+ },
+ "corporateActions": {
+  "split": "k = modal share ratio of managers holding in both quarters; needs >=5 managers and >=4% of joint holders at exactly k, more than twice the mass at 1.0, and a price that moved against it (see priceAgreement)",
+  "cusipLink": "old CUSIP ends (keeps <=25% of its holders), new CUSIP starts (had <=25% of its holders a quarter, or two quarters, before), >=5 managers and >=5% of the old holders still filing move at one identical share ratio k, and priceAgreement; >=3 managers when the first six CUSIP characters (issuer) are equal",
+  "dividendsAndSpinoffs": "not credited to stocks (0); disclosed as conservative",
+  "priceAgreement": "price ratio x k within [0.4, 2.5], or within [0.2, 5] and nearer to 1 (in logs) than the unadjusted price ratio"
+ },
+ "termination": {
+  "order": [
+   "priced again within 2 quarters: gap, return 0 then caught up",
+   "holder count collapses to <=25% and the issuer has merger documents: the price series ends there (later stale rows are dropped)",
+   "BANKRUPT: a petition (Item 3 bankruptcy or receivership, filed a voluntary petition, filed for chapter 7/11) in an 8-K of the issuer and no merger form",
+   "MERGER: merger form (DEFM14, PREM14, SC TO-T, SC 14D9, SC 14D1, SC 13E3) or completion text in an 8-K, from 12 months before to 9 months after the last price; or a deregistration form (15, 25) from 3 months before to 9 months after with a last price of at least $2 and no petition",
+   "UNKNOWN"
+  ],
+  "return": {
+   "MERGER": 0.0,
+   "BANKRUPT": -1.0,
+   "UNKNOWN": {
+    "main": -0.3,
+    "sensitivity": [
+     0.0,
+     -1.0
+    ]
+   }
+  },
+  "proceeds": "reinvested pro rata in the rest of the cohort"
+ },
+ "gates1": {
+  "pinnedPricesWithin": 0.01,
+  "pinned": {
+   "1999-12-31": {
+    "Cisco": 107.13,
+    "Microsoft": 116.75,
+    "Intel": 82.31,
+    "Enron": 44.38
+   },
+   "2000-12-31": {
+    "Cisco": 38.25,
+    "Enron": 83.13,
+    "WorldCom": 14.06,
+    "Nortel": 32.06
+   },
+   "2002-12-31": {
+    "Cisco": 13.1,
+    "WorldCom": 0.15,
+    "Lehman": 53.29
+   },
+   "2007-12-31": {
+    "Apple": 198.07,
+    "Lehman": 65.44,
+    "Citigroup": 29.44
+   },
+   "2008-12-31": {
+    "Citigroup": 6.71,
+    "Apple": 85.35
+   }
+  },
+  "top500NextQuarterComputable": 0.95,
+  "marketCorrelation": 0.97,
+  "annualReturnGapPp": 1.5,
+  "dividendAdjustment": "SPY quarterly distribution yield added to the top-500 value-weighted return",
+  "splitAudit": {
+   "sample": 50,
+   "maxErrors": 1
+  }
+ },
+ "financing": {
+  "primary": "net cash from financing activities / average of opening and closing total assets, latest 10-K, 10-K405 or 10-KT filed on or before the formation date",
+  "broad": "(change in total assets - net income) / average total assets",
+  "maxAge": "fiscal period end no more than 548 days before formation",
+  "revenueAcceleration": "latest quarter year-over-year revenue growth minus the mean of the previous four quarters' growth; latest quarter end within 200 days of formation",
+  "precedence": "XBRL fact when the filing has it, else the filing text; no imputation",
+  "unreadable": "absolute rate above 3 is treated as a misread figure and left unclassified",
+  "openingAssets": "prior-year column of the same filing; when it is not printed, the closing total of the registrant's previous annual filing (300-430 days earlier)"
+ },
+ "gates2": {
+  "coverageOverall": 0.85,
+  "coverageEveryYear": 0.7,
+  "audit": {
+   "sample": 80,
+   "minAccuracy": 0.95
+  },
+  "onAccelerationFailure": "secondary hypothesis DATA_BLOCKED, primary continues"
+ },
+ "portfolio": {
+  "formation": "every quarter end t",
+  "universe": "500 largest non-financial common stocks by quarter t-1 13F holding value (SIC 6000-6799 excluded before the count; issuers without a SIC are screened by name)",
+  "winner": "top 20% of price change t-4 to t among universe names with a price at both ends; change must exceed 0",
+  "split": "financing rate <= the quarter's winner median: SELF; above: EXTERNAL; no figure: UNCLASSIFIED (reported apart)",
+  "holding": "equal weight at formation, buy and hold 4 quarters, four overlapping cohorts at 1/4 each (mean of live cohorts while starting up)",
+  "entryPrice": "quarter end t",
+  "costOneWay": 0.0025,
+  "costRule": "charged on every cohort at entry and exit, no netting between cohorts; none for SPY",
+  "benchmark": "SPY 13F price change plus issuer distributions; QQQ since listing as secondary",
+  "ladder": {
+   "A": "all winners",
+   "B": "SELF",
+   "C": "revenue acceleration >= winner median",
+   "D": "B and C"
+  }
+ },
+ "statistics": {
+  "annualDifference": "4 x mean quarterly difference",
+  "tStat": "Newey-West, Bartlett, 4 lags",
+  "geometricAlsoReported": true
+ },
+ "decision": {
+  "ADOPT_CANDIDATE": {
+   "1": "SELF - EXTERNAL >= 3pp a year and t >= 2.0",
+   "2": "SELF net - SPY >= 2pp a year and t >= 1.65",
+   "3": "SELF > all winners",
+   "4": "differences 1 and 2 positive in both 1999-2012 and 2013-latest (by return quarter)",
+   "5": "SELF without its 10 largest contributors still above SPY",
+   "6": "entry one quarter later still above SPY",
+   "7": "difference 1 positive with UNKNOWN at 0% and at -100%",
+   "8": "difference 1 positive when split on the broad measure"
+  },
+  "REJECT": "upper end of the 95% interval of difference 1 is below 3pp",
+  "otherwise": "INCONCLUSIVE (never read as a pass)",
+  "onlyRungBDecides": true
+ },
+ "leader3": {
+  "rule": "among the 30 largest common stocks (financials included) by quarter t-1 holding value, the 3 with the largest four-quarter price change; equal weight; replaced every quarter; 0.25% one way on traded weight",
+  "newEvidence": "1999-2012 only",
+  "LEADER3_REJECT": "annual return below SPY or maximum drawdown deeper than -60% in 1999-2012 (quarterly data)"
+ },
+ "afterOutcome": "no change of threshold, period, count or weighting; at most one correction round for errors, disclosed",
+ "period": {
+  "firstPriceQuarter": "1999-03-31",
+  "firstFormation": "2000-03-31",
+  "firstReturnQuarter": "2000-06-30",
+  "reason": "only 18 electronic 13F filings exist for 1998-12, so the four-quarter change starts with 1999-03; the brief's 1999-2012 period therefore holds returns from 2000Q2"
+ },
+ "dataAmendment1": {
+  "writtenAt": "2026-12-25",
+  "portfolioOutcomesSeen": false,
+  "reason": "data checks only: the 8% and 20% evidence shares missed documented splits and successions (Intel, Oracle, Sun, Tyco, Nokia, At Home), and the first termination order left completed mergers as UNKNOWN",
+  "changed": [
+   "corporateActions.split",
+   "corporateActions.cusipLink",
+   "corporateActions.priceAgreement",
+   "termination.order",
+   "financing.unreadable",
+   "financing.openingAssets",
+   "period"
+  ],
+  "unchanged": "hypotheses, universe, winner share, median split, holding period, weights, costs, statistics, decision thresholds and every gate threshold"
+ },
+ "dataAmendment2": {
+  "writtenAt": "2026-12-25",
+  "portfolioOutcomesSeen": false,
+  "reason": "reading errors found while checking filings against their original text",
+  "notes": {
+   "depositaryReceipts": "also excluded by the printed security title (for example Ctrip, SK Hynix)",
+   "fundsAndFinancials": "issuers without a usable SIC are screened by name",
+   "assets": "percent, footnote and change columns beside the total are skipped; parts (acquired, held for sale, by segment, at fair value) are never the total; two years that still differ twelvefold are left unread",
+   "misfiled": "a 10-Q filed under an annual form type is not an annual report",
+   "revenue": "year-to-date-only 10-Qs are differenced; quarter ends are matched within 35 days; 16-week quarters accepted; the prior-year column stands in for a missing earlier filing; selling expense and receivable tables are never revenue",
+   "secondary": "when acceleration misses its coverage bar, rungs C and D are not computed"
+  },
+  "unchanged": "hypotheses, universe, winner share, median split, holding period, weights, costs, statistics, decision thresholds and every gate threshold"
+ },
+ "executionInputs": "results/inputs (SFW_CACHE=results/inputs reproduces the price panel, successions, terminations and winner lists without the source filings)"
+}
