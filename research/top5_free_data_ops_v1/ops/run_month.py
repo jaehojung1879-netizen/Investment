@@ -89,7 +89,7 @@ def one(row):
                 if ym not in seen:
                     seen[ym] = company_shares(F, px, t, ym, G["asof"])
                 n = SG.unitfix(seen[ym][0], now if now == now else fixed); return (n if n == n else memo.get(ym, np.nan) / px.P(t, ym)) * px.P(t, ym)
-            x = SG.one(F, px, t, m, G["asof"], me_company, {}, sic if sic == sic else None); me_company(m); n, d = seen[m]
+            x = SG.one(F, px, t, m, G["asof"], me_company, {}, sic if sic == sic else None); me_company(m); n, d = SG.unitfix(seen[m][0], now if now == now else fixed), seen[m][1]
             s.update({"co_" + f: x[f] for f in CAP}, basis_kind="FOREIGN_REGISTERED_SHARES" if foreign else "UNLISTED_CLASS", shares_replica=me(m) / px.P(t, m), shares_company=n, shares_company_asof=d)
         s.update(o, mcap=me(m) * (1 if foreign else ratio.get("listed_ratio", 1.) / ratio.get("issuer_ratio", 1.)), price=px.P(t, m)); return s
     except Exception as e:

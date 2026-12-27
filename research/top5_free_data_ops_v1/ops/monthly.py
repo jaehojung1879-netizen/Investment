@@ -59,7 +59,7 @@ def run(mode, work, folder, month=None, now=None, remote=None, sector=None, publ
 
     def step(name, f):
         try:
-            r = f(); L["steps"].append(dict(step=name, status="OK", detail=r if isinstance(r, (dict, str, int, type(None))) else None)); return r
+            r = f(); L["steps"].append(dict(step=name, status="OK", detail=r if isinstance(r, (dict, str, int)) and len(str(r)) < 600 else None)); return r
         except BaseException as e:
             L["steps"].append(dict(step=name, status="FAILED", error=f"{type(e).__name__}: {e}"[:400])); L["result"] = "FAILED"; raise
     try:

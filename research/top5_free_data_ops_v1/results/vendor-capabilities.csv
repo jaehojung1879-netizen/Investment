@@ -1,0 +1,20 @@
+항목,상태,확인된 경로,확인하지 못한 것,근거
+현재 가격,사용 중,Yahoo 공개 응답(키 없음),Finnhub·FMP·Massive 현재가 호출은 미측정,2026-12-27 이번 실행 5823/5838종목
+과거 수정주가,사용 중,Yahoo 월봉 2019-10 이후(코드로 더 과거 가능). FMP는 상장 대형주 장기 일봉,Massive는 최근 약 2년. Finnhub 가격은 HTTP 403,실행 43538004827
+배당,사용 중,Yahoo 수정종가에 반영. FMP 배당은 HTTP 200,Finnhub 배당 HTTP 403. Massive 미측정,실행 43538004827
+분할,사용 중,Yahoo 분할 기록,Finnhub HTTP 403. FMP·Massive 미측정,이번 실행 splits.parquet
+기타 기업행사,일부,SEC 공시 목록(8-K·인수·상장폐지 신고),합병 대가를 구조화한 무료 자료는 미확인,events.py
+거래량·거래대금,사용 중,Yahoo 월 거래량×종가,두 번째 공급자 대조 없음,이번 실행
+과거 주식 수,사용 중,SEC 공시의 표지·재무상태표·가중평균 주식 수(접수일 포함),FMP·Massive·SimFin 과거 주식 수 미측정,signals.py
+과거 시가총액,근사,OSAP 2025-10 기준점을 가격과 주식 수로 연장,FMP·Massive 과거 시총 미측정,signals.py
+재무제표,사용 중,SEC companyfacts(클라우드 세션). Finnhub financials-reported(Actions),Massive 재무상태표 HTTP 403. FMP 최근 5개 기간. SimFin 기간 부족,실행 51935504096·38267394956
+공시 접수일,사용 중,SEC filed와 접수번호. Finnhub filedDate. FMP filingDate,-,facts_sec.py
+수정공시와 원공시 구분,사용 중,SEC의 같은 기간 값이 접수번호별로 따로 남아 당시 값만 선택,Finnhub은 처음 저장한 값만 유지,facts_sec.py
+과거 이익 전망,일부 가능,OSAP 월별 자료의 FEPS·REV6·AnalystRevision 등(1976-01~2025-11·IBES 기반·CC BY 4.0),공급자 4곳의 과거 시점 전망은 미측정. 현재 전망은 과거 전망이 아님,handoff 표
+이익 전망 변경 이력,일부 가능,OSAP REV6·AnalystRevision·ChNAnalyst 등,2026년분은 무료 경로 미확인,handoff 표
+실적 발표·서프라이즈,일부 가능,SEC 8-K 2.02 접수일. OSAP AnnouncementReturn·EarningsSurprise(시계열 기준),Finnhub·FMP의 예상치 대비 서프라이즈 미측정,events.py
+상장폐지 기업 가격,부족,OSAP은 상장폐지 기업의 과거 신호를 포함,FMP HTTP 402(207종목). Massive HTTP 403. Yahoo는 대부분 404,실행 43538004827
+상장폐지 기업 재무,일부,Finnhub 저장분에 이탈 종목 포함,기업별 전체 범위 미확인,ledger/fundamentals/us
+거시 지표 발표 시점,일부,FRED·ALFRED,28개 중 10개 계열은 발표 시점 기록 없음,AGENTS.md v2.9
+자동화 환경(Actions),제한,Finnhub·FMP·Massive 접속 가능,SEC는 HTTP 403(2026-12-27 재확인),실행 52045154236
+호출 제한,미측정,-,이 키들의 실제 한도와 요금제 범위를 응답으로 확인하지 못함. FMP 재무제표는 요청당 5개 기간까지만 응답,실행 38267394956
