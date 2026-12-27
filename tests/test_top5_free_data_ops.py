@@ -37,8 +37,9 @@ def fact(tag, start, end, val, filed, form="10-Q", accn="a"):
 
 
 def firm(rows, asof):
-    with tempfile.TemporaryDirectory() as d:
-        pd.DataFrame(rows).to_parquet(f"{d}/1.pq"); return SG.Firm(d, 1).at(ts(asof))
+    # 저장소 공용 환경에는 pyarrow가 없다. 파일 읽기만 대체하고 계산은 운용 코드를 그대로 쓴다.
+    with mock.patch.object(SG.pd, "read_parquet", return_value=pd.DataFrame(rows)) as read:
+        F = SG.Firm("facts", 1); read.assert_called_once_with("facts/1.pq"); return F.at(ts(asof))
 
 
 class FakePx:

@@ -19,7 +19,9 @@
 저장소의 봉인 검사는 `.github/workflows`에 새 파일이 생기면 실패한다. 검사를 바꾸지 않았으므로 Actions 실행 버튼은 생기지 않는다. 설치하려면 워크플로 목록 문서와 해당 검사를 어떻게 바꿀지 먼저 승인받아야 한다.
 
 ## 직접 실행
+`pandas`, `numpy`와 함께 `pyarrow`가 필요하다. 저장소 공용 `requirements.txt`에는 `pyarrow`가 없으므로 따로 설치한다.
 ```bash
+pip install "pandas>=2.2,<3" "numpy>=1.26" pyarrow
 cd research/top5_free_data_ops_v1
 python ops/collect.py prices --out work/prices
 python ops/collect.py sec --out work/cf
