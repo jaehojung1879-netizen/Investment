@@ -43,8 +43,9 @@ def fact(tag, start, end, val, filed, form="10-Q", accn="a"):
 
 
 def firm(rows, asof):
-    with tempfile.TemporaryDirectory() as d:
-        pd.DataFrame(rows).to_parquet(f"{d}/1.pq"); return SG.Firm(d, 1).at(ts(asof))
+    # 저장소 공용 환경에는 pyarrow가 없다. 파일 읽기만 대체하고 계산은 운용 코드를 그대로 쓴다.
+    with mock.patch.object(SG.pd, "read_parquet", return_value=pd.DataFrame(rows)) as read:
+        F = SG.Firm("facts", 1); read.assert_called_once_with("facts/1.pq"); return F.at(ts(asof))
 
 
 class FakePx:
@@ -240,9 +241,9 @@ class Monthly(unittest.TestCase):
     def go(self, mode="record", now=NOW, fail=None):
         def rank(argv):
             o = Path(argv[argv.index("--out") + 1]); m = self.lst["signalMonth"]; (o / f"list_{m}.json").write_text(json.dumps(self.lst)); pd.DataFrame(dict(rank=range(1, 21), excluded=None, signals=12, price=1.), pd.Index(list(T20), name="ticker")).to_csv(o / f"ranking_{m}.csv", encoding="utf-8-sig")
-        def daily(ledger, out, extra=()): prices("2026-12-28", str(paper.closed_through(now))).to_parquet(out); return dict(failed={"C": "HTTP_429"} if fail == "daily" else {})
+        def daily(ledger, out, extra=()): prices("2026-12-28", str(paper.closed_through(now))).to_pickle(out); return dict(failed={"C": "HTTP_429"} if fail == "daily" else {})
         ev = dict(checkedAt="x", failed={}, companies={t: dict(events=[], sicDescription="Software") for t in T20})
-        with mock.patch.object(collect, "prices", return_value={"A": "SERVED"}), mock.patch.object(monthly, "facts", side_effect=SystemExit("SEC 접근 불가") if fail == "facts" else lambda *a: {}), mock.patch.object(run_month, "main", side_effect=rank), mock.patch.object(events, "collect_events", return_value=ev), mock.patch.object(collect, "daily", side_effect=daily), contextlib.redirect_stderr(io.StringIO()):
+        with mock.patch.object(collect, "prices", return_value={"A": "SERVED"}), mock.patch.object(monthly, "facts", side_effect=SystemExit("SEC 접근 불가") if fail == "facts" else lambda *a: {}), mock.patch.object(run_month, "main", side_effect=rank), mock.patch.object(events, "collect_events", return_value=ev), mock.patch.object(collect, "daily", side_effect=daily), mock.patch.object(pd, "read_parquet", side_effect=pd.read_pickle), contextlib.redirect_stderr(io.StringIO()):
             return monthly.run(mode, self.d / "work", self.d / "store", None, now)
 
     def test_record_then_refuse_a_second_one(self):
