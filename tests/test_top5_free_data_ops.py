@@ -341,6 +341,13 @@ class Monthly(unittest.TestCase):
         self.lst.update(status="BLOCKED_LOW_COVERAGE", lists={}, companyBasisLists={}); L = self.go(); self.assertEqual(L["result"], "BLOCKED_LOW_COVERAGE", L); r = paper.read(self.d / "store" / store.LEDGER)[0]; self.assertEqual((r["holdings"], r["unresolved"]), (None, "LOW_COVERAGE")); self.assertEqual(json.loads((self.d / "store/site/latest.json").read_text())["candidates"], [])
         with mock.patch.object(monthly, "run", return_value=L), contextlib.redirect_stdout(io.StringIO()): self.assertEqual(monthly.main(["record", "--local-only"]), 7)
 
+    def test_the_yearly_sector_file_is_fixed_once_final(self):
+        self.lst = make_list(202702, "2027-02-26"); now = datetime(2027, 2, 26, 22, tzinfo=UTC); d = self.d / "store/runs/202701"; d.mkdir(parents=True); used = []
+
+        def classify(script, *a): used.append(script); Path(a[a.index("--out") + 1]).write_text("new")
+        with mock.patch.object(monthly, "py", side_effect=classify), mock.patch.object(collect, "french"):
+            (d / "sector_2027.provisional.csv").write_text("old"); L = self.go(now=now); self.assertEqual((L["result"], used), ("RECORDED", ["sector.py"]), L); shutil.rmtree(self.d / "store"); d.mkdir(parents=True); (d / "sector_2027.csv").write_text("fixed"); L = self.go(now=now); self.assertEqual((L["result"], len(used)), ("RECORDED", 1), L); self.assertEqual((self.d / "store/runs/202702/sector_2027.csv").read_text(), "fixed")
+
     def test_a_transient_price_error_is_not_treated_as_a_delisted_name(self):
         with mock.patch.object(collect, "prices", return_value={"A": "SERVED", "B": "HTTP_429"}): L = monthly.run("preview", self.d / "w", self.d / "s", None, datetime(2026, 12, 27, 5, tzinfo=UTC))
         self.assertEqual((L["result"], L["steps"][-1]["step"]), ("FAILED", "prices")); self.assertIn("HTTP_429", L["error"])

@@ -87,6 +87,8 @@ def run(mode, work, folder, month=None, now=None, remote=None, sector=None, publ
                 return dict(served=len(S) - len(lost), requested=len(tick), notServed=sorted(lost))
             step("prices", get_prices); step("facts", lambda: facts(work, m))
             sec = Path(sector) if sector else HERE / f"data/sector_{m // 100}.csv"
+            if not sec.exists():      # 연 1회 규칙이다. 그해에 확정한 분류가 원장에 있으면 다시 계산하지 않는다(임시 분류는 제외)
+                sec = min((folder / "runs").glob(f"*/sector_{m // 100}.csv"), default=sec)
             if not sec.exists():
                 def classify():
                     collect.french(work / "french"); py("sector.py", "--prices", work / "prices", "--ff12", work / "french/ff12.zip", "--ff3", work / "french/ff3.zip", "--year", m // 100, "--out", work / f"sector_{m // 100}.csv"); return str(sorted(work.glob(f"sector_{m // 100}*.csv"))[0])
