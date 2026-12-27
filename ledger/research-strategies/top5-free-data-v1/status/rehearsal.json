@@ -1,0 +1,45 @@
+{
+ "schema": "top5-rehearsal-1",
+ "purpose": "실행 환경 점검이며 모의투자 기록이 아니다",
+ "at": "2026-12-27T06:04:29Z",
+ "finishedAt": "2026-12-27T06:12:38Z",
+ "result": "OK",
+ "error": null,
+ "codeCommit": "b642e86391d220750329bf0947077e31b9940896",
+ "prices": {
+  "served": 5823,
+  "requested": 5838,
+  "notServed": [
+   "BAC$E",
+   "BAC$L",
+   "EPR$E",
+   "EQH$A",
+   "FITB$I",
+   "GAB$H",
+   "GS$D",
+   "MER$K",
+   "MET$E",
+   "MS$A",
+   "MS$F",
+   "SCE$L",
+   "TFC$I",
+   "USB$H",
+   "VNO$L"
+  ]
+ },
+ "facts": {
+  "companies": 983,
+  "notFound": 1
+ },
+ "asOf": "2026-12-24",
+ "coverage": {
+  "universe": 1000,
+  "withFacts": 971,
+  "eightSignals": 952,
+  "unmappedHighVolume": [],
+  "staleOrMissingPrice": 0
+ },
+ "listSha256": "f7277e91a0b2afffe74cfa6e6dabd58ae6de73e48d2f12dba6b53d71d81dca41",
+ "ledgerRecords": 2,
+ "ledgerDigest": "acbdc4dd4834a77cf917dba022866fe733d02c1a5202f1ddfc6605f3a8795496"
+}
