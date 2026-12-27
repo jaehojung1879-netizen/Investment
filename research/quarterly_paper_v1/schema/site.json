@@ -1,0 +1,688 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$defs": {
+  "latest": {
+   "type": "object",
+   "properties": {
+    "schema": {
+     "enum": [
+      "quarterly-paper-v1"
+     ]
+    },
+    "mode": {
+     "enum": [
+      "PAPER"
+     ]
+    },
+    "state": {
+     "enum": [
+      "WAITING",
+      "PREVIEW",
+      "RECORDED",
+      "STALE",
+      "BLOCKED",
+      "MISSED"
+     ]
+    },
+    "quarter": {
+     "type": "string",
+     "pattern": "^20[0-9]{2}Q[1-4]$"
+    },
+    "asOf": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      },
+      {
+       "enum": [
+        null
+       ]
+      }
+     ]
+    },
+    "cutoffAt": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+      },
+      {
+       "enum": [
+        null
+       ]
+      }
+     ]
+    },
+    "generatedAt": {
+     "type": "string",
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "publishedAt": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+      },
+      {
+       "enum": [
+        null
+       ]
+      }
+     ]
+    },
+    "nextReview": {
+     "type": "string",
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "executionSession": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      },
+      {
+       "enum": [
+        null
+       ]
+      }
+     ]
+    },
+    "previousQuarter": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^20[0-9]{2}Q[1-4]$"
+      },
+      {
+       "enum": [
+        null
+       ]
+      }
+     ]
+    },
+    "ruleVersion": {
+     "enum": [
+      "cap70-e30-ops-v1"
+     ]
+    },
+    "capUniverse": {
+     "enum": [
+      null,
+      "SP500-ISSUER-CAP-ops-v1"
+     ]
+    },
+    "basis": {
+     "enum": [
+      "REPLICA"
+     ]
+    },
+    "approximate": {
+     "enum": [
+      true
+     ]
+    },
+    "sourceRefs": {
+     "type": "array",
+     "items": {
+      "oneOf": [
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "enum": [
+           "CAP"
+          ]
+         },
+         "asOf": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+         },
+         "ruleVersion": {
+          "enum": [
+           "SP500-ISSUER-CAP-ops-v1"
+          ]
+         },
+         "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+         },
+         "supportSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+         }
+        },
+        "required": [
+         "id",
+         "asOf",
+         "ruleVersion",
+         "sha256",
+         "supportSha256"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "enum": [
+           "E"
+          ]
+         },
+         "asOf": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+         },
+         "ruleVersion": {
+          "enum": [
+           "corrected-E-scalefix-1"
+          ]
+         },
+         "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+         },
+         "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+         },
+         "ledgerSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+         },
+         "latestSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+         },
+         "statusSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+         },
+         "codeSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+         }
+        },
+        "required": [
+         "id",
+         "asOf",
+         "ruleVersion",
+         "sha256",
+         "commit",
+         "ledgerSha256",
+         "latestSha256",
+         "statusSha256",
+         "codeSha256"
+        ],
+        "additionalProperties": false
+       }
+      ]
+     }
+    },
+    "warnings": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Z_0-9]{1,60}$"
+     }
+    },
+    "positions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "issuerId": {
+        "type": "string",
+        "pattern": "^CIK[0-9]{10}$"
+       },
+       "securityId": {
+        "type": "string",
+        "pattern": "^US-[0-9]{10}-[A-Z][A-Z0-9.-]{0,14}$"
+       },
+       "label": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9.-]{0,14}$"
+       },
+       "capRank": {
+        "enum": [
+         null,
+         1,
+         2,
+         3,
+         4,
+         5
+        ]
+       },
+       "eRank": {
+        "enum": [
+         null,
+         1,
+         2,
+         3,
+         4,
+         5
+        ]
+       },
+       "capBps": {
+        "enum": [
+         0,
+         1400
+        ]
+       },
+       "eBps": {
+        "enum": [
+         0,
+         600
+        ]
+       },
+       "targetBps": {
+        "enum": [
+         600,
+         1400,
+         2000
+        ]
+       },
+       "signals": {
+        "enum": [
+         null,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13
+        ]
+       },
+       "score": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "enum": [
+           null
+          ]
+         }
+        ]
+       },
+       "filingDate": {
+        "anyOf": [
+         {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+         },
+         {
+          "enum": [
+           null
+          ]
+         }
+        ]
+       },
+       "reason": {
+        "enum": [
+         "CAP",
+         "E",
+         "BOTH"
+        ]
+       },
+       "sourceRefs": {
+        "enum": [
+         [
+          "CAP"
+         ],
+         [
+          "E"
+         ],
+         [
+          "CAP",
+          "E"
+         ]
+        ]
+       }
+      },
+      "required": [
+       "issuerId",
+       "securityId",
+       "label",
+       "capRank",
+       "eRank",
+       "capBps",
+       "eBps",
+       "targetBps",
+       "signals",
+       "score",
+       "filingDate",
+       "reason",
+       "sourceRefs"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "changes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "issuerId": {
+        "type": "string",
+        "pattern": "^CIK[0-9]{10}$"
+       },
+       "beforeBps": {
+        "enum": [
+         0,
+         600,
+         1400,
+         2000
+        ]
+       },
+       "afterBps": {
+        "enum": [
+         0,
+         600,
+         1400,
+         2000
+        ]
+       },
+       "deltaBps": {
+        "type": "integer"
+       },
+       "action": {
+        "enum": [
+         "ADD",
+         "REMOVE",
+         "KEEP",
+         "INCREASE",
+         "DECREASE"
+        ]
+       },
+       "reason": {
+        "enum": [
+         "QUARTERLY_TARGET"
+        ]
+       }
+      },
+      "required": [
+       "issuerId",
+       "beforeBps",
+       "afterBps",
+       "deltaBps",
+       "action",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "schema",
+    "mode",
+    "state",
+    "quarter",
+    "asOf",
+    "cutoffAt",
+    "generatedAt",
+    "publishedAt",
+    "nextReview",
+    "executionSession",
+    "previousQuarter",
+    "ruleVersion",
+    "capUniverse",
+    "basis",
+    "approximate",
+    "sourceRefs",
+    "warnings",
+    "positions",
+    "changes"
+   ],
+   "additionalProperties": false,
+   "if": {
+    "properties": {
+     "state": {
+      "enum": [
+       "RECORDED"
+      ]
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "positions": {
+      "minItems": 5,
+      "maxItems": 10
+     },
+     "sourceRefs": {
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "capUniverse": {
+      "enum": [
+       "SP500-ISSUER-CAP-ops-v1"
+      ]
+     },
+     "asOf": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+     },
+     "cutoffAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+     },
+     "executionSession": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+     }
+    }
+   },
+   "else": {
+    "properties": {
+     "positions": {
+      "maxItems": 0
+     },
+     "changes": {
+      "maxItems": 0
+     }
+    }
+   }
+  },
+  "history": {
+   "type": "object",
+   "properties": {
+    "schema": {
+     "enum": [
+      "quarterly-history-1"
+     ]
+    },
+    "receipts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "previousDigest": {
+        "anyOf": [
+         {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+         },
+         {
+          "enum": [
+           null
+          ]
+         }
+        ]
+       },
+       "digest": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       "payload": {
+        "$ref": "#/$defs/latest"
+       }
+      },
+      "required": [
+       "previousDigest",
+       "digest",
+       "payload"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "schema",
+    "receipts"
+   ],
+   "additionalProperties": false
+  },
+  "publication": {
+   "type": "object",
+   "properties": {
+    "schema": {
+     "enum": [
+      "quarterly-publication-1"
+     ]
+    },
+    "status": {
+     "enum": [
+      "LOCAL_ONLY",
+      "PUBLISHED"
+     ]
+    },
+    "synthetic": {
+     "type": "boolean"
+    },
+    "latestSha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "historySha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "records": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "lastDigest": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      {
+       "enum": [
+        null
+       ]
+      }
+     ]
+    },
+    "lastSuccess": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^20[0-9]{2}Q[1-4]$"
+      },
+      {
+       "enum": [
+        null
+       ]
+      }
+     ]
+    },
+    "lastAttempt": {
+     "type": "object",
+     "properties": {
+      "quarter": {
+       "type": "string",
+       "pattern": "^20[0-9]{2}Q[1-4]$"
+      },
+      "generatedAt": {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+      },
+      "state": {
+       "enum": [
+        "WAITING",
+        "PREVIEW",
+        "RECORDED",
+        "STALE",
+        "BLOCKED",
+        "MISSED"
+       ]
+      },
+      "warnings": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[A-Z_0-9]{1,60}$"
+       }
+      }
+     },
+     "required": [
+      "quarter",
+      "generatedAt",
+      "state",
+      "warnings"
+     ],
+     "additionalProperties": false
+    },
+    "previousSnapshot": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      {
+       "enum": [
+        null
+       ]
+      }
+     ]
+    },
+    "publishedAt": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+      },
+      {
+       "enum": [
+        null
+       ]
+      }
+     ]
+    },
+    "siteVerifiedAt": {
+     "enum": [
+      null
+     ]
+    }
+   },
+   "required": [
+    "schema",
+    "status",
+    "synthetic",
+    "latestSha256",
+    "historySha256",
+    "records",
+    "lastDigest",
+    "lastSuccess",
+    "lastAttempt",
+    "previousSnapshot",
+    "publishedAt",
+    "siteVerifiedAt"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "oneOf": [
+  {
+   "$ref": "#/$defs/latest"
+  },
+  {
+   "$ref": "#/$defs/history"
+  },
+  {
+   "$ref": "#/$defs/publication"
+  }
+ ]
+}

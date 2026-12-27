@@ -112,7 +112,7 @@ async function main() {
       // Added after this script: #441's candidate list (real bytes, read by git) and the quarterly plan (synthetic).
       if(u.includes("/investment-desk-v1/site/")) return route.fulfill({status:200,contentType:"application/json",body:FEED[n]});
       if(u.includes("/top5-free-data-v1/site/")) return route.fulfill({status:200,contentType:"application/json",body:execFileSync("git",["show",`origin/signal-history:${u.split("/signal-history/")[1]}`],{cwd:ROOT})});
-      if(u.includes(A.PLAN_PATH.replace("site/",""))) return route.fulfill({status:200,contentType:"application/json",body:PLAN.waiting.files[{"publication-status.json":"status","latest.json":"latest","history.json":"history","ledger.jsonl":"ledger"}[n]]});
+      if(u.includes(A.PLAN_PATH.replace("site/",""))) return route.fulfill({status:200,contentType:"application/json",body:PLAN.waiting.files[{"publication-status.json":"status","latest.json":"latest","history.json":"history"}[n]]});
       throw new Error("Unexpected dependency: "+u);
     });
     const p=await context.newPage();

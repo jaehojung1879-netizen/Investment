@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, ".."), A = require(path.join(root, "app.js"
 const SHA = "b".repeat(40), clone = structuredClone, at = (s) => Date.parse(s);
 const load = (scene) => A.parsePlan(scene.files, SHA, scene.now);
 const see = async (scene) => { const b = await load(scene), view = A.planView(b, null, scene.now); return { b, view, rows: A.planRows(view.record, view.base, b.comparable) }; };
-const actions = (rows) => Object.fromEntries(rows.map((r) => [r.id.slice(4), r.action]));
+const actions = (rows) => Object.fromEntries(rows.map((r) => [F.letter(r.id), r.action]));
 
 test("last session of a quarter and its close follow the exchange calendar", () => {
   assert.equal(A.quarterSession("2026Q4"), "2026-12-31"); assert.equal(A.quarterSession("2027Q1"), "2027-03-31");
@@ -14,28 +14,40 @@ test("last session of a quarter and its close follow the exchange calendar", () 
   assert.equal(A.quarterSession("2023Q3"), "2023-09-29"); // the 30th is a Saturday
   assert.equal(A.sessionClose("2026-12-31"), at("2026-12-31T21:00:00Z")); assert.equal(A.sessionClose("2027-06-30"), at("2027-06-30T20:00:00Z"));
 });
-test("every contract state is told apart, and only a held list shows weights", async () => {
+test("the engine's own files open, and its local copies never pass for a publication", async () => {
+  const at = { WAITING: "2027-01-01T00:00:00Z", PREVIEW: "2027-01-01T00:00:00Z", RECORDED: "2027-01-01T00:00:00Z", BLOCKED: "2027-01-01T00:00:00Z", STALE: "2027-01-01T00:00:00Z", MISSED: "2027-01-04T14:00:00Z", NEXT: "2027-04-01T00:00:00Z" };
+  for (const [state, t] of Object.entries(at)) {
+    const now = Date.parse(t), kind = state === "NEXT" ? "RECORDED" : state;
+    await assert.rejects(A.parsePlan(F.engine(state), SHA, now), (e) => e.code === "SCHEMA" && /시험 자료/.test(e.message), state);
+    const { b, view, rows } = await see(F.engineScene(state, now)); assert.equal(view.kind, kind, state);
+    const html = A.quarterPage(b, view, rows, null, null); assert.equal(/합계/.test(html), kind === "RECORDED", state); assert.doesNotMatch(html, /undefined|null|NaN/, state);
+  }
+  const { b, rows } = await see(F.engineScene("NEXT", Date.parse(at.NEXT)));
+  assert.equal(b.history.length, 2); assert.equal(rows.filter((r) => r.after).reduce((s, r) => s + r.after, 0), 10000); assert.equal(rows.reduce((s, r) => s + r.delta, 0), 0);
+});
+test("every contract state is told apart, and only a recorded list shows weights", async () => {
   const kinds = {};
   for (const [name, scene] of Object.entries(F.SCENES)) if (name !== "tampered") {
     const { b, view, rows } = await see(scene), html = A.quarterPage(b, view, rows, null, null);
-    kinds[name] = view.kind; assert.equal(Boolean(view.record), ["PREVIEW", "RECORDED", "STALE"].includes(view.kind), name);
-    if (view.kind === "PREVIEW") assert.match(html, /확정 아님/);
+    kinds[name] = view.kind; assert.equal(Boolean(view.record), view.kind === "RECORDED", name); assert.equal(/합계 · /.test(html), F.HELD.includes(name), name);
     if (view.kind !== "RECORDED") assert.doesNotMatch(view.title, /확정했습니다/, name);
+    assert.match(html, /cap70-e30-ops-v1/); assert.match(html, /백테스트 성과를 이 명단의 성과로 옮겨 적지 않습니다/);
   }
-  assert.deepEqual(kinds, { waiting: "WAITING", preview: "PREVIEW", overdue: "OVERDUE", recorded: "RECORDED", nextPreview: "PREVIEW", nextRecorded: "RECORDED", replaced: "RECORDED", gap: "RECORDED", stale: "STALE", blocked: "BLOCKED", missed: "MISSED" });
+  assert.deepEqual(kinds, { waiting: "WAITING", preview: "PREVIEW", firstBlocked: "BLOCKED", overdue: "OVERDUE", recorded: "RECORDED", nextWaiting: "WAITING", nextRecorded: "RECORDED", replaced: "RECORDED", gap: "RECORDED", stale: "STALE", blocked: "BLOCKED", missed: "MISSED" });
+  assert.match((await see(F.SCENES.firstBlocked)).view.note, /분기말 시총 자료 없음.*다시 시도/);
 });
 test("first record: seven issuers after three overlaps, still 100%, nothing to compare", async () => {
   const { b, view, rows } = await see(F.SCENES.recorded);
   assert.equal(rows.length, 7); assert.deepEqual(rows.map((r) => r.after), [2000, 2000, 2000, 1400, 1400, 600, 600]);
   assert.equal(b.comparable, false); assert.equal(A.planChangeText(view, rows), "비교할 직전 명단 없음");
-  assert.match(A.planTable(rows, "x"), /합계 · 7개 기업[\s\S]*100%/); assert.doesNotMatch(A.planTable(rows, "x"), />변화</);
+  assert.match(A.planTable(rows, "x"), /합계 · 7개 기업[\s\S]*100%/); assert.doesNotMatch(A.planTable(rows, "x"), />변화</); assert.match(A.planTable(rows, "x"), /두 묶음에 모두 해당/);
 });
 test("next quarter: 14→20, 20→14, 20→6, 6→0 and new names are read off the numbers", async () => {
-  const { view, rows } = await see(F.SCENES.nextRecorded), by = Object.fromEntries(rows.map((r) => [r.id.slice(4), [r.before, r.after, r.delta]]));
+  const { view, rows } = await see(F.SCENES.nextRecorded), by = Object.fromEntries(rows.map((r) => [F.letter(r.id), [r.before, r.after, r.delta]]));
   assert.deepEqual(actions(rows), { A: "축소", B: "유지", C: "축소", D: "확대", E: "유지", F: "유지", G: "제외", H: "편입", J: "편입" });
   assert.deepEqual(by.D, [1400, 2000, 600]); assert.deepEqual(by.C, [2000, 600, -1400]); assert.deepEqual(by.G, [600, 0, -600]);
   assert.equal(rows.reduce((s, r) => s + r.delta, 0), 0); assert.equal(A.planChangeText(view, rows), "편입 2 · 제외 1 · 비중 변경 3");
-  assert.match(rows.find((r) => r.id === "SYN-C").cause, /시총 묶음 이탈/); assert.equal(rows.find((r) => r.id === "SYN-G").label, "합성 지");
+  assert.match(rows.find((r) => r.id === F.issuer("C")).cause, /시총 묶음 이탈/); assert.equal(rows.find((r) => r.id === F.issuer("G")).label, "SYNG");
 });
 test("full replacement lists every departure and every arrival", async () => {
   const { rows } = await see(F.SCENES.replaced), count = (a) => rows.filter((r) => r.action === a).length;
@@ -45,33 +57,32 @@ test("a missed quarter in between is not a comparison", async () => {
   const { b, view, rows } = await see(F.SCENES.gap);
   assert.equal(b.comparable, false); assert.ok(rows.every((r) => r.action === null && r.delta === null)); assert.match(A.quarterPage(b, view, rows, null, null), /바로 앞 분기가 아닙니다/);
 });
-test("a wrong word for the action cannot describe the wrong change", async () => {
-  const bad = clone(F.q1); bad.changes.forEach((c) => { c.action = "KEEP"; });
-  const { rows } = await see({ now: F.NOW.q1, files: F.publish(bad, [F.q4, bad]) }); assert.equal(actions(rows).G, "제외");
-});
-test("a preview or a failure never overwrites the last recorded list", async () => {
-  for (const name of ["nextPreview", "blocked", "missed"]) {
-    const { b, view, rows } = await see(F.SCENES[name]); assert.equal(view.last.quarter, "2026Q4", name);
+test("waiting or a failure never overwrites the last recorded list", async () => {
+  for (const name of ["nextWaiting", "stale", "blocked", "missed"]) {
+    const { b, view, rows } = await see(F.SCENES[name]); assert.equal(view.last.quarter, "2026Q4", name); assert.equal(view.recorded, 1);
     const html = A.quarterPage(b, view, rows, null, null); assert.match(html, /지난 확정본 · 2026년 4분기/, name); assert.match(html, /이번 분기 명단이 아닙니다/);
   }
 });
-test("no record is not a zero return, and returns need both index paths", async () => {
+test("no record is not a zero return, and a record claims none", async () => {
   const page = async (n) => { const s = await see(F.SCENES[n]); return A.quarterPage(s.b, s.view, s.rows, null, null); };
-  assert.match(await page("waiting"), /수익률이 0%라는 뜻이 아니라/); assert.match(await page("recorded"), /SPY·QQQ 수익률이 함께 게시되지 않아/);
-  const html = await page("nextRecorded"); for (const v of ["\\+1\\.20%", "\\+2\\.10%", "−0\\.40%"]) assert.match(html, new RegExp(v));
+  assert.match(await page("waiting"), /수익률이 0%라는 뜻이 아니라/); assert.match(await page("nextRecorded"), /확정 기록 2건. 기록 이후 수익률은 아직 계산하지 않습니다/);
 });
 test("contract violations are refused with their reason", async () => {
-  const edit = (fn, base = F.q4) => { const r = clone(base); fn(r); return F.publish(r, base === F.q4 ? [] : [F.q4]); };
+  const edit = (fn, base = F.q4) => { const r = clone(base); fn(r); return F.publish(r, base === F.q1 ? [F.q4] : []); }, pos = (fn) => edit((r) => fn(r.positions));
+  const forged = F.chain([F.q4, F.q1]); forged[0].payload = clone(F.q4); forged[0].payload.positions[0].score = 1;
   const cases = {
-    HASH: [F.SCENES.tampered.files, F.publish(F.q4, [F.q4], { tamper: "history" }), F.publish(F.q4, [F.q4], { tamper: "ledger" }), { ...F.publish(F.q4), ledger: undefined }],
-    WEIGHT: [edit((r) => { r.positions[0].targetBps = 1900; }), edit((r) => { r.positions[0].capBps = 14; r.positions[0].targetBps = 614; }), edit((r) => r.positions.pop()), edit((r) => { r.positions[1].capRank = 1; }), edit((r) => { r.positions.splice(4); })],
-    ISSUER: [edit((r) => { r.positions[1].issuerId = r.positions[0].issuerId; }), edit((r) => { r.positions[1].securityId = r.positions[0].securityId; }), edit((r) => { r.positions[0].securityId = null; })],
-    DATE: [edit((r) => { r.publishedAt = "2028-01-01T00:00:00Z"; }), edit((r) => { r.cutoffAt = "2026-12-31T20:59:00Z"; }), edit((r) => { r.asOf = "2026-12-30"; }), edit((r) => { r.asOf = "2026-09-30"; }), edit((r) => { r.positions[0].filingDate = "2027-02-01"; }), edit((r) => { r.generatedAt = "2026-12-31T23:00:00Z"; }), edit((r) => { r.cutoffAt = "2027-01-01 02:00"; })],
-    CURRENCY: [edit((r) => { r.currency = "KRW"; }), edit((r) => { r.positions[0].currency = "KRW"; })],
-    TEXT: [edit((r) => { r.positions[0].reason = "<img src=x onerror=alert(1)>"; }), edit((r) => { r.positions[0].sourceRefs = ["https://evil.example/x"]; }), edit((r) => { r.positions[0].sourceRefs = [{ label: "x", url: "http://www.sec.gov/a" }]; }), edit((r) => { r.positions[0].label = "가\u202e나"; })],
-    FORBIDDEN: [edit((r) => { r.positions[0].order = 1; }), edit((r) => { r.accountValue = 1; })],
-    CHANGE: [edit((r) => { r.changes[0].deltaBps += 100; }, F.q1), edit((r) => { r.changes = r.changes.filter((c) => c.issuerId !== "SYN-G"); }, F.q1), edit((r) => { r.previousQuarter = "2027Q1"; }, F.q1), edit((r) => { r.changes = F.changes(F.positions(["A", "B", "C", "D", "F"], ["A", "B", "C", "E", "G"]), r.positions); }, F.q1), F.publish(F.record("RECORDED", "2026Q4", F.BOOKS["2027Q1"]), [F.q4])],
-    SCHEMA: [edit((r) => { r.schema = "top5-site-2"; }), edit((r) => { r.mode = "LIVE"; }), edit((r) => { r.state = "BLOCKED"; }), edit((r) => { r.approximate = false; })],
+    HASH: [F.SCENES.tampered.files, F.publish(F.q4, [], { tamper: "history" }), { ...F.publish(F.q4), history: null }, { ...F.publish(F.q4), status: null }, F.publish(F.q1, [], { receipts: forged }), F.publish(F.q1, [], { receipts: F.chain([F.q4, F.q1]).slice(1) }),
+      F.publish(F.q4, [], { status: { records: 2 } }), F.publish(F.q4, [], { status: { lastDigest: "0".repeat(64) } }), F.publish(F.q4, [], { status: { lastAttempt: { quarter: "2026Q4", generatedAt: F.q4.generatedAt, state: "PREVIEW", warnings: [] } } })],
+    WEIGHT: [pos((p) => { p[0].targetBps = 1900; }), pos((p) => { p[0].capBps = 14; }), pos((p) => { p.pop(); }), pos((p) => { p[1].capRank = 1; }), pos((p) => { p.splice(4); })],
+    ISSUER: [pos((p) => { Object.assign(p[1], { issuerId: p[0].issuerId, securityId: `US-${p[0].issuerId.slice(3)}-${p[1].label}` }); }), pos((p) => { p[1].securityId = p[0].securityId; }), pos((p) => { p[0].securityId = null; })],
+    DATE: [edit((r) => { r.cutoffAt = "2026-12-31T20:59:00Z"; }), edit((r) => { r.asOf = "2026-12-30"; }), pos((p) => { p[0].filingDate = "2026-12-31"; }), edit((r) => { r.generatedAt = "2026-12-31T21:00:00Z"; }), edit((r) => { r.generatedAt = "2027-01-04T13:30:00Z"; }), edit((r) => { r.generatedAt = "2028-01-01T00:00:00Z"; }),
+      edit((r) => { r.executionSession = "2027-01-15"; }), edit((r) => { r.nextReview = "2027-06-30"; }), edit((r) => { r.sourceRefs[1].asOf = "2026-11-30"; }), F.publish(F.q4, [], { status: { publishedAt: "2027-01-01T00:00:00Z" } })],
+    TEXT: [pos((p) => { p[0].label = "<IMG>"; }), pos((p) => { p[0].label = "가\u202e나"; })],
+    FORBIDDEN: [pos((p) => { p[0].order = 1; }), edit((r) => { r.accountValue = 1; })],
+    CHANGE: [edit((r) => { r.changes[0].deltaBps += 100; }, F.q1), edit((r) => { r.changes.pop(); }, F.q1), edit((r) => { r.changes[0].action = "KEEP"; }, F.q1), edit((r) => { r.previousQuarter = "2026Q3"; }, F.q1), edit((r) => { r.changes = F.changes(F.positions(["A", "B", "C", "D", "F"], ["A", "B", "C", "E", "G"]), r.positions); }, F.q1),
+      F.publish(F.q4, [], { page: { warnings: ["FIRST_RECORD"], positions: F.q1.positions } }), F.publish(F.q4, [], { receipts: F.chain([F.record("RECORDED", "2026Q4", { book: F.BOOKS["2027Q1"] })]) }), F.publish(F.record("RECORDED", "2026Q4", { book: F.BOOKS["2027Q1"] }), [F.q4])],
+    SCHEMA: [edit((r) => { r.schema = "top5-site-2"; }), edit((r) => { r.mode = "LIVE"; }), edit((r) => { r.approximate = false; }), edit((r) => { r.ruleVersion = "cap70-e30-v1"; }), edit((r) => { r.capUniverse = "SAT01-352-e950496-Q-v1"; }), edit((r) => { r.currency = "KRW"; }), pos((p) => { p[0].reason = "E"; }), pos((p) => { p[0].signals = 7; }), pos((p) => { p[3].score = 1; }),
+      edit((r) => { r.sourceRefs[0].sha256 = "x"; }), edit((r) => { r.sourceRefs.pop(); }), F.publish(F.record("BLOCKED", "2026Q4", { positions: F.q4.positions })), F.publish(F.q4, [], { status: { synthetic: true } }), F.publish(F.q4, [], { status: { status: "LOCAL_ONLY" } })],
   };
   for (const [code, list] of Object.entries(cases)) for (const [i, files] of list.entries())
     await assert.rejects(A.parsePlan(files, SHA, F.NOW.q1), (e) => e.code === code, `${code} ${i}`);

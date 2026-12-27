@@ -39,7 +39,7 @@ async function main() {
     await page.route(/api\.github\.com.*\/git\/trees\//, (r) => fail ? r.fulfill({ status: fail }) : r.fulfill({ json: { truncated: false, tree } }));
     await page.route(/raw\.githubusercontent\.com/, (r) => {
       const [, , , ref, ...rest] = new URL(r.request().url()).pathname.split("/"), file = rest.join("/");
-      if (file.startsWith(PLAN)) { const name = { "site/latest.json": "latest", "site/publication-status.json": "status", "site/history.json": "history", "ledger.jsonl": "ledger" }[file.slice(PLAN.length)], b = plan?.[name]; return b ? r.fulfill({ body: b }) : r.fulfill({ status: 404 }); }
+      if (file.startsWith(PLAN)) { const name = { "site/latest.json": "latest", "site/publication-status.json": "status", "site/history.json": "history" }[file.slice(PLAN.length)], b = plan?.[name]; return b ? r.fulfill({ body: b }) : r.fulfill({ status: 404 }); }
       if (file.startsWith(FEED)) { const f = feedDir && siteOn && path.join(feedDir, path.basename(file)); return f && fs.existsSync(f) ? r.fulfill({ body: fs.readFileSync(f) }) : r.fulfill({ status: 404 }); }
       if (!cache.has(file)) cache.set(file, ref === SHA || ref === "signal-history" ? show(file) : fs.existsSync(path.join(ROOT, file)) ? fs.readFileSync(path.join(ROOT, file)) : null);
       const b = cache.get(file); return b ? r.fulfill({ body: b }) : r.fulfill({ status: 404 });
@@ -65,9 +65,9 @@ async function main() {
         await ready(page); await measure(page, `${name} ${at || "#/"} ${width}`);
         if (width !== 360 && (width === 1280 || ["nextRecorded", "waiting"].includes(name))) await shot(page, `state-${name}-${at ? "quarter" : "home"}-${width}`);
       }
-      const text = await page.locator("#view").innerText(), held = /합성 (에이|케이)/.test(text);
-      check(`${name} ${width}: 비중 표시 여부`, held === !["unpublished", "waiting", "overdue", "tampered", "forbidden"].includes(name), text.slice(0, 80));
-      if (["blocked", "missed"].includes(name)) check(`${name} ${width}: 지난 확정본은 따로`, /지난 확정본 · 2026년 4분기/.test(text) && !/이번 분기 확정/.test(text));
+      const text = await page.locator("#view").innerText(), held = /SYN[AK]\b/.test(text);
+      check(`${name} ${width}: 비중 표시 여부`, held === F.HELD.includes(name), text.slice(0, 80));
+      if (["nextWaiting", "stale", "blocked", "missed"].includes(name)) check(`${name} ${width}: 지난 확정본은 따로`, /지난 확정본 · 2026년 4분기/.test(text) && !/이번 분기 확정/.test(text));
       await page.context().close();
     }
   }
@@ -76,7 +76,7 @@ async function main() {
     // One open page; the ledger moves underneath it and the page follows.
     plan = F.SCENES.waiting.files; siteOn = false;
     const page = await open(1280, F.SCENES.waiting.now); await page.goto(url); await ready(page);
-    for (const [name, expect] of [["waiting", /첫 명단을 정합니다/], ["preview", /4분기 명단 미리보기/], ["recorded", /2026년 4분기 모의 명단을 확정/], ["nextPreview", /2027년 1분기 명단 미리보기/], ["nextRecorded", /2027년 1분기 모의 명단을 확정/], ["tampered", /표시하지 않습니다/], ["replaced", /2027년 2분기 모의 명단을 확정/]]) {
+    for (const [name, expect] of [["waiting", /첫 명단을 정합니다/], ["preview", /4분기 명단을 확정하는 중/], ["firstBlocked", /4분기 명단을 아직 확정하지 못했습니다/], ["recorded", /2026년 4분기 모의 명단을 확정/], ["nextWaiting", /3월 31일 종가 뒤 다음 명단/], ["blocked", /2027년 1분기 명단을 아직/], ["nextRecorded", /2027년 1분기 모의 명단을 확정/], ["tampered", /표시하지 않습니다/], ["replaced", /2027년 2분기 모의 명단을 확정/]]) {
       plan = F.SCENES[name].files; await page.clock.setFixedTime(F.SCENES[name].now);
       await page.click("#refresh"); await page.waitForFunction((s) => new RegExp(s).test(document.querySelector("#view h1").textContent), expect.source, { timeout: 15000 }).catch(() => {});
       await ready(page); const h1 = await page.locator("#view h1").innerText();

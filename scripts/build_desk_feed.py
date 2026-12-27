@@ -260,9 +260,10 @@ def build_cap(site: dict, saved: dict, previous: list[dict], now: datetime, prob
 
 
 def append_caps(path: Path, cap: dict, at: str) -> list[dict]:
-    """거래일마다 한 줄. 이미 있는 거래일은 고치지 않는다."""
+    """거래일마다 한 줄. 이미 있는 줄은 고치지 않고, 검산 전(UNVERIFIED) 뒤에 검산된 줄(READY)만 덧붙인다."""
     old = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()] if path.exists() else []
-    if cap["state"] != "BLOCKED" and cap["asOf"] not in {r["asOf"] for r in old}:
+    done = {r["state"] for r in old if r["asOf"] == cap["asOf"]}
+    if cap["state"] != "BLOCKED" and "READY" not in done and cap["state"] not in done:
         old.append({"asOf": cap["asOf"], "recordedAt": at, "state": cap["state"], "top": cap["snapshot"],
                     "checks": {r["ticker"]: r["check"] for r in cap["top"]}})
         with path.open("a", encoding="utf-8") as f:
