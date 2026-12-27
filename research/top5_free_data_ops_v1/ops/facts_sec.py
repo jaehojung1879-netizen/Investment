@@ -5,7 +5,7 @@ TG=set("""Revenues RevenueFromContractWithCustomerExcludingAssessedTax RevenueFr
 def one(a):
     f,out=a; c=int(os.path.basename(f)[:10]); o=f"{out}/{c}.pq"
     
-    d=json.loads(gzip.open(f).read())["facts"]; R=[]
+    d=json.loads(gzip.open(f).read()).get("facts") or {}; R=[]      # SEC가 빈 객체를 주는 회사가 있다. 없는 회사로 둔다
     for ns in ("us-gaap","dei"):
         for t,v in d.get(ns,{}).items():
             if t in TG or t=="EntityCommonStockSharesOutstanding":
@@ -14,8 +14,11 @@ def one(a):
                     for x in L: R.append((t,x.get("start"),x["end"],float(x["val"]),x["filed"],x["form"],x["accn"]))
     D=pd.DataFrame(R,columns="tag start end val filed form accn".split())
     for k in("start","end","filed"): D[k]=pd.to_datetime(D[k])
-    D["cik"]=c; D.to_parquet(o); return len(D)
+    D["cik"]=c
+    if len(D): D.to_parquet(o)
+    return len(D),c if d.get("ifrs-full",{}).get("Assets") and not d.get("us-gaap",{}).get("Assets") else None
 if __name__=="__main__":
     CF,OUT=sys.argv[1:3]; os.makedirs(OUT,exist_ok=True); fs=sorted(glob.glob(CF+"/*.gz")); fs=[x for x in fs if len(sys.argv)<4 or int(os.path.basename(x)[:10]) in {int(z) for z in open(sys.argv[3]).read().split()}]
     with Pool(4) as p: r=p.map(one,[(f,OUT) for f in fs],chunksize=20)
-    print("새 파일",sum(x>0 for x in r),"사실",sum(r),"전체",len(glob.glob(OUT+"/*.pq")))
+    open(OUT+"/ifrs_only.txt","w").write("\n".join(str(x[1]) for x in r if x[1]))      # 달러 us-gaap 계정이 없는 회사. facts_foreign가 이어서 변환한다
+    print("새 파일",sum(x[0]>0 for x in r),"사실",sum(x[0] for x in r),"IFRS 전용",sum(x[1] is not None for x in r),"전체",len(glob.glob(OUT+"/*.pq")))

@@ -10,7 +10,8 @@ def fx(cur):
         j=json.loads(urllib.request.urlopen(urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/{cur}USD=X?period1=1420000000&period2=1798500000&interval=1d",headers={"User-Agent":"Mozilla/5.0"}),timeout=40).read())["chart"]["result"][0]; FXC[cur]=pd.Series(j["indicators"]["quote"][0]["close"],index=pd.to_datetime(j["timestamp"],unit="s").normalize()).dropna()
     return FXC[cur]
 TG=set(open(os.path.dirname(os.path.abspath(__file__))+"/data/tags.txt").read().split("\n")); n=[]
-for k in [int(x) for x in open(LIST).read().split()]:
+EXTRA=PQ+"/ifrs_only.txt"
+for k in sorted({int(x) for f in (LIST,EXTRA) if os.path.exists(f) for x in open(f).read().split()}):
     p=f"{CF}/{k:010d}.json.gz"
     if not os.path.exists(p): continue
     d=json.loads(gzip.open(p).read())["facts"]; g=d.get("us-gaap",{}); i=d.get("ifrs-full",{}); src=i if i.get("Assets") else g

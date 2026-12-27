@@ -1180,7 +1180,13 @@ def main(argv=None) -> int:
                         help="비우면 data/universe-history.json 에서 고릅니다")
     parser.add_argument("--skip-sec", action="store_true",
                         help="SEC 호스트 baseline 을 건너뜁니다")
+    parser.add_argument("--capabilities", action="store_true",
+                        help="공급자별 항목 점검만 합니다 (probe_us_vendor_capabilities)")
     args = parser.parse_args(argv)
+    if args.capabilities:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import probe_us_vendor_capabilities
+        return probe_us_vendor_capabilities.main(args.output)
 
     living = [t.strip().upper() for t in args.living.split(",") if t.strip()]
     departed = ([t.strip().upper() for t in args.departed.split(",") if t.strip()]

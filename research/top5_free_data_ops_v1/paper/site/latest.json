@@ -1,0 +1,3953 @@
+{
+ "schema": "top5-site-2",
+ "id": "top5-free-data-v1",
+ "generatedAt": "2026-12-27T04:57:53Z",
+ "label": "무료 자료 근사 명단 · 모의투자 전용 · 매수·매도 추천 아님",
+ "approximate": true,
+ "status": "APPROXIMATE",
+ "recordState": "PREVIEW_NOT_RECORDED",
+ "asOf": "2026-12-24",
+ "signalMonth": 202612,
+ "ruleVersion": "corrected-E-scalefix-1",
+ "codeSha256": "54e24f72711853777161cf990135dc0a71715d27efc3fc4e47a476a283bafdfd",
+ "shareBasis": "REPLICA",
+ "coverage": {
+  "universe": 1000,
+  "withFacts": 971,
+  "eightSignals": 952,
+  "unmappedHighVolume": [],
+  "staleOrMissingPrice": 0
+ },
+ "inputs": {
+  "prices/px.parquet": "cecb7015144663900c84cf6ae823be5290ccabeba90ee127f402dacab3f1a38d",
+  "prices/splits.parquet": "a736cfa34b36a0cdeefd4fee26ada84fafa3825d6a1c3ba67eb39c33ba9005aa",
+  "prices/quotes.parquet": "8625500b2a7fa7ae6ce57d1f5052284e5f8ee1c2bf179c7dc60cad529263771c",
+  "facts": "a84c25deba71ca046ca784f044ba1dd6f7a762c77bfc4973c094d3d156f16cdc",
+  "factsFiles": 980,
+  "sector": "83af7b9ca05b3058a4555d3edac70f627528fedbbddfd425dacf464e0c9d8a5f",
+  "universeMap": "153410880758e1c9f7b1e0bd2d9f3c6661fbf0a8621e703e4bea2c7c646c1a87",
+  "anchor.json": "8aa6a9a121e1e8a5cf09bdfde91d2b3538711345358646952c700b60549713c0",
+  "foreign_shares.csv": "4fe66e4a7aaf9a9e638c5d4a9ae726567989a7aa39cbf018c8b3378163496a6f",
+  "listed_ratio.csv": "942ecb4f1e882259673eeeb46a1355ef2f0d20475c4cb062687c18fd28dc6d20",
+  "pricesCollectedAt": "2026-12-27T04:52:27Z"
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "ticker": "ADBE",
+   "name": "Adobe Inc. - Common Stock",
+   "industry": "Services-Prepackaged Software",
+   "score": 79.25,
+   "signals": 12,
+   "strengths": [
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 4.1,
+     "percentile": 99.2
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 3.85,
+     "percentile": 96.2
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 3.79,
+     "percentile": 95.5
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": -2.19,
+     "percentile": 23.7
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -0.44,
+     "percentile": 44.7
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 4.1,
+     "percentile": 99.2
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 3.85,
+     "percentile": 96.2
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 3.79,
+     "percentile": 95.5
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 3.64,
+     "percentile": 93.7
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.63,
+     "percentile": 93.6
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 3.51,
+     "percentile": 92.2
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 3.35,
+     "percentile": 90.3
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": 2.62,
+     "percentile": 81.4
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 2.52,
+     "percentile": 80.2
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": 0.86,
+     "percentile": 60.4
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -0.44,
+     "percentile": 44.7
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": -2.19,
+     "percentile": 23.7
+    }
+   ],
+   "missingSignals": [
+    "장부가/시가"
+   ],
+   "filings": {
+    "fiscalYearEnd": "2025-11-28",
+    "annualFiled": "2026-01-15",
+    "annualAccession": "0000796343-26-000003",
+    "quarterEnd": "2026-08-28",
+    "quarterFiled": "2026-09-22"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 209.3
+   },
+   "marketCapBn": 81.46,
+   "companyBasis": {
+    "score": 79.35,
+    "rank": 1
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-12-09",
+     "form": "8-K",
+     "items": [
+      "2.02"
+     ],
+     "label": "실적 발표",
+     "level": "RESULTS",
+     "afterAsOf": false,
+     "reportDate": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbe-20261209.htm"
+    },
+    {
+     "filed": "2026-12-01",
+     "form": "8-K/A",
+     "items": [
+      "5.02"
+     ],
+     "label": "임원·이사 변동",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-09-02",
+     "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000175/adbe-20260902.htm"
+    }
+   ],
+   "warnings": [
+    {
+     "code": "NEWER_RESULTS",
+     "level": "WATCH",
+     "text": "점수에 쓴 공시 뒤에 새 실적이 나왔다. 점수에는 아직 들어 있지 않다"
+    }
+   ],
+   "dataConfidence": {
+    "passed": 5,
+    "total": 6,
+    "failed": [
+     "최근 재무 공시 반영"
+    ]
+   },
+   "pastTop5Match": 0.9
+  },
+  {
+   "rank": 2,
+   "ticker": "ANF",
+   "name": "Abercrombie & Fitch Company Common Stock",
+   "industry": "Retail-Family Clothing Stores",
+   "score": 67.89,
+   "signals": 13,
+   "strengths": [
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 3.76,
+     "percentile": 98.9
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 3.35,
+     "percentile": 93.5
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.04,
+     "percentile": 89.5
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": -1.19,
+     "percentile": 34.6
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": -1.03,
+     "percentile": 36.6
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -1.0,
+     "percentile": 37.0
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 3.76,
+     "percentile": 98.9
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 3.35,
+     "percentile": 93.5
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.04,
+     "percentile": 89.5
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 2.89,
+     "percentile": 87.5
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 2.48,
+     "percentile": 82.3
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": 2.23,
+     "percentile": 78.9
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": 1.96,
+     "percentile": 75.4
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": 1.43,
+     "percentile": 68.6
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": -0.01,
+     "percentile": 49.9
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -0.02,
+     "percentile": 49.7
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -1.0,
+     "percentile": 37.0
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": -1.03,
+     "percentile": 36.6
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": -1.19,
+     "percentile": 34.6
+    }
+   ],
+   "missingSignals": [],
+   "filings": {
+    "fiscalYearEnd": "2026-01-31",
+    "annualFiled": "2026-03-26",
+    "annualAccession": "0001018840-26-000012",
+    "quarterEnd": "2026-08-01",
+    "quarterFiled": "2026-09-04"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 186.39
+   },
+   "marketCapBn": 7.78,
+   "companyBasis": {
+    "score": 68.11,
+    "rank": 2
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-12-04",
+     "form": "10-Q",
+     "items": [],
+     "label": "분기보고서",
+     "level": "RESULTS",
+     "afterAsOf": false,
+     "reportDate": "2026-10-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018840/000101884026000058/anf-20261031.htm"
+    },
+    {
+     "filed": "2026-11-24",
+     "form": "8-K",
+     "items": [
+      "2.02"
+     ],
+     "label": "실적 발표",
+     "level": "RESULTS",
+     "afterAsOf": false,
+     "reportDate": "2026-11-24",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018840/000101884026000052/anf-20261124.htm"
+    },
+    {
+     "filed": "2026-11-24",
+     "form": "8-K/A",
+     "items": [
+      "5.02",
+      "7.01"
+     ],
+     "label": "임원·이사 변동·공정공시",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-08-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018840/000101884026000055/anf-20260818.htm"
+    }
+   ],
+   "warnings": [
+    {
+     "code": "SECTOR_BY_RETURNS",
+     "level": "INFO",
+     "text": "실제 업종은 Retail-Family Clothing Stores다. 이 규칙은 36개월 주가 움직임으로 기술 업종을 가린다"
+    },
+    {
+     "code": "NEWER_RESULTS",
+     "level": "WATCH",
+     "text": "점수에 쓴 공시 뒤에 새 실적이 나왔다. 점수에는 아직 들어 있지 않다"
+    }
+   ],
+   "dataConfidence": {
+    "passed": 5,
+    "total": 6,
+    "failed": [
+     "최근 재무 공시 반영"
+    ]
+   },
+   "pastTop5Match": 0.9
+  },
+  {
+   "rank": 3,
+   "ticker": "ASML",
+   "name": "ASML Holding N.V. - New York Registry Shares",
+   "industry": "Special Industry Machinery, NEC",
+   "score": 66.55,
+   "signals": 10,
+   "strengths": [
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 4.73,
+     "percentile": 97.3
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 4.23,
+     "percentile": 92.3
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 4.22,
+     "percentile": 92.2
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": -2.59,
+     "percentile": 24.1
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -1.84,
+     "percentile": 31.6
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 4.73,
+     "percentile": 97.3
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 4.23,
+     "percentile": 92.3
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 4.22,
+     "percentile": 92.2
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": 3.42,
+     "percentile": 84.2
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 2.0,
+     "percentile": 70.0
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 1.78,
+     "percentile": 67.8
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": 0.38,
+     "percentile": 53.8
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": 0.21,
+     "percentile": 52.1
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -1.84,
+     "percentile": 31.6
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": -2.59,
+     "percentile": 24.1
+    }
+   ],
+   "missingSignals": [
+    "영업이익(연구비 가산)/자산",
+    "매출 서프라이즈",
+    "이익 서프라이즈"
+   ],
+   "filings": {
+    "fiscalYearEnd": "2025-12-31",
+    "annualFiled": "2026-02-25",
+    "annualAccession": "0001628280-26-011378",
+    "quarterEnd": null,
+    "quarterFiled": null
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 1344.54
+   },
+   "marketCapBn": 117.96,
+   "companyBasis": {
+    "score": 53.06,
+    "rank": 25
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-10-14",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-09-27",
+     "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/form6-kquarterlyfilings.htm"
+    },
+    {
+     "filed": "2026-07-15",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-06-28",
+     "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026048235/form6-kquarterlyfilings.htm"
+    },
+    {
+     "filed": "2026-04-23",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-04-23",
+     "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026026703/form6-kagmdisclosureofagmr.htm"
+    },
+    {
+     "filed": "2026-04-15",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-03-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026025147/form6-kquarterlyfilings.htm"
+    },
+    {
+     "filed": "2026-03-11",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-03-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026016671/form6-kagm.htm"
+    }
+   ],
+   "warnings": [
+    {
+     "code": "SHARE_DENOMINATOR",
+     "level": "HIGH",
+     "text": "시가총액에 회사 전체 주식의 23%만 쓴 원전 방식이다. 전체 주식으로 계산하면 53.06점, 25위"
+    },
+    {
+     "code": "SECTOR_BY_RETURNS",
+     "level": "INFO",
+     "text": "실제 업종은 Special Industry Machinery, NEC다. 이 규칙은 36개월 주가 움직임으로 기술 업종을 가린다"
+    },
+    {
+     "code": "FEW_SIGNALS",
+     "level": "WATCH",
+     "text": "13개 신호 중 10개만 계산됐다"
+    },
+    {
+     "code": "OLD_FILING",
+     "level": "WATCH",
+     "text": "마지막으로 쓴 재무 공시가 302일 전이다"
+    },
+    {
+     "code": "FOREIGN_6K",
+     "level": "WATCH",
+     "text": "외국기업의 수시공시(6-K)는 실적 발표인지 자동으로 구분하지 못한다. 원문을 확인한다"
+    }
+   ],
+   "dataConfidence": {
+    "passed": 3,
+    "total": 6,
+    "failed": [
+     "신호 11개 이상",
+     "시총 분모 일치",
+     "최근 재무 공시 반영"
+    ]
+   },
+   "pastTop5Match": 0.8
+  },
+  {
+   "rank": 4,
+   "ticker": "CRM",
+   "name": "Salesforce, Inc. Common Stock",
+   "industry": "Services-Prepackaged Software",
+   "score": 66.26,
+   "signals": 12,
+   "strengths": [
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": 4.09,
+     "percentile": 99.1
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 4.07,
+     "percentile": 98.9
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 3.51,
+     "percentile": 92.1
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -1.42,
+     "percentile": 33.0
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": -0.58,
+     "percentile": 43.1
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": -0.13,
+     "percentile": 48.4
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": 4.09,
+     "percentile": 99.1
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 4.07,
+     "percentile": 98.9
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 3.51,
+     "percentile": 92.1
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.02,
+     "percentile": 86.2
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": 1.28,
+     "percentile": 65.4
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": 1.11,
+     "percentile": 63.3
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 0.75,
+     "percentile": 59.0
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 0.31,
+     "percentile": 53.8
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 0.25,
+     "percentile": 53.0
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": -0.13,
+     "percentile": 48.4
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": -0.58,
+     "percentile": 43.1
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -1.42,
+     "percentile": 33.0
+    }
+   ],
+   "missingSignals": [
+    "장부가/시가"
+   ],
+   "filings": {
+    "fiscalYearEnd": "2026-01-31",
+    "annualFiled": "2026-03-02",
+    "annualAccession": "0001108524-26-000060",
+    "quarterEnd": "2026-07-31",
+    "quarterFiled": "2026-08-27"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 156.67
+   },
+   "marketCapBn": 124.71,
+   "companyBasis": {
+    "score": 66.36,
+    "rank": 3
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-12-03",
+     "form": "10-Q",
+     "items": [],
+     "label": "분기보고서",
+     "level": "RESULTS",
+     "afterAsOf": false,
+     "reportDate": "2026-10-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm"
+    },
+    {
+     "filed": "2026-12-02",
+     "form": "8-K",
+     "items": [
+      "2.02"
+     ],
+     "label": "실적 발표",
+     "level": "RESULTS",
+     "afterAsOf": false,
+     "reportDate": "2026-12-02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-20261202.htm"
+    },
+    {
+     "filed": "2026-10-20",
+     "form": "8-K",
+     "items": [
+      "7.01"
+     ],
+     "label": "공정공시",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-10-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/1108524/000119312526425881/d516983d8k.htm"
+    },
+    {
+     "filed": "2026-09-17",
+     "form": "8-K",
+     "items": [
+      "7.01"
+     ],
+     "label": "공정공시",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-09-16",
+     "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000210/crm-20260916.htm"
+    },
+    {
+     "filed": "2026-09-04",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "label": "임원·이사 변동",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-09-02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000197/crm-20260902.htm"
+    }
+   ],
+   "warnings": [
+    {
+     "code": "NEWER_RESULTS",
+     "level": "WATCH",
+     "text": "점수에 쓴 공시 뒤에 새 실적이 나왔다. 점수에는 아직 들어 있지 않다"
+    }
+   ],
+   "dataConfidence": {
+    "passed": 5,
+    "total": 6,
+    "failed": [
+     "최근 재무 공시 반영"
+    ]
+   },
+   "pastTop5Match": 0.8
+  },
+  {
+   "rank": 5,
+   "ticker": "FCNCA",
+   "name": "First Citizens BancShares, Inc. - Class A Common Stock",
+   "industry": "State Commercial Banks",
+   "score": 65.98,
+   "signals": 11,
+   "strengths": [
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 4.39,
+     "percentile": 98.3
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": 3.83,
+     "percentile": 92.1
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 3.8,
+     "percentile": 91.8
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": -3.14,
+     "percentile": 15.5
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": -1.51,
+     "percentile": 33.4
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": -0.44,
+     "percentile": 45.1
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 4.39,
+     "percentile": 98.3
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": 3.83,
+     "percentile": 92.1
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 3.8,
+     "percentile": 91.8
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": 3.38,
+     "percentile": 87.2
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": 3.09,
+     "percentile": 83.9
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 1.88,
+     "percentile": 70.6
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": 1.06,
+     "percentile": 61.6
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": -0.36,
+     "percentile": 46.1
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": -0.44,
+     "percentile": 45.1
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": -1.51,
+     "percentile": 33.4
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": -3.14,
+     "percentile": 15.5
+    }
+   ],
+   "missingSignals": [
+    "매출총이익/자산",
+    "영업이익(연구비 가산)/자산"
+   ],
+   "filings": {
+    "fiscalYearEnd": "2025-12-31",
+    "annualFiled": "2026-02-24",
+    "annualAccession": "0000798941-26-000015",
+    "quarterEnd": "2026-09-30",
+    "quarterFiled": "2026-11-06"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 1988.88
+   },
+   "marketCapBn": 22.38,
+   "companyBasis": {
+    "score": 66.04,
+    "rank": 4
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-11-30",
+     "form": "8-K",
+     "items": [
+      "1.01",
+      "7.01"
+     ],
+     "label": "중요 계약 체결·공정공시",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-27",
+     "url": "https://www.sec.gov/Archives/edgar/data/798941/000119312526480961/d170984d8k.htm"
+    },
+    {
+     "filed": "2026-11-19",
+     "form": "8-K",
+     "items": [
+      "8.01"
+     ],
+     "label": "기타 중요 사항",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/798941/000119312526468714/d16322d8k.htm"
+    }
+   ],
+   "warnings": [
+    {
+     "code": "SECTOR_BY_RETURNS",
+     "level": "INFO",
+     "text": "실제 업종은 State Commercial Banks다. 이 규칙은 36개월 주가 움직임으로 기술 업종을 가린다"
+    }
+   ],
+   "dataConfidence": {
+    "passed": 6,
+    "total": 6,
+    "failed": []
+   },
+   "pastTop5Match": 0.7
+  },
+  {
+   "rank": 6,
+   "ticker": "CRUS",
+   "name": "Cirrus Logic, Inc. - Common Stock",
+   "industry": "Semiconductors & Related Devices",
+   "score": 64.98,
+   "signals": 13,
+   "strengths": [
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": 3.65,
+     "percentile": 97.5
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.58,
+     "percentile": 96.5
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 2.87,
+     "percentile": 87.4
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": -3.49,
+     "percentile": 4.7
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": -2.75,
+     "percentile": 14.3
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": 3.65,
+     "percentile": 97.5
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.58,
+     "percentile": 96.5
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 2.87,
+     "percentile": 87.4
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 2.63,
+     "percentile": 84.2
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 2.24,
+     "percentile": 79.2
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": 1.99,
+     "percentile": 75.9
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 1.59,
+     "percentile": 70.6
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 1.44,
+     "percentile": 68.8
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": 0.7,
+     "percentile": 59.1
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": 0.39,
+     "percentile": 55.1
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 0.12,
+     "percentile": 51.6
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": -2.75,
+     "percentile": 14.3
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": -3.49,
+     "percentile": 4.7
+    }
+   ],
+   "missingSignals": [],
+   "filings": {
+    "fiscalYearEnd": "2026-03-28",
+    "annualFiled": "2026-05-21",
+    "annualAccession": "0000772406-26-000018",
+    "quarterEnd": "2026-09-26",
+    "quarterFiled": "2026-11-04"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 109.31
+   },
+   "marketCapBn": 5.45,
+   "companyBasis": {
+    "score": 65.25,
+    "rank": 5
+   },
+   "eventsAfterScore": [],
+   "warnings": [
+    {
+     "code": "NEAR_MCAP_CUT",
+     "level": "WATCH",
+     "text": "시가총액이 기준선의 10% 안이다. 다음 계산에서 빠질 수 있다"
+    }
+   ],
+   "dataConfidence": {
+    "passed": 5,
+    "total": 6,
+    "failed": [
+     "시총 기준선에서 떨어짐"
+    ]
+   },
+   "pastTop5Match": 0.5
+  },
+  {
+   "rank": 7,
+   "ticker": "PINS",
+   "name": "Pinterest, Inc. Class A Common Stock",
+   "industry": "Services-Computer Programming, Data Processing, Etc.",
+   "score": 63.96,
+   "signals": 13,
+   "strengths": [
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 3.78,
+     "percentile": 99.2
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.55,
+     "percentile": 96.1
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.34,
+     "percentile": 93.4
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": -2.69,
+     "percentile": 15.0
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": -1.09,
+     "percentile": 35.8
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": -0.95,
+     "percentile": 37.7
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 3.78,
+     "percentile": 99.2
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.55,
+     "percentile": 96.1
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.34,
+     "percentile": 93.4
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 3.23,
+     "percentile": 92.0
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 2.4,
+     "percentile": 81.2
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 1.56,
+     "percentile": 70.2
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": 1.32,
+     "percentile": 67.1
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": 0.82,
+     "percentile": 60.7
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -0.52,
+     "percentile": 43.2
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -0.77,
+     "percentile": 39.9
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": -0.95,
+     "percentile": 37.7
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": -1.09,
+     "percentile": 35.8
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": -2.69,
+     "percentile": 15.0
+    }
+   ],
+   "missingSignals": [],
+   "filings": {
+    "fiscalYearEnd": "2025-12-31",
+    "annualFiled": "2026-02-12",
+    "annualAccession": "0001506293-26-000021",
+    "quarterEnd": "2026-09-30",
+    "quarterFiled": "2026-10-29"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 20.61
+   },
+   "marketCapBn": 10.33,
+   "companyBasis": {
+    "score": 63.28,
+    "rank": 6
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-11-23",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "label": "임원·이사 변동",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1506293/000162828026075546/pins-20261118.htm"
+    }
+   ],
+   "warnings": [
+    {
+     "code": "SHARE_DENOMINATOR",
+     "level": "INFO",
+     "text": "시가총액에 회사 전체 주식의 88%만 쓴 원전 방식이다. 전체 주식으로 계산하면 63.28점, 6위"
+    }
+   ],
+   "dataConfidence": {
+    "passed": 5,
+    "total": 6,
+    "failed": [
+     "시총 분모 일치"
+    ]
+   },
+   "pastTop5Match": null
+  },
+  {
+   "rank": 8,
+   "ticker": "WDAY",
+   "name": "Workday, Inc. - Class A Common Stock",
+   "industry": "Services-Computer Processing & Data Preparation",
+   "score": 63.55,
+   "signals": 13,
+   "strengths": [
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 3.63,
+     "percentile": 97.1
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.32,
+     "percentile": 93.2
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 2.87,
+     "percentile": 87.3
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -2.14,
+     "percentile": 22.2
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -1.68,
+     "percentile": 28.1
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -1.1,
+     "percentile": 35.6
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 3.63,
+     "percentile": 97.1
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.32,
+     "percentile": 93.2
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 2.87,
+     "percentile": 87.3
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 2.29,
+     "percentile": 79.8
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 2.18,
+     "percentile": 78.3
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": 2.11,
+     "percentile": 77.4
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 2.06,
+     "percentile": 76.7
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": 0.61,
+     "percentile": 57.9
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 0.34,
+     "percentile": 54.4
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": -0.92,
+     "percentile": 38.0
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -1.1,
+     "percentile": 35.6
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -1.68,
+     "percentile": 28.1
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -2.14,
+     "percentile": 22.2
+    }
+   ],
+   "missingSignals": [],
+   "filings": {
+    "fiscalYearEnd": "2026-01-31",
+    "annualFiled": "2026-03-06",
+    "annualAccession": "0001327811-26-000014",
+    "quarterEnd": "2026-07-31",
+    "quarterFiled": "2026-08-27"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 167.04
+   },
+   "marketCapBn": 32.34,
+   "companyBasis": {
+    "score": 62.45,
+    "rank": 8
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-11-24",
+     "form": "10-Q",
+     "items": [],
+     "label": "분기보고서",
+     "level": "RESULTS",
+     "afterAsOf": false,
+     "reportDate": "2026-10-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000058/wday-20261031.htm"
+    },
+    {
+     "filed": "2026-11-24",
+     "form": "8-K",
+     "items": [
+      "2.02"
+     ],
+     "label": "실적 발표",
+     "level": "RESULTS",
+     "afterAsOf": false,
+     "reportDate": "2026-11-24",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000057/wday-20261124.htm"
+    },
+    {
+     "filed": "2026-09-29",
+     "form": "8-K",
+     "items": [
+      "2.02",
+      "2.05"
+     ],
+     "label": "실적 발표·구조조정",
+     "level": "RESULTS",
+     "afterAsOf": false,
+     "reportDate": "2026-09-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000048/wday-20260929.htm"
+    },
+    {
+     "filed": "2026-10-23",
+     "form": "8-K",
+     "items": [
+      "1.01",
+      "2.03"
+     ],
+     "label": "중요 계약 체결·대규모 차입",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-10-21",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327811/000110465926118496/tm2626731d6_8k.htm"
+    },
+    {
+     "filed": "2026-10-13",
+     "form": "8-K",
+     "items": [
+      "8.01"
+     ],
+     "label": "기타 중요 사항",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-10-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000051/wday-20261012.htm"
+    },
+    {
+     "filed": "2026-10-01",
+     "form": "8-K",
+     "items": [
+      "1.01",
+      "1.02",
+      "2.03"
+     ],
+     "label": "중요 계약 체결·중요 계약 종료·대규모 차입",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-10-01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327811/000110465926112898/tm2626731d2_8k.htm"
+    }
+   ],
+   "warnings": [
+    {
+     "code": "SHARE_DENOMINATOR",
+     "level": "INFO",
+     "text": "시가총액에 회사 전체 주식의 80%만 쓴 원전 방식이다. 전체 주식으로 계산하면 62.45점, 8위"
+    },
+    {
+     "code": "NEWER_RESULTS",
+     "level": "WATCH",
+     "text": "점수에 쓴 공시 뒤에 새 실적이 나왔다. 점수에는 아직 들어 있지 않다"
+    }
+   ],
+   "dataConfidence": {
+    "passed": 4,
+    "total": 6,
+    "failed": [
+     "시총 분모 일치",
+     "최근 재무 공시 반영"
+    ]
+   },
+   "pastTop5Match": null
+  },
+  {
+   "rank": 9,
+   "ticker": "AMAT",
+   "name": "Applied Materials, Inc. - Common Stock",
+   "industry": "Semiconductors & Related Devices",
+   "score": 62.62,
+   "signals": 13,
+   "strengths": [
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 3.51,
+     "percentile": 95.6
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.47,
+     "percentile": 95.1
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.26,
+     "percentile": 92.4
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -2.2,
+     "percentile": 21.4
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -1.64,
+     "percentile": 28.7
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -1.5,
+     "percentile": 30.5
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 3.51,
+     "percentile": 95.6
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.47,
+     "percentile": 95.1
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.26,
+     "percentile": 92.4
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 2.76,
+     "percentile": 85.8
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": 2.05,
+     "percentile": 76.6
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 1.82,
+     "percentile": 73.7
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 0.7,
+     "percentile": 59.1
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 0.62,
+     "percentile": 58.1
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": -0.08,
+     "percentile": 49.0
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -0.16,
+     "percentile": 47.9
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -1.5,
+     "percentile": 30.5
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -1.64,
+     "percentile": 28.7
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -2.2,
+     "percentile": 21.4
+    }
+   ],
+   "missingSignals": [],
+   "filings": {
+    "fiscalYearEnd": "2025-10-26",
+    "annualFiled": "2025-12-12",
+    "annualAccession": "0001628280-25-056742",
+    "quarterEnd": "2026-07-26",
+    "quarterFiled": "2026-08-20"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 297.52
+   },
+   "marketCapBn": 234.19,
+   "companyBasis": {
+    "score": 62.81,
+    "rank": 7
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-12-11",
+     "form": "10-K",
+     "items": [],
+     "label": "연간보고서",
+     "level": "RESULTS",
+     "afterAsOf": false,
+     "reportDate": "2026-10-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm"
+    },
+    {
+     "filed": "2026-11-12",
+     "form": "8-K",
+     "items": [
+      "2.02"
+     ],
+     "label": "실적 발표",
+     "level": "RESULTS",
+     "afterAsOf": false,
+     "reportDate": "2026-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026073360/amat-20261112.htm"
+    },
+    {
+     "filed": "2026-10-26",
+     "form": "8-K",
+     "items": [
+      "8.01"
+     ],
+     "label": "기타 중요 사항",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-10-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026067303/amat-20261026.htm"
+    },
+    {
+     "filed": "2026-08-27",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "7.01"
+     ],
+     "label": "임원·이사 변동·공정공시",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-08-27",
+     "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026059257/amat-20260827.htm"
+    }
+   ],
+   "warnings": [
+    {
+     "code": "NEWER_RESULTS",
+     "level": "WATCH",
+     "text": "점수에 쓴 공시 뒤에 새 실적이 나왔다. 점수에는 아직 들어 있지 않다"
+    }
+   ],
+   "dataConfidence": {
+    "passed": 5,
+    "total": 6,
+    "failed": [
+     "최근 재무 공시 반영"
+    ]
+   },
+   "pastTop5Match": null
+  },
+  {
+   "rank": 10,
+   "ticker": "MANH",
+   "name": "Manhattan Associates, Inc. - Common Stock",
+   "industry": "Services-Prepackaged Software",
+   "score": 60.89,
+   "signals": 13,
+   "strengths": [
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.79,
+     "percentile": 99.3
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.71,
+     "percentile": 98.2
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 3.52,
+     "percentile": 95.7
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -3.13,
+     "percentile": 9.3
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -2.79,
+     "percentile": 13.7
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -2.44,
+     "percentile": 18.3
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.79,
+     "percentile": 99.3
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.71,
+     "percentile": 98.2
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 3.52,
+     "percentile": 95.7
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 3.45,
+     "percentile": 94.9
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 2.09,
+     "percentile": 77.1
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 1.89,
+     "percentile": 74.6
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 1.86,
+     "percentile": 74.1
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": 0.81,
+     "percentile": 60.6
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -0.82,
+     "percentile": 39.3
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": -1.04,
+     "percentile": 36.5
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -2.44,
+     "percentile": 18.3
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -2.79,
+     "percentile": 13.7
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -3.13,
+     "percentile": 9.3
+    }
+   ],
+   "missingSignals": [],
+   "filings": {
+    "fiscalYearEnd": "2025-12-31",
+    "annualFiled": "2026-02-04",
+    "annualAccession": "0001193125-26-037138",
+    "quarterEnd": "2026-09-30",
+    "quarterFiled": "2026-10-30"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 231.27
+   },
+   "marketCapBn": 13.43,
+   "companyBasis": {
+    "score": 60.91,
+    "rank": 9
+   },
+   "eventsAfterScore": [],
+   "warnings": [],
+   "dataConfidence": {
+    "passed": 6,
+    "total": 6,
+    "failed": []
+   },
+   "pastTop5Match": null
+  },
+  {
+   "rank": 11,
+   "ticker": "META",
+   "name": "Meta Platforms, Inc. - Class A Common Stock",
+   "industry": "Services-Computer Programming, Data Processing, Etc.",
+   "score": 60.63,
+   "signals": 13,
+   "strengths": [
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.65,
+     "percentile": 97.4
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.13,
+     "percentile": 90.6
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 2.95,
+     "percentile": 88.4
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": -2.81,
+     "percentile": 13.5
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": -1.78,
+     "percentile": 26.9
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -1.51,
+     "percentile": 30.4
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.65,
+     "percentile": 97.4
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.13,
+     "percentile": 90.6
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 2.95,
+     "percentile": 88.4
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 2.67,
+     "percentile": 84.7
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 2.35,
+     "percentile": 80.6
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 1.59,
+     "percentile": 70.7
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": 1.03,
+     "percentile": 63.4
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": 0.07,
+     "percentile": 50.9
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -0.1,
+     "percentile": 48.7
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -0.61,
+     "percentile": 42.1
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -1.51,
+     "percentile": 30.4
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": -1.78,
+     "percentile": 26.9
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": -2.81,
+     "percentile": 13.5
+    }
+   ],
+   "missingSignals": [],
+   "filings": {
+    "fiscalYearEnd": "2025-12-31",
+    "annualFiled": "2026-01-29",
+    "annualAccession": "0001628280-26-003942",
+    "quarterEnd": "2026-09-30",
+    "quarterFiled": "2026-10-22"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 736.89
+   },
+   "marketCapBn": 1626.67,
+   "companyBasis": {
+    "score": 59.59,
+    "rank": 13
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-12-08",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "label": "임원·이사 변동",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-12-03",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm"
+    },
+    {
+     "filed": "2026-11-23",
+     "form": "8-K",
+     "items": [
+      "8.01"
+     ],
+     "label": "기타 중요 사항",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm"
+    },
+    {
+     "filed": "2026-11-12",
+     "form": "8-K",
+     "items": [
+      "8.01"
+     ],
+     "label": "기타 중요 사항",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526458525/d177728d8k.htm"
+    },
+    {
+     "filed": "2026-11-05",
+     "form": "8-K",
+     "items": [
+      "8.01"
+     ],
+     "label": "기타 중요 사항",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-03",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526450074/d166273d8k.htm"
+    },
+    {
+     "filed": "2026-10-29",
+     "form": "8-K",
+     "items": [
+      "1.01",
+      "3.03",
+      "5.03"
+     ],
+     "label": "중요 계약 체결·주주 권리 변경·정관·회계연도 변경",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-10-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526438017/d183592d8k.htm"
+    }
+   ],
+   "warnings": [
+    {
+     "code": "SHARE_DENOMINATOR",
+     "level": "INFO",
+     "text": "시가총액에 회사 전체 주식의 86%만 쓴 원전 방식이다. 전체 주식으로 계산하면 59.59점, 13위"
+    }
+   ],
+   "dataConfidence": {
+    "passed": 5,
+    "total": 6,
+    "failed": [
+     "시총 분모 일치"
+    ]
+   },
+   "pastTop5Match": null
+  },
+  {
+   "rank": 12,
+   "ticker": "LW",
+   "name": "Lamb Weston Holdings, Inc. Common Stock ",
+   "industry": "Canned, Frozen & Preservd Fruit, Veg & Food Specialties",
+   "score": 60.59,
+   "signals": 13,
+   "strengths": [
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 2.75,
+     "percentile": 85.7
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": 2.51,
+     "percentile": 82.7
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 2.49,
+     "percentile": 82.4
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": -1.85,
+     "percentile": 26.0
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -1.44,
+     "percentile": 31.3
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": -0.47,
+     "percentile": 43.9
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 2.75,
+     "percentile": 85.7
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": 2.51,
+     "percentile": 82.7
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 2.49,
+     "percentile": 82.4
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": 2.37,
+     "percentile": 80.8
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": 2.27,
+     "percentile": 79.5
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 1.6,
+     "percentile": 70.8
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 0.88,
+     "percentile": 61.5
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 0.28,
+     "percentile": 53.6
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": -0.35,
+     "percentile": 45.5
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": -0.45,
+     "percentile": 44.1
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": -0.47,
+     "percentile": 43.9
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -1.44,
+     "percentile": 31.3
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": -1.85,
+     "percentile": 26.0
+    }
+   ],
+   "missingSignals": [],
+   "filings": {
+    "fiscalYearEnd": "2026-05-31",
+    "annualFiled": "2026-07-24",
+    "annualAccession": "0001679273-26-000026",
+    "quarterEnd": "2026-08-30",
+    "quarterFiled": "2026-10-06"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 50.11
+   },
+   "marketCapBn": 6.9,
+   "companyBasis": {
+    "score": 60.76,
+    "rank": 10
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-11-12",
+     "form": "8-K",
+     "items": [
+      "8.01"
+     ],
+     "label": "기타 중요 사항",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-11",
+     "url": "https://www.sec.gov/Archives/edgar/data/1679273/000167927326000056/lw-20261111.htm"
+    }
+   ],
+   "warnings": [
+    {
+     "code": "SECTOR_BY_RETURNS",
+     "level": "INFO",
+     "text": "실제 업종은 Canned, Frozen & Preservd Fruit, Veg & Food Specialties다. 이 규칙은 36개월 주가 움직임으로 기술 업종을 가린다"
+    }
+   ],
+   "dataConfidence": {
+    "passed": 6,
+    "total": 6,
+    "failed": []
+   },
+   "pastTop5Match": null
+  },
+  {
+   "rank": 13,
+   "ticker": "QCOM",
+   "name": "QUALCOMM Incorporated - Common Stock",
+   "industry": "Radio & Tv Broadcasting & Communications Equipment",
+   "score": 60.37,
+   "signals": 13,
+   "strengths": [
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.66,
+     "percentile": 97.6
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 3.58,
+     "percentile": 96.5
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.57,
+     "percentile": 96.4
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": -3.24,
+     "percentile": 7.9
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -2.65,
+     "percentile": 15.6
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": -1.81,
+     "percentile": 26.4
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.66,
+     "percentile": 97.6
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 3.58,
+     "percentile": 96.5
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.57,
+     "percentile": 96.4
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 2.76,
+     "percentile": 85.9
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 2.62,
+     "percentile": 84.0
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": 2.37,
+     "percentile": 80.8
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 2.23,
+     "percentile": 79.0
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -0.76,
+     "percentile": 40.1
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -0.83,
+     "percentile": 39.2
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -1.12,
+     "percentile": 35.4
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": -1.81,
+     "percentile": 26.4
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -2.65,
+     "percentile": 15.6
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": -3.24,
+     "percentile": 7.9
+    }
+   ],
+   "missingSignals": [],
+   "filings": {
+    "fiscalYearEnd": "2025-09-28",
+    "annualFiled": "2025-11-05",
+    "annualAccession": "0000804328-25-000085",
+    "quarterEnd": "2026-09-27",
+    "quarterFiled": "2026-11-04"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 164.86
+   },
+   "marketCapBn": 176.4,
+   "companyBasis": {
+    "score": 60.5,
+    "rank": 11
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-11-24",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "label": "임원·이사 변동",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000138/qcom-20261120.htm"
+    },
+    {
+     "filed": "2026-11-13",
+     "form": "8-K",
+     "items": [
+      "1.01",
+      "8.01"
+     ],
+     "label": "중요 계약 체결·기타 중요 사항",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/804328/000110465926127163/tm2629667d1_8k.htm"
+    }
+   ],
+   "warnings": [],
+   "dataConfidence": {
+    "passed": 6,
+    "total": 6,
+    "failed": []
+   },
+   "pastTop5Match": null
+  },
+  {
+   "rank": 14,
+   "ticker": "WDC",
+   "name": "Western Digital Corporation - Common Stock",
+   "industry": "Computer Storage Devices",
+   "score": 59.71,
+   "signals": 13,
+   "strengths": [
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 3.64,
+     "percentile": 97.4
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.62,
+     "percentile": 97.1
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.38,
+     "percentile": 94.0
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -3.35,
+     "percentile": 6.5
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -3.28,
+     "percentile": 7.4
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": -3.02,
+     "percentile": 10.8
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 3.64,
+     "percentile": 97.4
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.62,
+     "percentile": 97.1
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.38,
+     "percentile": 94.0
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 2.77,
+     "percentile": 86.0
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 2.48,
+     "percentile": 82.2
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 1.73,
+     "percentile": 72.5
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": 1.37,
+     "percentile": 67.8
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 0.88,
+     "percentile": 61.4
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 0.35,
+     "percentile": 54.6
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -0.88,
+     "percentile": 38.6
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": -3.02,
+     "percentile": 10.8
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -3.28,
+     "percentile": 7.4
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -3.35,
+     "percentile": 6.5
+    }
+   ],
+   "missingSignals": [],
+   "filings": {
+    "fiscalYearEnd": "2026-07-03",
+    "annualFiled": "2026-08-14",
+    "annualAccession": "0001628280-26-057139",
+    "quarterEnd": "2026-10-02",
+    "quarterFiled": "2026-10-23"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 359.77
+   },
+   "marketCapBn": 134.67,
+   "companyBasis": {
+    "score": 59.74,
+    "rank": 12
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-11-20",
+     "form": "8-K",
+     "items": [
+      "5.07"
+     ],
+     "label": "주주총회 결과",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026075289/wdc-20261120.htm"
+    },
+    {
+     "filed": "2026-11-16",
+     "form": "8-K",
+     "items": [
+      "1.01"
+     ],
+     "label": "중요 계약 체결",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/106040/000119312526463554/d162653d8k.htm"
+    }
+   ],
+   "warnings": [],
+   "dataConfidence": {
+    "passed": 6,
+    "total": 6,
+    "failed": []
+   },
+   "pastTop5Match": null
+  },
+  {
+   "rank": 15,
+   "ticker": "LOGI",
+   "name": "Logitech International S.A. - Registered Shares",
+   "industry": "Computer Peripheral Equipment, NEC",
+   "score": 58.47,
+   "signals": 12,
+   "strengths": [
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.75,
+     "percentile": 94.9
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 3.26,
+     "percentile": 89.2
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 2.86,
+     "percentile": 84.4
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": -2.63,
+     "percentile": 18.5
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": -1.36,
+     "percentile": 33.7
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -1.0,
+     "percentile": 37.9
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.75,
+     "percentile": 94.9
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 3.26,
+     "percentile": 89.2
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 2.86,
+     "percentile": 84.4
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 2.29,
+     "percentile": 77.5
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 2.1,
+     "percentile": 75.2
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": 0.5,
+     "percentile": 56.0
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -0.13,
+     "percentile": 48.5
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": -0.49,
+     "percentile": 44.1
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -0.69,
+     "percentile": 41.8
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -1.0,
+     "percentile": 37.9
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": -1.36,
+     "percentile": 33.7
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": -2.63,
+     "percentile": 18.5
+    }
+   ],
+   "missingSignals": [
+    "영업이익(연구비 가산)/자산"
+   ],
+   "filings": {
+    "fiscalYearEnd": "2026-03-31",
+    "annualFiled": "2026-05-21",
+    "annualAccession": "0001032975-26-000021",
+    "quarterEnd": "2026-09-30",
+    "quarterFiled": "2026-10-28"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 99.205
+   },
+   "marketCapBn": 14.07,
+   "companyBasis": {
+    "score": 58.7,
+    "rank": 14
+   },
+   "eventsAfterScore": [],
+   "warnings": [],
+   "dataConfidence": {
+    "passed": 6,
+    "total": 6,
+    "failed": []
+   },
+   "pastTop5Match": null
+  },
+  {
+   "rank": 16,
+   "ticker": "BSY",
+   "name": "Bentley Systems, Incorporated - Class B Common Stock",
+   "industry": "Services-Prepackaged Software",
+   "score": 58.06,
+   "signals": 12,
+   "strengths": [
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 2.16,
+     "percentile": 75.9
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 1.93,
+     "percentile": 73.2
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 1.74,
+     "percentile": 70.8
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -3.47,
+     "percentile": 8.4
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -1.95,
+     "percentile": 26.5
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 2.16,
+     "percentile": 75.9
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 1.93,
+     "percentile": 73.2
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 1.74,
+     "percentile": 70.8
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": 1.69,
+     "percentile": 70.3
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 1.4,
+     "percentile": 66.8
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 1.39,
+     "percentile": 66.6
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 1.14,
+     "percentile": 63.7
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 1.07,
+     "percentile": 62.8
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 0.57,
+     "percentile": 56.8
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": 0.4,
+     "percentile": 54.8
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -1.95,
+     "percentile": 26.5
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -3.47,
+     "percentile": 8.4
+    }
+   ],
+   "missingSignals": [
+    "장부가/시가"
+   ],
+   "filings": {
+    "fiscalYearEnd": "2025-12-31",
+    "annualFiled": "2026-02-26",
+    "annualAccession": "0001031308-26-000007",
+    "quarterEnd": "2026-09-30",
+    "quarterFiled": "2026-11-05"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 37.01
+   },
+   "marketCapBn": 11.49,
+   "companyBasis": {
+    "score": 58.13,
+    "rank": 16
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-11-20",
+     "form": "8-K",
+     "items": [
+      "8.01"
+     ],
+     "label": "기타 중요 사항",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/1031308/000110465926130659/tm2630325d1_8k.htm"
+    }
+   ],
+   "warnings": [],
+   "dataConfidence": {
+    "passed": 6,
+    "total": 6,
+    "failed": []
+   },
+   "pastTop5Match": null
+  },
+  {
+   "rank": 17,
+   "ticker": "STM",
+   "name": "STMicroelectronics N.V. Common Stock",
+   "industry": "Semiconductors & Related Devices",
+   "score": 57.95,
+   "signals": 10,
+   "strengths": [
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": 4.27,
+     "percentile": 92.7
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 3.7,
+     "percentile": 87.0
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 3.1,
+     "percentile": 81.0
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": -2.8,
+     "percentile": 22.0
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": -0.62,
+     "percentile": 43.8
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -0.56,
+     "percentile": 44.4
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": 4.27,
+     "percentile": 92.7
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 3.7,
+     "percentile": 87.0
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 3.1,
+     "percentile": 81.0
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 0.89,
+     "percentile": 58.9
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": 0.28,
+     "percentile": 52.8
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": 0.04,
+     "percentile": 50.4
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": -0.37,
+     "percentile": 46.3
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -0.56,
+     "percentile": 44.4
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": -0.62,
+     "percentile": 43.8
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": -2.8,
+     "percentile": 22.0
+    }
+   ],
+   "missingSignals": [
+    "영업이익(연구비 가산)/자산",
+    "매출 서프라이즈",
+    "이익 서프라이즈"
+   ],
+   "filings": {
+    "fiscalYearEnd": "2025-12-31",
+    "annualFiled": "2026-02-26",
+    "annualAccession": "0000932787-26-000009",
+    "quarterEnd": null,
+    "quarterFiled": null
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 44.83
+   },
+   "marketCapBn": 40.47,
+   "companyBasis": {
+    "score": 58.14,
+    "rank": 15
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-12-21",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-12-21",
+     "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001112/ss7187411_6k.htm"
+    },
+    {
+     "filed": "2026-12-16",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-12-16",
+     "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001106/ss7174419_6k-2.htm"
+    },
+    {
+     "filed": "2026-12-16",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-12-16",
+     "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001103/ss7174417_6k-1.htm"
+    },
+    {
+     "filed": "2026-12-03",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-12-03",
+     "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001078/ss7129141_6k.htm"
+    },
+    {
+     "filed": "2026-11-30",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001067/ss7115081_6k.htm"
+    },
+    {
+     "filed": "2026-11-23",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-23",
+     "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001042/ss7095704_6k.htm"
+    },
+    {
+     "filed": "2026-11-16",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-16",
+     "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001024/ss7071410_6k.htm"
+    },
+    {
+     "filed": "2026-11-12",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001014/ss7060524_6k.htm"
+    },
+    {
+     "filed": "2026-11-12",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001013/ss7060521_6k.htm"
+    },
+    {
+     "filed": "2026-11-09",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000096/c3422c-nov92026xdisclosure.htm"
+    },
+    {
+     "filed": "2026-11-04",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-09-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000094/stm-6k_q3x2026.htm"
+    },
+    {
+     "filed": "2026-11-02",
+     "form": "6-K",
+     "items": [],
+     "label": "수시공시(외국기업)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-02",
+     "url": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000091/c3421c-nov22026xdisclosure.htm"
+    }
+   ],
+   "warnings": [
+    {
+     "code": "FEW_SIGNALS",
+     "level": "WATCH",
+     "text": "13개 신호 중 10개만 계산됐다"
+    },
+    {
+     "code": "OLD_FILING",
+     "level": "WATCH",
+     "text": "마지막으로 쓴 재무 공시가 301일 전이다"
+    },
+    {
+     "code": "FOREIGN_6K",
+     "level": "WATCH",
+     "text": "외국기업의 수시공시(6-K)는 실적 발표인지 자동으로 구분하지 못한다. 원문을 확인한다"
+    }
+   ],
+   "dataConfidence": {
+    "passed": 4,
+    "total": 6,
+    "failed": [
+     "신호 11개 이상",
+     "최근 재무 공시 반영"
+    ]
+   },
+   "pastTop5Match": null
+  },
+  {
+   "rank": 18,
+   "ticker": "CIEN",
+   "name": "Ciena Corporation Common Stock",
+   "industry": "Telephone & Telegraph Apparatus",
+   "score": 57.41,
+   "signals": 13,
+   "strengths": [
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 3.21,
+     "percentile": 91.7
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": 3.08,
+     "percentile": 90.1
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": 2.67,
+     "percentile": 84.7
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -2.68,
+     "percentile": 15.1
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -2.29,
+     "percentile": 20.3
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -2.0,
+     "percentile": 24.0
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 3.21,
+     "percentile": 91.7
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": 3.08,
+     "percentile": 90.1
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": 2.67,
+     "percentile": 84.7
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 2.12,
+     "percentile": 77.6
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 1.55,
+     "percentile": 70.2
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": 1.54,
+     "percentile": 70.0
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 1.52,
+     "percentile": 69.8
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 1.14,
+     "percentile": 64.8
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": -0.64,
+     "percentile": 41.7
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": -1.81,
+     "percentile": 26.4
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -2.0,
+     "percentile": 24.0
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -2.29,
+     "percentile": 20.3
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -2.68,
+     "percentile": 15.1
+    }
+   ],
+   "missingSignals": [],
+   "filings": {
+    "fiscalYearEnd": "2025-11-01",
+    "annualFiled": "2025-12-12",
+    "annualAccession": "0001628280-25-056698",
+    "quarterEnd": "2026-08-01",
+    "quarterFiled": "2026-09-03"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 267.35
+   },
+   "marketCapBn": 37.9,
+   "companyBasis": {
+    "score": 57.48,
+    "rank": 17
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-12-11",
+     "form": "10-K",
+     "items": [],
+     "label": "연간보고서",
+     "level": "RESULTS",
+     "afterAsOf": false,
+     "reportDate": "2026-10-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/936395/000162828026078523/cien-20261031.htm"
+    },
+    {
+     "filed": "2026-12-10",
+     "form": "8-K",
+     "items": [
+      "2.02",
+      "8.01"
+     ],
+     "label": "실적 발표·기타 중요 사항",
+     "level": "RESULTS",
+     "afterAsOf": false,
+     "reportDate": "2026-12-10",
+     "url": "https://www.sec.gov/Archives/edgar/data/936395/000162828026078279/cien-20261210.htm"
+    },
+    {
+     "filed": "2026-11-16",
+     "form": "8-K",
+     "items": [
+      "8.01"
+     ],
+     "label": "기타 중요 사항",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-16",
+     "url": "https://www.sec.gov/Archives/edgar/data/936395/000162828026074023/cien-20261116.htm"
+    }
+   ],
+   "warnings": [
+    {
+     "code": "NEWER_RESULTS",
+     "level": "WATCH",
+     "text": "점수에 쓴 공시 뒤에 새 실적이 나왔다. 점수에는 아직 들어 있지 않다"
+    }
+   ],
+   "dataConfidence": {
+    "passed": 5,
+    "total": 6,
+    "failed": [
+     "최근 재무 공시 반영"
+    ]
+   },
+   "pastTop5Match": null
+  },
+  {
+   "rank": 19,
+   "ticker": "AAPL",
+   "name": "Apple Inc. - Common Stock",
+   "industry": "Electronic Computers",
+   "score": 57.38,
+   "signals": 13,
+   "strengths": [
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 3.71,
+     "percentile": 98.2
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.71,
+     "percentile": 98.2
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.69,
+     "percentile": 98.0
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -3.41,
+     "percentile": 5.6
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -3.39,
+     "percentile": 6.0
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -2.01,
+     "percentile": 23.9
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": 3.71,
+     "percentile": 98.2
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 3.71,
+     "percentile": 98.2
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 3.69,
+     "percentile": 98.0
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 3.09,
+     "percentile": 90.1
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 2.89,
+     "percentile": 87.6
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 1.27,
+     "percentile": 66.5
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": -0.08,
+     "percentile": 49.0
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": -0.18,
+     "percentile": 47.7
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": -0.92,
+     "percentile": 38.0
+    },
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": -0.99,
+     "percentile": 37.1
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -2.01,
+     "percentile": 23.9
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -3.39,
+     "percentile": 6.0
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -3.41,
+     "percentile": 5.6
+    }
+   ],
+   "missingSignals": [],
+   "filings": {
+    "fiscalYearEnd": "2025-09-27",
+    "annualFiled": "2025-10-31",
+    "annualAccession": "0000320193-25-000079",
+    "quarterEnd": "2026-09-26",
+    "quarterFiled": "2026-11-03"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 345.67
+   },
+   "marketCapBn": 5023.34,
+   "companyBasis": {
+    "score": 57.44,
+    "rank": 18
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-11-09",
+     "form": "25-NSE",
+     "items": [],
+     "label": "일부 증권 상장폐지 신고(채권일 수 있어 원문 확인)",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": null,
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000135445726001062/xslF25X02/primary_doc.xml"
+    },
+    {
+     "filed": "2026-11-09",
+     "form": "8-K",
+     "items": [
+      "8.01"
+     ],
+     "label": "기타 중요 사항",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-11-05",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/ef20085077_8k.htm"
+    }
+   ],
+   "warnings": [],
+   "dataConfidence": {
+    "passed": 6,
+    "total": 6,
+    "failed": []
+   },
+   "pastTop5Match": null
+  },
+  {
+   "rank": 20,
+   "ticker": "CGNX",
+   "name": "Cognex Corporation - Common Stock",
+   "industry": "Industrial Instruments For Measurement, Display, and Control",
+   "score": 56.55,
+   "signals": 13,
+   "strengths": [
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": 3.66,
+     "percentile": 97.5
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": 2.45,
+     "percentile": 81.9
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 2.41,
+     "percentile": 81.4
+    }
+   ],
+   "weaknesses": [
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -2.42,
+     "percentile": 18.6
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -1.88,
+     "percentile": 25.6
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": -1.4,
+     "percentile": 31.8
+    }
+   ],
+   "allSignals": [
+    {
+     "signal": "EarningsSurprise",
+     "label": "이익 서프라이즈",
+     "points": 3.66,
+     "percentile": 97.5
+    },
+    {
+     "signal": "DelCOA",
+     "label": "운전자산 증가 억제",
+     "points": 2.45,
+     "percentile": 81.9
+    },
+    {
+     "signal": "NetEquityFinance",
+     "label": "순주주환원",
+     "points": 2.41,
+     "percentile": 81.4
+    },
+    {
+     "signal": "AssetGrowth",
+     "label": "자산 증가 억제",
+     "points": 2.08,
+     "percentile": 77.0
+    },
+    {
+     "signal": "GP",
+     "label": "매출총이익/자산",
+     "points": 1.31,
+     "percentile": 67.0
+    },
+    {
+     "signal": "OperProfRD",
+     "label": "영업이익(연구비 가산)/자산",
+     "points": 0.76,
+     "percentile": 59.8
+    },
+    {
+     "signal": "ShareIss1Y",
+     "label": "주식 수 감소",
+     "points": 0.46,
+     "percentile": 56.0
+    },
+    {
+     "signal": "Accruals",
+     "label": "발생액(이익의 현금화)",
+     "points": 0.41,
+     "percentile": 55.3
+    },
+    {
+     "signal": "BM",
+     "label": "장부가/시가",
+     "points": -0.03,
+     "percentile": 49.6
+    },
+    {
+     "signal": "RoE",
+     "label": "자기자본이익률",
+     "points": -1.27,
+     "percentile": 33.5
+    },
+    {
+     "signal": "RevenueSurprise",
+     "label": "매출 서프라이즈",
+     "points": -1.4,
+     "percentile": 31.8
+    },
+    {
+     "signal": "CashProd",
+     "label": "현금 생산성",
+     "points": -1.88,
+     "percentile": 25.6
+    },
+    {
+     "signal": "CF",
+     "label": "현금흐름/시가",
+     "points": -2.42,
+     "percentile": 18.6
+    }
+   ],
+   "missingSignals": [],
+   "filings": {
+    "fiscalYearEnd": "2025-12-31",
+    "annualFiled": "2026-02-12",
+    "annualAccession": "0000851205-26-000012",
+    "quarterEnd": "2026-10-04",
+    "quarterFiled": "2026-11-05"
+   },
+   "price": {
+    "date": "2026-12-24",
+    "close": 48.78
+   },
+   "marketCapBn": 8.21,
+   "companyBasis": {
+    "score": 56.68,
+    "rank": 19
+   },
+   "eventsAfterScore": [
+    {
+     "filed": "2026-12-02",
+     "form": "8-K",
+     "items": [
+      "7.01",
+      "8.01"
+     ],
+     "label": "공정공시·기타 중요 사항",
+     "level": "INFO",
+     "afterAsOf": false,
+     "reportDate": "2026-12-01",
+     "url": "https://www.sec.gov/Archives/edgar/data/851205/000085120526000092/cgnx-20261201.htm"
+    }
+   ],
+   "warnings": [],
+   "dataConfidence": {
+    "passed": 6,
+    "total": 6,
+    "failed": []
+   },
+   "pastTop5Match": null
+  }
+ ],
+ "companyBasisLists": {
+  "top5": [
+   "ADBE",
+   "ANF",
+   "CRM",
+   "FCNCA",
+   "CRUS"
+  ],
+  "top10": [
+   "ADBE",
+   "ANF",
+   "CRM",
+   "FCNCA",
+   "CRUS",
+   "PINS",
+   "AMAT",
+   "WDAY",
+   "MANH",
+   "LW"
+  ],
+  "top20": [
+   "ADBE",
+   "ANF",
+   "CRM",
+   "FCNCA",
+   "CRUS",
+   "PINS",
+   "AMAT",
+   "WDAY",
+   "MANH",
+   "LW",
+   "QCOM",
+   "WDC",
+   "META",
+   "LOGI",
+   "STM",
+   "BSY",
+   "CIEN",
+   "AAPL",
+   "CGNX",
+   "MSFT"
+  ]
+ },
+ "changes": {
+  "against": {
+   "kind": "OLD_APPROXIMATION",
+   "asOf": "2026-12-24",
+   "note": "AI-EDGE-01이 받은 옛 근사 후보 20개. 새 정량 20개와 계산 코드가 달라 다른 집합이다"
+  },
+  "top5": {
+   "added": [
+    "ASML"
+   ],
+   "removed": [
+    "BSY"
+   ]
+  },
+  "top10": {
+   "added": [
+    "ASML",
+    "CRUS",
+    "WDAY"
+   ],
+   "removed": [
+    "BSY",
+    "WDC",
+    "LOGI"
+   ]
+  },
+  "top20": {
+   "added": [
+    "ASML",
+    "CRUS",
+    "STM",
+    "CGNX"
+   ],
+   "removed": [
+    "ORCL",
+    "LAMR",
+    "MSFT",
+    "AMT"
+   ]
+  }
+ },
+ "eventsCheckedAt": "2026-12-27T04:57:52Z",
+ "eventsFailed": {},
+ "reproduction": {
+  "top5AverageMatch": 4.1,
+  "top10AverageMatch": 9.0,
+  "top20AverageMatch": 18.3,
+  "months": 10,
+  "top5TrackingErrorPct": 21.5,
+  "note": "원본 자료 명단과 겹친 평균 종목 수(과거 10개 월)와 연 추적오차"
+ },
+ "paper": {
+  "records": 1,
+  "monthlyReceipts": 0,
+  "firstReceipt": null,
+  "lastDigest": "a1f8e838c1787889ab6fa97cf0c50995c5ceebe6a23167d8c2d2de50e1fd2b69",
+  "bookNames": {
+   "OLD_QUANT_TOP5": "기존 정량 Top 5 (고정 보유)",
+   "NEW_QUANT_TOP5": "신규 정량 Top 5",
+   "NEW_QUANT_TOP10": "신규 정량 Top 10",
+   "NEW_QUANT_TOP20": "신규 정량 Top 20",
+   "AI_EDGE_01_TOP5": "AI-EDGE-01 AI 선정 5개 (승인 전 후보)",
+   "SPY": "SPY",
+   "QQQ": "QQQ",
+   "XLK": "XLK",
+   "SPMO": "SPMO"
+  },
+  "evaluation": null,
+  "aiEdge01": "CANDIDATE_AWAITING_USER_APPROVAL"
+ },
+ "extensions": [
+  {
+   "id": "EXPECTATIONS-01",
+   "title": "기대이익 변화·모멘텀 연구",
+   "status": "NOT_CONNECTED",
+   "affectsScore": false,
+   "asOf": null,
+   "items": []
+  }
+ ]
+}

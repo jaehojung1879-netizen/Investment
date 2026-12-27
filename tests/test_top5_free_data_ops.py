@@ -3,6 +3,8 @@ import contextlib
 import io
 import json
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -16,6 +18,9 @@ import pandas as pd
 OPS = Path(__file__).resolve().parents[1] / "research/top5_free_data_ops_v1/ops"
 sys.path.insert(0, str(OPS))
 import collect
+import compare_basis
+import events
+import monthly
 import paper
 import repair
 import rules
@@ -23,6 +28,7 @@ import run_month
 import schedule
 import signals as SG
 import site_payload
+import store
 
 SIGN = json.loads((Path(rules.__file__).parent / "data/anchor.json").read_text())["sign"]
 UTC = timezone.utc
@@ -98,34 +104,203 @@ class Signals(unittest.TestCase):
         self.assertAlmostEqual(SG.surprise(x, q[-1]), s.iloc[-1] / s.iloc[-9:-1].std(ddof=1)); self.assertTrue(np.isnan(SG.surprise(x.iloc[:5], q[4])))
 
 
+T20 = "ABCDEFGHIJKLMNOPQRST"
+
+
+def make_list(month=202612, asof="2026-12-31", names=T20, **over):
+    """종목별 근거까지 갖춘 정상 명단"""
+    top = [dict(ticker=t, score=90. - i, signals=12, nearMcapCut=False, name=f"{t} Inc", issuer=f"CIK{ord(t):010d}", sic="7372", price=10., priceDate=asof, mcapBn=20., fiscalYearEnd="2025-12-31", annualFiled="2026-02-20", annualAccession="a", quarterEnd="2026-09-30", quarterFiled="2026-11-05", percentiles={f: 60. for f in rules.FS[:12]}, contributions={f: .83 for f in rules.FS[:12]},
+                shareBasisConflict=None, companyBasis=dict(score=90. - i, rank=i + 1)) for i, t in enumerate(names)]
+    return {**dict(signalMonth=month, asOf=asof, status="APPROXIMATE", ruleVersion="x", codeSha256="y", lastPrice=f"{asof} 21:00:00", coverage=dict(universe=1000, eightSignals=952), inputs=dict(facts="f"), companyBasisLists=dict(top5=list(names[:5])), lists={f"top{n}": top[:n] for n in (5, 10, 20)}), **over}
+
+
+NOW = datetime(2026, 12, 31, 22, 0, tzinfo=UTC)
+CTX = dict(ranking={t: dict(rank=i + 1, excluded=None) for i, t in enumerate(T20)}, inputs=dict(facts="f"), commit="c", alternate=dict(basis="COMPANY", lists={}), missing={})
+
+
+def prices(a, b, growth=None, names=tuple(T20) + paper.OLD5 + paper.AI5 + paper.ETFS):
+    i = [ts(d) for d in paper.sessions(date.fromisoformat(a), date.fromisoformat(b))]
+    return pd.DataFrame({t: 100 * (1 + (growth or {}).get(t, 0.)) ** np.arange(len(i)) for t in dict.fromkeys(names)}, i)
+
+
 class Paper(unittest.TestCase):
-    L = dict(signalMonth=202612, asOf="2026-12-31", status="APPROXIMATE", ruleVersion="x", codeSha256="y", coverage={}, lists={k: [dict(ticker=t, score=1.) for t in "ABCDE"] for k in ("top5", "top10", "top20")}); NOW = datetime(2026, 12, 31, 22, 0, tzinfo=UTC)
+    L = make_list()
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup); self.p = f"{self.tmp.name}/l.jsonl"
 
     def test_calendar(self):
         self.assertEqual(paper.last_session(202612), date(2026, 12, 31)); self.assertEqual(paper.next_session(date(2026, 12, 31)), date(2027, 1, 4)); self.assertIn(date(2027, 3, 26), paper.holidays(2027)); self.assertIn(date(2027, 12, 24), paper.holidays(2027)); self.assertEqual(paper.last_session(202705), date(2027, 5, 28))
 
     def test_no_backdating_no_duplicate_no_tampering(self):
-        with tempfile.TemporaryDirectory() as d:
-            p = f"{d}/l.jsonl"
-            for bad in (datetime(2026, 12, 31, 20, 0, tzinfo=UTC), datetime(2027, 1, 4, 14, 0, tzinfo=UTC)):
-                with self.assertRaises(SystemExit): paper.receipt(self.L, p, bad)
-            with self.assertRaises(SystemExit): paper.receipt({**self.L, "asOf": "2026-12-24"}, p, self.NOW)
-            r = paper.receipt(self.L, p, self.NOW); self.assertEqual((r["startPhase"], r["executionSession"]), (0, "2027-01-04"))
-            with self.assertRaises(SystemExit): paper.receipt(self.L, p, self.NOW)
-            self.assertEqual(len(paper.read(p)), 1); t = Path(p).read_text(); Path(p).write_text(t.replace('"A"', '"Z"'))
-            with self.assertRaises(SystemExit): paper.read(p)
+        p = self.p
+        for bad in (datetime(2026, 12, 31, 20, 0, tzinfo=UTC), datetime(2027, 1, 4, 14, 0, tzinfo=UTC)):
+            with self.assertRaises(SystemExit): paper.receipt(self.L, p, bad)
+        with self.assertRaises(SystemExit): paper.receipt({**self.L, "asOf": "2026-12-24"}, p, NOW)
+        r = paper.receipt(self.L, p, NOW); self.assertEqual((r["startPhase"], r["executionSession"]), (0, "2027-01-04"))
+        with self.assertRaises(SystemExit): paper.receipt(self.L, p, NOW)
+        self.assertEqual(len(paper.read(p)), 1); t = Path(p).read_text(); Path(p).write_text(t.replace('"A"', '"Z"'))
+        with self.assertRaises(SystemExit): paper.read(p)
 
     def test_blocked_list_has_no_holdings_anywhere(self):
-        with tempfile.TemporaryDirectory() as d:
-            b = {**self.L, "status": "BLOCKED_LOW_COVERAGE", "lists": {}}; r = paper.receipt(b, f"{d}/l", self.NOW); self.assertIsNone(r["holdings"]); s = site_payload.build(b, f"{d}/l"); self.assertIsNone(s["lists"]); self.assertIn("실전 채택 금지", s["label"])
+        b = {**self.L, "status": "BLOCKED_LOW_COVERAGE", "lists": {}}; r = paper.receipt(b, self.p, NOW, CTX); self.assertIsNone(r["holdings"]); self.assertIsNone(r["evidence"]); s = site_payload.build(b, self.p); self.assertEqual(s["candidates"], []); self.assertIsNone(s["companyBasisLists"]); self.assertIn("추천 아님", s["label"])
 
     def test_performance_costs_and_missing_price(self):
-        i = pd.bdate_range("2027-01-04", periods=5); D = pd.DataFrame({**{t: 1.1 ** np.arange(5) for t in "ABCDE"}, "SPY": 1.}, i)
+        r = [paper.receipt(self.L, self.p, NOW)]; D = prices("2027-01-04", "2027-01-08", {t: .1 for t in T20}); q = paper.performance(r, D)["0"]
+        self.assertAlmostEqual(q["returnPct"], round((1.1 ** 4 * .9975 - 1) * 100, 2)); self.assertEqual(q["benchmarksNet"]["QQQ"]["returnPct"], -.1); self.assertEqual(q["benchmarkPct"], 0); self.assertEqual(paper.performance(r, D.drop(columns="C"))["0"], dict(incomplete="INVALID_PRICE", detail=["C"]))
+        for bad in (0., -1., np.inf, np.nan):
+            X = D.copy(); X.loc[X.index[2], "B"] = bad; self.assertEqual(paper.performance(r, X)["0"]["incomplete"], "INVALID_PRICE")
+
+    def test_first_day_cost_counts_as_drawdown(self):
+        r = [paper.receipt(self.L, self.p, NOW)]; self.assertEqual(paper.performance(r, prices("2027-01-04", "2027-01-08"))["0"]["maxDrawdownPct"], -.25)
+
+    def test_missing_session_is_never_a_normal_result(self):
+        r = [paper.receipt(self.L, self.p, NOW)]; D = prices("2027-01-04", "2027-01-15"); q = paper.performance(r, D.drop(ts("2027-01-07")))["0"]; self.assertEqual((q["incomplete"], q["detail"]), ("SESSION_MISSING", ["2027-01-07"])); self.assertNotIn("returnPct", q)
+        self.assertEqual(paper.performance(r, D.loc[:"2027-01-12"], through=date(2027, 1, 15))["0"]["incomplete"], "SESSION_MISSING")
+        for X in (D.iloc[::-1], pd.concat([D, D.iloc[:1]]).sort_index()):
+            with self.assertRaises(ValueError): paper.performance(r, X)
+
+    def test_missing_or_blocked_quarter_stops_the_phase(self):
+        r = [paper.receipt(self.L, self.p, NOW)]; D = prices("2027-01-04", "2027-04-09"); self.assertEqual(paper.performance(r, D)["0"], dict(incomplete="RECEIPT_MISSING", detail=[202703]))
+        b = paper.receipt({**make_list(202703, "2027-03-31"), "status": "BLOCKED_LOW_COVERAGE", "lists": {}}, self.p, datetime(2027, 3, 31, 22, tzinfo=UTC), CTX); self.assertEqual(paper.performance(r + [b], D)["0"], dict(incomplete="BLOCKED_RECEIPT", detail=[202703]))
+
+    def test_rebalance_cost_uses_drifted_weights_and_reasons_are_recorded(self):
+        paper.receipt(self.L, self.p, NOW, CTX); names = "FBCDEAGHIJKLMNOPQRSU"; ctx = {**CTX, "ranking": {**{t: dict(rank=i + 1, excluded=None) for i, t in enumerate(names)}, "T": dict(rank=None, excluded="FEWER_THAN_8_SIGNALS")}}
+        r = paper.receipt(make_list(202703, "2027-03-31", names), self.p, datetime(2027, 3, 31, 22, tzinfo=UTC), ctx); q = r["reasons"]; self.assertEqual((q["top5"]["F"], q["top5"]["B"], q["top5"]["A"]), ("REPLACE_IN", "HOLD", "DROP:RANK_6_BELOW_5")); self.assertEqual(q["top20"]["T"], "DROP:FEWER_THAN_8_SIGNALS"); self.assertEqual(paper.read(self.p)[0]["reasons"]["top5"]["A"], "NEW")
+        out = paper.performance(paper.read(self.p), prices("2027-01-04", "2027-04-09"))["0"]; self.assertAlmostEqual(out["returnPct"], round((.9975 * (1 - .4 * .0025) - 1) * 100, 2))
+
+    def test_stale_duplicate_missing_or_inconsistent_lists_are_refused(self):
+        def bad(f):
+            x = json.loads(json.dumps(self.L)); f(x)
+            with self.assertRaises(ValueError): paper.receipt(x, self.p, NOW, CTX)
+            self.assertFalse(Path(self.p).exists())
+        T = lambda x: x["lists"]["top20"]
+        def sync(x):
+            for n in (5, 10): x["lists"][f"top{n}"] = T(x)[:n]
+        bad(lambda x: x.update(lastPrice="2026-12-24 21:00:00")); bad(lambda x: x["coverage"].update(eightSignals=899)); bad(lambda x: x["coverage"].update(universe=999)); bad(lambda x: x["lists"]["top5"].reverse()); bad(lambda x: x["lists"].update(top10=T(x)[1:11]))
+        bad(lambda x: (T(x)[7].update(ticker="A"), sync(x))); bad(lambda x: (T(x)[3].update(signals=7), sync(x))); bad(lambda x: (T(x)[3].update(priceDate="2026-12-30"), sync(x))); bad(lambda x: (T(x)[3].update(price=None), sync(x))); bad(lambda x: (T(x)[3].update(quarterFiled="2027-01-02"), sync(x))); bad(lambda x: (T(x)[3].update(issuer=T(x)[2]["issuer"]), sync(x))); bad(lambda x: (T(x)[19].update(score=999.), sync(x)))
+
+    def test_lost_tail_is_detected(self):
+        paper.receipt(self.L, self.p, NOW, CTX); paper.receipt(make_list(202701, "2027-01-29"), self.p, datetime(2027, 1, 29, 22, tzinfo=UTC), CTX); lines = Path(self.p).read_text().splitlines(True); Path(self.p).write_text(lines[0])
+        with self.assertRaises(SystemExit): paper.read(self.p)
+        Path(self.p).write_text("".join(lines)); paper.read(self.p); paper.head_path(self.p).unlink()
+        with self.assertRaises(SystemExit): paper.read(self.p)
+
+    def test_ai_book_stays_a_candidate_until_the_user_approves(self):
+        r = paper.register(self.p, {"x.csv": "h"}, datetime(2026, 12, 27, 5, tzinfo=UTC)); self.assertEqual(r["aiEdge01"]["status"], "CANDIDATE_NOT_SEALED"); self.assertNotIn("holdings", r)
+        paper.receipt(self.L, self.p, NOW, CTX); D = prices("2027-01-04", "2027-02-05", {"MSFT": .01}); now = datetime(2027, 1, 29, 21, tzinfo=UTC); e = paper.evaluate(paper.read(self.p), D, now); self.assertEqual(set(e["books"]), set(paper.BOOKS)); self.assertEqual(e["books"]["AI_EDGE_01_TOP5"], dict(incomplete="CANDIDATE_AWAITING_USER_APPROVAL")); self.assertEqual(e["asOf"], "2027-01-28"); self.assertEqual(e["books"]["OLD_QUANT_TOP5"]["returnPct"], -.25); self.assertEqual(e["books"]["SPMO"]["returnPct"], -.1)
+        with self.assertRaises(SystemExit): paper.register(self.p)
+        with self.assertRaises(SystemExit): paper.approve_ai(self.p, " ", now)
+        a = paper.approve_ai(self.p, "owner", now); self.assertEqual(a["executionSession"], "2027-02-01")      # 승인 당일 종가로는 진입하지 못한다
+        self.assertEqual(paper.evaluate(paper.read(self.p), D, now)["books"]["AI_EDGE_01_TOP5"]["incomplete"], "NOT_STARTED"); b = paper.evaluate(paper.read(self.p), D, datetime(2027, 2, 5, 22, tzinfo=UTC))["books"]["AI_EDGE_01_TOP5"]; self.assertEqual(b["start"], "2027-02-01"); self.assertGreater(b["returnPct"], b["pairedOldQuantTop5"]["returnPct"])
+        with self.assertRaises(SystemExit): paper.approve_ai(self.p, "owner", now)
         with tempfile.TemporaryDirectory() as d:
-            r = [paper.receipt(self.L, f"{d}/l", self.NOW)]; self.assertAlmostEqual(paper.performance(r, D)["0"]["returnPct"], round((1.1 ** 4 * .9975 - 1) * 100, 2)); self.assertEqual(paper.performance(r, D.drop(columns="C")), {})
+            paper.register(f"{d}/l"); self.assertEqual(paper.approve_ai(f"{d}/l", "owner", datetime(2026, 12, 28, 12, tzinfo=UTC))["executionSession"], "2026-12-28")
+
+    def test_the_two_candidate_sets_are_not_the_same_books(self):
+        self.assertNotEqual(set(paper.OLD5), set(paper.AI5)); self.assertEqual(len(paper.BOOKS), 9); prev = json.loads((OPS / "data/previous_list_20261224.json").read_text()); self.assertEqual(tuple(prev["lists"]["top5"]), paper.OLD5); self.assertTrue(set(paper.AI5) <= set(prev["lists"]["top20"])); self.assertNotIn("ASML", prev["lists"]["top20"])
 
     def test_schedule(self):
-        self.assertEqual(schedule.resolve("", self.NOW), ("yes", 202612)); self.assertEqual(schedule.resolve("", datetime(2027, 1, 2, 3, tzinfo=UTC)), ("yes", 202612)); self.assertEqual(schedule.resolve("", datetime(2027, 1, 15, tzinfo=UTC))[0], "no")
+        self.assertEqual(schedule.resolve("", NOW), ("yes", 202612)); self.assertEqual(schedule.resolve("", datetime(2027, 1, 2, 3, tzinfo=UTC)), ("yes", 202612)); self.assertEqual(schedule.resolve("", datetime(2027, 1, 15, tzinfo=UTC))[0], "no")
+
+
+class Store(unittest.TestCase):
+    """원격은 임시 폴더의 빈 git 저장소다"""
+    P = "a/paper"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup); self.d = Path(self.tmp.name); self.remote = f"file://{self.d}/remote.git"; g = lambda *a, **k: subprocess.run(["git", *a], check=True, capture_output=True, **k)
+        g("init", "-q", "--bare", "-b", "main", str(self.d / "remote.git")); g("config", "uploadpack.allowFilter", "true", cwd=self.d / "remote.git"); w = self.d / "seed"; g("init", "-q", "-b", "main", str(w)); (w / "README").write_text("x"); g("add", ".", cwd=w); g("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "x", cwd=w); g("push", "-q", self.remote, "main", cwd=w); self.g = g
+
+    def test_restore_after_losing_everything_and_no_second_receipt(self):
+        A, B = self.d / "A", self.d / "B"; paper.register(A / store.LEDGER, {}, NOW); store.publish(self.remote, "main", self.P, A, "1"); r = paper.receipt(make_list(), A / store.LEDGER, NOW, CTX); out = store.publish(self.remote, "main", self.P, A, "2"); self.assertTrue(out["changed"]); self.assertFalse(store.publish(self.remote, "main", self.P, A, "3")["changed"]); shutil.rmtree(A)
+        back = store.restore(self.remote, "main", self.P, B); self.assertEqual((back["records"], back["lastDigest"], back["commit"]), (2, r["digest"], out["commit"]))
+        with self.assertRaises(SystemExit): paper.receipt(make_list(), B / store.LEDGER, NOW, CTX)
+        self.assertEqual(store.verify(self.remote, "main", self.P), dict(commits=2, records=2, lastDigest=r["digest"]))
+
+    def test_a_shorter_or_different_ledger_is_never_stored(self):
+        A, B = self.d / "A", self.d / "B"; paper.register(A / store.LEDGER, {}, NOW); paper.receipt(make_list(), A / store.LEDGER, NOW, CTX); store.publish(self.remote, "main", self.P, A, "1"); paper.register(B / store.LEDGER, {}, NOW)
+        with self.assertRaises(SystemExit): store.publish(self.remote, "main", self.P, B, "2")
+        shutil.rmtree(B); paper.receipt(make_list(), B / store.LEDGER, NOW)
+        with self.assertRaises(SystemExit): store.publish(self.remote, "main", self.P, B, "2")
+        with self.assertRaises(SystemExit): store.restore(self.remote, "main", self.P, B)
+
+    def test_verify_finds_a_record_removed_from_history(self):
+        A = self.d / "A"; paper.register(A / store.LEDGER, {}, NOW); paper.receipt(make_list(), A / store.LEDGER, NOW, CTX); store.publish(self.remote, "main", self.P, A, "1"); w = self.d / "w"; self.g("clone", "-q", self.remote, str(w)); f = w / self.P / store.LEDGER; first = f.read_text().splitlines(True)[0]; f.write_text(first); h = json.loads(first)
+        paper.head_path(f).write_text(json.dumps(dict(records=1, lastDigest=h["digest"], lastCreatedAt=h["createdAt"]))); self.g("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qam", "cut", cwd=w); self.g("push", "-q", cwd=w); store.restore(self.remote, "main", self.P, self.d / "C")      # 사슬과 머리 기록이 함께 잘리면 복원만으로는 모른다
+        with self.assertRaises(SystemExit): store.verify(self.remote, "main", self.P)
+
+
+class Monthly(unittest.TestCase):
+    """네트워크 단계만 가짜로 바꾸고 실행기 전체를 돌린다"""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup); self.d = Path(self.tmp.name); self.lst = make_list()
+
+    def go(self, mode="record", now=NOW, fail=None):
+        def rank(argv):
+            o = Path(argv[argv.index("--out") + 1]); m = self.lst["signalMonth"]; (o / f"list_{m}.json").write_text(json.dumps(self.lst)); pd.DataFrame(dict(rank=range(1, 21), excluded=None, signals=12, price=1.), pd.Index(list(T20), name="ticker")).to_csv(o / f"ranking_{m}.csv", encoding="utf-8-sig")
+        def daily(ledger, out, extra=()): prices("2026-12-28", str(paper.closed_through(now))).to_parquet(out); return dict(failed={"C": "HTTP_429"} if fail == "daily" else {})
+        ev = dict(checkedAt="x", failed={}, companies={t: dict(events=[], sicDescription="Software") for t in T20})
+        with mock.patch.object(collect, "prices", return_value={"A": "SERVED"}), mock.patch.object(monthly, "facts", side_effect=SystemExit("SEC 접근 불가") if fail == "facts" else lambda *a: {}), mock.patch.object(run_month, "main", side_effect=rank), mock.patch.object(events, "collect_events", return_value=ev), mock.patch.object(collect, "daily", side_effect=daily), contextlib.redirect_stderr(io.StringIO()):
+            return monthly.run(mode, self.d / "work", self.d / "store", None, now)
+
+    def test_record_then_refuse_a_second_one(self):
+        L = self.go(); self.assertEqual(L["result"], "RECORDED", L); s = self.d / "store"; self.assertTrue((s / "runs/202612/ranking.csv.gz").exists()); p = json.loads((s / "site/latest.json").read_text()); self.assertEqual((p["recordState"], len(p["candidates"])), ("RECORDED", 20)); self.assertEqual(self.go()["result"], "FAILED"); self.assertEqual(len(paper.read(s / store.LEDGER)), 1)
+        e = self.go("evaluate", datetime(2027, 1, 8, 22, tzinfo=UTC)); self.assertEqual(e["result"], "OK", e); q = json.loads((s / "site/latest.json").read_text())["paper"]["evaluation"]; self.assertEqual((q["asOf"], q["books"]["NEW_QUANT_TOP5"]["phases"]["0"]["returnPct"]), ("2027-01-08", -.25))
+
+    def test_failures_are_failures_and_leave_no_receipt(self):
+        for f in ("facts", ):
+            L = self.go(fail=f); self.assertEqual((L["result"], L["steps"][-1]["status"]), ("FAILED", "FAILED")); self.assertFalse((self.d / "store" / store.LEDGER).exists())
+        self.lst["lists"]["top5"] = self.lst["lists"]["top5"][::-1]; L = self.go(); self.assertEqual((L["result"], L["steps"][-1]["step"]), ("FAILED", "check")); self.assertFalse((self.d / "store" / store.LEDGER).exists())
+
+    def test_outside_the_window_nothing_is_recorded(self):
+        L = self.go(now=datetime(2027, 1, 4, 14, tzinfo=UTC)); self.assertEqual(L["result"], "FAILED"); self.assertIn("기록 가능 시각이 아니다", L["error"])
+        with mock.patch.object(monthly, "run", return_value=L), contextlib.redirect_stdout(io.StringIO()): self.assertEqual(monthly.main(["record", "--local-only"]), 1)
+
+    def test_blocked_month_is_recorded_without_names_and_exits_nonzero(self):
+        self.lst.update(status="BLOCKED_LOW_COVERAGE", lists={}, companyBasisLists={}); L = self.go(); self.assertEqual(L["result"], "BLOCKED_LOW_COVERAGE", L); r = paper.read(self.d / "store" / store.LEDGER)[0]; self.assertEqual((r["holdings"], r["unresolved"]), (None, "LOW_COVERAGE")); self.assertEqual(json.loads((self.d / "store/site/latest.json").read_text())["candidates"], [])
+        with mock.patch.object(monthly, "run", return_value=L), contextlib.redirect_stdout(io.StringIO()): self.assertEqual(monthly.main(["record", "--local-only"]), 7)
+
+    def test_preview_changes_no_ledger(self):
+        self.lst = make_list(202612, "2026-12-24"); L = self.go("preview", datetime(2026, 12, 27, 5, tzinfo=UTC)); self.assertEqual(L["result"], "OK", L); self.assertFalse((self.d / "store").exists()); self.assertEqual(json.loads((self.d / "work/site/latest.json").read_text())["recordState"], "PREVIEW_NOT_RECORDED")
+
+
+class Site(unittest.TestCase):
+    def payload(self, lst=None, ext=None, companies=None):
+        with tempfile.TemporaryDirectory() as d: return site_payload.build(lst or make_list(), f"{d}/l", events=dict(companies=companies if companies is not None else {t: dict(events=[], sicDescription="Software") for t in T20}, checkedAt="x", failed={}), prev=json.loads((OPS / "data/previous_list_20261224.json").read_text()), ext=ext)
+
+    def test_required_fields_and_no_order_language(self):
+        p = self.payload(); c = p["candidates"][0]; self.assertTrue(p["approximate"]); self.assertEqual(p["changes"]["against"]["kind"], "OLD_APPROXIMATION"); self.assertEqual(p["paper"]["aiEdge01"], "CANDIDATE_AWAITING_USER_APPROVAL"); self.assertEqual(c["filings"]["quarterFiled"], "2026-11-05"); self.assertEqual(c["dataConfidence"], dict(passed=6, total=6, failed=[])); self.assertEqual(len(c["missingSignals"]), 1)
+        with self.assertRaises(SystemExit): site_payload.scan(dict(a=[dict(weight=1)]))
+
+    def test_share_denominator_and_new_results_are_warned(self):
+        x = make_list(); x["lists"]["top20"][2].update(shareBasisConflict=dict(kind="FOREIGN_REGISTERED_SHARES", usedShares=22., companyShares=100., companySharesAsOf="2025-12-31"), companyBasis=dict(score=53., rank=25)); e = dict(filed="2026-12-09", form="8-K", items=["2.02"], label="실적 발표", level="RESULTS")
+        c = self.payload(x, companies={"C": dict(events=[e], sicDescription="s")})["candidates"]; w = {q["code"]: q for q in c[2]["warnings"]}; self.assertEqual(w["SHARE_DENOMINATOR"]["level"], "HIGH"); self.assertIn("25위", w["SHARE_DENOMINATOR"]["text"]); self.assertIn("NEWER_RESULTS", w); self.assertIn("EVENTS_UNCHECKED", {q["code"] for q in c[0]["warnings"]})
+
+    def test_unvalidated_research_cannot_touch_the_score(self):
+        with tempfile.TemporaryDirectory() as d:
+            e = dict(id="EXPECTATIONS-01", title="t", status="CANDIDATE", asOf="2027-01-05", affectsScore=True, items=[]); Path(d, "e.json").write_text(json.dumps(e))
+            with self.assertRaises(SystemExit): self.payload(ext=d)
+            Path(d, "e.json").write_text(json.dumps({**e, "affectsScore": False})); a, b = self.payload(ext=d), self.payload(); self.assertEqual([c["score"] for c in a["candidates"]], [c["score"] for c in b["candidates"]]); self.assertEqual((a["extensions"][0]["status"], b["extensions"][0]["status"]), ("CANDIDATE", "NOT_CONNECTED"))
+
+    def test_events_only_after_the_filing_used(self):
+        f = dict(filingDate=["2026-12-26", "2026-12-09", "2026-09-22", "2026-12-10"], form=["8-K", "8-K", "10-Q", "4"], items=["4.02,9.01", "2.02,9.01", "", ""], accessionNumber=["0-1", "0-2", "0-3", "0-4"], primaryDocument=["a", "b", "c", "d"], reportDate=["", "", "", ""]); e = events.parse(dict(cik="1", filings=dict(recent=f)), "2026-09-22", "2026-12-24")
+        self.assertEqual([(x["level"], x["afterAsOf"]) for x in e["events"]], [("HIGH", True), ("RESULTS", False)])
+
+
+class ShareBasis(unittest.TestCase):
+    def test_annual_filer_uses_its_latest_company_count(self):
+        F = firm([fact("CommonStockSharesOutstanding", None, "2025-12-31", 385417665, "2026-02-25", "20-F")], "2026-12-24"); px = FakePx(); self.assertTrue(np.isnan(SG.shares(F, px, "T", 202612, None))); self.assertEqual(run_month.company_shares(F, px, "T", 202612, ts("2026-12-24")), (385417665., ts("2025-12-31"))); self.assertTrue(np.isnan(run_month.company_shares(F, px, "T", 202812, ts("2028-12-24"))[0]))
+
+    def test_checked_in_comparison_keeps_both_paths(self):
+        s = json.loads((OPS.parent / "results/denominator-summary.json").read_text()); self.assertEqual((s["top5"]["out"], s["top5"]["into"]), (["ASML"], ["CRUS"])); n = pd.read_csv(OPS.parent / "results/denominator-names.csv").set_index("ticker").loc["ASML"]; self.assertEqual((n.shares_replica, n.shares_company), (87734002, 385417665)); self.assertGreater(n.score, 66); self.assertLess(n.co_score, 54)
+
+    def test_comparison_table_reports_moves(self):
+        d = pd.DataFrame(dict(name="x", sector="BusEq", basis_kind=None, shares_replica=np.nan, shares_company=np.nan, shares_company_asof=None, near_mcap_cut=False, signals=12, co_signals=12, score=np.arange(30, 0, -1.), rank=np.arange(1, 31.)), [f"S{i}" for i in range(30)]); d["co_score"] = d.score; d["co_rank"] = d["rank"]; d.loc["S2", ["co_score", "co_rank"]] = [5.5, 25]; d.loc["S3":"S24", "co_rank"] -= 1
+        for f in compare_basis.CAP:
+            for p in ("raw_", "co_raw_", "pct_", "co_pct_"): d[p + f] = 1.
+        self.assertEqual(compare_basis.tables(d)[2]["top5"], dict(replica=["S0", "S1", "S2", "S3", "S4"], company=["S0", "S1", "S3", "S4", "S5"], out=["S2"], into=["S5"]))
 
 
 class Collection(unittest.TestCase):
