@@ -49,6 +49,10 @@ test("next quarter: 14→20, 20→14, 20→6, 6→0 and new names are read off t
   assert.equal(rows.reduce((s, r) => s + r.delta, 0), 0); assert.equal(A.planChangeText(view, rows), "편입 2 · 제외 1 · 비중 변경 3");
   assert.match(rows.find((r) => r.id === F.issuer("C")).cause, /시총 묶음 이탈/); assert.equal(rows.find((r) => r.id === F.issuer("G")).label, "SYNG");
 });
+test("a company name comes from the other files, else its SEC number is shown", async () => {
+  const { rows } = await see(F.SCENES.recorded), named = A.planTable(A.planNames(rows, { payload: { candidates: [{ ticker: "SYNA", name: "합성 에이" }] } }, null, { names: { SYNB: "합성 비" } }), "x");
+  assert.match(named, /합성 에이/); assert.match(named, /합성 비/); assert.match(named, /SEC 등록번호 3</);
+});
 test("full replacement lists every departure and every arrival", async () => {
   const { rows } = await see(F.SCENES.replaced), count = (a) => rows.filter((r) => r.action === a).length;
   assert.equal(count("편입"), 10); assert.equal(count("제외"), 8); assert.equal(count("유지"), 0);

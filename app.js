@@ -1204,11 +1204,16 @@ function planChangeText(view, rows) {
   const parts = [["편입", n("편입")], ["제외", n("제외")], ["비중 변경", n("확대") + n("축소")]].filter(([, v]) => v).map(([k, v]) => `${k} ${v}`);
   return parts.length ? parts.join(" · ") : "바뀐 기업 없음";
 }
+// Company names come from the other published files. The ledger itself carries only the SEC number and ticker.
+function planNames(rows, quant, feed, site) {
+  const cap = feed?.payload.cap, known = new Map([...Object.entries(site?.names || {}), ...[...(cap?.top || []), ...(cap?.next || []), ...(quant?.payload?.candidates || [])].map((x) => [x.ticker, x.name])]);
+  return rows.map((r) => ({ ...r, name: known.get(r.label) || null }));
+}
 const moved = (v, digits, suffix) => signed(finite(v) && Math.abs(v) < 0.5 / 10 ** digits ? 0 : v, digits, suffix).replace("-", "−"); // same minus everywhere in the new tables; no "−0.0"
 const ACTION_CLASS = { 편입: "in", 확대: "in", 제외: "out", 축소: "out", 유지: "same" };
 function planTable(rows, caption) {
   const compared = rows.some((r) => r.action);
-  return `<div class="plan-wrap"><table class="plan-table${compared ? "" : " single"}"><caption>${esc(caption)}</caption><thead><tr><th scope="col">기업</th>${compared ? '<th scope="col" class="num">직전</th>' : ""}<th scope="col" class="num">${compared ? "이번" : "비중"}</th>${compared ? '<th scope="col" class="num">변화</th>' : ""}<th scope="col" class="num">시총</th><th scope="col" class="num">재무점수</th><th scope="col">${compared ? "바뀐 이유" : "이유"}</th></tr></thead><tbody>${rows.map((r) => `<tr${r.after ? "" : ' class="gone"'}><th scope="row"><b>${esc(r.label)}</b><small>${esc(r.securityId)}</small></th>${compared ? `<td class="num" data-k="직전">${bps(r.before)}</td>` : ""}<td class="num now" data-k="${compared ? "이번" : "비중"}">${bps(r.after)}</td>${compared ? `<td class="num ${ACTION_CLASS[r.action]}" data-k="변화">${bpsChange(r.delta)}</td>` : ""}<td class="num part" data-k="시총">${r.cap ? bps(r.cap) : "—"}</td><td class="num part" data-k="재무점수">${r.e ? bps(r.e) : "—"}</td><td class="why">${compared ? `<b class="act ${ACTION_CLASS[r.action]}">${r.action}</b> ` : ""}${esc(compared ? r.cause || "두 묶음 모두 그대로" : r.reason)}</td></tr>`).join("")}</tbody><tfoot><tr><th scope="row">합계 · ${rows.filter((r) => r.after).length}개 기업</th>${compared ? `<td class="num" data-k="직전">${bps(rows.reduce((s, r) => s + (r.before || 0), 0))}</td>` : ""}<td class="num now" data-k="${compared ? "이번" : "비중"}">${bps(rows.reduce((s, r) => s + r.after, 0))}</td>${compared ? '<td class="num"></td>' : ""}<td class="num part" data-k="시총">${bps(rows.reduce((s, r) => s + r.cap, 0))}</td><td class="num part" data-k="재무점수">${bps(rows.reduce((s, r) => s + r.e, 0))}</td><td class="why"></td></tr></tfoot></table></div>`;
+  return `<div class="plan-wrap"><table class="plan-table${compared ? "" : " single"}"><caption>${esc(caption)}</caption><thead><tr><th scope="col">기업</th>${compared ? '<th scope="col" class="num">직전</th>' : ""}<th scope="col" class="num">${compared ? "이번" : "비중"}</th>${compared ? '<th scope="col" class="num">변화</th>' : ""}<th scope="col" class="num">시총</th><th scope="col" class="num">재무점수</th><th scope="col">${compared ? "바뀐 이유" : "이유"}</th></tr></thead><tbody>${rows.map((r) => `<tr${r.after ? "" : ' class="gone"'}><th scope="row"><b>${esc(r.label)}</b><small>${esc(r.name || `SEC 등록번호 ${Number(r.id.slice(3))}`)}</small></th>${compared ? `<td class="num" data-k="직전">${bps(r.before)}</td>` : ""}<td class="num now" data-k="${compared ? "이번" : "비중"}">${bps(r.after)}</td>${compared ? `<td class="num ${ACTION_CLASS[r.action]}" data-k="변화">${bpsChange(r.delta)}</td>` : ""}<td class="num part" data-k="시총">${r.cap ? bps(r.cap) : "—"}</td><td class="num part" data-k="재무점수">${r.e ? bps(r.e) : "—"}</td><td class="why">${compared ? `<b class="act ${ACTION_CLASS[r.action]}">${r.action}</b> ` : ""}${esc(compared ? r.cause || "묶음 변화 없음" : r.reason)}</td></tr>`).join("")}</tbody><tfoot><tr><th scope="row">합계 · ${rows.filter((r) => r.after).length}개 기업</th>${compared ? `<td class="num" data-k="직전">${bps(rows.reduce((s, r) => s + (r.before || 0), 0))}</td>` : ""}<td class="num now" data-k="${compared ? "이번" : "비중"}">${bps(rows.reduce((s, r) => s + r.after, 0))}</td>${compared ? '<td class="num"></td>' : ""}<td class="num part" data-k="시총">${bps(rows.reduce((s, r) => s + r.cap, 0))}</td><td class="num part" data-k="재무점수">${bps(rows.reduce((s, r) => s + r.e, 0))}</td><td class="why"></td></tr></tfoot></table></div>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -1324,7 +1329,7 @@ function headlinesMarkup(quant, failure, view, now = Date.now()) {
 // What each number rests on, in one list. The first bad line decides the answer.
 function trustItems(view, quant, quantFailure, site, siteLoading, decisions, now = Date.now(), feed = null, feedFailure = null) {
   const items = [];
-  const plan = { LOADING: ["확인 중", "wait"], NOT_PUBLISHED: ["첫 기록 전", "wait"], WAITING: ["첫 기록 전", "wait"], PREVIEW: ["확정 대기", "wait"], RECORDED: ["확정 기록", "ok"] }[view.kind] || ["사용 중지", "bad"];
+  const plan = { LOADING: ["확인 중", "wait"], NOT_PUBLISHED: ["첫 기록 전", "wait"], WAITING: ["첫 기록 전", "wait"], PREVIEW: ["확정 대기", "wait"], RECORDED: ["확정 기록", "ok"], STALE: ["확정 보류", "bad"], BLOCKED: ["확정 보류", "bad"], MISSED: ["기록 없음", "bad"], OVERDUE: ["기록 지연", "bad"], FETCH_FAILED: ["불러오지 못함", "bad"] }[view.kind] || ["표시 중지", "bad"];
   if (view.kind === "WAITING" && view.recorded) plan[0] = "다음 기록 전";
   items.push({ name: "분기 원장", at: view.record ? dateText(view.record.asOf) : "—", text: plan[0], state: plan[1] });
   const p = quant?.payload, old = p ? (now - time(`${p.asOf}T00:00:00Z`)) / 864e5 : null;
@@ -1449,7 +1454,7 @@ function capMarkup(feed) {
 }
 function quarterPage(bundle, view, rows, quant, site, feed = null) {
   const r = view.record, p = bundle?.latest, stamp = (s) => s ? `${kstText(time(s))}` : "—";
-  const lastRows = view.last ? planRows(view.last, bundle.history.find((h) => h.quarter === view.last.previousQuarter), view.last.changes.length > 0 && view.last.previousQuarter === previousQuarterOf(view.last.quarter)) : [];
+  const lastRows = view.last ? planNames(planRows(view.last, bundle.history.find((h) => h.quarter === view.last.previousQuarter), view.last.changes.length > 0 && view.last.previousQuarter === previousQuarterOf(view.last.quarter)), quant, feed, site) : [];
   const c = quant?.payload?.companyBasisLists, top = quant?.payload?.candidates?.slice(0, 5) || [], next = quant?.payload?.candidates?.[5];
   return `<header class="page-head" data-kind="${view.kind}"><p class="kicker">미국 분기 모의안 · ${esc(quarterLabel(view.quarter))}</p><h1 tabindex="-1">${esc(view.title)}</h1><p class="brief-note">${esc(view.note)}</p></header>
     ${r ? `<section aria-label="비중 비교">${bundle.comparable ? "" : `<p class="state-line">직전 확정본이 ${view.last ? `${esc(quarterLabel(view.last.quarter))}이라 바로 앞 분기가 아닙니다` : "없습니다"}. 변화는 계산하지 않습니다.</p>`}${planTable(rows, `${quarterLabel(r.quarter)} 모의 확정본`)}<p class="fine">변화는 직전 확정 목표와의 차이입니다. 계좌에서 사고팔 양이 아닙니다.</p></section>
@@ -1622,7 +1627,7 @@ function startTerminal() {
       if (at.page === "investor") return investorPage(labIndex, at.id);
       return at.id ? studyPage(labIndex, at.id, labBack) : labPage(labIndex, labFilter(at.params));
     }
-    const view = planView(planBundle, planFailure), rows = planRows(view.record, view.base, Boolean(planBundle?.comparable));
+    const view = planView(planBundle, planFailure), rows = planNames(planRows(view.record, view.base, Boolean(planBundle?.comparable)), quantBundle, feedBundle, site);
     if (at.page === "quarter") return quarterPage(planBundle, view, rows, quantBundle, site, feedBundle);
     if (at.page === "market") return `<header class="page-head"><h1 tabindex="-1">시장</h1><p class="brief-note">매매 판단에 자동으로 연결하지 않는 참고 지표입니다.</p></header><section>${feedMarkup(feedBundle, feedFailure)}</section><section><h2>주요 지표</h2>${marketSummary(site, siteLoading, false, feedBundle)}</section>${feedBundle ? `<section><h2>산업별 흐름</h2>${industryTable(feedBundle)}</section>` : ""}<section><div class="block-head"><h2>섹터 흐름</h2>${marketSwitch()}</div>${sectorTable(site, market)}</section><p><a href="#market">지표별 차트와 거시 해설</a></p>`;
     const states = ["KR", "US"].map((m) => ({ name: MARKET_LABEL[m], bench: m === "KR" ? "KODEX 200" : "SPY", d: decisionState(bundle, m), loading }));
@@ -1920,7 +1925,7 @@ if (typeof module !== "undefined" && module.exports)
     championState, championMarkup, archivedChampionSnapshot, archivedChampionMarkup, archivedChampionReasonMarkup, displayText, statusText, decisionDatesMarkup, loadResearchPublication, siteIsCurrent, observations, rangePoints, trendSvg,
     marketMarkup, macroIndicators, macroMarkup, chartDetail, institutionalMarkup,
     parseQuant, quantMarkup, managerDetail, npsMarkup, safeSourceLink, cachedInstitutions, cachedNps, qqqMarkup,
-    PLAN_PATH, parsePlan, planView, planRows, planChangeText, planTable, quarterPage, quarterSession, sessionClose,
+    PLAN_PATH, parsePlan, planView, planRows, planNames, planChangeText, planTable, quarterPage, quarterSession, sessionClose,
     FEED_PATH, FEED_HOSTS, parseFeed, feedMarkup, candidateRows, industryTable,
     headlineItems, headlinesMarkup, trustItems, trustText, briefMarkup, planSummary, policySummary, marketRows, marketSummary, sectorTable, changeSince,
     INDEX_PATH, INDEX_SHA256, parseRoute, labQuery, labFilter, searchLab, labPage, studyPage, paperPage, investorPage,
