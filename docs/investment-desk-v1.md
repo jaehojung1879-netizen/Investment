@@ -20,7 +20,7 @@
 | 파일 | 내용 |
 |---|---|
 | `index.html`, `app.js`, `styles.css` | 새 화면, 분기 자료 검증기, 주소 처리. 기존 구역의 계산은 바꾸지 않았다 |
-| `scripts/build_desk_feed.py`, `scripts/issuer_market_cap.py`, `docs/investment-desk-briefing.json`, `docs/investment-desk-shares.json` | 시총 상위 5개, 시세, 산업, 헤드라인을 만드는 일일 자료 |
+| `scripts/build_desk_feed.py`, `scripts/issuer_market_cap.py`, `scripts/publish_desk_briefing.py`, `docs/investment-desk-briefing.json`, `docs/investment-desk-shares.json` | 시총 상위 5개, 시세, 산업, 헤드라인을 만드는 일일 자료 |
 | `scripts/update_ledger.py` | 마지막에 일일 자료와 분기 투자안을 차례로 만든다. 실패해도 기존 원장 갱신은 그대로 끝난다 |
 | `scripts/build_research_index.py`, `docs/research-index/` | 연구 색인 생성기, 입력, 사람이 쓴 요약, 수집 보고 |
 | `tests/investment_desk.test.cjs`, `tests/quarterly_plan_fixtures.cjs`, `tests/desk_feed_fixture.cjs`, `tests/test_investment_desk.py`, `tests/test_build_desk_feed.py`, `tests/test_quarterly_paper.py` | 합성 예제와 계약 시험 |
@@ -43,10 +43,12 @@
 
 **과거 연구(#437)와의 차이.** 과거 연구는 분기 직전 주의 S&P 500 비중 근사치를 분기말 종가로 고쳐 썼고 2026년 8월에 자료가 끊겼다. 지금 경로는 발행사 전체 시총을 쓴다. 같은 규칙으로 다시 계산한 2024년 4분기부터 2026년 1분기까지 여섯 분기는 상위 5개와 순서가 같았다. 2026년 2분기 원본의 1위 워터스는 단위 오류였다. 정의가 다르므로 과거 성과를 지금 명단의 성과로 옮겨 쓰지 않는다.
 
-**헤드라인.** 연준과 미국 경제분석국 발표, 대형사 실적 공시, 산업·금리·KODEX 200의 큰 변동은 매일 규칙으로 만든다. 법안, 수출 통계, 실적 해석은 `docs/investment-desk-briefing.json`에 사람이 원문을 확인해 적으며 항목마다 만료일이 있다. 갱신하지 않으면 만료일 뒤 화면에서 사라진다.
+**헤드라인.** 연준과 미국 경제분석국 발표, 대형사 실적 공시, 산업·금리·KODEX 200의 큰 변동은 매일 규칙으로 만든다. 법안, 수출 통계, 실적 해석은 원문을 확인해 쓴 글이며 항목마다 만료일이 있다. `docs/investment-desk-briefing.json`은 초기본이고, 매주 일요일 07:00 KST 예약 작업이 새 글을 `signal-history`의 `investment-desk-v1/briefing.json`에 올린다. 갱신하지 않으면 만료일 뒤 화면에서 사라진다. 주간 작업은 SEC가 응답하는 환경에서 돌아 시총 검산용 주식 수(`shares.json`)도 함께 새로 받는다.
 
 ```sh
 python scripts/build_desk_feed.py data/site-data.json <ledger 폴더>
+python scripts/publish_desk_briefing.py <briefing.json>          # 올리지 않고 확인
+python scripts/publish_desk_briefing.py <briefing.json> --push   # signal-history에 올림
 ```
 
 ## 분기 투자안

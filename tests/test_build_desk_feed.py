@@ -230,3 +230,32 @@ def test_the_paper_ledger_calls_the_feed_and_survives_it(tmp_path, monkeypatch):
         monkeypatch.setattr(D, "run_isolated", hook)
         assert update.main([str(path), str(ledger)]) == 0
     assert seen == [(path, ledger)]
+
+
+def test_the_weekly_briefing_changes_only_the_desk_folder(tmp_path, monkeypatch):
+    import subprocess
+
+    from scripts import publish_desk_briefing as weekly
+
+    desk = weekly.desk
+    seed = json.loads(desk.SEED_BRIEFING.read_text(encoding="utf-8"))
+    assert len(weekly.check(seed, NOW)) == len(seed["items"])
+    for bad in (dict(seed, items=seed["items"] + seed["items"][:1]), dict(seed, items=[dict(seed["items"][0], expires="2026-12-22")])):
+        with pytest.raises(ValueError):
+            weekly.check(bad, NOW)
+    work, brief = tmp_path / "work", desk.SEED_BRIEFING.read_bytes()
+    (work / "ledger/research-strategies/other").mkdir(parents=True)
+    (work / "ledger/research-strategies/other/ledger.jsonl").write_text("{}\n")
+    for args in (["init", "-q"], ["add", "."], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"]):
+        subprocess.run(["git", "-C", str(work), *args], check=True)
+
+    def publish(site_file, ledger):
+        (ledger / "research-strategies" / desk.STUDY / "site").mkdir(exist_ok=True)
+        (ledger / "research-strategies" / desk.STUDY / "site/latest.json").write_text(json.dumps({"news": [{"origin": "BRIEFING"}]}))
+        return 0
+    monkeypatch.setattr(desk, "publish", publish)
+    changed = weekly.update(work, brief, tmp_path / "site.json")
+    assert changed == {f"{weekly.FOLDER}/briefing.json", f"{weekly.FOLDER}/site/latest.json"}
+    (work / "ledger/research-strategies/other/ledger.jsonl").write_text("{1}\n")
+    with pytest.raises(RuntimeError, match="다른 파일"):
+        weekly.update(work, brief, tmp_path / "site.json")
