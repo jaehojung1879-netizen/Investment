@@ -20,16 +20,17 @@
 | 파일 | 내용 |
 |---|---|
 | `index.html`, `app.js`, `styles.css` | 새 화면, 분기 자료 검증기, 주소 처리. 기존 구역의 계산은 바꾸지 않았다 |
-| `scripts/build_desk_feed.py`, `scripts/issuer_market_cap.py`, `docs/investment-desk-briefing.json`, `docs/investment-desk-shares.json` | 시총 상위 5개, 시세, 산업, 헤드라인을 만드는 일일 자료 |
-| `scripts/update_ledger.py` | 마지막에 일일 자료 생성을 호출. 실패해도 기존 원장 갱신은 그대로 끝난다 |
+| `scripts/build_desk_feed.py`, `scripts/issuer_market_cap.py`, `scripts/publish_desk_briefing.py`, `docs/investment-desk-briefing.json`, `docs/investment-desk-shares.json` | 시총 상위 5개, 시세, 산업, 헤드라인을 만드는 일일 자료 |
+| `scripts/update_ledger.py` | 마지막에 일일 자료와 분기 투자안을 차례로 만든다. 실패해도 기존 원장 갱신은 그대로 끝난다 |
 | `scripts/build_research_index.py`, `docs/research-index/` | 연구 색인 생성기, 입력, 사람이 쓴 요약, 수집 보고 |
-| `tests/investment_desk.test.cjs`, `tests/quarterly_plan_fixtures.cjs`, `tests/desk_feed_fixture.cjs`, `tests/test_investment_desk.py`, `tests/test_build_desk_feed.py` | 합성 예제와 계약 시험 |
+| `tests/investment_desk.test.cjs`, `tests/quarterly_plan_fixtures.cjs`, `tests/desk_feed_fixture.cjs`, `tests/test_investment_desk.py`, `tests/test_build_desk_feed.py`, `tests/test_quarterly_paper.py` | 합성 예제와 계약 시험 |
+| `research/quarterly_paper_v1/` | 분기 투자안 계산, 영수증, 세 파일 게시 |
 | `scripts/verify_investment_desk.cjs` | 브라우저 검사 |
 | `scripts/verify_research_terminal_v3.cjs` | 시작 주소를 `#decision`으로 옮기고 #441에서 늘어난 구역 수(6→7)와 자료 요청을 반영 |
 
 ## 시총 상위 5개와 일일 자료
 
-`ledger.yml`은 매일 00:10 UTC에 `main`의 코드로 실행된다. 이 변경이 `main`에 병합되면 `update_ledger.py`가 끝날 때 아래 자료를 만들고, 기존 워크플로가 `signal-history`에 올린다. 워크플로 파일과 예약은 바꾸지 않았다.
+`ledger.yml`은 매일 `main`의 코드로 실행된다. 예약은 00:10 UTC지만 2026년 12월의 실제 시작은 05:29~06:32 UTC(한국시간 14:29~15:32)였다. `update_ledger.py`가 끝날 때 아래 자료를 만들고, 기존 워크플로가 `signal-history`에 올린다. 워크플로 파일과 예약은 바꾸지 않았다.
 
 경로는 `ledger/research-strategies/investment-desk-v1/`이다. `site/latest.json`과 해시(`site/publication-status.json`)를 화면이 읽고, `caps.jsonl`에 날짜별 명단이 덧붙는다. 원본 응답이 바뀌거나 막혀도 직전 정상본을 덮어쓰지 않는다.
 
@@ -42,31 +43,29 @@
 
 **과거 연구(#437)와의 차이.** 과거 연구는 분기 직전 주의 S&P 500 비중 근사치를 분기말 종가로 고쳐 썼고 2026년 8월에 자료가 끊겼다. 지금 경로는 발행사 전체 시총을 쓴다. 같은 규칙으로 다시 계산한 2024년 4분기부터 2026년 1분기까지 여섯 분기는 상위 5개와 순서가 같았다. 2026년 2분기 원본의 1위 워터스는 단위 오류였다. 정의가 다르므로 과거 성과를 지금 명단의 성과로 옮겨 쓰지 않는다.
 
-**헤드라인.** 연준과 미국 경제분석국 발표, 대형사 실적 공시, 산업·금리·KODEX 200의 큰 변동은 매일 규칙으로 만든다. 법안, 수출 통계, 실적 해석은 `docs/investment-desk-briefing.json`에 사람이 원문을 확인해 적으며 항목마다 만료일이 있다. 갱신하지 않으면 만료일 뒤 화면에서 사라진다.
+**헤드라인.** 연준과 미국 경제분석국 발표, 대형사 실적 공시, 산업·금리·KODEX 200의 큰 변동은 매일 규칙으로 만든다. 법안, 수출 통계, 실적 해석은 원문을 확인해 쓴 글이며 항목마다 만료일이 있다. `docs/investment-desk-briefing.json`은 초기본이고, 매주 일요일 07:00 KST 예약 작업이 새 글을 `signal-history`의 `investment-desk-v1/briefing.json`에 올린다. 갱신하지 않으면 만료일 뒤 화면에서 사라진다. 주간 작업은 SEC가 응답하는 환경에서 돌아 시총 검산용 주식 수(`shares.json`)도 함께 새로 받는다.
 
 ```sh
 python scripts/build_desk_feed.py data/site-data.json <ledger 폴더>
+python scripts/publish_desk_briefing.py <briefing.json>          # 올리지 않고 확인
+python scripts/publish_desk_briefing.py <briefing.json> --push   # signal-history에 올림
 ```
 
-## 분기 자료를 읽는 규칙
+## 분기 투자안
 
-경로는 `signal-history`의 `ledger/research-strategies/quarterly-paper-v1/`이다. GitHub API로 커밋 하나를 고정한 뒤 아래 네 파일을 읽는다.
+계산과 기록은 `research/quarterly_paper_v1/`이 맡는다. 매일 도는 `ledger.yml` 안에서 일일 자료 다음에 실행되며 새 예약이나 워크플로는 없다. 기록 시한, 확정 조건, 과거 백테스트와 다른 점은 [엔진 설명](../research/quarterly_paper_v1/README-ko.md)에 있다.
+
+화면은 GitHub API로 `signal-history`의 커밋 하나를 고정한 뒤 `ledger/research-strategies/quarterly-paper-v1/site/`의 세 파일을 읽는다.
 
 | 파일 | 화면이 요구하는 것 |
 |---|---|
-| `site/latest.json` | 공통 규격의 `quarterly-paper-v1` |
-| `site/publication-status.json` | `latestSha256`, `historySha256`, `ledgerSha256` |
-| `site/history.json` | `{"quarters": [확정 기록…], "performance": {…}}`. 확정 기록은 `latest.json`과 같은 형식 |
-| `ledger.jsonl` | `RECORDED`일 때 필수. SHA-256이 `ledgerSha256`과 같아야 한다 |
+| `publication-status.json` | `PUBLISHED`, `synthetic: false`, 두 파일의 SHA-256, 기록 수, 마지막 요약값과 분기, 마지막 시도 |
+| `history.json` | `receipts`의 요약값을 게시된 원문 그대로 다시 계산한 값, 앞 기록과의 연결, 분기 순서 |
+| `latest.json` | 확정 상태면 마지막 영수증과 글자 단위로 같은 내용(게시 시각만 다름), 아니면 비중이 없는 상태 |
 
-아래 네 가지는 공통 규격에 세부 형식이 없어 가정한 것이다. Codex의 `Investment-quarterly.zip`은 업로드 폴더, 원격 브랜치, PR에서 찾지 못했다. `history.json`의 `receipts`와 3개 파일 구조는 아직 반영하지 않았고, 실제 fixture로 시험하지 않았다. 파일을 받으면 `parsePlan`과 `loadPlan`을 맞춘다.
+확정 기록마다 엔진과 같은 규칙을 화면에서도 다시 검사한다. 묶음당 5개, 14%·6%, 합계 100%, 발행사 중복 없음, 분기 마지막 거래일과 기록 시한, 기준일 전 공시, 직전 영수증과 맞는 변경 내역, 규칙 버전 `cap70-e30-ops-v1`과 시총 기준 `SP500-ISSUER-CAP-ops-v1`이다. 모르는 항목이나 주문·계좌 항목이 있으면 전체를 거부한다. 하나라도 어긋나면 비중을 보여 주지 않고 이유를 적는다.
 
-1. `publication-status.json`의 해시 이름과 `ledger.jsonl` 위치는 `top5-free-data-v1`의 방식을 따랐다.
-2. `history.json`은 확정 분기 배열 `quarters`를 둔다. 직전 분기가 여기에 없으면 비교하지 않는다.
-3. 성과는 `performance: {start, asOf, paperPct, spyPct, qqqPct}`로 받는다. 세 값의 시작 시점이 같아야 한다.
-4. 게시가 분기 마지막 거래일 종가에서 4일을 넘기면 `WAITING`과 `PREVIEW`를 기록 지연으로 표시한다.
-
-다음은 비중을 보여 주지 않고 이유를 적는다: 해시 불일치, 합계가 10,000bp가 아님, 묶음당 5개가 아님, 14%·6% 외 비중, 발행사·증권 중복, 확정본의 종목 클래스 미확정, 분기 마지막 거래일이 아닌 확정, 종가 전 컷오프, 미래 시각, 컷오프 뒤 공시, 직전 확정본과 맞지 않는 변경 내역, USD·bp가 아닌 단위, 꺾쇠·제어문자·허용하지 않은 링크, 주문·계좌 항목.
+기록 이후 수익률은 표시하지 않는다. 진입 가격과 SPY·QQQ를 같은 시점에 맞추는 규칙이 아직 없다.
 
 ## 실행
 
@@ -90,8 +89,8 @@ python -m http.server 8000
 
 | 대상 | 합성 자료 | 실제 자료 |
 |---|---|---|
-| 분기 원장 화면 | 대기→미리보기→확정→다음 분기, 오류 자료 거부 | 못 함. 게시된 원장이 없다 |
-| Codex 산출물 규격 | 못 함 | 못 함. ZIP을 받지 못했다 |
+| 분기 엔진 | 대기→확정→다음 분기, 놓친 분기, 늦은 기록, 원장·시총 오류, 변조 거부. 실제 #441 영수증 코드를 쓰되 기업은 지어냈다 | 현재 원장과 12월 24일 시총으로 `update_ledger.py` 전체를 실행해 대기 상태를 게시. 임시 폴더의 9월 말 연습에서 SEC·가격 실제 자료로 #441 월말 기록을 만들고 분기 확정까지 통과(시총 행과 가격 날짜는 9월 30일로 옮김, 원장에 저장하지 않음) |
+| 분기 화면 | 엔진이 만든 7가지 예제와 추가 예제 13가지, 오류 자료 거부 | 대기 상태만 확인. 첫 확정 기록은 2026-12-31 종가 뒤에 생긴다 |
 | 시총 상위 5개 | 불일치, 장중, 누락, 경계 근접 때 중단 | 2026-12-24 종가로 산출. 5곳 모두 SEC 신고 주식 수와 일치 |
 | 시세·산업·헤드라인 | 해시, 날짜, 링크, 금지 필드 거부 | 같은 날 실제 응답으로 생성해 화면에 표시 |
 | 매일 자동 갱신 | 실패와 시간 초과가 기존 원장에 영향을 주지 않는지 | `update_ledger.py` 전체를 실제 `site-data.json`과 빈 원장 폴더로 실행해 게시 파일 생성을 확인. GitHub Actions에서는 아직 실행하지 않았다. SEC가 막힌 상황은 실제 시세와 저장한 주식 수로 확인했다 |
@@ -100,7 +99,7 @@ python -m http.server 8000
 
 | 항목 | 현재 표시 | 필요한 자료 |
 |---|---|---|
-| 분기 원장 | 첫 기록 전. 현재 후보만 표시 | `quarterly-paper-v1` 게시 |
+| 분기 기록 이후 수익률 | 계산하지 않는다고 표시 | 진입 가격 규칙과 같은 시점의 SPY·QQQ |
 | 이익 전망 수정 | 미연동 | 수정 이력과 공개 시각 |
 | 공시 시각 | 날짜만 | SEC 접수 시각 |
 | 70/30 결합의 과거 성과 | 숫자 없음 | 재현 가능한 계산 코드와 원본 |
@@ -109,9 +108,4 @@ python -m http.server 8000
 
 ## 되돌리기
 
-아래를 실행하면 기존 화면과 원장 갱신으로 돌아간다. 이미 게시된 `investment-desk-v1/` 자료는 남아도 기존 화면이 읽지 않는다.
-
-```sh
-git checkout 78d624379027c562a4e1eaf51667b47be0f4e274 -- index.html app.js styles.css scripts/verify_research_terminal_v3.cjs scripts/update_ledger.py
-git rm -r docs/research-index docs/investment-desk-v1.md docs/investment-desk-briefing.json docs/investment-desk-shares.json scripts/build_desk_feed.py scripts/issuer_market_cap.py tests/desk_feed_fixture.cjs tests/test_build_desk_feed.py scripts/build_research_index.py scripts/verify_investment_desk.cjs tests/investment_desk.test.cjs tests/quarterly_plan_fixtures.cjs tests/test_investment_desk.py
-```
+분기 투자안만 멈추려면 `scripts/update_ledger.py`의 `quarterly-paper-v1` 호출을 지운다. 이미 게시된 기록은 남고, 화면은 분기 말이 지나면 기록 지연으로 표시한다. 화면 전체를 되돌리려면 병합 커밋을 `git revert -m 1`로 되돌린다. `signal-history`의 기록은 지우지 않는다.

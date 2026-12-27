@@ -13,6 +13,7 @@ The ledger dir holds:
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -151,6 +152,13 @@ def main(argv=None) -> int:
             print(f"::warning::investment-desk-v1 feed exited {code}; see its site/publication-status.json")
     except Exception as exc:  # noqa: BLE001 - display material must never block the ledger
         print(f"::warning::investment-desk-v1 hook raised (paper ledger unaffected): {type(exc).__name__}: {exc}")
+    # quarterly-paper-v1: the paper 70/30 list for the page. Reads the month-end ledger and the row above,
+    # writes three site files into this checkout. It cannot place an order and never edits another ledger.
+    try:
+        subprocess.run([sys.executable, "-m", "research.quarterly_paper_v1.run", str(ledger_dir.resolve())],
+                       cwd=ROOT, timeout=180, check=True)
+    except Exception as exc:  # noqa: BLE001 - the last publication stays; the page flags it once it is overdue
+        print(f"::warning::quarterly-paper-v1 kept its last publication: {type(exc).__name__}: {exc}")
     return 0
 
 
