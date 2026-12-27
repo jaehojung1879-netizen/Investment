@@ -1,0 +1,109 @@
+{
+ "schema": "research-index-report-v1",
+ "capturedOn": "2026-12-27",
+ "baseCommit": "78d624379027c562a4e1eaf51667b47be0f4e274",
+ "collected": {
+  "evidenceRegistryRows": 50,
+  "researchDirectories": 45,
+  "unmergedResearchDirectories": 71,
+  "resultFiles": 131,
+  "roleMapUnits": 176,
+  "pullRequests": 432,
+  "archivedPullRequests": 34,
+  "controlTowerHandoffs": 407,
+  "ruleSections": 58
+ },
+ "index": {
+  "studies": 132,
+  "curated": 132,
+  "fromSeveralSources": 71,
+  "papers": 35,
+  "investors": 5
+ },
+ "merged": {
+  "studyArtifactsFoldedIntoTheirStudy": 21,
+  "resultFilesWithoutARoleEntry": 10,
+  "ruleSectionsLinked": 54
+ },
+ "byStage": {
+  "전향 기록": 0,
+  "과거 탐색": 74,
+  "서술·사례": 15,
+  "원천·구현": 28,
+  "설계·미실행": 11,
+  "보존·격리": 4,
+  "미분류": 0
+ },
+ "byAdoption": {
+  "운영 참고": 7,
+  "보류·관찰": 18,
+  "미채택": 73,
+  "판정 대상 아님": 34,
+  "미분류": 0
+ },
+ "missing": {
+  "question": 30,
+  "principle": 0,
+  "sample": 41,
+  "benchmark": 0,
+  "result": 0,
+  "counter": 0,
+  "impact": 39,
+  "correction": 78,
+  "market": 0,
+  "theme": 0,
+  "metrics": 70
+ },
+ "unclassified": {
+  "adoption": [],
+  "market": [],
+  "theme": [],
+  "pullRequests": [
+   55,
+   412,
+   417
+  ],
+  "handoffsWithoutAStudy": 245
+ },
+ "notAStudyUnits": {
+  "pr55-close-gates": "운영 관문 변경",
+  "integration-414": "통합 병합 기록",
+  "research-memory": "연구 메모리 문서",
+  "technical-sar": "",
+  "opportunity-round1-2": "",
+  "evidence-linked": "결합 코드",
+  "research-driven-selection": "규칙 코드"
+ },
+ "nonResearchPullRequests": 245,
+ "links": {
+  "checked": 40,
+  "ok": 38,
+  "automatedAccessRefused": [
+   "https://doi.org/10.1561/104.00000122",
+   "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000024238&type=NPORT-P"
+  ],
+  "broken": []
+ },
+ "problems": [
+  {
+   "kind": "REGISTRY_ROW_COLUMNS_REJOINED",
+   "item": "expectation-gap-alpha-v1 · 숏 측면 음의 예측력(부록)"
+  },
+  {
+   "kind": "DIRECTORY_WITHOUT_REPORT",
+   "item": "research/regime_conditional_alpha_v1"
+  },
+  {
+   "kind": "DIRECTORY_WITHOUT_REPORT",
+   "item": "research/c2_aggregate_evidence_v1"
+  },
+  {
+   "kind": "DIRECTORY_WITHOUT_REPORT",
+   "item": "research/kr_market_risk_model_v1_prospective"
+  },
+  {
+   "kind": "DIRECTORY_WITHOUT_REPORT",
+   "item": "research/prospective_ops"
+  }
+ ]
+}

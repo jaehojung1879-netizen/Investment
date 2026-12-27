@@ -1,0 +1,8 @@
+"use strict";
+// scripts/build_desk_feed.py가 게시하는 파일의 합성 예. Every name and number here is synthetic.
+const issuer = (rank, over = {}) => ({ rank, issuerId: `CIK${String(rank).padStart(10, "0")}`, ticker: `CP${rank}`, name: `합성 ${rank}`, mcap: (10 - rank) * 1e12, check: { mcap: (10 - rank) * 1e12, diffPct: 0, form: "10-Q", filed: "2026-10-28" }, ...over });
+const story = (over = {}) => ({ id: "a", kind: "INDUSTRY", title: "합성 제목", fact: "합성 사실", meaning: "합성 뜻", counter: "합성 반론", next: "다음 발표", eventDate: "2026-12-21", publishedAt: null, tickers: [], source: { label: "원문", url: "https://www.sec.gov/x" }, importance: 1, ...over });
+const feedOf = (edit = () => {}) => { const p = { schema: "investment-desk-feed-v1", generatedAt: "2026-12-27T06:00:00Z", marketAsOf: "2026-12-24", indicators: [{ id: "SPY", label: "SPY", unit: "USD", value: 740.23, date: "2026-12-24", weekPct: 2.93, monthPct: 2.98 }, { id: "UST2", label: "미국 2년 금리", unit: "PCT", value: 4.85, date: "2026-12-24", weekPp: 0.04, monthPp: -0.2 }], industries: [{ id: "SMH", label: "반도체", date: "2026-12-24", weekPct: -4, monthPct: 5, weekVsSpyPp: -7, monthVsSpyPp: 2 }], cap: { state: "READY", asOf: "2026-12-24", universe: "S&P 500", reasons: [], gapToSixthPct: 25, top: [1, 2, 3, 4, 5].map((r) => issuer(r)), next: [6, 7, 8].map((r) => issuer(r)) }, news: [story()], problems: [] }; edit(p); return p; };
+const { sha } = require("./quarterly_plan_fixtures.cjs");
+const latest = Buffer.from(JSON.stringify(feedOf()));
+module.exports = { issuer, story, feedOf, files: { "latest.json": latest, "publication-status.json": Buffer.from(JSON.stringify({ latestSha256: sha(latest) })) } };

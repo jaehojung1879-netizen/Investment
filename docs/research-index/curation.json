@@ -1,0 +1,4708 @@
+{
+ "schema": "research-index-curation-v1",
+ "note": "사람이 쓴 요약과 분류. 숫자는 연결된 원문에서 옮겼다. 원문이 경제적 이유를 따로 적지 않은 연구는 질문의 배경 논리를 풀어 썼으며 검증된 사실이 아니다. 원문이 바뀌면 원문이 우선한다.",
+ "registryIds": [
+  [
+   "#343 KR 알파 메커니즘 분해",
+   "kr-alpha-mechanism-decomposition"
+  ],
+  [
+   "#343 KR 공시·ZG1·SG1",
+   "kr-disclosure-waiting-rules"
+  ],
+  [
+   "#343 US 판단일 선택 가치",
+   "us-judgment-day-selection"
+  ],
+  [
+   "#343 US Top-K 독립 대조 준비",
+   "us-topk-independent-check"
+  ],
+  [
+   "#345 KR/US 선택 효과와 보유기간",
+   "selection-effect-holding-period"
+  ],
+  [
+   "#346 KR/US S2 분해·칵테일",
+   "s2-decomposition-us-cocktail"
+  ],
+  [
+   "#346 KR/US 6차 후보 K1/K2·U1/U2/U3",
+   "round6-candidates"
+  ],
+  [
+   "#347 KR/US 액티브 펀드 공시",
+   "active-fund-disclosure"
+  ],
+  [
+   "#348 KR/US 8차 검산",
+   "round8-verification"
+  ],
+  [
+   "Ladder KR S2 순위 증분",
+   "kr-s2-rank-ladder"
+  ],
+  [
+   "#349 KR S2 단일 슬롯",
+   "kr-s2-single-slot"
+  ],
+  [
+   "kr-investable-alpha-construction-v1 한국 구현 구조",
+   "kr-investable-alpha-construction-v1"
+  ],
+  [
+   "kr-alpha-attribution-v1 한국 후보 귀속·집중도",
+   "kr-alpha-attribution-v1"
+  ],
+  [
+   "kr-industry-economic-alpha-v1 한국 업종 배분·경제적 노출",
+   "kr-industry-economic-alpha-v1"
+  ],
+  [
+   "kr-industry-inflection-v1 한국 산업 전환점 발견",
+   "kr-industry-inflection-v1"
+  ],
+  [
+   "expectation-gap-alpha-v1 기대 괴리와 기회 조건부 알파",
+   "expectation-gap-alpha-v1"
+  ],
+  [
+   "expectation-gap-alpha-v1 · 숏 측면 음의 예측력(부록)",
+   "expectation-gap-short-side"
+  ],
+  [
+   "industry-supply-demand-v1 산업 수요·공급 경제성 판단",
+   "industry-supply-demand-v1"
+  ],
+  [
+   "industry-supply-demand-v1 · Phase 6B 실제 경제정보 공동 실증",
+   "industry-supply-demand-phase6b"
+  ],
+  [
+   "fundamental-expectation-gap-v1 · Phase 7 기업 경제성과 기대 괴리",
+   "fundamental-expectation-gap-v1"
+  ],
+  [
+   "top5-free-data-ops-v1 교정 Top 5 무료 자료 운용",
+   "top5-free-data-ops-v1"
+  ],
+  [
+   "INVESTMENT-ENGINE-01 Top 5 운용 시스템과 시총 분모 점검",
+   "investment-engine-01"
+  ],
+  [
+   "#350 KR/US 전략 일괄 검증",
+   "kr-us-strategy-batch"
+  ],
+  [
+   "#351 KR/US 노출 유지",
+   "kr-us-exposure-preserving"
+  ],
+  [
+   "#352 KR/US SPY 복제 귀속·사업 확인",
+   "kr-us-replica-filter"
+  ],
+  [
+   "#353 US 시총 정정",
+   "us-market-cap-correction"
+  ],
+  [
+   "#353 KR/US 공개 장내매수",
+   "public-insider-buys"
+  ],
+  [
+   "#354 KR/US 실적 기대·SUE 정기공시",
+   "sue-periodic-filings"
+  ],
+  [
+   "#354 KR/US SUE 발표 반응",
+   "sue-announcement-reaction"
+  ],
+  [
+   "#355 US #354 v3 대조",
+   "earnings-v3-control"
+  ],
+  [
+   "#355 KR/US 투자 의사결정 S1",
+   "industry-capex-boom"
+  ],
+  [
+   "#355 KR/US S2 발표 대기",
+   "announcement-wait"
+  ],
+  [
+   "#355 KR/US S3 조건부 축소",
+   "peak-trim-rule"
+  ],
+  [
+   "#356 다음 연구 설계 · 산업 최초공표",
+   "industry-first-release"
+  ],
+  [
+   "#357 MVMA 등록",
+   "mvma-registration"
+  ],
+  [
+   "#358 MVMA Phase 2",
+   "mvma-phase2"
+  ],
+  [
+   "#359 MVMA 보존 감사",
+   "mvma-audit"
+  ],
+  [
+   "#360 산업 실물정보 알파",
+   "industry-real-data-alpha"
+  ],
+  [
+   "#361 시장 인과 전달",
+   "market-causal-transmission-v1"
+  ],
+  [
+   "#362 하락 진입 조기경보 Stage 0",
+   "market-prebreak-onset"
+  ],
+  [
+   "#363 시장위험 Stage 1",
+   "market-risk-stage1"
+  ],
+  [
+   "#364 MVMA 후속 엔진 보호",
+   "mvma-engine-guard"
+  ],
+  [
+   "#365 시장위험 Stage 2 v1",
+   "market-risk-stage2-v1"
+  ],
+  [
+   "#366 Stage 2 v2",
+   "market-risk-stage2-v2"
+  ],
+  [
+   "#367 시장위험 실험 1",
+   "market-risk-experiment1"
+  ],
+  [
+   "#368 Track B 충격 3건",
+   "three-shocks-case"
+  ],
+  [
+   "#368 전체 낙폭 Atlas",
+   "drawdown-atlas"
+  ],
+  [
+   "#369 Atlas 국면 의존성",
+   "drawdown-atlas-regime"
+  ],
+  [
+   "#369 Atlas 후속 강건성",
+   "drawdown-atlas-robustness"
+  ],
+  [
+   "Global Alpha & Buffett v1 장기 학술 원천·버핏·대응표",
+   "global-alpha-buffett-v1"
+  ]
+ ],
+ "verdicts": {
+  "kr-alpha-mechanism-decomposition": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "kr-disclosure-waiting-rules": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "us-judgment-day-selection": [
+   "ARCHIVED",
+   "REJECTED"
+  ],
+  "us-topk-independent-check": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "selection-effect-holding-period": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "s2-decomposition-us-cocktail": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "round6-candidates": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "active-fund-disclosure": [
+   "ARCHIVED",
+   "REJECTED"
+  ],
+  "round8-verification": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "kr-s2-rank-ladder": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "kr-s2-single-slot": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "kr-investable-alpha-construction-v1": [
+   "HISTORICAL",
+   "HOLD"
+  ],
+  "kr-alpha-attribution-v1": [
+   "HISTORICAL",
+   "HOLD"
+  ],
+  "kr-industry-economic-alpha-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "kr-industry-inflection-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "expectation-gap-alpha-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "expectation-gap-short-side": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "industry-supply-demand-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "industry-supply-demand-phase6b": [
+   "DESCRIPTIVE",
+   "REJECTED"
+  ],
+  "fundamental-expectation-gap-v1": [
+   "DESCRIPTIVE",
+   "REJECTED"
+  ],
+  "top5-free-data-ops-v1": [
+   "SOURCE",
+   "HOLD"
+  ],
+  "investment-engine-01": [
+   "SOURCE",
+   "HOLD"
+  ],
+  "kr-us-strategy-batch": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "kr-us-exposure-preserving": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "kr-us-replica-filter": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "us-market-cap-correction": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "public-insider-buys": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "sue-periodic-filings": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "sue-announcement-reaction": [
+   "ARCHIVED",
+   "REJECTED"
+  ],
+  "earnings-v3-control": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "industry-capex-boom": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "announcement-wait": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "peak-trim-rule": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "industry-first-release": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "mvma-registration": [
+   "DESIGN",
+   "NOT_APPLICABLE"
+  ],
+  "mvma-phase2": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "mvma-audit": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "industry-real-data-alpha": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "market-causal-transmission-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "market-prebreak-onset": [
+   "DESIGN",
+   "NOT_APPLICABLE"
+  ],
+  "market-risk-stage1": [
+   "DESIGN",
+   "NOT_APPLICABLE"
+  ],
+  "mvma-engine-guard": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "market-risk-stage2-v1": [
+   "ARCHIVED",
+   "NOT_APPLICABLE"
+  ],
+  "market-risk-stage2-v2": [
+   "DESIGN",
+   "NOT_APPLICABLE"
+  ],
+  "market-risk-experiment1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "three-shocks-case": [
+   "DESCRIPTIVE",
+   "REJECTED"
+  ],
+  "drawdown-atlas": [
+   "DESCRIPTIVE",
+   "REJECTED"
+  ],
+  "drawdown-atlas-regime": [
+   "DESCRIPTIVE",
+   "REJECTED"
+  ],
+  "drawdown-atlas-robustness": [
+   "DESCRIPTIVE",
+   "REJECTED"
+  ],
+  "global-alpha-buffett-v1": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "us-historical-market-recovery-v1": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "spmo-satellite": [
+   "HISTORICAL",
+   "HOLD"
+  ],
+  "research-integration-audit": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "regime-conditional-alpha-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "kr-terminations": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "grand-synthesis-v1": [
+   "DESCRIPTIVE",
+   "IN_USE"
+  ],
+  "cross-market-foundation-v1": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "self-funded-winners-v1": [
+   "HISTORICAL",
+   "HOLD"
+  ],
+  "kr-structural-edge-v1": [
+   "HISTORICAL",
+   "HOLD"
+  ],
+  "us-regime-attention-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "us-conditional-opportunity-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "qqq-satellite-quant-v1": [
+   "HISTORICAL",
+   "HOLD"
+  ],
+  "qqq-satellite-evidence-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "us-index-attribution-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "us-431-history-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "etf-conditions": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "market-expectations-long-return-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "active-manager-decision-attribution-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "macro-returns-20261215": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "macro-liquidity-ntfs-20261215": [
+   "DESCRIPTIVE",
+   "HOLD"
+  ],
+  "kr-vmp-model-portfolio-v1": [
+   "DESCRIPTIVE",
+   "HOLD"
+  ],
+  "investment-opportunities-v1": [
+   "DESCRIPTIVE",
+   "HOLD"
+  ],
+  "integrated-decision-tool-v1": [
+   "SOURCE",
+   "HOLD"
+  ],
+  "external-knowledge-v1": [
+   "DESCRIPTIVE",
+   "NOT_APPLICABLE"
+  ],
+  "active-alpha-portfolio-v1": [
+   "DESCRIPTIVE",
+   "HOLD"
+  ],
+  "technical-analysis-v1": [
+   "DESIGN",
+   "REJECTED"
+  ],
+  "reasoning-primitives-v1": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "narrative-intelligence": [
+   "DESCRIPTIVE",
+   "REJECTED"
+  ],
+  "market-implied-future-s5": [
+   "DESIGN",
+   "NOT_APPLICABLE"
+  ],
+  "corporate-receipt-continuity-v1": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "market-structure-discovery": [
+   "DESIGN",
+   "NOT_APPLICABLE"
+  ],
+  "next-alpha-source-admission-v1": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "us-topk-market-cap-v1": [
+   "HISTORICAL",
+   "HOLD"
+  ],
+  "evidence-first-v2": [
+   "SOURCE",
+   "IN_USE"
+  ],
+  "us-macro-cocktail-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "next-alpha-research-direction-v1": [
+   "DESIGN",
+   "NOT_APPLICABLE"
+  ],
+  "multiasset-preservation-v1": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "ml-strategy-tournament": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "kr-market-risk-model-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "corporate-event-outcome-v1": [
+   "DESIGN",
+   "NOT_APPLICABLE"
+  ],
+  "c2-closure": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "broad-alpha-screen-v1": [
+   "HISTORICAL",
+   "HOLD"
+  ],
+  "adaptive-cocktail-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "alpha-mechanism-sprint-v1": [
+   "DESCRIPTIVE",
+   "REJECTED"
+  ],
+  "alpha-evidence-sprint-v2": [
+   "DESCRIPTIVE",
+   "REJECTED"
+  ],
+  "entry-state-role-etf-residual-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "exp-c-recovery": [
+   "DESIGN",
+   "NOT_APPLICABLE"
+  ],
+  "portfolio-edge-forensics-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "market-industry-alpha-decomposition-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "m3-backlog-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "industry-information-transfer-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "independent-audit-c2-marketc-v1": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "historical-alpha-discovery-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "kr-alpha-atlas": [
+   "DESIGN",
+   "NOT_APPLICABLE"
+  ],
+  "kr-alpha-discovery-tournament-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "kr-integrated-alpha-portfolio-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "kr-industry-stock-anatomy": [
+   "HISTORICAL",
+   "NOT_APPLICABLE"
+  ],
+  "kr-factor-anatomy": [
+   "HISTORICAL",
+   "NOT_APPLICABLE"
+  ],
+  "kr-model-overlay-portfolio-v1": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "alpha-opportunity-model": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "kr-accounting-coverage": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "alpha-inference-calibration": [
+   "SOURCE",
+   "IN_USE"
+  ],
+  "guru-decision-atlas-data-v1": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "alpha-information-inventory": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ],
+  "fundamental-acceleration-discovery": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "four-factor-signal-attribution-audit": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "region-quota-removal": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "lowvol-alpha-separation": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "entry-selection-separation": [
+   "HISTORICAL",
+   "HOLD"
+  ],
+  "dynamic-breadth": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "alpha-risk-separation": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "alpha-reliability": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "alpha-calibration-resolution": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "switch-hurdle": [
+   "HISTORICAL",
+   "HOLD"
+  ],
+  "signal-persistence": [
+   "HISTORICAL",
+   "HOLD"
+  ],
+  "selection-value": [
+   "HISTORICAL",
+   "IN_USE"
+  ],
+  "regional-rotation": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "benchmark-alpha": [
+   "HISTORICAL",
+   "REJECTED"
+  ],
+  "pr44-universe-carry": [
+   "SOURCE",
+   "IN_USE"
+  ],
+  "pr35-historical-replay": [
+   "SOURCE",
+   "IN_USE"
+  ],
+  "pr22-longterm-engine": [
+   "SOURCE",
+   "IN_USE"
+  ],
+  "research-program-abcd": [
+   "SOURCE",
+   "NOT_APPLICABLE"
+  ]
+ },
+ "dirOwner": {
+  "alpha_mechanism_decomposition_v1": "kr-alpha-mechanism-decomposition",
+  "alpha_search_round6_v1": "round6-candidates",
+  "followup_round8_v1": "round8-verification",
+  "selection_effect_followup_v1": "selection-effect-holding-period",
+  "s2_decomposition_us_cocktail_v1": "s2-decomposition-us-cocktail",
+  "kr_s2_rank_ladder_v1": "kr-s2-rank-ladder",
+  "kr_s2_single_slot_matched_v1": "kr-s2-single-slot",
+  "active_fund_disclosure_v1": "active-fund-disclosure",
+  "kr_us_strategy_batch_v1": "kr-us-strategy-batch",
+  "kr_us_exposure_preserving_v1": "kr-us-exposure-preserving",
+  "kr_us_replica_filter_v1": "kr-us-replica-filter",
+  "kr_us_public_buys_v1": "public-insider-buys",
+  "kr_us_earnings_expectations_v1": "sue-periodic-filings",
+  "investment_decision_alpha_v1": "industry-capex-boom",
+  "industry_first_release_v1": "industry-first-release",
+  "next_alpha_program_v1": "industry-first-release",
+  "market_valuation_macro_overlay_v1": "mvma-phase2",
+  "market_risk_discovery_v1": "market-risk-experiment1",
+  "market_prebreak_onset_v1": "market-prebreak-onset",
+  "market_causal_transmission_v1": "market-causal-transmission-v1",
+  "track_b_pilot": "drawdown-atlas",
+  "industry_alpha_discovery_v1": "industry-real-data-alpha",
+  "us_selection_value_v1": "us-judgment-day-selection",
+  "us_rank_independent_check_v1": "us-topk-independent-check",
+  "kr_investable_alpha_construction_v1": "kr-investable-alpha-construction-v1",
+  "kr_alpha_attribution_v1": "kr-alpha-attribution-v1",
+  "kr_industry_economic_alpha_v1": "kr-industry-economic-alpha-v1",
+  "kr_industry_inflection_v1": "kr-industry-inflection-v1",
+  "expectation_gap_alpha_v1": "expectation-gap-alpha-v1",
+  "industry_supply_demand_v1": "industry-supply-demand-v1",
+  "fundamental_expectation_gap_v1": "fundamental-expectation-gap-v1",
+  "top5_free_data_ops_v1": "top5-free-data-ops-v1",
+  "global_alpha_buffett_v1": "global-alpha-buffett-v1",
+  "iar_etf_v1": "spmo-satellite",
+  "iar_etf_v1_sources": "spmo-satellite",
+  "gab_investability_gap_v1": "spmo-satellite",
+  "grand_synthesis_v1": "grand-synthesis-v1",
+  "regime_conditional_alpha_v1": "regime-conditional-alpha-v1",
+  "ml_strategy_tournament_v1": "ml-strategy-tournament",
+  "ml_strategy_tournament_v2": "ml-strategy-tournament",
+  "ml_strategy_tournament_independent_audit_v1": "ml-strategy-tournament",
+  "entry_state_shadow_v1": "entry-state-role-etf-residual-v1",
+  "economic_path_readout_v1": "entry-state-role-etf-residual-v1",
+  "corporate_event_readiness_v1": "corporate-event-outcome-v1",
+  "a1b1_economic_inputs_v1": "corporate-event-outcome-v1",
+  "exp_c_recovery_oracle_v1": "exp-c-recovery",
+  "exp_c_recovery_validation_v1": "exp-c-recovery",
+  "master_research_program_v1": "alpha-evidence-sprint-v2",
+  "market_structure_discovery_s4": "market-structure-discovery",
+  "market_structure_discovery_s2": "market-structure-discovery",
+  "economic_feasible_set_s4b": "market-structure-discovery",
+  "kr_event_correction_v2": "broad-alpha-screen-v1",
+  "kr_capital_event_prospective_v1": "broad-alpha-screen-v1",
+  "kr_market_risk_model_v1_prospective": "kr-market-risk-model-v1",
+  "c2_aggregate_evidence_v1": "c2-closure",
+  "kr22_source_acquisition_v1": "kr-terminations",
+  "kr_wc68_collection_receipt_v1": "kr-terminations",
+  "prospective_ops": "corporate-receipt-continuity-v1",
+  "guidance_source_pilot_v1": "next-alpha-source-admission-v1",
+  "us_nonreliance_source_pilot_v1": "next-alpha-source-admission-v1",
+  "new_information_g0_v1": "next-alpha-source-admission-v1",
+  "research_integration_audit_20261111": "research-integration-audit",
+  "research_integration_audit_20261124": "research-integration-audit",
+  "industry_ocfyield_conditional_v1": "independent-audit-c2-marketc-v1",
+  "active_alpha_policy_v1": "active-alpha-portfolio-v1",
+  "master_integration_preflight_v1": "next-alpha-research-direction-v1",
+  "portfolio_realignment": "next-alpha-research-direction-v1",
+  "us_sec_fundamentals_v1": "us-historical-market-recovery-v1",
+  "stock_working_capital_v1": "historical-alpha-discovery-v1",
+  "industry_alpha_next_v1": "next-alpha-research-direction-v1",
+  "decision_desk_v1": "evidence-first-v2",
+  "us_topk_market_cap_v1": "us-topk-market-cap-v1"
+ },
+ "resultOwner": {
+  "regional-standalone-paths": "regional-rotation",
+  "alpha-data-foundation": "alpha-information-inventory"
+ },
+ "sectionOwner": {
+  "Four-factor-signal-attribution-audit": "four-factor-signal-attribution-audit",
+  "Fundamental-acceleration-discovery": "fundamental-acceleration-discovery",
+  "Alpha-risk-separation diagnostic-extension": "alpha-risk-separation",
+  "Alpha-research-foundation-v2": "alpha-information-inventory",
+  "KR terminated-security total-return foundation": "kr-terminations",
+  "KR terminal-action reconstruction": "kr-terminations",
+  "KR accounting coverage repair": "kr-accounting-coverage",
+  "KR original-fiscal-2015-XBRL": "kr-accounting-coverage",
+  "KR original-fiscal-2015-XBRL parser-repair": "kr-accounting-coverage",
+  "KR original-fiscal-2015-XBRL live-collection": "kr-accounting-coverage",
+  "KR factor anatomy protocol": "kr-factor-anatomy",
+  "KR Top120 regime review protocol": "kr-factor-anatomy",
+  "KR market risk model v1 preregistration": "kr-market-risk-model-v1",
+  "KR integrated alpha portfolio protocol": "kr-integrated-alpha-portfolio-v1",
+  "KR integrated alpha portfolio post-outcome concentration audit": "kr-integrated-alpha-portfolio-v1",
+  "KR integrated alpha portfolio post-outcome audit completion": "kr-integrated-alpha-portfolio-v1",
+  "KR alpha research completion program": "kr-alpha-atlas",
+  "KR alpha atlas Phase B": "kr-alpha-atlas",
+  "KR alpha atlas Phase C": "kr-alpha-atlas",
+  "Historical replay": "pr35-historical-replay",
+  "PIT fundamentals": "kr-accounting-coverage",
+  "Replay determinism": "pr35-historical-replay",
+  "Selection-edge": "selection-value",
+  "Transaction-cost": "switch-hurdle",
+  "Alpha attribution": "pr44-universe-carry",
+  "Promotion gate": "benchmark-alpha",
+  "Benchmark acquisition": "pr35-historical-replay",
+  "Macro vintage": "pr35-historical-replay"
+ },
+ "alias": {
+  "four-factor-attribution": "four-factor-signal-attribution-audit",
+  "four-factor-signal-attribution-audit-report": "four-factor-signal-attribution-audit",
+  "fundamental-acceleration": "fundamental-acceleration-discovery",
+  "kr-integrated-alpha-portfolio": "kr-integrated-alpha-portfolio-v1"
+ },
+ "aliasPrefix": [
+  [
+   "alpha-opportunity-model",
+   "alpha-opportunity-model"
+  ],
+  [
+   "alpha-inference-calibration",
+   "alpha-inference-calibration"
+  ],
+  [
+   "kr-alpha-atlas",
+   "kr-alpha-atlas"
+  ],
+  [
+   "kr-integrated-alpha-portfolio",
+   "kr-integrated-alpha-portfolio-v1"
+  ],
+  [
+   "kr-alpha-discovery-tournament",
+   "kr-alpha-discovery-tournament-v1"
+  ],
+  [
+   "kr-terminal",
+   "kr-terminations"
+  ],
+  [
+   "kr-termination",
+   "kr-terminations"
+  ],
+  [
+   "kr-dividend-amount",
+   "kr-terminations"
+  ],
+  [
+   "kr-original-",
+   "kr-accounting-coverage"
+  ],
+  [
+   "kr-accounting-coverage",
+   "kr-accounting-coverage"
+  ],
+  [
+   "kr-market-risk-anatomy",
+   "kr-market-risk-model-v1"
+  ],
+  [
+   "kr-market-risk-model",
+   "kr-market-risk-model-v1"
+  ],
+  [
+   "kr-model-overlay-portfolio",
+   "kr-model-overlay-portfolio-v1"
+  ],
+  [
+   "kr-factor-anatomy",
+   "kr-factor-anatomy"
+  ],
+  [
+   "kr-industry-opportunity-anatomy",
+   "kr-industry-stock-anatomy"
+  ],
+  [
+   "kr-stock-within-industry-anatomy",
+   "kr-industry-stock-anatomy"
+  ],
+  [
+   "kr-industry-stock-anatomy",
+   "kr-industry-stock-anatomy"
+  ],
+  [
+   "alpha-information-inventory",
+   "alpha-information-inventory"
+  ],
+  [
+   "alpha-data-foundation",
+   "alpha-information-inventory"
+  ]
+ ],
+ "notAStudy": {
+  "pr55-close-gates": "운영 관문 변경",
+  "integration-414": "통합 병합 기록",
+  "research-memory": "연구 메모리 문서",
+  "technical-sar": "",
+  "opportunity-round1-2": "",
+  "evidence-linked": "결합 코드",
+  "research-driven-selection": "규칙 코드"
+ },
+ "nonResearchPrs": [],
+ "studies": {
+  "active-alpha-portfolio-v1": {
+   "title": "한국·미국 직접투자 후보와 운용 규칙",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "sectors": [
+    "semis",
+    "financials"
+   ],
+   "themes": [
+    "value",
+    "momentum",
+    "portfolio",
+    "cost"
+   ],
+   "question": "가치·수익성·모멘텀 가운데 둘 이상이 지지하는 기업만 담는 소액 포트폴리오를 만들 수 있는가",
+   "principle": "서로 다른 근거가 겹치는 기업은 한 신호의 오류에 덜 민감하다.",
+   "sample": "신호일 2026-12-01. 압축 규칙 자체의 역사 검증 없음",
+   "benchmark": "KODEX 200, SPY",
+   "result": "한국은 29종목 모의운용 후보를 제안했다. 미국은 직접투자를 권하지 않고 SPY·SPMO ETF를 택했다.",
+   "metrics": [
+    [
+     "한국 상위 10종목 비중",
+     "63.8%"
+    ],
+    [
+     "실효 종목 수",
+     "18.6"
+    ],
+    [
+     "미국 직접 팩터 t값",
+     "1.05"
+    ],
+    [
+     "미국 매도 차익 과세",
+     "22%"
+    ]
+   ],
+   "counter": "한국 압축 규칙은 역사 검증을 받지 않았다. 전자·전기 비중이 KOSPI200 근사보다 25%p 낮아 대형 반도체 상승기에 크게 뒤질 수 있다.",
+   "impact": "모의 후보 설계로 보존한다. 미국 분기 모의안과는 다른 규칙이다.",
+   "papers": [
+    "fama-french-2015",
+    "novy-marx-2013"
+   ]
+  },
+  "active-fund-disclosure": {
+   "title": "액티브 펀드가 과다 보유한 종목을 따라 사면",
+   "sectors": [],
+   "themes": [
+    "filings"
+   ],
+   "principle": "전문 운용자가 지수보다 많이 담은 종목에는 분석 결과가 들어 있을 수 있다.",
+   "counter": "표본 펀드 919개 중 136개가 중간에 제출을 멈췄다. 규모와 업종이 비슷한 기업과 비교하면 우위가 남지 않았다.",
+   "benchmark": "SPY, 비용 차감 연 0.36%. 한국은 측정하지 못했다."
+  },
+  "active-manager-decision-attribution-v1": {
+   "title": "FCNTX 초과수익은 어떤 결정에서 나왔나",
+   "markets": [
+    "US"
+   ],
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "filings",
+    "portfolio",
+    "cost"
+   ],
+   "question": "우수한 액티브 펀드의 초과수익은 새 종목 발굴인가, 승자를 오래 들고 간 것인가. 공시를 보고 따라 할 수 있는가",
+   "principle": "큰 승자가 전체 손익을 좌우하면 일찍 팔지 않는 결정이 새 종목 선택보다 중요하다.",
+   "sample": "2019-11-27~2026-12-16, 29개 분기 공시",
+   "benchmark": "SPY·QQQ·SPMO, 매매비용과 과세 반영",
+   "result": "29개 분기 내내 남은 25개 증권이 공시 뒤 복제 손익의 78%를 차지했다. 분기마다 수량을 바꾼 효과는 12개월 평균 −0.006%p였다.",
+   "metrics": [
+    [
+     "FCNTX / SPY 세전 연복리",
+     "16.56% / 13.45%"
+    ],
+    [
+     "QQQ / SPMO",
+     "18.07% / 18.05%"
+    ],
+    [
+     "공시 수량 복제",
+     "16.70%"
+    ],
+    [
+     "상시 보유 25개 손익 비중",
+     "78%"
+    ]
+   ],
+   "counter": "같은 기간 QQQ와 SPMO에는 연 1.5%p가량 뒤졌다. 성장주 노출과 능력을 이 펀드 하나로 구분할 수 없다.",
+   "impact": "펀드 공시 복제를 채택하지 않는다. 승자를 이유 없이 줄이지 않는다는 원칙의 근거로 쓴다.",
+   "papers": [
+    "berk-green-2004",
+    "bessembinder-2018",
+    "odean-1998"
+   ],
+   "investors": [
+    "danoff"
+   ]
+  },
+  "adaptive-cocktail-v1": {
+   "title": "거시 상태로 업종 전략을 바꾸는 한국 규칙",
+   "markets": [
+    "KR"
+   ],
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "macro",
+    "momentum"
+   ],
+   "result": "상태에 따른 전략 선택에서 예측력과 경제적 가치를 모두 찾지 못했다.",
+   "impact": "시장 국면에 따라 전략을 바꾸지 않는다.",
+   "principle": "경기 국면마다 잘되는 전략이 다르다면 국면을 보고 전략을 바꾸는 편이 낫다는 생각이다.",
+   "counter": "매매 날짜를 며칠만 바꿔도 성과가 크게 달라졌다. 방산과 전기전자를 빼면 우위가 연 0.6%p로 줄어 사실상 사라진다.",
+   "benchmark": "KODEX 200과 네 전략 동일 비중. 매매 수수료, 호가 차이, 날짜별 거래세 반영"
+  },
+  "alpha-calibration-resolution": {
+   "title": "묶인 점수를 더 잘게 나누면",
+   "themes": [
+    "data",
+    "portfolio"
+   ],
+   "question": "같은 기대수익으로 묶인 종목 안에서 원래 순위를 되살리면 나은가",
+   "result": "묶음 안의 순위는 우연 수준이었다.",
+   "metrics": [
+    [
+     "묶음 안 순서 적중",
+     "49.06%"
+    ],
+    [
+     "효과",
+     "−1.181%p [−6.207, +3.955]"
+    ]
+   ],
+   "counter": "해상도가 아니라 신호 자체가 구별하지 못했다.",
+   "impact": "점수를 소수점까지 비교하지 않는다.",
+   "benchmark": "기존 장부, 비용 후",
+   "sample": "replay-v16, 155개 구간",
+   "principle": "점수를 몇 구간으로 묶으면 구간 안의 순위 정보가 버려진다. 그 순위에 정보가 있다면 되살렸을 때 성과가 좋아진다."
+  },
+  "alpha-evidence-sprint-v2": {
+   "title": "한국·미국 6~12개월 후보의 근거 판정",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "filings",
+    "earnings"
+   ],
+   "result": "ETF를 이긴다는 근거가 있는 후보는 한국 0건, 미국 0건이었다.",
+   "impact": "지지된 후보가 없다는 기록으로 보존한다.",
+   "principle": "후보가 많을수록 하나쯤은 우연히 좋아 보인다. 사전 등록, 다중검정, 비용을 모두 통과한 것만 근거로 인정한다.",
+   "counter": "미국은 효과가 없다고 확인된 것이 아니라 사라진 기업 자료가 없어 시험하지 못한 것이다.",
+   "benchmark": "KODEX 200과 SPY, 비용 차감. 비용 1·2·3배"
+  },
+  "alpha-inference-calibration": {
+   "title": "겹치는 수익률에서 신뢰구간을 바로잡는 방법",
+   "markets": [
+    "KR"
+   ],
+   "themes": [
+    "data"
+   ],
+   "question": "6개월 수익률을 매주 재면 신뢰구간이 얼마나 틀리는가",
+   "principle": "겹친 기간은 같은 수익을 여러 번 센다. 실제로 수익이 생긴 주에 한 번씩만 배정하면 의존성이 줄어든다.",
+   "sample": "합성 표본. 기존 투자 연구의 자기상관 구조 사용",
+   "benchmark": "명목 97.5% 구간",
+   "counter": "앞선 세 방법은 모두 기준을 통과하지 못했다. 방법을 바꿀 때마다 별도 사전등록으로 남겼다.",
+   "impact": "전향 기록의 성과 차이는 이 방법으로만 구간을 낸다.",
+   "papers": [
+    "kunsch-1989"
+   ]
+  },
+  "alpha-information-inventory": {
+   "title": "지금 가진 정보와 구할 수 있는 정보 목록",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "data"
+   ],
+   "result": "새 정보축은 있으나 바로 쓸 수 있는 원천은 없었다. 자료 구축이 먼저다.",
+   "counter": "수급·공매도·애널리스트 추정치는 접근이 막혀 있거나 유료다.",
+   "principle": "모형을 바꾸는 것보다 다른 정보를 넣는 편이 새 신호를 찾을 가능성이 크다. 그래서 무엇을 갖고 있는지부터 적는다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "alpha-mechanism-sprint-v1": {
+   "title": "한국 잠정실적은 새 정보인가 빠른 정보인가",
+   "markets": [
+    "KR"
+   ],
+   "themes": [
+    "earnings",
+    "filings"
+   ],
+   "question": "잠정실적 공시가 6~12개월 투자에 쓸 새 정보를 주는가",
+   "principle": "정식 보고서보다 먼저 나온 숫자를 먼저 쓰면 시점 이점이 있다.",
+   "benchmark": "수익률을 읽지 않음",
+   "result": "정식 보고서보다 중앙값 12거래일 앞서지만 숫자의 97.5%가 1% 이내로 같다. 새 정보가 아니라 빠른 정보다.",
+   "metrics": [
+    [
+     "잠정·정식 일치(매출)",
+     "97.5%"
+    ],
+    [
+     "앞선 기간",
+     "중앙값 12거래일"
+    ],
+    [
+     "4%p 차이 검출에 필요한 기간",
+     "11~34년"
+    ]
+   ],
+   "counter": "전향으로 검증하려면 11~34년이 필요하다.",
+   "impact": "6~12개월 종목선택 후보에서 제외."
+  },
+  "alpha-opportunity-model": {
+   "title": "기회 확률 모형 v1–v5",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "ai",
+    "data"
+   ],
+   "question": "공개 정보로 벤치마크를 이길 종목을 미리 가려낼 수 있는가",
+   "principle": "벤치마크를 하나의 선택지로 두고 그보다 나을 때만 기회로 인정한다.",
+   "benchmark": "지역 벤치마크, 비용 차감 순초과",
+   "result": "v4까지 자료 무결성 관문에서 멈췄고 v5는 21일·126일 모두 결론 유보였다.",
+   "metrics": [
+    [
+     "v5 21일",
+     "결론 유보"
+    ],
+    [
+     "v5 126일",
+     "결론 유보"
+    ],
+    [
+     "가격 이력이 없는 미국 퇴출 기업",
+     "212 / 324"
+    ]
+   ],
+   "counter": "미국 표본에는 실패하거나 인수된 기업이 한 곳도 없다. 살아남은 기업만으로 배운다.",
+   "impact": "모형 점수를 종목 선정에 쓰지 않는다. 미국 개별주 과거 성과의 생존편향 경고 근거.",
+   "papers": [
+    "gu-kelly-xiu-2020",
+    "feng-giglio-xiu-2020"
+   ]
+  },
+  "alpha-reliability": {
+   "title": "점수 차이가 없는 종목을 바꾸면 손해인가",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "cost",
+    "portfolio"
+   ],
+   "question": "기대수익이 같은 종목끼리의 교체가 성과를 깎는가",
+   "principle": "신호가 구별하지 못하는 두 종목을 바꾸면 비용과 우연만 남는다.",
+   "sample": "replay-v16, 재조정 145회",
+   "benchmark": "교체 전 종목의 21거래일 수익",
+   "result": "기대수익이 같은 교체는 평균 −2.601%였고 구별되는 교체는 +1.845%였다. 두 구간 모두 0을 포함한다.",
+   "metrics": [
+    [
+     "동점 교체(39건)",
+     "−2.601% [−5.510, +0.024]"
+    ],
+    [
+     "구별된 교체(92건)",
+     "+1.845% [−1.075, +5.005]"
+    ],
+    [
+     "동점으로 갈린 5위 경계",
+     "86.71%"
+    ]
+   ],
+   "counter": "동점 교체 손실 구간이 0을 아주 조금 포함한다. 확정된 손실은 아니다.",
+   "impact": "점수 차이가 작은 경계 종목 교체를 신호로 읽지 않는다."
+  },
+  "alpha-risk-separation": {
+   "title": "위험으로 나누지 않고 순위를 매기면",
+   "themes": [
+    "risk",
+    "portfolio"
+   ],
+   "question": "점수에서 하방 변동성 나눗셈을 빼면 더 좋은 종목이 뽑히는가",
+   "result": "더 위험한 종목이 뽑혔고 성과는 나아지지 않았다.",
+   "metrics": [
+    [
+     "효과",
+     "−0.902%p [−5.068, +3.210]"
+    ],
+    [
+     "최대낙폭",
+     "−25.2% → −29.0%"
+    ]
+   ],
+   "counter": "모멘텀과 퀄리티는 그대로인데 변동성만 커졌다. 같은 신호를 더 위험하게 산 셈이다.",
+   "impact": "위험 조정 순위를 유지한다.",
+   "benchmark": "기존 장부, 비용 후",
+   "sample": "replay-v16, 155개 구간",
+   "principle": "점수를 변동성으로 나누면 덜 흔들리는 기업이 앞선다. 나누지 않으면 기대수익만으로 고르게 된다."
+  },
+  "announcement-wait": {
+   "title": "실적 발표 때까지 ETF로 기다렸다가 사면",
+   "sectors": [],
+   "themes": [
+    "earnings",
+    "cost"
+   ],
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "principle": "실적 발표 직전에는 불확실성이 크다. 발표까지 ETF로 기다리면 나쁜 소식을 피할 수 있다.",
+   "counter": "발표 때 오르는 몫도 함께 놓친다. 한국 차이는 +0.02%p로 없는 것과 같다.",
+   "benchmark": "KODEX 200, 비용 차감. ETF와 종목의 매매 비용을 모두 반영"
+  },
+  "benchmark-alpha": {
+   "title": "벤치마크보다 앞선 이유의 분해",
+   "themes": [
+    "portfolio",
+    "risk"
+   ],
+   "result": "유일한 양의 초과수익 중 88%가 종목 선택이 아니라 저변동 복리 효과였다.",
+   "metrics": [
+    [
+     "초과수익",
+     "+0.340%p/년"
+    ],
+    [
+     "저변동 효과 몫",
+     "88%"
+    ]
+   ],
+   "impact": "승격 조건을 충족하지 못했다. 운영 판단은 지역 ETF 기본을 유지한다.",
+   "counter": "종목 선택만 떼어 보면 연 0.04%p에 그친다.",
+   "principle": "덜 흔들리는 장부는 평균 수익이 같아도 복리에서 앞선다. 이 몫을 빼야 종목 선택 능력이 보인다.",
+   "benchmark": "지역별로 맞춘 KODEX 200과 SPY. 비용 연 1.463%p"
+  },
+  "broad-alpha-screen-v1": {
+   "title": "배당 증액·희석 회피·자사주 소각 일괄 탐색",
+   "markets": [
+    "KR"
+   ],
+   "themes": [
+    "filings",
+    "value"
+   ],
+   "question": "기업 자본 사건 뒤 6~12개월 수익이 ETF보다 높은가",
+   "principle": "배당 증액은 경영진의 이익 자신감을, 증자는 고평가나 자금 부족을 드러낸다.",
+   "benchmark": "KODEX 200, 비용 1~3배",
+   "result": "배당 증액은 유망했지만 구간이 0을 포함한다. 증자·CB 결정 뒤 12개월은 부진해 매수 신호가 아니라 제외 규칙에 가깝다.",
+   "metrics": [
+    [
+     "배당 증액 6개월",
+     "+3.51%p (−0.84, +8.15)"
+    ],
+    [
+     "희석 뒤 12개월",
+     "−13.60%p (−24.82, −4.32)"
+    ],
+    [
+     "공급계약 매수 12개월",
+     "−5.78%p"
+    ]
+   ],
+   "counter": "배당 증액의 중앙값은 −3.2%다. 소수 종목이 평균을 만들었다.",
+   "impact": "모두 탐색 등급. 증자 공시는 재검토 사건으로 표시할 근거."
+  },
+  "c2-closure": {
+   "title": "고정 노출 C2 연구 종결",
+   "markets": [
+    "KR"
+   ],
+   "themes": [
+    "portfolio"
+   ],
+   "result": "추가 근거를 얻지 못해 연구를 끝냈다.",
+   "principle": "주식을 적게 담아 덜 떨어진 것과 좋은 종목을 고른 것은 다르다. 같은 비중의 ETF와 비교해야 선택 능력이 보인다.",
+   "counter": "선택 효과 연 +3.63%p의 구간이 −1.37~+8.62%p로 0을 포함한다. ETF보다 나아 보인 이유는 낮은 위험이었다.",
+   "benchmark": "같은 노출로 맞춘 KODEX 200과 현금, 비용 연 1.45%p"
+  },
+  "corporate-event-outcome-v1": {
+   "title": "자사주·배당 공시의 역사 성과 실행 준비",
+   "markets": [
+    "KR"
+   ],
+   "themes": [
+    "filings"
+   ],
+   "result": "필수 원천 8개 중 0개가 적격 판정을 받아 성과를 계산하지 않았다.",
+   "impact": "기업 사건은 다시 검토할 사건으로만 쓴다.",
+   "principle": "자사주를 없애면 남은 주식의 몫이 커지고, 경영진이 주가를 싸게 본다는 뜻일 수 있다.",
+   "counter": "사건이 특정 업종과 시기에 몰려 있다. 자사주 소각은 금융업이 35.7%라 정책이나 금융주 재평가와 구별하기 어렵다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "corporate-receipt-continuity-v1": {
+   "title": "전향 기록이 끊기지 않았는지 점검",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "data"
+   ],
+   "result": "놓친 기록 구간을 확인했다. 무인 기록기는 기본으로 꺼져 있다.",
+   "impact": "기록이 없는 기간을 0% 수익으로 채우지 않는 근거.",
+   "principle": "미래 성과로 규칙을 검증하려면 좋을 때만이 아니라 매번 빠짐없이 기록해야 한다.",
+   "counter": "빠진 기간은 소급해 채울 수 없다. 자동 기록기가 꺼져 있으면 같은 공백이 다시 생긴다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "cross-market-foundation-v1": {
+   "title": "KODEX 200 총수익 기준 만들기",
+   "markets": [
+    "KR"
+   ],
+   "themes": [
+    "data",
+    "cost"
+   ],
+   "result": "공식 순자산가치 5,918행과 분배금으로 총수익 기준을 만들 수 있음을 확인했다.",
+   "impact": "한국 비교 기준의 원천. 기존 가격 자료는 공식 총수익보다 연 2.2~2.7%p 높게 나온다.",
+   "principle": "배당을 뺀 지수와 배당을 받은 주식을 비교하면 종목 선택이 실제보다 좋아 보인다.",
+   "counter": "ETF 기준만 준비됐다. 한국 개별주의 배당과 상장폐지 대가는 아직 빠져 있어 양쪽을 같은 기준으로 비교할 수 없다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "drawdown-atlas": {
+   "title": "낙폭 이후 경로 지도",
+   "sectors": [],
+   "themes": [
+    "risk"
+   ],
+   "principle": "낙폭의 깊이와 속도, 안정화 여부가 이후 경로를 가른다는 가설",
+   "benchmark": "비용·배분 성과는 측정하지 않음",
+   "metrics": [
+    [
+     "표본",
+     "SPY 8,503세션"
+    ]
+   ],
+   "counter": "좋은 경로와 나쁜 경로가 두 약세장에 몰려 있다. 두 사건을 빼면 차이가 약해지거나 뒤집힌다.",
+   "impact": "낙폭에 기계적으로 반응하는 매도·재진입 규칙을 두지 않는다.",
+   "markets": [
+    "US"
+   ]
+  },
+  "drawdown-atlas-regime": {
+   "title": "낙폭 지도에서 두 약세장을 빼면",
+   "sectors": [],
+   "themes": [
+    "risk"
+   ],
+   "markets": [
+    "US"
+   ],
+   "principle": "서술한 관계가 일반적이라면 한두 사건을 빼도 남아야 한다.",
+   "counter": "2000년과 2007년에 시작한 약세장을 빼면 신용과 하락 속도의 차이가 약해지거나 뒤집힌다.",
+   "benchmark": "SPY의 같은 낙폭 깊이. 비용과 매매 규칙 없음"
+  },
+  "drawdown-atlas-robustness": {
+   "title": "낙폭 지도의 분류가 깊이보다 나은가",
+   "sectors": [],
+   "themes": [
+    "risk"
+   ],
+   "markets": [
+    "US"
+   ],
+   "principle": "같은 폭으로 떨어져도 신용이 안정적이면 회복이 빠르고 신용이 나쁘면 더 떨어진다는 생각이다.",
+   "counter": "두 번의 큰 약세장을 빼면 부호가 반대로 바뀐다. 신용이 더한 정보가 사실상 그 두 사건에서만 나왔다.",
+   "benchmark": "SPY의 같은 낙폭 깊이. 비용과 매매 규칙 없음"
+  },
+  "dynamic-breadth": {
+   "title": "확신 있는 만큼만 종목 수를 늘리면",
+   "themes": [
+    "portfolio"
+   ],
+   "question": "5종목 고정 대신 신호가 구별되는 만큼 3~10종목을 담으면 나은가",
+   "result": "종목 수는 줄고 낙폭은 얕아졌으나 초과수익은 개선되지 않았다.",
+   "metrics": [
+    [
+     "효과",
+     "−0.317%p [−2.133, +1.425]"
+    ],
+    [
+     "평균 종목 수",
+     "4.66 → 3.91"
+    ],
+    [
+     "최대낙폭",
+     "−25.2% → −21.3%"
+    ]
+   ],
+   "counter": "대부분 4번째 종목에서 이미 신호를 구별하지 못해 멈췄다.",
+   "impact": "5종목 규칙을 성과 근거로 정당화하지 않는다.",
+   "benchmark": "5종목 고정 장부, 비용 후",
+   "sample": "replay-v16, 155개 구간",
+   "principle": "확신이 뚜렷한 종목만 담고 구별되지 않는 종목은 빼면 약한 판단에 돈을 덜 쓰게 된다."
+  },
+  "earnings-v3-control": {
+   "title": "실적 기대 연구의 미국 입력 정정 대조",
+   "sectors": [],
+   "themes": [
+    "data",
+    "earnings"
+   ],
+   "principle": "입력 오류 하나가 여러 결론을 바꿀 수 있다. 고친 자료로 같은 계산을 해 봐야 결론이 버티는지 안다.",
+   "counter": "미국 결과는 사라진 기업 324곳 중 212곳의 가격이 없는 표본에 기대고 있다.",
+   "benchmark": "SPY. 고치기 전과 고친 뒤 입력을 비교"
+  },
+  "entry-selection-separation": {
+   "title": "진입 상태를 종목 선택이 아니라 비중에 쓰면",
+   "themes": [
+    "risk",
+    "portfolio"
+   ],
+   "question": "과열 상태는 살지 말지가 아니라 얼마나 살지를 정해야 하는가",
+   "result": "점추정은 좋아졌지만 구간이 0을 포함하고 현금 비중이 크게 늘었다.",
+   "metrics": [
+    [
+     "효과",
+     "+2.069%p [−1.881, +6.061]"
+    ],
+    [
+     "평균 현금",
+     "30.4% → 56.0%"
+    ]
+   ],
+   "counter": "현금이 절반을 넘어 변동성과 낙폭이 자동으로 줄었다.",
+   "impact": "보류. 진입 상태로 비중을 자동 조절하지 않는다.",
+   "benchmark": "기존 장부, 비용 후",
+   "sample": "replay-v16, 155개 구간",
+   "principle": "좋은 기업인지와 지금 사기 좋은 때인지는 다른 질문이다. 과열은 기업을 빼는 이유가 아니라 천천히 사는 이유일 수 있다."
+  },
+  "entry-state-role-etf-residual-v1": {
+   "title": "진입 상태가 나쁠 때 덜 사는 규칙",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "risk",
+    "portfolio"
+   ],
+   "question": "과열·눌림 같은 진입 상태로 비중을 조절하면 나은가",
+   "principle": "좋은 기업도 과열 때 사면 단기 손실을 볼 수 있다.",
+   "benchmark": "지역 ETF로 남은 자금 운용, 비용 후",
+   "counter": "순위와 비중 어느 쪽에 적용해도 신뢰할 만한 개선이 없었다.",
+   "impact": "진입 상태 때문에 매수를 미루지 않는다."
+  },
+  "etf-conditions": {
+   "title": "ETF 우위는 언제 생겼고 미리 알 수 있었나",
+   "markets": [
+    "US"
+   ],
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "momentum",
+    "macro",
+    "cost"
+   ],
+   "question": "QQQ·SPMO의 상대 우위가 특정 시기에 몰려 있는가",
+   "principle": "장기 평균은 몇 달의 극단적 상대수익에 좌우될 수 있다.",
+   "sample": "ETF 상장일~2026-11-30",
+   "benchmark": "SPY, QQQ, RSP, IJH",
+   "result": "QQQ의 27년 우위는 1999년 4~12월을 빼면 미미하다. 최상위 5개월을 빼면 여러 ETF의 상대부가 음수로 바뀐다.",
+   "metrics": [
+    [
+     "QQQ / SPY(1999-03~)",
+     "10.34% / 8.32%"
+    ],
+    [
+     "QQQ / SPY(2000-01~)",
+     "8.15% / 8.07%"
+    ],
+    [
+     "QQQ 상대부, 상위 5개월 제외",
+     "−28.3%"
+    ],
+    [
+     "SPMO / SPY(2017-11~)",
+     "17.43% / 14.03%"
+    ]
+   ],
+   "counter": "상장 뒤 살아남은 상품만 골랐다는 사실이 일반화에 불리하다.",
+   "impact": "시작일 하나를 고른 성과 비교를 근거로 쓰지 않는다. 적립과 일시금을 따로 본다.",
+   "papers": [
+    "barroso-santa-clara-2015"
+   ]
+  },
+  "evidence-first-v2": {
+   "title": "판단 전에 근거의 등급을 고정하는 절차",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "data",
+    "ai"
+   ],
+   "question": "종목 판단에 어떤 근거가 얼마나 확인됐는지를 파일과 화면에서 확인할 수 있는가",
+   "principle": "원천·공시일·가격 기준일이 확인되지 않은 분석은 결론과 무관하게 판단에 들어갈 수 없다.",
+   "counter": "절차의 품질을 잰 것이며 수익 개선을 보인 것은 아니다.",
+   "impact": "이 사이트가 기준일·공개시각·출처를 함께 보여 주는 원칙.",
+   "papers": [
+    "novy-marx-2015"
+   ],
+   "benchmark": "KODEX 200, SPY. 6·12개월 뒤 비용을 빼고 채울 예정"
+  },
+  "exp-c-recovery": {
+   "title": "C 규칙은 하락을 막는 대신 반등을 놓치는가",
+   "markets": [
+    "KR"
+   ],
+   "themes": [
+    "risk"
+   ],
+   "question": "위험 회피 규칙이 반등을 놓친 비용은 얼마인가",
+   "result": "일부는 방어하지만 회복 구간을 놓친다는 가설만 봉인했다. 후속 검증은 실행하지 않았다.",
+   "principle": "하락 때 주식을 줄이는 규칙은 반등 초기에도 비중이 낮다. 막은 손실보다 놓친 반등이 크면 손해다.",
+   "counter": "가설만 적어 두고 후속 검증은 하지 않았다. 한국 하락 사례는 8건뿐이다.",
+   "benchmark": "KODEX 200과 SPY. 비용 한국 연 0.37~0.48%p, 미국 0.09~0.11%p"
+  },
+  "expectation-gap-alpha-v1": {
+   "title": "싸 보이는 산업에 추가로 거는 규칙",
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "earnings",
+    "value"
+   ],
+   "principle": "경기순환 평균 이익보다 낮은 이익을 반영한 가격은 싸다는 가설",
+   "benchmark": "산업 모멘텀, 공식 KODEX 200",
+   "metrics": [
+    [
+     "기대 필터 추가 효과",
+     "연 −7.04%p [−26.1, +2.2]"
+    ],
+    [
+     "싸 보인 산업 12개월",
+     "−24.7%p (9건)"
+    ],
+    [
+     "비싸 보인 산업 12개월",
+     "−13.3%p (19건)"
+    ]
+   ],
+   "counter": "싸 보이는 산업이 비싸 보이는 산업보다 더 부진했다. 과거 평균은 구조적 과잉을 구별하지 못한다.",
+   "impact": "과거 평균 이익 대비 저평가만으로 비중을 늘리지 않는다.",
+   "investors": [
+    "marks",
+    "mauboussin"
+   ]
+  },
+  "expectation-gap-short-side": {
+   "title": "나쁜 신호를 숏이나 비중 축소로 쓰면",
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "earnings",
+    "risk"
+   ],
+   "principle": "좋은 신호로 돈을 벌 수 있다면 나쁜 신호로는 손실을 피할 수 있다. 이익이 꺾일 산업의 비중을 줄인다.",
+   "counter": "주가의 과거 평균만으로는 기대가 이미 낮아졌는지 구별하지 못한다. 세 신호의 구간이 모두 0을 포함하고 N3는 오히려 손실이었다.",
+   "benchmark": "현금과 비용 차감 KODEX 200. 공매도 비용 연 3% 가정"
+  },
+  "external-knowledge-v1": {
+   "title": "약한 신호를 비중으로 바꾸는 방법",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "portfolio",
+    "ai",
+    "momentum"
+   ],
+   "question": "외부 연구에서 우리가 쓰지 않은 지식은 무엇인가",
+   "principle": "기대 초과수익은 신호의 신뢰도(IC)만큼만 인정한다. IC가 0이면 벤치마크로 돌아간다.",
+   "sample": "논문 초록·공식 자료. 새 실증 없음",
+   "benchmark": "해당 없음",
+   "result": "내부 네 팩터의 순위 IC는 −0.022~+0.029로 모두 0을 포함한다. 비중 규칙보다 신호 자체가 먼저다.",
+   "metrics": [
+    [
+     "내부 팩터 IC(126일)",
+     "−0.022~+0.029"
+    ],
+    [
+     "5종목 장부 이론 IR",
+     "0.12"
+    ],
+    [
+     "50종목 장부 이론 IR",
+     "0.37"
+    ]
+   ],
+   "counter": "이론은 판단이 서로 독립이라고 가정한다. 실제 종목은 서로 묶여 있어 두 값 모두 상한이다.",
+   "impact": "5개 기업에 집중하는 모의안은 신호가 약하면 운의 비중이 크다는 경고로 읽는다.",
+   "papers": [
+    "clarke-2002",
+    "lewellen-2015",
+    "gu-kelly-xiu-2020"
+   ]
+  },
+  "four-factor-signal-attribution-audit": {
+   "title": "운영 점수의 네 팩터는 각각 유효한가",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "value",
+    "momentum",
+    "data"
+   ],
+   "question": "모멘텀·가치·퀄리티·저변동 각각이 6개월 뒤 상대수익 순서를 맞히는가",
+   "principle": "종합 점수가 약할 때 어느 재료가 약한지 따로 재야 한다.",
+   "sample": "399,547개 신호, 396,358개 성숙 결과, 2013–2026",
+   "benchmark": "지역 벤치마크 대비 126일 초과수익",
+   "result": "네 팩터 모두 유의하지 않았고 한국과 미국에서 부호가 엇갈렸다.",
+   "metrics": [
+    [
+     "모멘텀 IC",
+     "−0.0015 (p 0.92)"
+    ],
+    [
+     "가치 IC",
+     "−0.0056 (p 0.74)"
+    ],
+    [
+     "퀄리티 IC",
+     "−0.0223 (p 0.08)"
+    ],
+    [
+     "저변동 IC",
+     "+0.0286 (p 0.15)"
+    ]
+   ],
+   "counter": "한국 가치·퀄리티는 자료의 절반 이상이 비어 있어 약한 신호인지 결측인지 구분할 수 없다.",
+   "impact": "네 팩터 점수를 직접 매수 근거로 쓰지 않는다. 같은 자료로 가중치를 다시 맞추지 않는다.",
+   "papers": [
+    "hou-xue-zhang-2020",
+    "harvey-liu-zhu-2016",
+    "fama-french-2015"
+   ]
+  },
+  "fundamental-acceleration-discovery": {
+   "title": "이익 개선의 가속은 새 정보인가",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "earnings",
+    "value"
+   ],
+   "question": "최근 공시와 직전 공시의 차이가 이후 상대수익을 예측하는가",
+   "principle": "수준보다 변화의 방향이 덜 반영돼 있을 수 있다.",
+   "sample": "399,547개 신호, 공시 38,134건",
+   "benchmark": "지역 벤치마크 대비 126일 초과수익",
+   "result": "기존 퀄리티와는 다른 정보였지만 예측력은 0에 가까웠다.",
+   "metrics": [
+    [
+     "순위 IC",
+     "−0.0026"
+    ],
+    [
+     "퀄리티와의 상관",
+     "0.118"
+    ],
+    [
+     "한국 자료 충족률",
+     "13.76%"
+    ]
+   ],
+   "counter": "한국 자료 충족률이 13.76%라 한국에서는 사실상 시험하지 못했다.",
+   "impact": "이익 가속 조건을 점수에 추가하지 않는다."
+  },
+  "fundamental-expectation-gap-v1": {
+   "title": "한국 8개 기업의 현재 주가가 요구하는 이익",
+   "sectors": [
+    "semis",
+    "industrials",
+    "materials"
+   ],
+   "themes": [
+    "earnings",
+    "value"
+   ],
+   "principle": "주가에는 앞으로의 이익 기대가 들어 있다. 현재 가격이 요구하는 이익을 거꾸로 계산하고 실제로 가능한 이익과 비교한다.",
+   "counter": "한 시점의 기업 분석이며 수익 검증이 아니다. 최근 실적과 주가 하락을 본 뒤 시나리오를 만들었다.",
+   "benchmark": "해당 없음. 과거 성과를 검증하지 않았다."
+  },
+  "global-alpha-buffett-v1": {
+   "title": "장기 팩터 프리미엄과 버핏 성과의 원천",
+   "sectors": [],
+   "themes": [
+    "value",
+    "momentum"
+   ],
+   "principle": "장기 프리미엄은 싸고 우량하며 덜 위험한 자산을 오래 보유한 대가일 수 있다.",
+   "benchmark": "S&P 500 배당 포함(버크셔 공시 비교)",
+   "metrics": [
+    [
+     "버크셔 1965–2025 연복리",
+     "19.7%"
+    ],
+    [
+     "S&P 500 같은 기간",
+     "10.5%"
+    ],
+    [
+     "버크셔 알파(CAPM)",
+     "13.4% (t 4.01)"
+    ],
+    [
+     "저위험·퀄리티 통제 후",
+     "5.4% (t 1.55)"
+    ]
+   ],
+   "counter": "저위험·퀄리티 요인을 통제하면 버크셔 알파의 t값이 1.55로 떨어진다. 그 요인은 수십 년 뒤에 정의됐다.",
+   "impact": "장기 원리의 참고 자료다. 우리 정의와 다른 신호(저변동 등)는 같은 근거로 쓰지 않는다.",
+   "papers": [
+    "frazzini-kabiller-pedersen-2018",
+    "fama-french-2015",
+    "asness-frazzini-pedersen-2019",
+    "jensen-kelly-pedersen-2023"
+   ],
+   "investors": [
+    "buffett"
+   ]
+  },
+  "grand-synthesis-v1": {
+   "title": "지금까지의 연구를 투자 가능한 정책으로 합치면",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "sectors": [],
+   "themes": [
+    "portfolio",
+    "momentum",
+    "value",
+    "cost",
+    "risk"
+   ],
+   "question": "내부 연구와 외부 증거를 함께 놓고 지금 채택할 정책이 있는가",
+   "principle": "비용과 세금을 이기는 증거가 없으면 저비용 시장지수가 기본값이다.",
+   "sample": "기존 결과와 공개 문헌·상품 자료 종합. 새 역사 실험 없음",
+   "benchmark": "KODEX 200, SPY",
+   "result": "핵심은 저비용 시장지수로 유지한다. 미국 후보는 SPMO 20% 위성 하나, 한국 다요인은 전향 기록이 먼저다.",
+   "metrics": [
+    [
+     "미국 국면 정책 최대낙폭",
+     "−55% → −39~−40%"
+    ],
+    [
+     "그 대가",
+     "연 −0.8~−1.0%p"
+    ],
+    [
+     "한국 K4 비용 손익분기",
+     "연 5.06%p"
+    ],
+    [
+     "미국 대형 액티브 5년 열세 비율",
+     "88.96%"
+    ]
+   ],
+   "counter": "한국 다요인은 학술 근거가 가장 강하지만 실제로 살 수 있는 상품의 근거는 가장 약하다.",
+   "impact": "현재 운영 판단(한국 KODEX 200, 미국 SPY 기본)의 종합 근거다.",
+   "papers": [
+    "jensen-kelly-pedersen-2023",
+    "hou-xue-zhang-2020"
+   ]
+  },
+  "guru-decision-atlas-data-v1": {
+   "title": "기관 13F 원천 접근 점검",
+   "markets": [
+    "US"
+   ],
+   "themes": [
+    "filings",
+    "data"
+   ],
+   "result": "자동 실행 환경에서 SEC 접근이 거부돼 자료를 모으지 못했다.",
+   "impact": "기관 화면은 저장된 공시만 보여 주고 판단에 연결하지 않는다.",
+   "principle": "장기 성과가 좋은 투자자의 보유 변화에는 판단이 담겨 있다. 분기 보고서로 그 변화를 따라갈 수 있다.",
+   "counter": "보고서는 분기 말에서 최대 45일 뒤에 나오고 공매도와 현금은 보이지 않는다. 자동 환경에서는 원문도 받지 못했다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "historical-alpha-discovery-v1": {
+   "title": "한국 장중·운전자본 신호 탐색",
+   "markets": [
+    "KR"
+   ],
+   "themes": [
+    "value",
+    "data"
+   ],
+   "result": "지지된 신호가 없고 월 단위 투자 판단과 관련이 약했다.",
+   "principle": "장중에 꾸준히 오른 종목은 기관이 나눠 사는 중일 수 있고, 재고와 외상이 줄면 이익의 질이 좋다는 뜻이다.",
+   "counter": "거래 정지, 기업 분할, 우선주를 빼면 표본이 크게 준다. 밤사이 수익을 노린 장부의 하락 변동성은 24.88%로 ETF의 15.97%보다 컸다.",
+   "benchmark": "KODEX 200과 모멘텀 장부. 편도 11.5bp와 거래세"
+  },
+  "independent-audit-c2-marketc-v1": {
+   "title": "업종 현금흐름 신호의 검정력 점검과 독립 감사",
+   "markets": [
+    "KR"
+   ],
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "value",
+    "data"
+   ],
+   "result": "검정력이 부족해 결과를 계산하기 전에 중단했다.",
+   "principle": "현금흐름에 비해 싼 업종이 앞선다는 신호를 시험하기 전에, 지금 자료로 답을 낼 수 있는지부터 계산한다.",
+   "counter": "맞는 신호가 있어도 찾아낼 확률이 23%뿐이라 80% 기준에 크게 못 미쳤다. 신호가 없다는 뜻은 아니다.",
+   "benchmark": "KODEX 200. 비용 3배까지 점검"
+  },
+  "industry-capex-boom": {
+   "title": "설비투자 호황 뒤에 산업 수익이 낮아지나",
+   "sectors": [
+    "broad",
+    "semis"
+   ],
+   "themes": [
+    "earnings",
+    "macro"
+   ],
+   "principle": "호황에 경쟁사가 함께 증설하면 몇 년 뒤 공급이 넘쳐 이익과 수익이 낮아진다.",
+   "benchmark": "산업 모멘텀, 지역 ETF",
+   "counter": "등록 가설은 다중검정에서 지지되지 않았고 산업 모멘텀과 겹쳤다.",
+   "impact": "설비투자 과잉은 관찰 항목이다. 자동 축소 규칙이 아니다.",
+   "papers": [
+    "greenwood-hanson-2015",
+    "hoberg-phillips-2010"
+   ],
+   "markets": [
+    "KR",
+    "US"
+   ]
+  },
+  "industry-first-release": {
+   "title": "산업 수출 최초 공표치와 개정 규모",
+   "sectors": [
+    "semis",
+    "materials"
+   ],
+   "themes": [
+    "macro",
+    "data"
+   ],
+   "markets": [
+    "KR"
+   ],
+   "principle": "나중에 고쳐진 통계로 과거를 검증하면 당시 투자자가 몰랐던 숫자를 쓰는 셈이다. 처음 발표한 값이 필요하다.",
+   "counter": "반도체는 최대 0.2%만 고쳐졌지만 석유와 선박은 개정이 컸다. 산업마다 당시 값의 신뢰도가 다르다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "industry-information-transfer-v1": {
+   "title": "먼저 발표한 동업종 실적이 다음 기업을 알려주나",
+   "markets": [
+    "KR"
+   ],
+   "sectors": [
+    "financials",
+    "broad"
+   ],
+   "themes": [
+    "earnings",
+    "filings"
+   ],
+   "question": "같은 업종에서 일찍 발표한 기업의 실적이 늦은 기업의 실적을 예측하는가",
+   "principle": "같은 업종 기업은 수요와 원가를 공유하므로 먼저 나온 실적에 공통 정보가 있다.",
+   "sample": "KR 잠정실적 5,042개, 평가 1,987행 / 45분기(2015Q2–2026Q2)",
+   "benchmark": "시장 전체 조기 공시 모형. 투자수익 측정 안 함",
+   "result": "다음 실적 예측력은 좋아졌다. 6~12개월 투자 메커니즘은 아니라고 판정했다.",
+   "metrics": [
+    [
+     "표본 외 R²",
+     "0.348 → 0.369"
+    ],
+    [
+     "개선된 분기",
+     "62%"
+    ],
+    [
+     "정식 보고서보다 앞선 기간",
+     "중앙값 12거래일"
+    ]
+   ],
+   "counter": "개선의 대부분이 금융업에서 나왔다. 주가 수익은 측정하지 않았다.",
+   "impact": "조기 실적은 다시 확인할 사건으로 쓴다.",
+   "papers": [
+    "cohen-frazzini-2008"
+   ]
+  },
+  "industry-real-data-alpha": {
+   "title": "수출 속보와 재고로 산업 수익을 앞설 수 있나",
+   "sectors": [
+    "semis",
+    "broad"
+   ],
+   "themes": [
+    "macro",
+    "momentum"
+   ],
+   "markets": [
+    "KR"
+   ],
+   "principle": "수출과 재고는 기업 실적보다 먼저 공개된다. 시장이 이를 늦게 반영하면 산업 수익을 앞서 알 수 있다.",
+   "counter": "바닥에서는 주가가 수출보다 먼저 돌아 신호가 늦었다. 조업일수 보정 하나로 부호가 뒤집혔고 결과가 SK하이닉스에 몰렸다.",
+   "benchmark": "KODEX 200, 비용 차감. 비용 연 0.1%p"
+  },
+  "industry-supply-demand-phase6b": {
+   "title": "실제 수주·가이던스로 다시 본 여섯 사례",
+   "sectors": [
+    "semis",
+    "industrials",
+    "materials"
+   ],
+   "themes": [
+    "earnings",
+    "filings"
+   ],
+   "principle": "수주·가이던스·경쟁 설비 같은 실제 계약 정보는 회계 숫자보다 이익 방향을 먼저 알려 준다.",
+   "benchmark": "KODEX 200, SPY. 실제 투자 규칙 아님",
+   "metrics": [
+    [
+     "상태 변경의 방향 일치",
+     "4 / 4건"
+    ],
+    [
+     "범위가 좁아지고 실현 포함",
+     "2건"
+    ],
+    [
+     "롱 판단",
+     "0건"
+    ]
+   ],
+   "counter": "결과를 이미 아는 사례 6건이다. 이익 판단이 나아져도 매수 근거로 이어진 사례는 없었다.",
+   "impact": "기업 검토에서 계약 원문을 우선 확인하는 절차의 근거."
+  },
+  "industry-supply-demand-v1": {
+   "title": "수출·설비투자로 본 산업 수급 판단",
+   "sectors": [
+    "semis",
+    "industrials",
+    "materials"
+   ],
+   "themes": [
+    "earnings",
+    "macro"
+   ],
+   "principle": "수요가 공급보다 빨리 늘면 가격과 마진이 오르고, 설비가 몰려 늘면 몇 년 뒤 공급 과잉으로 마진이 떨어진다.",
+   "counter": "판단이 13건뿐이다. 수요 우위로 본 산업의 마진도 7번만 맞았고, 약세로 본 산업의 24개월 수익이 오히려 +35.5%였다.",
+   "benchmark": "KODEX 200. 공매도 비용은 사건 수준에서 빼지 않았다."
+  },
+  "integrated-decision-tool-v1": {
+   "title": "연구를 한 번의 투자 판단으로 연결하기",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "ai",
+    "portfolio",
+    "data"
+   ],
+   "question": "정량 발견부터 보유·교체 판단까지 한 경로로 기록할 수 있는가",
+   "principle": "같은 입력에 같은 판단이 나와야 나중에 성과를 평가할 수 있다.",
+   "sample": "PR 415건을 연구 단위로 정리",
+   "benchmark": "해당 없음",
+   "result": "근거가 충분하다고 판정한 개별 종목은 0개였다.",
+   "metrics": [
+    [
+     "논거 충분 종목",
+     "0개"
+    ],
+    [
+     "조건부",
+     "한국 8 · 미국 4"
+    ],
+    [
+     "실제 규칙에 연결된 연구",
+     "50 / 70"
+    ]
+   ],
+   "counter": "판단의 성과는 아직 한 건도 측정하지 못했다.",
+   "impact": "이 색인의 연구 단위와 정책 연결은 이 연구의 역할표를 재사용했다."
+  },
+  "investment-engine-01": {
+   "title": "Top 5 모의 원장과 시가총액 분모 점검",
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "value",
+    "data"
+   ],
+   "markets": [
+    "US"
+   ],
+   "question": "근사 Top 5를 자동으로 전향 기록할 수 있는가. 시가총액 분모를 바꾸면 명단이 달라지는가",
+   "principle": "해외 상장 예탁증권이나 미상장 의결권 주식이 있으면 거래소 주식 수와 회사 전체 주식 수가 다르다. 분모가 작으면 싸 보인다.",
+   "sample": "SEC 재무자료와 가격 2026-12-24 기준, 2026-12-27 수집",
+   "benchmark": "규칙 원형(거래소 주식 수)과 회사 전체 주식 수를 나란히 기록",
+   "result": "ASML은 회사 전체 주식의 22.8%만 분모로 써 3위였다. 전체 주식이면 25위로 내려가고 CRUS가 5위에 든다.",
+   "metrics": [
+    [
+     "ASML 순위(규칙 원형)",
+     "3위"
+    ],
+    [
+     "ASML 순위(회사 전체)",
+     "25위"
+    ],
+    [
+     "Top 10·20 교체",
+     "각 1종목"
+    ],
+    [
+     "월말 확정 기록",
+     "0건"
+    ]
+   ],
+   "counter": "두 분모 중 어느 쪽이 수익에 유리한지는 측정하지 않았다. 유리한 쪽을 고르지 않는다.",
+   "impact": "분기 화면에서 전사 분모는 비교용으로만 보인다. 첫 월말 기록 가능 구간은 2026-12-31 21:30~2027-01-04 13:30 UTC다."
+  },
+  "investment-opportunities-v1": {
+   "title": "한국·미국 기업 후보의 경제적 논거",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "sectors": [
+    "financials",
+    "consumer",
+    "semis"
+   ],
+   "themes": [
+    "value",
+    "earnings",
+    "ai"
+   ],
+   "question": "지금 새 자본을 배정할 근거가 있는 기업은 어디인가",
+   "principle": "주주에게 실제로 돌아오는 현금과 가격이 요구하는 이익을 비교한다.",
+   "sample": "2026년 12월 시점 판단 기록. 과거 검증 없음",
+   "benchmark": "KODEX 200, SPY",
+   "result": "한국 은행지주·기아, 미국 SPMO만 유력 후보로 올렸다. 나머지는 추가 확인·보류·회피다.",
+   "counter": "여러 근거가 2차 보도에 기대고 있고 성과 기록이 없다.",
+   "impact": "판단 기록으로 보존. 분기 모의안의 종목 선정에는 들어가지 않는다."
+  },
+  "kr-accounting-coverage": {
+   "title": "한국 재무자료는 얼마나 비어 있나",
+   "markets": [
+    "KR"
+   ],
+   "themes": [
+    "data",
+    "filings"
+   ],
+   "result": "상위 120 표본에 든 260개 종목 중 126개만 공시 재무자료가 있었다. 수리한 저장소를 별도로 만들었다.",
+   "metrics": [
+    [
+     "재무자료 보유",
+     "126 / 260"
+    ]
+   ],
+   "impact": "한국 가치·퀄리티 신호가 약한 이유가 결측일 수 있음을 함께 표시한다.",
+   "principle": "재무자료가 있는 기업만 고르면 큰 기업과 공시를 잘하는 기업에 치우친다. 비어 있는 이유를 알아야 신호와 구별할 수 있다.",
+   "counter": "260곳 중 126곳만 자료가 있었고 2016년은 비교할 전년 분기가 거의 없다. 원문 60건 대조도 통과하지 못했다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "kr-alpha-atlas": {
+   "title": "한국 정보 지도와 마지막 역사 평가 계획",
+   "markets": [
+    "KR"
+   ],
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "data",
+    "value",
+    "filings"
+   ],
+   "question": "지금 구할 수 있는 한국 정보 106개 가운데 아직 재지 않은 것은 무엇인가",
+   "principle": "같은 역사를 계속 뒤지면 우연을 찾게 된다. 남은 후보를 한 번에 등록하고 끝낸다.",
+   "sample": "PIT 상위 120, 주간 714회(2013-01~2026-09)",
+   "benchmark": "069500.KS",
+   "metrics": [
+    [
+     "등록 특성",
+     "106개"
+    ],
+    [
+     "평가 후보",
+     "38개"
+    ],
+    [
+     "등록 비교",
+     "73개"
+    ]
+   ],
+   "counter": "외국인·기관 수급과 공매도는 원천 접근이 막혀 있어 가장 다른 정보가 빠졌다.",
+   "impact": "한국 역사 탐색을 추가로 열지 않는다."
+  },
+  "kr-alpha-attribution-v1": {
+   "title": "한국 후보 성과를 업종 배분과 기업 선택으로 분해",
+   "sectors": [
+    "semis",
+    "broad"
+   ],
+   "themes": [
+    "value",
+    "portfolio"
+   ],
+   "principle": "업종과 규모 노출을 맞춘 대조군과 비교해야 기업을 고른 능력이 보인다.",
+   "benchmark": "두 반도체 비중·업종·규모를 맞춘 대조군, 공식 KODEX 200 총수익",
+   "metrics": [
+    [
+     "OCF/P 초과(노출 통제 후)",
+     "−0.20%p"
+    ],
+    [
+     "업종 배분 몫",
+     "+3.35%p [+0.2, +6.7]"
+    ],
+    [
+     "B5 초과",
+     "+3.64%p"
+    ],
+    [
+     "B5 2025년 이전",
+     "−0.21%p"
+    ]
+   ],
+   "counter": "노출을 통제하면 현금흐름 가치 신호의 기업 선택 몫이 −0.20%p로 사라진다.",
+   "impact": "개별 기업 선택력을 주장하지 않는다. 산업 비중을 결과와 함께 본다.",
+   "papers": [
+    "moskowitz-grinblatt-1999"
+   ]
+  },
+  "kr-alpha-discovery-tournament-v1": {
+   "title": "한국 예측 모형 선발 과정 자체를 검증하면",
+   "markets": [
+    "KR"
+   ],
+   "themes": [
+    "ai",
+    "data"
+   ],
+   "question": "해마다 과거 정보만으로 모형을 고르는 절차가 KODEX 200을 이기는가",
+   "principle": "최고 모형이 아니라 고르는 과정을 평가해야 사후 선택을 막을 수 있다.",
+   "sample": "120개 구성, 2018–2026",
+   "benchmark": "069500.KS, 비용 0.9% 왕복",
+   "result": "보유 종목이 상장폐지되면서 대가를 확인하지 못해 경로 7개 중 4개가 미완성이다. 성과는 평가하지 않았다.",
+   "metrics": [
+    [
+     "미완성 경로",
+     "4 / 7"
+    ],
+    [
+     "원인",
+     "우리은행·오렌지라이프 합병 대가 미확인"
+    ]
+   ],
+   "counter": "성과를 평가하지 못했으므로 모형이 나쁘다는 증거도 아니다.",
+   "impact": "승격 대상 아님. 상장폐지 대가 원천이 없으면 한국 개별주 역사 검증을 완료로 부르지 않는다.",
+   "papers": [
+    "bailey-2013"
+   ]
+  },
+  "kr-alpha-mechanism-decomposition": {
+   "title": "한국 초과수익은 업종 배분인가 업종 내 선택인가",
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "portfolio",
+    "momentum"
+   ],
+   "principle": "업종을 잘 골랐는지와 업종 안에서 기업을 잘 골랐는지는 다른 능력이다. 나눠야 무엇을 유지할지 정할 수 있다.",
+   "counter": "선택 효과가 해마다 크게 달랐다. 2020년에는 −16~−26%, 2021년에는 +28~+38%였고 업종 효과는 방산·전기전자 시기에 몰렸다.",
+   "benchmark": "KODEX 200, 비용 차감. 비용 0과 실제 비용을 따로 계산"
+  },
+  "kr-disclosure-waiting-rules": {
+   "title": "공시 확인과 0종목 ETF 대기 규칙",
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "filings",
+    "portfolio"
+   ],
+   "principle": "공시로 확인될 때까지 ETF로 기다리면 잘못 고르는 일을 줄이면서 시장 상승은 따라갈 수 있다.",
+   "counter": "기다리는 동안 놓치는 상승과 갈아타는 비용이 있다. 뒤 구간에서는 기존 규칙과의 차이가 0과 구별되지 않았다.",
+   "benchmark": "KODEX 200, 비용 차감"
+  },
+  "kr-factor-anatomy": {
+   "title": "한국 11개 특성의 수익 지도",
+   "markets": [
+    "KR"
+   ],
+   "themes": [
+    "value",
+    "momentum"
+   ],
+   "result": "특성별 관계를 서술했다. 우열이나 통과 여부를 매기지 않았다.",
+   "counter": "배당 자료가 불완전해 고배당 업종의 수익을 믿기 어렵다.",
+   "impact": "가설을 만드는 자료일 뿐 검증 근거가 아니다.",
+   "principle": "싼 주식, 오른 주식, 덜 흔들리는 주식의 초과수익은 투자자의 과잉반응이나 위험 회피에서 나온다고 설명한다. 한국에서도 그런 관계가 있는지 본다.",
+   "benchmark": "KODEX 200. 분배금 일부만 반영하고 비용은 빼지 않았다."
+  },
+  "kr-industry-economic-alpha-v1": {
+   "title": "업종 현금흐름 배분은 독립 정책이 되는가",
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "value",
+    "momentum"
+   ],
+   "principle": "현금을 많이 버는 업종에 비중을 옮기면 기업 하나를 고르지 않아도 가치 프리미엄을 얻는다는 가설",
+   "benchmark": "시장 비중, 사전 고정 배분, 공식 KODEX 200",
+   "metrics": [
+    [
+     "통과한 규칙",
+     "0 / 7"
+    ],
+    [
+     "사전 고정 대비",
+     "+3.02%p [+0.4, +7.9]"
+    ],
+    [
+     "2025년 이후",
+     "−8.79%p"
+    ]
+   ],
+   "counter": "시작 월을 한 달만 바꿔도 모든 규칙이 탈락했다.",
+   "impact": "업종 자동 배분 규칙을 두지 않는다.",
+   "papers": [
+    "moskowitz-grinblatt-1999"
+   ]
+  },
+  "kr-industry-inflection-v1": {
+   "title": "산업 전환점을 실적으로 먼저 찾을 수 있나",
+   "sectors": [
+    "semis",
+    "industrials"
+   ],
+   "themes": [
+    "earnings",
+    "momentum"
+   ],
+   "principle": "산업 이익이 돌아서면 관련 기업 주가가 뒤따른다는 가설",
+   "benchmark": "공식 KODEX 200, 산업 모멘텀",
+   "metrics": [
+    [
+     "가격의 실적 선행",
+     "3~7개월"
+    ],
+    [
+     "미반영 전환 12개월",
+     "−15.3%p [−26.0, −4.2]"
+    ],
+    [
+     "적중률",
+     "30% (30건)"
+    ]
+   ],
+   "counter": "가격이 공개 실적보다 3~7개월 먼저 움직였다. 실적이 확인된 뒤 사면 늦었다.",
+   "impact": "공개 실적의 전환을 매수 신호로 쓰지 않는다.",
+   "papers": [
+    "cohen-frazzini-2008"
+   ]
+  },
+  "kr-industry-stock-anatomy": {
+   "title": "한국 산업 상태와 업종 안 종목의 관계",
+   "markets": [
+    "KR"
+   ],
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "momentum",
+    "value"
+   ],
+   "result": "업종 안에서 기업을 고르는 관계보다 산업 단위의 관계가 더 뚜렷했다.",
+   "counter": "이미 본 역사를 서술한 지도다. 검증이 아니다.",
+   "impact": "기업 순위보다 산업의 수급·가격을 먼저 본다.",
+   "principle": "산업의 수요와 가격은 그 안의 기업에 함께 영향을 준다. 산업을 고르는 일이 기업을 고르는 일보다 중요할 수 있다.",
+   "benchmark": "KODEX 200. 분배금 일부만 반영하고 비용은 빼지 않았다."
+  },
+  "kr-integrated-alpha-portfolio-v1": {
+   "title": "한국 업종·종목·시장 층을 합친 포트폴리오",
+   "markets": [
+    "KR"
+   ],
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "portfolio",
+    "risk",
+    "momentum"
+   ],
+   "question": "종목 점수에 업종 선택과 시장 위험 조절을 더하면 KODEX 200을 이기는가",
+   "principle": "업종 방향이 종목 선택보다 큰 성과 요인일 수 있다.",
+   "sample": "2017–2026-09-14, 최대 5종목",
+   "benchmark": "069500.KS, 비용 후",
+   "result": "업종 층을 더한 장부(D)는 연 15.01%로 수동 보유 20.24%에 뒤졌고 우위는 2025년 이후에만 나왔다.",
+   "metrics": [
+    [
+     "업종+종목 장부 연복리",
+     "15.01%"
+    ],
+    [
+     "069500.KS",
+     "20.24%"
+    ],
+    [
+     "최대낙폭",
+     "−57.86% 대 −40.69%"
+    ],
+    [
+     "2025년 이후 기여",
+     "98.2%"
+    ]
+   ],
+   "counter": "2017–2024년에는 업종을 더한 장부가 종목만 고른 장부보다 못했다. 전기·전자 한 업종이 이익의 59.5%였다.",
+   "impact": "한국 업종 집중 장부를 채택하지 않는다."
+  },
+  "kr-investable-alpha-construction-v1": {
+   "title": "같은 신호, 다른 비중 구조가 만드는 성과 차이",
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "value",
+    "portfolio",
+    "momentum"
+   ],
+   "principle": "신호가 같아도 동일가중이면 작은 기업에, 시총가중이면 대형주에 돈이 몰린다. 비중 구조가 신호보다 성과를 더 좌우할 수 있다.",
+   "benchmark": "KODEX 200, 비용 후",
+   "metrics": [
+    [
+     "모집단 동일가중 − 시총가중",
+     "−5.1%p"
+    ],
+    [
+     "B5 − KODEX 200",
+     "+4.6%p"
+    ],
+    [
+     "B5 2025년 이전",
+     "+0.7%p/년"
+    ],
+    [
+     "B5 반도체 평균 비중",
+     "59%"
+    ]
+   ],
+   "counter": "통과한 구성은 모두 시총가중 계열이고 반도체 평균 비중이 59%였다. 2025년 이전 이득은 연 0.7%p뿐이다.",
+   "impact": "비중 구조를 신호와 분리해 평가한다는 원칙의 근거. 채택된 구성은 없다.",
+   "papers": [
+    "novy-marx-velikov-2016"
+   ]
+  },
+  "kr-market-risk-model-v1": {
+   "title": "한국 시장 위험에 따라 주식 비중을 줄이면",
+   "markets": [
+    "KR"
+   ],
+   "themes": [
+    "risk",
+    "macro"
+   ],
+   "question": "변동성·금리 신호로 주식 비중을 100·70·40%로 조절하면 나은가",
+   "principle": "변동성이 빠르게 커질 때 노출을 줄이면 큰 낙폭을 피할 수 있다.",
+   "benchmark": "기존 규칙 C0, 상시 보유",
+   "result": "낙폭은 줄었지만 수익도 줄었다. 어느 규칙도 지명하지 않았다.",
+   "counter": "어느 규칙도 수익과 낙폭을 함께 개선하지 못했다.",
+   "impact": "시장 경보로 비중을 기계적으로 줄이지 않는다.",
+   "papers": [
+    "moreira-muir-2016"
+   ]
+  },
+  "kr-model-overlay-portfolio-v1": {
+   "title": "한국 머신러닝 점수에 시장 조절을 더하면",
+   "markets": [
+    "KR"
+   ],
+   "themes": [
+    "ai",
+    "risk"
+   ],
+   "result": "개발 단계에서 탈락했다.",
+   "impact": "머신러닝 점수를 종목 발견에 쓰지 않는다.",
+   "principle": "여러 특성의 조합은 사람이 정한 가중치보다 기계가 잘 찾을 수 있고, 시장이 위험할 때 비중을 줄이면 낙폭이 준다는 생각이다.",
+   "counter": "같은 한국 자료를 이미 여러 번 본 뒤에 만든 모형이다. 등록한 개발 기준조차 넘지 못했다.",
+   "benchmark": "KODEX 200, 비용 차감"
+  },
+  "kr-s2-rank-ladder": {
+   "title": "종목을 하나씩 더할 때 순증분이 남는가",
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "portfolio",
+    "momentum"
+   ],
+   "principle": "신호가 강한 종목부터 담으면 처음 몇 종목의 기여가 가장 크고 뒤로 갈수록 줄어야 한다.",
+   "counter": "1~4번째 종목의 기여가 음수였다. 유일하게 좋았던 5번째는 기여의 약 79%가 삼성전자와 SK하이닉스에서 나왔다.",
+   "benchmark": "KODEX 200, 비용 차감"
+  },
+  "kr-s2-single-slot": {
+   "title": "한 자리만 바꿔 본 순위 선택의 가치",
+   "sectors": [],
+   "themes": [
+    "momentum",
+    "portfolio"
+   ],
+   "principle": "상위 종목이 정말 더 좋다면 한 자리만 비슷한 크기의 다른 기업으로 바꿨을 때 성과가 나빠져야 한다.",
+   "counter": "1~4위 어느 자리도 비슷한 규모의 다른 기업보다 낫다는 근거가 없었다. 이미 여러 번 본 과거 표본이다.",
+   "benchmark": "KODEX 200, 비용 차감. 시총 절반~2배인 기업과 비교"
+  },
+  "kr-structural-edge-v1": {
+   "title": "한국 제도에서 생기는 이익: 공모주와 우선주",
+   "markets": [
+    "KR"
+   ],
+   "sectors": [],
+   "themes": [
+    "filings",
+    "cost"
+   ],
+   "question": "공모주 균등배정과 우선주 괴리는 비용 뒤에도 남는 이익인가",
+   "principle": "배정 제도와 거래 제약이 만든 가격 차이는 경쟁으로 바로 사라지지 않을 수 있다.",
+   "sample": "스팩 제외 공모주 442건(2021-01~2026-12), 상장일 가격 측정 325건",
+   "benchmark": "수수료·거래세 반영 후 원화 손익, 우선주는 50:50 보유",
+   "result": "균등배정 10주 청약 뒤 상장일 매도만 사전 조건 7개를 모두 채웠다. 나머지 셋은 지지되지 않았다.",
+   "metrics": [
+    [
+     "균등배정 1인당",
+     "연 +96만원 [+61만, +135만]"
+    ],
+    [
+     "비례배정 1억원",
+     "연 +3.3%p [−1.6, +10.3]"
+    ],
+    [
+     "우선주 괴리 매매",
+     "연 −1.3%p"
+    ],
+    [
+     "건당 중앙값",
+     "7,625원"
+    ]
+   ],
+   "counter": "한 사람이 한 번만 받는 고정 금액이다. 자산이 커져도 늘지 않으므로 포트폴리오 수익률을 높이는 알파가 아니다.",
+   "impact": "후보로만 보존한다. 분기 모의안과 무관하다."
+  },
+  "kr-terminations": {
+   "title": "상장폐지된 한국 22개 종목의 대가 추적",
+   "markets": [
+    "KR"
+   ],
+   "themes": [
+    "data",
+    "filings"
+   ],
+   "question": "합병·주식교환으로 사라진 종목의 주주가 실제로 받은 대가를 확인할 수 있는가",
+   "result": "22개 모두 공시 원문은 모았지만 종료 유형과 대가를 확정하지 못했다.",
+   "counter": "야후 가격 자료는 상장폐지 종목의 배당을 한 건도 제공하지 않는다.",
+   "impact": "상장폐지 종목이 들어간 한국 역사 경로를 완료로 표시하지 않는다.",
+   "principle": "상장폐지 때 주주가 받은 돈을 모르면 그 종목을 들고 있던 전략의 손익을 계산할 수 없다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "kr-us-exposure-preserving": {
+   "title": "같은 시장 노출을 유지한 채 종목만 바꾸면",
+   "sectors": [],
+   "themes": [
+    "cost",
+    "portfolio"
+   ],
+   "principle": "주식 비중을 바꾸지 않고 종목만 바꾸면 시장 방향이 아니라 고르는 능력만 남는다.",
+   "counter": "6개월 주 가설 44개 중 6개는 측정하지 못했다. 양의 결과 상당 부분은 신호가 아니라 비교용 복제 장부의 집중에서 왔다.",
+   "benchmark": "KODEX 200과 SPY, 비용 차감. 주식 20%를 교체하는 비교"
+  },
+  "kr-us-replica-filter": {
+   "title": "SPY 복제 차이의 정체와 사업 확인 필터",
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "filings",
+    "data"
+   ],
+   "principle": "지수를 복제한 장부가 지수와 다르게 움직이면 그 차이를 종목 선택 능력으로 착각할 수 있다. 먼저 차이의 원인을 나눠야 한다.",
+   "counter": "미국 차이의 64%(6개월)와 80%(12개월)가 시총 근사와 집중에서 나왔고, 엔비디아를 빼면 우위가 0과 구별되지 않는다. 워터스의 시총 오류도 섞여 있었다.",
+   "benchmark": "KODEX 200과 SPY, 비용 차감"
+  },
+  "kr-us-strategy-batch": {
+   "title": "한국·미국 전략 41개와 넓은 후보 115개 일괄 검증",
+   "sectors": [],
+   "themes": [
+    "portfolio",
+    "momentum"
+   ],
+   "principle": "많은 전략을 같은 조건으로 한꺼번에 비교하면 우연히 좋아 보이는 규칙을 가려낼 수 있다.",
+   "counter": "선택력 검정 19개는 비교할 표본이 부족해 측정하지 못했다. 효과가 없다는 증거와 다르다.",
+   "benchmark": "KODEX 200과 SPY, 비용 차감. 각 규칙을 같은 날짜 ETF와 비교"
+  },
+  "kr-vmp-model-portfolio-v1": {
+   "title": "한국 가치·모멘텀·수익성 165종목 모델",
+   "markets": [
+    "KR"
+   ],
+   "sectors": [
+    "semis",
+    "financials"
+   ],
+   "themes": [
+    "value",
+    "momentum",
+    "portfolio"
+   ],
+   "question": "학술 정의 그대로의 한국 다요인 포트폴리오를 실제로 살 수 있는가",
+   "principle": "가치·모멘텀·수익성은 서로 다른 때에 보상받아 함께 담으면 흔들림이 줄어든다.",
+   "sample": "신호일 2026-12-01, KOSPI 상위 300. 학술 K4는 1995년 이후",
+   "benchmark": "KODEX 200, 학술 시장 포트폴리오",
+   "result": "1억원이면 157종목으로 복제된다. 실제 구현 수익률은 아직 없다.",
+   "metrics": [
+    [
+     "학술 K4 초과(1995~)",
+     "+5.34%p"
+    ],
+    [
+     "학술 K4 초과(2013~)",
+     "+2.60%p (t 2.63)"
+    ],
+    [
+     "삼성전자·SK하이닉스 비중",
+     "10.9% 대 KODEX 50.3%"
+    ],
+    [
+     "월평균 회전율(편도)",
+     "12.8%"
+    ]
+   ],
+   "counter": "KODEX 200과의 가장 큰 차이는 팩터가 아니라 두 반도체 기업 비중이다. 대형주 주도장에서 오래 뒤질 수 있다.",
+   "impact": "전향 기록 뒤 소액 검토 대상. 운영 판단은 KODEX 200 기본 유지.",
+   "papers": [
+    "fama-french-2015",
+    "jensen-kelly-pedersen-2023",
+    "asness-frazzini-pedersen-2019"
+   ]
+  },
+  "lowvol-alpha-separation": {
+   "title": "저변동 팩터를 빼면 성장주를 더 잘 잡나",
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "value",
+    "risk"
+   ],
+   "question": "저변동 팩터가 기술주 상승을 놓치게 하는가",
+   "result": "기술주와 고변동주는 늘었지만 성과는 나빠졌다.",
+   "metrics": [
+    [
+     "제거 효과",
+     "−2.909%p [−9.194, +3.417]"
+    ],
+    [
+     "기술 비중",
+     "4.57% → 7.89%"
+    ],
+    [
+     "최대낙폭",
+     "−27.7% → −31.7%"
+    ]
+   ],
+   "counter": "예상한 구성 변화가 그대로 일어났는데도 졌다. 문제는 저변동 팩터가 아니었다.",
+   "impact": "저변동 팩터를 유지한다.",
+   "benchmark": "네 팩터 장부, 비용 후",
+   "sample": "replay-v16, 2013–2026",
+   "principle": "덜 흔들리는 주식을 선호하면 하락은 줄지만 빠르게 크는 기술주를 놓칠 수 있다."
+  },
+  "m3-backlog-v1": {
+   "title": "수주잔고로 앞으로의 출하액을 맞힐 수 있나",
+   "markets": [
+    "US"
+   ],
+   "sectors": [
+    "industrials"
+   ],
+   "themes": [
+    "earnings",
+    "macro"
+   ],
+   "result": "실제 수주잔고를 넣어도 다음 석 달 출하액 예측이 나아지지 않았다.",
+   "impact": "수주잔고만으로 이익 지속을 주장하지 않는다. 선가·원가·인식 시점을 함께 본다.",
+   "principle": "받아 둔 주문은 앞으로의 매출이 된다. 주문이 쌓인 산업은 다음 석 달의 출하도 늘 것으로 봤다.",
+   "counter": "출하액은 금액이라 가격 변화가 섞여 있다. 이익과 주가는 시험하지 않았으므로 주문이 투자에 쓸모없다는 뜻은 아니다.",
+   "benchmark": "직전 석 달 출하 증가율이 이어진다고 본 예측. 미국 6개 산업, 66개 분기"
+  },
+  "macro-liquidity-ntfs-20261215": {
+   "title": "단기 선도금리차와 레포 유동성",
+   "markets": [
+    "US"
+   ],
+   "themes": [
+    "macro"
+   ],
+   "question": "장기 금리차 대신 단기 선도금리차와 준비금 여건을 보면 더 이른 경고가 되는가",
+   "principle": "시장이 예상하는 정책금리 경로는 침체 확률을 압축한다. 준비금 부족은 단기 자금시장 스트레스로 먼저 나타난다.",
+   "sample": "2026-11-30~12-04 곡선 복원과 외부 문헌 역사 성과",
+   "benchmark": "장기 금리차. 투자 비용 비교는 하지 않음",
+   "result": "단기 선도금리차는 양수, 유동성 대 GDP는 약 9.05%였다. 문헌의 하방 위험 감소 증거는 있으나 발표 뒤 재현은 확인하지 못했다.",
+   "metrics": [
+    [
+     "유동성 / GDP",
+     "약 9.05%"
+    ],
+    [
+     "독립 투자성과",
+     "미수행"
+    ]
+   ],
+   "counter": "실시간 투자성과를 직접 계산하지 않았다. 문헌의 우위가 발표 뒤에도 남았는지 알 수 없다.",
+   "impact": "시장 화면의 참고 지표 후보. 자동 판단에 연결하지 않는다.",
+   "papers": [
+    "engstrom-sharpe-2019"
+   ]
+  },
+  "macro-returns-20261215": {
+   "title": "금리곡선으로 주식을 피하면 돈이 더 남았나",
+   "markets": [
+    "US"
+   ],
+   "themes": [
+    "macro",
+    "risk",
+    "cost"
+   ],
+   "question": "침체 예측에 쓰이는 금리곡선 신호가 SPY 보유를 이기는가",
+   "principle": "정책금리 인하 기대가 커지는 구간은 침체 위험과 겹친다.",
+   "sample": "2007년 6월~2025년 12월, 223개월",
+   "benchmark": "SPY, 같은 평균 노출, 같은 순변동성. 세금 가정 반영",
+   "result": "두 규칙 모두 순복리에서 SPY를 앞서지 못했다. 낙폭은 줄였지만 반등 시점을 알려주지 못했다.",
+   "metrics": [
+    [
+     "SPY 순 연복리 / 월말 낙폭",
+     "10.10% / −51.0%"
+    ],
+    [
+     "금리곡선 이력 규칙",
+     "7.89% / −24.9%"
+    ],
+    [
+     "침체확률 규칙",
+     "8.46% / −49.4%"
+    ],
+    [
+     "추세·변동성 규칙",
+     "9.36% / −44.5%"
+    ]
+   ],
+   "counter": "같은 위험 기준으로 비교하면 개선이 연 0.11%p에 그치고 2026년 10월까지 늘리면 순서가 바뀐다.",
+   "impact": "금리곡선은 위험 점검 자료다. 매수·매도 규칙으로 연결하지 않는다.",
+   "papers": [
+    "engstrom-sharpe-2019",
+    "moreira-muir-2016"
+   ]
+  },
+  "market-causal-transmission-v1": {
+   "title": "통화정책 충격이 주가와 배분에 전달되는 경로",
+   "sectors": [],
+   "themes": [
+    "macro",
+    "risk"
+   ],
+   "markets": [
+    "US"
+   ],
+   "principle": "예상 밖의 금리 결정은 할인율과 경기 기대를 바꿔 주가에 전달된다. 비싸고 신용이 약한 시장일수록 충격이 클 것으로 봤다.",
+   "counter": "시장은 충격이 난 그 달에 이미 반영했다. 밸류·이익·신용 변수를 더할수록 표본 밖 예측이 나빠졌고, 가장 취약한 조합은 훈련 기간에 4개월뿐이었다.",
+   "benchmark": "미국 시장지수와 무위험 수익, 편도 2bp"
+  },
+  "market-expectations-long-return-v1": {
+   "title": "시장의 기대가 틀릴 때 장기 수익이 생기는가",
+   "markets": [
+    "US"
+   ],
+   "sectors": [
+    "semis",
+    "consumer"
+   ],
+   "themes": [
+    "earnings",
+    "value"
+   ],
+   "question": "이익 회복·구조적 가속·장기 재투자처럼 기대가 틀린 기업을 고르는 원리가 장기 초과수익으로 이어지는가",
+   "principle": "주가가 요구하는 이익보다 실제 현금 창출이 크면 가격이 뒤따른다.",
+   "sample": "미국 300개 기업·연도 중 가격 연결 202건, 10-K 71건 대조",
+   "benchmark": "SPY·QQQ·SPMO, 비용 후",
+   "result": "이익 개선 기업군을 매년 다시 고른 장부가 SPY보다 뒤졌다. 기업 판단이 맞아도 주가 수익으로 이어지지 않았다.",
+   "metrics": [
+    [
+     "개선 기업군 연복리",
+     "14.09%"
+    ],
+    [
+     "SPY / QQQ / SPMO",
+     "15.55% / 21.86% / 20.68%"
+    ],
+    [
+     "차년 영업이익 증가율",
+     "55% 대 65%"
+    ],
+    [
+     "36개월 재선정 − SPY",
+     "−5.04%p"
+    ]
+   ],
+   "counter": "매출과 마진이 함께 좋아진 기업군의 다음 해 이익 증가 비율이 매출만 늘어난 비교군보다 낮았다.",
+   "impact": "같은 역사에서 규칙을 더 조정하지 않는다. 고객 검수·계약 단가 같은 새 원문이 있을 때만 개별 검토한다.",
+   "papers": [
+    "cohen-frazzini-2008",
+    "asness-frazzini-pedersen-2019"
+   ],
+   "investors": [
+    "mauboussin",
+    "buffett"
+   ]
+  },
+  "market-implied-future-s5": {
+   "title": "가격에 담긴 미래와 위험",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "value",
+    "risk"
+   ],
+   "result": "원천 적격성만 확인했다. 투자 결과는 없다.",
+   "principle": "옵션 가격에는 투자자들이 크게 오르거나 떨어질 가능성에 매긴 값이 들어 있다.",
+   "counter": "옵션에서 뽑은 확률에는 위험을 피하려고 더 낸 값이 섞여 있어 실제 확률과 다르다. 원천 점검까지만 했다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "market-industry-alpha-decomposition-v1": {
+   "title": "한국 후보 성과의 시장·산업 귀속",
+   "markets": [
+    "KR"
+   ],
+   "sectors": [
+    "semis",
+    "broad"
+   ],
+   "themes": [
+    "portfolio"
+   ],
+   "result": "저장된 성과의 상당 부분이 시장 민감도와 전기·전자 집중에서 나왔다. 반도체 몫은 자료가 없어 계산하지 못했다.",
+   "metrics": [
+    [
+     "시장 베타",
+     "0.63"
+    ],
+    [
+     "산업 현금흐름 순위 IC",
+     "+0.136"
+    ],
+    [
+     "전기·전자의 총기여 차이 설명",
+     "71.1%"
+    ]
+   ],
+   "counter": "종목별 보유 장부가 없어 가장 중요한 반도체 몫이 빈칸이다.",
+   "principle": "지수보다 덜 흔들리고 특정 업종에 몰린 장부는 종목을 잘 고르지 않아도 지수와 다른 성과가 난다.",
+   "benchmark": "KODEX 200, 주간 수익 714개"
+  },
+  "market-prebreak-onset": {
+   "title": "새 15% 하락 진입을 신용이 먼저 알려주나",
+   "sectors": [],
+   "themes": [
+    "risk",
+    "macro"
+   ],
+   "markets": [
+    "US"
+   ],
+   "principle": "은행과 회사채 투자자가 주식 투자자보다 먼저 위험을 느낀다면 신용 지표가 주가보다 앞서 나빠진다.",
+   "counter": "설계 문서만 있고 성과를 보지 않았다. 앞선 연구에서 신용은 예측을 개선하지 못했고 독립된 하락 사건도 적다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "market-risk-experiment1": {
+   "title": "신용·VIX가 하락 확률 예측을 개선하나",
+   "sectors": [],
+   "themes": [
+    "risk",
+    "macro"
+   ],
+   "principle": "신용 스프레드와 변동성은 주가보다 먼저 위험을 반영할 수 있다.",
+   "benchmark": "기저율, 가격만 쓴 모형",
+   "metrics": [
+    [
+     "기저율을 넘은 모형",
+     "0"
+    ],
+    [
+     "평가 행 / 독립 사건",
+     "128 / 5"
+    ]
+   ],
+   "counter": "독립 사건이 5개뿐이고 어떤 모형도 평균 발생 확률을 넘지 못했다.",
+   "impact": "신용스프레드와 VIX는 시장 화면에 읽기 자료로만 보인다.",
+   "markets": [
+    "US"
+   ]
+  },
+  "market-risk-stage1": {
+   "title": "시장위험 사건의 표본과 검정력 점검",
+   "sectors": [],
+   "themes": [
+    "risk",
+    "data"
+   ],
+   "markets": [
+    "US"
+   ],
+   "principle": "큰 하락은 드물다. 달 수가 많아도 독립된 사건이 적으면 경고 신호의 실력을 알 수 없다.",
+   "counter": "독립된 사건이 7건뿐이라 아주 큰 효과만 찾아낼 수 있다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "market-risk-stage2-v1": {
+   "title": "시장위험 추론 설계 v1(폐기)",
+   "sectors": [],
+   "themes": [
+    "risk"
+   ],
+   "markets": [
+    "US"
+   ],
+   "principle": "추세와 변동성을 이미 안다면 신용이 더 알려 주는 것이 있는지 따로 물어야 한다.",
+   "counter": "검정 방법이 가격과 신용의 연관을 고려하지 못해 없는 신호를 약 21% 비율로 있다고 답했다. 그래서 폐기했다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "market-risk-stage2-v2": {
+   "title": "시장위험 추론 설계 v2(실행 차단)",
+   "sectors": [],
+   "themes": [
+    "risk"
+   ],
+   "markets": [
+    "US"
+   ],
+   "principle": "신용 지표가 가격에 이미 들어 있는 정보를 되풀이하는지, 새 정보를 더하는지 구별해야 한다.",
+   "counter": "신호가 없도록 만든 자료에서도 검정이 너무 자주 신호가 있다고 답했다. 평가할 하락 사건이 5건뿐이라 믿을 만한 확률을 만들 수 없다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "market-structure-discovery": {
+   "title": "정유·화학의 공급 제약과 가격이 말하는 이익",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "sectors": [
+    "materials"
+   ],
+   "themes": [
+    "earnings",
+    "macro"
+   ],
+   "result": "실물 공급 제약과 시장이 기대하는 이익 범위를 나누는 방법을 만들었다. 투자 결과는 없다.",
+   "principle": "설비와 원료가 부족하면 가격이 올라도 물량을 바로 늘릴 수 없다. 물리적으로 가능한 생산량이 이익의 상한을 정한다.",
+   "counter": "생산량을 알아도 계약 단가와 비용 배분을 모르면 이익을 계산할 수 없다. 미국 수력 사례에서 판매 요율만으로는 매출과 마진을 확인하지 못했다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "ml-strategy-tournament": {
+   "title": "머신러닝 141개 구성은 한국 ETF를 이겼나",
+   "markets": [
+    "KR"
+   ],
+   "sectors": [
+    "semis",
+    "industrials"
+   ],
+   "themes": [
+    "ai",
+    "momentum"
+   ],
+   "question": "여러 머신러닝 모형 가운데 비용 후 KODEX 200을 이기는 것이 있는가",
+   "principle": "비선형 조합이 단순 규칙이 놓친 관계를 찾아낼 수 있다는 가설",
+   "sample": "KR 역사 표본, 월간 상위 5종목",
+   "benchmark": "069500.KS 배당 포함, 비용 후",
+   "result": "경제성 관문을 적용한 141개 중 ETF를 이긴 모형은 없었다. 1위는 모형이 아니라 산업 모멘텀 규칙이었다.",
+   "metrics": [
+    [
+     "ETF를 이긴 모형(주 규칙)",
+     "0 / 141"
+    ],
+    [
+     "산업 모멘텀 규칙 연복리",
+     "23.27%"
+    ],
+    [
+     "ETF 연복리",
+     "17.97%"
+    ],
+    [
+     "초과 95% 구간",
+     "[−7.4%, +24.7%]"
+    ]
+   ],
+   "counter": "산업 모멘텀의 초과분은 2025년 한 해에 몰려 있고 상위 5개 종목을 빼면 ETF 대비 −3.68%p다.",
+   "impact": "머신러닝 점수를 종목 발견 경로로 쓰지 않는다.",
+   "correction": "독립 감사에서 원천·회계 결함이 나와 v2에서 정정했다. 정정 뒤에도 지지된 전략은 없다.",
+   "papers": [
+    "gu-kelly-xiu-2020",
+    "bailey-2013"
+   ]
+  },
+  "multiasset-preservation-v1": {
+   "title": "여러 자산 결과의 보존 상태",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "data"
+   ],
+   "result": "결과 파일의 보존 위치와 해시를 정리했다.",
+   "principle": "원본 없이 요약 숫자만 남으면 비용과 기간을 확인할 수 없어 다음 판단에 쓸 수 없다.",
+   "counter": "전달받은 성과 숫자의 원본을 찾지 못했다. 비용과 입력 버전을 확인할 수 없다.",
+   "benchmark": "SPY라고 전달받았으나 원본으로 확인하지 못했다."
+  },
+  "mvma-audit": {
+   "title": "밸류·신용 배분 결과의 비용·낙폭 재대조",
+   "sectors": [],
+   "themes": [
+    "data",
+    "macro"
+   ],
+   "markets": [
+    "US"
+   ],
+   "principle": "낙폭을 한쪽은 매일, 다른 쪽은 매달 재면 매달 잰 쪽이 덜 위험해 보인다.",
+   "counter": "오류를 고쳐도 결론은 같았다. 저평가 뒤 12개월 차이 5.23%p는 보정 확률 0.184로 근거가 부족하다.",
+   "benchmark": "SPY와 단기국채, 고정 비중"
+  },
+  "mvma-engine-guard": {
+   "title": "배분 실행기의 재실행 차단과 비용 대칭",
+   "sectors": [],
+   "themes": [
+    "data"
+   ],
+   "markets": [
+    "US"
+   ],
+   "principle": "결과를 본 뒤 같은 실험을 다시 돌리면 유리한 결과를 고르게 된다. 한쪽 거래에만 비용을 매겨도 비교가 기운다.",
+   "counter": "실행 절차를 바로잡은 것이며 투자 성과의 근거가 아니다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "mvma-phase2": {
+   "title": "시장이 쌀 때 사는 규칙과 순수 타이밍 가치",
+   "sectors": [],
+   "themes": [
+    "macro",
+    "risk",
+    "value"
+   ],
+   "principle": "밸류에이션이 낮을 때 기대수익이 높고 신용이 나쁠 때 위험이 높다.",
+   "benchmark": "SPY, 같은 평균 노출. 비용 후",
+   "metrics": [
+    [
+     "저평가 가설 H1",
+     "지지 없음"
+    ],
+    [
+     "순수 타이밍 가설 H2",
+     "지지 없음"
+    ],
+    [
+     "표본",
+     "152개월"
+    ]
+   ],
+   "counter": "SPY에 뒤진 이유는 대부분 평균 주식 비중이 낮았기 때문이다. 시점 선택의 가치는 확인되지 않았다.",
+   "impact": "밸류·신용 지표를 비중 조절에 쓰지 않는다.",
+   "papers": [
+    "campbell-thompson-2008"
+   ],
+   "investors": [
+    "marks"
+   ],
+   "markets": [
+    "US"
+   ]
+  },
+  "mvma-registration": {
+   "title": "밸류·이익·신용 조건부 SPY 배분 사전등록",
+   "sectors": [],
+   "themes": [
+    "macro",
+    "risk"
+   ],
+   "markets": [
+    "US"
+   ],
+   "principle": "이익에 비해 싼 시장은 이후 수익이 높고, 신용이 나빠지면 위험이 커진다는 생각이다. 두 조건으로 주식 비중을 조절한다.",
+   "counter": "싸면서 신용이 나빠진 달이 한 번뿐이라 두 조건의 조합을 비교할 수 없다.",
+   "benchmark": "SPY와 단기국채, 고정 비중. 이 단계에서는 성과를 계산하지 않았다."
+  },
+  "narrative-intelligence": {
+   "title": "경제 전망의 믿음과 현실 비교",
+   "markets": [
+    "US"
+   ],
+   "themes": [
+    "ai",
+    "macro"
+   ],
+   "question": "사람들이 당시 믿은 전망과 실제 경제, 가격이 어떻게 달라졌는가",
+   "result": "IMF 전망 수정과 미국 성장률 첫 발표를 연결하는 시험만 했다. 투자 신호로 이어 가지 않는다.",
+   "principle": "주가는 현실보다 사람들의 기대가 바뀔 때 움직인다. 당시의 전망과 나중에 나온 숫자를 비교하면 기대의 오차를 잴 수 있다.",
+   "counter": "전망 기관의 숫자가 시장 참가자의 기대와 같다는 보장이 없다. 투자 수익으로 이어지는지도 재지 않았다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "next-alpha-research-direction-v1": {
+   "title": "다음 연구 방향과 우선순위",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "data"
+   ],
+   "result": "연구 우선순위를 정한 설계 문서 묶음이다.",
+   "principle": "같은 과거 자료를 되풀이해 보면 우연한 결과가 쌓인다. 새 정보가 있는 질문부터 해야 한다.",
+   "counter": "순서를 정한 문서이며 어느 방향도 수익이 확인되지 않았다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "next-alpha-source-admission-v1": {
+   "title": "가이던스·반도체·5% 공시·회계 비신뢰 원천 심사",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "filings",
+    "data"
+   ],
+   "result": "네 원천의 접근과 공개시각을 측정했다. 투자 결과는 계산하지 않았다.",
+   "impact": "회계 비신뢰 공시(8-K 4.02)는 읽을 수 있다. 정보 신뢰성 회피 판정의 원천이다.",
+   "principle": "남들이 쉽게 쓰는 자료의 신호는 빨리 사라진다. 새 원천은 공개 시각과 읽는 정확도를 먼저 확인해야 쓸 수 있다.",
+   "counter": "가이던스 문장은 회사마다 형식이 달라 규칙으로 읽는 정확도가 기준에 닿지 못했다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "peak-trim-rule": {
+   "title": "고점에서 일부 줄이는 규칙은 보유보다 나은가",
+   "sectors": [],
+   "themes": [
+    "risk",
+    "portfolio"
+   ],
+   "principle": "급등 뒤 되돌림이 있다면 일부를 줄여 위험을 낮출 수 있다.",
+   "benchmark": "계속 보유, 같은 금액 비례 축소",
+   "metrics": [
+    [
+     "축소 − 보유",
+     "−0.09%p"
+    ]
+   ],
+   "counter": "축소 규칙이 계속 보유보다 낫지 않았다.",
+   "impact": "고점 축소 규칙을 두지 않는다. 비중 축소는 명단과 규칙 변경으로만 생긴다.",
+   "papers": [
+    "akepanidtaworn-2023",
+    "odean-1998"
+   ],
+   "markets": [
+    "KR",
+    "US"
+   ]
+  },
+  "portfolio-edge-forensics-v1": {
+   "title": "저장된 초과성과는 어디에 몰려 있나",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "portfolio"
+   ],
+   "result": "한국 후보의 우위는 연 1.8%p였고 미국 후보는 모두 ETF에 뒤졌다. 우위는 소수 종목과 복리 효과에 몰렸다.",
+   "metrics": [
+    [
+     "한국 C2 − ETF",
+     "+1.82%p"
+    ],
+    [
+     "미국 C1 − ETF",
+     "−9.48%p"
+    ],
+    [
+     "미국 C2 − ETF",
+     "−3.72%p"
+    ]
+   ],
+   "counter": "같은 표의 한국·미국 비교에는 배당 기준 차이와 생존편향이 남아 있다.",
+   "impact": "성과를 말할 때 실효 종목 수와 집중도를 함께 보고한다.",
+   "principle": "장부가 앞선 이유가 몇 달, 몇 종목, 낮은 변동성에 있다면 다음에도 앞설 이유가 약하다.",
+   "benchmark": "KODEX 200과 SPY, 저장된 비용 차감 장부"
+  },
+  "pr22-longterm-engine": {
+   "title": "운영 중인 네 팩터 점수 엔진",
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "value",
+    "momentum"
+   ],
+   "result": "운영 화면의 정량 점수를 만든다. 이후 감사에서 네 팩터 모두 유의하지 않았다.",
+   "counter": "실시간 화면의 가치·퀄리티는 현재 스냅샷이라 당시 공개 자료가 아니다.",
+   "impact": "후보를 보여 주는 용도로만 쓴다.",
+   "principle": "오른 기업, 싼 기업, 수익성이 좋은 기업, 덜 흔들리는 기업은 서로 다른 이유로 앞선다. 섞으면 한 요인이 부진할 때 덜 흔들린다.",
+   "benchmark": "KODEX 200, SPY"
+  },
+  "pr35-historical-replay": {
+   "title": "당시 공개된 자료만 쓰는 역사 재현 원장",
+   "themes": [
+    "data"
+   ],
+   "result": "replay-v16까지 봉인된 신호 원장을 만들었다.",
+   "counter": "미국 퇴출 기업 212곳의 가격이 없어 생존편향이 남아 있다.",
+   "impact": "과거 연구 대부분의 표본. 재현이 달라지면 보고서를 막는다.",
+   "principle": "그날 공개된 자료만 쓰면 결과를 알고 고르는 실수를 줄일 수 있다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "pr44-universe-carry": {
+   "title": "종목군 상승과 선택 능력을 나누는 측정 규칙",
+   "themes": [
+    "data"
+   ],
+   "result": "기대수익은 절대 수준과 상대 차이 중 작은 쪽만 인정한다.",
+   "impact": "종목군 전체가 오른 것을 선택 능력으로 세지 않는다.",
+   "principle": "고른 기업이 지수를 이겨도 후보 기업 전체가 이겼다면 고르는 능력이 아니다. 두 숫자 중 작은 쪽만 인정해야 과대평가를 막는다.",
+   "counter": "보수적인 규칙이라 진짜 능력도 작게 볼 수 있다. 과거 평균을 쓰므로 국면이 바뀌면 맞지 않는다.",
+   "benchmark": "후보 기업 전체 평균과 지역 지수"
+  },
+  "public-insider-buys": {
+   "title": "임원·주요주주의 공개 장내매수를 따라 사면",
+   "sectors": [],
+   "themes": [
+    "filings"
+   ],
+   "principle": "임원과 주요주주는 회사를 가장 잘 안다. 자기 돈으로 장내에서 사는 행동은 말보다 강한 신호일 수 있다.",
+   "counter": "공시 뒤에 따라 사면 이미 늦다. 미국은 비용을 빼면 초과수익이 거의 0이고 낙폭은 더 깊었다.",
+   "benchmark": "KODEX 200과 SPY, 비용 차감"
+  },
+  "qqq-satellite-evidence-v1": {
+   "title": "AI식 기업 분석이 위성 종목 결정을 개선했나",
+   "markets": [
+    "US"
+   ],
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "ai",
+    "filings",
+    "portfolio"
+   ],
+   "question": "공시 위험 신호와 AI 판단으로 위성 종목을 거르면 성과가 나아지는가",
+   "principle": "회계 위험 신호로 나쁜 기업을 미리 걸러 낼 수 있다는 가설",
+   "sample": "2015Q1~2025Q2 분기말 42회, 12개월 보유",
+   "benchmark": "거르지 않은 같은 위성, 같은 날 QQQ",
+   "result": "사전 고정 검정 6개 중 지지는 없었다. 초고성장 기업에서 위험 신호가 함께 켜져 큰 승자를 걸러 냈다.",
+   "metrics": [
+    [
+     "지지된 검정",
+     "0 / 6"
+    ],
+    [
+     "놓친 이익 중 NVDA",
+     "45%"
+    ],
+    [
+     "익명 자료에서 기업 식별",
+     "22 / 24"
+    ],
+    [
+     "AI가 기억한 이후 방향 적중",
+     "94%"
+    ]
+   ],
+   "counter": "AI가 익명 자료만으로 기업을 거의 다 알아맞혔다. 과거 시점의 높은 적중은 능력이 아니라 기억이다.",
+   "impact": "AI 판단은 과거 검증이 불가능하다. 전향 기록으로만 평가하고 회계 신호를 매도 규칙으로 쓰지 않는다.",
+   "papers": [
+    "lewellen-2015"
+   ]
+  },
+  "qqq-satellite-quant-v1": {
+   "title": "QQQ보다 시총 상위 5사를 더 담으면",
+   "markets": [
+    "US"
+   ],
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "portfolio",
+    "momentum",
+    "cost"
+   ],
+   "question": "QQQ 80%에 시가총액 상위 5개사를 20% 더하고 분기마다 갱신하면 QQQ보다 돈이 더 남는가",
+   "principle": "이미 커진 기업이 계속 이익을 키우면 비중을 더 준 쪽이 유리하다. 명단 갱신은 밀려난 기업의 비중을 새 승자로 옮긴다.",
+   "sample": "미국 분기말 2014년 3월~2026년 6월. 원화 장부 2015-04-01~2026-11-30",
+   "benchmark": "QQQ, 원화 세후(양도세 반영)",
+   "result": "상위 5개 위성은 전체 계좌 기준 QQQ보다 12개월 +0.89%p. 14개 검정을 함께 보정하면 유의한 우위는 없다.",
+   "metrics": [
+    [
+     "상위 5개 위성 − QQQ(12개월)",
+     "+0.89%p"
+    ],
+    [
+     "순위 상승 도전자 − QQQ",
+     "−1.10%p"
+    ],
+    [
+     "명단 교체 기여",
+     "+0.58%p"
+    ],
+    [
+     "1억원 일시금 세후 차이",
+     "+8,281만원"
+    ],
+    [
+     "평균 모집단 관측률",
+     "73.2%"
+    ]
+   ],
+   "counter": "NVDA·AAPL·MSFT를 모두 빼고 다음 순위로 채우면 1억원 일시금 차이가 −962만원으로 뒤집힌다.",
+   "impact": "분기 모의안의 시총 상위 묶음(70%)이 기대는 직접 근거다. 채택 보류 상태이므로 모의 기록으로만 쓴다.",
+   "correction": "2023년 차이의 주원인은 PKG 발행주식 수 1,000배 단위 오류였다(#344와 #352 대조).",
+   "papers": [
+    "bessembinder-2018",
+    "moskowitz-grinblatt-1999"
+   ],
+   "investors": [
+    "danoff"
+   ]
+  },
+  "reasoning-primitives-v1": {
+   "title": "경제 추론을 카드로 쪼개 검증하기",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "ai",
+    "value"
+   ],
+   "question": "투자 판단에 쓰는 경제 논리를 입력·조건·반례로 나누어 관리할 수 있는가",
+   "principle": "논리 하나마다 성립 조건과 금지된 추론을 적으면 그럴듯한 이야기의 비약을 막을 수 있다.",
+   "result": "26개 카드로 정리했다. 종합 점수나 확률 곱셈은 만들지 않았다.",
+   "counter": "성공한 투자자의 원칙만 모으면 같은 원칙으로 실패한 사람이 표본에서 빠진다.",
+   "impact": "기업 검토의 점검 목록. 성과 근거가 아니다.",
+   "investors": [
+    "buffett",
+    "marks",
+    "damodaran",
+    "mauboussin"
+   ],
+   "papers": [
+    "berk-green-2004",
+    "frazzini-kabiller-pedersen-2018"
+   ],
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "regime-conditional-alpha-v1": {
+   "title": "시장 국면에 따라 한국·미국 팩터가 달라지나",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "macro",
+    "value",
+    "momentum"
+   ],
+   "question": "팩터 프리미엄이 특정 시장 국면에 몰려 있는가",
+   "principle": "가치와 모멘텀은 경기와 변동성에 따라 보상이 달라질 수 있다.",
+   "counter": "과거를 본 뒤의 탐색이며 국면별 표본이 작다.",
+   "impact": "국면에 따른 비중 전환 규칙으로 쓰지 않는다.",
+   "metrics": [
+    [
+     "한국 K4(1995~)",
+     "+5.34%p"
+    ],
+    [
+     "한국 K4(2013~)",
+     "+2.60%p"
+    ]
+   ],
+   "benchmark": "학술 자료의 미국·한국 시장 전체 수익"
+  },
+  "region-quota-removal": {
+   "title": "한국·미국 종목 수 제한을 풀면",
+   "themes": [
+    "portfolio"
+   ],
+   "question": "지역별 최대 3종목 제한을 없애면 더 나은 종목이 들어오는가",
+   "result": "한국 종목에 몰리면서 성과가 나빠졌다. 구간은 0을 포함한다.",
+   "metrics": [
+    [
+     "제한 해제 효과",
+     "−1.630%p [−4.462, +0.961]"
+    ],
+    [
+     "보유 비중 KR / US",
+     "639 / 85"
+    ]
+   ],
+   "counter": "제한은 회전율을 늘리는 원인이기도 했다.",
+   "impact": "지역 제한이 단순한 비용이 아니라 보호 장치였을 수 있다.",
+   "benchmark": "지역 비중을 맞춘 벤치마크, 비용 후",
+   "sample": "replay-v16, 155개 구간",
+   "principle": "종목 수 제한은 분산을 강제한다. 제한을 풀면 점수가 가장 높은 기업에 돈이 모인다."
+  },
+  "regional-rotation": {
+   "title": "시장 판단으로 한국·미국 비중을 바꾸면",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "macro",
+    "portfolio"
+   ],
+   "result": "고정된 지역 비중보다 낫지 않았다.",
+   "impact": "한국·미국 비중을 시장 판단으로 바꾸지 않는다.",
+   "principle": "두 나라의 경기와 금리 국면이 다르면 유리한 쪽 비중을 늘려 수익을 높일 수 있다.",
+   "counter": "비중을 정할 때 지난 252일 자료를 써 전환이 늦다. 국면을 읽지 않은 고정 비중을 이기지 못했다.",
+   "benchmark": "고정된 한국·미국 비중, 비용 차감"
+  },
+  "research-integration-audit": {
+   "title": "연구 계보와 CI 통합 감사",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "data"
+   ],
+   "result": "연구별 원본 커밋과 대체 관계를 기록했다.",
+   "principle": "앞선 연구의 오류가 고쳐지지 않은 채 다음 연구의 입력이 되면 결론이 여러 개여도 근거는 하나뿐이다.",
+   "counter": "감사자가 검토 대상 일부의 작성에 관여했다. 독립 외부 검토가 아니다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "research-program-abcd": {
+   "title": "초기 연구 프로그램 A–D와 중단 목록",
+   "themes": [
+    "data"
+   ],
+   "result": "방법론, 자료 목록, 중단한 주제를 정리했다.",
+   "refs": [
+    {
+     "label": "문서 · research-program/README.md",
+     "url": "https://github.com/jaehojung1879-netizen/Investment/blob/78d624379027c562a4e1eaf51667b47be0f4e274/docs/research-program/README.md"
+    }
+   ],
+   "principle": "무엇을 멈출지 미리 정해 두면 안 되는 주제에 시간을 계속 쓰지 않는다.",
+   "counter": "실행 순서와 방법을 적은 문서다. 여기 적힌 계획의 상당수는 자료가 없어 진행하지 못했다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "round6-candidates": {
+   "title": "대형주 과소비중·집중 게이트·업종 배분 후보",
+   "sectors": [
+    "semis",
+    "broad"
+   ],
+   "themes": [
+    "portfolio",
+    "momentum"
+   ],
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "principle": "한 업종이 시장을 끌 때 대형주를 적게 담으면 종목을 잘 골라도 지수에 진다. 지수와의 비중 차이를 줄이면 손실의 원인을 확인할 수 있다.",
+   "counter": "다섯 규칙 중 다중검정을 넘은 것이 없다. 한국 결과의 일부는 규칙을 정의할 수 없던 2018년 상반기 표본에서 나왔다.",
+   "benchmark": "KODEX 200과 SPY, 비용 차감. 한국 왕복 비용 0.21~0.36%"
+  },
+  "round8-verification": {
+   "title": "펀드 공시 신호와 한국 K2의 재검산",
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "filings",
+    "portfolio"
+   ],
+   "principle": "펀드 매니저가 지수보다 많이 담은 종목에는 조사한 확신이 담겨 있을 수 있다. 공시가 늦더라도 그 정보가 남아 있는지 본다.",
+   "counter": "펀드 신호의 크기가 단순 시총 필터와 비슷하다. 공시를 쓴 모든 장부가 SPY에 뒤졌고 장기 장부 차이는 연 −5.8~−6.2%p다.",
+   "benchmark": "KODEX 200과 SPY, 비용 차감. 한국 K2 비용 연 0.30%"
+  },
+  "s2-decomposition-us-cocktail": {
+   "title": "한국 S2의 반도체 의존과 미국 고정 혼합",
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "momentum",
+    "portfolio"
+   ],
+   "principle": "ETF를 이긴 이유가 종목 선택인지 한 업종 쏠림인지 나눠야 다음에도 반복될지 판단할 수 있다. 서로 다른 신호를 섞으면 한 신호의 실패를 줄일 수 있다.",
+   "counter": "S2는 두 반도체 대형주를 ETF보다 약 22%p 적게 담아 반도체 상승기에 크게 뒤진다. 신호를 섞은 미국 장부는 대형주 상위 10곳을 3~5%만 담아 SPY에 뒤졌다.",
+   "benchmark": "KODEX 200과 SPY, 비용 차감. 왕복 비용 0.34~0.42%"
+  },
+  "selection-effect-holding-period": {
+   "title": "선택 효과는 얼마나 오래 가나",
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "portfolio",
+    "momentum"
+   ],
+   "principle": "신호가 새 정보를 담고 있다면 그 정보가 가격에 다 반영될 때까지 우위가 이어지고 그 뒤에는 사라진다. 보유 기간을 늘려 보면 언제 사라지는지 알 수 있다.",
+   "counter": "한국 개선분 4.8%p 가운데 약 0.6%p는 종목을 덜 갈아탄 비용 차이다. 미국은 6개월 신호가 있어도 장기 장부가 SPY에 뒤졌다.",
+   "benchmark": "KODEX 200과 SPY, 비용 차감. 무작위 선택 100경로와도 비교"
+  },
+  "selection-value": {
+   "title": "종목 선택의 가치와 저변동 효과를 나누면",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "portfolio",
+    "risk"
+   ],
+   "question": "초과수익이 좋은 종목을 골라 생긴 것인가, 변동이 작아 복리가 좋아진 것인가",
+   "principle": "복리수익 = 산술수익 + 변동성 효과. 덜 흔들리는 포트폴리오는 선택 능력 없이도 앞설 수 있다.",
+   "sample": "replay-v16, 2013–2026",
+   "benchmark": "지역 비중을 맞춘 벤치마크, 무작위 순위",
+   "result": "유일하게 양수였던 초과수익의 88%가 저변동 효과였다.",
+   "metrics": [
+    [
+     "초과수익",
+     "+0.340%p/년"
+    ],
+    [
+     "그중 종목 선택",
+     "+0.040%p"
+    ],
+    [
+     "그중 복리 효과",
+     "+0.300%p"
+    ]
+   ],
+   "counter": "무작위보다는 나았지만 벤치마크에는 연 1.378%p 뒤졌다.",
+   "impact": "연복리 차이를 선택 능력으로 부르지 않는다."
+  },
+  "self-funded-winners-v1": {
+   "title": "스스로 벌어 큰 승자가 더 오래 가나",
+   "markets": [
+    "US"
+   ],
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "momentum",
+    "value",
+    "filings"
+   ],
+   "question": "외부 자금 없이 커진 승자가 자금을 끌어온 승자보다 이후 수익이 높은가",
+   "principle": "내부 현금으로 성장한 기업은 희석과 차환 위험이 작다.",
+   "sample": "2000년 2분기~2026년 3분기",
+   "benchmark": "SPY, 외부자금 승자, 비용 후",
+   "result": "두 집단 차이는 연 +0.68%p로 기준에 못 미쳤고 자력 승자는 SPY에 뒤졌다.",
+   "metrics": [
+    [
+     "자력 − 외부자금",
+     "+0.68%p (t 0.45)"
+    ],
+    [
+     "자력 − SPY(비용 후)",
+     "−1.09%p"
+    ],
+    [
+     "업종 통제 후 차이",
+     "0.0%p"
+    ],
+    [
+     "통과한 채택 조건",
+     "2 / 8"
+    ]
+   ],
+   "counter": "업종을 통제하면 차이가 사라진다. 자력 조달 여부가 아니라 업종 구성이 만든 차이였다.",
+   "impact": "재무점수 묶음에 자력 성장 조건을 추가하지 않는다. 판정은 보류이며 통과가 아니다.",
+   "papers": [
+    "jegadeesh-titman-1993",
+    "asness-frazzini-pedersen-2019"
+   ]
+  },
+  "signal-persistence": {
+   "title": "한 달 점수 대신 여러 달 평균을 쓰면",
+   "themes": [
+    "portfolio",
+    "cost"
+   ],
+   "question": "점수를 평활하면 잡음에 의한 교체가 줄어드는가",
+   "result": "종목 선택 몫은 늘었지만 어떤 구간도 0을 벗어나지 못했다.",
+   "metrics": [
+    [
+     "종목 선택 몫",
+     "+0.315%p → +2.994%p"
+    ],
+    [
+     "회전율",
+     "4.68배 → 4.63배"
+    ]
+   ],
+   "counter": "점수 변화 폭이 평균 1.1점으로 좁아 작은 입력 차이에 결과가 민감하다.",
+   "impact": "보류. 분기 확정 규칙과 같은 방향의 탐색 근거다.",
+   "benchmark": "평활하지 않은 장부, 비용 후",
+   "sample": "replay-v16, 2013–2026",
+   "principle": "한 달 점수에는 일시적인 흔들림이 섞여 있다. 여러 달을 평균하면 진짜 변화만 남아 불필요한 교체가 준다."
+  },
+  "spmo-satellite": {
+   "title": "SPY에 모멘텀 ETF(SPMO)를 20% 섞으면",
+   "markets": [
+    "US"
+   ],
+   "sectors": [],
+   "themes": [
+    "momentum",
+    "cost"
+   ],
+   "question": "학술 모멘텀을 직접 복제하지 않고 실제 ETF로 담았을 때 SPY보다 나은가",
+   "principle": "대형 승자가 한동안 계속 이기는 경향을 저비용 ETF로 산다. 내부 교체에 투자자 양도세가 붙지 않는다.",
+   "sample": "실제 ETF 2015년 10월~2026년 9월",
+   "benchmark": "SPY 보유. 비용 2배에서도 재계산",
+   "result": "SPY 80%·SPMO 20% 고정 혼합이 SPY보다 연 0.88%p 앞섰다. 신뢰구간은 0을 포함한다.",
+   "metrics": [
+    [
+     "SPY 80 / SPMO 20 연복리",
+     "15.65%"
+    ],
+    [
+     "SPY 연복리",
+     "14.77%"
+    ],
+    [
+     "최대낙폭",
+     "−33.1% 대 −33.7%"
+    ],
+    [
+     "비용 2배 연복리",
+     "15.63%"
+    ]
+   ],
+   "counter": "11년짜리 모멘텀 강세기 한 구간이다. 같은 기간 QQQ보다는 뒤졌다.",
+   "impact": "미국에서 검증을 거친 유일한 위성 후보. 전향 기록 대상이며 운영 비중에는 넣지 않았다.",
+   "papers": [
+    "jegadeesh-titman-1993",
+    "daniel-moskowitz-2016",
+    "novy-marx-velikov-2016"
+   ],
+   "prs": [
+    403
+   ]
+  },
+  "sue-announcement-reaction": {
+   "title": "실적 발표 직후 반응의 후속 수익",
+   "sectors": [],
+   "themes": [
+    "earnings",
+    "filings"
+   ],
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "principle": "투자자가 실적 소식을 한꺼번에 반영하지 못하면 발표 뒤에도 같은 방향으로 주가가 더 움직인다.",
+   "counter": "당시의 증권사 추정치를 무료로 되살릴 수 없어 시장이 무엇을 예상했는지 직접 알 수 없다. 미국 수치는 입력 오류로 쓰지 않는다.",
+   "benchmark": "발표 전후 비교. ETF 비교는 별도 연구"
+  },
+  "sue-periodic-filings": {
+   "title": "실적 서프라이즈는 다음 분기와 주가를 예측하나",
+   "sectors": [],
+   "themes": [
+    "earnings",
+    "filings"
+   ],
+   "principle": "투자자가 실적 정보를 천천히 반영하면 좋은 실적 뒤에 주가가 더 오른다.",
+   "benchmark": "지역 ETF, 비용 후",
+   "counter": "다음 분기 실적은 예측됐지만 ETF를 이기는 경제성 관문을 통과한 조합은 없었다.",
+   "impact": "실적 서프라이즈를 매수 규칙으로 쓰지 않는다. 실적 공시는 재확인할 사건으로만 표시한다.",
+   "metrics": [
+    [
+     "ETF 경제성 관문 통과",
+     "0"
+    ]
+   ],
+   "papers": [
+    "martineau-2022"
+   ]
+  },
+  "switch-hurdle": {
+   "title": "거래비용을 넘을 때만 종목을 바꾸면",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "cost",
+    "portfolio"
+   ],
+   "question": "예상 이득이 거래비용보다 클 때만 교체하면 성과가 좋아지는가",
+   "principle": "순위가 조금 바뀔 때마다 갈아타면 비용이 신호를 잡아먹는다.",
+   "sample": "replay-v16, 2013–2026",
+   "benchmark": "교체 문턱이 없는 같은 장부",
+   "result": "회전율이 줄고 성과가 좋아졌다. 이득의 대부분은 비용 절감이 아니라 종목을 더 오래 보유한 데서 나왔다.",
+   "metrics": [
+    [
+     "비용 절감 몫",
+     "+0.270%p"
+    ],
+    [
+     "종목 선택 몫",
+     "+2.157%p"
+    ],
+    [
+     "개선 하한이 0을 넘은 폭",
+     "0.122%p"
+    ]
+   ],
+   "counter": "한 역사 표본에서 여러 번 시도한 결과이고 다중검정 보정이 없다.",
+   "impact": "이유가 약하면 바꾸지 않는다는 교체 원칙의 근거. 분기 1회 확정과 같은 방향이다.",
+   "papers": [
+    "novy-marx-velikov-2016"
+   ]
+  },
+  "technical-analysis-v1": {
+   "title": "파라볼릭 SAR로 시장을 드나들면",
+   "markets": [
+    "KR",
+    "US"
+   ],
+   "themes": [
+    "risk",
+    "cost",
+    "momentum"
+   ],
+   "question": "추세 전환 지표로 사고파는 규칙이 비용을 이길 수 있는가",
+   "principle": "추세가 지속되면 전환 신호가 손실을 줄인다.",
+   "sample": "선행연구와 사전 검정력 계산. 성과 미계산",
+   "benchmark": "SPY 상시 보유, 전환 비용",
+   "result": "비용을 넘으려면 상승·하락 상태의 수익 차이가 연 18.3%p 필요하다. ETF 하나의 역사로는 판정할 수 없다.",
+   "metrics": [
+    [
+     "연 왕복 횟수(SPY)",
+     "12.3회"
+    ],
+    [
+     "전환 비용",
+     "연 2.0%"
+    ],
+    [
+     "필요한 상태 간 차이",
+     "연 18.3%p"
+    ],
+    [
+     "검출 가능한 최소 차이",
+     "연 17.8%p"
+    ]
+   ],
+   "counter": "필요한 차이는 1897~1986년 다우 연구의 신호 크기이며 이후 기간에는 재현되지 않았다.",
+   "impact": "추세 지표를 재진입 신호로 쓰지 않는다."
+  },
+  "three-shocks-case": {
+   "title": "세 번의 충격을 당시 정보로 구별할 수 있었나",
+   "sectors": [],
+   "themes": [
+    "risk",
+    "macro"
+   ],
+   "markets": [
+    "US"
+   ],
+   "principle": "금융 불안, 전염병, 관세처럼 원인이 다른 충격은 회복 속도도 다르다. 원인을 바로 알 수 있으면 대응도 달라진다.",
+   "counter": "사례가 세 번뿐이고 당시 공개된 정보로는 유형을 구별하지 못했다. 처음 보고서의 발표일과 낙폭 정의에도 오류가 있어 고쳤다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "top5-free-data-ops-v1": {
+   "title": "교정 Top 5를 무료 자료로 다시 계산할 수 있나",
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "value",
+    "data"
+   ],
+   "markets": [
+    "US"
+   ],
+   "question": "이미 고정한 교정 Top 5 규칙(E)을 무료 자료만으로 매달 산출할 수 있는가",
+   "principle": "수익성·현금흐름·발행·모멘텀 신호를 묶은 점수로 우량하고 싸며 이익이 받쳐 주는 기업을 고른다. 이 연구는 규칙의 우위가 아니라 재현 가능성만 잰다.",
+   "sample": "미국 상위 1,000종목. 원본 자료와 겹치는 10개월, 기준일 2026-12-24",
+   "benchmark": "원본 자료로 만든 같은 규칙의 명단",
+   "result": "Top 5는 50자리 중 41자리가 원본과 같았다. 한 종목 차이로도 성과가 크게 갈려 원본 백테스트 성과를 기대값으로 쓸 수 없다.",
+   "metrics": [
+    [
+     "Top 5 일치",
+     "41/50"
+    ],
+    [
+     "Top 10 일치",
+     "90/100"
+    ],
+    [
+     "Top 5 추적오차",
+     "연 21.5%"
+    ],
+    [
+     "Top 10 추적오차",
+     "연 4.0%"
+    ]
+   ],
+   "counter": "3~5위 점수 차이가 0.4점 이내다. 어떤 회사가 5위 안에 드는지는 자료 하나로 바뀐다.",
+   "impact": "분기 모의안의 재무점수 묶음(30%)을 만드는 규칙이다. 근사본이라 원장 기록과 과거 성과를 연결하지 않는다.",
+   "papers": [
+    "chen-zimmermann-2022",
+    "novy-marx-2013",
+    "mclean-pontiff-2016",
+    "piotroski-2000"
+   ]
+  },
+  "us-431-history-v1": {
+   "title": "대형주 모멘텀을 1995년까지 되돌려 보면",
+   "markets": [
+    "US"
+   ],
+   "themes": [
+    "momentum",
+    "data"
+   ],
+   "question": "최근 ETF 성과가 닷컴 붕괴와 금융위기를 지나도 유지되는가",
+   "principle": "퇴출 기업까지 포함한 장기 장부에서만 최근 강세기의 운을 가려낼 수 있다.",
+   "sample": "IVV 2001-03~2019-12, Vanguard 대용 1995-03~2019-12",
+   "benchmark": "같은 편성의 시총가중 장부",
+   "result": "기본 계산에서는 모멘텀 장부가 살아 있으나 가격 공백을 전손으로 처리하면 최종 배수가 크게 줄어든다.",
+   "metrics": [
+    [
+     "IVV score1 최종 배수",
+     "4.871배"
+    ],
+    [
+     "가격 공백 전손 가정",
+     "4.248배"
+    ],
+    [
+     "평균 채점률 IVV / Vanguard",
+     "91.6% / 83.1%"
+    ]
+   ],
+   "counter": "1990년대 채점률이 57%다. 살아남은 기업으로 쏠린 편향과 큰 초과수익을 분리할 수 없다.",
+   "impact": "장기 역사로 모멘텀을 확증하지 못한다. 직접 복제는 하지 않는다.",
+   "papers": [
+    "jegadeesh-titman-1993",
+    "daniel-moskowitz-2016"
+   ]
+  },
+  "us-conditional-opportunity-v1": {
+   "title": "경제 환경에 따라 유리한 전략을 바꿀 수 있나",
+   "markets": [
+    "US"
+   ],
+   "sectors": [
+    "broad"
+   ],
+   "themes": [
+    "macro",
+    "risk",
+    "cost"
+   ],
+   "question": "실시간 경제 상태로 전략을 바꾸면 비용·세금 뒤에 순자산이 늘어나는가",
+   "principle": "경기 상태에 따라 보상받는 위험이 다르다면 상태를 미리 알 때 배분을 바꿀 가치가 있다.",
+   "sample": "FRED-MD 실시간 공표본 1999-08~2026-11, 2000~2026 및 1961~1999",
+   "benchmark": "같은 평균 노출의 고정 배분, 원화 세후",
+   "result": "침체 확률이 0.5를 넘은 뒤 소형주가 강한 관계 하나만 두 표본에서 다중검정을 통과했다. 시점을 바꾸는 모든 정책은 고정 배분보다 세후 순자산이 적었다.",
+   "metrics": [
+    [
+     "사전 고정 예측 검정 지지",
+     "0 / 5"
+    ],
+    [
+     "원인 조건 방어 − 가격만",
+     "월 +0.03%p"
+    ],
+    [
+     "거시 조건 산업 − 산업 모멘텀",
+     "월 −0.15%p"
+    ],
+    [
+     "최신 실시간 침체 확률",
+     "0.009"
+    ]
+   ],
+   "counter": "2000년 이후 침체 신호는 실제로 세 묶음뿐이다. 표본이 결론을 지탱하기에 적다.",
+   "impact": "거시 상태에 따른 매도·재매수를 하지 않는다. 비중 조정은 새 납입금으로 한다.",
+   "papers": [
+    "moskowitz-grinblatt-1999"
+   ]
+  },
+  "us-historical-market-recovery-v1": {
+   "title": "사라진 미국 기업의 가격과 기업행동 복구",
+   "markets": [
+    "US"
+   ],
+   "themes": [
+    "data"
+   ],
+   "result": "지수에서 빠진 기업의 가격을 일부만 복원했다. 미국 개별주 과거 검증은 아직 준비되지 않았다.",
+   "counter": "복원하지 못한 기업은 인수되거나 실패한 기업에 몰려 있다.",
+   "impact": "미국 개별주 백테스트를 확정 성과로 쓰지 않는다.",
+   "principle": "지수에서 빠진 기업은 대개 나빠졌거나 인수된 기업이다. 이들의 가격이 없으면 과거 성과가 실제보다 좋게 나온다.",
+   "benchmark": "해당 없음. 성과를 계산하지 않았다."
+  },
+  "us-index-attribution-v1": {
+   "title": "미국 지수 수익은 어디에서 왔나",
+   "markets": [
+    "US"
+   ],
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "momentum",
+    "portfolio",
+    "cost"
+   ],
+   "question": "시가총액 가중·동일가중·모멘텀 ETF 가운데 실제로 돈이 더 남은 것은 무엇이고 왜인가",
+   "principle": "출발할 때 대기업에 더 배분하고 크게 오른 기업의 비중이 커지게 두는 구조가 승자를 오래 남긴다.",
+   "sample": "ETF별 상장일~2026-11-30, 달러 총수익",
+   "benchmark": "SPY, QQQ. 원화 청산액은 비용·세금 가정 반영",
+   "result": "SPMO는 SPY를 앞섰고 QQQ에는 뒤졌다. 동일가중 RSP의 장기 우위는 사실상 없었다.",
+   "metrics": [
+    [
+     "SPMO 대 SPY(2015-10~)",
+     "16.90% / 14.12%"
+    ],
+    [
+     "SPMO 대 QQQ(2015-10~)",
+     "16.90% / 18.58%"
+    ],
+    [
+     "QQQE 대 QQQ(2012-03~)",
+     "13.67% / 17.79%"
+    ],
+    [
+     "RSP 대 SPY(2003-05~)",
+     "11.21% / 11.20%"
+    ]
+   ],
+   "counter": "결론은 2020년 급락 직후부터의 짧은 관측에 민감하다. 비중첩 5년 창은 비교에 따라 1~2개뿐이다.",
+   "impact": "SPY를 기본으로 유지하고 공시를 뒤늦게 따라가는 직접 운용은 권하지 않는다.",
+   "papers": [
+    "moskowitz-grinblatt-1999",
+    "bessembinder-2018"
+   ]
+  },
+  "us-judgment-day-selection": {
+   "title": "미국 Top-K 가격 선택에 사업 확인을 더한 효과",
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "momentum",
+    "filings"
+   ],
+   "principle": "주가가 오른 이유가 사업 개선이라면 매출과 현금흐름이 함께 좋아진 기업의 상승이 더 오래 간다는 생각이다.",
+   "counter": "SPY를 이긴 몫의 대부분이 업종 배분과 살아남은 기업만 담긴 표본에서 나왔다. 같은 업종·규모 기업과 비교하면 선택 효과가 0과 구별되지 않는다.",
+   "benchmark": "SPY와 같은 업종·규모 기업, 비용 차감. 5종목 장부 비용 연 0.35~1.75%"
+  },
+  "us-macro-cocktail-v1": {
+   "title": "여덟 개 ETF로 만든 거시 동적 배분",
+   "markets": [
+    "US"
+   ],
+   "themes": [
+    "macro",
+    "risk"
+   ],
+   "question": "거시·추세 신호로 자산을 바꾸면 고정 배분보다 나은가",
+   "principle": "주식과 채권·금·현금이 서로 다른 때에 방어한다면 시점 조절에 가치가 있을 수 있다.",
+   "sample": "2016-01~2026-10, 확장 2008-06~2026-10",
+   "benchmark": "SPY 50·IEF 30·GLD 10·BIL 10 고정 배분, 비용 후",
+   "result": "동적 전략 6종 모두 두 기간에서 고정 배분에 뒤졌다.",
+   "metrics": [
+    [
+     "고정 배분을 이긴 전략",
+     "0 / 6"
+    ],
+    [
+     "주 기간 차이",
+     "−0.98~−3.37%p/년"
+    ],
+    [
+     "확장 기간 낙폭(추세형)",
+     "−16~−18% 대 −22~−23%"
+    ]
+   ],
+   "counter": "낙폭 축소는 대부분 평균 노출을 낮춘 결과였다. 2008년 같은 긴 하락장만 예외다.",
+   "impact": "거시 신호로 자산을 전환하지 않는다.",
+   "papers": [
+    "moreira-muir-2016"
+   ]
+  },
+  "us-market-cap-correction": {
+   "title": "미국 시가총액 단위 오류 정정",
+   "sectors": [],
+   "themes": [
+    "data"
+   ],
+   "principle": "발행주식 수 단위 오류 하나가 시총 순위와 복제 성과를 바꾼다.",
+   "counter": "미해결 표시 29건이 남아 있다.",
+   "impact": "분기 모의안의 시총 순위에 발행주식 수 출처와 기준일을 함께 요구하는 이유다.",
+   "metrics": [
+    [
+     "대조한 원 공시",
+     "943행 · 14종목"
+    ],
+    [
+     "U1 순 연복리",
+     "14.19% → 13.67%"
+    ],
+    [
+     "SPY",
+     "13.85%"
+    ]
+   ],
+   "benchmark": "SPY 13.85%. 고치기 전과 고친 뒤 복제 장부를 비교"
+  },
+  "us-regime-attention-v1": {
+   "title": "시장이 주목하는 정보가 바뀌면 QQQ 비중을 바꿀 수 있나",
+   "markets": [
+    "US"
+   ],
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "macro",
+    "portfolio"
+   ],
+   "question": "당시 공개 정보와 관심의 변화로 SPY·QQQ 배분을 개선할 수 있는가",
+   "principle": "금리·이익·고용 가운데 시장이 가격에 반영하는 정보가 시기마다 달라진다.",
+   "sample": "2000년 이후 실시간 고용·물가·이익·금리·신용·관심 비중",
+   "benchmark": "가격만 쓴 모형, 고정 배분, 원화 세후",
+   "result": "시대 구분은 설명으로 쓸 만하지만 다음 달 상대수익 예측은 개선되지 않았다.",
+   "metrics": [
+    [
+     "기술주·모멘텀 36개월 상관",
+     "−0.64~+0.87"
+    ],
+    [
+     "개선분 중 한 결정의 비중",
+     "73.4%"
+    ],
+    [
+     "다중검정 q",
+     "1"
+    ]
+   ],
+   "counter": "실제 ETF 개선의 73.4%가 2020년 5월 말 결정 하나에서 나왔다.",
+   "impact": "SPY·QQQ 고정 배분을 유지한다.",
+   "correction": "#432의 cap1−cap0 해석을 집중 상한이 아닌 잔류 완충으로 고쳤다."
+  },
+  "us-topk-independent-check": {
+   "title": "미국 Top-K 독립 대조 준비",
+   "sectors": [],
+   "themes": [
+    "data"
+   ],
+   "principle": "순위가 맞아도 공시일과 체결일이 어긋나면 살 수 없던 가격으로 이익을 계산하게 된다. 다른 원천으로 만든 답과 맞춰 봐야 이 오류가 드러난다.",
+   "counter": "도구는 합성 자료로만 검증했다. 시총과 CTVA의 실제 대조는 끝나지 않았다.",
+   "benchmark": "SPY 기준 스냅샷. 새 성과는 계산하지 않았다."
+  },
+  "us-topk-market-cap-v1": {
+   "title": "미국 시총 상위 100·10·5를 그대로 사면",
+   "markets": [
+    "US"
+   ],
+   "sectors": [
+    "semis"
+   ],
+   "themes": [
+    "portfolio",
+    "data"
+   ],
+   "question": "시가총액 상위 몇 개만 담으면 SPY보다 나은가",
+   "principle": "상위 기업의 이익 집중이 계속되면 지수보다 적은 수의 대형주가 유리하다.",
+   "sample": "신호 2023-04-14~2025-03-07, 성숙 100주",
+   "benchmark": "SPY 달러 총수익, 비용 후",
+   "result": "상위 100 시총가중은 6개월 +1.99%p, 동일가중은 −1.86%p였다. 검증된 S&P 500 전체 순위는 아직 0주다.",
+   "metrics": [
+    [
+     "상위 100 시총가중(6개월)",
+     "+1.99%p"
+    ],
+    [
+     "상위 100 동일가중(6개월)",
+     "−1.86%p"
+    ],
+    [
+     "검증된 전체 순위",
+     "0주"
+    ]
+   ],
+   "counter": "2년이 안 되는 강세장이고 순위에 쓴 시총이 검증되지 않았다.",
+   "impact": "분기 모의안의 시총 묶음과 같은 방향의 탐색 자료. 확증으로 쓰지 않는다.",
+   "correction": "PKG 주식 수 단위 오류는 #437에서 바로잡았다."
+  }
+ },
+ "papers": [
+  {
+   "id": "jegadeesh-titman-1993",
+   "authors": "Jegadeesh, Titman",
+   "year": 1993,
+   "title": "Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency",
+   "journal": "Journal of Finance",
+   "url": "https://doi.org/10.1111/j.1540-6261.1993.tb04702.x",
+   "claim": "과거 3~12개월 승자를 사고 패자를 팔면 이후 3~12개월에 수익이 났다.",
+   "difference": "원 논문은 많은 종목의 롱숏이다. 우리는 실제 ETF(SPMO)와 롱온리만 비교했다.",
+   "studies": [
+    "spmo-satellite",
+    "us-431-history-v1",
+    "self-funded-winners-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "daniel-moskowitz-2016",
+   "authors": "Daniel, Moskowitz",
+   "year": 2016,
+   "title": "Momentum crashes",
+   "journal": "Journal of Financial Economics",
+   "url": "https://doi.org/10.1016/j.jfineco.2015.12.002",
+   "claim": "모멘텀은 급락 뒤 반등기에 크게 무너진다.",
+   "difference": "우리는 위험 규칙으로 쓰지 않고 SPMO 위성의 반례로만 읽었다.",
+   "studies": [
+    "spmo-satellite",
+    "us-431-history-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "barroso-santa-clara-2015",
+   "authors": "Barroso, Santa-Clara",
+   "year": 2015,
+   "title": "Momentum has its moments",
+   "journal": "Journal of Financial Economics",
+   "url": "https://doi.org/10.1016/j.jfineco.2014.11.010",
+   "claim": "모멘텀의 위험은 예측 가능해서 노출을 조절하면 위험조정 성과가 좋아진다.",
+   "difference": "노출 조절은 우리 실험에서 비용·세금 뒤 순자산을 늘리지 못했다. 복제는 하지 않았다.",
+   "studies": [
+    "etf-conditions"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "moskowitz-grinblatt-1999",
+   "authors": "Moskowitz, Grinblatt",
+   "year": 1999,
+   "title": "Do Industries Explain Momentum?",
+   "journal": "Journal of Finance",
+   "url": "https://doi.org/10.1111/0022-1082.00146",
+   "claim": "개별 종목 모멘텀의 상당 부분은 산업 모멘텀이다.",
+   "difference": "한국 분해에서도 업종 배분 몫이 기업 선택보다 컸다. 산업 분류와 기간은 다르다.",
+   "studies": [
+    "kr-alpha-attribution-v1",
+    "kr-industry-economic-alpha-v1",
+    "us-conditional-opportunity-v1",
+    "us-index-attribution-v1",
+    "qqq-satellite-quant-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "fama-french-2015",
+   "authors": "Fama, French",
+   "year": 2015,
+   "title": "A five-factor asset pricing model",
+   "journal": "Journal of Financial Economics",
+   "url": "https://doi.org/10.1016/j.jfineco.2014.10.010",
+   "claim": "시장·규모·가치에 수익성과 투자를 더하면 평균수익 설명이 나아진다.",
+   "difference": "원 논문은 2×3 롱숏이다. 우리 점수는 백분위 합성이라 요인을 복제하지 않는다.",
+   "studies": [
+    "four-factor-signal-attribution-audit",
+    "global-alpha-buffett-v1",
+    "active-alpha-portfolio-v1",
+    "kr-vmp-model-portfolio-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "novy-marx-2013",
+   "authors": "Novy-Marx",
+   "year": 2013,
+   "title": "The other side of value: The gross profitability premium",
+   "journal": "Journal of Financial Economics",
+   "url": "https://doi.org/10.1016/j.jfineco.2013.01.003",
+   "claim": "매출총이익/자산이 높은 기업의 수익이 높았다.",
+   "difference": "교정 Top 5는 여러 신호를 합친다. 총이익이 없는 자료에서는 영업이익 등으로 대신해 정의가 다르다.",
+   "studies": [
+    "top5-free-data-ops-v1",
+    "active-alpha-portfolio-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "piotroski-2000",
+   "authors": "Piotroski",
+   "year": 2000,
+   "title": "Value Investing: The Use of Historical Financial Statement Information to Separate Winners from Losers",
+   "journal": "Journal of Accounting Research",
+   "url": "https://doi.org/10.2307/2672906",
+   "claim": "싼 기업 안에서 재무가 좋아지는 기업을 가려내면 성과가 나아진다.",
+   "difference": "F-점수 전체를 재현하지 않았다. 빠진 항목을 만들어 넣지 않았다.",
+   "studies": [
+    "top5-free-data-ops-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "asness-frazzini-pedersen-2019",
+   "authors": "Asness, Frazzini, Pedersen",
+   "year": 2019,
+   "title": "Quality minus junk",
+   "journal": "Review of Accounting Studies",
+   "url": "https://doi.org/10.1007/s11142-018-9470-2",
+   "claim": "수익성·성장·안전성이 높은 기업은 가격이 조금만 비싸고 위험조정 수익이 높다.",
+   "difference": "우리 퀄리티 점수는 수익성과 부채만 부분적으로 담는다.",
+   "studies": [
+    "global-alpha-buffett-v1",
+    "kr-vmp-model-portfolio-v1",
+    "market-expectations-long-return-v1",
+    "self-funded-winners-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "frazzini-kabiller-pedersen-2018",
+   "authors": "Frazzini, Kabiller, Pedersen",
+   "year": 2018,
+   "title": "Buffett's Alpha",
+   "journal": "Financial Analysts Journal",
+   "url": "https://doi.org/10.2469/faj.v74.n4.3",
+   "claim": "버크셔 성과의 상당 부분은 싸고 안전하고 우량한 주식과 약 1.6배 레버리지로 설명된다.",
+   "difference": "버크셔 월간 자료가 없어 회귀를 재현하지 않았다. 공시 연간 성과만 옮겨 적었다.",
+   "studies": [
+    "global-alpha-buffett-v1",
+    "reasoning-primitives-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "jensen-kelly-pedersen-2023",
+   "authors": "Jensen, Kelly, Pedersen",
+   "year": 2023,
+   "title": "Is There a Replication Crisis in Finance?",
+   "journal": "Journal of Finance",
+   "url": "https://doi.org/10.1111/jofi.13249",
+   "claim": "다수 요인이 전 세계에서 재현된다고 보고하고 국가별 요인 자료를 공개했다.",
+   "difference": "한국 K4 수치의 원천이다. 학술 시장 대비이므로 KODEX 200 대비 성과가 아니다.",
+   "studies": [
+    "kr-vmp-model-portfolio-v1",
+    "grand-synthesis-v1",
+    "global-alpha-buffett-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "chen-zimmermann-2022",
+   "authors": "Chen, Zimmermann",
+   "year": 2022,
+   "title": "Open Source Cross-Sectional Asset Pricing",
+   "journal": "Critical Finance Review",
+   "url": "https://doi.org/10.1561/104.00000112",
+   "claim": "수백 개 예측 신호의 코드와 자료를 공개했다.",
+   "difference": "교정 Top 5의 원본 신호다. 무료 자료로 바꾸면 10개월 Top 5의 41/50만 같다.",
+   "studies": [
+    "top5-free-data-ops-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "hou-xue-zhang-2020",
+   "authors": "Hou, Xue, Zhang",
+   "year": 2020,
+   "title": "Replicating Anomalies",
+   "journal": "Review of Financial Studies",
+   "url": "https://doi.org/10.1093/rfs/hhy131",
+   "claim": "초소형주를 줄이고 시총가중하면 이상현상의 65%가 유의하지 않다.",
+   "difference": "기대 효과를 낮춰 잡는 근거로 썼다. 목록을 재현하지 않았다.",
+   "studies": [
+    "four-factor-signal-attribution-audit",
+    "grand-synthesis-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "mclean-pontiff-2016",
+   "authors": "McLean, Pontiff",
+   "year": 2016,
+   "title": "Does Academic Research Destroy Stock Return Predictability?",
+   "journal": "Journal of Finance",
+   "url": "https://doi.org/10.1111/jofi.12365",
+   "claim": "공개된 예측변수의 수익은 표본 밖에서 26%, 출판 뒤 58% 줄었다.",
+   "difference": "과거 성과를 그대로 기대값으로 쓰지 않는 이유다.",
+   "studies": [
+    "top5-free-data-ops-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "harvey-liu-zhu-2016",
+   "authors": "Harvey, Liu, Zhu",
+   "year": 2016,
+   "title": "… and the Cross-Section of Expected Returns",
+   "journal": "Review of Financial Studies",
+   "url": "https://doi.org/10.1093/rfs/hhv059",
+   "claim": "많은 요인을 시험했으므로 유의성 기준을 높여야 한다.",
+   "difference": "우리는 연구마다 Holm 보정을 쓰지만 전체 연구를 합친 보정은 하지 않았다.",
+   "studies": [
+    "four-factor-signal-attribution-audit"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "bailey-2013",
+   "authors": "Bailey, Borwein, López de Prado, Zhu",
+   "year": 2013,
+   "title": "The Probability of Backtest Overfitting",
+   "journal": "SSRN",
+   "url": "https://doi.org/10.2139/ssrn.2326253",
+   "claim": "여러 전략 중 최고를 고르면 과거 성과가 과적합일 확률을 잴 수 있다.",
+   "difference": "한국 모형 선발 연구에 등록했으나 자료 결함으로 성과 관문을 계산하지 못했다.",
+   "studies": [
+    "kr-alpha-discovery-tournament-v1",
+    "ml-strategy-tournament"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "gu-kelly-xiu-2020",
+   "authors": "Gu, Kelly, Xiu",
+   "year": 2020,
+   "title": "Empirical Asset Pricing via Machine Learning",
+   "journal": "Review of Financial Studies",
+   "url": "https://doi.org/10.1093/rfs/hhaa009",
+   "claim": "비선형 모형이 미국 개별주 예측을 개선했다.",
+   "difference": "우리 표본은 한국 대형 120종목 수준으로 훨씬 작다. 같은 이득을 확인하지 못했다.",
+   "studies": [
+    "ml-strategy-tournament",
+    "alpha-opportunity-model",
+    "external-knowledge-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "feng-giglio-xiu-2020",
+   "authors": "Feng, Giglio, Xiu",
+   "year": 2020,
+   "title": "Taming the Factor Zoo: A Test of New Factors",
+   "journal": "Journal of Finance",
+   "url": "https://doi.org/10.1111/jofi.12883",
+   "claim": "새 요인은 기존 요인을 통제한 뒤의 증분으로 평가해야 한다.",
+   "difference": "증분 IC로 같은 질문을 했다. 이중선택 방법은 복제하지 않았다.",
+   "studies": [
+    "alpha-opportunity-model"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "novy-marx-velikov-2016",
+   "authors": "Novy-Marx, Velikov",
+   "year": 2016,
+   "title": "A Taxonomy of Anomalies and Their Trading Costs",
+   "journal": "Review of Financial Studies",
+   "url": "https://doi.org/10.1093/rfs/hhv063",
+   "claim": "회전율이 높은 이상현상은 비용 뒤 대부분 사라진다.",
+   "difference": "한국 거래세와 미국 양도세를 더해 계산한다. 원 논문은 개인 세금을 다루지 않는다.",
+   "studies": [
+    "switch-hurdle",
+    "spmo-satellite",
+    "kr-investable-alpha-construction-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "novy-marx-2015",
+   "authors": "Novy-Marx",
+   "year": 2015,
+   "title": "Backtesting Strategies Based on Multiple Signals",
+   "journal": "NBER Working Paper",
+   "url": "https://www.nber.org/papers/w21329",
+   "claim": "여러 신호를 합치면 무작위 신호도 유의해 보일 수 있다.",
+   "difference": "재무점수 묶음도 여러 신호의 합이라 같은 경고가 적용된다.",
+   "studies": [
+    "evidence-first-v2",
+    "top5-free-data-ops-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "moreira-muir-2016",
+   "authors": "Moreira, Muir",
+   "year": 2016,
+   "title": "Volatility Managed Portfolios",
+   "journal": "NBER Working Paper",
+   "url": "https://doi.org/10.3386/w22208",
+   "claim": "변동성이 높을 때 노출을 줄이면 위험조정 성과가 좋아졌다.",
+   "difference": "우리 비중 조절은 3단계 고정 규칙이다. 낙폭은 줄었고 수익도 줄었다.",
+   "studies": [
+    "kr-market-risk-model-v1",
+    "us-macro-cocktail-v1",
+    "macro-returns-20261215"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "engstrom-sharpe-2019",
+   "authors": "Engstrom, Sharpe",
+   "year": 2019,
+   "title": "The Near-Term Forward Yield Spread as a Leading Indicator: A Less Distorted Mirror",
+   "journal": "Financial Analysts Journal",
+   "url": "https://doi.org/10.1080/0015198X.2019.1625617",
+   "claim": "단기 선도금리차가 장기 금리차보다 침체를 잘 예측한다.",
+   "difference": "침체 예측과 투자 수익은 다르다. 매매 규칙으로 바꾸면 SPY에 뒤졌다.",
+   "studies": [
+    "macro-returns-20261215",
+    "macro-liquidity-ntfs-20261215"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "campbell-thompson-2008",
+   "authors": "Campbell, Thompson",
+   "year": 2008,
+   "title": "Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average?",
+   "journal": "Review of Financial Studies",
+   "url": "https://doi.org/10.1093/rfs/hhm055",
+   "claim": "경제적 제약을 두면 일부 변수가 역사 평균보다 나은 예측을 한다.",
+   "difference": "미국 152개월에서 저평가 가설을 지지하지 못했다. 제약과 기간이 다르다.",
+   "studies": [
+    "mvma-phase2"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "greenwood-hanson-2015",
+   "authors": "Greenwood, Hanson",
+   "year": 2015,
+   "title": "Waves in Ship Prices and Investment",
+   "journal": "Quarterly Journal of Economics",
+   "url": "https://doi.org/10.3386/w19246",
+   "claim": "업황이 좋을 때 투자가 몰리고 그 뒤 수익이 낮아진다.",
+   "difference": "원 논문은 벌크선 실물자산이다. 우리는 산업 주식 수익으로 물었고 지지하지 못했다.",
+   "studies": [
+    "industry-capex-boom"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "hoberg-phillips-2010",
+   "authors": "Hoberg, Phillips",
+   "year": 2010,
+   "title": "Real and Financial Industry Booms and Busts",
+   "journal": "Journal of Finance",
+   "url": "https://doi.org/10.1111/j.1540-6261.2009.01523.x",
+   "claim": "경쟁 산업의 호황 뒤에는 현금흐름과 초과수익이 낮다.",
+   "difference": "당시의 산업 경쟁 구조 자료가 없어 현재 업종 분류로 대신했다.",
+   "studies": [
+    "industry-capex-boom"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "cohen-frazzini-2008",
+   "authors": "Cohen, Frazzini",
+   "year": 2008,
+   "title": "Economic Links and Predictable Returns",
+   "journal": "Journal of Finance",
+   "url": "https://doi.org/10.1111/j.1540-6261.2008.01379.x",
+   "claim": "주요 고객사의 충격이 공급사 수익을 뒤늦게 움직인다.",
+   "difference": "고객·공급사 연결 자료가 없다. 동업종 조기 실적으로 대신해 실적 예측만 시험했다.",
+   "studies": [
+    "industry-information-transfer-v1",
+    "kr-industry-inflection-v1",
+    "market-expectations-long-return-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "martineau-2022",
+   "authors": "Martineau",
+   "year": 2022,
+   "title": "Rest in Peace Post-Earnings Announcement Drift",
+   "journal": "Critical Finance Review",
+   "url": "https://doi.org/10.1561/104.00000122",
+   "claim": "대형주의 실적 발표 뒤 표류는 2006년 이후 사라졌다.",
+   "difference": "우리도 대형주에서 ETF를 이기는 표류를 찾지 못했다.",
+   "studies": [
+    "sue-periodic-filings"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "akepanidtaworn-2023",
+   "authors": "Akepanidtaworn, Di Mascio, Imas, Schmidt",
+   "year": 2023,
+   "title": "Selling Fast and Buying Slow: Heuristics and Trading Performance of Institutional Investors",
+   "journal": "Journal of Finance",
+   "url": "https://doi.org/10.1111/jofi.13271",
+   "claim": "기관의 매도 결정은 무작위 매도보다도 못했다.",
+   "difference": "기관 거래 자료가 아니라 규칙 매도로 물었다. 축소 규칙은 보유보다 낫지 않았다.",
+   "studies": [
+    "peak-trim-rule"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "odean-1998",
+   "authors": "Odean",
+   "year": 1998,
+   "title": "Are Investors Reluctant to Realize Their Losses?",
+   "journal": "Journal of Finance",
+   "url": "https://doi.org/10.1111/0022-1082.00072",
+   "claim": "개인은 이익 종목을 먼저 팔고 손실 종목을 들고 간다.",
+   "difference": "개인 계좌 자료는 없다. 승자 조기 매도의 위험을 설명하는 배경으로만 썼다.",
+   "studies": [
+    "peak-trim-rule",
+    "active-manager-decision-attribution-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "bessembinder-2018",
+   "authors": "Bessembinder",
+   "year": 2018,
+   "title": "Do stocks outperform Treasury bills?",
+   "journal": "Journal of Financial Economics",
+   "url": "https://doi.org/10.1016/j.jfineco.2018.06.004",
+   "claim": "순부의 창출은 극소수 기업에서 나왔다.",
+   "difference": "승자를 미리 고를 수 있다는 뜻은 아니다. 소수 기업 의존을 반례로 점검한다.",
+   "studies": [
+    "qqq-satellite-quant-v1",
+    "us-index-attribution-v1",
+    "active-manager-decision-attribution-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "berk-green-2004",
+   "authors": "Berk, Green",
+   "year": 2004,
+   "title": "Mutual Fund Flows and Performance in Rational Markets",
+   "journal": "Journal of Political Economy",
+   "url": "https://doi.org/10.1086/424739",
+   "claim": "자금이 몰리면 규모의 한계로 초과수익이 사라진다.",
+   "difference": "소액 투자자에게 이 제약이 약하다는 것은 가설이며 측정하지 않았다.",
+   "studies": [
+    "active-manager-decision-attribution-v1",
+    "reasoning-primitives-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "clarke-2002",
+   "authors": "Clarke, de Silva, Thorley",
+   "year": 2002,
+   "title": "Portfolio Constraints and the Fundamental Law of Active Management",
+   "journal": "Financial Analysts Journal",
+   "url": "https://doi.org/10.2469/faj.v58.n5.2468",
+   "claim": "롱온리·회전 제약은 신호가 비중으로 전달되는 몫을 크게 줄인다.",
+   "difference": "이론식으로 집중 장부의 상한만 계산했다. 실현 IR이 아니다.",
+   "studies": [
+    "external-knowledge-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "lewellen-2015",
+   "authors": "Lewellen",
+   "year": 2015,
+   "title": "The Cross-section of Expected Stock Returns",
+   "journal": "Critical Finance Review",
+   "url": "https://doi.org/10.1561/104.00000024",
+   "claim": "추정한 기대수익은 실제보다 과대해 축소가 필요하다.",
+   "difference": "축소 원칙만 참고했다. 기업별 기대수익 회귀는 하지 않았다.",
+   "studies": [
+    "external-knowledge-v1",
+    "qqq-satellite-evidence-v1"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "kunsch-1989",
+   "authors": "Künsch",
+   "year": 1989,
+   "title": "The Jackknife and the Bootstrap for General Stationary Observations",
+   "journal": "Annals of Statistics",
+   "url": "https://doi.org/10.1214/aos/1176347265",
+   "claim": "연속된 구간을 통째로 다시 뽑으면 시간 의존성을 보존할 수 있다.",
+   "difference": "블록 부트스트랩만으로는 우리 기준을 통과하지 못해 달력 주 배정 방식으로 바꿨다.",
+   "studies": [
+    "alpha-inference-calibration"
+   ],
+   "kind": "cited"
+  },
+  {
+   "id": "arnott-harvey-markowitz-2019",
+   "authors": "Arnott, Harvey, Markowitz",
+   "year": 2019,
+   "title": "A Backtesting Protocol in the Era of Machine Learning",
+   "journal": "Journal of Financial Data Science",
+   "url": "https://doi.org/10.3905/jfds.2019.1.064",
+   "claim": "모형을 고르기 전에 가설과 시도 횟수를 기록하는 절차를 제안한다.",
+   "difference": "아직 우리 연구가 인용하거나 시험하지 않았다.",
+   "studies": [
+    "ml-strategy-tournament"
+   ],
+   "kind": "further"
+  },
+  {
+   "id": "israel-moskowitz-2013",
+   "authors": "Israel, Moskowitz",
+   "year": 2013,
+   "title": "The role of shorting, firm size, and time on market anomalies",
+   "journal": "Journal of Financial Economics",
+   "url": "https://doi.org/10.1016/j.jfineco.2012.11.005",
+   "claim": "롱온리와 대형주에서도 모멘텀·가치가 얼마나 남는지 분해한다.",
+   "difference": "롱온리 5종목 모의안과 직접 닿지만 아직 우리 연구에서 다루지 않았다.",
+   "studies": [
+    "spmo-satellite"
+   ],
+   "kind": "further"
+  }
+ ],
+ "investors": [
+  {
+   "id": "buffett",
+   "name": "워런 버핏",
+   "source": "2007년 주주서한 ‘The Great, the Good and the Gruesome’",
+   "origin": "Berkshire Hathaway",
+   "url": "https://www.berkshirehathaway.com/letters/2007ltr.pdf",
+   "philosophy": "오래가는 경쟁우위가 높은 자본수익률을 지키는 기업을 산다. 추가 자본이 거의 필요 없는 사업을 가장 좋게 본다.",
+   "conditions": "산업이 빠르게 변하지 않고 증설 없이 이익이 늘 때. 서한은 빠르게 계속 변하는 산업을 제외한다.",
+   "counter": "메모리 반도체처럼 업황이 바뀌는 산업에는 그대로 적용할 수 없다. 저위험·퀄리티 요인을 통제하면 버크셔 알파의 t값이 1.55다.",
+   "studies": [
+    "global-alpha-buffett-v1",
+    "reasoning-primitives-v1",
+    "market-expectations-long-return-v1"
+   ],
+   "access": "원문 전문 확인"
+  },
+  {
+   "id": "marks",
+   "name": "하워드 막스",
+   "source": "메모 ‘The Most Important Thing’(2003), ‘Risk Revisited’(2014)",
+   "origin": "Oaktree Capital",
+   "url": "https://www.oaktreecapital.com/docs/default-source/memos/2014-09-03-risk-revisited.pdf",
+   "philosophy": "중요한 것은 가격과 가치의 관계다. 위험은 변동성이 아니라 영구 손실 가능성이다.",
+   "conditions": "가치를 가격과 독립적으로 추정할 수 있을 때. 시장이 비관적일 때 유리하다.",
+   "counter": "우리 시험에서는 싸 보이는 한국 산업이 비싸 보이는 산업보다 더 부진했다. 미국 저평가 배분도 지지되지 않았다.",
+   "studies": [
+    "expectation-gap-alpha-v1",
+    "mvma-phase2",
+    "reasoning-primitives-v1"
+   ],
+   "access": "원문 전문 확인"
+  },
+  {
+   "id": "mauboussin",
+   "name": "마이클 모부신 · 앨프리드 래퍼포트",
+   "source": "Expectations Investing",
+   "origin": "저자 공식 사이트",
+   "url": "https://www.expectationsinvesting.com/",
+   "philosophy": "주가에서 거꾸로 시장이 기대하는 현금흐름을 읽고, 그 기대가 바뀔 이유를 찾는다.",
+   "conditions": "사업의 수량·가격·비용을 따로 추정할 수 있을 때.",
+   "counter": "가격이 요구하는 이익을 맞게 읽어도 수익으로 이어지지 않았다. 통과 기업군의 12개월 수익이 비교군보다 7.50%p 낮았다.",
+   "studies": [
+    "market-expectations-long-return-v1",
+    "expectation-gap-alpha-v1",
+    "reasoning-primitives-v1"
+   ],
+   "access": "공식 사이트 확인, 책 전문 미확인"
+  },
+  {
+   "id": "damodaran",
+   "name": "애스워드 다모다란",
+   "source": "Investment Valuation 2판 11장 ‘Estimating Growth’",
+   "origin": "NYU Stern",
+   "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/valn2ed/ch11.pdf",
+   "philosophy": "이익 성장은 재투자율과 자본수익률의 곱이다. 성장 가정에는 그만큼의 재투자가 따라야 한다.",
+   "conditions": "자본수익률이 안정적일 때. 변하는 구간에는 별도 항이 필요하다.",
+   "counter": "한국 설비투자와 투하자본 자료의 의미가 검증되지 않아 우리 자료로 시험하지 못했다.",
+   "studies": [
+    "reasoning-primitives-v1",
+    "fundamental-expectation-gap-v1"
+   ],
+   "access": "원문 전문 확인"
+  },
+  {
+   "id": "danoff",
+   "name": "윌 다노프 (Fidelity Contrafund)",
+   "source": "FCNTX 분기 보유명세",
+   "origin": "SEC EDGAR N-PORT",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000024238&type=NPORT-P",
+   "philosophy": "공시에서 관측한 행동만 적는다. 큰 승자를 오래 보유했고 상시 보유한 25개 증권이 손익의 78%를 만들었다.",
+   "conditions": "대형 성장주가 이끄는 시장. 분석 기간은 2019-11~2026-12다.",
+   "counter": "같은 기간 QQQ와 SPMO에는 뒤졌다. 운용자의 발언이나 의도는 확인하지 않았다.",
+   "studies": [
+    "active-manager-decision-attribution-v1",
+    "qqq-satellite-quant-v1"
+   ],
+   "access": "공시로 관측한 행동. 본인 저술 아님"
+  }
+ ]
+}
