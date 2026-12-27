@@ -896,6 +896,72 @@ async function loadResearchPublication(commit) {
   return {commit,latest:JSON.parse(decode(files[0])),publication:JSON.parse(decode(files[1])),receipts:await parseChampionReceipts(decode(files[2]))};
 }
 
+// Quantitative candidates (approximate list) and the forward paper ledger.
+// The payload is written by research/top5_free_data_ops_v1/ops/site_payload.py;
+// nothing is scored or valued here. First readable source wins.
+const QUANT_PATH = "ledger/research-strategies/top5-free-data-v1/site/";
+const QUANT_REFS = ["signal-history"];
+const QUANT_FORBIDDEN = /^(weight|targetPrice|order|recommendation|positionSize|buyPrice|sellPrice)$/;
+const QUANT_REASON = {
+  NOT_STARTED: "시작 전", RECEIPT_MISSING: "월 기록 누락", BLOCKED_RECEIPT: "자료 부족으로 막힌 달 포함",
+  SESSION_MISSING: "거래일 가격 누락", INVALID_PRICE: "가격 이상·결측", SEE_PHASES: "일부 시작월 미확정",
+  CANDIDATE_AWAITING_USER_APPROVAL: "후보 상태 · 확정 승인 전",
+};
+async function parseQuant(latestBytes, statusBytes, ref) {
+  const status = JSON.parse(decode(statusBytes)), p = JSON.parse(decode(latestBytes));
+  if ((await sha256(latestBytes)) !== status.latestSha256) throw new Error("정량 후보 자료 해시 불일치");
+  const bad = (o) => o && typeof o === "object" && Object.entries(o).some(([k, v]) => (!Array.isArray(o) && QUANT_FORBIDDEN.test(k)) || bad(v));
+  const c = p.candidates;
+  if (p.schema !== "top5-site-2" || p.approximate !== true || !day(p.asOf) || !Array.isArray(c) || bad(p)
+    || (p.status === "APPROXIMATE" ? c.length !== 20 || c.some((x, i) => x.rank !== i + 1 || !finite(x.score)) || new Set(c.map((x) => x.ticker)).size !== 20 : c.length)
+    || (p.extensions || []).some((e) => e.affectsScore !== false)) throw new Error("정량 후보 자료 형식 오류");
+  return { ref, payload: p, status };
+}
+async function loadQuant() {
+  let failure = null;
+  for (const ref of QUANT_REFS) {
+    let files;
+    try { files = await Promise.all(["latest.json", "publication-status.json"].map((n) => getBytes(RAW(ref, QUANT_PATH + n)))); }
+    catch (error) { failure = error; continue; }
+    return parseQuant(files[0], files[1], ref); // a published but broken payload is an error, never skipped
+  }
+  const error = new Error(failure?.message || "정량 후보 자료 없음");
+  error.code = /HTTP 404/.test(error.message) ? "NOT_PUBLISHED" : "FETCH_FAILED"; throw error;
+}
+function quantCandidate(x) {
+  const sig = (s) => `${esc(s.label)} <b class="${s.points > 0 ? "positive" : "negative"}">${signed(s.points, 1, "점")}</b>`;
+  const top = x.warnings.some((w) => w.level === "HIGH") ? "warn" : "", f = x.filings, ev = x.eventsAfterScore || [];
+  return `<details class="quant-row" data-quant-rank="${x.rank}"><summary><span class="quant-rank">${x.rank}</span><span class="quant-name"><b>${esc(x.ticker)}</b><small>${esc(x.name)}</small></span><span class="quant-score">${fmt(x.score, 1)}<small>점</small></span><span class="quant-why">${x.strengths.slice(0, 2).map(sig).join(" · ") || "강점 신호 없음"}</span><span class="pill ${top}">${top ? "확인 필요" : `점검 ${x.dataConfidence.passed}/${x.dataConfidence.total}`}</span></summary>
+    <div class="quant-body">${x.warnings.length ? `<ul class="quant-warnings">${x.warnings.map((w) => `<li data-level="${esc(w.level)}">${esc(w.text)}</li>`).join("")}</ul>` : ""}
+    <p><b>점수 구성</b> 50점에서 신호별 점수를 더한 값입니다(신호 ${x.signals}/13개).<br>${x.allSignals.map(sig).join(" · ")}</p>
+    ${x.missingSignals.length ? `<p><b>계산하지 못한 신호</b> ${x.missingSignals.map(esc).join(", ")}</p>` : ""}
+    <p><b>사용한 재무자료</b> 연간 ${esc(f.fiscalYearEnd || "없음")} (공시 ${esc(f.annualFiled || "없음")})${f.quarterFiled ? ` · 분기 ${esc(f.quarterEnd)} (공시 ${esc(f.quarterFiled)})` : " · 분기 자료 없음"}<br><b>가격</b> ${esc(x.price.date)} 종가 $${fmt(x.price.close, 2)} · 시가총액 ${number(x.marketCapBn, 1)}십억 달러 · 업종 ${esc(x.industry || "미확인")}</p>
+    <p><b>점수 이후 공시</b> ${ev.length ? "" : "확인된 공시 없음"}</p>${ev.length ? `<ul>${ev.slice(0, 6).map((e) => `<li>${esc(e.filed)} · ${safeSourceLink(e.url, `${e.label} (${e.form})`, ["www.sec.gov"])}</li>`).join("")}${ev.length > 6 ? `<li>외 ${ev.length - 6}건</li>` : ""}</ul>` : ""}</div></details>`;
+}
+function quantPaperMarkup(p) {
+  const books = p.paper.evaluation?.books, names = p.paper.bookNames;
+  const value = (b) => {
+    if (!b) return ["—", "—", "첫 월말 기록 전"];
+    if (b.phases) return [b.averageReturnPct === null ? "—" : signed(b.averageReturnPct, 2, "%"), Object.values(b.phases).filter((x) => finite(x.maxDrawdownPct)).map((x) => pct(x.maxDrawdownPct)).join(" / ") || "—", b.incomplete ? QUANT_REASON[Object.values(b.phases).find((x) => x.incomplete)?.incomplete] || QUANT_REASON[b.incomplete] || b.incomplete : `시작월 ${b.startedPhases}개 평균`];
+    return b.incomplete ? ["—", "—", QUANT_REASON[b.incomplete] || b.incomplete] : [signed(b.returnPct, 2, "%"), pct(b.maxDrawdownPct), `${b.start}~${b.end}`];
+  };
+  return `<div class="evidence-box"><h3>모의투자 기록과 시장 ETF</h3><p>${p.paper.monthlyReceipts ? `월말 기록 ${p.paper.monthlyReceipts}건 · 첫 기록 ${esc(p.paper.firstReceipt)}` : "아직 월말 기록이 없습니다. 지난 날짜로 소급해 채우지 않습니다."} 비용 차감 후 누적수익률이며, 가격이나 기록이 하나라도 빠지면 수치 대신 사유를 표시합니다.</p><div class="table-scroll" tabindex="0" role="region" aria-label="모의투자 장부별 성과"><table class="quant-table"><thead><tr><th>장부</th><th>누적수익률</th><th>최대낙폭</th><th>상태</th></tr></thead><tbody>${Object.entries(names).map(([k, n]) => { const v = value(k === "AI_EDGE_01_TOP5" && p.paper.aiEdge01 !== "APPROVED" ? { incomplete: "CANDIDATE_AWAITING_USER_APPROVAL" } : books?.[k]); return `<tr data-book="${esc(k)}"><td>${esc(n)}</td><td>${esc(v[0])}</td><td>${esc(v[1])}</td><td>${esc(v[2])}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+}
+function quantMarkup(bundle, failure, market, now = Date.now()) {
+  if (market !== "US") return '<div class="empty"><p>미국 종목만 다루는 연구입니다. 위에서 US를 선택하면 표시합니다.</p></div>';
+  if (failure) return `<div class="empty"><p>${failure.code === "NOT_PUBLISHED" ? "아직 게시된 정량 후보 자료가 없습니다." : failure.code === "FETCH_FAILED" ? "정량 후보 자료를 불러오지 못했습니다. 잠시 뒤 다시 확인해 주세요." : "정량 후보 자료의 무결성을 확인하지 못해 표시하지 않습니다."}</p></div>`;
+  if (!bundle) return '<p class="loading">정량 후보 자료를 확인하고 있습니다.</p>';
+  const p = bundle.payload, old = (now - Date.parse(`${p.asOf}T00:00:00Z`)) / 864e5, r = p.reproduction, c = p.companyBasisLists, diff = c ? c.top5.filter((t) => !p.candidates.slice(0, 5).some((x) => x.ticker === t)) : [];
+  const head = `<p class="notice"><b>${esc(p.label)}</b><br>원본 유료 자료의 명단과 완전히 같지 않습니다. 과거 ${r.months}개 월에서 Top 5는 평균 ${r.top5AverageMatch}개, Top 20은 ${r.top20AverageMatch}개가 겹쳤습니다.</p>
+    <p class="watch-note">기준일 ${esc(p.asOf)} · ${p.recordState === "RECORDED" ? "전향 원장에 기록된 명단" : "원장에 기록되지 않은 미리보기"} · 신호 8개 이상 확보 ${number(p.coverage.eightSignals)}/${number(p.coverage.universe)}종목 · 공시 확인 ${esc(p.eventsCheckedAt || "미확인")}</p>${old > 45 ? '<p class="notice">기준일이 45일을 넘었습니다. 현재 명단이 아니라 과거 관측입니다.</p>' : ""}`;
+  if (p.status !== "APPROXIMATE") return `${head}<div class="empty"><p>재무자료 확보율이 기준(90%)에 못 미쳐 이번 명단을 만들지 않았습니다.</p></div>${quantPaperMarkup(p)}`;
+  const group = (a, b, t) => `<h3 class="quant-group">${t}</h3>${p.candidates.slice(a, b).map(quantCandidate).join("")}`, d = p.changes;
+  const basis = c ? `<div class="evidence-box"><h3>시가총액 기준에 따른 차이</h3><p>${diff.length ? `회사 전체 주식 수로 시가총액을 다시 계산하면 Top 5에 <b>${diff.map(esc).join(", ")}</b>이(가) 들어오고 <b>${p.candidates.slice(0, 5).filter((x) => !c.top5.includes(x.ticker)).map((x) => esc(x.ticker)).join(", ")}</b>이(가) 빠집니다.` : "회사 전체 주식 수로 다시 계산해도 Top 5 구성은 같습니다."} 규칙을 바꾸지 않기 위해 원전 방식 명단을 기본으로 두고 두 결과를 함께 기록합니다.</p><p>회사 전체 기준 Top 5: ${c.top5.map(esc).join(", ")}</p></div>` : "";
+  const change = d ? `<div class="evidence-box"><h3>이전 명단 대비 변화</h3><p>비교 대상: ${d.against.kind === "PREVIOUS_RECEIPT" ? `${esc(d.against.signalMonth)} 월말 기록` : "교정 전 정량 근사 명단"}</p>${["top5", "top10", "top20"].filter((k) => d[k]).map((k) => `<p><b>${k.replace("top", "Top ")}</b> 들어옴 ${d[k].added.map(esc).join(", ") || "없음"} / 빠짐 ${d[k].removed.map(esc).join(", ") || "없음"}</p>`).join("")}</div>` : "";
+  const ext = `<div class="evidence-box"><h3>추가 연구 연결</h3>${p.extensions.map((e) => `<p><b>${esc(e.title)}</b> · ${e.status === "NOT_CONNECTED" ? "아직 연결되지 않음" : esc(e.status)} · 점수에 반영하지 않음</p>${(e.items || []).slice(0, 20).map((i) => `<p>${esc(i.ticker || "")} ${esc(i.text || "")}</p>`).join("")}`).join("")}</div>`;
+  return `${head}${group(0, 5, "Top 5")}${group(5, 10, "6~10위")}${group(10, 20, "11~20위")}<div class="evidence-grid quant-extra">${basis}${change}${quantPaperMarkup(p)}${ext}</div><p class="source-caption">${link(QUANT_PATH + "latest.json", "자료 원문", bundle.ref)} · ${link(QUANT_PATH.replace("site/", "ledger.jsonl"), "모의투자 원장", bundle.ref)}</p>`;
+}
+
 function startTerminal() {
   const $ = (s) => document.querySelector(s);
   let market = "KR";
@@ -908,6 +974,9 @@ function startTerminal() {
   let bundle = null;
   let researchBundle = null;
   let researchFailure = null;
+  let quantBundle = null;
+  let quantFailure = null;
+  let quantShown = null;
   let site = null;
   let siteLoading = true;
   let activeContext = null;
@@ -975,6 +1044,8 @@ function startTerminal() {
     $("#watchlistPanel").innerHTML = loading
       ? '<p class="loading">투자 판단의 관찰 기록을 확인하고 있습니다.</p>'
       : watchlistMarkup(d);
+    const quant = quantMarkup(quantBundle, quantFailure, market);
+    if (quant !== quantShown) $("#quantPanel").innerHTML = quantShown = quant; // keep opened rows open
     renderEvidence(d);
     $("#siteStatus").textContent=siteLoading?"운영 시장 자료 확인 중":site ? `${statusText(sourceMode(site))} · 자료 관측 ${site.generatedAt || "미기록"} · ${siteIsCurrent(site)?"게시 시각 기준 충족":"게시 지연/미확인 — 과거 관측으로만 표시"}${site.recommendationsBlocked?" · 전략 안전 차단":""}` : "운영 시장 자료 조회 불가 · 저장된 공식 기관 공시는 별도 표시 가능";
     $("#marketPanel").innerHTML=marketMarkup(site,market);
@@ -1049,6 +1120,7 @@ function startTerminal() {
         /* No persistence required when denied. */
       }
       render();
+      refreshQuant();
       if (performanceOpened) openPerformance();
       return;
     }
@@ -1087,6 +1159,7 @@ function startTerminal() {
   $("#refresh").addEventListener("click", () => {
     refresh();
     loadSite();
+    refreshQuant();
     if (performanceOpened) openPerformance();
   });
   function renderContext() {
@@ -1104,10 +1177,17 @@ function startTerminal() {
     performanceOpened=true; ensureSource(kind);
     if (market==="US") { ensureSource("usd"); ensureSource("qqq"); }
   }
+  async function refreshQuant() {
+    if (market !== "US") return;
+    try { quantBundle = await loadQuant(); quantFailure = null; }
+    catch (error) { quantBundle = null; quantFailure = { code: error.code || "INTEGRITY_FAILED" }; }
+    render();
+  }
   render();
   refresh();
   loadSite();
-  window.setInterval(()=>{refresh();loadSite();}, 15 * 60 * 1000);
+  refreshQuant();
+  window.setInterval(()=>{refresh();loadSite();refreshQuant();}, 15 * 60 * 1000);
 }
 
 // Pure adapter contracts are exercised in Node; the deployed file has no module
@@ -1131,6 +1211,6 @@ if (typeof module !== "undefined" && module.exports)
     CHAMPION_PATH, CHAMPION_VERSION, parseChampionReceipts, validChampionPair,
     championState, championMarkup, archivedChampionSnapshot, archivedChampionMarkup, archivedChampionReasonMarkup, displayText, statusText, decisionDatesMarkup, loadResearchPublication, siteIsCurrent, observations, rangePoints, trendSvg,
     marketMarkup, macroIndicators, macroMarkup, chartDetail, institutionalMarkup,
-    managerDetail, npsMarkup, safeSourceLink, cachedInstitutions, cachedNps, qqqMarkup,
+    parseQuant, quantMarkup, managerDetail, npsMarkup, safeSourceLink, cachedInstitutions, cachedNps, qqqMarkup,
   };
 if (typeof document !== "undefined") startTerminal();

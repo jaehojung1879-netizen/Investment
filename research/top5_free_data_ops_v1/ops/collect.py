@@ -74,19 +74,28 @@ def sec(ciks, out):
         return dict(p.map(one, ciks))
 
 
+QUOTE = ["t", "lastTrade", "price", "currency", "exchange", "name"]
+
+
+def quote(t, j):
+    """종목별 마지막 체결 시각과 가격. 월봉 시각은 달이 끝나면 월초로 바뀔 수 있어 최신성 판정에 쓰지 않는다"""
+    m = j.get("meta", {}); k = m.get("regularMarketTime")
+    return (t, pd.to_datetime(k, unit="s") if k else pd.NaT, m.get("regularMarketPrice"), m.get("currency"), m.get("exchangeName"), m.get("longName") or m.get("shortName"))
+
+
 def prices(tickers, out, start=1569888000):
     out = Path(out); out.mkdir(parents=True, exist_ok=True); pace = Pace(.05); end = int(time.time()) + 86400
 
     def one(t):
         b, s = fetch(f"https://query1.finance.yahoo.com/v8/finance/chart/{t.replace('.', '-')}?period1={start}&period2={end}&interval=1mo&events=split", pace, ua="Mozilla/5.0")
         if b is None:
-            return t, None, [], s
+            return t, None, [], s, None
         try:
             j = json.loads(b)["chart"]["result"][0]; q = j["indicators"]["quote"][0]; a = j["indicators"].get("adjclose", [{}])[0].get("adjclose") or q["close"]
             x = pd.DataFrame({"t": t, "ts": pd.to_datetime(j["timestamp"], unit="s"), "c": q["close"], "v": q["volume"], "adj": a})
-            return t, x, [(t, pd.to_datetime(e["date"], unit="s"), e["numerator"] / e["denominator"]) for e in j.get("events", {}).get("splits", {}).values()], s
+            return t, x, [(t, pd.to_datetime(e["date"], unit="s"), e["numerator"] / e["denominator"]) for e in j.get("events", {}).get("splits", {}).values()], s, quote(t, j)
         except Exception:
-            return t, None, [], "PARSE_ERROR"
+            return t, None, [], "PARSE_ERROR", None
     with ThreadPoolExecutor(12) as p:
         rows = list(p.map(one, tickers))
     ok = [r[1] for r in rows if r[1] is not None]
@@ -94,20 +103,25 @@ def prices(tickers, out, start=1569888000):
         raise SystemExit(f"가격 수집 실패: {len(ok)}/{len(tickers)} — 부분 자료로 순위를 만들지 않는다")
     x = pd.concat(ok); x["ym"] = x.ts.dt.year * 100 + x.ts.dt.month
     x.to_parquet(out / "px.parquet"); pd.DataFrame([s for r in rows for s in r[2]], columns=["t", "d", "k"]).to_parquet(out / "splits.parquet")
+    pd.DataFrame([r[4] for r in rows if r[4]], columns=QUOTE).to_parquet(out / "quotes.parquet")
+    (out / "collected.json").write_text(json.dumps(dict(collectedAt=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), source="Yahoo chart v8 (인증 없음)", requested=len(tickers), served=len(ok)), ensure_ascii=False), encoding="utf-8")
     return {r[0]: r[3] for r in rows}
 
 
-def daily(ledger, out):
-    """원장에 적힌 종목과 SPY의 일별 수정종가. 모의투자 평가용"""
-    rows = [json.loads(x) for x in Path(ledger).read_text(encoding="utf-8").splitlines() if x.strip()] if Path(ledger).exists() else []
-    names = sorted({t for r in rows for t in (r["holdings"] or {}).get("top20", [])} | {"SPY"}); start = int(pd.Timestamp(min([r["executionSession"] for r in rows], default="2026-12-01")).timestamp()) - 5 * 86400; pace = Pace(.1); C = {}; end = int(time.time()) + 86400
+def daily(ledger, out, extra=()):
+    """원장에 적힌 종목과 비교 ETF의 일별 수정종가. 아직 마감되지 않은 날의 봉은 버린다. 받지 못한 종목은 이름을 돌려준다"""
+    import paper
+    rows = paper.read(ledger); names = sorted(paper.instruments(rows) | set(paper.ETFS) | set(extra)); now = pd.Timestamp.now(tz="UTC").tz_localize(None); pace = Pace(.1); C, failed = {}, {}
+    start = int(pd.Timestamp(min([r["executionSession"] for r in rows if r.get("executionSession")], default=str(now.date() - pd.Timedelta(days=10)))).timestamp()) - 5 * 86400; end = int(time.time()) + 86400
     for t in names:
-        b, _ = fetch(f"https://query1.finance.yahoo.com/v8/finance/chart/{t.replace('.', '-')}?period1={start}&period2={end}&interval=1d", pace, ua="Mozilla/5.0")
-        if b is None:
-            continue
-        j = json.loads(b)["chart"]["result"][0]; q = j["indicators"].get("adjclose", [{}])[0].get("adjclose") or []; ts = j.get("timestamp") or []
-        C[t] = pd.Series(q, pd.to_datetime(ts, unit="s").normalize()).groupby(level=0).last()
-    d = pd.DataFrame(C); Path(out).parent.mkdir(parents=True, exist_ok=True); d.to_parquet(out); return len(names), d.shape
+        b, s = fetch(f"https://query1.finance.yahoo.com/v8/finance/chart/{t.replace('.', '-')}?period1={start}&period2={end}&interval=1d", pace, ua="Mozilla/5.0")
+        try:
+            j = json.loads(b)["chart"]["result"][0]; q = j["indicators"].get("adjclose", [{}])[0].get("adjclose") or []; x = pd.to_datetime(j.get("timestamp") or [], unit="s")
+            C[t] = pd.Series(q, x.normalize(), dtype=float).groupby(level=0).last()
+        except (TypeError, ValueError, KeyError, IndexError):
+            failed[t] = s
+    d = pd.DataFrame(C).sort_index(); d = d[[now >= x + pd.Timedelta(hours=21, minutes=30) for x in d.index]]
+    Path(out).parent.mkdir(parents=True, exist_ok=True); d.to_parquet(out); return dict(requested=len(names), served=len(C), failed=failed, sessions=len(d), last=str(d.index.max().date()) if len(d) else None)
 
 
 def french(out):
@@ -143,7 +157,7 @@ def main(argv=None):
     elif a.what == "prices":
         print(Counter(prices(a.tickers.split(",") if a.tickers else m.ticker.tolist(), a.out).values()))
     elif a.what == "daily":
-        print(daily(a.ledger, a.out))
+        r = daily(a.ledger, a.out); print(json.dumps(r, ensure_ascii=False)); return 5 if r["failed"] else 0
     elif a.what == "french":
         print(french(a.out))
     elif a.what == "sec":
