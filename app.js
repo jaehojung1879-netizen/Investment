@@ -962,6 +962,521 @@ function quantMarkup(bundle, failure, market, now = Date.now()) {
   return `${head}${group(0, 5, "Top 5")}${group(5, 10, "6~10위")}${group(10, 20, "11~20위")}<div class="evidence-grid quant-extra">${basis}${change}${quantPaperMarkup(p)}${ext}</div><p class="source-caption">${link(QUANT_PATH + "latest.json", "자료 원문", bundle.ref)} · ${link(QUANT_PATH.replace("site/", "ledger.jsonl"), "모의투자 원장", bundle.ref)}</p>`;
 }
 
+// ---------------------------------------------------------------------------
+// Quarterly paper plan (quarterly-paper-v1). A separate model and a separate
+// validator: the top5-site-2 parser above keeps refusing weights, and nothing
+// here reaches the weekly production decisions. The rule is the contract's:
+// five issuers at 14%, five at 6%, the same issuer in both added to 20%.
+// ---------------------------------------------------------------------------
+const PLAN_PATH = "ledger/research-strategies/quarterly-paper-v1/site/";
+const PLAN_LEDGER = PLAN_PATH.replace("site/", "ledger.jsonl");
+const PLAN_STATES = ["WAITING", "PREVIEW", "RECORDED", "STALE", "BLOCKED", "MISSED"];
+const PLAN_FIELDS = new Set(["schema", "mode", "state", "quarter", "asOf", "cutoffAt", "generatedAt", "publishedAt", "nextReview", "previousQuarter", "ruleVersion", "capUniverse", "basis", "approximate", "sourceRefs", "warnings", "positions", "changes", "currency"]);
+const POSITION_FIELDS = new Set(["issuerId", "securityId", "label", "capRank", "eRank", "capBps", "eBps", "targetBps", "signals", "score", "filingDate", "reason", "sourceRefs", "currency"]);
+const PLAN_FORBIDDEN = /^(order|orders|recommendation|targetPrice|buyPrice|sellPrice|positionSize|shares|quantity|accountValue|notional|broker|account)$/i;
+const PLAN_HOSTS = ["www.sec.gov", "data.sec.gov", "github.com", "raw.githubusercontent.com"];
+const PLAN_ERROR = {
+  HASH: "게시된 해시와 파일이 다릅니다", SCHEMA: "약속한 형식이 아닙니다", DATE: "날짜 순서가 맞지 않거나 미래 시점이 있습니다",
+  WEIGHT: "비중 합계나 묶음 구성이 규칙과 다릅니다", ISSUER: "같은 기업이나 증권이 중복됐습니다", CHANGE: "직전 목표와 변경 내역이 맞지 않습니다",
+  TEXT: "허용하지 않은 문자나 링크가 들어 있습니다", FORBIDDEN: "주문·계좌 항목이 들어 있습니다", CURRENCY: "통화나 단위가 USD·bp가 아닙니다",
+};
+const planFail = (code, detail) => { throw Object.assign(new Error(`${PLAN_ERROR[code]}${detail ? ` (${detail})` : ""}`), { code }); };
+const isoDate = (t) => new Date(t).toISOString().slice(0, 10);
+const addDays = (date, n) => isoDate(time(`${date}T00:00:00Z`) + n * 864e5);
+const quarterParts = (q) => { const m = /^(\d{4})Q([1-4])$/.exec(q || ""); return m ? [Number(m[1]), Number(m[2])] : null; };
+const quarterLabel = (q) => { const p = quarterParts(q); return p ? `${p[0]}년 ${p[1]}분기` : "분기 미기록"; };
+const previousQuarterOf = (q) => { const [y, n] = quarterParts(q); return n === 1 ? `${y - 1}Q4` : `${y}Q${n - 1}`; };
+const quarterOf = (date) => `${date.slice(0, 4)}Q${Math.ceil(Number(date.slice(5, 7)) / 3)}`;
+function goodFriday(year) {
+  const a = year % 19, b = Math.floor(year / 100), c = year % 100, d = Math.floor(b / 4), e = b % 4;
+  const g = Math.floor((8 * b + 13) / 25), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const n = h + l - 7 * m + 114;
+  return isoDate(Date.UTC(year, Math.floor(n / 31) - 1, (n % 31) + 1) - 2 * 864e5);
+}
+// Last regular NYSE session of a quarter. Good Friday is the only exchange
+// holiday that can fall on the last weekday of March, June, September or December.
+function quarterSession(q) {
+  const [y, n] = quarterParts(q);
+  let date = isoDate(Date.UTC(y, n * 3, 0));
+  while ([0, 6].includes(new Date(`${date}T00:00:00Z`).getUTCDay()) || date === goodFriday(y)) date = addDays(date, -1);
+  return date;
+}
+// 16:00 New York time as an instant, from the platform's own time-zone data.
+function sessionClose(date) {
+  const hour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(new Date(`${date}T20:00:00Z`)));
+  return time(`${date}T00:00:00Z`) + (20 + 16 - hour) * 36e5;
+}
+const kstText = (t) => { if (!finite(t)) return "미기록"; const s = new Date(t + 9 * 36e5).toISOString(); return `${Number(s.slice(5, 7))}월 ${Number(s.slice(8, 10))}일 ${s.slice(11, 16)}`; };
+const dateText = (d) => day(d) ? `${Number(d.slice(5, 7))}월 ${Number(d.slice(8, 10))}일` : "날짜 미기록";
+const bps = (v) => finite(v) ? `${Number((v / 100).toFixed(2))}%` : "—";
+const bpsChange = (v) => !finite(v) ? "—" : v === 0 ? "0" : `${v > 0 ? "+" : "−"}${Number((Math.abs(v) / 100).toFixed(2))}%p`;
+
+function planText(value, where) {
+  if (typeof value === "string") {
+    if (value.length > 600 || /[<>\u0000-\u001f\u202a-\u202e\u2066-\u2069]|javascript:|data:/i.test(value)) planFail("TEXT", where);
+  } else if (Array.isArray(value)) value.forEach((v) => planText(v, where));
+  else if (value && typeof value === "object")
+    for (const [k, v] of Object.entries(value)) { if (PLAN_FORBIDDEN.test(k)) planFail("FORBIDDEN", k); planText(v, `${where}.${k}`); }
+}
+function planRefs(refs, where) {
+  if (!Array.isArray(refs)) planFail("SCHEMA", where);
+  for (const ref of refs) {
+    const url = typeof ref === "string" ? ref : ref?.url;
+    if (typeof url !== "string") planFail("SCHEMA", where);
+    if (/^[a-z][a-z0-9+.-]*:/i.test(url)) {
+      let host = "";
+      try { const u = new URL(url); if (u.protocol === "https:" && !u.username) host = u.host; } catch (_) { /* refused below */ }
+      if (!PLAN_HOSTS.includes(host)) planFail("TEXT", `${where} 링크`);
+    }
+  }
+}
+function planPositions(record) {
+  const rows = record.positions, id = /^[A-Za-z0-9._:\/-]{1,64}$/;
+  if (rows.length < 5 || rows.length > 10) planFail("WEIGHT", `기업 ${rows.length}개`);
+  const issuers = new Set(), securities = new Set();
+  for (const p of rows) {
+    if (!p || typeof p !== "object" || !id.test(p.issuerId || "") || typeof p.label !== "string" || !p.label.trim()) planFail("SCHEMA", "기업 식별");
+    if (p.securityId === null || p.securityId === undefined) { if (record.state === "RECORDED") planFail("ISSUER", `${p.label} 종목 클래스 미확정`); }
+    else if (!id.test(p.securityId)) planFail("SCHEMA", "증권 식별");
+    else if (securities.has(p.securityId)) planFail("ISSUER", p.securityId);
+    else securities.add(p.securityId);
+    if (issuers.has(p.issuerId)) planFail("ISSUER", p.issuerId);
+    issuers.add(p.issuerId);
+    if (p.currency !== undefined && p.currency !== "USD") planFail("CURRENCY", p.currency);
+    const cap = p.capBps ?? 0, e = p.eBps ?? 0;
+    if (![0, 1400].includes(cap) || ![0, 600].includes(e) || p.targetBps !== cap + e || cap + e === 0) planFail("WEIGHT", p.label);
+    for (const [rank, weight] of [[p.capRank, cap], [p.eRank, e]])
+      if (weight ? !Number.isInteger(rank) || rank < 1 || rank > 5 : rank !== null && rank !== undefined && !(Number.isInteger(rank) && rank > 0)) planFail("WEIGHT", `${p.label} 순위`);
+    if (p.score !== null && p.score !== undefined && !(finite(p.score) && p.score >= 0 && p.score <= 100)) planFail("SCHEMA", `${p.label} 점수`);
+    if (p.filingDate !== null && p.filingDate !== undefined && (!day(p.filingDate) || p.filingDate > record.cutoffAt.slice(0, 10))) planFail("DATE", `${p.label} 공시일`);
+    planRefs(p.sourceRefs ?? [], p.label);
+  }
+  for (const [key, rank] of [["capBps", "capRank"], ["eBps", "eRank"]]) {
+    const picked = rows.filter((p) => p[key]);
+    if (picked.length !== 5 || new Set(picked.map((p) => p[rank])).size !== 5) planFail("WEIGHT", key === "capBps" ? "시총 묶음" : "재무점수 묶음");
+  }
+  if (rows.reduce((s, p) => s + p.targetBps, 0) !== 10000) planFail("WEIGHT", "합계");
+}
+const samePlan = (a, b) => a.length === b.length && a.every((p) => b.some((q) => q.issuerId === p.issuerId && q.targetBps === p.targetBps));
+function planChanges(record, previous) {
+  if (!record.previousQuarter) { if (record.changes.length) planFail("CHANGE", "비교 기준 없음"); return false; }
+  if (!quarterParts(record.previousQuarter) || record.previousQuarter >= record.quarter) planFail("CHANGE", "직전 분기");
+  if (!record.changes.length) return false;
+  const seen = new Set(), now = new Map(record.positions.map((p) => [p.issuerId, p.targetBps]));
+  let before = 0;
+  for (const c of record.changes) {
+    if (seen.has(c.issuerId)) planFail("ISSUER", c.issuerId);
+    seen.add(c.issuerId);
+    if (![c.beforeBps, c.afterBps, c.deltaBps].every(Number.isInteger) || c.beforeBps < 0 || c.deltaBps !== c.afterBps - c.beforeBps || c.afterBps !== (now.get(c.issuerId) ?? 0)) planFail("CHANGE", c.issuerId);
+    before += c.beforeBps;
+  }
+  if (before !== 10000 || [...now.keys()].some((k) => !seen.has(k))) planFail("CHANGE", "합계");
+  if (previous && !samePlan(previous.positions, record.changes.filter((c) => c.beforeBps).map((c) => ({ issuerId: c.issuerId, targetBps: c.beforeBps })))) planFail("CHANGE", "직전 확정본과 불일치");
+  // A quarter missed in between, or a previous record nobody can open, is not a comparison.
+  return Boolean(previous) && record.previousQuarter === previousQuarterOf(record.quarter);
+}
+function planRecord(p, now) {
+  if (!p || p.schema !== "quarterly-paper-v1" || p.mode !== "PAPER" || !PLAN_STATES.includes(p.state) || !quarterParts(p.quarter) || p.approximate !== true
+    || !Array.isArray(p.positions) || !Array.isArray(p.changes) || !Array.isArray(p.warnings) || typeof p.ruleVersion !== "string") planFail("SCHEMA");
+  planText(p, "자료"); planRefs(p.sourceRefs ?? [], "출처");
+  if (p.currency !== undefined && p.currency !== "USD") planFail("CURRENCY", p.currency);
+  if (p.nextReview !== null && !day(p.nextReview)) planFail("DATE", "다음 확인일");
+  const stamps = ["cutoffAt", "generatedAt", "publishedAt"].map((k) => p[k]);
+  if (stamps.some((s) => s !== null && (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/.test(s || "") || time(s) > now + 3e5))) planFail("DATE");
+  const [cutoff, generated, published] = stamps.map((s) => (s === null ? null : time(s)));
+  if ((cutoff && generated && cutoff > generated) || (generated && published && generated > published)) planFail("DATE", "컷오프·생성·게시 순서");
+  if (p.asOf !== null && (!day(p.asOf) || quarterOf(p.asOf) !== p.quarter)) planFail("DATE", "기준일이 분기 밖");
+  if (["PREVIEW", "RECORDED"].includes(p.state) || p.positions.length) {
+    if (!["PREVIEW", "RECORDED", "STALE"].includes(p.state)) planFail("SCHEMA", `${p.state}에 비중이 있음`);
+    if (!p.asOf || cutoff === null || generated === null) planFail("DATE", "기준일·컷오프 누락");
+    // An early-close session ends at 13:00; the quarter's last session never does.
+    if (sessionClose(p.asOf) - (p.state === "RECORDED" ? 0 : 3 * 36e5) > cutoff) planFail("DATE", "종가 전 컷오프");
+    if (p.state === "RECORDED" && (published === null || p.asOf !== quarterSession(p.quarter))) planFail("DATE", "분기 마지막 거래일이 아님");
+    planPositions(p);
+  }
+  return p;
+}
+async function parsePlan(files, commit, now = Date.now()) {
+  const status = JSON.parse(decode(files.status));
+  if ((await sha256(files.latest)) !== status.latestSha256) planFail("HASH", "latest.json");
+  if (files.history && (await sha256(files.history)) !== status.historySha256) planFail("HASH", "history.json");
+  const latest = planRecord(JSON.parse(decode(files.latest)), now);
+  // A recorded quarter needs its receipt from the same commit, not just a matching page file.
+  if (latest.state === "RECORDED" ? !files.ledger || (await sha256(files.ledger)) !== status.ledgerSha256 : files.ledger && (await sha256(files.ledger)) !== status.ledgerSha256) planFail("HASH", "영수증 원장");
+  const book = files.history ? JSON.parse(decode(files.history)) : { quarters: [] };
+  if (!Array.isArray(book.quarters)) planFail("SCHEMA", "history.json");
+  const history = book.quarters.map((r) => planRecord(r, now)).sort((a, b) => b.quarter.localeCompare(a.quarter));
+  if (history.some((r) => r.state !== "RECORDED") || new Set(history.map((r) => r.quarter)).size !== history.length) planFail("SCHEMA", "확정 기록 중복·상태");
+  const same = history.find((r) => r.quarter === latest.quarter);
+  if (same && latest.state === "RECORDED" && !samePlan(same.positions, latest.positions)) planFail("CHANGE", "확정본이 바뀜");
+  const comparable = planChanges(latest, history.find((r) => r.quarter === latest.previousQuarter));
+  for (const r of history) planChanges(r, history.find((x) => x.quarter === r.previousQuarter));
+  const extra = [...Object.keys(latest).filter((k) => !PLAN_FIELDS.has(k)), ...latest.positions.flatMap((p) => Object.keys(p).filter((k) => !POSITION_FIELDS.has(k)))];
+  const perf = book.performance;
+  const performance = perf && day(perf.start) && day(perf.asOf) && perf.start <= perf.asOf && perf.asOf <= isoDate(now) ? perf : null;
+  return { commit, status, latest, history, comparable, performance, unknownFields: [...new Set(extra)] };
+}
+async function loadPlan() {
+  const commit = JSON.parse(decode(await getBytes(`https://api.github.com/repos/${REPO}/git/ref/heads/signal-history`))).object?.sha;
+  if (!/^[a-f0-9]{40}$/.test(commit || "")) planFail("SCHEMA", "원장 커밋");
+  const get = async (name) => {
+    try { return await getBytes(RAW(commit, name)); }
+    catch (error) { if (/HTTP 404/.test(error.message)) return null; throw error; }
+  };
+  const [latest, status, history, ledger] = await Promise.all([...["latest.json", "publication-status.json", "history.json"].map((n) => PLAN_PATH + n), PLAN_LEDGER].map(get));
+  if (!latest && !status) throw Object.assign(new Error("분기 자료 미게시"), { code: "NOT_PUBLISHED" });
+  if (!latest || !status) planFail("HASH", "짝이 되는 파일 없음");
+  try { return await parsePlan({ latest, status, history, ledger }, commit); }
+  catch (error) { throw Object.assign(new Error(error.code ? error.message : PLAN_ERROR.SCHEMA), { code: error.code || "SCHEMA" }); }
+}
+
+// One reading of the plan for every screen: which quarter, what changed, when to
+// look again, and whether the material can be trusted. A failed or missing
+// publication never borrows the last good record; that one is shown under its own date.
+function planView(bundle, failure, now = Date.now()) {
+  const today = isoDate(now - 5 * 36e5), p = bundle?.latest;
+  let quarter = p?.quarter || quarterOf(today);
+  if (!p && now > sessionClose(quarterSession(quarter)) + 4 * 864e5) quarter = quarterOf(addDays(today, 7));
+  const review = p?.nextReview || quarterSession(quarter);
+  const last = bundle?.history?.find((r) => !(p?.state === "RECORDED" && r.quarter === p.quarter)) || null;
+  const view = { quarter, review, reviewAt: sessionClose(review), last, record: null, base: null, trust: "ok", recorded: bundle ? new Set([...bundle.history.map((r) => r.quarter), ...(p.state === "RECORDED" ? [p.quarter] : [])]).size : null };
+  const set = (kind, title, note, trust) => Object.assign(view, { kind, title, note, trust });
+  if (!bundle && !failure) return set("LOADING", "분기 투자안을 확인하고 있습니다", "게시된 원장을 읽는 중입니다.", "wait");
+  if (failure) {
+    if (failure.code === "NOT_PUBLISHED") return set("NOT_PUBLISHED", `${dateText(review)} 종가 뒤 첫 명단을 정합니다`, "분기 원장이 아직 게시되지 않았습니다. 기업별 비중과 직전 대비 변경은 첫 기록부터 표시합니다.", "wait");
+    if (failure.code === "FETCH_FAILED") return set("FETCH_FAILED", "분기 투자안을 불러오지 못했습니다", "네트워크나 게시처 문제입니다. 저장된 옛 명단으로 대신하지 않습니다.", "bad");
+    return set("INVALID", "분기 투자안을 표시하지 않습니다", `${failure.message || "무결성을 확인하지 못했습니다"}. 확인될 때까지 비중을 보여 주지 않습니다.`, "bad");
+  }
+  if (["PREVIEW", "RECORDED", "STALE"].includes(p.state) && p.positions.length) view.record = p;
+  if (bundle.comparable) view.base = bundle.history.find((r) => r.quarter === p.previousQuarter) || null;
+  const late = ["WAITING", "PREVIEW"].includes(p.state) && now > sessionClose(quarterSession(p.quarter)) + 4 * 864e5;
+  if (late) { view.record = null; return set("OVERDUE", `${quarterLabel(p.quarter)} 확정 기록이 늦어지고 있습니다`, `${dateText(quarterSession(p.quarter))} 종가 뒤 새 기록이 없습니다. 미리보기를 이번 분기 결과로 읽지 마세요.`, "bad"); }
+  if (p.state === "WAITING") return set("WAITING", view.recorded ? `${dateText(review)} 종가 뒤 다음 명단을 정합니다` : `${dateText(review)} 종가 뒤 첫 명단을 정합니다`, view.recorded ? "이번 분기 명단은 아직 없습니다. 지난 확정본은 아래에 날짜와 함께 따로 둡니다." : "아직 확정 기록이 없습니다. 지난 날짜로 소급해 채우지 않습니다.", "wait");
+  if (p.state === "PREVIEW") return set("PREVIEW", `${quarterLabel(p.quarter)} 명단 미리보기`, `${dateText(p.asOf)} 자료로 계산했습니다. ${dateText(review)} 종가로 다시 계산해야 확정됩니다.`, "wait");
+  if (p.state === "RECORDED") return set("RECORDED", `${quarterLabel(p.quarter)} 모의 명단을 확정했습니다`, `${dateText(p.asOf)} 종가 기준의 모의 기록입니다. 실제 매매나 계좌 보유가 아닙니다.`, "ok");
+  if (p.state === "STALE") return set("STALE", `${quarterLabel(p.quarter)} 자료가 오래됐습니다`, `${dateText(p.asOf)} 기준의 과거 자료입니다. 현재 명단으로 쓰지 마세요.`, "bad");
+  if (p.state === "BLOCKED") return set("BLOCKED", `${quarterLabel(p.quarter)} 명단을 만들지 못했습니다`, "필요한 자료가 기준을 채우지 못해 계산을 멈췄습니다. 빠진 값을 추정해 채우지 않습니다.", "bad");
+  return set("MISSED", `${quarterLabel(p.quarter)} 기록을 놓쳤습니다`, "정해진 시간 안에 기록하지 못했습니다. 이 분기는 소급해 채우지 않고 다음 분기는 직전 비교 없이 시작합니다.", "bad");
+}
+// Old and new targets side by side, one row an issuer. The action is read off the
+// numbers so a mislabelled word in the file cannot describe the wrong trade.
+function planRows(record, base, comparable) {
+  if (!record) return [];
+  const changes = new Map(comparable ? record.changes.map((c) => [c.issuerId, c]) : []);
+  const old = new Map((base?.positions || []).map((p) => [p.issuerId, p]));
+  const row = (id, p) => {
+    const c = changes.get(id), was = old.get(id), before = c ? c.beforeBps : null, after = p ? p.targetBps : 0;
+    const action = !comparable ? null : before === 0 ? "편입" : after === 0 ? "제외" : after > before ? "확대" : after < before ? "축소" : "유지";
+    const cause = [];
+    if (comparable && was) for (const [key, name] of [["capBps", "시총 묶음"], ["eBps", "재무점수 묶음"]]) {
+      const from = was[key] ?? 0, to = p?.[key] ?? 0;
+      if (from !== to) cause.push(`${name} ${from ? "이탈" : "진입"}`);
+    } else if (comparable && p) cause.push(...[p.capBps ? "시총 묶음 진입" : "", p.eBps ? "재무점수 묶음 진입" : ""].filter(Boolean));
+    return { id, label: p?.label || was?.label || id, securityId: p?.securityId ?? was?.securityId ?? null, before, after, delta: c ? c.deltaBps : null, action, cap: p?.capBps ?? 0, e: p?.eBps ?? 0, capRank: p?.capRank, eRank: p?.eRank, reason: c?.reason || p?.reason || "", cause: cause.join(" · "), position: p || null };
+  };
+  const rows = record.positions.map((p) => row(p.issuerId, p));
+  for (const [id] of changes) if (!record.positions.some((p) => p.issuerId === id)) rows.push(row(id, null));
+  return rows.sort((a, b) => b.after - a.after || (a.capRank || 9) - (b.capRank || 9) || (a.eRank || 9) - (b.eRank || 9) || (b.before || 0) - (a.before || 0) || a.label.localeCompare(b.label));
+}
+function planChangeText(view, rows) {
+  if (!view.record) return view.recorded ? "이번 분기 명단 전" : "비교할 직전 명단 없음";
+  if (!rows.some((r) => r.action)) return "비교할 직전 명단 없음";
+  const n = (a) => rows.filter((r) => r.action === a).length;
+  const parts = [["편입", n("편입")], ["제외", n("제외")], ["비중 변경", n("확대") + n("축소")]].filter(([, v]) => v).map(([k, v]) => `${k} ${v}`);
+  return parts.length ? parts.join(" · ") : "바뀐 기업 없음";
+}
+const moved = (v, digits, suffix) => signed(v, digits, suffix).replace("-", "−"); // same minus everywhere in the new tables
+const ACTION_CLASS = { 편입: "in", 확대: "in", 제외: "out", 축소: "out", 유지: "same" };
+function planTable(rows, caption) {
+  const compared = rows.some((r) => r.action);
+  return `<div class="plan-wrap"><table class="plan-table${compared ? "" : " single"}"><caption>${esc(caption)}</caption><thead><tr><th scope="col">기업</th>${compared ? '<th scope="col" class="num">직전</th>' : ""}<th scope="col" class="num">${compared ? "이번" : "비중"}</th>${compared ? '<th scope="col" class="num">변화</th>' : ""}<th scope="col" class="num">시총</th><th scope="col" class="num">재무점수</th><th scope="col">${compared ? "바뀐 이유" : "이유"}</th></tr></thead><tbody>${rows.map((r) => `<tr${r.after ? "" : ' class="gone"'}><th scope="row"><b>${esc(r.label)}</b><small>${esc(r.securityId || "종목 클래스 미확정")}</small></th>${compared ? `<td class="num" data-k="직전">${bps(r.before)}</td>` : ""}<td class="num now" data-k="${compared ? "이번" : "비중"}">${bps(r.after)}</td>${compared ? `<td class="num ${ACTION_CLASS[r.action]}" data-k="변화">${bpsChange(r.delta)}</td>` : ""}<td class="num part" data-k="시총">${r.cap ? bps(r.cap) : "—"}</td><td class="num part" data-k="재무점수">${r.e ? bps(r.e) : "—"}</td><td class="why">${compared ? `<b class="act ${ACTION_CLASS[r.action]}">${r.action}</b> ` : ""}${esc([r.cause, r.reason].filter(Boolean).join(". ") || (compared ? "두 묶음 모두 그대로" : "이유 미기록"))}</td></tr>`).join("")}</tbody><tfoot><tr><th scope="row">합계 · ${rows.filter((r) => r.after).length}개 기업</th>${compared ? `<td class="num" data-k="직전">${bps(rows.reduce((s, r) => s + (r.before || 0), 0))}</td>` : ""}<td class="num now" data-k="${compared ? "이번" : "비중"}">${bps(rows.reduce((s, r) => s + r.after, 0))}</td>${compared ? '<td class="num"></td>' : ""}<td class="num part" data-k="시총">${bps(rows.reduce((s, r) => s + r.cap, 0))}</td><td class="num part" data-k="재무점수">${bps(rows.reduce((s, r) => s + r.e, 0))}</td><td class="why"></td></tr></tfoot></table></div>`;
+}
+
+// ---------------------------------------------------------------------------
+// The three things worth checking first. Filings by possible holdings come
+// before macro shocks, and data defects come last; nothing is written when the
+// sources say nothing. Every line carries its date, source, effect and rebuttal.
+// ---------------------------------------------------------------------------
+function headlineItems(quant, view, now = Date.now()) {
+  const p = quant?.payload, items = [];
+  if (!p || p.status !== "APPROXIMATE") return items;
+  const top = p.candidates.slice(0, 5), next = p.candidates[5], check = `${dateText(view.review)} 종가 뒤 재계산`;
+  const age = Math.floor((now - time(`${p.asOf}T00:00:00Z`)) / 864e5);
+  // Old candidates cannot tell what is new. Their age is then the only finding.
+  if (age > 45) return [{ kind: "자료", title: "재무점수 후보 자료가 오래됐습니다", body: `${p.asOf} 기준에서 ${age}일 지났습니다. 그 뒤의 실적과 순위 변화는 이 화면에 없습니다.`, impact: "재무점수 묶음 전체", counter: "분기 원장이 확정돼 있다면 확정 비중에는 영향이 없습니다.",
+    occurred: `${dateText(p.asOf)} 계산`, published: p.generatedAt ? `${kstText(time(p.generatedAt))} 게시(한국시간)` : "게시 시각 미확인", check, sources: [{ label: "정량 후보 자료", url: LINK(`${QUANT_PATH}latest.json`, quant.ref) }] }];
+  const fresh = top.map((x) => ({ x, e: (x.eventsAfterScore || []).filter((e) => e.level === "RESULTS" && e.filed > (x.filings.quarterFiled || x.filings.annualFiled || "") && e.filed <= isoDate(now)) })).filter((r) => r.e.length);
+  if (fresh.length) items.push({
+    kind: "공시", title: `${fresh.map((r) => r.x.ticker).join("·")} 점수에 최신 실적이 빠져 있습니다`,
+    body: `재무점수 상위 5곳 중 ${fresh.length}곳이 점수 계산에 쓴 공시 뒤에 새 실적을 냈습니다. 새 숫자를 넣으면 순서가 바뀔 수 있습니다.`,
+    impact: fresh.map((r) => r.x.ticker).join(", "), counter: "새 실적이 점수를 올릴지 내릴지는 아직 계산하지 않았습니다.",
+    occurred: fresh.map((r) => `${r.x.ticker} ${dateText(r.e.map((e) => e.filed).sort().at(-1))}`).join(" · "), published: "공시일만 제공, 시각 미확인", check,
+    sources: fresh.map((r) => { const e = [...r.e].sort((a, b) => b.filed.localeCompare(a.filed))[0]; return { label: `${r.x.ticker} ${e.label}(${e.form})`, url: e.url }; }),
+  });
+  for (const x of top.filter((c) => c.warnings.some((w) => w.code === "SHARE_DENOMINATOR") && c.companyBasis)) {
+    if (x.companyBasis.rank <= 5) continue;
+    const enters = (p.companyBasisLists?.top5 || []).filter((t) => !top.some((c) => c.ticker === t));
+    items.push({
+      kind: "자료", title: `${x.ticker}, 주식 수를 세는 기준에 따라 5위 안팎이 갈립니다`,
+      body: `지금 규칙은 미국 등록 주식만 세어 ${x.rank}위입니다. 회사 전체 주식으로 세면 ${x.companyBasis.rank}위로 내려갑니다.${enters.length ? ` 그 자리에 들어올 기업: ${enters.join(", ")}.` : ""}`,
+      impact: [x.ticker, ...enters].join(", "), counter: "어느 기준이 수익에 유리한지는 측정하지 않았습니다. 규칙 원형을 유지하고 두 결과를 함께 적습니다.",
+      occurred: `${dateText(p.asOf)} 계산`, published: p.generatedAt ? `${kstText(time(p.generatedAt))} 게시(한국시간)` : "게시 시각 미확인", check,
+      sources: [{ label: "정량 후보 자료", url: LINK(`${QUANT_PATH}latest.json`, quant.ref) }],
+    });
+    break;
+  }
+  const last = top[4];
+  if (next && last && last.score - next.score < 3) items.push({
+    kind: "경계", title: `5위와 6위의 차이가 ${fmt(last.score - next.score, 1)}점뿐입니다`,
+    body: `5위 ${last.ticker} ${fmt(last.score, 1)}점, 6위 ${next.ticker} ${fmt(next.score, 1)}점입니다. 가격이나 공시 하나로 자리가 바뀔 수 있습니다.`,
+    impact: `${last.ticker}, ${next.ticker}`, counter: `이 근사 명단은 과거 ${p.reproduction.months}개월 동안 원본 5곳 중 평균 ${p.reproduction.top5AverageMatch}곳만 맞혔습니다. 경계의 순서는 신호로 읽지 않습니다.`,
+    occurred: `${dateText(p.asOf)} 계산`, published: p.generatedAt ? `${kstText(time(p.generatedAt))} 게시(한국시간)` : "게시 시각 미확인", check,
+    sources: [{ label: "정량 후보 자료", url: LINK(`${QUANT_PATH}latest.json`, quant.ref) }],
+  });
+  return items.slice(0, 3);
+}
+const HEADLINE_HOSTS = ["www.sec.gov", "github.com"];
+function headlinesMarkup(quant, failure, view, now = Date.now()) {
+  const head = '<div class="block-head"><h2 id="headlineTitle">지금 확인할 것</h2></div>';
+  if (failure) return `${head}<p class="state-line">후보 공시 자료를 불러오지 못했습니다. 확인할 일이 없다는 뜻이 아닙니다.</p>`;
+  if (!quant) return `${head}<p class="state-line">후보 기업의 공시를 확인하고 있습니다.</p>`;
+  const items = headlineItems(quant, view, now);
+  return `${head}${items.length ? `<ol class="headlines">${items.map((h) => `<li><p class="tagline">${esc(h.kind)} · ${esc(h.occurred)}</p><h3>${esc(h.title)}</h3><p>${esc(h.body)}</p><details><summary>반론·출처·다음 확인</summary><dl><div><dt>영향 종목</dt><dd>${esc(h.impact)}</dd></div><div><dt>반론</dt><dd>${esc(h.counter)}</dd></div><div><dt>공개 시각</dt><dd>${esc(h.published)}</dd></div><div><dt>다음 확인</dt><dd>${esc(h.check)}</dd></div><div><dt>출처</dt><dd>${h.sources.map((s) => safeSourceLink(s.url, s.label, HEADLINE_HOSTS)).join("<br>")}</dd></div></dl></details></li>`).join("")}</ol>` : '<p class="state-line">보유 후보의 새 실적과 순위 변동 요인이 없습니다.</p>'}<p class="fine">산업·거시 뉴스는 원문과 공개 시각을 함께 주는 자료원이 아직 없어 싣지 않습니다. 공시 확인 ${esc(quant.payload.eventsCheckedAt ? `${kstText(time(quant.payload.eventsCheckedAt))}(한국시간)` : "시각 미기록")}.</p>`;
+}
+
+// What each number rests on, in one list. The first bad line decides the answer.
+function trustItems(view, quant, quantFailure, site, siteLoading, decisions, now = Date.now()) {
+  const items = [];
+  const plan = { LOADING: ["확인 중", "wait"], NOT_PUBLISHED: ["첫 기록 전", "wait"], WAITING: ["첫 기록 전", "wait"], PREVIEW: ["미리보기", "wait"], RECORDED: ["확정 기록", "ok"] }[view.kind] || ["사용 중지", "bad"];
+  if (view.kind === "WAITING" && view.recorded) plan[0] = "다음 기록 전";
+  items.push({ name: "분기 원장", at: view.record ? dateText(view.record.asOf) : "—", text: plan[0], state: plan[1] });
+  const p = quant?.payload, old = p ? (now - time(`${p.asOf}T00:00:00Z`)) / 864e5 : null;
+  items.push({ name: "재무점수 후보", at: p ? dateText(p.asOf) : "—", text: quantFailure ? "불러오지 못함" : !p ? "확인 중" : p.status !== "APPROXIMATE" ? "자료 부족" : old > 45 ? "오래된 자료" : "근사 계산", state: quantFailure || (p && (p.status !== "APPROXIMATE" || old > 45)) ? "bad" : p ? "ok" : "wait" });
+  const live = sourceMode(site) === "live", current = live && siteIsCurrent(site, now), h = site?.marketDataHealth;
+  items.push({ name: "시장·거시", at: live ? dateText(site.generatedAt?.slice(0, 10)) : "—", text: siteLoading ? "확인 중" : !live ? "불러오지 못함" : !current ? "게시 지연" : h && h.current < h.requested ? `지수 ${h.current}/${h.requested} 최신` : "최신", state: siteLoading ? "wait" : !live || !current ? "bad" : "ok" });
+  for (const d of decisions) items.push({ name: `${d.name} 운영 판단`, at: d.at ? dateText(d.at) : "—", text: d.loading ? "확인 중" : d.ok ? "검증됨" : "확인 불가", state: d.loading ? "wait" : d.ok ? "ok" : "bad" });
+  return items;
+}
+function trustText(items) {
+  const bad = items.filter((i) => i.state === "bad");
+  if (bad.length) return { state: "bad", value: `${bad.length}건 확인 필요`, note: bad.map((i) => `${i.name} ${i.text}`).join(" · ") };
+  const wait = items.filter((i) => i.text === "확인 중");
+  if (wait.length) return { state: "wait", value: "확인 중", note: wait.map((i) => i.name).join(" · ") };
+  return { state: "ok", value: "사용 가능", note: `근사 계산 · 후보 ${items[1].at} 기준` };
+}
+function briefMarkup(view, rows, trust, items) {
+  const facts = [
+    ["이번 분기", quarterLabel(view.quarter), { LOADING: "확인 중", NOT_PUBLISHED: "명단 확정 전", WAITING: "명단 확정 전", PREVIEW: "미리보기, 확정 전", RECORDED: "모의 확정", STALE: "과거 자료", BLOCKED: "계산 중단", MISSED: "기록 없음", OVERDUE: "기록 지연", FETCH_FAILED: "불러오지 못함", INVALID: "표시 중지" }[view.kind]],
+    ["지난번과 달라진 점", planChangeText(view, rows), view.base ? `${quarterLabel(view.base.quarter)} 대비` : view.last ? `마지막 확정 ${quarterLabel(view.last.quarter)}` : "첫 확정 뒤부터 비교"],
+    ["다음 확인", dateText(view.review), `미국 종가 · 한국시간 ${kstText(view.reviewAt)}`],
+    ["자료 상태", trust.value, trust.note],
+  ];
+  return `<header class="brief"><p class="kicker">미국 분기 모의안 · 실제 매매 아님</p><h1 tabindex="-1">${esc(view.title)}</h1><p class="brief-note">${esc(view.note)}</p>
+    <dl class="facts">${facts.map(([k, v, n], i) => `<div${i === 3 ? ` data-trust="${trust.state}"` : ""}><dt>${k}</dt><dd>${esc(v)}</dd><dd class="sub">${esc(n)}</dd></div>`).join("")}</dl>
+    <details class="trust"><summary>자료별 기준일 보기</summary><table><thead><tr><th scope="col">자료</th><th scope="col">기준일</th><th scope="col">상태</th></tr></thead><tbody>${items.map((i) => `<tr><th scope="row">${esc(i.name)}</th><td>${esc(i.at)}</td><td data-trust="${i.state}">${esc(i.text)}</td></tr>`).join("")}</tbody></table></details></header>`;
+}
+const RULE_LINE = '<div class="mix" role="img" aria-label="시가총액 상위 5개사 70%, 재무점수 상위 5개사 30%"><span class="mix-cap"><b>70%</b> 시총 상위 5개사 · 각 14%</span><span class="mix-e"><b>30%</b> 재무점수 상위 5개사 · 각 6%</span></div>';
+function planSummary(view, rows, quant) {
+  const top = quant?.payload?.status === "APPROXIMATE" ? quant.payload.candidates.slice(0, 5) : [];
+  const lead = view.record ? planTable(rows, `${quarterLabel(view.record.quarter)} ${view.record.state === "RECORDED" ? "모의 확정본" : view.record.state === "PREVIEW" ? "미리보기 · 확정 아님" : "과거 자료"} · ${dateText(view.record.asOf)} 기준`) :
+    `${RULE_LINE}<p>두 묶음에 같은 기업이 있으면 20%로 합칩니다. ETF는 담지 않고 SPY·QQQ는 비교에만 씁니다.</p>${top.length ? `<p class="state-line"><b>재무점수 상위 5곳(${esc(dateText(quant.payload.asOf))} 근사)</b> ${top.map((x) => esc(x.ticker)).join(", ")}. 확정 명단이 아니며 시총 상위 5곳은 아직 게시되지 않았습니다.</p>` : ""}`;
+  return `<div class="block-head"><h2>분기 투자안</h2><a class="more" href="#/quarter">근거와 변경 내역</a></div>${lead}`;
+}
+function policySummary(states) {
+  return `<div class="block-head"><h2>운영 판단</h2><a class="more" href="#decision">종목과 근거</a></div><p>분기 모의안과 별개로 매주 기록하는 가상 판단입니다.</p><table class="lines"><thead><tr><th scope="col">시장</th><th scope="col">판단</th><th scope="col" class="num">종목</th><th scope="col" class="num">지수 ETF</th><th scope="col">기준일</th></tr></thead><tbody>${states.map(({ name, bench, d, loading }) => { const r = d.receipt, stock = r ? r.holdings.reduce((s, h) => s + (r.weights?.[h.ticker] ?? 0), 0) : null, unknown = d.state === "UNAVAILABLE_OR_BLOCKED" || !r; return `<tr><th scope="row">${name}</th><td>${loading ? "확인 중" : unknown ? "확인 불가" : r.stockCount ? `${r.stockCount}개 종목과 ${bench}` : `${bench} 유지`}</td><td class="num">${unknown ? "—" : pct(stock * 100, 0)}</td><td class="num">${unknown ? "—" : pct((1 - stock) * 100, 0)}</td><td>${unknown ? "—" : esc(dateText(r.asOfDate))}</td></tr>`; }).join("")}</tbody></table>`;
+}
+
+// ---------------------------------------------------------------------------
+// Market summary. A row the feed does not carry says so; an index is never
+// passed off as the ETF that tracks it.
+// ---------------------------------------------------------------------------
+function changeSince(points, days, relative) {
+  const rows = observations(points), last = rows.at(-1);
+  if (!last) return null;
+  const cut = addDays(last.date, -days), prior = rows.filter((p) => p.date <= cut).at(-1);
+  if (!prior || time(`${cut}T00:00:00Z`) - time(`${prior.date}T00:00:00Z`) > 10 * 864e5) return null;
+  return relative ? (prior.value ? (last.value / prior.value - 1) * 100 : null) : last.value - prior.value;
+}
+function marketRows(site) {
+  const macro = new Map(macroIndicators(site).map((i) => [i.name, i])), index = new Map((site?.indices || []).map((i) => [i.symbol, i]));
+  const raw = new Map((site?.macro?.US?.indicators || []).map((r) => [r[0], r])), detail = site?.details || {};
+  const price = (label, symbol) => { const x = index.get(symbol); return x ? { label, value: number(x.last, x.digits ?? 2), week: moved(changeSince(x.history, 7, true), 1, "%"), month: moved(changeSince(x.history, 30, true), 1, "%"), at: x.asOf, late: x.freshnessStatus !== "CURRENT" } : { label, why: "시세 미수신" }; };
+  const fund = (label, ticker) => { const x = detail[ticker]; return x && finite(x.lastClose) ? { label, value: `$${fmt(x.lastClose, 2)}`, week: "—", month: "—", at: x.asOf, why: "종가만 제공, 기간 변화 미연동" } : { label, why: "시세 미연동" }; };
+  const obs = (label, name, digits, suffix, changeSuffix, scale = 1) => { const x = macro.get(name); if (!x || !finite(x.transformedValue)) return { label, why: "자료 미수신" }; const c = (d) => { const v = changeSince(x.history, d, false); return finite(v) ? `${v > 0 ? "+" : ""}${(v * scale).toLocaleString("ko-KR", { minimumFractionDigits: digits, maximumFractionDigits: digits }).replace("-", "−")}${changeSuffix}` : "—"; }; return { label, value: `${number(x.transformedValue * scale, digits).replace("-", "−")}${suffix}`, week: c(7), month: c(30), at: x.observationDate, late: x.stale === true }; };
+  const rate = (label, key) => { const r = raw.get(key); return r ? { label, value: r[1], week: "—", month: "—", at: null, why: "현재값만 제공, 관측일 미기록" } : { label, why: "자료 미수신" }; };
+  return [
+    ["주식과 환율", [price("S&P 500 지수", "^GSPC"), price("나스닥 종합지수", "^IXIC"), price("코스피 지수", "^KS11"), price("원/달러", "KRW=X"), fund("QQQ", "QQQ"), fund("SPY", "SPY"), fund("SPMO", "SPMO"), fund("KODEX 200", "069500.KS")]],
+    ["금리와 신용", [rate("미국 2년 금리", "2Y"), rate("미국 10년 금리", "10Y"), obs("10년−2년 금리차", "Yield_Curve", 2, "%p", "%p"), obs("하이일드 스프레드", "HY_Spread", 2, "%p", "%p"), obs("투자등급 스프레드", "IG_Spread", 2, "%p", "%p")]],
+    ["변동성과 유동성", [obs("VIX", "VIX", 1, "", ""), obs("금융여건지수(NFCI)", "NFCI", 2, "", ""), obs("연준 총자산 13주 증가율", "Fed_Assets", 2, "%", "%p"), obs("연준 역레포", "RRP", 0, "억 달러", "억", 10), obs("재무부 일반계정", "TGA", 0, "억 달러", "억", 0.01), obs("M2 전년 대비", "M2", 1, "%", "%p")]],
+    ["이익", [{ label: "이익 전망 수정", why: "수정 이력을 주는 자료원 미연동. 추정해 채우지 않음" }]],
+  ];
+}
+function marketSummary(site, loading, compact = false) {
+  if (loading && !site) return '<p class="state-line">시장 자료를 읽고 있습니다. 파일이 커서 몇 초 걸립니다.</p>';
+  if (sourceMode(site) !== "live") return '<p class="state-line">시장 자료를 불러오지 못했습니다. 이전 값으로 대신하지 않습니다.</p>';
+  let groups = marketRows(site);
+  if (compact) { const keep = ["S&P 500 지수", "코스피 지수", "원/달러", "10년−2년 금리차", "하이일드 스프레드", "VIX"]; groups = [["", groups.flatMap((g) => g[1]).filter((r) => keep.includes(r.label))]]; }
+  return `<table class="lines market-lines"><thead><tr><th scope="col">지표</th><th scope="col" class="num">현재</th><th scope="col" class="num">1주 변화</th><th scope="col" class="num">1개월 변화</th><th scope="col">기준일</th></tr></thead>${groups.map(([name, rows]) => `<tbody>${name ? `<tr class="group"><th scope="rowgroup" colspan="5">${esc(name)}</th></tr>` : ""}${rows.map((r) => r.value ? `<tr><th scope="row">${esc(r.label)}<small class="at">${r.at ? esc(dateText(r.at)) : "관측일 미기록"}${r.late ? " · 지연" : ""}</small></th><td class="num now">${esc(r.value)}</td><td class="num">${esc(r.week)}</td><td class="num">${esc(r.month)}</td><td>${r.at ? esc(dateText(r.at)) : ""}${r.late ? ' <span class="late">지연</span>' : ""}${r.why ? `<small>${esc(r.why)}</small>` : ""}</td></tr>` : `<tr class="off"><th scope="row">${esc(r.label)}</th><td colspan="4">${esc(r.why)}</td></tr>`).join("")}</tbody>`).join("")}</table>`;
+}
+function sectorTable(site, market) {
+  if (sourceMode(site) !== "live") return "";
+  const block = site.rotation?.[market], rows = block?.sectors || [];
+  if (!rows.length) return '<p class="state-line">섹터 자료가 없습니다.</p>';
+  return `<table class="lines"><caption>${market === "US" ? "미국 섹터 · SPY 대비" : "한국 섹터 · KODEX 200 대비"} · 상대강도 순</caption><thead><tr><th scope="col">섹터</th><th scope="col" class="num">1개월</th><th scope="col" class="num">3개월</th><th scope="col" class="num">상대강도</th><th scope="col">흐름</th></tr></thead><tbody>${[...rows].sort((a, b) => b.rsRatio - a.rsRatio).map((s) => `<tr><th scope="row">${esc(s.name)} <small>${esc(s.ticker || "")}</small></th><td class="num">${moved(s.ret1mPct, 1, "%")}</td><td class="num">${moved(s.ret3mPct, 1, "%")}</td><td class="num">${moved(s.rsRatio, 1, "")}</td><td>${esc(s.quadrant || "—")}</td></tr>`).join("")}</tbody></table>`;
+}
+
+// ---------------------------------------------------------------------------
+// Quarter page
+// ---------------------------------------------------------------------------
+function evidenceRow(r, quant, site) {
+  const p = r.position, c = quant?.payload?.candidates?.find((x) => p && [p.securityId, p.label].some((v) => typeof v === "string" && v.split(/[:\s]/).includes(x.ticker)));
+  const missing = [["score", "점수"], ["filingDate", "공시일"], ["securityId", "종목 클래스"]].filter(([k]) => (r.e || k === "securityId") && (p[k] === null || p[k] === undefined)).map(([, n]) => n);
+  const signals = Array.isArray(p.signals) ? p.signals.map((s) => typeof s === "string" ? s : `${s.label || s.signal} ${finite(s.points) ? signed(s.points, 1, "점") : ""}`.trim()).join(" · ") : finite(p.signals) ? `${p.signals}개 확보` : c ? c.allSignals.map((s) => `${s.label} ${signed(s.points, 1, "점")}`).join(" · ") : null;
+  const events = c?.eventsAfterScore || [], refs = p.sourceRefs || [];
+  const line = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  return `<details class="basis"><summary><b>${esc(r.label)}</b><span>${[r.cap ? `시총 ${r.capRank}위` : "", r.e ? `재무점수 ${r.eRank}위` : ""].filter(Boolean).join(" · ")}</span><span class="num">${bps(r.after)}</span></summary><dl>
+    ${line("비중 구성", `${r.cap ? `시총 묶음 ${bps(r.cap)}` : ""}${r.cap && r.e ? " + " : ""}${r.e ? `재무점수 묶음 ${bps(r.e)}` : ""}${r.cap && r.e ? ". 같은 기업이라 합산" : ""}`)}
+    ${r.e ? line("재무점수", finite(p.score) ? `${fmt(p.score, 1)}점` : "미제공") + line("신호", signals ? esc(signals) : "미제공") + line("반영한 공시", p.filingDate ? esc(p.filingDate) : "미제공") : ""}
+    ${line("빠진 자료", missing.length ? missing.join(", ") : c?.missingSignals?.length ? esc(c.missingSignals.join(", ")) : "없음")}
+    ${c ? line("점수 뒤 공시", events.length ? events.slice(0, 4).map((e) => `${esc(e.filed)} ${safeSourceLink(e.url, e.label, ["www.sec.gov"])}`).join("<br>") : "확인된 공시 없음") : ""}
+    ${r.reason ? line("기록된 이유", esc(r.reason)) : ""}
+    ${line("출처", refs.length ? refs.map((s, i) => { const u = typeof s === "string" ? s : s.url, label = typeof s === "string" ? `출처 ${i + 1}` : s.label || `출처 ${i + 1}`; return /^https:/.test(u) ? safeSourceLink(u, label, PLAN_HOSTS) : `<code>${esc(u)}</code>`; }).join(" · ") : "미제공")}</dl></details>`;
+}
+function concentrationMarkup(rows, site) {
+  const held = rows.filter((r) => r.after), both = held.filter((r) => r.cap && r.e), top3 = [...held].sort((a, b) => b.after - a.after).slice(0, 3);
+  const sector = new Map(); let known = 0;
+  for (const r of held) {
+    const s = String(r.securityId || "").split(/[:]/).pop(), f = site?.details?.[s]?.fundamentals?.sector;
+    if (f) { sector.set(f, (sector.get(f) || 0) + r.after); known += r.after; }
+  }
+  const lead = [...sector.entries()].sort((a, b) => b[1] - a[1])[0];
+  return `<table class="lines"><thead><tr><th scope="col">집중도</th><th scope="col">값</th></tr></thead><tbody><tr><th scope="row">기업 수</th><td>${held.length}개</td></tr><tr><th scope="row">두 묶음에 모두 든 기업</th><td>${both.length ? `${both.map((r) => esc(r.label)).join(", ")} · 합 ${bps(both.reduce((s, r) => s + r.after, 0))}` : "없음"}</td></tr><tr><th scope="row">상위 3개사</th><td>${bps(top3.reduce((s, r) => s + r.after, 0))} · ${top3.map((r) => esc(r.label)).join(", ")}</td></tr><tr><th scope="row">업종 집중</th><td>${lead ? `${esc(lead[0])} ${bps(lead[1])} · 업종을 확인한 비중 ${bps(known)}` : "업종 자료 미연동"}</td></tr></tbody></table>`;
+}
+function performanceBlock(bundle, view) {
+  const n = view.recorded, perf = bundle?.performance;
+  if (!n) return `<p class="state-line">확정 기록 0건. 수익률이 0%라는 뜻이 아니라 아직 측정을 시작하지 않았습니다.</p>`;
+  if (!perf) return `<p class="state-line">확정 기록 ${n}건. 같은 기간의 SPY·QQQ 수익률이 함께 게시되지 않아 성과를 표시하지 않습니다.</p>`;
+  return `<table class="lines kv"><caption>${esc(perf.start)}부터 ${esc(perf.asOf)}까지 · 같은 시작 시점</caption><thead><tr><th scope="col">구성</th><th scope="col" class="num">누적 수익률</th></tr></thead><tbody>${[["분기 모의안", perf.paperPct], ["SPY", perf.spyPct], ["QQQ", perf.qqqPct]].map(([k, v]) => `<tr><th scope="row">${k}</th><td class="num now">${moved(v, 2, "%")}</td></tr>`).join("")}</tbody></table>`;
+}
+function quarterPage(bundle, view, rows, quant, site) {
+  const r = view.record, p = bundle?.latest, stamp = (s) => s ? `${kstText(time(s))}` : "—";
+  const lastRows = view.last ? planRows(view.last, bundle.history.find((h) => h.quarter === view.last.previousQuarter), view.last.changes.length > 0 && view.last.previousQuarter === previousQuarterOf(view.last.quarter)) : [];
+  const label = r?.state === "RECORDED" ? "모의 확정본" : r?.state === "PREVIEW" ? "미리보기 · 확정 아님" : "과거 자료";
+  const c = quant?.payload?.companyBasisLists, top = quant?.payload?.candidates?.slice(0, 5) || [], next = quant?.payload?.candidates?.[5];
+  return `<header class="page-head" data-kind="${view.kind}"><p class="kicker">미국 분기 모의안 · ${esc(quarterLabel(view.quarter))}</p><h1 tabindex="-1">${esc(view.title)}</h1><p class="brief-note">${esc(view.note)}</p></header>
+    ${r ? `<section aria-label="비중 비교">${bundle.comparable ? "" : `<p class="state-line">직전 확정본이 ${view.last ? `${esc(quarterLabel(view.last.quarter))}이라 바로 앞 분기가 아닙니다` : "없습니다"}. 변화는 계산하지 않습니다.</p>`}${planTable(rows, `${quarterLabel(r.quarter)} ${label}`)}<p class="fine">변화는 직전 확정 목표와의 차이입니다. 계좌에서 사고팔 양이 아닙니다.</p></section>
+    <section><h2>얼마나 몰려 있나</h2>${concentrationMarkup(rows, site)}</section>
+    <section><h2>기업별 근거</h2>${rows.filter((x) => x.position).map((x) => evidenceRow(x, quant, site)).join("")}</section>` : ""}
+    ${view.last ? `<section class="past"><h2>지난 확정본 · ${esc(quarterLabel(view.last.quarter))}</h2><p>${esc(dateText(view.last.asOf))} 종가 기준입니다. 이번 분기 명단이 아닙니다.</p>${view.base ? `<details><summary>지난 확정본 전체 보기</summary>${planTable(lastRows, `${quarterLabel(view.last.quarter)} 모의 확정본`)}</details>` : planTable(lastRows, `${quarterLabel(view.last.quarter)} 모의 확정본`)}</section>` : ""}
+    <section><h2>명단을 정하는 규칙</h2>${RULE_LINE}<p>3·6·9·12월의 마지막 미국 거래일 종가로 다시 정합니다. 두 묶음에 같은 기업이 있으면 비중을 합쳐 20%로 두고 다른 기업으로 채우지 않습니다. 분기 중간의 미리보기는 확정 명단을 바꾸지 않습니다.</p></section>
+    <section><h2>재무점수 묶음의 현재 후보</h2>${top.length ? `<p>${esc(dateText(quant.payload.asOf))} 자료의 근사 계산입니다. 확정 명단이 아니며 비중을 붙이지 않습니다.</p><table class="lines"><thead><tr><th scope="col">기업</th><th scope="col" class="num">점수</th><th scope="col">반영한 공시</th><th scope="col">회사 전체 주식 기준</th></tr></thead><tbody>${[...top, next].filter(Boolean).map((x) => `<tr${x.rank === 6 ? ' class="off"' : ""}><th scope="row">${x.rank}위 ${esc(x.ticker)}</th><td class="num now">${fmt(x.score, 1)}</td><td>${esc(x.filings.quarterFiled || `${x.filings.annualFiled || "없음"} (연간)`)}</td><td>${c ? (c.top5.includes(x.ticker) ? "5위 안" : `5위 밖${finite(x.companyBasis?.rank) ? ` · ${x.companyBasis.rank}위` : ""}`) : "미제공"}</td></tr>`).join("")}</tbody></table><p class="fine">회사 전체 주식 기준은 비교용입니다. 규칙은 바꾸지 않습니다. <a href="#quant">20개 후보와 신호별 점수</a></p>` : '<p class="state-line">후보 자료가 없습니다.</p>'}</section>
+    <section><h2>기록 이후 성과</h2>${performanceBlock(bundle, view)}</section>
+    <section><h2>과거 시뮬레이션</h2><p>기록 이후 성과와 섞지 않습니다. 70/30 결합의 과거 계산은 재현할 원본이 저장소에 없어 숫자를 싣지 않고, 구성 요소별 연구만 연결합니다.</p><ul class="refs"><li><a href="#/research/qqq-satellite-quant-v1">시총 상위 5개사: QQQ에 20% 더한 계좌가 12개월 +0.89%p, 다중검정 뒤 유의하지 않음</a></li><li><a href="#/research/top5-free-data-ops-v1">재무점수 상위 5개사: 근사 명단이 원본과 연 21.5% 벌어짐</a></li></ul></section>
+    ${p ? `<section><h2>기록 시각</h2><table class="lines kv"><tbody>${[["원장 기준일", p?.asOf || "—"], ["정보 마감", stamp(p?.cutoffAt)], ["계산", stamp(p?.generatedAt)], ["게시", stamp(p?.publishedAt)], ["모의 진입 가능일", "미정 · 체결 규칙 없음"], ["규칙 버전", p?.ruleVersion || "cap70-e30-v1"]].map(([k, v]) => `<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table><p class="fine">시각은 한국시간입니다. 종가를 본 뒤 같은 종가에 샀다고 가정하지 않습니다.${bundle ? ` ${link(PLAN_PATH + "latest.json", "원장 원문", bundle.commit)}` : ""}${bundle?.unknownFields.length ? ` 화면이 모르는 항목: ${bundle.unknownFields.map(esc).join(", ")}` : ""}</p></section>` : ""}`;
+}
+
+// ---------------------------------------------------------------------------
+// Research lab. The index is generated by scripts/build_research_index.py and
+// accepted only when its bytes match the digest below, wherever they came from.
+// ---------------------------------------------------------------------------
+const INDEX_PATH = "docs/research-index/research-index.json";
+const INDEX_SHA256 = "17808cdd752f7f1480ddaa1c74e4020ae38d223bfec25951adb3f50d18dddf06";
+async function loadResearchIndex() {
+  // Pages publishes only the three page files and site-data.json, so the hosted
+  // site reads the index from the repository; a local checkout reads its own copy.
+  const local = typeof location !== "undefined" && !location.hostname.endsWith("github.io");
+  const sources = [...(local ? [INDEX_PATH] : []), RAW("main", INDEX_PATH)];
+  let mismatch = false;
+  for (const url of sources) {
+    let bytes;
+    try { bytes = await getBytes(url); } catch (_) { continue; }
+    if ((await sha256(bytes)) !== INDEX_SHA256) { mismatch = true; continue; }
+    const index = JSON.parse(decode(bytes));
+    if (index.schema !== "research-index-v1" || !Array.isArray(index.studies)) throw Object.assign(new Error("연구 색인 형식 오류"), { code: "INVALID" });
+    return index;
+  }
+  throw Object.assign(new Error("연구 색인을 찾지 못했습니다"), { code: mismatch ? "INVALID" : "NOT_FOUND" });
+}
+const LAB_FILTERS = ["market", "theme", "sector", "stage", "adoption"];
+const MARKET_LABEL = { US: "미국", KR: "한국" };
+function parseRoute(hash) {
+  const m = /^#\/([a-z]*)(?:\/([^?]*))?(?:\?(.*))?$/.exec(hash || "");
+  if (!m) return null;
+  let id = null;
+  try { id = m[2] ? decodeURIComponent(m[2]) : null; } catch (_) { id = m[2]; }
+  return { page: ["quarter", "market", "research", "paper", "investor"].includes(m[1]) ? m[1] : "home", id, params: new URLSearchParams(m[3] || "") };
+}
+function labQuery(filter) {
+  const q = new URLSearchParams();
+  for (const k of ["tab", "q", ...LAB_FILTERS]) if (filter[k]) q.set(k, filter[k]);
+  return `#/research${q.toString() ? `?${q}` : ""}`;
+}
+function labFilter(params) {
+  const f = Object.fromEntries(["tab", "q", ...LAB_FILTERS].map((k) => [k, params.get(k) || ""]));
+  if (!["papers", "investors"].includes(f.tab)) f.tab = "";
+  return f;
+}
+const searchText = (...parts) => parts.flat(3).filter((v) => typeof v === "string").join(" ").toLowerCase();
+function searchLab(index, f) {
+  const words = f.q.trim().toLowerCase().split(/\s+/).filter(Boolean), hit = (t) => words.every((w) => t.includes(w));
+  if (f.tab === "papers") return index.papers.filter((p) => hit(searchText(p.authors, p.title, String(p.year), p.journal, p.claim, p.difference)));
+  if (f.tab === "investors") return index.investors.filter((p) => hit(searchText(p.name, p.source, p.philosophy, p.conditions, p.counter)));
+  const order = ["IN_USE", "HOLD", "REJECTED", "NOT_APPLICABLE", "UNSTATED"], rank = (s) => (s.curated ? 0 : 10) + order.indexOf(s.adoption);
+  const inside = { market: "markets", theme: "themes", sector: "sectors" };
+  return index.studies.filter((s) => Object.entries(inside).every(([k, field]) => !f[k] || s[field].includes(f[k])) && (!f.stage || s.stage === f.stage) && (!f.adoption || s.adoption === f.adoption)
+    && hit(searchText(s.id, s.title, s.question, s.principle, s.sample, s.benchmark, s.result, s.counter, s.impact, s.correction, s.metrics, s.prs.map((n) => `#${n}`), s.themes.map((t) => index.labels.themes[t]))))
+    .sort((a, b) => rank(a) - rank(b) || String(b.date || "").localeCompare(String(a.date || "")));
+}
+const ADOPTION_CLASS = { IN_USE: "in", HOLD: "hold", REJECTED: "out", NOT_APPLICABLE: "same", UNSTATED: "same" };
+function labList(index, f) {
+  const rows = searchLab(index, f);
+  if (!rows.length) return `<div class="empty-lab"><p>조건에 맞는 항목이 없습니다.</p><a class="button" href="${esc(f.tab ? `#/research?tab=${f.tab}` : "#/research")}">조건 지우기</a></div>`;
+  if (f.tab === "papers") return `<ul class="study-list">${rows.map((p) => `<li><a href="#/paper/${encodeURIComponent(p.id)}"><h3>${esc(p.title)}</h3><p>${esc(p.claim || "요약 없음")}</p><p class="meta">${esc(p.authors)} · ${esc(p.year)} · ${p.kind === "further" ? "추가로 읽을 자료" : `연결된 연구 ${p.studies.length}건`}</p></a></li>`).join("")}</ul>`;
+  if (f.tab === "investors") return `<ul class="study-list">${rows.map((p) => `<li><a href="#/investor/${encodeURIComponent(p.id)}"><h3>${esc(p.name)}</h3><p>${esc(p.philosophy)}</p><p class="meta">${esc(p.source)} · 연결된 연구 ${p.studies.length}건</p></a></li>`).join("")}</ul>`;
+  return `<ul class="study-list">${rows.map((s) => `<li><a href="#/research/${encodeURIComponent(s.id)}"><h3>${esc(s.title)}</h3><p>${esc(s.result || s.question || "색인에 결과 요약 없음")}</p><p class="meta"><b class="act ${ADOPTION_CLASS[s.adoption]}">${esc(index.labels.adoption[s.adoption])}</b> ${esc([index.labels.stages[s.stage], s.markets.map((m) => MARKET_LABEL[m] || m).join("·"), s.themes.slice(0, 2).map((t) => index.labels.themes[t]).join("·"), s.date].filter(Boolean).join(" · "))}</p></a></li>`).join("")}</ul>`;
+}
+function labCount(index, f) {
+  const n = searchLab(index, f).length, all = f.tab === "papers" ? index.papers.length : f.tab === "investors" ? index.investors.length : index.studies.length;
+  return n === all ? `${all}건` : `${all}건 중 ${n}건`;
+}
+function labPage(index, f) {
+  const l = index.labels, select = (key, name, options) => `<label><span>${name}</span><select name="${key}"><option value="">전체</option>${Object.entries(options).filter(([k]) => index.studies.some((s) => [s.markets, s.themes, s.sectors, s.stage, s.adoption].flat().includes(k))).map(([k, v]) => `<option value="${esc(k)}"${f[key] === k ? " selected" : ""}>${esc(v)}</option>`).join("")}</select></label>`;
+  const tab = (key, name) => `<a href="${esc(labQuery({ tab: key, q: f.q }))}"${f.tab === key ? ' aria-current="page"' : ""}>${name}</a>`;
+  const n = (k) => index.studies.filter((s) => s.adoption === k).length;
+  return `<header class="page-head"><h1 tabindex="-1">연구실</h1><p class="brief-note">연구 ${index.studies.length}건 가운데 운영에 참고하는 것은 ${n("IN_USE")}건, 채택하지 않은 것은 ${n("REJECTED")}건입니다. 실패와 보류도 그대로 둡니다. ${esc(index.capturedOn)} 정리.</p></header>
+    <nav class="lab-tabs" aria-label="연구실 구분">${tab("", "연구")}${tab("papers", "논문")}${tab("investors", "투자자")}</nav>
+    <form class="lab-form" role="search"><label class="search"><span>검색</span><input type="search" name="q" value="${esc(f.q)}" placeholder="${f.tab ? "이름, 제목, 내용" : "모멘텀, 반도체, #437"}" autocomplete="off" /></label>${f.tab ? "" : `${select("market", "시장", MARKET_LABEL)}${select("theme", "주제", l.themes)}${select("sector", "산업", l.sectors)}${select("stage", "증거 단계", l.stages)}${select("adoption", "채택 여부", l.adoption)}`}</form>
+    <div class="lab-bar"><p id="labCount" role="status">${labCount(index, f)}</p><button type="button" class="link-button" data-copy-link>이 조건의 주소 복사</button></div><div id="labList">${labList(index, f)}</div>`;
+}
+const RESEARCH_HOSTS = ["github.com", "raw.githubusercontent.com"];
+const openLink = (url, label) => { let host = ""; try { const u = new URL(url); if (u.protocol === "https:" && !u.username) host = u.host; } catch (_) { /* shown as text */ } return host ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label); };
+const studyLinks = (index, ids) => ids.map((id) => index.studies.find((s) => s.id === id)).filter(Boolean).map((s) => `<li><a href="#/research/${encodeURIComponent(s.id)}">${esc(s.title)}</a> <small>${esc(index.labels.adoption[s.adoption])}</small></li>`).join("");
+const missingText = (v) => v ? esc(v) : '<span class="none">색인에 없음. 원문에서 확인</span>';
+function studyPage(index, id, back) {
+  const s = index.studies.find((x) => x.id === id), l = index.labels;
+  if (!s) return `<header class="page-head"><h1 tabindex="-1">없는 연구 주소입니다</h1></header><p><a href="#/research">연구 목록으로</a></p>`;
+  const row = (k, v) => `<div><dt>${k}</dt><dd>${missingText(v)}</dd></div>`, led = s.ledger, papers = s.papers.map((p) => index.papers.find((x) => x.id === p)).filter(Boolean), people = s.investors.map((p) => index.investors.find((x) => x.id === p)).filter(Boolean);
+  const differs = led && Object.entries(led).some(([k, v]) => v && v !== s[k]);
+  return `<p class="back"><a href="${esc(back)}">연구 목록</a></p><header class="page-head"><p class="kicker">${esc([s.markets.map((m) => MARKET_LABEL[m] || m).join("·"), ...s.themes.map((t) => l.themes[t]), ...s.sectors.map((t) => l.sectors[t])].filter(Boolean).join(" · "))}</p><h1 tabindex="-1">${esc(s.title)}</h1><p class="brief-note">${missingText(s.result)}</p></header>
+    <dl class="facts study-facts"><div><dt>채택 여부</dt><dd>${esc(l.adoption[s.adoption])}</dd></div><div><dt>증거 단계</dt><dd>${esc(l.stages[s.stage])}</dd></div><div><dt>최종 갱신</dt><dd>${esc(s.date || "미기록")}</dd></div><div><dt>정정</dt><dd>${s.correction ? "있음" : "기록 없음"}</dd></div></dl>
+    ${s.metrics.length ? `<section><h2>핵심 숫자</h2><table class="lines kv"><tbody>${s.metrics.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td class="num now">${esc(v)}</td></tr>`).join("")}</tbody></table></section>` : ""}
+    <section class="reading"><h2>무엇을 물었고 왜 될 거라 봤나</h2><dl>${row("질문", s.question)}${row("경제적 이유", s.principle)}${row("표본과 기간", s.sample)}${row("비교 기준과 비용", s.benchmark)}</dl></section>
+    <section class="reading"><h2>믿기 어려운 이유와 쓰임</h2><dl>${row("가장 강한 반례", s.counter)}${row("현재 정책에 미친 영향", s.impact)}${row("정정 이력", s.correction)}${s.prospective ? row("전향 기록", s.prospective) : ""}${s.rerun ? row("재실행", s.rerun) : ""}</dl></section>
+    ${papers.length || people.length ? `<section><h2>참고한 논문과 투자자</h2><ul class="refs">${papers.map((p) => `<li><a href="#/paper/${encodeURIComponent(p.id)}">${esc(p.authors)} (${esc(p.year)}), ${esc(p.title)}</a></li>`).join("")}${people.map((p) => `<li><a href="#/investor/${encodeURIComponent(p.id)}">${esc(p.name)}, ${esc(p.source)}</a></li>`).join("")}</ul></section>` : ""}
+    <section><h2>원문</h2><ul class="refs">${s.refs.map((r) => `<li>${safeSourceLink(r.url, r.label, RESEARCH_HOSTS)}</li>`).join("") || "<li>연결된 원문 없음</li>"}</ul>${differs ? `<details class="trust"><summary>증거 원장에 적힌 그대로 보기</summary><dl class="reading">${[["question", "질문"], ["sample", "표본"], ["result", "결과"], ["correction", "정정"]].filter(([k]) => led[k]).map(([k, n]) => `<div><dt>${n}</dt><dd>${esc(led[k])}</dd></div>`).join("")}</dl></details>` : ""}<p class="fine">기준 커밋 <code>${esc((s.commit || "").slice(0, 12) || "미기록")}</code>${s.curated ? "" : " · 경제적 이유나 반례가 정리되지 않은 항목입니다"}</p></section>`;
+}
+function paperPage(index, id) {
+  const p = index.papers.find((x) => x.id === id);
+  if (!p) return '<header class="page-head"><h1 tabindex="-1">없는 논문 주소입니다</h1></header><p><a href="#/research?tab=papers">논문 목록으로</a></p>';
+  return `<p class="back"><a href="#/research?tab=papers">논문 목록</a></p><header class="page-head"><p class="kicker">${esc(p.authors)} · ${esc(p.year)}${p.journal ? ` · ${esc(p.journal)}` : ""}</p><h1 tabindex="-1">${esc(p.title)}</h1><p class="brief-note">${missingText(p.claim)}</p></header><section class="reading"><dl><div><dt>우리 구현과 다른 점</dt><dd>${missingText(p.difference)}</dd></div><div><dt>구분</dt><dd>${p.kind === "further" ? "추가로 읽을 자료. 연구에 쓰지 않았습니다" : "연구에서 실제로 참고"}</dd></div><div><dt>원문</dt><dd>${openLink(p.url, p.url.replace(/^https:\/\//, ""))}</dd></div></dl></section><section><h2>연결된 연구</h2><ul class="refs">${studyLinks(index, p.studies) || "<li>없음</li>"}</ul></section>`;
+}
+function investorPage(index, id) {
+  const p = index.investors.find((x) => x.id === id);
+  if (!p) return '<header class="page-head"><h1 tabindex="-1">없는 투자자 주소입니다</h1></header><p><a href="#/research?tab=investors">투자자 목록으로</a></p>';
+  return `<p class="back"><a href="#/research?tab=investors">투자자 목록</a></p><header class="page-head"><p class="kicker">${esc(p.origin)}</p><h1 tabindex="-1">${esc(p.name)}</h1><p class="brief-note">${esc(p.philosophy)}</p></header><section class="reading"><dl><div><dt>통하는 조건</dt><dd>${missingText(p.conditions)}</dd></div><div><dt>반례</dt><dd>${missingText(p.counter)}</dd></div><div><dt>원문</dt><dd>${openLink(p.url, p.source)} · ${esc(p.access)}</dd></div></dl></section><section><h2>연결된 연구</h2><ul class="refs">${studyLinks(index, p.studies) || "<li>없음</li>"}</ul></section>`;
+}
+
 function startTerminal() {
   const $ = (s) => document.querySelector(s);
   let market = "KR";
@@ -977,6 +1492,17 @@ function startTerminal() {
   let quantBundle = null;
   let quantFailure = null;
   let quantShown = null;
+  let planBundle = null;
+  let planFailure = null;
+  let labIndex = null;
+  let labFailure = null;
+  let labLoading = false;
+  let labBack = "#/research";
+  let viewShown = null;
+  let shownHash = null;
+  let followed = false; // the last hash change came from a link, not from Back
+  let settled = false; // the reader has moved the page; stop holding an anchor in place
+  const scrolls = new Map();
   let site = null;
   let siteLoading = true;
   let activeContext = null;
@@ -996,6 +1522,60 @@ function startTerminal() {
     $("#evidencePanel").innerHTML =
       `<div class="evidence-grid"><article class="evidence-box"><h3>투자 판단 이력과 과거 연구</h3><p>${rows.length ? `확정된 투자 판단 ${rows.length}건 · 첫 기록 ${esc(rows[0].asOfDate)}. 이후 성과를 평가할 기간이 아직 부족합니다.` : "현재 조회에서 확정된 투자 판단을 확인하지 못했습니다."} 2013–2026 시뮬레이션은 그 전향 실적이 아닙니다.</p><details><summary>투자 판단 이력·데이터 근거</summary>${rows.map((r) => `<p>${esc(r.asOfDate)} · 종목 ${r.stockCount}개 · ${esc(statusText(r.status))}<br><span class="digest">${esc(r.digest)}</span></p>`).join("")}${bundle ? `<p>${link("ledger/weekly-decisions/receipts.jsonl", "투자 판단 이력 원문", bundle.commit)}</p><p class="digest">조회 commit ${esc(bundle.commit)} · 숫자 토큰 보존 SHA-256 확인</p>` : "<p>네트워크나 게시 자료가 복구되면 다시 확인합니다.</p>"}</details></article>
       <article class="evidence-box"><h3>${market === "KR" ? "교정 지수와 종목 가격의 한계" : "미국 데이터의 범위"}</h3><p>${market === "KR" ? "KODEX 200 분배금 이중 반영 수치는 헤드라인에서 제외했습니다. 교정 지수는 공식 분배금 대조를 거쳤지만, 종목 시세는 6종목 표본 감사 범위입니다." : "SPY가 공식 기준지수입니다. 퇴출 종목 가격과 생존편향 때문에 과거 미국 종목선택 성과를 검증된 결과로 표시하지 않습니다."}</p><details><summary>원천 감사·연구 문서</summary><p>${link("docs/weekly-passive-first-v1.md", "주간 규칙과 평가")}<br>${link(market === "KR" ? "docs/weekly-decision/kodex200-benchmark-audit.md" : "docs/us-source-readiness-v1.md", "데이터 품질과 한계")}<br>${link("docs/alpha-research-philosophy-v2.md", "연구 원칙")}</p><p>${market === "KR" ? "과거 보정의 기대초과는 봉인된 구형 기준지수 자료를 읽습니다. 교정 성과를 보고 판단 문턱이나 파라미터를 바꾸지 않았습니다." : "SPY는 공식 기준이고, 병합된 QQQ 자료는 별도 수동 연구 대안입니다. 원천 빈티지·기간·통화·분배금 및 외부 대조 한계를 함께 확인해야 하며, 현재 정책의 잔여 자산은 SPY를 유지합니다."}</p></details></article></div>`;
+  }
+  const route = () => (location.hash && location.hash !== "#" ? parseRoute(location.hash) : parseRoute("#/"));
+  function viewMarkup(at) {
+    if (["research", "paper", "investor"].includes(at.page)) {
+      if (labFailure) return `<header class="page-head"><h1 tabindex="-1">연구 목록을 표시하지 않습니다</h1><p class="brief-note">${labFailure.code === "INVALID" ? "목록 파일이 이 화면과 맞지 않습니다. 새로 고치면 풀릴 수 있습니다." : "목록 파일을 불러오지 못했습니다."}</p></header><p><button type="button" class="button" data-load-lab>다시 불러오기</button> ${link("research/next_alpha_program_v1/EVIDENCE-MAP-ko.md", "증거 원장 원문", "main")}</p>`;
+      if (!labIndex) return '<header class="page-head"><h1 tabindex="-1">연구실</h1><p class="brief-note">연구 목록을 불러오고 있습니다.</p></header>';
+      if (at.page === "paper") return paperPage(labIndex, at.id);
+      if (at.page === "investor") return investorPage(labIndex, at.id);
+      return at.id ? studyPage(labIndex, at.id, labBack) : labPage(labIndex, labFilter(at.params));
+    }
+    const view = planView(planBundle, planFailure), rows = planRows(view.record, view.base, Boolean(planBundle?.comparable));
+    if (at.page === "quarter") return quarterPage(planBundle, view, rows, quantBundle, site);
+    if (at.page === "market") return `<header class="page-head"><h1 tabindex="-1">시장</h1><p class="brief-note">매매 판단에 자동으로 연결하지 않는 참고 지표입니다.</p></header><section><h2>주요 지표</h2>${marketSummary(site, siteLoading)}</section><section><div class="block-head"><h2>섹터 흐름</h2>${marketSwitch()}</div>${sectorTable(site, market)}</section><p><a href="#market">지표별 차트와 거시 해설</a></p>`;
+    const states = ["KR", "US"].map((m) => ({ name: MARKET_LABEL[m], bench: m === "KR" ? "KODEX 200" : "SPY", d: decisionState(bundle, m), loading }));
+    const items = trustItems(view, quantBundle, quantFailure, site, siteLoading, states.map((s) => ({ name: s.name, loading, ok: s.d.state !== "UNAVAILABLE_OR_BLOCKED", at: s.d.receipt?.asOfDate })));
+    return `${briefMarkup(view, rows, trustText(items), items)}<section>${headlinesMarkup(quantBundle, quantFailure, view)}</section><section>${planSummary(view, rows, quantBundle)}</section><div class="pair"><section>${policySummary(states)}</section><section><div class="block-head"><h2>시장</h2><a class="more" href="#/market">전체 지표</a></div>${marketSummary(site, siteLoading, true)}</section></div>`;
+  }
+  const marketSwitch = () => `<div class="market-switch" role="group" aria-label="시장 선택">${Object.entries(MARKET_LABEL).map(([k, v]) => `<button type="button" data-market="${k}" aria-pressed="${k === market}">${v}</button>`).join("")}</div>`;
+  function renderView() {
+    const at = route(), hash = location.hash || "#/", moved = hash !== shownHash, view = $("#view");
+    $("#operations").hidden = Boolean(at); view.hidden = !at;
+    const active = at ? { paper: "research", investor: "research" }[at.page] || at.page : "operations";
+    document.querySelectorAll("[data-page]").forEach((a) => { if (a.dataset.page === active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.querySelectorAll(".ops-nav a").forEach((a) => { if (a.getAttribute("href") === hash) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    if (at) {
+      if (["research", "paper", "investor"].includes(at.page)) { ensureLab(); if (at.page === "research" && !at.id) labBack = hash; }
+      const markup = viewMarkup(at);
+      if (markup !== viewShown) {
+        const open = moved ? [] : [...view.querySelectorAll("details[open] > summary")].map((s) => s.textContent), focus = !moved && view.contains(document.activeElement) ? document.activeElement : null, key = focus && (focus.getAttribute("href") || focus.textContent);
+        view.innerHTML = viewShown = markup;
+        view.querySelectorAll("details > summary").forEach((s) => { if (open.includes(s.textContent)) s.parentElement.open = true; });
+        if (focus) [...view.querySelectorAll("a,button,summary,h1")].find((e) => (e.getAttribute("href") || e.textContent) === key)?.focus({ preventScroll: true });
+      }
+    }
+    if (moved) {
+      const first = shownHash === null;
+      shownHash = hash; settled = false;
+      document.title = `${at ? view.querySelector("h1")?.textContent || "투자 요약" : "운영 판단"} · Investment Research`;
+      if (at) { if (!first) view.querySelector("h1")?.focus({ preventScroll: true }); window.scrollTo(0, followed ? 0 : scrolls.get(hash) || 0); }
+      followed = false;
+    }
+    if (!at && !settled) { if (hash === "#decision") window.scrollTo(0, 0); else document.getElementById(hash.slice(1))?.scrollIntoView(); }
+  }
+  async function ensureLab() {
+    if (labIndex || labLoading || labFailure) return;
+    labLoading = true;
+    try { labIndex = await loadResearchIndex(); } catch (error) { labFailure = error; }
+    labLoading = false; render();
+    document.title = `${$("#view h1")?.textContent || "연구실"} · Investment Research`;
+  }
+  async function refreshPlan() {
+    try { planBundle = await loadPlan(); planFailure = null; }
+    catch (error) { planBundle = null; planFailure = { code: error.code || "FETCH_FAILED", message: error.message }; }
+    render();
   }
   function render() {
     document.documentElement.dataset.market = market;
@@ -1062,6 +1642,7 @@ function startTerminal() {
     $("#npsPanel").innerHTML=npsMarkup(nps);
     if (institutions?.sourceIdentity) $("#institutionalPanel").insertAdjacentHTML("beforeend",`<p class="source-caption">운영 자료 조회 실패 시 사용하는 저장된 공식 공시 · ${link(institutions.sourceIdentity.path,"저장된 공시 원문")}</p><details><summary>공시 자료 무결성 검증값</summary><p class="digest">${esc(institutions.sourceIdentity.sha256)}</p></details>`);
     if (nps?.sourceIdentity) $("#npsPanel").insertAdjacentHTML("beforeend",`<p class="source-caption">저장된 공식 공시 · ${link(nps.sourceIdentity.path,"기금 캐시 원본")}</p>`);
+    renderView();
   }
   async function ensureSource(key) {
     if (reports[key] || sourceLoading.has(key)) return;
@@ -1097,7 +1678,35 @@ function startTerminal() {
     $("#refresh").disabled = false;
     render();
   }
+  window.history.scrollRestoration = "manual";
+  window.addEventListener("scroll", () => { if (shownHash === (location.hash || "#/")) scrolls.set(shownHash, window.scrollY); }, { passive: true });
+  for (const type of ["wheel", "touchmove", "keydown"]) window.addEventListener(type, () => { settled = true; }, { passive: true });
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#quant" && market !== "US") market = "US"; // the list is US only
+    if (location.hash === "#performance" && !performanceOpened) openPerformance();
+    render();
+  });
+  document.addEventListener("input", (event) => {
+    const form = event.target.closest(".lab-form");
+    if (!form || !labIndex) return;
+    const f = labFilter(new URLSearchParams({ ...Object.fromEntries(new FormData(form)), tab: labFilter(route().params).tab }));
+    history.replaceState(null, "", labQuery(f));
+    shownHash = labBack = location.hash; viewShown = labPage(labIndex, f);
+    $("#labList").innerHTML = labList(labIndex, f); $("#labCount").textContent = labCount(labIndex, f);
+    const next = document.createElement("template"); next.innerHTML = viewShown;
+    $(".lab-tabs").replaceWith(next.content.querySelector(".lab-tabs"));
+  });
+  document.addEventListener("submit", (event) => { if (event.target.closest(".lab-form")) event.preventDefault(); });
   document.addEventListener("click", (event) => {
+    if (event.target.closest(".skip-link")) { event.preventDefault(); $("#main").focus(); return; }
+    if (event.target.closest('a[href^="#"]')) followed = true;
+    if (event.target.closest("[data-load-lab]")) { labFailure = null; render(); return; }
+    const copy = event.target.closest("[data-copy-link]");
+    if (copy) {
+      const done = (text) => { copy.textContent = text; window.setTimeout(() => { copy.textContent = "이 조건의 주소 복사"; }, 2500); };
+      Promise.resolve().then(() => navigator.clipboard.writeText(location.href)).then(() => done("복사했습니다"), () => done("주소창의 주소를 복사하세요"));
+      return;
+    }
     if (event.target.closest('a[href="#performance"], [data-load-performance]')) openPerformance();
     const contextButton=event.target.closest("[data-context-kind]");
     if (contextButton) {
@@ -1160,6 +1769,7 @@ function startTerminal() {
     refresh();
     loadSite();
     refreshQuant();
+    refreshPlan();
     if (performanceOpened) openPerformance();
   });
   function renderContext() {
@@ -1178,16 +1788,17 @@ function startTerminal() {
     if (market==="US") { ensureSource("usd"); ensureSource("qqq"); }
   }
   async function refreshQuant() {
-    if (market !== "US") return;
     try { quantBundle = await loadQuant(); quantFailure = null; }
     catch (error) { quantBundle = null; quantFailure = { code: error.code || "INTEGRITY_FAILED" }; }
     render();
   }
+  if (location.hash === "#quant") market = "US";
   render();
   refresh();
-  loadSite();
+  refreshPlan();
   refreshQuant();
-  window.setInterval(()=>{refresh();loadSite();refreshQuant();}, 15 * 60 * 1000);
+  loadSite();
+  window.setInterval(()=>{refresh();refreshPlan();refreshQuant();loadSite();}, 15 * 60 * 1000);
 }
 
 // Pure adapter contracts are exercised in Node; the deployed file has no module
@@ -1212,5 +1823,8 @@ if (typeof module !== "undefined" && module.exports)
     championState, championMarkup, archivedChampionSnapshot, archivedChampionMarkup, archivedChampionReasonMarkup, displayText, statusText, decisionDatesMarkup, loadResearchPublication, siteIsCurrent, observations, rangePoints, trendSvg,
     marketMarkup, macroIndicators, macroMarkup, chartDetail, institutionalMarkup,
     parseQuant, quantMarkup, managerDetail, npsMarkup, safeSourceLink, cachedInstitutions, cachedNps, qqqMarkup,
+    PLAN_PATH, PLAN_LEDGER, parsePlan, planView, planRows, planChangeText, planTable, quarterPage, quarterSession, sessionClose,
+    headlineItems, headlinesMarkup, trustItems, trustText, briefMarkup, planSummary, policySummary, marketRows, marketSummary, sectorTable, changeSince,
+    INDEX_PATH, INDEX_SHA256, parseRoute, labQuery, labFilter, searchLab, labPage, studyPage, paperPage, investorPage,
   };
 if (typeof document !== "undefined") startTerminal();

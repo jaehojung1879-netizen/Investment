@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#102a2b" />
     <meta
       name="description"
-      content="한국과 미국의 주간 가상 투자 판단, 지수 대비 과거 관측과 연구 근거를 독립적으로 확인합니다."
+      content="미국 분기 모의안의 목표 비중과 변경, 한국·미국 운영 판단, 시장 지표와 연구 근거를 확인합니다."
     />
-    <title>Investment Research · 시장별 연구 터미널</title>
+    <title>투자 요약 · Investment Research</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23102a2b'/%3E%3Ctext x='20' y='27' text-anchor='middle' fill='%23d8ebe2' font-size='20' font-family='sans-serif'%3EIR%3C/text%3E%3C/svg%3E"
@@ -17,41 +17,44 @@
     <script src="app.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#decision">본문으로 건너뛰기</a>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
     <header class="topbar">
       <div class="wrap header-main">
-        <a class="brand" href="#decision"
-          ><span class="brand-mark" aria-hidden="true">IR</span
-          ><span>Investment <b>Research</b></span></a
-        >
-        <div class="market-switch" role="group" aria-label="분석 시장 선택">
-          <button type="button" data-market="KR" aria-pressed="true">
-            KR <span>한국</span>
-          </button>
-          <button type="button" data-market="US" aria-pressed="false">
-            US <span>미국</span>
-          </button>
-        </div>
+        <a class="brand" href="#/">Investment Research</a>
+        <nav class="navigation" aria-label="주요 메뉴">
+          <a href="#/" data-page="home">요약</a>
+          <a href="#/quarter" data-page="quarter">분기 투자안</a>
+          <a href="#/market" data-page="market">시장</a>
+          <a href="#/research" data-page="research">연구실</a>
+          <a href="#decision" data-page="operations">운영 판단</a>
+        </nav>
+        <button class="text-button" id="refresh" type="button">새로 고침</button>
       </div>
-      <nav class="wrap navigation" aria-label="주요 메뉴">
-        <a href="#decision">현재 전략별 판단</a
-        ><a href="#market">시장·거시 지표</a
-        ><a href="#performance">전략별 과거 성과</a
-        ><a href="#institutional">기관 포트폴리오 13F</a
-        ><a href="#watchlist">관찰 종목</a
-        ><a href="#quant">정량 후보군</a><a href="#evidence">연구 근거</a>
-      </nav>
     </header>
-    <main class="wrap">
+    <main class="wrap" id="main" tabindex="-1">
+      <div id="view" class="view"></div>
+      <div id="operations" hidden>
+        <div class="ops-head">
+          <nav class="ops-nav" aria-label="운영 판단 안의 구역">
+            <a href="#decision">현재 판단</a>
+            <a href="#market">시장·거시</a>
+            <a href="#performance">과거 성과</a>
+            <a href="#institutional">기관 13F</a>
+            <a href="#watchlist">관찰 종목</a>
+            <a href="#quant">정량 후보</a>
+            <a href="#evidence">데이터 근거</a>
+          </nav>
+          <div class="market-switch" role="group" aria-label="분석 시장 선택">
+            <button type="button" data-market="KR" aria-pressed="true">한국</button>
+            <button type="button" data-market="US" aria-pressed="false">미국</button>
+          </div>
+        </div>
       <section id="decision" aria-labelledby="decisionTitle">
         <div class="section-head">
           <div>
             <p class="eyebrow" id="marketContext">KR / KRX · 독립 판단</p>
             <h1 id="decisionTitle">최근 투자 판단</h1>
           </div>
-          <button class="text-button" id="refresh" type="button">
-            최신 확인 ↻
-          </button>
         </div>
         <div
           id="decisionPanel"
@@ -130,14 +133,13 @@
         </div>
         <div id="evidencePanel"></div>
       </section>
+      </div>
       <footer>
-        <span class="footer-brand">Investment Research</span>
         <p>
           가상 판단을 기록하는 개인 연구 도구입니다. 실제 계좌나 검증된 실전
           전략이 아니며 매매를 실행하지 않습니다. 과거 성과는 미래를 보장하지
           않습니다.
         </p>
-        <span>KR · KRW / US · USD — 시장별 독립 연구</span>
       </footer>
     </main>
     <dialog id="contextDialog" aria-labelledby="contextDialogTitle"><div class="dialog-toolbar"><button type="button" id="closeDialog" aria-label="상세 보기 닫기">닫기 ×</button></div><div id="contextDialogBody"></div></dialog>

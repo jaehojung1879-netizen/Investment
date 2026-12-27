@@ -15,6 +15,7 @@ const {chromium,request} = require("playwright");
 globalThis.crypto = webcrypto;
 const ROOT = path.resolve(__dirname,"..");
 const A = require(path.join(ROOT,"app.js"));
+const {SCENES:PLAN} = require("../tests/quarterly_plan_fixtures.cjs");
 const P1_COMMIT = "6a6b7e753814cc9adf56811ca78abdcaef0d69ea";
 const NOW = "2026-10-12T01:00:00Z";
 const output = process.env.TERMINAL_VERIFICATION_DIR || path.join(os.tmpdir(),"investment-terminal-v3-verification");
@@ -107,6 +108,9 @@ async function main() {
       if(u.includes(A.CHAMPION_PATH)) return route.fulfill({status:200,contentType:"application/json",body:fs.readFileSync(path.join(temp,"research",n))});
       const s=Object.values(A.SOURCES).find(s=>u.endsWith(`/${A.SOURCE_COMMIT}/${s.path}`));
       if(s) return route.fulfill({status:200,contentType:"application/json",body:fs.readFileSync(path.join(ROOT,s.path))});
+      // Added after this script: #441's candidate list (real bytes, read by git) and the quarterly plan (synthetic).
+      if(u.includes("/top5-free-data-v1/site/")) return route.fulfill({status:200,contentType:"application/json",body:execFileSync("git",["show",`origin/signal-history:${u.split("/signal-history/")[1]}`],{cwd:ROOT})});
+      if(u.includes(A.PLAN_PATH.replace("site/",""))) return route.fulfill({status:200,contentType:"application/json",body:PLAN.waiting.files[{"publication-status.json":"status","latest.json":"latest","history.json":"history","ledger.jsonl":"ledger"}[n]]});
       throw new Error("Unexpected dependency: "+u);
     });
     const p=await context.newPage();
@@ -114,7 +118,7 @@ async function main() {
     p.on("console",m=>{if(m.type()==="error") report.consoleErrors.push(m.text());});
     await p.clock.setFixedTime(new Date(NOW));
     const settled=()=>p.waitForFunction(()=>document.querySelector("#decisionPanel").getAttribute("aria-busy")==="false" && !document.querySelector("#siteStatus").textContent.includes("확인 중"));
-    await p.goto(url);await settled();
+    await p.goto(`${url}#decision`);await settled();
     await p.evaluate(()=>{
       const b=document.createElement("div");b.id="verificationBanner";
       b.textContent="브라우저 검증: C1/C2·시장·거시 = 합성 fixture / P1·13F·NPS = 고정 원본. 현재 실자료 검증이 아닙니다.";
@@ -135,7 +139,7 @@ async function main() {
       await p.setViewportSize({width,height:width<600?844:1000});
       for(const market of ["KR","US"]) {
         await select(market);await overflow(market,width);
-        assert.equal(await p.locator("main section").count(),6);
+        assert.equal(await p.locator("#operations > section").count(),7);
         assert.equal(await p.locator("[data-current-state=READY]").count(),2);
         assert.equal(await p.locator("[data-portfolio-state]").getAttribute("data-portfolio-state"),"BENCHMARK_ONLY");
         assert.match(await p.locator("#decisionPanel").innerText(),/SYN_/);
@@ -222,7 +226,7 @@ async function main() {
       });
       const page=await live.newPage();page.on("pageerror",e=>errors.push({kind:"application",message:e.message}));
       page.on("console",m=>{if(m.type()==="error")errors.push({kind:"browser",message:m.text()});});
-      await page.goto(url);
+      await page.goto(`${url}#decision`);
       await page.waitForFunction(()=>document.querySelector("#decisionPanel").getAttribute("aria-busy")==="false" && document.querySelectorAll(".manager-card").length===7);
       const regions={};
       for(const market of ["KR","US"]) {await page.locator(`button[data-market=${market}]`).click();regions[market]={p1:await page.locator("[data-portfolio-state]").getAttribute("data-portfolio-state"),champion:await page.locator("[data-current-strategy=C1]").getAttribute("data-current-state"),publicationState:await page.locator("[data-current-strategy=C1]").getAttribute("data-publication-state"),text:await page.locator("#decisionPanel").innerText()};}
