@@ -1165,7 +1165,7 @@ function planView(bundle, failure, now = Date.now()) {
     if (failure.code === "FETCH_FAILED") return set("FETCH_FAILED", "분기 투자안을 불러오지 못했습니다", "네트워크나 게시처 문제입니다. 저장된 옛 명단으로 대신하지 않습니다.", "bad");
     return set("INVALID", "분기 투자안을 표시하지 않습니다", `${failure.message || "무결성을 확인하지 못했습니다"}. 확인될 때까지 비중을 보여 주지 않습니다.`, "bad");
   }
-  if (p.state === "RECORDED") view.record = p;
+  if (p.state === "RECORDED") { view.record = p; view.aiDigest = bundle.status?.lastDigest; }
   const why = p.warnings.map((w) => PLAN_WARNING[w] || w).join(", "), retry = "기록 시한(다음 거래일 개장 전)까지 매일 다시 시도합니다.";
   if (bundle.comparable) view.base = bundle.history.find((r) => r.quarter === p.previousQuarter) || null;
   const late = p.state !== "RECORDED" && p.state !== "MISSED" && now > sessionClose(quarterSession(p.quarter)) + 4 * 864e5;
@@ -1360,12 +1360,90 @@ function briefMarkup(view, rows, trust, items) {
     <details class="trust"><summary>자료별 기준일 보기</summary><table><thead><tr><th scope="col">자료</th><th scope="col">기준일</th><th scope="col">상태</th></tr></thead><tbody>${items.map((i) => `<tr><th scope="row">${esc(i.name)}</th><td>${esc(i.at)}</td><td data-trust="${i.state}">${esc(i.text)}</td></tr>`).join("")}</tbody></table></details></header>`;
 }
 const RULE_LINE = '<div class="mix" role="img" aria-label="시가총액 상위 5개사 70%, 재무점수 상위 5개사 30%"><span class="mix-cap"><b>70%</b> 시총 상위 5개사 · 각 14%</span><span class="mix-e"><b>30%</b> 재무점수 상위 5개사 · 각 6%</span></div>';
+// Dated editorial research only. Never feed this into parsePlan or the signal ledger.
+// Append a new entry on review. For a recorded plan use its unmodified receipt digest.
+// Each row: symbol, baseline cap/E bp, proposed cap/E bp, thesis, reversal condition.
+const AI_REVIEWS = [{
+  asOf: "2026-12-24", reviewed: "2026-12-28", receipt: null,
+  thesis: "애플과 아마존 비중을 줄여 MS·엔비디아·알파벳을 늘리고, 재무 묶음에서는 FCNCA를 가장 크게 편입합니다.",
+  risk: "AI 인프라 투자와 공급에 연결된 5개 기업의 합산 비중이 62%에서 70%로 높아집니다. 고객사의 설비투자 축소가 동시에 영향을 줄 수 있습니다.",
+  rows: [
+    ["MSFT",1400,0,1800,0,"Azure 성장과 기업 고객망을 높게 평가했습니다.","클라우드 성장 둔화와 투자비 증가가 겹치면 재검토합니다."],
+    ["NVDA",1400,0,1700,0,"데이터센터 수익성 대비 가격에 주목했습니다.","고객사 자체 칩 전환과 매출총이익률 하락을 확인합니다."],
+    ["GOOGL",1400,0,1700,0,"검색 광고가 성장하는 가운데 자체 칩으로 비용을 통제할 여지가 있습니다.","검색 수익성이 약해지고 설비투자 회수가 지연되는지 봅니다."],
+    ["AMZN",1400,0,1100,0,"AWS 성장에도 설비투자로 잉여현금흐름이 적자입니다.","AWS 성장과 현금흐름 회복이 함께 나타나면 다시 평가합니다."],
+    ["AAPL",1400,0,700,0,"현재 가격을 뒷받침하려면 높은 주당이익 성장이 필요합니다.","서비스와 기기 수익이 기대 이상으로 늘면 다시 평가합니다."],
+    ["FCNCA",0,600,0,1000,"예금 기반 확대와 주주환원 여력을 반영했습니다.","순이자마진 하락과 대손비용 증가가 겹치는지 봅니다."],
+    ["ASML",0,600,0,700,"첨단 노광장비의 공급 제약을 반영했습니다. 전사 주식 수 기준 재무 순위는 25위입니다.","고객의 주문 지연과 수출 제한에 따른 인도 차질을 점검합니다."],
+    ["CRM",0,600,0,600,"계약 증가와 투자자산 평가이익을 제외한 이익 부담을 함께 봤습니다.","AI 매출이 기존 좌석 과금 감소를 상쇄하는지 봅니다."],
+    ["ADBE",0,600,0,500,"낮은 이익 배수에도 반복매출 성장 둔화가 부담입니다.","개인 유료 고객과 반복매출 성장이 회복되는지 봅니다."],
+    ["ANF",0,600,0,200,"관세 환급을 제외하면 가격 매력이 줄어듭니다.","환급 없이도 마진과 정상가 판매가 유지되는지 봅니다."],
+  ],
+}];
+
+function validReview(a, now) {
+  if (!a || !day(a.asOf) || !day(a.reviewed) || a.reviewed < a.asOf || a.reviewed > isoDate(now + 9*36e5)
+      || !(a.receipt === null || /^[a-f0-9]{64}$/.test(a.receipt)) || !Array.isArray(a.rows)) return false;
+  const seen = new Set(), totals = [0,0,0,0];
+  for (const row of a.rows) {
+    if (!Array.isArray(row) || row.length !== 7) return false;
+    const [id,c,e,x,y,why,watch] = row;
+    if (!/^[A-Z0-9.-]{1,16}$/.test(id) || seen.has(id) || !why || !watch ||
+        ![0,1400].includes(c) || ![0,600].includes(e) || !(c+e) ||
+        ![x,y].every(n => Number.isInteger(n) && n >= 0) || (!c && x) || (!e && y)) return false;
+    seen.add(id);
+    [c,e,x,y].forEach((n,i) => { totals[i] += n; });
+  }
+  return totals.join() === "7000,3000,7000,3000";
+}
+
+function aiReviewMarkup(view, feed, quant, compact = false, now = Date.now(), reviews = AI_REVIEWS) {
+  if (!["NOT_PUBLISHED","WAITING","PREVIEW","RECORDED"].includes(view.kind)) return "";
+  const list = reviews.filter(a => validReview(a, now));
+  const record = view.record;
+  const matches = a => {
+    if (record) {
+      return a.receipt && a.receipt === view.aiDigest && a.asOf === record.asOf &&
+        a.reviewed >= isoDate(time(record.publishedAt) + 9*36e5) &&
+        record.positions.length === a.rows.length && a.rows.every(([id,c,e]) =>
+          record.positions.some(p => p.label === id && p.capBps === c && p.eBps === e));
+    }
+    if (a.receipt !== null || view.recorded || view.kind === "PREVIEW" ||
+        quarterOf(a.asOf) !== view.quarter || now >= sessionClose(quarterSession(view.quarter)) ||
+        feed?.payload.cap?.state !== "READY" || feed.payload.cap.asOf !== a.asOf || quant?.payload.asOf !== a.asOf) return false;
+    const base = candidateRows(feed, quant, now);
+    return base?.length === a.rows.length && a.rows.every(([id,c,e]) =>
+      base.some(p => p.ticker === id && p.cap === c && p.e === e));
+  };
+  const active = list.findLast(matches);
+  const heading = active ? (record ? "AI 분기 검토안" : "AI 잠정 검토안") : "AI 검토 대기";
+  if (compact) return '<div class="block-head"><h3>' + heading + '</h3><a class="more" href="#/quarter">비중과 이유</a></div><p class="fine">' +
+    (active ? esc(active.reviewed + " · " + active.thesis + " " + active.risk) : "같은 기준의 검토안이 없습니다. 이전 제안을 이월하지 않습니다.") + '</p>';
+  function table(a) {
+    const rows = a.rows.map(([id,c,e,x,y,why,watch]) => {
+      const delta = x+y-c-e;
+      const action = !(x+y) ? "제외" : delta > 0 ? "확대" : delta < 0 ? "축소" : "유지";
+      return `<tr><th scope="row">${esc(id)}</th><td class="num">${bps(c+e)}</td><td class="num now">${bps(x+y)}</td><td class="num">${bpsChange(delta)}</td></tr>
+        <tr><td colspan="4"><details><summary>${esc(id)} · ${action} 이유와 재검토 조건</summary><p>${esc(why)}</p><p>${esc(watch)}</p></details></td></tr>`;
+    }).join("");
+    return `<p class="fine">가격·명단 기준 ${a.asOf} · 검토 ${a.reviewed} · ${a.receipt ? "분기 모의 원장 기준" : "확정 전 후보 기준"}</p>
+      <p>${esc(a.thesis)}</p><p><b>집중 위험</b>　${esc(a.risk)}</p>
+      <table class="lines"><caption>시총 70% · 재무 30% 유지</caption><thead><tr><th scope="col">기업</th><th class="num" scope="col">${a.receipt ? "원안" : "후보"}</th><th class="num" scope="col">AI안</th><th class="num" scope="col">차이</th></tr></thead>
+      <tbody>${rows}</tbody><tfoot><tr><th scope="row">합계</th><td class="num">100%</td><td class="num">100%</td><td class="num">0</td></tr></tfoot></table>`;
+  }
+  if (!record && !active) return '<section><h2>AI 검토 대기</h2><p>두 후보군과 검토 기준일이 모두 일치할 때만 잠정 비중을 표시합니다.</p></section>';
+  const archive = list.filter(a => a !== active).reverse().map(a =>
+    `<details><summary>이전 분석 · ${a.reviewed} · ${a.receipt ? "분기 검토" : "잠정 후보"} (현재 적용 안 함)</summary>${table(a)}</details>`).join("");
+  return `<section aria-label="AI 정성 분석"><h2>${heading}</h2><p class="fine">별도 모의 비교입니다. 공식 원장과 실제 계좌를 변경하지 않습니다. 차이는 원안 대비 %p이며 거래량이 아닙니다.</p>
+    ${active ? table(active) : '<p>같은 기준의 검토안이 없습니다. 이전 제안을 이월하지 않습니다.</p>'}${archive}</section>`;
+}
+
 function planSummary(view, rows, quant, feed = null, now = Date.now()) {
   const top = quant?.payload?.status === "APPROXIMATE" ? quant.payload.candidates.slice(0, 5) : [], held = view.record ? null : candidateRows(feed, quant, now), cap = feed?.payload.cap;
   const why = !cap ? "시총 상위 5곳은 첫 게시 뒤에 나옵니다." : cap.state === "BLOCKED" ? "시총 상위 5곳은 검산에서 멈춰 보여 주지 않습니다." : "두 명단의 기준일이 오래돼 합치지 않습니다.";
   const lead = view.record ? planTable(rows, `${quarterLabel(view.record.quarter)} 모의 확정본 · ${dateText(view.record.asOf)} 기준`) :
     `${RULE_LINE}${held ? candidateTable(held, feed, quant) : `<p>두 묶음에 같은 기업이 있으면 20%로 합칩니다. ETF는 담지 않고 SPY·QQQ는 비교에만 씁니다.</p>${top.length ? `<p class="state-line"><b>재무점수 상위 5곳(${esc(dateText(quant.payload.asOf))} 근사)</b> ${top.map((x) => esc(x.ticker)).join(", ")}. ${why}</p>` : ""}`}`;
-  return `<div class="block-head"><h2>투자 포트폴리오</h2><a class="more" href="#/quarter">근거와 변경 내역</a></div>${lead}`;
+  return `<div class="block-head"><h2>투자 포트폴리오</h2><a class="more" href="#/quarter">근거와 변경 내역</a></div>${lead}${aiReviewMarkup(view, feed, quant, true, now)}`;
 }
 function policySummary(states) {
   return `<div class="block-head"><h2>운영 판단</h2><a class="more" href="#decision">종목과 근거</a></div><p>분기 모의안과 별개로 매주 기록하는 가상 판단입니다.</p><table class="lines"><thead><tr><th scope="col">시장</th><th scope="col">판단</th><th scope="col" class="num">종목</th><th scope="col" class="num">지수 ETF</th><th scope="col">기준일</th></tr></thead><tbody>${states.map(({ name, bench, d, loading }) => { const r = d.receipt, stock = r ? r.holdings.reduce((s, h) => s + (r.weights?.[h.ticker] ?? 0), 0) : null, unknown = d.state === "UNAVAILABLE_OR_BLOCKED" || !r; return `<tr><th scope="row">${name}</th><td>${loading ? "확인 중" : unknown ? "확인 불가" : r.stockCount ? `${r.stockCount}개 종목과 ${bench}` : `${bench} 유지`}</td><td class="num">${unknown ? "—" : pct(stock * 100, 0)}</td><td class="num">${unknown ? "—" : pct((1 - stock) * 100, 0)}</td><td>${unknown ? "—" : esc(dateText(r.asOfDate))}</td></tr>`; }).join("")}</tbody></table>`;
@@ -1460,6 +1538,7 @@ function quarterPage(bundle, view, rows, quant, site, feed = null) {
     ${r ? `<section aria-label="비중 비교">${bundle.comparable ? "" : `<p class="state-line">직전 확정본이 ${view.last ? `${esc(quarterLabel(view.last.quarter))}이라 바로 앞 분기가 아닙니다` : "없습니다"}. 변화는 계산하지 않습니다.</p>`}${planTable(rows, `${quarterLabel(r.quarter)} 모의 확정본`)}<p class="fine">변화는 직전 확정 목표와의 차이입니다. 계좌에서 사고팔 양이 아닙니다.</p></section>
     <section><h2>얼마나 몰려 있나</h2>${concentrationMarkup(rows, site)}</section>
     <section><h2>기업별 근거</h2>${rows.filter((x) => x.position).map((x) => evidenceRow(x, quant, bundle.commit)).join("")}</section>` : ""}
+    ${aiReviewMarkup(view, feed, quant)}
     ${view.last ? `<section class="past"><h2>지난 확정본 · ${esc(quarterLabel(view.last.quarter))}</h2><p>${esc(dateText(view.last.asOf))} 종가 기준입니다. 이번 분기 명단이 아닙니다.</p>${view.base ? `<details><summary>지난 확정본 전체 보기</summary>${planTable(lastRows, `${quarterLabel(view.last.quarter)} 모의 확정본`)}</details>` : planTable(lastRows, `${quarterLabel(view.last.quarter)} 모의 확정본`)}</section>` : ""}
     <section><h2>명단을 정하는 규칙</h2>${RULE_LINE}<p>3·6·9·12월의 마지막 미국 거래일 종가로 다시 정합니다. 두 묶음에 같은 기업이 있으면 비중을 합쳐 20%로 두고 다른 기업으로 채우지 않습니다. 분기 중간의 후보는 확정 명단을 바꾸지 않습니다.</p><p>이 운용 버전(<code>${PLAN_RULE}</code>)은 과거 백테스트와 다릅니다. 백테스트는 2026년 8월에 끊긴 S&P 500 비중 근사치로, 지금은 매일 계산하는 발행사 전체 시총으로 상위 5개를 고릅니다. 그래서 백테스트 성과를 이 명단의 성과로 옮겨 적지 않습니다.</p></section>
     <section><h2>시총 묶음의 현재 후보</h2>${capMarkup(feed)}</section>
@@ -1925,6 +2004,7 @@ if (typeof module !== "undefined" && module.exports)
     championState, championMarkup, archivedChampionSnapshot, archivedChampionMarkup, archivedChampionReasonMarkup, displayText, statusText, decisionDatesMarkup, loadResearchPublication, siteIsCurrent, observations, rangePoints, trendSvg,
     marketMarkup, macroIndicators, macroMarkup, chartDetail, institutionalMarkup,
     parseQuant, quantMarkup, managerDetail, npsMarkup, safeSourceLink, cachedInstitutions, cachedNps, qqqMarkup,
+    aiReviewMarkup, validReview, AI_REVIEWS,
     PLAN_PATH, parsePlan, planView, planRows, planNames, planChangeText, planTable, quarterPage, quarterSession, sessionClose,
     FEED_PATH, FEED_HOSTS, parseFeed, feedMarkup, candidateRows, industryTable,
     headlineItems, headlinesMarkup, trustItems, trustText, briefMarkup, planSummary, policySummary, marketRows, marketSummary, sectorTable, changeSince,
