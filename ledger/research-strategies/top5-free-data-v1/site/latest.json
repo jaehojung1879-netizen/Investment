@@ -1,7 +1,7 @@
 {
  "schema": "top5-site-2",
  "id": "top5-free-data-v1",
- "generatedAt": "2026-12-27T05:16:50Z",
+ "generatedAt": "2026-12-27T06:02:18Z",
  "label": "무료 자료 근사 명단 · 모의투자 전용 · 매수·매도 추천 아님",
  "approximate": true,
  "status": "APPROXIMATE",
@@ -3922,32 +3922,39 @@
   "note": "원본 자료 명단과 겹친 평균 종목 수(과거 10개 월)와 연 추적오차"
  },
  "paper": {
-  "records": 1,
+  "records": 2,
   "monthlyReceipts": 0,
   "firstReceipt": null,
-  "lastDigest": "a1f8e838c1787889ab6fa97cf0c50995c5ceebe6a23167d8c2d2de50e1fd2b69",
+  "lastDigest": "acbdc4dd4834a77cf917dba022866fe733d02c1a5202f1ddfc6605f3a8795496",
   "bookNames": {
    "OLD_QUANT_TOP5": "기존 정량 Top 5 (고정 보유)",
    "NEW_QUANT_TOP5": "신규 정량 Top 5",
    "NEW_QUANT_TOP10": "신규 정량 Top 10",
    "NEW_QUANT_TOP20": "신규 정량 Top 20",
-   "AI_EDGE_01_TOP5": "AI-EDGE-01 AI 선정 5개 (승인 전 후보)",
+   "AI_EDGE_01_TOP5": "AI-EDGE-01 AI 선정 5개",
    "SPY": "SPY",
    "QQQ": "QQQ",
    "XLK": "XLK",
    "SPMO": "SPMO"
   },
   "evaluation": null,
-  "aiEdge01": "CANDIDATE_AWAITING_USER_APPROVAL"
+  "aiEdge01": "APPROVED"
  },
  "extensions": [
   {
    "id": "EXPECTATIONS-01",
-   "title": "기대이익 변화·모멘텀 연구",
-   "status": "NOT_CONNECTED",
+   "title": "기대이익 변화 연구",
+   "status": "정보 표시 전용",
    "affectsScore": false,
-   "asOf": null,
-   "items": []
+   "asOf": "2026-12-27",
+   "items": [
+    {
+     "text": "이익 전망 변화는 결산연도 전환과 주식분할 때문에 값이 뛰는 문제가 있다. 정보로만 보존하고 재무점수, 매수, 교체 규칙에는 쓰지 않는다."
+    },
+    {
+     "text": "ASML의 시가총액 분모에 따른 변화(66.55점 3위에서 53.06점 25위)는 별도 환경에서 독립 재현됐다."
+    }
+   ]
   }
  ]
 }
