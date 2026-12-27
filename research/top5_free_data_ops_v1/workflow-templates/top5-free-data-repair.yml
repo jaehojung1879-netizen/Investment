@@ -1,0 +1,56 @@
+# 템플릿이다. .github/workflows에 있지 않으므로 실행되지 않는다(설치 조건은 ../README-ko.md).
+# 수동 실행 전용. 읽기 권한만 쓰고 결과는 실행 산출물로만 남긴다(push 없음).
+# 1) 네 공급자 실측  2) 미수집 26개사 신규 수집  3) 결손 재무상태표 재조회 → SEC 원문과 값 대조
+name: Top5 free data repair (read-only)
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "31 = 미수집 26 + 지정 5개사 / all = 2026년 결손 전체 재조회"
+        type: choice
+        options: ["31", "all"]
+        default: "31"
+permissions:
+  contents: read
+concurrency:
+  group: top5-free-data
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPS: research/top5_free_data_ops_v1/ops
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install "pandas>=2.2,<3" "numpy>=1.26" pyarrow
+      - name: Tests (no network, no key)
+        run: python -m unittest discover -s tests -p "test_top5_free_data_ops.py" -v
+      - name: Vendor measurement
+        continue-on-error: true
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB }}
+          POLYGON_API_KEY: ${{ secrets.MASSIVE }}
+          FMP_API_KEY: ${{ secrets.FMP }}
+          SIMFIN_API_KEY: ${{ secrets.SIMFIN }}
+        run: |
+          mkdir -p out
+          python "$OPS/collect.py" check | tee out/env.json
+          python scripts/probe_us_pit_fundamentals.py --output out/vendors.json --vendors finnhub,polygon,simfin,fmp --living FCNCA,BSY,PINS,MANH,LOGI,MSFT --skip-sec | tee out/vendors.log
+      - name: Collect 26 and re-ask missing balance sheets
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB }}
+          SCOPE: ${{ inputs.scope }}
+        run: python "$OPS/repair.py" --repo . --out out/finnhub --scope "$SCOPE" --run | tee out/repair.log
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: top5-free-data-repair
+          path: out
+          retention-days: 90
