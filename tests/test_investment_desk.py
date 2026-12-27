@@ -13,7 +13,7 @@ def run(*command):
 
 def test_node_contracts():
     assert shutil.which("node"), "Node is required to validate the deployed JavaScript"
-    result = run("node", "--test", "tests/investment_desk.test.cjs")
+    result = run("node", "--test", "tests/investment_desk.test.cjs", "tests/ai_review.test.cjs")
     assert result.returncode == 0, result.stdout + result.stderr
 
 

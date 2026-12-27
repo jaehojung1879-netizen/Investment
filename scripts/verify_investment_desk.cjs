@@ -5,7 +5,8 @@
  *   DESK_OUTPUT=<dir>                screenshots and report.json
  *   DESK_LEDGER_REF=<git ref>        default origin/signal-history
  *   DESK_FEED=<dir>                  optional site/ folder of the daily desk feed (absent = not published)
- *   DESK_ONLY=states|pages|flow      run one part
+ *   DESK_ONLY=states|pages|flow|use  run one part
+ *   DESK_WIDTH=1280|390|360          run one screen width of states or pages, so they can run side by side
  */
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os"), http = require("node:http"), assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
@@ -54,9 +55,10 @@ async function main() {
     check(`${name}: 가로 넘침 없음`, m.page <= m.view, `${m.page}/${m.view}`); check(`${name}: 잘린 글자 없음`, !m.clipped.length, m.clipped.join("|")); check(`${name}: 12px 미만 없음`, !m.small, String(m.small)); check(`${name}: 누를 곳 40px 이상`, !m.touch.length, m.touch.join("|"));
   }
   const shot = async (page, name, fullPage = true) => { await page.screenshot({ path: path.join(OUT, `${name}.png`), fullPage }); report.shots.push(`${name}.png`); };
-  const only = process.env.DESK_ONLY, part = (n) => !only || only === n;
+  const only = process.env.DESK_ONLY, part = (n) => !only || only === n, widths = [[1280, 2], [390, 2], [360, 1]].filter(([w]) => !process.env.DESK_WIDTH || Number(process.env.DESK_WIDTH) === w);
+  const pageNow = feedDir ? Date.now() : F.NOW.before; // a published feed is read on today's clock
 
-  if (part("states")) for (const [width, scale] of [[1280, 2], [390, 2], [360, 1]]) {
+  if (part("states")) for (const [width, scale] of widths) {
     for (const [name, scene] of Object.entries({ unpublished: { now: F.NOW.before, files: null }, ...F.SCENES, forbidden: { now: F.NOW.before, files: null, status: 403 } })) {
       plan = scene.files; fail = scene.status || null; siteOn = false;
       const page = await open(width, scene.now, scale);
@@ -87,8 +89,8 @@ async function main() {
   if (part("pages")) {
     plan = null;
     const index = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/research-index/research-index.json")));
-    for (const [width, scale] of [[1280, 2], [390, 2], [360, 1]]) {
-      const page = await open(width, F.NOW.before, scale);
+    for (const [width, scale] of widths) {
+      const page = await open(width, pageNow, scale);
       for (const [name, hash] of [["home", "#/"], ["quarter", "#/quarter"], ["market", "#/market"], ["lab", "#/research"], ["lab-filter", "#/research?q=%EB%AA%A8%EB%A9%98%ED%85%80&market=US"], ["lab-empty", "#/research?q=zzzz"], ["study", `#/research/qqq-satellite-quant-v1`], ["papers", "#/research?tab=papers"], ["paper", `#/paper/${index.papers[0].id}`], ["investors", "#/research?tab=investors"], ["investor", `#/investor/${index.investors[0].id}`], ["missing", "#/research/none"]]) {
         await page.goto(url + hash); await page.waitForFunction((h) => location.hash === h && !document.querySelector("#view").hidden, hash); await ready(page);
         await measure(page, `${name} ${width}`); if (width !== 360) await shot(page, `page-${name}-${width}`, !name.startsWith("lab") && name !== "papers");
@@ -100,7 +102,10 @@ async function main() {
       }
       await page.context().close();
     }
-    const page = await open(1280, F.NOW.before); await page.goto(url); await ready(page);
+  }
+  if (part("use")) {
+    plan = null;
+    const page = await open(1280, pageNow); await page.goto(url); await ready(page);
     await page.click('[data-page="research"]'); await ready(page);
     check("이동 뒤 제목에 초점", await page.evaluate(() => document.activeElement.tagName === "H1")); check("문서 제목", (await page.title()).startsWith("연구실"));
     await page.fill("input[name=q]", "모멘텀"); check("입력 중 초점 유지", await page.evaluate(() => document.activeElement.name === "q"));
@@ -108,15 +113,17 @@ async function main() {
     check("필터가 주소에 남음", /q=.+market=US/.test(shared), shared);
     await page.click("#labList li a >> nth=1"); await page.waitForFunction(() => /^#\/research\/./.test(location.hash)); await page.goBack(); await page.waitForSelector("#labCount");
     check("뒤로 가기로 조건 복원", page.url() === shared && (await page.locator("#labCount").innerText()) === n && (await page.inputValue("input[name=q]")) === "모멘텀");
-    const other = await open(1280, F.NOW.before); await other.goto(shared); await ready(other); check("공유한 주소를 새 창에서 열기", (await other.locator("#labCount").innerText()) === n, n);
+    const other = await open(1280, pageNow); await other.goto(shared); await ready(other); check("공유한 주소를 새 창에서 열기", (await other.locator("#labCount").innerText()) === n, n);
     await other.goto(url); await ready(other); await other.keyboard.press("Tab"); check("첫 탭은 본문 건너뛰기", await other.evaluate(() => document.activeElement.className === "skip-link")); await other.keyboard.press("Enter"); check("본문으로 이동", await other.evaluate(() => document.activeElement.id === "main"));
-    await other.keyboard.press("Tab"); await other.keyboard.press("Enter"); check("키보드로 펼치기", await other.evaluate(() => document.querySelector("#view details").open));
+    for (let i = 0; i < 12 && !(await other.evaluate(() => document.activeElement.tagName === "SUMMARY")); i++) await other.keyboard.press("Tab");
+    await other.keyboard.press("Enter"); check("키보드로 펼치기", await other.evaluate(() => document.querySelector("#view details").open));
     const outline = await other.evaluate(() => getComputedStyle(document.activeElement).outlineStyle); check("초점 표시", outline !== "none", outline);
+    if (siteData) { await other.focus(".plot"); await other.keyboard.press("ArrowLeft"); check("차트 값을 화살표로 읽기", /\d{4}-\d{2}-\d{2}/.test(await other.locator(".plot .tip").innerText())); }
     await other.context().close(); await page.context().close();
   }
   await browser.close(); server.close();
   report.status = report.checks.every((c) => c.ok) && !report.errors.length ? "PASS" : "FAIL";
-  fs.writeFileSync(path.join(OUT, `report${only ? `-${only}` : ""}.json`), JSON.stringify(report, null, 1));
+  fs.writeFileSync(path.join(OUT, `report${only ? `-${only}` : ""}${process.env.DESK_WIDTH ? `-${process.env.DESK_WIDTH}` : ""}.json`), JSON.stringify(report, null, 1));
   console.log(JSON.stringify({ status: report.status, checks: report.checks.length, failed: report.checks.filter((c) => !c.ok).length, errors: report.errors.slice(0, 5), shots: report.shots.length, output: OUT }));
   if (report.status !== "PASS") process.exitCode = 1;
 }

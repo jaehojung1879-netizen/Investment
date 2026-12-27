@@ -105,7 +105,8 @@ const candidate = (rank, over = {}) => ({ rank, ticker: `SY${rank}`, score: 90 -
 const quant = (edit = () => {}) => { const p = { status: "APPROXIMATE", asOf: "2026-12-24", generatedAt: "2026-12-27T06:00:00Z", eventsCheckedAt: "2026-12-27T05:00:00Z", candidates: Array.from({ length: 20 }, (_, i) => candidate(i + 1)), reproduction: { months: 10, top5AverageMatch: 4.1 }, companyBasisLists: { top5: ["SY1", "SY2", "SY3", "SY4", "SY5"] } }; edit(p); return { ref: "x", payload: p }; };
 test("headlines: at most three, filings first, silence when nothing changed", () => {
   const view = A.planView(null, { code: "NOT_PUBLISHED" }, F.NOW.before), run = (e) => A.headlineItems(quant(e), view, F.NOW.before);
-  assert.deepEqual(run(), []); assert.match(A.headlinesMarkup(quant(), null, view, F.NOW.before), /변동 요인이 없습니다/); assert.match(A.headlinesMarkup(null, { code: "FETCH_FAILED" }, view), /없다는 뜻이 아닙니다/);
+  const page = (over) => A.reportPage({ view, rows: [], quant: null, site: null, feed: null, ...over }, F.NOW.before, []);
+  assert.deepEqual(run(), []); assert.equal(A.riskItems(view, null, quant(), [], F.NOW.before).length, 1); assert.match(page({ quantFailure: { code: "FETCH_FAILED" } }), /확인할 일이 없다는 뜻이 아닙니다/);
   const filed = (filed, level = "RESULTS") => ({ filed, level, label: "실적 발표", form: "8-K", url: "https://www.sec.gov/a" });
   const all = run((p) => { p.candidates[0].eventsAfterScore = [filed("2026-12-09"), filed("2026-12-10", "INFO")]; Object.assign(p.candidates[2], { warnings: [{ code: "SHARE_DENOMINATOR" }], companyBasis: { rank: 25 } }); p.candidates[5].score = p.candidates[4].score - 1; });
   assert.deepEqual(all.map((h) => h.kind), ["공시", "자료", "경계"]); assert.match(all[0].occurred, /12월 9일/);
@@ -137,7 +138,8 @@ test("the desk feed is refused whole when its hash, dates, order or fields are w
 test("candidates follow the 70/30 rule, merge one issuer to 20% and never pass for a record", async () => {
   const feed = await parseFeed(), q = quant((p) => { p.candidates.forEach((c) => { c.name = `합성 ${c.ticker}`; c.strengths = []; }); p.candidates[0].ticker = "CP2"; }), rows = A.candidateRows(feed, q, F.NOW.before), view = A.planView(null, { code: "NOT_PUBLISHED" }, F.NOW.before);
   assert.equal(rows.length, 9); assert.equal(rows.reduce((s, r) => s + r.cap + r.e, 0), 10000); assert.deepEqual([rows[0].ticker, rows[0].cap + rows[0].e], ["CP2", 2000]);
-  const html = A.planSummary(view, [], q, feed, F.NOW.before); assert.match(html, /확정 아님/); assert.match(html, /20%/);
+  const page = (v) => A.reportPage({ view: v, rows: [], quant: q, site: null, feed }, F.NOW.before, []), html = page(view); assert.match(html, /확정이 아닙니다/); assert.match(html, />20%</); assert.match(html, /실제 매매가 아닙니다/);
+  for (const kind of ["PREVIEW", "STALE", "BLOCKED", "MISSED", "OVERDUE", "INVALID", "FETCH_FAILED"]) { const held = page({ ...view, kind }); assert.doesNotMatch(held, /class="alloc/, kind); assert.doesNotMatch(held, />20%</, kind); }
   assert.equal(A.candidateRows(await parseFeed((p) => { p.cap = { state: "BLOCKED", asOf: "2026-12-24", reasons: ["SHARE_COUNT_CONFLICT"], top: [], next: [] }; }), q, F.NOW.before), null);
   assert.equal(A.candidateRows(feed, q, F.NOW.q1), null); assert.equal(A.candidateRows(null, q, F.NOW.before), null); // old or absent lists are not combined
   assert.match(A.quarterPage(null, view, [], q, null, await parseFeed((p) => { p.cap = { state: "BLOCKED", asOf: "2026-12-24", reasons: ["SHARE_COUNT_CONFLICT"], top: [], next: [] }; })), /검산을 통과하지 못해/);
@@ -174,4 +176,23 @@ test("every research page renders, and hostile text stays text", () => {
   const f = A.labFilter(new URLSearchParams({ q: '"><script>x' })); assert.doesNotMatch(A.labPage(index, f), /<script>/); assert.match(A.labPage(index, f), /조건에 맞는 항목이 없습니다/); assert.match(A.studyPage(index, "none", "#/research"), /없는 연구 주소/);
   assert.match(A.quarterPage(null, A.planView(null, { code: "NOT_PUBLISHED" }, F.NOW.before), [], null, null), /#\/research\/qqq-satellite-quant-v1/);
   for (const id of ["qqq-satellite-quant-v1", "top5-free-data-ops-v1"]) assert.ok(index.studies.some((s) => s.id === id));
+});
+
+test("the report leads with a matching review, else with the plan's own state, and links to the basis", async () => {
+  const feed = await parseFeed(), q = quant((p) => p.candidates.forEach((c) => { c.name = c.ticker; c.strengths = []; })), view = A.planView(null, { code: "NOT_PUBLISHED" }, F.NOW.before);
+  const rows = [...feed.payload.cap.top.map((r, i) => [r.ticker, 1400, 0, [1800, 1700, 1700, 1100, 700][i], 0, "합성 근거", "합성 조건"]), ...q.payload.candidates.slice(0, 5).map((c, i) => [c.ticker, 0, 600, 0, [1000, 700, 600, 500, 200][i], "합성 근거", "합성 조건"])];
+  const review = { asOf: "2026-12-24", reviewed: "2026-12-27", receipt: null, title: "합성 결론", thesis: "합성 요지", risk: "합성 위험", theme: { label: "합성 묶음", ids: ["CP1", "SY1"] }, rows };
+  const weekly = [["한국", "KODEX 200"], ["미국", "SPY"]].map(([name, bench]) => ({ name, bench, d: { state: "OK", receipt: { asOfDate: "2026-12-24", stockCount: 0 } } }));
+  const page = (reviews) => A.reportPage({ view, rows: [], quant: q, site: null, feed, states: weekly }, F.NOW.before, reviews), html = page([review]);
+  assert.match(html, /<h1[^>]*>합성 결론/); assert.match(html, /합성 묶음에 28%가 몰립니다/); assert.match(html, /상위 3개사 비중<\/dt><dd>52%/); assert.match(html, /주간 운영 판단은 두 시장 모두 지수 ETF 100%입니다/); assert.match(html, /href="#\/quarter"/);
+  const plain = page([]); assert.match(plain, /<h1[^>]*>12월 31일 종가 뒤/); assert.doesNotMatch(plain, /합성 결론/); assert.match(plain, /AI 검토안은 없습니다/);
+  assert.doesNotMatch(html + plain, /undefined|NaN/);
+});
+test("charts say nothing without data, keep the sign in words and escape their labels", async () => {
+  assert.equal(A.industryChart(null), ""); assert.equal(A.indexChart(null), ""); assert.equal(A.indexChart({ dataMode: "live", indices: [] }), "");
+  const bars = A.industryChart(await parseFeed((p) => { p.industries.push({ id: "KRE", label: "<b>은행", date: "2026-12-24", weekPct: 0, monthPct: 0, weekVsSpyPp: -1, monthVsSpyPp: -8 }); }));
+  assert.match(bars, /class="pos" style="width:12.5%/); assert.match(bars, /class="neg" style="width:50.0%/); assert.match(bars, /−8.0%p/); assert.doesNotMatch(bars, /<b>은행/);
+  const history = (scale) => Array.from({ length: 40 }, (_, i) => ({ date: new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10), value: scale * (100 + i) }));
+  const line = A.indexChart({ dataMode: "live", indices: [{ symbol: "^GSPC", history: history(50) }, { symbol: "^KS11", history: history(20) }] });
+  assert.match(line, /2026년 11월 = 100/); assert.equal((line.match(/<polyline/g) || []).length, 2); assert.match(line, /<b>139<\/b> S&amp;P 500/);
 });

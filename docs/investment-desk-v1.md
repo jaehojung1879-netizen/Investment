@@ -1,4 +1,4 @@
-# 투자 요약·분기 투자안·연구실 화면 v1
+# 리포트·시장·연구실 화면 v2
 
 기준은 #441 HEAD `78d624379027`이다. 화면은 읽기 전용이며 종목 선정, 비중 계산, 원장 기록, 주문을 하지 않는다.
 
@@ -6,12 +6,12 @@
 
 | 주소 | 내용 |
 |---|---|
-| `#/` | 투자 포트폴리오(확정 기록 또는 현재 후보)와 투자 헤드라인, 운영 판단·시장 요약, 자료 상태. 재무점수 경고는 접어 둔다 |
-| `#/quarter` | 직전·이번 비중 비교, 집중도, 기업별 근거, 지난 확정본, 기록 이후 성과, 과거 연구 |
-| `#/market` | 헤드라인, 시장·거시 지표, 미국 산업별 흐름, 섹터. 연동되지 않은 항목은 이유를 적는다 |
+| `#/` | 리포트 한 장. 결론, 비중 표와 근거, 틀릴 수 있는 이유, 시장·산업 변화, 자료 기준 순서 |
+| `#/quarter` | 산출 근거. 규칙, 두 묶음의 현재 명단, 직전·이번 비교, 기업별 근거, 지난 확정본과 지난 AI 검토, 성과와 과거 연구 |
+| `#/market` | 변화 전체, 지수와 미국 산업 도표, 한국 섹터, 주요 지표. 싣지 못한 지표는 표 아래에 이유를 적는다 |
 | `#/research`, `#/research?q=…&market=US&theme=…&sector=…&stage=…&adoption=…` | 연구 검색. 조건이 주소에 남아 공유할 수 있다 |
 | `#/research/<id>`, `#/paper/<id>`, `#/investor/<id>` | 연구·논문·투자자 상세 |
-| `#decision`, `#market`, `#performance`, `#institutional`, `#watchlist`, `#quant`, `#evidence` | 기존 구역 7개. 주소와 내용 유지 |
+| `#decision`, `#market`, `#performance`, `#institutional`, `#watchlist`, `#quant`, `#evidence` | 기존 구역 7개. 주소와 내용은 그대로이고 메뉴에서 빠졌다. 바닥글의 “보관된 기록”으로 연다 |
 
 `pages.yml`은 바이트가 봉인돼 있고 `index.html`, `styles.css`, `app.js`, `data/site-data.json`만 화면용으로 복사한다. 그래서 별도 HTML 대신 해시 주소를 쓴다. 연구 색인은 `main`의 원본을 읽고 `app.js`의 SHA-256과 같을 때만 연다.
 
@@ -23,10 +23,19 @@
 | `scripts/build_desk_feed.py`, `scripts/issuer_market_cap.py`, `scripts/publish_desk_briefing.py`, `docs/investment-desk-briefing.json`, `docs/investment-desk-shares.json` | 시총 상위 5개, 시세, 산업, 헤드라인을 만드는 일일 자료 |
 | `scripts/update_ledger.py` | 마지막에 일일 자료와 분기 투자안을 차례로 만든다. 실패해도 기존 원장 갱신은 그대로 끝난다 |
 | `scripts/build_research_index.py`, `docs/research-index/` | 연구 색인 생성기, 입력, 사람이 쓴 요약, 수집 보고 |
-| `tests/investment_desk.test.cjs`, `tests/quarterly_plan_fixtures.cjs`, `tests/desk_feed_fixture.cjs`, `tests/test_investment_desk.py`, `tests/test_build_desk_feed.py`, `tests/test_quarterly_paper.py` | 합성 예제와 계약 시험 |
+| `tests/investment_desk.test.cjs`, `tests/ai_review.test.cjs`, `tests/quarterly_plan_fixtures.cjs`, `tests/desk_feed_fixture.cjs`, `tests/test_investment_desk.py`, `tests/test_build_desk_feed.py`, `tests/test_quarterly_paper.py` | 합성 예제와 계약 시험 |
 | `research/quarterly_paper_v1/` | 분기 투자안 계산, 영수증, 세 파일 게시 |
 | `scripts/verify_investment_desk.cjs` | 브라우저 검사 |
 | `scripts/verify_research_terminal_v3.cjs` | 시작 주소를 `#decision`으로 옮기고 #441에서 늘어난 구역 수(6→7)와 자료 요청을 반영 |
+
+## AI 검토안
+
+`app.js`의 `AI_REVIEWS`에 날짜와 함께 덧붙이는 의견이다(#444). 규칙이 고른 기업과 묶음별 합(70/30)은 바꾸지 않고 비중만 조정한다. 분기 원장, 영수증, 계좌에는 들어가지 않는다.
+
+- 확정 전: 검토한 10개 기업이 현재 후보와 모두 같고, 재무점수 기준일이 같고, 시총 검산이 `READY`이며, 분기말 종가 전일 때만 리포트의 결론이 된다. 가격 기준일은 검토일보다 늦어도 되며 그때는 “그 뒤 가격 변화는 반영하지 않았습니다”를 붙인다.
+- 확정 후: 영수증 요약값, 기준일, 명단, 비중이 모두 같아야 한다. 이전 검토안을 이어 쓰지 않는다.
+- 조건이 하나라도 어긋나면 규칙안만 보인다. 지난 검토는 산출 근거 아래에 보관한다.
+- 항목마다 `title`(리포트 제목), `thesis`, `risk`, `theme`(함께 흔들리는 기업), `rows`를 적는다. `theme`의 합은 화면이 계산하므로 `risk`에 적은 숫자와 맞아야 하며 시험이 이를 확인한다.
 
 ## 시총 상위 5개와 일일 자료
 
@@ -78,7 +87,7 @@ python scripts/build_research_index.py build --check
 node --test tests/investment_desk.test.cjs
 python -m pytest -q tests/test_investment_desk.py tests/test_research_terminal.py tests/test_research_terminal_v3.py tests/test_quant_candidates_site.py
 
-# 브라우저 검사와 캡처. DESK_ONLY로 states, flow, pages를 나눠 실행할 수 있다
+# 브라우저 검사와 캡처. DESK_ONLY=states|flow|pages|use, DESK_WIDTH=1280|390|360으로 나눠 동시에 실행할 수 있다
 DESK_SITE_DATA=<site-data.json> DESK_OUTPUT=<폴더> node scripts/verify_investment_desk.cjs
 
 # 내 컴퓨터에서 보기
