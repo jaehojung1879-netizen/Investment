@@ -41,7 +41,7 @@ const BOOKS = { "2026Q4": [["A", "B", "C", "D", "E"], ["A", "B", "C", "F", "G"]]
 const q4 = record("RECORDED", "2026Q4", BOOKS["2026Q4"]);
 const q1 = record("RECORDED", "2027Q1", BOOKS["2027Q1"], q4);
 const q2 = record("RECORDED", "2027Q2", BOOKS["2027Q2"], q1);
-const NOW = { before: Date.parse("2026-12-27T09:00:00Z"), late: Date.parse("2027-01-08T00:00:00Z"), q4: Date.parse("2027-01-02T00:00:00Z"), q1preview: Date.parse("2027-03-01T00:00:00Z"), q1: Date.parse("2027-04-02T00:00:00Z"), q2: Date.parse("2027-07-02T00:00:00Z") };
+const NOW = { before: Date.parse("2026-12-27T14:00:00Z"), late: Date.parse("2027-01-08T00:00:00Z"), q4: Date.parse("2027-01-02T00:00:00Z"), q1preview: Date.parse("2027-03-01T00:00:00Z"), q1: Date.parse("2027-04-02T00:00:00Z"), q2: Date.parse("2027-07-02T00:00:00Z") };
 const SCENES = {
   waiting: { now: NOW.before, files: publish(record("WAITING", "2026Q4")) },
   preview: { now: NOW.before, files: publish(record("PREVIEW", "2026Q4", BOOKS["2026Q4"], null, { asOf: "2026-12-24" })) },

@@ -142,6 +142,15 @@ def main(argv=None) -> int:
     except Exception as exc:  # noqa: BLE001 - research must never block the ledger
         print(f"::warning::rp1-b-h1-state-v1 hook raised (paper ledger unaffected): {type(exc).__name__}: {exc}")
         _hook_failed(ledger_dir, "rp1-b-h1-state-v1", exc)
+    # investment-desk-v1: display material for the site (market rows, headlines, the five largest US
+    # issuers with an SEC share-count check). Child process with a timeout; it scores and orders nothing.
+    try:
+        from scripts import build_desk_feed as desk
+        code = desk.run_isolated(Path(argv[0]).resolve(), ledger_dir.resolve())
+        if code:
+            print(f"::warning::investment-desk-v1 feed exited {code}; see its site/publication-status.json")
+    except Exception as exc:  # noqa: BLE001 - display material must never block the ledger
+        print(f"::warning::investment-desk-v1 hook raised (paper ledger unaffected): {type(exc).__name__}: {exc}")
     return 0
 
 

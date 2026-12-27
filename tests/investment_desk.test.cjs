@@ -109,6 +109,35 @@ test("market rows name what is missing and never pass an index off as its fund",
   assert.equal(A.changeSince(history, 180, true), null); assert.match(A.marketSummary(null, false), /불러오지 못했습니다/);
 });
 
+const { story, feedOf } = require("./desk_feed_fixture.cjs");
+const parseFeed = (edit, status = {}) => { const b = Buffer.from(JSON.stringify(feedOf(edit))); return A.parseFeed(b, Buffer.from(JSON.stringify({ latestSha256: F.sha(b), ...status })), "x", F.NOW.before); };
+test("the desk feed is refused whole when its hash, dates, order or fields are wrong", async () => {
+  assert.equal((await parseFeed()).payload.cap.top.length, 5);
+  await assert.rejects(parseFeed(undefined, { latestSha256: "0".repeat(64) }), /해시/);
+  for (const [name, edit] of Object.entries({
+    "비중 필드": (p) => { p.cap.top[0].weight = 0.14; }, "발행사 중복": (p) => { p.cap.top[1].issuerId = p.cap.top[0].issuerId; }, "순서": (p) => { p.cap.top[4].mcap = 9e12; }, "네 곳뿐": (p) => { p.cap.top.pop(); },
+    "검산 없는 READY": (p) => { p.cap.top[2].check = null; }, "어긋난 READY": (p) => { p.cap.top[2].check.diffPct = 20; }, "미래 사건": (p) => { p.news[0].eventDate = "2027-02-01"; }, "미래 생성": (p) => { p.generatedAt = "2026-12-29T00:00:00Z"; },
+    "모르는 단위": (p) => { p.indicators[0].unit = "EUR"; }, "빈 문장": (p) => { p.news[0].meaning = ""; } })) await assert.rejects(parseFeed(edit), /형식/, name);
+});
+test("candidates follow the 70/30 rule, merge one issuer to 20% and never pass for a record", async () => {
+  const feed = await parseFeed(), q = quant((p) => { p.candidates.forEach((c) => { c.name = `합성 ${c.ticker}`; c.strengths = []; }); p.candidates[0].ticker = "CP2"; }), rows = A.candidateRows(feed, q, F.NOW.before), view = A.planView(null, { code: "NOT_PUBLISHED" }, F.NOW.before);
+  assert.equal(rows.length, 9); assert.equal(rows.reduce((s, r) => s + r.cap + r.e, 0), 10000); assert.deepEqual([rows[0].ticker, rows[0].cap + rows[0].e], ["CP2", 2000]);
+  const html = A.planSummary(view, [], q, feed, F.NOW.before); assert.match(html, /확정 아님/); assert.match(html, /20%/);
+  assert.equal(A.candidateRows(await parseFeed((p) => { p.cap = { state: "BLOCKED", asOf: "2026-12-24", reasons: ["SHARE_COUNT_CONFLICT"], top: [], next: [] }; }), q, F.NOW.before), null);
+  assert.equal(A.candidateRows(feed, q, F.NOW.q1), null); assert.equal(A.candidateRows(null, q, F.NOW.before), null); // old or absent lists are not combined
+  assert.match(A.quarterPage(null, view, [], q, null, await parseFeed((p) => { p.cap = { state: "BLOCKED", asOf: "2026-12-24", reasons: ["SHARE_COUNT_CONFLICT"], top: [], next: [] }; })), /검산을 통과하지 못해/);
+});
+test("headlines keep fact, reading and rebuttal apart, link only to known hosts and admit their age", async () => {
+  const html = A.feedMarkup(await parseFeed((p) => { p.news = [story({ title: "<img src=x>" }), story({ id: "b", source: { label: "모르는 곳", url: "https://evil.example/x" } })]; }), null, F.NOW.before);
+  assert.doesNotMatch(html, /<img/); assert.doesNotMatch(html, /href="https:\/\/evil/); for (const t of ["합성 사실", "합성 뜻", "합성 반론", "다음 발표"]) assert.ok(html.includes(t));
+  assert.match(A.feedMarkup(await parseFeed(), null, F.NOW.late), /갱신되지 않았습니다/); assert.match(A.feedMarkup(null, { code: "FETCH_FAILED" }), /없었다는 뜻이 아닙니다/); assert.match(A.feedMarkup(null, { code: "NOT_PUBLISHED" }), /첫 게시 전/);
+});
+test("fund and yield rows come from the feed with their own dates", async () => {
+  const rows = Object.fromEntries(A.marketRows({ dataMode: "live" }, await parseFeed()).flatMap((g) => g[1]).map((r) => [r.label, r]));
+  assert.deepEqual([rows.SPY.value, rows.SPY.week, rows.SPY.at], ["$740.23", "+2.9%", "2026-12-24"]); assert.deepEqual([rows["미국 2년 금리"].value, rows["미국 2년 금리"].month], ["4.85%", "−0.20%p"]);
+  assert.match(rows.SPMO.why, /미연동/); // absent from the feed: still named as missing
+});
+
 const indexBytes = fs.readFileSync(path.join(root, A.INDEX_PATH)), index = JSON.parse(indexBytes);
 test("the page accepts exactly the committed research index", () => assert.equal(createHash("sha256").update(indexBytes).digest("hex"), A.INDEX_SHA256));
 test("the index has unique ids, whole references and no unlabelled value", () => {

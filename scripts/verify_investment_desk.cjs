@@ -4,6 +4,7 @@
  *   DESK_SITE_DATA=<site-data.json>  optional market file (absent = failure state)
  *   DESK_OUTPUT=<dir>                screenshots and report.json
  *   DESK_LEDGER_REF=<git ref>        default origin/signal-history
+ *   DESK_FEED=<dir>                  optional site/ folder of the daily desk feed (absent = not published)
  *   DESK_ONLY=states|pages|flow      run one part
  */
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os"), http = require("node:http"), assert = require("node:assert/strict");
@@ -14,6 +15,7 @@ const ROOT = path.resolve(__dirname, ".."), OUT = process.env.DESK_OUTPUT || pat
 const show = (file) => { try { return execFileSync("git", ["show", `${REF}:${file}`], { cwd: ROOT, maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }); } catch (_) { return null; } };
 const tree = execFileSync("git", ["ls-tree", "-r", "--name-only", REF, "ledger/research-strategies/"], { cwd: ROOT }).toString().trim().split("\n").map((p) => ({ type: "blob", path: p }));
 const SHA = "a".repeat(40), PLAN = "ledger/research-strategies/quarterly-paper-v1/";
+const FEED = "ledger/research-strategies/investment-desk-v1/site/", feedDir = process.env.DESK_FEED;
 const MIME = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json" };
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
@@ -27,7 +29,7 @@ async function main() {
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const url = `http://127.0.0.1:${server.address().port}/`, browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] } : {});
-  const report = { schema: "INVESTMENT_DESK_BROWSER_V1", sources: { quarterlyPlan: "SYNTHETIC_FIXTURE", receipts: REF, site: siteData ? "PUBLISHED_FILE" : "ABSENT" }, checks: [], shots: [], errors: [] };
+  const report = { schema: "INVESTMENT_DESK_BROWSER_V1", sources: { quarterlyPlan: "SYNTHETIC_FIXTURE", receipts: REF, site: siteData ? "PUBLISHED_FILE" : "ABSENT", deskFeed: feedDir ? "REAL_FILE" : "NOT_PUBLISHED" }, checks: [], shots: [], errors: [] };
   const check = (name, ok, detail = "") => { report.checks.push({ name, ok: Boolean(ok), detail }); if (!ok) console.error("FAIL", name, detail); };
   async function open(width, now, scale = 1) {
     const context = await browser.newContext({ viewport: { width, height: width < 700 ? 780 : 900 }, deviceScaleFactor: scale, locale: "ko-KR", timezoneId: "Asia/Seoul" }), page = await context.newPage();
@@ -38,6 +40,7 @@ async function main() {
     await page.route(/raw\.githubusercontent\.com/, (r) => {
       const [, , , ref, ...rest] = new URL(r.request().url()).pathname.split("/"), file = rest.join("/");
       if (file.startsWith(PLAN)) { const name = { "site/latest.json": "latest", "site/publication-status.json": "status", "site/history.json": "history", "ledger.jsonl": "ledger" }[file.slice(PLAN.length)], b = plan?.[name]; return b ? r.fulfill({ body: b }) : r.fulfill({ status: 404 }); }
+      if (file.startsWith(FEED)) { const f = feedDir && siteOn && path.join(feedDir, path.basename(file)); return f && fs.existsSync(f) ? r.fulfill({ body: fs.readFileSync(f) }) : r.fulfill({ status: 404 }); }
       if (!cache.has(file)) cache.set(file, ref === SHA || ref === "signal-history" ? show(file) : fs.existsSync(path.join(ROOT, file)) ? fs.readFileSync(path.join(ROOT, file)) : null);
       const b = cache.get(file); return b ? r.fulfill({ body: b }) : r.fulfill({ status: 404 });
     });

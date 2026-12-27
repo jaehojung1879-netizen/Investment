@@ -16,6 +16,7 @@ globalThis.crypto = webcrypto;
 const ROOT = path.resolve(__dirname,"..");
 const A = require(path.join(ROOT,"app.js"));
 const {SCENES:PLAN} = require("../tests/quarterly_plan_fixtures.cjs");
+const {files:FEED} = require("../tests/desk_feed_fixture.cjs");
 const P1_COMMIT = "6a6b7e753814cc9adf56811ca78abdcaef0d69ea";
 const NOW = "2026-10-12T01:00:00Z";
 const output = process.env.TERMINAL_VERIFICATION_DIR || path.join(os.tmpdir(),"investment-terminal-v3-verification");
@@ -109,6 +110,7 @@ async function main() {
       const s=Object.values(A.SOURCES).find(s=>u.endsWith(`/${A.SOURCE_COMMIT}/${s.path}`));
       if(s) return route.fulfill({status:200,contentType:"application/json",body:fs.readFileSync(path.join(ROOT,s.path))});
       // Added after this script: #441's candidate list (real bytes, read by git) and the quarterly plan (synthetic).
+      if(u.includes("/investment-desk-v1/site/")) return route.fulfill({status:200,contentType:"application/json",body:FEED[n]});
       if(u.includes("/top5-free-data-v1/site/")) return route.fulfill({status:200,contentType:"application/json",body:execFileSync("git",["show",`origin/signal-history:${u.split("/signal-history/")[1]}`],{cwd:ROOT})});
       if(u.includes(A.PLAN_PATH.replace("site/",""))) return route.fulfill({status:200,contentType:"application/json",body:PLAN.waiting.files[{"publication-status.json":"status","latest.json":"latest","history.json":"history","ledger.jsonl":"ledger"}[n]]});
       throw new Error("Unexpected dependency: "+u);
