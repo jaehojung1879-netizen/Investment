@@ -74,9 +74,21 @@ def run(work, where, pins=(), tries=2, wait=120, clock=clock, sleep=time.sleep, 
         return dict(signalMonth=m, result="STATUS_NOT_SAVED", error=f"{type(e).__name__}: {e}"[:300], attempts=log, window=[paper.stamp(x) for x in paper.window(m)])
 
 
+def rehearse(work, where, pins=(), record=monthly.run, clock=clock):
+    """실제 실행 환경 점검. 자료 수신부터 명단 계산까지 그대로 돌리되 영수증은 만들지 않는다. 저장 권한은 점검 결과 파일을 올려 확인한다"""
+    now = clock(); work = Path(work)
+    with tempfile.TemporaryDirectory() as d:
+        st = Path(d) / "store"; before = store.restore(*where, st, pins); L = record("preview", work, st, None, None, None, None, False, pins); out = {s["step"]: s.get("detail") for s in L["steps"]}; f = next((work / "out").glob("list_*.json"), None) if L["result"] == "OK" else None; lst = json.loads(f.read_text(encoding="utf-8")) if f else {}
+        s = dict(schema="top5-rehearsal-1", purpose="실행 환경 점검이며 모의투자 기록이 아니다", at=paper.stamp(now), finishedAt=L.get("finishedAt"), result=L["result"], error=L.get("error"), codeCommit=L["commit"], prices=out.get("prices"), facts=out.get("facts"), asOf=lst.get("asOf"), coverage=lst.get("coverage"), listSha256=store.sha(f) if f else None, ledgerRecords=before["records"], ledgerDigest=before["lastDigest"])
+        g = st / "status/rehearsal.json"; g.parent.mkdir(exist_ok=True); g.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); s["stored"] = store.publish(*where, st, "paper: 실행 환경 점검(기록 아님)", pins=pins); return s
+
+
 def main(argv=None):
-    a = argparse.ArgumentParser(description=__doc__); a.add_argument("--work", default="work"); a.add_argument("--tries", type=int, default=2); a = a.parse_args(argv); c = store.config()
-    r = run(a.work, (os.environ.get("TOP5_STORE_REMOTE") or c["remote"], c["branch"], c["path"]), c.get("pins", ()), a.tries)
+    a = argparse.ArgumentParser(description=__doc__); a.add_argument("--work", default="work"); a.add_argument("--tries", type=int, default=2); a.add_argument("--rehearse", action="store_true", help="실제 기록 없이 자료 접근과 저장 권한만 확인"); a = a.parse_args(argv); c = store.config()
+    w = (os.environ.get("TOP5_STORE_REMOTE") or c["remote"], c["branch"], c["path"])
+    if a.rehearse:
+        r = rehearse(a.work, w, c.get("pins", ())); print(json.dumps(r, ensure_ascii=False)); return 0 if r["result"] == "OK" else 1
+    r = run(a.work, w, c.get("pins", ()), a.tries)
     end = r.get("window", [None, None])[1]; r["retryUntil"] = end if r["result"] in ("NOT_RECORDED", "STATUS_NOT_SAVED") and end and clock() + timedelta(minutes=15) < datetime.fromisoformat(end.replace("Z", "+00:00")) else None
     print(json.dumps(r, ensure_ascii=False)); return 7 if r["result"] == "BLOCKED_LOW_COVERAGE" else 1 if r["result"] in ("NOT_RECORDED", "STATUS_NOT_SAVED") or r.get("siteCurrent") is False else 0
 

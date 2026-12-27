@@ -299,6 +299,11 @@ class Scheduled(unittest.TestCase):
         with self.assertRaises(SystemExit): store.publish(*self.where, B, "b")
         self.assertEqual(store.verify(*self.where)["records"], 2)
 
+    def test_rehearsal_checks_everything_but_adds_no_record(self):
+        def record(mode, work, folder, month, _, where, sector, publish, pins):
+            t = Monthly("test_preview_changes_no_ledger"); t.d, t.lst = self.d / "m", make_list(202612, "2026-12-24"); self.assertEqual((mode, publish), ("preview", False)); return t.go(mode, datetime(2026, 12, 27, 5, tzinfo=UTC), None, folder, where, work)
+        r = scheduled.rehearse(self.d / "w", self.where, record=record); self.assertEqual((r["result"], r["ledgerRecords"], r["stored"]["changed"]), ("OK", 1, True)); self.assertEqual(store.verify(*self.where)["records"], 1); store.restore(*self.where, self.d / "c"); self.assertTrue((self.d / "c/status/rehearsal.json").exists())
+
     def test_unreachable_store_is_reported(self):
         self.where = (f"file://{self.d}/none.git", "main", self.P); r = self.run_at(NOW); self.assertEqual((r["result"], len(r["attempts"])), ("STATUS_NOT_SAVED", 2))
         for res, code in (("STATUS_NOT_SAVED", 1), ("NOT_RECORDED", 1), ("NOT_DUE", 0), ("ALREADY_RECORDED", 0), ("RECORDED", 0), ("BLOCKED_LOW_COVERAGE", 7)):
