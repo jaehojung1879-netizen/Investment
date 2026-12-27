@@ -190,6 +190,23 @@ def test_publish_survives_a_dead_source_and_a_failure_keeps_the_last_file(tmp_pa
     assert (folder / "latest.json").read_bytes() == raw and after["result"] == "FAILED" and after["latestSha256"] == status["latestSha256"]
 
 
+def test_a_first_run_without_sec_uses_the_committed_share_counts(tmp_path, monkeypatch):
+    seed, ledger, f = tmp_path / "seed.json", tmp_path / "ledger", tmp_path / "site.json"
+    saved = {}
+    cap(saved=saved)
+    seed.write_text(json.dumps(saved), encoding="utf-8")
+    f.write_text(json.dumps(site()), encoding="utf-8")
+    monkeypatch.setattr(D, "SEED_SHARES", seed)
+    assert D.publish(f, ledger, NOW, source(sec=False)) == 0
+    c = json.loads((ledger / "research-strategies" / D.STUDY / "site/latest.json").read_text())["cap"]
+    assert c["state"] == "READY" and {r["check"]["basis"] for r in c["top"]} == {"SAVED"}
+
+
+def test_the_committed_share_counts_are_filed_values():
+    rows = [r for v in json.loads(D.SEED_SHARES.read_text(encoding="utf-8")).values() for r in v]
+    assert rows and all(r["val"] > 0 and r["end"] <= r["filed"] and r["form"] in ("10-K", "10-Q", "10-K/A", "10-Q/A") and re.fullmatch(r"\d{10}-\d\d-\d{6}", r["accn"]) for r in rows)
+
+
 def test_an_artifact_of_another_shape_makes_no_outside_call(tmp_path):
     f = tmp_path / "site.json"
     f.write_text(json.dumps({"modelVersion": "m", "generatedAt": "2026-10-31T04:30:00+00:00"}))

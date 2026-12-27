@@ -20,7 +20,7 @@
 | 파일 | 내용 |
 |---|---|
 | `index.html`, `app.js`, `styles.css` | 새 화면, 분기 자료 검증기, 주소 처리. 기존 구역의 계산은 바꾸지 않았다 |
-| `scripts/build_desk_feed.py`, `scripts/issuer_market_cap.py`, `docs/investment-desk-briefing.json` | 시총 상위 5개, 시세, 산업, 헤드라인을 만드는 일일 자료 |
+| `scripts/build_desk_feed.py`, `scripts/issuer_market_cap.py`, `docs/investment-desk-briefing.json`, `docs/investment-desk-shares.json` | 시총 상위 5개, 시세, 산업, 헤드라인을 만드는 일일 자료 |
 | `scripts/update_ledger.py` | 마지막에 일일 자료 생성을 호출. 실패해도 기존 원장 갱신은 그대로 끝난다 |
 | `scripts/build_research_index.py`, `docs/research-index/` | 연구 색인 생성기, 입력, 사람이 쓴 요약, 수집 보고 |
 | `tests/investment_desk.test.cjs`, `tests/quarterly_plan_fixtures.cjs`, `tests/desk_feed_fixture.cjs`, `tests/test_investment_desk.py`, `tests/test_build_desk_feed.py` | 합성 예제와 계약 시험 |
@@ -37,7 +37,7 @@
 |---|---|---|
 | 순위 | 매일 만드는 `site-data.json`의 S&P 500 발행사 시총 | 같은 발행사의 주식 종류를 하나로 묶는다. 알파벳은 GOOGL로 표시 |
 | 검산 | SEC에 신고한 주식 수 × 같은 날 종가 | 5% 넘게 다르면 명단을 내지 않는다 |
-| SEC 접속 실패 | 마지막으로 저장한 주식 수(`shares.json`) | 저장본도 없으면 `UNVERIFIED`로 표시 |
+| SEC 접속 실패 | 마지막으로 저장한 주식 수(`shares.json`), 첫 실행이면 `docs/investment-desk-shares.json` | 신고 기준일이 200일을 넘으면 쓰지 않고 `UNVERIFIED`로 표시 |
 | 중단 조건 | 장중 자료, 오래된 자료, 종목 수 부족, 대형사 누락, 5위와 6위의 차이가 오차 안 | `BLOCKED`와 이유를 표시하고 비중을 만들지 않는다 |
 
 **과거 연구(#437)와의 차이.** 과거 연구는 분기 직전 주의 S&P 500 비중 근사치를 분기말 종가로 고쳐 썼고 2026년 8월에 자료가 끊겼다. 지금 경로는 발행사 전체 시총을 쓴다. 같은 규칙으로 다시 계산한 2024년 4분기부터 2026년 1분기까지 여섯 분기는 상위 5개와 순서가 같았다. 2026년 2분기 원본의 1위 워터스는 단위 오류였다. 정의가 다르므로 과거 성과를 지금 명단의 성과로 옮겨 쓰지 않는다.
@@ -94,7 +94,7 @@ python -m http.server 8000
 | Codex 산출물 규격 | 못 함 | 못 함. ZIP을 받지 못했다 |
 | 시총 상위 5개 | 불일치, 장중, 누락, 경계 근접 때 중단 | 2026-12-24 종가로 산출. 5곳 모두 SEC 신고 주식 수와 일치 |
 | 시세·산업·헤드라인 | 해시, 날짜, 링크, 금지 필드 거부 | 같은 날 실제 응답으로 생성해 화면에 표시 |
-| 매일 자동 갱신 | 실패와 시간 초과가 기존 원장에 영향을 주지 않는지 | `update_ledger.py` 전체를 실제 `site-data.json`과 빈 원장 폴더로 실행해 게시 파일 생성을 확인. GitHub Actions에서는 아직 실행하지 않았다. 그곳에서 SEC 접속이 막히면 저장한 주식 수가 필요하다 |
+| 매일 자동 갱신 | 실패와 시간 초과가 기존 원장에 영향을 주지 않는지 | `update_ledger.py` 전체를 실제 `site-data.json`과 빈 원장 폴더로 실행해 게시 파일 생성을 확인. GitHub Actions에서는 아직 실행하지 않았다. SEC가 막힌 상황은 실제 시세와 저장한 주식 수로 확인했다 |
 
 ## 아직 연동되지 않은 것
 
@@ -113,5 +113,5 @@ python -m http.server 8000
 
 ```sh
 git checkout 78d624379027c562a4e1eaf51667b47be0f4e274 -- index.html app.js styles.css scripts/verify_research_terminal_v3.cjs scripts/update_ledger.py
-git rm -r docs/research-index docs/investment-desk-v1.md docs/investment-desk-briefing.json scripts/build_desk_feed.py scripts/issuer_market_cap.py tests/desk_feed_fixture.cjs tests/test_build_desk_feed.py scripts/build_research_index.py scripts/verify_investment_desk.cjs tests/investment_desk.test.cjs tests/quarterly_plan_fixtures.cjs tests/test_investment_desk.py
+git rm -r docs/research-index docs/investment-desk-v1.md docs/investment-desk-briefing.json docs/investment-desk-shares.json scripts/build_desk_feed.py scripts/issuer_market_cap.py tests/desk_feed_fixture.cjs tests/test_build_desk_feed.py scripts/build_research_index.py scripts/verify_investment_desk.cjs tests/investment_desk.test.cjs tests/quarterly_plan_fixtures.cjs tests/test_investment_desk.py
 ```

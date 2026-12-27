@@ -41,6 +41,7 @@ NY, SEOUL = ZoneInfo("America/New_York"), ZoneInfo("Asia/Seoul")
 YAHOO_PAUSE = 0.15
 UNIVERSE_MAP = ROOT / "research/top5_free_data_ops_v1/ops/data/universe_map.csv"
 SEED_BRIEFING = ROOT / "docs/investment-desk-briefing.json"
+SEED_SHARES = ROOT / "docs/investment-desk-shares.json"  # 첫 실행부터 SEC가 막혔을 때 쓰는 신고 주식 수. 200일이 지나면 쓰지 않는다
 
 # (id, 표시 이름, 묶음, 단위)
 QUOTES = (
@@ -474,7 +475,7 @@ def build(site: dict, ledger: Path, out: Path, now: datetime | None = None, get=
     rates = part("미국 국채 금리", lambda: treasury_rows(now, get), [])
     industries = industry_rows(prices)
     shares_file, caps_file = out / "shares.json", out / "caps.jsonl"
-    saved = json.loads(shares_file.read_text(encoding="utf-8")) if shares_file.exists() else {}
+    saved = {k: v for f in (SEED_SHARES, shares_file) if f.exists() for k, v in json.loads(f.read_text(encoding="utf-8")).items()}
     previous = [json.loads(x) for x in caps_file.read_text(encoding="utf-8").splitlines() if x.strip()] if caps_file.exists() else []
     cap = part("시총 상위 5개", lambda: build_cap(site, saved, previous, now, problems, get), None)
     watch = [(r["ticker"], int(r["issuerId"][3:])) for r in (cap["top"] + cap["next"] if cap else [])]
