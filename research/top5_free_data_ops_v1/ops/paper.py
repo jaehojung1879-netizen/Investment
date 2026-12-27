@@ -3,11 +3,14 @@
 기록 종류
 - REGISTRATION: 장부 정의와 AI-EDGE-01 원본 식별값. AI 장부는 사용자 승인 전까지 후보 상태다.
 - MONTHLY(종류 표시가 없는 옛 기록 포함): 신호월 마지막 거래일 종가 이후, 다음 거래일 개장 전에만 만든다.
-- AI_APPROVAL: 사용자가 승인한 뒤 처음 열리는 거래일의 종가로만 진입한다. 승인 전 날짜로는 진입할 수 없다.
+- AI_APPROVAL: 원장에 등록한 뒤 처음 열리는 거래일의 종가로만 진입한다. 승인 시각과 등록 시각을 따로 남기고, 진입일은 등록 시각으로 정한다.
 체결 가정은 다음 거래일 종가, 편도 비용은 주식 0.25%, ETF 0.10%다(백테스트의 월말 종가 체결 가정과 다르다).
 """
 import argparse
+import calendar
+import csv
 import hashlib
+import io
 import json
 import math
 import sys
@@ -23,7 +26,7 @@ OLD5 = ("ADBE", "FCNCA", "CRM", "ANF", "BSY")          # AI-EDGE-01의 A. 2026-1
 AI5 = ("FCNCA", "MSFT", "ADBE", "META", "CRM")         # AI-EDGE-01의 B. 옛 후보 20개에서 AI가 고른 5개
 BOOKS = {
     "OLD_QUANT_TOP5": "기존 정량 Top 5 (고정 보유)", "NEW_QUANT_TOP5": "신규 정량 Top 5", "NEW_QUANT_TOP10": "신규 정량 Top 10", "NEW_QUANT_TOP20": "신규 정량 Top 20",
-    "AI_EDGE_01_TOP5": "AI-EDGE-01 AI 선정 5개 (승인 전 후보)", "SPY": "SPY", "QQQ": "QQQ", "XLK": "XLK", "SPMO": "SPMO"}
+    "AI_EDGE_01_TOP5": "AI-EDGE-01 AI 선정 5개", "SPY": "SPY", "QQQ": "QQQ", "XLK": "XLK", "SPMO": "SPMO"}
 MIN_COVERAGE, UNIVERSE = .90, 1000
 # 임시 휴장(국가 애도일 등)이 생기면 공지 뒤 여기에 추가한다. 넣지 않으면 그날은 '거래일 누락'으로 멈춘다
 EXTRA_CLOSED = set()
@@ -180,17 +183,41 @@ def register(ledger, ai_hashes=None, now=None):
                                rules=dict(execution="다음 거래일 종가", quantRebalance="분기 교체, 시작위상 3개", backfill="FORBIDDEN")), rows)
 
 
-def approve_ai(ledger, approver, now=None):
-    """사용자가 AI-EDGE-01을 확정 승인했을 때만 실행한다. 승인 시각 뒤에 처음 열리는 거래일 종가로 진입하고, 비교 상대인 기존 정량 5개도 같은 날 진입시킨다"""
+def horizon_end(entry, months):
+    """진입일에서 n개월 뒤 같은 날. 휴장이면 다음 거래일이다(AI-EDGE-01 원안의 평가 종료일과 같은 규칙)"""
+    k = entry.year * 12 + entry.month - 1 + months; y, m = k // 12, k % 12 + 1; d = date(y, m, min(entry.day, calendar.monthrange(y, m)[1])); return d if is_session(d) else next_session(d)
+
+
+def ai_predictions(files, reg):
+    """원본 파일이 등록 때의 해시와 같은지 확인하고 예측의 개수·기간만 돌려준다. 예측 내용은 원장에 넣지 않는다"""
+    want = reg["aiEdge01"]["sourceSha256"]; have = {Path(f).name: Path(f).read_bytes() for f in files}
+    if not want or {k: hashlib.sha256(v).hexdigest() for k, v in have.items()} != want:
+        raise SystemExit("AI-EDGE-01 원본이 등록된 해시와 다르거나 빠졌다")
+    name = next(k for k in have if k.endswith(".csv")); q = list(csv.DictReader(io.StringIO(have[name].decode("utf-8-sig")))); H = {}
+    for r in q:
+        H.setdefault(int(r["horizon_m"]), set()).add((r["entry_rule"].split()[0], r["end_date"]))
+    names = {r["ticker"] for r in q}
+    if len(q) != reg["aiEdge01"]["predictions"] or len({(r["ticker"], r["horizon_m"]) for r in q}) != len(names) * len(H) != len(q) or any(len(v) != 1 for v in H.values()):
+        raise SystemExit("예측 묶음의 구성이 다르다")
+    return dict(file=name, sha256=want[name], count=len(q), companies=len(names), createdAt=min(r["created_utc"] for r in q), horizons=[dict(months=h, count=sum(int(r["horizon_m"]) == h for r in q), originalEntry=e, originalEnd=x) for h, v in sorted(H.items()) for e, x in v])
+
+
+def approve_ai(ledger, approver, now=None, approved_at=None, predictions=None):
+    """사용자가 AI-EDGE-01을 확정 승인했을 때만 실행한다. 등록 시각 뒤에 처음 열리는 거래일 종가로 진입하고, 비교 상대인 기존 정량 5개와 ETF도 같은 날 진입시킨다"""
     now = now or datetime.now(timezone.utc); rows = read(ledger); reg = next((r for r in rows if kind(r) == "REGISTRATION"), None)
     if reg is None or not approver.strip():
         raise SystemExit("장부 등록과 승인자 표시가 먼저 필요하다")
     if any(kind(r) == "AI_APPROVAL" for r in rows):
         raise SystemExit("이미 승인됐다")
+    if approved_at and datetime.fromisoformat(approved_at.replace("Z", "+00:00")) > now:
+        raise SystemExit("승인 시각이 등록 시각보다 늦다")
     d = now.date(); opened = datetime(d.year, d.month, d.day, 13, 30, tzinfo=timezone.utc); s = d if is_session(d) and now < opened else next_session(d)
-    return append(ledger, dict(schema=SCHEMA, recordType="AI_APPROVAL", evidenceClass="PROSPECTIVE_PAPER", createdAt=stamp(now), approver=approver.strip(), executionSession=str(s), oneWayFee=FEE, etfOneWayFee=ETF_FEE,
-                               holdings=dict(AI_EDGE_01_TOP5=reg["fixedMembers"]["AI_EDGE_01_TOP5"], OLD_QUANT_TOP5=reg["fixedMembers"]["OLD_QUANT_TOP5"]), sourceSha256=reg["aiEdge01"]["sourceSha256"],
-                               note="원안의 2026-12-28 종가 진입과 다르면 60개 예측의 기간과 맞지 않는다. 그 경우 예측 채점과 분리해 읽는다" if str(s) != "2026-12-28" else None), rows)
+    P = None if predictions is None else dict(predictions, horizons=[dict(h, end=str(horizon_end(s, h["months"]))) for h in predictions["horizons"]]); same = P is None or all(h["originalEntry"] == str(s) for h in P["horizons"])
+    if P and same and any(h["end"] != h["originalEnd"] for h in P["horizons"]):
+        raise SystemExit("진입일이 원안과 같은데 평가 종료일이 다르다")
+    return append(ledger, dict(schema=SCHEMA, recordType="AI_APPROVAL", evidenceClass="PROSPECTIVE_PAPER", createdAt=stamp(now), approvedAt=approved_at, approver=approver.strip(), executionSession=str(s), oneWayFee=FEE, etfOneWayFee=ETF_FEE,
+                               holdings=dict(AI_EDGE_01_TOP5=reg["fixedMembers"]["AI_EDGE_01_TOP5"], OLD_QUANT_TOP5=reg["fixedMembers"]["OLD_QUANT_TOP5"]), etfComparators=list(ETFS), sourceSha256=reg["aiEdge01"]["sourceSha256"], predictions=P, realAccount=False,
+                               note=None if same and str(s) == "2026-12-28" else "원안의 2026-12-28 종가 진입과 다르다. 평가 종료일은 실제 진입일에서 다시 계산했고 예측값은 바꾸지 않았다"), rows)
 
 
 def receipt(lst, ledger, now=None, context=None):
@@ -304,15 +331,17 @@ def evaluate(rows, daily, now=None):
         else:
             s = date.fromisoformat(ok["executionSession"]); out[b] = dict(fixed(s, ok["holdings"][b], FEE), pairedOldQuantTop5=fixed(s, ok["holdings"]["OLD_QUANT_TOP5"], FEE), pairedEtf={t: fixed(s, [t], ETF_FEE) for t in ETFS})
     other = [{**r, "holdings": (r.get("alternate") or {}).get("lists") or None} for r in monthly]      # 회사 전체 시총 경로. 아홉 장부와 섞지 않는 참고값이다
-    return dict(asOf=str(end), books=out, reference=dict(COMPANY_BASIS_TOP5=performance(other, daily, "top5", through=end)))
+    return dict(asOf=str(end), books=out, reference={f"COMPANY_BASIS_TOP{n}": performance(other, daily, f"top{n}", through=end) for n in (5, 10, 20)})
 
 
 def main(argv=None):
-    a = argparse.ArgumentParser(description=__doc__); a.add_argument("--ledger", required=True); a.add_argument("--list"); a.add_argument("--register", action="store_true"); a.add_argument("--ai-source", action="append", default=[], help="해시만 기록할 AI-EDGE-01 원본 파일"); a.add_argument("--approve-ai", metavar="승인자"); a = a.parse_args(argv)
+    a = argparse.ArgumentParser(description=__doc__); a.add_argument("--ledger", required=True); a.add_argument("--list"); a.add_argument("--register", action="store_true"); a.add_argument("--ai-source", action="append", default=[], help="해시만 기록할 AI-EDGE-01 원본 파일"); a.add_argument("--approve-ai", metavar="승인자"); a.add_argument("--approved-at", help="사용자가 승인한 UTC 시각"); a = a.parse_args(argv)
     if a.register:
         r = register(a.ledger, {Path(f).name: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in a.ai_source})
     elif a.approve_ai:
-        r = approve_ai(a.ledger, a.approve_ai)
+        if not a.ai_source:
+            raise SystemExit("--ai-source로 AI-EDGE-01 원본 파일을 모두 지정한다")
+        r = approve_ai(a.ledger, a.approve_ai, approved_at=a.approved_at, predictions=ai_predictions(a.ai_source, next(x for x in read(a.ledger) if kind(x) == "REGISTRATION")))
     elif a.list:
         r = receipt(json.loads(Path(a.list).read_text(encoding="utf-8")), a.ledger)
     else:

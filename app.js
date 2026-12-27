@@ -899,8 +899,8 @@ async function loadResearchPublication(commit) {
 // Quantitative candidates (approximate list) and the forward paper ledger.
 // The payload is written by research/top5_free_data_ops_v1/ops/site_payload.py;
 // nothing is scored or valued here. First readable source wins.
-const QUANT_PATH = "research/top5_free_data_ops_v1/paper/site/";
-const QUANT_REFS = ["main", "claude/nifty-hamilton-b9go48"];
+const QUANT_PATH = "ledger/research-strategies/top5-free-data-v1/site/";
+const QUANT_REFS = ["signal-history"];
 const QUANT_FORBIDDEN = /^(weight|targetPrice|order|recommendation|positionSize|buyPrice|sellPrice)$/;
 const QUANT_REASON = {
   NOT_STARTED: "시작 전", RECEIPT_MISSING: "월 기록 누락", BLOCKED_RECEIPT: "자료 부족으로 막힌 달 포함",
