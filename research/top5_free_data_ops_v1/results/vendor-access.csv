@@ -1,0 +1,14 @@
+﻿공급자,경로,측정일,결과,내용,근거
+Finnhub,/stock/financials-reported,2026-10-12,SERVED(재무상태표 빈 배열),"손익·현금흐름은 제공, 재무상태표만 비어 있었음(12/12, 10/12). 2026-12-15 무렵부터 재무상태표 다시 제공",실행 38250579358 / signal-history 관측 기록
+Finnhub,/stock/financials,2026-10-12,권한 제한(HTTP 403),You don't have access to this resource.,실행 38267394956
+Finnhub,/stock/candle,2026-11-14,권한 제한(HTTP 403),일별 가격 이용 불가,실행 43538004827
+Massive,/stocks/financials/v1/balance-sheets,2026-10-12,권한 제한(HTTP 403),You are not entitled to this data. Please upgrade your plan,실행 38267394956
+Massive,일별 가격,2026-11-14,SERVED,최근 약 2년만 제공,실행 43538004827
+FMP,"/stable/balance-sheet-statement (ODFL, quarter, limit 5)",2026-10-12,권한 제한(HTTP 402),Premium Query Parameter: 현재 요금제에서 제공하지 않는 조합,실행 38267394956
+FMP,재무제표(대형주),2026-09,SERVED,"최근 5개 기간까지, filingDate 포함",저장소 문서
+FMP,일별 가격,2026-11-14,SERVED / 402,"상장 종목 3,437일 제공, 상장폐지 종목 402",실행 43538004827
+SimFin,재무제표,2026-09,SERVED(기간 부족),저장소 판정 TOO_SHALLOW,저장소 문서
+Finnhub,인증 조회,2026-12-27,미호출,이 세션에 키가 주입되지 않았고 Actions 실행 권한도 없음(dispatch 403). 무인증 접속은 HTTP 401로 네트워크는 정상,이번 세션
+Massive,인증 조회,2026-12-27,미호출,이 세션에 키가 주입되지 않았고 Actions 실행 권한도 없음(dispatch 403). 무인증 접속은 HTTP 401로 네트워크는 정상,이번 세션
+FMP,인증 조회,2026-12-27,미호출,이 세션에 키가 주입되지 않았고 Actions 실행 권한도 없음(dispatch 403). 무인증 접속은 HTTP 401로 네트워크는 정상,이번 세션
+SimFin,인증 조회,2026-12-27,미호출,이 세션에 키가 주입되지 않았고 Actions 실행 권한도 없음(dispatch 403). 무인증 접속은 HTTP 401로 네트워크는 정상,이번 세션

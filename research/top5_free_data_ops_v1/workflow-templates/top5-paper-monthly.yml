@@ -1,0 +1,97 @@
+# 템플릿이다. .github/workflows에 있지 않으므로 실행되지 않는다(설치 조건은 ../README-ko.md).
+# 월말 종가 이후 명단·영수증·사이트 자료를 만든다. 읽기 권한만 쓰며 저장소에는 아무것도 쓰지 않는다.
+# 원장은 실행 캐시로 이어지고 매번 산출물로도 남는다. 캐시는 영구 보관이 아니므로, 상시 운영 전에 전용 브랜치 저장으로 바꾸는 승인이 필요하다.
+name: Top5 paper (read-only)
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "신호월 YYYYMM (비우면 직전 월말)"
+        type: string
+        default: ""
+  # 예약 실행은 수동 실행이 한 번 성공한 뒤 켠다: schedule cron "10 22 28-31 * *" (월말 거래일이 아니면 첫 단계에서 끝난다)
+permissions:
+  contents: read
+concurrency:
+  group: top5-free-data
+  cancel-in-progress: false
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      OPS: research/top5_free_data_ops_v1/ops
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install "pandas>=2.2,<3" "numpy>=1.26" pyarrow
+      - run: python -m unittest discover -s tests -p "test_top5_free_data_ops.py" -v
+      - name: Resolve month
+        id: m
+        env:
+          MONTH: ${{ inputs.month }}
+        run: python "$OPS/schedule.py" "$MONTH" >> "$GITHUB_OUTPUT"
+      - name: Stored Finnhub ledger (read only)
+        if: steps.m.outputs.run == 'yes'
+        uses: actions/checkout@v5
+        with:
+          ref: signal-history
+          path: history
+          persist-credentials: false
+          sparse-checkout: ledger/fundamentals/us
+      - name: Restore gap store and paper ledger
+        if: steps.m.outputs.run == 'yes'
+        uses: actions/cache/restore@v4
+        with:
+          path: state
+          key: top5-state-${{ github.run_id }}
+          restore-keys: top5-state-
+      - name: Collect
+        if: steps.m.outputs.run == 'yes'
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB }}
+          ASOF: ${{ steps.m.outputs.asof }}
+        run: |
+          mkdir -p state/gap work out
+          python "$OPS/collect.py" prices --out work/prices
+          if python "$OPS/collect.py" sec --out work/cf; then
+            python "$OPS/facts_sec.py" work/cf work/facts
+            python "$OPS/facts_foreign.py" work/cf work/facts "$OPS/data/foreign_ciks.txt"
+          else
+            python "$OPS/gap.py" --prices work/prices --store history/ledger/fundamentals/us --state state/gap --through "$ASOF" --repo .
+            python "$OPS/facts_finnhub.py" history/ledger/fundamentals/us,state/gap work/facts "$OPS/data/tags.txt" "$OPS/data/bs_supplement_sec.jsonl.gz"
+          fi
+      - name: Rank, receipt, site payload
+        if: steps.m.outputs.run == 'yes'
+        env:
+          MONTH: ${{ steps.m.outputs.month }}
+          ASOF: ${{ steps.m.outputs.asof }}
+        run: |
+          Y="${MONTH:0:4}"; SEC="$OPS/data/sector_$Y.csv"
+          if [ ! -f "$SEC" ]; then   # 새해: 전년 말까지의 수익률로 업종을 다시 분류한다
+            python "$OPS/collect.py" french --out work/french
+            python "$OPS/sector.py" --prices work/prices --ff12 work/french/ff12.zip --ff3 work/french/ff3.zip --year "$Y" --out "work/sector_$Y.csv"
+            SEC="$(ls work/sector_$Y*.csv | head -1)"; cp "$SEC" out/
+          fi
+          python "$OPS/run_month.py" --prices work/prices --facts work/facts --month "$MONTH" --asof "$ASOF" --sector "$SEC" --out out
+          python "$OPS/paper.py" --list "out/list_$MONTH.json" --ledger state/paper-ledger.jsonl || echo "::warning::영수증 미기록"
+          python "$OPS/collect.py" daily --ledger state/paper-ledger.jsonl --out work/daily.parquet
+          python "$OPS/site_payload.py" --list "out/list_$MONTH.json" --ledger state/paper-ledger.jsonl --daily work/daily.parquet --out out/top5-paper.json
+          if [ -f state/paper-ledger.jsonl ]; then cp state/paper-ledger.jsonl out/; fi
+      - name: Save state
+        if: always() && steps.m.outputs.run == 'yes'
+        uses: actions/cache/save@v4
+        with:
+          path: state
+          key: top5-state-${{ github.run_id }}
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: top5-paper-${{ steps.m.outputs.month }}
+          path: out
+          retention-days: 90
