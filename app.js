@@ -1450,13 +1450,29 @@ function holdingsMarkup(view, rows, review, held, feed, quant, names, feedFailur
 }
 // What would make the conclusion wrong, strongest first. A line appears only when
 // its own source says so; the two research results are fixed citations.
+// Match the exact publication verified by parseQuant. Any revision reopens the checks.
+const REVIEWED_QUANT = "f58f5255ac1feb612d8c5147afd9f2b165001ef3c99c5de88145d00dd5f90c5c";
+function filingReview(review, quant, now) {
+  if (review !== AI_REVIEWS[0] || review.receipt !== null || review.reviewed !== "2026-12-28" ||
+      review.asOf !== "2026-12-24" || quant?.payload?.asOf !== review.asOf ||
+      quant.payload.status !== "APPROXIMATE" || quant.status?.latestSha256 !== REVIEWED_QUANT ||
+      now < Date.parse("2026-12-28T00:00:00+09:00") || now >= sessionClose(quarterSession("2026Q4"))) return [];
+  const sec = (path, label) => safeSourceLink("https://www.sec.gov/Archives/edgar/data/" + path, label, HEADLINE_HOSTS);
+  return [
+    ["ASML은 재무 순위로 뽑을 근거가 약합니다", "원장에 쓴 미국 등록분 8,773만 주는 2025년 말 전사 발행분 3억 8,542만 주의 22.8%입니다. 전사 재무와 범위를 맞추면 66.55점(3위)에서 53.06점(25위)으로 내려갑니다. 전사 기준 4~6위는 FCNCA 66.04점, CRUS 65.25점, PINS 63.28점입니다. AI안의 ASML 7%는 장비 경쟁력에 건 별도 판단입니다.", sec("937966/000162828026011378/asml-20251231.htm","연차보고서") + " · " + safeSourceLink(LINK(QUANT_PATH+"latest.json",quant.ref),"비교 원장",HEADLINE_HOSTS)],
+    ["ADBE · 성장 둔화로 5%로 축소", "연간 반복매출은 9.5% 늘었지만 회사의 다음 해 성장 전망은 약 3%입니다. 2027 회계연도 예상 주당이익 중간값 21.35달러의 9.8배입니다. 유료 전환이 회복돼야 낮은 배수가 매력적입니다.", sec("796343/000079634326000177/adbeex991q426.htm","4분기 실적")],
+    ["ANF · 환급 효과를 빼고 2%로 축소", "연간 예상 주당이익 중간값 13.80달러에서 관세 환급과 이자 2.15달러를 빼면 11.65달러입니다. 이익 배수는 13.5배에서 16.0배로 높아집니다.", sec("1018840/000101884026000052/q32026pressrelease.htm","3분기 실적")],
+    ["CRM · 투자이익을 감안해 6% 유지", "연간 예상 주당이익 중간값 10.64달러에서 9개월 누적 전략투자 이익 효과 3.33달러를 단순 차감하면 7.31달러입니다. 이익 배수는 14.7배에서 약 21.4배가 됩니다.", sec("1108524/000110852426000258/crm-q3fy27xexhibit991.htm","3분기 실적")]
+  ];
+}
 function riskItems(view, review, quant, states, now = Date.now()) {
   const items = [];
   if (review) items.push([review.theme ? `${review.theme.label}에 ${bps(reviewSums(review, review.theme.ids).to)}가 몰립니다` : "한쪽에 몰려 있습니다", review.risk]);
   items.push(["과거 연구는 초과수익을 확인하지 못했습니다", '시총 상위 5개사를 QQQ에 20% 더한 계좌는 12개월 +0.89%p였지만 여러 검정을 함께 보정하면 유의하지 않았습니다. 재무점수 근사 명단은 원본과의 추적오차가 연 21.5%였습니다.', '<a href="#/research/qqq-satellite-quant-v1">연구 보기</a>']);
   const known = states.filter((s) => s.d.receipt && s.d.state !== "UNAVAILABLE_OR_BLOCKED"), index = known.filter((s) => !s.d.receipt.stockCount);
   if (index.length) items.push([`주간 운영 판단은 ${index.length === 2 ? "두 시장 모두 " : ""}지수 ETF 100%입니다`, `별도 규칙으로 매주 기록하는 가상 판단은 종목을 담지 않고 ${index.map((s) => `${s.name} ${s.bench}`).join("과 ")}만 유지합니다. 이 리포트와 결론이 다릅니다. ${dateText(index[0].d.receipt.asOfDate)} 기준.`]);
-  for (const h of headlineItems(quant, view, now).filter((x) => x.kind !== "경계")) items.push([h.title, h.body, h.sources.map((s) => safeSourceLink(s.url, s.label, HEADLINE_HOSTS)).join(" · ")]);
+  const checked = filingReview(review, quant, now).length > 0;
+  for (const h of headlineItems(quant, view, now).filter((x) => x.kind !== "경계" && !(checked && ["공시","자료"].includes(x.kind)))) items.push([h.title, h.body, h.sources.map((s) => safeSourceLink(s.url, s.label, HEADLINE_HOSTS)).join(" · ")]);
   return items;
 }
 const riskMarkup = (items) => `<ol class="risks">${items.map(([t, b, refs]) => `<li><h3>${esc(t)}</h3><p>${esc(b)}${refs ? ` ${refs}` : ""}</p></li>`).join("")}</ol>`;
@@ -1547,6 +1563,7 @@ function reportPage({ view, rows, quant, quantFailure = null, site, siteLoading 
   const items = trustItems(view, quant, quantFailure, site, siteLoading, states.map((s) => ({ name: s.name, loading: s.loading, ok: s.d.state !== "UNAVAILABLE_OR_BLOCKED", at: s.d.receipt?.asOfDate })), now, feed, feedFailure);
   const industry = industryChart(feed, "그림 1"), index = indexChart(site, industry ? "그림 2" : "그림 1"), risks = riskItems(view, review, quant, states, now), known = view.kind !== "LOADING";
   return `${coverMarkup(view, rows, review, held, trustText(items), feed)}<section class="block">${holdingsMarkup(view, rows, review, held, feed, quant, names, feedFailure)}</section>
+    ${known && !quantFailure && filingReview(review,quant,now).length ? `<section class="block"><h2>공시와 주식 수 검토 결과</h2><p class="fine">12월 28일 검토 · 12월 24일 종가 기준. 이익 조정은 참고용 추정입니다. 새 실적은 AI 판단에 반영했고 원래 재무점수는 다시 계산하지 않았습니다.</p>${riskMarkup(filingReview(review,quant,now))}</section>` : ""}
     <section class="block"><h2>이 판단이 틀릴 수 있는 이유</h2>${quantFailure ? '<p class="state-line">재무점수 후보 자료를 불러오지 못했습니다. 확인할 일이 없다는 뜻이 아닙니다.</p>' : ""}${known ? riskMarkup(risks) : ""}</section>
     <section class="block"><div class="block-head"><h2>시장과 산업의 변화</h2><a class="more" href="#/market">전체 보기</a></div>${feedMarkup(feed, feedFailure, now, 3)}${industry || index ? `<div class="pair charts">${industry ? `<div>${industry}</div>` : ""}<div>${index}${marketSummary(site, siteLoading, true, feed)}</div></div>` : marketSummary(site, siteLoading, true, feed)}</section>
     <section class="block last"><h2>자료 기준</h2><p>확정 비중은 분기 원장에서만 읽습니다. 과거 백테스트와 다른 운용 버전이므로 그 성과를 이 명단의 성과로 옮겨 적지 않습니다.</p>${sourcesMarkup(items, feed)}</section>`;
@@ -2069,7 +2086,7 @@ if (typeof module !== "undefined" && module.exports)
     championState, championMarkup, archivedChampionSnapshot, archivedChampionMarkup, archivedChampionReasonMarkup, displayText, statusText, decisionDatesMarkup, loadResearchPublication, siteIsCurrent, observations, rangePoints, trendSvg,
     marketMarkup, macroIndicators, macroMarkup, chartDetail, institutionalMarkup,
     parseQuant, quantMarkup, managerDetail, npsMarkup, safeSourceLink, cachedInstitutions, cachedNps, qqqMarkup,
-    validReview, activeReview, reviewTable, reviewArchive, reviewSums, AI_REVIEWS, reportPage, marketPage, holdingsMarkup, riskItems, industryChart, indexChart,
+    validReview, activeReview, reviewTable, reviewArchive, reviewSums, AI_REVIEWS, reportPage, marketPage, holdingsMarkup, riskItems, filingReview, industryChart, indexChart,
     PLAN_PATH, parsePlan, planView, planRows, planNames, planChangeText, planTable, quarterPage, quarterSession, sessionClose,
     FEED_PATH, FEED_HOSTS, parseFeed, feedMarkup, candidateRows, candidateTable,
     headlineItems, trustItems, trustText, marketRows, marketSummary, sectorTable, changeSince,
