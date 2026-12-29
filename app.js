@@ -278,6 +278,12 @@ function validReceipt(r, market) {
         r.benchmarkWeightPct === 100 &&
         r.stockWeightPct === 0;
 }
+// The week's decision is final only on its last session. Before that a fresh preview
+// next to a recent final receipt is the normal state, not a data fault.
+const midweekPreview = (b, last, now) =>
+  Boolean(b && last) && FINAL_STATUSES.has(b.status) && b.weekStatus === "INTRA_WEEK_PREVIEW" &&
+  b.freshness?.status === "FRESH" && b.freshness.observedSession === b.asOfDate && b.freshness.expectedSession === b.asOfDate &&
+  last.asOfDate < b.asOfDate && now - time(`${last.asOfDate}T00:00:00Z`) <= 10 * 864e5;
 function decisionState(bundle, market, now = Date.now()) {
   const blocked = (reason, last = null) => ({
     state: "UNAVAILABLE_OR_BLOCKED",
@@ -322,10 +328,13 @@ function decisionState(bundle, market, now = Date.now()) {
     );
   const b = latest.regions?.[market];
   if (!b || !FINAL_STATUSES.has(b.status) || b.weekStatus !== "FINAL_WEEKLY")
-    return blocked(
-      "현재 확정 주간 판단이 없습니다. 미리보기와 과거 기록을 현재 비중으로 사용하지 않습니다.",
-      last,
-    );
+    return {
+      ...blocked(
+        "현재 확정 주간 판단이 없습니다. 미리보기와 과거 기록을 현재 비중으로 사용하지 않습니다.",
+        last,
+      ),
+      midweek: midweekPreview(b, last, now),
+    };
   if (
     b.freshness?.status !== "FRESH" ||
     b.freshness.observedSession !== b.asOfDate ||
@@ -1340,7 +1349,7 @@ function trustItems(view, quant, quantFailure, site, siteLoading, decisions, now
   items.push({ name: "시총 상위 5개", at: cap ? dateText(cap.asOf) : "—", text: feedFailure ? (first ? "첫 게시 전" : "불러오지 못함") : !feed ? "확인 중" : !cap ? "자료 없음" : cap.state === "BLOCKED" ? "검산에서 멈춤" : lateFeed ? "갱신 지연" : cap.state === "READY" ? "SEC와 대조됨" : "대조 전", state: first || (!feed && !feedFailure) || cap?.state === "UNVERIFIED" ? "wait" : feedFailure || !cap || cap.state === "BLOCKED" || lateFeed ? "bad" : "ok" });
   const live = sourceMode(site) === "live", current = live && siteIsCurrent(site, now), h = site?.marketDataHealth;
   items.push({ name: "시장·거시", at: live ? dateText(site.generatedAt?.slice(0, 10)) : "—", text: siteLoading ? "확인 중" : !live ? "불러오지 못함" : !current ? "게시 지연" : h && h.current < h.requested ? `지수 ${h.current}/${h.requested} 최신` : "최신", state: siteLoading ? "wait" : !live || !current ? "bad" : "ok" });
-  for (const d of decisions) items.push({ name: `${d.name} 운영 판단`, at: d.at ? dateText(d.at) : "—", text: d.loading ? "확인 중" : d.ok ? "검증됨" : "확인 불가", state: d.loading ? "wait" : d.ok ? "ok" : "bad" });
+  for (const d of decisions) items.push({ name: `${d.name} 운영 판단`, at: d.at ? dateText(d.at) : "—", text: d.loading ? "확인 중" : d.ok ? "검증됨" : d.midweek ? "이번 주 확정 전" : "확인 불가", state: d.loading || d.midweek ? "wait" : d.ok ? "ok" : "bad" });
   return items;
 }
 function trustText(items) {
@@ -1469,8 +1478,8 @@ function riskItems(view, review, quant, states, now = Date.now()) {
   const items = [];
   if (review) items.push([review.theme ? `${review.theme.label}에 ${bps(reviewSums(review, review.theme.ids).to)}가 몰립니다` : "한쪽에 몰려 있습니다", review.risk]);
   items.push(["과거 연구는 초과수익을 확인하지 못했습니다", '시총 상위 5개사를 QQQ에 20% 더한 계좌는 12개월 +0.89%p였지만 여러 검정을 함께 보정하면 유의하지 않았습니다. 재무점수 근사 명단은 원본과의 추적오차가 연 21.5%였습니다.', '<a href="#/research/qqq-satellite-quant-v1">연구 보기</a>']);
-  const known = states.filter((s) => s.d.receipt && s.d.state !== "UNAVAILABLE_OR_BLOCKED"), index = known.filter((s) => !s.d.receipt.stockCount);
-  if (index.length) items.push([`주간 운영 판단은 ${index.length === 2 ? "두 시장 모두 " : ""}지수 ETF 100%입니다`, `별도 규칙으로 매주 기록하는 가상 판단은 종목을 담지 않고 ${index.map((s) => `${s.name} ${s.bench}`).join("과 ")}만 유지합니다. 이 리포트와 결론이 다릅니다. ${dateText(index[0].d.receipt.asOfDate)} 기준.`]);
+  const finals = states.map((s) => ({ ...s, final: s.d.state !== "UNAVAILABLE_OR_BLOCKED" ? s.d.receipt : s.d.midweek ? s.d.last : null })), index = finals.filter((s) => s.final && !s.final.stockCount);
+  if (index.length) items.push([`주간 운영 판단은 ${index.length === 2 ? "두 시장 모두 " : ""}지수 ETF 100%입니다`, `별도 규칙으로 매주 기록하는 가상 판단은 종목을 담지 않고 ${index.map((s) => `${s.name} ${s.bench}`).join("과 ")}만 유지합니다. 이 리포트와 결론이 다릅니다. ${dateText(index.map((s) => s.final.asOfDate).sort()[0])} 확정 기준.`]);
   const checked = filingReview(review, quant, now).length > 0;
   for (const h of headlineItems(quant, view, now).filter((x) => x.kind !== "경계" && !(checked && ["공시","자료"].includes(x.kind)))) items.push([h.title, h.body, h.sources.map((s) => safeSourceLink(s.url, s.label, HEADLINE_HOSTS)).join(" · ")]);
   return items;
@@ -1560,7 +1569,7 @@ function marketPage(site, loading, feed, feedFailure, now = Date.now()) {
 // The first page, from the same parts whichever state the ledger is in.
 function reportPage({ view, rows, quant, quantFailure = null, site, siteLoading = false, feed, feedFailure = null, states = [] }, now = Date.now(), reviews = AI_REVIEWS) {
   const open = ["NOT_PUBLISHED", "WAITING"].includes(view.kind), held = open ? candidateRows(feed, quant, now) : null, review = activeReview(view, feed, quant, now, reviews), names = knownNames(feed, quant, site);
-  const items = trustItems(view, quant, quantFailure, site, siteLoading, states.map((s) => ({ name: s.name, loading: s.loading, ok: s.d.state !== "UNAVAILABLE_OR_BLOCKED", at: s.d.receipt?.asOfDate })), now, feed, feedFailure);
+  const items = trustItems(view, quant, quantFailure, site, siteLoading, states.map((s) => ({ name: s.name, loading: s.loading, ok: s.d.state !== "UNAVAILABLE_OR_BLOCKED", midweek: s.d.midweek === true, at: (s.d.receipt || (s.d.midweek && s.d.last))?.asOfDate })), now, feed, feedFailure);
   const industry = industryChart(feed, "그림 1"), index = indexChart(site, industry ? "그림 2" : "그림 1"), risks = riskItems(view, review, quant, states, now), known = view.kind !== "LOADING";
   return `${coverMarkup(view, rows, review, held, trustText(items), feed)}<section class="block">${holdingsMarkup(view, rows, review, held, feed, quant, names, feedFailure)}</section>
     ${known && !quantFailure && filingReview(review,quant,now).length ? `<section class="block"><h2>공시와 주식 수 검토 결과</h2><p class="fine">12월 28일 검토 · 12월 24일 종가 기준. 이익 조정은 참고용 추정입니다. 새 실적은 AI 판단에 반영했고 원래 재무점수는 다시 계산하지 않았습니다.</p>${riskMarkup(filingReview(review,quant,now))}</section>` : ""}
