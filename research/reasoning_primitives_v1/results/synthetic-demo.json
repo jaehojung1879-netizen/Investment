@@ -1,0 +1,152 @@
+{
+ "label": "SYNTHETIC_INVENTED_NUMBERS_NOT_A_FORECAST",
+ "revenue": {
+  "status": "EXACT",
+  "value": {
+   "baseRevenue": 100.0,
+   "revenue": 104.50000000000001,
+   "revenueGrowth": 0.04499999999999993,
+   "additiveApproximationError": 0.005000000000000074
+  },
+  "assumptions": [],
+  "missing": [],
+  "card": "RP-022",
+  "note": null
+ },
+ "operatingIncomeWithoutCostStructure": {
+  "status": "UNKNOWN",
+  "value": null,
+  "assumptions": [],
+  "missing": [
+   "variable_cost_ratio",
+   "fixed_cost"
+  ],
+  "card": "RP-023",
+  "note": "비용 구조 없이 영업 레버리지를 추정하지 않는다"
+ },
+ "operatingIncomeWithInventedCostStructure": {
+  "status": "EXACT",
+  "value": 27.475000000000016,
+  "assumptions": [],
+  "missing": [],
+  "card": "RP-023",
+  "note": null
+ },
+ "operatingIncomeGrowthInvented": 0.09900000000000042,
+ "ebitGrowthStableRoc": {
+  "status": "SCENARIO",
+  "value": 0.08000000000000002,
+  "assumptions": [
+   "신규 투자 ROC = 기존 ROC"
+  ],
+  "missing": [],
+  "card": "RP-021",
+  "note": null
+ },
+ "ebitGrowthCycleTurn": {
+  "status": "UNKNOWN",
+  "value": null,
+  "assumptions": [],
+  "missing": [],
+  "card": "RP-021",
+  "note": "ROC_NOT_STABLE: 안정 ROC 식을 적용하지 않는다"
+ },
+ "impliedGrowthGrid": {
+  "status": "SCENARIO",
+  "value": {
+   "cells": [
+    {
+     "years": 5,
+     "discountRate": 0.08,
+     "terminalGrowth": 0.0,
+     "status": "SCENARIO",
+     "impliedGrowth": 0.169487606326436,
+     "note": null
+    },
+    {
+     "years": 5,
+     "discountRate": 0.08,
+     "terminalGrowth": 0.02,
+     "status": "SCENARIO",
+     "impliedGrowth": 0.11069584586568271,
+     "note": null
+    },
+    {
+     "years": 5,
+     "discountRate": 0.1,
+     "terminalGrowth": 0.0,
+     "status": "SCENARIO",
+     "impliedGrowth": 0.23488676033789713,
+     "note": null
+    },
+    {
+     "years": 5,
+     "discountRate": 0.1,
+     "terminalGrowth": 0.02,
+     "status": "SCENARIO",
+     "impliedGrowth": 0.18726887217638477,
+     "note": null
+    },
+    {
+     "years": 10,
+     "discountRate": 0.08,
+     "terminalGrowth": 0.0,
+     "status": "SCENARIO",
+     "impliedGrowth": 0.09421788698454214,
+     "note": null
+    },
+    {
+     "years": 10,
+     "discountRate": 0.08,
+     "terminalGrowth": 0.02,
+     "status": "SCENARIO",
+     "impliedGrowth": 0.0700282590919522,
+     "note": null
+    },
+    {
+     "years": 10,
+     "discountRate": 0.1,
+     "terminalGrowth": 0.0,
+     "status": "SCENARIO",
+     "impliedGrowth": 0.13160941270248416,
+     "note": null
+    },
+    {
+     "years": 10,
+     "discountRate": 0.1,
+     "terminalGrowth": 0.02,
+     "status": "SCENARIO",
+     "impliedGrowth": 0.1129280332226742,
+     "note": null
+    }
+   ],
+   "min": 0.0700282590919522,
+   "max": 0.23488676033789713,
+   "spread": 0.16485850124594492,
+   "solvable": 8,
+   "total": 8
+  },
+  "assumptions": [
+   "격자 전체가 결과다. 한 점을 '시장 기대'로 인용하지 않는다"
+  ],
+  "missing": [],
+  "card": "RP-015",
+  "note": null
+ },
+ "impliedGrowthNegativeFcf": {
+  "status": "UNKNOWN",
+  "value": null,
+  "assumptions": [],
+  "missing": [],
+  "card": "RP-015",
+  "note": "NON_POSITIVE_FCF0: 성장률 역산이 정의되지 않는다"
+ },
+ "buffett2007FlightSafety": {
+  "status": "EXACT",
+  "value": 0.31237721021611004,
+  "assumptions": [],
+  "missing": [],
+  "card": "RP-019",
+  "note": null
+ }
+}
