@@ -1,0 +1,62 @@
+{
+  "studyId": "ER-M012-spf-rgdp-first-release-forecast-v0",
+  "status": "DESIGN_ONLY_NOT_REGISTERED_NOT_APPROVED",
+  "evidenceClass": "PROPOSED_HISTORICAL_PSEUDO_OUT_OF_SAMPLE_REQUIRES_OWNER_APPROVAL",
+  "realizationValuesOpened": 0,
+  "dependsOn": {
+    "erG1Protocol": "protocol_er_g1.json",
+    "erG1Verdict": "STOP for the pre-specified M2 panel variable (matched-ID revision / composition); see results/er_g1_results.json decision"
+  },
+  "target": {
+    "variable": "first-release real GDP growth for quarter T, quarter-over-quarter, annualized percent",
+    "source": "Philadelphia Fed RTDSM routput_first_second_third.xlsx, first-release column",
+    "locator": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/routput (catalog page SHA-256 25744bfe9f8e8e88c8ebf6994d8abf8c2fe4a7242f9c8b5fcb4eb7e22a4a9ce9 on 2026-11-28; the xlsx was NOT downloaded)",
+    "documentation": "Documentation_First_Second_Third_Release_Values.pdf, 309,092 bytes, SHA-256 306460c8403545c57761e2c88d0957b2e78ae42bb5187bd20d4cf8d388b1be7f, last updated 2026-05-21",
+    "timingRule": "RTDSM assigns first-release values from the monthly vintage in which they should appear under today's BEA schedule (advance estimate about one month after quarter end)",
+    "documentedMissingOrIrregular": {
+      "1995Q4": "first release coded missing (1995 shutdown)",
+      "2003Q3": "benchmark revision omits second estimate; first release present",
+      "2018Q4": "first estimate published 2019-02-28, one month late, treated as first",
+      "2025Q3": "BEA produced no advance estimate; post-shutdown values coded missing until homogeneity restored with 2026Q1 advance on 2026-04-30"
+    },
+    "missingRule": "a target whose first-release value is missing is excluded from estimation and evaluation and listed; never imputed",
+    "availabilityRuleForTraining": "y_s enters the estimation sample at origin d only if d >= first calendar day of the third month after the end of quarter s (conservative; the advance estimate and the following RTDSM vintage both precede it)"
+  },
+  "origin": "official release date of survey T-2 (SPFReleaseDates.txt, SHA-256 b5dd7c4c4b9114e455c3cce4aa55f6d90283e10b6fd34d781e46f2533812f390); date only, no intraday clock claimed",
+  "models": {
+    "M0": "official SPF median growth forecast for target T in survey T-2 (Median_RGDP_Growth.xlsx, the dRGDP column whose horizon equals T); no estimation",
+    "M1": "y_T = a + b * M0_T + c * dM_T, dM_T = official median growth for T in survey T-2 minus official median growth for T in survey T-3; expanding-window OLS re-estimated at every origin",
+    "M2": {
+      "form": "M1 + d * X_T, one variable only",
+      "preSpecifiedX": "matched-ID mean revision (ER-G1 term 'revision')",
+      "preSpecifiedXStatus": "STOPPED by the ER-G1 rule: composition median |term| 0.051pp, CI [0.039, 0.070]; matched revision explains the mean change (variance share 1.03, correlation 0.98). Adding it to M1 would test the mean-versus-median aggregator, not panel information",
+      "ownerOptions": [
+        "A (recommended): do not run M2; if anything, run only M0 vs M1 as a labelled replication of the consensus-revision literature",
+        "B: X = diffusion index D_T of matched revisions. Chosen after ER-G1 revision structure was seen (no realization information), corr(D_T, matched revision) = 0.71 post hoc. Requires separate owner approval and is disclosed as post-ER-G1",
+        "C: stop the ER expectation-revision forecast path"
+      ]
+    }
+  },
+  "split": {
+    "estimationStart": "1993Q1 targets",
+    "holdout": "targets 2010Q1-2026Q2, fixed by calendar before any realization is opened",
+    "minimumTrainingTargets": 40
+  },
+  "loss": {"primary": "squared error", "secondary": "absolute error"},
+  "tests": {
+    "primary": "Clark-West (2007) MSPE-adjusted, one-sided 5%, Newey-West HAC lag 2 (two-step-ahead origin), for the single comparison approved (M2 vs M1 under option B, or M1 vs M0 under option A)",
+    "secondary": "Diebold-Mariano two-sided on absolute error",
+    "practicalThreshold": "MSPE ratio <= 0.95 in addition to statistical rejection",
+    "sensitivities": ["exclude shutdown-flagged targets 1996Q3, 1996Q4, 2014Q2, 2014Q3, 2019Q3, 2019Q4, 2026Q2", "exclude targets 2020Q2-2021Q2 (squared-error dominance)", "fixed 60-target rolling window"]
+  },
+  "power": "Holdout 66 targets, effective N lower under HAC. ER-G1 effective N for the target revision series is 95 of 134 in-sample. A power simulation on forecast series only (no realizations) must be attached before approval; if it cannot show 80% power for a 5% MSPE reduction the comparison is reported as underpowered before execution",
+  "execution": {
+    "approval": "owner explicit approval of this file's exact SHA-256 and of the chosen option",
+    "custody": "download routput_first_second_third.xlsx and Median_RGDP_Growth.xlsx, record bytes and SHA-256, freeze, then one execution; results published whatever they are",
+    "forbidden": ["market prices or returns", "post-outcome change of target, split, model, loss or threshold", "adding arms after registration"]
+  },
+  "separateComparators": {
+    "Livingston": "semiannual (June/December) economists; quarterly real GDP levels for the current quarter and two and four quarters ahead, giving a same-target 4->2-quarter revision of a half-year level path. Different cadence, horizon and growth definition: separate estimand, never pooled with SPF",
+    "SCE": "New York Fed household panel, monthly, rotating up to 12 months, rolling one-year-ahead horizons without a fixed calendar target; probability and point beliefs of households. Separate estimand; adjacent-month changes are not same-target revisions"
+  }
+}
