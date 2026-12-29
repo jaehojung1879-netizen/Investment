@@ -208,6 +208,35 @@ test("market isolation never uses the other market receipt", () => {
   assert.equal(A.decisionState(b, "KR", NOW).state, "UNAVAILABLE_OR_BLOCKED");
   assert.equal(A.decisionState(b, "US", NOW).state, "BENCHMARK_ONLY");
 });
+test("a fresh midweek preview is not reported as a data fault, and never becomes current", () => {
+  const midweek = (mutate = () => {}) => {
+    const b = bundle(receipt("US")), day = "2026-10-13";
+    b.latest.generatedAt = b.publication.siteGeneratedAt = "2026-10-14T05:00:00Z";
+    b.publication.attemptedAt = "2026-10-14T05:01:00Z";
+    Object.assign(b.latest.regions.US, { weekStatus: "INTRA_WEEK_PREVIEW", asOfDate: day, receiptId: "preview",
+      freshness: { status: "FRESH", observedSession: day, expectedSession: day } });
+    mutate(b);
+    return A.decisionState(b, "US", Date.parse("2026-10-14T08:00:00Z"));
+  };
+  const d = midweek();
+  assert.equal(d.state, "UNAVAILABLE_OR_BLOCKED"); assert.equal(d.receipt, undefined);
+  assert.equal(d.midweek, true); assert.equal(d.last.asOfDate, "2026-10-09");
+  const states = [{ name: "미국", bench: "SPY", d }];
+  assert.match(A.riskItems({ kind: "WAITING" }, null, null, states)[1][1], /미국 SPY만.*10월 9일 확정 기준/);
+  const item = (x) => A.trustItems({ kind: "WAITING" }, null, null, null, true, [{ name: "미국", ...x }]).at(-1);
+  assert.deepEqual(item({ ok: false, midweek: true, at: "2026-10-09" }), { name: "미국 운영 판단", at: "10월 9일", text: "이번 주 확정 전", state: "wait" });
+  assert.equal(item({ ok: false, midweek: false }).state, "bad");
+  // Real faults still warn.
+  for (const fault of [
+    (b) => (b.latest.regions.US.freshness.status = "STALE"),
+    (b) => (b.latest.regions.US.freshness.observedSession = "2026-10-12"),
+    (b) => (b.latest.regions.US.status = "BLOCKED"),
+    (b) => (b.latest.regions.US.weekStatus = "UNKNOWN"),
+    (b) => (b.receipts[0] = { ...b.receipts[0], asOfDate: "2026-10-02", receiptId: "weekly-passive-first-v1|US|2026-10-02" }),
+    (b) => (b.receipts = []),
+  ]) assert.notEqual(midweek(fault).midweek, true);
+  assert.equal(midweek((b) => (b.latest.blocked = true)).midweek, undefined);
+});
 test("observations expose no sizing, probabilities or candidate scores", () => {
   const d = A.decisionState(bundle(), "KR", NOW);
   d.receipt.watchlist = [
