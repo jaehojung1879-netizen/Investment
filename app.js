@@ -1625,7 +1625,7 @@ function quarterPage(bundle, view, rows, quant, site, feed = null, now = Date.no
     <section><h2>명단을 정하는 규칙</h2>${RULE_LINE}<p>3·6·9·12월의 마지막 미국 거래일 종가로 다시 정합니다. 두 묶음에 같은 기업이 있으면 비중을 합쳐 20%로 두고 다른 기업으로 채우지 않습니다. 분기 중간의 후보는 확정 명단을 바꾸지 않습니다.</p><p>이 운용 버전(<code>${PLAN_RULE}</code>)은 과거 백테스트와 다릅니다. 백테스트는 2026년 8월에 끊긴 S&P 500 비중 근사치로, 지금은 매일 계산하는 발행사 전체 시총으로 상위 5개를 고릅니다. 그래서 백테스트 성과를 이 명단의 성과로 옮겨 적지 않습니다.</p></section>
     <section><h2>시총 묶음 70%: 현재 상위 5개사</h2>${capMarkup(feed)}</section>
     <section><h2>재무점수 묶음 30%: 현재 상위 5개사</h2>${top.length ? `<p>${esc(dateText(quant.payload.asOf))} 자료의 근사 계산입니다. 확정 명단이 아닙니다.</p><table class="lines"><thead><tr><th scope="col">기업</th><th scope="col" class="num">점수</th><th scope="col">반영한 공시</th><th scope="col">회사 전체 주식 기준</th></tr></thead><tbody>${[...top, next].filter(Boolean).map((x) => `<tr${x.rank === 6 ? ' class="off"' : ""}><th scope="row">${x.rank}위 ${esc(x.ticker)}</th><td class="num now">${fmt(x.score, 1)}</td><td>${esc(x.filings.quarterFiled || `${x.filings.annualFiled || "없음"} (연간)`)}</td><td>${c ? (c.top5.includes(x.ticker) ? "5위 안" : `5위 밖${finite(x.companyBasis?.rank) ? ` · ${x.companyBasis.rank}위` : ""}`) : "미제공"}</td></tr>`).join("")}</tbody></table><p class="fine">회사 전체 주식 기준은 비교용입니다. 규칙은 바꾸지 않습니다. <a href="#quant">20위까지의 신호별 점수</a></p>` : '<p class="state-line">후보 자료가 없습니다.</p>'}</section>
-    <section><h2>성과와 과거 연구</h2>${performanceBlock(view)}<p>과거 시뮬레이션은 기록 이후 성과와 섞지 않습니다. 70/30 결합의 과거 계산은 재현할 원본이 저장소에 없어 숫자를 싣지 않습니다.</p><ul class="refs"><li><a href="#/research/qqq-satellite-quant-v1">시총 상위 5개사: QQQ에 20% 더한 계좌가 12개월 +0.89%p, 다중검정 뒤 유의하지 않음</a></li><li><a href="#/research/top5-free-data-ops-v1">재무점수 상위 5개사: 근사 명단의 추적오차가 연 21.5%</a></li></ul></section>
+    <section><h2>성과와 과거 연구</h2>${performanceBlock(view)}<p>과거 시뮬레이션은 기록 이후 성과와 섞지 않습니다. <a href="#/method">70/30 조합의 과거 결과와 한계</a>를 함께 보세요.</p><ul class="refs"><li><a href="#/research/qqq-satellite-quant-v1">시총 상위 5개사: QQQ에 20% 더한 계좌가 12개월 +0.89%p, 다중검정 뒤 유의하지 않음</a></li><li><a href="#/research/top5-free-data-ops-v1">재무점수 상위 5개사: 근사 명단의 추적오차가 연 21.5%</a></li></ul></section>
     ${reviewArchive(activeReview(view, feed, quant, now, reviews), knownNames(feed, quant, site), now, reviews)}
     ${p ? `<section><h2>기록 시각</h2><table class="lines kv"><tbody>${[["원장 기준일", p.asOf || "—"], ["정보 마감", stamp(p.cutoffAt)], ["계산", stamp(p.generatedAt)], ["게시", stamp(p.publishedAt)], ["다음 거래일", p.executionSession || "—"], ["규칙 버전", p.ruleVersion], ["시총 기준", p.capUniverse || "—"], ["참고", p.warnings.map((w) => PLAN_WARNING[w] || w).join(", ") || "없음"]].map(([k, v]) => `<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table><p class="fine">시각은 한국시간입니다. 종가를 본 뒤 같은 종가에 샀다고 가정하지 않습니다. ${link(PLAN_PATH + "latest.json", "이번 자료 원문", bundle.commit)} · ${link(PLAN_PATH + "history.json", "확정 기록 전체", bundle.commit)}</p></section>` : ""}`;
 }
@@ -1654,12 +1654,52 @@ async function loadResearchIndex() {
 }
 const LAB_FILTERS = ["market", "theme", "sector", "stage", "adoption"];
 const MARKET_LABEL = { US: "미국", KR: "한국" };
+// A dated research example, independent of live positions and publication state.
+function impactExample(spread) {
+  const gap = Math.max(-30, Math.min(30, Number(spread) || 0));
+  return `두 묶음의 수익률 차이 ${gap > 0 ? "+" : ""}${gap}%p → 전체 수익률 차이 ${gap > 0 ? "+" : ""}${(gap * 0.15).toFixed(2)}%p`;
+}
+function methodPage() {
+  return `<header class="cover"><p class="cover-meta"><span>Investment Lab</span><span>투자 원칙 · 2026년 12월 29일</span></p>
+  <h1 tabindex="-1">우리는 어떻게 투자하는가</h1>
+  <p class="deck">미국에서는 시장을 이끄는 대형주와 재무 성과가 좋은 기업을 함께 담는 분기 모의 포트폴리오를 추적합니다. AI는 기업의 최근 실적과 현재 가격을 검토해 같은 명단 안에서 비중을 제안합니다.</p>
+  <p class="cover-state"><a href="#/">이번 분기 리포트</a> · <a href="#/quarter">원래 규칙과 기록</a> · <a href="#/research">연구실</a></p></header>
+  <section class="block"><h2>미국 주식 두 묶음을 분기마다 다시 고릅니다</h2>${RULE_LINE}
+  <div class="pair"><div><h3>시총은 시장이 선택한 기업을 보여줍니다</h3><p>발행사 시가총액 상위 5곳을 같은 비중으로 담습니다. 소수의 큰 승자를 놓칠 위험을 줄이려는 선택입니다. 이미 가격에 반영된 높은 기대가 꺾이면 손실도 커집니다.</p></div>
+  <div><h3>재무는 다른 후보를 찾는 기준입니다</h3><p>거래대금 상위 보통주 1,000개에서 수익성·투자·현금흐름 등 13개 신호의 상대 순위를 구합니다. 업종 분류와 시총 조건을 통과하고 유효 신호가 8개 이상인 후보 중 발행사별 중복을 정리해 5곳을 고릅니다.</p></div></div>
+  <p>3·6·9·12월 미국 마지막 거래일 종가를 기준으로 정합니다. 두 명단에 겹치면 원안은 20%입니다. 분기 중에는 새 공시와 위험을 점검하고, 지난 결정을 소급해 고치지 않습니다.</p></section>
+  <section class="block"><h2>70%와 30%를 섞어 얻은 것</h2>
+  <p>같은 기간에 재무주를 섞자 시총 5개만 담았을 때보다 연복리는 0.02%p 높았고, 월말 최대낙폭은 3.45%p 작았습니다. 70/30은 집중 위험을 나누기 위해 선택한 비율입니다. 최적 비율은 확인하지 못했습니다.</p>
+  <table class="lines"><caption>2014년 4월~2025년 11월 · 과거 모의 계산 · 달러 세전</caption><thead><tr><th scope="col">구성</th><th scope="col" class="num">연복리</th><th scope="col" class="num">최대낙폭</th></tr></thead><tbody>
+  ${[["SPY","13.66","23.93"],["QQQ","19.16","32.58"],["시총 5개","24.24","32.18"],["교정 재무 5개","23.27","24.90"],["시총 70% + 재무 30%","24.26","28.73"]].map(([name,c,d])=>`<tr><th scope="row">${name}</th><td class="num">${c}%</td><td class="num">−${d}%</td></tr>`).join("")}</tbody></table>
+  <p class="fine">보관된 연구 자료로 재계산한 사후 비교입니다. AI 조정은 포함하지 않았습니다. 현재 사이트와 시총 자료 및 재무 명단이 달라 미래 기대수익으로 쓸 수 없습니다.</p>
+  <details class="trust"><summary>계산 방법과 가장 큰 한계</summary><p>47개 분기 말의 시총 후보를 S&amp;P 500 비중 자료에서 가져오고, 월수익률 140개를 연결했습니다. 시총 쪽은 편도 0.25% 비용을 적용했고 재무 쪽은 FINAL-EDGE-01 교정 E의 분기 말 교체 경로를 사용했습니다. 분기마다 70/30으로 복귀할 때의 묶음 간 추가 비용과 개인 세금은 제외했습니다. 연구 입력 전체는 이 사이트에 없습니다.</p>
+  <p>구글의 두 주식 종류를 같은 발행사로 연결하고 신호 수를 제한하자 2018년 이후 재무 5개의 연복리는 26.0%에서 25.1%로 낮아졌습니다. 순위가 세 달 늦으면 15.0%였습니다. 별도 27개월 대조에서 무료 자료로 복원한 5개의 연 추적오차는 21.5%였습니다.</p></details></section>
+  <section class="block"><h2>AI가 바꾼 15%가 성과를 가릅니다</h2>
+  <p>2026년 12월 28일 잠정안의 예입니다. 12월 24일 후보와 비교해 시총 묶음 안에서 10%p, 재무 묶음 안에서 5%p를 옮겼습니다. 두 안의 공통 비중은 85%입니다.</p>
+  <div class="pair"><div><h3>비중을 늘린 기업</h3><p>MSFT·FCNCA 각 +4%p, NVDA·GOOGL 각 +3%p, ASML +1%p</p></div><div><h3>비중을 줄인 기업</h3><p>AAPL −7%p, ANF −4%p, AMZN −3%p, ADBE −1%p. CRM은 유지했습니다.</p></div></div>
+  <p>어도비의 반복매출 성장 둔화와 ANF의 일회성 관세 환급을 반영했습니다. ASML은 전사 주식 수 기준으로 재무 순위가 3위에서 25위로 내려갔습니다. 장비 경쟁력을 이유로 비중을 높인 결정은 따로 평가합니다.</p>
+  <h3>늘린 쪽이 줄인 쪽을 얼마나 앞선다면?</h3>
+  <label for="impact">조정 폭으로 가중한 두 묶음의 수익률 차이</label>
+  <p><input id="impact" type="range" min="-30" max="30" value="10" step="1"> <output id="impact-result" for="impact">${impactExample(10)}</output></p>
+  <p class="fine">한 기간, 추가 비용 차감 전의 가정입니다. 예상 수익률은 아닙니다. AI 인프라와 연결된 5곳의 합산 비중이 62%에서 70%로 올라 같은 충격에 취약해졌습니다.</p>
+  <p>AI의 기여는 같은 날 같은 금액으로 시작한 AI안과 원안의 세후 원화 자산 차이로 평가합니다. 종목별 비중 변화와 수익률을 곱해 기여를 나누고, 추가 거래비와 세금을 따로 봅니다. SPY·QQQ와의 차이는 전략 전체의 성적입니다. AI의 전향 성과는 아직 미측정입니다.</p></section>
+  <section class="block"><h2>한국에서는 반도체 비중부터 확인합니다</h2>
+  <p>한국 후보 B5는 삼성전자·SK하이닉스 비중과 업종·규모를 맞춘 비교군보다 연 3.64%p 앞섰습니다. SK스퀘어 비중까지 맞추자 차이는 0.11%p로 줄었습니다. 특정 종목이 만든 성과를 일반적인 선별 능력으로 보기 어렵습니다.</p>
+  <p>한국은 KODEX 200을 기준으로 주간 판단을 따로 기록합니다. 개별주를 평가할 때는 지수와 겹치는 반도체 노출을 먼저 확인합니다. 미국의 70/30 규칙은 한국에 적용하지 않습니다.</p>
+  <p class="fine">2017년 4월~2026년 9월 · 사후 분석 · <a href="#/research/kr-alpha-attribution-v1">한국 후보 성과 분해</a> · <a href="#decision">주간 운영 판단</a></p></section>
+  <section class="block"><h2>반년 동안 바뀐 생각</h2>
+  <ol class="risks"><li><h3>7~9월 · 예측이 맞으면 돈도 더 벌까?</h3><p>매수 시점과 비용을 맞추고 지수에 그대로 투자했을 때 얼마가 남는지부터 비교하기 시작했습니다.</p></li>
+  <li><h3>10~11월 · 좋은 설명이 반복해서 통할까?</h3><p>한국에서 업종과 시장 신호를 더한 전략은 긴 구간에서 지수에 뒤졌습니다. 거시 지표는 위험을 이해하는 데 씁니다. <a href="#/research/kr-integrated-alpha-portfolio-v1">한국 통합 전략</a></p></li>
+  <li><h3>12월 · 큰 승자를 놓치지 않으려면?</h3><p>모멘텀 ETF와 대형주 집중을 비교했고, 공시 위험을 이유로 기업을 걸러내다가 큰 승자도 놓쳤습니다. AI에 자동 제외 권한을 주지 않고 비중 조정의 결과를 별도로 추적합니다. <a href="#/research/spmo-satellite">모멘텀</a> · <a href="#/research/qqq-satellite-quant-v1">대형주</a> · <a href="#/research/qqq-satellite-evidence-v1">AI의 선별 한계</a></p></li></ol></section>`;
+}
+
 function parseRoute(hash) {
   const m = /^#\/([a-z]*)(?:\/([^?]*))?(?:\?(.*))?$/.exec(hash || "");
   if (!m) return null;
   let id = null;
   try { id = m[2] ? decodeURIComponent(m[2]) : null; } catch (_) { id = m[2]; }
-  return { page: ["quarter", "market", "research", "paper", "investor"].includes(m[1]) ? m[1] : "home", id, params: new URLSearchParams(m[3] || "") };
+  return { page: ["method", "quarter", "market", "research", "paper", "investor"].includes(m[1]) ? m[1] : "home", id, params: new URLSearchParams(m[3] || "") };
 }
 function labQuery(filter) {
   const q = new URLSearchParams();
@@ -1783,6 +1823,7 @@ function startTerminal() {
   }
   const route = () => (location.hash && location.hash !== "#" ? parseRoute(location.hash) : parseRoute("#/"));
   function viewMarkup(at) {
+    if (at.page === "method") return methodPage();
     if (["research", "paper", "investor"].includes(at.page)) {
       if (labFailure) return `<header class="page-head"><h1 tabindex="-1">연구 목록을 표시하지 않습니다</h1><p class="brief-note">${labFailure.code === "INVALID" ? "목록 파일이 이 화면과 맞지 않습니다. 새로 고치면 풀릴 수 있습니다." : "목록 파일을 불러오지 못했습니다."}</p></header><p><button type="button" class="button" data-load-lab>다시 불러오기</button> ${link("research/next_alpha_program_v1/EVIDENCE-MAP-ko.md", "증거 원장 원문", "main")}</p>`;
       if (!labIndex) return '<header class="page-head"><h1 tabindex="-1">연구실</h1><p class="brief-note">연구 목록을 불러오고 있습니다.</p></header>';
@@ -1943,6 +1984,7 @@ function startTerminal() {
     render();
   });
   document.addEventListener("input", (event) => {
+    if (event.target.id === "impact") { $("#impact-result").textContent = impactExample(event.target.value); return; }
     const form = event.target.closest(".lab-form");
     if (!form || !labIndex) return;
     const f = labFilter(new URLSearchParams({ ...Object.fromEntries(new FormData(form)), tab: labFilter(route().params).tab }));
@@ -2099,6 +2141,6 @@ if (typeof module !== "undefined" && module.exports)
     PLAN_PATH, parsePlan, planView, planRows, planNames, planChangeText, planTable, quarterPage, quarterSession, sessionClose,
     FEED_PATH, FEED_HOSTS, parseFeed, feedMarkup, candidateRows, candidateTable,
     headlineItems, trustItems, trustText, marketRows, marketSummary, sectorTable, changeSince,
-    INDEX_PATH, INDEX_SHA256, parseRoute, labQuery, labFilter, searchLab, labPage, studyPage, paperPage, investorPage,
+    INDEX_PATH, INDEX_SHA256, methodPage, impactExample, parseRoute, labQuery, labFilter, searchLab, labPage, studyPage, paperPage, investorPage,
   };
 if (typeof document !== "undefined") startTerminal();
