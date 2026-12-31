@@ -2,23 +2,23 @@
   "schemaVersion": "2.7.0",
   "modelVersion": "longterm-v2.2+regime-v2.1+entry-v1+probability-gated-regional-active-kelly-v3+daily-session-v2",
   "buildCommitSha": "011b1ce1a6e7",
-  "generatedAt": "2026-12-31T11:48:38.391207+00:00",
-  "marketAsOf": "2026-12-30",
+  "generatedAt": "2026-12-31T17:13:10.745368+00:00",
+  "marketAsOf": "2026-12-31",
   "macroRegime": "Transition/Low confidence",
   "holdingsByRegion": {
     "US": [
       "YUM",
       "MO",
-      "SWK",
-      "PSX",
       "TRV",
       "HAS",
+      "SWK",
+      "PSX",
+      "CME",
+      "MPC",
       "NUE",
       "MAR",
-      "MPC",
-      "HLT",
-      "CME",
-      "CF"
+      "CF",
+      "HLT"
     ],
     "KR": [
       "021240.KS",
@@ -36,28 +36,28 @@
     ]
   },
   "modelPortfolioWeights": {
-    "MO": 0.188471,
-    "PSX": 0.137491,
-    "TRV": 0.172927,
-    "161390.KS": 0.053993,
-    "032640.KS": 0.047118
+    "MO": 0.172796,
+    "TRV": 0.197439,
+    "HLT": 0.13741,
+    "161390.KS": 0.049317,
+    "032640.KS": 0.043037
   },
   "entryStatesByTicker": {
     "YUM": "WATCH",
     "MO": "ACCUMULATE_GRADUALLY",
-    "SWK": "WATCH",
-    "PSX": "ACCUMULATE_GRADUALLY",
     "TRV": "WATCH",
     "HAS": "WATCH",
+    "SWK": "WATCH",
+    "PSX": "WAIT_FOR_PULLBACK",
+    "CME": "WAIT_FOR_PULLBACK",
+    "MPC": "WATCH",
     "NUE": "WAIT_FOR_PULLBACK",
     "MAR": "WATCH",
-    "MPC": "WATCH",
-    "HLT": "WATCH",
-    "CME": "WAIT_FOR_PULLBACK",
     "CF": "AVOID",
-    "SPG": "WATCH",
-    "GM": "WAIT_FOR_PULLBACK",
+    "HLT": "WATCH",
     "MCD": "ACCUMULATE_GRADUALLY",
+    "VRSN": "WAIT_FOR_PULLBACK",
+    "V": "WAIT_FOR_PULLBACK",
     "021240.KS": "WATCH",
     "032640.KS": "WATCH",
     "078930.KS": "AVOID",
@@ -84,13 +84,13 @@
     "005380.KS": "EMERGING_OPPORTUNITY",
     "096770.KS": "EMERGING_OPPORTUNITY",
     "CVX": "EMERGING_OPPORTUNITY",
-    "FTNT": "EMERGING_OPPORTUNITY",
     "XOM": "EMERGING_OPPORTUNITY",
-    "TMO": "EMERGING_OPPORTUNITY",
-    "PSX": "EMERGING_OPPORTUNITY",
+    "DVN": "EMERGING_OPPORTUNITY",
+    "FCX": "EMERGING_OPPORTUNITY",
+    "BIIB": "EMERGING_OPPORTUNITY",
+    "FFIV": "EMERGING_OPPORTUNITY",
     "MO": "EMERGING_OPPORTUNITY",
-    "OKTA": "EMERGING_OPPORTUNITY",
-    "GEN": "EMERGING_OPPORTUNITY"
+    "AMT": "EMERGING_OPPORTUNITY"
   },
   "warningTiersByTicker": {
     "034730.KS": "ELEVATED_WARNING",
@@ -102,20 +102,20 @@
     "021240.KS": "WATCH",
     "036460.KS": "WATCH",
     "SWK": "ELEVATED_WARNING",
-    "CF": "WATCH",
-    "MAR": "WATCH",
+    "CF": "ELEVATED_WARNING",
     "HLT": "WATCH",
-    "CME": "WATCH",
-    "HAS": "WATCH",
+    "MAR": "WATCH",
     "TRV": "WATCH",
-    "YUM": "WATCH"
+    "YUM": "WATCH",
+    "CME": "WATCH",
+    "HAS": "WATCH"
   },
   "dataMode": "live",
   "seed": false,
   "stale": false,
   "productionValidation": {
     "passed": true,
-    "validatedAt": "2026-12-31T11:48:38.391207+00:00",
+    "validatedAt": "2026-12-31T17:13:10.745368+00:00",
     "errors": []
   }
 }
