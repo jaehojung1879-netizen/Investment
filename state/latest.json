@@ -2,7 +2,7 @@
   "schemaVersion": "2.7.0",
   "modelVersion": "longterm-v2.2+regime-v2.1+entry-v1+probability-gated-regional-active-kelly-v3+daily-session-v2",
   "buildCommitSha": "011b1ce1a6e7",
-  "generatedAt": "2026-12-31T17:13:10.745368+00:00",
+  "generatedAt": "2027-01-01T04:29:26.135919+00:00",
   "marketAsOf": "2026-12-31",
   "macroRegime": "Transition/Low confidence",
   "holdingsByRegion": {
@@ -13,9 +13,9 @@
       "HAS",
       "SWK",
       "PSX",
-      "CME",
-      "MPC",
       "NUE",
+      "MPC",
+      "CME",
       "MAR",
       "CF",
       "HLT"
@@ -36,11 +36,11 @@
     ]
   },
   "modelPortfolioWeights": {
-    "MO": 0.172796,
-    "TRV": 0.197439,
-    "HLT": 0.13741,
-    "161390.KS": 0.049317,
-    "032640.KS": 0.043037
+    "MO": 0.188956,
+    "PSX": 0.137329,
+    "TRV": 0.172723,
+    "161390.KS": 0.05393,
+    "032640.KS": 0.047062
   },
   "entryStatesByTicker": {
     "YUM": "WATCH",
@@ -48,10 +48,10 @@
     "TRV": "WATCH",
     "HAS": "WATCH",
     "SWK": "WATCH",
-    "PSX": "WAIT_FOR_PULLBACK",
-    "CME": "WAIT_FOR_PULLBACK",
-    "MPC": "WATCH",
+    "PSX": "ACCUMULATE_GRADUALLY",
     "NUE": "WAIT_FOR_PULLBACK",
+    "MPC": "WATCH",
+    "CME": "WAIT_FOR_PULLBACK",
     "MAR": "WATCH",
     "CF": "AVOID",
     "HLT": "WATCH",
@@ -85,12 +85,12 @@
     "096770.KS": "EMERGING_OPPORTUNITY",
     "CVX": "EMERGING_OPPORTUNITY",
     "XOM": "EMERGING_OPPORTUNITY",
-    "DVN": "EMERGING_OPPORTUNITY",
+    "GDDY": "EMERGING_OPPORTUNITY",
     "FCX": "EMERGING_OPPORTUNITY",
+    "FTNT": "EMERGING_OPPORTUNITY",
     "BIIB": "EMERGING_OPPORTUNITY",
-    "FFIV": "EMERGING_OPPORTUNITY",
     "MO": "EMERGING_OPPORTUNITY",
-    "AMT": "EMERGING_OPPORTUNITY"
+    "FFIV": "EMERGING_OPPORTUNITY"
   },
   "warningTiersByTicker": {
     "034730.KS": "ELEVATED_WARNING",
@@ -115,7 +115,7 @@
   "stale": false,
   "productionValidation": {
     "passed": true,
-    "validatedAt": "2026-12-31T17:13:10.745368+00:00",
+    "validatedAt": "2027-01-01T04:29:26.135919+00:00",
     "errors": []
   }
 }
