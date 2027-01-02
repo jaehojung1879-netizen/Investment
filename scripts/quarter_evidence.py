@@ -145,7 +145,16 @@ def panel(folder):
     perf = dict(zip(frame.columns, (np.column_stack((np.expm1(logs.mean(axis=0)*12), mdd))*100).round(5).tolist()))
     tests = [[a, b, *stats[12][i], stats[6][i, 2], stats[24][i, 2]] for i, (a, b) in enumerate(pairs)]
     tests = [[a, b, *np.round(rest, 6).tolist()] for a, b, *rest in tests]
-    return dict(quarters=quarters, perf=perf, tests=tests, hashes={
+    drawdowns = {}
+    dates = [201403] + base.index.tolist()
+    for key in keys:
+        v = nav[:, frame.columns.get_loc(key)]
+        loss = v / np.maximum.accumulate(v) - 1
+        trough = int(loss.argmin())
+        peak = int(v[:trough+1].argmax())
+        recovery = next((dates[j] for j in range(trough+1, len(v)) if v[j] >= v[peak]), None)
+        drawdowns[key] = [dates[peak], dates[trough], recovery, int((loss <= -.2).sum())]
+    return dict(quarters=quarters, perf=perf, tests=tests, drawdowns=drawdowns, hashes={
         x: hashlib.sha256(p.read_bytes()).hexdigest() for x, p in zip(inputs, paths, strict=True)})
 
 
