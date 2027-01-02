@@ -1486,6 +1486,17 @@ function riskItems(view, review, quant, states, now = Date.now()) {
   items.push(["시총 5개는 과거에 QQQ를 앞섰습니다", "2014.4~2025.11 연복리 24.24%, QQQ 19.16%. 현재와 시총 산식이 다르고 여러 종목 수를 비교한 뒤 5개를 선택했습니다. 시총 5개 단독의 QQQ 대비 보정 p는 0.388입니다. 별도 실험인 QQQ 80% + 시총 5개 20%는 12개월 +0.89%p로 다중검정 보정 후 유의하지 않았습니다.", '<a href="#/backtest">보정 결과와 분기별 종목</a> · <a href="#/research/qqq-satellite-quant-v1">혼합 실험</a>']);
   if (view.record) items.push(["재무 5개의 차이가 전체 성과에 미치는 영향", "과거 근사 명단과 원본의 연 추적오차는 21.5%였습니다. 공식안과 시총 5개의 성과 차이로 재무 30%를 더한 효과를 확인합니다."]);
   const checked = filingReview(review, quant, now).length > 0;
+  // Only a verified, fresh midweek preview may refer to the preceding final.
+  for (const { name, bench, d } of states) {
+    if (d.state !== "UNAVAILABLE_OR_BLOCKED" || !d.midweek || !d.last) continue;
+    const last = d.last;
+    const description = last.stockCount === 0
+      ? `${name} ${bench}만 보유한 모의 기록입니다.`
+      : `${name} 개별 종목 ${last.stockCount}개와 ${bench} ${pct(last.benchmarkWeightPct, 1)}를 기록했습니다.`;
+    items.push([`${name} 주간 판단은 이번 주 확정 전입니다`,
+      `${description} ${dateText(last.asOfDate)} 확정 기준입니다. 이번 주 미리보기는 분기 투자안에 반영하지 않습니다.`,
+      '<a href="#decision">운영 판단 보기</a>']);
+  }
   for (const h of headlineItems(quant, view, now).filter((x) => x.kind !== "경계" && !(checked && ["공시","자료"].includes(x.kind)))) items.push([h.title, h.body, h.sources.map((s) => safeSourceLink(s.url, s.label, HEADLINE_HOSTS)).join(" · ")]);
   return items;
 }
@@ -1647,7 +1658,7 @@ function weeklyOverview(states) {
     const c = s.champion?.state === "READY" ? s.champion.receipt : null;
     const a = c?.decisions.C1;
     return `<article><h3>${esc(s.name)} · ${esc(s.bench)}</h3>
-      <p>${r ? `P1 · 지수 ${pct(r.benchmarkWeightPct,1)} / 종목 ${pct(r.stockWeightPct,1)} <small>${esc(r.asOfDate)}</small>` : "P1 · 주간 판단 확인 중"}</p>
+      <p>${r ? `P1 · 지수 ${pct(r.benchmarkWeightPct,1)} / 종목 ${pct(r.stockWeightPct,1)} <small>${esc(r.asOfDate)}</small>` : s.d.midweek && s.d.last ? `P1 · 이번 주 확정 전 · 직전 확정 ${esc(s.d.last.asOfDate)}` : "P1 · 주간 판단 확인 중"}</p>
       ${a ? `<p>${a.holdings.map(h=>esc(h.ticker)+" "+pct(h.weightPct,2)).join(" · ") || "개별주 없음"}</p><p class="fine">잔여 ${pct(a.residualWeightPct,1)}는 C1 현금, C2 ${esc(s.bench)} · ${esc(c.asOfDate)}</p>` : '<p class="fine">C1·C2 비교 비중 미확인</p>'}</article>`;
   }).join("");
   return `<section class="block"><div class="block-head"><h2>한·미 주간 비교</h2><a href="#decision">운영 판단 →</a></div>
