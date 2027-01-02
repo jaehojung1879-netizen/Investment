@@ -159,6 +159,11 @@ def main(argv=None) -> int:
                        cwd=ROOT, timeout=180, check=True)
     except Exception as exc:  # noqa: BLE001 - the last publication stays; the page flags it once it is overdue
         print(f"::warning::quarterly-paper-v1 kept its last publication: {type(exc).__name__}: {exc}")
+    try:
+        subprocess.run([sys.executable, "-m", "scripts.forward_panel", str(ledger_dir.resolve())],
+                       cwd=ROOT, timeout=180, check=True)
+    except Exception as exc:  # noqa: BLE001 - comparison failures never change the plan
+        print(f"::warning::forward-panel-v1 unavailable: {type(exc).__name__}: {exc}")
     return 0
 
 

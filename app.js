@@ -466,7 +466,7 @@ function decisionMarkup(d, market, commit, publication) {
     r.statusKo ||
     "자세한 판단 근거는 투자 판단 원문을 확인하세요.";
   return `<article class="decision-card" data-portfolio-state="${d.state}">
-    <div class="card-meta"><span class="pill">P1 · 공식 주간 판단</span><span>${esc(r.asOfDate)} · ${market === "KR" ? "KRX" : "NYSE/Nasdaq"}</span></div>
+    <div class="card-meta"><span class="pill">P1 · 주간 비교 판단</span><span>${esc(r.asOfDate)} · ${market === "KR" ? "KRX" : "NYSE/Nasdaq"}</span></div>
     <h2>${zero ? `${esc(r.benchmarkName || BENCHMARKS[market][1])} ${pct(r.benchmarkWeightPct, 0)}` : `개별 종목 ${r.stockCount}개 + ${esc(r.benchmark)}`}</h2>
     <p class="strategy-description">지수를 우선 보유하고, 비용을 넘는 근거가 있을 때 종목을 선정합니다.</p>
     <p class="reason">${zero ? esc(displayText(reason)) : "투자 판단에 확정된 종목과 비중입니다. 남은 자금은 지역 지수 ETF에 배분했습니다."}</p>
@@ -1153,7 +1153,13 @@ async function loadPlan() {
   };
   const [latest, status, history] = await Promise.all(["latest.json", "publication-status.json", "history.json"].map(get));
   if (!latest && !status && !history) throw Object.assign(new Error("분기 자료 미게시"), { code: "NOT_PUBLISHED" });
-  try { return await parsePlan({ latest, status, history }, commit); }
+  try {
+    const bundle = await parsePlan({ latest, status, history }, commit);
+    try {
+      const bytes = await getBytes(RAW(commit, "ledger/research-strategies/forward-panel-v1/site/latest.json"));
+      return { ...bundle, forward: validatePanel(JSON.parse(decode(bytes)), bundle.status.lastDigest) };
+    } catch { return bundle; }
+  }
   catch (error) { throw Object.assign(new Error(error.code ? error.message : PLAN_ERROR.SCHEMA), { code: error.code || "SCHEMA" }); }
 }
 
@@ -1166,7 +1172,7 @@ function planView(bundle, failure, now = Date.now()) {
   if (!p && now > sessionClose(quarterSession(quarter)) + 4 * 864e5) quarter = quarterOf(addDays(today, 7));
   const review = p?.nextReview || quarterSession(quarter);
   const last = bundle?.history?.find((r) => !(p?.state === "RECORDED" && r.quarter === p.quarter)) || null;
-  const view = { quarter, review, reviewAt: sessionClose(review), last, record: null, base: null, trust: "ok", recorded: bundle ? bundle.history.length : null };
+  const view = { forward: failure ? null : bundle?.forward, quarter, review, reviewAt: sessionClose(review), last, record: null, base: null, trust: "ok", recorded: bundle ? bundle.history.length : null };
   const set = (kind, title, note, trust) => Object.assign(view, { kind, title, note, trust });
   if (!bundle && !failure) return set("LOADING", "분기 투자안을 확인하고 있습니다", "게시된 원장을 읽는 중입니다.", "wait");
   if (failure) {
@@ -1262,7 +1268,7 @@ function feedMarkup(feed, failure, now = Date.now(), limit = Infinity) {
   if (!feed) return '<p class="state-line">시장과 산업의 변화를 확인하고 있습니다.</p>';
   const p = feed.payload, late = feedAge(feed, now) > FEED_LATE_DAYS;
   const li = (n) => `<li><p class="tagline">${FEED_KINDS[n.kind]} · ${esc(dateText(n.eventDate))}</p><h3>${esc(n.title).replace(/%(?=[가-힣])/g, "%\u2060")}</h3><p>${esc(n.meaning)}</p><details><summary>사실·반론·출처</summary><dl><div><dt>사실</dt><dd>${esc(n.fact)}</dd></div><div><dt>반론</dt><dd>${esc(n.counter)}</dd></div><div><dt>다음 확인</dt><dd>${esc(n.next)}</dd></div><div><dt>출처</dt><dd>${n.source.url ? safeSourceLink(n.source.url, n.source.label, FEED_HOSTS) : esc(n.source.label)}</dd></div></dl></details></li>`;
-  return `${late ? `<p class="state-line"><span class="late">${esc(dateText(p.generatedAt.slice(0, 10)))} 뒤로 갱신되지 않았습니다.</span> 그 뒤의 변화는 없습니다.</p>` : ""}${p.news.length ? `<ol class="stories">${p.news.slice(0, limit).map(li).join("")}</ol>` : '<p class="state-line">기준을 넘는 변화가 없었습니다.</p>'}`;
+  return `${late ? `<p class="state-line"><span class="late">${esc(dateText(p.generatedAt.slice(0, 10)))} 뒤로 갱신되지 않았습니다.</span> 이후 상황은 확인되지 않았습니다.</p>` : ""}${briefing(feed,now).length ? `<ol class="stories">${latestStories(briefing(feed,now),limit).map(li).join("")}</ol>` : '<p class="state-line">기준을 넘는 변화가 없었습니다.</p>'}`;
 }
 // What the two published lists would hold under the fixed 70/30 rule if the
 // quarter closed on their dates. Not a record: the quarterly ledger alone makes one.
@@ -1441,10 +1447,10 @@ function figuresMarkup(items) {
 function coverMarkup(view, rows, review, held, trust, feed) {
   const asOf = view.record?.asOf || (held && feed.payload.cap.asOf), weights = review ? review.rows.map(([id, c, e, x, y]) => [id, x + y, c + e]) : view.record ? rows.filter((r) => r.after).map((r) => [r.label, r.after]) : held ? held.map((r) => [r.ticker, r.cap + r.e]) : [];
   const top = [...weights].sort((a, b) => b[1] - a[1]).slice(0, 3), sum = (list, i) => list.reduce((s, w) => s + w[i], 0), theme = review?.theme && reviewSums(review, review.theme.ids);
-  const next = ["다음 확정", kstText(view.reviewAt), `${dateText(view.review)} 미국 종가 · 한국시간`], change = ["지난번과 달라진 점", planChangeText(view, rows), view.base ? `${quarterLabel(view.base.quarter)} 대비` : view.last ? `마지막 확정 ${quarterLabel(view.last.quarter)}` : "첫 확정 뒤부터 비교"];
+  const next = ["다음 기준 종가", kstText(view.reviewAt), `${dateText(view.review)} 미국 종가 · 한국시간`], change = ["지난번과 달라진 점", planChangeText(view, rows), view.base ? `${quarterLabel(view.base.quarter)} 대비` : view.last ? `마지막 확정 ${quarterLabel(view.last.quarter)}` : "첫 확정 뒤부터 비교"];
   const figures = weights.length ? [["기업 수", `${weights.length}곳`, "시총 상위 5개사 70% · 재무점수 상위 5개사 30%"], ["상위 3개사 비중", bps(sum(top, 1)), top.map((w) => w[0]).join(" · ")], theme ? [review.theme.label, bps(theme.to), `규칙안 ${bps(theme.rule)} · ${review.theme.ids.join(" · ")}`] : change, next] : [["이번 분기", quarterLabel(view.quarter), PLAN_STATUS[view.kind]], change, next];
   const title = review?.title || view.title;
-  return `<header class="cover"><p class="cover-meta"><span>미국 주식 · 분기 모의 포트폴리오</span><span>${esc(quarterLabel(view.quarter))}</span>${review ? `<span>${esc(dateText(review.reviewed))} AI 검토</span>` : ""}${asOf ? `<span>${esc(dateText(asOf))} 종가 기준</span>` : ""}</p>
+  return `<header class="cover"><p class="cover-meta"><span>미국 공식 70/30 · 분기 모의 포트폴리오</span><span>${esc(quarterLabel(view.quarter))}</span>${review ? `<span>${esc(dateText(review.reviewed))} AI 검토</span>` : ""}${asOf ? `<span>${esc(dateText(asOf))} 종가 기준</span>` : ""}</p>
     <h1 tabindex="-1">${esc(title)}</h1><p class="deck">${esc(review ? review.thesis : view.note)}</p>
     <p class="cover-state"><b data-kind="${view.kind}">${PLAN_STATUS[view.kind]}</b> ${review ? `${view.record ? "확정된 명단은 그대로 두고 비중만 조정한 의견입니다." : `규칙이 고른 기업은 그대로 두고 비중만 조정한 의견입니다. 명단은 ${esc(dateText(view.review))} 종가 뒤에 확정합니다.`} 원장에는 규칙안만 기록하며 실제 매매가 아닙니다.` : view.record ? "" : "모의 기록이며 실제 매매가 아닙니다."}</p>
     ${trust.state === "bad" ? `<p class="alert"><b>자료 확인 필요</b> ${esc(trust.note)}</p>` : ""}${figuresMarkup(figures)}</header>`;
@@ -1477,10 +1483,20 @@ function filingReview(review, quant, now) {
 function riskItems(view, review, quant, states, now = Date.now()) {
   const items = [];
   if (review) items.push([review.theme ? `${review.theme.label}에 ${bps(reviewSums(review, review.theme.ids).to)}가 몰립니다` : "한쪽에 몰려 있습니다", review.risk]);
-  items.push(["과거 연구는 초과수익을 확인하지 못했습니다", '시총 상위 5개사를 QQQ에 20% 더한 계좌는 12개월 +0.89%p였지만 여러 검정을 함께 보정하면 유의하지 않았습니다. 재무점수 근사 명단은 원본과의 추적오차가 연 21.5%였습니다.', '<a href="#/research/qqq-satellite-quant-v1">연구 보기</a>']);
-  const finals = states.map((s) => ({ ...s, final: s.d.state !== "UNAVAILABLE_OR_BLOCKED" ? s.d.receipt : s.d.midweek ? s.d.last : null })), index = finals.filter((s) => s.final && !s.final.stockCount);
-  if (index.length) items.push([`주간 운영 판단은 ${index.length === 2 ? "두 시장 모두 " : ""}지수 ETF 100%입니다`, `별도 규칙으로 매주 기록하는 가상 판단은 종목을 담지 않고 ${index.map((s) => `${s.name} ${s.bench}`).join("과 ")}만 유지합니다. 이 리포트와 결론이 다릅니다. ${dateText(index.map((s) => s.final.asOfDate).sort()[0])} 확정 기준.`]);
+  items.push(["시총 5개는 과거에 QQQ를 앞섰습니다", "2014.4~2025.11 연복리 24.24%, QQQ 19.16%. 현재와 시총 산식이 다르고 사후 선택한 기간입니다. 별도 실험인 QQQ 80% + 시총 5개 20%는 12개월 +0.89%p로 다중검정 보정 후 유의하지 않았습니다.", '<a href="#/method">단독 통계</a> · <a href="#/research/qqq-satellite-quant-v1">혼합 실험</a>']);
+  if (view.record) items.push(["재무 5개의 차이가 전체 성과에 미치는 영향", "과거 근사 명단과 원본의 연 추적오차는 21.5%였습니다. 공식안과 시총 5개의 성과 차이로 재무 30%를 더한 효과를 확인합니다."]);
   const checked = filingReview(review, quant, now).length > 0;
+  // Only a verified, fresh midweek preview may refer to the preceding final.
+  for (const { name, bench, d } of states) {
+    if (d.state !== "UNAVAILABLE_OR_BLOCKED" || !d.midweek || !d.last) continue;
+    const last = d.last;
+    const description = last.stockCount === 0
+      ? `${name} ${bench}만 보유한 모의 기록입니다.`
+      : `${name} 개별 종목 ${last.stockCount}개와 ${bench} ${pct(last.benchmarkWeightPct, 1)}를 기록했습니다.`;
+    items.push([`${name} 주간 판단은 이번 주 확정 전입니다`,
+      `${description} ${dateText(last.asOfDate)} 확정 기준입니다. 이번 주 미리보기는 분기 투자안에 반영하지 않습니다.`,
+      '<a href="#decision">운영 판단 보기</a>']);
+  }
   for (const h of headlineItems(quant, view, now).filter((x) => x.kind !== "경계" && !(checked && ["공시","자료"].includes(x.kind)))) items.push([h.title, h.body, h.sources.map((s) => safeSourceLink(s.url, s.label, HEADLINE_HOSTS)).join(" · ")]);
   return items;
 }
@@ -1521,7 +1537,7 @@ function marketSummary(site, loading, compact = false, feed = null) {
   if (loading && !site) return '<p class="state-line">시장 자료를 읽고 있습니다. 파일이 커서 몇 초 걸립니다.</p>';
   if (sourceMode(site) !== "live") return '<p class="state-line">시장 자료를 불러오지 못했습니다. 이전 값으로 대신하지 않습니다.</p>';
   let groups = marketRows(site, feed);
-  if (compact) { const keep = ["SPY", "SPMO", "KODEX 200", "원/달러", "미국 10년 금리", "하이일드 스프레드", "VIX"]; groups = [["", groups.flatMap((g) => g[1]).filter((r) => keep.includes(r.label))]]; }
+  if (compact) { const keep = ["SPY", "QQQ", "SPMO", "KODEX 200", "원/달러", "미국 10년 금리", "하이일드 스프레드", "VIX"]; groups = [["", groups.flatMap((g) => g[1]).filter((r) => keep.includes(r.label))]]; }
   const off = groups.flatMap((g) => g[1]).filter((r) => !r.value);
   groups = groups.map(([name, rows]) => [name, rows.filter((r) => r.value)]).filter((g) => g[1].length);
   return `<table class="lines market-lines"><thead><tr><th scope="col">지표</th><th scope="col" class="num">현재</th><th scope="col" class="num">1주 변화</th><th scope="col" class="num">1개월 변화</th><th scope="col">기준일</th></tr></thead>${groups.map(([name, rows]) => `<tbody>${name ? `<tr class="group"><th scope="rowgroup" colspan="5">${esc(name)}</th></tr>` : ""}${rows.map((r) => `<tr><th scope="row">${esc(r.label)}<small class="at">${r.at ? esc(dateText(r.at)) : "관측일 미기록"}${r.late ? " · 지연" : ""}</small></th><td class="num now">${esc(r.value)}</td><td class="num">${esc(r.week)}</td><td class="num">${esc(r.month)}</td><td>${r.at ? esc(dateText(r.at)) : ""}${r.late ? ' <span class="late">지연</span>' : ""}${r.why ? `<small>${esc(r.why)}</small>` : ""}</td></tr>`).join("")}</tbody>`).join("")}</table>${off.length ? `<p class="fine">싣지 못한 지표: ${off.map((r) => `${esc(r.label)}(${esc(r.why)})`).join(", ")}</p>` : ""}`;
@@ -1571,9 +1587,13 @@ function reportPage({ view, rows, quant, quantFailure = null, site, siteLoading 
   const open = ["NOT_PUBLISHED", "WAITING"].includes(view.kind), held = open ? candidateRows(feed, quant, now) : null, review = activeReview(view, feed, quant, now, reviews), names = knownNames(feed, quant, site);
   const items = trustItems(view, quant, quantFailure, site, siteLoading, states.map((s) => ({ name: s.name, loading: s.loading, ok: s.d.state !== "UNAVAILABLE_OR_BLOCKED", midweek: s.d.midweek === true, at: (s.d.receipt || (s.d.midweek && s.d.last))?.asOfDate })), now, feed, feedFailure);
   const industry = industryChart(feed, "그림 1"), index = indexChart(site, industry ? "그림 2" : "그림 1"), risks = riskItems(view, review, quant, states, now), known = view.kind !== "LOADING";
-  return `${coverMarkup(view, rows, review, held, trustText(items), feed)}<section class="block">${holdingsMarkup(view, rows, review, held, feed, quant, names, feedFailure)}</section>
+  return `${coverMarkup(view, rows, review, held, trustText(items), feed)}${deskStrip(view, feed, now)}<section class="block">${holdingsMarkup(view, rows, review, held, feed, quant, names, feedFailure)}</section>
+    <section class="block"><h2>전향 성과 · 같은 날 출발한 전략</h2>${performanceBlock(view,now)}
+    ${!quantFailure && quant?.payload?.paper?.bookNames ? `<details class="trust"><summary>별도 실험 · 정량 5·10·20 및 AI 선정</summary><p>AI 선정 5개는 2026년 12월 28일에 먼저 시작했습니다. 시작월과 보유 규칙이 다른 장부끼리 누적 순위를 매기지 않습니다.</p>${aiPair(quant.payload)}${quantPaperMarkup(quant.payload)}</details>` : ""}
+    <details class="trust"><summary>적립식 내 계좌와 비교하는 방법</summary><p>실제 입금일·금액을 동일하게 적용한 SPY와 원화 평가액을 비교합니다. 입출금 시점을 반영한 개인 수익률(XIRR)은 위 전략 수익률과 분리합니다. 계좌는 연결하지 않았습니다.</p></details></section>
+    ${weeklyOverview(states)}
     ${known && !quantFailure && filingReview(review,quant,now).length ? `<section class="block"><h2>공시와 주식 수 검토 결과</h2><p class="fine">12월 28일 검토 · 12월 24일 종가 기준. 이익 조정은 참고용 추정입니다. 새 실적은 AI 판단에 반영했고 원래 재무점수는 다시 계산하지 않았습니다.</p>${riskMarkup(filingReview(review,quant,now))}</section>` : ""}
-    <section class="block"><h2>이 판단이 틀릴 수 있는 이유</h2>${quantFailure ? '<p class="state-line">재무점수 후보 자료를 불러오지 못했습니다. 확인할 일이 없다는 뜻이 아닙니다.</p>' : ""}${known ? riskMarkup(risks) : ""}</section>
+    <section class="block"><h2>백테스트 근거와 이번 분기의 점검 사항</h2>${quantFailure ? '<p class="state-line">재무점수 후보 자료를 불러오지 못했습니다. 확인할 일이 없다는 뜻이 아닙니다.</p>' : ""}${known ? riskMarkup(risks) : ""}</section>
     <section class="block"><div class="block-head"><h2>시장과 산업의 변화</h2><a class="more" href="#/market">전체 보기</a></div>${feedMarkup(feed, feedFailure, now, 3)}${industry || index ? `<div class="pair charts">${industry ? `<div>${industry}</div>` : ""}<div>${index}${marketSummary(site, siteLoading, true, feed)}</div></div>` : marketSummary(site, siteLoading, true, feed)}</section>
     <section class="block last"><h2>자료 기준</h2><p>확정 비중은 분기 원장에서만 읽습니다. 과거 백테스트와 다른 운용 버전이므로 그 성과를 이 명단의 성과로 옮겨 적지 않습니다.</p>${sourcesMarkup(items, feed)}</section>`;
 }
@@ -1603,9 +1623,92 @@ function concentrationMarkup(rows, site) {
   const lead = [...sector.entries()].sort((a, b) => b[1] - a[1])[0];
   return `<table class="lines"><thead><tr><th scope="col">집중도</th><th scope="col">값</th></tr></thead><tbody><tr><th scope="row">기업 수</th><td>${held.length}개</td></tr><tr><th scope="row">두 묶음에 모두 든 기업</th><td>${both.length ? `${both.map((r) => esc(r.label)).join(", ")} · 합 ${bps(both.reduce((s, r) => s + r.after, 0))}` : "없음"}</td></tr><tr><th scope="row">상위 3개사</th><td>${bps(top3.reduce((s, r) => s + r.after, 0))} · ${top3.map((r) => esc(r.label)).join(", ")}</td></tr><tr><th scope="row">업종 집중</th><td>${lead ? `${esc(lead[0])} ${bps(lead[1])} · 업종을 확인한 비중 ${bps(known)}` : "업종 자료 미연동"}</td></tr></tbody></table>`;
 }
-function performanceBlock(view) {
-  return `<p class="state-line">${view.recorded ? `확정 기록 ${view.recorded}건. 기록 이후 수익률은 아직 계산하지 않습니다. 진입 가격과 SPY·QQQ를 같은 시점에 맞추는 규칙이 정해지지 않았습니다.` : "확정 기록 0건. 수익률이 0%라는 뜻이 아니라 아직 측정을 시작하지 않았습니다."}</p>`;
+const PANEL_KEYS = {official:"공식 70/30", cap:"시총 5", financial:"재무 5", SPY:"SPY", QQQ:"QQQ", SPMO:"SPMO", XLK:"XLK"};
+const FIRST_CLOSE = "2027-01-04";
+function validatePanel(p, digest, now = Date.now()) {
+  if (!digest || p?.schema !== "forward-v1" || p.digest !== digest || !Array.isArray(p.series) ||
+      p.series[0]?.day !== FIRST_CLOSE) return null;
+  let last = null;
+  for (const row of p.series) {
+    if (!day(row?.day) || sessionClose(row.day) > now || [0,6].includes(new Date(row.day).getUTCDay()) ||
+        (last && (row.day <= last || row.day > addDays(last, 7))) ||
+        !Object.keys(PANEL_KEYS).every(k => finite(row[k]) && row[k] > 0 &&
+          (last || row[k] === (["cap","financial","official"].includes(k) ? 99.75 : 99.9)))) return null;
+    last = row.day;
+  }
+  return p.series;
 }
+function performanceBlock(view, now = Date.now()) {
+  if (!view.recorded) return '<p class="state-line">확정 기록 0건. 수익률이 0%라는 뜻이 아니라 아직 측정을 시작하지 않았습니다.</p>';
+  const rows = view.forward, end = rows?.at(-1);
+  const head = `<p>확정 기록 ${view.recorded}건. ${end ? "" : "기록 이후 수익률은 아직 계산하지 않습니다. "}2027년 1월 4일 미국 종가부터 비교합니다(한국 1월 5일 06:00). 개인 입금일과 매매는 반영하지 않습니다.</p>`;
+  const note = '<p class="fine">달러 기준 · 배당 반영 수정주가 · 세전 · 편도 주식 0.25%, ETF 0.10% 가정. 최초 매수 비용 포함. 분기마다 새 원장의 다음 거래일 종가에 교체하며 ETF는 보유합니다. 시세 정정 시 재계산합니다.</p>';
+  const tr = Object.entries(PANEL_KEYS).map(([k,name]) => {
+    let peak = 100, dd = 0;
+    for (const r of rows || []) { peak = Math.max(peak,r[k]); dd = Math.min(dd, r[k]/peak - 1); }
+    return `<tr><th scope="row">${name}</th><td class="num">${end ? signed(end[k]-100,2,"%") : "—"}</td><td class="num">${end && k !== "SPY" ? signed(end[k]-end.SPY,2,"%p") : "—"}</td><td class="num">${end ? pct(100*dd,2) : "—"}</td></tr>`;
+  }).join("");
+  const status = end ? `${end.day} 미국 종가까지${now - sessionClose(end.day) > 4*864e5 ? " · 갱신 지연" : ""}` :
+    now < sessionClose(FIRST_CLOSE) ? "첫 종가 대기" : "동일 기간의 가격과 분기 기록 확인 필요";
+  return head + `<table class="lines"><caption>${status}</caption><thead><tr><th>전략</th><th class="num">누적</th><th class="num">SPY 대비</th><th class="num">최대낙폭</th></tr></thead><tbody>${tr}</tbody></table>` + note;
+}
+function weeklyOverview(states) {
+  const cards = states.map(s => {
+    const r = s.d.state === "UNAVAILABLE_OR_BLOCKED" ? null : s.d.receipt;
+    const c = s.champion?.state === "READY" ? s.champion.receipt : null;
+    const a = c?.decisions.C1;
+    return `<article><h3>${esc(s.name)} · ${esc(s.bench)}</h3>
+      <p>${r ? `P1 · 지수 ${pct(r.benchmarkWeightPct,1)} / 종목 ${pct(r.stockWeightPct,1)} <small>${esc(r.asOfDate)}</small>` : s.d.midweek && s.d.last ? `P1 · 이번 주 확정 전 · 직전 확정 ${esc(s.d.last.asOfDate)}` : "P1 · 주간 판단 확인 중"}</p>
+      ${a ? `<p>${a.holdings.map(h=>esc(h.ticker)+" "+pct(h.weightPct,2)).join(" · ") || "개별주 없음"}</p><p class="fine">잔여 ${pct(a.residualWeightPct,1)}는 C1 현금, C2 ${esc(s.bench)} · ${esc(c.asOfDate)}</p>` : '<p class="fine">C1·C2 비교 비중 미확인</p>'}</article>`;
+  }).join("");
+  return `<section class="block"><div class="block-head"><h2>한·미 주간 비교</h2><a href="#decision">운영 판단 →</a></div>
+    <p>${states.length === 2 && states.every(s=>s.d.state !== "UNAVAILABLE_OR_BLOCKED" && s.d.receipt?.stockCount===0) ? "주간 운영 판단은 두 시장 모두 지수 ETF 100%입니다. " : ""}주간 전략은 미국 공식 70/30 비중을 바꾸지 않습니다.</p>
+    <div class="desk-pair">${cards}</div><div class="desk-links"><a href="#institutional">기관 13F</a><a href="#watchlist">관찰 종목</a><a href="#quant">정량 후보</a><a href="#performance">주간 성과</a><a href="#/research">연구 근거</a></div></section>`;
+}
+function briefing(feed, now) {
+  const news = feed.payload.news;
+  if (feedAge(feed,now) > FEED_LATE_DAYS || now < time("2026-12-31T22:00:00Z") ||
+      now >= time("2027-01-07T15:00:00Z") || feed.payload.generatedAt < "2026-12-31T21:00:00Z") return news;
+  return [
+    {kind:"MARKET",eventDate:"2026-12-31",title:"미국 3대 지수, 나흘 연속 하락 마감",
+     fact:"로이터는 연말 증시의 부담으로 통화 긴축과 AI 투자 불확실성을 짚었습니다.",
+     meaning:"대형 기술주가 동시에 약해지면 시총 70%가 함께 흔들립니다. AI 투자 비용 대비 매출과 현금흐름을 봅니다.",
+     counter:"나흘간의 하락만으로 장기 수익성을 판단하기 어렵습니다.",next:"대형 기술주 실적 발표에서 설비투자와 잉여현금흐름을 함께 확인합니다.",
+     source:{url:"https://www.reuters.com/business/wall-st-set-weakest-year-since-2022-ai-jitters-rate-hikes-dent-appetite-2026-12-31/",label:"Reuters · 미국 증시 마감"}},
+    {kind:"MACRO",eventDate:"2026-12-31",title:"금리 시장은 상반기 세 차례 인상 가능성에 주목",
+     fact:"로이터가 보도한 12월 31일 시장 예상은 회당 0.25%p 인상입니다.",
+     meaning:"장기금리가 오르면 먼 미래의 이익에 높은 가격을 지불하는 성장주가 부담을 받습니다.",
+     counter:"연준의 결정은 아직 미정입니다. 물가가 둔화하면 시장 예상도 바뀝니다.",next:"근원 물가와 미국 2년·10년 금리, 신용 스프레드가 함께 오르는지 확인합니다.",
+     source:{url:"https://www.reuters.com/business/traders-expect-three-fed-rate-hikes-by-june-inflation-risks-rise-2026-12-31/",label:"Reuters · 금리 시장"}}
+  ].concat(news);
+}
+function aiPair(p) {
+  const b = p.paper.evaluation?.books?.AI_EDGE_01_TOP5;
+  if (p.paper.aiEdge01 !== "APPROVED" || !b || b.incomplete || !finite(b.returnPct)) return "";
+  const pairs = ["SPY","QQQ"].flatMap(k => {
+    const e = b.pairedEtf?.[k];
+    return e && !e.incomplete && e.start===b.start && e.end===b.end && finite(e.returnPct) ?
+      [k+" 대비 "+signed(b.returnPct-e.returnPct,2,"%p")] : [];
+  });
+  return pairs.length ? `<p>AI 5개 · ${esc(b.start)}~${esc(b.end)} · ${pairs.join(" · ")}</p>` : "";
+}
+function deskStrip(view, feed, now) {
+  const items = feed && feedAge(feed,now) <= FEED_LATE_DAYS ? latestStories(briefing(feed,now),3) : [];
+  return `<div class="desk-pair desk-strip"><article><h2>공식 투자안 · 분기 리밸런싱</h2>
+    <p>시총 5개 70% + 재무 5개 30% · 중복 기업 합산</p>
+    <p class="fine">${view.kind === "RECORDED" ? `${esc(view.record.executionSession)} 미국 종가 적용 · 다음 기준일 ${esc(view.review)}` : "이번 분기 확정 전"} · <a href="#/quarter">산출 근거</a></p></article>
+    <article><h2>시장 브리핑</h2>${items.map(n=>`<p><small>${dateText(n.eventDate)}</small> ${esc(n.title)}</p>`).join("") || "<p>최신 기사 확인 전</p>"}<a href="#/market">시장·산업 전체 →</a></article></div>`;
+}
+function latestStories(news, limit) {
+  const sorted = [...news].sort((a,b)=>b.eventDate.localeCompare(a.eventDate));
+  const kinds = new Set(), first = [], rest = [];
+  for (const n of sorted) {
+    (kinds.has(n.kind) ? rest : first).push(n);
+    kinds.add(n.kind);
+  }
+  return first.concat(rest).slice(0,limit);
+}
+
 function capMarkup(feed) {
   const c = feed?.payload.cap, T = (v) => `${fmt(v / 1e12, 2)}조 달러`;
   const versus = '<p class="fine">과거 연구(#437)는 분기 직전 주의 S&P 500 비중 근사치를 분기말 종가로 고쳐 썼고 2026년 8월에 자료가 끊겼습니다. 지금은 발행사 전체 시총을 씁니다. 다시 계산한 2024년 4분기부터 2026년 1분기까지 여섯 분기는 순서까지 같았고, 2026년 2분기 원본의 1위 워터스는 자료 오류였습니다. <a href="#/research/qqq-satellite-quant-v1">연구 보기</a></p>';
@@ -1672,6 +1775,10 @@ function methodPage() {
   <p>같은 기간에 재무주를 섞자 시총 5개만 담았을 때보다 연복리는 0.02%p 높았고, 월말 최대낙폭은 3.45%p 작았습니다. 70/30은 집중 위험을 나누기 위해 선택한 비율입니다. 최적 비율은 확인하지 못했습니다.</p>
   <table class="lines"><caption>2014년 4월~2025년 11월 · 과거 모의 계산 · 달러 세전</caption><thead><tr><th scope="col">구성</th><th scope="col" class="num">연복리</th><th scope="col" class="num">최대낙폭</th></tr></thead><tbody>
   ${[["SPY","13.66","23.93"],["QQQ","19.16","32.58"],["시총 5개","24.24","32.18"],["교정 재무 5개","23.27","24.90"],["시총 70% + 재무 30%","24.26","28.73"]].map(([name,c,d])=>`<tr><th scope="row">${name}</th><td class="num">${c}%</td><td class="num">−${d}%</td></tr>`).join("")}</tbody></table>
+  <details class="trust"><summary>시총 5개 단독 · 연복리 차이의 불확실성</summary>
+  <p>같은 140개월의 달러 수익률을 짝지어 다시 뽑았습니다. 시총 5개와 QQQ의 연복리 차이는 +5.08%p(95% 구간 +0.47~+10.74%p), SPY 대비 +10.58%p(+3.00~+19.34%p)입니다.</p>
+  <p>12개월 원형 블록으로 1만 번 재표집한 백분위 구간입니다. QQQ 대비 하한은 6개월 블록에서 +0.13%p, 24개월에서 +1.13%p입니다. 앞 70개월(2014.4~2020.1)은 QQQ보다 연 1.86%p, 뒤 70개월(2020.2~2025.11)은 8.44%p 앞서 후반에 차이가 더 컸습니다. 전략 선택과 다중검정을 보정하지 않은 사후 분석이며 새 시장 환경이나 자료 오류까지 설명하지 못합니다.</p>
+  <p>따라서 전향 관측에서는 시총 5개를 따로 기록합니다. 과거 70/30의 연복리는 시총 단독보다 0.02%p 높았고 최대낙폭은 3.45%p 작았습니다. 재무 30%의 역할은 하락 폭과 비용까지 함께 비교해야 판단할 수 있습니다.</p></details>
   <p class="fine">보관된 연구 자료로 재계산한 사후 비교입니다. AI 조정은 포함하지 않았습니다. 현재 사이트와 시총 자료 및 재무 명단이 달라 미래 기대수익으로 쓸 수 없습니다.</p>
   <details class="trust"><summary>계산 방법과 가장 큰 한계</summary><p>47개 분기 말의 시총 후보를 S&amp;P 500 비중 자료에서 가져오고, 월수익률 140개를 연결했습니다. 시총 쪽은 편도 0.25% 비용을 적용했고 재무 쪽은 FINAL-EDGE-01 교정 E의 분기 말 교체 경로를 사용했습니다. 분기마다 70/30으로 복귀할 때의 묶음 간 추가 비용과 개인 세금은 제외했습니다. 연구 입력 전체는 이 사이트에 없습니다.</p>
   <p>구글의 두 주식 종류를 같은 발행사로 연결하고 신호 수를 제한하자 2018년 이후 재무 5개의 연복리는 26.0%에서 25.1%로 낮아졌습니다. 순위가 세 달 늦으면 15.0%였습니다. 별도 27개월 대조에서 무료 자료로 복원한 5개의 연 추적오차는 21.5%였습니다.</p></details></section>
@@ -1834,7 +1941,7 @@ function startTerminal() {
     const view = planView(planBundle, planFailure), rows = planNames(planRows(view.record, view.base, Boolean(planBundle?.comparable)), quantBundle, feedBundle, site);
     if (at.page === "quarter") return quarterPage(planBundle, view, rows, quantBundle, site, feedBundle);
     if (at.page === "market") return marketPage(site, siteLoading, feedBundle, feedFailure);
-    const states = ["KR", "US"].map((m) => ({ name: MARKET_LABEL[m], bench: m === "KR" ? "KODEX 200" : "SPY", d: decisionState(bundle, m), loading }));
+    const states = ["KR", "US"].map((m) => ({ name: MARKET_LABEL[m], bench: m === "KR" ? "KODEX 200" : "SPY", d: decisionState(bundle, m), champion: championState(researchBundle, m, site, Date.now(), researchFailure), loading }));
     return reportPage({ view, rows, quant: quantBundle, quantFailure, site, siteLoading, feed: feedBundle, feedFailure, states });
   }
   function renderView() {
@@ -1900,7 +2007,7 @@ function startTerminal() {
           : "투자 판단이나 게시 상태 조회에 실패했습니다. 현재 비중을 표시하지 않습니다.";
     $("#decisionPanel").setAttribute("aria-busy", String(loading));
     let p1 = decisionMarkup(d, market, bundle?.commit, bundle?.publication);
-    if (d.state === "UNAVAILABLE_OR_BLOCKED") p1=`<article class="decision-card strategy-current" data-current-strategy="P1"><div class="card-meta"><b>P1 · 공식 주간 판단</b><span class="pill warn">현재 판단 확인 불가</span></div>${p1}</article>`;
+    if (d.state === "UNAVAILABLE_OR_BLOCKED") p1=`<article class="decision-card strategy-current" data-current-strategy="P1"><div class="card-meta"><b>P1 · 주간 비교 판단</b><span class="pill warn">현재 판단 확인 불가</span></div>${p1}</article>`;
     else {
       p1=p1.replace('class="decision-card"','class="decision-card strategy-current" data-current-strategy="P1"')
         .replace("</h2>",`</h2><p class="current-total">확정된 투자 판단 · ${esc(statusText(d.receipt.status))} · 합계 100%</p>`)
@@ -1909,7 +2016,7 @@ function startTerminal() {
     const champion=championState(researchBundle,market,site,Date.now(),researchFailure);
     $("#decisionPanel").innerHTML = loading
       ? '<p class="loading">게시된 투자 판단을 확인하고 있습니다.</p>'
-      : `<p class="watch-note">P1은 공식 주간 정책의 가상 판단입니다. C1은 CHAMPION 선정 종목과 현금, C2는 같은 종목·비중과 잔여 지수 ETF를 비교하는 연구 전용 판단입니다.</p><div class="current-strategies">${p1}${championMarkup(champion,"C1",market)}${championMarkup(champion,"C2",market)}</div>`;
+      : `<p class="watch-note">미국 공식 투자안은 <a href="#/">70/30 분기안</a>입니다. P1은 별도 주간 비교 전략입니다. C1은 CHAMPION 선정 종목과 현금, C2는 같은 종목·비중과 잔여 지수 ETF를 비교하는 연구 전용 판단입니다.</p><div class="current-strategies">${p1}${championMarkup(champion,"C1",market)}${championMarkup(champion,"C2",market)}</div>`;
     $("#performancePanel").setAttribute(
       "aria-busy",
       String(performanceOpened && !reports[kind] && !failures[kind]),
@@ -2118,7 +2225,7 @@ function startTerminal() {
 // Pure adapter contracts are exercised in Node; the deployed file has no module
 // dependency and works with the unchanged Pages staging list.
 if (typeof module !== "undefined" && module.exports)
-  module.exports = {
+  module.exports = { aiPair, briefing, validatePanel, performanceBlock, weeklyOverview, latestStories,
     SOURCES,
     SOURCE_COMMIT,
     canonicalReceiptLine,
