@@ -1543,3 +1543,37 @@ i.line.a { background: var(--a); } i.line.b { background: var(--b); }
   .navigation {gap:0;justify-content:space-between;font-size:clamp(11px,3.45vw,14px)}
   .navigation a,.navigation a:first-child {padding:0}
 }
+
+.hist-chart {margin:18px auto;max-width:850px}
+.hist-chart figcaption {font-weight:600;color:var(--muted)}
+.hist-chart svg {width:100%;font-size:14px;fill:var(--muted)}
+.hist-years {display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.hist-years a {padding:7px 12px;background:#f0f5f9;border-radius:4px;text-decoration:none}
+.hist-years a[aria-current] {color:white;background:#155690}
+.hist-quarter {border-top:1px solid #ccd6df;padding:14px 0}
+.hist-quarter summary {cursor:pointer;font-weight:600;font-variant-numeric:tabular-nums}
+.hist-quarter summary b {color:#155690;margin-left:8px;white-space:nowrap}
+.hist-quarter article span {display:block;padding:4px 0}
+.hist-tests {white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+.hist-tests td,.hist-tests th:not(:first-child) {text-align:right}
+.table-scroll:has(.hist-tests) {overflow:auto;max-height:65vh}
+.hist-tests thead th {position:sticky;top:0;background:white}
+@media(max-width:980px) { .navigation {gap:0;justify-content:space-between} .navigation a,.navigation a:first-child {padding:0 4px} }
+@media(max-width:760px) { .navigation {display:grid;grid-template-columns:repeat(3,1fr);font-size:14px} .navigation a,.navigation a:first-child {min-height:35px;justify-content:center} }
+
+.case-tabs {display:flex;flex-wrap:wrap;gap:8px}
+.case-tabs button {background:#edf3fa;color:#114878;border:1px solid #bacddd;padding:9px 13px;border-radius:5px}
+.case-tabs button[aria-pressed=true] {background:#1057a0;color:white}
+.case-layout {display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+.case-layout>div {min-width:0}
+.case-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.case-controls fieldset {border:1px solid #ccd6df;min-width:0;margin:0;padding:6px 12px}
+.case-controls legend {font-weight:700}
+.case-layout label {display:block;margin:10px 0;font-size:14px}
+.case-layout output {float:right;color:#1057a0;font-weight:600}
+.case-layout input {display:block;width:100%;height:24px;accent-color:#1057a0;margin:0}
+#case-results .desk-pair {margin-top:0}
+#case-results strong {font-size:26px;font-variant-numeric:tabular-nums}
+#case-results .case-path {font-size:14px;font-variant-numeric:tabular-nums}
+.case-path b {display:inline-block;min-width:65px}
+@media(max-width:980px) { .case-layout {display:flex;flex-direction:column-reverse;gap:12px} #case-results .desk-pair {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px} #case-results article {padding:4px 8px} #case-results h3 {font-size:15px} }
